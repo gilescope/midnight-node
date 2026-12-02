@@ -272,29 +272,29 @@ struct EncodedLen {
 }
 
 impl EncodedLen {
-    fn value(&self) -> &[u8] {
-        &self.buffer[self.offset..]
-    }
+    fn value(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
-fn left_encode(len: usize) -> EncodedLen {
-    let mut buffer = [0u8; 9];
-    buffer[1..].copy_from_slice(&(len as u64).to_be_bytes());
-    let offset = buffer.iter().position(|i| *i != 0).unwrap_or(8);
-    buffer[offset - 1] = 9 - offset as u8;
+fn left_encode(len: usize) -> EncodedLen { unreachable!() 
 
-    EncodedLen {
-        offset: offset - 1,
-        buffer,
-    }
+
+
+
+
+
+
+
+
 }
 
-fn right_encode(len: usize) -> EncodedLen {
-    let mut buffer = [0u8; 9];
-    buffer[..8].copy_from_slice(&(len as u64).to_be_bytes());
-    let offset = buffer.iter().position(|i| *i != 0).unwrap_or(7);
-    buffer[8] = 8 - offset as u8;
-    EncodedLen { offset, buffer }
+fn right_encode(len: usize) -> EncodedLen { unreachable!() 
+
+
+
+
+
 }
 
 #[derive(Default, Clone)]
@@ -314,20 +314,20 @@ impl Buffer {
 
     #[cfg(target_endian = "big")]
     #[inline]
-    fn execute<F: FnOnce(&mut [u8])>(&mut self, offset: usize, len: usize, f: F) {
-        fn swap_endianess(buffer: &mut [u64]) {
-            for item in buffer {
-                *item = item.swap_bytes();
-            }
-        }
+    fn execute<F: FnOnce(&mut [u8])>(&mut self, offset: usize, len: usize, f: F) { unreachable!() 
 
-        let start = offset / 8;
-        let end = (offset + len + 7) / 8;
-        swap_endianess(&mut self.0[start..end]);
-        let buffer: &mut [u8; WORDS * 8] = unsafe { core::mem::transmute(&mut self.0) };
-        f(&mut buffer[offset..][..len]);
-        swap_endianess(&mut self.0[start..end]);
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn setout(&mut self, dst: &mut [u8], offset: usize, len: usize) {
         self.execute(offset, len, |buffer| dst[..len].copy_from_slice(buffer));
@@ -375,16 +375,16 @@ struct KeccakState<P> {
 }
 
 impl<P> Clone for KeccakState<P> {
-    fn clone(&self) -> Self {
-        KeccakState {
-            buffer: self.buffer.clone(),
-            offset: self.offset,
-            rate: self.rate,
-            delim: self.delim,
-            mode: self.mode,
-            permutation: core::marker::PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<P: Permutation> KeccakState<P> {
@@ -457,20 +457,20 @@ impl<P: Permutation> KeccakState<P> {
         self.offset = offset + l;
     }
 
-    fn finalize(mut self, output: &mut [u8]) {
-        self.squeeze(output);
-    }
+    fn finalize(mut self, output: &mut [u8]) { unreachable!() 
+
+}
 
     fn fill_block(&mut self) {
         self.keccak();
         self.offset = 0;
     }
 
-    fn reset(&mut self) {
-        self.buffer = Buffer::default();
-        self.offset = 0;
-        self.mode = Mode::Absorbing;
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 fn bits_to_rate(bits: usize) -> usize {

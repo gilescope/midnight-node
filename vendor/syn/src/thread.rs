@@ -35,12 +35,12 @@ impl<T> ThreadBound<T> {
 }
 
 impl<T: Debug> Debug for ThreadBound<T> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match self.get() {
-            Some(value) => Debug::fmt(value, formatter),
-            None => formatter.write_str("unknown"),
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // Copy the bytes of T, even if the currently running thread is the "wrong"
@@ -54,7 +54,7 @@ impl<T: Debug> Debug for ThreadBound<T> {
 impl<T: Copy> Copy for ThreadBound<T> {}
 
 impl<T: Copy> Clone for ThreadBound<T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }

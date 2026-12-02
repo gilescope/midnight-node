@@ -70,8 +70,8 @@ use core::fmt::{self, Debug};
 /// procedural macro.
 #[cfg(span_locations)]
 #[cfg_attr(docsrs, doc(cfg(feature = "span-locations")))]
-pub fn invalidate_current_thread_spans() {
-    crate::imp::invalidate_current_thread_spans();
+pub fn invalidate_current_thread_spans() { unreachable!() 
+
 }
 
 /// An object that holds a [`Group`]'s `span_open()` and `span_close()` together
@@ -145,7 +145,7 @@ impl DelimSpan {
 }
 
 impl Debug for DelimSpan {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Debug::fmt(&self.join(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

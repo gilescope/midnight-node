@@ -3,14 +3,14 @@
 #[cfg(feature = "ber")]
 pub(crate) mod indefinite;
 
+/// Octet identifying an indefinite length as described in X.690 Section
+/// 8.1.3.6.1:
+///
+/// > The single octet shall have bit 8 set to one, and bits 7 to
+/// > 1 set to zero.
+pub(super) const INDEFINITE_LENGTH_OCTET: u8 = 0b10000000; // 0x80
 
-
-
-
-
- // 0x80
-
-use crate::{Decode, DerOrd, Encode, Error, ErrorKind, Reader, Result, Tag, Writer};
+use crate::{Decode, DerOrd, Encode, EncodingRules, Error, ErrorKind, Reader, Result, Tag, Writer};
 use core::{
     cmp::Ordering,
     fmt,
@@ -152,7 +152,19 @@ impl Length {
 
 }
 
-    
+    /// Get initial octet of the encoded length (if one is required).
+    ///
+    /// From X.690 Section 8.1.3.5:
+    /// > In the long form, the length octets shall consist of an initial octet
+    /// > and one or more subsequent octets. The initial octet shall be encoded
+    /// > as follows:
+    /// >
+    /// > a) bit 8 shall be one;
+    /// > b) bits 7 to 1 shall encode the number of subsequent octets in the
+    /// >    length octets, as an unsigned binary integer with bit 7 as the
+    /// >    most significant bit;
+    /// > c) the value 11111111₂ shall not be used.
+    fn initial_octet(self) -> Option<u8> { unreachable!() 
 
 
 
@@ -160,19 +172,7 @@ impl Length {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
 }
 
 impl Add for Length {

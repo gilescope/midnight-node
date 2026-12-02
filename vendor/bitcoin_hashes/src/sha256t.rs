@@ -26,15 +26,15 @@ pub struct Hash<T: Tag>([u8; 32], PhantomData<T>);
 impl<T: Tag> schemars::JsonSchema for Hash<T> {
     fn schema_name() -> String { "Hash".to_owned() }
 
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        let mut schema: schemars::schema::SchemaObject = <String>::json_schema(gen).into();
-        schema.string = Some(Box::new(schemars::schema::StringValidation {
-            max_length: Some(32 * 2),
-            min_length: Some(32 * 2),
-            pattern: Some("[0-9a-fA-F]+".to_owned()),
-        }));
-        schema.into()
-    }
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Tag> Hash<T> {
@@ -55,9 +55,9 @@ impl<T: Tag> Default for Hash<T> {
     fn default() -> Self { Hash([0; 32], PhantomData) }
 }
 impl<T: Tag> PartialOrd for Hash<T> {
-    fn partial_cmp(&self, other: &Hash<T>) -> Option<cmp::Ordering> {
-        Some(cmp::Ord::cmp(self, other))
-    }
+    fn partial_cmp(&self, other: &Hash<T>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 impl<T: Tag> Ord for Hash<T> {
     fn cmp(&self, other: &Hash<T>) -> cmp::Ordering { cmp::Ord::cmp(&self.0, &other.0) }
@@ -68,10 +68,10 @@ impl<T: Tag> core::hash::Hash for Hash<T> {
 
 crate::internal_macros::hash_trait_impls!(256, true, T: Tag);
 
-fn from_engine<T: Tag>(e: sha256::HashEngine) -> Hash<T> {
-    use crate::Hash as _;
+fn from_engine<T: Tag>(e: sha256::HashEngine) -> Hash<T> { unreachable!() 
 
-    Hash::from_byte_array(sha256::Hash::from_engine(e).to_byte_array())
+
+
 }
 
 /// Macro used to define a newtype tagged hash.

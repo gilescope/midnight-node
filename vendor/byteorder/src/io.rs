@@ -82,11 +82,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(-5, rdr.read_i8().unwrap());
     /// ```
     #[inline]
-    fn read_i8(&mut self) -> Result<i8> {
-        let mut buf = [0; 1];
-        self.read_exact(&mut buf)?;
-        Ok(buf[0] as i8)
-    }
+    fn read_i8(&mut self) -> Result<i8> { unreachable!() 
+
+
+
+}
 
     /// Reads an unsigned 16 bit integer from the underlying reader.
     ///
@@ -136,11 +136,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(-132, rdr.read_i16::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_i16<T: ByteOrder>(&mut self) -> Result<i16> {
-        let mut buf = [0; 2];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i16(&buf))
-    }
+    fn read_i16<T: ByteOrder>(&mut self) -> Result<i16> { unreachable!() 
+
+
+
+}
 
     /// Reads an unsigned 24 bit integer from the underlying reader.
     ///
@@ -162,11 +162,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(267, rdr.read_u24::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_u24<T: ByteOrder>(&mut self) -> Result<u32> {
-        let mut buf = [0; 3];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u24(&buf))
-    }
+    fn read_u24<T: ByteOrder>(&mut self) -> Result<u32> { unreachable!() 
+
+
+
+}
 
     /// Reads a signed 24 bit integer from the underlying reader.
     ///
@@ -188,11 +188,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(-34253, rdr.read_i24::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_i24<T: ByteOrder>(&mut self) -> Result<i32> {
-        let mut buf = [0; 3];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i24(&buf))
-    }
+    fn read_i24<T: ByteOrder>(&mut self) -> Result<i32> { unreachable!() 
+
+
+
+}
 
     /// Reads an unsigned 32 bit integer from the underlying reader.
     ///
@@ -266,11 +266,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(200598257150769, rdr.read_u48::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_u48<T: ByteOrder>(&mut self) -> Result<u64> {
-        let mut buf = [0; 6];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u48(&buf))
-    }
+    fn read_u48<T: ByteOrder>(&mut self) -> Result<u64> { unreachable!() 
+
+
+
+}
 
     /// Reads a signed 48 bit integer from the underlying reader.
     ///
@@ -292,11 +292,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(-108363435763825, rdr.read_i48::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_i48<T: ByteOrder>(&mut self) -> Result<i64> {
-        let mut buf = [0; 6];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i48(&buf))
-    }
+    fn read_i48<T: ByteOrder>(&mut self) -> Result<i64> { unreachable!() 
+
+
+
+}
 
     /// Reads an unsigned 64 bit integer from the underlying reader.
     ///
@@ -344,11 +344,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(i64::min_value(), rdr.read_i64::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_i64<T: ByteOrder>(&mut self) -> Result<i64> {
-        let mut buf = [0; 8];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i64(&buf))
-    }
+    fn read_i64<T: ByteOrder>(&mut self) -> Result<i64> { unreachable!() 
+
+
+
+}
 
     /// Reads an unsigned 128 bit integer from the underlying reader.
     ///
@@ -399,11 +399,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(i128::min_value(), rdr.read_i128::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_i128<T: ByteOrder>(&mut self) -> Result<i128> {
-        let mut buf = [0; 16];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i128(&buf))
-    }
+    fn read_i128<T: ByteOrder>(&mut self) -> Result<i128> { unreachable!() 
+
+
+
+}
 
     /// Reads an unsigned n-bytes integer from the underlying reader.
     ///
@@ -424,11 +424,11 @@ pub trait ReadBytesExt: io::Read {
     /// let mut rdr = Cursor::new(vec![0x80, 0x74, 0xfa]);
     /// assert_eq!(8418554, rdr.read_uint::<BigEndian>(3).unwrap());
     #[inline]
-    fn read_uint<T: ByteOrder>(&mut self, nbytes: usize) -> Result<u64> {
-        let mut buf = [0; 8];
-        self.read_exact(&mut buf[..nbytes])?;
-        Ok(T::read_uint(&buf[..nbytes], nbytes))
-    }
+    fn read_uint<T: ByteOrder>(&mut self, nbytes: usize) -> Result<u64> { unreachable!() 
+
+
+
+}
 
     /// Reads a signed n-bytes integer from the underlying reader.
     ///
@@ -449,27 +449,27 @@ pub trait ReadBytesExt: io::Read {
     /// let mut rdr = Cursor::new(vec![0xc1, 0xff, 0x7c]);
     /// assert_eq!(-4063364, rdr.read_int::<BigEndian>(3).unwrap());
     #[inline]
-    fn read_int<T: ByteOrder>(&mut self, nbytes: usize) -> Result<i64> {
-        let mut buf = [0; 8];
-        self.read_exact(&mut buf[..nbytes])?;
-        Ok(T::read_int(&buf[..nbytes], nbytes))
-    }
+    fn read_int<T: ByteOrder>(&mut self, nbytes: usize) -> Result<i64> { unreachable!() 
+
+
+
+}
 
     /// Reads an unsigned n-bytes integer from the underlying reader.
     #[inline]
-    fn read_uint128<T: ByteOrder>(&mut self, nbytes: usize) -> Result<u128> {
-        let mut buf = [0; 16];
-        self.read_exact(&mut buf[..nbytes])?;
-        Ok(T::read_uint128(&buf[..nbytes], nbytes))
-    }
+    fn read_uint128<T: ByteOrder>(&mut self, nbytes: usize) -> Result<u128> { unreachable!() 
+
+
+
+}
 
     /// Reads a signed n-bytes integer from the underlying reader.
     #[inline]
-    fn read_int128<T: ByteOrder>(&mut self, nbytes: usize) -> Result<i128> {
-        let mut buf = [0; 16];
-        self.read_exact(&mut buf[..nbytes])?;
-        Ok(T::read_int128(&buf[..nbytes], nbytes))
-    }
+    fn read_int128<T: ByteOrder>(&mut self, nbytes: usize) -> Result<i128> { unreachable!() 
+
+
+
+}
 
     /// Reads a IEEE754 single-precision (4 bytes) floating point number from
     /// the underlying reader.
@@ -496,11 +496,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(f32::consts::PI, rdr.read_f32::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_f32<T: ByteOrder>(&mut self) -> Result<f32> {
-        let mut buf = [0; 4];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_f32(&buf))
-    }
+    fn read_f32<T: ByteOrder>(&mut self) -> Result<f32> { unreachable!() 
+
+
+
+}
 
     /// Reads a IEEE754 double-precision (8 bytes) floating point number from
     /// the underlying reader.
@@ -527,11 +527,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(f64::consts::PI, rdr.read_f64::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_f64<T: ByteOrder>(&mut self) -> Result<f64> {
-        let mut buf = [0; 8];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_f64(&buf))
-    }
+    fn read_f64<T: ByteOrder>(&mut self) -> Result<f64> { unreachable!() 
+
+
+
+}
 
     /// Reads a sequence of unsigned 16 bit integers from the underlying
     /// reader.
@@ -559,14 +559,14 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!([517, 768], dst);
     /// ```
     #[inline]
-    fn read_u16_into<T: ByteOrder>(&mut self, dst: &mut [u16]) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_u16(dst);
-        Ok(())
-    }
+    fn read_u16_into<T: ByteOrder>(&mut self, dst: &mut [u16]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Reads a sequence of unsigned 32 bit integers from the underlying
     /// reader.
@@ -594,14 +594,14 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!([517, 768], dst);
     /// ```
     #[inline]
-    fn read_u32_into<T: ByteOrder>(&mut self, dst: &mut [u32]) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_u32(dst);
-        Ok(())
-    }
+    fn read_u32_into<T: ByteOrder>(&mut self, dst: &mut [u32]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Reads a sequence of unsigned 64 bit integers from the underlying
     /// reader.
@@ -632,14 +632,14 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!([517, 768], dst);
     /// ```
     #[inline]
-    fn read_u64_into<T: ByteOrder>(&mut self, dst: &mut [u64]) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_u64(dst);
-        Ok(())
-    }
+    fn read_u64_into<T: ByteOrder>(&mut self, dst: &mut [u64]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Reads a sequence of unsigned 128 bit integers from the underlying
     /// reader.
@@ -673,14 +673,14 @@ pub trait ReadBytesExt: io::Read {
     fn read_u128_into<T: ByteOrder>(
         &mut self,
         dst: &mut [u128],
-    ) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_u128(dst);
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Reads a sequence of signed 8 bit integers from the underlying reader.
     ///
@@ -713,10 +713,10 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!([2, -5, 3], dst);
     /// ```
     #[inline]
-    fn read_i8_into(&mut self, dst: &mut [i8]) -> Result<()> {
-        let buf = unsafe { slice_to_u8_mut(dst) };
-        self.read_exact(buf)
-    }
+    fn read_i8_into(&mut self, dst: &mut [i8]) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Reads a sequence of signed 16 bit integers from the underlying
     /// reader.
@@ -744,14 +744,14 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!([517, 768], dst);
     /// ```
     #[inline]
-    fn read_i16_into<T: ByteOrder>(&mut self, dst: &mut [i16]) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_i16(dst);
-        Ok(())
-    }
+    fn read_i16_into<T: ByteOrder>(&mut self, dst: &mut [i16]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Reads a sequence of signed 32 bit integers from the underlying
     /// reader.
@@ -779,14 +779,14 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!([517, 768], dst);
     /// ```
     #[inline]
-    fn read_i32_into<T: ByteOrder>(&mut self, dst: &mut [i32]) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_i32(dst);
-        Ok(())
-    }
+    fn read_i32_into<T: ByteOrder>(&mut self, dst: &mut [i32]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Reads a sequence of signed 64 bit integers from the underlying
     /// reader.
@@ -817,14 +817,14 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!([517, 768], dst);
     /// ```
     #[inline]
-    fn read_i64_into<T: ByteOrder>(&mut self, dst: &mut [i64]) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_i64(dst);
-        Ok(())
-    }
+    fn read_i64_into<T: ByteOrder>(&mut self, dst: &mut [i64]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Reads a sequence of signed 128 bit integers from the underlying
     /// reader.
@@ -858,14 +858,14 @@ pub trait ReadBytesExt: io::Read {
     fn read_i128_into<T: ByteOrder>(
         &mut self,
         dst: &mut [i128],
-    ) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_i128(dst);
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Reads a sequence of IEEE754 single-precision (4 bytes) floating
     /// point numbers from the underlying reader.
@@ -899,14 +899,14 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!([f32::consts::PI, 1.0], dst);
     /// ```
     #[inline]
-    fn read_f32_into<T: ByteOrder>(&mut self, dst: &mut [f32]) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_f32(dst);
-        Ok(())
-    }
+    fn read_f32_into<T: ByteOrder>(&mut self, dst: &mut [f32]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// **DEPRECATED**.
     ///
@@ -948,9 +948,9 @@ pub trait ReadBytesExt: io::Read {
     fn read_f32_into_unchecked<T: ByteOrder>(
         &mut self,
         dst: &mut [f32],
-    ) -> Result<()> {
-        self.read_f32_into::<T>(dst)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     /// Reads a sequence of IEEE754 double-precision (8 bytes) floating
     /// point numbers from the underlying reader.
@@ -984,14 +984,14 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!([f64::consts::PI, 1.0], dst);
     /// ```
     #[inline]
-    fn read_f64_into<T: ByteOrder>(&mut self, dst: &mut [f64]) -> Result<()> {
-        {
-            let buf = unsafe { slice_to_u8_mut(dst) };
-            self.read_exact(buf)?;
-        }
-        T::from_slice_f64(dst);
-        Ok(())
-    }
+    fn read_f64_into<T: ByteOrder>(&mut self, dst: &mut [f64]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// **DEPRECATED**.
     ///
@@ -1039,9 +1039,9 @@ pub trait ReadBytesExt: io::Read {
     fn read_f64_into_unchecked<T: ByteOrder>(
         &mut self,
         dst: &mut [f64],
-    ) -> Result<()> {
-        self.read_f64_into::<T>(dst)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 }
 
 /// All types that implement `Read` get methods defined in `ReadBytesExt`
@@ -1123,9 +1123,9 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\x02\xfb");
     /// ```
     #[inline]
-    fn write_i8(&mut self, n: i8) -> Result<()> {
-        self.write_all(&[n as u8])
-    }
+    fn write_i8(&mut self, n: i8) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes an unsigned 16 bit integer to the underlying writer.
     ///
@@ -1175,11 +1175,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\x00\xc1\xff\x7c");
     /// ```
     #[inline]
-    fn write_i16<T: ByteOrder>(&mut self, n: i16) -> Result<()> {
-        let mut buf = [0; 2];
-        T::write_i16(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_i16<T: ByteOrder>(&mut self, n: i16) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes an unsigned 24 bit integer to the underlying writer.
     ///
@@ -1202,11 +1202,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\x00\x01\x0b\x01\xd5\x2f");
     /// ```
     #[inline]
-    fn write_u24<T: ByteOrder>(&mut self, n: u32) -> Result<()> {
-        let mut buf = [0; 3];
-        T::write_u24(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_u24<T: ByteOrder>(&mut self, n: u32) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes a signed 24 bit integer to the underlying writer.
     ///
@@ -1229,11 +1229,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\xff\x7a\x33\x01\xd5\x2f");
     /// ```
     #[inline]
-    fn write_i24<T: ByteOrder>(&mut self, n: i32) -> Result<()> {
-        let mut buf = [0; 3];
-        T::write_i24(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_i24<T: ByteOrder>(&mut self, n: i32) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes an unsigned 32 bit integer to the underlying writer.
     ///
@@ -1310,11 +1310,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\x2f\x9f\x17\x40\x3a\xac\x00\x00\x00\x00\x02\x1d");
     /// ```
     #[inline]
-    fn write_u48<T: ByteOrder>(&mut self, n: u64) -> Result<()> {
-        let mut buf = [0; 6];
-        T::write_u48(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_u48<T: ByteOrder>(&mut self, n: u64) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes a signed 48 bit integer to the underlying writer.
     ///
@@ -1337,11 +1337,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\x9d\x71\xab\xe7\x97\x8f\x00\x00\x00\x00\x00\x4d");
     /// ```
     #[inline]
-    fn write_i48<T: ByteOrder>(&mut self, n: i64) -> Result<()> {
-        let mut buf = [0; 6];
-        T::write_i48(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_i48<T: ByteOrder>(&mut self, n: i64) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes an unsigned 64 bit integer to the underlying writer.
     ///
@@ -1391,11 +1391,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\x80\x00\x00\x00\x00\x00\x00\x00\x7f\xff\xff\xff\xff\xff\xff\xff");
     /// ```
     #[inline]
-    fn write_i64<T: ByteOrder>(&mut self, n: i64) -> Result<()> {
-        let mut buf = [0; 8];
-        T::write_i64(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_i64<T: ByteOrder>(&mut self, n: i64) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes an unsigned 128 bit integer to the underlying writer.
     #[inline]
@@ -1407,11 +1407,11 @@ pub trait WriteBytesExt: io::Write {
 
     /// Writes a signed 128 bit integer to the underlying writer.
     #[inline]
-    fn write_i128<T: ByteOrder>(&mut self, n: i128) -> Result<()> {
-        let mut buf = [0; 16];
-        T::write_i128(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_i128<T: ByteOrder>(&mut self, n: i128) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes an unsigned n-bytes integer to the underlying writer.
     ///
@@ -1443,11 +1443,11 @@ pub trait WriteBytesExt: io::Write {
         &mut self,
         n: u64,
         nbytes: usize,
-    ) -> Result<()> {
-        let mut buf = [0; 8];
-        T::write_uint(&mut buf, n, nbytes);
-        self.write_all(&buf[0..nbytes])
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes a signed n-bytes integer to the underlying writer.
     ///
@@ -1479,11 +1479,11 @@ pub trait WriteBytesExt: io::Write {
         &mut self,
         n: i64,
         nbytes: usize,
-    ) -> Result<()> {
-        let mut buf = [0; 8];
-        T::write_int(&mut buf, n, nbytes);
-        self.write_all(&buf[0..nbytes])
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes an unsigned n-bytes integer to the underlying writer.
     ///
@@ -1494,11 +1494,11 @@ pub trait WriteBytesExt: io::Write {
         &mut self,
         n: u128,
         nbytes: usize,
-    ) -> Result<()> {
-        let mut buf = [0; 16];
-        T::write_uint128(&mut buf, n, nbytes);
-        self.write_all(&buf[0..nbytes])
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes a signed n-bytes integer to the underlying writer.
     ///
@@ -1509,11 +1509,11 @@ pub trait WriteBytesExt: io::Write {
         &mut self,
         n: i128,
         nbytes: usize,
-    ) -> Result<()> {
-        let mut buf = [0; 16];
-        T::write_int128(&mut buf, n, nbytes);
-        self.write_all(&buf[0..nbytes])
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes a IEEE754 single-precision (4 bytes) floating point number to
     /// the underlying writer.
@@ -1538,11 +1538,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\x40\x49\x0f\xdb");
     /// ```
     #[inline]
-    fn write_f32<T: ByteOrder>(&mut self, n: f32) -> Result<()> {
-        let mut buf = [0; 4];
-        T::write_f32(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_f32<T: ByteOrder>(&mut self, n: f32) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes a IEEE754 double-precision (8 bytes) floating point number to
     /// the underlying writer.
@@ -1567,11 +1567,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\x40\x09\x21\xfb\x54\x44\x2d\x18");
     /// ```
     #[inline]
-    fn write_f64<T: ByteOrder>(&mut self, n: f64) -> Result<()> {
-        let mut buf = [0; 8];
-        T::write_f64(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_f64<T: ByteOrder>(&mut self, n: f64) -> Result<()> { unreachable!() 
+
+
+
+}
 }
 
 /// All types that implement `Write` get methods defined in `WriteBytesExt`
@@ -1584,9 +1584,9 @@ impl<W: io::Write + ?Sized> WriteBytesExt for W {}
 /// This function is wildly unsafe because it permits arbitrary modification of
 /// the binary representation of any `Copy` type. Use with care. It's intended
 /// to be called only where `T` is a numeric type.
-unsafe fn slice_to_u8_mut<T: Copy>(slice: &mut [T]) -> &mut [u8] {
-    use std::mem::size_of;
+unsafe fn slice_to_u8_mut<T: Copy>(slice: &mut [T]) -> &mut [u8] { unreachable!() 
 
-    let len = size_of::<T>() * slice.len();
-    slice::from_raw_parts_mut(slice.as_mut_ptr() as *mut u8, len)
+
+
+
 }

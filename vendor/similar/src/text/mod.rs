@@ -27,12 +27,12 @@ enum Deadline {
 }
 
 impl Deadline {
-    fn into_instant(self) -> Option<Instant> {
-        match self {
-            Deadline::Absolute(instant) => Some(instant),
-            Deadline::Relative(duration) => duration_to_deadline(duration),
-        }
-    }
+    fn into_instant(self) -> Option<Instant> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A builder type config for more complex uses of [`TextDiff`].
@@ -49,10 +49,10 @@ impl TextDiffConfig {
     /// Changes the algorithm.
     ///
     /// The default algorithm is [`Algorithm::Myers`].
-    pub fn algorithm(&mut self, alg: Algorithm) -> &mut Self {
-        self.algorithm = alg;
-        self
-    }
+    pub fn algorithm(&mut self, alg: Algorithm) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets a deadline for the diff operation.
     ///
@@ -67,10 +67,10 @@ impl TextDiffConfig {
     /// Sets a timeout for thediff operation.
     ///
     /// This is like [`deadline`](Self::deadline) but accepts a duration.
-    pub fn timeout(&mut self, timeout: Duration) -> &mut Self {
-        self.deadline = Some(Deadline::Relative(timeout));
-        self
-    }
+    pub fn timeout(&mut self, timeout: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Changes the newline termination flag.
     ///
@@ -79,10 +79,10 @@ impl TextDiffConfig {
     /// with regards to newlines.  When the flag is set to `false` (which
     /// is the default) then newlines are added.  Otherwise the newlines
     /// from the source sequences are reused.
-    pub fn newline_terminated(&mut self, yes: bool) -> &mut Self {
-        self.newline_terminated = Some(yes);
-        self
-    }
+    pub fn newline_terminated(&mut self, yes: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Creates a diff of lines.
     ///
@@ -112,13 +112,13 @@ impl TextDiffConfig {
         &self,
         old: &'old T,
         new: &'new T,
-    ) -> TextDiff<'old, 'new, 'bufs, T::Output> {
-        self.diff(
-            Cow::Owned(old.as_diffable_str().tokenize_lines()),
-            Cow::Owned(new.as_diffable_str().tokenize_lines()),
-            true,
-        )
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T::Output> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a diff of words.
     ///
@@ -318,36 +318,36 @@ impl TextDiffConfig {
         old: Cow<'bufs, [&'old T]>,
         new: Cow<'bufs, [&'new T]>,
         newline_terminated: bool,
-    ) -> TextDiff<'old, 'new, 'bufs, T> {
-        let deadline = self.deadline.and_then(|x| x.into_instant());
-        let ops = if old.len() > 100 || new.len() > 100 {
-            let ih = IdentifyDistinct::<u32>::new(&old[..], 0..old.len(), &new[..], 0..new.len());
-            capture_diff_deadline(
-                self.algorithm,
-                ih.old_lookup(),
-                ih.old_range(),
-                ih.new_lookup(),
-                ih.new_range(),
-                deadline,
-            )
-        } else {
-            capture_diff_deadline(
-                self.algorithm,
-                &old[..],
-                0..old.len(),
-                &new[..],
-                0..new.len(),
-                deadline,
-            )
-        };
-        TextDiff {
-            old,
-            new,
-            ops,
-            newline_terminated: self.newline_terminated.unwrap_or(newline_terminated),
-            algorithm: self.algorithm,
-        }
-    }
+    ) -> TextDiff<'old, 'new, 'bufs, T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Captures diff op codes for textual diffs.
@@ -368,9 +368,9 @@ pub struct TextDiff<'old, 'new, 'bufs, T: DiffableStr + ?Sized> {
 
 impl<'old, 'new, 'bufs> TextDiff<'old, 'new, 'bufs, str> {
     /// Configures a text differ before diffing.
-    pub fn configure() -> TextDiffConfig {
-        TextDiffConfig::default()
-    }
+    pub fn configure() -> TextDiffConfig { unreachable!() 
+
+}
 
     /// Creates a diff of lines.
     ///
@@ -454,14 +454,14 @@ impl<'old, 'new, 'bufs, T: DiffableStr + ?Sized + 'old + 'new> TextDiff<'old, 'n
 }
 
     /// Returns all old slices.
-    pub fn old_slices(&self) -> &[&'old T] {
-        &self.old
-    }
+    pub fn old_slices(&self) -> &[&'old T] { unreachable!() 
+
+}
 
     /// Returns all new slices.
-    pub fn new_slices(&self) -> &[&'new T] {
-        &self.new
-    }
+    pub fn new_slices(&self) -> &[&'new T] { unreachable!() 
+
+}
 
     /// Return a measure of the sequences' similarity in the range `0..=1`.
     ///
@@ -491,14 +491,14 @@ impl<'old, 'new, 'bufs, T: DiffableStr + ?Sized + 'old + 'new> TextDiff<'old, 'n
         'x: 'slf,
         'old: 'x,
         'new: 'x,
-    {
-        op.iter_changes(self.old_slices(), self.new_slices())
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the captured diff ops.
-    pub fn ops(&self) -> &[DiffOp] {
-        &self.ops
-    }
+    pub fn ops(&self) -> &[DiffOp] { unreachable!() 
+
+}
 
     /// Isolate change clusters by eliminating ranges with no changes.
     ///

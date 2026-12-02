@@ -66,9 +66,9 @@ impl<const N: usize, T> TypeInfo for CryptoBytes<N, T> {
 }
 
 impl<const N: usize, T> PartialOrd for CryptoBytes<N, T> {
-	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-		self.0.partial_cmp(&other.0)
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<const N: usize, T> Ord for CryptoBytes<N, T> {
@@ -104,9 +104,9 @@ impl<const N: usize, T> AsRef<[u8]> for CryptoBytes<N, T> {
 }
 
 impl<const N: usize, T> AsMut<[u8]> for CryptoBytes<N, T> {
-	fn as_mut(&mut self) -> &mut [u8] {
-		&mut self.0[..]
-	}
+	fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl<const N: usize, T> From<CryptoBytes<N, T>> for [u8; N] {
@@ -122,9 +122,9 @@ impl<const N: usize, T> AsRef<[u8; N]> for CryptoBytes<N, T> {
 }
 
 impl<const N: usize, T> AsMut<[u8; N]> for CryptoBytes<N, T> {
-	fn as_mut(&mut self) -> &mut [u8; N] {
-		&mut self.0
-	}
+	fn as_mut(&mut self) -> &mut [u8; N] { unreachable!() 
+
+}
 }
 
 impl<const N: usize, T> From<[u8; N]> for CryptoBytes<N, T> {
@@ -147,17 +147,17 @@ impl<const N: usize, T> TryFrom<&[u8]> for CryptoBytes<N, T> {
 }
 
 impl<const N: usize, T> UncheckedFrom<[u8; N]> for CryptoBytes<N, T> {
-	fn unchecked_from(data: [u8; N]) -> Self {
-		Self::from_raw(data)
-	}
+	fn unchecked_from(data: [u8; N]) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize, T> core::ops::Deref for CryptoBytes<N, T> {
 	type Target = [u8];
 
-	fn deref(&self) -> &Self::Target {
-		&self.0
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<const N: usize, T> CryptoBytes<N, T> {
@@ -167,14 +167,14 @@ impl<const N: usize, T> CryptoBytes<N, T> {
 	}
 
 	/// Construct from raw array.
-	pub fn to_raw(self) -> [u8; N] {
-		self.0
-	}
+	pub fn to_raw(self) -> [u8; N] { unreachable!() 
+
+}
 
 	/// Return a slice filled with raw data.
-	pub fn as_array_ref(&self) -> &[u8; N] {
-		&self.0
-	}
+	pub fn as_array_ref(&self) -> &[u8; N] { unreachable!() 
+
+}
 }
 
 impl<const N: usize, T> crate::ByteArray for CryptoBytes<N, T> {
@@ -182,43 +182,43 @@ impl<const N: usize, T> crate::ByteArray for CryptoBytes<N, T> {
 }
 
 impl<const N: usize, T> FromEntropy for CryptoBytes<N, T> {
-	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> {
-		let mut result = Self::default();
-		input.read(result.as_mut())?;
-		Ok(result)
-	}
+	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> From<CryptoBytes<32, T>> for H256 {
-	fn from(x: CryptoBytes<32, T>) -> H256 {
-		H256::from(x.0)
-	}
+	fn from(x: CryptoBytes<32, T>) -> H256 { unreachable!() 
+
+}
 }
 
 impl<T> From<CryptoBytes<64, T>> for H512 {
-	fn from(x: CryptoBytes<64, T>) -> H512 {
-		H512::from(x.0)
-	}
+	fn from(x: CryptoBytes<64, T>) -> H512 { unreachable!() 
+
+}
 }
 
 impl<T> UncheckedFrom<H256> for CryptoBytes<32, T> {
-	fn unchecked_from(x: H256) -> Self {
-		Self::from_h256(x)
-	}
+	fn unchecked_from(x: H256) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> CryptoBytes<32, T> {
 	/// A new instance from an H256.
-	pub fn from_h256(x: H256) -> Self {
-		Self::from_raw(x.into())
-	}
+	pub fn from_h256(x: H256) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> CryptoBytes<64, T> {
 	/// A new instance from an H512.
-	pub fn from_h512(x: H512) -> Self {
-		Self::from_raw(x.into())
-	}
+	pub fn from_h512(x: H512) -> Self { unreachable!() 
+
+}
 }
 
 mod public_bytes {
@@ -267,9 +267,9 @@ mod public_bytes {
 	{
 		type Err = crate::crypto::PublicError;
 
-		fn from_str(s: &str) -> Result<Self, Self::Err> {
-			Self::from_ss58check(s)
-		}
+		fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 	}
 
 	#[cfg(feature = "serde")]
@@ -280,9 +280,9 @@ mod public_bytes {
 		fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
 		where
 			S: Serializer,
-		{
-			serializer.serialize_str(&self.to_ss58check())
-		}
+		{ unreachable!() 
+
+}
 	}
 
 	#[cfg(feature = "serde")]
@@ -293,10 +293,10 @@ mod public_bytes {
 		fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 		where
 			D: Deserializer<'de>,
-		{
-			Self::from_ss58check(&String::deserialize(deserializer)?)
-				.map_err(|e| de::Error::custom(format!("{:?}", e)))
-		}
+		{ unreachable!() 
+
+
+}
 	}
 }
 
@@ -319,9 +319,9 @@ mod signature_bytes {
 		fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
 		where
 			S: Serializer,
-		{
-			serializer.serialize_str(&array_bytes::bytes2hex("", self))
-		}
+		{ unreachable!() 
+
+}
 	}
 
 	#[cfg(feature = "serde")]
@@ -332,12 +332,12 @@ mod signature_bytes {
 		fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 		where
 			D: Deserializer<'de>,
-		{
-			let signature_hex = array_bytes::hex2bytes(&String::deserialize(deserializer)?)
-				.map_err(|e| de::Error::custom(format!("{:?}", e)))?;
-			Self::try_from(signature_hex.as_ref())
-				.map_err(|e| de::Error::custom(format!("{:?}", e)))
-		}
+		{ unreachable!() 
+
+
+
+
+}
 	}
 
 	impl<const N: usize, SubTag> core::fmt::Debug for SignatureBytes<N, SubTag>

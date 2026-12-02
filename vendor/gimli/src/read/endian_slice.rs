@@ -79,17 +79,17 @@ where
     ///
     /// Returns an error if the slice contains invalid characters.
     #[inline]
-    pub fn to_string(&self) -> Result<&'input str> {
-        str::from_utf8(self.slice).map_err(|_| Error::BadUtf8)
-    }
+    pub fn to_string(&self) -> Result<&'input str> { unreachable!() 
+
+}
 
     /// Converts the slice to a string, including invalid characters,
     /// using `String::from_utf8_lossy`.
     #[cfg(feature = "read")]
     #[inline]
-    pub fn to_string_lossy(&self) -> Cow<'input, str> {
-        String::from_utf8_lossy(self.slice)
-    }
+    pub fn to_string_lossy(&self) -> Cow<'input, str> { unreachable!() 
+
+}
 
     #[inline]
     fn read_slice(&mut self, len: usize) -> Result<&'input [u8]> {
@@ -179,41 +179,41 @@ where
 }
 
 impl<'input, Endian: Endianity> fmt::Debug for EndianSlice<'input, Endian> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> core::result::Result<(), fmt::Error> {
-        fmt.debug_tuple("EndianSlice")
-            .field(&self.endian)
-            .field(&DebugBytes(self.slice))
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> core::result::Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 struct DebugBytes<'input>(&'input [u8]);
 
 impl<'input> core::fmt::Debug for DebugBytes<'input> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> core::result::Result<(), fmt::Error> {
-        let mut list = fmt.debug_list();
-        list.entries(self.0.iter().take(8).copied().map(DebugByte));
-        if self.0.len() > 8 {
-            list.entry(&DebugLen(self.0.len()));
-        }
-        list.finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> core::result::Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 struct DebugByte(u8);
 
 impl fmt::Debug for DebugByte {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(fmt, "0x{:02x}", self.0)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 struct DebugLen(usize);
 
 impl fmt::Debug for DebugLen {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(fmt, "...; {}", self.0)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'input, Endian> Reader for EndianSlice<'input, Endian>
@@ -304,9 +304,9 @@ where
 
     #[cfg(feature = "read")]
     #[inline]
-    fn to_slice(&self) -> Result<Cow<'_, [u8]>> {
-        Ok(self.slice.into())
-    }
+    fn to_slice(&self) -> Result<Cow<'_, [u8]>> { unreachable!() 
+
+}
 
     #[cfg(feature = "read")]
     #[inline]

@@ -21,12 +21,12 @@ pub trait DiffHook: Sized {
         old_index: usize,
         old_len: usize,
         new_index: usize,
-    ) -> Result<(), Self::Error> {
-        let _ = old_index;
-        let _ = old_len;
-        let _ = new_index;
-        Ok(())
-    }
+    ) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+}
 
     /// Called when a section of the new version, of length `new_len`
     /// and starting at `new_index`, needs to be inserted at position `old_index'.
@@ -35,12 +35,12 @@ pub trait DiffHook: Sized {
         old_index: usize,
         new_index: usize,
         new_len: usize,
-    ) -> Result<(), Self::Error> {
-        let _ = old_index;
-        let _ = new_index;
-        let _ = new_len;
-        Ok(())
-    }
+    ) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+}
 
     /// Called when a section of the old version, starting at index
     /// `old_index` and of length `old_len`, needs to be replaced with a
@@ -123,9 +123,9 @@ pub struct NoFinishHook<D: DiffHook>(D);
 
 impl<D: DiffHook> NoFinishHook<D> {
     /// Wraps another hook.
-    pub fn new(d: D) -> NoFinishHook<D> {
-        NoFinishHook(d)
-    }
+    pub fn new(d: D) -> NoFinishHook<D> { unreachable!() 
+
+}
 
     /// Extracts the inner hook.
     pub fn into_inner(self) -> D { unreachable!() 
@@ -172,7 +172,7 @@ impl<D: DiffHook> DiffHook for NoFinishHook<D> {
         self.0.replace(old_index, old_len, new_index, new_len)
     }
 
-    fn finish(&mut self) -> Result<(), Self::Error> {
-        Ok(())
-    }
+    fn finish(&mut self) -> Result<(), Self::Error> { unreachable!() 
+
+}
 }

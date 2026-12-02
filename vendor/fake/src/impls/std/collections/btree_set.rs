@@ -1,4 +1,4 @@
-use crate::{Dummy, Faker};
+use crate::{Dummy, Fake, Faker};
 use rand::Rng;
 use std::collections::BTreeSet;
 

@@ -22,7 +22,7 @@ use rand::distributions::{Distribution, Standard};
 use rand::rngs::OsRng;
 use rand::{CryptoRng, Rng};
 use serde::{Deserialize, Serialize};
-use serialize::{Deserializable, Serializable, Tagged, tag_enforcement_test};
+use serialize::{Deserializable, Serializable, Tagged, VecExt, tag_enforcement_test};
 #[cfg(feature = "proptest")]
 use serialize::{NoStrategy, simple_arbitrary};
 use signature::{Signer, Verifier};
@@ -179,20 +179,20 @@ impl SigningKey {
 }
 
     /// Returns the corresponding verifying public key.
-    pub fn verifying_key(&self) -> VerifyingKey {
-        VerifyingKey(*self.0.verifying_key())
-    }
+    pub fn verifying_key(&self) -> VerifyingKey { unreachable!() 
+
+}
 
     /// Signs a message deterministically (RFC 6979); no RNG is required.
-    pub fn sign(&self, msg: &[u8]) -> Signature {
-        Signature(Signer::sign(&self.0, msg))
-    }
+    pub fn sign(&self, msg: &[u8]) -> Signature { unreachable!() 
+
+}
 
     /// Parse signing key from big endian-encoded bytes.
-    pub fn from_bytes(bytes: &[u8]) -> Result<Self, Box<dyn std::error::Error>> {
-        let signing_key = ecdsa::SigningKey::from_slice(bytes)?;
-        Ok(SigningKey(signing_key))
-    }
+    pub fn from_bytes(bytes: &[u8]) -> Result<Self, Box<dyn std::error::Error>> { unreachable!() 
+
+
+}
 }
 
 impl Debug for SigningKey {
@@ -202,24 +202,24 @@ impl Debug for SigningKey {
 }
 
 impl Serializable for SigningKey {
-    fn serialize(&self, writer: &mut impl Write) -> io::Result<()> {
-        writer.write_all(&self.0.to_bytes())
-    }
+    fn serialize(&self, writer: &mut impl Write) -> io::Result<()> { unreachable!() 
 
-    fn serialized_size(&self) -> usize {
-        // Key size is 32.
-        32
-    }
+}
+
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+
+}
 }
 
 impl Deserializable for SigningKey {
-    fn deserialize(reader: &mut impl Read, _recursion_depth: u32) -> io::Result<Self> {
-        let mut bytes = [0u8; 32];
-        reader.read_exact(&mut bytes)?;
-        Ok(SigningKey(ecdsa::SigningKey::from_slice(&bytes).map_err(
-            |_| io::Error::new(io::ErrorKind::InvalidData, "Malformed ECDSA signing key"),
-        )?))
-    }
+    fn deserialize(reader: &mut impl Read, _recursion_depth: u32) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

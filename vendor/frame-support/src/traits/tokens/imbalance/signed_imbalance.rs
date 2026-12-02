@@ -38,36 +38,36 @@ impl<
 	> SignedImbalance<B, P>
 {
 	/// Create a `Positive` instance of `Self` whose value is zero.
-	pub fn zero() -> Self {
-		SignedImbalance::Positive(P::zero())
-	}
+	pub fn zero() -> Self { unreachable!() 
+
+}
 
 	/// Drop `Self` if and only if it is equal to zero. Return `Err` with `Self` if not.
-	pub fn drop_zero(self) -> Result<(), Self> {
-		match self {
-			SignedImbalance::Positive(x) => x.drop_zero().map_err(SignedImbalance::Positive),
-			SignedImbalance::Negative(x) => x.drop_zero().map_err(SignedImbalance::Negative),
-		}
-	}
+	pub fn drop_zero(self) -> Result<(), Self> { unreachable!() 
+
+
+
+
+}
 
 	/// Consume `self` and an `other` to return a new instance that combines
 	/// both.
-	pub fn merge(self, other: Self) -> Self {
-		match (self, other) {
-			(SignedImbalance::Positive(one), SignedImbalance::Positive(other)) => {
-				SignedImbalance::Positive(one.merge(other))
-			},
-			(SignedImbalance::Negative(one), SignedImbalance::Negative(other)) => {
-				SignedImbalance::Negative(one.merge(other))
-			},
-			(SignedImbalance::Positive(one), SignedImbalance::Negative(other)) => {
-				match one.offset(other) {
-					SameOrOther::Same(positive) => SignedImbalance::Positive(positive),
-					SameOrOther::Other(negative) => SignedImbalance::Negative(negative),
-					SameOrOther::None => SignedImbalance::Positive(P::zero()),
-				}
-			},
-			(one, other) => other.merge(one),
-		}
-	}
+	pub fn merge(self, other: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

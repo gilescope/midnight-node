@@ -1106,28 +1106,28 @@ pub(crate) fn fcntl_lock(fd: BorrowedFd<'_>, operation: FlockOperation) -> io::R
 }
 
 #[inline]
-pub(crate) fn rename(old_path: &CStr, new_path: &CStr) -> io::Result<()> {
-    #[cfg(target_arch = "riscv64")]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_renameat2,
-            raw_fd(AT_FDCWD),
-            old_path,
-            raw_fd(AT_FDCWD),
-            new_path,
-            c_uint(0)
-        ))
-    }
-    #[cfg(not(target_arch = "riscv64"))]
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_renameat,
-            raw_fd(AT_FDCWD),
-            old_path,
-            raw_fd(AT_FDCWD),
-            new_path
-        ))
-    }
+pub(crate) fn rename(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -1167,29 +1167,29 @@ pub(crate) fn renameat2(
     new_dirfd: BorrowedFd<'_>,
     new_path: &CStr,
     flags: RenameFlags,
-) -> io::Result<()> {
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_renameat2,
-            old_dirfd,
-            old_path,
-            new_dirfd,
-            new_path,
-            flags
-        ))
-    }
+) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(crate) fn unlink(path: &CStr) -> io::Result<()> {
-    unsafe {
-        ret(syscall_readonly!(
-            __NR_unlinkat,
-            raw_fd(AT_FDCWD),
-            path,
-            c_uint(0)
-        ))
-    }
+pub(crate) fn unlink(path: &CStr) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[inline]

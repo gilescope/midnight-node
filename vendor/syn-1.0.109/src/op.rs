@@ -130,9 +130,9 @@ pub mod parsing {
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for BinOp {
         #[cfg(not(feature = "full"))]
-        fn parse(input: ParseStream) -> Result<Self> {
-            parse_binop(input)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+}
 
         #[cfg(feature = "full")]
         fn parse(input: ParseStream) -> Result<Self> {

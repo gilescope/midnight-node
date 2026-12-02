@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "picosimd"
 version = "0.9.6"
 authors = ["Jan Bujak <j@exia.io>"]
-build = "build.rs"
 autolib = false
 description = "A small SIMD crate"
 readme = "README.md"
@@ -33,7 +32,6 @@ std = []
 
 [lib]
 name = "picosimd"
-path = "src/lib.rs"
 
 [dependencies]
 

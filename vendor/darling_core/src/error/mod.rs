@@ -154,12 +154,12 @@ impl Error {
 
 }
 
-    pub fn unsupported_shape_with_expected<T: fmt::Display>(shape: &str, expected: &T) -> Self { unreachable!() 
-
-
-
-
-}
+    pub fn unsupported_shape_with_expected<T: fmt::Display>(shape: &str, expected: &T) -> Self {
+        Error::new(ErrorKind::UnsupportedShape {
+            observed: shape.into(),
+            expected: Some(expected.to_string()),
+        })
+    }
 
     pub fn unsupported_format(format: &str) -> Self {
         Error::new(ErrorKind::UnexpectedFormat(format.into()))
@@ -271,22 +271,22 @@ impl Error {
     where
         T: AsRef<str> + 'a,
         I: IntoIterator<Item = &'a T>,
-    { unreachable!() 
-
-
-
-}
+    {
+        Error::new(
+            ErrorUnknownValue::with_alts(UnknownValuePosition::Value, value, alternates).into(),
+        )
+    }
 
     /// Creates a new error for a list which did not get enough items to proceed.
-    pub fn too_few_items(min: usize) -> Self { unreachable!() 
-
-}
+    pub fn too_few_items(min: usize) -> Self {
+        Error::new(ErrorKind::TooFewItems(min))
+    }
 
     /// Creates a new error when a list got more items than it supports. The `max` argument
     /// is the largest number of items the receiver could accept.
-    pub fn too_many_items(max: usize) -> Self { unreachable!() 
-
-}
+    pub fn too_many_items(max: usize) -> Self {
+        Error::new(ErrorKind::TooManyItems(max))
+    }
 
     /// Bundle a set of multiple errors into a single `Error` instance.
     ///
@@ -435,59 +435,59 @@ impl Error {
     where
         T: AsRef<str> + 'a,
         I: IntoIterator<Item = &'a T>,
-    { unreachable!() 
+    {
+        // The error may have bubbled up before this method was called,
+        // and in those cases adding alternates would be incorrect.
+        if !self.locations.is_empty() {
+            return self;
+        }
 
+        // This is a callback because we don't want to use the iterator
+        // if we don't need to.
+        let collect_alts = || {
+            alternates
+                .into_iter()
+                .map(|s| s.as_ref())
+                .collect::<Vec<_>>()
+        };
 
+        if let ErrorKind::UnknownField(unknown_field) = &mut self.kind {
+            unknown_field.add_alts(&collect_alts());
+        } else if let ErrorKind::Multiple(errors) = self.kind {
+            // Gather up the alternates to avoid unnecessary allocations
+            // on a per-contained-error basis.
+            let alts = collect_alts();
+            self.kind = ErrorKind::Multiple(
+                errors
+                    .into_iter()
+                    .map(|err| err.add_sibling_alts_for_unknown_field_internal(&alts))
+                    .collect(),
+            )
+        }
 
+        self
+    }
 
+    fn add_sibling_alts_for_unknown_field_internal(mut self, alternates: &[&str]) -> Self {
+        // The error may have bubbled up before this method was called,
+        // and in those cases adding alternates would be incorrect.
+        if !self.locations.is_empty() {
+            return self;
+        }
 
+        if let ErrorKind::UnknownField(unknown_field) = &mut self.kind {
+            unknown_field.add_alts(alternates);
+        } else if let ErrorKind::Multiple(errors) = self.kind {
+            self.kind = ErrorKind::Multiple(
+                errors
+                    .into_iter()
+                    .map(|err| err.add_sibling_alts_for_unknown_field_internal(alternates))
+                    .collect(),
+            )
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        self
+    }
 
     /// Adds a location chain to the head of the error's existing locations.
     fn prepend_at(mut self, mut locations: Vec<String>) -> Self {

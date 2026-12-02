@@ -126,22 +126,22 @@ pub mod endian {
             }
         }
 
-        pub fn from_bytes(&self, res: &[u8], el: &mut [u64]) {
-            match self {
-                Endian::LE => {
-                    el.iter_mut().enumerate().for_each(|(i, limb)| {
-                        let off = i * 8;
-                        *limb = u64::from_le_bytes(res[off..off + 8].try_into().unwrap());
-                    });
-                }
-                Endian::BE => {
-                    el.iter_mut().rev().enumerate().for_each(|(i, limb)| {
-                        let off = i * 8;
-                        *limb = u64::from_be_bytes(res[off..off + 8].try_into().unwrap());
-                    });
-                }
-            }
-        }
+        pub fn from_bytes(&self, res: &[u8], el: &mut [u64]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

@@ -158,9 +158,9 @@ impl AffineCoordinates for AffinePoint {
 
 }
 
-    fn y_is_odd(&self) -> Choice {
-        self.y.normalize().is_odd()
-    }
+    fn y_is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for AffinePoint {

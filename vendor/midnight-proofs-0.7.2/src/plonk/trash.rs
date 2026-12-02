@@ -44,7 +44,7 @@ impl<F: Field> Argument<F> {
     }
 
     /// The constraints of this trash argument.
-    pub fn constraint_expressions(&self) -> &Vec<Expression<F>> {
-        &self.constraint_expressions
-    }
+    pub fn constraint_expressions(&self) -> &Vec<Expression<F>> { unreachable!() 
+
+}
 }

@@ -65,8 +65,8 @@ pub unsafe fn raw_file_lock(
 /// # Safety
 ///
 /// This does not guarantee that an exclusive lock is already held.
-pub unsafe fn raw_file_downgrade(f: &File, off: usize, len: usize) -> io::Result<()> {
-    raw_file_lock(f, Some(Lock::Shared), off, len, false)
+pub unsafe fn raw_file_downgrade(f: &File, off: usize, len: usize) -> io::Result<()> { unreachable!() 
+
 }
 
 /// UNIX-specific extensions to [`FileGuard`].
@@ -97,35 +97,35 @@ impl<T> FileGuardExt for FileGuard<T>
 where
     T: Deref<Target = File>,
 {
-    fn upgrade(&mut self) -> io::Result<()> {
-        if self.is_shared() {
-            unsafe {
-                raw_file_lock(
-                    &self.file,
-                    Some(Lock::Exclusive),
-                    self.offset,
-                    self.len,
-                    true,
-                )?;
-            }
-            self.lock = Lock::Exclusive;
-        }
-        Ok(())
-    }
+    fn upgrade(&mut self) -> io::Result<()> { unreachable!() 
 
-    fn try_upgrade(&mut self) -> io::Result<()> {
-        if self.is_shared() {
-            unsafe {
-                raw_file_lock(
-                    &self.file,
-                    Some(Lock::Exclusive),
-                    self.offset,
-                    self.len,
-                    false,
-                )?;
-            }
-            self.lock = Lock::Exclusive;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn try_upgrade(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

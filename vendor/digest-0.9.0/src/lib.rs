@@ -70,10 +70,10 @@ pub trait Update {
     fn chain(mut self, data: impl AsRef<[u8]>) -> Self
     where
         Self: Sized,
-    {
-        self.update(data);
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Trait to indicate that digest function processes data in blocks of size

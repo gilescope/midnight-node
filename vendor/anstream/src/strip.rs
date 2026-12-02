@@ -27,9 +27,9 @@ where
 
     /// Get the wrapped [`std::io::Write`]
     #[inline]
-    pub fn into_inner(self) -> S {
-        self.raw
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+}
 
     /// Get the wrapped [`std::io::Write`]
     #[inline]
@@ -57,12 +57,12 @@ impl StripStream<std::io::Stdout> {
     /// - Faster performance when writing in a loop
     /// - Avoid other threads interleaving output with the current thread
     #[inline]
-    pub fn lock(self) -> StripStream<std::io::StdoutLock<'static>> {
-        StripStream {
-            raw: self.raw.lock(),
-            state: self.state,
-        }
-    }
+    pub fn lock(self) -> StripStream<std::io::StdoutLock<'static>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl StripStream<std::io::Stderr> {
@@ -72,12 +72,12 @@ impl StripStream<std::io::Stderr> {
     /// - Faster performance when writing in a loop
     /// - Avoid other threads interleaving output with the current thread
     #[inline]
-    pub fn lock(self) -> StripStream<std::io::StderrLock<'static>> {
-        StripStream {
-            raw: self.raw.lock(),
-            state: self.state,
-        }
-    }
+    pub fn lock(self) -> StripStream<std::io::StderrLock<'static>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S> std::io::Write for StripStream<S>

@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 rust-version = "1.63.0"
 name = "glob"
 version = "0.3.3"
 authors = ["The Rust Project Developers"]
-build = false
 autolib = false
 description = """
 Support for matching file paths against Unix shell style patterns.
@@ -32,7 +31,6 @@ repository = "https://github.com/rust-lang/glob"
 
 [lib]
 name = "glob"
-path = "src/lib.rs"
 
 [dev-dependencies.doc-comment]
 version = "0.3"

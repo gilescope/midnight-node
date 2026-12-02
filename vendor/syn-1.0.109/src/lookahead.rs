@@ -157,9 +157,9 @@ impl<F: Copy + FnOnce(TokenMarker) -> T, T: Token> Peek for F {
 pub enum TokenMarker {}
 
 impl<S> IntoSpans<S> for TokenMarker {
-    fn into_spans(self) -> S {
-        match self {}
-    }
+    fn into_spans(self) -> S { unreachable!() 
+
+}
 }
 
 pub fn is_delimiter(cursor: Cursor, delimiter: Delimiter) -> bool {

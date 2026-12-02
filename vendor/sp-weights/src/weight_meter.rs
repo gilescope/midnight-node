@@ -61,9 +61,9 @@ impl WeightMeter {
 	}
 
 	/// Creates [`Self`] with the maximal possible limit for the consumable weight.
-	pub fn new() -> Self {
-		Self::with_limit(Weight::MAX)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Change the limit to the given `weight`.
 	///
@@ -112,11 +112,11 @@ impl WeightMeter {
 	/// meter.consume(Weight::from_parts(0, 5));
 	/// assert_eq!(meter.consumed_ratio(), Perbill::from_percent(100));
 	/// ```
-	pub fn consumed_ratio(&self) -> Perbill {
-		let time = Perbill::from_rational(self.consumed.ref_time(), self.limit.ref_time());
-		let pov = Perbill::from_rational(self.consumed.proof_size(), self.limit.proof_size());
-		time.max(pov)
-	}
+	pub fn consumed_ratio(&self) -> Perbill { unreachable!() 
+
+
+
+}
 
 	/// Consume some weight and defensively fail if it is over the limit. Saturate in any case.
 	pub fn consume(&mut self, w: Weight) {
@@ -144,9 +144,9 @@ impl WeightMeter {
 	}
 
 	/// Reclaim the given weight.
-	pub fn reclaim_proof_size(&mut self, s: u64) {
-		self.consumed.saturating_reduce(Weight::from_parts(0, s));
-	}
+	pub fn reclaim_proof_size(&mut self, s: u64) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -59,22 +59,22 @@ where
     };
 
     /// Is this point the point at infinity?
-    pub fn is_identity(&self) -> Choice {
-        Choice::from(self.infinity)
-    }
+    pub fn is_identity(&self) -> Choice { unreachable!() 
+
+}
 
     /// Conditionally negate [`AffinePoint`] for use with point compaction.
-    fn to_compact(self) -> Self {
-        let neg_self = -self;
-        let choice = C::Uint::decode_field_bytes(&self.y.to_repr())
-            .ct_gt(&C::Uint::decode_field_bytes(&neg_self.y.to_repr()));
+    fn to_compact(self) -> Self { unreachable!() 
 
-        Self {
-            x: self.x,
-            y: C::FieldElement::conditional_select(&self.y, &neg_self.y, choice),
-            infinity: self.infinity,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> AffineCoordinates for AffinePoint<C>
@@ -83,9 +83,9 @@ where
 {
     type FieldRepr = FieldBytes<C>;
 
-    fn x(&self) -> FieldBytes<C> {
-        self.x.to_repr()
-    }
+    fn x(&self) -> FieldBytes<C> { unreachable!() 
+
+}
 
     fn y_is_odd(&self) -> Choice { unreachable!() 
 
@@ -110,18 +110,18 @@ impl<C> ConstantTimeEq for AffinePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.x.ct_eq(&other.x) & self.y.ct_eq(&other.y) & self.infinity.ct_eq(&other.infinity)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> Default for AffinePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn default() -> Self {
-        Self::IDENTITY
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<C> DefaultIsZeroes for AffinePoint<C> where C: PrimeCurveParams {}
@@ -131,22 +131,22 @@ where
     C: PrimeCurveParams,
     FieldBytes<C>: Copy,
 {
-    fn decompress(x_bytes: &FieldBytes<C>, y_is_odd: Choice) -> CtOption<Self> {
-        C::FieldElement::from_repr(*x_bytes).and_then(|x| {
-            let alpha = x * &x * &x + &(C::EQUATION_A * &x) + &C::EQUATION_B;
-            let beta = alpha.sqrt();
+    fn decompress(x_bytes: &FieldBytes<C>, y_is_odd: Choice) -> CtOption<Self> { unreachable!() 
 
-            beta.map(|beta| {
-                let y = C::FieldElement::conditional_select(
-                    &-beta,
-                    &beta,
-                    beta.is_odd().ct_eq(&y_is_odd),
-                );
 
-                Self { x, y, infinity: 0 }
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> DecompactPoint<C> for AffinePoint<C>
@@ -154,9 +154,9 @@ where
     C: PrimeCurveParams,
     FieldBytes<C>: Copy,
 {
-    fn decompact(x_bytes: &FieldBytes<C>) -> CtOption<Self> {
-        Self::decompress(x_bytes, Choice::from(0)).map(|point| point.to_compact())
-    }
+    fn decompact(x_bytes: &FieldBytes<C>) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl<C> Eq for AffinePoint<C> where C: PrimeCurveParams {}
@@ -174,24 +174,24 @@ where
     /// # Returns
     ///
     /// `None` value if `encoded_point` is not on the secp384r1 curve.
-    fn from_encoded_point(encoded_point: &EncodedPoint<C>) -> CtOption<Self> {
-        match encoded_point.coordinates() {
-            sec1::Coordinates::Identity => CtOption::new(Self::IDENTITY, 1.into()),
-            sec1::Coordinates::Compact { x } => Self::decompact(x),
-            sec1::Coordinates::Compressed { x, y_is_odd } => {
-                Self::decompress(x, Choice::from(y_is_odd as u8))
-            }
-            sec1::Coordinates::Uncompressed { x, y } => {
-                C::FieldElement::from_repr(*y).and_then(|y| {
-                    C::FieldElement::from_repr(*x).and_then(|x| {
-                        let lhs = y * &y;
-                        let rhs = x * &x * &x + &(C::EQUATION_A * &x) + &C::EQUATION_B;
-                        CtOption::new(Self { x, y, infinity: 0 }, lhs.ct_eq(&rhs))
-                    })
-                })
-            }
-        }
-    }
+    fn from_encoded_point(encoded_point: &EncodedPoint<C>) -> CtOption<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> From<ProjectivePoint<C>> for AffinePoint<C>
@@ -253,29 +253,29 @@ where
     type Repr = CompressedPoint<C>;
 
     /// NOTE: not constant-time with respect to identity point
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        EncodedPoint::<C>::from_bytes(bytes)
-            .map(|point| CtOption::new(point, Choice::from(1)))
-            .unwrap_or_else(|_| {
-                // SEC1 identity encoding is technically 1-byte 0x00, but the
-                // `GroupEncoding` API requires a fixed-width `Repr`
-                let is_identity = bytes.ct_eq(&Self::Repr::default());
-                CtOption::new(EncodedPoint::<C>::identity(), is_identity)
-            })
-            .and_then(|point| Self::from_encoded_point(&point))
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
 
 }
 
-    fn to_bytes(&self) -> Self::Repr {
-        let encoded = self.to_encoded_point(true);
-        let mut result = CompressedPoint::<C>::default();
-        result[..encoded.len()].copy_from_slice(encoded.as_bytes());
-        result
-    }
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C> PartialEq for AffinePoint<C>
@@ -344,17 +344,17 @@ where
     CompressedPoint<C>: Copy,
     <UncompressedPointSize<C> as ArrayLength<u8>>::ArrayType: Copy,
 {
-    fn to_encoded_point(&self, compress: bool) -> EncodedPoint<C> {
-        EncodedPoint::<C>::conditional_select(
-            &EncodedPoint::<C>::from_affine_coordinates(
-                &self.x.to_repr(),
-                &self.y.to_repr(),
-                compress,
-            ),
-            &EncodedPoint::<C>::identity(),
-            self.is_identity(),
-        )
-    }
+    fn to_encoded_point(&self, compress: bool) -> EncodedPoint<C> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> TryFrom<EncodedPoint<C>> for AffinePoint<C>
@@ -430,13 +430,13 @@ where
 {
     type Output = Self;
 
-    fn neg(self) -> Self {
-        AffinePoint {
-            x: self.x,
-            y: -self.y,
-            infinity: self.infinity,
-        }
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C> Neg for &AffinePoint<C>

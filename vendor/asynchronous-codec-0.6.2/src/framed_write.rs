@@ -267,9 +267,9 @@ where
 }
 
 impl<T> FramedWrite2<T> {
-    
+    pub fn into_parts(self) -> (T, BytesMut) { unreachable!() 
 
-
+}
 }
 
 fn err_eof() -> Error {

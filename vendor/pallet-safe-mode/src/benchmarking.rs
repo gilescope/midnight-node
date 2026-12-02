@@ -235,9 +235,9 @@ mod benchmarks {
 		Ok(())
 	}
 
-	fn init_bal<T: Config>() -> BalanceOf<T> {
-		BalanceOf::<T>::max_value() / 10u32.into()
-	}
+	fn init_bal<T: Config>() -> BalanceOf<T> { unreachable!() 
+
+}
 
 	impl_benchmark_test_suite!(SafeMode, crate::mock::new_test_ext(), crate::mock::Test);
 }

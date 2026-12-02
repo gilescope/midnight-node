@@ -55,35 +55,35 @@ use std::{cell::RefCell, fmt::Debug};
 pub struct UintAuthorityId(pub u64);
 
 impl core::fmt::Display for UintAuthorityId {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		core::fmt::Display::fmt(&self.0, f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<u64> for UintAuthorityId {
-	fn from(id: u64) -> Self {
-		UintAuthorityId(id)
-	}
+	fn from(id: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<UintAuthorityId> for u64 {
-	fn from(id: UintAuthorityId) -> u64 {
-		id.0
-	}
+	fn from(id: UintAuthorityId) -> u64 { unreachable!() 
+
+}
 }
 
 impl UintAuthorityId {
 	/// Convert this authority ID into a public key.
-	pub fn to_public_key<T: ByteArray>(&self) -> T {
-		let mut bytes = [0u8; 32];
-		bytes[0..8].copy_from_slice(&self.0.to_le_bytes());
-		T::from_slice(&bytes).unwrap()
-	}
+	pub fn to_public_key<T: ByteArray>(&self) -> T { unreachable!() 
+
+
+
+}
 
 	/// Set the list of keys returned by the runtime call for all keys of that type.
-	pub fn set_all_keys<T: Into<UintAuthorityId>>(keys: impl IntoIterator<Item = T>) {
-		ALL_KEYS.with(|l| *l.borrow_mut() = keys.into_iter().map(Into::into).collect())
-	}
+	pub fn set_all_keys<T: Into<UintAuthorityId>>(keys: impl IntoIterator<Item = T>) { unreachable!() 
+
+}
 }
 
 impl CryptoType for UintAuthorityId {
@@ -91,16 +91,16 @@ impl CryptoType for UintAuthorityId {
 }
 
 impl AsRef<[u8]> for UintAuthorityId {
-	fn as_ref(&self) -> &[u8] {
-		// Unsafe, i know, but it's test code and it's just there because it's really convenient to
-		// keep `UintAuthorityId` as a u64 under the hood.
-		unsafe {
-			std::slice::from_raw_parts(
-				&self.0 as *const u64 as *const _,
-				std::mem::size_of::<u64>(),
-			)
-		}
-	}
+	fn as_ref(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 thread_local! {
@@ -114,84 +114,84 @@ impl sp_application_crypto::RuntimeAppPublic for UintAuthorityId {
 	type Signature = TestSignature;
 	type ProofOfPossession = TestSignature;
 
-	fn all() -> Vec<Self> {
-		ALL_KEYS.with(|l| l.borrow().clone())
-	}
+	fn all() -> Vec<Self> { unreachable!() 
 
-	fn generate_pair(_: Option<Vec<u8>>) -> Self {
-		use rand::RngCore;
-		UintAuthorityId(rand::thread_rng().next_u64())
-	}
+}
 
-	fn sign<M: AsRef<[u8]>>(&self, msg: &M) -> Option<Self::Signature> {
-		Some(TestSignature(self.0, msg.as_ref().to_vec()))
-	}
+	fn generate_pair(_: Option<Vec<u8>>) -> Self { unreachable!() 
 
-	fn verify<M: AsRef<[u8]>>(&self, msg: &M, signature: &Self::Signature) -> bool {
-		traits::Verify::verify(signature, msg.as_ref(), &self.0)
-	}
 
-	fn generate_proof_of_possession(&mut self, owner: &[u8]) -> Option<Self::Signature> {
-		Some(TestSignature(self.0, owner.to_vec()))
-	}
+}
 
-	fn verify_proof_of_possession(&self, owner: &[u8], pop: &Self::Signature) -> bool {
-		traits::Verify::verify(pop, owner, &self.0)
-	}
+	fn sign<M: AsRef<[u8]>>(&self, msg: &M) -> Option<Self::Signature> { unreachable!() 
 
-	fn to_raw_vec(&self) -> Vec<u8> {
-		AsRef::<[u8]>::as_ref(self).to_vec()
-	}
+}
+
+	fn verify<M: AsRef<[u8]>>(&self, msg: &M, signature: &Self::Signature) -> bool { unreachable!() 
+
+}
+
+	fn generate_proof_of_possession(&mut self, owner: &[u8]) -> Option<Self::Signature> { unreachable!() 
+
+}
+
+	fn verify_proof_of_possession(&self, owner: &[u8], pop: &Self::Signature) -> bool { unreachable!() 
+
+}
+
+	fn to_raw_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl OpaqueKeys for UintAuthorityId {
 	type KeyTypeIdProviders = ();
 
-	fn key_ids() -> &'static [KeyTypeId] {
-		&[key_types::DUMMY]
-	}
+	fn key_ids() -> &'static [KeyTypeId] { unreachable!() 
 
-	fn get_raw(&self, _: KeyTypeId) -> &[u8] {
-		self.as_ref()
-	}
+}
 
-	fn get<T: Decode>(&self, _: KeyTypeId) -> Option<T> {
-		self.using_encoded(|mut x| T::decode(&mut x)).ok()
-	}
+	fn get_raw(&self, _: KeyTypeId) -> &[u8] { unreachable!() 
 
-	fn ownership_proof_is_valid(&self, _: &[u8], _: &[u8]) -> bool {
-		true
-	}
+}
+
+	fn get<T: Decode>(&self, _: KeyTypeId) -> Option<T> { unreachable!() 
+
+}
+
+	fn ownership_proof_is_valid(&self, _: &[u8], _: &[u8]) -> bool { unreachable!() 
+
+}
 }
 
 impl traits::IdentifyAccount for UintAuthorityId {
 	type AccountId = u64;
 
-	fn into_account(self) -> Self::AccountId {
-		self.0
-	}
+	fn into_account(self) -> Self::AccountId { unreachable!() 
+
+}
 }
 
 impl StaticLookup for UintAuthorityId {
 	type Source = Self;
 	type Target = u64;
 
-	fn lookup(s: Self::Source) -> Result<Self::Target, traits::LookupError> {
-		Ok(s.0)
-	}
+	fn lookup(s: Self::Source) -> Result<Self::Target, traits::LookupError> { unreachable!() 
 
-	fn unlookup(t: Self::Target) -> Self::Source {
-		Self(t)
-	}
+}
+
+	fn unlookup(t: Self::Target) -> Self::Source { unreachable!() 
+
+}
 }
 
 impl Lookup for UintAuthorityId {
 	type Source = Self;
 	type Target = u64;
 
-	fn lookup(&self, s: Self::Source) -> Result<Self::Target, traits::LookupError> {
-		Ok(s.0)
-	}
+	fn lookup(&self, s: Self::Source) -> Result<Self::Target, traits::LookupError> { unreachable!() 
+
+}
 }
 
 impl traits::Verify for UintAuthorityId {
@@ -201,9 +201,9 @@ impl traits::Verify for UintAuthorityId {
 		&self,
 		_msg: L,
 		signer: &<Self::Signer as traits::IdentifyAccount>::AccountId,
-	) -> bool {
-		self.0 == *signer
-	}
+	) -> bool { unreachable!() 
+
+}
 }
 
 /// A dummy signature type, to match `UintAuthorityId`.
@@ -225,9 +225,9 @@ pub struct TestSignature(pub u64, pub Vec<u8>);
 impl traits::Verify for TestSignature {
 	type Signer = UintAuthorityId;
 
-	fn verify<L: traits::Lazy<[u8]>>(&self, mut msg: L, signer: &u64) -> bool {
-		signer == &self.0 && msg.get() == &self.1[..]
-	}
+	fn verify<L: traits::Lazy<[u8]>>(&self, mut msg: L, signer: &u64) -> bool { unreachable!() 
+
+}
 }
 
 /// Digest item
@@ -241,15 +241,15 @@ pub type Header = generic::Header<u64, BlakeTwo256>;
 
 impl Header {
 	/// A new header with the given number and default hash for all other fields.
-	pub fn new_from_number(number: <Self as traits::Header>::Number) -> Self {
-		Self {
-			number,
-			extrinsics_root: Default::default(),
-			state_root: Default::default(),
-			parent_hash: Default::default(),
-			digest: Default::default(),
-		}
-	}
+	pub fn new_from_number(number: <Self as traits::Header>::Number) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Testing block
@@ -268,9 +268,9 @@ impl<Xt> traits::HeaderProvider for Block<Xt> {
 }
 
 impl<Xt: Into<OpaqueExtrinsic>> From<Block<Xt>> for LazyBlock<Header, Xt> {
-	fn from(block: Block<Xt>) -> Self {
-		LazyBlock::new(block.header, block.extrinsics)
-	}
+	fn from(block: Block<Xt>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Xt> EncodeLike<LazyBlock<Header, Xt>> for Block<Xt>
@@ -308,29 +308,29 @@ impl<
 	type Hash = <Header as traits::Header>::Hash;
 	type LazyBlock = LazyBlock<Header, Xt>;
 
-	fn header(&self) -> &Self::Header {
-		&self.header
-	}
-	fn extrinsics(&self) -> &[Self::Extrinsic] {
-		&self.extrinsics[..]
-	}
-	fn deconstruct(self) -> (Self::Header, Vec<Self::Extrinsic>) {
-		(self.header, self.extrinsics)
-	}
-	fn new(header: Self::Header, extrinsics: Vec<Self::Extrinsic>) -> Self {
-		Block { header, extrinsics }
-	}
+	fn header(&self) -> &Self::Header { unreachable!() 
+
+}
+	fn extrinsics(&self) -> &[Self::Extrinsic] { unreachable!() 
+
+}
+	fn deconstruct(self) -> (Self::Header, Vec<Self::Extrinsic>) { unreachable!() 
+
+}
+	fn new(header: Self::Header, extrinsics: Vec<Self::Extrinsic>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Xt> Deserialize<'a> for Block<Xt>
 where
 	Block<Xt>: Decode,
 {
-	fn deserialize<D: Deserializer<'a>>(de: D) -> Result<Self, D::Error> {
-		let r = <Vec<u8>>::deserialize(de)?;
-		Decode::decode(&mut &r[..])
-			.map_err(|e| DeError::custom(format!("Invalid value passed into decode: {}", e)))
-	}
+	fn deserialize<D: Deserializer<'a>>(de: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Extrinsic type with `u64` accounts and mocked signatures, used in testing.
@@ -345,13 +345,13 @@ impl Dispatchable for MockCallU64 {
 	type Config = ();
 	type Info = ();
 	type PostInfo = ();
-	fn dispatch(self, _origin: Self::RuntimeOrigin) -> DispatchResultWithInfo<Self::PostInfo> {
-		Ok(())
-	}
+	fn dispatch(self, _origin: Self::RuntimeOrigin) -> DispatchResultWithInfo<Self::PostInfo> { unreachable!() 
+
+}
 }
 
 impl From<u64> for MockCallU64 {
-	fn from(value: u64) -> Self {
-		Self(value)
-	}
+	fn from(value: u64) -> Self { unreachable!() 
+
+}
 }

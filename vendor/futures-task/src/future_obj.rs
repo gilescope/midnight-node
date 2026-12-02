@@ -28,27 +28,27 @@ impl<T> Unpin for LocalFutureObj<'_, T> {}
 #[allow(clippy::transmute_ptr_to_ptr)]
 unsafe fn remove_future_lifetime<'a, T>(
     ptr: *mut (dyn Future<Output = T> + 'a),
-) -> *mut (dyn Future<Output = T> + 'static) {
-    unsafe { mem::transmute(ptr) }
+) -> *mut (dyn Future<Output = T> + 'static) { unreachable!() 
+
 }
 
 #[allow(single_use_lifetimes)]
 unsafe fn remove_drop_lifetime<'a, T>(
     ptr: unsafe fn(*mut (dyn Future<Output = T> + 'a)),
-) -> unsafe fn(*mut (dyn Future<Output = T> + 'static)) {
-    unsafe { mem::transmute(ptr) }
+) -> unsafe fn(*mut (dyn Future<Output = T> + 'static)) { unreachable!() 
+
 }
 
 impl<'a, T> LocalFutureObj<'a, T> {
     /// Create a `LocalFutureObj` from a custom trait object representation.
     #[inline]
-    pub fn new<F: UnsafeFutureObj<'a, T> + 'a>(f: F) -> Self {
-        Self {
-            future: unsafe { remove_future_lifetime(f.into_raw()) },
-            drop_fn: unsafe { remove_drop_lifetime(F::drop) },
-            _marker: PhantomData,
-        }
-    }
+    pub fn new<F: UnsafeFutureObj<'a, T> + 'a>(f: F) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts the `LocalFutureObj` into a `FutureObj`.
     ///
@@ -58,37 +58,37 @@ impl<'a, T> LocalFutureObj<'a, T> {
     /// instance from which this `LocalFutureObj` was created actually
     /// implements `Send`.
     #[inline]
-    pub unsafe fn into_future_obj(self) -> FutureObj<'a, T> {
-        FutureObj(self)
-    }
+    pub unsafe fn into_future_obj(self) -> FutureObj<'a, T> { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for LocalFutureObj<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("LocalFutureObj").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T> From<FutureObj<'a, T>> for LocalFutureObj<'a, T> {
     #[inline]
-    fn from(f: FutureObj<'a, T>) -> Self {
-        f.0
-    }
+    fn from(f: FutureObj<'a, T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Future for LocalFutureObj<'_, T> {
     type Output = T;
 
     #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> {
-        unsafe { Pin::new_unchecked(&mut *self.future).poll(cx) }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> { unreachable!() 
+
+}
 }
 
 impl<T> Drop for LocalFutureObj<'_, T> {
-    fn drop(&mut self) {
-        unsafe { (self.drop_fn)(self.future) }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// A custom trait object for polling futures, roughly akin to
@@ -108,24 +108,24 @@ unsafe impl<T> Send for FutureObj<'_, T> {}
 impl<'a, T> FutureObj<'a, T> {
     /// Create a `FutureObj` from a custom trait object representation.
     #[inline]
-    pub fn new<F: UnsafeFutureObj<'a, T> + Send>(f: F) -> Self {
-        Self(LocalFutureObj::new(f))
-    }
+    pub fn new<F: UnsafeFutureObj<'a, T> + Send>(f: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for FutureObj<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FutureObj").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Future for FutureObj<'_, T> {
     type Output = T;
 
     #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> {
-        Pin::new(&mut self.0).poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> { unreachable!() 
+
+}
 }
 
 /// A custom implementation of a future trait object for `FutureObj`, providing
@@ -177,17 +177,17 @@ unsafe impl<'a, T, F> UnsafeFutureObj<'a, T> for &'a mut F
 where
     F: Future<Output = T> + Unpin + 'a,
 {
-    fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-        self as *mut dyn Future<Output = T>
-    }
+    fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
+
+}
 
     unsafe fn drop(_ptr: *mut (dyn Future<Output = T> + 'a)) {}
 }
 
 unsafe impl<'a, T> UnsafeFutureObj<'a, T> for &'a mut (dyn Future<Output = T> + Unpin + 'a) {
-    fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-        self as *mut dyn Future<Output = T>
-    }
+    fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
+
+}
 
     unsafe fn drop(_ptr: *mut (dyn Future<Output = T> + 'a)) {}
 }
@@ -196,17 +196,17 @@ unsafe impl<'a, T, F> UnsafeFutureObj<'a, T> for Pin<&'a mut F>
 where
     F: Future<Output = T> + 'a,
 {
-    fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-        unsafe { self.get_unchecked_mut() as *mut dyn Future<Output = T> }
-    }
+    fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
+
+}
 
     unsafe fn drop(_ptr: *mut (dyn Future<Output = T> + 'a)) {}
 }
 
 unsafe impl<'a, T> UnsafeFutureObj<'a, T> for Pin<&'a mut (dyn Future<Output = T> + 'a)> {
-    fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-        unsafe { self.get_unchecked_mut() as *mut dyn Future<Output = T> }
-    }
+    fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
+
+}
 
     unsafe fn drop(_ptr: *mut (dyn Future<Output = T> + 'a)) {}
 }
@@ -220,116 +220,116 @@ mod if_alloc {
     where
         F: Future<Output = T> + 'a,
     {
-        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-            Box::into_raw(self)
-        }
+        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
 
-        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) {
-            drop(unsafe { Box::from_raw(ptr.cast::<F>()) })
-        }
+}
+
+        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) { unreachable!() 
+
+}
     }
 
     unsafe impl<'a, T: 'a> UnsafeFutureObj<'a, T> for Box<dyn Future<Output = T> + 'a> {
-        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-            Box::into_raw(self)
-        }
+        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
 
-        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) {
-            drop(unsafe { Box::from_raw(ptr) })
-        }
+}
+
+        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) { unreachable!() 
+
+}
     }
 
     unsafe impl<'a, T: 'a> UnsafeFutureObj<'a, T> for Box<dyn Future<Output = T> + Send + 'a> {
-        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-            Box::into_raw(self)
-        }
+        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
 
-        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) {
-            drop(unsafe { Box::from_raw(ptr) })
-        }
+}
+
+        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) { unreachable!() 
+
+}
     }
 
     unsafe impl<'a, T, F> UnsafeFutureObj<'a, T> for Pin<Box<F>>
     where
         F: Future<Output = T> + 'a,
     {
-        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-            let mut this = mem::ManuallyDrop::new(self);
-            unsafe { this.as_mut().get_unchecked_mut() as *mut _ }
-        }
+        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
 
-        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) {
-            drop(Pin::from(unsafe { Box::from_raw(ptr) }))
-        }
+
+}
+
+        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) { unreachable!() 
+
+}
     }
 
     unsafe impl<'a, T: 'a> UnsafeFutureObj<'a, T> for Pin<Box<dyn Future<Output = T> + 'a>> {
-        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-            let mut this = mem::ManuallyDrop::new(self);
-            unsafe { this.as_mut().get_unchecked_mut() as *mut _ }
-        }
+        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
 
-        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) {
-            drop(Pin::from(unsafe { Box::from_raw(ptr) }))
-        }
+
+}
+
+        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) { unreachable!() 
+
+}
     }
 
     unsafe impl<'a, T: 'a> UnsafeFutureObj<'a, T> for Pin<Box<dyn Future<Output = T> + Send + 'a>> {
-        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) {
-            let mut this = mem::ManuallyDrop::new(self);
-            unsafe { this.as_mut().get_unchecked_mut() as *mut _ }
-        }
+        fn into_raw(self) -> *mut (dyn Future<Output = T> + 'a) { unreachable!() 
 
-        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) {
-            drop(Pin::from(unsafe { Box::from_raw(ptr) }))
-        }
+
+}
+
+        unsafe fn drop(ptr: *mut (dyn Future<Output = T> + 'a)) { unreachable!() 
+
+}
     }
 
     impl<'a, F: Future<Output = ()> + Send + 'a> From<Box<F>> for FutureObj<'a, ()> {
-        fn from(boxed: Box<F>) -> Self {
-            Self::new(boxed)
-        }
+        fn from(boxed: Box<F>) -> Self { unreachable!() 
+
+}
     }
 
     impl<'a> From<Box<dyn Future<Output = ()> + Send + 'a>> for FutureObj<'a, ()> {
-        fn from(boxed: Box<dyn Future<Output = ()> + Send + 'a>) -> Self {
-            Self::new(boxed)
-        }
+        fn from(boxed: Box<dyn Future<Output = ()> + Send + 'a>) -> Self { unreachable!() 
+
+}
     }
 
     impl<'a, F: Future<Output = ()> + Send + 'a> From<Pin<Box<F>>> for FutureObj<'a, ()> {
-        fn from(boxed: Pin<Box<F>>) -> Self {
-            Self::new(boxed)
-        }
+        fn from(boxed: Pin<Box<F>>) -> Self { unreachable!() 
+
+}
     }
 
     impl<'a> From<Pin<Box<dyn Future<Output = ()> + Send + 'a>>> for FutureObj<'a, ()> {
-        fn from(boxed: Pin<Box<dyn Future<Output = ()> + Send + 'a>>) -> Self {
-            Self::new(boxed)
-        }
+        fn from(boxed: Pin<Box<dyn Future<Output = ()> + Send + 'a>>) -> Self { unreachable!() 
+
+}
     }
 
     impl<'a, F: Future<Output = ()> + 'a> From<Box<F>> for LocalFutureObj<'a, ()> {
-        fn from(boxed: Box<F>) -> Self {
-            Self::new(boxed)
-        }
+        fn from(boxed: Box<F>) -> Self { unreachable!() 
+
+}
     }
 
     impl<'a> From<Box<dyn Future<Output = ()> + 'a>> for LocalFutureObj<'a, ()> {
-        fn from(boxed: Box<dyn Future<Output = ()> + 'a>) -> Self {
-            Self::new(boxed)
-        }
+        fn from(boxed: Box<dyn Future<Output = ()> + 'a>) -> Self { unreachable!() 
+
+}
     }
 
     impl<'a, F: Future<Output = ()> + 'a> From<Pin<Box<F>>> for LocalFutureObj<'a, ()> {
-        fn from(boxed: Pin<Box<F>>) -> Self {
-            Self::new(boxed)
-        }
+        fn from(boxed: Pin<Box<F>>) -> Self { unreachable!() 
+
+}
     }
 
     impl<'a> From<Pin<Box<dyn Future<Output = ()> + 'a>>> for LocalFutureObj<'a, ()> {
-        fn from(boxed: Pin<Box<dyn Future<Output = ()> + 'a>>) -> Self {
-            Self::new(boxed)
-        }
+        fn from(boxed: Pin<Box<dyn Future<Output = ()> + 'a>>) -> Self { unreachable!() 
+
+}
     }
 }

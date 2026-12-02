@@ -15,9 +15,9 @@ pub struct PollFn<F> {
 impl<F> Unpin for PollFn<F> {}
 
 impl<F> fmt::Debug for PollFn<F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("PollFn").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Creates a new stream wrapping a function returning `Poll<Option<T>>`.

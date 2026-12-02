@@ -42,24 +42,24 @@ pub struct PolynomialPointer<'com, F: PrimeField> {
 }
 
 impl<F: PrimeField> PartialEq for PolynomialPointer<'_, F> {
-    fn eq(&self, other: &Self) -> bool {
-        std::ptr::eq(self.poly, other.poly)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'com, F: PrimeField> Query<F> for ProverQuery<'com, F> {
     type Commitment = PolynomialPointer<'com, F>;
     type Eval = F;
 
-    fn get_point(&self) -> F {
-        self.point
-    }
-    fn get_eval(&self) -> Self::Eval {
-        eval_polynomial(&self.poly[..], self.get_point())
-    }
-    fn get_commitment(&self) -> Self::Commitment {
-        PolynomialPointer { poly: self.poly }
-    }
+    fn get_point(&self) -> F { unreachable!() 
+
+}
+    fn get_eval(&self) -> Self::Eval { unreachable!() 
+
+}
+    fn get_commitment(&self) -> Self::Commitment { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]

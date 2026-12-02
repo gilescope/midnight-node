@@ -43,19 +43,19 @@ impl<T: Config> ValidatorSet<T> {
 	///
 	/// If none is found or decodable given `prefix` and `session`, it will return `None`.
 	/// Empty validator sets should only ever exist for genesis blocks.
-	pub fn load_from_offchain_db(session_index: SessionIndex) -> Option<Self> {
-		let derived_key = shared::derive_key(shared::PREFIX, session_index);
-		StorageValueRef::persistent(derived_key.as_ref())
-			.get::<Vec<(T::ValidatorId, T::FullIdentification)>>()
-			.ok()
-			.flatten()
-			.map(|validator_set| Self { validator_set })
-	}
+	pub fn load_from_offchain_db(session_index: SessionIndex) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[inline]
-	fn len(&self) -> usize {
-		self.validator_set.len()
-	}
+	fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Implement conversion into iterator for usage
@@ -63,9 +63,9 @@ impl<T: Config> ValidatorSet<T> {
 impl<T: Config> core::iter::IntoIterator for ValidatorSet<T> {
 	type Item = (T::ValidatorId, T::FullIdentification);
 	type IntoIter = alloc::vec::IntoIter<Self::Item>;
-	fn into_iter(self) -> Self::IntoIter {
-		self.validator_set.into_iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// Create a proof based on the data available in the off-chain database.
@@ -76,17 +76,17 @@ impl<T: Config> core::iter::IntoIterator for ValidatorSet<T> {
 pub fn prove_session_membership<T: Config, D: AsRef<[u8]>>(
 	session_index: SessionIndex,
 	session_key: (KeyTypeId, D),
-) -> Option<MembershipProof> {
-	let validators = ValidatorSet::<T>::load_from_offchain_db(session_index)?;
-	let count = validators.len() as u32;
-	let trie = ProvingTrie::<T>::generate_for(validators.into_iter()).ok()?;
+) -> Option<MembershipProof> { unreachable!() 
 
-	let (id, data) = session_key;
-	trie.prove(id, data.as_ref()).map(|trie_nodes| MembershipProof {
-		session: session_index,
-		trie_nodes,
-		validator_count: count,
-	})
+
+
+
+
+
+
+
+
+
 }
 
 /// Attempt to prune anything that is older than `first_to_keep` session index.
@@ -94,44 +94,44 @@ pub fn prove_session_membership<T: Config, D: AsRef<[u8]>>(
 /// Due to re-organisation it could be that the `first_to_keep` might be less
 /// than the stored one, in which case the conservative choice is made to keep records
 /// up to the one that is the lesser.
-pub fn prune_older_than<T: Config>(first_to_keep: SessionIndex) {
-	let derived_key = shared::LAST_PRUNE.to_vec();
-	let entry = StorageValueRef::persistent(derived_key.as_ref());
-	match entry.mutate(
-		|current: Result<Option<SessionIndex>, StorageRetrievalError>| -> Result<_, ()> {
-			match current {
-				Ok(Some(current)) if current < first_to_keep => Ok(first_to_keep),
-				// do not move the cursor, if the new one would be behind ours
-				Ok(Some(current)) => Ok(current),
-				Ok(None) => Ok(first_to_keep),
-				// if the storage contains undecodable data, overwrite with current anyways
-				// which might leak some entries being never purged, but that is acceptable
-				// in this context
-				Err(_) => Ok(first_to_keep),
-			}
-		},
-	) {
-		Ok(new_value) => {
-			// on a re-org this is not necessarily true, with the above they might be equal
-			if new_value < first_to_keep {
-				for session_index in new_value..first_to_keep {
-					let derived_key = shared::derive_key(shared::PREFIX, session_index);
-					let _ = StorageValueRef::persistent(derived_key.as_ref()).clear();
-				}
-			}
-		},
-		Err(MutateStorageError::ConcurrentModification(_)) => {},
-		Err(MutateStorageError::ValueFunctionFailed(_)) => {},
-	}
+pub fn prune_older_than<T: Config>(first_to_keep: SessionIndex) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Keep the newest `n` items, and prune all items older than that.
-pub fn keep_newest<T: Config>(n_to_keep: usize) {
-	let session_index = <SessionModule<T>>::current_index();
-	let n_to_keep = n_to_keep as SessionIndex;
-	if n_to_keep < session_index {
-		prune_older_than::<T>(session_index - n_to_keep)
-	}
+pub fn keep_newest<T: Config>(n_to_keep: usize) { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(test)]

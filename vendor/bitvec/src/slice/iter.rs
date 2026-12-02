@@ -92,12 +92,12 @@ where
 	O: BitOrder,
 {
 	#[allow(missing_docs, clippy::missing_docs_in_private_items)]
-	pub(super) fn new(slice: &'a BitSlice<T, O>) -> Self {
-		Self {
-			range: slice.as_bitptr_range(),
-			_ref:  PhantomData,
-		}
-	}
+	pub(super) fn new(slice: &'a BitSlice<T, O>) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Views the currently unyielded bit-slice.
 	///
@@ -198,12 +198,12 @@ where
 	///
 	/// [0]: crate::ptr::BitRef
 	#[inline]
-	pub fn by_vals(self) -> BitValIter<'a, T, O> {
-		BitValIter {
-			range: self.range,
-			_life: PhantomData,
-		}
-	}
+	pub fn by_vals(self) -> BitValIter<'a, T, O> { unreachable!() 
+
+
+
+
+}
 
 	/// Yields `bool` values directly, rather than [proxy references][0].
 	///

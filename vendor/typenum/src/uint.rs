@@ -52,9 +52,9 @@ pub struct UTerm;
 impl UTerm {
     /// Instantiates a singleton representing this unsigned integer.
     #[inline]
-    pub fn new() -> UTerm {
-        UTerm
-    }
+    pub fn new() -> UTerm { unreachable!() 
+
+}
 }
 
 impl Unsigned for UTerm {
@@ -79,52 +79,52 @@ impl Unsigned for UTerm {
         0
     }
     #[inline]
-    fn to_u16() -> u16 {
-        0
-    }
+    fn to_u16() -> u16 { unreachable!() 
+
+}
     #[inline]
-    fn to_u32() -> u32 {
-        0
-    }
+    fn to_u32() -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn to_u64() -> u64 {
-        0
-    }
+    fn to_u64() -> u64 { unreachable!() 
+
+}
     #[cfg(feature = "i128")]
     #[inline]
-    fn to_u128() -> u128 {
-        0
-    }
+    fn to_u128() -> u128 { unreachable!() 
+
+}
     #[inline]
     fn to_usize() -> usize {
         0
     }
 
     #[inline]
-    fn to_i8() -> i8 {
-        0
-    }
+    fn to_i8() -> i8 { unreachable!() 
+
+}
     #[inline]
-    fn to_i16() -> i16 {
-        0
-    }
+    fn to_i16() -> i16 { unreachable!() 
+
+}
     #[inline]
-    fn to_i32() -> i32 {
-        0
-    }
+    fn to_i32() -> i32 { unreachable!() 
+
+}
     #[inline]
-    fn to_i64() -> i64 {
-        0
-    }
+    fn to_i64() -> i64 { unreachable!() 
+
+}
     #[cfg(feature = "i128")]
     #[inline]
-    fn to_i128() -> i128 {
-        0
-    }
+    fn to_i128() -> i128 { unreachable!() 
+
+}
     #[inline]
-    fn to_isize() -> isize {
-        0
-    }
+    fn to_isize() -> isize { unreachable!() 
+
+}
 }
 
 /// `UInt` is defined recursively, where `B` is the least significant bit and `U` is the rest
@@ -155,9 +155,9 @@ pub struct UInt<U, B> {
 impl<U: Unsigned, B: Bit> UInt<U, B> {
     /// Instantiates a singleton representing this unsigned integer.
     #[inline]
-    pub fn new() -> UInt<U, B> {
-        UInt::default()
-    }
+    pub fn new() -> UInt<U, B> { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned, B: Bit> Unsigned for UInt<U, B> {
@@ -182,52 +182,52 @@ impl<U: Unsigned, B: Bit> Unsigned for UInt<U, B> {
         B::to_u8() | U::to_u8() << 1
     }
     #[inline]
-    fn to_u16() -> u16 {
-        u16::from(B::to_u8()) | U::to_u16() << 1
-    }
+    fn to_u16() -> u16 { unreachable!() 
+
+}
     #[inline]
-    fn to_u32() -> u32 {
-        u32::from(B::to_u8()) | U::to_u32() << 1
-    }
+    fn to_u32() -> u32 { unreachable!() 
+
+}
     #[inline]
-    fn to_u64() -> u64 {
-        u64::from(B::to_u8()) | U::to_u64() << 1
-    }
+    fn to_u64() -> u64 { unreachable!() 
+
+}
     #[cfg(feature = "i128")]
     #[inline]
-    fn to_u128() -> u128 {
-        u128::from(B::to_u8()) | U::to_u128() << 1
-    }
+    fn to_u128() -> u128 { unreachable!() 
+
+}
     #[inline]
     fn to_usize() -> usize {
         usize::from(B::to_u8()) | U::to_usize() << 1
     }
 
     #[inline]
-    fn to_i8() -> i8 {
-        B::to_u8() as i8 | U::to_i8() << 1
-    }
+    fn to_i8() -> i8 { unreachable!() 
+
+}
     #[inline]
-    fn to_i16() -> i16 {
-        i16::from(B::to_u8()) | U::to_i16() << 1
-    }
+    fn to_i16() -> i16 { unreachable!() 
+
+}
     #[inline]
-    fn to_i32() -> i32 {
-        i32::from(B::to_u8()) | U::to_i32() << 1
-    }
+    fn to_i32() -> i32 { unreachable!() 
+
+}
     #[inline]
-    fn to_i64() -> i64 {
-        i64::from(B::to_u8()) | U::to_i64() << 1
-    }
+    fn to_i64() -> i64 { unreachable!() 
+
+}
     #[cfg(feature = "i128")]
     #[inline]
-    fn to_i128() -> i128 {
-        i128::from(B::to_u8()) | U::to_i128() << 1
-    }
+    fn to_i128() -> i128 { unreachable!() 
+
+}
     #[inline]
-    fn to_isize() -> isize {
-        B::to_u8() as isize | U::to_isize() << 1
-    }
+    fn to_isize() -> isize { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned, B: Bit> NonZero for UInt<U, B> {}
@@ -243,9 +243,9 @@ impl<U: Unsigned + PowerOfTwo> PowerOfTwo for UInt<U, B0> {}
 impl Len for UTerm {
     type Output = U0;
     #[inline]
-    fn len(&self) -> Self::Output {
-        UTerm
-    }
+    fn len(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Length of a bit is 1
@@ -257,48 +257,48 @@ where
 {
     type Output = Add1<Length<U>>;
     #[inline]
-    fn len(&self) -> Self::Output {
-        self.msb.len() + B1
-    }
+    fn len(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
 // Formatting as binary
 
 impl core::fmt::Binary for UTerm {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "0")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Binary for UInt<UTerm, B0> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "0")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Binary for UInt<UTerm, B1> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "1")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned, B: Bit> core::fmt::Binary for UInt<UInt<U, B>, B0>
 where
     UInt<U, B>: core::fmt::Binary,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{:b}0", UInt::<U, B>::new())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned, B: Bit> core::fmt::Binary for UInt<UInt<U, B>, B1>
 where
     UInt<U, B>: core::fmt::Binary,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{:b}1", UInt::<U, B>::new())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -364,36 +364,36 @@ mod fmt_tests {
 impl Add<B0> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn add(self, _: B0) -> Self::Output {
-        UTerm
-    }
+    fn add(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `U + B0 = U`
 impl<U: Unsigned, B: Bit> Add<B0> for UInt<U, B> {
     type Output = UInt<U, B>;
     #[inline]
-    fn add(self, _: B0) -> Self::Output {
-        UInt::new()
-    }
+    fn add(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UTerm + B1 = UInt<UTerm, B1>`
 impl Add<B1> for UTerm {
     type Output = UInt<UTerm, B1>;
     #[inline]
-    fn add(self, _: B1) -> Self::Output {
-        UInt::new()
-    }
+    fn add(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<U, B0> + B1 = UInt<U + B1>`
 impl<U: Unsigned> Add<B1> for UInt<U, B0> {
     type Output = UInt<U, B1>;
     #[inline]
-    fn add(self, _: B1) -> Self::Output {
-        UInt::new()
-    }
+    fn add(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<U, B1> + B1 = UInt<U + B1, B0>`
@@ -404,9 +404,9 @@ where
 {
     type Output = UInt<Add1<U>, B0>;
     #[inline]
-    fn add(self, _: B1) -> Self::Output {
-        UInt::new()
-    }
+    fn add(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -416,18 +416,18 @@ where
 impl<U: Unsigned> Add<U> for UTerm {
     type Output = U;
     #[inline]
-    fn add(self, rhs: U) -> Self::Output {
-        rhs
-    }
+    fn add(self, rhs: U) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<U, B> + UTerm = UInt<U, B>`
 impl<U: Unsigned, B: Bit> Add<UTerm> for UInt<U, B> {
     type Output = UInt<U, B>;
     #[inline]
-    fn add(self, _: UTerm) -> Self::Output {
-        UInt::new()
-    }
+    fn add(self, _: UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B0> + UInt<Ur, B0> = UInt<Ul + Ur, B0>`
@@ -437,12 +437,12 @@ where
 {
     type Output = UInt<Sum<Ul, Ur>, B0>;
     #[inline]
-    fn add(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb + rhs.msb,
-            lsb: B0,
-        }
-    }
+    fn add(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B0> + UInt<Ur, B1> = UInt<Ul + Ur, B1>`
@@ -452,12 +452,12 @@ where
 {
     type Output = UInt<Sum<Ul, Ur>, B1>;
     #[inline]
-    fn add(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb + rhs.msb,
-            lsb: B1,
-        }
-    }
+    fn add(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> + UInt<Ur, B0> = UInt<Ul + Ur, B1>`
@@ -467,12 +467,12 @@ where
 {
     type Output = UInt<Sum<Ul, Ur>, B1>;
     #[inline]
-    fn add(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb + rhs.msb,
-            lsb: B1,
-        }
-    }
+    fn add(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> + UInt<Ur, B1> = UInt<(Ul + Ur) + B1, B0>`
@@ -483,12 +483,12 @@ where
 {
     type Output = UInt<Add1<Sum<Ul, Ur>>, B0>;
     #[inline]
-    fn add(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb + rhs.msb + B1,
-            lsb: B0,
-        }
-    }
+    fn add(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -498,36 +498,36 @@ where
 impl Sub<B0> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn sub(self, _: B0) -> Self::Output {
-        UTerm
-    }
+    fn sub(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt - B0 = UInt`
 impl<U: Unsigned, B: Bit> Sub<B0> for UInt<U, B> {
     type Output = UInt<U, B>;
     #[inline]
-    fn sub(self, _: B0) -> Self::Output {
-        UInt::new()
-    }
+    fn sub(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<U, B1> - B1 = UInt<U, B0>`
 impl<U: Unsigned, B: Bit> Sub<B1> for UInt<UInt<U, B>, B1> {
     type Output = UInt<UInt<U, B>, B0>;
     #[inline]
-    fn sub(self, _: B1) -> Self::Output {
-        UInt::new()
-    }
+    fn sub(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<UTerm, B1> - B1 = UTerm`
 impl Sub<B1> for UInt<UTerm, B1> {
     type Output = UTerm;
     #[inline]
-    fn sub(self, _: B1) -> Self::Output {
-        UTerm
-    }
+    fn sub(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<U, B0> - B1 = UInt<U - B1, B1>`
@@ -538,9 +538,9 @@ where
 {
     type Output = UInt<Sub1<U>, B1>;
     #[inline]
-    fn sub(self, _: B1) -> Self::Output {
-        UInt::new()
-    }
+    fn sub(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -550,9 +550,9 @@ where
 impl Sub<UTerm> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn sub(self, _: UTerm) -> Self::Output {
-        UTerm
-    }
+    fn sub(self, _: UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Subtracting unsigned integers. We just do our `PrivateSub` and then `Trim` the output.
@@ -563,9 +563,9 @@ where
 {
     type Output = TrimOut<PrivateSubOut<UInt<Ul, Bl>, Ur>>;
     #[inline]
-    fn sub(self, rhs: Ur) -> Self::Output {
-        self.private_sub(rhs).trim()
-    }
+    fn sub(self, rhs: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `U - UTerm = U`
@@ -573,9 +573,9 @@ impl<U: Unsigned> PrivateSub<UTerm> for U {
     type Output = U;
 
     #[inline]
-    fn private_sub(self, _: UTerm) -> Self::Output {
-        self
-    }
+    fn private_sub(self, _: UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B0> - UInt<Ur, B0> = UInt<Ul - Ur, B0>`
@@ -586,12 +586,12 @@ where
     type Output = UInt<PrivateSubOut<Ul, Ur>, B0>;
 
     #[inline]
-    fn private_sub(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_sub(rhs.msb),
-            lsb: B0,
-        }
-    }
+    fn private_sub(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B0> - UInt<Ur, B1> = UInt<(Ul - Ur) - B1, B1>`
@@ -603,12 +603,12 @@ where
     type Output = UInt<Sub1<PrivateSubOut<Ul, Ur>>, B1>;
 
     #[inline]
-    fn private_sub(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_sub(rhs.msb) - B1,
-            lsb: B1,
-        }
-    }
+    fn private_sub(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> - UInt<Ur, B0> = UInt<Ul - Ur, B1>`
@@ -619,12 +619,12 @@ where
     type Output = UInt<PrivateSubOut<Ul, Ur>, B1>;
 
     #[inline]
-    fn private_sub(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_sub(rhs.msb),
-            lsb: B1,
-        }
-    }
+    fn private_sub(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> - UInt<Ur, B1> = UInt<Ul - Ur, B0>`
@@ -635,12 +635,12 @@ where
     type Output = UInt<PrivateSubOut<Ul, Ur>, B0>;
 
     #[inline]
-    fn private_sub(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_sub(rhs.msb),
-            lsb: B0,
-        }
-    }
+    fn private_sub(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -650,9 +650,9 @@ where
 impl<Ur: Unsigned> BitAnd<Ur> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn bitand(self, _: Ur) -> Self::Output {
-        UTerm
-    }
+    fn bitand(self, _: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Anding unsigned integers.
@@ -664,9 +664,9 @@ where
 {
     type Output = TrimOut<PrivateAndOut<UInt<Ul, Bl>, Ur>>;
     #[inline]
-    fn bitand(self, rhs: Ur) -> Self::Output {
-        self.private_and(rhs).trim()
-    }
+    fn bitand(self, rhs: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UTerm & X = UTerm`
@@ -674,9 +674,9 @@ impl<U: Unsigned> PrivateAnd<U> for UTerm {
     type Output = UTerm;
 
     #[inline]
-    fn private_and(self, _: U) -> Self::Output {
-        UTerm
-    }
+    fn private_and(self, _: U) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `X & UTerm = UTerm`
@@ -684,9 +684,9 @@ impl<B: Bit, U: Unsigned> PrivateAnd<UTerm> for UInt<U, B> {
     type Output = UTerm;
 
     #[inline]
-    fn private_and(self, _: UTerm) -> Self::Output {
-        UTerm
-    }
+    fn private_and(self, _: UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B0> & UInt<Ur, B0> = UInt<Ul & Ur, B0>`
@@ -697,12 +697,12 @@ where
     type Output = UInt<PrivateAndOut<Ul, Ur>, B0>;
 
     #[inline]
-    fn private_and(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_and(rhs.msb),
-            lsb: B0,
-        }
-    }
+    fn private_and(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B0> & UInt<Ur, B1> = UInt<Ul & Ur, B0>`
@@ -713,12 +713,12 @@ where
     type Output = UInt<PrivateAndOut<Ul, Ur>, B0>;
 
     #[inline]
-    fn private_and(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_and(rhs.msb),
-            lsb: B0,
-        }
-    }
+    fn private_and(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> & UInt<Ur, B0> = UInt<Ul & Ur, B0>`
@@ -729,12 +729,12 @@ where
     type Output = UInt<PrivateAndOut<Ul, Ur>, B0>;
 
     #[inline]
-    fn private_and(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_and(rhs.msb),
-            lsb: B0,
-        }
-    }
+    fn private_and(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> & UInt<Ur, B1> = UInt<Ul & Ur, B1>`
@@ -745,12 +745,12 @@ where
     type Output = UInt<PrivateAndOut<Ul, Ur>, B1>;
 
     #[inline]
-    fn private_and(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_and(rhs.msb),
-            lsb: B1,
-        }
-    }
+    fn private_and(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -760,18 +760,18 @@ where
 impl<U: Unsigned> BitOr<U> for UTerm {
     type Output = U;
     #[inline]
-    fn bitor(self, rhs: U) -> Self::Output {
-        rhs
-    }
+    fn bitor(self, rhs: U) -> Self::Output { unreachable!() 
+
+}
 }
 
 ///  `X | UTerm = X`
 impl<B: Bit, U: Unsigned> BitOr<UTerm> for UInt<U, B> {
     type Output = Self;
     #[inline]
-    fn bitor(self, _: UTerm) -> Self::Output {
-        UInt::new()
-    }
+    fn bitor(self, _: UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B0> | UInt<Ur, B0> = UInt<Ul | Ur, B0>`
@@ -781,12 +781,12 @@ where
 {
     type Output = UInt<<Ul as BitOr<Ur>>::Output, B0>;
     #[inline]
-    fn bitor(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb.bitor(rhs.msb),
-            lsb: B0,
-        }
-    }
+    fn bitor(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B0> | UInt<Ur, B1> = UInt<Ul | Ur, B1>`
@@ -796,12 +796,12 @@ where
 {
     type Output = UInt<Or<Ul, Ur>, B1>;
     #[inline]
-    fn bitor(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb.bitor(rhs.msb),
-            lsb: self.lsb.bitor(rhs.lsb),
-        }
-    }
+    fn bitor(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> | UInt<Ur, B0> = UInt<Ul | Ur, B1>`
@@ -811,12 +811,12 @@ where
 {
     type Output = UInt<Or<Ul, Ur>, B1>;
     #[inline]
-    fn bitor(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb.bitor(rhs.msb),
-            lsb: self.lsb.bitor(rhs.lsb),
-        }
-    }
+    fn bitor(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> | UInt<Ur, B1> = UInt<Ul | Ur, B1>`
@@ -826,12 +826,12 @@ where
 {
     type Output = UInt<Or<Ul, Ur>, B1>;
     #[inline]
-    fn bitor(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb.bitor(rhs.msb),
-            lsb: self.lsb.bitor(rhs.lsb),
-        }
-    }
+    fn bitor(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -841,9 +841,9 @@ where
 impl<Ur: Unsigned> BitXor<Ur> for UTerm {
     type Output = Ur;
     #[inline]
-    fn bitxor(self, rhs: Ur) -> Self::Output {
-        rhs
-    }
+    fn bitxor(self, rhs: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Xoring unsigned integers.
@@ -855,9 +855,9 @@ where
 {
     type Output = TrimOut<PrivateXorOut<UInt<Ul, Bl>, Ur>>;
     #[inline]
-    fn bitxor(self, rhs: Ur) -> Self::Output {
-        self.private_xor(rhs).trim()
-    }
+    fn bitxor(self, rhs: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UTerm ^ X = X`
@@ -865,9 +865,9 @@ impl<U: Unsigned> PrivateXor<U> for UTerm {
     type Output = U;
 
     #[inline]
-    fn private_xor(self, rhs: U) -> Self::Output {
-        rhs
-    }
+    fn private_xor(self, rhs: U) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `X ^ UTerm = X`
@@ -875,9 +875,9 @@ impl<B: Bit, U: Unsigned> PrivateXor<UTerm> for UInt<U, B> {
     type Output = Self;
 
     #[inline]
-    fn private_xor(self, _: UTerm) -> Self::Output {
-        self
-    }
+    fn private_xor(self, _: UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B0> ^ UInt<Ur, B0> = UInt<Ul ^ Ur, B0>`
@@ -888,12 +888,12 @@ where
     type Output = UInt<PrivateXorOut<Ul, Ur>, B0>;
 
     #[inline]
-    fn private_xor(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_xor(rhs.msb),
-            lsb: B0,
-        }
-    }
+    fn private_xor(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B0> ^ UInt<Ur, B1> = UInt<Ul ^ Ur, B1>`
@@ -904,12 +904,12 @@ where
     type Output = UInt<PrivateXorOut<Ul, Ur>, B1>;
 
     #[inline]
-    fn private_xor(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_xor(rhs.msb),
-            lsb: B1,
-        }
-    }
+    fn private_xor(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> ^ UInt<Ur, B0> = UInt<Ul ^ Ur, B1>`
@@ -920,12 +920,12 @@ where
     type Output = UInt<PrivateXorOut<Ul, Ur>, B1>;
 
     #[inline]
-    fn private_xor(self, rhs: UInt<Ur, B0>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_xor(rhs.msb),
-            lsb: B1,
-        }
-    }
+    fn private_xor(self, rhs: UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> ^ UInt<Ur, B1> = UInt<Ul ^ Ur, B0>`
@@ -936,12 +936,12 @@ where
     type Output = UInt<PrivateXorOut<Ul, Ur>, B0>;
 
     #[inline]
-    fn private_xor(self, rhs: UInt<Ur, B1>) -> Self::Output {
-        UInt {
-            msb: self.msb.private_xor(rhs.msb),
-            lsb: B0,
-        }
-    }
+    fn private_xor(self, rhs: UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -951,54 +951,54 @@ where
 impl Shl<B0> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn shl(self, _: B0) -> Self::Output {
-        UTerm
-    }
+    fn shl(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting `UTerm` by a 1 bit: `UTerm << B1 = UTerm`
 impl Shl<B1> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn shl(self, _: B1) -> Self::Output {
-        UTerm
-    }
+    fn shl(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting left any unsigned by a zero bit: `U << B0 = U`
 impl<U: Unsigned, B: Bit> Shl<B0> for UInt<U, B> {
     type Output = UInt<U, B>;
     #[inline]
-    fn shl(self, _: B0) -> Self::Output {
-        UInt::new()
-    }
+    fn shl(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting left a `UInt` by a one bit: `UInt<U, B> << B1 = UInt<UInt<U, B>, B0>`
 impl<U: Unsigned, B: Bit> Shl<B1> for UInt<U, B> {
     type Output = UInt<UInt<U, B>, B0>;
     #[inline]
-    fn shl(self, _: B1) -> Self::Output {
-        UInt::new()
-    }
+    fn shl(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting left `UInt` by `UTerm`: `UInt<U, B> << UTerm = UInt<U, B>`
 impl<U: Unsigned, B: Bit> Shl<UTerm> for UInt<U, B> {
     type Output = UInt<U, B>;
     #[inline]
-    fn shl(self, _: UTerm) -> Self::Output {
-        UInt::new()
-    }
+    fn shl(self, _: UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting left `UTerm` by an unsigned integer: `UTerm << U = UTerm`
 impl<U: Unsigned> Shl<U> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn shl(self, _: U) -> Self::Output {
-        UTerm
-    }
+    fn shl(self, _: U) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting left `UInt` by `UInt`: `X << Y` = `UInt(X, B0) << (Y - 1)`
@@ -1009,10 +1009,10 @@ where
 {
     type Output = Shleft<UInt<UInt<U, B>, B0>, Sub1<UInt<Ur, Br>>>;
     #[inline]
-    fn shl(self, rhs: UInt<Ur, Br>) -> Self::Output {
-        #[allow(clippy::suspicious_arithmetic_impl)]
-        (UInt { msb: self, lsb: B0 }).shl(rhs - B1)
-    }
+    fn shl(self, rhs: UInt<Ur, Br>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1022,54 +1022,54 @@ where
 impl<U: Unsigned> Shr<U> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn shr(self, _: U) -> Self::Output {
-        UTerm
-    }
+    fn shr(self, _: U) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting right `UInt` by `UTerm`: `UInt<U, B> >> UTerm = UInt<U, B>`
 impl<U: Unsigned, B: Bit> Shr<UTerm> for UInt<U, B> {
     type Output = UInt<U, B>;
     #[inline]
-    fn shr(self, _: UTerm) -> Self::Output {
-        UInt::new()
-    }
+    fn shr(self, _: UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting right `UTerm` by a 0 bit: `UTerm >> B0 = UTerm`
 impl Shr<B0> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn shr(self, _: B0) -> Self::Output {
-        UTerm
-    }
+    fn shr(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting right `UTerm` by a 1 bit: `UTerm >> B1 = UTerm`
 impl Shr<B1> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn shr(self, _: B1) -> Self::Output {
-        UTerm
-    }
+    fn shr(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting right any unsigned by a zero bit: `U >> B0 = U`
 impl<U: Unsigned, B: Bit> Shr<B0> for UInt<U, B> {
     type Output = UInt<U, B>;
     #[inline]
-    fn shr(self, _: B0) -> Self::Output {
-        UInt::new()
-    }
+    fn shr(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting right a `UInt` by a 1 bit: `UInt<U, B> >> B1 = U`
 impl<U: Unsigned, B: Bit> Shr<B1> for UInt<U, B> {
     type Output = U;
     #[inline]
-    fn shr(self, _: B1) -> Self::Output {
-        self.msb
-    }
+    fn shr(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Shifting right `UInt` by `UInt`: `UInt(U, B) >> Y` = `U >> (Y - 1)`
@@ -1080,10 +1080,10 @@ where
 {
     type Output = Shright<U, Sub1<UInt<Ur, Br>>>;
     #[inline]
-    fn shr(self, rhs: UInt<Ur, Br>) -> Self::Output {
-        #[allow(clippy::suspicious_arithmetic_impl)]
-        self.msb.shr(rhs - B1)
-    }
+    fn shr(self, rhs: UInt<Ur, Br>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1093,54 +1093,54 @@ where
 impl<U: Unsigned, B: Bit> Mul<B0> for UInt<U, B> {
     type Output = UTerm;
     #[inline]
-    fn mul(self, _: B0) -> Self::Output {
-        UTerm
-    }
+    fn mul(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UTerm * B0 = UTerm`
 impl Mul<B0> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn mul(self, _: B0) -> Self::Output {
-        UTerm
-    }
+    fn mul(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UTerm * B1 = UTerm`
 impl Mul<B1> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn mul(self, _: B1) -> Self::Output {
-        UTerm
-    }
+    fn mul(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt * B1 = UInt`
 impl<U: Unsigned, B: Bit> Mul<B1> for UInt<U, B> {
     type Output = UInt<U, B>;
     #[inline]
-    fn mul(self, _: B1) -> Self::Output {
-        UInt::new()
-    }
+    fn mul(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<U, B> * UTerm = UTerm`
 impl<U: Unsigned, B: Bit> Mul<UTerm> for UInt<U, B> {
     type Output = UTerm;
     #[inline]
-    fn mul(self, _: UTerm) -> Self::Output {
-        UTerm
-    }
+    fn mul(self, _: UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UTerm * U = UTerm`
 impl<U: Unsigned> Mul<U> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn mul(self, _: U) -> Self::Output {
-        UTerm
-    }
+    fn mul(self, _: U) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B0> * UInt<Ur, B> = UInt<(Ul * UInt<Ur, B>), B0>`
@@ -1150,12 +1150,12 @@ where
 {
     type Output = UInt<Prod<Ul, UInt<Ur, B>>, B0>;
     #[inline]
-    fn mul(self, rhs: UInt<Ur, B>) -> Self::Output {
-        UInt {
-            msb: self.msb * rhs,
-            lsb: B0,
-        }
-    }
+    fn mul(self, rhs: UInt<Ur, B>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `UInt<Ul, B1> * UInt<Ur, B> = UInt<(Ul * UInt<Ur, B>), B0> + UInt<Ur, B>`
@@ -1166,12 +1166,12 @@ where
 {
     type Output = Sum<UInt<Prod<Ul, UInt<Ur, B>>, B0>, UInt<Ur, B>>;
     #[inline]
-    fn mul(self, rhs: UInt<Ur, B>) -> Self::Output {
-        UInt {
-            msb: self.msb * rhs,
-            lsb: B0,
-        } + rhs
-    }
+    fn mul(self, rhs: UInt<Ur, B>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1182,9 +1182,9 @@ impl Cmp<UTerm> for UTerm {
     type Output = Equal;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &UTerm) -> Self::Output {
-        Equal
-    }
+    fn compare<IM: InternalMarker>(&self, _: &UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Nonzero > Zero
@@ -1192,9 +1192,9 @@ impl<U: Unsigned, B: Bit> Cmp<UTerm> for UInt<U, B> {
     type Output = Greater;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &UTerm) -> Self::Output {
-        Greater
-    }
+    fn compare<IM: InternalMarker>(&self, _: &UTerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Zero < Nonzero
@@ -1202,9 +1202,9 @@ impl<U: Unsigned, B: Bit> Cmp<UInt<U, B>> for UTerm {
     type Output = Less;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &UInt<U, B>) -> Self::Output {
-        Less
-    }
+    fn compare<IM: InternalMarker>(&self, _: &UInt<U, B>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B0>` cmp with `UInt<Ur, B0>`: `SoFar` is `Equal`
@@ -1215,9 +1215,9 @@ where
     type Output = PrivateCmpOut<Ul, Ur, Equal>;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, rhs: &UInt<Ur, B0>) -> Self::Output {
-        self.msb.private_cmp(&rhs.msb, Equal)
-    }
+    fn compare<IM: InternalMarker>(&self, rhs: &UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B1>` cmp with `UInt<Ur, B1>`: `SoFar` is `Equal`
@@ -1228,9 +1228,9 @@ where
     type Output = PrivateCmpOut<Ul, Ur, Equal>;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, rhs: &UInt<Ur, B1>) -> Self::Output {
-        self.msb.private_cmp(&rhs.msb, Equal)
-    }
+    fn compare<IM: InternalMarker>(&self, rhs: &UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B0>` cmp with `UInt<Ur, B1>`: `SoFar` is `Less`
@@ -1241,9 +1241,9 @@ where
     type Output = PrivateCmpOut<Ul, Ur, Less>;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, rhs: &UInt<Ur, B1>) -> Self::Output {
-        self.msb.private_cmp(&rhs.msb, Less)
-    }
+    fn compare<IM: InternalMarker>(&self, rhs: &UInt<Ur, B1>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `UInt<Ul, B1>` cmp with `UInt<Ur, B0>`: `SoFar` is `Greater`
@@ -1254,9 +1254,9 @@ where
     type Output = PrivateCmpOut<Ul, Ur, Greater>;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, rhs: &UInt<Ur, B0>) -> Self::Output {
-        self.msb.private_cmp(&rhs.msb, Greater)
-    }
+    fn compare<IM: InternalMarker>(&self, rhs: &UInt<Ur, B0>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Comparing non-terimal bits, with both having bit `B0`.
@@ -1271,9 +1271,9 @@ where
     type Output = PrivateCmpOut<Ul, Ur, SoFar>;
 
     #[inline]
-    fn private_cmp(&self, rhs: &UInt<Ur, B0>, so_far: SoFar) -> Self::Output {
-        self.msb.private_cmp(&rhs.msb, so_far)
-    }
+    fn private_cmp(&self, rhs: &UInt<Ur, B0>, so_far: SoFar) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Comparing non-terimal bits, with both having bit `B1`.
@@ -1288,9 +1288,9 @@ where
     type Output = PrivateCmpOut<Ul, Ur, SoFar>;
 
     #[inline]
-    fn private_cmp(&self, rhs: &UInt<Ur, B1>, so_far: SoFar) -> Self::Output {
-        self.msb.private_cmp(&rhs.msb, so_far)
-    }
+    fn private_cmp(&self, rhs: &UInt<Ur, B1>, so_far: SoFar) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Comparing non-terimal bits, with `Lhs` having bit `B0` and `Rhs` having bit `B1`.
@@ -1305,9 +1305,9 @@ where
     type Output = PrivateCmpOut<Ul, Ur, Less>;
 
     #[inline]
-    fn private_cmp(&self, rhs: &UInt<Ur, B1>, _: SoFar) -> Self::Output {
-        self.msb.private_cmp(&rhs.msb, Less)
-    }
+    fn private_cmp(&self, rhs: &UInt<Ur, B1>, _: SoFar) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Comparing non-terimal bits, with `Lhs` having bit `B1` and `Rhs` having bit `B0`.
@@ -1322,9 +1322,9 @@ where
     type Output = PrivateCmpOut<Ul, Ur, Greater>;
 
     #[inline]
-    fn private_cmp(&self, rhs: &UInt<Ur, B0>, _: SoFar) -> Self::Output {
-        self.msb.private_cmp(&rhs.msb, Greater)
-    }
+    fn private_cmp(&self, rhs: &UInt<Ur, B0>, _: SoFar) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Got to the end of just the `Lhs`. It's `Less`.
@@ -1332,9 +1332,9 @@ impl<U: Unsigned, B: Bit, SoFar: Ord> PrivateCmp<UInt<U, B>, SoFar> for UTerm {
     type Output = Less;
 
     #[inline]
-    fn private_cmp(&self, _: &UInt<U, B>, _: SoFar) -> Self::Output {
-        Less
-    }
+    fn private_cmp(&self, _: &UInt<U, B>, _: SoFar) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Got to the end of just the `Rhs`. `Lhs` is `Greater`.
@@ -1342,9 +1342,9 @@ impl<U: Unsigned, B: Bit, SoFar: Ord> PrivateCmp<UTerm, SoFar> for UInt<U, B> {
     type Output = Greater;
 
     #[inline]
-    fn private_cmp(&self, _: &UTerm, _: SoFar) -> Self::Output {
-        Greater
-    }
+    fn private_cmp(&self, _: &UTerm, _: SoFar) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Got to the end of both! Return `SoFar`
@@ -1352,9 +1352,9 @@ impl<SoFar: Ord> PrivateCmp<UTerm, SoFar> for UTerm {
     type Output = SoFar;
 
     #[inline]
-    fn private_cmp(&self, _: &UTerm, so_far: SoFar) -> Self::Output {
-        so_far
-    }
+    fn private_cmp(&self, _: &UTerm, so_far: SoFar) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1399,18 +1399,18 @@ where
 {
     type Output = PrivatePowOut<X, U1, N>;
     #[inline]
-    fn powi(self, n: N) -> Self::Output {
-        self.private_pow(U1::new(), n)
-    }
+    fn powi(self, n: N) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Y: Unsigned, X: Unsigned> PrivatePow<Y, U0> for X {
     type Output = Y;
 
     #[inline]
-    fn private_pow(self, y: Y, _: U0) -> Self::Output {
-        y
-    }
+    fn private_pow(self, y: Y, _: U0) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Y: Unsigned, X: Unsigned> PrivatePow<Y, U1> for X
@@ -1420,9 +1420,9 @@ where
     type Output = Prod<X, Y>;
 
     #[inline]
-    fn private_pow(self, y: Y, _: U1) -> Self::Output {
-        self * y
-    }
+    fn private_pow(self, y: Y, _: U1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// N is even
@@ -1434,9 +1434,9 @@ where
     type Output = PrivatePowOut<Square<X>, Y, UInt<U, B>>;
 
     #[inline]
-    fn private_pow(self, y: Y, n: UInt<UInt<U, B>, B0>) -> Self::Output {
-        (self * self).private_pow(y, n.msb)
-    }
+    fn private_pow(self, y: Y, n: UInt<UInt<U, B>, B0>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// N is odd
@@ -1448,9 +1448,9 @@ where
     type Output = PrivatePowOut<Square<X>, Prod<X, Y>, UInt<U, B>>;
 
     #[inline]
-    fn private_pow(self, y: Y, n: UInt<UInt<U, B>, B1>) -> Self::Output {
-        (self * self).private_pow(self * y, n.msb)
-    }
+    fn private_pow(self, y: Y, n: UInt<UInt<U, B>, B1>) -> Self::Output { unreachable!() 
+
+}
 }
 
 //------------------------------------------
@@ -1580,9 +1580,9 @@ where
     type Output = Bn;
 
     #[inline]
-    fn get_bit<IM: InternalMarker>(&self, _: &U0) -> Self::Output {
-        self.lsb
-    }
+    fn get_bit<IM: InternalMarker>(&self, _: &U0) -> Self::Output { unreachable!() 
+
+}
 }
 
 // Recursion case
@@ -1594,9 +1594,9 @@ where
     type Output = GetBitOut<Un, Sub1<UInt<Ui, Bi>>>;
 
     #[inline]
-    fn get_bit<IM: InternalMarker>(&self, i: &UInt<Ui, Bi>) -> Self::Output {
-        self.msb.get_bit::<Internal>(&(*i - B1))
-    }
+    fn get_bit<IM: InternalMarker>(&self, i: &UInt<Ui, Bi>) -> Self::Output { unreachable!() 
+
+}
 }
 
 // Ran out of bits
@@ -1604,9 +1604,9 @@ impl<I> GetBit<I> for UTerm {
     type Output = B0;
 
     #[inline]
-    fn get_bit<IM: InternalMarker>(&self, _: &I) -> Self::Output {
-        B0
-    }
+    fn get_bit<IM: InternalMarker>(&self, _: &I) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[test]
@@ -1648,9 +1648,9 @@ where
     type Output = TrimOut<PrivateSetBitOut<N, I, B>>;
 
     #[inline]
-    fn set_bit<IM: InternalMarker>(self, i: I, b: B) -> Self::Output {
-        self.private_set_bit(i, b).trim()
-    }
+    fn set_bit<IM: InternalMarker>(self, i: I, b: B) -> Self::Output { unreachable!() 
+
+}
 }
 
 // Base case
@@ -1658,12 +1658,12 @@ impl<Un, Bn, B> PrivateSetBit<U0, B> for UInt<Un, Bn> {
     type Output = UInt<Un, B>;
 
     #[inline]
-    fn private_set_bit(self, _: U0, b: B) -> Self::Output {
-        UInt {
-            msb: self.msb,
-            lsb: b,
-        }
-    }
+    fn private_set_bit(self, _: U0, b: B) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // Recursion case
@@ -1675,12 +1675,12 @@ where
     type Output = UInt<PrivateSetBitOut<Un, Sub1<UInt<Ui, Bi>>, B>, Bn>;
 
     #[inline]
-    fn private_set_bit(self, i: UInt<Ui, Bi>, b: B) -> Self::Output {
-        UInt {
-            msb: self.msb.private_set_bit(i - B1, b),
-            lsb: self.lsb,
-        }
-    }
+    fn private_set_bit(self, i: UInt<Ui, Bi>, b: B) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // Ran out of bits, setting B0
@@ -1688,9 +1688,9 @@ impl<I> PrivateSetBit<I, B0> for UTerm {
     type Output = UTerm;
 
     #[inline]
-    fn private_set_bit(self, _: I, _: B0) -> Self::Output {
-        UTerm
-    }
+    fn private_set_bit(self, _: I, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 // Ran out of bits, setting B1
@@ -1701,9 +1701,9 @@ where
     type Output = Shleft<U1, I>;
 
     #[inline]
-    fn private_set_bit(self, i: I, _: B1) -> Self::Output {
-        <U1 as Shl<I>>::shl(U1::new(), i)
-    }
+    fn private_set_bit(self, i: I, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[test]
@@ -1793,9 +1793,9 @@ use core::ops::Div;
 impl<Ur: Unsigned, Br: Bit> Div<UInt<Ur, Br>> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn div(self, _: UInt<Ur, Br>) -> Self::Output {
-        UTerm
-    }
+    fn div(self, _: UInt<Ur, Br>) -> Self::Output { unreachable!() 
+
+}
 }
 
 // M // N
@@ -1807,10 +1807,10 @@ where
 {
     type Output = PrivateDivQuot<UInt<Ul, Bl>, UInt<Ur, Br>, U0, U0, Sub1<Length<UInt<Ul, Bl>>>>;
     #[inline]
-    fn div(self, rhs: UInt<Ur, Br>) -> Self::Output {
-        #[allow(clippy::suspicious_arithmetic_impl)]
-        ().private_div_quotient(self, rhs, U0::new(), U0::new(), self.len() - B1)
-    }
+    fn div(self, rhs: UInt<Ur, Br>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 // -----------------------------------------
@@ -1821,9 +1821,9 @@ use core::ops::Rem;
 impl<Ur: Unsigned, Br: Bit> Rem<UInt<Ur, Br>> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn rem(self, _: UInt<Ur, Br>) -> Self::Output {
-        UTerm
-    }
+    fn rem(self, _: UInt<Ur, Br>) -> Self::Output { unreachable!() 
+
+}
 }
 
 // M % N
@@ -1835,10 +1835,10 @@ where
 {
     type Output = PrivateDivRem<UInt<Ul, Bl>, UInt<Ur, Br>, U0, U0, Sub1<Length<UInt<Ul, Bl>>>>;
     #[inline]
-    fn rem(self, rhs: UInt<Ur, Br>) -> Self::Output {
-        #[allow(clippy::suspicious_arithmetic_impl)]
-        ().private_div_remainder(self, rhs, UTerm, UTerm, self.len() - B1)
-    }
+    fn rem(self, rhs: UInt<Ur, Br>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 // -----------------------------------------
@@ -1880,26 +1880,26 @@ where
 
     #[inline]
     fn private_div_quotient(self, n: N, d: D, q: Q, _: U0, i: I) -> Self::Quotient
-where {
-        let r = (UInt {
-            msb: UTerm,
-            lsb: n.get_bit::<Internal>(&i),
-        })
-        .trim();
-        let r_cmp_d = r.compare::<Internal>(&d);
-        ().private_div_if_quotient(n, d, q, r, i, r_cmp_d)
-    }
+where { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn private_div_remainder(self, n: N, d: D, q: Q, _: U0, i: I) -> Self::Remainder {
-        let r = (UInt {
-            msb: UTerm,
-            lsb: n.get_bit::<Internal>(&i),
-        })
-        .trim();
-        let r_cmp_d = r.compare::<Internal>(&d);
-        ().private_div_if_remainder(n, d, q, r, i, r_cmp_d)
-    }
+    fn private_div_remainder(self, n: N, d: D, q: Q, _: U0, i: I) -> Self::Remainder { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // R > 0: We perform R <<= 1 and R[0] = N[i], then call out to PrivateDivIf for the if statement
@@ -1934,24 +1934,24 @@ where
     >;
 
     #[inline]
-    fn private_div_quotient(self, n: N, d: D, q: Q, r: UInt<Ur, Br>, i: I) -> Self::Quotient {
-        let r = UInt {
-            msb: r,
-            lsb: n.get_bit::<Internal>(&i),
-        };
-        let r_cmp_d = r.compare::<Internal>(&d);
-        ().private_div_if_quotient(n, d, q, r, i, r_cmp_d)
-    }
+    fn private_div_quotient(self, n: N, d: D, q: Q, r: UInt<Ur, Br>, i: I) -> Self::Quotient { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn private_div_remainder(self, n: N, d: D, q: Q, r: UInt<Ur, Br>, i: I) -> Self::Remainder {
-        let r = UInt {
-            msb: r,
-            lsb: n.get_bit::<Internal>(&i),
-        };
-        let r_cmp_d = r.compare::<Internal>(&d);
-        ().private_div_if_remainder(n, d, q, r, i, r_cmp_d)
-    }
+    fn private_div_remainder(self, n: N, d: D, q: Q, r: UInt<Ur, Br>, i: I) -> Self::Remainder { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // -----------------------------------------
@@ -1978,9 +1978,9 @@ where
         i: UInt<Ui, Bi>,
         _: Less,
     ) -> Self::Quotient
-where {
-        ().private_div_quotient(n, d, q, r, i - B1)
-    }
+where { unreachable!() 
+
+}
 
     #[inline]
     fn private_div_if_remainder(
@@ -1992,9 +1992,9 @@ where {
         i: UInt<Ui, Bi>,
         _: Less,
     ) -> Self::Remainder
-where {
-        ().private_div_remainder(n, d, q, r, i - B1)
-    }
+where { unreachable!() 
+
+}
 }
 
 // R == D, I > 0, we set R = 0, Q[I] = 1 and recurse
@@ -2017,9 +2017,9 @@ where
         i: UInt<Ui, Bi>,
         _: Equal,
     ) -> Self::Quotient
-where {
-        ().private_div_quotient(n, d, q.set_bit::<Internal>(i, B1), U0::new(), i - B1)
-    }
+where { unreachable!() 
+
+}
 
     #[inline]
     fn private_div_if_remainder(
@@ -2031,9 +2031,9 @@ where {
         i: UInt<Ui, Bi>,
         _: Equal,
     ) -> Self::Remainder
-where {
-        ().private_div_remainder(n, d, q.set_bit::<Internal>(i, B1), U0::new(), i - B1)
-    }
+where { unreachable!() 
+
+}
 }
 
 use crate::Diff;
@@ -2061,9 +2061,9 @@ where
         i: UInt<Ui, Bi>,
         _: Greater,
     ) -> Self::Quotient
-where {
-        ().private_div_quotient(n, d, q.set_bit::<Internal>(i, B1), r - d, i - B1)
-    }
+where { unreachable!() 
+
+}
 
     #[inline]
     fn private_div_if_remainder(
@@ -2075,9 +2075,9 @@ where {
         i: UInt<Ui, Bi>,
         _: Greater,
     ) -> Self::Remainder
-where {
-        ().private_div_remainder(n, d, q.set_bit::<Internal>(i, B1), r - d, i - B1)
-    }
+where { unreachable!() 
+
+}
 }
 
 // R < D, I == 0: we do nothing, and return
@@ -2086,14 +2086,14 @@ impl<N, D, Q, R> PrivateDivIf<N, D, Q, R, U0, Less> for () {
     type Remainder = R;
 
     #[inline]
-    fn private_div_if_quotient(self, _: N, _: D, q: Q, _: R, _: U0, _: Less) -> Self::Quotient {
-        q
-    }
+    fn private_div_if_quotient(self, _: N, _: D, q: Q, _: R, _: U0, _: Less) -> Self::Quotient { unreachable!() 
+
+}
 
     #[inline]
-    fn private_div_if_remainder(self, _: N, _: D, _: Q, r: R, _: U0, _: Less) -> Self::Remainder {
-        r
-    }
+    fn private_div_if_remainder(self, _: N, _: D, _: Q, r: R, _: U0, _: Less) -> Self::Remainder { unreachable!() 
+
+}
 }
 
 // R == D, I == 0: we set R = 0, Q[I] = 1, and return
@@ -2105,14 +2105,14 @@ where
     type Remainder = U0;
 
     #[inline]
-    fn private_div_if_quotient(self, _: N, _: D, q: Q, _: R, i: U0, _: Equal) -> Self::Quotient {
-        q.set_bit::<Internal>(i, B1)
-    }
+    fn private_div_if_quotient(self, _: N, _: D, q: Q, _: R, i: U0, _: Equal) -> Self::Quotient { unreachable!() 
+
+}
 
     #[inline]
-    fn private_div_if_remainder(self, _: N, _: D, _: Q, _: R, i: U0, _: Equal) -> Self::Remainder {
-        i
-    }
+    fn private_div_if_remainder(self, _: N, _: D, _: Q, _: R, i: U0, _: Equal) -> Self::Remainder { unreachable!() 
+
+}
 }
 
 // R > D, I == 0: We set R -= D, Q[I] = 1, and return
@@ -2125,9 +2125,9 @@ where
     type Remainder = Diff<R, D>;
 
     #[inline]
-    fn private_div_if_quotient(self, _: N, _: D, q: Q, _: R, i: U0, _: Greater) -> Self::Quotient {
-        q.set_bit::<Internal>(i, B1)
-    }
+    fn private_div_if_quotient(self, _: N, _: D, q: Q, _: R, i: U0, _: Greater) -> Self::Quotient { unreachable!() 
+
+}
 
     #[inline]
     fn private_div_if_remainder(
@@ -2138,9 +2138,9 @@ where
         r: R,
         _: U0,
         _: Greater,
-    ) -> Self::Remainder {
-        r - d
-    }
+    ) -> Self::Remainder { unreachable!() 
+
+}
 }
 
 // -----------------------------------------
@@ -2149,9 +2149,9 @@ use crate::{PartialDiv, Quot};
 impl<Ur: Unsigned, Br: Bit> PartialDiv<UInt<Ur, Br>> for UTerm {
     type Output = UTerm;
     #[inline]
-    fn partial_div(self, _: UInt<Ur, Br>) -> Self::Output {
-        UTerm
-    }
+    fn partial_div(self, _: UInt<Ur, Br>) -> Self::Output { unreachable!() 
+
+}
 }
 
 // M / N
@@ -2161,9 +2161,9 @@ where
 {
     type Output = Quot<UInt<Ul, Bl>, UInt<Ur, Br>>;
     #[inline]
-    fn partial_div(self, rhs: UInt<Ur, Br>) -> Self::Output {
-        self / rhs
-    }
+    fn partial_div(self, rhs: UInt<Ur, Br>) -> Self::Output { unreachable!() 
+
+}
 }
 
 // -----------------------------------------
@@ -2178,9 +2178,9 @@ where
 {
     type Output = UInt<U, B>;
     #[inline]
-    fn private_min(self, _: Ur) -> Self::Output {
-        self
-    }
+    fn private_min(self, _: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U, B, Ur> PrivateMin<Ur, Less> for UInt<U, B>
@@ -2191,9 +2191,9 @@ where
 {
     type Output = UInt<U, B>;
     #[inline]
-    fn private_min(self, _: Ur) -> Self::Output {
-        self
-    }
+    fn private_min(self, _: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U, B, Ur> PrivateMin<Ur, Greater> for UInt<U, B>
@@ -2204,9 +2204,9 @@ where
 {
     type Output = Ur;
     #[inline]
-    fn private_min(self, rhs: Ur) -> Self::Output {
-        rhs
-    }
+    fn private_min(self, rhs: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 // -----------------------------------------
@@ -2219,9 +2219,9 @@ where
 {
     type Output = UTerm;
     #[inline]
-    fn min(self, _: U) -> Self::Output {
-        self
-    }
+    fn min(self, _: U) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U, B, Ur> Min<Ur> for UInt<U, B>
@@ -2233,9 +2233,9 @@ where
 {
     type Output = PrivateMinOut<UInt<U, B>, Ur, Compare<UInt<U, B>, Ur>>;
     #[inline]
-    fn min(self, rhs: Ur) -> Self::Output {
-        self.private_min(rhs)
-    }
+    fn min(self, rhs: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 // -----------------------------------------
@@ -2250,9 +2250,9 @@ where
 {
     type Output = UInt<U, B>;
     #[inline]
-    fn private_max(self, _: Ur) -> Self::Output {
-        self
-    }
+    fn private_max(self, _: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U, B, Ur> PrivateMax<Ur, Less> for UInt<U, B>
@@ -2263,9 +2263,9 @@ where
 {
     type Output = Ur;
     #[inline]
-    fn private_max(self, rhs: Ur) -> Self::Output {
-        rhs
-    }
+    fn private_max(self, rhs: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U, B, Ur> PrivateMax<Ur, Greater> for UInt<U, B>
@@ -2276,9 +2276,9 @@ where
 {
     type Output = UInt<U, B>;
     #[inline]
-    fn private_max(self, _: Ur) -> Self::Output {
-        self
-    }
+    fn private_max(self, _: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 // -----------------------------------------
@@ -2291,9 +2291,9 @@ where
 {
     type Output = U;
     #[inline]
-    fn max(self, rhs: U) -> Self::Output {
-        rhs
-    }
+    fn max(self, rhs: U) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U, B, Ur> Max<Ur> for UInt<U, B>
@@ -2305,9 +2305,9 @@ where
 {
     type Output = PrivateMaxOut<UInt<U, B>, Ur, Compare<UInt<U, B>, Ur>>;
     #[inline]
-    fn max(self, rhs: Ur) -> Self::Output {
-        self.private_max(rhs)
-    }
+    fn max(self, rhs: Ur) -> Self::Output { unreachable!() 
+
+}
 }
 
 // -----------------------------------------
@@ -2425,99 +2425,99 @@ where
 
 impl ToInt<i8> for UTerm {
     #[inline]
-    fn to_int() -> i8 {
-        Self::I8
-    }
+    fn to_int() -> i8 { unreachable!() 
+
+}
     const INT: i8 = Self::I8;
 }
 
 impl ToInt<i16> for UTerm {
     #[inline]
-    fn to_int() -> i16 {
-        Self::I16
-    }
+    fn to_int() -> i16 { unreachable!() 
+
+}
     const INT: i16 = Self::I16;
 }
 
 impl ToInt<i32> for UTerm {
     #[inline]
-    fn to_int() -> i32 {
-        Self::I32
-    }
+    fn to_int() -> i32 { unreachable!() 
+
+}
     const INT: i32 = Self::I32;
 }
 
 impl ToInt<i64> for UTerm {
     #[inline]
-    fn to_int() -> i64 {
-        Self::I64
-    }
+    fn to_int() -> i64 { unreachable!() 
+
+}
     const INT: i64 = Self::I64;
 }
 
 impl ToInt<isize> for UTerm {
     #[inline]
-    fn to_int() -> isize {
-        Self::ISIZE
-    }
+    fn to_int() -> isize { unreachable!() 
+
+}
     const INT: isize = Self::ISIZE;
 }
 
 #[cfg(feature = "i128")]
 impl ToInt<i128> for UTerm {
     #[inline]
-    fn to_int() -> i128 {
-        Self::I128
-    }
+    fn to_int() -> i128 { unreachable!() 
+
+}
     const INT: i128 = Self::I128;
 }
 
 impl ToInt<u8> for UTerm {
     #[inline]
-    fn to_int() -> u8 {
-        Self::U8
-    }
+    fn to_int() -> u8 { unreachable!() 
+
+}
     const INT: u8 = Self::U8;
 }
 
 impl ToInt<u16> for UTerm {
     #[inline]
-    fn to_int() -> u16 {
-        Self::U16
-    }
+    fn to_int() -> u16 { unreachable!() 
+
+}
     const INT: u16 = Self::U16;
 }
 
 impl ToInt<u32> for UTerm {
     #[inline]
-    fn to_int() -> u32 {
-        Self::U32
-    }
+    fn to_int() -> u32 { unreachable!() 
+
+}
     const INT: u32 = Self::U32;
 }
 
 impl ToInt<u64> for UTerm {
     #[inline]
-    fn to_int() -> u64 {
-        Self::U64
-    }
+    fn to_int() -> u64 { unreachable!() 
+
+}
     const INT: u64 = Self::U64;
 }
 
 impl ToInt<usize> for UTerm {
     #[inline]
-    fn to_int() -> usize {
-        Self::USIZE
-    }
+    fn to_int() -> usize { unreachable!() 
+
+}
     const INT: usize = Self::USIZE;
 }
 
 #[cfg(feature = "i128")]
 impl ToInt<u128> for UTerm {
     #[inline]
-    fn to_int() -> u128 {
-        Self::U128
-    }
+    fn to_int() -> u128 { unreachable!() 
+
+}
     const INT: u128 = Self::U128;
 }
 
@@ -2527,9 +2527,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> i8 {
-        Self::I8
-    }
+    fn to_int() -> i8 { unreachable!() 
+
+}
     const INT: i8 = Self::I8;
 }
 
@@ -2539,9 +2539,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> i16 {
-        Self::I16
-    }
+    fn to_int() -> i16 { unreachable!() 
+
+}
     const INT: i16 = Self::I16;
 }
 
@@ -2551,9 +2551,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> i32 {
-        Self::I32
-    }
+    fn to_int() -> i32 { unreachable!() 
+
+}
     const INT: i32 = Self::I32;
 }
 
@@ -2563,9 +2563,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> i64 {
-        Self::I64
-    }
+    fn to_int() -> i64 { unreachable!() 
+
+}
     const INT: i64 = Self::I64;
 }
 
@@ -2575,9 +2575,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> isize {
-        Self::ISIZE
-    }
+    fn to_int() -> isize { unreachable!() 
+
+}
     const INT: isize = Self::ISIZE;
 }
 
@@ -2588,9 +2588,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> i128 {
-        Self::I128
-    }
+    fn to_int() -> i128 { unreachable!() 
+
+}
     const INT: i128 = Self::I128;
 }
 
@@ -2600,9 +2600,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> u8 {
-        Self::U8
-    }
+    fn to_int() -> u8 { unreachable!() 
+
+}
     const INT: u8 = Self::U8;
 }
 
@@ -2612,9 +2612,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> u16 {
-        Self::U16
-    }
+    fn to_int() -> u16 { unreachable!() 
+
+}
     const INT: u16 = Self::U16;
 }
 
@@ -2624,9 +2624,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> u32 {
-        Self::U32
-    }
+    fn to_int() -> u32 { unreachable!() 
+
+}
     const INT: u32 = Self::U32;
 }
 
@@ -2636,9 +2636,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> u64 {
-        Self::U64
-    }
+    fn to_int() -> u64 { unreachable!() 
+
+}
     const INT: u64 = Self::U64;
 }
 
@@ -2648,9 +2648,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> usize {
-        Self::USIZE
-    }
+    fn to_int() -> usize { unreachable!() 
+
+}
     const INT: usize = Self::USIZE;
 }
 
@@ -2661,9 +2661,9 @@ where
     B: Bit,
 {
     #[inline]
-    fn to_int() -> u128 {
-        Self::U128
-    }
+    fn to_int() -> u128 { unreachable!() 
+
+}
     const INT: u128 = Self::U128;
 }
 

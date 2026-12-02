@@ -331,9 +331,9 @@ impl Style {
 /// ```
 impl From<crate::Effects> for Style {
     #[inline]
-    fn from(effects: crate::Effects) -> Self {
-        Self::new().effects(effects)
-    }
+    fn from(effects: crate::Effects) -> Self { unreachable!() 
+
+}
 }
 
 /// # Examples

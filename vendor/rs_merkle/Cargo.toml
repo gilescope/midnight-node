@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "rs_merkle"
 version = "1.5.0"
 authors = ["Anton Suprunchuk <anton.suprunchuk@gmail.com>"]
-build = false
 exclude = [
     "/ci/*",
     "/scripts/*",
@@ -50,7 +49,6 @@ std = ["sha2/std"]
 
 [lib]
 name = "rs_merkle"
-path = "src/lib.rs"
 
 [dependencies.parity-scale-codec]
 version = "3.7.5"

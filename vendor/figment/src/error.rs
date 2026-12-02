@@ -430,9 +430,9 @@ impl From<&str> for Error {
 }
 
 impl From<String> for Error {
-    fn from(string: String) -> Error {
-        Kind::Message(string).into()
-    }
+    fn from(string: String) -> Error { unreachable!() 
+
+}
 }
 
 impl Display for Kind {

@@ -573,9 +573,9 @@ mod v1_compatible {
 pub struct RejectAllTxPool<Block>(PhantomData<Block>);
 
 impl<Block> Default for RejectAllTxPool<Block> {
-	fn default() -> Self {
-		Self(PhantomData)
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> LocalTransactionPool for RejectAllTxPool<Block> {
@@ -585,9 +585,9 @@ impl<Block: BlockT> LocalTransactionPool for RejectAllTxPool<Block> {
 
 	type Error = error::Error;
 
-	fn submit_local(&self, _: Block::Hash, _: Block::Extrinsic) -> Result<Self::Hash, Self::Error> {
-		Err(error::Error::ImmediatelyDropped)
-	}
+	fn submit_local(&self, _: Block::Hash, _: Block::Extrinsic) -> Result<Self::Hash, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

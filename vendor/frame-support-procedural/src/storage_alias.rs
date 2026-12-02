@@ -97,11 +97,11 @@ impl Parse for SimpleGenerics {
 }
 
 impl ToTokens for SimpleGenerics {
-	fn to_tokens(&self, tokens: &mut TokenStream) {
-		self.lt_token.to_tokens(tokens);
-		self.params.to_tokens(tokens);
-		self.gt_token.to_tokens(tokens);
-	}
+	fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+}
 }
 
 mod storage_types {

@@ -19,11 +19,11 @@ pub trait XofReader {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn read_boxed(&mut self, n: usize) -> Box<[u8]> {
-        let mut buf = vec![0u8; n].into_boxed_slice();
-        self.read(&mut buf);
-        buf
-    }
+    fn read_boxed(&mut self, n: usize) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait which describes extendable-output functions (XOF).
@@ -44,11 +44,11 @@ pub trait ExtendableOutput: Sized {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn finalize_boxed(self, n: usize) -> Box<[u8]> {
-        let mut buf = vec![0u8; n].into_boxed_slice();
-        self.finalize_xof().read(&mut buf);
-        buf
-    }
+    fn finalize_boxed(self, n: usize) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 
     /// Retrieve result into a boxed slice of the specified size and reset
     /// the hasher's state.
@@ -57,11 +57,11 @@ pub trait ExtendableOutput: Sized {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn finalize_boxed_reset(&mut self, n: usize) -> Box<[u8]> {
-        let mut buf = vec![0u8; n].into_boxed_slice();
-        self.finalize_xof_reset().read(&mut buf);
-        buf
-    }
+    fn finalize_boxed_reset(&mut self, n: usize) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for extendable-output function (XOF) implementations to use to
@@ -89,14 +89,14 @@ impl<X: ExtendableOutputDirty + Reset> ExtendableOutput for X {
     type Reader = X::Reader;
 
     #[inline]
-    fn finalize_xof(mut self) -> Self::Reader {
-        self.finalize_xof_dirty()
-    }
+    fn finalize_xof(mut self) -> Self::Reader { unreachable!() 
+
+}
 
     #[inline]
-    fn finalize_xof_reset(&mut self) -> Self::Reader {
-        let reader = self.finalize_xof_dirty();
-        self.reset();
-        reader
-    }
+    fn finalize_xof_reset(&mut self) -> Self::Reader { unreachable!() 
+
+
+
+}
 }

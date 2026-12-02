@@ -10,9 +10,9 @@ use crate::parser::str::{
 use crate::spec::Spec;
 use crate::validate::{Error, ErrorKind};
 
-pub(crate) use self::authority::
-validate_authority
-;
+pub(crate) use self::authority::{
+    validate_authority, validate_host, validate_reg_name, validate_userinfo,
+};
 pub(crate) use self::path::{validate_path, validate_path_segment};
 use self::path::{
     validate_path_abempty, validate_path_absolute_authority_absent,
@@ -55,11 +55,11 @@ fn validate_authority_path_abempty<S: Spec>(i: &str) -> Result<(), Error> {
     validate_path_abempty::<S>(maybe_path)
 }
 
+/// Returns `Ok(_)` if the string matches `URI`/`IRI` rules.
+#[inline]
+pub(crate) fn validate_uri<S: Spec>(i: &str) -> Result<(), Error> { unreachable!() 
 
-
-
-
-
+}
 
 /// Returns `Ok(_)` if the string matches `URI-reference`/`IRI-reference` rules.
 #[inline]

@@ -206,10 +206,10 @@ impl Fe32 {
 
     /// Converts the field element to a lowercase bech32 character.
     #[inline]
-    pub fn to_char(self) -> char {
-        // Indexing fine as we have self.0 in [0, 32) as an invariant.
-        CHARS_LOWER[usize::from(self.0)]
-    }
+    pub fn to_char(self) -> char { unreachable!() 
+
+
+}
 
     /// Converts the field element to a 5-bit u8, with bits representing the coefficients
     /// of the polynomial representation.
@@ -222,28 +222,28 @@ impl Fe32 {
     fn _sub(self, other: Fe32) -> Fe32 { self + other }
 
     #[cfg_attr(all(test, mutate), mutate)]
-    fn _mul(self, other: Fe32) -> Fe32 {
-        if self.0 == 0 || other.0 == 0 {
-            Fe32(0)
-        } else {
-            let log1 = LOG[self.0 as usize];
-            let log2 = LOG[other.0 as usize];
-            Fe32(LOG_INV[((log1 + log2) % 31) as usize])
-        }
-    }
+    fn _mul(self, other: Fe32) -> Fe32 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(all(test, mutate), mutate)]
-    fn _div(self, other: Fe32) -> Fe32 {
-        if self.0 == 0 {
-            Fe32(0)
-        } else if other.0 == 0 {
-            panic!("Attempt to divide {} by 0 in GF32", self);
-        } else {
-            let log1 = LOG[self.0 as usize];
-            let log2 = LOG[other.0 as usize];
-            Fe32(LOG_INV[((31 + log1 - log2) % 31) as usize])
-        }
-    }
+    fn _div(self, other: Fe32) -> Fe32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Fe32 {
@@ -349,25 +349,25 @@ pub enum FromCharError {
 }
 
 impl fmt::Display for FromCharError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use FromCharError::*;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        match *self {
-            NotAscii(c) => write!(f, "non-ascii char in field element: {}", c),
-            Invalid(c) => write!(f, "invalid char in field element: {}", c),
-        }
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for FromCharError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use FromCharError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            NotAscii(_) | Invalid(_) => None,
-        }
-    }
+
+
+
+
+}
 }
 
 /// A galois field error when converting from an integer.
@@ -381,26 +381,26 @@ pub enum TryFromError {
 }
 
 impl fmt::Display for TryFromError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use TryFromError::*;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        match *self {
-            NotAByte(ref e) => write_err!(f, "invalid field element"; e),
-            InvalidByte(ref b) => write!(f, "invalid byte in field element: {:#04x}", b),
-        }
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for TryFromError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use TryFromError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            NotAByte(ref e) => Some(e),
-            InvalidByte(_) => None,
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl From<num::TryFromIntError> for TryFromError {

@@ -49,28 +49,28 @@ pub enum MutateStorageError<T, E> {
 
 impl<'a> StorageValueRef<'a> {
 	/// Create a new reference to a value in the persistent local storage.
-	pub fn persistent(key: &'a [u8]) -> Self {
-		Self { key, kind: StorageKind::PERSISTENT }
-	}
+	pub fn persistent(key: &'a [u8]) -> Self { unreachable!() 
+
+}
 
 	/// Create a new reference to a value in the fork-aware local storage.
-	pub fn local(key: &'a [u8]) -> Self {
-		Self { key, kind: StorageKind::LOCAL }
-	}
+	pub fn local(key: &'a [u8]) -> Self { unreachable!() 
+
+}
 
 	/// Set the value of the storage to encoding of given parameter.
 	///
 	/// Note that the storage may be accessed by workers running concurrently,
 	/// if you happen to write a `get-check-set` pattern you should most likely
 	/// be using `mutate` instead.
-	pub fn set(&self, value: &impl codec::Encode) {
-		value.using_encoded(|val| sp_io::offchain::local_storage_set(self.kind, self.key, val))
-	}
+	pub fn set(&self, value: &impl codec::Encode) { unreachable!() 
+
+}
 
 	/// Remove the associated value from the storage.
-	pub fn clear(&mut self) {
-		sp_io::offchain::local_storage_clear(self.kind, self.key)
-	}
+	pub fn clear(&mut self) { unreachable!() 
+
+}
 
 	/// Retrieve & decode the value from storage.
 	///
@@ -79,11 +79,11 @@ impl<'a> StorageValueRef<'a> {
 	///
 	/// Returns the value if stored.
 	/// Returns an error if the value could not be decoded.
-	pub fn get<T: codec::Decode>(&self) -> Result<Option<T>, StorageRetrievalError> {
-		sp_io::offchain::local_storage_get(self.kind, self.key)
-			.map(|val| T::decode(&mut &*val).map_err(|_| StorageRetrievalError::Undecodable))
-			.transpose()
-	}
+	pub fn get<T: codec::Decode>(&self) -> Result<Option<T>, StorageRetrievalError> { unreachable!() 
+
+
+
+}
 
 	/// Retrieve & decode the current value and set it to a new value atomically.
 	///
@@ -99,25 +99,25 @@ impl<'a> StorageValueRef<'a> {
 	where
 		T: codec::Codec,
 		F: FnOnce(Result<Option<T>, StorageRetrievalError>) -> Result<T, E>,
-	{
-		let value = sp_io::offchain::local_storage_get(self.kind, self.key);
-		let decoded = value
-			.as_deref()
-			.map(|mut bytes| T::decode(&mut bytes).map_err(|_| StorageRetrievalError::Undecodable))
-			.transpose();
+	{ unreachable!() 
 
-		let val =
-			mutate_val(decoded).map_err(|err| MutateStorageError::ValueFunctionFailed(err))?;
 
-		let set = val.using_encoded(|new_val| {
-			sp_io::offchain::local_storage_compare_and_set(self.kind, self.key, value, new_val)
-		});
-		if set {
-			Ok(val)
-		} else {
-			Err(MutateStorageError::ConcurrentModification(val))
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

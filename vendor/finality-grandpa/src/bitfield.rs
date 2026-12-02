@@ -27,9 +27,9 @@ pub struct Bitfield {
 }
 
 impl From<Vec<u64>> for Bitfield {
-	fn from(bits: Vec<u64>) -> Bitfield {
-		Bitfield { bits }
-	}
+	fn from(bits: Vec<u64>) -> Bitfield { unreachable!() 
+
+}
 }
 
 impl Bitfield {
@@ -188,10 +188,10 @@ fn test_bit(word: u64, position: usize) -> bool {
 impl BitOr<&Bitfield> for Bitfield {
 	type Output = Bitfield;
 
-	fn bitor(mut self, rhs: &Bitfield) -> Self::Output {
-		self.merge(rhs);
-		self
-	}
+	fn bitor(mut self, rhs: &Bitfield) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 /// A bit that is set (i.e. 1) in a `Bitfield`.

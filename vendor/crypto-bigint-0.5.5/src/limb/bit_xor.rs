@@ -13,7 +13,7 @@ impl Limb {
 impl BitXor for Limb {
     type Output = Limb;
 
-    fn bitxor(self, rhs: Self) -> Self::Output {
-        self.bitxor(rhs)
-    }
+    fn bitxor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }

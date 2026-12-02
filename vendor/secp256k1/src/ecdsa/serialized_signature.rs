@@ -29,12 +29,12 @@ impl fmt::Debug for SerializedSignature {
 }
 
 impl fmt::Display for SerializedSignature {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        for v in self {
-            write!(f, "{:02x}", v)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq for SerializedSignature {
@@ -53,9 +53,9 @@ impl PartialEq<SerializedSignature> for [u8] {
 }
 
 impl PartialOrd for SerializedSignature {
-    fn partial_cmp(&self, other: &SerializedSignature) -> Option<core::cmp::Ordering> {
-        Some((**self).cmp(&**other))
-    }
+    fn partial_cmp(&self, other: &SerializedSignature) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for SerializedSignature {
@@ -63,15 +63,15 @@ impl Ord for SerializedSignature {
 }
 
 impl PartialOrd<[u8]> for SerializedSignature {
-    fn partial_cmp(&self, other: &[u8]) -> Option<core::cmp::Ordering> {
-        (**self).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &[u8]) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<SerializedSignature> for [u8] {
-    fn partial_cmp(&self, other: &SerializedSignature) -> Option<core::cmp::Ordering> {
-        self.partial_cmp(&**other)
-    }
+    fn partial_cmp(&self, other: &SerializedSignature) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for SerializedSignature {
@@ -130,9 +130,9 @@ impl TryFrom<SerializedSignature> for Signature {
 impl<'a> TryFrom<&'a SerializedSignature> for Signature {
     type Error = Error;
 
-    fn try_from(value: &'a SerializedSignature) -> Result<Self, Self::Error> {
-        value.to_signature()
-    }
+    fn try_from(value: &'a SerializedSignature) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl SerializedSignature {
@@ -142,10 +142,10 @@ impl SerializedSignature {
     ///
     /// If `len` > `MAX_LEN`
     #[inline]
-    pub(crate) fn from_raw_parts(data: [u8; MAX_LEN], len: usize) -> Self {
-        assert!(len <= MAX_LEN, "attempt to set length to {} but the maximum is {}", len, MAX_LEN);
-        SerializedSignature { data, len }
-    }
+    pub(crate) fn from_raw_parts(data: [u8; MAX_LEN], len: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Get the capacity of the underlying data buffer.
     #[deprecated = "This always returns 72"]
@@ -194,13 +194,13 @@ mod into_iter {
 
     impl IntoIter {
         #[inline]
-        pub(crate) fn new(signature: SerializedSignature) -> Self {
-            IntoIter {
-                signature,
-                // for all unsigned n: 0 <= n
-                pos: 0,
-            }
-        }
+        pub(crate) fn new(signature: SerializedSignature) -> Self { unreachable!() 
+
+
+
+
+
+}
 
         /// Returns the remaining bytes as a slice.
         ///
@@ -213,34 +213,34 @@ mod into_iter {
         type Item = u8;
 
         #[inline]
-        fn next(&mut self) -> Option<Self::Item> {
-            let byte = *self.signature.get(self.pos)?;
-            // can't overflow or break invariant because if pos is too large we return early
-            self.pos += 1;
-            Some(byte)
-        }
+        fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 
         #[inline]
-        fn size_hint(&self) -> (usize, Option<usize>) {
-            // can't underlflow thanks to the invariant
-            let len = self.signature.len() - self.pos;
-            (len, Some(len))
-        }
+        fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+}
 
         // override for speed
         #[inline]
-        fn nth(&mut self, n: usize) -> Option<Self::Item> {
-            if n >= self.len() {
-                // upholds invariant becasue the values will be equal
-                self.pos = self.signature.len();
-                None
-            } else {
-                // if n < signtature.len() - self.pos then n + self.pos < signature.len() which neither
-                // overflows nor breaks the invariant
-                self.pos += n;
-                self.next()
-            }
-        }
+        fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl ExactSizeIterator for IntoIter {}
@@ -249,18 +249,18 @@ mod into_iter {
 
     impl DoubleEndedIterator for IntoIter {
         #[inline]
-        fn next_back(&mut self) -> Option<Self::Item> {
-            if self.pos == self.signature.len() {
-                return None;
-            }
+        fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            // if len is 0 then pos is also 0 thanks to the invariant so we would return before we
-            // reach this
-            let new_len = self.signature.len() - 1;
-            let byte = self.signature[new_len];
-            self.signature.set_len_unchecked(new_len);
-            Some(byte)
-        }
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

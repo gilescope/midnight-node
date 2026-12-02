@@ -20,9 +20,9 @@ impl<'a, St: ?Sized + TryStream + Unpin> TryNext<'a, St> {
 }
 
 impl<St: ?Sized + TryStream + Unpin + FusedStream> FusedFuture for TryNext<'_, St> {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St: ?Sized + TryStream + Unpin> Future for TryNext<'_, St> {

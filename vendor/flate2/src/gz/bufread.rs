@@ -3,17 +3,17 @@ use std::io;
 use std::io::prelude::*;
 use std::mem;
 
-use super::{corrupt, read_into, GzHeader, GzHeaderParser};
+use super::{corrupt, read_into, GzBuilder, GzHeader, GzHeaderParser};
 use crate::crc::CrcReader;
 use crate::deflate;
 use crate::Compression;
 
+fn copy(into: &mut [u8], from: &[u8], pos: &mut usize) -> usize { unreachable!() 
 
 
 
 
-
-
+}
 
 /// A gzip streaming encoder
 ///
@@ -53,6 +53,7 @@ pub struct GzEncoder<R> {
     eof: bool,
 }
 
+pub fn gz_encoder<R: BufRead>(header: Vec<u8>, r: R, lvl: Compression) -> GzEncoder<R> { unreachable!() 
 
 
 
@@ -60,8 +61,7 @@ pub struct GzEncoder<R> {
 
 
 
-
-
+}
 
 impl<R: BufRead> GzEncoder<R> {
     /// Creates a new encoder which will use the given compression level.
@@ -75,7 +75,7 @@ impl<R: BufRead> GzEncoder<R> {
 
 }
 
-    
+    fn read_footer(&mut self, into: &mut [u8]) -> io::Result<usize> { unreachable!() 
 
 
 
@@ -92,7 +92,7 @@ impl<R: BufRead> GzEncoder<R> {
 
 
 
-
+}
 }
 
 impl<R> GzEncoder<R> {
@@ -116,16 +116,16 @@ impl<R> GzEncoder<R> {
 }
 
 #[inline]
-fn finish(buf: &[u8; 8]) -> (u32, u32) {
-    let crc = (buf[0] as u32)
-        | ((buf[1] as u32) << 8)
-        | ((buf[2] as u32) << 16)
-        | ((buf[3] as u32) << 24);
-    let amt = (buf[4] as u32)
-        | ((buf[5] as u32) << 8)
-        | ((buf[6] as u32) << 16)
-        | ((buf[7] as u32) << 24);
-    (crc, amt)
+fn finish(buf: &[u8; 8]) -> (u32, u32) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 impl<R: BufRead> Read for GzEncoder<R> {
@@ -225,28 +225,28 @@ enum GzState {
 impl<R: BufRead> GzDecoder<R> {
     /// Creates a new decoder from the given reader, immediately parsing the
     /// gzip header.
-    pub fn new(mut r: R) -> GzDecoder<R> {
-        let mut header_parser = GzHeaderParser::new();
-
-        let state = match header_parser.parse(&mut r) {
-            Ok(_) => GzState::Body(GzHeader::from(header_parser)),
-            Err(ref err) if io::ErrorKind::WouldBlock == err.kind() => {
-                GzState::Header(header_parser)
-            }
-            Err(err) => GzState::Err(err),
-        };
-
-        GzDecoder {
-            state,
-            reader: CrcReader::new(deflate::bufread::DeflateDecoder::new(r)),
-            multi: false,
-        }
-    }
-
-    
+    pub fn new(mut r: R) -> GzDecoder<R> { unreachable!() 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn multi(mut self, flag: bool) -> GzDecoder<R> { unreachable!() 
+
+
+}
 }
 
 impl<R> GzDecoder<R> {
@@ -279,64 +279,64 @@ impl<R> GzDecoder<R> {
 }
 
 impl<R: BufRead> Read for GzDecoder<R> {
-    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> {
-        loop {
-            match &mut self.state {
-                GzState::Header(parser) => {
-                    parser.parse(self.reader.get_mut().get_mut())?;
-                    self.state = GzState::Body(GzHeader::from(mem::take(parser)));
-                }
-                GzState::Body(header) => {
-                    if into.is_empty() {
-                        return Ok(0);
-                    }
-                    match self.reader.read(into)? {
-                        0 => {
-                            self.state = GzState::Finished(mem::take(header), 0, [0; 8]);
-                        }
-                        n => {
-                            return Ok(n);
-                        }
-                    }
-                }
-                GzState::Finished(header, pos, buf) => {
-                    if *pos < buf.len() {
-                        *pos += read_into(self.reader.get_mut().get_mut(), &mut buf[*pos..])?;
-                    } else {
-                        let (crc, amt) = finish(buf);
+    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> { unreachable!() 
 
-                        if crc != self.reader.crc().sum() || amt != self.reader.crc().amount() {
-                            self.state = GzState::End(Some(mem::take(header)));
-                            return Err(corrupt());
-                        } else if self.multi {
-                            let is_eof = self
-                                .reader
-                                .get_mut()
-                                .get_mut()
-                                .fill_buf()
-                                .map(|buf| buf.is_empty())?;
 
-                            if is_eof {
-                                self.state = GzState::End(Some(mem::take(header)));
-                            } else {
-                                self.reader.reset();
-                                self.reader.get_mut().reset_data();
-                                self.state = GzState::Header(GzHeaderParser::new())
-                            }
-                        } else {
-                            self.state = GzState::End(Some(mem::take(header)));
-                        }
-                    }
-                }
-                GzState::Err(err) => {
-                    let result = Err(mem::replace(err, io::ErrorKind::Other.into()));
-                    self.state = GzState::End(None);
-                    return result;
-                }
-                GzState::End(_) => return Ok(0),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: BufRead + Write> Write for GzDecoder<R> {

@@ -55,88 +55,88 @@ impl<
 	type AssetId = AssetKind;
 	type Balance = Left::Balance;
 
-	fn total_issuance(asset: Self::AssetId) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Inspect<AccountId>>::total_issuance(a),
-			Right(a) => <Right as fungibles::Inspect<AccountId>>::total_issuance(a),
-		}
-	}
-	fn active_issuance(asset: Self::AssetId) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Inspect<AccountId>>::active_issuance(a),
-			Right(a) => <Right as fungibles::Inspect<AccountId>>::active_issuance(a),
-		}
-	}
-	fn minimum_balance(asset: Self::AssetId) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Inspect<AccountId>>::minimum_balance(a),
-			Right(a) => <Right as fungibles::Inspect<AccountId>>::minimum_balance(a),
-		}
-	}
-	fn balance(asset: Self::AssetId, who: &AccountId) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Inspect<AccountId>>::balance(a, who),
-			Right(a) => <Right as fungibles::Inspect<AccountId>>::balance(a, who),
-		}
-	}
-	fn total_balance(asset: Self::AssetId, who: &AccountId) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Inspect<AccountId>>::total_balance(a, who),
-			Right(a) => <Right as fungibles::Inspect<AccountId>>::total_balance(a, who),
-		}
-	}
+	fn total_issuance(asset: Self::AssetId) -> Self::Balance { unreachable!() 
+
+
+
+
+}
+	fn active_issuance(asset: Self::AssetId) -> Self::Balance { unreachable!() 
+
+
+
+
+}
+	fn minimum_balance(asset: Self::AssetId) -> Self::Balance { unreachable!() 
+
+
+
+
+}
+	fn balance(asset: Self::AssetId, who: &AccountId) -> Self::Balance { unreachable!() 
+
+
+
+
+}
+	fn total_balance(asset: Self::AssetId, who: &AccountId) -> Self::Balance { unreachable!() 
+
+
+
+
+}
 	fn reducible_balance(
 		asset: Self::AssetId,
 		who: &AccountId,
 		preservation: Preservation,
 		force: Fortitude,
-	) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Inspect<AccountId>>::reducible_balance(
-				a,
-				who,
-				preservation,
-				force,
-			),
-			Right(a) => <Right as fungibles::Inspect<AccountId>>::reducible_balance(
-				a,
-				who,
-				preservation,
-				force,
-			),
-		}
-	}
+	) -> Self::Balance { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	fn can_deposit(
 		asset: Self::AssetId,
 		who: &AccountId,
 		amount: Self::Balance,
 		provenance: Provenance,
-	) -> DepositConsequence {
-		match Criterion::convert(asset) {
-			Left(a) => {
-				<Left as fungibles::Inspect<AccountId>>::can_deposit(a, who, amount, provenance)
-			},
-			Right(a) => {
-				<Right as fungibles::Inspect<AccountId>>::can_deposit(a, who, amount, provenance)
-			},
-		}
-	}
+	) -> DepositConsequence { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	fn can_withdraw(
 		asset: Self::AssetId,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> WithdrawConsequence<Self::Balance> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Inspect<AccountId>>::can_withdraw(a, who, amount),
-			Right(a) => <Right as fungibles::Inspect<AccountId>>::can_withdraw(a, who, amount),
-		}
-	}
-	fn asset_exists(asset: Self::AssetId) -> bool {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Inspect<AccountId>>::asset_exists(a),
-			Right(a) => <Right as fungibles::Inspect<AccountId>>::asset_exists(a),
-		}
-	}
+	) -> WithdrawConsequence<Self::Balance> { unreachable!() 
+
+
+
+
+}
+	fn asset_exists(asset: Self::AssetId) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<
@@ -149,24 +149,24 @@ impl<
 	> fungibles::metadata::Inspect<AccountId>
 	for UnionOf<Left, Right, Criterion, AssetKind, AccountId>
 {
-	fn name(asset: Self::AssetId) -> alloc::vec::Vec<u8> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::metadata::Inspect<AccountId>>::name(a),
-			Right(a) => <Right as fungibles::metadata::Inspect<AccountId>>::name(a),
-		}
-	}
-	fn symbol(asset: Self::AssetId) -> alloc::vec::Vec<u8> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::metadata::Inspect<AccountId>>::symbol(a),
-			Right(a) => <Right as fungibles::metadata::Inspect<AccountId>>::symbol(a),
-		}
-	}
-	fn decimals(asset: Self::AssetId) -> u8 {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::metadata::Inspect<AccountId>>::decimals(a),
-			Right(a) => <Right as fungibles::metadata::Inspect<AccountId>>::decimals(a),
-		}
-	}
+	fn name(asset: Self::AssetId) -> alloc::vec::Vec<u8> { unreachable!() 
+
+
+
+
+}
+	fn symbol(asset: Self::AssetId) -> alloc::vec::Vec<u8> { unreachable!() 
+
+
+
+
+}
+	fn decimals(asset: Self::AssetId) -> u8 { unreachable!() 
+
+
+
+
+}
 }
 
 impl<
@@ -178,30 +178,30 @@ impl<
 		AccountId,
 	> fungibles::roles::Inspect<AccountId> for UnionOf<Left, Right, Criterion, AssetKind, AccountId>
 {
-	fn owner(asset: Self::AssetId) -> Option<AccountId> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::roles::Inspect<AccountId>>::owner(a),
-			Right(a) => <Right as fungibles::roles::Inspect<AccountId>>::owner(a),
-		}
-	}
-	fn issuer(asset: Self::AssetId) -> Option<AccountId> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::roles::Inspect<AccountId>>::issuer(a),
-			Right(a) => <Right as fungibles::roles::Inspect<AccountId>>::issuer(a),
-		}
-	}
-	fn admin(asset: Self::AssetId) -> Option<AccountId> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::roles::Inspect<AccountId>>::admin(a),
-			Right(a) => <Right as fungibles::roles::Inspect<AccountId>>::admin(a),
-		}
-	}
-	fn freezer(asset: Self::AssetId) -> Option<AccountId> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::roles::Inspect<AccountId>>::freezer(a),
-			Right(a) => <Right as fungibles::roles::Inspect<AccountId>>::freezer(a),
-		}
-	}
+	fn owner(asset: Self::AssetId) -> Option<AccountId> { unreachable!() 
+
+
+
+
+}
+	fn issuer(asset: Self::AssetId) -> Option<AccountId> { unreachable!() 
+
+
+
+
+}
+	fn admin(asset: Self::AssetId) -> Option<AccountId> { unreachable!() 
+
+
+
+
+}
+	fn freezer(asset: Self::AssetId) -> Option<AccountId> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<
@@ -223,16 +223,16 @@ impl<
 		name: alloc::vec::Vec<u8>,
 		symbol: alloc::vec::Vec<u8>,
 		decimals: u8,
-	) -> DispatchResult {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::metadata::Mutate<AccountId>>::set(
-				a, from, name, symbol, decimals,
-			),
-			Right(a) => <Right as fungibles::metadata::Mutate<AccountId>>::set(
-				a, from, name, symbol, decimals,
-			),
-		}
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -249,61 +249,61 @@ impl<
 		asset: Self::AssetId,
 		who: &AccountId,
 		force: Fortitude,
-	) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => {
-				<Left as fungibles::InspectHold<AccountId>>::reducible_total_balance_on_hold(
-					a, who, force,
-				)
-			},
-			Right(a) => {
-				<Right as fungibles::InspectHold<AccountId>>::reducible_total_balance_on_hold(
-					a, who, force,
-				)
-			},
-		}
-	}
-	fn hold_available(asset: Self::AssetId, reason: &Self::Reason, who: &AccountId) -> bool {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::InspectHold<AccountId>>::hold_available(a, reason, who),
-			Right(a) => {
-				<Right as fungibles::InspectHold<AccountId>>::hold_available(a, reason, who)
-			},
-		}
-	}
-	fn total_balance_on_hold(asset: Self::AssetId, who: &AccountId) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::InspectHold<AccountId>>::total_balance_on_hold(a, who),
-			Right(a) => <Right as fungibles::InspectHold<AccountId>>::total_balance_on_hold(a, who),
-		}
-	}
+	) -> Self::Balance { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+	fn hold_available(asset: Self::AssetId, reason: &Self::Reason, who: &AccountId) -> bool { unreachable!() 
+
+
+
+
+
+
+}
+	fn total_balance_on_hold(asset: Self::AssetId, who: &AccountId) -> Self::Balance { unreachable!() 
+
+
+
+
+}
 	fn balance_on_hold(
 		asset: Self::AssetId,
 		reason: &Self::Reason,
 		who: &AccountId,
-	) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::InspectHold<AccountId>>::balance_on_hold(a, reason, who),
-			Right(a) => {
-				<Right as fungibles::InspectHold<AccountId>>::balance_on_hold(a, reason, who)
-			},
-		}
-	}
+	) -> Self::Balance { unreachable!() 
+
+
+
+
+
+
+}
 	fn can_hold(
 		asset: Self::AssetId,
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> bool {
-		match Criterion::convert(asset) {
-			Left(a) => {
-				<Left as fungibles::InspectHold<AccountId>>::can_hold(a, reason, who, amount)
-			},
-			Right(a) => {
-				<Right as fungibles::InspectHold<AccountId>>::can_hold(a, reason, who, amount)
-			},
-		}
-	}
+	) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -315,24 +315,24 @@ impl<
 	> fungibles::InspectFreeze<AccountId> for UnionOf<Left, Right, Criterion, AssetKind, AccountId>
 {
 	type Id = Left::Id;
-	fn balance_frozen(asset: Self::AssetId, id: &Self::Id, who: &AccountId) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::InspectFreeze<AccountId>>::balance_frozen(a, id, who),
-			Right(a) => <Right as fungibles::InspectFreeze<AccountId>>::balance_frozen(a, id, who),
-		}
-	}
-	fn balance_freezable(asset: Self::AssetId, who: &AccountId) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::InspectFreeze<AccountId>>::balance_freezable(a, who),
-			Right(a) => <Right as fungibles::InspectFreeze<AccountId>>::balance_freezable(a, who),
-		}
-	}
-	fn can_freeze(asset: Self::AssetId, id: &Self::Id, who: &AccountId) -> bool {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::InspectFreeze<AccountId>>::can_freeze(a, id, who),
-			Right(a) => <Right as fungibles::InspectFreeze<AccountId>>::can_freeze(a, id, who),
-		}
-	}
+	fn balance_frozen(asset: Self::AssetId, id: &Self::Id, who: &AccountId) -> Self::Balance { unreachable!() 
+
+
+
+
+}
+	fn balance_freezable(asset: Self::AssetId, who: &AccountId) -> Self::Balance { unreachable!() 
+
+
+
+
+}
+	fn can_freeze(asset: Self::AssetId, id: &Self::Id, who: &AccountId) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<
@@ -346,32 +346,32 @@ impl<
 	fn handle_dust(dust: fungibles::Dust<AccountId, Self>)
 	where
 		Self: Sized,
-	{
-		match Criterion::convert(dust.0) {
-			Left(a) => {
-				<Left as fungibles::Unbalanced<AccountId>>::handle_dust(fungibles::Dust(a, dust.1))
-			},
-			Right(a) => {
-				<Right as fungibles::Unbalanced<AccountId>>::handle_dust(fungibles::Dust(a, dust.1))
-			},
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+}
 	fn write_balance(
 		asset: Self::AssetId,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> Result<Option<Self::Balance>, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Unbalanced<AccountId>>::write_balance(a, who, amount),
-			Right(a) => <Right as fungibles::Unbalanced<AccountId>>::write_balance(a, who, amount),
-		}
-	}
-	fn set_total_issuance(asset: Self::AssetId, amount: Self::Balance) -> () {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Unbalanced<AccountId>>::set_total_issuance(a, amount),
-			Right(a) => <Right as fungibles::Unbalanced<AccountId>>::set_total_issuance(a, amount),
-		}
-	}
+	) -> Result<Option<Self::Balance>, DispatchError> { unreachable!() 
+
+
+
+
+}
+	fn set_total_issuance(asset: Self::AssetId, amount: Self::Balance) -> () { unreachable!() 
+
+
+
+
+}
 	fn decrease_balance(
 		asset: Self::AssetId,
 		who: &AccountId,
@@ -379,41 +379,41 @@ impl<
 		precision: Precision,
 		preservation: Preservation,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Unbalanced<AccountId>>::decrease_balance(
-				a,
-				who,
-				amount,
-				precision,
-				preservation,
-				force,
-			),
-			Right(a) => <Right as fungibles::Unbalanced<AccountId>>::decrease_balance(
-				a,
-				who,
-				amount,
-				precision,
-				preservation,
-				force,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	fn increase_balance(
 		asset: Self::AssetId,
 		who: &AccountId,
 		amount: Self::Balance,
 		precision: Precision,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Unbalanced<AccountId>>::increase_balance(
-				a, who, amount, precision,
-			),
-			Right(a) => <Right as fungibles::Unbalanced<AccountId>>::increase_balance(
-				a, who, amount, precision,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -429,48 +429,48 @@ impl<
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> DispatchResult {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::UnbalancedHold<AccountId>>::set_balance_on_hold(
-				a, reason, who, amount,
-			),
-			Right(a) => <Right as fungibles::UnbalancedHold<AccountId>>::set_balance_on_hold(
-				a, reason, who, amount,
-			),
-		}
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	fn decrease_balance_on_hold(
 		asset: Self::AssetId,
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
 		precision: Precision,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::UnbalancedHold<AccountId>>::decrease_balance_on_hold(
-				a, reason, who, amount, precision,
-			),
-			Right(a) => <Right as fungibles::UnbalancedHold<AccountId>>::decrease_balance_on_hold(
-				a, reason, who, amount, precision,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	fn increase_balance_on_hold(
 		asset: Self::AssetId,
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
 		precision: Precision,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::UnbalancedHold<AccountId>>::increase_balance_on_hold(
-				a, reason, who, amount, precision,
-			),
-			Right(a) => <Right as fungibles::UnbalancedHold<AccountId>>::increase_balance_on_hold(
-				a, reason, who, amount, precision,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -485,12 +485,12 @@ impl<
 		asset: Self::AssetId,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Mutate<AccountId>>::mint_into(a, who, amount),
-			Right(a) => <Right as fungibles::Mutate<AccountId>>::mint_into(a, who, amount),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+}
 	fn burn_from(
 		asset: Self::AssetId,
 		who: &AccountId,
@@ -498,77 +498,77 @@ impl<
 		preservation: Preservation,
 		precision: Precision,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Mutate<AccountId>>::burn_from(
-				a,
-				who,
-				amount,
-				preservation,
-				precision,
-				force,
-			),
-			Right(a) => <Right as fungibles::Mutate<AccountId>>::burn_from(
-				a,
-				who,
-				amount,
-				preservation,
-				precision,
-				force,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	fn shelve(
 		asset: Self::AssetId,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Mutate<AccountId>>::shelve(a, who, amount),
-			Right(a) => <Right as fungibles::Mutate<AccountId>>::shelve(a, who, amount),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+}
 	fn restore(
 		asset: Self::AssetId,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Mutate<AccountId>>::restore(a, who, amount),
-			Right(a) => <Right as fungibles::Mutate<AccountId>>::restore(a, who, amount),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+}
 	fn transfer(
 		asset: Self::AssetId,
 		source: &AccountId,
 		dest: &AccountId,
 		amount: Self::Balance,
 		preservation: Preservation,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Mutate<AccountId>>::transfer(
-				a,
-				source,
-				dest,
-				amount,
-				preservation,
-			),
-			Right(a) => <Right as fungibles::Mutate<AccountId>>::transfer(
-				a,
-				source,
-				dest,
-				amount,
-				preservation,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
 
-	fn set_balance(asset: Self::AssetId, who: &AccountId, amount: Self::Balance) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Mutate<AccountId>>::set_balance(a, who, amount),
-			Right(a) => <Right as fungibles::Mutate<AccountId>>::set_balance(a, who, amount),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn set_balance(asset: Self::AssetId, who: &AccountId, amount: Self::Balance) -> Self::Balance { unreachable!() 
+
+
+
+
+}
 }
 
 impl<
@@ -584,28 +584,28 @@ impl<
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> DispatchResult {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::MutateHold<AccountId>>::hold(a, reason, who, amount),
-			Right(a) => <Right as fungibles::MutateHold<AccountId>>::hold(a, reason, who, amount),
-		}
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+}
 	fn release(
 		asset: Self::AssetId,
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
 		precision: Precision,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::MutateHold<AccountId>>::release(
-				a, reason, who, amount, precision,
-			),
-			Right(a) => <Right as fungibles::MutateHold<AccountId>>::release(
-				a, reason, who, amount, precision,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	fn burn_held(
 		asset: Self::AssetId,
 		reason: &Self::Reason,
@@ -613,16 +613,16 @@ impl<
 		amount: Self::Balance,
 		precision: Precision,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::MutateHold<AccountId>>::burn_held(
-				a, reason, who, amount, precision, force,
-			),
-			Right(a) => <Right as fungibles::MutateHold<AccountId>>::burn_held(
-				a, reason, who, amount, precision, force,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	fn transfer_on_hold(
 		asset: Self::AssetId,
 		reason: &Self::Reason,
@@ -632,16 +632,16 @@ impl<
 		precision: Precision,
 		mode: Restriction,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::MutateHold<AccountId>>::transfer_on_hold(
-				a, reason, source, dest, amount, precision, mode, force,
-			),
-			Right(a) => <Right as fungibles::MutateHold<AccountId>>::transfer_on_hold(
-				a, reason, source, dest, amount, precision, mode, force,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	fn transfer_and_hold(
 		asset: Self::AssetId,
 		reason: &Self::Reason,
@@ -651,30 +651,30 @@ impl<
 		precision: Precision,
 		preservation: Preservation,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::MutateHold<AccountId>>::transfer_and_hold(
-				a,
-				reason,
-				source,
-				dest,
-				amount,
-				precision,
-				preservation,
-				force,
-			),
-			Right(a) => <Right as fungibles::MutateHold<AccountId>>::transfer_and_hold(
-				a,
-				reason,
-				source,
-				dest,
-				amount,
-				precision,
-				preservation,
-				force,
-			),
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -690,35 +690,35 @@ impl<
 		id: &Self::Id,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> DispatchResult {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::MutateFreeze<AccountId>>::set_freeze(a, id, who, amount),
-			Right(a) => {
-				<Right as fungibles::MutateFreeze<AccountId>>::set_freeze(a, id, who, amount)
-			},
-		}
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+}
 	fn extend_freeze(
 		asset: Self::AssetId,
 		id: &Self::Id,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> DispatchResult {
-		match Criterion::convert(asset) {
-			Left(a) => {
-				<Left as fungibles::MutateFreeze<AccountId>>::extend_freeze(a, id, who, amount)
-			},
-			Right(a) => {
-				<Right as fungibles::MutateFreeze<AccountId>>::extend_freeze(a, id, who, amount)
-			},
-		}
-	}
-	fn thaw(asset: Self::AssetId, id: &Self::Id, who: &AccountId) -> DispatchResult {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::MutateFreeze<AccountId>>::thaw(a, id, who),
-			Right(a) => <Right as fungibles::MutateFreeze<AccountId>>::thaw(a, id, who),
-		}
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+
+
+}
+	fn thaw(asset: Self::AssetId, id: &Self::Id, who: &AccountId) -> DispatchResult { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct ConvertImbalanceDropHandler<
@@ -764,12 +764,12 @@ impl<
 		AccountId,
 	>
 {
-	fn handle(asset: AssetKind, amount: Balance) {
-		match Criterion::convert(asset) {
-			Left(a) => Left::handle(a, amount),
-			Right(a) => Right::handle(a, amount),
-		}
-	}
+	fn handle(asset: AssetKind, amount: Balance) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<
@@ -806,103 +806,103 @@ impl<
 		who: &AccountId,
 		value: Self::Balance,
 		precision: Precision,
-	) -> Result<fungibles::Debt<AccountId, Self>, DispatchError> {
-		match Criterion::convert(asset.clone()) {
-			Left(a) => <Left as fungibles::Balanced<AccountId>>::deposit(a, who, value, precision)
-				.map(|debt| imbalance::from_fungibles(debt, asset)),
-			Right(a) => {
-				<Right as fungibles::Balanced<AccountId>>::deposit(a, who, value, precision)
-					.map(|debt| imbalance::from_fungibles(debt, asset))
-			},
-		}
-	}
-	fn issue(asset: Self::AssetId, amount: Self::Balance) -> fungibles::Credit<AccountId, Self> {
-		match Criterion::convert(asset.clone()) {
-			Left(a) => {
-				let credit = <Left as fungibles::Balanced<AccountId>>::issue(a, amount);
-				imbalance::from_fungibles(credit, asset)
-			},
-			Right(a) => {
-				let credit = <Right as fungibles::Balanced<AccountId>>::issue(a, amount);
-				imbalance::from_fungibles(credit, asset)
-			},
-		}
-	}
+	) -> Result<fungibles::Debt<AccountId, Self>, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
+	fn issue(asset: Self::AssetId, amount: Self::Balance) -> fungibles::Credit<AccountId, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	fn pair(
 		asset: Self::AssetId,
 		amount: Self::Balance,
 	) -> Result<(fungibles::Debt<AccountId, Self>, fungibles::Credit<AccountId, Self>), DispatchError>
-	{
-		match Criterion::convert(asset.clone()) {
-			Left(a) => {
-				let (a, b) = <Left as fungibles::Balanced<AccountId>>::pair(a, amount)?;
-				Ok((
-					imbalance::from_fungibles(a, asset.clone()),
-					imbalance::from_fungibles(b, asset),
-				))
-			},
-			Right(a) => {
-				let (a, b) = <Right as fungibles::Balanced<AccountId>>::pair(a, amount)?;
-				Ok((
-					imbalance::from_fungibles(a, asset.clone()),
-					imbalance::from_fungibles(b, asset),
-				))
-			},
-		}
-	}
-	fn rescind(asset: Self::AssetId, amount: Self::Balance) -> fungibles::Debt<AccountId, Self> {
-		match Criterion::convert(asset.clone()) {
-			Left(a) => {
-				let debt = <Left as fungibles::Balanced<AccountId>>::rescind(a, amount);
-				imbalance::from_fungibles(debt, asset)
-			},
-			Right(a) => {
-				let debt = <Right as fungibles::Balanced<AccountId>>::rescind(a, amount);
-				imbalance::from_fungibles(debt, asset)
-			},
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+	fn rescind(asset: Self::AssetId, amount: Self::Balance) -> fungibles::Debt<AccountId, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	fn resolve(
 		who: &AccountId,
 		credit: fungibles::Credit<AccountId, Self>,
-	) -> Result<(), fungibles::Credit<AccountId, Self>> {
-		let asset = credit.asset();
-		match Criterion::convert(asset.clone()) {
-			Left(a) => {
-				let credit = imbalance::from_fungibles(credit, a);
-				<Left as fungibles::Balanced<AccountId>>::resolve(who, credit)
-					.map_err(|credit| imbalance::from_fungibles(credit, asset))
-			},
-			Right(a) => {
-				let credit = imbalance::from_fungibles(credit, a);
-				<Right as fungibles::Balanced<AccountId>>::resolve(who, credit)
-					.map_err(|credit| imbalance::from_fungibles(credit, asset))
-			},
-		}
-	}
+	) -> Result<(), fungibles::Credit<AccountId, Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	fn settle(
 		who: &AccountId,
 		debt: fungibles::Debt<AccountId, Self>,
 		preservation: Preservation,
-	) -> Result<fungibles::Credit<AccountId, Self>, fungibles::Debt<AccountId, Self>> {
-		let asset = debt.asset();
-		match Criterion::convert(asset.clone()) {
-			Left(a) => {
-				let debt = imbalance::from_fungibles(debt, a);
-				match <Left as fungibles::Balanced<AccountId>>::settle(who, debt, preservation) {
-					Ok(credit) => Ok(imbalance::from_fungibles(credit, asset)),
-					Err(debt) => Err(imbalance::from_fungibles(debt, asset)),
-				}
-			},
-			Right(a) => {
-				let debt = imbalance::from_fungibles(debt, a);
-				match <Right as fungibles::Balanced<AccountId>>::settle(who, debt, preservation) {
-					Ok(credit) => Ok(imbalance::from_fungibles(credit, asset)),
-					Err(debt) => Err(imbalance::from_fungibles(debt, asset)),
-				}
-			},
-		}
-	}
+	) -> Result<fungibles::Credit<AccountId, Self>, fungibles::Debt<AccountId, Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	fn withdraw(
 		asset: Self::AssetId,
 		who: &AccountId,
@@ -910,28 +910,28 @@ impl<
 		precision: Precision,
 		preservation: Preservation,
 		force: Fortitude,
-	) -> Result<fungibles::Credit<AccountId, Self>, DispatchError> {
-		match Criterion::convert(asset.clone()) {
-			Left(a) => <Left as fungibles::Balanced<AccountId>>::withdraw(
-				a,
-				who,
-				value,
-				precision,
-				preservation,
-				force,
-			)
-			.map(|credit| imbalance::from_fungibles(credit, asset)),
-			Right(a) => <Right as fungibles::Balanced<AccountId>>::withdraw(
-				a,
-				who,
-				value,
-				precision,
-				preservation,
-				force,
-			)
-			.map(|credit| imbalance::from_fungibles(credit, asset)),
-		}
-	}
+	) -> Result<fungibles::Credit<AccountId, Self>, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -949,20 +949,20 @@ impl<
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> (fungibles::Credit<AccountId, Self>, Self::Balance) {
-		match Criterion::convert(asset.clone()) {
-			Left(a) => {
-				let (credit, amount) =
-					<Left as fungibles::BalancedHold<AccountId>>::slash(a, reason, who, amount);
-				(imbalance::from_fungibles(credit, asset), amount)
-			},
-			Right(a) => {
-				let (credit, amount) =
-					<Right as fungibles::BalancedHold<AccountId>>::slash(a, reason, who, amount);
-				(imbalance::from_fungibles(credit, asset), amount)
-			},
-		}
-	}
+	) -> (fungibles::Credit<AccountId, Self>, Self::Balance) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -978,16 +978,16 @@ impl<
 	> fungibles::hold::DoneSlash<AssetKind, Reason, AccountId, Balance>
 	for UnionOf<Left, Right, Criterion, AssetKind, AccountId>
 {
-	fn done_slash(asset: AssetKind, reason: &Reason, who: &AccountId, amount: Balance) {
-		match Criterion::convert(asset.clone()) {
-			Left(a) => {
-				Left::done_slash(a, reason, who, amount);
-			},
-			Right(a) => {
-				Right::done_slash(a, reason, who, amount);
-			},
-		}
-	}
+	fn done_slash(asset: AssetKind, reason: &Reason, who: &AccountId, amount: Balance) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -1003,19 +1003,19 @@ impl<
 		admin: AccountId,
 		is_sufficient: bool,
 		min_balance: Self::Balance,
-	) -> DispatchResult {
-		match Criterion::convert(asset) {
-			Left(a) => {
-				<Left as fungibles::Create<AccountId>>::create(a, admin, is_sufficient, min_balance)
-			},
-			Right(a) => <Right as fungibles::Create<AccountId>>::create(
-				a,
-				admin,
-				is_sufficient,
-				min_balance,
-			),
-		}
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -1033,28 +1033,28 @@ impl<
 {
 	type Balance = <Left as AccountTouch<Left::AssetId, AccountId>>::Balance;
 
-	fn deposit_required(asset: AssetKind) -> Self::Balance {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as AccountTouch<Left::AssetId, AccountId>>::deposit_required(a),
-			Right(a) => <Right as AccountTouch<Right::AssetId, AccountId>>::deposit_required(a),
-		}
-	}
+	fn deposit_required(asset: AssetKind) -> Self::Balance { unreachable!() 
 
-	fn should_touch(asset: AssetKind, who: &AccountId) -> bool {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as AccountTouch<Left::AssetId, AccountId>>::should_touch(a, who),
-			Right(a) => <Right as AccountTouch<Right::AssetId, AccountId>>::should_touch(a, who),
-		}
-	}
 
-	fn touch(asset: AssetKind, who: &AccountId, depositor: &AccountId) -> DispatchResult {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as AccountTouch<Left::AssetId, AccountId>>::touch(a, who, depositor),
-			Right(a) => {
-				<Right as AccountTouch<Right::AssetId, AccountId>>::touch(a, who, depositor)
-			},
-		}
-	}
+
+
+}
+
+	fn should_touch(asset: AssetKind, who: &AccountId) -> bool { unreachable!() 
+
+
+
+
+}
+
+	fn touch(asset: AssetKind, who: &AccountId, depositor: &AccountId) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -1075,16 +1075,16 @@ impl<
 	type AssetId = AssetKind;
 	type Balance = <Left as fungibles::Refund<AccountId>>::Balance;
 
-	fn deposit_held(asset: AssetKind, who: AccountId) -> Option<(AccountId, Self::Balance)> {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Refund<AccountId>>::deposit_held(a, who),
-			Right(a) => <Right as fungibles::Refund<AccountId>>::deposit_held(a, who),
-		}
-	}
-	fn refund(asset: AssetKind, who: AccountId) -> DispatchResult {
-		match Criterion::convert(asset) {
-			Left(a) => <Left as fungibles::Refund<AccountId>>::refund(a, who),
-			Right(a) => <Right as fungibles::Refund<AccountId>>::refund(a, who),
-		}
-	}
+	fn deposit_held(asset: AssetKind, who: AccountId) -> Option<(AccountId, Self::Balance)> { unreachable!() 
+
+
+
+
+}
+	fn refund(asset: AssetKind, who: AccountId) -> DispatchResult { unreachable!() 
+
+
+
+
+}
 }

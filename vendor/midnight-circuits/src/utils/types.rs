@@ -67,34 +67,34 @@ pub trait InnerConstants: InnerValue {
 }
 
 impl<F: CircuitField> Instantiable<F> for AssignedNative<F> {
-    fn as_public_input(element: &F) -> Vec<F> {
-        vec![*element]
-    }
+    fn as_public_input(element: &F) -> Vec<F> { unreachable!() 
 
-    fn from_public_input(fields: &[F]) -> Option<F> {
-        match fields {
-            [f] => Some(*f),
-            _ => None,
-        }
-    }
+}
+
+    fn from_public_input(fields: &[F]) -> Option<F> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: CircuitField> InnerValue for AssignedNative<F> {
     type Element = F;
 
-    fn value(&self) -> Value<F> {
-        self.value().cloned()
-    }
+    fn value(&self) -> Value<F> { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> InnerConstants for AssignedNative<F> {
-    fn inner_zero() -> F {
-        F::ZERO
-    }
+    fn inner_zero() -> F { unreachable!() 
 
-    fn inner_one() -> F {
-        F::ONE
-    }
+}
+
+    fn inner_one() -> F { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

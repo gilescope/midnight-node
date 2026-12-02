@@ -38,76 +38,76 @@ pub struct Document {
 
 impl Document {
     /// Get the ASN.1 DER-encoded bytes of this document.
-    pub fn as_bytes(&self) -> &[u8] {
-        self.der_bytes.as_slice()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Convert to a [`SecretDocument`].
     #[cfg(feature = "zeroize")]
-    pub fn into_secret(self) -> SecretDocument {
-        SecretDocument(self)
-    }
+    pub fn into_secret(self) -> SecretDocument { unreachable!() 
+
+}
 
     /// Convert to an ASN.1 DER-encoded byte vector.
-    pub fn into_vec(self) -> Vec<u8> {
-        self.der_bytes
-    }
+    pub fn into_vec(self) -> Vec<u8> { unreachable!() 
+
+}
 
     /// Return an ASN.1 DER-encoded byte vector.
-    pub fn to_vec(&self) -> Vec<u8> {
-        self.der_bytes.clone()
-    }
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 
     /// Get the length of the encoded ASN.1 DER in bytes.
-    pub fn len(&self) -> Length {
-        self.length
-    }
+    pub fn len(&self) -> Length { unreachable!() 
+
+}
 
     /// Try to decode the inner ASN.1 DER message contained in this
     /// [`Document`] as the given type.
-    pub fn decode_msg<'a, T: Decode<'a>>(&'a self) -> Result<T> {
-        T::from_der(self.as_bytes())
-    }
+    pub fn decode_msg<'a, T: Decode<'a>>(&'a self) -> Result<T> { unreachable!() 
+
+}
 
     /// Encode the provided type as ASN.1 DER, storing the resulting encoded DER
     /// as a [`Document`].
-    pub fn encode_msg<T: Encode>(msg: &T) -> Result<Self> {
-        msg.to_der()?.try_into()
-    }
+    pub fn encode_msg<T: Encode>(msg: &T) -> Result<Self> { unreachable!() 
+
+}
 
     /// Decode ASN.1 DER document from PEM.
     ///
     /// Returns the PEM label and decoded [`Document`] on success.
     #[cfg(feature = "pem")]
-    pub fn from_pem(pem: &str) -> Result<(&str, Self)> {
-        let (label, der_bytes) = pem::decode_vec(pem.as_bytes())?;
-        Ok((label, der_bytes.try_into()?))
-    }
+    pub fn from_pem(pem: &str) -> Result<(&str, Self)> { unreachable!() 
+
+
+}
 
     /// Encode ASN.1 DER document as a PEM string with encapsulation boundaries
     /// containing the provided PEM type `label` (e.g. `CERTIFICATE`).
     #[cfg(feature = "pem")]
-    pub fn to_pem(&self, label: &'static str, line_ending: pem::LineEnding) -> Result<String> {
-        Ok(pem::encode_string(label, line_ending, self.as_bytes())?)
-    }
+    pub fn to_pem(&self, label: &'static str, line_ending: pem::LineEnding) -> Result<String> { unreachable!() 
+
+}
 
     /// Read ASN.1 DER document from a file.
     #[cfg(feature = "std")]
-    pub fn read_der_file(path: impl AsRef<Path>) -> Result<Self> {
-        fs::read(path)?.try_into()
-    }
+    pub fn read_der_file(path: impl AsRef<Path>) -> Result<Self> { unreachable!() 
+
+}
 
     /// Write ASN.1 DER document to a file.
     #[cfg(feature = "std")]
-    pub fn write_der_file(&self, path: impl AsRef<Path>) -> Result<()> {
-        Ok(fs::write(path, self.as_bytes())?)
-    }
+    pub fn write_der_file(&self, path: impl AsRef<Path>) -> Result<()> { unreachable!() 
+
+}
 
     /// Read PEM-encoded ASN.1 DER document from a file.
     #[cfg(all(feature = "pem", feature = "std"))]
-    pub fn read_pem_file(path: impl AsRef<Path>) -> Result<(String, Self)> {
-        Self::from_pem(&fs::read_to_string(path)?).map(|(label, doc)| (label.to_owned(), doc))
-    }
+    pub fn read_pem_file(path: impl AsRef<Path>) -> Result<(String, Self)> { unreachable!() 
+
+}
 
     /// Write PEM-encoded ASN.1 DER document to a file.
     #[cfg(all(feature = "pem", feature = "std"))]
@@ -116,51 +116,51 @@ impl Document {
         path: impl AsRef<Path>,
         label: &'static str,
         line_ending: pem::LineEnding,
-    ) -> Result<()> {
-        let pem = self.to_pem(label, line_ending)?;
-        Ok(fs::write(path, pem.as_bytes())?)
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 impl AsRef<[u8]> for Document {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl Debug for Document {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Document(")?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for byte in self.as_bytes() {
-            write!(f, "{:02X}", byte)?;
-        }
 
-        f.write_str(")")
-    }
+
+
+
+
+
+}
 }
 
 impl<'a> Decode<'a> for Document {
-    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Document> {
-        let header = reader.peek_header()?;
-        let length = (header.encoded_len()? + header.length)?;
-        let bytes = reader.read_slice(length)?;
+    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Document> { unreachable!() 
 
-        Ok(Self {
-            der_bytes: bytes.into(),
-            length,
-        })
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for Document {
-    fn encoded_len(&self) -> Result<Length> {
-        Ok(self.len())
-    }
+    fn encoded_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> Result<()> {
-        writer.write(self.as_bytes())
-    }
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl FixedTag for Document {
@@ -170,22 +170,22 @@ impl FixedTag for Document {
 impl TryFrom<&[u8]> for Document {
     type Error = Error;
 
-    fn try_from(der_bytes: &[u8]) -> Result<Self> {
-        Self::from_der(der_bytes)
-    }
+    fn try_from(der_bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Vec<u8>> for Document {
     type Error = Error;
 
-    fn try_from(der_bytes: Vec<u8>) -> Result<Self> {
-        let mut decoder = SliceReader::new(&der_bytes)?;
-        decode_sequence(&mut decoder)?;
-        decoder.finish(())?;
+    fn try_from(der_bytes: Vec<u8>) -> Result<Self> { unreachable!() 
 
-        let length = der_bytes.len().try_into()?;
-        Ok(Self { der_bytes, length })
-    }
+
+
+
+
+
+}
 }
 
 /// Secret [`Document`] type.
@@ -203,35 +203,35 @@ pub struct SecretDocument(Document);
 #[cfg(feature = "zeroize")]
 impl SecretDocument {
     /// Borrow the inner serialized bytes of this document.
-    pub fn as_bytes(&self) -> &[u8] {
-        self.0.as_bytes()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Return an allocated ASN.1 DER serialization as a byte vector.
-    pub fn to_bytes(&self) -> Zeroizing<Vec<u8>> {
-        Zeroizing::new(self.0.to_vec())
-    }
+    pub fn to_bytes(&self) -> Zeroizing<Vec<u8>> { unreachable!() 
+
+}
 
     /// Get the length of the encoded ASN.1 DER in bytes.
-    pub fn len(&self) -> Length {
-        self.0.len()
-    }
+    pub fn len(&self) -> Length { unreachable!() 
+
+}
 
     /// Try to decode the inner ASN.1 DER message as the given type.
-    pub fn decode_msg<'a, T: Decode<'a>>(&'a self) -> Result<T> {
-        self.0.decode_msg()
-    }
+    pub fn decode_msg<'a, T: Decode<'a>>(&'a self) -> Result<T> { unreachable!() 
+
+}
 
     /// Encode the provided type as ASN.1 DER.
-    pub fn encode_msg<T: Encode>(msg: &T) -> Result<Self> {
-        Document::encode_msg(msg).map(Self)
-    }
+    pub fn encode_msg<T: Encode>(msg: &T) -> Result<Self> { unreachable!() 
+
+}
 
     /// Decode ASN.1 DER document from PEM.
     #[cfg(feature = "pem")]
-    pub fn from_pem(pem: &str) -> Result<(&str, Self)> {
-        Document::from_pem(pem).map(|(label, doc)| (label, Self(doc)))
-    }
+    pub fn from_pem(pem: &str) -> Result<(&str, Self)> { unreachable!() 
+
+}
 
     /// Encode ASN.1 DER document as a PEM string.
     #[cfg(feature = "pem")]
@@ -239,27 +239,27 @@ impl SecretDocument {
         &self,
         label: &'static str,
         line_ending: pem::LineEnding,
-    ) -> Result<Zeroizing<String>> {
-        self.0.to_pem(label, line_ending).map(Zeroizing::new)
-    }
+    ) -> Result<Zeroizing<String>> { unreachable!() 
+
+}
 
     /// Read ASN.1 DER document from a file.
     #[cfg(feature = "std")]
-    pub fn read_der_file(path: impl AsRef<Path>) -> Result<Self> {
-        Document::read_der_file(path).map(Self)
-    }
+    pub fn read_der_file(path: impl AsRef<Path>) -> Result<Self> { unreachable!() 
+
+}
 
     /// Write ASN.1 DER document to a file.
     #[cfg(feature = "std")]
-    pub fn write_der_file(&self, path: impl AsRef<Path>) -> Result<()> {
-        write_secret_file(path, self.as_bytes())
-    }
+    pub fn write_der_file(&self, path: impl AsRef<Path>) -> Result<()> { unreachable!() 
+
+}
 
     /// Read PEM-encoded ASN.1 DER document from a file.
     #[cfg(all(feature = "pem", feature = "std"))]
-    pub fn read_pem_file(path: impl AsRef<Path>) -> Result<(String, Self)> {
-        Document::read_pem_file(path).map(|(label, doc)| (label, Self(doc)))
-    }
+    pub fn read_pem_file(path: impl AsRef<Path>) -> Result<(String, Self)> { unreachable!() 
+
+}
 
     /// Write PEM-encoded ASN.1 DER document to a file.
     #[cfg(all(feature = "pem", feature = "std"))]
@@ -268,47 +268,47 @@ impl SecretDocument {
         path: impl AsRef<Path>,
         label: &'static str,
         line_ending: pem::LineEnding,
-    ) -> Result<()> {
-        write_secret_file(path, self.to_pem(label, line_ending)?.as_bytes())
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 }
 #[cfg(feature = "zeroize")]
 impl Debug for SecretDocument {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("SecretDocument").finish_non_exhaustive()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl Drop for SecretDocument {
-    fn drop(&mut self) {
-        self.0.der_bytes.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl From<Document> for SecretDocument {
-    fn from(doc: Document) -> SecretDocument {
-        SecretDocument(doc)
-    }
+    fn from(doc: Document) -> SecretDocument { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl TryFrom<&[u8]> for SecretDocument {
     type Error = Error;
 
-    fn try_from(der_bytes: &[u8]) -> Result<Self> {
-        Document::try_from(der_bytes).map(Self)
-    }
+    fn try_from(der_bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl TryFrom<Vec<u8>> for SecretDocument {
     type Error = Error;
 
-    fn try_from(der_bytes: Vec<u8>) -> Result<Self> {
-        Document::try_from(der_bytes).map(Self)
-    }
+    fn try_from(der_bytes: Vec<u8>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
@@ -316,12 +316,12 @@ impl ZeroizeOnDrop for SecretDocument {}
 
 /// Attempt to decode a ASN.1 `SEQUENCE` from the given decoder, returning the
 /// entire sequence including the header.
-fn decode_sequence<'a>(decoder: &mut SliceReader<'a>) -> Result<&'a [u8]> {
-    let header = decoder.peek_header()?;
-    header.tag.assert_eq(Tag::Sequence)?;
+fn decode_sequence<'a>(decoder: &mut SliceReader<'a>) -> Result<&'a [u8]> { unreachable!() 
 
-    let len = (header.encoded_len()? + header.length)?;
-    decoder.read_slice(len)
+
+
+
+
 }
 
 /// Write a file containing secret data to the filesystem, restricting the

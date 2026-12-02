@@ -446,9 +446,9 @@ impl FixupContext {
 impl Copy for FixupContext {}
 
 impl Clone for FixupContext {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "full")]
@@ -463,9 +463,9 @@ impl Copy for Scan {}
 
 #[cfg(feature = "full")]
 impl Clone for Scan {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "full")]

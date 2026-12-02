@@ -112,21 +112,21 @@ impl TokenStreamExt for TokenStream {
         I: IntoIterator,
         I::Item: ToTokens,
         U: ToTokens,
-    {
-        do_append_terminated(self, iter.into_iter(), term);
+    { unreachable!() 
 
-        fn do_append_terminated<I, U>(stream: &mut TokenStream, iter: I, term: U)
-        where
-            I: Iterator,
-            I::Item: ToTokens,
-            U: ToTokens,
-        {
-            for token in iter {
-                token.to_tokens(stream);
-                term.to_tokens(stream);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 mod private {

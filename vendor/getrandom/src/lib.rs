@@ -84,12 +84,12 @@ pub mod implementation {
 /// # Ok(()) }
 /// ```
 #[inline]
-pub fn fill(dest: &mut [u8]) -> Result<(), Error> {
-    // SAFETY: The `&mut MaybeUninit<_>` reference doesn't escape,
-    // and `fill_uninit` guarantees it will never de-initialize
-    // any part of `dest`.
-    fill_uninit(unsafe { util::slice_as_uninit_mut(dest) })?;
-    Ok(())
+pub fn fill(dest: &mut [u8]) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
 }
 
 /// Fill potentially uninitialized buffer `dest` with random bytes from

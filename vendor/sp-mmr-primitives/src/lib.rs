@@ -62,9 +62,9 @@ pub trait LeafDataProvider {
 impl LeafDataProvider for () {
 	type LeafData = ();
 
-	fn leaf_data() -> Self::LeafData {
-		()
-	}
+	fn leaf_data() -> Self::LeafData { unreachable!() 
+
+}
 }
 
 /// New MMR root notification hook.
@@ -184,9 +184,9 @@ pub enum DataOrHash<H: traits::Hash, L> {
 }
 
 impl<H: traits::Hash, L> From<L> for DataOrHash<H, L> {
-	fn from(l: L) -> Self {
-		Self::Data(l)
-	}
+	fn from(l: L) -> Self { unreachable!() 
+
+}
 }
 
 mod encoding {
@@ -256,22 +256,22 @@ pub struct Compact<H, T> {
 impl<H, T> core::ops::Deref for Compact<H, T> {
 	type Target = T;
 
-	fn deref(&self) -> &Self::Target {
-		&self.tuple
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<H, T> Compact<H, T> {
 	/// Create a new [Compact] wrapper for a tuple.
-	pub fn new(tuple: T) -> Self {
-		Self { tuple, _hash: Default::default() }
-	}
+	pub fn new(tuple: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<H, T: codec::Decode> codec::Decode for Compact<H, T> {
-	fn decode<I: codec::Input>(value: &mut I) -> Result<Self, codec::Error> {
-		T::decode(value).map(Compact::new)
-	}
+	fn decode<I: codec::Input>(value: &mut I) -> Result<Self, codec::Error> { unreachable!() 
+
+}
 }
 
 macro_rules! impl_leaf_data_for_tuple {

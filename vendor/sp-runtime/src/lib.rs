@@ -188,9 +188,9 @@ impl Justifications {
 	}
 
 	/// Remove the encoded justification for the given consensus engine, if it exists.
-	pub fn remove(&mut self, engine_id: ConsensusEngineId) {
-		self.0.retain(|j| j.0 != engine_id)
-	}
+	pub fn remove(&mut self, engine_id: ConsensusEngineId) { unreachable!() 
+
+}
 
 	/// Return a copy of the encoded justification for the given consensus
 	/// engine, if it exists.
@@ -267,9 +267,9 @@ impl BuildStorage for sp_core::storage::Storage {
 
 #[cfg(feature = "std")]
 impl BuildStorage for () {
-	fn assimilate_storage(&self, _: &mut sp_core::storage::Storage) -> Result<(), String> {
-		Err("`assimilate_storage` not implemented for `()`".into())
-	}
+	fn assimilate_storage(&self, _: &mut sp_core::storage::Storage) -> Result<(), String> { unreachable!() 
+
+}
 }
 
 /// Consensus engine unique ID.
@@ -292,54 +292,54 @@ pub enum MultiSignature {
 }
 
 impl From<ed25519::Signature> for MultiSignature {
-	fn from(x: ed25519::Signature) -> Self {
-		Self::Ed25519(x)
-	}
+	fn from(x: ed25519::Signature) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<MultiSignature> for ed25519::Signature {
 	type Error = ();
-	fn try_from(m: MultiSignature) -> Result<Self, Self::Error> {
-		if let MultiSignature::Ed25519(x) = m {
-			Ok(x)
-		} else {
-			Err(())
-		}
-	}
+	fn try_from(m: MultiSignature) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<sr25519::Signature> for MultiSignature {
-	fn from(x: sr25519::Signature) -> Self {
-		Self::Sr25519(x)
-	}
+	fn from(x: sr25519::Signature) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<MultiSignature> for sr25519::Signature {
 	type Error = ();
-	fn try_from(m: MultiSignature) -> Result<Self, Self::Error> {
-		if let MultiSignature::Sr25519(x) = m {
-			Ok(x)
-		} else {
-			Err(())
-		}
-	}
+	fn try_from(m: MultiSignature) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<ecdsa::Signature> for MultiSignature {
-	fn from(x: ecdsa::Signature) -> Self {
-		Self::Ecdsa(x)
-	}
+	fn from(x: ecdsa::Signature) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<MultiSignature> for ecdsa::Signature {
 	type Error = ();
-	fn try_from(m: MultiSignature) -> Result<Self, Self::Error> {
-		if let MultiSignature::Ecdsa(x) = m {
-			Ok(x)
-		} else {
-			Err(())
-		}
-	}
+	fn try_from(m: MultiSignature) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Public key for any known crypto algorithm.
@@ -364,33 +364,33 @@ pub enum MultiSigner {
 }
 
 impl FromEntropy for MultiSigner {
-	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> {
-		Ok(match input.read_byte()? % 4 {
-			0 => Self::Ed25519(FromEntropy::from_entropy(input)?),
-			1 => Self::Sr25519(FromEntropy::from_entropy(input)?),
-			2 => Self::Ecdsa(FromEntropy::from_entropy(input)?),
-			3.. => Self::Eth(FromEntropy::from_entropy(input)?),
-		})
-	}
+	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// NOTE: This implementations is required by `SimpleAddressDeterminer`,
 /// we convert the hash into some AccountId, it's fine to use any scheme.
 impl<T: Into<H256>> crypto::UncheckedFrom<T> for MultiSigner {
-	fn unchecked_from(x: T) -> Self {
-		ed25519::Public::unchecked_from(x.into()).into()
-	}
+	fn unchecked_from(x: T) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for MultiSigner {
-	fn as_ref(&self) -> &[u8] {
-		match *self {
-			Self::Ed25519(ref who) => who.as_ref(),
-			Self::Sr25519(ref who) => who.as_ref(),
-			Self::Ecdsa(ref who) => who.as_ref(),
-			Self::Eth(ref who) => who.as_ref(),
-		}
-	}
+	fn as_ref(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl traits::IdentifyAccount for MultiSigner {
@@ -423,13 +423,13 @@ impl From<ed25519::Public> for MultiSigner {
 
 impl TryFrom<MultiSigner> for ed25519::Public {
 	type Error = ();
-	fn try_from(m: MultiSigner) -> Result<Self, Self::Error> {
-		if let MultiSigner::Ed25519(x) = m {
-			Ok(x)
-		} else {
-			Err(())
-		}
-	}
+	fn try_from(m: MultiSigner) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<sr25519::Public> for MultiSigner {
@@ -440,13 +440,13 @@ impl From<sr25519::Public> for MultiSigner {
 
 impl TryFrom<MultiSigner> for sr25519::Public {
 	type Error = ();
-	fn try_from(m: MultiSigner) -> Result<Self, Self::Error> {
-		if let MultiSigner::Sr25519(x) = m {
-			Ok(x)
-		} else {
-			Err(())
-		}
-	}
+	fn try_from(m: MultiSigner) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<ecdsa::Public> for MultiSigner {
@@ -457,25 +457,25 @@ impl From<ecdsa::Public> for MultiSigner {
 
 impl TryFrom<MultiSigner> for ecdsa::Public {
 	type Error = ();
-	fn try_from(m: MultiSigner) -> Result<Self, Self::Error> {
-		if let MultiSigner::Ecdsa(x) = m {
-			Ok(x)
-		} else {
-			Err(())
-		}
-	}
+	fn try_from(m: MultiSigner) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::fmt::Display for MultiSigner {
-	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result {
-		match self {
-			Self::Ed25519(who) => write!(fmt, "ed25519: {}", who),
-			Self::Sr25519(who) => write!(fmt, "sr25519: {}", who),
-			Self::Ecdsa(who) => write!(fmt, "ecdsa: {}", who),
-			Self::Eth(who) => write!(fmt, "eth: {}", who),
-		}
-	}
+	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Verify for MultiSignature {
@@ -508,36 +508,36 @@ pub struct AnySignature(H512);
 
 impl Verify for AnySignature {
 	type Signer = sr25519::Public;
-	fn verify<L: Lazy<[u8]>>(&self, mut msg: L, signer: &sr25519::Public) -> bool {
-		let msg = msg.get();
-		sr25519::Signature::try_from(self.0.as_fixed_bytes().as_ref())
-			.map(|s| s.verify(msg, signer))
-			.unwrap_or(false) ||
-			ed25519::Signature::try_from(self.0.as_fixed_bytes().as_ref())
-				.map(|s| match ed25519::Public::from_slice(signer.as_ref()) {
-					Err(()) => false,
-					Ok(signer) => s.verify(msg, &signer),
-				})
-				.unwrap_or(false)
-	}
+	fn verify<L: Lazy<[u8]>>(&self, mut msg: L, signer: &sr25519::Public) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<sr25519::Signature> for AnySignature {
-	fn from(s: sr25519::Signature) -> Self {
-		Self(s.into())
-	}
+	fn from(s: sr25519::Signature) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ed25519::Signature> for AnySignature {
-	fn from(s: ed25519::Signature) -> Self {
-		Self(s.into())
-	}
+	fn from(s: ed25519::Signature) -> Self { unreachable!() 
+
+}
 }
 
 impl From<DispatchError> for DispatchOutcome {
-	fn from(err: DispatchError) -> Self {
-		Err(err)
-	}
+	fn from(err: DispatchError) -> Self { unreachable!() 
+
+}
 }
 
 /// This is the legacy return type of `Dispatchable`. It is still exposed for compatibility reasons.
@@ -593,12 +593,12 @@ pub enum TransactionalError {
 }
 
 impl From<TransactionalError> for &'static str {
-	fn from(e: TransactionalError) -> &'static str {
-		match e {
-			TransactionalError::LimitReached => "Too many transactional layers have been spawned",
-			TransactionalError::NoLayer => "A transactional layer was expected, but does not exist",
-		}
-	}
+	fn from(e: TransactionalError) -> &'static str { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<TransactionalError> for DispatchError {
@@ -674,14 +674,14 @@ where
 
 impl DispatchError {
 	/// Return the same error but without the attached message.
-	pub fn stripped(self) -> Self {
-		match self {
-			DispatchError::Module(ModuleError { index, error, message: Some(_) }) => {
-				DispatchError::Module(ModuleError { index, error, message: None })
-			},
-			m => m,
-		}
-	}
+	pub fn stripped(self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, E> From<E> for DispatchErrorWithPostInfo<T>
@@ -745,22 +745,22 @@ pub enum TokenError {
 }
 
 impl From<TokenError> for &'static str {
-	fn from(e: TokenError) -> &'static str {
-		match e {
-			TokenError::FundsUnavailable => "Funds are unavailable",
-			TokenError::OnlyProvider => "Account that must exist would die",
-			TokenError::BelowMinimum => "Account cannot exist with the funds that would be given",
-			TokenError::CannotCreate => "Account cannot be created",
-			TokenError::UnknownAsset => "The asset in question is unknown",
-			TokenError::Frozen => "Funds exist but are frozen",
-			TokenError::Unsupported => "Operation is not supported by the asset",
-			TokenError::CannotCreateHold => {
-				"Account cannot be created for recording amount on hold"
-			},
-			TokenError::NotExpendable => "Account that is desired to remain would die",
-			TokenError::Blocked => "Account cannot receive the assets",
-		}
-	}
+	fn from(e: TokenError) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<TokenError> for DispatchError {
@@ -770,106 +770,106 @@ impl From<TokenError> for DispatchError {
 }
 
 impl From<ArithmeticError> for DispatchError {
-	fn from(e: ArithmeticError) -> DispatchError {
-		Self::Arithmetic(e)
-	}
+	fn from(e: ArithmeticError) -> DispatchError { unreachable!() 
+
+}
 }
 
 impl From<TrieError> for DispatchError {
-	fn from(e: TrieError) -> DispatchError {
-		Self::Trie(e)
-	}
+	fn from(e: TrieError) -> DispatchError { unreachable!() 
+
+}
 }
 
 impl From<&'static str> for DispatchError {
-	fn from(err: &'static str) -> DispatchError {
-		Self::Other(err)
-	}
+	fn from(err: &'static str) -> DispatchError { unreachable!() 
+
+}
 }
 
 impl From<DispatchError> for &'static str {
-	fn from(err: DispatchError) -> &'static str {
-		use DispatchError::*;
-		match err {
-			Other(msg) => msg,
-			CannotLookup => "Cannot lookup",
-			BadOrigin => "Bad origin",
-			Module(ModuleError { message, .. }) => message.unwrap_or("Unknown module error"),
-			ConsumerRemaining => "Consumer remaining",
-			NoProviders => "No providers",
-			TooManyConsumers => "Too many consumers",
-			Token(e) => e.into(),
-			Arithmetic(e) => e.into(),
-			Transactional(e) => e.into(),
-			Exhausted => "Resources exhausted",
-			Corruption => "State corrupt",
-			Unavailable => "Resource unavailable",
-			RootNotAllowed => "Root not allowed",
-			Trie(e) => e.into(),
-		}
-	}
+	fn from(err: DispatchError) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> From<DispatchErrorWithPostInfo<T>> for &'static str
 where
 	T: Eq + PartialEq + Clone + Copy + Encode + Decode + traits::Printable,
 {
-	fn from(err: DispatchErrorWithPostInfo<T>) -> &'static str {
-		err.error.into()
-	}
+	fn from(err: DispatchErrorWithPostInfo<T>) -> &'static str { unreachable!() 
+
+}
 }
 
 impl traits::Printable for DispatchError {
-	fn print(&self) {
-		use DispatchError::*;
-		"DispatchError".print();
-		match self {
-			Other(err) => err.print(),
-			CannotLookup => "Cannot lookup".print(),
-			BadOrigin => "Bad origin".print(),
-			Module(ModuleError { index, error, message }) => {
-				index.print();
-				error.print();
-				if let Some(msg) = message {
-					msg.print();
-				}
-			},
-			ConsumerRemaining => "Consumer remaining".print(),
-			NoProviders => "No providers".print(),
-			TooManyConsumers => "Too many consumers".print(),
-			Token(e) => {
-				"Token error: ".print();
-				<&'static str>::from(*e).print();
-			},
-			Arithmetic(e) => {
-				"Arithmetic error: ".print();
-				<&'static str>::from(*e).print();
-			},
-			Transactional(e) => {
-				"Transactional error: ".print();
-				<&'static str>::from(*e).print();
-			},
-			Exhausted => "Resources exhausted".print(),
-			Corruption => "State corrupt".print(),
-			Unavailable => "Resource unavailable".print(),
-			RootNotAllowed => "Root not allowed".print(),
-			Trie(e) => {
-				"Trie error: ".print();
-				<&'static str>::from(*e).print();
-			},
-		}
-	}
+	fn print(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> traits::Printable for DispatchErrorWithPostInfo<T>
 where
 	T: Eq + PartialEq + Clone + Copy + Encode + Decode + traits::Printable,
 {
-	fn print(&self) {
-		self.error.print();
-		"PostInfo: ".print();
-		self.post_info.print();
-	}
+	fn print(&self) { unreachable!() 
+
+
+
+}
 }
 
 /// This type specifies the outcome of dispatching a call to a module.
@@ -917,23 +917,23 @@ pub fn verify_encoded_lazy<V: Verify, T: codec::Encode>(
 	sig: &V,
 	item: &T,
 	signer: &<V::Signer as IdentifyAccount>::AccountId,
-) -> bool {
-	// The `Lazy<T>` trait expresses something like `X: FnMut<Output = for<'a> &'a T>`.
-	// unfortunately this is a lifetime relationship that can't
-	// be expressed without generic associated types, better unification of HRTBs in type position,
-	// and some kind of integration into the Fn* traits.
-	struct LazyEncode<F> {
-		inner: F,
-		encoded: Option<Vec<u8>>,
-	}
+) -> bool { unreachable!() 
 
-	impl<F: Fn() -> Vec<u8>> traits::Lazy<[u8]> for LazyEncode<F> {
-		fn get(&mut self) -> &[u8] {
-			self.encoded.get_or_insert_with(&self.inner).as_slice()
-		}
-	}
 
-	sig.verify(LazyEncode { inner: || item.encode(), encoded: None }, signer)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Checks that `$x` is equal to `$y` with an error rate of `$error`.
@@ -1003,31 +1003,31 @@ impl TypeInfo for OpaqueExtrinsic {
 
 impl OpaqueExtrinsic {
 	/// Convert an encoded extrinsic to an `OpaqueExtrinsic`.
-	pub fn try_from_encoded_extrinsic(mut bytes: &[u8]) -> Result<Self, codec::Error> {
-		Self::decode(&mut bytes)
-	}
+	pub fn try_from_encoded_extrinsic(mut bytes: &[u8]) -> Result<Self, codec::Error> { unreachable!() 
+
+}
 
 	/// Convert an encoded extrinsic to an `OpaqueExtrinsic`.
 	#[deprecated = "Use `try_from_encoded_extrinsic()` instead"]
-	pub fn from_bytes(bytes: &[u8]) -> Result<Self, codec::Error> {
-		Self::try_from_encoded_extrinsic(bytes)
-	}
+	pub fn from_bytes(bytes: &[u8]) -> Result<Self, codec::Error> { unreachable!() 
+
+}
 
 	/// Create a new instance of `OpaqueExtrinsic` from a `Vec<u8>`.
-	pub fn from_blob(bytes: Vec<u8>) -> Self {
-		Self(bytes.into())
-	}
+	pub fn from_blob(bytes: Vec<u8>) -> Self { unreachable!() 
+
+}
 
 	/// Get the actual blob.
-	pub fn inner(&self) -> &[u8] {
-		&self.0
-	}
+	pub fn inner(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl LazyExtrinsic for OpaqueExtrinsic {
-	fn decode_unprefixed(data: &[u8]) -> Result<Self, codec::Error> {
-		Ok(Self(data.to_vec().into()))
-	}
+	fn decode_unprefixed(data: &[u8]) -> Result<Self, codec::Error> { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for OpaqueExtrinsic {
@@ -1037,9 +1037,9 @@ impl core::fmt::Debug for OpaqueExtrinsic {
 	}
 
 	#[cfg(not(feature = "std"))]
-	fn fmt(&self, _fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-		Ok(())
-	}
+	fn fmt(&self, _fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -1065,9 +1065,9 @@ impl<'a> ::serde::Deserialize<'a> for OpaqueExtrinsic {
 }
 
 impl traits::ExtrinsicLike for OpaqueExtrinsic {
-	fn is_bare(&self) -> bool {
-		false
-	}
+	fn is_bare(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Print something that implements `Printable` from the runtime.
@@ -1134,14 +1134,14 @@ pub enum ExtrinsicInclusionMode {
 pub struct OpaqueValue(Vec<u8>);
 impl OpaqueValue {
 	/// Create a new `OpaqueValue` using the given encoded representation.
-	pub fn new(inner: Vec<u8>) -> OpaqueValue {
-		OpaqueValue(inner)
-	}
+	pub fn new(inner: Vec<u8>) -> OpaqueValue { unreachable!() 
+
+}
 
 	/// Try to decode this `OpaqueValue` into the given concrete type.
-	pub fn decode<T: Decode>(&self) -> Option<T> {
-		Decode::decode(&mut &self.0[..]).ok()
-	}
+	pub fn decode<T: Decode>(&self) -> Option<T> { unreachable!() 
+
+}
 }
 
 // TODO: Remove in future versions and clean up `parse_str_literal` in `sp-version-proc-macro`

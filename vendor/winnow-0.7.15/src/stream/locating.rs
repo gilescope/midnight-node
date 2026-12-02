@@ -38,24 +38,24 @@ where
     I: Clone + Offset,
 {
     /// Wrap another Stream with span tracking
-    pub fn new(input: I) -> Self {
-        let initial = input.clone();
-        Self { initial, input }
-    }
+    pub fn new(input: I) -> Self { unreachable!() 
+
+
+}
 
     #[inline]
-    fn previous_token_end(&self) -> usize {
-        // Assumptions:
-        // - Index offsets is sufficient
-        // - Tokens are continuous
-        self.input.offset_from(&self.initial)
-    }
+    fn previous_token_end(&self) -> usize { unreachable!() 
+
+
+
+
+}
     #[inline]
-    fn current_token_start(&self) -> usize {
-        // Assumptions:
-        // - Index offsets is sufficient
-        self.input.offset_from(&self.initial)
-    }
+    fn current_token_start(&self) -> usize { unreachable!() 
+
+
+
+}
 }
 
 impl<I> LocatingSlice<I>
@@ -68,10 +68,10 @@ where
     /// input.
     #[doc(alias = "fseek")]
     #[inline]
-    pub fn reset_to_start(&mut self) {
-        let start = self.initial.checkpoint();
-        self.input.reset(&start);
-    }
+    pub fn reset_to_start(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<I> AsRef<I> for LocatingSlice<I> {
@@ -82,9 +82,9 @@ impl<I> AsRef<I> for LocatingSlice<I> {
 }
 
 impl<I: core::fmt::Debug> core::fmt::Debug for LocatingSlice<I> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.input.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I> core::ops::Deref for LocatingSlice<I> {
@@ -97,9 +97,9 @@ impl<I> core::ops::Deref for LocatingSlice<I> {
 }
 
 impl<I: core::fmt::Display> core::fmt::Display for LocatingSlice<I> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.input.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I> SliceLen for LocatingSlice<I>
@@ -184,9 +184,9 @@ impl<I: Stream> Stream for LocatingSlice<I> {
         self.input.raw()
     }
 
-    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.input.trace(f)
-    }
+    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I> Location for LocatingSlice<I>
@@ -234,14 +234,14 @@ where
     type PartialState = I::PartialState;
 
     #[inline]
-    fn complete(&mut self) -> Self::PartialState {
-        self.input.complete()
-    }
+    fn complete(&mut self) -> Self::PartialState { unreachable!() 
+
+}
 
     #[inline]
-    fn restore_partial(&mut self, state: Self::PartialState) {
-        self.input.restore_partial(state);
-    }
+    fn restore_partial(&mut self, state: Self::PartialState) { unreachable!() 
+
+}
 
     #[inline(always)]
     fn is_partial_supported() -> bool {

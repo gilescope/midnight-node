@@ -88,10 +88,10 @@ impl serde_core::ser::Serializer for KeySerializer<'_> {
 
 }
 
-    fn serialize_str(self, value: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-
-}
+    fn serialize_str(self, value: &str) -> Result<Self::Ok, Self::Error> {
+        self.dst.key(value)?;
+        Ok(())
+    }
 
     fn serialize_bytes(self, _value: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
 

@@ -188,12 +188,12 @@ impl TypeTrace for WasmValType {
 impl WasmValType {
     /// Is this a type that is represented as a `VMGcRef`?
     #[inline]
-    pub fn is_vmgcref_type(&self) -> bool {
-        match self {
-            WasmValType::Ref(r) => r.is_vmgcref_type(),
-            _ => false,
-        }
-    }
+    pub fn is_vmgcref_type(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Is this a type that is represented as a `VMGcRef` and is additionally
     /// not an `i31`?
@@ -283,9 +283,9 @@ impl WasmRefType {
 
     /// Is this a type that is represented as a `VMGcRef`?
     #[inline]
-    pub fn is_vmgcref_type(&self) -> bool {
-        self.heap_type.is_vmgcref_type()
-    }
+    pub fn is_vmgcref_type(&self) -> bool { unreachable!() 
+
+}
 
     /// Is this a type that is represented as a `VMGcRef` and is additionally
     /// not an `i31`?
@@ -336,9 +336,9 @@ pub enum EngineOrModuleTypeIndex {
 
 impl From<ModuleInternedTypeIndex> for EngineOrModuleTypeIndex {
     #[inline]
-    fn from(i: ModuleInternedTypeIndex) -> Self {
-        Self::Module(i)
-    }
+    fn from(i: ModuleInternedTypeIndex) -> Self { unreachable!() 
+
+}
 }
 
 impl From<VMSharedTypeIndex> for EngineOrModuleTypeIndex {
@@ -394,21 +394,21 @@ impl EngineOrModuleTypeIndex {
 }
 
     /// Get the underlying module-level type index, if any.
-    pub fn as_module_type_index(self) -> Option<ModuleInternedTypeIndex> {
-        match self {
-            Self::Module(e) => Some(e),
-            Self::RecGroup(_) | Self::Engine(_) => None,
-        }
-    }
+    pub fn as_module_type_index(self) -> Option<ModuleInternedTypeIndex> { unreachable!() 
+
+
+
+
+}
 
     /// Get the underlying module-level type index, or panic.
     #[track_caller]
-    pub fn unwrap_module_type_index(self) -> ModuleInternedTypeIndex {
-        match self.as_module_type_index() {
-            Some(x) => x,
-            None => panic!("`unwrap_module_type_index` on {self:?}"),
-        }
-    }
+    pub fn unwrap_module_type_index(self) -> ModuleInternedTypeIndex { unreachable!() 
+
+
+
+
+}
 
     /// Is this an recgroup-level type index?
     pub fn is_rec_group_type_index(self) -> bool { unreachable!() 
@@ -482,15 +482,15 @@ impl From<WasmHeapTopType> for WasmHeapType {
 
 impl From<WasmHeapBottomType> for WasmHeapType {
     #[inline]
-    fn from(value: WasmHeapBottomType) -> Self {
-        match value {
-            WasmHeapBottomType::NoExtern => Self::NoExtern,
-            WasmHeapBottomType::None => Self::None,
-            WasmHeapBottomType::NoFunc => Self::NoFunc,
-            WasmHeapBottomType::NoCont => Self::NoCont,
-            WasmHeapBottomType::NoExn => Self::NoExn,
-        }
-    }
+    fn from(value: WasmHeapBottomType) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for WasmHeapType {
@@ -575,9 +575,9 @@ impl WasmHeapType {
 
     /// Is this heap type the top of its type hierarchy?
     #[inline]
-    pub fn is_top(&self) -> bool {
-        *self == Self::from(self.top())
-    }
+    pub fn is_top(&self) -> bool { unreachable!() 
+
+}
 
     /// Get this type's top type.
     #[inline]
@@ -610,38 +610,38 @@ impl WasmHeapType {
 
     /// Is this heap type the bottom of its type hierarchy?
     #[inline]
-    pub fn is_bottom(&self) -> bool {
-        *self == Self::from(self.bottom())
-    }
+    pub fn is_bottom(&self) -> bool { unreachable!() 
+
+}
 
     /// Get this type's bottom type.
     #[inline]
-    pub fn bottom(&self) -> WasmHeapBottomType {
-        match self {
-            WasmHeapType::Extern | WasmHeapType::NoExtern => WasmHeapBottomType::NoExtern,
+    pub fn bottom(&self) -> WasmHeapBottomType { unreachable!() 
 
-            WasmHeapType::Func | WasmHeapType::ConcreteFunc(_) | WasmHeapType::NoFunc => {
-                WasmHeapBottomType::NoFunc
-            }
 
-            WasmHeapType::Cont | WasmHeapType::ConcreteCont(_) | WasmHeapType::NoCont => {
-                WasmHeapBottomType::NoCont
-            }
 
-            WasmHeapType::Exn | WasmHeapType::ConcreteExn(_) | WasmHeapType::NoExn => {
-                WasmHeapBottomType::NoExn
-            }
 
-            WasmHeapType::Any
-            | WasmHeapType::Eq
-            | WasmHeapType::I31
-            | WasmHeapType::Array
-            | WasmHeapType::ConcreteArray(_)
-            | WasmHeapType::Struct
-            | WasmHeapType::ConcreteStruct(_)
-            | WasmHeapType::None => WasmHeapBottomType::None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A top heap type.
@@ -831,9 +831,9 @@ impl fmt::Display for WasmContType {
 
 impl WasmContType {
     /// Constructs a new continuation type.
-    pub fn new(idx: EngineOrModuleTypeIndex) -> Self {
-        WasmContType(idx)
-    }
+    pub fn new(idx: EngineOrModuleTypeIndex) -> Self { unreachable!() 
+
+}
 
     /// Returns the (module interned) index to the underlying function type.
     pub fn unwrap_module_type_index(self) -> ModuleInternedTypeIndex { unreachable!() 
@@ -1801,34 +1801,34 @@ impl ConstExpr {
     /// indices that appeared in `ref.func` instructions, if any.
     pub fn from_wasmparser(
         expr: wasmparser::ConstExpr<'_>,
-    ) -> WasmResult<(Self, SmallVec<[FuncIndex; 1]>)> {
-        let mut iter = expr
-            .get_operators_reader()
-            .into_iter_with_offsets()
-            .peekable();
+    ) -> WasmResult<(Self, SmallVec<[FuncIndex; 1]>)> { unreachable!() 
 
-        let mut ops = SmallVec::<[ConstOp; 2]>::new();
-        let mut escaped = SmallVec::<[FuncIndex; 1]>::new();
-        while let Some(res) = iter.next() {
-            let (op, offset) = res?;
 
-            // If we reach an `end` instruction, and there are no more
-            // instructions after that, then we are done reading this const
-            // expression.
-            if matches!(op, wasmparser::Operator::End) && iter.peek().is_none() {
-                break;
-            }
 
-            // Track any functions that appear in `ref.func` so that callers can
-            // make sure to flag them as escaping.
-            if let wasmparser::Operator::RefFunc { function_index } = &op {
-                escaped.push(FuncIndex::from_u32(*function_index));
-            }
 
-            ops.push(ConstOp::from_wasmparser(op, offset)?);
-        }
-        Ok((Self { ops }, escaped))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the opcodes that make up this const expression.
     pub fn ops(&self) -> &[ConstOp] {
@@ -1905,52 +1905,52 @@ pub enum ConstOp {
 
 impl ConstOp {
     /// Convert a `wasmparser::Operator` to a `ConstOp`.
-    pub fn from_wasmparser(op: wasmparser::Operator<'_>, offset: usize) -> WasmResult<Self> {
-        use wasmparser::Operator as O;
-        Ok(match op {
-            O::I32Const { value } => Self::I32Const(value),
-            O::I64Const { value } => Self::I64Const(value),
-            O::F32Const { value } => Self::F32Const(value.bits()),
-            O::F64Const { value } => Self::F64Const(value.bits()),
-            O::V128Const { value } => Self::V128Const(u128::from_le_bytes(*value.bytes())),
-            O::RefNull { hty: _ } => Self::RefNull,
-            O::RefFunc { function_index } => Self::RefFunc(FuncIndex::from_u32(function_index)),
-            O::GlobalGet { global_index } => Self::GlobalGet(GlobalIndex::from_u32(global_index)),
-            O::RefI31 => Self::RefI31,
-            O::I32Add => Self::I32Add,
-            O::I32Sub => Self::I32Sub,
-            O::I32Mul => Self::I32Mul,
-            O::I64Add => Self::I64Add,
-            O::I64Sub => Self::I64Sub,
-            O::I64Mul => Self::I64Mul,
-            O::StructNew { struct_type_index } => Self::StructNew {
-                struct_type_index: TypeIndex::from_u32(struct_type_index),
-            },
-            O::StructNewDefault { struct_type_index } => Self::StructNewDefault {
-                struct_type_index: TypeIndex::from_u32(struct_type_index),
-            },
-            O::ArrayNew { array_type_index } => Self::ArrayNew {
-                array_type_index: TypeIndex::from_u32(array_type_index),
-            },
-            O::ArrayNewDefault { array_type_index } => Self::ArrayNewDefault {
-                array_type_index: TypeIndex::from_u32(array_type_index),
-            },
-            O::ArrayNewFixed {
-                array_type_index,
-                array_size,
-            } => Self::ArrayNewFixed {
-                array_type_index: TypeIndex::from_u32(array_type_index),
-                array_size,
-            },
-            O::ExternConvertAny => Self::ExternConvertAny,
-            O::AnyConvertExtern => Self::AnyConvertExtern,
-            op => {
-                return Err(wasm_unsupported!(
-                    "unsupported opcode in const expression at offset {offset:#x}: {op:?}",
-                ));
-            }
-        })
-    }
+    pub fn from_wasmparser(op: wasmparser::Operator<'_>, offset: usize) -> WasmResult<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The type that can be used to index into [Memory] and [Table].
@@ -2141,20 +2141,20 @@ impl Memory {
     /// In this situation all computable addresses fall within the reserved
     /// space (modulo static offsets factoring in guard pages) so bounds checks
     /// may be elidable.
-    pub fn can_elide_bounds_check(&self, tunables: &Tunables, host_page_size_log2: u8) -> bool {
-        self.can_use_virtual_memory(tunables, host_page_size_log2)
-            && self.idx_type == IndexType::I32
-            && tunables.memory_reservation >= (1 << 32)
-    }
+    pub fn can_elide_bounds_check(&self, tunables: &Tunables, host_page_size_log2: u8) -> bool { unreachable!() 
+
+
+
+}
 
     /// Returns the static size of this heap in bytes at runtime, if available.
     ///
     /// This is only computable when the minimum size equals the maximum size.
-    pub fn static_heap_size(&self) -> Option<u64> {
-        let min = self.minimum_byte_size().ok()?;
-        let max = self.maximum_byte_size().ok()?;
-        if min == max { Some(min) } else { None }
-    }
+    pub fn static_heap_size(&self) -> Option<u64> { unreachable!() 
+
+
+
+}
 
     /// Returns whether or not the base pointer of this memory is allowed to be
     /// relocated at runtime.
@@ -2202,27 +2202,27 @@ impl fmt::Display for SizeOverflow {
 impl core::error::Error for SizeOverflow {}
 
 impl From<wasmparser::MemoryType> for Memory {
-    fn from(ty: wasmparser::MemoryType) -> Memory {
-        let idx_type = match ty.memory64 {
-            false => IndexType::I32,
-            true => IndexType::I64,
-        };
-        let limits = Limits {
-            min: ty.initial,
-            max: ty.maximum,
-        };
-        let page_size_log2 = u8::try_from(ty.page_size_log2.unwrap_or(16)).unwrap();
-        debug_assert!(
-            page_size_log2 == 16 || page_size_log2 == 0,
-            "invalid page_size_log2: {page_size_log2}; must be 16 or 0"
-        );
-        Memory {
-            idx_type,
-            limits,
-            shared: ty.shared,
-            page_size_log2,
-        }
-    }
+    fn from(ty: wasmparser::MemoryType) -> Memory { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// WebAssembly exception and control tag.
@@ -2252,158 +2252,158 @@ impl TypeTrace for Tag {
 #[expect(missing_docs, reason = "self-describing functions")]
 pub trait TypeConvert {
     /// Converts a wasmparser table type into a wasmtime type
-    fn convert_global_type(&self, ty: &wasmparser::GlobalType) -> WasmResult<Global> {
-        Ok(Global {
-            wasm_ty: self.convert_valtype(ty.content_type)?,
-            mutability: ty.mutable,
-        })
-    }
+    fn convert_global_type(&self, ty: &wasmparser::GlobalType) -> WasmResult<Global> { unreachable!() 
+
+
+
+
+}
 
     /// Converts a wasmparser table type into a wasmtime type
-    fn convert_table_type(&self, ty: &wasmparser::TableType) -> WasmResult<Table> {
-        let idx_type = match ty.table64 {
-            false => IndexType::I32,
-            true => IndexType::I64,
-        };
-        let limits = Limits {
-            min: ty.initial,
-            max: ty.maximum,
-        };
-        Ok(Table {
-            idx_type,
-            limits,
-            ref_type: self.convert_ref_type(ty.element_type)?,
-        })
-    }
+    fn convert_table_type(&self, ty: &wasmparser::TableType) -> WasmResult<Table> { unreachable!() 
 
-    fn convert_sub_type(&self, ty: &wasmparser::SubType) -> WasmResult<WasmSubType> {
-        Ok(WasmSubType {
-            is_final: ty.is_final,
-            supertype: ty.supertype_idx.map(|i| self.lookup_type_index(i.unpack())),
-            composite_type: self.convert_composite_type(&ty.composite_type)?,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn convert_sub_type(&self, ty: &wasmparser::SubType) -> WasmResult<WasmSubType> { unreachable!() 
+
+
+
+
+
+}
 
     fn convert_composite_type(
         &self,
         ty: &wasmparser::CompositeType,
-    ) -> WasmResult<WasmCompositeType> {
-        let inner = match &ty.inner {
-            wasmparser::CompositeInnerType::Func(f) => {
-                WasmCompositeInnerType::Func(self.convert_func_type(f)?)
-            }
-            wasmparser::CompositeInnerType::Array(a) => {
-                WasmCompositeInnerType::Array(self.convert_array_type(a)?)
-            }
-            wasmparser::CompositeInnerType::Struct(s) => {
-                WasmCompositeInnerType::Struct(self.convert_struct_type(s)?)
-            }
-            wasmparser::CompositeInnerType::Cont(c) => {
-                WasmCompositeInnerType::Cont(self.convert_cont_type(c))
-            }
-        };
-        Ok(WasmCompositeType {
-            inner,
-            shared: ty.shared,
-        })
-    }
+    ) -> WasmResult<WasmCompositeType> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a wasmparser continuation type to a wasmtime type
-    fn convert_cont_type(&self, ty: &wasmparser::ContType) -> WasmContType {
-        if let WasmHeapType::ConcreteFunc(sigidx) = self.lookup_heap_type(ty.0.unpack()) {
-            WasmContType::new(sigidx)
-        } else {
-            panic!("Failed to extract signature index for continuation type.")
-        }
-    }
+    fn convert_cont_type(&self, ty: &wasmparser::ContType) -> WasmContType { unreachable!() 
 
-    fn convert_struct_type(&self, ty: &wasmparser::StructType) -> WasmResult<WasmStructType> {
-        Ok(WasmStructType {
-            fields: ty
-                .fields
-                .iter()
-                .map(|f| self.convert_field_type(f))
-                .collect::<WasmResult<_>>()?,
-        })
-    }
 
-    fn convert_array_type(&self, ty: &wasmparser::ArrayType) -> WasmResult<WasmArrayType> {
-        Ok(WasmArrayType(self.convert_field_type(&ty.0)?))
-    }
 
-    fn convert_field_type(&self, ty: &wasmparser::FieldType) -> WasmResult<WasmFieldType> {
-        Ok(WasmFieldType {
-            element_type: self.convert_storage_type(&ty.element_type)?,
-            mutable: ty.mutable,
-        })
-    }
 
-    fn convert_storage_type(&self, ty: &wasmparser::StorageType) -> WasmResult<WasmStorageType> {
-        Ok(match ty {
-            wasmparser::StorageType::I8 => WasmStorageType::I8,
-            wasmparser::StorageType::I16 => WasmStorageType::I16,
-            wasmparser::StorageType::Val(v) => WasmStorageType::Val(self.convert_valtype(*v)?),
-        })
-    }
+
+}
+
+    fn convert_struct_type(&self, ty: &wasmparser::StructType) -> WasmResult<WasmStructType> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn convert_array_type(&self, ty: &wasmparser::ArrayType) -> WasmResult<WasmArrayType> { unreachable!() 
+
+}
+
+    fn convert_field_type(&self, ty: &wasmparser::FieldType) -> WasmResult<WasmFieldType> { unreachable!() 
+
+
+
+
+}
+
+    fn convert_storage_type(&self, ty: &wasmparser::StorageType) -> WasmResult<WasmStorageType> { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts a wasmparser function type to a wasmtime type
-    fn convert_func_type(&self, ty: &wasmparser::FuncType) -> WasmResult<WasmFuncType> {
-        let params = ty
-            .params()
-            .iter()
-            .map(|t| self.convert_valtype(*t))
-            .collect::<WasmResult<_>>()?;
-        let results = ty
-            .results()
-            .iter()
-            .map(|t| self.convert_valtype(*t))
-            .collect::<WasmResult<_>>()?;
-        Ok(WasmFuncType::new(params, results))
-    }
+    fn convert_func_type(&self, ty: &wasmparser::FuncType) -> WasmResult<WasmFuncType> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a wasmparser value type to a wasmtime type
-    fn convert_valtype(&self, ty: wasmparser::ValType) -> WasmResult<WasmValType> {
-        Ok(match ty {
-            wasmparser::ValType::I32 => WasmValType::I32,
-            wasmparser::ValType::I64 => WasmValType::I64,
-            wasmparser::ValType::F32 => WasmValType::F32,
-            wasmparser::ValType::F64 => WasmValType::F64,
-            wasmparser::ValType::V128 => WasmValType::V128,
-            wasmparser::ValType::Ref(t) => WasmValType::Ref(self.convert_ref_type(t)?),
-        })
-    }
+    fn convert_valtype(&self, ty: wasmparser::ValType) -> WasmResult<WasmValType> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Converts a wasmparser reference type to a wasmtime type
-    fn convert_ref_type(&self, ty: wasmparser::RefType) -> WasmResult<WasmRefType> {
-        Ok(WasmRefType {
-            nullable: ty.is_nullable(),
-            heap_type: self.convert_heap_type(ty.heap_type())?,
-        })
-    }
+    fn convert_ref_type(&self, ty: wasmparser::RefType) -> WasmResult<WasmRefType> { unreachable!() 
+
+
+
+
+}
 
     /// Converts a wasmparser heap type to a wasmtime type
-    fn convert_heap_type(&self, ty: wasmparser::HeapType) -> WasmResult<WasmHeapType> {
-        Ok(match ty {
-            wasmparser::HeapType::Concrete(i) => self.lookup_heap_type(i),
-            wasmparser::HeapType::Abstract { ty, shared: false } => match ty {
-                wasmparser::AbstractHeapType::Extern => WasmHeapType::Extern,
-                wasmparser::AbstractHeapType::NoExtern => WasmHeapType::NoExtern,
-                wasmparser::AbstractHeapType::Func => WasmHeapType::Func,
-                wasmparser::AbstractHeapType::NoFunc => WasmHeapType::NoFunc,
-                wasmparser::AbstractHeapType::Any => WasmHeapType::Any,
-                wasmparser::AbstractHeapType::Eq => WasmHeapType::Eq,
-                wasmparser::AbstractHeapType::I31 => WasmHeapType::I31,
-                wasmparser::AbstractHeapType::Array => WasmHeapType::Array,
-                wasmparser::AbstractHeapType::Struct => WasmHeapType::Struct,
-                wasmparser::AbstractHeapType::None => WasmHeapType::None,
-                wasmparser::AbstractHeapType::Cont => WasmHeapType::Cont,
-                wasmparser::AbstractHeapType::NoCont => WasmHeapType::NoCont,
-                wasmparser::AbstractHeapType::Exn => WasmHeapType::Exn,
-                wasmparser::AbstractHeapType::NoExn => WasmHeapType::NoExn,
-            },
-            _ => return Err(wasm_unsupported!("unsupported heap type {ty:?}")),
-        })
-    }
+    fn convert_heap_type(&self, ty: wasmparser::HeapType) -> WasmResult<WasmHeapType> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts the specified type index from a heap type into a canonicalized
     /// heap type.

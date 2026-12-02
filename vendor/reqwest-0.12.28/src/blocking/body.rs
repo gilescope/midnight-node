@@ -168,18 +168,18 @@ impl Kind {
 
 impl From<Vec<u8>> for Body {
     #[inline]
-    fn from(v: Vec<u8>) -> Body {
-        Body {
-            kind: Kind::Bytes(v.into()),
-        }
-    }
+    fn from(v: Vec<u8>) -> Body { unreachable!() 
+
+
+
+}
 }
 
 impl From<String> for Body {
     #[inline]
-    fn from(s: String) -> Body {
-        s.into_bytes().into()
-    }
+    fn from(s: String) -> Body { unreachable!() 
+
+}
 }
 
 impl From<&'static [u8]> for Body {
@@ -264,92 +264,92 @@ pub(crate) struct Sender {
 struct Abort;
 
 impl fmt::Display for Abort {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("abort request body")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for Abort {}
 
-async fn send_future(sender: Sender) -> Result<(), crate::Error> {
-    use bytes::{BufMut, BytesMut};
-    use futures_util::SinkExt;
-    use std::cmp;
+async fn send_future(sender: Sender) -> Result<(), crate::Error> { unreachable!() 
 
-    let con_len = sender.body.1;
-    let cap = cmp::min(sender.body.1.unwrap_or(8192), 8192);
-    let mut written = 0;
-    let mut buf = BytesMut::zeroed(cap as usize);
-    buf.clear();
-    let mut body = sender.body.0;
-    // Put in an option so that it can be consumed on error to call abort()
-    let mut tx = Some(sender.tx);
 
-    loop {
-        if Some(written) == con_len {
-            // Written up to content-length, so stop.
-            return Ok(());
-        }
 
-        // The input stream is read only if the buffer is empty so
-        // that there is only one read in the buffer at any time.
-        //
-        // We need to know whether there is any data to send before
-        // we check the transmission channel (with poll_ready below)
-        // because sometimes the receiver disappears as soon as it
-        // considers the data is completely transmitted, which may
-        // be true.
-        //
-        // The use case is a web server that closes its
-        // input stream as soon as the data received is valid JSON.
-        // This behaviour is questionable, but it exists and the
-        // fact is that there is actually no remaining data to read.
-        if buf.is_empty() {
-            if buf.capacity() == buf.len() {
-                buf.reserve(8192);
-                // zero out the reserved memory
-                let uninit = buf.spare_capacity_mut();
-                let uninit_len = uninit.len();
-                unsafe {
-                    ptr::write_bytes(uninit.as_mut_ptr().cast::<u8>(), 0, uninit_len);
-                }
-            }
 
-            let bytes = unsafe {
-                mem::transmute::<&mut [MaybeUninit<u8>], &mut [u8]>(buf.spare_capacity_mut())
-            };
-            match body.read(bytes) {
-                Ok(0) => {
-                    // The buffer was empty and nothing's left to
-                    // read. Return.
-                    return Ok(());
-                }
-                Ok(n) => unsafe {
-                    buf.advance_mut(n);
-                },
-                Err(e) => {
-                    let _ = tx
-                        .take()
-                        .expect("tx only taken on error")
-                        .clone()
-                        .try_send(Err(Abort));
-                    return Err(crate::error::body(e));
-                }
-            }
-        }
 
-        // The only way to get here is when the buffer is not empty.
-        // We can check the transmission channel
 
-        let buf_len = buf.len() as u64;
-        tx.as_mut()
-            .expect("tx only taken on error")
-            .send(Ok(buf.split().freeze()))
-            .await
-            .map_err(crate::error::body)?;
 
-        written += buf_len;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Sender {

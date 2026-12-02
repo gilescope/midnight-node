@@ -16,8 +16,8 @@ pub(crate) const END_FIELD: &str = "$__serde_spanned_private_end";
 #[cfg(feature = "serde")]
 pub(crate) const VALUE_FIELD: &str = "$__serde_spanned_private_value";
 #[cfg(feature = "serde")]
-pub(crate) fn is_spanned(name: &'static str) -> bool {
-    name == NAME
+pub(crate) fn is_spanned(name: &'static str) -> bool { unreachable!() 
+
 }
 
 /// A spanned value, indicating the range at which it is defined in the source.
@@ -98,9 +98,9 @@ impl<T> Spanned<T> {
     }
 
     /// Returns a reference to the contained value.
-    pub fn get_ref(&self) -> &T {
-        &self.value
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the contained value.
     pub fn get_mut(&mut self) -> &mut T {

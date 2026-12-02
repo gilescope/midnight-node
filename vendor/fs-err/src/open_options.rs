@@ -15,10 +15,10 @@ impl OpenOptions {
     /// Sets the option for read access.
     ///
     /// Wrapper for [`std::fs::OpenOptions::read`](https://doc.rust-lang.org/std/fs/struct.OpenOptions.html#method.read)
-    pub fn read(&mut self, read: bool) -> &mut Self {
-        self.0.read(read);
-        self
-    }
+    pub fn read(&mut self, read: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the option for write access.
     ///
@@ -31,10 +31,10 @@ impl OpenOptions {
     /// Sets the option for the append mode.
     ///
     /// Wrapper for [`std::fs::OpenOptions::append`](https://doc.rust-lang.org/std/fs/struct.OpenOptions.html#method.append)
-    pub fn append(&mut self, append: bool) -> &mut Self {
-        self.0.append(append);
-        self
-    }
+    pub fn append(&mut self, append: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the option for truncating a previous file.
     ///
@@ -55,10 +55,10 @@ impl OpenOptions {
     /// Sets the option to create a new file, failing if it already exists.
     ///
     /// Wrapper for [`std::fs::OpenOptions::create_new`](https://doc.rust-lang.org/std/fs/struct.OpenOptions.html#method.create_new)
-    pub fn create_new(&mut self, create_new: bool) -> &mut Self {
-        self.0.create_new(create_new);
-        self
-    }
+    pub fn create_new(&mut self, create_new: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Opens a file at `path` with the options specified by `self`.
     ///
@@ -80,9 +80,9 @@ impl OpenOptions {
 /// [`std::fs::OpenOptions`](https://doc.rust-lang.org/stable/std/fs/struct.OpenOptions.html).
 impl OpenOptions {
     /// Constructs `Self` from [`std::fs::OpenOptions`](https://doc.rust-lang.org/stable/std/fs/struct.OpenOptions.html)
-    pub fn from_options(options: fs::OpenOptions) -> Self {
-        Self(options)
-    }
+    pub fn from_options(options: fs::OpenOptions) -> Self { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying [`std::fs::OpenOptions`](https://doc.rust-lang.org/stable/std/fs/struct.OpenOptions.html).
     ///
@@ -95,9 +95,9 @@ impl OpenOptions {
     ///
     /// This allows you to change settings that don't yet have wrappers in fs-err.
     /// Note that calling `open()` on this reference will NOT give you the improved errors from fs-err.
-    pub fn options_mut(&mut self) -> &mut fs::OpenOptions {
-        &mut self.0
-    }
+    pub fn options_mut(&mut self) -> &mut fs::OpenOptions { unreachable!() 
+
+}
 }
 
 #[cfg(unix)]

@@ -20,9 +20,9 @@ pub trait Zero: Sized + Add<Self, Output = Self> {
     fn zero() -> Self;
 
     /// Sets `self` to the additive identity element of `Self`, `0`.
-    fn set_zero(&mut self) {
-        *self = Zero::zero();
-    }
+    fn set_zero(&mut self) { unreachable!() 
+
+}
 
     /// Returns `true` if `self` is equal to the additive identity.
     fn is_zero(&self) -> bool;
@@ -75,17 +75,17 @@ impl<T: Zero> Zero for Wrapping<T>
 where
     Wrapping<T>: Add<Output = Wrapping<T>>,
 {
-    fn is_zero(&self) -> bool {
-        self.0.is_zero()
-    }
+    fn is_zero(&self) -> bool { unreachable!() 
 
-    fn set_zero(&mut self) {
-        self.0.set_zero();
-    }
+}
 
-    fn zero() -> Self {
-        Wrapping(T::zero())
-    }
+    fn set_zero(&mut self) { unreachable!() 
+
+}
+
+    fn zero() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ConstZero> ConstZero for Wrapping<T>
@@ -115,9 +115,9 @@ pub trait One: Sized + Mul<Self, Output = Self> {
     fn one() -> Self;
 
     /// Sets `self` to the multiplicative identity element of `Self`, `1`.
-    fn set_one(&mut self) {
-        *self = One::one();
-    }
+    fn set_one(&mut self) { unreachable!() 
+
+}
 
     /// Returns `true` if `self` is equal to the multiplicative identity.
     ///
@@ -128,9 +128,9 @@ pub trait One: Sized + Mul<Self, Output = Self> {
     fn is_one(&self) -> bool
     where
         Self: PartialEq,
-    {
-        *self == Self::one()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Defines an associated constant representing the multiplicative identity
@@ -180,13 +180,13 @@ impl<T: One> One for Wrapping<T>
 where
     Wrapping<T>: Mul<Output = Wrapping<T>>,
 {
-    fn set_one(&mut self) {
-        self.0.set_one();
-    }
+    fn set_one(&mut self) { unreachable!() 
 
-    fn one() -> Self {
-        Wrapping(T::one())
-    }
+}
+
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ConstOne> ConstOne for Wrapping<T>

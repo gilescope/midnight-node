@@ -39,9 +39,9 @@ impl MulAdd<f32, f32> for f32 {
     type Output = Self;
 
     #[inline]
-    fn mul_add(self, a: Self, b: Self) -> Self::Output {
-        <Self as crate::Float>::mul_add(self, a, b)
-    }
+    fn mul_add(self, a: Self, b: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "libm"))]
@@ -49,9 +49,9 @@ impl MulAdd<f64, f64> for f64 {
     type Output = Self;
 
     #[inline]
-    fn mul_add(self, a: Self, b: Self) -> Self::Output {
-        <Self as crate::Float>::mul_add(self, a, b)
-    }
+    fn mul_add(self, a: Self, b: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 macro_rules! mul_add_impl {
@@ -73,17 +73,17 @@ mul_add_impl!(MulAdd for usize u8 u16 u32 u64 u128);
 #[cfg(any(feature = "std", feature = "libm"))]
 impl MulAddAssign<f32, f32> for f32 {
     #[inline]
-    fn mul_add_assign(&mut self, a: Self, b: Self) {
-        *self = <Self as crate::Float>::mul_add(*self, a, b)
-    }
+    fn mul_add_assign(&mut self, a: Self, b: Self) { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "libm"))]
 impl MulAddAssign<f64, f64> for f64 {
     #[inline]
-    fn mul_add_assign(&mut self, a: Self, b: Self) {
-        *self = <Self as crate::Float>::mul_add(*self, a, b)
-    }
+    fn mul_add_assign(&mut self, a: Self, b: Self) { unreachable!() 
+
+}
 }
 
 macro_rules! mul_add_assign_impl {

@@ -145,13 +145,13 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     }
 
     /// Borrow the inner limbs as a mutable array of [`Word`]s.
-    pub fn as_words_mut(&mut self) -> &mut [Word; LIMBS] {
-        // SAFETY: `Limb` is a `repr(transparent)` newtype for `Word`
-        #[allow(trivial_casts, unsafe_code)]
-        unsafe {
-            &mut *((&mut self.limbs as *mut _) as *mut [Word; LIMBS])
-        }
-    }
+    pub fn as_words_mut(&mut self) -> &mut [Word; LIMBS] { unreachable!() 
+
+
+
+
+
+}
 
     /// Borrow the limbs of this [`Uint`].
     pub const fn as_limbs(&self) -> &[Limb; LIMBS] {
@@ -159,9 +159,9 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     }
 
     /// Borrow the limbs of this [`Uint`] mutably.
-    pub fn as_limbs_mut(&mut self) -> &mut [Limb; LIMBS] {
-        &mut self.limbs
-    }
+    pub fn as_limbs_mut(&mut self) -> &mut [Limb; LIMBS] { unreachable!() 
+
+}
 
     /// Convert this [`Uint`] into its inner limbs.
     pub const fn to_limbs(self) -> [Limb; LIMBS] {
@@ -176,39 +176,39 @@ impl<const LIMBS: usize> AsRef<[Word; LIMBS]> for Uint<LIMBS> {
 }
 
 impl<const LIMBS: usize> AsMut<[Word; LIMBS]> for Uint<LIMBS> {
-    fn as_mut(&mut self) -> &mut [Word; LIMBS] {
-        self.as_words_mut()
-    }
+    fn as_mut(&mut self) -> &mut [Word; LIMBS] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AsRef<[Limb]> for Uint<LIMBS> {
-    fn as_ref(&self) -> &[Limb] {
-        self.as_limbs()
-    }
+    fn as_ref(&self) -> &[Limb] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AsMut<[Limb]> for Uint<LIMBS> {
-    fn as_mut(&mut self) -> &mut [Limb] {
-        self.as_limbs_mut()
-    }
+    fn as_mut(&mut self) -> &mut [Limb] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> ConditionallySelectable for Uint<LIMBS> {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        let mut limbs = [Limb::ZERO; LIMBS];
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
 
-        for i in 0..LIMBS {
-            limbs[i] = Limb::conditional_select(&a.limbs[i], &b.limbs[i], choice);
-        }
 
-        Self { limbs }
-    }
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> Default for Uint<LIMBS> {
-    fn default() -> Self {
-        Self::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Integer for Uint<LIMBS> {
@@ -218,12 +218,12 @@ impl<const LIMBS: usize> Integer for Uint<LIMBS> {
     const BYTES: usize = Self::BYTES;
     const LIMBS: usize = Self::LIMBS;
 
-    fn is_odd(&self) -> Choice {
-        self.limbs
-            .first()
-            .map(|limb| limb.is_odd())
-            .unwrap_or_else(|| Choice::from(0))
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> Zero for Uint<LIMBS> {
@@ -236,33 +236,33 @@ impl<const LIMBS: usize> Bounded for Uint<LIMBS> {
 }
 
 impl<const LIMBS: usize> fmt::Debug for Uint<LIMBS> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Uint(0x{self:X})")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> fmt::Display for Uint<LIMBS> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::UpperHex::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> fmt::LowerHex for Uint<LIMBS> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for limb in self.limbs.iter().rev() {
-            fmt::LowerHex::fmt(limb, f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> fmt::UpperHex for Uint<LIMBS> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for limb in self.limbs.iter().rev() {
-            fmt::UpperHex::fmt(limb, f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -273,12 +273,12 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let mut buffer = Self::ZERO.to_le_bytes();
-        serdect::array::deserialize_hex_or_bin(buffer.as_mut(), deserializer)?;
+    { unreachable!() 
 
-        Ok(Self::from_le_bytes(buffer))
-    }
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -289,9 +289,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serdect::array::serialize_hex_lower_or_bin(&Encoding::to_le_bytes(self), serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]

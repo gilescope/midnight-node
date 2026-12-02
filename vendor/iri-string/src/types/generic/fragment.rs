@@ -1,7 +1,7 @@
 //! Fragment string.
 
 use crate::spec::Spec;
-use crate::validate::{fragment, Error};
+use crate::validate::{fragment, Error, ErrorKind};
 
 define_custom_string_slice! {
     /// A borrowed slice of an IRI fragment (i.e. after the first `#` character).

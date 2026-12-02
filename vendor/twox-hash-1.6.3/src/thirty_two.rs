@@ -38,14 +38,14 @@ pub struct XxHash32 {
 }
 
 impl XxCore {
-    fn with_seed(seed: u32) -> XxCore {
-        XxCore {
-            v1: seed.wrapping_add(PRIME_1).wrapping_add(PRIME_2),
-            v2: seed.wrapping_add(PRIME_2),
-            v3: seed,
-            v4: seed.wrapping_sub(PRIME_1),
-        }
-    }
+    fn with_seed(seed: u32) -> XxCore { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline(always)]
     fn ingest_chunks<I>(&mut self, values: I)
@@ -102,13 +102,13 @@ impl XxCore {
 }
 
 impl core::fmt::Debug for XxCore {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> Result<(), core::fmt::Error> {
-        write!(
-            f,
-            "XxCore {{ {:016x} {:016x} {:016x} {:016x} }}",
-            self.v1, self.v2, self.v3, self.v4
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg_attr(feature = "serialize", derive(Serialize, Deserialize))]
@@ -127,144 +127,144 @@ struct Buffer {
 }
 
 impl Buffer {
-    fn data(&self) -> &[u8] {
-        &self.data.0[..self.len]
-    }
+    fn data(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Consumes as much of the parameter as it can, returning the unused part.
-    fn consume<'a>(&mut self, data: &'a [u8]) -> &'a [u8] {
-        let to_use = cmp::min(self.available(), data.len());
-        let (data, remaining) = data.split_at(to_use);
-        self.data.0[self.len..][..to_use].copy_from_slice(data);
-        self.len += to_use;
-        remaining
-    }
+    fn consume<'a>(&mut self, data: &'a [u8]) -> &'a [u8] { unreachable!() 
 
-    fn set_data(&mut self, data: &[u8]) {
-        debug_assert!(self.is_empty());
-        debug_assert!(data.len() < CHUNK_SIZE);
-        self.data.0[..data.len()].copy_from_slice(data);
-        self.len = data.len();
-    }
 
-    fn available(&self) -> usize {
-        CHUNK_SIZE - self.len
-    }
 
-    fn is_empty(&self) -> bool {
-        self.len == 0
-    }
 
-    fn is_full(&self) -> bool {
-        self.len == CHUNK_SIZE
-    }
+
+}
+
+    fn set_data(&mut self, data: &[u8]) { unreachable!() 
+
+
+
+
+}
+
+    fn available(&self) -> usize { unreachable!() 
+
+}
+
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
+
+    fn is_full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl XxHash32 {
     /// Constructs the hash with an initial seed
-    pub fn with_seed(seed: u32) -> XxHash32 {
-        XxHash32 {
-            total_len: 0,
-            seed,
-            core: XxCore::with_seed(seed),
-            buffer: Buffer::default(),
-        }
-    }
+    pub fn with_seed(seed: u32) -> XxHash32 { unreachable!() 
 
-    pub(crate) fn write(&mut self, bytes: &[u8]) {
-        let remaining = self.maybe_consume_bytes(bytes);
-        if !remaining.is_empty() {
-            let mut remaining = UnalignedBuffer::new(remaining);
-            self.core.ingest_chunks(&mut remaining);
-            self.buffer.set_data(remaining.remaining());
-        }
-        self.total_len += bytes.len() as u64;
-    }
+
+
+
+
+
+}
+
+    pub(crate) fn write(&mut self, bytes: &[u8]) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     // Consume bytes and try to make `self.buffer` empty.
     // If there are not enough bytes, `self.buffer` can be non-empty, and this
     // function returns an empty slice.
-    fn maybe_consume_bytes<'a>(&mut self, data: &'a [u8]) -> &'a [u8] {
-        if self.buffer.is_empty() {
-            data
-        } else {
-            let data = self.buffer.consume(data);
-            if self.buffer.is_full() {
-                let mut u32s = UnalignedBuffer::new(self.buffer.data());
-                self.core.ingest_chunks(&mut u32s);
-                debug_assert!(u32s.remaining().is_empty());
-                self.buffer.len = 0;
-            }
-            data
-        }
-    }
+    fn maybe_consume_bytes<'a>(&mut self, data: &'a [u8]) -> &'a [u8] { unreachable!() 
 
-    pub(crate) fn finish(&self) -> u32 {
-        let mut hash = if self.total_len >= CHUNK_SIZE as u64 {
-            // We have processed at least one full chunk
-            self.core.finish()
-        } else {
-            self.seed.wrapping_add(PRIME_5)
-        };
 
-        hash = hash.wrapping_add(self.total_len as u32);
 
-        let mut buffered_u32s = UnalignedBuffer::<u32>::new(self.buffer.data());
-        for buffered_u32 in &mut buffered_u32s {
-            let k1 = buffered_u32.to_le().wrapping_mul(PRIME_3);
-            hash = hash.wrapping_add(k1);
-            hash = hash.rotate_left(17);
-            hash = hash.wrapping_mul(PRIME_4);
-        }
 
-        let buffered_u8s = buffered_u32s.remaining();
-        for &buffered_u8 in buffered_u8s {
-            let k1 = u32::from(buffered_u8).wrapping_mul(PRIME_5);
-            hash = hash.wrapping_add(k1);
-            hash = hash.rotate_left(11);
-            hash = hash.wrapping_mul(PRIME_1);
-        }
 
-        // The final intermixing
-        hash ^= hash >> 15;
-        hash = hash.wrapping_mul(PRIME_2);
-        hash ^= hash >> 13;
-        hash = hash.wrapping_mul(PRIME_3);
-        hash ^= hash >> 16;
 
-        hash
-    }
 
-    pub fn seed(&self) -> u32 {
-        self.seed
-    }
+
+
+
+
+
+}
+
+    pub(crate) fn finish(&self) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn seed(&self) -> u32 { unreachable!() 
+
+}
 
     /// Get the total number of bytes hashed, truncated to 32 bits.
     /// For the full 64-bit byte count, use `total_len_64`
-    pub fn total_len(&self) -> u32 {
-        self.total_len as u32
-    }
+    pub fn total_len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Get the total number of bytes hashed.
-    pub fn total_len_64(&self) -> u64 {
-        self.total_len
-    }
+    pub fn total_len_64(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl Default for XxHash32 {
-    fn default() -> XxHash32 {
-        XxHash32::with_seed(0)
-    }
+    fn default() -> XxHash32 { unreachable!() 
+
+}
 }
 
 impl Hasher for XxHash32 {
-    fn finish(&self) -> u64 {
-        u64::from(XxHash32::finish(self))
-    }
+    fn finish(&self) -> u64 { unreachable!() 
 
-    fn write(&mut self, bytes: &[u8]) {
-        XxHash32::write(self, bytes)
-    }
+}
+
+    fn write(&mut self, bytes: &[u8]) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

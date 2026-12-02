@@ -1,6 +1,6 @@
 #![cfg(feature = "use_alloc")]
-use Option::{self as State};
-use Option::{self as CurrentItems};
+use Option::{self as State, None as ProductEnded, Some as ProductInProgress};
+use Option::{self as CurrentItems, None as NotYetPopulated, Some as Populated};
 
 use alloc::vec::Vec;
 
@@ -49,6 +49,17 @@ where
     debug_fmt_fields!(MultiProductInner, iters, cur);
 }
 
+/// Create a new cartesian product iterator over an arbitrary number
+/// of iterators of the same type.
+///
+/// Iterator element is of type `Vec<H::Item::Item>`.
+pub fn multi_cartesian_product<H>(iters: H) -> MultiProduct<<H::Item as IntoIterator>::IntoIter>
+where
+    H: Iterator,
+    H::Item: IntoIterator,
+    <H::Item as IntoIterator>::IntoIter: Clone,
+    <H::Item as IntoIterator>::Item: Clone,
+{ unreachable!() 
 
 
 
@@ -56,18 +67,7 @@ where
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+}
 
 #[derive(Clone, Debug)]
 /// Holds the state of a single iterator within a `MultiProduct`.
@@ -85,12 +85,12 @@ where
     I: Iterator + Clone,
     I::Item: Clone,
 {
-    
+    fn new(iter: I) -> Self { unreachable!() 
 
 
 
 
-
+}
 }
 
 impl<I> Iterator for MultiProduct<I>

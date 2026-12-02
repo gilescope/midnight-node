@@ -39,9 +39,9 @@ impl<'a> GraphemeIndices<'a> {
     /// iter.next();
     /// assert_eq!(iter.as_str(), "");
     /// ```
-    pub fn as_str(&self) -> &'a str {
-        self.iter.as_str()
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for GraphemeIndices<'a> {
@@ -62,11 +62,11 @@ impl<'a> Iterator for GraphemeIndices<'a> {
 
 impl<'a> DoubleEndedIterator for GraphemeIndices<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<(usize, &'a str)> {
-        self.iter
-            .next_back()
-            .map(|s| (s.as_ptr() as usize - self.start_offset, s))
-    }
+    fn next_back(&mut self) -> Option<(usize, &'a str)> { unreachable!() 
+
+
+
+}
 }
 
 /// External iterator for a string's
@@ -98,9 +98,9 @@ impl<'a> Graphemes<'a> {
     /// iter.next();
     /// assert_eq!(iter.as_str(), "");
     /// ```
-    pub fn as_str(&self) -> &'a str {
-        &self.string[self.cursor.cur_cursor()..self.cursor_back.cur_cursor()]
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for Graphemes<'a> {
@@ -125,18 +125,18 @@ impl<'a> Iterator for Graphemes<'a> {
 
 impl<'a> DoubleEndedIterator for Graphemes<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<&'a str> {
-        let end = self.cursor_back.cur_cursor();
-        if end == self.cursor.cur_cursor() {
-            return None;
-        }
-        let prev = self
-            .cursor_back
-            .prev_boundary(self.string, 0)
-            .unwrap()
-            .unwrap();
-        Some(&self.string[prev..end])
-    }
+    fn next_back(&mut self) -> Option<&'a str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]
@@ -357,21 +357,21 @@ impl GraphemeCursor {
     /// cursor.set_cursor(2);
     /// assert_eq!(cursor.cur_cursor(), 2);
     /// ```
-    pub fn set_cursor(&mut self, offset: usize) {
-        if offset != self.offset {
-            self.offset = offset;
-            self.state = if offset == 0 || offset == self.len {
-                GraphemeState::Break
-            } else {
-                GraphemeState::Unknown
-            };
-            // reset state derived from text around cursor
-            self.cat_before = None;
-            self.cat_after = None;
-            self.incb_linker_count = None;
-            self.ris_count = None;
-        }
-    }
+    pub fn set_cursor(&mut self, offset: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     /// The current offset of the cursor. Equal to the last value provided to
@@ -410,29 +410,29 @@ impl GraphemeCursor {
     /// // That's enough to decide (it always is when context goes to the start of the string)
     /// assert_eq!(cursor.is_boundary(&flags[8..], 8), Ok(true));
     /// ```
-    pub fn provide_context(&mut self, chunk: &str, chunk_start: usize) {
-        use crate::tables::grapheme as gr;
-        assert!(chunk_start.saturating_add(chunk.len()) == self.pre_context_offset.unwrap());
-        self.pre_context_offset = None;
-        if self.is_extended && chunk_start + chunk.len() == self.offset {
-            let ch = chunk.chars().next_back().unwrap();
-            if self.grapheme_category(ch) == gr::GC_Prepend {
-                self.decide(false); // GB9b
-                return;
-            }
-        }
-        match self.state {
-            GraphemeState::InCbConsonant => self.handle_incb_consonant(chunk, chunk_start),
-            GraphemeState::Regional => self.handle_regional(chunk, chunk_start),
-            GraphemeState::Emoji => self.handle_emoji(chunk, chunk_start),
-            _ => {
-                if self.cat_before.is_none() && self.offset == chunk.len() + chunk_start {
-                    let ch = chunk.chars().next_back().unwrap();
-                    self.cat_before = Some(self.grapheme_category(ch));
-                }
-            }
-        }
-    }
+    pub fn provide_context(&mut self, chunk: &str, chunk_start: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn decide(&mut self, is_break: bool) {
@@ -777,64 +777,64 @@ impl GraphemeCursor {
         &mut self,
         chunk: &str,
         chunk_start: usize,
-    ) -> Result<Option<usize>, GraphemeIncomplete> {
-        if self.offset == 0 {
-            return Ok(None);
-        }
-        if self.offset == chunk_start {
-            return Err(GraphemeIncomplete::PrevChunk);
-        }
-        let mut iter = chunk[..self.offset.saturating_sub(chunk_start)]
-            .chars()
-            .rev();
-        let mut ch = iter.next().unwrap();
-        loop {
-            if self.offset == chunk_start {
-                self.resuming = true;
-                return Err(GraphemeIncomplete::PrevChunk);
-            }
-            if self.resuming {
-                self.cat_before = Some(self.grapheme_category(ch));
-            } else {
-                self.offset -= ch.len_utf8();
-                self.cat_after = self.cat_before.take();
-                self.state = GraphemeState::Unknown;
-                if let Some(incb_linker_count) = self.incb_linker_count {
-                    self.incb_linker_count =
-                        if incb_linker_count > 0 && crate::tables::is_incb_linker(ch) {
-                            Some(incb_linker_count - 1)
-                        } else if crate::tables::derived_property::InCB_Extend(ch) {
-                            Some(incb_linker_count)
-                        } else {
-                            None
-                        };
-                }
-                if let Some(ris_count) = self.ris_count {
-                    self.ris_count = if ris_count > 0 {
-                        Some(ris_count - 1)
-                    } else {
-                        None
-                    };
-                }
-                if let Some(prev_ch) = iter.next() {
-                    ch = prev_ch;
-                    self.cat_before = Some(self.grapheme_category(ch));
-                } else if self.offset == 0 {
-                    self.decide(true);
-                } else {
-                    self.resuming = true;
-                    self.cat_after = Some(self.grapheme_category(ch));
-                    return Err(GraphemeIncomplete::PrevChunk);
-                }
-            }
-            self.resuming = true;
-            if self.is_boundary(chunk, chunk_start)? {
-                self.resuming = false;
-                return Ok(Some(self.offset));
-            }
-            self.resuming = false;
-        }
-    }
+    ) -> Result<Option<usize>, GraphemeIncomplete> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

@@ -39,10 +39,10 @@ impl<T> Config for T where
 {
 }
 
-fn init_block<T: Config>(block_num: u32) {
-	let block_num = block_num.into();
-	System::<T>::initialize(&block_num, &<T as SystemConfig>::Hash::default(), &Default::default());
-	Mmr::<T>::on_initialize(block_num);
+fn init_block<T: Config>(block_num: u32) { unreachable!() 
+
+
+
 }
 
 #[benchmarks]

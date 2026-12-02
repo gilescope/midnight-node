@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "substrate-test-client"
 version = "2.0.1"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 publish = false
 autolib = false
 description = "Client testing utilities"
@@ -32,7 +31,6 @@ targets = ["x86_64-unknown-linux-gnu"]
 
 [lib]
 name = "substrate_test_client"
-path = "src/lib.rs"
 
 [dependencies.array-bytes]
 version = "6.2.2"

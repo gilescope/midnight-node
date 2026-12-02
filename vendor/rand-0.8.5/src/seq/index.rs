@@ -40,51 +40,51 @@ pub enum IndexVec {
 impl IndexVec {
     /// Returns the number of indices
     #[inline]
-    pub fn len(&self) -> usize {
-        match *self {
-            IndexVec::U32(ref v) => v.len(),
-            IndexVec::USize(ref v) => v.len(),
-        }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the length is 0.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        match *self {
-            IndexVec::U32(ref v) => v.is_empty(),
-            IndexVec::USize(ref v) => v.is_empty(),
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Return the value at the given `index`.
     ///
     /// (Note: we cannot implement [`std::ops::Index`] because of lifetime
     /// restrictions.)
     #[inline]
-    pub fn index(&self, index: usize) -> usize {
-        match *self {
-            IndexVec::U32(ref v) => v[index] as usize,
-            IndexVec::USize(ref v) => v[index],
-        }
-    }
+    pub fn index(&self, index: usize) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Return result as a `Vec<usize>`. Conversion may or may not be trivial.
     #[inline]
-    pub fn into_vec(self) -> Vec<usize> {
-        match self {
-            IndexVec::U32(v) => v.into_iter().map(|i| i as usize).collect(),
-            IndexVec::USize(v) => v,
-        }
-    }
+    pub fn into_vec(self) -> Vec<usize> { unreachable!() 
+
+
+
+
+}
 
     /// Iterate over the indices as a sequence of `usize` values
     #[inline]
-    pub fn iter(&self) -> IndexVecIter<'_> {
-        match *self {
-            IndexVec::U32(ref v) => IndexVecIter::U32(v.iter()),
-            IndexVec::USize(ref v) => IndexVecIter::USize(v.iter()),
-        }
-    }
+    pub fn iter(&self) -> IndexVecIter<'_> { unreachable!() 
+
+
+
+
+}
 }
 
 impl IntoIterator for IndexVec {
@@ -93,42 +93,42 @@ impl IntoIterator for IndexVec {
 
     /// Convert into an iterator over the indices as a sequence of `usize` values
     #[inline]
-    fn into_iter(self) -> IndexVecIntoIter {
-        match self {
-            IndexVec::U32(v) => IndexVecIntoIter::U32(v.into_iter()),
-            IndexVec::USize(v) => IndexVecIntoIter::USize(v.into_iter()),
-        }
-    }
+    fn into_iter(self) -> IndexVecIntoIter { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq for IndexVec {
-    fn eq(&self, other: &IndexVec) -> bool {
-        use self::IndexVec::*;
-        match (self, other) {
-            (&U32(ref v1), &U32(ref v2)) => v1 == v2,
-            (&USize(ref v1), &USize(ref v2)) => v1 == v2,
-            (&U32(ref v1), &USize(ref v2)) => {
-                (v1.len() == v2.len()) && (v1.iter().zip(v2.iter()).all(|(x, y)| *x as usize == *y))
-            }
-            (&USize(ref v1), &U32(ref v2)) => {
-                (v1.len() == v2.len()) && (v1.iter().zip(v2.iter()).all(|(x, y)| *x == *y as usize))
-            }
-        }
-    }
+    fn eq(&self, other: &IndexVec) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Vec<u32>> for IndexVec {
     #[inline]
-    fn from(v: Vec<u32>) -> Self {
-        IndexVec::U32(v)
-    }
+    fn from(v: Vec<u32>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Vec<usize>> for IndexVec {
     #[inline]
-    fn from(v: Vec<usize>) -> Self {
-        IndexVec::USize(v)
-    }
+    fn from(v: Vec<usize>) -> Self { unreachable!() 
+
+}
 }
 
 /// Return type of `IndexVec::iter`.
@@ -144,21 +144,21 @@ impl<'a> Iterator for IndexVecIter<'a> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        use self::IndexVecIter::*;
-        match *self {
-            U32(ref mut iter) => iter.next().map(|i| *i as usize),
-            USize(ref mut iter) => iter.next().cloned(),
-        }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        match *self {
-            IndexVecIter::U32(ref v) => v.size_hint(),
-            IndexVecIter::USize(ref v) => v.size_hint(),
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> ExactSizeIterator for IndexVecIter<'a> {}
@@ -176,22 +176,22 @@ impl Iterator for IndexVecIntoIter {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        use self::IndexVecIntoIter::*;
-        match *self {
-            U32(ref mut v) => v.next().map(|i| i as usize),
-            USize(ref mut v) => v.next(),
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        use self::IndexVecIntoIter::*;
-        match *self {
-            U32(ref v) => v.size_hint(),
-            USize(ref v) => v.size_hint(),
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ExactSizeIterator for IndexVecIntoIter {}
@@ -220,42 +220,42 @@ impl ExactSizeIterator for IndexVecIntoIter {}
 ///
 /// Panics if `amount > length`.
 pub fn sample<R>(rng: &mut R, length: usize, amount: usize) -> IndexVec
-where R: Rng + ?Sized {
-    if amount > length {
-        panic!("`amount` of samples must be less than or equal to `length`");
-    }
-    if length > (::core::u32::MAX as usize) {
-        // We never want to use inplace here, but could use floyd's alg
-        // Lazy version: always use the cache alg.
-        return sample_rejection(rng, length, amount);
-    }
-    let amount = amount as u32;
-    let length = length as u32;
+where R: Rng + ?Sized { unreachable!() 
 
-    // Choice of algorithm here depends on both length and amount. See:
-    // https://github.com/rust-random/rand/pull/479
-    // We do some calculations with f32. Accuracy is not very important.
 
-    if amount < 163 {
-        const C: [[f32; 2]; 2] = [[1.6, 8.0 / 45.0], [10.0, 70.0 / 9.0]];
-        let j = if length < 500_000 { 0 } else { 1 };
-        let amount_fp = amount as f32;
-        let m4 = C[0][j] * amount_fp;
-        // Short-cut: when amount < 12, floyd's is always faster
-        if amount > 11 && (length as f32) < (C[1][j] + m4) * amount_fp {
-            sample_inplace(rng, length, amount)
-        } else {
-            sample_floyd(rng, length, amount)
-        }
-    } else {
-        const C: [f32; 2] = [270.0, 330.0 / 9.0];
-        let j = if length < 500_000 { 0 } else { 1 };
-        if (length as f32) < C[j] * (amount as f32) {
-            sample_inplace(rng, length, amount)
-        } else {
-            sample_rejection(rng, length, amount)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Randomly sample exactly `amount` distinct indices from `0..length`, and
@@ -281,15 +281,15 @@ where
     R: Rng + ?Sized,
     F: Fn(usize) -> X,
     X: Into<f64>,
-{
-    if length > (core::u32::MAX as usize) {
-        sample_efraimidis_spirakis(rng, length, weight, amount)
-    } else {
-        assert!(amount <= core::u32::MAX as usize);
-        let amount = amount as u32;
-        let length = length as u32;
-        sample_efraimidis_spirakis(rng, length, weight, amount)
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 
@@ -315,95 +315,95 @@ where
     X: Into<f64>,
     N: UInt,
     IndexVec: From<Vec<N>>,
-{
-    if amount == N::zero() {
-        return Ok(IndexVec::U32(Vec::new()));
-    }
+{ unreachable!() 
 
-    if amount > length {
-        panic!("`amount` of samples must be less than or equal to `length`");
-    }
 
-    struct Element<N> {
-        index: N,
-        key: f64,
-    }
-    impl<N> PartialOrd for Element<N> {
-        fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-            self.key.partial_cmp(&other.key)
-        }
-    }
-    impl<N> Ord for Element<N> {
-        fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-             // partial_cmp will always produce a value,
-             // because we check that the weights are not nan
-            self.partial_cmp(other).unwrap()
-        }
-    }
-    impl<N> PartialEq for Element<N> {
-        fn eq(&self, other: &Self) -> bool {
-            self.key == other.key
-        }
-    }
-    impl<N> Eq for Element<N> {}
 
-    #[cfg(feature = "nightly")]
-    {
-        let mut candidates = Vec::with_capacity(length.as_usize());
-        let mut index = N::zero();
-        while index < length {
-            let weight = weight(index.as_usize()).into();
-            if !(weight >= 0.) {
-                return Err(WeightedError::InvalidWeight);
-            }
 
-            let key = rng.gen::<f64>().powf(1.0 / weight);
-            candidates.push(Element { index, key });
 
-            index += N::one();
-        }
 
-        // Partially sort the array to find the `amount` elements with the greatest
-        // keys. Do this by using `select_nth_unstable` to put the elements with
-        // the *smallest* keys at the beginning of the list in `O(n)` time, which
-        // provides equivalent information about the elements with the *greatest* keys.
-        let (_, mid, greater)
-            = candidates.select_nth_unstable(length.as_usize() - amount.as_usize());
 
-        let mut result: Vec<N> = Vec::with_capacity(amount.as_usize());
-        result.push(mid.index);
-        for element in greater {
-            result.push(element.index);
-        }
-        Ok(IndexVec::from(result))
-    }
 
-    #[cfg(not(feature = "nightly"))]
-    {
-        use alloc::collections::BinaryHeap;
 
-        // Partially sort the array such that the `amount` elements with the largest
-        // keys are first using a binary max heap.
-        let mut candidates = BinaryHeap::with_capacity(length.as_usize());
-        let mut index = N::zero();
-        while index < length {
-            let weight = weight(index.as_usize()).into();
-            if !(weight >= 0.) {
-                return Err(WeightedError::InvalidWeight);
-            }
 
-            let key = rng.gen::<f64>().powf(1.0 / weight);
-            candidates.push(Element { index, key });
 
-            index += N::one();
-        }
 
-        let mut result: Vec<N> = Vec::with_capacity(amount.as_usize());
-        while result.len() < amount.as_usize() {
-            result.push(candidates.pop().unwrap().index);
-        }
-        Ok(IndexVec::from(result))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Randomly sample exactly `amount` indices from `0..length`, using Floyd's
@@ -413,35 +413,35 @@ where
 ///
 /// This implementation uses `O(amount)` memory and `O(amount^2)` time.
 fn sample_floyd<R>(rng: &mut R, length: u32, amount: u32) -> IndexVec
-where R: Rng + ?Sized {
-    // For small amount we use Floyd's fully-shuffled variant. For larger
-    // amounts this is slow due to Vec::insert performance, so we shuffle
-    // afterwards. Benchmarks show little overhead from extra logic.
-    let floyd_shuffle = amount < 50;
+where R: Rng + ?Sized { unreachable!() 
 
-    debug_assert!(amount <= length);
-    let mut indices = Vec::with_capacity(amount as usize);
-    for j in length - amount..length {
-        let t = rng.gen_range(0..=j);
-        if floyd_shuffle {
-            if let Some(pos) = indices.iter().position(|&x| x == t) {
-                indices.insert(pos, j);
-                continue;
-            }
-        } else if indices.contains(&t) {
-            indices.push(j);
-            continue;
-        }
-        indices.push(t);
-    }
-    if !floyd_shuffle {
-        // Reimplement SliceRandom::shuffle with smaller indices
-        for i in (1..amount).rev() {
-            // invariant: elements with index > i have been locked in place.
-            indices.swap(i as usize, rng.gen_range(0..=i) as usize);
-        }
-    }
-    IndexVec::from(indices)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Randomly sample exactly `amount` indices from `0..length`, using an inplace
@@ -457,17 +457,17 @@ where R: Rng + ?Sized {
 ///
 /// Set-up is `O(length)` time and memory and shuffling is `O(amount)` time.
 fn sample_inplace<R>(rng: &mut R, length: u32, amount: u32) -> IndexVec
-where R: Rng + ?Sized {
-    debug_assert!(amount <= length);
-    let mut indices: Vec<u32> = Vec::with_capacity(length as usize);
-    indices.extend(0..length);
-    for i in 0..amount {
-        let j: u32 = rng.gen_range(i..length);
-        indices.swap(i as usize, j as usize);
-    }
-    indices.truncate(amount as usize);
-    debug_assert_eq!(indices.len(), amount as usize);
-    IndexVec::from(indices)
+where R: Rng + ?Sized { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 trait UInt: Copy + PartialOrd + Ord + PartialEq + Eq + SampleUniform
@@ -478,35 +478,35 @@ trait UInt: Copy + PartialOrd + Ord + PartialEq + Eq + SampleUniform
 }
 impl UInt for u32 {
     #[inline]
-    fn zero() -> Self {
-        0
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn one() -> Self {
-        1
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn as_usize(self) -> usize {
-        self as usize
-    }
+    fn as_usize(self) -> usize { unreachable!() 
+
+}
 }
 impl UInt for usize {
     #[inline]
-    fn zero() -> Self {
-        0
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn one() -> Self {
-        1
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn as_usize(self) -> usize {
-        self
-    }
+    fn as_usize(self) -> usize { unreachable!() 
+
+}
 }
 
 /// Randomly sample exactly `amount` indices from `0..length`, using rejection
@@ -522,24 +522,24 @@ fn sample_rejection<X: UInt, R>(rng: &mut R, length: X, amount: X) -> IndexVec
 where
     R: Rng + ?Sized,
     IndexVec: From<Vec<X>>,
-{
-    debug_assert!(amount < length);
-    #[cfg(feature = "std")]
-    let mut cache = HashSet::with_capacity(amount.as_usize());
-    #[cfg(not(feature = "std"))]
-    let mut cache = BTreeSet::new();
-    let distr = Uniform::new(X::zero(), length);
-    let mut indices = Vec::with_capacity(amount.as_usize());
-    for _ in 0..amount.as_usize() {
-        let mut pos = distr.sample(rng);
-        while !cache.insert(pos) {
-            pos = distr.sample(rng);
-        }
-        indices.push(pos);
-    }
+{ unreachable!() 
 
-    debug_assert_eq!(indices.len(), amount.as_usize());
-    IndexVec::from(indices)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

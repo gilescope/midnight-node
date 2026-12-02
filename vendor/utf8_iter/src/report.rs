@@ -64,7 +64,8 @@ impl<'a> ErrorReportingUtf8Chars<'a> {
         self.remaining
     }
 
-    
+    #[inline(never)]
+    fn next_fallback(&mut self) -> Option<Result<char, Utf8CharsError>> { unreachable!() 
 
 
 
@@ -115,8 +116,7 @@ impl<'a> ErrorReportingUtf8Chars<'a> {
 
 
 
-
-
+}
 }
 
 impl<'a> Iterator for ErrorReportingUtf8Chars<'a> {

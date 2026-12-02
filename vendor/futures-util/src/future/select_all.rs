@@ -35,41 +35,41 @@ pub fn select_all<I>(iter: I) -> SelectAll<I::Item>
 where
     I: IntoIterator,
     I::Item: Future + Unpin,
-{
-    let ret = SelectAll { inner: iter.into_iter().collect() };
-    assert!(!ret.inner.is_empty());
-    assert_future::<(<I::Item as Future>::Output, usize, Vec<I::Item>), _>(ret)
+{ unreachable!() 
+
+
+
 }
 
 impl<Fut> SelectAll<Fut> {
     /// Consumes this combinator, returning the underlying futures.
-    pub fn into_inner(self) -> Vec<Fut> {
-        self.inner
-    }
+    pub fn into_inner(self) -> Vec<Fut> { unreachable!() 
+
+}
 }
 
 impl<Fut: Future + Unpin> Future for SelectAll<Fut> {
     type Output = (Fut::Output, usize, Vec<Fut>);
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let item = self.inner.iter_mut().enumerate().find_map(|(i, f)| match f.poll_unpin(cx) {
-            Poll::Pending => None,
-            Poll::Ready(e) => Some((i, e)),
-        });
-        match item {
-            Some((idx, res)) => {
-                #[allow(clippy::let_underscore_future)]
-                let _ = self.inner.swap_remove(idx);
-                let rest = mem::take(&mut self.inner);
-                Poll::Ready((res, idx, rest))
-            }
-            None => Poll::Pending,
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Fut: Future + Unpin> FromIterator<Fut> for SelectAll<Fut> {
-    fn from_iter<T: IntoIterator<Item = Fut>>(iter: T) -> Self {
-        select_all(iter)
-    }
+    fn from_iter<T: IntoIterator<Item = Fut>>(iter: T) -> Self { unreachable!() 
+
+}
 }

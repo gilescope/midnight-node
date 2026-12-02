@@ -176,9 +176,9 @@ impl FloatTraits for f32 {
 
     type SigType = u32;
 
-    fn to_bits(self) -> Self::SigType {
-        self.to_bits()
-    }
+    fn to_bits(self) -> Self::SigType { unreachable!() 
+
+}
 }
 
 impl FloatTraits for f64 {
@@ -1224,31 +1224,31 @@ mod private {
 
     impl Sealed for f32 {
         #[inline]
-        fn is_nonfinite(self) -> bool {
-            const EXP_MASK: u32 = 0x7f800000;
-            let bits = self.to_bits();
-            bits & EXP_MASK == EXP_MASK
-        }
+        fn is_nonfinite(self) -> bool { unreachable!() 
+
+
+
+}
 
         #[cold]
         #[cfg_attr(feature = "no-panic", inline)]
-        fn format_nonfinite(self) -> &'static str {
-            const MANTISSA_MASK: u32 = 0x007fffff;
-            const SIGN_MASK: u32 = 0x80000000;
-            let bits = self.to_bits();
-            if bits & MANTISSA_MASK != 0 {
-                crate::NAN
-            } else if bits & SIGN_MASK != 0 {
-                crate::NEG_INFINITY
-            } else {
-                crate::INFINITY
-            }
-        }
+        fn format_nonfinite(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
         #[cfg_attr(feature = "no-panic", inline)]
-        unsafe fn write_to_zmij_buffer(self, buffer: *mut u8) -> *mut u8 {
-            unsafe { crate::write(self, buffer) }
-        }
+        unsafe fn write_to_zmij_buffer(self, buffer: *mut u8) -> *mut u8 { unreachable!() 
+
+}
     }
 
     impl Sealed for f64 {
@@ -1284,7 +1284,7 @@ mod private {
 impl Default for Buffer {
     #[inline]
     #[cfg_attr(feature = "no-panic", no_panic)]
-    fn default() -> Self {
-        Buffer::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

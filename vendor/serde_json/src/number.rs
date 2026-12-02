@@ -35,14 +35,14 @@ enum N {
 
 #[cfg(not(feature = "arbitrary_precision"))]
 impl PartialEq for N {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (N::PosInt(a), N::PosInt(b)) => a == b,
-            (N::NegInt(a), N::NegInt(b)) => a == b,
-            (N::Float(a), N::Float(b)) => a == b,
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Implementing Eq is fine since any float values are always finite.
@@ -51,22 +51,22 @@ impl Eq for N {}
 
 #[cfg(not(feature = "arbitrary_precision"))]
 impl Hash for N {
-    fn hash<H: Hasher>(&self, h: &mut H) {
-        match *self {
-            N::PosInt(i) => i.hash(h),
-            N::NegInt(i) => i.hash(h),
-            N::Float(f) => {
-                if f == 0.0f64 {
-                    // There are 2 zero representations, +0 and -0, which
-                    // compare equal but have different bits. We use the +0 hash
-                    // for both so that hash(+0) == hash(-0).
-                    0.0f64.to_bits().hash(h);
-                } else {
-                    f.to_bits().hash(h);
-                }
-            }
-        }
-    }
+    fn hash<H: Hasher>(&self, h: &mut H) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary_precision")]
@@ -78,30 +78,30 @@ impl Number {
     ///
     /// For any Number on which `is_i64` returns true, `as_i64` is guaranteed to
     /// return the integer value.
-    pub fn is_i64(&self) -> bool {
-        #[cfg(not(feature = "arbitrary_precision"))]
-        match self.n {
-            N::PosInt(v) => v <= i64::MAX as u64,
-            N::NegInt(_) => true,
-            N::Float(_) => false,
-        }
-        #[cfg(feature = "arbitrary_precision")]
-        self.as_i64().is_some()
-    }
+    pub fn is_i64(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the `Number` is an integer between zero and `u64::MAX`.
     ///
     /// For any Number on which `is_u64` returns true, `as_u64` is guaranteed to
     /// return the integer value.
-    pub fn is_u64(&self) -> bool {
-        #[cfg(not(feature = "arbitrary_precision"))]
-        match self.n {
-            N::PosInt(_) => true,
-            N::NegInt(_) | N::Float(_) => false,
-        }
-        #[cfg(feature = "arbitrary_precision")]
-        self.as_u64().is_some()
-    }
+    pub fn is_u64(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns true if the `Number` can be represented by f64.
     ///
@@ -110,22 +110,22 @@ impl Number {
     ///
     /// Currently this function returns true if and only if both `is_i64` and
     /// `is_u64` return false but this is not a guarantee in the future.
-    pub fn is_f64(&self) -> bool {
-        #[cfg(not(feature = "arbitrary_precision"))]
-        match self.n {
-            N::Float(_) => true,
-            N::PosInt(_) | N::NegInt(_) => false,
-        }
-        #[cfg(feature = "arbitrary_precision")]
-        {
-            for c in self.n.chars() {
-                if c == '.' || c == 'e' || c == 'E' {
-                    return self.n.parse::<f64>().ok().map_or(false, f64::is_finite);
-                }
-            }
-            false
-        }
-    }
+    pub fn is_f64(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If the `Number` is an integer, represent it as i64 if possible. Returns
     /// None otherwise.
@@ -200,28 +200,28 @@ impl Number {
 
     /// If the `Number` is an integer, represent it as i128 if possible. Returns
     /// None otherwise.
-    pub fn as_i128(&self) -> Option<i128> {
-        #[cfg(not(feature = "arbitrary_precision"))]
-        match self.n {
-            N::PosInt(n) => Some(n as i128),
-            N::NegInt(n) => Some(n as i128),
-            N::Float(_) => None,
-        }
-        #[cfg(feature = "arbitrary_precision")]
-        self.n.parse().ok()
-    }
+    pub fn as_i128(&self) -> Option<i128> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// If the `Number` is an integer, represent it as u128 if possible. Returns
     /// None otherwise.
-    pub fn as_u128(&self) -> Option<u128> {
-        #[cfg(not(feature = "arbitrary_precision"))]
-        match self.n {
-            N::PosInt(n) => Some(n as u128),
-            N::NegInt(_) | N::Float(_) => None,
-        }
-        #[cfg(feature = "arbitrary_precision")]
-        self.n.parse().ok()
-    }
+    pub fn as_u128(&self) -> Option<u128> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Converts an `i128` to a `Number`. Numbers smaller than i64::MIN or
     /// larger than u64::MAX can only be represented in `Number` if serde_json's
@@ -232,25 +232,25 @@ impl Number {
     /// #
     /// assert!(Number::from_i128(256).is_some());
     /// ```
-    pub fn from_i128(i: i128) -> Option<Number> {
-        let n = {
-            #[cfg(not(feature = "arbitrary_precision"))]
-            {
-                if let Ok(u) = u64::try_from(i) {
-                    N::PosInt(u)
-                } else if let Ok(i) = i64::try_from(i) {
-                    N::NegInt(i)
-                } else {
-                    return None;
-                }
-            }
-            #[cfg(feature = "arbitrary_precision")]
-            {
-                i.to_string()
-            }
-        };
-        Some(Number { n })
-    }
+    pub fn from_i128(i: i128) -> Option<Number> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a `u128` to a `Number`. Numbers greater than u64::MAX can only
     /// be represented in `Number` if serde_json's "arbitrary_precision" feature
@@ -261,23 +261,23 @@ impl Number {
     /// #
     /// assert!(Number::from_u128(256).is_some());
     /// ```
-    pub fn from_u128(i: u128) -> Option<Number> {
-        let n = {
-            #[cfg(not(feature = "arbitrary_precision"))]
-            {
-                if let Ok(u) = u64::try_from(i) {
-                    N::PosInt(u)
-                } else {
-                    return None;
-                }
-            }
-            #[cfg(feature = "arbitrary_precision")]
-            {
-                i.to_string()
-            }
-        };
-        Some(Number { n })
-    }
+    pub fn from_u128(i: u128) -> Option<Number> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the JSON representation that this Number was parsed from.
     ///
@@ -309,42 +309,42 @@ impl Number {
         &self.n
     }
 
-    pub(crate) fn as_f32(&self) -> Option<f32> {
-        #[cfg(not(feature = "arbitrary_precision"))]
-        match self.n {
-            N::PosInt(n) => Some(n as f32),
-            N::NegInt(n) => Some(n as f32),
-            N::Float(n) => Some(n as f32),
-        }
-        #[cfg(feature = "arbitrary_precision")]
-        self.n.parse::<f32>().ok().filter(|float| float.is_finite())
-    }
+    pub(crate) fn as_f32(&self) -> Option<f32> { unreachable!() 
 
-    pub(crate) fn from_f32(f: f32) -> Option<Number> {
-        if f.is_finite() {
-            let n = {
-                #[cfg(not(feature = "arbitrary_precision"))]
-                {
-                    N::Float(f as f64)
-                }
-                #[cfg(feature = "arbitrary_precision")]
-                {
-                    zmij::Buffer::new().format_finite(f).to_owned()
-                }
-            };
-            Some(Number { n })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn from_f32(f: f32) -> Option<Number> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "arbitrary_precision")]
     /// Not public API. Only tests use this.
     #[doc(hidden)]
     #[inline]
-    pub fn from_string_unchecked(n: String) -> Self {
-        Number { n }
-    }
+    pub fn from_string_unchecked(n: String) -> Self { unreachable!() 
+
+}
 }
 
 impl Display for Number {
@@ -400,63 +400,63 @@ impl<'de> Deserialize<'de> for Number {
     fn deserialize<D>(deserializer: D) -> Result<Number, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct NumberVisitor;
+    { unreachable!() 
 
-        impl<'de> Visitor<'de> for NumberVisitor {
-            type Value = Number;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("a JSON number")
-            }
 
-            fn visit_i64<E>(self, value: i64) -> Result<Number, E> {
-                Ok(value.into())
-            }
 
-            fn visit_i128<E>(self, value: i128) -> Result<Number, E>
-            where
-                E: de::Error,
-            {
-                Number::from_i128(value)
-                    .ok_or_else(|| de::Error::custom("JSON number out of range"))
-            }
 
-            fn visit_u64<E>(self, value: u64) -> Result<Number, E> {
-                Ok(value.into())
-            }
 
-            fn visit_u128<E>(self, value: u128) -> Result<Number, E>
-            where
-                E: de::Error,
-            {
-                Number::from_u128(value)
-                    .ok_or_else(|| de::Error::custom("JSON number out of range"))
-            }
 
-            fn visit_f64<E>(self, value: f64) -> Result<Number, E>
-            where
-                E: de::Error,
-            {
-                Number::from_f64(value).ok_or_else(|| de::Error::custom("not a JSON number"))
-            }
 
-            #[cfg(feature = "arbitrary_precision")]
-            fn visit_map<V>(self, mut visitor: V) -> Result<Number, V::Error>
-            where
-                V: de::MapAccess<'de>,
-            {
-                let value = tri!(visitor.next_key::<NumberKey>());
-                if value.is_none() {
-                    return Err(de::Error::invalid_type(Unexpected::Map, &self));
-                }
-                let v: NumberFromString = tri!(visitor.next_value());
-                Ok(v.value)
-            }
-        }
 
-        deserializer.deserialize_any(NumberVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary_precision")]
@@ -467,31 +467,31 @@ impl<'de> de::Deserialize<'de> for NumberKey {
     fn deserialize<D>(deserializer: D) -> Result<NumberKey, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        struct FieldVisitor;
+    { unreachable!() 
 
-        impl<'de> de::Visitor<'de> for FieldVisitor {
-            type Value = ();
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("a valid number field")
-            }
 
-            fn visit_str<E>(self, s: &str) -> Result<(), E>
-            where
-                E: de::Error,
-            {
-                if s == TOKEN {
-                    Ok(())
-                } else {
-                    Err(de::Error::custom("expected field with custom name"))
-                }
-            }
-        }
 
-        tri!(deserializer.deserialize_identifier(FieldVisitor));
-        Ok(NumberKey)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary_precision")]
@@ -528,8 +528,8 @@ impl<'de> de::Deserialize<'de> for NumberFromString {
 }
 
 #[cfg(feature = "arbitrary_precision")]
-fn invalid_number() -> Error {
-    Error::syntax(ErrorCode::InvalidNumber, 0, 0)
+fn invalid_number() -> Error { unreachable!() 
+
 }
 
 macro_rules! deserialize_any {
@@ -808,7 +808,7 @@ impl Number {
 
     #[cfg(feature = "arbitrary_precision")]
     #[cold]
-    pub(crate) fn unexpected(&self) -> Unexpected {
-        Unexpected::Other("number")
-    }
+    pub(crate) fn unexpected(&self) -> Unexpected { unreachable!() 
+
+}
 }

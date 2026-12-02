@@ -38,14 +38,14 @@ impl Response {
         res: async_impl::Response,
         timeout: Option<Duration>,
         thread: KeepCoreThreadAlive,
-    ) -> Response {
-        Response {
-            inner: res,
-            body: None,
-            timeout,
-            _thread_handle: thread,
-        }
-    }
+    ) -> Response { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get the `StatusCode` of this `Response`.
     ///
@@ -245,12 +245,12 @@ impl Response {
     /// [`serde_json::from_reader`]: https://docs.serde.rs/serde_json/fn.from_reader.html
     #[cfg(feature = "json")]
     #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-    pub fn json<T: DeserializeOwned>(self) -> crate::Result<T> {
-        wait::timeout(self.inner.json(), self.timeout).map_err(|e| match e {
-            wait::Waited::TimedOut(e) => crate::error::decode(e),
-            wait::Waited::Inner(e) => e,
-        })
-    }
+    pub fn json<T: DeserializeOwned>(self) -> crate::Result<T> { unreachable!() 
+
+
+
+
+}
 
     /// Get the full response body as `Bytes`.
     ///

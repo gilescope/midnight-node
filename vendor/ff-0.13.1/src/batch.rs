@@ -71,26 +71,26 @@ impl BatchInverter {
     pub fn invert_with_external_scratch<F>(elements: &mut [F], scratch_space: &mut [F]) -> F
     where
         F: Field + ConstantTimeEq,
-    {
-        assert_eq!(elements.len(), scratch_space.len());
+    { unreachable!() 
 
-        let mut acc = F::ONE;
-        for (p, scratch) in elements.iter().zip(scratch_space.iter_mut()) {
-            *scratch = acc;
-            acc = F::conditional_select(&(acc * *p), &acc, p.is_zero());
-        }
-        acc = acc.invert().unwrap();
-        let allinv = acc;
 
-        for (p, scratch) in elements.iter_mut().zip(scratch_space.iter()).rev() {
-            let tmp = *scratch * acc;
-            let skip = p.is_zero();
-            acc = F::conditional_select(&(acc * *p), &acc, skip);
-            *p = F::conditional_select(&tmp, &p, skip);
-        }
 
-        allinv
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inverts each field element in `items` (when nonzero). Zero-valued elements are
     /// left as zero.
@@ -108,24 +108,24 @@ impl BatchInverter {
         F: Field + ConstantTimeEq,
         TE: Fn(&mut T) -> &mut F,
         TS: Fn(&mut T) -> &mut F,
-    {
-        let mut acc = F::ONE;
-        for item in items.iter_mut() {
-            *(scratch_space)(item) = acc;
-            let p = (element)(item);
-            acc = F::conditional_select(&(acc * *p), &acc, p.is_zero());
-        }
-        acc = acc.invert().unwrap();
-        let allinv = acc;
+    { unreachable!() 
 
-        for item in items.iter_mut().rev() {
-            let tmp = *(scratch_space)(item) * acc;
-            let p = (element)(item);
-            let skip = p.is_zero();
-            acc = F::conditional_select(&(acc * *p), &acc, skip);
-            *p = F::conditional_select(&tmp, &p, skip);
-        }
 
-        allinv
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

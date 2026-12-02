@@ -105,42 +105,42 @@ pub trait PtrSize {
     fn size(&self) -> u8;
 
     /// The offset of the `VMContext::store_context` field
-    fn vmcontext_store_context(&self) -> u8 {
-        u8::try_from(align(
-            u32::try_from(core::mem::size_of::<u32>()).unwrap(),
-            u32::from(self.size()),
-        ))
-        .unwrap()
-    }
+    fn vmcontext_store_context(&self) -> u8 { unreachable!() 
+
+
+
+
+
+}
 
     /// The offset of the `VMContext::builtin_functions` field
-    fn vmcontext_builtin_functions(&self) -> u8 {
-        self.vmcontext_store_context() + self.size()
-    }
+    fn vmcontext_builtin_functions(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `array_call` field.
     #[inline]
-    fn vm_func_ref_array_call(&self) -> u8 {
-        0 * self.size()
-    }
+    fn vm_func_ref_array_call(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `wasm_call` field.
     #[inline]
-    fn vm_func_ref_wasm_call(&self) -> u8 {
-        1 * self.size()
-    }
+    fn vm_func_ref_wasm_call(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `type_index` field.
     #[inline]
-    fn vm_func_ref_type_index(&self) -> u8 {
-        2 * self.size()
-    }
+    fn vm_func_ref_type_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `vmctx` field.
     #[inline]
-    fn vm_func_ref_vmctx(&self) -> u8 {
-        3 * self.size()
-    }
+    fn vm_func_ref_vmctx(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMFuncRef`.
     #[inline]
@@ -165,56 +165,56 @@ pub trait PtrSize {
 
     /// Return the offset of the `fuel_consumed` field of `VMStoreContext`
     #[inline]
-    fn vmstore_context_fuel_consumed(&self) -> u8 {
-        0
-    }
+    fn vmstore_context_fuel_consumed(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of the `epoch_deadline` field of `VMStoreContext`
     #[inline]
-    fn vmstore_context_epoch_deadline(&self) -> u8 {
-        self.vmstore_context_fuel_consumed() + 8
-    }
+    fn vmstore_context_epoch_deadline(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of the `stack_limit` field of `VMStoreContext`
     #[inline]
-    fn vmstore_context_stack_limit(&self) -> u8 {
-        self.vmstore_context_epoch_deadline() + 8
-    }
+    fn vmstore_context_stack_limit(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of the `gc_heap` field of `VMStoreContext`.
     #[inline]
-    fn vmstore_context_gc_heap(&self) -> u8 {
-        self.vmstore_context_stack_limit() + self.size()
-    }
+    fn vmstore_context_gc_heap(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of the `gc_heap.base` field within a `VMStoreContext`.
-    fn vmstore_context_gc_heap_base(&self) -> u8 {
-        let offset = self.vmstore_context_gc_heap() + self.vmmemory_definition_base();
-        debug_assert!(offset < self.vmstore_context_last_wasm_exit_fp());
-        offset
-    }
+    fn vmstore_context_gc_heap_base(&self) -> u8 { unreachable!() 
+
+
+
+}
 
     /// Return the offset of the `gc_heap.current_length` field within a `VMStoreContext`.
-    fn vmstore_context_gc_heap_current_length(&self) -> u8 {
-        let offset = self.vmstore_context_gc_heap() + self.vmmemory_definition_current_length();
-        debug_assert!(offset < self.vmstore_context_last_wasm_exit_fp());
-        offset
-    }
+    fn vmstore_context_gc_heap_current_length(&self) -> u8 { unreachable!() 
+
+
+
+}
 
     /// Return the offset of the `last_wasm_exit_fp` field of `VMStoreContext`.
-    fn vmstore_context_last_wasm_exit_fp(&self) -> u8 {
-        self.vmstore_context_gc_heap() + self.size_of_vmmemory_definition()
-    }
+    fn vmstore_context_last_wasm_exit_fp(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of the `last_wasm_exit_pc` field of `VMStoreContext`.
-    fn vmstore_context_last_wasm_exit_pc(&self) -> u8 {
-        self.vmstore_context_last_wasm_exit_fp() + self.size()
-    }
+    fn vmstore_context_last_wasm_exit_pc(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of the `last_wasm_entry_fp` field of `VMStoreContext`.
-    fn vmstore_context_last_wasm_entry_fp(&self) -> u8 {
-        self.vmstore_context_last_wasm_exit_pc() + self.size()
-    }
+    fn vmstore_context_last_wasm_entry_fp(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of the `stack_chain` field of `VMStoreContext`.
     fn vmstore_context_stack_chain(&self) -> u8 { unreachable!() 
@@ -225,15 +225,15 @@ pub trait PtrSize {
 
     /// The offset of the `base` field.
     #[inline]
-    fn vmmemory_definition_base(&self) -> u8 {
-        0 * self.size()
-    }
+    fn vmmemory_definition_base(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `current_length` field.
     #[inline]
-    fn vmmemory_definition_current_length(&self) -> u8 {
-        1 * self.size()
-    }
+    fn vmmemory_definition_current_length(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMMemoryDefinition`.
     #[inline]
@@ -250,13 +250,13 @@ pub trait PtrSize {
     // Offsets within `VMArrayCallHostFuncContext`.
 
     /// Return the offset of `VMArrayCallHostFuncContext::func_ref`.
-    fn vmarray_call_host_func_context_func_ref(&self) -> u8 {
-        u8::try_from(align(
-            u32::try_from(core::mem::size_of::<u32>()).unwrap(),
-            u32::from(self.size()),
-        ))
-        .unwrap()
-    }
+    fn vmarray_call_host_func_context_func_ref(&self) -> u8 { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the size of `VMStackChain`.
     fn size_of_vmstack_chain(&self) -> u8 { unreachable!() 
@@ -439,9 +439,9 @@ impl PtrSize for HostPtr {
 
 impl PtrSize for u8 {
     #[inline]
-    fn size(&self) -> u8 {
-        *self
-    }
+    fn size(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Used to construct a `VMOffsets`
@@ -667,9 +667,9 @@ impl<P: PtrSize> From<VMOffsetsFields<P>> for VMOffsets<P> {
 impl<P: PtrSize> VMOffsets<P> {
     /// The offset of the `wasm_call` field.
     #[inline]
-    pub fn vmfunction_import_wasm_call(&self) -> u8 {
-        0 * self.pointer_size()
-    }
+    pub fn vmfunction_import_wasm_call(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `array_call` field.
     #[inline]
@@ -679,9 +679,9 @@ impl<P: PtrSize> VMOffsets<P> {
 
     /// The offset of the `vmctx` field.
     #[inline]
-    pub fn vmfunction_import_vmctx(&self) -> u8 {
-        2 * self.pointer_size()
-    }
+    pub fn vmfunction_import_vmctx(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMFunctionImport`.
     #[inline]
@@ -702,21 +702,21 @@ impl<P: PtrSize> VMOffsets<P> {
 impl<P: PtrSize> VMOffsets<P> {
     /// The offset of the `from` field.
     #[inline]
-    pub fn vmtable_import_from(&self) -> u8 {
-        0 * self.pointer_size()
-    }
+    pub fn vmtable_import_from(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `vmctx` field.
     #[inline]
-    pub fn vmtable_import_vmctx(&self) -> u8 {
-        1 * self.pointer_size()
-    }
+    pub fn vmtable_import_vmctx(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `index` field.
     #[inline]
-    pub fn vmtable_import_index(&self) -> u8 {
-        2 * self.pointer_size()
-    }
+    pub fn vmtable_import_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMTableImport`.
     #[inline]
@@ -729,20 +729,20 @@ impl<P: PtrSize> VMOffsets<P> {
 impl<P: PtrSize> VMOffsets<P> {
     /// The offset of the `base` field.
     #[inline]
-    pub fn vmtable_definition_base(&self) -> u8 {
-        0 * self.pointer_size()
-    }
+    pub fn vmtable_definition_base(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `current_elements` field.
-    pub fn vmtable_definition_current_elements(&self) -> u8 {
-        1 * self.pointer_size()
-    }
+    pub fn vmtable_definition_current_elements(&self) -> u8 { unreachable!() 
+
+}
 
     /// The size of the `current_elements` field.
     #[inline]
-    pub fn size_of_vmtable_definition_current_elements(&self) -> u8 {
-        self.pointer_size()
-    }
+    pub fn size_of_vmtable_definition_current_elements(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMTableDefinition`.
     #[inline]
@@ -755,21 +755,21 @@ impl<P: PtrSize> VMOffsets<P> {
 impl<P: PtrSize> VMOffsets<P> {
     /// The offset of the `from` field.
     #[inline]
-    pub fn vmmemory_import_from(&self) -> u8 {
-        0 * self.pointer_size()
-    }
+    pub fn vmmemory_import_from(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `vmctx` field.
     #[inline]
-    pub fn vmmemory_import_vmctx(&self) -> u8 {
-        1 * self.pointer_size()
-    }
+    pub fn vmmemory_import_vmctx(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `index` field.
     #[inline]
-    pub fn vmmemory_import_index(&self) -> u8 {
-        2 * self.pointer_size()
-    }
+    pub fn vmmemory_import_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMMemoryImport`.
     #[inline]
@@ -782,9 +782,9 @@ impl<P: PtrSize> VMOffsets<P> {
 impl<P: PtrSize> VMOffsets<P> {
     /// The offset of the `from` field.
     #[inline]
-    pub fn vmglobal_import_from(&self) -> u8 {
-        0 * self.pointer_size()
-    }
+    pub fn vmglobal_import_from(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMGlobalImport`.
     #[inline]
@@ -798,9 +798,9 @@ impl<P: PtrSize> VMOffsets<P> {
 impl<P: PtrSize> VMOffsets<P> {
     /// Return the size of `VMSharedTypeIndex`.
     #[inline]
-    pub fn size_of_vmshared_type_index(&self) -> u8 {
-        4
-    }
+    pub fn size_of_vmshared_type_index(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Offsets for `VMTagImport`.
@@ -948,11 +948,11 @@ impl<P: PtrSize> VMOffsets<P> {
 
     /// Return the offset to the owned `VMMemoryDefinition` at index `index`.
     #[inline]
-    pub fn vmctx_vmmemory_definition(&self, index: OwnedMemoryIndex) -> u32 {
-        assert!(index.as_u32() < self.num_owned_memories);
-        self.vmctx_owned_memories_begin()
-            + index.as_u32() * u32::from(self.ptr.size_of_vmmemory_definition())
-    }
+    pub fn vmctx_vmmemory_definition(&self, index: OwnedMemoryIndex) -> u32 { unreachable!() 
+
+
+
+}
 
     /// Return the offset to the `VMGlobalDefinition` index `index`.
     #[inline]
@@ -980,9 +980,9 @@ impl<P: PtrSize> VMOffsets<P> {
 
     /// Return the offset to the `wasm_call` field in `*const VMFunctionBody` index `index`.
     #[inline]
-    pub fn vmctx_vmfunction_import_wasm_call(&self, index: FuncIndex) -> u32 {
-        self.vmctx_vmfunction_import(index) + u32::from(self.vmfunction_import_wasm_call())
-    }
+    pub fn vmctx_vmfunction_import_wasm_call(&self, index: FuncIndex) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset to the `array_call` field in `*const VMFunctionBody` index `index`.
     #[inline]
@@ -992,53 +992,53 @@ impl<P: PtrSize> VMOffsets<P> {
 
     /// Return the offset to the `vmctx` field in `*const VMFunctionBody` index `index`.
     #[inline]
-    pub fn vmctx_vmfunction_import_vmctx(&self, index: FuncIndex) -> u32 {
-        self.vmctx_vmfunction_import(index) + u32::from(self.vmfunction_import_vmctx())
-    }
+    pub fn vmctx_vmfunction_import_vmctx(&self, index: FuncIndex) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset to the `from` field in the imported `VMTable` at index
     /// `index`.
     #[inline]
-    pub fn vmctx_vmtable_from(&self, index: TableIndex) -> u32 {
-        self.vmctx_vmtable_import(index) + u32::from(self.vmtable_import_from())
-    }
+    pub fn vmctx_vmtable_from(&self, index: TableIndex) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset to the `base` field in `VMTableDefinition` index `index`.
     #[inline]
-    pub fn vmctx_vmtable_definition_base(&self, index: DefinedTableIndex) -> u32 {
-        self.vmctx_vmtable_definition(index) + u32::from(self.vmtable_definition_base())
-    }
+    pub fn vmctx_vmtable_definition_base(&self, index: DefinedTableIndex) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset to the `current_elements` field in `VMTableDefinition` index `index`.
     #[inline]
-    pub fn vmctx_vmtable_definition_current_elements(&self, index: DefinedTableIndex) -> u32 {
-        self.vmctx_vmtable_definition(index) + u32::from(self.vmtable_definition_current_elements())
-    }
+    pub fn vmctx_vmtable_definition_current_elements(&self, index: DefinedTableIndex) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset to the `from` field in `VMMemoryImport` index `index`.
     #[inline]
-    pub fn vmctx_vmmemory_import_from(&self, index: MemoryIndex) -> u32 {
-        self.vmctx_vmmemory_import(index) + u32::from(self.vmmemory_import_from())
-    }
+    pub fn vmctx_vmmemory_import_from(&self, index: MemoryIndex) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset to the `base` field in `VMMemoryDefinition` index `index`.
     #[inline]
-    pub fn vmctx_vmmemory_definition_base(&self, index: OwnedMemoryIndex) -> u32 {
-        self.vmctx_vmmemory_definition(index) + u32::from(self.ptr.vmmemory_definition_base())
-    }
+    pub fn vmctx_vmmemory_definition_base(&self, index: OwnedMemoryIndex) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset to the `current_length` field in `VMMemoryDefinition` index `index`.
     #[inline]
-    pub fn vmctx_vmmemory_definition_current_length(&self, index: OwnedMemoryIndex) -> u32 {
-        self.vmctx_vmmemory_definition(index)
-            + u32::from(self.ptr.vmmemory_definition_current_length())
-    }
+    pub fn vmctx_vmmemory_definition_current_length(&self, index: OwnedMemoryIndex) -> u32 { unreachable!() 
+
+
+}
 
     /// Return the offset to the `from` field in `VMGlobalImport` index `index`.
     #[inline]
-    pub fn vmctx_vmglobal_import_from(&self, index: GlobalIndex) -> u32 {
-        self.vmctx_vmglobal_import(index) + u32::from(self.vmglobal_import_from())
-    }
+    pub fn vmctx_vmglobal_import_from(&self, index: GlobalIndex) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset to the `from` field in `VMTagImport` index `index`.
     #[inline]

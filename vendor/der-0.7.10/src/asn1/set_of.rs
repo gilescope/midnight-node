@@ -38,107 +38,107 @@ where
     T: DerOrd,
 {
     /// Create a new [`SetOf`].
-    pub fn new() -> Self {
-        Self {
-            inner: ArrayVec::default(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Add an item to this [`SetOf`].
     ///
     /// Items MUST be added in lexicographical order according to the
     /// [`DerOrd`] impl on `T`.
     #[deprecated(since = "0.7.6", note = "use `insert` or `insert_ordered` instead")]
-    pub fn add(&mut self, new_elem: T) -> Result<()> {
-        self.insert_ordered(new_elem)
-    }
+    pub fn add(&mut self, new_elem: T) -> Result<()> { unreachable!() 
+
+}
 
     /// Insert an item into this [`SetOf`].
-    pub fn insert(&mut self, item: T) -> Result<()> {
-        self.inner.push(item)?;
-        der_sort(self.inner.as_mut())
-    }
+    pub fn insert(&mut self, item: T) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Insert an item into this [`SetOf`].
     ///
     /// Items MUST be added in lexicographical order according to the
     /// [`DerOrd`] impl on `T`.
-    pub fn insert_ordered(&mut self, item: T) -> Result<()> {
-        // Ensure set elements are lexicographically ordered
-        if let Some(last) = self.inner.last() {
-            check_der_ordering(last, &item)?;
-        }
+    pub fn insert_ordered(&mut self, item: T) -> Result<()> { unreachable!() 
 
-        self.inner.push(item)
-    }
+
+
+
+
+
+}
 
     /// Get the nth element from this [`SetOf`].
-    pub fn get(&self, index: usize) -> Option<&T> {
-        self.inner.get(index)
-    }
+    pub fn get(&self, index: usize) -> Option<&T> { unreachable!() 
+
+}
 
     /// Iterate over the elements of this [`SetOf`].
-    pub fn iter(&self) -> SetOfIter<'_, T> {
-        SetOfIter {
-            inner: self.inner.iter(),
-        }
-    }
+    pub fn iter(&self) -> SetOfIter<'_, T> { unreachable!() 
+
+
+
+}
 
     /// Is this [`SetOf`] empty?
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Number of elements in this [`SetOf`].
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> Default for SetOf<T, N>
 where
     T: DerOrd,
 {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T, const N: usize> DecodeValue<'a> for SetOf<T, N>
 where
     T: Decode<'a> + DerOrd,
 {
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        reader.read_nested(header.length, |reader| {
-            let mut result = Self::new();
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
 
-            while !reader.is_finished() {
-                result.inner.push(T::decode(reader)?)?;
-            }
 
-            der_sort(result.inner.as_mut())?;
-            validate(result.inner.as_ref())?;
-            Ok(result)
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, const N: usize> EncodeValue for SetOf<T, N>
 where
     T: 'a + Decode<'a> + Encode + DerOrd,
 {
-    fn value_len(&self) -> Result<Length> {
-        self.iter()
-            .fold(Ok(Length::ZERO), |len, elem| len + elem.encoded_len()?)
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        for elem in self.iter() {
-            elem.encode(writer)?;
-        }
 
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, T, const N: usize> FixedTag for SetOf<T, N>
@@ -154,26 +154,26 @@ where
 {
     type Error = Error;
 
-    fn try_from(mut arr: [T; N]) -> Result<SetOf<T, N>> {
-        der_sort(&mut arr)?;
+    fn try_from(mut arr: [T; N]) -> Result<SetOf<T, N>> { unreachable!() 
 
-        let mut result = SetOf::new();
 
-        for elem in arr {
-            result.insert_ordered(elem)?;
-        }
 
-        Ok(result)
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> ValueOrd for SetOf<T, N>
 where
     T: DerOrd,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> {
-        iter_cmp(self.iter(), other.iter())
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+}
 }
 
 /// Iterator over the elements of an [`SetOf`].
@@ -186,9 +186,9 @@ pub struct SetOfIter<'a, T> {
 impl<'a, T> Iterator for SetOfIter<'a, T> {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<&'a T> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for SetOfIter<'a, T> {}
@@ -208,11 +208,11 @@ where
 
 #[cfg(feature = "alloc")]
 impl<T: DerOrd> Default for SetOfVec<T> {
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -221,11 +221,11 @@ where
     T: DerOrd,
 {
     /// Create a new [`SetOfVec`].
-    pub fn new() -> Self {
-        Self {
-            inner: Vec::default(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a new [`SetOfVec`] from the given iterator.
     ///
@@ -235,18 +235,18 @@ where
     pub fn from_iter<I>(iter: I) -> Result<Self>
     where
         I: IntoIterator<Item = T>,
-    {
-        Vec::from_iter(iter).try_into()
-    }
+    { unreachable!() 
+
+}
 
     /// Add an element to this [`SetOfVec`].
     ///
     /// Items MUST be added in lexicographical order according to the
     /// [`DerOrd`] impl on `T`.
     #[deprecated(since = "0.7.6", note = "use `insert` or `insert_ordered` instead")]
-    pub fn add(&mut self, item: T) -> Result<()> {
-        self.insert_ordered(item)
-    }
+    pub fn add(&mut self, item: T) -> Result<()> { unreachable!() 
+
+}
 
     /// Extend a [`SetOfVec`] using an iterator.
     ///
@@ -255,60 +255,60 @@ where
     pub fn extend<I>(&mut self, iter: I) -> Result<()>
     where
         I: IntoIterator<Item = T>,
-    {
-        self.inner.extend(iter);
-        der_sort(&mut self.inner)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Insert an item into this [`SetOfVec`]. Must be unique.
-    pub fn insert(&mut self, item: T) -> Result<()> {
-        self.inner.push(item);
-        der_sort(&mut self.inner)
-    }
+    pub fn insert(&mut self, item: T) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Insert an item into this [`SetOfVec`]. Must be unique.
     ///
     /// Items MUST be added in lexicographical order according to the
     /// [`DerOrd`] impl on `T`.
-    pub fn insert_ordered(&mut self, item: T) -> Result<()> {
-        // Ensure set elements are lexicographically ordered
-        if let Some(last) = self.inner.last() {
-            check_der_ordering(last, &item)?;
-        }
+    pub fn insert_ordered(&mut self, item: T) -> Result<()> { unreachable!() 
 
-        self.inner.push(item);
-        Ok(())
-    }
+
+
+
+
+
+
+}
 
     /// Borrow the elements of this [`SetOfVec`] as a slice.
-    pub fn as_slice(&self) -> &[T] {
-        self.inner.as_slice()
-    }
+    pub fn as_slice(&self) -> &[T] { unreachable!() 
+
+}
 
     /// Get the nth element from this [`SetOfVec`].
-    pub fn get(&self, index: usize) -> Option<&T> {
-        self.inner.get(index)
-    }
+    pub fn get(&self, index: usize) -> Option<&T> { unreachable!() 
+
+}
 
     /// Convert this [`SetOfVec`] into the inner [`Vec`].
-    pub fn into_vec(self) -> Vec<T> {
-        self.inner
-    }
+    pub fn into_vec(self) -> Vec<T> { unreachable!() 
+
+}
 
     /// Iterate over the elements of this [`SetOfVec`].
-    pub fn iter(&self) -> slice::Iter<'_, T> {
-        self.inner.iter()
-    }
+    pub fn iter(&self) -> slice::Iter<'_, T> { unreachable!() 
+
+}
 
     /// Is this [`SetOfVec`] empty?
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Number of elements in this [`SetOfVec`].
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -316,9 +316,9 @@ impl<T> AsRef<[T]> for SetOfVec<T>
 where
     T: DerOrd,
 {
-    fn as_ref(&self) -> &[T] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -326,19 +326,19 @@ impl<'a, T> DecodeValue<'a> for SetOfVec<T>
 where
     T: Decode<'a> + DerOrd,
 {
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        reader.read_nested(header.length, |reader| {
-            let mut inner = Vec::new();
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
 
-            while !reader.is_finished() {
-                inner.push(T::decode(reader)?);
-            }
 
-            der_sort(inner.as_mut())?;
-            validate(inner.as_ref())?;
-            Ok(Self { inner })
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -346,18 +346,18 @@ impl<'a, T> EncodeValue for SetOfVec<T>
 where
     T: 'a + Decode<'a> + Encode + DerOrd,
 {
-    fn value_len(&self) -> Result<Length> {
-        self.iter()
-            .fold(Ok(Length::ZERO), |len, elem| len + elem.encoded_len()?)
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        for elem in self.iter() {
-            elem.encode(writer)?;
-        }
 
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -373,9 +373,9 @@ impl<T> From<SetOfVec<T>> for Vec<T>
 where
     T: DerOrd,
 {
-    fn from(set: SetOfVec<T>) -> Vec<T> {
-        set.into_vec()
-    }
+    fn from(set: SetOfVec<T>) -> Vec<T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -385,10 +385,10 @@ where
 {
     type Error = Error;
 
-    fn try_from(mut vec: Vec<T>) -> Result<SetOfVec<T>> {
-        der_sort(vec.as_mut_slice())?;
-        Ok(SetOfVec { inner: vec })
-    }
+    fn try_from(mut vec: Vec<T>) -> Result<SetOfVec<T>> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -398,9 +398,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(arr: [T; N]) -> Result<SetOfVec<T>> {
-        Vec::from(arr).try_into()
-    }
+    fn try_from(arr: [T; N]) -> Result<SetOfVec<T>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -408,9 +408,9 @@ impl<T> ValueOrd for SetOfVec<T>
 where
     T: DerOrd,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> {
-        iter_cmp(self.iter(), other.iter())
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+}
 }
 
 // Implement by hand because the derive would create invalid values.
@@ -420,26 +420,26 @@ impl<'a, T> arbitrary::Arbitrary<'a> for SetOfVec<T>
 where
     T: DerOrd + arbitrary::Arbitrary<'a>,
 {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        Self::try_from(
-            u.arbitrary_iter()?
-                .collect::<std::result::Result<Vec<_>, _>>()?,
-        )
-        .map_err(|_| arbitrary::Error::IncorrectFormat)
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-    fn size_hint(_depth: usize) -> (usize, Option<usize>) {
-        (0, None)
-    }
+
+
+
+
+}
+
+    fn size_hint(_depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// Ensure set elements are lexicographically ordered using [`DerOrd`].
-fn check_der_ordering<T: DerOrd>(a: &T, b: &T) -> Result<()> {
-    match a.der_cmp(b)? {
-        Ordering::Less => Ok(()),
-        Ordering::Equal => Err(ErrorKind::SetDuplicate.into()),
-        Ordering::Greater => Err(ErrorKind::SetOrdering.into()),
-    }
+fn check_der_ordering<T: DerOrd>(a: &T, b: &T) -> Result<()> { unreachable!() 
+
+
+
+
+
 }
 
 /// Sort a mut slice according to its [`DerOrd`], returning any errors which
@@ -452,44 +452,44 @@ fn check_der_ordering<T: DerOrd>(a: &T, b: &T) -> Result<()> {
 /// to support heapless `no_std` targets as well as to enable bubbling up
 /// sorting errors.
 #[allow(clippy::integer_arithmetic)]
-fn der_sort<T: DerOrd>(slice: &mut [T]) -> Result<()> {
-    for i in 0..slice.len() {
-        let mut j = i;
+fn der_sort<T: DerOrd>(slice: &mut [T]) -> Result<()> { unreachable!() 
 
-        while j > 0 {
-            match slice[j - 1].der_cmp(&slice[j])? {
-                Ordering::Less => break,
-                Ordering::Equal => return Err(ErrorKind::SetDuplicate.into()),
-                Ordering::Greater => {
-                    slice.swap(j - 1, j);
-                    j -= 1;
-                }
-            }
-        }
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Validate the elements of a `SET OF`, ensuring that they are all in order
 /// and that there are no duplicates.
-fn validate<T: DerOrd>(slice: &[T]) -> Result<()> {
-    if let Some(len) = slice.len().checked_sub(1) {
-        for i in 0..len {
-            let j = i.checked_add(1).ok_or(ErrorKind::Overflow)?;
+fn validate<T: DerOrd>(slice: &[T]) -> Result<()> { unreachable!() 
 
-            match slice.get(i..=j) {
-                Some([a, b]) => {
-                    if a.der_cmp(b)? != Ordering::Less {
-                        return Err(ErrorKind::SetOrdering.into());
-                    }
-                }
-                _ => return Err(Tag::Set.value_error()),
-            }
-        }
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

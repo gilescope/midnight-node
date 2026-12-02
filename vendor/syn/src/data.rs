@@ -208,33 +208,33 @@ pub struct Members<'a> {
 impl<'a> Iterator for Members<'a> {
     type Item = Member;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let field = self.fields.next()?;
-        let member = match &field.ident {
-            Some(ident) => Member::Named(ident.clone()),
-            None => {
-                #[cfg(all(feature = "parsing", feature = "printing"))]
-                let span = crate::spanned::Spanned::span(&field.ty);
-                #[cfg(not(all(feature = "parsing", feature = "printing")))]
-                let span = proc_macro2::Span::call_site();
-                Member::Unnamed(Index {
-                    index: self.index,
-                    span,
-                })
-            }
-        };
-        self.index += 1;
-        Some(member)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Clone for Members<'a> {
-    fn clone(&self) -> Self {
-        Members {
-            fields: self.fields.clone(),
-            index: self.index,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "parsing")]

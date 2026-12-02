@@ -243,9 +243,9 @@ pub trait Rng: RngCore {
     ///
     /// [`try_fill_bytes`]: RngCore::try_fill_bytes
     /// [`fill`]: Rng::fill
-    fn try_fill<T: Fill + ?Sized>(&mut self, dest: &mut T) -> Result<(), Error> {
-        dest.try_fill(self)
-    }
+    fn try_fill<T: Fill + ?Sized>(&mut self, dest: &mut T) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Return a bool with a probability `p` of being true.
     ///
@@ -296,10 +296,10 @@ pub trait Rng: RngCore {
     ///
     /// [`Bernoulli`]: distributions::Bernoulli
     #[inline]
-    fn gen_ratio(&mut self, numerator: u32, denominator: u32) -> bool {
-        let d = distributions::Bernoulli::from_ratio(numerator, denominator).unwrap();
-        self.sample(d)
-    }
+    fn gen_ratio(&mut self, numerator: u32, denominator: u32) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<R: RngCore + ?Sized> Rng for R {}
@@ -397,9 +397,9 @@ impl_fill!(i8, i16, i32, i64, isize, i128,);
 impl<T, const N: usize> Fill for [T; N]
 where [T]: Fill
 {
-    fn try_fill<R: Rng + ?Sized>(&mut self, rng: &mut R) -> Result<(), Error> {
-        self[..].try_fill(rng)
-    }
+    fn try_fill<R: Rng + ?Sized>(&mut self, rng: &mut R) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "min_const_gen"))]

@@ -69,14 +69,14 @@ impl Channel {
     }
 
     /// Returns the name of the release channel.
-    fn as_str(&self) -> &'static str {
-        match self.0 {
-            Kind::Dev => "dev",
-            Kind::Beta => "beta",
-            Kind::Nightly => "nightly",
-            Kind::Stable => "stable",
-        }
-    }
+    fn as_str(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns `true` if this channel supports feature flags. In other words,
     /// returns `true` if the channel is either `dev` or `nightly`.
@@ -120,12 +120,12 @@ impl Channel {
     /// let stable = Channel::parse("1.0.0").unwrap();
     /// assert!(!stable.is_dev());
     /// ```
-    pub fn is_dev(&self) -> bool {
-        match self.0 {
-            Kind::Dev => true,
-            _ => false
-        }
-    }
+    pub fn is_dev(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if this channel is `nightly` and `false` otherwise.
     ///
@@ -140,12 +140,12 @@ impl Channel {
     /// let stable = Channel::parse("1.0.0").unwrap();
     /// assert!(!stable.is_nightly());
     /// ```
-    pub fn is_nightly(&self) -> bool {
-        match self.0 {
-            Kind::Nightly => true,
-            _ => false
-        }
-    }
+    pub fn is_nightly(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if this channel is `beta` and `false` otherwise.
     ///
@@ -160,12 +160,12 @@ impl Channel {
     /// let stable = Channel::parse("1.0.0").unwrap();
     /// assert!(!stable.is_beta());
     /// ```
-    pub fn is_beta(&self) -> bool {
-        match self.0 {
-            Kind::Beta => true,
-            _ => false
-        }
-    }
+    pub fn is_beta(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if this channel is `stable` and `false` otherwise.
     ///
@@ -189,7 +189,7 @@ impl Channel {
 }
 
 impl fmt::Display for Channel {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

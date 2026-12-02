@@ -221,14 +221,14 @@ impl Curve25519Subgroup {
 
     /// Returns Some(point) if the point is in the prime-order subgroup, None
     /// otherwise.
-    pub fn from_edwards(point: EdwardsPoint) -> Option<Self> {
-        // Use the is_torsion_free method from curve25519_dalek.
-        if point.is_torsion_free() {
-            Some(Curve25519Subgroup(point))
-        } else {
-            None
-        }
-    }
+    pub fn from_edwards(point: EdwardsPoint) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl_edwards_curve_ops!(Curve25519Subgroup);
@@ -242,13 +242,13 @@ impl Group for Curve25519Subgroup {
 
 }
 
-    fn identity() -> Self {
-        Curve25519Subgroup(EdwardsPoint::identity())
-    }
+    fn identity() -> Self { unreachable!() 
 
-    fn generator() -> Self {
-        Curve25519Subgroup(curve25519_dalek::constants::ED25519_BASEPOINT_POINT)
-    }
+}
+
+    fn generator() -> Self { unreachable!() 
+
+}
 
     fn is_identity(&self) -> Choice { unreachable!() 
 
@@ -261,9 +261,9 @@ impl Group for Curve25519Subgroup {
 
 /// Conversion from Curve25519Subgroup to Curve25519 (always valid).
 impl From<Curve25519Subgroup> for Curve25519 {
-    fn from(p: Curve25519Subgroup) -> Self {
-        Curve25519(p.0)
-    }
+    fn from(p: Curve25519Subgroup) -> Self { unreachable!() 
+
+}
 }
 
 /// Reference conversion from Curve25519Subgroup to Curve25519.
@@ -372,21 +372,21 @@ impl group::Curve for Curve25519 {
 impl GroupEncoding for Curve25519 {
     type Repr = [u8; 32];
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        let compressed = CompressedEdwardsY(*bytes);
-        match compressed.decompress() {
-            Some(point) => CtOption::new(Curve25519(point), Choice::from(1u8)),
-            None => CtOption::new(Curve25519(EdwardsPoint::identity()), Choice::from(0u8)),
-        }
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+
+
+
+}
 
     fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
 }
 
-    fn to_bytes(&self) -> Self::Repr {
-        self.0.compress().to_bytes()
-    }
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

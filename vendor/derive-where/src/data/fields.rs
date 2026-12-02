@@ -117,33 +117,33 @@ impl<'a> Fields<'a> {
 	/// Returns a [Pattern](Pat) to use in a match arm to destructure `self` as
 	/// mutable.
 	#[cfg(feature = "zeroize")]
-	pub fn self_pattern_mut(&self) -> Pat {
-		let mut pattern = self.self_pattern.clone();
+	pub fn self_pattern_mut(&self) -> Pat { unreachable!() 
 
-		match &mut pattern {
-			Pat::Struct(pattern) => {
-				for field in &mut pattern.fields {
-					if let Pat::Ident(pattern) = &mut *field.pat {
-						pattern.mutability = Some(<Token![mut]>::default());
-					} else {
-						unreachable!("unexpected pattern")
-					}
-				}
-			}
-			Pat::TupleStruct(pattern) => {
-				for field in &mut pattern.elems {
-					if let Pat::Ident(pattern) = &mut *field {
-						pattern.mutability = Some(<Token![mut]>::default());
-					} else {
-						unreachable!("unexpected pattern")
-					}
-				}
-			}
-			_ => unreachable!("unexpected pattern"),
-		}
 
-		pattern
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns `true` if any field is skipped with that [`Trait`].
 	pub fn any_skip_trait(&self, trait_: Trait) -> bool {

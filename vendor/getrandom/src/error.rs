@@ -112,42 +112,42 @@ impl Error {
     /// [1]: https://doc.rust-lang.org/std/io/struct.Error.html#method.raw_os_error
     /// [`RawOsError`]: https://doc.rust-lang.org/std/io/type.RawOsError.html
     #[inline]
-    pub fn raw_os_error(self) -> Option<RawOsError> {
-        let code = self.0.get();
+    pub fn raw_os_error(self) -> Option<RawOsError> { unreachable!() 
 
-        // note: in this method we need to cover only backends which rely on
-        // `Error::{from_error_code, from_errno, from_uefi_code}` methods,
-        // on all other backends this method always returns `None`.
 
-        #[cfg(target_os = "uefi")]
-        {
-            if code & UEFI_ERROR_FLAG != 0 {
-                Some(code)
-            } else {
-                None
-            }
-        }
 
-        #[cfg(not(target_os = "uefi"))]
-        {
-            // On most targets `std` expects positive error codes while retrieving error strings:
-            // - `libc`-based targets use `strerror_r` which expects positive error codes.
-            // - Hermit relies on the `hermit-abi` crate, which expects positive error codes:
-            //   https://docs.rs/hermit-abi/0.4.0/src/hermit_abi/errno.rs.html#400-532
-            // - WASIp1 uses the same conventions as `libc`:
-            //   https://github.com/rust-lang/rust/blob/1.85.0/library/std/src/sys/pal/wasi/os.rs#L57-L67
-            //
-            // The only exception is Solid, `std` expects negative system error codes, see:
-            // https://github.com/rust-lang/rust/blob/1.85.0/library/std/src/sys/pal/solid/error.rs#L5-L31
-            if code >= 0 {
-                None
-            } else if cfg!(not(target_os = "solid_asp3")) {
-                code.checked_neg()
-            } else {
-                Some(code)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new instance of an `Error` from a particular custom error code.
     pub const fn new_custom(n: u16) -> Error {
@@ -163,48 +163,48 @@ impl Error {
         Error(unsafe { NonZeroRawOsError::new_unchecked(code) })
     }
 
-    fn internal_desc(&self) -> Option<&'static str> {
-        let desc = match *self {
-            Error::UNSUPPORTED => "getrandom: this target is not supported",
-            Error::ERRNO_NOT_POSITIVE => "errno: did not return a positive value",
-            Error::UNEXPECTED => "unexpected situation",
-            #[cfg(any(
-                target_os = "ios",
-                target_os = "visionos",
-                target_os = "watchos",
-                target_os = "tvos",
-            ))]
-            Error::IOS_RANDOM_GEN => "SecRandomCopyBytes: iOS Security framework failure",
-            #[cfg(all(windows, target_vendor = "win7"))]
-            Error::WINDOWS_RTL_GEN_RANDOM => "RtlGenRandom: Windows system function failure",
-            #[cfg(all(
-                feature = "wasm_js",
-                target_arch = "wasm32",
-                any(target_os = "unknown", target_os = "none")
-            ))]
-            Error::WEB_CRYPTO => "Web Crypto API is unavailable",
-            #[cfg(target_os = "vxworks")]
-            Error::VXWORKS_RAND_SECURE => "randSecure: VxWorks RNG module is not initialized",
+    fn internal_desc(&self) -> Option<&'static str> { unreachable!() 
 
-            #[cfg(any(
-                getrandom_backend = "rdrand",
-                all(target_arch = "x86_64", target_env = "sgx")
-            ))]
-            Error::FAILED_RDRAND => "RDRAND: failed multiple times: CPU issue likely",
-            #[cfg(any(
-                getrandom_backend = "rdrand",
-                all(target_arch = "x86_64", target_env = "sgx")
-            ))]
-            Error::NO_RDRAND => "RDRAND: instruction not supported",
 
-            #[cfg(getrandom_backend = "rndr")]
-            Error::RNDR_FAILURE => "RNDR: Could not generate a random number",
-            #[cfg(getrandom_backend = "rndr")]
-            Error::RNDR_NOT_AVAILABLE => "RNDR: Register not supported",
-            _ => return None,
-        };
-        Some(desc)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::error::Error for Error {}
@@ -227,19 +227,19 @@ impl fmt::Debug for Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if let Some(errno) = self.raw_os_error() {
-            cfg_if! {
-                if #[cfg(feature = "std")] {
-                    std::io::Error::from_raw_os_error(errno).fmt(f)
-                } else {
-                    write!(f, "OS Error: {errno}")
-                }
-            }
-        } else if let Some(desc) = self.internal_desc() {
-            f.write_str(desc)
-        } else {
-            write!(f, "Unknown Error: {}", self.0.get())
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

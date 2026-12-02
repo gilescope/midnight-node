@@ -30,26 +30,26 @@ impl<R: Read> Decoder<'static, BufReader<R>> {
     /// save the second layer of buffering.
     ///
     /// Use [`Self::try_new()`] to recover the reader if initialization fails.
-    pub fn new(reader: R) -> io::Result<Self> { unreachable!() 
-
-}
+    pub fn new(reader: R) -> io::Result<Self> {
+        Self::try_new(reader).map_err(|(_, error)| error)
+    }
 
     /// Creates a new decoder, returning the original reader on error.
     ///
     /// Like [`Self::new()`], this wraps the reader in a `BufReader` on
     /// success. On error, it returns the original `R`, without buffering.
     /// Construction does not read from or consume the reader.
-    pub fn try_new(reader: R) -> Result<Self, (R, io::Error)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
+    pub fn try_new(reader: R) -> Result<Self, (R, io::Error)> {
+        let decoder = match raw::Decoder::new() {
+            Ok(decoder) => decoder,
+            Err(error) => return Err((reader, error)),
+        };
+        let reader =
+            BufReader::with_capacity(zstd_safe::DCtx::in_size(), reader);
+        Ok(Self {
+            reader: zio::Reader::new(reader, decoder),
+        })
+    }
 }
 
 impl<R: BufRead> Decoder<'static, R> {
@@ -61,17 +61,17 @@ impl<R: BufRead> Decoder<'static, R> {
     ///
     /// Use [`Self::try_with_buffer()`] to recover the reader if initialization
     /// fails.
-    pub fn with_buffer(reader: R) -> io::Result<Self> {
-        Self::try_with_buffer(reader).map_err(|(_, error)| error)
-    }
+    pub fn with_buffer(reader: R) -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Creates a decoder around a `BufRead`, returning the reader on error.
     ///
     /// Like [`Self::with_buffer()`], this adds no buffering of its own.
     /// Construction does not read from or consume the reader.
-    pub fn try_with_buffer(reader: R) -> Result<Self, (R, io::Error)> {
-        Self::try_with_dictionary(reader, &[])
-    }
+    pub fn try_with_buffer(reader: R) -> Result<Self, (R, io::Error)> { unreachable!() 
+
+}
 
     /// Creates a new decoder, using an existing dictionary.
     ///
@@ -91,15 +91,15 @@ impl<R: BufRead> Decoder<'static, R> {
     pub fn try_with_dictionary(
         reader: R,
         dictionary: &[u8],
-    ) -> Result<Self, (R, io::Error)> {
-        let decoder = match raw::Decoder::with_dictionary(dictionary) {
-            Ok(decoder) => decoder,
-            Err(error) => return Err((reader, error)),
-        };
-        let reader = zio::Reader::new(reader, decoder);
+    ) -> Result<Self, (R, io::Error)> { unreachable!() 
 
-        Ok(Decoder { reader })
-    }
+
+
+
+
+
+
+}
 }
 impl<'a, R: BufRead> Decoder<'a, R> {
     /// Creates a new decoder which employs the provided context for deserialization.
@@ -270,13 +270,13 @@ impl<'a, R: BufRead> Decoder<'a, R> {
 }
 
 impl<R: BufRead> Read for Decoder<'_, R> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        self.reader.read(buf)
+    }
+
+    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> { unreachable!() 
 
 }
-
-    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> {
-        self.reader.read_to_end(buf)
-    }
 }
 
 impl<R: Read> Encoder<'static, BufReader<R>> {

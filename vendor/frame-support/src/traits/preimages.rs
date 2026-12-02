@@ -60,25 +60,25 @@ impl<T, H: Hash> Bounded<T, H> {
 	pub fn transmute<S: Encode>(self) -> Bounded<S, H>
 	where
 		T: Encode + EncodeLike<S>,
-	{
-		use Bounded::*;
-		match self {
-			Legacy { hash, .. } => Legacy { hash, dummy: core::marker::PhantomData },
-			Inline(x) => Inline(x),
-			Lookup { hash, len } => Lookup { hash, len },
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns the hash of the preimage.
 	///
 	/// The hash is re-calculated every time if the preimage is inlined.
-	pub fn hash(&self) -> H::Output {
-		use Bounded::*;
-		match self {
-			Lookup { hash, .. } | Legacy { hash, .. } => *hash,
-			Inline(x) => <H as Hash>::hash(x.as_ref()),
-		}
-	}
+	pub fn hash(&self) -> H::Output { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns the hash to lookup the preimage.
 	///
@@ -92,21 +92,21 @@ impl<T, H: Hash> Bounded<T, H> {
 	}
 
 	/// Returns the length of the preimage or `None` if the length is unknown.
-	pub fn len(&self) -> Option<u32> {
-		match self {
-			Self::Legacy { .. } => None,
-			Self::Inline(i) => Some(i.len() as u32),
-			Self::Lookup { len, .. } => Some(*len),
-		}
-	}
+	pub fn len(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns whether the image will require a lookup to be peeked.
-	pub fn lookup_needed(&self) -> bool {
-		match self {
-			Self::Inline(..) => false,
-			Self::Legacy { .. } | Self::Lookup { .. } => true,
-		}
-	}
+	pub fn lookup_needed(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// The maximum length of the lookup that is needed to peek `Self`.
 	pub fn lookup_len(&self) -> Option<u32> {
@@ -118,15 +118,15 @@ impl<T, H: Hash> Bounded<T, H> {
 	}
 
 	/// Constructs a `Lookup` bounded item.
-	pub fn unrequested(hash: H::Output, len: u32) -> Self {
-		Self::Lookup { hash, len }
-	}
+	pub fn unrequested(hash: H::Output, len: u32) -> Self { unreachable!() 
+
+}
 
 	/// Constructs a `Legacy` bounded item.
 	#[deprecated = "This API is only for transitioning to Scheduler v3 API"]
-	pub fn from_legacy_hash(hash: impl Into<H::Output>) -> Self {
-		Self::Legacy { hash: hash.into(), dummy: core::marker::PhantomData }
-	}
+	pub fn from_legacy_hash(hash: impl Into<H::Output>) -> Self { unreachable!() 
+
+}
 }
 
 pub type FetchResult = Result<Cow<'static, [u8]>, DispatchError>;
@@ -153,13 +153,13 @@ pub trait QueryPreimage {
 	fn unrequest(hash: &<Self::H as sp_core::Hasher>::Out);
 
 	/// Request that the data required for decoding the given `bounded` value is made available.
-	fn hold<T>(bounded: &Bounded<T, Self::H>) {
-		use Bounded::*;
-		match bounded {
-			Inline(..) => {},
-			Legacy { hash, .. } | Lookup { hash, .. } => Self::request(hash),
-		}
-	}
+	fn hold<T>(bounded: &Bounded<T, Self::H>) { unreachable!() 
+
+
+
+
+
+}
 
 	/// No longer request that the data required for decoding the given `bounded` value is made
 	/// available.
@@ -173,23 +173,23 @@ pub trait QueryPreimage {
 
 	/// Check to see if all data required for the given `bounded` value is available for its
 	/// decoding.
-	fn have<T>(bounded: &Bounded<T, Self::H>) -> bool {
-		use Bounded::*;
-		match bounded {
-			Inline(..) => true,
-			Legacy { hash, .. } | Lookup { hash, .. } => Self::len(hash).is_some(),
-		}
-	}
+	fn have<T>(bounded: &Bounded<T, Self::H>) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Create a `Bounded` instance based on the `hash` and `len` of the encoded value.
 	///
 	/// It also directly requests the given `hash` using [`Self::request`].
 	///
 	/// This may not be `peek`-able or `realize`-able.
-	fn pick<T>(hash: <Self::H as sp_core::Hasher>::Out, len: u32) -> Bounded<T, Self::H> {
-		Self::request(&hash);
-		Bounded::Lookup { hash, len }
-	}
+	fn pick<T>(hash: <Self::H as sp_core::Hasher>::Out, len: u32) -> Bounded<T, Self::H> { unreachable!() 
+
+
+}
 
 	/// Convert the given `bounded` instance back into its original instance, also returning the
 	/// exact size of its encoded form if it needed to be looked-up from a stored preimage).
@@ -217,11 +217,11 @@ pub trait QueryPreimage {
 	/// created instances of `Bounded` which happen to have identical data.
 	fn realize<T: Decode>(
 		bounded: &Bounded<T, Self::H>,
-	) -> Result<(T, Option<u32>), DispatchError> {
-		let r = Self::peek(bounded)?;
-		Self::drop(bounded);
-		Ok(r)
-	}
+	) -> Result<(T, Option<u32>), DispatchError> { unreachable!() 
+
+
+
+}
 }
 
 /// A interface for managing preimages to hashes on chain.
@@ -242,9 +242,9 @@ pub trait StorePreimage: QueryPreimage {
 
 	/// Attempt to clear a previously noted preimage. Exactly the same as `unrequest` but is
 	/// provided for symmetry.
-	fn unnote(hash: &<Self::H as sp_core::Hasher>::Out) {
-		Self::unrequest(hash)
-	}
+	fn unnote(hash: &<Self::H as sp_core::Hasher>::Out) { unreachable!() 
+
+}
 
 	/// Convert an otherwise unbounded or large value into a type ready for placing in storage.
 	///
@@ -265,24 +265,24 @@ pub trait StorePreimage: QueryPreimage {
 impl QueryPreimage for () {
 	type H = sp_runtime::traits::BlakeTwo256;
 
-	fn len(_: &sp_core::H256) -> Option<u32> {
-		None
-	}
-	fn fetch(_: &sp_core::H256, _: Option<u32>) -> FetchResult {
-		Err(DispatchError::Unavailable)
-	}
-	fn is_requested(_: &sp_core::H256) -> bool {
-		false
-	}
+	fn len(_: &sp_core::H256) -> Option<u32> { unreachable!() 
+
+}
+	fn fetch(_: &sp_core::H256, _: Option<u32>) -> FetchResult { unreachable!() 
+
+}
+	fn is_requested(_: &sp_core::H256) -> bool { unreachable!() 
+
+}
 	fn request(_: &sp_core::H256) {}
 	fn unrequest(_: &sp_core::H256) {}
 }
 
 impl StorePreimage for () {
 	const MAX_LENGTH: usize = 0;
-	fn note(_: Cow<[u8]>) -> Result<sp_core::H256, DispatchError> {
-		Err(DispatchError::Exhausted)
-	}
+	fn note(_: Cow<[u8]>) -> Result<sp_core::H256, DispatchError> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

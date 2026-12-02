@@ -290,31 +290,31 @@ where
 impl<T: Config> TransactionPause for Pallet<T> {
 	type CallIdentifier = RuntimeCallNameOf<T>;
 
-	fn is_paused(full_name: Self::CallIdentifier) -> bool {
-		Self::is_paused(&full_name)
-	}
+	fn is_paused(full_name: Self::CallIdentifier) -> bool { unreachable!() 
 
-	fn can_pause(full_name: Self::CallIdentifier) -> bool {
-		Self::ensure_can_pause(&full_name).is_ok()
-	}
+}
 
-	fn pause(full_name: Self::CallIdentifier) -> Result<(), TransactionPauseError> {
-		Self::do_pause(full_name).map_err(Into::into)
-	}
+	fn can_pause(full_name: Self::CallIdentifier) -> bool { unreachable!() 
 
-	fn unpause(full_name: Self::CallIdentifier) -> Result<(), TransactionPauseError> {
-		Self::do_unpause(full_name).map_err(Into::into)
-	}
+}
+
+	fn pause(full_name: Self::CallIdentifier) -> Result<(), TransactionPauseError> { unreachable!() 
+
+}
+
+	fn unpause(full_name: Self::CallIdentifier) -> Result<(), TransactionPauseError> { unreachable!() 
+
+}
 }
 
 impl<T: Config> From<Error<T>> for TransactionPauseError {
-	fn from(err: Error<T>) -> Self {
-		match err {
-			Error::<T>::NotFound => Self::NotFound,
-			Error::<T>::Unpausable => Self::Unpausable,
-			Error::<T>::IsPaused => Self::AlreadyPaused,
-			Error::<T>::IsUnpaused => Self::AlreadyUnpaused,
-			_ => Self::Unknown,
-		}
-	}
+	fn from(err: Error<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }

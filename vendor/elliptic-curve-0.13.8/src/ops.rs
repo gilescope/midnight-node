@@ -23,10 +23,10 @@ pub trait Invert {
     ///
     /// This method should not be used with secret values, as its variable-time
     /// operation can potentially leak secrets through sidechannels.
-    fn invert_vartime(&self) -> Self::Output {
-        // Fall back on constant-time implementation by default.
-        self.invert()
-    }
+    fn invert_vartime(&self) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 /// Perform a batched inversion on a sequence of field elements (i.e. base field elements or scalars)
@@ -51,20 +51,20 @@ where
 {
     type Output = [Self; N];
 
-    fn batch_invert(field_elements: &[Self; N]) -> CtOption<[Self; N]> {
-        let mut field_elements_multiples = [Self::default(); N];
-        let mut field_elements_multiples_inverses = [Self::default(); N];
-        let mut field_elements_inverses = [Self::default(); N];
+    fn batch_invert(field_elements: &[Self; N]) -> CtOption<[Self; N]> { unreachable!() 
 
-        let inversion_succeeded = invert_batch_internal(
-            field_elements,
-            &mut field_elements_multiples,
-            &mut field_elements_multiples_inverses,
-            &mut field_elements_inverses,
-        );
 
-        CtOption::new(field_elements_inverses, inversion_succeeded)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -78,24 +78,24 @@ where
 {
     type Output = Vec<Self>;
 
-    fn batch_invert(field_elements: &[Self]) -> CtOption<Vec<Self>> {
-        let mut field_elements_multiples: Vec<Self> = vec![Self::default(); field_elements.len()];
-        let mut field_elements_multiples_inverses: Vec<Self> =
-            vec![Self::default(); field_elements.len()];
-        let mut field_elements_inverses: Vec<Self> = vec![Self::default(); field_elements.len()];
+    fn batch_invert(field_elements: &[Self]) -> CtOption<Vec<Self>> { unreachable!() 
 
-        let inversion_succeeded = invert_batch_internal(
-            field_elements,
-            field_elements_multiples.as_mut(),
-            field_elements_multiples_inverses.as_mut(),
-            field_elements_inverses.as_mut(),
-        );
 
-        CtOption::new(
-            field_elements_inverses.into_iter().collect(),
-            inversion_succeeded,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implements "Montgomery's trick", a trick for computing many modular inverses at once.
@@ -111,40 +111,40 @@ fn invert_batch_internal<
     field_elements_multiples: &mut [T],
     field_elements_multiples_inverses: &mut [T],
     field_elements_inverses: &mut [T],
-) -> Choice {
-    let batch_size = field_elements.len();
-    if batch_size == 0
-        || batch_size != field_elements_multiples.len()
-        || batch_size != field_elements_multiples_inverses.len()
-    {
-        return Choice::from(0);
-    }
+) -> Choice { unreachable!() 
 
-    field_elements_multiples[0] = field_elements[0];
-    for i in 1..batch_size {
-        // $ a_n = a_{n-1}*x_n $
-        field_elements_multiples[i] = field_elements_multiples[i - 1] * field_elements[i];
-    }
 
-    field_elements_multiples[batch_size - 1]
-        .invert()
-        .map(|multiple_of_inverses_of_all_field_elements| {
-            field_elements_multiples_inverses[batch_size - 1] =
-                multiple_of_inverses_of_all_field_elements;
-            for i in (1..batch_size).rev() {
-                // $ a_{n-1} = {a_n}^{-1}*x_n $
-                field_elements_multiples_inverses[i - 1] =
-                    field_elements_multiples_inverses[i] * field_elements[i];
-            }
 
-            field_elements_inverses[0] = field_elements_multiples_inverses[0];
-            for i in 1..batch_size {
-                // $ {x_n}^{-1} = a_{n}^{-1}*a_{n-1} $
-                field_elements_inverses[i] =
-                    field_elements_multiples_inverses[i] * field_elements_multiples[i - 1];
-            }
-        })
-        .is_some()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Linear combination.
@@ -155,9 +155,9 @@ fn invert_batch_internal<
 // TODO(tarcieri): replace this with a trait from the `group` crate? (see zkcrypto/group#25)
 pub trait LinearCombination: Group {
     /// Calculates `x * k + y * l`.
-    fn lincomb(x: &Self, k: &Self::Scalar, y: &Self, l: &Self::Scalar) -> Self {
-        (*x * k) + (*y * l)
-    }
+    fn lincomb(x: &Self, k: &Self::Scalar, y: &Self, l: &Self::Scalar) -> Self { unreachable!() 
+
+}
 }
 
 /// Linear combination (extended version).
@@ -170,22 +170,22 @@ where
     PointsAndScalars: AsRef<[(Self, Self::Scalar)]> + ?Sized,
 {
     /// Calculates `x1 * k1 + ... + xn * kn`.
-    fn lincomb_ext(points_and_scalars: &PointsAndScalars) -> Self {
-        points_and_scalars
-            .as_ref()
-            .iter()
-            .copied()
-            .map(|(point, scalar)| point * scalar)
-            .sum()
-    }
+    fn lincomb_ext(points_and_scalars: &PointsAndScalars) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Blanket impl of the legacy [`LinearCombination`] trait for types which impl the new
 /// [`LinearCombinationExt`] trait for 2-element arrays.
 impl<P: LinearCombinationExt<[(P, Self::Scalar); 2]>> LinearCombination for P {
-    fn lincomb(x: &Self, k: &Self::Scalar, y: &Self, l: &Self::Scalar) -> Self {
-        Self::lincomb_ext(&[(*x, *k), (*y, *l)])
-    }
+    fn lincomb(x: &Self, k: &Self::Scalar, y: &Self, l: &Self::Scalar) -> Self { unreachable!() 
+
+}
 }
 
 /// Multiplication by the generator.
@@ -195,9 +195,9 @@ impl<P: LinearCombinationExt<[(P, Self::Scalar); 2]>> LinearCombination for P {
 pub trait MulByGenerator: Group {
     /// Multiply by the generator of the prime-order subgroup.
     #[must_use]
-    fn mul_by_generator(scalar: &Self::Scalar) -> Self {
-        Self::generator() * scalar
-    }
+    fn mul_by_generator(scalar: &Self::Scalar) -> Self { unreachable!() 
+
+}
 }
 
 /// Modular reduction.

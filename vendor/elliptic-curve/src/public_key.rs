@@ -105,12 +105,12 @@ where
 
     /// Compute a [`PublicKey`] from a secret [`NonZeroScalar`] value
     /// (i.e. a secret key represented as a raw scalar value)
-    pub fn from_secret_scalar(scalar: &NonZeroScalar<C>) -> Self {
-        // `NonZeroScalar` ensures the resulting point is not the identity
-        Self {
-            point: ProjectivePoint::<C>::mul_by_generator(scalar).to_affine(),
-        }
-    }
+    pub fn from_secret_scalar(scalar: &NonZeroScalar<C>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Decode [`PublicKey`] (compressed or uncompressed) from the
     /// `Elliptic-Curve-Point-to-Octet-String` encoding described in

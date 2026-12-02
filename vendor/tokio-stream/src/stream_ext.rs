@@ -144,9 +144,9 @@ pub trait StreamExt: Stream {
     fn next(&mut self) -> Next<'_, Self>
     where
         Self: Unpin,
-    {
-        Next::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Consumes and returns the next item in the stream. If an error is
     /// encountered before the next item, the error is returned instead.

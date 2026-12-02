@@ -168,9 +168,9 @@ impl LitStr {
     /// ```
     #[cfg(feature = "parsing")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
-    pub fn parse<T: Parse>(&self) -> Result<T> {
-        self.parse_with(T::parse)
-    }
+    pub fn parse<T: Parse>(&self) -> Result<T> { unreachable!() 
+
+}
 
     /// Invoke parser on the content of this string literal.
     ///
@@ -198,181 +198,181 @@ impl LitStr {
     /// ```
     #[cfg(feature = "parsing")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
-    pub fn parse_with<F: Parser>(&self, parser: F) -> Result<F::Output> {
-        use proc_macro2::Group;
+    pub fn parse_with<F: Parser>(&self, parser: F) -> Result<F::Output> { unreachable!() 
 
-        // Token stream with every span replaced by the given one.
-        fn respan_token_stream(stream: TokenStream, span: Span) -> TokenStream {
-            stream
-                .into_iter()
-                .map(|token| respan_token_tree(token, span))
-                .collect()
-        }
 
-        // Token tree with every span replaced by the given one.
-        fn respan_token_tree(mut token: TokenTree, span: Span) -> TokenTree {
-            match &mut token {
-                TokenTree::Group(g) => {
-                    let stream = respan_token_stream(g.stream(), span);
-                    *g = Group::new(g.delimiter(), stream);
-                    g.set_span(span);
-                }
-                other => other.set_span(span),
-            }
-            token
-        }
 
-        // Parse string literal into a token stream with every span equal to the
-        // original literal's span.
-        let mut tokens = TokenStream::from_str(&self.value())?;
-        tokens = respan_token_stream(tokens, self.span());
 
-        parser.parse2(tokens)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn span(&self) -> Span {
         self.repr.token.span()
     }
 
-    pub fn set_span(&mut self, span: Span) {
-        self.repr.token.set_span(span);
-    }
+    pub fn set_span(&mut self, span: Span) { unreachable!() 
 
-    pub fn suffix(&self) -> &str {
-        &self.repr.suffix
-    }
+}
 
-    pub fn token(&self) -> Literal {
-        self.repr.token.clone()
-    }
+    pub fn suffix(&self) -> &str { unreachable!() 
+
+}
+
+    pub fn token(&self) -> Literal { unreachable!() 
+
+}
 }
 
 impl LitByteStr {
-    pub fn new(value: &[u8], span: Span) -> Self {
-        let mut token = Literal::byte_string(value);
-        token.set_span(span);
-        LitByteStr {
-            repr: Box::new(LitRepr {
-                token,
-                suffix: Box::<str>::default(),
-            }),
-        }
-    }
+    pub fn new(value: &[u8], span: Span) -> Self { unreachable!() 
 
-    pub fn value(&self) -> Vec<u8> {
-        let repr = self.repr.token.to_string();
-        let (value, _suffix) = value::parse_lit_byte_str(&repr);
-        value
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn value(&self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 
     pub fn span(&self) -> Span {
         self.repr.token.span()
     }
 
-    pub fn set_span(&mut self, span: Span) {
-        self.repr.token.set_span(span);
-    }
+    pub fn set_span(&mut self, span: Span) { unreachable!() 
 
-    pub fn suffix(&self) -> &str {
-        &self.repr.suffix
-    }
+}
 
-    pub fn token(&self) -> Literal {
-        self.repr.token.clone()
-    }
+    pub fn suffix(&self) -> &str { unreachable!() 
+
+}
+
+    pub fn token(&self) -> Literal { unreachable!() 
+
+}
 }
 
 impl LitByte {
-    pub fn new(value: u8, span: Span) -> Self {
-        let mut token = Literal::u8_suffixed(value);
-        token.set_span(span);
-        LitByte {
-            repr: Box::new(LitRepr {
-                token,
-                suffix: Box::<str>::default(),
-            }),
-        }
-    }
+    pub fn new(value: u8, span: Span) -> Self { unreachable!() 
 
-    pub fn value(&self) -> u8 {
-        let repr = self.repr.token.to_string();
-        let (value, _suffix) = value::parse_lit_byte(&repr);
-        value
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn value(&self) -> u8 { unreachable!() 
+
+
+
+}
 
     pub fn span(&self) -> Span {
         self.repr.token.span()
     }
 
-    pub fn set_span(&mut self, span: Span) {
-        self.repr.token.set_span(span);
-    }
+    pub fn set_span(&mut self, span: Span) { unreachable!() 
 
-    pub fn suffix(&self) -> &str {
-        &self.repr.suffix
-    }
+}
 
-    pub fn token(&self) -> Literal {
-        self.repr.token.clone()
-    }
+    pub fn suffix(&self) -> &str { unreachable!() 
+
+}
+
+    pub fn token(&self) -> Literal { unreachable!() 
+
+}
 }
 
 impl LitChar {
-    pub fn new(value: char, span: Span) -> Self {
-        let mut token = Literal::character(value);
-        token.set_span(span);
-        LitChar {
-            repr: Box::new(LitRepr {
-                token,
-                suffix: Box::<str>::default(),
-            }),
-        }
-    }
+    pub fn new(value: char, span: Span) -> Self { unreachable!() 
 
-    pub fn value(&self) -> char {
-        let repr = self.repr.token.to_string();
-        let (value, _suffix) = value::parse_lit_char(&repr);
-        value
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn value(&self) -> char { unreachable!() 
+
+
+
+}
 
     pub fn span(&self) -> Span {
         self.repr.token.span()
     }
 
-    pub fn set_span(&mut self, span: Span) {
-        self.repr.token.set_span(span);
-    }
+    pub fn set_span(&mut self, span: Span) { unreachable!() 
 
-    pub fn suffix(&self) -> &str {
-        &self.repr.suffix
-    }
+}
 
-    pub fn token(&self) -> Literal {
-        self.repr.token.clone()
-    }
+    pub fn suffix(&self) -> &str { unreachable!() 
+
+}
+
+    pub fn token(&self) -> Literal { unreachable!() 
+
+}
 }
 
 impl LitInt {
-    pub fn new(repr: &str, span: Span) -> Self {
-        let (digits, suffix) = match value::parse_lit_int(repr) {
-            Some(parse) => parse,
-            None => panic!("Not an integer literal: `{}`", repr),
-        };
+    pub fn new(repr: &str, span: Span) -> Self { unreachable!() 
 
-        let mut token = match value::to_literal(repr, &digits, &suffix) {
-            Some(token) => token,
-            None => panic!("Unsupported integer literal: `{}`", repr),
-        };
 
-        token.set_span(span);
-        LitInt {
-            repr: Box::new(LitIntRepr {
-                token,
-                digits,
-                suffix,
-            }),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn base10_digits(&self) -> &str {
         &self.repr.digits
@@ -418,106 +418,106 @@ impl LitInt {
         self.repr.token.span()
     }
 
-    pub fn set_span(&mut self, span: Span) {
-        self.repr.token.set_span(span);
-    }
+    pub fn set_span(&mut self, span: Span) { unreachable!() 
 
-    pub fn token(&self) -> Literal {
-        self.repr.token.clone()
-    }
+}
+
+    pub fn token(&self) -> Literal { unreachable!() 
+
+}
 }
 
 impl From<Literal> for LitInt {
-    fn from(token: Literal) -> Self {
-        let repr = token.to_string();
-        if let Some((digits, suffix)) = value::parse_lit_int(&repr) {
-            LitInt {
-                repr: Box::new(LitIntRepr {
-                    token,
-                    digits,
-                    suffix,
-                }),
-            }
-        } else {
-            panic!("Not an integer literal: `{}`", repr);
-        }
-    }
+    fn from(token: Literal) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for LitInt {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        self.repr.token.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl LitFloat {
-    pub fn new(repr: &str, span: Span) -> Self {
-        let (digits, suffix) = match value::parse_lit_float(repr) {
-            Some(parse) => parse,
-            None => panic!("Not a float literal: `{}`", repr),
-        };
+    pub fn new(repr: &str, span: Span) -> Self { unreachable!() 
 
-        let mut token = match value::to_literal(repr, &digits, &suffix) {
-            Some(token) => token,
-            None => panic!("Unsupported float literal: `{}`", repr),
-        };
 
-        token.set_span(span);
-        LitFloat {
-            repr: Box::new(LitFloatRepr {
-                token,
-                digits,
-                suffix,
-            }),
-        }
-    }
 
-    pub fn base10_digits(&self) -> &str {
-        &self.repr.digits
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn base10_digits(&self) -> &str { unreachable!() 
+
+}
 
     pub fn base10_parse<N>(&self) -> Result<N>
     where
         N: FromStr,
         N::Err: Display,
-    {
-        self.base10_digits()
-            .parse()
-            .map_err(|err| Error::new(self.span(), err))
-    }
+    { unreachable!() 
 
-    pub fn suffix(&self) -> &str {
-        &self.repr.suffix
-    }
+
+
+}
+
+    pub fn suffix(&self) -> &str { unreachable!() 
+
+}
 
     pub fn span(&self) -> Span {
         self.repr.token.span()
     }
 
-    pub fn set_span(&mut self, span: Span) {
-        self.repr.token.set_span(span);
-    }
+    pub fn set_span(&mut self, span: Span) { unreachable!() 
 
-    pub fn token(&self) -> Literal {
-        self.repr.token.clone()
-    }
+}
+
+    pub fn token(&self) -> Literal { unreachable!() 
+
+}
 }
 
 impl From<Literal> for LitFloat {
-    fn from(token: Literal) -> Self {
-        let repr = token.to_string();
-        if let Some((digits, suffix)) = value::parse_lit_float(&repr) {
-            LitFloat {
-                repr: Box::new(LitFloatRepr {
-                    token,
-                    digits,
-                    suffix,
-                }),
-            }
-        } else {
-            panic!("Not a float literal: `{}`", repr);
-        }
-    }
+    fn from(token: Literal) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for LitFloat {
@@ -527,21 +527,21 @@ impl Display for LitFloat {
 }
 
 impl LitBool {
-    pub fn new(value: bool, span: Span) -> Self {
-        LitBool { value, span }
-    }
+    pub fn new(value: bool, span: Span) -> Self { unreachable!() 
 
-    pub fn value(&self) -> bool {
-        self.value
-    }
+}
 
-    pub fn span(&self) -> Span {
-        self.span
-    }
+    pub fn value(&self) -> bool { unreachable!() 
 
-    pub fn set_span(&mut self, span: Span) {
-        self.span = span;
-    }
+}
+
+    pub fn span(&self) -> Span { unreachable!() 
+
+}
+
+    pub fn set_span(&mut self, span: Span) { unreachable!() 
+
+}
 
     pub fn token(&self) -> Ident {
         let s = if self.value { "true" } else { "false" };
@@ -556,72 +556,72 @@ mod debug_impls {
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
     impl Debug for LitStr {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter
-                .debug_struct("LitStr")
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
     impl Debug for LitByteStr {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter
-                .debug_struct("LitByteStr")
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
     impl Debug for LitByte {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter
-                .debug_struct("LitByte")
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
     impl Debug for LitChar {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter
-                .debug_struct("LitChar")
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
     impl Debug for LitInt {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter
-                .debug_struct("LitInt")
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
     impl Debug for LitFloat {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter
-                .debug_struct("LitFloat")
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
     impl Debug for LitBool {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter
-                .debug_struct("LitBool")
-                .field("value", &self.value)
-                .finish()
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 }
 
@@ -710,8 +710,8 @@ lit_extra_traits!(LitFloat);
 #[cfg(feature = "parsing")]
 #[doc(hidden)]
 #[allow(non_snake_case)]
-pub fn LitBool(marker: lookahead::TokenMarker) -> LitBool {
-    match marker {}
+pub fn LitBool(marker: lookahead::TokenMarker) -> LitBool { unreachable!() 
+
 }
 
 ast_enum! {
@@ -730,8 +730,8 @@ ast_enum! {
 #[cfg(feature = "parsing")]
 #[doc(hidden)]
 #[allow(non_snake_case)]
-pub fn Lit(marker: lookahead::TokenMarker) -> Lit {
-    match marker {}
+pub fn Lit(marker: lookahead::TokenMarker) -> Lit { unreachable!() 
+
 }
 
 #[cfg(feature = "parsing")]
@@ -826,35 +826,35 @@ pub mod parsing {
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for LitByteStr {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let head = input.fork();
-            match input.parse() {
-                Ok(Lit::ByteStr(lit)) => Ok(lit),
-                _ => Err(head.error("expected byte string literal")),
-            }
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for LitByte {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let head = input.fork();
-            match input.parse() {
-                Ok(Lit::Byte(lit)) => Ok(lit),
-                _ => Err(head.error("expected byte literal")),
-            }
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for LitChar {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let head = input.fork();
-            match input.parse() {
-                Ok(Lit::Char(lit)) => Ok(lit),
-                _ => Err(head.error("expected character literal")),
-            }
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
@@ -1020,17 +1020,17 @@ mod value {
             panic!("Unrecognized literal: `{}`", repr);
         }
 
-        pub fn suffix(&self) -> &str {
-            match self {
-                Lit::Str(lit) => lit.suffix(),
-                Lit::ByteStr(lit) => lit.suffix(),
-                Lit::Byte(lit) => lit.suffix(),
-                Lit::Char(lit) => lit.suffix(),
-                Lit::Int(lit) => lit.suffix(),
-                Lit::Float(lit) => lit.suffix(),
-                Lit::Bool(_) | Lit::Verbatim(_) => "",
-            }
-        }
+        pub fn suffix(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
         pub fn span(&self) -> Span {
             match self {
@@ -1045,18 +1045,18 @@ mod value {
             }
         }
 
-        pub fn set_span(&mut self, span: Span) {
-            match self {
-                Lit::Str(lit) => lit.set_span(span),
-                Lit::ByteStr(lit) => lit.set_span(span),
-                Lit::Byte(lit) => lit.set_span(span),
-                Lit::Char(lit) => lit.set_span(span),
-                Lit::Int(lit) => lit.set_span(span),
-                Lit::Float(lit) => lit.set_span(span),
-                Lit::Bool(lit) => lit.span = span,
-                Lit::Verbatim(lit) => lit.set_span(span),
-            }
-        }
+        pub fn set_span(&mut self, span: Span) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     /// Get the byte at offset idx, or a default of `b'\0'` if we're looking

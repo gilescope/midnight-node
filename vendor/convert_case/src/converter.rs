@@ -131,10 +131,10 @@ impl Converter {
     ///     .to_case(Case::Title);
     /// assert_eq!("Dot Productvalue", conv.convert("dot_productValue"))
     /// ```
-    pub fn from_case(mut self, case: Case) -> Self {
-        self.boundaries = case.boundaries().to_vec();
-        self
-    }
+    pub fn from_case(mut self, case: Case) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the boundaries to those provided.
     /// ```
@@ -144,10 +144,10 @@ impl Converter {
     ///     .to_case(Case::Lower);
     /// assert_eq!("panic attack dream theater", conv.convert("panicAttack_dreamTheater"))
     /// ```
-    pub fn set_boundaries(mut self, bs: &[Boundary]) -> Self {
-        self.boundaries = bs.to_vec();
-        self
-    }
+    pub fn set_boundaries(mut self, bs: &[Boundary]) -> Self { unreachable!() 
+
+
+}
 
     /// Adds a boundary to the list of boundaries.
     /// ```
@@ -158,10 +158,10 @@ impl Converter {
     ///     .to_case(Case::Snake);
     /// assert_eq!("my_biography___video_1", conv.convert("My Biography - Video 1"))
     /// ```
-    pub fn add_boundary(mut self, b: Boundary) -> Self {
-        self.boundaries.push(b);
-        self
-    }
+    pub fn add_boundary(mut self, b: Boundary) -> Self { unreachable!() 
+
+
+}
 
     /// Adds a vector of boundaries to the list of boundaries.
     /// ```
@@ -172,10 +172,10 @@ impl Converter {
     ///     .add_boundaries(&[Boundary::Underscore, Boundary::LowerUpper]);
     /// assert_eq!("2020 10 First Day", conv.convert("2020-10_firstDay"));
     /// ```
-    pub fn add_boundaries(mut self, bs: &[Boundary]) -> Self {
-        self.boundaries.extend(bs);
-        self
-    }
+    pub fn add_boundaries(mut self, bs: &[Boundary]) -> Self { unreachable!() 
+
+
+}
 
     /// Removes a boundary from the list of boundaries if it exists.
     /// ```
@@ -185,10 +185,10 @@ impl Converter {
     ///     .to_case(Case::Kebab);
     /// assert_eq!("httprequest-parser", conv.convert("HTTPRequest_parser"));
     /// ```
-    pub fn remove_boundary(mut self, b: Boundary) -> Self {
-        self.boundaries.retain(|&x| x != b);
-        self
-    }
+    pub fn remove_boundary(mut self, b: Boundary) -> Self { unreachable!() 
+
+
+}
 
     /// Removes all the provided boundaries from the list of boundaries if it exists.
     /// ```
@@ -198,12 +198,12 @@ impl Converter {
     ///     .to_case(Case::Snake);
     /// assert_eq!("c04_s03_path_finding.pdf", conv.convert("C04 S03 Path Finding.pdf"));
     /// ```
-    pub fn remove_boundaries(mut self, bs: &[Boundary]) -> Self {
-        for b in bs {
-            self.boundaries.retain(|&x| x != *b);
-        }
-        self
-    }
+    pub fn remove_boundaries(mut self, bs: &[Boundary]) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the delimeter.
     /// ```
@@ -216,10 +216,10 @@ impl Converter {
     pub fn set_delim<T>(mut self, d: T) -> Self
     where
         T: ToString,
-    {
-        self.delim = d.to_string();
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Sets the pattern.
     /// ```
@@ -229,10 +229,10 @@ impl Converter {
     ///     .set_pattern(Pattern::Sentence);
     /// assert_eq!("Bjarne_case", conv.convert("BJARNE CASE"));
     /// ```
-    pub fn set_pattern(mut self, p: Pattern) -> Self {
-        self.pattern = p;
-        self
-    }
+    pub fn set_pattern(mut self, p: Pattern) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

@@ -96,9 +96,9 @@ impl<const N: usize> BorrowMut<[u8; N]> for ByteArray<N> {
 impl<const N: usize> Deref for ByteArray<N> {
     type Target = [u8; N];
 
-    fn deref(&self) -> &Self::Target {
-        &self.bytes
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<const N: usize> DerefMut for ByteArray<N> {
@@ -190,9 +190,9 @@ struct ByteArrayVisitor<const N: usize>;
 impl<'de, const N: usize> Visitor<'de> for ByteArrayVisitor<N> {
     type Value = ByteArray<N>;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        write!(formatter, "a byte array of length {N}")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_seq<V>(self, mut seq: V) -> Result<ByteArray<N>, V::Error>
     where
@@ -212,13 +212,13 @@ impl<'de, const N: usize> Visitor<'de> for ByteArrayVisitor<N> {
     fn visit_bytes<E>(self, v: &[u8]) -> Result<ByteArray<N>, E>
     where
         E: Error,
-    {
-        Ok(ByteArray {
-            bytes: v
-                .try_into()
-                .map_err(|_| E::invalid_length(v.len(), &self))?,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn visit_str<E>(self, v: &str) -> Result<ByteArray<N>, E>
     where
@@ -232,9 +232,9 @@ impl<'de, const N: usize> Deserialize<'de> for ByteArray<N> {
     fn deserialize<D>(deserializer: D) -> Result<ByteArray<N>, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_bytes(ByteArrayVisitor::<N>)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct BorrowedByteArrayVisitor<const N: usize>;

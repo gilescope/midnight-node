@@ -2,20 +2,20 @@ use std::io;
 
 use crate::term::Term;
 
-pub(crate) fn move_cursor_down(out: &Term, n: usize) -> io::Result<()> {
-    if n > 0 {
-        out.write_str(&format!("\x1b[{n}B"))
-    } else {
-        Ok(())
-    }
+pub(crate) fn move_cursor_down(out: &Term, n: usize) -> io::Result<()> { unreachable!() 
+
+
+
+
+
 }
 
-pub(crate) fn move_cursor_up(out: &Term, n: usize) -> io::Result<()> {
-    if n > 0 {
-        out.write_str(&format!("\x1b[{n}A"))
-    } else {
-        Ok(())
-    }
+pub(crate) fn move_cursor_up(out: &Term, n: usize) -> io::Result<()> { unreachable!() 
+
+
+
+
+
 }
 pub(crate) fn move_cursor_left(out: &Term, n: usize) -> io::Result<()> { unreachable!() 
 
@@ -47,8 +47,8 @@ pub(crate) fn clear_chars(out: &Term, n: usize) -> io::Result<()> { unreachable!
 }
 
 #[inline]
-pub(crate) fn clear_line(out: &Term) -> io::Result<()> {
-    out.write_str("\r\x1b[2K")
+pub(crate) fn clear_line(out: &Term) -> io::Result<()> { unreachable!() 
+
 }
 
 #[inline]

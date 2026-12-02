@@ -74,28 +74,28 @@ where
     fn commit(
         params: &Self::Parameters,
         polynomial: &Polynomial<E::Fr, Coeff>,
-    ) -> Self::Commitment {
-        let mut scalars = Vec::<E::Fr>::with_capacity(polynomial.len());
-        scalars.extend(polynomial.iter());
-        let size = scalars.len();
+    ) -> Self::Commitment { unreachable!() 
 
-        assert!(params.g.len() >= size);
 
-        msm_specific::<E::G1Affine>(&scalars, &params.g[..size])
-    }
+
+
+
+
+
+}
 
     fn commit_lagrange(
         params: &Self::Parameters,
         poly: &Polynomial<E::Fr, LagrangeCoeff>,
-    ) -> E::G1 {
-        let mut scalars = Vec::with_capacity(poly.len());
-        scalars.extend(poly.iter());
-        let size = scalars.len();
+    ) -> E::G1 { unreachable!() 
 
-        assert!(params.g_lagrange.len() >= size);
 
-        msm_specific::<E::G1Affine>(&scalars, &params.g_lagrange[0..size])
-    }
+
+
+
+
+
+}
 
     fn multi_open<T: Transcript>(
         params: &Self::Parameters,
@@ -105,89 +105,89 @@ where
     where
         E::Fr: Sampleable<T::Hash> + Hash + Ord + Hashable<T::Hash>,
         E::G1: Hashable<T::Hash>,
-    {
-        // Refer to the halo2 book for docs:
-        // https://zcash.github.io/halo2/design/proving-system/multipoint-opening.html
-        let x1: E::Fr = transcript.squeeze_challenge();
-        let x2: E::Fr = transcript.squeeze_challenge();
+    { unreachable!() 
 
-        let (poly_map, point_sets) = construct_intermediate_sets(prover_query)?;
 
-        let mut q_polys = vec![vec![]; point_sets.len()];
 
-        for com_data in poly_map.iter() {
-            q_polys[com_data.set_index].push(com_data.commitment.poly.clone());
-        }
 
-        let q_polys = q_polys
-            .iter()
-            .map(|polys| {
-                #[cfg(feature = "truncated-challenges")]
-                let x1 = truncated_powers(x1);
 
-                #[cfg(not(feature = "truncated-challenges"))]
-                let x1 = powers(x1);
 
-                inner_product(polys, x1)
-            })
-            .collect::<Vec<_>>();
 
-        let f_poly = {
-            let f_polys = point_sets
-                .iter()
-                .zip(q_polys.clone())
-                .map(|(points, q_poly)| {
-                    let mut poly = points.iter().fold(q_poly.clone().values, |poly, point| {
-                        kate_division(&poly, *point)
-                    });
-                    poly.resize(1 << params.max_k() as usize, E::Fr::ZERO);
-                    Polynomial {
-                        values: poly,
-                        _marker: PhantomData,
-                    }
-                })
-                .collect::<Vec<_>>();
-            inner_product(&f_polys, powers(x2))
-        };
 
-        let f_com = Self::commit(params, &f_poly);
-        transcript.write(&f_com).map_err(|_| Error::OpeningError)?;
 
-        let x3: E::Fr = transcript.squeeze_challenge();
-        #[cfg(feature = "truncated-challenges")]
-        let x3 = truncate(x3);
 
-        for q_poly in q_polys.iter() {
-            transcript
-                .write(&eval_polynomial(&q_poly.values, x3))
-                .map_err(|_| Error::OpeningError)?;
-        }
 
-        let x4: E::Fr = transcript.squeeze_challenge();
 
-        let final_poly = {
-            let mut polys = q_polys;
-            polys.push(f_poly);
-            #[cfg(feature = "truncated-challenges")]
-            let powers = truncated_powers(x4);
 
-            #[cfg(not(feature = "truncated-challenges"))]
-            let powers = powers(x4);
 
-            inner_product(&polys, powers)
-        };
-        let v = eval_polynomial(&final_poly, x3);
 
-        let pi = {
-            let pi_poly = Polynomial {
-                values: kate_division(&(&final_poly - v).values, x3),
-                _marker: PhantomData,
-            };
-            Self::commit(params, &pi_poly)
-        };
 
-        transcript.write(&pi).map_err(|_| Error::OpeningError)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn multi_prepare<'com, T: Transcript>(
         verifier_query: &[VerifierQuery<'com, E::Fr, KZGCommitmentScheme<E>>],

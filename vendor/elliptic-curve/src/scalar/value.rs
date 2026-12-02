@@ -171,9 +171,9 @@ where
     C: CurveArithmetic,
 {
     /// Convert [`ScalarValue`] into a given curve's scalar type.
-    pub(super) fn to_scalar(self) -> Scalar<C> {
-        Scalar::<C>::from_uint_unchecked(self.inner)
-    }
+    pub(super) fn to_scalar(self) -> Scalar<C> { unreachable!() 
+
+}
 }
 
 // TODO(tarcieri): better encapsulate this?
@@ -190,11 +190,11 @@ impl<C> ConditionallySelectable for ScalarValue<C>
 where
     C: Curve,
 {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self {
-            inner: C::Uint::ct_select(&a.inner, &b.inner, choice.into()),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<C> ConstantTimeEq for ScalarValue<C>
@@ -414,10 +414,10 @@ impl<C> IsHigh for ScalarValue<C>
 where
     C: Curve,
 {
-    fn is_high(&self) -> Choice {
-        let n_2 = Self::MODULUS.get() >> 1u32;
-        self.inner.ct_gt(&n_2).into()
-    }
+    fn is_high(&self) -> Choice { unreachable!() 
+
+
+}
 }
 
 impl<C> fmt::Display for ScalarValue<C>

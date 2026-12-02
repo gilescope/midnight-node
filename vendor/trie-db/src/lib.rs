@@ -270,14 +270,14 @@ pub trait Trie<L: TrieLayout> {
 	fn root(&self) -> &TrieHash<L>;
 
 	/// Is the trie empty?
-	fn is_empty(&self) -> bool {
-		*self.root() == L::Codec::hashed_null_node()
-	}
+	fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Does the trie contain a given key?
-	fn contains(&self, key: &[u8]) -> Result<bool, TrieHash<L>, CError<L>> {
-		self.get(key).map(|x| x.is_some())
-	}
+	fn contains(&self, key: &[u8]) -> Result<bool, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	/// Returns the hash of the value for `key`.
 	fn get_hash(&self, key: &[u8]) -> Result<Option<TrieHash<L>>, TrieHash<L>, CError<L>>;
@@ -334,9 +334,9 @@ pub trait TrieMut<L: TrieLayout> {
 	fn is_empty(&self) -> bool;
 
 	/// Does the trie contain a given key?
-	fn contains(&self, key: &[u8]) -> Result<bool, TrieHash<L>, CError<L>> {
-		self.get(key).map(|x| x.is_some())
-	}
+	fn contains(&self, key: &[u8]) -> Result<bool, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	/// What is the value of the given key in this trie?
 	fn get<'a, 'key>(&'a self, key: &'key [u8]) -> Result<Option<DBValue>, TrieHash<L>, CError<L>>
@@ -378,9 +378,9 @@ pub enum TrieSpec {
 }
 
 impl Default for TrieSpec {
-	fn default() -> TrieSpec {
-		TrieSpec::Secure
-	}
+	fn default() -> TrieSpec { unreachable!() 
+
+}
 }
 
 /// Trie factory.
@@ -412,36 +412,36 @@ macro_rules! wrapper {
 }
 
 impl<'db, 'cache, L: TrieLayout> Trie<L> for TrieKinds<'db, 'cache, L> {
-	fn root(&self) -> &TrieHash<L> {
-		wrapper!(self, root,)
-	}
+	fn root(&self) -> &TrieHash<L> { unreachable!() 
 
-	fn is_empty(&self) -> bool {
-		wrapper!(self, is_empty,)
-	}
+}
 
-	fn contains(&self, key: &[u8]) -> Result<bool, TrieHash<L>, CError<L>> {
-		wrapper!(self, contains, key)
-	}
+	fn is_empty(&self) -> bool { unreachable!() 
 
-	fn get_hash(&self, key: &[u8]) -> Result<Option<TrieHash<L>>, TrieHash<L>, CError<L>> {
-		wrapper!(self, get_hash, key)
-	}
+}
+
+	fn contains(&self, key: &[u8]) -> Result<bool, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
+
+	fn get_hash(&self, key: &[u8]) -> Result<Option<TrieHash<L>>, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	fn get_with<Q: Query<L::Hash>>(
 		&self,
 		key: &[u8],
 		query: Q,
-	) -> Result<Option<Q::Item>, TrieHash<L>, CError<L>> {
-		wrapper!(self, get_with, key, query)
-	}
+	) -> Result<Option<Q::Item>, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	fn lookup_first_descendant(
 		&self,
 		key: &[u8],
-	) -> Result<Option<MerkleValue<TrieHash<L>>>, TrieHash<L>, CError<L>> {
-		wrapper!(self, lookup_first_descendant, key)
-	}
+	) -> Result<Option<MerkleValue<TrieHash<L>>>, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	fn iter<'a>(
 		&'a self,
@@ -449,9 +449,9 @@ impl<'db, 'cache, L: TrieLayout> Trie<L> for TrieKinds<'db, 'cache, L> {
 		Box<dyn TrieIterator<L, Item = TrieItem<TrieHash<L>, CError<L>>> + 'a>,
 		TrieHash<L>,
 		CError<L>,
-	> {
-		wrapper!(self, iter,)
-	}
+	> { unreachable!() 
+
+}
 
 	fn key_iter<'a>(
 		&'a self,
@@ -459,60 +459,60 @@ impl<'db, 'cache, L: TrieLayout> Trie<L> for TrieKinds<'db, 'cache, L> {
 		Box<dyn TrieIterator<L, Item = TrieKeyItem<TrieHash<L>, CError<L>>> + 'a>,
 		TrieHash<L>,
 		CError<L>,
-	> {
-		wrapper!(self, key_iter,)
-	}
+	> { unreachable!() 
+
+}
 }
 
 impl TrieFactory {
 	/// Creates new factory.
-	pub fn new(spec: TrieSpec) -> Self {
-		TrieFactory { spec }
-	}
+	pub fn new(spec: TrieSpec) -> Self { unreachable!() 
+
+}
 
 	/// Create new immutable instance of Trie.
 	pub fn readonly<'db, 'cache, L: TrieLayout>(
 		&self,
 		db: &'db dyn HashDBRef<L::Hash, DBValue>,
 		root: &'db TrieHash<L>,
-	) -> TrieKinds<'db, 'cache, L> {
-		match self.spec {
-			TrieSpec::Generic => TrieKinds::Generic(TrieDBBuilder::new(db, root).build()),
-			TrieSpec::Secure => TrieKinds::Secure(SecTrieDB::new(db, root)),
-			TrieSpec::Fat => TrieKinds::Fat(FatDB::new(db, root)),
-		}
-	}
+	) -> TrieKinds<'db, 'cache, L> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Create new mutable instance of Trie.
 	pub fn create<'db, L: TrieLayout + 'db>(
 		&self,
 		db: &'db mut dyn HashDB<L::Hash, DBValue>,
 		root: &'db mut TrieHash<L>,
-	) -> Box<dyn TrieMut<L> + 'db> {
-		match self.spec {
-			TrieSpec::Generic => Box::new(TrieDBMutBuilder::<L>::new(db, root).build()),
-			TrieSpec::Secure => Box::new(SecTrieDBMut::<L>::new(db, root)),
-			TrieSpec::Fat => Box::new(FatDBMut::<L>::new(db, root)),
-		}
-	}
+	) -> Box<dyn TrieMut<L> + 'db> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Create new mutable instance of trie and check for errors.
 	pub fn from_existing<'db, L: TrieLayout + 'db>(
 		&self,
 		db: &'db mut dyn HashDB<L::Hash, DBValue>,
 		root: &'db mut TrieHash<L>,
-	) -> Box<dyn TrieMut<L> + 'db> {
-		match self.spec {
-			TrieSpec::Generic => Box::new(TrieDBMutBuilder::<L>::from_existing(db, root).build()),
-			TrieSpec::Secure => Box::new(SecTrieDBMut::<L>::from_existing(db, root)),
-			TrieSpec::Fat => Box::new(FatDBMut::<L>::from_existing(db, root)),
-		}
-	}
+	) -> Box<dyn TrieMut<L> + 'db> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns true iff the trie DB is a fat DB (allows enumeration of keys).
-	pub fn is_fat(&self) -> bool {
-		self.spec == TrieSpec::Fat
-	}
+	pub fn is_fat(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Trait with definition of trie layout.
@@ -546,39 +546,39 @@ pub trait TrieConfiguration: Sized + TrieLayout {
 		I: IntoIterator<Item = (A, B)>,
 		A: AsRef<[u8]> + Ord,
 		B: AsRef<[u8]>,
-	{
-		let mut cb = TrieBuilder::<Self, DB>::new(db);
-		trie_visit::<Self, _, _, _, _>(input.into_iter(), &mut cb);
-		cb.root.unwrap_or_default()
-	}
+	{ unreachable!() 
+
+
+
+}
 	/// Determines a trie root given its ordered contents, closed form.
 	fn trie_root<I, A, B>(input: I) -> <Self::Hash as Hasher>::Out
 	where
 		I: IntoIterator<Item = (A, B)>,
 		A: AsRef<[u8]> + Ord,
 		B: AsRef<[u8]>,
-	{
-		let mut cb = TrieRoot::<Self>::default();
-		trie_visit::<Self, _, _, _, _>(input.into_iter(), &mut cb);
-		cb.root.unwrap_or_default()
-	}
+	{ unreachable!() 
+
+
+
+}
 	/// Determines a trie root node's data given its ordered contents, closed form.
 	fn trie_root_unhashed<I, A, B>(input: I) -> Vec<u8>
 	where
 		I: IntoIterator<Item = (A, B)>,
 		A: AsRef<[u8]> + Ord,
 		B: AsRef<[u8]>,
-	{
-		let mut cb = TrieRootUnhashed::<Self>::default();
-		trie_visit::<Self, _, _, _, _>(input.into_iter(), &mut cb);
-		cb.root.unwrap_or_default()
-	}
+	{ unreachable!() 
+
+
+
+}
 	/// Encoding of index as a key (when reusing general trie for
 	/// indexed trie).
-	fn encode_index(input: u32) -> Vec<u8> {
-		// be for byte ordering
-		input.to_be_bytes().to_vec()
-	}
+	fn encode_index(input: u32) -> Vec<u8> { unreachable!() 
+
+
+}
 	/// A trie root formed from the items, with keys attached according to their
 	/// compact-encoded index (using `parity-codec` crate).
 	fn ordered_trie_root<I, A>(input: I) -> <Self::Hash as Hasher>::Out
@@ -623,12 +623,12 @@ impl<H: Copy> CachedValue<H> {
 	/// If a value doesn't exist in the trie or only the value hash is cached, this function returns
 	/// `None`. If the reference to the data couldn't be upgraded (see [`Bytes::upgrade`]), this
 	/// function returns `Some(None)`, aka the data needs to be fetched again from the trie.
-	pub fn data(&self) -> Option<Option<Bytes>> {
-		match self {
-			Self::Existing { data, .. } => Some(data.upgrade()),
-			_ => None,
-		}
-	}
+	pub fn data(&self) -> Option<Option<Bytes>> { unreachable!() 
+
+
+
+
+}
 
 	/// Returns the hash of the value.
 	///
@@ -660,9 +660,9 @@ impl<H> From<Option<(Bytes, H)>> for CachedValue<H> {
 }
 
 impl<H> From<Option<H>> for CachedValue<H> {
-	fn from(value: Option<H>) -> Self {
-		value.map_or(Self::NonExisting, |v| Self::ExistingHash(v))
-	}
+	fn from(value: Option<H>) -> Self { unreachable!() 
+
+}
 }
 
 /// A cache that can be used to speed-up certain operations when accessing the trie.
@@ -750,9 +750,9 @@ impl From<&[u8]> for Bytes {
 }
 
 impl<T: AsRef<[u8]>> PartialEq<T> for Bytes {
-	fn eq(&self, other: &T) -> bool {
-		self.as_ref() == other.as_ref()
-	}
+	fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 /// A weak reference of [`Bytes`].

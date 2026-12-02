@@ -121,15 +121,15 @@ where
         reader: &mut R,
         format: SerdeFormat,
         #[cfg(feature = "circuit-params")] params: ConcreteCircuit::Params,
-    ) -> io::Result<Self> {
-        let mut cs = ConstraintSystem::default();
-        #[cfg(feature = "circuit-params")]
-        let _config = ConcreteCircuit::configure_with_params(&mut cs, params);
-        #[cfg(not(feature = "circuit-params"))]
-        let _config = ConcreteCircuit::configure(&mut cs);
+    ) -> io::Result<Self> { unreachable!() 
 
-        Self::read_from_cs(reader, format, cs)
-    }
+
+
+
+
+
+
+}
 
     /// Reads a verification key from a buffer, using the provided
     /// [ConstraintSystem].
@@ -348,9 +348,9 @@ where
     F: FromUniformBytes<64>,
 {
     /// Get the underlying [`VerifyingKey`].
-    pub fn get_vk(&self) -> &VerifyingKey<F, CS> {
-        &self.vk
-    }
+    pub fn get_vk(&self) -> &VerifyingKey<F, CS> { unreachable!() 
+
+}
 
     /// Gets the total number of bytes in the serialization of `self`
     pub fn bytes_length(&self, format: SerdeFormat) -> usize { unreachable!() 
@@ -402,38 +402,38 @@ where
         reader: &mut R,
         format: SerdeFormat,
         #[cfg(feature = "circuit-params")] params: ConcreteCircuit::Params,
-    ) -> io::Result<Self> {
-        let vk = VerifyingKey::<F, CS>::read::<R, ConcreteCircuit>(
-            reader,
-            format,
-            #[cfg(feature = "circuit-params")]
-            params,
-        )?;
-        let [l0, l_last, l_active_row] = compute_lagrange_polys(&vk, &vk.cs);
-        let fixed_values = read_polynomial_vec(reader, format)?;
-        let fixed_polys: Vec<_> = fixed_values
-            .iter()
-            .map(|poly| vk.domain.lagrange_to_coeff(poly.clone()))
-            .collect();
-        let fixed_cosets = fixed_polys
-            .iter()
-            .map(|poly| vk.domain.coeff_to_extended(poly.clone()))
-            .collect();
-        let permutation =
-            permutation::ProvingKey::read(reader, format, &vk.domain, &vk.cs.permutation)?;
-        let ev = Evaluator::new(vk.cs());
-        Ok(Self {
-            vk,
-            l0,
-            l_last,
-            l_active_row,
-            fixed_values,
-            fixed_polys,
-            fixed_cosets,
-            permutation,
-            ev,
-        })
-    }
+    ) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes a proving key to a vector of bytes using [`Self::write`].
     pub fn to_bytes(&self, format: SerdeFormat) -> Vec<u8> { unreachable!() 

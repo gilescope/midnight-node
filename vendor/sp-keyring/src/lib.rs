@@ -42,7 +42,7 @@ pub use sr25519::Keyring as Sr25519Keyring;
 pub struct ParseKeyringError;
 
 impl fmt::Display for ParseKeyringError {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		write!(f, "ParseKeyringError")
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

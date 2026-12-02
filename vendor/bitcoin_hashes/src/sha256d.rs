@@ -17,15 +17,15 @@ crate::internal_macros::hash_type! {
 
 type HashEngine = sha256::HashEngine;
 
-fn from_engine(e: sha256::HashEngine) -> Hash {
-    use crate::Hash as _;
+fn from_engine(e: sha256::HashEngine) -> Hash { unreachable!() 
 
-    let sha2 = sha256::Hash::from_engine(e);
-    let sha2d = sha256::Hash::hash(&sha2[..]);
 
-    let mut ret = [0; 32];
-    ret.copy_from_slice(&sha2d[..]);
-    Hash(ret)
+
+
+
+
+
+
 }
 
 #[cfg(test)]

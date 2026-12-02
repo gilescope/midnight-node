@@ -336,78 +336,78 @@ where
     Pre: Parser<I, Prefix<I, O, E>, E>,
     Post: Parser<I, Postfix<I, O, E>, E>,
     E: ParserError<I>,
-{
-    let operand = opt(trace("operand", parse_operand.by_ref())).parse_next(i)?;
-    let mut operand = if let Some(operand) = operand {
-        operand
-    } else {
-        // Prefix unary operators
-        let len = i.eof_offset();
-        let Prefix(power, fold_prefix) = trace("prefix", prefix.by_ref()).parse_next(i)?;
-        // infinite loop check: the parser must always consume
-        if i.eof_offset() == len {
-            return Err(E::assert(i, "`prefix` parsers must always consume"));
-        }
-        let operand = expression_impl(i, parse_operand, prefix, postfix, infix, power)?;
-        fold_prefix(i, operand)?
-    };
+{ unreachable!() 
 
-    // A variable to stop the `'parse` loop when `Assoc::Neither` with the same
-    // precedence is encountered e.g. `a == b == c`. `Assoc::Neither` has similar
-    // associativity rules as `Assoc::Left`, but we stop parsing when the next operator
-    // is the same as the current one.
-    let mut prev_op_is_neither = None;
-    'parse: while i.eof_offset() > 0 {
-        // Postfix unary operators
-        let start = i.checkpoint();
-        if let Some(Postfix(power, fold_postfix)) =
-            opt(trace("postfix", postfix.by_ref())).parse_next(i)?
-        {
-            // control precedence over the prefix e.g.:
-            // `--(i++)` or `(--i)++`
-            if power < min_power {
-                i.reset(&start);
-                break 'parse;
-            }
-            operand = fold_postfix(i, operand)?;
 
-            continue 'parse;
-        }
 
-        // Infix binary operators
-        let start = i.checkpoint();
-        let parse_result = opt(trace("infix", infix.by_ref())).parse_next(i)?;
-        if let Some(infix_op) = parse_result {
-            let mut is_neither = None;
-            let (lpower, rpower, fold_infix) = match infix_op {
-                Infix::Right(p, f) => (p, p - 1, f),
-                Infix::Left(p, f) => (p, p + 1, f),
-                Infix::Neither(p, f) => {
-                    is_neither = Some(p);
-                    (p, p + 1, f)
-                }
-            };
-            if lpower < min_power
-                // MSRV: `is_some_and`
-                || match prev_op_is_neither {
-                    None => false,
-                    Some(p) => lpower == p,
-                }
-            {
-                i.reset(&start);
-                break 'parse;
-            }
-            prev_op_is_neither = is_neither;
-            let rhs = expression_impl(i, parse_operand, prefix, postfix, infix, rpower)?;
-            operand = fold_infix(i, operand, rhs)?;
 
-            continue 'parse;
-        }
 
-        break 'parse;
-    }
 
-    Ok(operand)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Define an [`expression()`]'s prefix operator

@@ -536,10 +536,10 @@ impl Arg {
     /// [`Command`]: crate::Command
     #[inline]
     #[must_use]
-    pub fn index(mut self, idx: impl IntoResettable<usize>) -> Self {
-        self.index = idx.into_resettable().into_option();
-        self
-    }
+    pub fn index(mut self, idx: impl IntoResettable<usize>) -> Self { unreachable!() 
+
+
+}
 
     /// This is a "var arg" and everything that follows should be captured by it, as if the user had
     /// used a `--`.
@@ -914,13 +914,13 @@ impl Arg {
     /// [`Subcommand`]: crate::Subcommand
     #[inline]
     #[must_use]
-    pub fn global(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::Global)
-        } else {
-            self.unset_setting(ArgSettings::Global)
-        }
-    }
+    pub fn global(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub(crate) fn is_set(&self, s: ArgSettings) -> bool {
@@ -1630,13 +1630,13 @@ impl Arg {
     /// ```
     #[inline]
     #[must_use]
-    pub fn require_equals(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::RequireEquals)
-        } else {
-            self.unset_setting(ArgSettings::RequireEquals)
-        }
-    }
+    pub fn require_equals(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[doc(hidden)]
     #[cfg_attr(
@@ -1679,10 +1679,10 @@ impl Arg {
     /// [`Arg::action(ArgAction::Set)`]: Arg::action()
     #[inline]
     #[must_use]
-    pub fn value_delimiter(mut self, d: impl IntoResettable<char>) -> Self {
-        self.val_delim = d.into_resettable().into_option();
-        self
-    }
+    pub fn value_delimiter(mut self, d: impl IntoResettable<char>) -> Self { unreachable!() 
+
+
+}
 
     /// Sentinel to **stop** parsing multiple values of a given argument.
     ///
@@ -2202,15 +2202,15 @@ impl Arg {
     #[cfg(feature = "env")]
     #[inline]
     #[must_use]
-    pub fn env(mut self, name: impl IntoResettable<OsStr>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            let value = env::var_os(&name);
-            self.env = Some((name, value));
-        } else {
-            self.env = None;
-        }
-        self
-    }
+    pub fn env(mut self, name: impl IntoResettable<OsStr>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "env")]
     #[doc(hidden)]
@@ -2529,13 +2529,13 @@ impl Arg {
     /// ```
     #[inline]
     #[must_use]
-    pub fn hide(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::Hidden)
-        } else {
-            self.unset_setting(ArgSettings::Hidden)
-        }
-    }
+    pub fn hide(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Do not display the [possible values][crate::builder::ValueParser::possible_values] in the help message.
     ///
@@ -2664,13 +2664,13 @@ impl Arg {
     #[cfg(feature = "env")]
     #[inline]
     #[must_use]
-    pub fn hide_env_values(self, yes: bool) -> Self {
-        if yes {
-            self.setting(ArgSettings::HideEnvValues)
-        } else {
-            self.unset_setting(ArgSettings::HideEnvValues)
-        }
-    }
+    pub fn hide_env_values(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Hides an argument from short help (`-h`).
     ///
@@ -2889,14 +2889,14 @@ impl Arg {
     ///
     /// [`ArgGroup`]: crate::ArgGroup
     #[must_use]
-    pub fn group(mut self, group_id: impl IntoResettable<Id>) -> Self {
-        if let Some(group_id) = group_id.into_resettable().into_option() {
-            self.groups.push(group_id);
-        } else {
-            self.groups.clear();
-        }
-        self
-    }
+    pub fn group(mut self, group_id: impl IntoResettable<Id>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// The names of [`ArgGroup`]'s the argument belongs to.
     ///
@@ -3066,17 +3066,17 @@ impl Arg {
         arg_id: impl Into<Id>,
         predicate: impl Into<ArgPredicate>,
         default: impl IntoResettable<OsStr>,
-    ) -> Self {
-        self.default_vals_ifs.push((
-            arg_id.into(),
-            predicate.into(),
-            default
-                .into_resettable()
-                .into_option()
-                .map(|os_str| vec![os_str]),
-        ));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Specifies the values of the argument if `arg` has been used at runtime.
     ///
@@ -3345,14 +3345,14 @@ impl Arg {
     /// ```
     /// [required]: Arg::required()
     #[must_use]
-    pub fn required_unless_present(mut self, arg_id: impl IntoResettable<Id>) -> Self {
-        if let Some(arg_id) = arg_id.into_resettable().into_option() {
-            self.r_unless.push(arg_id);
-        } else {
-            self.r_unless.clear();
-        }
-        self
-    }
+    pub fn required_unless_present(mut self, arg_id: impl IntoResettable<Id>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets this arg as [required] unless *all* of the specified arguments are present at runtime.
     ///
@@ -3517,10 +3517,10 @@ impl Arg {
     pub fn required_unless_present_any(
         mut self,
         names: impl IntoIterator<Item = impl Into<Id>>,
-    ) -> Self {
-        self.r_unless.extend(names.into_iter().map(Into::into));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// This argument is [required] only if the specified `arg` is present at runtime and its value
     /// equals `val`.
@@ -3604,10 +3604,10 @@ impl Arg {
     /// [Conflicting]: Arg::conflicts_with()
     /// [required]: Arg::required()
     #[must_use]
-    pub fn required_if_eq(mut self, arg_id: impl Into<Id>, val: impl Into<OsStr>) -> Self {
-        self.r_ifs.push((arg_id.into(), val.into()));
-        self
-    }
+    pub fn required_if_eq(mut self, arg_id: impl Into<Id>, val: impl Into<OsStr>) -> Self { unreachable!() 
+
+
+}
 
     /// Specify this argument is [required] based on multiple conditions.
     ///

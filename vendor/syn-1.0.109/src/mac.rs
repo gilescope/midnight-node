@@ -35,19 +35,19 @@ ast_enum! {
 }
 
 #[cfg(feature = "parsing")]
-fn delimiter_span_close(macro_delimiter: &MacroDelimiter) -> Span {
-    let delimiter = match macro_delimiter {
-        MacroDelimiter::Paren(_) => Delimiter::Parenthesis,
-        MacroDelimiter::Brace(_) => Delimiter::Brace,
-        MacroDelimiter::Bracket(_) => Delimiter::Bracket,
-    };
-    let mut group = Group::new(delimiter, TokenStream::new());
-    group.set_span(match macro_delimiter {
-        MacroDelimiter::Paren(token) => token.span,
-        MacroDelimiter::Brace(token) => token.span,
-        MacroDelimiter::Bracket(token) => token.span,
-    });
-    group.span_close()
+fn delimiter_span_close(macro_delimiter: &MacroDelimiter) -> Span { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Macro {
@@ -135,18 +135,18 @@ impl Macro {
     /// ```
     #[cfg(feature = "parsing")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
-    pub fn parse_body<T: Parse>(&self) -> Result<T> {
-        self.parse_body_with(T::parse)
-    }
+    pub fn parse_body<T: Parse>(&self) -> Result<T> { unreachable!() 
+
+}
 
     /// Parse the tokens within the macro invocation's delimiters using the
     /// given parser.
     #[cfg(feature = "parsing")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
-    pub fn parse_body_with<F: Parser>(&self, parser: F) -> Result<F::Output> {
-        let scope = delimiter_span_close(&self.delimiter);
-        crate::parse::parse_scoped(parser, scope, self.tokens.clone())
-    }
+    pub fn parse_body_with<F: Parser>(&self, parser: F) -> Result<F::Output> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "parsing")]

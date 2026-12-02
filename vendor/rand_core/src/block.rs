@@ -122,11 +122,11 @@ impl<G> fmt::Debug for BlockRng<G>
 where
     G: Generator + fmt::Debug,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("BlockRng")
-            .field("core", &self.core)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<G: Generator> Drop for BlockRng<G> {
@@ -151,17 +151,17 @@ impl<W: Word + Default, const N: usize, G: Generator<Output = [W; N]>> BlockRng<
     /// [`Self::remaining_results`].
     ///
     /// Returns `None` if `remaining_results` is too long.
-    pub fn reconstruct(core: G, remaining_results: &[W]) -> Option<Self> {
-        let mut results = [W::default(); N];
-        if remaining_results.len() < N {
-            let index = N - remaining_results.len();
-            results[index..].copy_from_slice(remaining_results);
-            results[0] = W::from_usize(index);
-            Some(BlockRng { results, core })
-        } else {
-            None
-        }
-    }
+    pub fn reconstruct(core: G, remaining_results: &[W]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<W: Word, const N: usize, G: Generator<Output = [W; N]>> BlockRng<G> {
@@ -192,26 +192,26 @@ impl<W: Word, const N: usize, G: Generator<Output = [W; N]>> BlockRng<G> {
     /// This method will panic if `n >= N` where `N` is the buffer size (in
     /// words).
     #[inline]
-    pub fn reset_and_skip(&mut self, n: usize) {
-        if n == 0 {
-            self.set_index(N);
-            return;
-        }
+    pub fn reset_and_skip(&mut self, n: usize) { unreachable!() 
 
-        assert!(n < N);
-        self.core.generate(&mut self.results);
-        self.set_index(n);
-    }
+
+
+
+
+
+
+
+}
 
     /// Get the number of words consumed since the start of the block
     ///
     /// The result is in the range `0..N` where `N` is the buffer size (in
     /// words).
     #[inline]
-    pub fn word_offset(&self) -> usize {
-        let index = self.index();
-        if index >= N { 0 } else { index }
-    }
+    pub fn word_offset(&self) -> usize { unreachable!() 
+
+
+}
 
     /// Access the unused part of the results buffer
     ///
@@ -222,10 +222,10 @@ impl<W: Word, const N: usize, G: Generator<Output = [W; N]>> BlockRng<G> {
     /// This is a low-level interface intended for serialization.
     /// Results are not marked as consumed.
     #[inline]
-    pub fn remaining_results(&self) -> &[W] {
-        let index = self.index();
-        &self.results[index..]
-    }
+    pub fn remaining_results(&self) -> &[W] { unreachable!() 
+
+
+}
 
     /// Generate the next word (e.g. `u32`)
     #[inline]
@@ -272,37 +272,37 @@ impl<const N: usize, G: Generator<Output = [u32; N]>> BlockRng<G> {
 impl<W: Word, const N: usize, G: Generator<Output = [W; N]>> BlockRng<G> {
     /// Fill `dest`
     #[inline]
-    pub fn fill_bytes(&mut self, dest: &mut [u8]) {
-        let mut read_len = 0;
-        let mut index = self.index();
-        while read_len < dest.len() {
-            if index >= N {
-                self.core.generate(&mut self.results);
-                index = 0;
-            }
+    pub fn fill_bytes(&mut self, dest: &mut [u8]) { unreachable!() 
 
-            let size = core::mem::size_of::<W>();
-            let mut chunks = dest[read_len..].chunks_exact_mut(size);
-            let mut src = self.results[index..].iter();
 
-            let zipped = chunks.by_ref().zip(src.by_ref());
-            let num_chunks = zipped.len();
-            zipped.for_each(|(chunk, src)| chunk.copy_from_slice(src.to_le_bytes().as_ref()));
-            index += num_chunks;
-            read_len += num_chunks * size;
 
-            if let Some(src) = src.next() {
-                // We have consumed all full chunks of dest, but not src.
-                let dest_rem = chunks.into_remainder();
-                let n = dest_rem.len();
-                if n > 0 {
-                    dest_rem.copy_from_slice(&src.to_le_bytes().as_ref()[..n]);
-                    index += 1;
-                    debug_assert_eq!(read_len + n, dest.len());
-                }
-                break;
-            }
-        }
-        self.set_index(index);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

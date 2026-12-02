@@ -317,9 +317,9 @@ impl GeneralPurposeConfig {
 
 impl Default for GeneralPurposeConfig {
     /// Delegates to [GeneralPurposeConfig::new].
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Config for GeneralPurposeConfig {

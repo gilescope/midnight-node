@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "conquer-util"
 version = "0.3.0"
@@ -44,3 +44,6 @@ default = ["std"]
 random = ["back-off", "rand"]
 std = []
 tls = ["alloc"]
+
+[lib]
+path = "src/lib.rs"

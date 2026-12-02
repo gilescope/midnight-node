@@ -167,15 +167,15 @@ pub struct TryRuntimeUpgradeConfig {
 #[cfg(feature = "try-runtime")]
 impl TryRuntimeUpgradeConfig {
 	/// Create a new config with default settings (run all checks for all pallets).
-	pub fn new(checks: UpgradeCheckSelect) -> Self {
-		Self { checks, try_state_select: TryStateSelect::All }
-	}
+	pub fn new(checks: UpgradeCheckSelect) -> Self { unreachable!() 
+
+}
 
 	/// Set which pallets' try_state hooks to execute.
-	pub fn with_try_state_select(mut self, try_state_select: TryStateSelect) -> Self {
-		self.try_state_select = try_state_select;
-		self
-	}
+	pub fn with_try_state_select(mut self, try_state_select: TryStateSelect) -> Self { unreachable!() 
+
+
+}
 }
 
 #[derive(PartialEq)]
@@ -269,20 +269,20 @@ where
 	OriginOf<Block::Extrinsic, Context>: From<Option<System::AccountId>>,
 	UnsignedValidator: ValidateUnsigned<Call = CallOf<Block::Extrinsic, Context>>,
 {
-	fn verify_and_remove_seal(_: &mut <Block as traits::Block>::LazyBlock) {
-		// Nothing to do here.
-	}
+	fn verify_and_remove_seal(_: &mut <Block as traits::Block>::LazyBlock) { unreachable!() 
 
-	fn execute_verified_block(block: Block::LazyBlock) {
-		Executive::<
-			System,
-			Block,
-			Context,
-			UnsignedValidator,
-			AllPalletsWithSystem,
-			COnRuntimeUpgrade,
-		>::execute_block(block);
-	}
+}
+
+	fn execute_verified_block(block: Block::LazyBlock) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// TODO: The `OnRuntimeUpgrade` generic parameter in `Executive` is deprecated and will be
@@ -330,90 +330,90 @@ where
 		state_root_check: bool,
 		signature_check: bool,
 		select: frame_try_runtime::TryStateSelect,
-	) -> Result<Weight, ExecutiveError> {
-		log::info!(
-			target: LOG_TARGET,
-			"try-runtime: executing block #{:?} / state root check: {:?} / signature check: {:?} / try-state-select: {:?}",
-			block.header().number(),
-			state_root_check,
-			signature_check,
-			select,
-		);
+	) -> Result<Weight, ExecutiveError> { unreachable!() 
 
-		let mode = Self::initialize_block(block.header());
-		Self::initial_checks(block.header());
 
-		// Apply extrinsics:
-		let signature_check = if signature_check {
-			Block::Extrinsic::check
-		} else {
-			Block::Extrinsic::unchecked_into_checked_i_know_what_i_am_doing
-		};
-		Self::apply_extrinsics(mode, block.extrinsics(), |uxt, is_inherent| {
-			Self::do_apply_extrinsic(uxt, is_inherent, signature_check)
-		})?;
 
-		// In this case there were no transactions to trigger this state transition:
-		if !<frame_system::Pallet<System>>::inherents_applied() {
-			Self::inherents_applied();
-		}
 
-		// post-extrinsics book-keeping
-		<frame_system::Pallet<System>>::note_finished_extrinsics();
-		<System as frame_system::Config>::PostTransactions::post_transactions();
 
-		let header = block.header();
-		Self::on_idle_hook(*header.number());
-		Self::on_finalize_hook(*header.number());
 
-		// run the try-state checks of all pallets, ensuring they don't alter any state.
-		let _guard = frame_support::StorageNoopGuard::default();
-		<AllPalletsWithSystem as frame_support::traits::TryState<
-			BlockNumberFor<System>,
-		>>::try_state(*header.number(), select.clone())
-		.map_err(|e| {
-			log::error!(target: LOG_TARGET, "failure: {:?}", e);
-			ExecutiveError::Custom(e.into())
-		})?;
-		if select.any() {
-			let res = AllPalletsWithSystem::try_decode_entire_state();
-			Self::log_decode_result(res).map_err(|e| ExecutiveError::Custom(e.into()))?;
-		}
-		drop(_guard);
 
-		// do some of the checks that would normally happen in `final_checks`, but perhaps skip
-		// the state root check.
-		{
-			let new_header = <frame_system::Pallet<System>>::finalize();
-			let items_zip = header.digest().logs().iter().zip(new_header.digest().logs().iter());
-			for (header_item, computed_item) in items_zip {
-				header_item.check_equal(computed_item);
-				assert!(header_item == computed_item, "Digest item must match that calculated.");
-			}
 
-			if state_root_check {
-				let storage_root = new_header.state_root();
-				header.state_root().check_equal(storage_root);
-				assert!(
-					header.state_root() == storage_root,
-					"Storage root must match that calculated."
-				);
-			}
 
-			assert!(
-				header.extrinsics_root() == new_header.extrinsics_root(),
-				"Transaction trie root must be valid.",
-			);
-		}
 
-		log::info!(
-			target: LOG_TARGET,
-			"try-runtime: Block #{:?} successfully executed",
-			header.number(),
-		);
 
-		Ok(frame_system::Pallet::<System>::block_weight().total())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Execute all Migrations of this runtime.
 	///
@@ -426,9 +426,9 @@ where
 	/// This function runs `try_state` hooks for all pallets. Use
 	/// [`Self::try_runtime_upgrade_with_config`] if you need more control over which pallets'
 	/// `try_state` hooks to execute.
-	pub fn try_runtime_upgrade(checks: UpgradeCheckSelect) -> Result<Weight, TryRuntimeError> {
-		Self::try_runtime_upgrade_with_config(TryRuntimeUpgradeConfig::new(checks))
-	}
+	pub fn try_runtime_upgrade(checks: UpgradeCheckSelect) -> Result<Weight, TryRuntimeError> { unreachable!() 
+
+}
 
 	/// Execute all Migrations of this runtime with custom configuration.
 	///
@@ -441,78 +441,78 @@ where
 	/// this value to determine whether or not they should execute.
 	pub fn try_runtime_upgrade_with_config(
 		config: TryRuntimeUpgradeConfig,
-	) -> Result<Weight, TryRuntimeError> {
-		let checks = config.checks;
-		let try_state_select = config.try_state_select;
-		let before_all_weight =
-			<AllPalletsWithSystem as BeforeAllRuntimeMigrations>::before_all_runtime_migrations();
+	) -> Result<Weight, TryRuntimeError> { unreachable!() 
 
-		let try_on_runtime_upgrade_weight =
-			<(
-				COnRuntimeUpgrade,
-				<System as frame_system::Config>::SingleBlockMigrations,
-				// We want to run the migrations before we call into the pallets as they may
-				// access any state that would then not be migrated.
-				AllPalletsWithSystem,
-			) as OnRuntimeUpgrade>::try_on_runtime_upgrade(checks.pre_and_post())?;
 
-		frame_system::LastRuntimeUpgrade::<System>::put(
-			frame_system::LastRuntimeUpgradeInfo::from(
-				<System::Version as frame_support::traits::Get<_>>::get(),
-			),
-		);
 
-		// Nothing should modify the state after the migrations ran:
-		let _guard = StorageNoopGuard::default();
 
-		// The state must be decodable:
-		if checks.any() {
-			let res = AllPalletsWithSystem::try_decode_entire_state();
-			Self::log_decode_result(res)?;
-		}
 
-		// Check all storage invariants:
-		if checks.try_state() {
-			AllPalletsWithSystem::try_state(
-				frame_system::Pallet::<System>::block_number(),
-				try_state_select,
-			)?;
-		}
 
-		Ok(before_all_weight.saturating_add(try_on_runtime_upgrade_weight))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Logs the result of trying to decode the entire state.
 	fn log_decode_result(
 		res: Result<usize, alloc::vec::Vec<TryDecodeEntireStorageError>>,
-	) -> Result<(), TryRuntimeError> {
-		match res {
-			Ok(bytes) => {
-				log::info!(
-					target: LOG_TARGET,
-					"✅ Entire runtime state decodes without error. {} bytes total.",
-					bytes
-				);
+	) -> Result<(), TryRuntimeError> { unreachable!() 
 
-				Ok(())
-			},
-			Err(errors) => {
-				log::error!(
-					target: LOG_TARGET,
-					"`try_decode_entire_state` failed with {} errors",
-					errors.len(),
-				);
 
-				for (i, err) in errors.iter().enumerate() {
-					// We log the short version to `error` and then the full debug info to `debug`:
-					log::error!(target: LOG_TARGET, "- {i}. error: {err}");
-					log::debug!(target: LOG_TARGET, "- {i}. error: {err:?}");
-				}
 
-				Err("`try_decode_entire_state` failed".into())
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Extension trait for [`OnInitialize`].

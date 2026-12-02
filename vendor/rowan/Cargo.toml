@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.77.0"
 name = "rowan"
 version = "0.16.1"
 authors = ["Aleksey Kladov <aleksey.kladov@gmail.com>"]
-build = false
 exclude = [
     ".github/",
     "bors.toml",
@@ -32,13 +31,12 @@ repository = "https://github.com/rust-analyzer/rowan"
 
 [lib]
 name = "rowan"
-path = "src/lib.rs"
 
 [dependencies.countme]
 version = "3.0.0"
 
 [dependencies.hashbrown]
-version = "0.14.3"
+version = "0.17"
 features = ["inline-more"]
 default-features = false
 

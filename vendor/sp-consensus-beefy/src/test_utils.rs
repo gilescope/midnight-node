@@ -55,17 +55,17 @@ pub trait BeefySignerAuthority: AppPair {
 }
 
 impl BeefySignerAuthority for <ecdsa_crypto::AuthorityId as AppCrypto>::Pair {
-	fn sign(&self, message: &[u8]) -> <Self as AppCrypto>::Signature {
-		let hashed_message = keccak_256(message);
-		self.as_inner_ref().sign_prehashed(&hashed_message).into()
-	}
+	fn sign(&self, message: &[u8]) -> <Self as AppCrypto>::Signature { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "bls-experimental")]
 impl BeefySignerAuthority for <ecdsa_bls_crypto::AuthorityId as AppCrypto>::Pair {
-	fn sign(&self, message: &[u8]) -> <Self as AppCrypto>::Signature {
-		self.as_inner_ref().sign(&message).into()
-	}
+	fn sign(&self, message: &[u8]) -> <Self as AppCrypto>::Signature { unreachable!() 
+
+}
 }
 
 /// Implement Keyring functionalities generically over AuthorityId
@@ -77,32 +77,32 @@ where
 		Send + Sync + From<<<AuthorityId as AppCrypto>::Pair as AppCrypto>::Signature>,
 {
 	/// Sign `msg`.
-	pub fn sign(&self, msg: &[u8]) -> <AuthorityId as RuntimeAppPublic>::Signature {
-		let key_pair: <AuthorityId as AppCrypto>::Pair = self.pair();
-		BeefySignerAuthority::sign(&key_pair, msg).into()
-	}
+	pub fn sign(&self, msg: &[u8]) -> <AuthorityId as RuntimeAppPublic>::Signature { unreachable!() 
+
+
+}
 
 	/// Return key pair.
-	pub fn pair(&self) -> <AuthorityId as AppCrypto>::Pair {
-		<AuthorityId as AppCrypto>::Pair::from_string(self.to_seed().as_str(), None)
-			.unwrap()
-			.into()
-	}
+	pub fn pair(&self) -> <AuthorityId as AppCrypto>::Pair { unreachable!() 
+
+
+
+}
 
 	/// Return public key.
-	pub fn public(&self) -> AuthorityId {
-		self.pair().public().into()
-	}
+	pub fn public(&self) -> AuthorityId { unreachable!() 
+
+}
 
 	/// Return seed string.
-	pub fn to_seed(&self) -> String {
-		format!("//{}", self)
-	}
+	pub fn to_seed(&self) -> String { unreachable!() 
+
+}
 
 	/// Get Keyring from public key.
-	pub fn from_public(who: &AuthorityId) -> Option<Keyring<AuthorityId>> {
-		Self::iter().find(|k| k.public() == *who)
-	}
+	pub fn from_public(who: &AuthorityId) -> Option<Keyring<AuthorityId>> { unreachable!() 
+
+}
 }
 
 static PRIVATE_KEYS: LazyLock<HashMap<Keyring<ecdsa_crypto::AuthorityId>, ecdsa_crypto::Pair>> =
@@ -116,21 +116,21 @@ static PUBLIC_KEYS: LazyLock<HashMap<Keyring<ecdsa_crypto::AuthorityId>, ecdsa_c
 	});
 
 impl From<Keyring<ecdsa_crypto::AuthorityId>> for ecdsa_crypto::Pair {
-	fn from(k: Keyring<ecdsa_crypto::AuthorityId>) -> Self {
-		k.pair()
-	}
+	fn from(k: Keyring<ecdsa_crypto::AuthorityId>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Keyring<ecdsa_crypto::AuthorityId>> for ecdsa::Pair {
-	fn from(k: Keyring<ecdsa_crypto::AuthorityId>) -> Self {
-		k.pair().into()
-	}
+	fn from(k: Keyring<ecdsa_crypto::AuthorityId>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Keyring<ecdsa_crypto::AuthorityId>> for ecdsa_crypto::Public {
-	fn from(k: Keyring<ecdsa_crypto::AuthorityId>) -> Self {
-		(*PUBLIC_KEYS).get(&k).cloned().unwrap()
-	}
+	fn from(k: Keyring<ecdsa_crypto::AuthorityId>) -> Self { unreachable!() 
+
+}
 }
 
 /// Create a new `VoteMessage` from commitment primitives and keyring
@@ -139,20 +139,20 @@ pub fn signed_vote<Number: BlockNumber>(
 	payload: Payload,
 	validator_set_id: ValidatorSetId,
 	keyring: &Keyring<ecdsa_crypto::AuthorityId>,
-) -> VoteMessage<Number, ecdsa_crypto::Public, ecdsa_crypto::Signature> {
-	let commitment = Commitment { validator_set_id, block_number, payload };
-	let signature = keyring.sign(&commitment.encode());
-	VoteMessage { commitment, id: keyring.public(), signature }
+) -> VoteMessage<Number, ecdsa_crypto::Public, ecdsa_crypto::Signature> { unreachable!() 
+
+
+
 }
 
 /// Create a new `DoubleVotingProof` based on given arguments.
 pub fn generate_double_voting_proof(
 	vote1: (u64, Payload, ValidatorSetId, &Keyring<ecdsa_crypto::AuthorityId>),
 	vote2: (u64, Payload, ValidatorSetId, &Keyring<ecdsa_crypto::AuthorityId>),
-) -> DoubleVotingProof<u64, ecdsa_crypto::Public, ecdsa_crypto::Signature> {
-	let first = signed_vote(vote1.0, vote1.1, vote1.2, vote1.3);
-	let second = signed_vote(vote2.0, vote2.1, vote2.2, vote2.3);
-	DoubleVotingProof { first, second }
+) -> DoubleVotingProof<u64, ecdsa_crypto::Public, ecdsa_crypto::Signature> { unreachable!() 
+
+
+
 }
 
 /// Create a new `ForkVotingProof` based on vote & canonical header.
@@ -160,15 +160,15 @@ pub fn generate_fork_voting_proof<Header: HeaderT<Number = u64>, AncestryProof>(
 	vote: (u64, Payload, ValidatorSetId, &Keyring<ecdsa_crypto::AuthorityId>),
 	ancestry_proof: AncestryProof,
 	header: Header,
-) -> ForkVotingProof<Header, ecdsa_crypto::Public, AncestryProof> {
-	let signed_vote = signed_vote(vote.0, vote.1, vote.2, vote.3);
-	ForkVotingProof { vote: signed_vote, ancestry_proof, header }
+) -> ForkVotingProof<Header, ecdsa_crypto::Public, AncestryProof> { unreachable!() 
+
+
 }
 
 /// Create a new `ForkVotingProof` based on vote & canonical header.
 pub fn generate_future_block_voting_proof(
 	vote: (u64, Payload, ValidatorSetId, &Keyring<ecdsa_crypto::AuthorityId>),
-) -> FutureBlockVotingProof<u64, ecdsa_crypto::Public> {
-	let signed_vote = signed_vote(vote.0, vote.1, vote.2, vote.3);
-	FutureBlockVotingProof { vote: signed_vote }
+) -> FutureBlockVotingProof<u64, ecdsa_crypto::Public> { unreachable!() 
+
+
 }

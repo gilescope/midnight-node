@@ -31,73 +31,73 @@ impl SeedableRng for Xoshiro256PlusPlus {
     /// Create a new `Xoshiro256PlusPlus`.  If `seed` is entirely 0, it will be
     /// mapped to a different seed.
     #[inline]
-    fn from_seed(seed: [u8; 32]) -> Xoshiro256PlusPlus {
-        let state = utils::read_words(&seed);
-        // Check for zero on aligned integers for better code generation.
-        // Furtermore, seed_from_u64(0) will expand to a constant when optimized.
-        if state.iter().all(|&x| x == 0) {
-            return Self::seed_from_u64(0);
-        }
-        Xoshiro256PlusPlus { s: state }
-    }
+    fn from_seed(seed: [u8; 32]) -> Xoshiro256PlusPlus { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Create a new `Xoshiro256PlusPlus` from a `u64` seed.
     ///
     /// This uses the SplitMix64 generator internally.
     #[inline]
-    fn seed_from_u64(mut state: u64) -> Self {
-        const PHI: u64 = 0x9e3779b97f4a7c15;
-        let mut s = [0; 4];
-        for i in s.iter_mut() {
-            state = state.wrapping_add(PHI);
-            let mut z = state;
-            z = (z ^ (z >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
-            z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
-            z = z ^ (z >> 31);
-            *i = z;
-        }
-        // By using a non-zero PHI we are guaranteed to generate a non-zero state
-        // Thus preventing a recursion between from_seed and seed_from_u64.
-        debug_assert_ne!(s, [0; 4]);
-        Xoshiro256PlusPlus { s }
-    }
+    fn seed_from_u64(mut state: u64) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryRng for Xoshiro256PlusPlus {
     type Error = Infallible;
 
     #[inline]
-    fn try_next_u32(&mut self) -> Result<u32, Infallible> {
-        // The lowest bits have some linear dependencies, so we use the
-        // upper bits instead.
-        self.try_next_u64().map(|val| (val >> 32) as u32)
-    }
+    fn try_next_u32(&mut self) -> Result<u32, Infallible> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn try_next_u64(&mut self) -> Result<u64, Infallible> {
-        let res = self.s[0]
-            .wrapping_add(self.s[3])
-            .rotate_left(23)
-            .wrapping_add(self.s[0]);
+    fn try_next_u64(&mut self) -> Result<u64, Infallible> { unreachable!() 
 
-        let t = self.s[1] << 17;
 
-        self.s[2] ^= self.s[0];
-        self.s[3] ^= self.s[1];
-        self.s[1] ^= self.s[2];
-        self.s[0] ^= self.s[3];
 
-        self.s[2] ^= t;
 
-        self.s[3] = self.s[3].rotate_left(45);
 
-        Ok(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Infallible> {
-        utils::fill_bytes_via_next_word(dst, || self.try_next_u64())
-    }
+    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Infallible> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

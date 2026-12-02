@@ -99,8 +99,8 @@ pub(crate) const FIELD: &str = "$__toml_private_datetime";
 #[cfg(feature = "serde")]
 pub(crate) const NAME: &str = "$__toml_private_Datetime";
 #[cfg(feature = "serde")]
-pub(crate) fn is_datetime(name: &'static str) -> bool {
-    name == NAME
+pub(crate) fn is_datetime(name: &'static str) -> bool { unreachable!() 
+
 }
 
 /// A parsed TOML date value
@@ -179,118 +179,118 @@ pub enum Offset {
 
 impl Datetime {
     #[cfg(feature = "serde")]
-    fn type_name(&self) -> &'static str {
-        match (
-            self.date.is_some(),
-            self.time.is_some(),
-            self.offset.is_some(),
-        ) {
-            (true, true, true) => "offset datetime",
-            (true, true, false) => "local datetime",
-            (true, false, false) => Date::type_name(),
-            (false, true, false) => Time::type_name(),
-            _ => unreachable!("unsupported datetime combination"),
-        }
-    }
+    fn type_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Date {
     #[cfg(feature = "serde")]
-    fn type_name() -> &'static str {
-        "local date"
-    }
+    fn type_name() -> &'static str { unreachable!() 
+
+}
 }
 
 impl Time {
     #[cfg(feature = "serde")]
-    fn type_name() -> &'static str {
-        "local time"
-    }
+    fn type_name() -> &'static str { unreachable!() 
+
+}
 }
 
 impl From<Date> for Datetime {
-    fn from(other: Date) -> Self {
-        Self {
-            date: Some(other),
-            time: None,
-            offset: None,
-        }
-    }
+    fn from(other: Date) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Time> for Datetime {
-    fn from(other: Time) -> Self {
-        Self {
-            date: None,
-            time: Some(other),
-            offset: None,
-        }
-    }
+    fn from(other: Time) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl fmt::Display for Datetime {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if let Some(ref date) = self.date {
-            write!(f, "{date}")?;
-        }
-        if let Some(ref time) = self.time {
-            if self.date.is_some() {
-                write!(f, "T")?;
-            }
-            write!(f, "{time}")?;
-        }
-        if let Some(ref offset) = self.offset {
-            write!(f, "{offset}")?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Date {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl fmt::Display for Time {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:02}:{:02}", self.hour, self.minute)?;
-        if let Some(second) = self
-            .second
-            .or_else(|| self.nanosecond.is_some().then_some(0))
-        {
-            write!(f, ":{second:02}")?;
-        }
-        if let Some(nanosecond) = self.nanosecond {
-            let s = alloc::format!("{nanosecond:09}");
-            let mut s = s.trim_end_matches('0');
-            if s.is_empty() {
-                s = "0";
-            }
-            write!(f, ".{s}")?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Offset {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Self::Z => write!(f, "Z"),
-            Self::Custom { mut minutes } => {
-                let mut sign = '+';
-                if minutes < 0 {
-                    minutes *= -1;
-                    sign = '-';
-                }
-                let hours = minutes / 60;
-                let minutes = minutes % 60;
-                write!(f, "{sign}{hours:02}:{minutes:02}")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for Datetime {
@@ -783,14 +783,14 @@ impl serde_core::ser::Serialize for Datetime {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde_core::ser::Serializer,
-    {
-        use crate::alloc::string::ToString as _;
-        use serde_core::ser::SerializeStruct;
+    { unreachable!() 
 
-        let mut s = serializer.serialize_struct(NAME, 1)?;
-        s.serialize_field(FIELD, &self.to_string())?;
-        s.end()
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -799,9 +799,9 @@ impl serde_core::ser::Serialize for Date {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde_core::ser::Serializer,
-    {
-        Datetime::from(*self).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -810,9 +810,9 @@ impl serde_core::ser::Serialize for Time {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde_core::ser::Serializer,
-    {
-        Datetime::from(*self).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -820,32 +820,32 @@ impl<'de> serde_core::de::Deserialize<'de> for Datetime {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde_core::de::Deserializer<'de>,
-    {
-        struct DatetimeVisitor;
+    { unreachable!() 
 
-        impl<'de> serde_core::de::Visitor<'de> for DatetimeVisitor {
-            type Value = Datetime;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a TOML datetime")
-            }
 
-            fn visit_map<V>(self, mut visitor: V) -> Result<Datetime, V::Error>
-            where
-                V: serde_core::de::MapAccess<'de>,
-            {
-                let value = visitor.next_key::<DatetimeKey>()?;
-                if value.is_none() {
-                    return Err(serde_core::de::Error::custom("datetime key not found"));
-                }
-                let v: DatetimeFromString = visitor.next_value()?;
-                Ok(v.value)
-            }
-        }
 
-        static FIELDS: [&str; 1] = [FIELD];
-        deserializer.deserialize_struct(NAME, &FIELDS, DatetimeVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -853,19 +853,19 @@ impl<'de> serde_core::de::Deserialize<'de> for Date {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde_core::de::Deserializer<'de>,
-    {
-        match Datetime::deserialize(deserializer)? {
-            Datetime {
-                date: Some(date),
-                time: None,
-                offset: None,
-            } => Ok(date),
-            datetime => Err(serde_core::de::Error::invalid_type(
-                serde_core::de::Unexpected::Other(datetime.type_name()),
-                &Self::type_name(),
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -873,19 +873,19 @@ impl<'de> serde_core::de::Deserialize<'de> for Time {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde_core::de::Deserializer<'de>,
-    {
-        match Datetime::deserialize(deserializer)? {
-            Datetime {
-                date: None,
-                time: Some(time),
-                offset: None,
-            } => Ok(time),
-            datetime => Err(serde_core::de::Error::invalid_type(
-                serde_core::de::Unexpected::Other(datetime.type_name()),
-                &Self::type_name(),
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -896,33 +896,33 @@ impl<'de> serde_core::de::Deserialize<'de> for DatetimeKey {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde_core::de::Deserializer<'de>,
-    {
-        struct FieldVisitor;
+    { unreachable!() 
 
-        impl serde_core::de::Visitor<'_> for FieldVisitor {
-            type Value = ();
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a valid datetime field")
-            }
 
-            fn visit_str<E>(self, s: &str) -> Result<(), E>
-            where
-                E: serde_core::de::Error,
-            {
-                if s == FIELD {
-                    Ok(())
-                } else {
-                    Err(serde_core::de::Error::custom(
-                        "expected field with custom name",
-                    ))
-                }
-            }
-        }
 
-        deserializer.deserialize_identifier(FieldVisitor)?;
-        Ok(Self)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -935,27 +935,27 @@ impl<'de> serde_core::de::Deserialize<'de> for DatetimeFromString {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde_core::de::Deserializer<'de>,
-    {
-        struct Visitor;
+    { unreachable!() 
 
-        impl serde_core::de::Visitor<'_> for Visitor {
-            type Value = DatetimeFromString;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("string containing a datetime")
-            }
 
-            fn visit_str<E>(self, s: &str) -> Result<DatetimeFromString, E>
-            where
-                E: serde_core::de::Error,
-            {
-                match s.parse() {
-                    Ok(date) => Ok(DatetimeFromString { value: date }),
-                    Err(e) => Err(serde_core::de::Error::custom(e)),
-                }
-            }
-        }
 
-        deserializer.deserialize_str(Visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

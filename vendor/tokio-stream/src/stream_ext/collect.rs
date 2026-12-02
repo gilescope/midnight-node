@@ -4,7 +4,7 @@ use core::future::Future;
 use core::marker::{PhantomData, PhantomPinned};
 use core::mem;
 use core::pin::Pin;
-use core::task::{Context, Poll};
+use core::task::{ready, Context, Poll};
 use pin_project_lite::pin_project;
 
 // Do not export this struct until `FromStream` can be unsealed.
@@ -41,7 +41,7 @@ where
     T: Stream,
     U: FromStream<T::Item>,
 {
-    
+    pub(super) fn new(stream: T) -> Collect<T, U, U::InternalCollection> { unreachable!() 
 
 
 
@@ -51,7 +51,7 @@ where
 
 
 
-
+}
 }
 
 impl<T, U> Future for Collect<T, U, U::InternalCollection>

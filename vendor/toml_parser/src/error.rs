@@ -18,17 +18,17 @@ impl ErrorSink for () {
 }
 
 impl ErrorSink for Option<ParseError> {
-    fn report_error(&mut self, error: ParseError) {
-        self.get_or_insert(error);
-    }
+    fn report_error(&mut self, error: ParseError) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 #[allow(unused_qualifications)]
 impl ErrorSink for alloc::vec::Vec<ParseError> {
-    fn report_error(&mut self, error: ParseError) {
-        self.push(error);
-    }
+    fn report_error(&mut self, error: ParseError) { unreachable!() 
+
+}
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -65,9 +65,9 @@ impl ParseError {
         self
     }
 
-    pub fn context(&self) -> Option<Span> {
-        self.context
-    }
+    pub fn context(&self) -> Option<Span> { unreachable!() 
+
+}
     pub fn description(&self) -> &str {
         &self.description
     }

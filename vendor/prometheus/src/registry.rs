@@ -224,9 +224,9 @@ pub struct Registry {
 
 impl Registry {
     /// `new` creates a Registry.
-    pub fn new() -> Registry {
-        Default::default()
-    }
+    pub fn new() -> Registry { unreachable!() 
+
+}
 
     /// Create a new registry, with optional custom prefix and labels.
     pub fn new_custom(

@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "polkadot-parachain-primitives"
 version = "24.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 autolib = false
 description = "Types and utilities for creating and working with parachains"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
@@ -43,7 +42,6 @@ wasm-api = []
 
 [lib]
 name = "polkadot_parachain_primitives"
-path = "src/lib.rs"
 
 [dependencies.array-bytes]
 version = "6.2.2"

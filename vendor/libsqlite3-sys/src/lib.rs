@@ -1,1 +1,1 @@
-//! Stub: unreachable on every target midnight-node builds.
+//! Stub: no build midnight-node ships reads this crate.

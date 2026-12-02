@@ -340,55 +340,55 @@ where
 
 impl<T: Clone + Integer> Ord for Ratio<T> {
     #[inline]
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        // With equal denominators, the numerators can be directly compared
-        if self.denom == other.denom {
-            let ord = self.numer.cmp(&other.numer);
-            return if self.denom < T::zero() {
-                ord.reverse()
-            } else {
-                ord
-            };
-        }
+    fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
 
-        // With equal numerators, the denominators can be inversely compared
-        if self.numer == other.numer {
-            if self.numer.is_zero() {
-                return cmp::Ordering::Equal;
-            }
-            let ord = self.denom.cmp(&other.denom);
-            return if self.numer < T::zero() {
-                ord
-            } else {
-                ord.reverse()
-            };
-        }
 
-        // Unfortunately, we don't have CheckedMul to try.  That could sometimes avoid all the
-        // division below, or even always avoid it for BigInt and BigUint.
-        // FIXME- future breaking change to add Checked* to Integer?
 
-        // Compare as floored integers and remainders
-        let (self_int, self_rem) = self.numer.div_mod_floor(&self.denom);
-        let (other_int, other_rem) = other.numer.div_mod_floor(&other.denom);
-        match self_int.cmp(&other_int) {
-            cmp::Ordering::Greater => cmp::Ordering::Greater,
-            cmp::Ordering::Less => cmp::Ordering::Less,
-            cmp::Ordering::Equal => {
-                match (self_rem.is_zero(), other_rem.is_zero()) {
-                    (true, true) => cmp::Ordering::Equal,
-                    (true, false) => cmp::Ordering::Less,
-                    (false, true) => cmp::Ordering::Greater,
-                    (false, false) => {
-                        // Compare the reciprocals of the remaining fractions in reverse
-                        let self_recip = Ratio::new_raw(self.denom.clone(), self_rem);
-                        let other_recip = Ratio::new_raw(other.denom.clone(), other_rem);
-                        self_recip.cmp(&other_recip).reverse()
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone + Integer> PartialOrd for Ratio<T> {
@@ -400,9 +400,9 @@ impl<T: Clone + Integer> PartialOrd for Ratio<T> {
 
 impl<T: Clone + Integer> PartialEq for Ratio<T> {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.cmp(other) == cmp::Ordering::Equal
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Clone + Integer> Eq for Ratio<T> {}
@@ -941,9 +941,9 @@ impl<T: Clone + Integer> Zero for Ratio<T> {
 }
 
     #[inline]
-    fn is_zero(&self) -> bool {
-        self.numer.is_zero()
-    }
+    fn is_zero(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn set_zero(&mut self) { unreachable!() 
@@ -1116,29 +1116,29 @@ impl<T: FromStr + Clone + Integer> FromStr for Ratio<T> {
     type Err = ParseRatioError;
 
     /// Parses `numer/denom` or just `numer`.
-    fn from_str(s: &str) -> Result<Ratio<T>, ParseRatioError> {
-        let mut split = s.splitn(2, '/');
+    fn from_str(s: &str) -> Result<Ratio<T>, ParseRatioError> { unreachable!() 
 
-        let n = split.next().ok_or(ParseRatioError {
-            kind: RatioErrorKind::ParseError,
-        })?;
-        let num = FromStr::from_str(n).map_err(|_| ParseRatioError {
-            kind: RatioErrorKind::ParseError,
-        })?;
 
-        let d = split.next().unwrap_or("1");
-        let den = FromStr::from_str(d).map_err(|_| ParseRatioError {
-            kind: RatioErrorKind::ParseError,
-        })?;
 
-        if Zero::is_zero(&den) {
-            Err(ParseRatioError {
-                kind: RatioErrorKind::ZeroDenominator,
-            })
-        } else {
-            Ok(Ratio::new(num, den))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> From<Ratio<T>> for (T, T) {
@@ -1196,9 +1196,9 @@ enum RatioErrorKind {
 }
 
 impl fmt::Display for ParseRatioError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.kind.description().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1210,12 +1210,12 @@ impl Error for ParseRatioError {
 }
 
 impl RatioErrorKind {
-    fn description(&self) -> &'static str {
-        match *self {
-            RatioErrorKind::ParseError => "failed to parse integer",
-            RatioErrorKind::ZeroDenominator => "zero value denominator",
-        }
-    }
+    fn description(&self) -> &'static str { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "num-bigint")]

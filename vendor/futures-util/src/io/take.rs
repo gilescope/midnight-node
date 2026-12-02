@@ -44,9 +44,9 @@ impl<R: AsyncRead> Take<R> {
     /// assert_eq!(take.limit(), 2);
     /// # Ok::<(), Box<dyn std::error::Error>>(()) }).unwrap();
     /// ```
-    pub fn limit(&self) -> u64 {
-        self.limit
-    }
+    pub fn limit(&self) -> u64 { unreachable!() 
+
+}
 
     /// Sets the number of bytes that can be read before this instance will
     /// return EOF. This is the same as constructing a new `Take` instance, so
@@ -74,9 +74,9 @@ impl<R: AsyncRead> Take<R> {
     ///
     /// # Ok::<(), Box<dyn std::error::Error>>(()) }).unwrap();
     /// ```
-    pub fn set_limit(&mut self, limit: u64) {
-        self.limit = limit
-    }
+    pub fn set_limit(&mut self, limit: u64) { unreachable!() 
+
+}
 
     delegate_access_inner!(inner, R, ());
 }
@@ -101,25 +101,25 @@ impl<R: AsyncRead> AsyncRead for Take<R> {
 }
 
 impl<R: AsyncBufRead> AsyncBufRead for Take<R> {
-    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> {
-        let this = self.project();
+    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
 
-        // Don't call into inner reader at all at EOF because it may still block
-        if *this.limit == 0 {
-            return Poll::Ready(Ok(&[]));
-        }
 
-        let buf = ready!(this.inner.poll_fill_buf(cx)?);
-        let cap = cmp::min(buf.len() as u64, *this.limit) as usize;
-        Poll::Ready(Ok(&buf[..cap]))
-    }
 
-    fn consume(self: Pin<&mut Self>, amt: usize) {
-        let this = self.project();
 
-        // Don't let callers reset the limit by passing an overlarge value
-        let amt = cmp::min(amt as u64, *this.limit) as usize;
-        *this.limit -= amt as u64;
-        this.inner.consume(amt);
-    }
+
+
+
+
+
+
+}
+
+    fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
+
+
+
+
+
+
+}
 }

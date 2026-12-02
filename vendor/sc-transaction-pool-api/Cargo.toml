@@ -66,7 +66,7 @@ path = "../sp-runtime"
 default-features = false
 
 [dependencies.strum]
-version = "0.26.3"
+version = "0.28"
 features = ["derive"]
 default-features = false
 

@@ -56,12 +56,12 @@ pub fn byte_length<T: ProcessedSerdeObject>(format: SerdeFormat) -> usize { unre
 pub(crate) fn read_f<F: PrimeField + SerdeObject, R: io::Read>(
     reader: &mut R,
     format: SerdeFormat,
-) -> io::Result<F> {
-    match format {
-        SerdeFormat::Processed => <F as SerdeObject>::read_raw(reader),
-        SerdeFormat::RawBytes => <F as SerdeObject>::read_raw(reader),
-        SerdeFormat::RawBytesUnchecked => Ok(<F as SerdeObject>::read_raw_unchecked(reader)),
-    }
+) -> io::Result<F> { unreachable!() 
+
+
+
+
+
 }
 
 /// Trait for serialising SerdeObjects
@@ -132,14 +132,14 @@ pub fn unpack(byte: u8, bits: &mut [bool]) { unreachable!()
 pub(crate) fn read_polynomial_vec<R: io::Read, F: PrimeField + SerdeObject, B>(
     reader: &mut R,
     format: SerdeFormat,
-) -> io::Result<Vec<Polynomial<F, B>>> {
-    let mut len = [0u8; 4];
-    reader.read_exact(&mut len)?;
-    let len = u32::from_be_bytes(len);
+) -> io::Result<Vec<Polynomial<F, B>>> { unreachable!() 
 
-    (0..len)
-        .map(|_| Polynomial::<F, B>::read(reader, format))
-        .collect::<io::Result<Vec<_>>>()
+
+
+
+
+
+
 }
 
 /// Writes a slice of polynomials to buffer

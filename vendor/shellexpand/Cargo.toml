@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.31"
 name = "shellexpand"
@@ -22,7 +22,6 @@ authors = [
     "Vladimir Matveev <vmatveev@citrine.cc>",
     "Ian Jackson <iwj@torproject.org>",
 ]
-build = false
 autolib = false
 description = "Shell-like expansions in strings"
 documentation = "http://docs.rs/shellexpand/"
@@ -58,7 +57,6 @@ tilde = ["dirs"]
 
 [lib]
 name = "shellexpand"
-path = "src/lib.rs"
 
 [dependencies.bstr]
 version = "1.0.0-pre.2"

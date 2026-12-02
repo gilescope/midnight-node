@@ -1239,9 +1239,9 @@ impl<'data, 'file, R: ReadRef<'data>> ObjectSymbol<'data> for Symbol<'data, 'fil
 
 }
 
-    fn name_bytes(&self) -> Result<&'data [u8]> {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.name_bytes())
-    }
+    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
 
     fn name(&self) -> Result<&'data str> {
         with_inner!(self.inner, SymbolInternal, |x| x.0.name())
@@ -1263,9 +1263,9 @@ impl<'data, 'file, R: ReadRef<'data>> ObjectSymbol<'data> for Symbol<'data, 'fil
 
 }
 
-    fn is_undefined(&self) -> bool {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.is_undefined())
-    }
+    fn is_undefined(&self) -> bool { unreachable!() 
+
+}
 
     fn is_definition(&self) -> bool {
         with_inner!(self.inner, SymbolInternal, |x| x.0.is_definition())
@@ -1283,9 +1283,9 @@ impl<'data, 'file, R: ReadRef<'data>> ObjectSymbol<'data> for Symbol<'data, 'fil
 
 }
 
-    fn is_global(&self) -> bool {
-        with_inner!(self.inner, SymbolInternal, |x| x.0.is_global())
-    }
+    fn is_global(&self) -> bool { unreachable!() 
+
+}
 
     fn is_local(&self) -> bool { unreachable!() 
 

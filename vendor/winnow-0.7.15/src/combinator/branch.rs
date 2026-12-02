@@ -77,59 +77,59 @@ pub fn permutation<I: Stream, O, E: ParserError<I>, List: Permutation<I, O, E>>(
 }
 
 impl<const N: usize, I: Stream, O, E: ParserError<I>, P: Parser<I, O, E>> Alt<I, O, E> for [P; N] {
-    fn choice(&mut self, input: &mut I) -> Result<O, E> {
-        let mut error: Option<E> = None;
+    fn choice(&mut self, input: &mut I) -> Result<O, E> { unreachable!() 
 
-        let start = input.checkpoint();
-        for branch in self {
-            input.reset(&start);
-            match branch.parse_next(input) {
-                Err(e) if e.is_backtrack() => {
-                    error = match error {
-                        Some(error) => Some(error.or(e)),
-                        None => Some(e),
-                    };
-                }
-                res => return res,
-            }
-        }
 
-        match error {
-            Some(e) => Err(e.append(input, &start)),
-            None => Err(ParserError::assert(
-                input,
-                "`alt` needs at least one parser",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I: Stream, O, E: ParserError<I>, P: Parser<I, O, E>> Alt<I, O, E> for &mut [P] {
-    fn choice(&mut self, input: &mut I) -> Result<O, E> {
-        let mut error: Option<E> = None;
+    fn choice(&mut self, input: &mut I) -> Result<O, E> { unreachable!() 
 
-        let start = input.checkpoint();
-        for branch in self.iter_mut() {
-            input.reset(&start);
-            match branch.parse_next(input) {
-                Err(e) if e.is_backtrack() => {
-                    error = match error {
-                        Some(error) => Some(error.or(e)),
-                        None => Some(e),
-                    };
-                }
-                res => return res,
-            }
-        }
 
-        match error {
-            Some(e) => Err(e.append(input, &start)),
-            None => Err(ParserError::assert(
-                input,
-                "`alt` needs at least one parser",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! alt_trait(
@@ -209,9 +209,9 @@ alt_trait!(Alt2 Alt3 Alt4 Alt5 Alt6 Alt7 Alt8 Alt9 Alt10 Alt11 Alt12 Alt13 Alt14
 
 // Manually implement Alt for (A,), the 1-tuple type
 impl<I: Stream, O, E: ParserError<I>, A: Parser<I, O, E>> Alt<I, O, E> for (A,) {
-    fn choice(&mut self, input: &mut I) -> Result<O, E> {
-        self.0.parse_next(input)
-    }
+    fn choice(&mut self, input: &mut I) -> Result<O, E> { unreachable!() 
+
+}
 }
 
 macro_rules! permutation_trait(

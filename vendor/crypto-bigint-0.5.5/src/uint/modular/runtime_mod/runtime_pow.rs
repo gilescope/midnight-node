@@ -42,9 +42,9 @@ impl<const LIMBS: usize> DynResidue<LIMBS> {
 impl<const LIMBS: usize, const RHS_LIMBS: usize> PowBoundedExp<Uint<RHS_LIMBS>>
     for DynResidue<LIMBS>
 {
-    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: usize) -> Self {
-        self.pow_bounded_exp(exponent, exponent_bits)
-    }
+    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize, const LIMBS: usize, const RHS_LIMBS: usize>
@@ -54,31 +54,31 @@ impl<const N: usize, const LIMBS: usize, const RHS_LIMBS: usize>
     fn multi_exponentiate_bounded_exp(
         bases_and_exponents: &[(Self, Uint<RHS_LIMBS>); N],
         exponent_bits: usize,
-    ) -> Self {
-        const_assert_ne!(N, 0, "bases_and_exponents must not be empty");
-        let residue_params = bases_and_exponents[0].0.residue_params;
+    ) -> Self { unreachable!() 
 
-        let mut bases_and_exponents_montgomery_form =
-            [(Uint::<LIMBS>::ZERO, Uint::<RHS_LIMBS>::ZERO); N];
 
-        let mut i = 0;
-        while i < N {
-            let (base, exponent) = bases_and_exponents[i];
-            bases_and_exponents_montgomery_form[i] = (base.montgomery_form, exponent);
-            i += 1;
-        }
 
-        Self {
-            montgomery_form: multi_exponentiate_montgomery_form_array(
-                &bases_and_exponents_montgomery_form,
-                exponent_bits,
-                &residue_params.modulus,
-                &residue_params.r,
-                residue_params.mod_neg_inv,
-            ),
-            residue_params,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -88,26 +88,26 @@ impl<const LIMBS: usize, const RHS_LIMBS: usize>
     fn multi_exponentiate_bounded_exp(
         bases_and_exponents: &[(Self, Uint<RHS_LIMBS>)],
         exponent_bits: usize,
-    ) -> Self {
-        assert!(
-            !bases_and_exponents.is_empty(),
-            "bases_and_exponents must not be empty"
-        );
-        let residue_params = bases_and_exponents[0].0.residue_params;
+    ) -> Self { unreachable!() 
 
-        let bases_and_exponents: Vec<(Uint<LIMBS>, Uint<RHS_LIMBS>)> = bases_and_exponents
-            .iter()
-            .map(|(base, exp)| (base.montgomery_form, *exp))
-            .collect();
-        Self {
-            montgomery_form: multi_exponentiate_montgomery_form_slice(
-                &bases_and_exponents,
-                exponent_bits,
-                &residue_params.modulus,
-                &residue_params.r,
-                residue_params.mod_neg_inv,
-            ),
-            residue_params,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

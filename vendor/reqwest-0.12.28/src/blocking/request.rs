@@ -34,12 +34,12 @@ pub struct RequestBuilder {
 impl Request {
     /// Constructs a new request.
     #[inline]
-    pub fn new(method: Method, url: Url) -> Self {
-        Request {
-            body: None,
-            inner: async_impl::Request::new(method, url),
-        }
-    }
+    pub fn new(method: Method, url: Url) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Get the method.
     #[inline]
@@ -61,9 +61,9 @@ impl Request {
 
     /// Get a mutable reference to the url.
     #[inline]
-    pub fn url_mut(&mut self) -> &mut Url {
-        self.inner.url_mut()
-    }
+    pub fn url_mut(&mut self) -> &mut Url { unreachable!() 
+
+}
 
     /// Get the headers.
     #[inline]
@@ -73,9 +73,9 @@ impl Request {
 
     /// Get a mutable reference to the headers.
     #[inline]
-    pub fn headers_mut(&mut self) -> &mut HeaderMap {
-        self.inner.headers_mut()
-    }
+    pub fn headers_mut(&mut self) -> &mut HeaderMap { unreachable!() 
+
+}
 
     /// Get the http version.
     #[inline]
@@ -97,9 +97,9 @@ impl Request {
 
     /// Get a mutable reference to the body.
     #[inline]
-    pub fn body_mut(&mut self) -> &mut Option<Body> {
-        &mut self.body
-    }
+    pub fn body_mut(&mut self) -> &mut Option<Body> { unreachable!() 
+
+}
 
     /// Get the timeout.
     #[inline]
@@ -152,21 +152,21 @@ impl Request {
 }
 
 impl RequestBuilder {
-    pub(crate) fn new(client: Client, request: crate::Result<Request>) -> RequestBuilder {
-        let mut builder = RequestBuilder { client, request };
+    pub(crate) fn new(client: Client, request: crate::Result<Request>) -> RequestBuilder { unreachable!() 
 
-        let auth = builder
-            .request
-            .as_mut()
-            .ok()
-            .and_then(|req| async_impl::request::extract_authority(req.url_mut()));
 
-        if let Some((username, password)) = auth {
-            builder.basic_auth(username, password)
-        } else {
-            builder
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assemble a builder starting from an existing `Client` and a `Request`.
     pub fn from_parts(client: Client, request: Request) -> RequestBuilder { unreachable!() 
@@ -195,9 +195,9 @@ impl RequestBuilder {
         HeaderValue: TryFrom<V>,
         <HeaderName as TryFrom<K>>::Error: Into<http::Error>,
         <HeaderValue as TryFrom<V>>::Error: Into<http::Error>,
-    {
-        self.header_sensitive(key, value, false)
-    }
+    { unreachable!() 
+
+}
 
     /// Add a `Header` to this Request with ability to define if header_value is sensitive.
     fn header_sensitive<K, V>(mut self, key: K, value: V, sensitive: bool) -> RequestBuilder
@@ -206,30 +206,30 @@ impl RequestBuilder {
         HeaderValue: TryFrom<V>,
         <HeaderName as TryFrom<K>>::Error: Into<http::Error>,
         <HeaderValue as TryFrom<V>>::Error: Into<http::Error>,
-    {
-        let mut error = None;
-        if let Ok(ref mut req) = self.request {
-            match <HeaderName as TryFrom<K>>::try_from(key) {
-                Ok(key) => match <HeaderValue as TryFrom<V>>::try_from(value) {
-                    Ok(mut value) => {
-                        // We want to potentially make an unsensitive header
-                        // to be sensitive, not the reverse. So, don't turn off
-                        // a previously sensitive header.
-                        if sensitive {
-                            value.set_sensitive(true);
-                        }
-                        req.headers_mut().append(key, value);
-                    }
-                    Err(e) => error = Some(crate::error::builder(e.into())),
-                },
-                Err(e) => error = Some(crate::error::builder(e.into())),
-            };
-        }
-        if let Some(err) = error {
-            self.request = Err(err);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add a set of Headers to the existing ones on this Request.
     ///
@@ -278,10 +278,10 @@ impl RequestBuilder {
     where
         U: fmt::Display,
         P: fmt::Display,
-    {
-        let header_value = crate::util::basic_auth(username, password);
-        self.header_sensitive(crate::header::AUTHORIZATION, header_value, true)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Enable HTTP bearer authentication.
     ///
@@ -345,12 +345,12 @@ impl RequestBuilder {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn body<T: Into<Body>>(mut self, body: T) -> RequestBuilder {
-        if let Ok(ref mut req) = self.request {
-            *req.body_mut() = Some(body.into());
-        }
-        self
-    }
+    pub fn body<T: Into<Body>>(mut self, body: T) -> RequestBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Enables a request timeout.
     ///
@@ -580,9 +580,9 @@ impl RequestBuilder {
     ///
     /// This method fails if there was an error while sending request,
     /// redirect loop was detected or redirect limit was exhausted.
-    pub fn send(self) -> crate::Result<super::Response> {
-        self.client.execute(self.request?)
-    }
+    pub fn send(self) -> crate::Result<super::Response> { unreachable!() 
+
+}
 
     /// Attempts to clone the `RequestBuilder`.
     ///

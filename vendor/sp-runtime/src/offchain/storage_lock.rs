@@ -100,11 +100,11 @@ pub trait Lockable: Sized {
 	///
 	/// Note that `deadline` is only passed to allow optimizations
 	/// for `Lockables` which have a time based component.
-	fn snooze(_deadline: &Self::Deadline) {
-		sp_io::offchain::sleep_until(
-			offchain::timestamp().add(STORAGE_LOCK_PER_CHECK_ITERATION_SNOOZE_MAX),
-		);
-	}
+	fn snooze(_deadline: &Self::Deadline) { unreachable!() 
+
+
+
+}
 }
 
 /// Lockable based on the current timestamp with a configurable expiration time.
@@ -116,33 +116,33 @@ pub struct Time {
 }
 
 impl Default for Time {
-	fn default() -> Self {
-		Self { expiration_duration: STORAGE_LOCK_DEFAULT_EXPIRY_DURATION }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Lockable for Time {
 	type Deadline = Timestamp;
 
-	fn deadline(&self) -> Self::Deadline {
-		offchain::timestamp().add(self.expiration_duration)
-	}
+	fn deadline(&self) -> Self::Deadline { unreachable!() 
 
-	fn has_expired(deadline: &Self::Deadline) -> bool {
-		offchain::timestamp() > *deadline
-	}
+}
 
-	fn snooze(deadline: &Self::Deadline) {
-		let now = offchain::timestamp();
-		let remainder: Duration = now.diff(deadline);
-		// do not snooze the full duration, but instead snooze max 100ms
-		// it might get unlocked in another thread
-		let snooze = remainder.clamp(
-			STORAGE_LOCK_PER_CHECK_ITERATION_SNOOZE_MIN,
-			STORAGE_LOCK_PER_CHECK_ITERATION_SNOOZE_MAX,
-		);
-		sp_io::offchain::sleep_until(now.add(snooze));
-	}
+	fn has_expired(deadline: &Self::Deadline) -> bool { unreachable!() 
+
+}
+
+	fn snooze(deadline: &Self::Deadline) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A deadline based on block number and time.
@@ -155,31 +155,31 @@ pub struct BlockAndTimeDeadline<B: BlockNumberProvider> {
 }
 
 impl<B: BlockNumberProvider> Clone for BlockAndTimeDeadline<B> {
-	fn clone(&self) -> Self {
-		Self { block_number: self.block_number, timestamp: self.timestamp }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<B: BlockNumberProvider> Default for BlockAndTimeDeadline<B> {
 	/// Provide the current state of block number and time.
-	fn default() -> Self {
-		Self {
-			block_number: B::current_block_number() + STORAGE_LOCK_DEFAULT_EXPIRY_BLOCKS.into(),
-			timestamp: offchain::timestamp().add(STORAGE_LOCK_DEFAULT_EXPIRY_DURATION),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<B: BlockNumberProvider> fmt::Debug for BlockAndTimeDeadline<B>
 where
 	<B as BlockNumberProvider>::BlockNumber: fmt::Debug,
 {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		f.debug_struct("BlockAndTimeDeadline")
-			.field("block_number", &self.block_number)
-			.field("timestamp", &self.timestamp)
-			.finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Lockable based on block number and timestamp.
@@ -198,52 +198,52 @@ pub struct BlockAndTime<B: BlockNumberProvider> {
 }
 
 impl<B: BlockNumberProvider> Default for BlockAndTime<B> {
-	fn default() -> Self {
-		Self {
-			expiration_block_number_offset: STORAGE_LOCK_DEFAULT_EXPIRY_BLOCKS,
-			expiration_duration: STORAGE_LOCK_DEFAULT_EXPIRY_DURATION,
-			_phantom: core::marker::PhantomData::<B>,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 // derive not possible, since `B` does not necessarily implement `trait Clone`
 impl<B: BlockNumberProvider> Clone for BlockAndTime<B> {
-	fn clone(&self) -> Self {
-		Self {
-			expiration_block_number_offset: self.expiration_block_number_offset,
-			expiration_duration: self.expiration_duration,
-			_phantom: core::marker::PhantomData::<B>,
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<B: BlockNumberProvider> Lockable for BlockAndTime<B> {
 	type Deadline = BlockAndTimeDeadline<B>;
 
-	fn deadline(&self) -> Self::Deadline {
-		let block_number = <B as BlockNumberProvider>::current_block_number() +
-			self.expiration_block_number_offset.into();
-		BlockAndTimeDeadline {
-			timestamp: offchain::timestamp().add(self.expiration_duration),
-			block_number,
-		}
-	}
+	fn deadline(&self) -> Self::Deadline { unreachable!() 
 
-	fn has_expired(deadline: &Self::Deadline) -> bool {
-		offchain::timestamp() > deadline.timestamp &&
-			<B as BlockNumberProvider>::current_block_number() > deadline.block_number
-	}
 
-	fn snooze(deadline: &Self::Deadline) {
-		let now = offchain::timestamp();
-		let remainder: Duration = now.diff(&(deadline.timestamp));
-		let snooze = remainder.clamp(
-			STORAGE_LOCK_PER_CHECK_ITERATION_SNOOZE_MIN,
-			STORAGE_LOCK_PER_CHECK_ITERATION_SNOOZE_MAX,
-		);
-		sp_io::offchain::sleep_until(now.add(snooze));
-	}
+
+
+
+
+}
+
+	fn has_expired(deadline: &Self::Deadline) -> bool { unreachable!() 
+
+
+}
+
+	fn snooze(deadline: &Self::Deadline) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Storage based lock.
@@ -259,73 +259,73 @@ pub struct StorageLock<'a, L = Time> {
 
 impl<'a, L: Lockable + Default> StorageLock<'a, L> {
 	/// Create a new storage lock with a `default()` instance of type `L`.
-	pub fn new(key: &'a [u8]) -> Self {
-		Self::with_lockable(key, Default::default())
-	}
+	pub fn new(key: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, L: Lockable> StorageLock<'a, L> {
 	/// Create a new storage lock with an explicit instance of a lockable `L`.
-	pub fn with_lockable(key: &'a [u8], lockable: L) -> Self {
-		Self { value_ref: StorageValueRef::<'a>::persistent(key), lockable }
-	}
+	pub fn with_lockable(key: &'a [u8], lockable: L) -> Self { unreachable!() 
+
+}
 
 	/// Extend active lock's deadline
-	fn extend_active_lock(&mut self) -> Result<<L as Lockable>::Deadline, ()> {
-		let res = self.value_ref.mutate(
-			|s: Result<Option<L::Deadline>, StorageRetrievalError>| -> Result<<L as Lockable>::Deadline, ()> {
-			match s {
-				// lock is present and is still active, extend the lock.
-				Ok(Some(deadline)) if !<L as Lockable>::has_expired(&deadline) =>
-					Ok(self.lockable.deadline()),
-				// other cases
-				_ => Err(()),
-			}
-		});
-		match res {
-			Ok(deadline) => Ok(deadline),
-			Err(MutateStorageError::ConcurrentModification(_)) => Err(()),
-			Err(MutateStorageError::ValueFunctionFailed(e)) => Err(e),
-		}
-	}
+	fn extend_active_lock(&mut self) -> Result<<L as Lockable>::Deadline, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Internal lock helper to avoid lifetime conflicts.
 	fn try_lock_inner(
 		&mut self,
 		new_deadline: L::Deadline,
-	) -> Result<(), <L as Lockable>::Deadline> {
-		let res = self.value_ref.mutate(
-			|s: Result<Option<L::Deadline>, StorageRetrievalError>|
-			-> Result<<L as Lockable>::Deadline, <L as Lockable>::Deadline> {
-				match s {
-					// no lock set, we can safely acquire it
-					Ok(None) => Ok(new_deadline),
-					// write was good, but read failed
-					Err(_) => Ok(new_deadline),
-					// lock is set, but it is expired. We can re-acquire it.
-					Ok(Some(deadline)) if <L as Lockable>::has_expired(&deadline) =>
-						Ok(new_deadline),
-					// lock is present and is still active
-					Ok(Some(deadline)) => Err(deadline),
-				}
-			},
-		);
-		match res {
-			Ok(_) => Ok(()),
-			Err(MutateStorageError::ConcurrentModification(deadline)) => Err(deadline),
-			Err(MutateStorageError::ValueFunctionFailed(e)) => Err(e),
-		}
-	}
+	) -> Result<(), <L as Lockable>::Deadline> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// A single attempt to lock using the storage entry.
 	///
 	/// Returns a lock guard on success, otherwise an error containing the
 	/// `<Self::Lockable>::Deadline` in for the currently active lock
 	/// by another task `Err(<L as Lockable>::Deadline)`.
-	pub fn try_lock(&mut self) -> Result<StorageLockGuard<'a, '_, L>, <L as Lockable>::Deadline> {
-		self.try_lock_inner(self.lockable.deadline())?;
-		Ok(StorageLockGuard::<'a, '_> { lock: Some(self) })
-	}
+	pub fn try_lock(&mut self) -> Result<StorageLockGuard<'a, '_, L>, <L as Lockable>::Deadline> { unreachable!() 
+
+
+}
 
 	/// Repeated lock attempts until the lock is successfully acquired.
 	///
@@ -333,17 +333,17 @@ impl<'a, L: Lockable> StorageLock<'a, L> {
 	/// is the correct API to use instead of `fn lock(..)`, since that might
 	/// never unlock in the anticipated span i.e. when used with `BlockAndTime`
 	/// during a certain block number span.
-	pub fn lock(&mut self) -> StorageLockGuard<'a, '_, L> {
-		while let Err(deadline) = self.try_lock_inner(self.lockable.deadline()) {
-			L::snooze(&deadline);
-		}
-		StorageLockGuard::<'a, '_, L> { lock: Some(self) }
-	}
+	pub fn lock(&mut self) -> StorageLockGuard<'a, '_, L> { unreachable!() 
+
+
+
+
+}
 
 	/// Explicitly unlock the lock.
-	fn unlock(&mut self) {
-		self.value_ref.clear();
-	}
+	fn unlock(&mut self) { unreachable!() 
+
+}
 }
 
 /// RAII style guard for a lock.
@@ -359,41 +359,41 @@ impl<'a, 'b, L: Lockable> StorageLockGuard<'a, 'b, L> {
 	/// on-chain. By forgetting the lock, it will stay locked until
 	/// its expiration deadline is reached while the off-chain worker
 	/// can already exit.
-	pub fn forget(mut self) {
-		let _ = self.lock.take();
-	}
+	pub fn forget(mut self) { unreachable!() 
+
+}
 
 	/// Extend the lock by guard deadline if it already exists.
 	///
 	/// i.e. large sets of items for which it is hard to calculate a
 	/// meaning full conservative deadline which does not block for a
 	/// very long time on node termination.
-	pub fn extend_lock(&mut self) -> Result<<L as Lockable>::Deadline, ()> {
-		if let Some(ref mut lock) = self.lock {
-			lock.extend_active_lock()
-		} else {
-			Err(())
-		}
-	}
+	pub fn extend_lock(&mut self) -> Result<<L as Lockable>::Deadline, ()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, 'b, L: Lockable> Drop for StorageLockGuard<'a, 'b, L> {
-	fn drop(&mut self) {
-		if let Some(lock) = self.lock.take() {
-			lock.unlock();
-		}
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> StorageLock<'a, Time> {
 	/// Explicitly create a time based storage lock with a non-default
 	/// expiration timeout.
-	pub fn with_deadline(key: &'a [u8], expiration_duration: Duration) -> Self {
-		Self {
-			value_ref: StorageValueRef::<'a>::persistent(key),
-			lockable: Time { expiration_duration },
-		}
-	}
+	pub fn with_deadline(key: &'a [u8], expiration_duration: Duration) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, B> StorageLock<'a, BlockAndTime<B>>
@@ -406,29 +406,29 @@ where
 		key: &'a [u8],
 		expiration_block_number_offset: u32,
 		expiration_duration: Duration,
-	) -> Self {
-		Self {
-			value_ref: StorageValueRef::<'a>::persistent(key),
-			lockable: BlockAndTime::<B> {
-				expiration_block_number_offset,
-				expiration_duration,
-				_phantom: core::marker::PhantomData,
-			},
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Explicitly create a time and block number based storage lock with
 	/// the default expiration duration and a non-default block number offset.
-	pub fn with_block_deadline(key: &'a [u8], expiration_block_number_offset: u32) -> Self {
-		Self {
-			value_ref: StorageValueRef::<'a>::persistent(key),
-			lockable: BlockAndTime::<B> {
-				expiration_block_number_offset,
-				expiration_duration: STORAGE_LOCK_DEFAULT_EXPIRY_DURATION,
-				_phantom: core::marker::PhantomData,
-			},
-		}
-	}
+	pub fn with_block_deadline(key: &'a [u8], expiration_block_number_offset: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -177,11 +177,11 @@ impl siginfo_t {
     }
 
     #[inline]
-    pub unsafe fn si_int(&self) -> c_int {
-        // DIFF(main): sigval is a union on `main`, struct on `libc-0.2`. The cast means
-        // this can't be const at the MSRV.
-        unsafe { self._sifields._rt.si_sigval.sival_ptr as usize as c_int }
-    }
+    pub unsafe fn si_int(&self) -> c_int { unreachable!() 
+
+
+
+}
 
     #[inline]
     pub const unsafe fn si_ptr(&self) -> *mut c_void {

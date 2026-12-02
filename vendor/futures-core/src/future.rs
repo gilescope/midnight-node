@@ -99,15 +99,15 @@ mod if_alloc {
     use alloc::boxed::Box;
 
     impl<F: FusedFuture + ?Sized + Unpin> FusedFuture for Box<F> {
-        fn is_terminated(&self) -> bool {
-            <F as FusedFuture>::is_terminated(&**self)
-        }
+        fn is_terminated(&self) -> bool { unreachable!() 
+
+}
     }
 
     #[cfg(feature = "std")]
     impl<F: FusedFuture> FusedFuture for std::panic::AssertUnwindSafe<F> {
-        fn is_terminated(&self) -> bool {
-            <F as FusedFuture>::is_terminated(&**self)
-        }
+        fn is_terminated(&self) -> bool { unreachable!() 
+
+}
     }
 }

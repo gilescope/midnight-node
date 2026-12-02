@@ -58,9 +58,9 @@ pub struct TryFromPrimitiveError<Enum: TryFromPrimitive> {
 }
 
 impl<Enum: TryFromPrimitive> TryFromPrimitiveError<Enum> {
-    pub fn new(number: Enum::Primitive) -> Self {
-        Self { number }
-    }
+    pub fn new(number: Enum::Primitive) -> Self { unreachable!() 
+
+}
 }
 
 impl<Enum: TryFromPrimitive> fmt::Debug for TryFromPrimitiveError<Enum> {

@@ -1,6 +1,6 @@
-use crate::Error;
+use crate::{Error, decode_inner, encoded_len};
 #[cfg(feature = "alloc")]
-use crate::{String, Vec};
+use crate::{String, Vec, decoded_len};
 
 /// Decode an upper Base16 (hex) string into the provided destination buffer.
 pub fn decode(src: impl AsRef<[u8]>, dst: &mut [u8]) -> Result<&[u8], Error> { unreachable!() 
@@ -49,30 +49,30 @@ pub fn encode_string(input: &[u8]) -> String { unreachable!()
 
 }
 
+/// Decode a single nibble of upper hex
+#[inline(always)]
+fn decode_nibble(src: u8) -> u16 {
+    // 0-9  0x30-0x39
+    // A-F  0x41-0x46 or a-f  0x61-0x66
+    let byte = src as i16;
+    let mut ret: i16 = -1;
 
+    // 0-9  0x30-0x39
+    // if (byte > 0x2f && byte < 0x3a) ret += byte - 0x30 + 1; // -47
+    ret += (((0x2fi16 - byte) & (byte - 0x3a)) >> 8) & (byte - 47);
+    // A-F  0x41-0x46
+    // if (byte > 0x40 && byte < 0x47) ret += byte - 0x41 + 10 + 1; // -54
+    ret += (((0x40i16 - byte) & (byte - 0x47)) >> 8) & (byte - 54);
 
+    ret as u16
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/// Encode a single nibble of hex
+#[inline(always)]
+fn encode_nibble(src: u8) -> u8 {
+    let mut ret = src as i16 + 0x30;
+    // 0-9  0x30-0x39
+    // A-F  0x41-0x46
+    ret += ((0x39i16 - ret) >> 8) & (0x41i16 - 0x3a);
+    ret as u8
+}

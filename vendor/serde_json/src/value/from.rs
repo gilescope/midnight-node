@@ -39,9 +39,9 @@ impl From<f32> for Value {
     /// let f: f32 = 13.37;
     /// let x: Value = f.into();
     /// ```
-    fn from(f: f32) -> Self {
-        Number::from_f32(f).map_or(Value::Null, Value::Number)
-    }
+    fn from(f: f32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<f64> for Value {
@@ -72,9 +72,9 @@ impl From<bool> for Value {
     /// let b = false;
     /// let x: Value = b.into();
     /// ```
-    fn from(f: bool) -> Self {
-        Value::Bool(f)
-    }
+    fn from(f: bool) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Value {
@@ -129,9 +129,9 @@ impl<'a> From<Cow<'a, str>> for Value {
     /// let s: Cow<str> = Cow::Owned("lorem".to_owned());
     /// let x: Value = s.into();
     /// ```
-    fn from(f: Cow<'a, str>) -> Self {
-        Value::String(f.into_owned())
-    }
+    fn from(f: Cow<'a, str>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Number> for Value {
@@ -145,9 +145,9 @@ impl From<Number> for Value {
     /// let n = Number::from(7);
     /// let x: Value = n.into();
     /// ```
-    fn from(f: Number) -> Self {
-        Value::Number(f)
-    }
+    fn from(f: Number) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Map<String, Value>> for Value {
@@ -178,15 +178,15 @@ impl<T: Into<Value>> From<Vec<T>> for Value {
     /// let v = vec!["lorem", "ipsum", "dolor"];
     /// let x: Value = v.into();
     /// ```
-    fn from(f: Vec<T>) -> Self {
-        Value::Array(f.into_iter().map(Into::into).collect())
-    }
+    fn from(f: Vec<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Into<Value>, const N: usize> From<[T; N]> for Value {
-    fn from(array: [T; N]) -> Self {
-        Value::Array(array.into_iter().map(Into::into).collect())
-    }
+    fn from(array: [T; N]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Clone + Into<Value>> From<&[T]> for Value {
@@ -200,9 +200,9 @@ impl<T: Clone + Into<Value>> From<&[T]> for Value {
     /// let v: &[&str] = &["lorem", "ipsum", "dolor"];
     /// let x: Value = v.into();
     /// ```
-    fn from(f: &[T]) -> Self {
-        Value::Array(f.iter().cloned().map(Into::into).collect())
-    }
+    fn from(f: &[T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Into<Value>> FromIterator<T> for Value {
@@ -230,9 +230,9 @@ impl<T: Into<Value>> FromIterator<T> for Value {
     ///
     /// let x: Value = Value::from_iter(vec!["lorem", "ipsum", "dolor"]);
     /// ```
-    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
-        Value::Array(iter.into_iter().map(Into::into).collect())
-    }
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Into<String>, V: Into<Value>> FromIterator<(K, V)> for Value {
@@ -246,13 +246,13 @@ impl<K: Into<String>, V: Into<Value>> FromIterator<(K, V)> for Value {
     /// let v: Vec<_> = vec![("lorem", 40), ("ipsum", 2)];
     /// let x: Value = v.into_iter().collect();
     /// ```
-    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self {
-        Value::Object(
-            iter.into_iter()
-                .map(|(k, v)| (k.into(), v.into()))
-                .collect(),
-        )
-    }
+    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<()> for Value {
@@ -266,19 +266,19 @@ impl From<()> for Value {
     /// let u = ();
     /// let x: Value = u.into();
     /// ```
-    fn from((): ()) -> Self {
-        Value::Null
-    }
+    fn from((): ()) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<Option<T>> for Value
 where
     T: Into<Value>,
 {
-    fn from(opt: Option<T>) -> Self {
-        match opt {
-            None => Value::Null,
-            Some(value) => Into::into(value),
-        }
-    }
+    fn from(opt: Option<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }

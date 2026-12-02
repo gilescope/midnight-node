@@ -76,73 +76,73 @@ impl Fields {
     /// Get an iterator over the borrowed [`Field`] items in this object. This
     /// iterator can be used to iterate over a named or unnamed struct or
     /// variant's fields uniformly.
-    pub fn iter(&self) -> punctuated::Iter<Field> {
-        match self {
-            Fields::Unit => crate::punctuated::empty_punctuated_iter(),
-            Fields::Named(f) => f.named.iter(),
-            Fields::Unnamed(f) => f.unnamed.iter(),
-        }
-    }
+    pub fn iter(&self) -> punctuated::Iter<Field> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get an iterator over the mutably borrowed [`Field`] items in this
     /// object. This iterator can be used to iterate over a named or unnamed
     /// struct or variant's fields uniformly.
-    pub fn iter_mut(&mut self) -> punctuated::IterMut<Field> {
-        match self {
-            Fields::Unit => crate::punctuated::empty_punctuated_iter_mut(),
-            Fields::Named(f) => f.named.iter_mut(),
-            Fields::Unnamed(f) => f.unnamed.iter_mut(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> punctuated::IterMut<Field> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the number of fields.
-    pub fn len(&self) -> usize {
-        match self {
-            Fields::Unit => 0,
-            Fields::Named(f) => f.named.len(),
-            Fields::Unnamed(f) => f.unnamed.len(),
-        }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if there are zero fields.
-    pub fn is_empty(&self) -> bool {
-        match self {
-            Fields::Unit => true,
-            Fields::Named(f) => f.named.is_empty(),
-            Fields::Unnamed(f) => f.unnamed.is_empty(),
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl IntoIterator for Fields {
     type Item = Field;
     type IntoIter = punctuated::IntoIter<Field>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        match self {
-            Fields::Unit => Punctuated::<Field, ()>::new().into_iter(),
-            Fields::Named(f) => f.named.into_iter(),
-            Fields::Unnamed(f) => f.unnamed.into_iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> IntoIterator for &'a Fields {
     type Item = &'a Field;
     type IntoIter = punctuated::Iter<'a, Field>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a mut Fields {
     type Item = &'a mut Field;
     type IntoIter = punctuated::IterMut<'a, Field>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 ast_struct! {

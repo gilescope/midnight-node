@@ -58,9 +58,9 @@ impl VariantCount for u8 {
 /// Adapter for `Get<u32>` to access `VARIANT_COUNT` from `trait pub trait VariantCount {`.
 pub struct VariantCountOf<T: VariantCount>(core::marker::PhantomData<T>);
 impl<T: VariantCount> Get<u32> for VariantCountOf<T> {
-	fn get() -> u32 {
-		T::VARIANT_COUNT
-	}
+	fn get() -> u32 { unreachable!() 
+
+}
 }
 
 /// Generic function to mark an execution path as ONLY defensive.
@@ -209,100 +209,100 @@ pub trait DefensiveOption<T> {
 }
 
 impl<T> Defensive<T> for Option<T> {
-	fn defensive_unwrap_or(self, or: T) -> T {
-		match self {
-			Some(inner) => inner,
-			None => {
-				defensive!();
-				or
-			},
-		}
-	}
+	fn defensive_unwrap_or(self, or: T) -> T { unreachable!() 
 
-	fn defensive_unwrap_or_else<F: FnOnce() -> T>(self, f: F) -> T {
-		match self {
-			Some(inner) => inner,
-			None => {
-				defensive!();
-				f()
-			},
-		}
-	}
+
+
+
+
+
+
+}
+
+	fn defensive_unwrap_or_else<F: FnOnce() -> T>(self, f: F) -> T { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn defensive_unwrap_or_default(self) -> T
 	where
 		T: Default,
-	{
-		match self {
-			Some(inner) => inner,
-			None => {
-				defensive!();
-				Default::default()
-			},
-		}
-	}
+	{ unreachable!() 
 
-	fn defensive(self) -> Self {
-		match self {
-			Some(inner) => Some(inner),
-			None => {
-				defensive!();
-				None
-			},
-		}
-	}
 
-	fn defensive_proof(self, proof: &'static str) -> Self {
-		if self.is_none() {
-			defensive!(proof);
-		}
-		self
-	}
+
+
+
+
+
+}
+
+	fn defensive(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
+
+	fn defensive_proof(self, proof: &'static str) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, E: core::fmt::Debug> Defensive<T> for Result<T, E> {
-	fn defensive_unwrap_or(self, or: T) -> T {
-		match self {
-			Ok(inner) => inner,
-			Err(e) => {
-				defensive!(e);
-				or
-			},
-		}
-	}
+	fn defensive_unwrap_or(self, or: T) -> T { unreachable!() 
 
-	fn defensive_unwrap_or_else<F: FnOnce() -> T>(self, f: F) -> T {
-		match self {
-			Ok(inner) => inner,
-			Err(e) => {
-				defensive!(e);
-				f()
-			},
-		}
-	}
+
+
+
+
+
+
+}
+
+	fn defensive_unwrap_or_else<F: FnOnce() -> T>(self, f: F) -> T { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn defensive_unwrap_or_default(self) -> T
 	where
 		T: Default,
-	{
-		match self {
-			Ok(inner) => inner,
-			Err(e) => {
-				defensive!(e);
-				Default::default()
-			},
-		}
-	}
+	{ unreachable!() 
 
-	fn defensive(self) -> Self {
-		match self {
-			Ok(inner) => Ok(inner),
-			Err(e) => {
-				defensive!(e);
-				Err(e)
-			},
-		}
-	}
+
+
+
+
+
+
+}
+
+	fn defensive(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn defensive_proof(self, proof: &'static str) -> Self {
 		match self {
@@ -316,79 +316,79 @@ impl<T, E: core::fmt::Debug> Defensive<T> for Result<T, E> {
 }
 
 impl<T, E: core::fmt::Debug> DefensiveResult<T, E> for Result<T, E> {
-	fn defensive_map_err<F, O: FnOnce(E) -> F>(self, o: O) -> Result<T, F> {
-		self.map_err(|e| {
-			defensive!(e);
-			o(e)
-		})
-	}
+	fn defensive_map_err<F, O: FnOnce(E) -> F>(self, o: O) -> Result<T, F> { unreachable!() 
 
-	fn defensive_map_or_else<U, D: FnOnce(E) -> U, F: FnOnce(T) -> U>(self, default: D, f: F) -> U {
-		self.map_or_else(
-			|e| {
-				defensive!(e);
-				default(e)
-			},
-			f,
-		)
-	}
 
-	fn defensive_ok(self) -> Option<T> {
-		match self {
-			Ok(inner) => Some(inner),
-			Err(e) => {
-				defensive!(e);
-				None
-			},
-		}
-	}
 
-	fn defensive_map<U, F: FnOnce(T) -> U>(self, f: F) -> Result<U, E> {
-		match self {
-			Ok(inner) => Ok(f(inner)),
-			Err(e) => {
-				defensive!(e);
-				Err(e)
-			},
-		}
-	}
+
+}
+
+	fn defensive_map_or_else<U, D: FnOnce(E) -> U, F: FnOnce(T) -> U>(self, default: D, f: F) -> U { unreachable!() 
+
+
+
+
+
+
+
+}
+
+	fn defensive_ok(self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+	fn defensive_map<U, F: FnOnce(T) -> U>(self, f: F) -> Result<U, E> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> DefensiveOption<T> for Option<T> {
-	fn defensive_map_or_else<U, D: FnOnce() -> U, F: FnOnce(T) -> U>(self, default: D, f: F) -> U {
-		self.map_or_else(
-			|| {
-				defensive!();
-				default()
-			},
-			f,
-		)
-	}
+	fn defensive_map_or_else<U, D: FnOnce() -> U, F: FnOnce(T) -> U>(self, default: D, f: F) -> U { unreachable!() 
 
-	fn defensive_ok_or_else<E: core::fmt::Debug, F: FnOnce() -> E>(self, err: F) -> Result<T, E> {
-		self.ok_or_else(|| {
-			let err_value = err();
-			defensive!(err_value);
-			err_value
-		})
-	}
 
-	fn defensive_ok_or<E: core::fmt::Debug>(self, err: E) -> Result<T, E> {
-		self.ok_or_else(|| {
-			defensive!(err);
-			err
-		})
-	}
 
-	fn defensive_map<U, F: FnOnce(T) -> U>(self, f: F) -> Option<U> {
-		match self {
-			Some(inner) => Some(f(inner)),
-			None => {
-				defensive!();
-				None
-			},
-		}
-	}
+
+
+
+
+}
+
+	fn defensive_ok_or_else<E: core::fmt::Debug, F: FnOnce() -> E>(self, err: F) -> Result<T, E> { unreachable!() 
+
+
+
+
+
+}
+
+	fn defensive_ok_or<E: core::fmt::Debug>(self, err: E) -> Result<T, E> { unreachable!() 
+
+
+
+
+}
+
+	fn defensive_map<U, F: FnOnce(T) -> U>(self, f: F) -> Option<U> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A variant of [`Defensive`] with the same rationale, for the arithmetic operations where in
@@ -413,29 +413,29 @@ pub trait DefensiveSaturating {
 // NOTE: A bit unfortunate, since T has to be bound by all the traits needed. Could make it
 // `DefensiveSaturating<T>` to mitigate.
 impl<T: Saturating + CheckedAdd + CheckedMul + CheckedSub + One> DefensiveSaturating for T {
-	fn defensive_saturating_add(self, other: Self) -> Self {
-		self.checked_add(&other).defensive_unwrap_or_else(|| self.saturating_add(other))
-	}
-	fn defensive_saturating_sub(self, other: Self) -> Self {
-		self.checked_sub(&other).defensive_unwrap_or_else(|| self.saturating_sub(other))
-	}
-	fn defensive_saturating_mul(self, other: Self) -> Self {
-		self.checked_mul(&other).defensive_unwrap_or_else(|| self.saturating_mul(other))
-	}
-	fn defensive_saturating_accrue(&mut self, other: Self) {
-		// Use `replace` here since `take` would require `T: Default`.
-		*self = core::mem::replace(self, One::one()).defensive_saturating_add(other);
-	}
-	fn defensive_saturating_reduce(&mut self, other: Self) {
-		// Use `replace` here since `take` would require `T: Default`.
-		*self = core::mem::replace(self, One::one()).defensive_saturating_sub(other);
-	}
-	fn defensive_saturating_inc(&mut self) {
-		self.defensive_saturating_accrue(One::one());
-	}
-	fn defensive_saturating_dec(&mut self) {
-		self.defensive_saturating_reduce(One::one());
-	}
+	fn defensive_saturating_add(self, other: Self) -> Self { unreachable!() 
+
+}
+	fn defensive_saturating_sub(self, other: Self) -> Self { unreachable!() 
+
+}
+	fn defensive_saturating_mul(self, other: Self) -> Self { unreachable!() 
+
+}
+	fn defensive_saturating_accrue(&mut self, other: Self) { unreachable!() 
+
+
+}
+	fn defensive_saturating_reduce(&mut self, other: Self) { unreachable!() 
+
+
+}
+	fn defensive_saturating_inc(&mut self) { unreachable!() 
+
+}
+	fn defensive_saturating_dec(&mut self) { unreachable!() 
+
+}
 }
 
 /// Construct an object by defensively truncating an input if the `TryFrom` conversion fails.
@@ -464,15 +464,15 @@ where
 	// error case.
 	T: TruncateFrom<U> + TryFrom<U, Error = U>,
 {
-	fn defensive_truncate_from(unbound: U) -> Self {
-		unbound.try_into().map_or_else(
-			|err| {
-				defensive!("DefensiveTruncateFrom truncating");
-				T::truncate_from(err)
-			},
-			|bound| bound,
-		)
-	}
+	fn defensive_truncate_from(unbound: U) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Defensively truncate a value and convert it into its bounded form.
@@ -482,9 +482,9 @@ pub trait DefensiveTruncateInto<T> {
 }
 
 impl<T, U: DefensiveTruncateFrom<T>> DefensiveTruncateInto<U> for T {
-	fn defensive_truncate_into(self) -> U {
-		U::defensive_truncate_from(self)
-	}
+	fn defensive_truncate_into(self) -> U { unreachable!() 
+
+}
 }
 /// Defensively calculates the minimum of two values.
 ///
@@ -531,23 +531,23 @@ impl<T> DefensiveMin<T> for T
 where
 	T: PartialOrd<T>,
 {
-	fn defensive_min(self, other: T) -> Self {
-		if self <= other {
-			self
-		} else {
-			defensive!("DefensiveMin");
-			other
-		}
-	}
+	fn defensive_min(self, other: T) -> Self { unreachable!() 
 
-	fn defensive_strict_min(self, other: T) -> Self {
-		if self < other {
-			self
-		} else {
-			defensive!("DefensiveMin strict");
-			other
-		}
-	}
+
+
+
+
+
+}
+
+	fn defensive_strict_min(self, other: T) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Defensively calculates the maximum of two values.
@@ -595,23 +595,23 @@ impl<T> DefensiveMax<T> for T
 where
 	T: PartialOrd<T>,
 {
-	fn defensive_max(self, other: T) -> Self {
-		if self >= other {
-			self
-		} else {
-			defensive!("DefensiveMax");
-			other
-		}
-	}
+	fn defensive_max(self, other: T) -> Self { unreachable!() 
 
-	fn defensive_strict_max(self, other: T) -> Self {
-		if self > other {
-			self
-		} else {
-			defensive!("DefensiveMax strict");
-			other
-		}
-	}
+
+
+
+
+
+}
+
+	fn defensive_strict_max(self, other: T) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Anything that can have a `::len()` method.
@@ -636,9 +636,9 @@ pub trait TryDrop: Sized {
 }
 
 impl TryDrop for () {
-	fn try_drop(self) -> Result<(), Self> {
-		Ok(())
-	}
+	fn try_drop(self) -> Result<(), Self> { unreachable!() 
+
+}
 }
 
 /// Return type used when we need to return one of two items, each of the opposite direction or
@@ -654,63 +654,63 @@ pub enum SameOrOther<A, B> {
 }
 
 impl<A, B> TryDrop for SameOrOther<A, B> {
-	fn try_drop(self) -> Result<(), Self> {
-		if let SameOrOther::None = self {
-			Ok(())
-		} else {
-			Err(self)
-		}
-	}
+	fn try_drop(self) -> Result<(), Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A, B> SameOrOther<A, B> {
 	/// Returns `Ok` with the inner value of `Same` if `self` is that, otherwise returns `Err` with
 	/// `self`.
-	pub fn try_same(self) -> Result<A, Self> {
-		match self {
-			SameOrOther::Same(a) => Ok(a),
-			x => Err(x),
-		}
-	}
+	pub fn try_same(self) -> Result<A, Self> { unreachable!() 
+
+
+
+
+}
 
 	/// Returns `Ok` with the inner value of `Other` if `self` is that, otherwise returns `Err` with
 	/// `self`.
-	pub fn try_other(self) -> Result<B, Self> {
-		match self {
-			SameOrOther::Other(b) => Ok(b),
-			x => Err(x),
-		}
-	}
+	pub fn try_other(self) -> Result<B, Self> { unreachable!() 
+
+
+
+
+}
 
 	/// Returns `Ok` if `self` is `None`, otherwise returns `Err` with `self`.
-	pub fn try_none(self) -> Result<(), Self> {
-		match self {
-			SameOrOther::None => Ok(()),
-			x => Err(x),
-		}
-	}
+	pub fn try_none(self) -> Result<(), Self> { unreachable!() 
+
+
+
+
+}
 
 	pub fn same(self) -> Result<A, B>
 	where
 		A: Default,
-	{
-		match self {
-			SameOrOther::Same(a) => Ok(a),
-			SameOrOther::None => Ok(A::default()),
-			SameOrOther::Other(b) => Err(b),
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 
 	pub fn other(self) -> Result<B, A>
 	where
 		B: Default,
-	{
-		match self {
-			SameOrOther::Same(a) => Err(a),
-			SameOrOther::None => Ok(B::default()),
-			SameOrOther::Other(b) => Ok(b),
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Handler for when a new account has been created.
@@ -734,14 +734,14 @@ pub trait OnKilledAccount<AccountId> {
 /// A simple, generic one-parameter event notifier/handler.
 pub trait HandleLifetime<T> {
 	/// An account was created.
-	fn created(_t: &T) -> Result<(), DispatchError> {
-		Ok(())
-	}
+	fn created(_t: &T) -> Result<(), DispatchError> { unreachable!() 
+
+}
 
 	/// An account was killed.
-	fn killed(_t: &T) -> Result<(), DispatchError> {
-		Ok(())
-	}
+	fn killed(_t: &T) -> Result<(), DispatchError> { unreachable!() 
+
+}
 }
 
 impl<T> HandleLifetime<T> for () {}
@@ -776,18 +776,18 @@ pub trait IsType<T>: Into<T> + From<T> {
 }
 
 impl<T> IsType<T> for T {
-	fn from_ref(t: &T) -> &Self {
-		t
-	}
-	fn into_ref(&self) -> &T {
-		self
-	}
-	fn from_mut(t: &mut T) -> &mut Self {
-		t
-	}
-	fn into_mut(&mut self) -> &mut T {
-		self
-	}
+	fn from_ref(t: &T) -> &Self { unreachable!() 
+
+}
+	fn into_ref(&self) -> &T { unreachable!() 
+
+}
+	fn from_mut(t: &mut T) -> &mut Self { unreachable!() 
+
+}
+	fn into_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 /// Something that can be checked to be a of sub type `T`.
@@ -854,10 +854,10 @@ pub trait ExecuteBlock<Block: BlockT> {
 	///
 	/// Panics when an extrinsics panics or the resulting header doesn't match the expected header
 	/// or the seal is invalid.
-	fn execute_block(mut block: Block::LazyBlock) {
-		Self::verify_and_remove_seal(&mut block);
-		Self::execute_verified_block(block);
-	}
+	fn execute_block(mut block: Block::LazyBlock) { unreachable!() 
+
+
+}
 
 	/// Verify and remove seal.
 	///
@@ -996,9 +996,9 @@ impl<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions> SignedTransa
 		signed: Address,
 		signature: Signature,
 		tx_ext: ExtensionV0,
-	) -> Self {
-		Self::new_signed(call, signed, signature, tx_ext)
-	}
+	) -> Self { unreachable!() 
+
+}
 }
 
 /// Something that can estimate the fee of a (frame-based) call.
@@ -1027,30 +1027,30 @@ pub trait EstimateFee<Balance> {
 // Useful for building mocks.
 #[cfg(feature = "std")]
 impl<Call, Balance: From<u32>, const T: u32> EstimateCallFee<Call, Balance> for ConstU32<T> {
-	fn estimate_call_fee(_: &Call, _: crate::dispatch::PostDispatchInfo) -> Balance {
-		T.into()
-	}
+	fn estimate_call_fee(_: &Call, _: crate::dispatch::PostDispatchInfo) -> Balance { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<Call, Balance: From<u32>, const T: u64> EstimateCallFee<Call, Balance> for ConstU64<T> {
-	fn estimate_call_fee(_: &Call, _: crate::dispatch::PostDispatchInfo) -> Balance {
-		(T as u32).into()
-	}
+	fn estimate_call_fee(_: &Call, _: crate::dispatch::PostDispatchInfo) -> Balance { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<Balance: From<u32>, const T: u32> EstimateFee<Balance> for ConstU32<T> {
-	fn estimate_fee(_: u32, _: &crate::dispatch::DispatchInfo) -> Balance {
-		T.into()
-	}
+	fn estimate_fee(_: u32, _: &crate::dispatch::DispatchInfo) -> Balance { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<Balance: From<u32>, const T: u64> EstimateFee<Balance> for ConstU64<T> {
-	fn estimate_fee(_: u32, _: &crate::dispatch::DispatchInfo) -> Balance {
-		(T as u32).into()
-	}
+	fn estimate_fee(_: u32, _: &crate::dispatch::DispatchInfo) -> Balance { unreachable!() 
+
+}
 }
 
 /// A wrapper for any type `T` which implement encode/decode in a way compatible with `Vec<u8>`.
@@ -1065,71 +1065,71 @@ impl<T: Encode> EncodeLike for WrapperOpaque<T> {}
 impl<T: Encode> EncodeLike<WrapperKeepOpaque<T>> for WrapperOpaque<T> {}
 
 impl<T: Encode> Encode for WrapperOpaque<T> {
-	fn size_hint(&self) -> usize {
-		self.0.size_hint().saturating_add(<codec::Compact<u32>>::max_encoded_len())
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<O: codec::Output + ?Sized>(&self, dest: &mut O) {
-		self.0.encode().encode_to(dest);
-	}
+}
 
-	fn encode(&self) -> Vec<u8> {
-		self.0.encode().encode()
-	}
+	fn encode_to<O: codec::Output + ?Sized>(&self, dest: &mut O) { unreachable!() 
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		self.0.encode().using_encoded(f)
-	}
+}
+
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+}
 }
 
 impl<T: Decode> Decode for WrapperOpaque<T> {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, codec::Error> {
-		Ok(Self(T::decode_all_with_depth_limit(
-			crate::MAX_EXTRINSIC_DEPTH,
-			&mut &<Vec<u8>>::decode(input)?[..],
-		)?))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
 
-	fn skip<I: Input>(input: &mut I) -> Result<(), codec::Error> {
-		<Vec<u8>>::skip(input)
-	}
+
+
+
+}
+
+	fn skip<I: Input>(input: &mut I) -> Result<(), codec::Error> { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for WrapperOpaque<T> {
-	fn from(t: T) -> Self {
-		Self(t)
-	}
+	fn from(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: MaxEncodedLen> MaxEncodedLen for WrapperOpaque<T> {
-	fn max_encoded_len() -> usize {
-		let t_max_len = T::max_encoded_len();
+	fn max_encoded_len() -> usize { unreachable!() 
 
-		// See scale encoding: https://docs.substrate.io/reference/scale-codec/
-		if t_max_len < 64 {
-			t_max_len + 1
-		} else if t_max_len < 2usize.pow(14) {
-			t_max_len + 2
-		} else if t_max_len < 2usize.pow(30) {
-			t_max_len + 4
-		} else {
-			<codec::Compact<u32>>::max_encoded_len().saturating_add(T::max_encoded_len())
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: TypeInfo + 'static> TypeInfo for WrapperOpaque<T> {
 	type Identity = Self;
-	fn type_info() -> Type {
-		Type::builder()
-			.path(Path::new("WrapperOpaque", module_path!()))
-			.type_params(vec![TypeParameter::new("T", Some(meta_type::<T>()))])
-			.composite(
-				Fields::unnamed()
-					.field(|f| f.compact::<u32>())
-					.field(|f| f.ty::<T>().type_name("T")),
-			)
-	}
+	fn type_info() -> Type { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A wrapper for any type `T` which implement encode/decode in a way compatible with `Vec<u8>`.
@@ -1148,75 +1148,75 @@ impl<T: Decode> WrapperKeepOpaque<T> {
 	/// Try to decode the wrapped type from the inner `data`.
 	///
 	/// Returns `None` if the decoding failed.
-	pub fn try_decode(&self) -> Option<T> {
-		T::decode_all_with_depth_limit(crate::MAX_EXTRINSIC_DEPTH, &mut &self.data[..]).ok()
-	}
+	pub fn try_decode(&self) -> Option<T> { unreachable!() 
+
+}
 
 	/// Returns the length of the encoded `T`.
-	pub fn encoded_len(&self) -> usize {
-		self.data.len()
-	}
+	pub fn encoded_len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns the encoded data.
-	pub fn encoded(&self) -> &[u8] {
-		&self.data
-	}
+	pub fn encoded(&self) -> &[u8] { unreachable!() 
+
+}
 
 	/// Create from the given encoded `data`.
-	pub fn from_encoded(data: Vec<u8>) -> Self {
-		Self { data, _phantom: core::marker::PhantomData }
-	}
+	pub fn from_encoded(data: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Encode> EncodeLike for WrapperKeepOpaque<T> {}
 impl<T: Encode> EncodeLike<WrapperOpaque<T>> for WrapperKeepOpaque<T> {}
 
 impl<T: Encode> Encode for WrapperKeepOpaque<T> {
-	fn size_hint(&self) -> usize {
-		self.data.len() + codec::Compact::<u32>::compact_len(&(self.data.len() as u32))
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<O: codec::Output + ?Sized>(&self, dest: &mut O) {
-		self.data.encode_to(dest);
-	}
+}
 
-	fn encode(&self) -> Vec<u8> {
-		self.data.encode()
-	}
+	fn encode_to<O: codec::Output + ?Sized>(&self, dest: &mut O) { unreachable!() 
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		self.data.using_encoded(f)
-	}
+}
+
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+}
 }
 
 impl<T: Decode> Decode for WrapperKeepOpaque<T> {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, codec::Error> {
-		Ok(Self { data: Vec::<u8>::decode(input)?, _phantom: core::marker::PhantomData })
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
 
-	fn skip<I: Input>(input: &mut I) -> Result<(), codec::Error> {
-		<Vec<u8>>::skip(input)
-	}
+}
+
+	fn skip<I: Input>(input: &mut I) -> Result<(), codec::Error> { unreachable!() 
+
+}
 }
 
 impl<T: MaxEncodedLen> MaxEncodedLen for WrapperKeepOpaque<T> {
-	fn max_encoded_len() -> usize {
-		WrapperOpaque::<T>::max_encoded_len()
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl<T: TypeInfo + 'static> TypeInfo for WrapperKeepOpaque<T> {
 	type Identity = Self;
-	fn type_info() -> Type {
-		Type::builder()
-			.path(Path::new("WrapperKeepOpaque", module_path!()))
-			.type_params(vec![TypeParameter::new("T", Some(meta_type::<T>()))])
-			.composite(
-				Fields::unnamed()
-					.field(|f| f.compact::<u32>())
-					.field(|f| f.ty::<T>().type_name("T")),
-			)
-	}
+	fn type_info() -> Type { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A interface for looking up preimages from their hash on chain.
@@ -1241,15 +1241,15 @@ pub trait PreimageProvider<Hash> {
 }
 
 impl<Hash> PreimageProvider<Hash> for () {
-	fn have_preimage(_: &Hash) -> bool {
-		false
-	}
-	fn get_preimage(_: &Hash) -> Option<Vec<u8>> {
-		None
-	}
-	fn preimage_requested(_: &Hash) -> bool {
-		false
-	}
+	fn have_preimage(_: &Hash) -> bool { unreachable!() 
+
+}
+	fn get_preimage(_: &Hash) -> Option<Vec<u8>> { unreachable!() 
+
+}
+	fn preimage_requested(_: &Hash) -> bool { unreachable!() 
+
+}
 	fn request_preimage(_: &Hash) {}
 	fn unrequest_preimage(_: &Hash) {}
 }
@@ -1308,9 +1308,9 @@ pub trait RewardsReporter<ValidatorId> {
 }
 
 impl RewardsReporter<sp_runtime::AccountId32> for () {
-	fn reward_by_ids(_validators_points: impl IntoIterator<Item = (sp_runtime::AccountId32, u32)>) {
-		// do nothing
-	}
+	fn reward_by_ids(_validators_points: impl IntoIterator<Item = (sp_runtime::AccountId32, u32)>) { unreachable!() 
+
+}
 }
 #[cfg(test)]
 mod test {

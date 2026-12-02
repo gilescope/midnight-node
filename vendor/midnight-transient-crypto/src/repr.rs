@@ -47,9 +47,9 @@ pub trait FromFieldRepr: Sized {
 }
 
 impl BinaryHashRepr for Fr {
-    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
-        writer.write(&self.as_le_bytes())
-    }
+    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) { unreachable!() 
+
+}
     fn binary_len(&self) -> usize { unreachable!() 
 
 }
@@ -109,57 +109,57 @@ tuple_repr!(A, B, C, D, E, F, G, H, I, J, K, L);
 
 impl FromFieldRepr for [u8; 32] {
     const FIELD_SIZE: usize = 2;
-    fn from_field_repr(repr: &[Fr]) -> Option<Self> {
-        if repr.len() != 2 {
-            return None;
-        }
-        let repr0 = repr[0].0.to_bytes_le();
-        let repr1 = repr[1].0.to_bytes_le();
-        if repr0[1..].iter().any(|ch| *ch != 0) {
-            return None;
-        }
-        if repr1[31..].iter().any(|ch| *ch != 0) {
-            return None;
-        }
-        let mut res = [0u8; 32];
-        res[31..].copy_from_slice(&repr0[..1]);
-        res[0..31].copy_from_slice(&repr1[..31]);
-        Some(res)
-    }
+    fn from_field_repr(repr: &[Fr]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Converts a sequence of field elements into a corresponding byte vector.
 /// Guarantees that the results [`FieldRepr`] matches the input.
-pub fn bytes_from_field_repr(repr: &mut &[Fr], n: usize) -> Option<Vec<u8>> {
-    let stray = n % FR_BYTES_STORED;
-    let chunks = n / FR_BYTES_STORED;
-    let expected_size = chunks + (stray != 0) as usize;
-    if repr.len() < expected_size {
-        return None;
-    }
-    let mut res = vec![0u8; n];
-    let bytes_from = |slice: &mut [u8], k, f: Fr| {
-        let repr = f.as_le_bytes();
-        if repr[k..].iter().any(|b| *b != 0) {
-            None
-        } else {
-            slice.copy_from_slice(&repr[..k]);
-            Some(())
-        }
-    };
-    if stray > 0 {
-        bytes_from(&mut res[n - stray..], stray, repr[0])?;
-        *repr = &repr[1..];
-    }
-    for i in 0..chunks {
-        bytes_from(
-            &mut res[i * FR_BYTES_STORED..(i + 1) * FR_BYTES_STORED],
-            FR_BYTES_STORED,
-            repr[chunks - 1 - i],
-        )?;
-    }
-    *repr = &repr[chunks..];
-    Some(res)
+pub fn bytes_from_field_repr(repr: &mut &[Fr], n: usize) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl FieldRepr for [u8] {
@@ -206,9 +206,9 @@ impl<T: FieldRepr> FieldRepr for Vec<T> {
             e.field_repr(writer);
         }
     }
-    fn field_size(&self) -> usize {
-        self.iter().map(|e| e.field_size()).sum()
-    }
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 // An odd one out, the assumption is this is a dynamically-sized string.

@@ -109,58 +109,58 @@ macro_rules! unroll24 {
 /// # Panics
 /// If the `ROUNDS` is greater than `L::KECCAK_F_ROUND_COUNT`.
 #[allow(non_upper_case_globals, unused_assignments)]
-pub(crate) fn keccak_p<L: LaneSize, const ROUNDS: usize>(state: &mut [L; PLEN]) {
-    // https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf#page=25
-    // "the rounds of KECCAK-p[b, nr] match the last rounds of KECCAK-f[b]"
-    let round_consts = RC[..L::KECCAK_F_ROUND_COUNT]
-        .last_chunk::<ROUNDS>()
-        .expect("Number of rounds greater than `KECCAK_F_ROUND_COUNT` is not supported!")
-        .map(L::truncate_rc);
+pub(crate) fn keccak_p<L: LaneSize, const ROUNDS: usize>(state: &mut [L; PLEN]) { unreachable!() 
 
-    // Not unrolling this loop results in a much smaller function, plus
-    // it positively influences performance due to the smaller load on I-cache
-    for rc in round_consts {
-        let mut array = [L::default(); 5];
 
-        // Theta
-        unroll5!(x, {
-            unroll5!(y, {
-                array[x] ^= state[5 * y + x];
-            });
-        });
 
-        unroll5!(x, {
-            let t1 = array[(x + 4) % 5];
-            let t2 = array[(x + 1) % 5].rotate_left(1);
-            unroll5!(y, {
-                state[5 * y + x] ^= t1 ^ t2;
-            });
-        });
 
-        // Rho and pi
-        let mut last = state[1];
-        unroll24!(x, {
-            array[0] = state[PI[x]];
-            state[PI[x]] = last.rotate_left(RHO[x]);
-            last = array[0];
-        });
 
-        // Chi
-        unroll5!(y_step, {
-            let y = 5 * y_step;
 
-            array.copy_from_slice(&state[y..][..5]);
 
-            unroll5!(x, {
-                let t1 = !array[(x + 1) % 5];
-                let t2 = array[(x + 2) % 5];
-                state[y + x] = array[x] ^ (t1 & t2);
-            });
-        });
 
-        // Iota
-        state[0] ^= rc;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Default backend based on software implementation.
@@ -171,7 +171,7 @@ impl super::Backend for Backend {
     type ParSize1600 = U1;
 
     #[inline]
-    fn get_p1600<const ROUNDS: usize>() -> Fn1600 {
-        keccak_p::<u64, ROUNDS>
-    }
+    fn get_p1600<const ROUNDS: usize>() -> Fn1600 { unreachable!() 
+
+}
 }

@@ -85,12 +85,12 @@ impl Deref for Env {
 }
 
 impl From<Env> for PathBuf {
-    fn from(env: Env) -> Self {
-        match env {
-            Env::Owned(os_str) => PathBuf::from(os_str),
-            Env::Arced(os_str) => PathBuf::from(os_str.deref()),
-        }
-    }
+    fn from(env: Env) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 pub trait EnvGetter {
@@ -101,9 +101,9 @@ struct StdEnvGetter;
 
 impl EnvGetter for StdEnvGetter {
     #[allow(clippy::disallowed_methods)]
-    fn get_env(&self, name: &'static str) -> Option<Env> {
-        env::var_os(name).map(Env::Owned)
-    }
+    fn get_env(&self, name: &'static str) -> Option<Env> { unreachable!() 
+
+}
 }
 
 /// Attempts to find a tool within an MSVC installation using the Windows
@@ -137,25 +137,25 @@ impl EnvGetter for StdEnvGetter {
 ///
 /// Note that this function always returns `None` for non-MSVC targets (if a
 /// full target name was specified).
-pub fn find(arch_or_target: &str, tool: &str) -> Option<Command> {
-    find_tool(arch_or_target, tool).map(|c| c.to_command())
+pub fn find(arch_or_target: &str, tool: &str) -> Option<Command> { unreachable!() 
+
 }
 
 /// Similar to the `find` function above, this function will attempt the same
 /// operation (finding a MSVC tool in a local install) but instead returns a
 /// `Tool` which may be introspected.
-pub fn find_tool(arch_or_target: &str, tool: &str) -> Option<Tool> {
-    let full_arch = if let Some((full_arch, rest)) = arch_or_target.split_once("-") {
-        // The logic is all tailored for MSVC, if the target is not that then
-        // bail out early.
-        if !rest.contains("msvc") {
-            return None;
-        }
-        full_arch
-    } else {
-        arch_or_target
-    };
-    find_tool_with_env(full_arch, tool, &StdEnvGetter)
+pub fn find_tool(arch_or_target: &str, tool: &str) -> Option<Tool> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn find_tool_with_env(full_arch: &str, tool: &str, env_getter: &dyn EnvGetter) -> Option<Tool> {
@@ -221,18 +221,18 @@ impl Sdk {
     }
 
     /// The Windows SDK version that was found.
-    pub fn sdk_version(&self) -> &str {
-        &self.version
-    }
+    pub fn sdk_version(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// Find the directories of the latest installed Windows SDK.
 ///
 /// It's not necessary to call this if using [`find`] or [`find_tool`] as they will populate the relvant
 /// environment variables with the SDK directories.
-pub fn find_windows_sdk(full_arch: &str) -> Option<Sdk> {
-    let target = TargetArch::new(full_arch)?;
-    impl_::get_sdks(target, &StdEnvGetter)
+pub fn find_windows_sdk(full_arch: &str) -> Option<Sdk> { unreachable!() 
+
+
 }
 
 /// A version of Visual Studio
@@ -261,51 +261,51 @@ pub enum VsVers {
 /// This is used by the cmake crate to figure out the correct
 /// generator.
 #[allow(clippy::disallowed_methods)]
-pub fn find_vs_version() -> Result<VsVers, String> {
-    fn has_msbuild_version(version: &str) -> bool {
-        impl_::has_msbuild_version(version, &StdEnvGetter)
-    }
+pub fn find_vs_version() -> Result<VsVers, String> { unreachable!() 
 
-    match std::env::var("VisualStudioVersion") {
-        Ok(version) => match &version[..] {
-            "18.0" => Ok(VsVers::Vs18),
-            "17.0" => Ok(VsVers::Vs17),
-            "16.0" => Ok(VsVers::Vs16),
-            "15.0" => Ok(VsVers::Vs15),
-            "14.0" => Ok(VsVers::Vs14),
-            vers => Err(format!(
-                "\n\n\
-                 unsupported or unknown VisualStudio version: {vers}\n\
-                 if another version is installed consider running \
-                 the appropriate vcvars script before building this \
-                 crate\n\
-                 "
-            )),
-        },
-        _ => {
-            // Check for the presence of a specific registry key
-            // that indicates visual studio is installed.
-            if has_msbuild_version("18.0") {
-                Ok(VsVers::Vs18)
-            } else if has_msbuild_version("17.0") {
-                Ok(VsVers::Vs17)
-            } else if has_msbuild_version("16.0") {
-                Ok(VsVers::Vs16)
-            } else if has_msbuild_version("15.0") {
-                Ok(VsVers::Vs15)
-            } else if has_msbuild_version("14.0") {
-                Ok(VsVers::Vs14)
-            } else {
-                Err("\n\n\
-                     couldn't determine visual studio generator\n\
-                     if VisualStudio is installed, however, consider \
-                     running the appropriate vcvars script before building \
-                     this crate\n\
-                     "
-                .to_string())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// To find the Universal CRT we look in a specific registry key for where
@@ -314,8 +314,8 @@ pub fn find_vs_version() -> Result<VsVers, String> {
 /// what vcvars does so that's good enough for us.
 ///
 /// Returns a pair of (root, version) for the ucrt dir if found
-pub fn get_ucrt_dir() -> Option<(PathBuf, String)> {
-    impl_::get_ucrt_dir()
+pub fn get_ucrt_dir() -> Option<(PathBuf, String)> { unreachable!() 
+
 }
 
 /// Windows Implementation.

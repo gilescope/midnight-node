@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "smallstr"
 version = "0.3.1"
 authors = ["Murarth <murarth@gmail.com>"]
-build = false
 autolib = false
 description = "String-like container based on smallvec"
 homepage = "https://github.com/murarth/smallstr"
@@ -40,7 +39,6 @@ union = ["smallvec/union"]
 
 [lib]
 name = "smallstr"
-path = "src/lib.rs"
 
 [dependencies.serde]
 version = "1.0"

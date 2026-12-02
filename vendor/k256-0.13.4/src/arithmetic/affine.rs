@@ -87,68 +87,68 @@ impl PrimeCurveAffine for AffinePoint {
     type Curve = ProjectivePoint;
 
     /// Returns the identity of the group: the point at infinity.
-    fn identity() -> Self {
-        Self::IDENTITY
-    }
+    fn identity() -> Self { unreachable!() 
+
+}
 
     /// Returns the base point of secp256k1.
-    fn generator() -> Self {
-        Self::GENERATOR
-    }
+    fn generator() -> Self { unreachable!() 
+
+}
 
     /// Is this point the identity point?
-    fn is_identity(&self) -> Choice {
-        Choice::from(self.infinity)
-    }
+    fn is_identity(&self) -> Choice { unreachable!() 
+
+}
 
     /// Convert to curve representation.
-    fn to_curve(&self) -> ProjectivePoint {
-        ProjectivePoint::from(*self)
-    }
+    fn to_curve(&self) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl AffineCoordinates for AffinePoint {
     type FieldRepr = FieldBytes;
 
-    fn x(&self) -> FieldBytes {
-        self.x.to_bytes()
-    }
+    fn x(&self) -> FieldBytes { unreachable!() 
 
-    fn y_is_odd(&self) -> Choice {
-        self.y.normalize().is_odd()
-    }
+}
+
+    fn y_is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for AffinePoint {
-    fn conditional_select(a: &AffinePoint, b: &AffinePoint, choice: Choice) -> AffinePoint {
-        AffinePoint {
-            x: FieldElement::conditional_select(&a.x, &b.x, choice),
-            y: FieldElement::conditional_select(&a.y, &b.y, choice),
-            infinity: u8::conditional_select(&a.infinity, &b.infinity, choice),
-        }
-    }
+    fn conditional_select(a: &AffinePoint, b: &AffinePoint, choice: Choice) -> AffinePoint { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ConstantTimeEq for AffinePoint {
-    fn ct_eq(&self, other: &AffinePoint) -> Choice {
-        (self.x.negate(1) + &other.x).normalizes_to_zero()
-            & (self.y.negate(1) + &other.y).normalizes_to_zero()
-            & self.infinity.ct_eq(&other.infinity)
-    }
+    fn ct_eq(&self, other: &AffinePoint) -> Choice { unreachable!() 
+
+
+
+}
 }
 
 impl Default for AffinePoint {
-    fn default() -> Self {
-        Self::IDENTITY
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl DefaultIsZeroes for AffinePoint {}
 
 impl PartialEq for AffinePoint {
-    fn eq(&self, other: &AffinePoint) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &AffinePoint) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for AffinePoint {}
@@ -156,86 +156,86 @@ impl Eq for AffinePoint {}
 impl Mul<Scalar> for AffinePoint {
     type Output = ProjectivePoint;
 
-    fn mul(self, scalar: Scalar) -> ProjectivePoint {
-        ProjectivePoint::from(self) * scalar
-    }
+    fn mul(self, scalar: Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Mul<&Scalar> for AffinePoint {
     type Output = ProjectivePoint;
 
-    fn mul(self, scalar: &Scalar) -> ProjectivePoint {
-        ProjectivePoint::from(self) * scalar
-    }
+    fn mul(self, scalar: &Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Neg for AffinePoint {
     type Output = AffinePoint;
 
-    fn neg(self) -> Self::Output {
-        AffinePoint {
-            x: self.x,
-            y: self.y.negate(1).normalize_weak(),
-            infinity: self.infinity,
-        }
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl DecompressPoint<Secp256k1> for AffinePoint {
-    fn decompress(x_bytes: &FieldBytes, y_is_odd: Choice) -> CtOption<Self> {
-        FieldElement::from_bytes(x_bytes).and_then(|x| {
-            let alpha = (x * &x * &x) + &CURVE_EQUATION_B;
-            let beta = alpha.sqrt();
+    fn decompress(x_bytes: &FieldBytes, y_is_odd: Choice) -> CtOption<Self> { unreachable!() 
 
-            beta.map(|beta| {
-                let beta = beta.normalize(); // Need to normalize for is_odd() to be consistent
-                let y = FieldElement::conditional_select(
-                    &beta.negate(1),
-                    &beta,
-                    beta.is_odd().ct_eq(&y_is_odd),
-                );
 
-                Self::new(x, y.normalize())
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Decompaction using Taproot conventions as described in [BIP 340].
 ///
 /// [BIP 340]: https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki
 impl DecompactPoint<Secp256k1> for AffinePoint {
-    fn decompact(x_bytes: &FieldBytes) -> CtOption<Self> {
-        Self::decompress(x_bytes, Choice::from(0))
-    }
+    fn decompact(x_bytes: &FieldBytes) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl GroupEncoding for AffinePoint {
     type Repr = CompressedPoint;
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        EncodedPoint::from_bytes(bytes)
-            .map(|point| CtOption::new(point, Choice::from(1)))
-            .unwrap_or_else(|_| {
-                // SEC1 identity encoding is technically 1-byte 0x00, but the
-                // `GroupEncoding` API requires a fixed-width `Repr`
-                let is_identity = bytes.ct_eq(&Self::Repr::default());
-                CtOption::new(EncodedPoint::identity(), is_identity)
-            })
-            .and_then(|point| Self::from_encoded_point(&point))
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        // No unchecked conversion possible for compressed points
-        Self::from_bytes(bytes)
-    }
 
-    fn to_bytes(&self) -> Self::Repr {
-        let encoded = self.to_encoded_point(true);
-        let mut result = CompressedPoint::default();
-        result[..encoded.len()].copy_from_slice(encoded.as_bytes());
-        result
-    }
+
+
+
+
+
+
+
+}
+
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromEncodedPoint<Secp256k1> for AffinePoint {
@@ -244,99 +244,99 @@ impl FromEncodedPoint<Secp256k1> for AffinePoint {
     /// # Returns
     ///
     /// `None` value if `encoded_point` is not on the secp256k1 curve.
-    fn from_encoded_point(encoded_point: &EncodedPoint) -> CtOption<Self> {
-        match encoded_point.coordinates() {
-            sec1::Coordinates::Identity => CtOption::new(Self::IDENTITY, 1.into()),
-            sec1::Coordinates::Compact { x } => Self::decompact(x),
-            sec1::Coordinates::Compressed { x, y_is_odd } => {
-                AffinePoint::decompress(x, Choice::from(y_is_odd as u8))
-            }
-            sec1::Coordinates::Uncompressed { x, y } => {
-                let x = FieldElement::from_bytes(x);
-                let y = FieldElement::from_bytes(y);
+    fn from_encoded_point(encoded_point: &EncodedPoint) -> CtOption<Self> { unreachable!() 
 
-                x.and_then(|x| {
-                    y.and_then(|y| {
-                        // Check that the point is on the curve
-                        let lhs = (y * &y).negate(1);
-                        let rhs = x * &x * &x + &CURVE_EQUATION_B;
-                        let point = Self::new(x, y);
-                        CtOption::new(point, (lhs + &rhs).normalizes_to_zero())
-                    })
-                })
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ToEncodedPoint<Secp256k1> for AffinePoint {
-    fn to_encoded_point(&self, compress: bool) -> EncodedPoint {
-        EncodedPoint::conditional_select(
-            &EncodedPoint::from_affine_coordinates(
-                &self.x.to_bytes(),
-                &self.y.to_bytes(),
-                compress,
-            ),
-            &EncodedPoint::identity(),
-            self.is_identity(),
-        )
-    }
+    fn to_encoded_point(&self, compress: bool) -> EncodedPoint { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<EncodedPoint> for AffinePoint {
     type Error = Error;
 
-    fn try_from(point: EncodedPoint) -> Result<AffinePoint> {
-        AffinePoint::try_from(&point)
-    }
+    fn try_from(point: EncodedPoint) -> Result<AffinePoint> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&EncodedPoint> for AffinePoint {
     type Error = Error;
 
-    fn try_from(point: &EncodedPoint) -> Result<AffinePoint> {
-        Option::from(AffinePoint::from_encoded_point(point)).ok_or(Error)
-    }
+    fn try_from(point: &EncodedPoint) -> Result<AffinePoint> { unreachable!() 
+
+}
 }
 
 impl From<AffinePoint> for EncodedPoint {
-    fn from(affine_point: AffinePoint) -> EncodedPoint {
-        EncodedPoint::from(&affine_point)
-    }
+    fn from(affine_point: AffinePoint) -> EncodedPoint { unreachable!() 
+
+}
 }
 
 impl From<&AffinePoint> for EncodedPoint {
-    fn from(affine_point: &AffinePoint) -> EncodedPoint {
-        affine_point.to_encoded_point(true)
-    }
+    fn from(affine_point: &AffinePoint) -> EncodedPoint { unreachable!() 
+
+}
 }
 
 impl From<PublicKey> for AffinePoint {
-    fn from(public_key: PublicKey) -> AffinePoint {
-        *public_key.as_affine()
-    }
+    fn from(public_key: PublicKey) -> AffinePoint { unreachable!() 
+
+}
 }
 
 impl From<&PublicKey> for AffinePoint {
-    fn from(public_key: &PublicKey) -> AffinePoint {
-        AffinePoint::from(*public_key)
-    }
+    fn from(public_key: &PublicKey) -> AffinePoint { unreachable!() 
+
+}
 }
 
 impl TryFrom<AffinePoint> for PublicKey {
     type Error = Error;
 
-    fn try_from(affine_point: AffinePoint) -> Result<PublicKey> {
-        PublicKey::from_affine(affine_point)
-    }
+    fn try_from(affine_point: AffinePoint) -> Result<PublicKey> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&AffinePoint> for PublicKey {
     type Error = Error;
 
-    fn try_from(affine_point: &AffinePoint) -> Result<PublicKey> {
-        PublicKey::try_from(*affine_point)
-    }
+    fn try_from(affine_point: &AffinePoint) -> Result<PublicKey> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -344,9 +344,9 @@ impl Serialize for AffinePoint {
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        self.to_encoded_point(true).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -354,11 +354,11 @@ impl<'de> Deserialize<'de> for AffinePoint {
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        EncodedPoint::deserialize(deserializer)?
-            .try_into()
-            .map_err(de::Error::custom)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

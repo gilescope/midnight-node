@@ -37,48 +37,48 @@ use crate::{
 ///
 /// This function results in an error if the input type is not supported,
 /// or if the given value is zero.
-pub fn inv_offcircuit(x: &IrValue) -> Result<IrValue, anyhow::Error> {
-    use IrValue::*;
-    let zero_err = || anyhow::anyhow!("cannot invert zero of type {:?}", x.get_type());
-    match x {
-        Native(a) => Option::from(a.0.invert())
-            .ok_or_else(zero_err)
-            .map(Fr)
-            .map(Native),
+pub fn inv_offcircuit(x: &IrValue) -> Result<IrValue, anyhow::Error> { unreachable!() 
 
-        JubjubScalar(s) => Option::from(s.invert())
-            .ok_or_else(zero_err)
-            .map(JubjubScalar),
 
-        Secp256k1Base(s) => Option::from(s.invert())
-            .ok_or_else(zero_err)
-            .map(Secp256k1Base),
 
-        Secp256k1Scalar(s) => Option::from(s.invert())
-            .ok_or_else(zero_err)
-            .map(Secp256k1Scalar),
 
-        Secp256r1Base(s) => Option::from(s.invert()).ok_or_else(zero_err).map(Secp256r1Base),
 
-        Secp256r1Scalar(s) => Option::from(s.invert())
-            .ok_or_else(zero_err)
-            .map(Secp256r1Scalar),
 
-        Curve25519Base(s) => Option::from(s.invert())
-            .ok_or_else(zero_err)
-            .map(Curve25519Base),
 
-        // Nb. dalek's inherent `Scalar::invert` (which is not a `CtOption`)
-        // would shadow `Field::invert` here, hence the qualified call.
-        Curve25519Scalar(s) => Option::from(Field::invert(s))
-            .ok_or_else(zero_err)
-            .map(Curve25519Scalar),
 
-        _ => Err(anyhow::anyhow!(
-            "Unsupported inversion of {:?}",
-            x.get_type(),
-        )),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Inverts in-circuit the given input.
@@ -100,49 +100,49 @@ pub fn inv_incircuit(
     std_lib: &ZkStdLib,
     layouter: &mut impl Layouter<F>,
     x: &CircuitValue,
-) -> Result<CircuitValue, plonk::Error> {
-    use CircuitValue::*;
-    match x {
-        Native(a) => {
-            let r = std_lib.inv(layouter, a)?;
-            Ok(Native(r))
-        }
-        JubjubScalar(a) => {
-            let r = ArithInstructions::inv(std_lib.jubjub(), layouter, a)?;
-            Ok(JubjubScalar(r))
-        }
-        Secp256k1Base(a) => {
-            let r = (std_lib.secp256k1().base_field_chip()).inv(layouter, a)?;
-            Ok(Secp256k1Base(r))
-        }
-        Secp256k1Scalar(a) => {
-            let r = (std_lib.secp256k1().scalar_field_chip()).inv(layouter, a)?;
-            Ok(Secp256k1Scalar(r))
-        }
+) -> Result<CircuitValue, plonk::Error> { unreachable!() 
 
-        Secp256r1Base(a) => {
-            let r = (std_lib.p256().base_field_chip()).inv(layouter, a)?;
-            Ok(Secp256r1Base(r))
-        }
-        Secp256r1Scalar(a) => {
-            let r = (std_lib.p256().scalar_field_chip()).inv(layouter, a)?;
-            Ok(Secp256r1Scalar(r))
-        }
 
-        Curve25519Base(a) => {
-            let r = (std_lib.curve25519().base_field_chip()).inv(layouter, a)?;
-            Ok(Curve25519Base(r))
-        }
-        Curve25519Scalar(a) => {
-            let r = (std_lib.curve25519().scalar_field_chip()).inv(layouter, a)?;
-            Ok(Curve25519Scalar(r))
-        }
 
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported inversion of {:?}",
-            x.get_type(),
-        ))),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

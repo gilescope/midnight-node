@@ -136,9 +136,9 @@ pub trait VisitMut {
     }
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn visit_derive_input_mut(&mut self, i: &mut crate::DeriveInput) {
-        visit_derive_input_mut(self, i);
-    }
+    fn visit_derive_input_mut(&mut self, i: &mut crate::DeriveInput) { unreachable!() 
+
+}
     #[cfg(any(feature = "derive", feature = "full"))]
     #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
     fn visit_expr_mut(&mut self, i: &mut crate::Expr) {
@@ -376,9 +376,9 @@ pub trait VisitMut {
     }
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "full")))]
-    fn visit_file_mut(&mut self, i: &mut crate::File) {
-        visit_file_mut(self, i);
-    }
+    fn visit_file_mut(&mut self, i: &mut crate::File) { unreachable!() 
+
+}
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "full")))]
     fn visit_fn_arg_mut(&mut self, i: &mut crate::FnArg) {
@@ -454,9 +454,9 @@ pub trait VisitMut {
     }
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "full")))]
-    fn visit_impl_restriction_mut(&mut self, i: &mut crate::ImplRestriction) {
-        visit_impl_restriction_mut(self, i);
-    }
+    fn visit_impl_restriction_mut(&mut self, i: &mut crate::ImplRestriction) { unreachable!() 
+
+}
     #[cfg(any(feature = "derive", feature = "full"))]
     #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
     fn visit_index_mut(&mut self, i: &mut crate::Index) {
@@ -1294,12 +1294,12 @@ where
 pub fn visit_derive_input_mut<V>(v: &mut V, node: &mut crate::DeriveInput)
 where
     V: VisitMut + ?Sized,
-{
-    v.visit_attributes_mut(&mut node.attrs);
-    v.visit_visibility_mut(&mut node.vis);
-    v.visit_ident_mut(&mut node.ident);
-    v.visit_generics_mut(&mut node.generics);
-    v.visit_data_mut(&mut node.data);
+{ unreachable!() 
+
+
+
+
+
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
@@ -2008,12 +2008,12 @@ where
 pub fn visit_file_mut<V>(v: &mut V, node: &mut crate::File)
 where
     V: VisitMut + ?Sized,
-{
-    skip!(node.shebang);
-    v.visit_attributes_mut(&mut node.attrs);
-    for it in &mut node.items {
-        v.visit_item_mut(it);
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 #[cfg(feature = "full")]
 #[cfg_attr(docsrs, doc(cfg(feature = "full")))]
@@ -2257,8 +2257,8 @@ where
 pub fn visit_impl_restriction_mut<V>(v: &mut V, node: &mut crate::ImplRestriction)
 where
     V: VisitMut + ?Sized,
-{
-    match *node {}
+{ unreachable!() 
+
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]

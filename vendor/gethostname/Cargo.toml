@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "gethostname"
 version = "0.2.3"
@@ -33,3 +33,6 @@ version = "^0.2"
 [target."cfg(windows)".dependencies.winapi]
 version = "^0.3"
 features = ["sysinfoapi"]
+
+[lib]
+path = "src/lib.rs"

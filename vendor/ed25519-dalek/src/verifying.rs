@@ -69,21 +69,21 @@ pub struct VerifyingKey {
 }
 
 impl Debug for VerifyingKey {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "VerifyingKey({:?}), {:?})", self.compressed, self.point)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for VerifyingKey {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl Hash for VerifyingKey {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.as_bytes().hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl PartialEq<VerifyingKey> for VerifyingKey {
@@ -100,9 +100,9 @@ impl From<&ExpandedSecretKey> for VerifyingKey {
 }
 
 impl From<&SigningKey> for VerifyingKey {
-    fn from(signing_key: &SigningKey) -> VerifyingKey {
-        signing_key.verifying_key()
-    }
+    fn from(signing_key: &SigningKey) -> VerifyingKey { unreachable!() 
+
+}
 }
 
 impl From<EdwardsPoint> for VerifyingKey {
@@ -178,18 +178,18 @@ impl VerifyingKey {
     pub fn with_context<'k, 'v>(
         &'k self,
         context_value: &'v [u8],
-    ) -> Result<Context<'k, 'v, Self>, SignatureError> {
-        Context::new(self, context_value)
-    }
+    ) -> Result<Context<'k, 'v, Self>, SignatureError> { unreachable!() 
+
+}
 
     /// Returns whether this is a _weak_ public key, i.e., if this public key has low order.
     ///
     /// A weak public key can be used to generate a signature that's valid for almost every
     /// message. [`Self::verify_strict`] denies weak keys, but if you want to check for this
     /// property before verification, then use this method.
-    pub fn is_weak(&self) -> bool {
-        self.point.is_small_order()
-    }
+    pub fn is_weak(&self) -> bool { unreachable!() 
+
+}
 
     /// The ordinary non-batched Ed25519 verification check, rejecting non-canonical R values. (see
     /// [`Self::RCompute`]). `CtxDigest` is the digest used to calculate the pseudorandomness
@@ -234,25 +234,25 @@ impl VerifyingKey {
     where
         CtxDigest: Digest<OutputSize = U64>,
         MsgDigest: Digest<OutputSize = U64>,
-    {
-        let signature = InternalSignature::try_from(signature)?;
+    { unreachable!() 
 
-        let ctx: &[u8] = context.unwrap_or(b"");
-        debug_assert!(
-            ctx.len() <= 255,
-            "The context must not be longer than 255 octets."
-        );
 
-        let message = prehashed_message.finalize();
 
-        let expected_R = RCompute::<CtxDigest>::compute(self, signature, Some(ctx), &message);
 
-        if expected_R == signature.R {
-            Ok(())
-        } else {
-            Err(InternalError::Verify.into())
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Verify a `signature` on a `prehashed_message` using the Ed25519ph algorithm.
     ///
@@ -287,9 +287,9 @@ impl VerifyingKey {
     ) -> Result<(), SignatureError>
     where
         MsgDigest: Digest<OutputSize = U64>,
-    {
-        self.raw_verify_prehashed::<Sha512, MsgDigest>(prehashed_message, context, signature)
-    }
+    { unreachable!() 
+
+}
 
     /// Strictly verify a signature on a message with this keypair's public key.
     ///
@@ -358,26 +358,26 @@ impl VerifyingKey {
         &self,
         message: &[u8],
         signature: &ed25519::Signature,
-    ) -> Result<(), SignatureError> {
-        let signature = InternalSignature::try_from(signature)?;
+    ) -> Result<(), SignatureError> { unreachable!() 
 
-        let signature_R = signature
-            .R
-            .decompress()
-            .ok_or_else(|| SignatureError::from(InternalError::Verify))?;
 
-        // Logical OR is fine here as we're not trying to be constant time.
-        if signature_R.is_small_order() || self.point.is_small_order() {
-            return Err(InternalError::Verify.into());
-        }
 
-        let expected_R = RCompute::<Sha512>::compute(self, signature, None, message);
-        if expected_R == signature.R {
-            Ok(())
-        } else {
-            Err(InternalError::Verify.into())
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Constructs stream verifier with candidate `signature`.
     ///
@@ -388,10 +388,10 @@ impl VerifyingKey {
     pub fn verify_stream(
         &self,
         signature: &ed25519::Signature,
-    ) -> Result<StreamVerifier, SignatureError> {
-        let signature = InternalSignature::try_from(signature)?;
-        Ok(StreamVerifier::new(*self, signature))
-    }
+    ) -> Result<StreamVerifier, SignatureError> { unreachable!() 
+
+
+}
 
     /// Verify a `signature` on a `prehashed_message` using the Ed25519ph algorithm,
     /// using strict signature checking as defined by [`Self::verify_strict`].
@@ -427,34 +427,34 @@ impl VerifyingKey {
     ) -> Result<(), SignatureError>
     where
         MsgDigest: Digest<OutputSize = U64>,
-    {
-        let signature = InternalSignature::try_from(signature)?;
+    { unreachable!() 
 
-        let ctx: &[u8] = context.unwrap_or(b"");
-        debug_assert!(
-            ctx.len() <= 255,
-            "The context must not be longer than 255 octets."
-        );
 
-        let signature_R = signature
-            .R
-            .decompress()
-            .ok_or_else(|| SignatureError::from(InternalError::Verify))?;
 
-        // Logical OR is fine here as we're not trying to be constant time.
-        if signature_R.is_small_order() || self.point.is_small_order() {
-            return Err(InternalError::Verify.into());
-        }
 
-        let message = prehashed_message.finalize();
-        let expected_R = RCompute::<Sha512>::compute(self, signature, Some(ctx), &message);
 
-        if expected_R == signature.R {
-            Ok(())
-        } else {
-            Err(InternalError::Verify.into())
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert this verifying key into Montgomery form.
     ///
@@ -471,14 +471,14 @@ impl VerifyingKey {
     /// For more information on the security of systems which use the same keys for both signing
     /// and Diffie-Hellman, see the paper
     /// [On using the same key pair for Ed25519 and an X25519 based KEM](https://eprint.iacr.org/2021/509).
-    pub fn to_montgomery(&self) -> MontgomeryPoint {
-        self.point.to_montgomery()
-    }
+    pub fn to_montgomery(&self) -> MontgomeryPoint { unreachable!() 
+
+}
 
     /// Return this verifying key in Edwards form.
-    pub fn to_edwards(&self) -> EdwardsPoint {
-        self.point
-    }
+    pub fn to_edwards(&self) -> EdwardsPoint { unreachable!() 
+
+}
 }
 
 /// Helper for verification. Computes the _expected_ R component of the signature. The
@@ -575,9 +575,9 @@ where
         &self,
         msg_digest: MsgDigest,
         signature: &ed25519::Signature,
-    ) -> Result<(), SignatureError> {
-        self.verify_prehashed(msg_digest, None, signature)
-    }
+    ) -> Result<(), SignatureError> { unreachable!() 
+
+}
 }
 
 /// Equivalent to [`VerifyingKey::verify_prehashed`] with `context` set to [`Some`]
@@ -591,10 +591,10 @@ where
         &self,
         msg_digest: MsgDigest,
         signature: &ed25519::Signature,
-    ) -> Result<(), SignatureError> {
-        self.key()
-            .verify_prehashed(msg_digest, Some(self.value()), signature)
-    }
+    ) -> Result<(), SignatureError> { unreachable!() 
+
+
+}
 }
 
 impl TryFrom<&[u8]> for VerifyingKey {
@@ -611,71 +611,71 @@ impl TryFrom<&[u8]> for VerifyingKey {
 }
 
 impl From<VerifyingKey> for EdwardsPoint {
-    fn from(vk: VerifyingKey) -> EdwardsPoint {
-        vk.point
-    }
+    fn from(vk: VerifyingKey) -> EdwardsPoint { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "pkcs8"))]
 impl pkcs8::EncodePublicKey for VerifyingKey {
-    fn to_public_key_der(&self) -> pkcs8::spki::Result<pkcs8::Document> {
-        pkcs8::PublicKeyBytes::from(self).to_public_key_der()
-    }
+    fn to_public_key_der(&self) -> pkcs8::spki::Result<pkcs8::Document> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "pkcs8"))]
 impl pkcs8::spki::DynSignatureAlgorithmIdentifier for VerifyingKey {
     fn signature_algorithm_identifier(
         &self,
-    ) -> pkcs8::spki::Result<pkcs8::spki::AlgorithmIdentifierOwned> {
-        // From https://datatracker.ietf.org/doc/html/rfc8410
-        // `id-Ed25519   OBJECT IDENTIFIER ::= { 1 3 101 112 }`
-        Ok(ed25519::pkcs8::spki::AlgorithmIdentifierOwned {
-            oid: ed25519::pkcs8::ALGORITHM_OID,
-            parameters: None,
-        })
-    }
+    ) -> pkcs8::spki::Result<pkcs8::spki::AlgorithmIdentifierOwned> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl TryFrom<pkcs8::PublicKeyBytes> for VerifyingKey {
     type Error = pkcs8::spki::Error;
 
-    fn try_from(pkcs8_key: pkcs8::PublicKeyBytes) -> pkcs8::spki::Result<Self> {
-        VerifyingKey::try_from(&pkcs8_key)
-    }
+    fn try_from(pkcs8_key: pkcs8::PublicKeyBytes) -> pkcs8::spki::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl TryFrom<&pkcs8::PublicKeyBytes> for VerifyingKey {
     type Error = pkcs8::spki::Error;
 
-    fn try_from(pkcs8_key: &pkcs8::PublicKeyBytes) -> pkcs8::spki::Result<Self> {
-        VerifyingKey::from_bytes(pkcs8_key.as_ref()).map_err(|_| pkcs8::spki::Error::KeyMalformed)
-    }
+    fn try_from(pkcs8_key: &pkcs8::PublicKeyBytes) -> pkcs8::spki::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl From<VerifyingKey> for pkcs8::PublicKeyBytes {
-    fn from(verifying_key: VerifyingKey) -> pkcs8::PublicKeyBytes {
-        pkcs8::PublicKeyBytes::from(&verifying_key)
-    }
+    fn from(verifying_key: VerifyingKey) -> pkcs8::PublicKeyBytes { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl From<&VerifyingKey> for pkcs8::PublicKeyBytes {
-    fn from(verifying_key: &VerifyingKey) -> pkcs8::PublicKeyBytes {
-        pkcs8::PublicKeyBytes(verifying_key.to_bytes())
-    }
+    fn from(verifying_key: &VerifyingKey) -> pkcs8::PublicKeyBytes { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl TryFrom<pkcs8::spki::SubjectPublicKeyInfoRef<'_>> for VerifyingKey {
     type Error = pkcs8::spki::Error;
 
-    fn try_from(public_key: pkcs8::spki::SubjectPublicKeyInfoRef<'_>) -> pkcs8::spki::Result<Self> {
-        pkcs8::PublicKeyBytes::try_from(public_key)?.try_into()
-    }
+    fn try_from(public_key: pkcs8::spki::SubjectPublicKeyInfoRef<'_>) -> pkcs8::spki::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -683,9 +683,9 @@ impl Serialize for VerifyingKey {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(&self.as_bytes()[..])
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -693,49 +693,49 @@ impl<'d> Deserialize<'d> for VerifyingKey {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'d>,
-    {
-        struct VerifyingKeyVisitor;
+    { unreachable!() 
 
-        impl<'de> serde::de::Visitor<'de> for VerifyingKeyVisitor {
-            type Value = VerifyingKey;
 
-            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-                write!(formatter, concat!("An ed25519 verifying (public) key"))
-            }
 
-            fn visit_bytes<E: serde::de::Error>(self, bytes: &[u8]) -> Result<Self::Value, E> {
-                VerifyingKey::try_from(bytes).map_err(E::custom)
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-            where
-                A: serde::de::SeqAccess<'de>,
-            {
-                let mut bytes = [0u8; 32];
 
-                #[allow(clippy::needless_range_loop)]
-                for i in 0..32 {
-                    bytes[i] = seq
-                        .next_element()?
-                        .ok_or_else(|| serde::de::Error::invalid_length(i, &"expected 32 bytes"))?;
-                }
 
-                let remaining = (0..)
-                    .map(|_| seq.next_element::<u8>())
-                    .take_while(|el| matches!(el, Ok(Some(_))))
-                    .count();
 
-                if remaining > 0 {
-                    return Err(serde::de::Error::invalid_length(
-                        32 + remaining,
-                        &"expected 32 bytes",
-                    ));
-                }
 
-                VerifyingKey::try_from(&bytes[..]).map_err(serde::de::Error::custom)
-            }
-        }
 
-        deserializer.deserialize_bytes(VerifyingKeyVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

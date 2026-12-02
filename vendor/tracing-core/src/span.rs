@@ -187,9 +187,9 @@ impl<'a> Attributes<'a> {
 
     /// Returns `true` if this set of `Attributes` contains a value for the
     /// given `Field`.
-    pub fn contains(&self, field: &field::Field) -> bool {
-        self.values.contains(field)
-    }
+    pub fn contains(&self, field: &field::Field) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this set of `Attributes` contains _no_ values.
     pub fn is_empty(&self) -> bool {
@@ -207,9 +207,9 @@ impl<'a> Attributes<'a> {
     /// [record]: Attributes::record()
     /// [`Metadata`]: crate::metadata::Metadata
     /// [`FieldSet`]: crate::field::FieldSet
-    pub fn fields(&self) -> &FieldSet {
-        self.values.field_set()
-    }
+    pub fn fields(&self) -> &FieldSet { unreachable!() 
+
+}
 }
 
 // ===== impl Record =====
@@ -231,14 +231,14 @@ impl<'a> Record<'a> {
     /// when [`Record::record()`] is called
     ///
     /// [`Record::record()`]: Record::record()
-    pub fn len(&self) -> usize {
-        self.values.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if this `Record` contains a value for the given `Field`.
-    pub fn contains(&self, field: &field::Field) -> bool {
-        self.values.contains(field)
-    }
+    pub fn contains(&self, field: &field::Field) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this `Record` contains _no_ values.
     pub fn is_empty(&self) -> bool {
@@ -285,9 +285,9 @@ impl Current {
     /// [`id`]: Current::id()
     /// [`metadata`]: Current::metadata()
     /// [`into_inner`]: Current::into_inner()
-    pub fn is_known(&self) -> bool {
-        !matches!(self.inner, CurrentInner::Unknown)
-    }
+    pub fn is_known(&self) -> bool { unreachable!() 
+
+}
 
     /// Consumes `self` and returns the span `Id` and `Metadata` of the current
     /// span, if one exists and is known.
@@ -307,37 +307,37 @@ impl Current {
     }
 
     /// Borrows the `Metadata` of the current span, if one exists and is known.
-    pub fn metadata(&self) -> Option<&'static Metadata<'static>> {
-        match self.inner {
-            CurrentInner::Current { metadata, .. } => Some(metadata),
-            _ => None,
-        }
-    }
+    pub fn metadata(&self) -> Option<&'static Metadata<'static>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> From<&'a Current> for Option<&'a Id> {
-    fn from(cur: &'a Current) -> Self {
-        cur.id()
-    }
+    fn from(cur: &'a Current) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Current> for Option<Id> {
-    fn from(cur: &'a Current) -> Self {
-        cur.id().cloned()
-    }
+    fn from(cur: &'a Current) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Current> for Option<Id> {
-    fn from(cur: Current) -> Self {
-        match cur.inner {
-            CurrentInner::Current { id, .. } => Some(id),
-            _ => None,
-        }
-    }
+    fn from(cur: Current) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> From<&'a Current> for Option<&'static Metadata<'static>> {
-    fn from(cur: &'a Current) -> Self {
-        cur.metadata()
-    }
+    fn from(cur: &'a Current) -> Self { unreachable!() 
+
+}
 }

@@ -52,12 +52,12 @@ enum FromStrRadixErrSrc {
 }
 
 impl fmt::Display for FromStrRadixErrSrc {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		match self {
-			FromStrRadixErrSrc::Dec(d) => write!(f, "{}", d),
-			FromStrRadixErrSrc::Hex(h) => write!(f, "{}", h),
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// The error type for parsing numbers from strings.
@@ -69,62 +69,62 @@ pub struct FromStrRadixErr {
 
 impl FromStrRadixErr {
 	#[doc(hidden)]
-	pub fn unsupported() -> Self {
-		Self { kind: FromStrRadixErrKind::UnsupportedRadix, source: None }
-	}
+	pub fn unsupported() -> Self { unreachable!() 
+
+}
 
 	/// Returns the corresponding `FromStrRadixErrKind` for this error.
-	pub fn kind(&self) -> FromStrRadixErrKind {
-		self.kind
-	}
+	pub fn kind(&self) -> FromStrRadixErrKind { unreachable!() 
+
+}
 }
 
 impl fmt::Display for FromStrRadixErr {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		if let Some(ref src) = self.source {
-			return write!(f, "{}", src);
-		}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-		match self.kind {
-			FromStrRadixErrKind::UnsupportedRadix => write!(f, "the given radix is not supported"),
-			FromStrRadixErrKind::InvalidCharacter => write!(f, "input contains an invalid character"),
-			FromStrRadixErrKind::InvalidLength => write!(f, "length not supported for radix or type"),
-		}
-	}
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for FromStrRadixErr {
-	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-		match self.source {
-			Some(FromStrRadixErrSrc::Dec(ref d)) => Some(d),
-			Some(FromStrRadixErrSrc::Hex(ref h)) => Some(h),
-			None => None,
-		}
-	}
+	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<FromDecStrErr> for FromStrRadixErr {
-	fn from(e: FromDecStrErr) -> Self {
-		let kind = match e {
-			FromDecStrErr::InvalidCharacter => FromStrRadixErrKind::InvalidCharacter,
-			FromDecStrErr::InvalidLength => FromStrRadixErrKind::InvalidLength,
-		};
+	fn from(e: FromDecStrErr) -> Self { unreachable!() 
 
-		Self { kind, source: Some(FromStrRadixErrSrc::Dec(e)) }
-	}
+
+
+
+
+
+}
 }
 
 impl From<FromHexError> for FromStrRadixErr {
-	fn from(e: FromHexError) -> Self {
-		let kind = match e.inner {
-			hex::FromHexError::InvalidHexCharacter { .. } => FromStrRadixErrKind::InvalidCharacter,
-			hex::FromHexError::InvalidStringLength => FromStrRadixErrKind::InvalidLength,
-			hex::FromHexError::OddLength => FromStrRadixErrKind::InvalidLength,
-		};
+	fn from(e: FromHexError) -> Self { unreachable!() 
 
-		Self { kind, source: Some(FromStrRadixErrSrc::Hex(e)) }
-	}
+
+
+
+
+
+
+}
 }
 
 /// Conversion from decimal string error
@@ -137,16 +137,16 @@ pub enum FromDecStrErr {
 }
 
 impl fmt::Display for FromDecStrErr {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		write!(
-			f,
-			"{}",
-			match self {
-				FromDecStrErr::InvalidCharacter => "a character is not in the range 0-9",
-				FromDecStrErr::InvalidLength => "the number is too large for the type",
-			}
-		)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -158,23 +158,23 @@ pub struct FromHexError {
 }
 
 impl fmt::Display for FromHexError {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		write!(f, "{}", self.inner)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for FromHexError {
-	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-		Some(&self.inner)
-	}
+	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
 impl From<hex::FromHexError> for FromHexError {
-	fn from(inner: hex::FromHexError) -> Self {
-		Self { inner }
-	}
+	fn from(inner: hex::FromHexError) -> Self { unreachable!() 
+
+}
 }
 
 #[macro_export]

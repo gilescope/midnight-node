@@ -118,8 +118,8 @@ impl Iterator for ParseIntoOwned<'_> {
 /// https://url.spec.whatwg.org/#concept-urlencoded-byte-serializer).
 ///
 /// Return an iterator of `&str` slices.
-pub fn byte_serialize(input: &[u8]) -> ByteSerialize<'_> {
-    ByteSerialize { bytes: input }
+pub fn byte_serialize(input: &[u8]) -> ByteSerialize<'_> { unreachable!() 
+
 }
 
 /// Return value of `byte_serialize()`.
@@ -128,39 +128,39 @@ pub struct ByteSerialize<'a> {
     bytes: &'a [u8],
 }
 
-fn byte_serialized_unchanged(byte: u8) -> bool {
-    matches!(byte, b'*' | b'-' | b'.' | b'0' ..= b'9' | b'A' ..= b'Z' | b'_' | b'a' ..= b'z')
+fn byte_serialized_unchanged(byte: u8) -> bool { unreachable!() 
+
 }
 
 impl<'a> Iterator for ByteSerialize<'a> {
     type Item = &'a str;
 
-    fn next(&mut self) -> Option<&'a str> {
-        if let Some((&first, tail)) = self.bytes.split_first() {
-            if !byte_serialized_unchanged(first) {
-                self.bytes = tail;
-                return Some(if first == b' ' {
-                    "+"
-                } else {
-                    percent_encode_byte(first)
-                });
-            }
-            let position = tail.iter().position(|&b| !byte_serialized_unchanged(b));
-            let (unchanged_slice, remaining) = match position {
-                // 1 for first_byte + i unchanged in tail
-                Some(i) => self.bytes.split_at(1 + i),
-                None => (self.bytes, &[][..]),
-            };
-            self.bytes = remaining;
-            // This unsafe is appropriate because we have already checked these
-            // bytes in byte_serialized_unchanged, which checks for a subset
-            // of UTF-8. So we know these bytes are valid UTF-8, and doing
-            // another UTF-8 check would be wasteful.
-            Some(unsafe { str::from_utf8_unchecked(unchanged_slice) })
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<&'a str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
@@ -186,12 +186,12 @@ pub trait Target {
 }
 
 impl Target for String {
-    fn as_mut_string(&mut self) -> &mut String {
-        self
-    }
-    fn finish(self) -> Self {
-        self
-    }
+    fn as_mut_string(&mut self) -> &mut String { unreachable!() 
+
+}
+    fn finish(self) -> Self { unreachable!() 
+
+}
     type Finished = Self;
 }
 
@@ -210,30 +210,30 @@ impl<'a, T: Target> Serializer<'a, T> {
     ///
     /// If the target is non-empty,
     /// its content is assumed to already be in `application/x-www-form-urlencoded` syntax.
-    pub fn new(target: T) -> Self {
-        Self::for_suffix(target, 0)
-    }
+    pub fn new(target: T) -> Self { unreachable!() 
+
+}
 
     /// Create a new `application/x-www-form-urlencoded` serializer
     /// for a suffix of the given target.
     ///
     /// If that suffix is non-empty,
     /// its content is assumed to already be in `application/x-www-form-urlencoded` syntax.
-    pub fn for_suffix(mut target: T, start_position: usize) -> Self {
-        if target.as_mut_string().len() < start_position {
-            panic!(
-                "invalid length {} for target of length {}",
-                start_position,
-                target.as_mut_string().len()
-            );
-        }
+    pub fn for_suffix(mut target: T, start_position: usize) -> Self { unreachable!() 
 
-        Serializer {
-            target: Some(target),
-            start_position,
-            encoding: None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove any existing name/value pair.
     ///
@@ -252,16 +252,16 @@ impl<'a, T: Target> Serializer<'a, T> {
     /// Serialize and append a name/value pair.
     ///
     /// Panics if called after `.finish()`.
-    pub fn append_pair(&mut self, name: &str, value: &str) -> &mut Self {
-        append_pair(
-            string(&mut self.target),
-            self.start_position,
-            self.encoding,
-            name,
-            value,
-        );
-        self
-    }
+    pub fn append_pair(&mut self, name: &str, value: &str) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Serialize and append a name of parameter without any value.
     ///
@@ -341,25 +341,25 @@ impl<'a, T: Target> Serializer<'a, T> {
     /// ```
     ///
     /// Panics if called more than once.
-    pub fn finish(&mut self) -> T::Finished {
-        self.target
-            .take()
-            .expect("url::form_urlencoded::Serializer double finish")
-            .finish()
-    }
+    pub fn finish(&mut self) -> T::Finished { unreachable!() 
+
+
+
+
+}
 }
 
-fn append_separator_if_needed(string: &mut String, start_position: usize) {
-    if string.len() > start_position {
-        string.push('&')
-    }
+fn append_separator_if_needed(string: &mut String, start_position: usize) { unreachable!() 
+
+
+
 }
 
-fn string<T: Target>(target: &mut Option<T>) -> &mut String {
-    target
-        .as_mut()
-        .expect("url::form_urlencoded::Serializer finished")
-        .as_mut_string()
+fn string<T: Target>(target: &mut Option<T>) -> &mut String { unreachable!() 
+
+
+
+
 }
 
 fn append_pair(
@@ -368,32 +368,32 @@ fn append_pair(
     encoding: EncodingOverride<'_>,
     name: &str,
     value: &str,
-) {
-    append_separator_if_needed(string, start_position);
-    append_encoded(name, string, encoding);
-    string.push('=');
-    append_encoded(value, string, encoding);
+) { unreachable!() 
+
+
+
+
 }
 
+fn append_key_only(
+    string: &mut String,
+    start_position: usize,
+    encoding: EncodingOverride,
+    name: &str,
+) { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-fn append_encoded(s: &str, string: &mut String, encoding: EncodingOverride<'_>) {
-    string.extend(byte_serialize(&encode(encoding, s)))
 }
 
-pub(crate) fn encode<'a>(encoding_override: EncodingOverride<'_>, input: &'a str) -> Cow<'a, [u8]> {
-    if let Some(o) = encoding_override {
-        return o(input);
-    }
-    input.as_bytes().into()
+fn append_encoded(s: &str, string: &mut String, encoding: EncodingOverride<'_>) { unreachable!() 
+
+}
+
+pub(crate) fn encode<'a>(encoding_override: EncodingOverride<'_>, input: &'a str) -> Cow<'a, [u8]> { unreachable!() 
+
+
+
+
 }
 
 // std::ptr::addr_eq was stabilized in rust 1.76. Once we upgrade

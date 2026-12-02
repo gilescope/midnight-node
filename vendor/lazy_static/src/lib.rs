@@ -203,6 +203,6 @@ pub trait LazyStatic {
 /// }
 /// # fn work_with_initialized_data(_: &[u8]) {}
 /// ```
-pub fn initialize<T: LazyStatic>(lazy: &T) {
-    LazyStatic::initialize(lazy);
+pub fn initialize<T: LazyStatic>(lazy: &T) { unreachable!() 
+
 }

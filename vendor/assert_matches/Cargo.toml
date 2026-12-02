@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "assert_matches"
 version = "1.5.0"
 authors = ["Murarth <murarth@gmail.com>"]
@@ -26,3 +26,6 @@ keywords = ["assert", "match", "pattern"]
 categories = ["no-std"]
 license = "MIT/Apache-2.0"
 repository = "https://github.com/murarth/assert_matches"
+
+[lib]
+path = "src/lib.rs"

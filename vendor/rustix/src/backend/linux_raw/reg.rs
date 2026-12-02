@@ -93,9 +93,9 @@ pub(super) struct ArgReg<'a, Num: ArgNumber> {
 
 impl<'a, Num: ArgNumber> ToAsm for ArgReg<'a, Num> {
     #[inline]
-    unsafe fn to_asm(self) -> *mut Opaque {
-        self.raw
-    }
+    unsafe fn to_asm(self) -> *mut Opaque { unreachable!() 
+
+}
 }
 
 /// Syscall return values use register-sized types. We use a newtype to
@@ -112,10 +112,10 @@ pub(super) struct RetReg<Num: RetNumber> {
 
 impl<Num: RetNumber> RetReg<Num> {
     #[inline]
-    pub(super) fn decode_usize(self) -> usize {
-        debug_assert!(!(-4095..0).contains(&(self.raw as isize)));
-        self.raw as usize
-    }
+    pub(super) fn decode_usize(self) -> usize { unreachable!() 
+
+
+}
 
     #[inline]
     pub(super) fn decode_raw_fd(self) -> RawFd { unreachable!() 
@@ -162,26 +162,26 @@ impl<Num: RetNumber> RetReg<Num> {
     }
 
     #[inline]
-    pub(super) fn decode_void(self) {
-        let ignore = self.decode_usize();
-        debug_assert_eq!(ignore, 0);
-    }
+    pub(super) fn decode_void(self) { unreachable!() 
+
+
+}
 
     #[inline]
-    pub(super) fn decode_error_code(self) -> u16 {
-        let bits = self.raw as usize;
+    pub(super) fn decode_error_code(self) -> u16 { unreachable!() 
 
-        // `raw` must be in `-4095..0`. Linux always returns errors in
-        // `-4095..0`, and we double-check it here.
-        debug_assert!((-4095..0).contains(&(bits as isize)));
 
-        bits as u16
-    }
+
+
+
+
+
+}
 
     #[inline]
-    pub(super) fn is_nonzero(&self) -> bool {
-        !self.raw.is_null()
-    }
+    pub(super) fn is_nonzero(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     pub(super) fn is_negative(&self) -> bool { unreachable!() 
@@ -189,19 +189,19 @@ impl<Num: RetNumber> RetReg<Num> {
 }
 
     #[inline]
-    pub(super) fn is_in_range(&self, range: Range<isize>) -> bool {
-        range.contains(&(self.raw as isize))
-    }
+    pub(super) fn is_in_range(&self, range: Range<isize>) -> bool { unreachable!() 
+
+}
 }
 
 impl<Num: RetNumber> FromAsm for RetReg<Num> {
     #[inline]
-    unsafe fn from_asm(raw: *mut Opaque) -> Self {
-        Self {
-            raw,
-            _phantom: PhantomData,
-        }
-    }
+    unsafe fn from_asm(raw: *mut Opaque) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[repr(transparent)]
@@ -212,18 +212,18 @@ pub(super) struct SyscallNumber<'a> {
 
 impl<'a> ToAsm for SyscallNumber<'a> {
     #[inline]
-    unsafe fn to_asm(self) -> *mut Opaque {
-        self.nr as usize as *mut Opaque
-    }
+    unsafe fn to_asm(self) -> *mut Opaque { unreachable!() 
+
+}
 }
 
 /// Encode a system call argument as an `ArgReg`.
 #[inline]
-pub(super) fn raw_arg<'a, Num: ArgNumber>(raw: *mut Opaque) -> ArgReg<'a, Num> {
-    ArgReg {
-        raw,
-        _phantom: PhantomData,
-    }
+pub(super) fn raw_arg<'a, Num: ArgNumber>(raw: *mut Opaque) -> ArgReg<'a, Num> { unreachable!() 
+
+
+
+
 }
 
 /// Encode a system call number (a `__NR_*` constant) as a `SyscallNumber`.

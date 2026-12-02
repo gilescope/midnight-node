@@ -20,45 +20,45 @@ impl<const LIMBS: usize> DynResidue<LIMBS> {
 
 impl<const LIMBS: usize> Sub<&DynResidue<LIMBS>> for &DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
-    fn sub(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        debug_assert_eq!(self.residue_params, rhs.residue_params);
-        self.sub(rhs)
-    }
+    fn sub(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Sub<DynResidue<LIMBS>> for &DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn sub(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        self - &rhs
-    }
+    fn sub(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Sub<&DynResidue<LIMBS>> for DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn sub(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        &self - rhs
-    }
+    fn sub(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Sub<DynResidue<LIMBS>> for DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
-    fn sub(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        &self - &rhs
-    }
+    fn sub(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> SubAssign<&DynResidue<LIMBS>> for DynResidue<LIMBS> {
-    fn sub_assign(&mut self, rhs: &DynResidue<LIMBS>) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: &DynResidue<LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> SubAssign<DynResidue<LIMBS>> for DynResidue<LIMBS> {
-    fn sub_assign(&mut self, rhs: DynResidue<LIMBS>) {
-        *self -= &rhs;
-    }
+    fn sub_assign(&mut self, rhs: DynResidue<LIMBS>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -110,9 +110,9 @@ pub trait ServiceQueues {
 	fn execute_overweight(
 		_weight_limit: Weight,
 		_address: Self::OverweightMessageAddress,
-	) -> Result<Weight, ExecuteOverweightError> {
-		Err(ExecuteOverweightError::NotFound)
-	}
+	) -> Result<Weight, ExecuteOverweightError> { unreachable!() 
+
+}
 }
 
 /// Services queues by doing nothing.
@@ -120,9 +120,9 @@ pub struct NoopServiceQueues<OverweightAddr>(PhantomData<OverweightAddr>);
 impl<OverweightAddr> ServiceQueues for NoopServiceQueues<OverweightAddr> {
 	type OverweightMessageAddress = OverweightAddr;
 
-	fn service_queues(_: Weight) -> Weight {
-		Weight::zero()
-	}
+	fn service_queues(_: Weight) -> Weight { unreachable!() 
+
+}
 }
 
 /// Can enqueue messages for multiple origins.
@@ -202,41 +202,41 @@ impl BatchesFootprints {
 	/// previous batches plus the provided `msg`. If `new_page` is true, we will consider that
 	/// the provided `msg` is appended to a new message queue page. Otherwise, we consider
 	/// that it is appended to the current page.
-	pub fn push(&mut self, msg: &[u8], new_page: bool) {
-		let previous_footprint =
-			self.footprints.last().map(|footprint| *footprint).unwrap_or_default();
+	pub fn push(&mut self, msg: &[u8], new_page: bool) { unreachable!() 
 
-		let mut new_pages_count = previous_footprint.new_pages_count;
-		if new_page {
-			new_pages_count = new_pages_count.saturating_add(1);
-		}
-		self.footprints.push(BatchFootprint {
-			msgs_count: previous_footprint.msgs_count.saturating_add(1),
-			size_in_bytes: previous_footprint.size_in_bytes.saturating_add(msg.len()),
-			new_pages_count,
-		});
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Gets the biggest batch for which the comparator function returns `Ordering::Less`.
 	pub fn search_best_by<F>(&self, f: F) -> &BatchFootprint
 	where
 		F: FnMut(&BatchFootprint) -> Ordering,
-	{
-		// Since the batches are sorted by size, we can use binary search.
-		let maybe_best_idx = match self.footprints.binary_search_by(f) {
-			Ok(last_ok_idx) => Some(last_ok_idx),
-			Err(first_err_idx) => first_err_idx.checked_sub(1),
-		};
-		if let Some(best_idx) = maybe_best_idx {
-			match self.footprints.get(best_idx) {
-				Some(best_footprint) => return best_footprint,
-				None => {
-					defensive!("Invalid best_batch_idx: {}", best_idx);
-				},
-			}
-		}
-		&BatchFootprint { msgs_count: 0, size_in_bytes: 0, new_pages_count: 0 }
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Provides information on queue footprint.
@@ -285,17 +285,17 @@ pub trait QueueFootprintQuery<Origin> {
 impl<Origin: MaxEncodedLen> QueueFootprintQuery<Origin> for () {
 	type MaxMessageLen = ConstU32<0>;
 
-	fn footprint(_: Origin) -> QueueFootprint {
-		QueueFootprint::default()
-	}
+	fn footprint(_: Origin) -> QueueFootprint { unreachable!() 
+
+}
 
 	fn get_batches_footprints<'a>(
 		_origin: Origin,
 		_msgs: impl Iterator<Item = BoundedSlice<'a, u8, Self::MaxMessageLen>>,
 		_total_pages_limit: u32,
-	) -> BatchesFootprints {
-		BatchesFootprints::default()
-	}
+	) -> BatchesFootprints { unreachable!() 
+
+}
 }
 
 /// Transform the origin of an [`EnqueueMessage`] via `C::convert`.
@@ -305,20 +305,20 @@ impl<E: EnqueueMessage<O>, O: MaxEncodedLen, N: MaxEncodedLen, C: Convert<N, O>>
 {
 	type MaxMessageLen = E::MaxMessageLen;
 
-	fn enqueue_message(message: BoundedSlice<u8, Self::MaxMessageLen>, origin: N) {
-		E::enqueue_message(message, C::convert(origin));
-	}
+	fn enqueue_message(message: BoundedSlice<u8, Self::MaxMessageLen>, origin: N) { unreachable!() 
+
+}
 
 	fn enqueue_messages<'a>(
 		messages: impl Iterator<Item = BoundedSlice<'a, u8, Self::MaxMessageLen>>,
 		origin: N,
-	) {
-		E::enqueue_messages(messages, C::convert(origin));
-	}
+	) { unreachable!() 
 
-	fn sweep_queue(origin: N) {
-		E::sweep_queue(C::convert(origin));
-	}
+}
+
+	fn sweep_queue(origin: N) { unreachable!() 
+
+}
 }
 
 impl<E: QueueFootprintQuery<O>, O: MaxEncodedLen, N: MaxEncodedLen, C: Convert<N, O>>
@@ -326,17 +326,17 @@ impl<E: QueueFootprintQuery<O>, O: MaxEncodedLen, N: MaxEncodedLen, C: Convert<N
 {
 	type MaxMessageLen = E::MaxMessageLen;
 
-	fn footprint(origin: N) -> QueueFootprint {
-		E::footprint(C::convert(origin))
-	}
+	fn footprint(origin: N) -> QueueFootprint { unreachable!() 
+
+}
 
 	fn get_batches_footprints<'a>(
 		origin: N,
 		msgs: impl Iterator<Item = BoundedSlice<'a, u8, Self::MaxMessageLen>>,
 		total_pages_limit: u32,
-	) -> BatchesFootprints {
-		E::get_batches_footprints(C::convert(origin), msgs, total_pages_limit)
-	}
+	) -> BatchesFootprints { unreachable!() 
+
+}
 }
 
 /// Handles incoming messages for a single origin.
@@ -374,19 +374,19 @@ where
 {
 	type MaxMessageLen = E::MaxMessageLen;
 
-	fn handle_message(message: BoundedSlice<u8, Self::MaxMessageLen>) {
-		E::enqueue_message(message, O::get());
-	}
+	fn handle_message(message: BoundedSlice<u8, Self::MaxMessageLen>) { unreachable!() 
+
+}
 
 	fn handle_messages<'a>(
 		messages: impl Iterator<Item = BoundedSlice<'a, u8, Self::MaxMessageLen>>,
-	) {
-		E::enqueue_messages(messages, O::get());
-	}
+	) { unreachable!() 
 
-	fn sweep_queue() {
-		E::sweep_queue(O::get());
-	}
+}
+
+	fn sweep_queue() { unreachable!() 
+
+}
 }
 
 /// Provides information on paused queues.

@@ -65,10 +65,10 @@ impl ToTokens for Match {
 }
 
 impl AsRef<TokenStream> for Fragment {
-    fn as_ref(&self) -> &TokenStream {
-        match self {
-            Fragment::Expr(expr) => expr,
-            Fragment::Block(block) => block,
-        }
-    }
+    fn as_ref(&self) -> &TokenStream { unreachable!() 
+
+
+
+
+}
 }

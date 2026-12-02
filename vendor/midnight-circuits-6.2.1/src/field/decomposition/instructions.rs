@@ -59,13 +59,13 @@ pub trait CoreDecompositionInstructions<F: PrimeField>: Clone + Debug {
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         bit_length: usize,
-    ) -> Result<(), Error> {
-        let y = self.assign_less_than_pow2(layouter, x.value().copied(), bit_length)?;
-        layouter.assign_region(
-            || "copy",
-            |mut region| region.constrain_equal(x.cell(), y.cell()),
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Assigns several values and asserts that they are all strictly lower than
     /// 2^{bit_length}.

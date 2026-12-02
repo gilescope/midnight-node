@@ -334,9 +334,9 @@ pub(crate) mod parsing {
         }
 
         /// Parse a pattern, possibly involving `|`, but not a leading `|`.
-        pub fn parse_multi(input: ParseStream) -> Result<Self> {
-            multi_pat_impl(input, None)
-        }
+        pub fn parse_multi(input: ParseStream) -> Result<Self> { unreachable!() 
+
+}
 
         /// Parse a pattern, possibly involving `|`, possibly including a
         /// leading `|`.
@@ -388,14 +388,14 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for PatType {
-        fn parse(input: ParseStream) -> Result<Self> {
-            Ok(PatType {
-                attrs: Vec::new(),
-                pat: Box::new(Pat::parse_single(input)?),
-                colon_token: input.parse()?,
-                ty: input.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     fn multi_pat_impl(input: ParseStream, leading_vert: Option<Token![|]>) -> Result<Pat> {

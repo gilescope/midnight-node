@@ -241,11 +241,11 @@ impl Module {
     /// # }
     /// ```
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn new(engine: &Engine, bytes: impl AsRef<[u8]>) -> Result<Module> {
-        crate::CodeBuilder::new(engine)
-            .wasm_binary_or_text(bytes.as_ref(), None)?
-            .compile_module()
-    }
+    pub fn new(engine: &Engine, bytes: impl AsRef<[u8]>) -> Result<Module> { unreachable!() 
+
+
+
+}
 
     /// Creates a new WebAssembly `Module` from the contents of the given
     /// `file` on disk.

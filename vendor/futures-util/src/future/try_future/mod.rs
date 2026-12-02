@@ -172,9 +172,9 @@ pub trait TryFutureExt: TryFuture {
     where
         Self::Ok: Sink<Item, Error = Self::Error>,
         Self: Sized,
-    {
-        crate::sink::assert_sink::<Item, Self::Error, _>(FlattenSink::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Maps this future's success value to a different value.
     ///
@@ -259,9 +259,9 @@ pub trait TryFutureExt: TryFuture {
         F: FnOnce(Self::Ok) -> T,
         E: FnOnce(Self::Error) -> T,
         Self: Sized,
-    {
-        assert_future::<T, _>(MapOkOrElse::new(self, f, e))
-    }
+    { unreachable!() 
+
+}
 
     /// Maps this future's error value to a different value.
     ///
@@ -342,9 +342,9 @@ pub trait TryFutureExt: TryFuture {
     where
         Self: Sized,
         Self::Error: Into<E>,
-    {
-        assert_future::<Result<Self::Ok, E>, _>(ErrInto::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Maps this future's [`Ok`](TryFuture::Ok) to a new type
     /// using the [`Into`](std::convert::Into) trait.
@@ -352,9 +352,9 @@ pub trait TryFutureExt: TryFuture {
     where
         Self: Sized,
         Self::Ok: Into<U>,
-    {
-        assert_future::<Result<U, Self::Error>, _>(OkInto::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Executes another future after this one resolves successfully. The
     /// success value is passed to a closure to create this subsequent future.
@@ -442,9 +442,9 @@ pub trait TryFutureExt: TryFuture {
         F: FnOnce(Self::Error) -> Fut,
         Fut: TryFuture<Ok = Self::Ok>,
         Self: Sized,
-    {
-        assert_future::<Result<Fut::Ok, Fut::Error>, _>(OrElse::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Do something with the success value of a future before passing it on.
     ///
@@ -468,9 +468,9 @@ pub trait TryFutureExt: TryFuture {
     where
         F: FnOnce(&Self::Ok),
         Self: Sized,
-    {
-        assert_future::<Result<Self::Ok, Self::Error>, _>(InspectOk::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Do something with the error value of a future before passing it on.
     ///
@@ -494,9 +494,9 @@ pub trait TryFutureExt: TryFuture {
     where
         F: FnOnce(&Self::Error),
         Self: Sized,
-    {
-        assert_future::<Result<Self::Ok, Self::Error>, _>(InspectErr::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Flatten the execution of this future when the successful result of this
     /// future is another future.
@@ -506,9 +506,9 @@ pub trait TryFutureExt: TryFuture {
     where
         Self::Ok: TryFuture<Error = Self::Error>,
         Self: Sized,
-    {
-        assert_future::<Result<<Self::Ok as TryFuture>::Ok, Self::Error>, _>(TryFlatten::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Flatten the execution of this future when the successful result of this
     /// future is a stream.
@@ -539,11 +539,11 @@ pub trait TryFutureExt: TryFuture {
     where
         Self::Ok: TryStream<Error = Self::Error>,
         Self: Sized,
-    {
-        assert_stream::<Result<<Self::Ok as TryStream>::Ok, Self::Error>, _>(TryFlattenStream::new(
-            self,
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Unwraps this future's output, producing a future with this future's
     /// [`Ok`](TryFuture::Ok) type as its
@@ -571,9 +571,9 @@ pub trait TryFutureExt: TryFuture {
     where
         Self: Sized,
         F: FnOnce(Self::Error) -> Self::Ok,
-    {
-        assert_future::<Self::Ok, _>(UnwrapOrElse::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps a [`TryFuture`] into a future compatible with libraries using
     /// futures 0.1 future definitions. Requires the `compat` feature to enable.
@@ -582,9 +582,9 @@ pub trait TryFutureExt: TryFuture {
     fn compat(self) -> Compat<Self>
     where
         Self: Sized + Unpin,
-    {
-        Compat::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps a [`TryFuture`] into a type that implements
     /// [`Future`](std::future::Future).
@@ -619,7 +619,7 @@ pub trait TryFutureExt: TryFuture {
     fn try_poll_unpin(&mut self, cx: &mut Context<'_>) -> Poll<Result<Self::Ok, Self::Error>>
     where
         Self: Unpin,
-    {
-        Pin::new(self).try_poll(cx)
-    }
+    { unreachable!() 
+
+}
 }

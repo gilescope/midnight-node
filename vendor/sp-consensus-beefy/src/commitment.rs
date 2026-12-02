@@ -35,12 +35,12 @@ pub struct KnownSignature<TAuthorityId, TSignature> {
 impl<TAuthorityId: Clone, TSignature: Clone> KnownSignature<&TAuthorityId, &TSignature> {
 	/// Creates a `KnownSignature<TAuthorityId, TSignature>` from an
 	/// `KnownSignature<&TAuthorityId, &TSignature>`.
-	pub fn to_owned(&self) -> KnownSignature<TAuthorityId, TSignature> {
-		KnownSignature {
-			validator_id: self.validator_id.clone(),
-			signature: self.signature.clone(),
-		}
-	}
+	pub fn to_owned(&self) -> KnownSignature<TAuthorityId, TSignature> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A commitment signed by GRANDPA validators as part of BEEFY protocol.
@@ -122,14 +122,14 @@ pub struct SignedCommitment<TBlockNumber, TSignature> {
 impl<TBlockNumber: core::fmt::Debug, TSignature> core::fmt::Display
 	for SignedCommitment<TBlockNumber, TSignature>
 {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		let signatures_count = self.signatures.iter().filter(|s| s.is_some()).count();
-		write!(
-			f,
-			"SignedCommitment(commitment: {:?}, signatures_count: {})",
-			self.commitment, signatures_count
-		)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<TBlockNumber, TSignature> SignedCommitment<TBlockNumber, TSignature> {
@@ -316,17 +316,17 @@ pub enum VersionedFinalityProof<N, S> {
 }
 
 impl<N: core::fmt::Debug, S> core::fmt::Display for VersionedFinalityProof<N, S> {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		match self {
-			VersionedFinalityProof::V1(sc) => write!(f, "VersionedFinalityProof::V1({})", sc),
-		}
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<N, S> From<SignedCommitment<N, S>> for VersionedFinalityProof<N, S> {
-	fn from(commitment: SignedCommitment<N, S>) -> Self {
-		VersionedFinalityProof::V1(commitment)
-	}
+	fn from(commitment: SignedCommitment<N, S>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

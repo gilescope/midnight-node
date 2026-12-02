@@ -1090,11 +1090,11 @@ impl Errno {
     /// uncommon.
     #[cfg(feature = "std")]
     #[inline]
-    pub fn from_io_error(io_err: &std::io::Error) -> Option<Self> {
-        io_err
-            .raw_os_error()
-            .and_then(|raw| if raw != 0 { Some(Self(raw)) } else { None })
-    }
+    pub fn from_io_error(io_err: &std::io::Error) -> Option<Self> { unreachable!() 
+
+
+
+}
 
     /// Extract the raw OS error number from this error.
     #[inline]

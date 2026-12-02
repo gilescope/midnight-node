@@ -36,45 +36,45 @@ impl Lifetime {
     /// Lifetime::new("'a", Span::call_site())
     /// # }
     /// ```
-    pub fn new(symbol: &str, span: Span) -> Self {
-        if !symbol.starts_with('\'') {
-            panic!(
-                "lifetime name must start with apostrophe as in \"'a\", got {:?}",
-                symbol
-            );
-        }
+    pub fn new(symbol: &str, span: Span) -> Self { unreachable!() 
 
-        if symbol == "'" {
-            panic!("lifetime name must not be empty");
-        }
 
-        if !crate::ident::xid_ok(&symbol[1..]) {
-            panic!("{:?} is not a valid lifetime name", symbol);
-        }
 
-        Lifetime {
-            apostrophe: span,
-            ident: Ident::new(&symbol[1..], span),
-        }
-    }
 
-    pub fn span(&self) -> Span {
-        self.apostrophe
-            .join(self.ident.span())
-            .unwrap_or(self.apostrophe)
-    }
 
-    pub fn set_span(&mut self, span: Span) {
-        self.apostrophe = span;
-        self.ident.set_span(span);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn span(&self) -> Span { unreachable!() 
+
+
+
+}
+
+    pub fn set_span(&mut self, span: Span) { unreachable!() 
+
+
+}
 }
 
 impl Display for Lifetime {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        "'".fmt(formatter)?;
-        self.ident.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl Clone for Lifetime {
@@ -95,28 +95,28 @@ impl PartialEq for Lifetime {
 impl Eq for Lifetime {}
 
 impl PartialOrd for Lifetime {
-    fn partial_cmp(&self, other: &Lifetime) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Lifetime) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Lifetime {
-    fn cmp(&self, other: &Lifetime) -> Ordering {
-        self.ident.cmp(&other.ident)
-    }
+    fn cmp(&self, other: &Lifetime) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Hash for Lifetime {
-    fn hash<H: Hasher>(&self, h: &mut H) {
-        self.ident.hash(h);
-    }
+    fn hash<H: Hasher>(&self, h: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parsing")]
 #[doc(hidden)]
 #[allow(non_snake_case)]
-pub fn Lifetime(marker: lookahead::TokenMarker) -> Lifetime {
-    match marker {}
+pub fn Lifetime(marker: lookahead::TokenMarker) -> Lifetime { unreachable!() 
+
 }
 
 #[cfg(feature = "parsing")]

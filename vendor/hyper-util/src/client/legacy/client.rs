@@ -1321,10 +1321,10 @@ impl Builder {
     /// Default is false.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_only(&mut self, val: bool) -> &mut Self {
-        self.client_config.ver = if val { Ver::Http2 } else { Ver::Auto };
-        self
-    }
+    pub fn http2_only(&mut self, val: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the maximum number of pending reset streams allowed before a GOAWAY will be sent.
     ///
@@ -1352,10 +1352,10 @@ impl Builder {
     /// [spec]: https://http2.github.io/http2-spec/#SETTINGS_INITIAL_WINDOW_SIZE
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_initial_stream_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self {
-        self.h2_builder.initial_stream_window_size(sz.into());
-        self
-    }
+    pub fn http2_initial_stream_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the max connection-level flow control for HTTP2
     ///
@@ -1367,10 +1367,10 @@ impl Builder {
     pub fn http2_initial_connection_window_size(
         &mut self,
         sz: impl Into<Option<u32>>,
-    ) -> &mut Self {
-        self.h2_builder.initial_connection_window_size(sz.into());
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the initial maximum of locally initiated (send) streams.
     ///
@@ -1399,10 +1399,10 @@ impl Builder {
     /// `http2_initial_connection_window_size`.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_adaptive_window(&mut self, enabled: bool) -> &mut Self {
-        self.h2_builder.adaptive_window(enabled);
-        self
-    }
+    pub fn http2_adaptive_window(&mut self, enabled: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the maximum frame size to use for HTTP2.
     ///
@@ -1411,20 +1411,20 @@ impl Builder {
     /// If not set, hyper will use a default.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_max_frame_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self {
-        self.h2_builder.max_frame_size(sz);
-        self
-    }
+    pub fn http2_max_frame_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the max size of received header frames for HTTP2.
     ///
     /// Default is currently 16KB, but can change.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_max_header_list_size(&mut self, max: u32) -> &mut Self {
-        self.h2_builder.max_header_list_size(max);
-        self
-    }
+    pub fn http2_max_header_list_size(&mut self, max: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets an interval for HTTP2 Ping frames should be sent to keep a
     /// connection alive.
@@ -1442,10 +1442,10 @@ impl Builder {
     pub fn http2_keep_alive_interval(
         &mut self,
         interval: impl Into<Option<Duration>>,
-    ) -> &mut Self {
-        self.h2_builder.keep_alive_interval(interval);
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets a timeout for receiving an acknowledgement of the keep-alive ping.
     ///
@@ -1460,10 +1460,10 @@ impl Builder {
     #[cfg(feature = "tokio")]
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_keep_alive_timeout(&mut self, timeout: Duration) -> &mut Self {
-        self.h2_builder.keep_alive_timeout(timeout);
-        self
-    }
+    pub fn http2_keep_alive_timeout(&mut self, timeout: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets whether HTTP2 keep-alive should apply while the connection is idle.
     ///
@@ -1480,10 +1480,10 @@ impl Builder {
     #[cfg(feature = "tokio")]
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_keep_alive_while_idle(&mut self, enabled: bool) -> &mut Self {
-        self.h2_builder.keep_alive_while_idle(enabled);
-        self
-    }
+    pub fn http2_keep_alive_while_idle(&mut self, enabled: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the maximum number of HTTP2 concurrent locally reset streams.
     ///

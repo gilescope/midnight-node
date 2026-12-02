@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt-metadata"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 publish = true
 autolib = false
 description = "Command line utilities for checking metadata compatibility between nodes."
@@ -49,7 +48,6 @@ std = [
 
 [lib]
 name = "subxt_metadata"
-path = "src/lib.rs"
 bench = false
 
 [dependencies.codec]
@@ -71,7 +69,7 @@ features = [
 default-features = false
 
 [dependencies.hashbrown]
-version = "0.14.5"
+version = "0.17"
 
 [dependencies.scale-info]
 version = "2.11.4"

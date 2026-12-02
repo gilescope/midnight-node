@@ -88,9 +88,9 @@ pub trait FromMeta: Sized {
     ///
     /// The primary use-case for this is `Option<T>` fields gracefully handling absence without
     /// needing `#[darling(default)]`.
-    fn from_none() -> Option<Self> { unreachable!() 
-
-}
+    fn from_none() -> Option<Self> {
+        None
+    }
 
     /// Create an instance from the presence of the word in the attribute with no
     /// additional options specified.
@@ -391,28 +391,28 @@ impl FromMeta for syn::Ident {
 
 }
 
-    fn from_value(value: &syn::Lit) -> Result<Self> { unreachable!() 
+    fn from_value(value: &syn::Lit) -> Result<Self> {
+        if let syn::Lit::Str(ref v) = *value {
+            v.parse().map_err(|_| Error::unknown_lit_str_value(v))
+        } else {
+            Err(Error::unexpected_lit_type(value))
+        }
+    }
 
-
-
-
-
-}
-
-    fn from_expr(expr: &Expr) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
+    fn from_expr(expr: &Expr) -> Result<Self> {
+        match expr {
+            Expr::Lit(lit) => Self::from_value(&lit.lit),
+            // All idents are paths, but not all paths are idents -
+            // the get_ident() method does additional validation to
+            // make sure the path is actually an ident.
+            Expr::Path(path) => match path.path.get_ident() {
+                Some(ident) => Ok(ident.clone()),
+                None => Err(Error::unexpected_expr_type(expr)),
+            },
+            Expr::Group(group) => Self::from_expr(&group.expr), // see FromMeta::from_expr
+            _ => Err(Error::unexpected_expr_type(expr)),
+        }
+    }
 }
 
 /// Adapter for various expression types.

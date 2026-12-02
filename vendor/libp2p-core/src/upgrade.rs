@@ -66,7 +66,7 @@ mod ready;
 mod select;
 
 pub(crate) use apply::{
-    apply, InboundUpgradeApply, OutboundUpgradeApply,
+    apply, apply_inbound, apply_outbound, InboundUpgradeApply, OutboundUpgradeApply,
 };
 pub(crate) use error::UpgradeError;
 use futures::future::Future;

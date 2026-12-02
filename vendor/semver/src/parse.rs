@@ -108,39 +108,39 @@ impl FromStr for VersionReq {
 impl FromStr for Comparator {
     type Err = Error;
 
-    fn from_str(text: &str) -> Result<Self, Self::Err> {
-        let text = text.trim_start_matches(' ');
-        let (comparator, pos, rest) = comparator(text)?;
-        if !rest.is_empty() {
-            let unexpected = rest.chars().next().unwrap();
-            return Err(Error::new(ErrorKind::UnexpectedCharAfter(pos, unexpected)));
-        }
-        Ok(comparator)
-    }
+    fn from_str(text: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for Prerelease {
     type Err = Error;
 
-    fn from_str(text: &str) -> Result<Self, Self::Err> {
-        let (pre, rest) = prerelease_identifier(text)?;
-        if !rest.is_empty() {
-            return Err(Error::new(ErrorKind::IllegalCharacter(Position::Pre)));
-        }
-        Ok(pre)
-    }
+    fn from_str(text: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FromStr for BuildMetadata {
     type Err = Error;
 
-    fn from_str(text: &str) -> Result<Self, Self::Err> {
-        let (build, rest) = build_identifier(text)?;
-        if !rest.is_empty() {
-            return Err(Error::new(ErrorKind::IllegalCharacter(Position::Build)));
-        }
-        Ok(build)
-    }
+    fn from_str(text: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Error {

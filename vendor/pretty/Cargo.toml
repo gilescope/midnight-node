@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "pretty"
 version = "0.11.3"
@@ -63,3 +63,6 @@ version = "0.9"
 
 [dev-dependencies.tempfile]
 version = "3.1.0"
+
+[lib]
+path = "src/lib.rs"

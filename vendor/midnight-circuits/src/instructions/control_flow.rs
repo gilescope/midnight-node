@@ -58,10 +58,10 @@ where
         cond: &AssignedBit<F>,
         x: &Assigned,
         y: &Assigned,
-    ) -> Result<(), Error> {
-        let x = self.select(layouter, cond, x, y)?;
-        self.assert_equal(layouter, &x, y)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Swaps two elements `x` and `y` only if `cond` is set to `1`.
     fn cond_swap(

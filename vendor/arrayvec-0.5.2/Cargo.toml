@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "arrayvec"
 version = "0.5.2"
@@ -58,3 +58,6 @@ array-sizes-33-128 = []
 default = ["std"]
 std = []
 unstable-const-fn = []
+
+[lib]
+path = "src/lib.rs"

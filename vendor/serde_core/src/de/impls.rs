@@ -43,9 +43,9 @@ impl<'de> Deserialize<'de> for ! {
     fn deserialize<D>(_deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Err(Error::custom("cannot deserialize `!`"))
-    }
+    { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -539,29 +539,29 @@ struct CharVisitor;
 impl<'de> Visitor<'de> for CharVisitor {
     type Value = char;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a character")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_char<E>(self, v: char) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        Ok(v)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        let mut iter = v.chars();
-        match (iter.next(), iter.next()) {
-            (Some(c), None) => Ok(c),
-            _ => Err(Error::invalid_value(Unexpected::Str(v), &self)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for char {
@@ -569,9 +569,9 @@ impl<'de> Deserialize<'de> for char {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_char(CharVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -631,56 +631,56 @@ impl<'de> Visitor<'de> for StringVisitor {
 impl<'a, 'de> Visitor<'de> for StringInPlaceVisitor<'a> {
     type Value = ();
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a string")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        self.0.clear();
-        self.0.push_str(v);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        *self.0 = v;
-        Ok(())
-    }
+    { unreachable!() 
+
+
+}
 
     fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        match str::from_utf8(v) {
-            Ok(s) => {
-                self.0.clear();
-                self.0.push_str(s);
-                Ok(())
-            }
-            Err(_) => Err(Error::invalid_value(Unexpected::Bytes(v), &self)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn visit_byte_buf<E>(self, v: Vec<u8>) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        match String::from_utf8(v) {
-            Ok(s) => {
-                *self.0 = s;
-                Ok(())
-            }
-            Err(e) => Err(Error::invalid_value(
-                Unexpected::Bytes(&e.into_bytes()),
-                &self,
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -696,9 +696,9 @@ impl<'de> Deserialize<'de> for String {
     fn deserialize_in_place<D>(deserializer: D, place: &mut Self) -> Result<(), D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_string(StringInPlaceVisitor(place))
-    }
+    { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -708,9 +708,9 @@ struct StrVisitor;
 impl<'a> Visitor<'a> for StrVisitor {
     type Value = &'a str;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a borrowed string")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_borrowed_str<E>(self, v: &'a str) -> Result<Self::Value, E>
     where
@@ -722,9 +722,9 @@ impl<'a> Visitor<'a> for StrVisitor {
     fn visit_borrowed_bytes<E>(self, v: &'a [u8]) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        str::from_utf8(v).map_err(|_| Error::invalid_value(Unexpected::Bytes(v), &self))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de: 'a, 'a> Deserialize<'de> for &'a str {
@@ -757,9 +757,9 @@ impl<'a> Visitor<'a> for BytesVisitor {
     fn visit_borrowed_str<E>(self, v: &'a str) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        Ok(v.as_bytes())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de: 'a, 'a> Deserialize<'de> for &'a [u8] {
@@ -780,51 +780,51 @@ struct CStringVisitor;
 impl<'de> Visitor<'de> for CStringVisitor {
     type Value = CString;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("byte array")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
-    {
-        let capacity = size_hint::cautious::<u8>(seq.size_hint());
-        let mut values = Vec::<u8>::with_capacity(capacity);
+    { unreachable!() 
 
-        while let Some(value) = tri!(seq.next_element()) {
-            values.push(value);
-        }
 
-        CString::new(values).map_err(Error::custom)
-    }
+
+
+
+
+
+
+}
 
     fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        CString::new(v).map_err(Error::custom)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_byte_buf<E>(self, v: Vec<u8>) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        CString::new(v).map_err(Error::custom)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        CString::new(v).map_err(Error::custom)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        CString::new(v).map_err(Error::custom)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", all(not(no_core_cstr), feature = "alloc")))]
@@ -833,9 +833,9 @@ impl<'de> Deserialize<'de> for CString {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_byte_buf(CStringVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! forwarded_impl {
@@ -877,9 +877,9 @@ where
 {
     type Value = Option<T>;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("option")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_unit<E>(self) -> Result<Self::Value, E>
@@ -908,9 +908,9 @@ where
     fn __private_visit_untagged_option<D>(self, deserializer: D) -> Result<Self::Value, ()>
     where
         D: Deserializer<'de>,
-    {
-        Ok(T::deserialize(deserializer).ok())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, T> Deserialize<'de> for Option<T>
@@ -1178,49 +1178,49 @@ where
     fn deserialize_in_place<D>(deserializer: D, place: &mut Self) -> Result<(), D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct VecInPlaceVisitor<'a, T: 'a>(&'a mut Vec<T>);
+    { unreachable!() 
 
-        impl<'a, 'de, T> Visitor<'de> for VecInPlaceVisitor<'a, T>
-        where
-            T: Deserialize<'de>,
-        {
-            type Value = ();
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("a sequence")
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-            where
-                A: SeqAccess<'de>,
-            {
-                let hint = size_hint::cautious::<T>(seq.size_hint());
-                if let Some(additional) = hint.checked_sub(self.0.len()) {
-                    self.0.reserve(additional);
-                }
 
-                for i in 0..self.0.len() {
-                    let next = {
-                        let next_place = InPlaceSeed(&mut self.0[i]);
-                        tri!(seq.next_element_seed(next_place))
-                    };
-                    if next.is_none() {
-                        self.0.truncate(i);
-                        return Ok(());
-                    }
-                }
 
-                while let Some(value) = tri!(seq.next_element()) {
-                    self.0.push(value);
-                }
 
-                Ok(())
-            }
-        }
 
-        deserializer.deserialize_seq(VecInPlaceVisitor(place))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1241,17 +1241,17 @@ impl<A> ArrayVisitor<A> {
 impl<'de, T> Visitor<'de> for ArrayVisitor<[T; 0]> {
     type Value = [T; 0];
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("an empty array")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<A>(self, _: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
-    {
-        Ok([])
-    }
+    { unreachable!() 
+
+}
 }
 
 // Does not require T: Deserialize<'de>.
@@ -1259,9 +1259,9 @@ impl<'de, T> Deserialize<'de> for [T; 0] {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_tuple(0, ArrayVisitor::<[T; 0]>::new())
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! array_impls {
@@ -1707,18 +1707,18 @@ impl<'de> Deserialize<'de> for net::IpAddr {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        if deserializer.is_human_readable() {
-            deserializer.deserialize_str(FromStrVisitor::new("IP address"))
-        } else {
-            use crate::lib::net::IpAddr;
-            deserialize_enum! {
-                IpAddr IpAddrKind (V4; b"V4"; 0, V6; b"V6"; 1)
-                "`V4` or `V6`",
-                deserializer
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", not(no_core_net)))]
@@ -1753,18 +1753,18 @@ impl<'de> Deserialize<'de> for net::SocketAddr {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        if deserializer.is_human_readable() {
-            deserializer.deserialize_str(FromStrVisitor::new("socket address"))
-        } else {
-            use crate::lib::net::SocketAddr;
-            deserialize_enum! {
-                SocketAddr SocketAddrKind (V4; b"V4"; 0, V6; b"V6"; 1)
-                "`V4` or `V6`",
-                deserializer
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", not(no_core_net)))]
@@ -1788,25 +1788,25 @@ struct PathVisitor;
 impl<'a> Visitor<'a> for PathVisitor {
     type Value = &'a Path;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a borrowed path")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_borrowed_str<E>(self, v: &'a str) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        Ok(v.as_ref())
-    }
+    { unreachable!() 
+
+}
 
     fn visit_borrowed_bytes<E>(self, v: &'a [u8]) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        str::from_utf8(v)
-            .map(AsRef::as_ref)
-            .map_err(|_| Error::invalid_value(Unexpected::Bytes(v), &self))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1815,9 +1815,9 @@ impl<'de: 'a, 'a> Deserialize<'de> for &'a Path {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_str(PathVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1841,27 +1841,27 @@ impl<'de> Visitor<'de> for PathBufVisitor {
     fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        Ok(From::from(v))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        str::from_utf8(v)
-            .map(From::from)
-            .map_err(|_| Error::invalid_value(Unexpected::Bytes(v), &self))
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn visit_byte_buf<E>(self, v: Vec<u8>) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        String::from_utf8(v)
-            .map(From::from)
-            .map_err(|e| Error::invalid_value(Unexpected::Bytes(&e.into_bytes()), &self))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -2009,10 +2009,10 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        tri!(Option::<T>::deserialize(deserializer));
-        Ok(RcWeak::new())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// This impl requires the [`"rc"`] Cargo feature of Serde. The resulting
@@ -2031,10 +2031,10 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        tri!(Option::<T>::deserialize(deserializer));
-        Ok(ArcWeak::new())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2095,9 +2095,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        T::deserialize(deserializer).map(Cell::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 forwarded_impl! {
@@ -2130,138 +2130,138 @@ impl<'de> Deserialize<'de> for Duration {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        // If this were outside of the serde crate, it would just use:
-        //
-        //    #[derive(Deserialize)]
-        //    #[serde(field_identifier, rename_all = "lowercase")]
-        enum Field {
-            Secs,
-            Nanos,
-        }
+    { unreachable!() 
 
-        impl<'de> Deserialize<'de> for Field {
-            fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-            where
-                D: Deserializer<'de>,
-            {
-                struct FieldVisitor;
 
-                impl<'de> Visitor<'de> for FieldVisitor {
-                    type Value = Field;
 
-                    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                        formatter.write_str("`secs` or `nanos`")
-                    }
 
-                    fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            "secs" => Ok(Field::Secs),
-                            "nanos" => Ok(Field::Nanos),
-                            _ => Err(Error::unknown_field(value, FIELDS)),
-                        }
-                    }
 
-                    fn visit_bytes<E>(self, value: &[u8]) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            b"secs" => Ok(Field::Secs),
-                            b"nanos" => Ok(Field::Nanos),
-                            _ => {
-                                let value = private::string::from_utf8_lossy(value);
-                                Err(Error::unknown_field(&*value, FIELDS))
-                            }
-                        }
-                    }
-                }
 
-                deserializer.deserialize_identifier(FieldVisitor)
-            }
-        }
 
-        fn check_overflow<E>(secs: u64, nanos: u32) -> Result<(), E>
-        where
-            E: Error,
-        {
-            static NANOS_PER_SEC: u32 = 1_000_000_000;
-            match secs.checked_add((nanos / NANOS_PER_SEC) as u64) {
-                Some(_) => Ok(()),
-                None => Err(E::custom("overflow deserializing Duration")),
-            }
-        }
 
-        struct DurationVisitor;
 
-        impl<'de> Visitor<'de> for DurationVisitor {
-            type Value = Duration;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("struct Duration")
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-            where
-                A: SeqAccess<'de>,
-            {
-                let secs: u64 = match tri!(seq.next_element()) {
-                    Some(value) => value,
-                    None => {
-                        return Err(Error::invalid_length(0, &self));
-                    }
-                };
-                let nanos: u32 = match tri!(seq.next_element()) {
-                    Some(value) => value,
-                    None => {
-                        return Err(Error::invalid_length(1, &self));
-                    }
-                };
-                tri!(check_overflow(secs, nanos));
-                Ok(Duration::new(secs, nanos))
-            }
 
-            fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
-            where
-                A: MapAccess<'de>,
-            {
-                let mut secs: Option<u64> = None;
-                let mut nanos: Option<u32> = None;
-                while let Some(key) = tri!(map.next_key()) {
-                    match key {
-                        Field::Secs => {
-                            if secs.is_some() {
-                                return Err(<A::Error as Error>::duplicate_field("secs"));
-                            }
-                            secs = Some(tri!(map.next_value()));
-                        }
-                        Field::Nanos => {
-                            if nanos.is_some() {
-                                return Err(<A::Error as Error>::duplicate_field("nanos"));
-                            }
-                            nanos = Some(tri!(map.next_value()));
-                        }
-                    }
-                }
-                let secs = match secs {
-                    Some(secs) => secs,
-                    None => return Err(<A::Error as Error>::missing_field("secs")),
-                };
-                let nanos = match nanos {
-                    Some(nanos) => nanos,
-                    None => return Err(<A::Error as Error>::missing_field("nanos")),
-                };
-                tri!(check_overflow(secs, nanos));
-                Ok(Duration::new(secs, nanos))
-            }
-        }
 
-        const FIELDS: &[&str] = &["secs", "nanos"];
-        deserializer.deserialize_struct("Duration", FIELDS, DurationVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2272,142 +2272,142 @@ impl<'de> Deserialize<'de> for SystemTime {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        // Reuse duration
-        enum Field {
-            Secs,
-            Nanos,
-        }
+    { unreachable!() 
 
-        impl<'de> Deserialize<'de> for Field {
-            fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-            where
-                D: Deserializer<'de>,
-            {
-                struct FieldVisitor;
 
-                impl<'de> Visitor<'de> for FieldVisitor {
-                    type Value = Field;
 
-                    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                        formatter.write_str("`secs_since_epoch` or `nanos_since_epoch`")
-                    }
 
-                    fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            "secs_since_epoch" => Ok(Field::Secs),
-                            "nanos_since_epoch" => Ok(Field::Nanos),
-                            _ => Err(Error::unknown_field(value, FIELDS)),
-                        }
-                    }
 
-                    fn visit_bytes<E>(self, value: &[u8]) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            b"secs_since_epoch" => Ok(Field::Secs),
-                            b"nanos_since_epoch" => Ok(Field::Nanos),
-                            _ => {
-                                let value = String::from_utf8_lossy(value);
-                                Err(Error::unknown_field(&value, FIELDS))
-                            }
-                        }
-                    }
-                }
 
-                deserializer.deserialize_identifier(FieldVisitor)
-            }
-        }
 
-        fn check_overflow<E>(secs: u64, nanos: u32) -> Result<(), E>
-        where
-            E: Error,
-        {
-            static NANOS_PER_SEC: u32 = 1_000_000_000;
-            match secs.checked_add((nanos / NANOS_PER_SEC) as u64) {
-                Some(_) => Ok(()),
-                None => Err(E::custom("overflow deserializing SystemTime epoch offset")),
-            }
-        }
 
-        struct DurationVisitor;
 
-        impl<'de> Visitor<'de> for DurationVisitor {
-            type Value = Duration;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("struct SystemTime")
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-            where
-                A: SeqAccess<'de>,
-            {
-                let secs: u64 = match tri!(seq.next_element()) {
-                    Some(value) => value,
-                    None => {
-                        return Err(Error::invalid_length(0, &self));
-                    }
-                };
-                let nanos: u32 = match tri!(seq.next_element()) {
-                    Some(value) => value,
-                    None => {
-                        return Err(Error::invalid_length(1, &self));
-                    }
-                };
-                tri!(check_overflow(secs, nanos));
-                Ok(Duration::new(secs, nanos))
-            }
 
-            fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
-            where
-                A: MapAccess<'de>,
-            {
-                let mut secs: Option<u64> = None;
-                let mut nanos: Option<u32> = None;
-                while let Some(key) = tri!(map.next_key()) {
-                    match key {
-                        Field::Secs => {
-                            if secs.is_some() {
-                                return Err(<A::Error as Error>::duplicate_field(
-                                    "secs_since_epoch",
-                                ));
-                            }
-                            secs = Some(tri!(map.next_value()));
-                        }
-                        Field::Nanos => {
-                            if nanos.is_some() {
-                                return Err(<A::Error as Error>::duplicate_field(
-                                    "nanos_since_epoch",
-                                ));
-                            }
-                            nanos = Some(tri!(map.next_value()));
-                        }
-                    }
-                }
-                let secs = match secs {
-                    Some(secs) => secs,
-                    None => return Err(<A::Error as Error>::missing_field("secs_since_epoch")),
-                };
-                let nanos = match nanos {
-                    Some(nanos) => nanos,
-                    None => return Err(<A::Error as Error>::missing_field("nanos_since_epoch")),
-                };
-                tri!(check_overflow(secs, nanos));
-                Ok(Duration::new(secs, nanos))
-            }
-        }
 
-        const FIELDS: &[&str] = &["secs_since_epoch", "nanos_since_epoch"];
-        let duration = tri!(deserializer.deserialize_struct("SystemTime", FIELDS, DurationVisitor));
-        UNIX_EPOCH
-            .checked_add(duration)
-            .ok_or_else(|| D::Error::custom("overflow deserializing SystemTime"))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2447,17 +2447,17 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let (start, end) = tri!(deserializer.deserialize_struct(
-            "RangeInclusive",
-            range::FIELDS,
-            range::RangeVisitor {
-                expecting: "struct RangeInclusive",
-                phantom: PhantomData,
-            },
-        ));
-        Ok(RangeInclusive::new(start, end))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 mod range {
@@ -2481,44 +2481,44 @@ mod range {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            struct FieldVisitor;
+        { unreachable!() 
 
-            impl<'de> Visitor<'de> for FieldVisitor {
-                type Value = Field;
 
-                fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                    formatter.write_str("`start` or `end`")
-                }
 
-                fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-                where
-                    E: Error,
-                {
-                    match value {
-                        "start" => Ok(Field::Start),
-                        "end" => Ok(Field::End),
-                        _ => Err(Error::unknown_field(value, FIELDS)),
-                    }
-                }
 
-                fn visit_bytes<E>(self, value: &[u8]) -> Result<Self::Value, E>
-                where
-                    E: Error,
-                {
-                    match value {
-                        b"start" => Ok(Field::Start),
-                        b"end" => Ok(Field::End),
-                        _ => {
-                            let value = private::string::from_utf8_lossy(value);
-                            Err(Error::unknown_field(&*value, FIELDS))
-                        }
-                    }
-                }
-            }
 
-            deserializer.deserialize_identifier(FieldVisitor)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     pub struct RangeVisitor<Idx> {
@@ -2558,35 +2558,35 @@ mod range {
         fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
         where
             A: MapAccess<'de>,
-        {
-            let mut start: Option<Idx> = None;
-            let mut end: Option<Idx> = None;
-            while let Some(key) = tri!(map.next_key()) {
-                match key {
-                    Field::Start => {
-                        if start.is_some() {
-                            return Err(<A::Error as Error>::duplicate_field("start"));
-                        }
-                        start = Some(tri!(map.next_value()));
-                    }
-                    Field::End => {
-                        if end.is_some() {
-                            return Err(<A::Error as Error>::duplicate_field("end"));
-                        }
-                        end = Some(tri!(map.next_value()));
-                    }
-                }
-            }
-            let start = match start {
-                Some(start) => start,
-                None => return Err(<A::Error as Error>::missing_field("start")),
-            };
-            let end = match end {
-                Some(end) => end,
-                None => return Err(<A::Error as Error>::missing_field("end")),
-            };
-            Ok((start, end))
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 
@@ -2606,17 +2606,17 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let start = tri!(deserializer.deserialize_struct(
-            "RangeFrom",
-            range_from::FIELDS,
-            range_from::RangeFromVisitor {
-                expecting: "struct RangeFrom",
-                phantom: PhantomData,
-            },
-        ));
-        Ok(start..)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 mod range_from {
@@ -2639,42 +2639,42 @@ mod range_from {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            struct FieldVisitor;
+        { unreachable!() 
 
-            impl<'de> Visitor<'de> for FieldVisitor {
-                type Value = Field;
 
-                fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                    formatter.write_str("`start`")
-                }
 
-                fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-                where
-                    E: Error,
-                {
-                    match value {
-                        "start" => Ok(Field::Start),
-                        _ => Err(Error::unknown_field(value, FIELDS)),
-                    }
-                }
 
-                fn visit_bytes<E>(self, value: &[u8]) -> Result<Self::Value, E>
-                where
-                    E: Error,
-                {
-                    match value {
-                        b"start" => Ok(Field::Start),
-                        _ => {
-                            let value = private::string::from_utf8_lossy(value);
-                            Err(Error::unknown_field(&*value, FIELDS))
-                        }
-                    }
-                }
-            }
 
-            deserializer.deserialize_identifier(FieldVisitor)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     pub struct RangeFromVisitor<Idx> {
@@ -2688,44 +2688,44 @@ mod range_from {
     {
         type Value = Idx;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str(self.expecting)
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
         where
             A: SeqAccess<'de>,
-        {
-            let start: Idx = match tri!(seq.next_element()) {
-                Some(value) => value,
-                None => {
-                    return Err(Error::invalid_length(0, &self));
-                }
-            };
-            Ok(start)
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+}
 
         fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
         where
             A: MapAccess<'de>,
-        {
-            let mut start: Option<Idx> = None;
-            while let Some(key) = tri!(map.next_key()) {
-                match key {
-                    Field::Start => {
-                        if start.is_some() {
-                            return Err(<A::Error as Error>::duplicate_field("start"));
-                        }
-                        start = Some(tri!(map.next_value()));
-                    }
-                }
-            }
-            let start = match start {
-                Some(start) => start,
-                None => return Err(<A::Error as Error>::missing_field("start")),
-            };
-            Ok(start)
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 
@@ -2745,17 +2745,17 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let end = tri!(deserializer.deserialize_struct(
-            "RangeTo",
-            range_to::FIELDS,
-            range_to::RangeToVisitor {
-                expecting: "struct RangeTo",
-                phantom: PhantomData,
-            },
-        ));
-        Ok(..end)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 mod range_to {
@@ -2778,42 +2778,42 @@ mod range_to {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            struct FieldVisitor;
+        { unreachable!() 
 
-            impl<'de> Visitor<'de> for FieldVisitor {
-                type Value = Field;
 
-                fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                    formatter.write_str("`end`")
-                }
 
-                fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-                where
-                    E: Error,
-                {
-                    match value {
-                        "end" => Ok(Field::End),
-                        _ => Err(Error::unknown_field(value, FIELDS)),
-                    }
-                }
 
-                fn visit_bytes<E>(self, value: &[u8]) -> Result<Self::Value, E>
-                where
-                    E: Error,
-                {
-                    match value {
-                        b"end" => Ok(Field::End),
-                        _ => {
-                            let value = private::string::from_utf8_lossy(value);
-                            Err(Error::unknown_field(&*value, FIELDS))
-                        }
-                    }
-                }
-            }
 
-            deserializer.deserialize_identifier(FieldVisitor)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     pub struct RangeToVisitor<Idx> {
@@ -2827,44 +2827,44 @@ mod range_to {
     {
         type Value = Idx;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str(self.expecting)
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
         where
             A: SeqAccess<'de>,
-        {
-            let end: Idx = match tri!(seq.next_element()) {
-                Some(value) => value,
-                None => {
-                    return Err(Error::invalid_length(0, &self));
-                }
-            };
-            Ok(end)
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+}
 
         fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
         where
             A: MapAccess<'de>,
-        {
-            let mut end: Option<Idx> = None;
-            while let Some(key) = tri!(map.next_key()) {
-                match key {
-                    Field::End => {
-                        if end.is_some() {
-                            return Err(<A::Error as Error>::duplicate_field("end"));
-                        }
-                        end = Some(tri!(map.next_value()));
-                    }
-                }
-            }
-            let end = match end {
-                Some(end) => end,
-                None => return Err(<A::Error as Error>::missing_field("end")),
-            };
-            Ok(end)
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 
@@ -2877,102 +2877,102 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        enum Field {
-            Unbounded,
-            Included,
-            Excluded,
-        }
+    { unreachable!() 
 
-        impl<'de> Deserialize<'de> for Field {
-            #[inline]
-            fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-            where
-                D: Deserializer<'de>,
-            {
-                struct FieldVisitor;
 
-                impl<'de> Visitor<'de> for FieldVisitor {
-                    type Value = Field;
 
-                    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                        formatter.write_str("`Unbounded`, `Included` or `Excluded`")
-                    }
 
-                    fn visit_u64<E>(self, value: u64) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            0 => Ok(Field::Unbounded),
-                            1 => Ok(Field::Included),
-                            2 => Ok(Field::Excluded),
-                            _ => Err(Error::invalid_value(Unexpected::Unsigned(value), &self)),
-                        }
-                    }
 
-                    fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            "Unbounded" => Ok(Field::Unbounded),
-                            "Included" => Ok(Field::Included),
-                            "Excluded" => Ok(Field::Excluded),
-                            _ => Err(Error::unknown_variant(value, VARIANTS)),
-                        }
-                    }
 
-                    fn visit_bytes<E>(self, value: &[u8]) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            b"Unbounded" => Ok(Field::Unbounded),
-                            b"Included" => Ok(Field::Included),
-                            b"Excluded" => Ok(Field::Excluded),
-                            _ => match str::from_utf8(value) {
-                                Ok(value) => Err(Error::unknown_variant(value, VARIANTS)),
-                                Err(_) => {
-                                    Err(Error::invalid_value(Unexpected::Bytes(value), &self))
-                                }
-                            },
-                        }
-                    }
-                }
 
-                deserializer.deserialize_identifier(FieldVisitor)
-            }
-        }
 
-        struct BoundVisitor<T>(PhantomData<Bound<T>>);
 
-        impl<'de, T> Visitor<'de> for BoundVisitor<T>
-        where
-            T: Deserialize<'de>,
-        {
-            type Value = Bound<T>;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("enum Bound")
-            }
 
-            fn visit_enum<A>(self, data: A) -> Result<Self::Value, A::Error>
-            where
-                A: EnumAccess<'de>,
-            {
-                match tri!(data.variant()) {
-                    (Field::Unbounded, v) => v.unit_variant().map(|()| Bound::Unbounded),
-                    (Field::Included, v) => v.newtype_variant().map(Bound::Included),
-                    (Field::Excluded, v) => v.newtype_variant().map(Bound::Excluded),
-                }
-            }
-        }
 
-        const VARIANTS: &[&str] = &["Unbounded", "Included", "Excluded"];
 
-        deserializer.deserialize_enum("Bound", VARIANTS, BoundVisitor(PhantomData))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2987,102 +2987,102 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        // If this were outside of the serde crate, it would just use:
-        //
-        //    #[derive(Deserialize)]
-        //    #[serde(variant_identifier)]
-        enum Field {
-            Ok,
-            Err,
-        }
+    { unreachable!() 
 
-        impl<'de> Deserialize<'de> for Field {
-            #[inline]
-            fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-            where
-                D: Deserializer<'de>,
-            {
-                struct FieldVisitor;
 
-                impl<'de> Visitor<'de> for FieldVisitor {
-                    type Value = Field;
 
-                    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                        formatter.write_str("`Ok` or `Err`")
-                    }
 
-                    fn visit_u64<E>(self, value: u64) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            0 => Ok(Field::Ok),
-                            1 => Ok(Field::Err),
-                            _ => Err(Error::invalid_value(Unexpected::Unsigned(value), &self)),
-                        }
-                    }
 
-                    fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            "Ok" => Ok(Field::Ok),
-                            "Err" => Ok(Field::Err),
-                            _ => Err(Error::unknown_variant(value, VARIANTS)),
-                        }
-                    }
 
-                    fn visit_bytes<E>(self, value: &[u8]) -> Result<Self::Value, E>
-                    where
-                        E: Error,
-                    {
-                        match value {
-                            b"Ok" => Ok(Field::Ok),
-                            b"Err" => Ok(Field::Err),
-                            _ => match str::from_utf8(value) {
-                                Ok(value) => Err(Error::unknown_variant(value, VARIANTS)),
-                                Err(_) => {
-                                    Err(Error::invalid_value(Unexpected::Bytes(value), &self))
-                                }
-                            },
-                        }
-                    }
-                }
 
-                deserializer.deserialize_identifier(FieldVisitor)
-            }
-        }
 
-        struct ResultVisitor<T, E>(PhantomData<Result<T, E>>);
 
-        impl<'de, T, E> Visitor<'de> for ResultVisitor<T, E>
-        where
-            T: Deserialize<'de>,
-            E: Deserialize<'de>,
-        {
-            type Value = Result<T, E>;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("enum Result")
-            }
 
-            fn visit_enum<A>(self, data: A) -> Result<Self::Value, A::Error>
-            where
-                A: EnumAccess<'de>,
-            {
-                match tri!(data.variant()) {
-                    (Field::Ok, v) => v.newtype_variant().map(Ok),
-                    (Field::Err, v) => v.newtype_variant().map(Err),
-                }
-            }
-        }
 
-        const VARIANTS: &[&str] = &["Ok", "Err"];
 
-        deserializer.deserialize_enum("Result", VARIANTS, ResultVisitor(PhantomData))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -3094,9 +3094,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Deserialize::deserialize(deserializer).map(Wrapping)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "std", not(no_std_atomic)))]
@@ -3144,12 +3144,12 @@ struct FromStrVisitor<T> {
 
 #[cfg(any(feature = "std", not(no_core_net)))]
 impl<T> FromStrVisitor<T> {
-    fn new(expecting: &'static str) -> Self {
-        FromStrVisitor {
-            expecting,
-            ty: PhantomData,
-        }
-    }
+    fn new(expecting: &'static str) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", not(no_core_net)))]
@@ -3160,14 +3160,14 @@ where
 {
     type Value = T;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str(self.expecting)
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_str<E>(self, s: &str) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        s.parse().map_err(Error::custom)
-    }
+    { unreachable!() 
+
+}
 }

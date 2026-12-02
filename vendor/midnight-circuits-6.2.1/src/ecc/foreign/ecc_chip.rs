@@ -974,18 +974,18 @@ where
         native_gadget: &N,
         scalar_field_chip: &S,
         mut rng: impl RngCore + CryptoRng,
-    ) -> Self {
-        let random_point = C::random(&mut rng).into_subgroup();
-        let base_field_chip = FieldChip::new(&config.base_field_config, native_gadget);
-        Self {
-            config: config.clone(),
-            native_gadget: native_gadget.clone(),
-            base_field_chip,
-            scalar_field_chip: scalar_field_chip.clone(),
-            tag_cnt: Rc::new(RefCell::new(1)),
-            random_point,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The emulated base field chip of this foreign ECC chip
     pub fn base_field_chip(&self) -> &FieldChip<F, C::Base, B, N> { unreachable!() 

@@ -183,17 +183,17 @@ impl Error {
     /// Spans are not thread-safe so this function returns `Span::call_site()`
     /// if called from a different thread than the one on which the `Error` was
     /// originally created.
-    pub fn span(&self) -> Span {
-        let start = match self.messages[0].start_span.get() {
-            Some(span) => *span,
-            None => return Span::call_site(),
-        };
-        let end = match self.messages[0].end_span.get() {
-            Some(span) => *span,
-            None => return Span::call_site(),
-        };
-        start.join(end).unwrap_or(start)
-    }
+    pub fn span(&self) -> Span { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Render the error as an invocation of [`compile_error!`].
     ///
@@ -241,9 +241,9 @@ impl Error {
     ///     }
     /// }
     /// ```
-    pub fn into_compile_error(self) -> TokenStream {
-        self.to_compile_error()
-    }
+    pub fn into_compile_error(self) -> TokenStream { unreachable!() 
+
+}
 
     /// Add another error message to self such that when `to_compile_error()` is
     /// called, both errors will be emitted together.
@@ -338,27 +338,27 @@ impl Display for Error {
 }
 
 impl Clone for Error {
-    fn clone(&self) -> Self {
-        Error {
-            messages: self.messages.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Clone for ErrorMessage {
-    fn clone(&self) -> Self {
-        let start = self
-            .start_span
-            .get()
-            .cloned()
-            .unwrap_or_else(Span::call_site);
-        let end = self.end_span.get().cloned().unwrap_or_else(Span::call_site);
-        ErrorMessage {
-            start_span: ThreadBound::new(start),
-            end_span: ThreadBound::new(end),
-            message: self.message.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for Error {}
@@ -373,11 +373,11 @@ impl IntoIterator for Error {
     type Item = Error;
     type IntoIter = IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter {
-            messages: self.messages.into_iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 pub struct IntoIter {
@@ -387,22 +387,22 @@ pub struct IntoIter {
 impl Iterator for IntoIter {
     type Item = Error;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        Some(Error {
-            messages: vec![self.messages.next()?],
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> IntoIterator for &'a Error {
     type Item = Error;
     type IntoIter = Iter<'a>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        Iter {
-            messages: self.messages.iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 pub struct Iter<'a> {
@@ -412,17 +412,17 @@ pub struct Iter<'a> {
 impl<'a> Iterator for Iter<'a> {
     type Item = Error;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        Some(Error {
-            messages: vec![self.messages.next()?.clone()],
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl Extend<Error> for Error {
-    fn extend<T: IntoIterator<Item = Error>>(&mut self, iter: T) {
-        for err in iter {
-            self.combine(err);
-        }
-    }
+    fn extend<T: IntoIterator<Item = Error>>(&mut self, iter: T) { unreachable!() 
+
+
+
+}
 }

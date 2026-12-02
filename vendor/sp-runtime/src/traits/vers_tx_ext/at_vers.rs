@@ -39,9 +39,9 @@ pub struct PipelineAtVers<const VERSION: u8, Extension> {
 
 impl<const VERSION: u8, Extension> PipelineAtVers<VERSION, Extension> {
 	/// Create a new versioned extension.
-	pub fn new(extension: Extension) -> Self {
-		Self { extension }
-	}
+	pub fn new(extension: Extension) -> Self { unreachable!() 
+
+}
 }
 
 impl<const VERSION: u8, Extension: Decode> DecodeWithVersion
@@ -50,13 +50,13 @@ impl<const VERSION: u8, Extension: Decode> DecodeWithVersion
 	fn decode_with_version<I: codec::Input>(
 		extension_version: u8,
 		input: &mut I,
-	) -> Result<Self, codec::Error> {
-		if extension_version == VERSION {
-			Ok(PipelineAtVers { extension: Extension::decode(input)? })
-		} else {
-			Err(codec::Error::from("Invalid extension version"))
-		}
-	}
+	) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const VERSION: u8, Extension: DecodeWithMemTracking> DecodeWithVersionWithMemTracking
@@ -65,9 +65,9 @@ impl<const VERSION: u8, Extension: DecodeWithMemTracking> DecodeWithVersionWithM
 }
 
 impl<const VERSION: u8, Extension> PipelineVersion for PipelineAtVers<VERSION, Extension> {
-	fn version(&self) -> u8 {
-		VERSION
-	}
+	fn version(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl<const VERSION: u8, Call, Extension> Pipeline<Call> for PipelineAtVers<VERSION, Extension>
@@ -85,23 +85,23 @@ where
 		info: &DispatchInfoOf<Call>,
 		len: usize,
 		source: TransactionSource,
-	) -> Result<ValidTransaction, TransactionValidityError> {
-		self.extension
-			.validate_only(origin, call, info, len, source, VERSION)
-			.map(|x| x.0)
-	}
+	) -> Result<ValidTransaction, TransactionValidityError> { unreachable!() 
+
+
+
+}
 	fn dispatch_transaction(
 		self,
 		origin: DispatchOriginOf<Call>,
 		call: Call,
 		info: &DispatchInfoOf<Call>,
 		len: usize,
-	) -> crate::ApplyExtrinsicResultWithInfo<PostDispatchInfoOf<Call>> {
-		self.extension.dispatch_transaction(origin, call, info, len, VERSION)
-	}
-	fn weight(&self, call: &Call) -> Weight {
-		self.extension.weight(call)
-	}
+	) -> crate::ApplyExtrinsicResultWithInfo<PostDispatchInfoOf<Call>> { unreachable!() 
+
+}
+	fn weight(&self, call: &Call) -> Weight { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

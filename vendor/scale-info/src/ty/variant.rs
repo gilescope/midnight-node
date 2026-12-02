@@ -116,9 +116,9 @@ where
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn variants(&self) -> &[Variant<T>] {
-        &self.variants
-    }
+    pub fn variants(&self) -> &[Variant<T>] { unreachable!() 
+
+}
 }
 
 /// A struct enum variant with either named (struct) or unnamed (tuple struct)
@@ -207,34 +207,34 @@ where
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn name(&self) -> &T::String {
-        &self.name
-    }
+    pub fn name(&self) -> &T::String { unreachable!() 
+
+}
 
     /// Returns the fields of the struct variant.
     #[deprecated(
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn fields(&self) -> &[Field<T>] {
-        &self.fields
-    }
+    pub fn fields(&self) -> &[Field<T>] { unreachable!() 
+
+}
 
     /// Returns the index of the variant.
     #[deprecated(
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn index(&self) -> u8 {
-        self.index
-    }
+    pub fn index(&self) -> u8 { unreachable!() 
+
+}
 
     /// Returns the documentation of the variant.
     #[deprecated(
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn docs(&self) -> &[T::String] {
-        &self.docs
-    }
+    pub fn docs(&self) -> &[T::String] { unreachable!() 
+
+}
 }

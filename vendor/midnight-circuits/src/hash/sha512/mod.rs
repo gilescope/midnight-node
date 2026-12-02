@@ -43,17 +43,17 @@ impl<F: CircuitField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 64]
         &self,
         layouter: &mut impl Layouter<F>,
         inputs: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 64], Error> {
-        let mut output_bytes = Vec::with_capacity(64);
+    ) -> Result<[AssignedByte<F>; 64], Error> { unreachable!() 
 
-        // We convert each `AssignedPlain<64>` returned by `self.sha512` into 8 bytes.
-        for word in self.sha512(layouter, inputs)? {
-            let bytes = self.native_gadget.assigned_to_be_bytes(layouter, &word.0, Some(8))?;
-            output_bytes.extend(bytes)
-        }
 
-        Ok(output_bytes.try_into().unwrap())
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

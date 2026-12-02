@@ -203,38 +203,38 @@ impl Identifier {
 }
 
 impl Clone for Identifier {
-    fn clone(&self) -> Self {
-        if self.is_empty_or_inline() {
-            Identifier {
-                head: self.head,
-                tail: self.tail,
-            }
-        } else {
-            let ptr = repr_to_ptr(self.head);
-            // SAFETY: ptr is one of our own heap allocations.
-            let len = unsafe { decode_len(ptr) };
-            let size = bytes_for_varint(len) + len.get();
-            let align = 2;
-            // SAFETY: align is not zero, align is a power of two, and rounding
-            // size up to align does not overflow isize::MAX. This is just
-            // duplicating a previous allocation where all of these guarantees
-            // were already made.
-            let layout = unsafe { Layout::from_size_align_unchecked(size, align) };
-            // SAFETY: layout's size is nonzero.
-            let clone = unsafe { alloc(layout) };
-            if clone.is_null() {
-                handle_alloc_error(layout);
-            }
-            // SAFETY: new allocation cannot overlap the previous one (this was
-            // not a realloc). The argument ptrs are readable/writeable
-            // respectively for size bytes.
-            unsafe { ptr::copy_nonoverlapping(ptr, clone, size) }
-            Identifier {
-                head: ptr_to_repr(clone),
-                tail: [0; TAIL_BYTES],
-            }
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for Identifier {

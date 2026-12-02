@@ -137,13 +137,13 @@ where
 	Key1: MaxEncodedLen,
 	Key2: MaxEncodedLen,
 {
-	fn get() -> u32 {
-		// The `max_len` of both key hashes plus the pallet prefix and storage prefix (which both
-		// are hashed with `Twox128`).
-		let z =
-			Hasher1::max_len::<Key1>() + Hasher2::max_len::<Key2>() + Twox128::max_len::<()>() * 2;
-		z as u32
-	}
+	fn get() -> u32 { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Prefix, Hasher1, Key1, Hasher2, Key2, Value, QueryKind, OnEmpty, MaxValues>
@@ -177,9 +177,9 @@ where
 	fn from_optional_value_to_query(v: Option<Value>) -> Self::Query {
 		QueryKind::from_optional_value_to_query(v)
 	}
-	fn from_query_to_optional_value(v: Self::Query) -> Option<Value> {
-		QueryKind::from_query_to_optional_value(v)
-	}
+	fn from_query_to_optional_value(v: Self::Query) -> Option<Value> { unreachable!() 
+
+}
 }
 
 impl<Prefix, Hasher1, Key1, Hasher2, Key2, Value, QueryKind, OnEmpty, MaxValues>
@@ -196,12 +196,12 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	fn pallet_prefix() -> &'static [u8] {
-		<Self as crate::storage::generator::StorageDoubleMap<Key1, Key2, Value>>::pallet_prefix()
-	}
-	fn storage_prefix() -> &'static [u8] {
-		<Self as crate::storage::generator::StorageDoubleMap<Key1, Key2, Value>>::storage_prefix()
-	}
+	fn pallet_prefix() -> &'static [u8] { unreachable!() 
+
+}
+	fn storage_prefix() -> &'static [u8] { unreachable!() 
+
+}
 }
 
 impl<Prefix, Hasher1, Key1, Hasher2, Key2, Value, QueryKind, OnEmpty, MaxValues>
@@ -222,27 +222,27 @@ where
 	where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::hashed_key_for(k1, k2)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Does the value (explicitly) exist in storage?
 	pub fn contains_key<KArg1, KArg2>(k1: KArg1, k2: KArg2) -> bool
 	where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::contains_key(k1, k2)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Load the value associated with the given key from the double map.
 	pub fn get<KArg1, KArg2>(k1: KArg1, k2: KArg2) -> QueryKind::Query
 	where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::get(k1, k2)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Try to get the value for the given key from the double map.
 	///
@@ -251,18 +251,18 @@ where
 	where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::try_get(k1, k2)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Store or remove the value to be associated with `key` so that `get` returns the `query`.
 	pub fn set<KArg1: EncodeLike<Key1>, KArg2: EncodeLike<Key2>>(
 		k1: KArg1,
 		k2: KArg2,
 		q: QueryKind::Query,
-	) {
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::set(k1, k2, q)
-	}
+	) { unreachable!() 
+
+}
 
 	/// Take a value from storage, removing it afterwards.
 	pub fn take<KArg1, KArg2>(k1: KArg1, k2: KArg2) -> QueryKind::Query
@@ -284,9 +284,9 @@ where
 		XKArg2: EncodeLike<Key2>,
 		YKArg1: EncodeLike<Key1>,
 		YKArg2: EncodeLike<Key2>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::swap(x_k1, x_k2, y_k1, y_k2)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Store a value to be associated with the given keys from the double map.
 	pub fn insert<KArg1, KArg2, VArg>(k1: KArg1, k2: KArg2, val: VArg)
@@ -303,9 +303,9 @@ where
 	where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::remove(k1, k2)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Remove all values under `k1` in the overlay and up to `limit` in the
 	/// backend.
@@ -323,10 +323,10 @@ where
 	pub fn remove_prefix<KArg1>(k1: KArg1, limit: Option<u32>) -> sp_io::KillStorageResult
 	where
 		KArg1: ?Sized + EncodeLike<Key1>,
-	{
-		#[allow(deprecated)]
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::remove_prefix(k1, limit)
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Attempt to remove items from the map matching a `first_key` prefix.
 	///
@@ -358,13 +358,13 @@ where
 	) -> sp_io::MultiRemovalResults
 	where
 		KArg1: ?Sized + EncodeLike<Key1>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::clear_prefix(
-			first_key,
-			limit,
-			maybe_cursor,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 
 	/// Iterate over values that share the first key.
 	pub fn iter_prefix_values<KArg1>(k1: KArg1) -> crate::storage::PrefixIterator<Value>
@@ -380,9 +380,9 @@ where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
 		F: FnOnce(&mut QueryKind::Query) -> R,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::mutate(k1, k2, f)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Mutate the value under the given keys when the closure returns `Ok`.
 	pub fn try_mutate<KArg1, KArg2, R, E, F>(k1: KArg1, k2: KArg2, f: F) -> Result<R, E>
@@ -390,9 +390,9 @@ where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
 		F: FnOnce(&mut QueryKind::Query) -> Result<R, E>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::try_mutate(k1, k2, f)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Mutate the value under the given keys. Deletes the item if mutated to a `None`.
 	pub fn mutate_exists<KArg1, KArg2, R, F>(k1: KArg1, k2: KArg2, f: F) -> R
@@ -400,9 +400,9 @@ where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
 		F: FnOnce(&mut Option<Value>) -> R,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::mutate_exists(k1, k2, f)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Mutate the item, only if an `Ok` value is returned. Deletes the item if mutated to a `None`.
 	/// `f` will always be called with an option representing if the storage item exists (`Some<V>`)
@@ -412,9 +412,9 @@ where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
 		F: FnOnce(&mut Option<Value>) -> Result<R, E>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::try_mutate_exists(k1, k2, f)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Append the given item to the value in the storage.
 	///
@@ -432,9 +432,9 @@ where
 		Item: Encode,
 		EncodeLikeItem: EncodeLike<Item>,
 		Value: StorageAppend<Item>,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::append(k1, k2, item)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Read the length of the storage value without decoding the entire value under the
 	/// given `key1` and `key2`.
@@ -453,9 +453,9 @@ where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
 		Value: StorageDecodeLength,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::decode_len(key1, key2)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Read the length of the storage value without decoding the entire value.
 	///
@@ -477,11 +477,11 @@ where
 		KArg1: EncodeLike<Key1>,
 		KArg2: EncodeLike<Key2>,
 		Value: StorageDecodeNonDedupLength,
-	{
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::decode_non_dedup_len(
-			key1, key2,
-		)
-	}
+	{ unreachable!() 
+
+
+
+}
 
 	/// Migrate an item with the given `key1` and `key2` from defunct `OldHasher1` and
 	/// `OldHasher2` to the current hashers.
@@ -495,14 +495,14 @@ where
 	>(
 		key1: KeyArg1,
 		key2: KeyArg2,
-	) -> Option<Value> {
-		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::migrate_keys::<
-			OldHasher1,
-			OldHasher2,
-			_,
-			_,
-		>(key1, key2)
-	}
+	) -> Option<Value> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Remove all values in the overlay and up to `limit` in the backend.
 	///
@@ -516,10 +516,10 @@ where
 	/// removed and the same result being returned. This happens because the keys to delete in the
 	/// overlay are not taken into account when deleting keys in the backend.
 	#[deprecated = "Use `clear` instead"]
-	pub fn remove_all(limit: Option<u32>) -> sp_io::KillStorageResult {
-		#[allow(deprecated)]
-		<Self as crate::storage::StoragePrefixedMap<Value>>::remove_all(limit)
-	}
+	pub fn remove_all(limit: Option<u32>) -> sp_io::KillStorageResult { unreachable!() 
+
+
+}
 
 	/// Attempt to remove all items from the map.
 	///
@@ -544,16 +544,16 @@ where
 	/// passed once (in the initial call) for any given storage map. Subsequent calls
 	/// operating on the same map should always pass `Some`, and this should be equal to the
 	/// previous call result's `maybe_cursor` field.
-	pub fn clear(limit: u32, maybe_cursor: Option<&[u8]>) -> sp_io::MultiRemovalResults {
-		<Self as crate::storage::StoragePrefixedMap<Value>>::clear(limit, maybe_cursor)
-	}
+	pub fn clear(limit: u32, maybe_cursor: Option<&[u8]>) -> sp_io::MultiRemovalResults { unreachable!() 
+
+}
 
 	/// Iter over all value of the storage.
 	///
 	/// NOTE: If a value failed to decode because storage is corrupted then it is skipped.
-	pub fn iter_values() -> crate::storage::PrefixIterator<Value> {
-		<Self as crate::storage::StoragePrefixedMap<Value>>::iter_values()
-	}
+	pub fn iter_values() -> crate::storage::PrefixIterator<Value> { unreachable!() 
+
+}
 
 	/// Translate the values of all elements by a function `f`, in the map in no particular order.
 	/// By returning `None` from `f` for an element, you'll remove it from the map.
@@ -568,9 +568,9 @@ where
 	/// # Usage
 	///
 	/// This would typically be called inside the module implementation of on_runtime_upgrade.
-	pub fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(f: F) {
-		<Self as crate::storage::StoragePrefixedMap<Value>>::translate_values(f)
-	}
+	pub fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(f: F) { unreachable!() 
+
+}
 
 	/// Try and append the given item to the value in the storage.
 	///
@@ -586,11 +586,11 @@ where
 		Item: Encode,
 		EncodeLikeItem: EncodeLike<Item>,
 		Value: StorageTryAppend<Item>,
-	{
-		<Self as crate::storage::TryAppendDoubleMap<Key1, Key2, Value, Item>>::try_append(
-			key1, key2, item,
-		)
-	}
+	{ unreachable!() 
+
+
+
+}
 }
 
 impl<Prefix, Hasher1, Key1, Hasher2, Key2, Value, QueryKind, OnEmpty, MaxValues>
@@ -610,9 +610,9 @@ where
 	///
 	/// If you add or remove values whose first key is `k1` to the map while doing this, you'll get
 	/// undefined results.
-	pub fn iter_prefix(k1: impl EncodeLike<Key1>) -> crate::storage::PrefixIterator<(Key2, Value)> {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::iter_prefix(k1)
-	}
+	pub fn iter_prefix(k1: impl EncodeLike<Key1>) -> crate::storage::PrefixIterator<(Key2, Value)> { unreachable!() 
+
+}
 
 	/// Enumerate all elements in the map with first key `k1` after a specified `starting_raw_key`
 	/// in no particular order.
@@ -622,21 +622,21 @@ where
 	pub fn iter_prefix_from(
 		k1: impl EncodeLike<Key1>,
 		starting_raw_key: Vec<u8>,
-	) -> crate::storage::PrefixIterator<(Key2, Value)> {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::iter_prefix_from(
-			k1,
-			starting_raw_key,
-		)
-	}
+	) -> crate::storage::PrefixIterator<(Key2, Value)> { unreachable!() 
+
+
+
+
+}
 
 	/// Enumerate all second keys `k2` in the map with the same first key `k1` in no particular
 	/// order.
 	///
 	/// If you add or remove values whose first key is `k1` to the map while doing this, you'll get
 	/// undefined results.
-	pub fn iter_key_prefix(k1: impl EncodeLike<Key1>) -> crate::storage::KeyPrefixIterator<Key2> {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::iter_key_prefix(k1)
-	}
+	pub fn iter_key_prefix(k1: impl EncodeLike<Key1>) -> crate::storage::KeyPrefixIterator<Key2> { unreachable!() 
+
+}
 
 	/// Enumerate all second keys `k2` in the map with the same first key `k1` after a specified
 	/// `starting_raw_key` in no particular order.
@@ -646,12 +646,12 @@ where
 	pub fn iter_key_prefix_from(
 		k1: impl EncodeLike<Key1>,
 		starting_raw_key: Vec<u8>,
-	) -> crate::storage::KeyPrefixIterator<Key2> {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::iter_key_prefix_from(
-			k1,
-			starting_raw_key,
-		)
-	}
+	) -> crate::storage::KeyPrefixIterator<Key2> { unreachable!() 
+
+
+
+
+}
 
 	/// Remove all elements from the map with first key `k1` and iterate through them in no
 	/// particular order.
@@ -660,9 +660,9 @@ where
 	/// results.
 	pub fn drain_prefix(
 		k1: impl EncodeLike<Key1>,
-	) -> crate::storage::PrefixIterator<(Key2, Value)> {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::drain_prefix(k1)
-	}
+	) -> crate::storage::PrefixIterator<(Key2, Value)> { unreachable!() 
+
+}
 
 	/// Enumerate all elements in the map in no particular order.
 	///
@@ -677,18 +677,18 @@ where
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
 	pub fn iter_from(
 		starting_raw_key: Vec<u8>,
-	) -> crate::storage::PrefixIterator<(Key1, Key2, Value)> {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::iter_from(
-			starting_raw_key,
-		)
-	}
+	) -> crate::storage::PrefixIterator<(Key1, Key2, Value)> { unreachable!() 
+
+
+
+}
 
 	/// Enumerate all keys `k1` and `k2` in the map in no particular order.
 	///
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
-	pub fn iter_keys() -> crate::storage::KeyPrefixIterator<(Key1, Key2)> {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::iter_keys()
-	}
+	pub fn iter_keys() -> crate::storage::KeyPrefixIterator<(Key1, Key2)> { unreachable!() 
+
+}
 
 	/// Enumerate all keys `k1` and `k2` in the map after a specified `starting_raw_key` in no
 	/// particular order.
@@ -696,27 +696,27 @@ where
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
 	pub fn iter_keys_from(
 		starting_raw_key: Vec<u8>,
-	) -> crate::storage::KeyPrefixIterator<(Key1, Key2)> {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::iter_keys_from(
-			starting_raw_key,
-		)
-	}
+	) -> crate::storage::KeyPrefixIterator<(Key1, Key2)> { unreachable!() 
+
+
+
+}
 
 	/// Remove all elements from the map and iterate through them in no particular order.
 	///
 	/// If you add elements to the map while doing this, you'll get undefined results.
-	pub fn drain() -> crate::storage::PrefixIterator<(Key1, Key2, Value)> {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::drain()
-	}
+	pub fn drain() -> crate::storage::PrefixIterator<(Key1, Key2, Value)> { unreachable!() 
+
+}
 
 	/// Translate the values of all elements by a function `f`, in the map in no particular order.
 	///
 	/// By returning `None` from `f` for an element, you'll remove it from the map.
 	///
 	/// NOTE: If a value fail to decode because storage is corrupted then it is skipped.
-	pub fn translate<O: Decode, F: FnMut(Key1, Key2, O) -> Option<Value>>(f: F) {
-		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::translate(f)
-	}
+	pub fn translate<O: Decode, F: FnMut(Key1, Key2, O) -> Option<Value>>(f: F) { unreachable!() 
+
+}
 }
 
 impl<Prefix, Hasher1, Hasher2, Key1, Key2, Value, QueryKind, OnEmpty, MaxValues>
@@ -771,20 +771,20 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	fn storage_info() -> Vec<StorageInfo> {
-		vec![StorageInfo {
-			pallet_name: Self::pallet_prefix().to_vec(),
-			storage_name: Self::storage_prefix().to_vec(),
-			prefix: Self::final_prefix().to_vec(),
-			max_values: MaxValues::get(),
-			max_size: Some(
-				Hasher1::max_len::<Key1>()
-					.saturating_add(Hasher2::max_len::<Key2>())
-					.saturating_add(Value::max_encoded_len())
-					.saturated_into(),
-			),
-		}]
-	}
+	fn storage_info() -> Vec<StorageInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// It doesn't require to implement `MaxEncodedLen` and give no information for `max_size`.
@@ -802,15 +802,15 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	fn partial_storage_info() -> Vec<StorageInfo> {
-		vec![StorageInfo {
-			pallet_name: Self::pallet_prefix().to_vec(),
-			storage_name: Self::storage_prefix().to_vec(),
-			prefix: Self::final_prefix().to_vec(),
-			max_values: MaxValues::get(),
-			max_size: None,
-		}]
-	}
+	fn partial_storage_info() -> Vec<StorageInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

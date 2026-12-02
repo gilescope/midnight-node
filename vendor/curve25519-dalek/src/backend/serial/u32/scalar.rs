@@ -24,16 +24,16 @@ use crate::constants;
 pub struct Scalar29(pub [u32; 9]);
 
 impl Debug for Scalar29 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "Scalar29: {:?}", &self.0[..])
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl Zeroize for Scalar29 {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 impl Index<usize> for Scalar29 {
@@ -358,18 +358,18 @@ impl Scalar29 {
 
     /// Compute `a * b` (mod l).
     #[inline(never)]
-    pub fn mul(a: &Scalar29, b: &Scalar29) -> Scalar29 {
-        let ab = Scalar29::montgomery_reduce(&Scalar29::mul_internal(a, b));
-        Scalar29::montgomery_reduce(&Scalar29::mul_internal(&ab, &constants::RR))
-    }
+    pub fn mul(a: &Scalar29, b: &Scalar29) -> Scalar29 { unreachable!() 
+
+
+}
 
     /// Compute `a^2` (mod l).
     #[inline(never)]
     #[allow(dead_code)] // XXX we don't expose square() via the Scalar API
-    pub fn square(&self) -> Scalar29 {
-        let aa = Scalar29::montgomery_reduce(&Scalar29::square_internal(self));
-        Scalar29::montgomery_reduce(&Scalar29::mul_internal(&aa, &constants::RR))
-    }
+    pub fn square(&self) -> Scalar29 { unreachable!() 
+
+
+}
 
     /// Compute `(a * b) / R` (mod l), where R is the Montgomery modulus 2^261
     #[inline(never)]
@@ -379,25 +379,25 @@ impl Scalar29 {
 
     /// Compute `(a^2) / R` (mod l) in Montgomery form, where R is the Montgomery modulus 2^261
     #[inline(never)]
-    pub fn montgomery_square(&self) -> Scalar29 {
-        Scalar29::montgomery_reduce(&Scalar29::square_internal(self))
-    }
+    pub fn montgomery_square(&self) -> Scalar29 { unreachable!() 
+
+}
 
     /// Puts a Scalar29 in to Montgomery form, i.e. computes `a*R (mod l)`
     #[inline(never)]
-    pub fn as_montgomery(&self) -> Scalar29 {
-        Scalar29::montgomery_mul(self, &constants::RR)
-    }
+    pub fn as_montgomery(&self) -> Scalar29 { unreachable!() 
+
+}
 
     /// Takes a Scalar29 out of Montgomery form, i.e. computes `a/R (mod l)`
     #[allow(clippy::wrong_self_convention)]
-    pub fn from_montgomery(&self) -> Scalar29 {
-        let mut limbs = [0u64; 17];
-        for i in 0..9 {
-            limbs[i] = self[i] as u64;
-        }
-        Scalar29::montgomery_reduce(&limbs)
-    }
+    pub fn from_montgomery(&self) -> Scalar29 { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

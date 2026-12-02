@@ -1064,10 +1064,10 @@ impl<T: ?Sized, Request> ServiceExt<Request> for T where T: tower_service::Servi
 /// ```
 ///
 /// [`Layer`]: crate::layer::Layer
-pub fn option_layer<L>(layer: Option<L>) -> Either<L, Identity> { unreachable!() 
-
-
-
-
-
+pub fn option_layer<L>(layer: Option<L>) -> Either<L, Identity> {
+    if let Some(layer) = layer {
+        Either::Left(layer)
+    } else {
+        Either::Right(Identity::new())
+    }
 }

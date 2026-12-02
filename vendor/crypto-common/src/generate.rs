@@ -14,10 +14,10 @@ pub trait Generate: Sized {
 
     /// Generate random key using the provided [`CryptoRng`].
     #[must_use]
-    fn generate_from_rng<R: CryptoRng + ?Sized>(rng: &mut R) -> Self {
-        let Ok(ret) = Self::try_generate_from_rng(rng);
-        ret
-    }
+    fn generate_from_rng<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+
+}
 
     /// Randomly generate a value of this type using the system's ambient cryptographically secure
     /// random number generator.

@@ -79,10 +79,10 @@ impl<const LIMBS: usize> DynResidueParams<LIMBS> {
         since = "0.5.3",
         note = "This functionality will be moved to `new` in a future release."
     )]
-    pub fn new_checked(modulus: &Uint<LIMBS>) -> CtOption<Self> {
-        // A valid modulus must be odd.
-        CtOption::new(Self::generate_params(modulus), modulus.ct_is_odd().into())
-    }
+    pub fn new_checked(modulus: &Uint<LIMBS>) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     /// Returns the modulus which was used to initialize these parameters.
     pub const fn modulus(&self) -> &Uint<LIMBS> {
@@ -105,25 +105,25 @@ impl<const LIMBS: usize> DynResidueParams<LIMBS> {
 }
 
 impl<const LIMBS: usize> ConditionallySelectable for DynResidueParams<LIMBS> {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self {
-            modulus: Uint::conditional_select(&a.modulus, &b.modulus, choice),
-            r: Uint::conditional_select(&a.r, &b.r, choice),
-            r2: Uint::conditional_select(&a.r2, &b.r2, choice),
-            r3: Uint::conditional_select(&a.r3, &b.r3, choice),
-            mod_neg_inv: Limb::conditional_select(&a.mod_neg_inv, &b.mod_neg_inv, choice),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> ConstantTimeEq for DynResidueParams<LIMBS> {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.modulus.ct_eq(&other.modulus)
-            & self.r.ct_eq(&other.r)
-            & self.r2.ct_eq(&other.r2)
-            & self.r3.ct_eq(&other.r3)
-            & self.mod_neg_inv.ct_eq(&other.mod_neg_inv)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A residue represented using `LIMBS` limbs. The odd modulus of this residue is set at runtime.
@@ -185,9 +185,9 @@ impl<const LIMBS: usize> DynResidue<LIMBS> {
     }
 
     /// Mutably access the `DynResidue` value in Montgomery form.
-    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> {
-        &mut self.montgomery_form
-    }
+    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> { unreachable!() 
+
+}
 
     /// Create a `DynResidue` from a value in Montgomery form.
     pub const fn from_montgomery(
@@ -210,60 +210,60 @@ impl<const LIMBS: usize> DynResidue<LIMBS> {
     /// - if `x` is even, returns `x / 2`,
     /// - if `x` is odd, returns `(x + p) / 2`
     ///   (since the modulus `p` in Montgomery form is always odd, this divides entirely).
-    pub fn div_by_2(&self) -> Self {
-        Self {
-            montgomery_form: div_by_2(&self.montgomery_form, &self.residue_params.modulus),
-            residue_params: self.residue_params,
-        }
-    }
+    pub fn div_by_2(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> Retrieve for DynResidue<LIMBS> {
     type Output = Uint<LIMBS>;
-    fn retrieve(&self) -> Self::Output {
-        self.retrieve()
-    }
+    fn retrieve(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, P: ResidueParams<LIMBS>> From<&Residue<P, LIMBS>> for DynResidue<LIMBS> {
-    fn from(residue: &Residue<P, LIMBS>) -> Self {
-        Self {
-            montgomery_form: residue.to_montgomery(),
-            residue_params: DynResidueParams::from_residue_params::<P>(),
-        }
-    }
+    fn from(residue: &Residue<P, LIMBS>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> ConditionallySelectable for DynResidue<LIMBS> {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self {
-            montgomery_form: Uint::conditional_select(
-                &a.montgomery_form,
-                &b.montgomery_form,
-                choice,
-            ),
-            residue_params: DynResidueParams::conditional_select(
-                &a.residue_params,
-                &b.residue_params,
-                choice,
-            ),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> ConstantTimeEq for DynResidue<LIMBS> {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.montgomery_form.ct_eq(&other.montgomery_form)
-            & self.residue_params.ct_eq(&other.residue_params)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+
+}
 }
 
 /// NOTE: this does _not_ zeroize the parameters, in order to maintain some form of type consistency
 #[cfg(feature = "zeroize")]
 impl<const LIMBS: usize> zeroize::Zeroize for DynResidue<LIMBS> {
-    fn zeroize(&mut self) {
-        self.montgomery_form.zeroize()
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

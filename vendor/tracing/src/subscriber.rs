@@ -20,8 +20,8 @@ pub use tracing_core::dispatcher::DefaultGuard;
 pub fn with_default<T, S>(subscriber: S, f: impl FnOnce() -> T) -> T
 where
     S: Subscriber + Send + Sync + 'static,
-{
-    crate::dispatcher::with_default(&crate::Dispatch::new(subscriber), f)
+{ unreachable!() 
+
 }
 
 /// Sets this subscriber as the global default for the duration of the entire program.
@@ -57,8 +57,8 @@ where
 pub fn set_default<S>(subscriber: S) -> DefaultGuard
 where
     S: Subscriber + Send + Sync + 'static,
-{
-    crate::dispatcher::set_default(&crate::Dispatch::new(subscriber))
+{ unreachable!() 
+
 }
 
 pub use tracing_core::dispatcher::SetGlobalDefaultError;

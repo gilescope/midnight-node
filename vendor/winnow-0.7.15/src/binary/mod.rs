@@ -299,19 +299,19 @@ where
     Input: StreamIsPartial + Stream<Token = u8>,
     Uint: Default + Shl<u8, Output = Uint> + Add<Uint, Output = Uint> + From<u8>,
     Error: ParserError<Input>,
-{
-    debug_assert_ne!(bound, 1, "to_be_uint needs extra work to avoid overflow");
-    match input.offset_at(bound) {
-        Ok(offset) => {
-            let res = to_be_uint(input, offset);
-            input.next_slice(offset);
-            Ok(res)
-        }
-        Err(e) if <Input as StreamIsPartial>::is_partial_supported() && input.is_partial() => {
-            Err(ParserError::incomplete(input, e))
-        }
-        Err(_needed) => Err(ParserError::from_input(input)),
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -322,13 +322,13 @@ where
         + Shl<u8, Output = Uint>
         + Add<Uint, Output = Uint>
         + From<<Input as Stream>::Token>,
-{
-    let mut res = Uint::default();
-    for (_, byte) in number.iter_offsets().take(offset) {
-        res = (res << 8) + byte.into();
-    }
+{ unreachable!() 
 
-    res
+
+
+
+
+
 }
 
 /// Recognizes a signed 1 byte integer.
@@ -888,18 +888,18 @@ where
     Input: StreamIsPartial + Stream<Token = u8>,
     Uint: Default + Shl<u8, Output = Uint> + Add<Uint, Output = Uint> + From<u8>,
     Error: ParserError<Input>,
-{
-    match input.offset_at(bound) {
-        Ok(offset) => {
-            let res = to_le_uint(input, offset);
-            input.next_slice(offset);
-            Ok(res)
-        }
-        Err(e) if <Input as StreamIsPartial>::is_partial_supported() && input.is_partial() => {
-            Err(ParserError::incomplete(input, e))
-        }
-        Err(_needed) => Err(ParserError::from_input(input)),
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -910,13 +910,13 @@ where
         + Shl<u8, Output = Uint>
         + Add<Uint, Output = Uint>
         + From<<Input as Stream>::Token>,
-{
-    let mut res = Uint::default();
-    for (index, byte) in number.iter_offsets().take(offset) {
-        res = res + (Uint::from(byte) << (8 * index as u8));
-    }
+{ unreachable!() 
 
-    res
+
+
+
+
+
 }
 
 /// Recognizes a signed 1 byte integer.
@@ -1268,14 +1268,14 @@ fn u8_<Input, Error, const PARTIAL: bool>(input: &mut Input) -> Result<u8, Error
 where
     Input: StreamIsPartial + Stream<Token = u8>,
     Error: ParserError<Input>,
-{
-    input.next_token().ok_or_else(|| {
-        if PARTIAL && input.is_partial() {
-            ParserError::incomplete(input, Needed::new(1))
-        } else {
-            ParserError::from_input(input)
-        }
-    })
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Recognizes an unsigned 2 bytes integer

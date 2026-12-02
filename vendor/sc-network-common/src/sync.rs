@@ -49,7 +49,7 @@ impl SyncMode {
 }
 
 impl Default for SyncMode {
-	fn default() -> Self {
-		Self::Full
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }

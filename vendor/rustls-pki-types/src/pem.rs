@@ -49,19 +49,19 @@ pub trait PemObject: Sized {
     #[cfg(feature = "std")]
     fn pem_file_iter(
         file_name: impl AsRef<std::path::Path>,
-    ) -> Result<ReadIter<io::BufReader<File>, Self>, Error> {
-        Ok(ReadIter::new(io::BufReader::new(
-            File::open(file_name).map_err(Error::Io)?,
-        )))
-    }
+    ) -> Result<ReadIter<io::BufReader<File>, Self>, Error> { unreachable!() 
+
+
+
+}
 
     /// Decode the first section of this type from PEM read from an [`io::Read`].
     #[cfg(feature = "std")]
-    fn from_pem_reader(rd: impl io::Read) -> Result<Self, Error> {
-        Self::pem_reader_iter(rd)
-            .next()
-            .unwrap_or(Err(Error::NoItemsFound))
-    }
+    fn from_pem_reader(rd: impl io::Read) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 
     /// Iterate over all sections of this type from PEM present in an [`io::Read`].
     #[cfg(feature = "std")]

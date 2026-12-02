@@ -20,18 +20,18 @@ impl Unsigned for i8 {
     type Unsigned = u8;
 
     #[inline]
-    fn unsigned(self) -> u8 {
-        self as u8
-    }
+    fn unsigned(self) -> u8 { unreachable!() 
+
+}
 }
 
 impl Unsigned for i16 {
     type Unsigned = u16;
 
     #[inline]
-    fn unsigned(self) -> u16 {
-        self as u16
-    }
+    fn unsigned(self) -> u16 { unreachable!() 
+
+}
 }
 
 impl Unsigned for i32 {

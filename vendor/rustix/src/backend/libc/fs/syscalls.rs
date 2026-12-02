@@ -396,8 +396,8 @@ pub(crate) fn rmdir(path: &CStr) -> io::Result<()> { unreachable!()
 
 }
 
-pub(crate) fn unlink(path: &CStr) -> io::Result<()> {
-    unsafe { ret(c::unlink(c_str(path))) }
+pub(crate) fn unlink(path: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 #[cfg(not(any(target_os = "espidf", target_os = "redox")))]
@@ -444,8 +444,8 @@ pub(crate) fn unlinkat(dirfd: BorrowedFd<'_>, path: &CStr, flags: AtFlags) -> io
     }
 }
 
-pub(crate) fn rename(old_path: &CStr, new_path: &CStr) -> io::Result<()> {
-    unsafe { ret(c::rename(c_str(old_path), c_str(new_path))) }
+pub(crate) fn rename(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
+
 }
 
 pub(crate) fn renameat(

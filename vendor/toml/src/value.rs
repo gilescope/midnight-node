@@ -67,9 +67,9 @@ impl Value {
     pub fn try_into<'de, T>(self) -> Result<T, crate::de::Error>
     where
         T: de::Deserialize<'de>,
-    { unreachable!() 
-
-}
+    {
+        de::Deserialize::deserialize(self)
+    }
 
     /// Index into a TOML array or map. A string index can be used to access a
     /// value in a map, and a usize index can be used to access an element of an
@@ -79,9 +79,9 @@ impl Value {
     /// index, for example if the index is a string and `self` is an array or a
     /// number. Also returns `None` if the given key does not exist in the map
     /// or the given index is not within the bounds of the array.
-    pub fn get<I: Index>(&self, index: I) -> Option<&Self> { unreachable!() 
-
-}
+    pub fn get<I: Index>(&self, index: I) -> Option<&Self> {
+        index.index(self)
+    }
 
     /// Mutably index into a TOML array or map. A string index can be used to
     /// access a value in a map, and a usize index can be used to access an
@@ -168,46 +168,46 @@ impl Value {
 }
 
     /// Extracts the array value if it is an array.
-    pub fn as_array(&self) -> Option<&Vec<Self>> { unreachable!() 
-
-
-
-
-}
+    pub fn as_array(&self) -> Option<&Vec<Self>> {
+        match *self {
+            Self::Array(ref s) => Some(s),
+            _ => None,
+        }
+    }
 
     /// Extracts the array value if it is an array.
-    pub fn as_array_mut(&mut self) -> Option<&mut Vec<Self>> { unreachable!() 
-
-
-
-
-}
+    pub fn as_array_mut(&mut self) -> Option<&mut Vec<Self>> {
+        match *self {
+            Self::Array(ref mut s) => Some(s),
+            _ => None,
+        }
+    }
 
     /// Tests whether this value is an array.
-    pub fn is_array(&self) -> bool { unreachable!() 
-
-}
-
-    /// Extracts the table value if it is a table.
-    pub fn as_table(&self) -> Option<&Table> { unreachable!() 
-
-
-
-
-}
+    pub fn is_array(&self) -> bool {
+        self.as_array().is_some()
+    }
 
     /// Extracts the table value if it is a table.
-    pub fn as_table_mut(&mut self) -> Option<&mut Table> { unreachable!() 
+    pub fn as_table(&self) -> Option<&Table> {
+        match *self {
+            Self::Table(ref s) => Some(s),
+            _ => None,
+        }
+    }
 
-
-
-
-}
+    /// Extracts the table value if it is a table.
+    pub fn as_table_mut(&mut self) -> Option<&mut Table> {
+        match *self {
+            Self::Table(ref mut s) => Some(s),
+            _ => None,
+        }
+    }
 
     /// Tests whether this value is a table.
-    pub fn is_table(&self) -> bool { unreachable!() 
-
-}
+    pub fn is_table(&self) -> bool {
+        self.as_table().is_some()
+    }
 
     /// Tests whether this and another value have the same type.
     pub fn same_type(&self, other: &Self) -> bool { unreachable!() 
@@ -250,15 +250,15 @@ where
 
 impl<'a> From<&'a str> for Value {
     #[inline]
-    fn from(val: &'a str) -> Self { unreachable!() 
-
-}
+    fn from(val: &'a str) -> Self {
+        Self::String(val.to_owned())
+    }
 }
 
 impl<V: Into<Self>> From<Vec<V>> for Value {
-    fn from(val: Vec<V>) -> Self { unreachable!() 
-
-}
+    fn from(val: Vec<V>) -> Self {
+        Self::Array(val.into_iter().map(|v| v.into()).collect())
+    }
 }
 
 impl<S: Into<String>, V: Into<Self>> From<BTreeMap<S, V>> for Value {
@@ -341,12 +341,12 @@ impl Index for usize {
 }
 
 impl Index for str {
-    fn index<'a>(&self, val: &'a Value) -> Option<&'a Value> { unreachable!() 
-
-
-
-
-}
+    fn index<'a>(&self, val: &'a Value) -> Option<&'a Value> {
+        match *val {
+            Value::Table(ref a) => a.get(self),
+            _ => None,
+        }
+    }
 
     fn index_mut<'a>(&self, val: &'a mut Value) -> Option<&'a mut Value> { unreachable!() 
 
@@ -370,9 +370,9 @@ impl<T> Index for &T
 where
     T: Index + ?Sized,
 {
-    fn index<'a>(&self, val: &'a Value) -> Option<&'a Value> { unreachable!() 
-
-}
+    fn index<'a>(&self, val: &'a Value) -> Option<&'a Value> {
+        (**self).index(val)
+    }
 
     fn index_mut<'a>(&self, val: &'a mut Value) -> Option<&'a mut Value> { unreachable!() 
 
@@ -404,17 +404,17 @@ impl ser::Serialize for Value {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
+    {
+        match *self {
+            Self::String(ref s) => serializer.serialize_str(s),
+            Self::Integer(i) => serializer.serialize_i64(i),
+            Self::Float(f) => serializer.serialize_f64(f),
+            Self::Boolean(b) => serializer.serialize_bool(b),
+            Self::Datetime(ref s) => s.serialize(serializer),
+            Self::Array(ref a) => a.serialize(serializer),
+            Self::Table(ref t) => t.serialize(serializer),
+        }
+    }
 }
 
 impl<'de> de::Deserialize<'de> for Value {
@@ -521,37 +521,37 @@ impl<'de> de::Deserializer<'de> for Value {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, crate::de::Error>
     where
         V: de::Visitor<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+    {
+        match self {
+            Self::Boolean(v) => visitor.visit_bool(v),
+            Self::Integer(n) => visitor.visit_i64(n),
+            Self::Float(n) => visitor.visit_f64(n),
+            Self::String(v) => visitor.visit_string(v),
+            Self::Datetime(v) => visitor.visit_string(v.to_string()),
+            Self::Array(v) => {
+                let len = v.len();
+                let mut deserializer = SeqDeserializer::new(v);
+                let seq = visitor.visit_seq(&mut deserializer)?;
+                let remaining = deserializer.iter.len();
+                if remaining == 0 {
+                    Ok(seq)
+                } else {
+                    Err(de::Error::invalid_length(len, &"fewer elements in array"))
+                }
+            }
+            Self::Table(v) => {
+                let len = v.len();
+                let mut deserializer = MapDeserializer::new(v);
+                let map = visitor.visit_map(&mut deserializer)?;
+                let remaining = deserializer.iter.len();
+                if remaining == 0 {
+                    Ok(map)
+                } else {
+                    Err(de::Error::invalid_length(len, &"fewer elements in map"))
+                }
+            }
+        }
+    }
 
     #[inline]
     fn deserialize_enum<V>(
@@ -620,11 +620,11 @@ pub(crate) struct SeqDeserializer {
 }
 
 impl SeqDeserializer {
-    
-
-
-
-
+    fn new(vec: Vec<Value>) -> Self {
+        Self {
+            iter: vec.into_iter(),
+        }
+    }
 }
 
 impl<'de> de::SeqAccess<'de> for SeqDeserializer {
@@ -633,12 +633,12 @@ impl<'de> de::SeqAccess<'de> for SeqDeserializer {
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, crate::de::Error>
     where
         T: de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-
-
-
-}
+    {
+        match self.iter.next() {
+            Some(value) => seed.deserialize(value).map(Some),
+            None => Ok(None),
+        }
+    }
 
     fn size_hint(&self) -> Option<usize> { unreachable!() 
 
@@ -654,12 +654,12 @@ pub(crate) struct MapDeserializer {
 }
 
 impl MapDeserializer {
-    
-
-
-
-
-
+    fn new(map: Table) -> Self {
+        Self {
+            iter: map.into_iter(),
+            value: None,
+        }
+    }
 }
 
 impl<'de> de::MapAccess<'de> for MapDeserializer {
@@ -668,29 +668,29 @@ impl<'de> de::MapAccess<'de> for MapDeserializer {
     fn next_key_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, crate::de::Error>
     where
         T: de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
+    {
+        match self.iter.next() {
+            Some((key, value)) => {
+                self.value = Some((key.clone(), value));
+                seed.deserialize(Value::String(key)).map(Some)
+            }
+            None => Ok(None),
+        }
+    }
 
     fn next_value_seed<T>(&mut self, seed: T) -> Result<T::Value, crate::de::Error>
     where
         T: de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
+    {
+        let (key, res) = match self.value.take() {
+            Some((key, value)) => (key, seed.deserialize(value)),
+            None => return Err(de::Error::custom("value is missing")),
+        };
+        res.map_err(|mut error| {
+            error.add_key(key);
+            error
+        })
+    }
 
     fn size_hint(&self) -> Option<usize> { unreachable!() 
 
@@ -732,9 +732,9 @@ pub(crate) struct MapEnumDeserializer {
 }
 
 impl MapEnumDeserializer {
-    
+    pub(crate) fn new(value: Value) -> Self { unreachable!() 
 
-
+}
 }
 
 impl<'de> de::VariantAccess<'de> for MapEnumDeserializer {
@@ -1146,8 +1146,7 @@ pub(crate) struct ValueSerializeVariant<T> {
 }
 
 impl ValueSerializeVariant<ValueSerializeVec> {
-    
-
+    pub(crate) fn tuple(variant: &'static str, len: usize) -> Self { unreachable!() 
 
 
 
@@ -1155,16 +1154,17 @@ impl ValueSerializeVariant<ValueSerializeVec> {
 
 
 }
+}
 
 impl ValueSerializeVariant<ValueSerializeMap> {
-    
+    pub(crate) fn struct_(variant: &'static str, len: usize) -> Self { unreachable!() 
 
 
 
 
 
 
-
+}
 }
 
 impl ser::SerializeTupleVariant for ValueSerializeVariant<ValueSerializeVec> {

@@ -117,9 +117,9 @@ impl SigningKey {
 
     /// Convert this [`SigningKey`] into a [`SecretKey`] reference
     #[inline]
-    pub fn as_bytes(&self) -> &SecretKey {
-        &self.secret_key
-    }
+    pub fn as_bytes(&self) -> &SecretKey { unreachable!() 
+
+}
 
     /// Construct a [`SigningKey`] from the bytes of a `VerifyingKey` and `SecretKey`.
     ///
@@ -176,9 +176,9 @@ impl SigningKey {
     pub fn with_context<'k, 'v>(
         &'k self,
         context_value: &'v [u8],
-    ) -> Result<Context<'k, 'v, Self>, SignatureError> {
-        Context::new(self, context_value)
-    }
+    ) -> Result<Context<'k, 'v, Self>, SignatureError> { unreachable!() 
+
+}
 
     /// Generate an ed25519 signing key.
     ///
@@ -314,18 +314,18 @@ impl SigningKey {
     ) -> Result<Signature, SignatureError>
     where
         MsgDigest: Digest<OutputSize = U64>,
-    {
-        ExpandedSecretKey::from(&self.secret_key).raw_sign_prehashed::<Sha512, MsgDigest>(
-            prehashed_message,
-            &self.verifying_key,
-            context,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Verify a signature on a message with this signing key's public key.
-    pub fn verify(&self, message: &[u8], signature: &Signature) -> Result<(), SignatureError> {
-        self.verifying_key.verify(message, signature)
-    }
+    pub fn verify(&self, message: &[u8], signature: &Signature) -> Result<(), SignatureError> { unreachable!() 
+
+}
 
     /// Verify a `signature` on a `prehashed_message` using the Ed25519ph algorithm.
     ///
@@ -403,10 +403,10 @@ impl SigningKey {
     ) -> Result<(), SignatureError>
     where
         MsgDigest: Digest<OutputSize = U64>,
-    {
-        self.verifying_key
-            .verify_prehashed(prehashed_message, context, signature)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Strictly verify a signature on a message with this signing key's public key.
     ///
@@ -475,9 +475,9 @@ impl SigningKey {
         &self,
         message: &[u8],
         signature: &Signature,
-    ) -> Result<(), SignatureError> {
-        self.verifying_key.verify_strict(message, signature)
-    }
+    ) -> Result<(), SignatureError> { unreachable!() 
+
+}
 
     /// Constructs stream verifier with candidate `signature`.
     ///
@@ -486,9 +486,9 @@ impl SigningKey {
     pub fn verify_stream(
         &self,
         signature: &ed25519::Signature,
-    ) -> Result<StreamVerifier, SignatureError> {
-        self.verifying_key.verify_stream(signature)
-    }
+    ) -> Result<StreamVerifier, SignatureError> { unreachable!() 
+
+}
 
     /// Convert this signing key into a byte representation of an unreduced, unclamped Curve25519
     /// scalar. This is NOT the same thing as `self.to_scalar().to_bytes()`, since `to_scalar()`
@@ -507,16 +507,16 @@ impl SigningKey {
     /// For more information on the security of systems which use the same keys for both signing
     /// and Diffie-Hellman, see the paper
     /// [On using the same key pair for Ed25519 and an X25519 based KEM](https://eprint.iacr.org/2021/509).
-    pub fn to_scalar_bytes(&self) -> [u8; 32] {
-        // Per the spec, the ed25519 secret key sk is expanded to
-        //     (scalar_bytes, hash_prefix) = SHA-512(sk)
-        // where the two outputs are both 32 bytes. scalar_bytes is what we return. Its clamped and
-        // reduced form is what we use for signing (see impl ExpandedSecretKey)
-        let mut buf = [0u8; 32];
-        let scalar_and_hash_prefix = Sha512::default().chain_update(self.secret_key).finalize();
-        buf.copy_from_slice(&scalar_and_hash_prefix[..32]);
-        buf
-    }
+    pub fn to_scalar_bytes(&self) -> [u8; 32] { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Convert this signing key into a Curve25519 scalar. This is computed by clamping and
     /// reducing the output of [`Self::to_scalar_bytes`].
@@ -533,28 +533,28 @@ impl SigningKey {
     /// For more information on the security of systems which use the same keys for both signing
     /// and Diffie-Hellman, see the paper
     /// [On using the same key pair for Ed25519 and an X25519 based KEM](https://eprint.iacr.org/2021/509).
-    pub fn to_scalar(&self) -> Scalar {
-        // Per the spec, the ed25519 secret key sk is expanded to
-        //     (scalar_bytes, hash_prefix) = SHA-512(sk)
-        // where the two outputs are both 32 bytes. To use for signing, scalar_bytes must be
-        // clamped and reduced (see ExpandedSecretKey::from_bytes). We return the clamped and
-        // reduced form.
-        ExpandedSecretKey::from(&self.secret_key).scalar
-    }
+    pub fn to_scalar(&self) -> Scalar { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl AsRef<VerifyingKey> for SigningKey {
-    fn as_ref(&self) -> &VerifyingKey {
-        &self.verifying_key
-    }
+    fn as_ref(&self) -> &VerifyingKey { unreachable!() 
+
+}
 }
 
 impl Debug for SigningKey {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("SigningKey")
-            .field("verifying_key", &self.verifying_key)
-            .finish_non_exhaustive() // avoids printing `secret_key`
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl KeypairRef for SigningKey {
@@ -581,9 +581,9 @@ impl<D> DigestSigner<D, Signature> for SigningKey
 where
     D: Digest<OutputSize = U64>,
 {
-    fn try_sign_digest(&self, msg_digest: D) -> Result<Signature, SignatureError> {
-        self.sign_prehashed(msg_digest, None)
-    }
+    fn try_sign_digest(&self, msg_digest: D) -> Result<Signature, SignatureError> { unreachable!() 
+
+}
 }
 
 /// Equivalent to [`SigningKey::sign_prehashed`] with `context` set to [`Some`]
@@ -599,30 +599,30 @@ impl<D> DigestSigner<D, Signature> for Context<'_, '_, SigningKey>
 where
     D: Digest<OutputSize = U64>,
 {
-    fn try_sign_digest(&self, msg_digest: D) -> Result<Signature, SignatureError> {
-        self.key().sign_prehashed(msg_digest, Some(self.value()))
-    }
+    fn try_sign_digest(&self, msg_digest: D) -> Result<Signature, SignatureError> { unreachable!() 
+
+}
 }
 
 impl Verifier<Signature> for SigningKey {
     /// Verify a signature on a message with this signing key's public key.
-    fn verify(&self, message: &[u8], signature: &Signature) -> Result<(), SignatureError> {
-        self.verifying_key.verify(message, signature)
-    }
+    fn verify(&self, message: &[u8], signature: &Signature) -> Result<(), SignatureError> { unreachable!() 
+
+}
 }
 
 impl From<SecretKey> for SigningKey {
     #[inline]
-    fn from(secret: SecretKey) -> Self {
-        Self::from_bytes(&secret)
-    }
+    fn from(secret: SecretKey) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&SecretKey> for SigningKey {
     #[inline]
-    fn from(secret: &SecretKey) -> Self {
-        Self::from_bytes(secret)
-    }
+    fn from(secret: &SecretKey) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for SigningKey {
@@ -642,15 +642,15 @@ impl TryFrom<&[u8]> for SigningKey {
 }
 
 impl ConstantTimeEq for SigningKey {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.secret_key.ct_eq(&other.secret_key)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl PartialEq for SigningKey {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for SigningKey {}
@@ -667,79 +667,79 @@ impl ZeroizeOnDrop for SigningKey {}
 
 #[cfg(all(feature = "alloc", feature = "pkcs8"))]
 impl pkcs8::EncodePrivateKey for SigningKey {
-    fn to_pkcs8_der(&self) -> pkcs8::Result<pkcs8::SecretDocument> {
-        pkcs8::KeypairBytes::from(self).to_pkcs8_der()
-    }
+    fn to_pkcs8_der(&self) -> pkcs8::Result<pkcs8::SecretDocument> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "pkcs8"))]
 impl pkcs8::spki::DynSignatureAlgorithmIdentifier for SigningKey {
     fn signature_algorithm_identifier(
         &self,
-    ) -> pkcs8::spki::Result<pkcs8::spki::AlgorithmIdentifierOwned> {
-        // From https://datatracker.ietf.org/doc/html/rfc8410
-        // `id-Ed25519   OBJECT IDENTIFIER ::= { 1 3 101 112 }`
-        Ok(pkcs8::spki::AlgorithmIdentifier {
-            oid: ed25519::pkcs8::ALGORITHM_OID,
-            parameters: None,
-        })
-    }
+    ) -> pkcs8::spki::Result<pkcs8::spki::AlgorithmIdentifierOwned> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl TryFrom<pkcs8::KeypairBytes> for SigningKey {
     type Error = pkcs8::Error;
 
-    fn try_from(pkcs8_key: pkcs8::KeypairBytes) -> pkcs8::Result<Self> {
-        SigningKey::try_from(&pkcs8_key)
-    }
+    fn try_from(pkcs8_key: pkcs8::KeypairBytes) -> pkcs8::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl TryFrom<&pkcs8::KeypairBytes> for SigningKey {
     type Error = pkcs8::Error;
 
-    fn try_from(pkcs8_key: &pkcs8::KeypairBytes) -> pkcs8::Result<Self> {
-        let signing_key = SigningKey::from_bytes(&pkcs8_key.secret_key);
+    fn try_from(pkcs8_key: &pkcs8::KeypairBytes) -> pkcs8::Result<Self> { unreachable!() 
 
-        // Validate the public key in the PKCS#8 document if present
-        if let Some(public_bytes) = &pkcs8_key.public_key {
-            let expected_verifying_key = VerifyingKey::from_bytes(public_bytes.as_ref())
-                .map_err(|_| pkcs8::Error::KeyMalformed)?;
 
-            if signing_key.verifying_key() != expected_verifying_key {
-                return Err(pkcs8::Error::KeyMalformed);
-            }
-        }
 
-        Ok(signing_key)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl From<SigningKey> for pkcs8::KeypairBytes {
-    fn from(signing_key: SigningKey) -> pkcs8::KeypairBytes {
-        pkcs8::KeypairBytes::from(&signing_key)
-    }
+    fn from(signing_key: SigningKey) -> pkcs8::KeypairBytes { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl From<&SigningKey> for pkcs8::KeypairBytes {
-    fn from(signing_key: &SigningKey) -> pkcs8::KeypairBytes {
-        pkcs8::KeypairBytes {
-            secret_key: signing_key.to_bytes(),
-            public_key: Some(pkcs8::PublicKeyBytes(signing_key.verifying_key.to_bytes())),
-        }
-    }
+    fn from(signing_key: &SigningKey) -> pkcs8::KeypairBytes { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl TryFrom<pkcs8::PrivateKeyInfo<'_>> for SigningKey {
     type Error = pkcs8::Error;
 
-    fn try_from(private_key: pkcs8::PrivateKeyInfo<'_>) -> pkcs8::Result<Self> {
-        pkcs8::KeypairBytes::try_from(private_key)?.try_into()
-    }
+    fn try_from(private_key: pkcs8::PrivateKeyInfo<'_>) -> pkcs8::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -747,9 +747,9 @@ impl Serialize for SigningKey {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(&self.secret_key)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -757,50 +757,50 @@ impl<'d> Deserialize<'d> for SigningKey {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'d>,
-    {
-        struct SigningKeyVisitor;
+    { unreachable!() 
 
-        impl<'de> serde::de::Visitor<'de> for SigningKeyVisitor {
-            type Value = SigningKey;
 
-            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-                write!(formatter, concat!("An ed25519 signing (private) key"))
-            }
 
-            fn visit_bytes<E: serde::de::Error>(self, bytes: &[u8]) -> Result<Self::Value, E> {
-                SigningKey::try_from(bytes).map_err(E::custom)
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-            where
-                A: serde::de::SeqAccess<'de>,
-            {
-                let mut bytes = [0u8; 32];
-                #[allow(clippy::needless_range_loop)]
-                for i in 0..32 {
-                    bytes[i] = seq
-                        .next_element()?
-                        .ok_or_else(|| serde::de::Error::invalid_length(i, &"expected 32 bytes"))?;
-                }
 
-                let remaining = (0..)
-                    .map(|_| seq.next_element::<u8>())
-                    .take_while(|el| matches!(el, Ok(Some(_))))
-                    .count();
 
-                if remaining > 0 {
-                    return Err(serde::de::Error::invalid_length(
-                        32 + remaining,
-                        &"expected 32 bytes",
-                    ));
-                }
 
-                Ok(SigningKey::from(bytes))
-            }
-        }
 
-        deserializer.deserialize_bytes(SigningKeyVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The spec-compliant way to define an expanded secret key. This computes `SHA512(sk)`, clamps the

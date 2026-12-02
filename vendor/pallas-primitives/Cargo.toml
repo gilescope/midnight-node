@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "pallas-primitives"
 version = "0.33.0"
@@ -21,7 +21,6 @@ authors = [
     "Santiago Carmuega <santiago@carmuega.me>",
     "Lucas Rosa <x@rvcas.dev>",
 ]
-build = false
 autolib = false
 description = "Ledger primitives and cbor codec for the different Cardano eras"
 homepage = "https://github.com/txpipe/pallas"
@@ -39,7 +38,6 @@ json = [
 
 [lib]
 name = "pallas_primitives"
-path = "src/lib.rs"
 
 [dependencies.base58]
 version = "0.2.0"

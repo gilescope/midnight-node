@@ -1,15 +1,15 @@
 use crate::locales::{Data, EN};
-use crate::{Dummy, Faker};
+use crate::{Dummy, Fake, Faker};
 use rand::seq::SliceRandom;
 use rand::Rng;
 use std::path::PathBuf;
 
-
-
-
-
-
-
+static DEFAULT_PATH_FAKER: PathFaker = PathFaker {
+    root_dirs: EN::PATH_ROOT_DIRS,
+    segments: EN::PATH_SEGMENTS,
+    extensions: EN::PATH_EXTENSIONS,
+    max_level: 3,
+};
 
 impl Dummy<Faker> for PathBuf {
     #[inline]

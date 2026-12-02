@@ -390,8 +390,8 @@ fn compute_pc<R: Reader>(pc: &R, bytecode: &R, offset: i16) -> Result<R> { unrea
 
 }
 
-fn generic_type<O: ReaderOffset>() -> UnitOffset<O> {
-    UnitOffset(O::from_u64(0).unwrap())
+fn generic_type<O: ReaderOffset>() -> UnitOffset<O> { unreachable!() 
+
 }
 
 impl<R, Offset> Operation<R, Offset>
@@ -407,409 +407,409 @@ where
     /// `bytes` points to a the operation to decode.  It should point into
     /// the same array as `bytecode`, which should be the entire
     /// expression.
-    pub fn parse(bytes: &mut R, encoding: Encoding) -> Result<Operation<R, Offset>> {
-        let opcode = bytes.read_u8()?;
-        let name = constants::DwOp(opcode);
-        match name {
-            constants::DW_OP_addr => {
-                let address = bytes.read_address(encoding.address_size)?;
-                Ok(Operation::Address { address })
-            }
-            constants::DW_OP_deref => Ok(Operation::Deref {
-                base_type: generic_type(),
-                size: encoding.address_size,
-                space: false,
-            }),
-            constants::DW_OP_const1u => {
-                let value = bytes.read_u8()?;
-                Ok(Operation::UnsignedConstant {
-                    value: u64::from(value),
-                })
-            }
-            constants::DW_OP_const1s => {
-                let value = bytes.read_i8()?;
-                Ok(Operation::SignedConstant {
-                    value: i64::from(value),
-                })
-            }
-            constants::DW_OP_const2u => {
-                let value = bytes.read_u16()?;
-                Ok(Operation::UnsignedConstant {
-                    value: u64::from(value),
-                })
-            }
-            constants::DW_OP_const2s => {
-                let value = bytes.read_i16()?;
-                Ok(Operation::SignedConstant {
-                    value: i64::from(value),
-                })
-            }
-            constants::DW_OP_const4u => {
-                let value = bytes.read_u32()?;
-                Ok(Operation::UnsignedConstant {
-                    value: u64::from(value),
-                })
-            }
-            constants::DW_OP_const4s => {
-                let value = bytes.read_i32()?;
-                Ok(Operation::SignedConstant {
-                    value: i64::from(value),
-                })
-            }
-            constants::DW_OP_const8u => {
-                let value = bytes.read_u64()?;
-                Ok(Operation::UnsignedConstant { value })
-            }
-            constants::DW_OP_const8s => {
-                let value = bytes.read_i64()?;
-                Ok(Operation::SignedConstant { value })
-            }
-            constants::DW_OP_constu => {
-                let value = bytes.read_uleb128()?;
-                Ok(Operation::UnsignedConstant { value })
-            }
-            constants::DW_OP_consts => {
-                let value = bytes.read_sleb128()?;
-                Ok(Operation::SignedConstant { value })
-            }
-            constants::DW_OP_dup => Ok(Operation::Pick { index: 0 }),
-            constants::DW_OP_drop => Ok(Operation::Drop),
-            constants::DW_OP_over => Ok(Operation::Pick { index: 1 }),
-            constants::DW_OP_pick => {
-                let value = bytes.read_u8()?;
-                Ok(Operation::Pick { index: value })
-            }
-            constants::DW_OP_swap => Ok(Operation::Swap),
-            constants::DW_OP_rot => Ok(Operation::Rot),
-            constants::DW_OP_xderef => Ok(Operation::Deref {
-                base_type: generic_type(),
-                size: encoding.address_size,
-                space: true,
-            }),
-            constants::DW_OP_abs => Ok(Operation::Abs),
-            constants::DW_OP_and => Ok(Operation::And),
-            constants::DW_OP_div => Ok(Operation::Div),
-            constants::DW_OP_minus => Ok(Operation::Minus),
-            constants::DW_OP_mod => Ok(Operation::Mod),
-            constants::DW_OP_mul => Ok(Operation::Mul),
-            constants::DW_OP_neg => Ok(Operation::Neg),
-            constants::DW_OP_not => Ok(Operation::Not),
-            constants::DW_OP_or => Ok(Operation::Or),
-            constants::DW_OP_plus => Ok(Operation::Plus),
-            constants::DW_OP_plus_uconst => {
-                let value = bytes.read_uleb128()?;
-                Ok(Operation::PlusConstant { value })
-            }
-            constants::DW_OP_shl => Ok(Operation::Shl),
-            constants::DW_OP_shr => Ok(Operation::Shr),
-            constants::DW_OP_shra => Ok(Operation::Shra),
-            constants::DW_OP_xor => Ok(Operation::Xor),
-            constants::DW_OP_bra => {
-                let target = bytes.read_i16()?;
-                Ok(Operation::Bra { target })
-            }
-            constants::DW_OP_eq => Ok(Operation::Eq),
-            constants::DW_OP_ge => Ok(Operation::Ge),
-            constants::DW_OP_gt => Ok(Operation::Gt),
-            constants::DW_OP_le => Ok(Operation::Le),
-            constants::DW_OP_lt => Ok(Operation::Lt),
-            constants::DW_OP_ne => Ok(Operation::Ne),
-            constants::DW_OP_skip => {
-                let target = bytes.read_i16()?;
-                Ok(Operation::Skip { target })
-            }
-            constants::DW_OP_lit0
-            | constants::DW_OP_lit1
-            | constants::DW_OP_lit2
-            | constants::DW_OP_lit3
-            | constants::DW_OP_lit4
-            | constants::DW_OP_lit5
-            | constants::DW_OP_lit6
-            | constants::DW_OP_lit7
-            | constants::DW_OP_lit8
-            | constants::DW_OP_lit9
-            | constants::DW_OP_lit10
-            | constants::DW_OP_lit11
-            | constants::DW_OP_lit12
-            | constants::DW_OP_lit13
-            | constants::DW_OP_lit14
-            | constants::DW_OP_lit15
-            | constants::DW_OP_lit16
-            | constants::DW_OP_lit17
-            | constants::DW_OP_lit18
-            | constants::DW_OP_lit19
-            | constants::DW_OP_lit20
-            | constants::DW_OP_lit21
-            | constants::DW_OP_lit22
-            | constants::DW_OP_lit23
-            | constants::DW_OP_lit24
-            | constants::DW_OP_lit25
-            | constants::DW_OP_lit26
-            | constants::DW_OP_lit27
-            | constants::DW_OP_lit28
-            | constants::DW_OP_lit29
-            | constants::DW_OP_lit30
-            | constants::DW_OP_lit31 => Ok(Operation::UnsignedConstant {
-                value: (opcode - constants::DW_OP_lit0.0).into(),
-            }),
-            constants::DW_OP_reg0
-            | constants::DW_OP_reg1
-            | constants::DW_OP_reg2
-            | constants::DW_OP_reg3
-            | constants::DW_OP_reg4
-            | constants::DW_OP_reg5
-            | constants::DW_OP_reg6
-            | constants::DW_OP_reg7
-            | constants::DW_OP_reg8
-            | constants::DW_OP_reg9
-            | constants::DW_OP_reg10
-            | constants::DW_OP_reg11
-            | constants::DW_OP_reg12
-            | constants::DW_OP_reg13
-            | constants::DW_OP_reg14
-            | constants::DW_OP_reg15
-            | constants::DW_OP_reg16
-            | constants::DW_OP_reg17
-            | constants::DW_OP_reg18
-            | constants::DW_OP_reg19
-            | constants::DW_OP_reg20
-            | constants::DW_OP_reg21
-            | constants::DW_OP_reg22
-            | constants::DW_OP_reg23
-            | constants::DW_OP_reg24
-            | constants::DW_OP_reg25
-            | constants::DW_OP_reg26
-            | constants::DW_OP_reg27
-            | constants::DW_OP_reg28
-            | constants::DW_OP_reg29
-            | constants::DW_OP_reg30
-            | constants::DW_OP_reg31 => Ok(Operation::Register {
-                register: Register((opcode - constants::DW_OP_reg0.0).into()),
-            }),
-            constants::DW_OP_breg0
-            | constants::DW_OP_breg1
-            | constants::DW_OP_breg2
-            | constants::DW_OP_breg3
-            | constants::DW_OP_breg4
-            | constants::DW_OP_breg5
-            | constants::DW_OP_breg6
-            | constants::DW_OP_breg7
-            | constants::DW_OP_breg8
-            | constants::DW_OP_breg9
-            | constants::DW_OP_breg10
-            | constants::DW_OP_breg11
-            | constants::DW_OP_breg12
-            | constants::DW_OP_breg13
-            | constants::DW_OP_breg14
-            | constants::DW_OP_breg15
-            | constants::DW_OP_breg16
-            | constants::DW_OP_breg17
-            | constants::DW_OP_breg18
-            | constants::DW_OP_breg19
-            | constants::DW_OP_breg20
-            | constants::DW_OP_breg21
-            | constants::DW_OP_breg22
-            | constants::DW_OP_breg23
-            | constants::DW_OP_breg24
-            | constants::DW_OP_breg25
-            | constants::DW_OP_breg26
-            | constants::DW_OP_breg27
-            | constants::DW_OP_breg28
-            | constants::DW_OP_breg29
-            | constants::DW_OP_breg30
-            | constants::DW_OP_breg31 => {
-                let value = bytes.read_sleb128()?;
-                Ok(Operation::RegisterOffset {
-                    register: Register((opcode - constants::DW_OP_breg0.0).into()),
-                    offset: value,
-                    base_type: generic_type(),
-                })
-            }
-            constants::DW_OP_regx => {
-                let register = bytes.read_uleb128().and_then(Register::from_u64)?;
-                Ok(Operation::Register { register })
-            }
-            constants::DW_OP_fbreg => {
-                let value = bytes.read_sleb128()?;
-                Ok(Operation::FrameOffset { offset: value })
-            }
-            constants::DW_OP_bregx => {
-                let register = bytes.read_uleb128().and_then(Register::from_u64)?;
-                let offset = bytes.read_sleb128()?;
-                Ok(Operation::RegisterOffset {
-                    register,
-                    offset,
-                    base_type: generic_type(),
-                })
-            }
-            constants::DW_OP_piece => {
-                let size = bytes.read_uleb128()?;
-                Ok(Operation::Piece {
-                    size_in_bits: 8 * size,
-                    bit_offset: None,
-                })
-            }
-            constants::DW_OP_deref_size => {
-                let size = bytes.read_u8()?;
-                Ok(Operation::Deref {
-                    base_type: generic_type(),
-                    size,
-                    space: false,
-                })
-            }
-            constants::DW_OP_xderef_size => {
-                let size = bytes.read_u8()?;
-                Ok(Operation::Deref {
-                    base_type: generic_type(),
-                    size,
-                    space: true,
-                })
-            }
-            constants::DW_OP_nop => Ok(Operation::Nop),
-            constants::DW_OP_push_object_address => Ok(Operation::PushObjectAddress),
-            constants::DW_OP_call2 => {
-                let value = bytes.read_u16().map(R::Offset::from_u16)?;
-                Ok(Operation::Call {
-                    offset: DieReference::UnitRef(UnitOffset(value)),
-                })
-            }
-            constants::DW_OP_call4 => {
-                let value = bytes.read_u32().map(R::Offset::from_u32)?;
-                Ok(Operation::Call {
-                    offset: DieReference::UnitRef(UnitOffset(value)),
-                })
-            }
-            constants::DW_OP_call_ref => {
-                let value = bytes.read_offset(encoding.format)?;
-                Ok(Operation::Call {
-                    offset: DieReference::DebugInfoRef(DebugInfoOffset(value)),
-                })
-            }
-            constants::DW_OP_form_tls_address | constants::DW_OP_GNU_push_tls_address => {
-                Ok(Operation::TLS)
-            }
-            constants::DW_OP_call_frame_cfa => Ok(Operation::CallFrameCFA),
-            constants::DW_OP_bit_piece => {
-                let size = bytes.read_uleb128()?;
-                let offset = bytes.read_uleb128()?;
-                Ok(Operation::Piece {
-                    size_in_bits: size,
-                    bit_offset: Some(offset),
-                })
-            }
-            constants::DW_OP_implicit_value => {
-                let len = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                let data = bytes.split(len)?;
-                Ok(Operation::ImplicitValue { data })
-            }
-            constants::DW_OP_stack_value => Ok(Operation::StackValue),
-            constants::DW_OP_implicit_pointer | constants::DW_OP_GNU_implicit_pointer => {
-                let value = if encoding.version == 2 {
-                    bytes
-                        .read_address(encoding.address_size)
-                        .and_then(Offset::from_u64)?
-                } else {
-                    bytes.read_offset(encoding.format)?
-                };
-                let byte_offset = bytes.read_sleb128()?;
-                Ok(Operation::ImplicitPointer {
-                    value: DebugInfoOffset(value),
-                    byte_offset,
-                })
-            }
-            constants::DW_OP_addrx | constants::DW_OP_GNU_addr_index => {
-                let index = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                Ok(Operation::AddressIndex {
-                    index: DebugAddrIndex(index),
-                })
-            }
-            constants::DW_OP_constx | constants::DW_OP_GNU_const_index => {
-                let index = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                Ok(Operation::ConstantIndex {
-                    index: DebugAddrIndex(index),
-                })
-            }
-            constants::DW_OP_entry_value | constants::DW_OP_GNU_entry_value => {
-                let len = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                let expression = bytes.split(len)?;
-                Ok(Operation::EntryValue { expression })
-            }
-            constants::DW_OP_GNU_parameter_ref => {
-                let value = bytes.read_u32().map(R::Offset::from_u32)?;
-                Ok(Operation::ParameterRef {
-                    offset: UnitOffset(value),
-                })
-            }
-            constants::DW_OP_const_type | constants::DW_OP_GNU_const_type => {
-                let base_type = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                let len = bytes.read_u8()?;
-                let value = bytes.split(R::Offset::from_u8(len))?;
-                Ok(Operation::TypedLiteral {
-                    base_type: UnitOffset(base_type),
-                    value,
-                })
-            }
-            constants::DW_OP_regval_type | constants::DW_OP_GNU_regval_type => {
-                let register = bytes.read_uleb128().and_then(Register::from_u64)?;
-                let base_type = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                Ok(Operation::RegisterOffset {
-                    register,
-                    offset: 0,
-                    base_type: UnitOffset(base_type),
-                })
-            }
-            constants::DW_OP_deref_type | constants::DW_OP_GNU_deref_type => {
-                let size = bytes.read_u8()?;
-                let base_type = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                Ok(Operation::Deref {
-                    base_type: UnitOffset(base_type),
-                    size,
-                    space: false,
-                })
-            }
-            constants::DW_OP_xderef_type => {
-                let size = bytes.read_u8()?;
-                let base_type = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                Ok(Operation::Deref {
-                    base_type: UnitOffset(base_type),
-                    size,
-                    space: true,
-                })
-            }
-            constants::DW_OP_convert | constants::DW_OP_GNU_convert => {
-                let base_type = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                Ok(Operation::Convert {
-                    base_type: UnitOffset(base_type),
-                })
-            }
-            constants::DW_OP_reinterpret | constants::DW_OP_GNU_reinterpret => {
-                let base_type = bytes.read_uleb128().and_then(R::Offset::from_u64)?;
-                Ok(Operation::Reinterpret {
-                    base_type: UnitOffset(base_type),
-                })
-            }
-            constants::DW_OP_WASM_location => match bytes.read_u8()? {
-                0x0 => {
-                    let index = bytes.read_uleb128_u32()?;
-                    Ok(Operation::WasmLocal { index })
-                }
-                0x1 => {
-                    let index = bytes.read_uleb128_u32()?;
-                    Ok(Operation::WasmGlobal { index })
-                }
-                0x2 => {
-                    let index = bytes.read_uleb128_u32()?;
-                    Ok(Operation::WasmStack { index })
-                }
-                0x3 => {
-                    let index = bytes.read_u32()?;
-                    Ok(Operation::WasmGlobal { index })
-                }
-                _ => Err(Error::InvalidExpression(name)),
-            },
-            _ => Err(Error::InvalidExpression(name)),
-        }
-    }
+    pub fn parse(bytes: &mut R, encoding: Encoding) -> Result<Operation<R, Offset>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]

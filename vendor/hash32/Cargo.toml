@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "hash32"
 version = "0.2.1"
 authors = ["Jorge Aparicio <jorge@japaric.io>"]
@@ -28,3 +28,6 @@ version = "1.2.2"
 default-features = false
 [dev-dependencies.hash32-derive]
 version = "0.1.0"
+
+[lib]
+path = "src/lib.rs"

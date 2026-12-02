@@ -61,39 +61,39 @@ use once_cell::sync::Lazy;
 struct LookupTable([ProjectivePoint; 8]);
 
 impl From<&ProjectivePoint> for LookupTable {
-    fn from(p: &ProjectivePoint) -> Self {
-        let mut points = [*p; 8];
-        for j in 0..7 {
-            points[j + 1] = p + &points[j];
-        }
-        LookupTable(points)
-    }
+    fn from(p: &ProjectivePoint) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl LookupTable {
     /// Given -8 <= x <= 8, returns x * p in constant time.
-    fn select(&self, x: i8) -> ProjectivePoint {
-        debug_assert!(x >= -8);
-        debug_assert!(x <= 8);
+    fn select(&self, x: i8) -> ProjectivePoint { unreachable!() 
 
-        // Compute xabs = |x|
-        let xmask = x >> 7;
-        let xabs = (x + xmask) ^ xmask;
 
-        // Get an array element in constant time
-        let mut t = ProjectivePoint::IDENTITY;
-        for j in 1..9 {
-            let c = (xabs as u8).ct_eq(&(j as u8));
-            t.conditional_assign(&self.0[j - 1], c);
-        }
-        // Now t == |x| * p.
 
-        let neg_mask = Choice::from((xmask & 1) as u8);
-        t.conditional_assign(&-t, neg_mask);
-        // Now t == x * p.
 
-        t
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 const MINUS_LAMBDA: Scalar = Scalar::from_bytes_unchecked(&[
@@ -227,14 +227,14 @@ const G2: Scalar = Scalar::from_bytes_unchecked(&[
  */
 
 /// Find r1 and r2 given k, such that r1 + r2 * lambda == k mod n.
-fn decompose_scalar(k: &Scalar) -> (Scalar, Scalar) {
-    // these _vartime calls are constant time since the shift amount is constant
-    let c1 = WideScalar::mul_shift_vartime(k, &G1, 384) * MINUS_B1;
-    let c2 = WideScalar::mul_shift_vartime(k, &G2, 384) * MINUS_B2;
-    let r2 = c1 + c2;
-    let r1 = k + r2 * MINUS_LAMBDA;
+fn decompose_scalar(k: &Scalar) -> (Scalar, Scalar) { unreachable!() 
 
-    (r1, r2)
+
+
+
+
+
+
 }
 
 // This needs to be an object to have Default implemented for it
@@ -248,118 +248,118 @@ impl<const D: usize> Radix16Decomposition<D> {
     /// `[a_0, ..., a_D]` such that `sum(a_j * 2^(j * 4)) == x`,
     /// and `-8 <= a_j <= 7`.
     /// Assumes `x < 2^(4*(D-1))`.
-    fn new(x: &Scalar) -> Self {
-        debug_assert!((x >> (4 * (D - 1))).is_zero().unwrap_u8() == 1);
+    fn new(x: &Scalar) -> Self { unreachable!() 
 
-        // The resulting decomposition can be negative, so, despite the limit on `x`,
-        // we need an additional byte to store the carry.
-        let mut output = [0i8; D];
 
-        // Step 1: change radix.
-        // Convert from radix 256 (bytes) to radix 16 (nibbles)
-        let bytes = x.to_bytes();
-        for i in 0..(D - 1) / 2 {
-            output[2 * i] = (bytes[31 - i] & 0xf) as i8;
-            output[2 * i + 1] = ((bytes[31 - i] >> 4) & 0xf) as i8;
-        }
 
-        // Step 2: recenter coefficients from [0,16) to [-8,8)
-        for i in 0..(D - 1) {
-            let carry = (output[i] + 8) >> 4;
-            output[i] -= carry << 4;
-            output[i + 1] += carry;
-        }
 
-        Self(output)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const D: usize> Default for Radix16Decomposition<D> {
-    fn default() -> Self {
-        Self([0i8; D])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize> LinearCombination<[(ProjectivePoint, Scalar); N]> for ProjectivePoint {
-    fn lincomb_ext(points_and_scalars: &[(ProjectivePoint, Scalar); N]) -> Self {
-        let mut tables = [(LookupTable::default(), LookupTable::default()); N];
-        let mut digits = [(
-            Radix16Decomposition::<33>::default(),
-            Radix16Decomposition::<33>::default(),
-        ); N];
+    fn lincomb_ext(points_and_scalars: &[(ProjectivePoint, Scalar); N]) -> Self { unreachable!() 
 
-        lincomb(points_and_scalars, &mut tables, &mut digits)
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl LinearCombination<[(ProjectivePoint, Scalar)]> for ProjectivePoint {
-    fn lincomb_ext(points_and_scalars: &[(ProjectivePoint, Scalar)]) -> Self {
-        let mut tables =
-            vec![(LookupTable::default(), LookupTable::default()); points_and_scalars.len()];
-        let mut digits = vec![
-            (
-                Radix16Decomposition::<33>::default(),
-                Radix16Decomposition::<33>::default(),
-            );
-            points_and_scalars.len()
-        ];
+    fn lincomb_ext(points_and_scalars: &[(ProjectivePoint, Scalar)]) -> Self { unreachable!() 
 
-        lincomb(points_and_scalars, &mut tables, &mut digits)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn lincomb(
     xks: &[(ProjectivePoint, Scalar)],
     tables: &mut [(LookupTable, LookupTable)],
     digits: &mut [(Radix16Decomposition<33>, Radix16Decomposition<33>)],
-) -> ProjectivePoint {
-    xks.iter().enumerate().for_each(|(i, (x, k))| {
-        let (r1, r2) = decompose_scalar(k);
-        let x_beta = x.endomorphism();
-        let (r1_sign, r2_sign) = (r1.is_high(), r2.is_high());
+) -> ProjectivePoint { unreachable!() 
 
-        let (r1_c, r2_c) = (
-            Scalar::conditional_select(&r1, &-r1, r1_sign),
-            Scalar::conditional_select(&r2, &-r2, r2_sign),
-        );
 
-        tables[i] = (
-            LookupTable::from(&ProjectivePoint::conditional_select(x, &-*x, r1_sign)),
-            LookupTable::from(&ProjectivePoint::conditional_select(
-                &x_beta, &-x_beta, r2_sign,
-            )),
-        );
 
-        digits[i] = (
-            Radix16Decomposition::<33>::new(&r1_c),
-            Radix16Decomposition::<33>::new(&r2_c),
-        )
-    });
 
-    let mut acc = ProjectivePoint::IDENTITY;
-    for component in 0..xks.len() {
-        let (digit1, digit2) = digits[component];
-        let (table1, table2) = tables[component];
 
-        acc += &table1.select(digit1.0[32]);
-        acc += &table2.select(digit2.0[32]);
-    }
 
-    for i in (0..32).rev() {
-        for _j in 0..4 {
-            acc = acc.double();
-        }
 
-        for component in 0..xks.len() {
-            let (digit1, digit2) = digits[component];
-            let (table1, table2) = tables[component];
 
-            acc += &table1.select(digit1.0[i]);
-            acc += &table2.select(digit2.0[i]);
-        }
-    }
-    acc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Lazily computed basepoint table.
@@ -367,46 +367,46 @@ fn lincomb(
 static GEN_LOOKUP_TABLE: Lazy<[LookupTable; 33]> = Lazy::new(precompute_gen_lookup_table);
 
 #[cfg(feature = "precomputed-tables")]
-fn precompute_gen_lookup_table() -> [LookupTable; 33] {
-    let mut gen = ProjectivePoint::GENERATOR;
-    let mut res = [LookupTable::default(); 33];
+fn precompute_gen_lookup_table() -> [LookupTable; 33] { unreachable!() 
 
-    for i in 0..33 {
-        res[i] = LookupTable::from(&gen);
-        // We are storing tables spaced by two radix steps,
-        // to decrease the size of the precomputed data.
-        for _ in 0..8 {
-            gen = gen.double();
-        }
-    }
-    res
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl MulByGenerator for ProjectivePoint {
     /// Calculates `k * G`, where `G` is the generator.
     #[cfg(not(feature = "precomputed-tables"))]
-    fn mul_by_generator(k: &Scalar) -> ProjectivePoint {
-        ProjectivePoint::GENERATOR * k
-    }
+    fn mul_by_generator(k: &Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 
     /// Calculates `k * G`, where `G` is the generator.
     #[cfg(feature = "precomputed-tables")]
-    fn mul_by_generator(k: &Scalar) -> ProjectivePoint {
-        let digits = Radix16Decomposition::<65>::new(k);
-        let table = *GEN_LOOKUP_TABLE;
-        let mut acc = table[32].select(digits.0[64]);
-        let mut acc2 = ProjectivePoint::IDENTITY;
-        for i in (0..32).rev() {
-            acc2 += &table[i].select(digits.0[i * 2 + 1]);
-            acc += &table[i].select(digits.0[i * 2]);
-        }
-        // This is the price of halving the precomputed table size (from 60kb to 30kb)
-        // The performance hit is minor, about 3%.
-        for _ in 0..4 {
-            acc2 = acc2.double();
-        }
-        acc + acc2
-    }
+    fn mul_by_generator(k: &Scalar) -> ProjectivePoint { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline(always)]
@@ -417,37 +417,37 @@ fn mul(x: &ProjectivePoint, k: &Scalar) -> ProjectivePoint {
 impl Mul<Scalar> for ProjectivePoint {
     type Output = ProjectivePoint;
 
-    fn mul(self, other: Scalar) -> ProjectivePoint {
-        mul(&self, &other)
-    }
+    fn mul(self, other: Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Mul<&Scalar> for &ProjectivePoint {
     type Output = ProjectivePoint;
 
-    fn mul(self, other: &Scalar) -> ProjectivePoint {
-        mul(self, other)
-    }
+    fn mul(self, other: &Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Mul<&Scalar> for ProjectivePoint {
     type Output = ProjectivePoint;
 
-    fn mul(self, other: &Scalar) -> ProjectivePoint {
-        mul(&self, other)
-    }
+    fn mul(self, other: &Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl MulAssign<Scalar> for ProjectivePoint {
-    fn mul_assign(&mut self, rhs: Scalar) {
-        *self = mul(self, &rhs);
-    }
+    fn mul_assign(&mut self, rhs: Scalar) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Scalar> for ProjectivePoint {
-    fn mul_assign(&mut self, rhs: &Scalar) {
-        *self = mul(self, rhs);
-    }
+    fn mul_assign(&mut self, rhs: &Scalar) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

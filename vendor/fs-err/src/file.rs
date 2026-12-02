@@ -35,13 +35,13 @@ impl File {
     pub fn open<P>(path: P) -> Result<Self, io::Error>
     where
         P: Into<PathBuf>,
-    {
-        let path = path.into();
-        match open(&path) {
-            Ok(file) => Ok(File::from_parts(file, path)),
-            Err(err_gen) => Err(err_gen(path)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Opens a file in write-only mode.
     ///
@@ -49,13 +49,13 @@ impl File {
     pub fn create<P>(path: P) -> Result<Self, io::Error>
     where
         P: Into<PathBuf>,
-    {
-        let path = path.into();
-        match create(&path) {
-            Ok(file) => Ok(File::from_parts(file, path)),
-            Err(err_gen) => Err(err_gen(path)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Wrapper for [`OpenOptions::open`](https://doc.rust-lang.org/stable/std/fs/struct.OpenOptions.html#method.open).
     ///
@@ -76,62 +76,62 @@ impl File {
     /// Attempts to sync all OS-internal metadata to disk.
     ///
     /// Wrapper for [`File::sync_all`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.sync_all).
-    pub fn sync_all(&self) -> Result<(), io::Error> {
-        self.file
-            .sync_all()
-            .map_err(|source| self.error(source, ErrorKind::SyncFile))
-    }
+    pub fn sync_all(&self) -> Result<(), io::Error> { unreachable!() 
+
+
+
+}
 
     /// This function is similar to [`sync_all`], except that it might not synchronize file metadata to the filesystem.
     ///
     /// Wrapper for [`File::sync_data`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.sync_data).
-    pub fn sync_data(&self) -> Result<(), io::Error> {
-        self.file
-            .sync_data()
-            .map_err(|source| self.error(source, ErrorKind::SyncFile))
-    }
+    pub fn sync_data(&self) -> Result<(), io::Error> { unreachable!() 
+
+
+
+}
 
     /// Truncates or extends the underlying file, updating the size of this file to become `size`.
     ///
     /// Wrapper for [`File::set_len`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.set_len).
-    pub fn set_len(&self, size: u64) -> Result<(), io::Error> {
-        self.file
-            .set_len(size)
-            .map_err(|source| self.error(source, ErrorKind::SetLen))
-    }
+    pub fn set_len(&self, size: u64) -> Result<(), io::Error> { unreachable!() 
+
+
+
+}
 
     /// Queries metadata about the underlying file.
     ///
     /// Wrapper for [`File::metadata`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.metadata).
-    pub fn metadata(&self) -> Result<fs::Metadata, io::Error> {
-        self.file
-            .metadata()
-            .map_err(|source| self.error(source, ErrorKind::Metadata))
-    }
+    pub fn metadata(&self) -> Result<fs::Metadata, io::Error> { unreachable!() 
+
+
+
+}
 
     /// Creates a new `File` instance that shares the same underlying file handle as the
     /// existing `File` instance. Reads, writes, and seeks will affect both `File`
     /// instances simultaneously.
     ///
     /// Wrapper for [`File::try_clone`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.try_clone).
-    pub fn try_clone(&self) -> Result<Self, io::Error> {
-        self.file
-            .try_clone()
-            .map(|file| File {
-                file,
-                path: self.path.clone(),
-            })
-            .map_err(|source| self.error(source, ErrorKind::Clone))
-    }
+    pub fn try_clone(&self) -> Result<Self, io::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Changes the permissions on the underlying file.
     ///
     /// Wrapper for [`File::set_permissions`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.set_permissions).
-    pub fn set_permissions(&self, perm: fs::Permissions) -> Result<(), io::Error> {
-        self.file
-            .set_permissions(perm)
-            .map_err(|source| self.error(source, ErrorKind::SetPermissions))
-    }
+    pub fn set_permissions(&self, perm: fs::Permissions) -> Result<(), io::Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Methods added by fs-err that are not available on
@@ -151,16 +151,16 @@ impl File {
     }
 
     /// Extract the raw file and its path from this [`File`](struct.File.html)
-    pub fn into_parts(self) -> (fs::File, PathBuf) {
-        (self.file, self.path)
-    }
+    pub fn into_parts(self) -> (fs::File, PathBuf) { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying [`std::fs::File`][std::fs::File].
     ///
     /// [std::fs::File]: https://doc.rust-lang.org/stable/std/fs/struct.File.html
-    pub fn file(&self) -> &fs::File {
-        &self.file
-    }
+    pub fn file(&self) -> &fs::File { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying [`std::fs::File`][std::fs::File].
     ///
@@ -170,104 +170,104 @@ impl File {
     }
 
     /// Returns a reference to the path that this file was created with.
-    pub fn path(&self) -> &Path {
-        &self.path
-    }
+    pub fn path(&self) -> &Path { unreachable!() 
+
+}
 
     /// Wrap the error in information specific to this `File` object.
-    fn error(&self, source: io::Error, kind: ErrorKind) -> io::Error {
-        Error::build(source, kind, &self.path)
-    }
+    fn error(&self, source: io::Error, kind: ErrorKind) -> io::Error { unreachable!() 
+
+}
 }
 
 impl Read for File {
-    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-        self.file
-            .read(buf)
-            .map_err(|source| self.error(source, ErrorKind::Read))
-    }
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> { unreachable!() 
 
-    fn read_vectored(&mut self, bufs: &mut [std::io::IoSliceMut<'_>]) -> std::io::Result<usize> {
-        self.file
-            .read_vectored(bufs)
-            .map_err(|source| self.error(source, ErrorKind::Read))
-    }
+
+
+}
+
+    fn read_vectored(&mut self, bufs: &mut [std::io::IoSliceMut<'_>]) -> std::io::Result<usize> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> Read for &'a File {
-    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-        (&self.file)
-            .read(buf)
-            .map_err(|source| self.error(source, ErrorKind::Read))
-    }
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> { unreachable!() 
 
-    fn read_vectored(&mut self, bufs: &mut [std::io::IoSliceMut<'_>]) -> std::io::Result<usize> {
-        (&self.file)
-            .read_vectored(bufs)
-            .map_err(|source| self.error(source, ErrorKind::Read))
-    }
+
+
+}
+
+    fn read_vectored(&mut self, bufs: &mut [std::io::IoSliceMut<'_>]) -> std::io::Result<usize> { unreachable!() 
+
+
+
+}
 }
 
 impl From<File> for fs::File {
-    fn from(file: File) -> Self {
-        file.into_parts().0
-    }
+    fn from(file: File) -> Self { unreachable!() 
+
+}
 }
 
 impl Seek for File {
-    fn seek(&mut self, pos: std::io::SeekFrom) -> std::io::Result<u64> {
-        self.file
-            .seek(pos)
-            .map_err(|source| self.error(source, ErrorKind::Seek))
-    }
+    fn seek(&mut self, pos: std::io::SeekFrom) -> std::io::Result<u64> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> Seek for &'a File {
-    fn seek(&mut self, pos: std::io::SeekFrom) -> std::io::Result<u64> {
-        (&self.file)
-            .seek(pos)
-            .map_err(|source| self.error(source, ErrorKind::Seek))
-    }
+    fn seek(&mut self, pos: std::io::SeekFrom) -> std::io::Result<u64> { unreachable!() 
+
+
+
+}
 }
 
 impl Write for File {
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        self.file
-            .write(buf)
-            .map_err(|source| self.error(source, ErrorKind::Write))
-    }
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
 
-    fn write_vectored(&mut self, bufs: &[std::io::IoSlice<'_>]) -> std::io::Result<usize> {
-        self.file
-            .write_vectored(bufs)
-            .map_err(|source| self.error(source, ErrorKind::Write))
-    }
 
-    fn flush(&mut self) -> std::io::Result<()> {
-        self.file
-            .flush()
-            .map_err(|source| self.error(source, ErrorKind::Flush))
-    }
+
+}
+
+    fn write_vectored(&mut self, bufs: &[std::io::IoSlice<'_>]) -> std::io::Result<usize> { unreachable!() 
+
+
+
+}
+
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> Write for &'a File {
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        (&self.file)
-            .write(buf)
-            .map_err(|source| self.error(source, ErrorKind::Write))
-    }
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
 
-    fn write_vectored(&mut self, bufs: &[std::io::IoSlice<'_>]) -> std::io::Result<usize> {
-        (&self.file)
-            .write_vectored(bufs)
-            .map_err(|source| self.error(source, ErrorKind::Write))
-    }
 
-    fn flush(&mut self) -> std::io::Result<()> {
-        (&self.file)
-            .flush()
-            .map_err(|source| self.error(source, ErrorKind::Flush))
-    }
+
+}
+
+    fn write_vectored(&mut self, bufs: &[std::io::IoSlice<'_>]) -> std::io::Result<usize> { unreachable!() 
+
+
+
+}
+
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(unix)]

@@ -284,9 +284,9 @@ pub trait ClientCertVerifier: Debug + Send + Sync {
 pub struct NoClientAuth;
 
 impl ClientCertVerifier for NoClientAuth {
-    fn offer_client_auth(&self) -> bool {
-        false
-    }
+    fn offer_client_auth(&self) -> bool { unreachable!() 
+
+}
 
     fn root_hint_subjects(&self) -> &[DistinguishedName] { unreachable!() 
 

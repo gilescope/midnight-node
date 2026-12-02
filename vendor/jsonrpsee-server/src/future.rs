@@ -85,9 +85,9 @@ impl ServerHandle {
 	}
 
 	/// Wait for the server to stop.
-	pub async fn stopped(self) {
-		self.0.closed().await
-	}
+	pub async fn stopped(self) { unreachable!() 
+
+}
 
 	/// Check if the server has been stopped.
 	pub fn is_stopped(&self) -> bool { unreachable!() 

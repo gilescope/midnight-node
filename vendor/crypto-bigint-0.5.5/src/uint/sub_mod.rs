@@ -52,11 +52,11 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 impl<const LIMBS: usize> SubMod for Uint<LIMBS> {
     type Output = Self;
 
-    fn sub_mod(&self, rhs: &Self, p: &Self) -> Self {
-        debug_assert!(self < p);
-        debug_assert!(rhs < p);
-        self.sub_mod(rhs, p)
-    }
+    fn sub_mod(&self, rhs: &Self, p: &Self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(all(test, feature = "rand"))]

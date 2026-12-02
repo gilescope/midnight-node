@@ -195,36 +195,36 @@ pub enum ConsensusLog<N: Codec> {
 
 impl<N: Codec> ConsensusLog<N> {
 	/// Try to cast the log entry as a contained signal.
-	pub fn try_into_change(self) -> Option<ScheduledChange<N>> {
-		match self {
-			ConsensusLog::ScheduledChange(change) => Some(change),
-			_ => None,
-		}
-	}
+	pub fn try_into_change(self) -> Option<ScheduledChange<N>> { unreachable!() 
+
+
+
+
+}
 
 	/// Try to cast the log entry as a contained forced signal.
-	pub fn try_into_forced_change(self) -> Option<(N, ScheduledChange<N>)> {
-		match self {
-			ConsensusLog::ForcedChange(median, change) => Some((median, change)),
-			_ => None,
-		}
-	}
+	pub fn try_into_forced_change(self) -> Option<(N, ScheduledChange<N>)> { unreachable!() 
+
+
+
+
+}
 
 	/// Try to cast the log entry as a contained pause signal.
-	pub fn try_into_pause(self) -> Option<N> {
-		match self {
-			ConsensusLog::Pause(delay) => Some(delay),
-			_ => None,
-		}
-	}
+	pub fn try_into_pause(self) -> Option<N> { unreachable!() 
+
+
+
+
+}
 
 	/// Try to cast the log entry as a contained resume signal.
-	pub fn try_into_resume(self) -> Option<N> {
-		match self {
-			ConsensusLog::Resume(delay) => Some(delay),
-			_ => None,
-		}
-	}
+	pub fn try_into_resume(self) -> Option<N> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Proof of voter misbehavior on a given set id. Misbehavior/equivocation in
@@ -349,49 +349,49 @@ pub fn check_equivocation_proof<H, N>(report: EquivocationProof<H, N>) -> bool
 where
 	H: Clone + Encode + PartialEq,
 	N: Clone + Encode + PartialEq,
-{
-	// NOTE: the bare `Prevote` and `Precommit` types don't share any trait,
-	// this is implemented as a macro to avoid duplication.
-	macro_rules! check {
-		( $equivocation:expr, $message:expr ) => {
-			// if both votes have the same target the equivocation is invalid.
-			if $equivocation.first.0.target_hash == $equivocation.second.0.target_hash &&
-				$equivocation.first.0.target_number == $equivocation.second.0.target_number
-			{
-				return false;
-			}
+{ unreachable!() 
 
-			// check signatures on both votes are valid
-			let valid_first = check_message_signature(
-				&$message($equivocation.first.0),
-				&$equivocation.identity,
-				&$equivocation.first.1,
-				$equivocation.round_number,
-				report.set_id,
-			)
-			.is_valid();
 
-			let valid_second = check_message_signature(
-				&$message($equivocation.second.0),
-				&$equivocation.identity,
-				&$equivocation.second.1,
-				$equivocation.round_number,
-				report.set_id,
-			)
-			.is_valid();
 
-			return valid_first && valid_second
-		};
-	}
 
-	match report.equivocation {
-		Equivocation::Prevote(equivocation) => {
-			check!(equivocation, finality_grandpa::Message::Prevote);
-		},
-		Equivocation::Precommit(equivocation) => {
-			check!(equivocation, finality_grandpa::Message::Precommit);
-		},
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode round message localized to a given round and set id.

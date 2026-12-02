@@ -310,9 +310,9 @@ impl<T> Response<T> {
     /// assert_eq!(response.version(), Version::HTTP_11);
     /// ```
     #[inline]
-    pub fn version(&self) -> Version {
-        self.head.version
-    }
+    pub fn version(&self) -> Version { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the associated version.
     ///
@@ -399,9 +399,9 @@ impl<T> Response<T> {
     /// assert!(response.body().is_empty());
     /// ```
     #[inline]
-    pub fn body(&self) -> &T {
-        &self.body
-    }
+    pub fn body(&self) -> &T { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the associated HTTP body.
     ///
@@ -414,9 +414,9 @@ impl<T> Response<T> {
     /// assert!(!response.body().is_empty());
     /// ```
     #[inline]
-    pub fn body_mut(&mut self) -> &mut T {
-        &mut self.body
-    }
+    pub fn body_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Consumes the response, returning just the body.
     ///
@@ -482,15 +482,15 @@ impl<T: Default> Default for Response<T> {
 }
 
 impl<T: fmt::Debug> fmt::Debug for Response<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Response")
-            .field("status", &self.status())
-            .field("version", &self.version())
-            .field("headers", self.headers())
-            // omits Extensions because not useful
-            .field("body", self.body())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Parts {

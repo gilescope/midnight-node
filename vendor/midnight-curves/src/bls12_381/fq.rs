@@ -370,21 +370,21 @@ const SIZE: usize = 32;
 const REPR_SHAVE_BITS: usize = 256 - Fq::NUM_BITS as usize;
 
 impl Field for Fq {
-    fn random(mut rng: impl RngCore) -> Self {
-        loop {
-            let mut raw = [0u64; 4];
-            for int in raw.iter_mut() {
-                *int = rng.next_u64();
-            }
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-            // Mask away the unused most-significant bits.
-            raw[3] &= 0xffffffffffffffff >> REPR_SHAVE_BITS;
 
-            if let Some(scalar) = Fq::from_u64s_le(&raw).into() {
-                return scalar;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     const ZERO: Self = ZERO;
 
@@ -774,16 +774,16 @@ impl Fq {
     }
 
     // `u64s` represent a little-endian non-Montgomery form integer mod p.
-    pub fn from_u64s_le(bytes: &[u64; 4]) -> CtOption<Self> {
-        let mut raw = blst_scalar::default();
-        let mut out = blst_fr::default();
+    pub fn from_u64s_le(bytes: &[u64; 4]) -> CtOption<Self> { unreachable!() 
 
-        unsafe { blst_scalar_from_uint64(&mut raw, bytes.as_ptr()) };
-        let is_some = Choice::from(unsafe { blst_scalar_fr_check(&raw) as u8 });
-        unsafe { blst_fr_from_scalar(&mut out, &raw) };
 
-        CtOption::new(Fq(out), is_some)
-    }
+
+
+
+
+
+
+}
 
     // Returns the Jacobi symbol, where the numerator and denominator
     // are the element and the characteristic of the field, respectively.
@@ -854,23 +854,23 @@ impl Fq {
 
 impl SerdeObject for Fq {
     // This should read the internal representation directly i.e. Montgomery form.
-    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self {
-        debug_assert_eq!(bytes.len(), SIZE);
-        let bytes: [u8; SIZE] = bytes.try_into().unwrap();
-        let inner = u64s_from_bytes(&bytes);
-        Fq(blst_fr { l: inner })
-    }
+    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self { unreachable!() 
 
-    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> {
-        if bytes.len() != SIZE {
-            return None;
-        }
-        Some(Self::from_raw_bytes_unchecked(bytes))
-        // let out = Self::from_raw_bytes_unchecked(&bytes);
-        // Self::is_less_than_modulus(&out.0.l).then(|| out)
-        // Note: The [0, p-1] check is not performed, as it would require a
-        // Montgomery reduction.
-    }
+
+
+
+}
+
+    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn to_raw_bytes(&self) -> Vec<u8> { unreachable!() 
 
@@ -880,32 +880,32 @@ impl SerdeObject for Fq {
 
 }
 
-    fn read_raw_unchecked<R: std::io::Read>(reader: &mut R) -> Self {
-        let mut bytes = [0u8; SIZE];
-        reader
-            .read_exact(&mut bytes)
-            .unwrap_or_else(|_| panic!("Expected {} bytes.", SIZE));
-        Self::from_raw_bytes_unchecked(&bytes)
-    }
+    fn read_raw_unchecked<R: std::io::Read>(reader: &mut R) -> Self { unreachable!() 
 
-    fn read_raw<R: std::io::Read>(reader: &mut R) -> std::io::Result<Self> {
-        let mut bytes = [0u8; SIZE];
-        reader.read_exact(&mut bytes)?;
-        let out = Self::from_raw_bytes(&bytes);
-        use std::io::{Error, ErrorKind};
-        if let Some(out) = out {
-            Ok(out)
-        } else {
-            Err(Error::new(ErrorKind::InvalidData, "Invalid data."))
-        }
-    }
 
-    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
-        for limb in self.0.l.iter() {
-            writer.write_all(&limb.to_le_bytes())?;
-        }
-        Ok(())
-    }
+
+
+
+}
+
+    fn read_raw<R: std::io::Read>(reader: &mut R) -> std::io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

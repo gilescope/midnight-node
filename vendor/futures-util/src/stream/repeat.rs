@@ -27,8 +27,8 @@ pub struct Repeat<T> {
 pub fn repeat<T>(item: T) -> Repeat<T>
 where
     T: Clone,
-{
-    assert_stream::<T, _>(Repeat { item })
+{ unreachable!() 
+
 }
 
 impl<T> Unpin for Repeat<T> {}
@@ -39,20 +39,20 @@ where
 {
     type Item = T;
 
-    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        Poll::Ready(Some(self.item.clone()))
-    }
+    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (usize::MAX, None)
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> FusedStream for Repeat<T>
 where
     T: Clone,
 {
-    fn is_terminated(&self) -> bool {
-        false
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }

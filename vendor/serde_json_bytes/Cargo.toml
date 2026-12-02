@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "serde_json_bytes"
 version = "0.2.6"
 authors = ["Geoffroy Couprie <geoffroy@apollographql.com>"]
-build = false
 autolib = false
 description = "a JSON Value object with strings backed by Bytes, parsed by serde_json"
 readme = "README.md"
@@ -40,7 +39,6 @@ std = ["serde/std"]
 
 [lib]
 name = "serde_json_bytes"
-path = "src/lib.rs"
 
 [dependencies.ahash]
 version = "0.8.11"

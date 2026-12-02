@@ -38,111 +38,111 @@ impl CheckedMul for Limb {
     type Output = Self;
 
     #[inline]
-    fn checked_mul(&self, rhs: Self) -> CtOption<Self> {
-        let result = self.mul_wide(rhs);
-        let overflow = Limb((result >> Self::BITS) as Word);
-        CtOption::new(Limb(result as Word), overflow.is_zero())
-    }
+    fn checked_mul(&self, rhs: Self) -> CtOption<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl Mul for Wrapping<Limb> {
     type Output = Self;
 
-    fn mul(self, rhs: Self) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_mul(rhs.0))
-    }
+    fn mul(self, rhs: Self) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl Mul<&Wrapping<Limb>> for Wrapping<Limb> {
     type Output = Wrapping<Limb>;
 
-    fn mul(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_mul(rhs.0))
-    }
+    fn mul(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl Mul<Wrapping<Limb>> for &Wrapping<Limb> {
     type Output = Wrapping<Limb>;
 
-    fn mul(self, rhs: Wrapping<Limb>) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_mul(rhs.0))
-    }
+    fn mul(self, rhs: Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl Mul<&Wrapping<Limb>> for &Wrapping<Limb> {
     type Output = Wrapping<Limb>;
 
-    fn mul(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_mul(rhs.0))
-    }
+    fn mul(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl MulAssign for Wrapping<Limb> {
-    fn mul_assign(&mut self, other: Self) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Wrapping<Limb>> for Wrapping<Limb> {
-    fn mul_assign(&mut self, other: &Self) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl Mul for Checked<Limb> {
     type Output = Self;
 
-    fn mul(self, rhs: Self) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_mul(rhs))),
-        )
-    }
+    fn mul(self, rhs: Self) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Mul<&Checked<Limb>> for Checked<Limb> {
     type Output = Checked<Limb>;
 
-    fn mul(self, rhs: &Checked<Limb>) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_mul(rhs))),
-        )
-    }
+    fn mul(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Mul<Checked<Limb>> for &Checked<Limb> {
     type Output = Checked<Limb>;
 
-    fn mul(self, rhs: Checked<Limb>) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_mul(rhs))),
-        )
-    }
+    fn mul(self, rhs: Checked<Limb>) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Mul<&Checked<Limb>> for &Checked<Limb> {
     type Output = Checked<Limb>;
 
-    fn mul(self, rhs: &Checked<Limb>) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_mul(rhs))),
-        )
-    }
+    fn mul(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl MulAssign for Checked<Limb> {
-    fn mul_assign(&mut self, other: Self) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Checked<Limb>> for Checked<Limb> {
-    fn mul_assign(&mut self, other: &Self) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

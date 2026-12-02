@@ -271,9 +271,9 @@ impl Request<()> {
     where
         T: TryInto<Uri>,
         <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    {
-        Builder::new().method(Method::POST).uri(uri)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new `Builder` initialized with a DELETE method and the given URI.
     ///
@@ -898,14 +898,14 @@ impl Builder {
         <K as TryInto<HeaderName>>::Error: Into<crate::Error>,
         V: TryInto<HeaderValue>,
         <V as TryInto<HeaderValue>>::Error: Into<crate::Error>,
-    {
-        self.and_then(move |mut head| {
-            let name = key.try_into().map_err(Into::into)?;
-            let value = value.try_into().map_err(Into::into)?;
-            head.headers.try_append(name, value)?;
-            Ok(head)
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get header on this request builder.
     /// when builder has error returns None
@@ -943,9 +943,9 @@ impl Builder {
     /// assert_eq!( headers["Accept"], "text/html" );
     /// assert_eq!( headers["X-Custom-Foo"], "bar" );
     /// ```
-    pub fn headers_mut(&mut self) -> Option<&mut HeaderMap<HeaderValue>> {
-        self.inner.as_mut().ok().map(|h| &mut h.headers)
-    }
+    pub fn headers_mut(&mut self) -> Option<&mut HeaderMap<HeaderValue>> { unreachable!() 
+
+}
 
     /// Adds an extension to this builder
     ///

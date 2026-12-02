@@ -62,9 +62,9 @@ impl Array {
     }
 
     /// Whether the array will use a trailing comma
-    pub fn trailing_comma(&self) -> bool {
-        self.trailing_comma
-    }
+    pub fn trailing_comma(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whitespace after last element
     pub fn set_trailing(&mut self, trailing: impl Into<RawString>) {
@@ -72,9 +72,9 @@ impl Array {
     }
 
     /// Whitespace after last element
-    pub fn trailing(&self) -> &RawString {
-        &self.trailing
-    }
+    pub fn trailing(&self) -> &RawString { unreachable!() 
+
+}
 
     /// Returns the surrounding whitespace
     pub fn decor_mut(&mut self) -> &mut Decor {
@@ -82,9 +82,9 @@ impl Array {
     }
 
     /// Returns the surrounding whitespace
-    pub fn decor(&self) -> &Decor {
-        &self.decor
-    }
+    pub fn decor(&self) -> &Decor { unreachable!() 
+
+}
 
     /// The location within the original document
     ///
@@ -105,14 +105,14 @@ impl Array {
 
 impl Array {
     /// Returns an iterator over all values.
-    pub fn iter(&self) -> ArrayIter<'_> {
-        Box::new(self.values.iter().filter_map(Item::as_value))
-    }
+    pub fn iter(&self) -> ArrayIter<'_> { unreachable!() 
+
+}
 
     /// Returns an iterator over all values.
-    pub fn iter_mut(&mut self) -> ArrayIterMut<'_> {
-        Box::new(self.values.iter_mut().filter_map(Item::as_value_mut))
-    }
+    pub fn iter_mut(&mut self) -> ArrayIterMut<'_> { unreachable!() 
+
+}
 
     /// Returns the length of the underlying Vec.
     ///
@@ -148,21 +148,21 @@ impl Array {
     }
 
     /// Clears the array, removing all values. Keeps the allocated memory for reuse.
-    pub fn clear(&mut self) {
-        self.values.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns a reference to the value at the given index, or `None` if the index is out of
     /// bounds.
-    pub fn get(&self, index: usize) -> Option<&Value> {
-        self.values.get(index).and_then(Item::as_value)
-    }
+    pub fn get(&self, index: usize) -> Option<&Value> { unreachable!() 
+
+}
 
     /// Returns a reference to the value at the given index, or `None` if the index is out of
     /// bounds.
-    pub fn get_mut(&mut self, index: usize) -> Option<&mut Value> {
-        self.values.get_mut(index).and_then(Item::as_value_mut)
-    }
+    pub fn get_mut(&mut self, index: usize) -> Option<&mut Value> { unreachable!() 
+
+}
 
     /// Appends a new value to the end of the array, applying default formatting to it.
     ///
@@ -173,9 +173,9 @@ impl Array {
     /// arr.push(1);
     /// arr.push("foo");
     /// ```
-    pub fn push<V: Into<Value>>(&mut self, v: V) {
-        self.values.push(Item::Value(v.into()));
-    }
+    pub fn push<V: Into<Value>>(&mut self, v: V) { unreachable!() 
+
+}
 
     /// Appends a new, already formatted value to the end of the array.
     ///
@@ -208,9 +208,9 @@ impl Array {
     ///
     /// arr.insert(0, "start");
     /// ```
-    pub fn insert<V: Into<Value>>(&mut self, index: usize, v: V) {
-        self.values.insert(index, Item::Value(v.into()));
-    }
+    pub fn insert<V: Into<Value>>(&mut self, index: usize, v: V) { unreachable!() 
+
+}
 
     /// Inserts an already formatted value at the given position within the array, shifting all
     /// values after it to the right.
@@ -231,9 +231,9 @@ impl Array {
     /// arr.insert_formatted(0, formatted_value);
     /// # }
     /// ```
-    pub fn insert_formatted(&mut self, index: usize, v: Value) {
-        self.values.insert(index, Item::Value(v));
-    }
+    pub fn insert_formatted(&mut self, index: usize, v: Value) { unreachable!() 
+
+}
 
     /// Replaces the element at the given position within the array, preserving existing formatting.
     ///
@@ -250,16 +250,16 @@ impl Array {
     ///
     /// arr.replace(0, "start");
     /// ```
-    pub fn replace<V: Into<Value>>(&mut self, index: usize, v: V) -> Value {
-        // Read the existing value's decor and preserve it.
-        let existing_decor = self
-            .get(index)
-            .unwrap_or_else(|| panic!("index {} out of bounds (len = {})", index, self.len()))
-            .decor();
-        let mut value = v.into();
-        *value.decor_mut() = existing_decor.clone();
-        self.replace_formatted(index, value)
-    }
+    pub fn replace<V: Into<Value>>(&mut self, index: usize, v: V) -> Value { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Replaces the element at the given position within the array with an already formatted value.
     ///
@@ -279,12 +279,12 @@ impl Array {
     /// arr.replace_formatted(0, formatted_value);
     /// # }
     /// ```
-    pub fn replace_formatted(&mut self, index: usize, v: Value) -> Value {
-        match mem::replace(&mut self.values[index], Item::Value(v)) {
-            Item::Value(old_value) => old_value,
-            x => panic!("non-value item {x:?} in an array"),
-        }
-    }
+    pub fn replace_formatted(&mut self, index: usize, v: Value) -> Value { unreachable!() 
+
+
+
+
+}
 
     /// Removes the value at the given index.
     ///
@@ -298,13 +298,13 @@ impl Array {
     /// arr.remove(0);
     /// assert_eq!(arr.len(), 1);
     /// ```
-    pub fn remove(&mut self, index: usize) -> Value {
-        let removed = self.values.remove(index);
-        match removed {
-            Item::Value(v) => v,
-            x => panic!("non-value item {x:?} in an array"),
-        }
-    }
+    pub fn remove(&mut self, index: usize) -> Value { unreachable!() 
+
+
+
+
+
+}
 
     /// Retains only the values specified by the `keep` predicate.
     ///
@@ -315,10 +315,10 @@ impl Array {
     pub fn retain<F>(&mut self, mut keep: F)
     where
         F: FnMut(&Value) -> bool,
-    {
-        self.values
-            .retain(|item| item.as_value().map(&mut keep).unwrap_or(false));
-    }
+    { unreachable!() 
+
+
+}
 
     /// Sorts the slice with a comparator function.
     ///
@@ -337,18 +337,18 @@ impl Array {
     pub fn sort_by<F>(&mut self, mut compare: F)
     where
         F: FnMut(&Value, &Value) -> std::cmp::Ordering,
-    {
-        self.values.sort_by(move |lhs, rhs| {
-            let lhs = lhs.as_value();
-            let rhs = rhs.as_value();
-            match (lhs, rhs) {
-                (None, None) => std::cmp::Ordering::Equal,
-                (Some(_), None) => std::cmp::Ordering::Greater,
-                (None, Some(_)) => std::cmp::Ordering::Less,
-                (Some(lhs), Some(rhs)) => compare(lhs, rhs),
-            }
-        });
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sorts the array with a key extraction function.
     ///
@@ -359,67 +359,67 @@ impl Array {
     where
         F: FnMut(&Value) -> K,
         K: Ord,
-    {
-        #[allow(clippy::manual_map)] // needed for lifetimes
-        self.values.sort_by_key(move |item| {
-            if let Some(value) = item.as_value() {
-                Some(f(value))
-            } else {
-                None
-            }
-        });
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "display")]
 impl std::fmt::Display for Array {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        crate::encode::encode_array(self, f, None, ("", ""))
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<V: Into<Value>> Extend<V> for Array {
-    fn extend<T: IntoIterator<Item = V>>(&mut self, iter: T) {
-        for value in iter {
-            self.push_formatted(value.into());
-        }
-    }
+    fn extend<T: IntoIterator<Item = V>>(&mut self, iter: T) { unreachable!() 
+
+
+
+}
 }
 
 impl<V: Into<Value>> FromIterator<V> for Array {
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = V>,
-    {
-        let v = iter.into_iter().map(|a| Item::Value(a.into()));
-        Self {
-            values: v.collect(),
-            ..Default::default()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl IntoIterator for Array {
     type Item = Value;
     type IntoIter = ArrayIntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        Box::new(
-            self.values
-                .into_iter()
-                .filter(|v| v.is_value())
-                .map(|v| v.into_value().unwrap()),
-        )
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'s> IntoIterator for &'s Array {
     type Item = &'s Value;
     type IntoIter = ArrayIter<'s>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 fn decorate_array(array: &mut Array) {

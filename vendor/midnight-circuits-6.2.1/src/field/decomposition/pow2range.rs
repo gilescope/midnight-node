@@ -82,9 +82,9 @@ pub struct Pow2RangeChip<F: PrimeField> {
 impl<F: PrimeField> Chip<F> for Pow2RangeChip<F> {
     type Config = Pow2RangeConfig;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
     fn loaded(&self) -> &Self::Loaded { unreachable!() 
 
 }
@@ -96,23 +96,23 @@ impl<F: PrimeField> Pow2RangeChip<F> {
         region: &mut Region<'_, F>,
         n: usize,
         offset: usize,
-    ) -> Result<(), Error> {
-        if n > self.max_bit_len {
-            panic!(
-                "assert_row_lower_than_2_pow_n: n={} cannot exceed max_bit_len={}",
-                n, self.max_bit_len
-            )
-        }
-        self.config.q_pow2range.enable(region, offset)?;
-        region.assign_fixed(
-            || "pow2range_tag",
-            self.config.tag_col,
-            offset,
-            || Value::known(F::from(n as u64)),
-        )?;
-        self.queried_tags.borrow_mut().insert(n);
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField> Pow2RangeInstructions<F> for Pow2RangeChip<F> {
@@ -158,14 +158,14 @@ impl<F: PrimeField> Pow2RangeInstructions<F> for Pow2RangeChip<F> {
 impl<F: PrimeField> Pow2RangeChip<F> {
     /// Creates a new Pow2RangeChip given the corresponding configuration and a
     /// given `max_bit_len`.
-    pub fn new(config: &Pow2RangeConfig, max_bit_len: usize) -> Self {
-        Self {
-            config: config.clone(),
-            max_bit_len,
-            queried_tags: Rc::new(RefCell::new(HashSet::new())),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(config: &Pow2RangeConfig, max_bit_len: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the max_bit_len of the chip
     pub fn max_bit_len(&self) -> usize { unreachable!() 
@@ -213,28 +213,28 @@ impl<F: PrimeField> Pow2RangeChip<F> {
     }
 
     /// Load the pow2range lookup table (to be used in synthesis).
-    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        layouter.assign_table(
-            || "pow2range table",
-            |mut table| {
-                let mut offset = 0;
-                for bit_len in 0..=self.max_bit_len {
-                    // The lookup is disabled with tag 0, which we always include.
-                    if bit_len > 0 && !self.queried_tags.borrow().contains(&bit_len) {
-                        continue;
-                    }
-                    let tag = Value::known(F::from(bit_len as u64));
-                    for value in 0..(1 << bit_len) {
-                        let val = Value::known(F::from(value));
-                        table.assign_cell(|| "t_tag", self.config.t_tag, offset, || tag)?;
-                        table.assign_cell(|| "t_val", self.config.t_val, offset, || val)?;
-                        offset += 1;
-                    }
-                }
-                Ok(())
-            },
-        )
-    }
+    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

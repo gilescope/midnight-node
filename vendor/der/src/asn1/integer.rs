@@ -6,9 +6,9 @@ pub(super) mod uint;
 use int::IntRef;
 use uint::UintRef;
 
-use core::cmp::Ordering;
+use core::{cmp::Ordering, mem::size_of};
 
-use crate::{EncodeValue, Result};
+use crate::{EncodeValue, Result, encode::encode_value_to_slice};
 
 /// Is the highest bit of the first byte in the slice set to `1`? (if present)
 #[inline]

@@ -46,16 +46,16 @@ impl Scalar {
 
     /// Generates a random scalar using supplied RNG
     #[cfg(feature = "rand")]
-    pub fn random_custom<R: rand::Rng>(mut rng: R) -> Self {
-        let mut bytes = [0u8; 32];
-        loop {
-            rng.fill_bytes(&mut bytes);
-            // unlikely to go past MAX
-            if let Ok(scalar) = Scalar::from_be_bytes(bytes) {
-                break scalar;
-            }
-        }
-    }
+    pub fn random_custom<R: rand::Rng>(mut rng: R) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Tries to deserialize from big endian bytes
     ///
@@ -65,14 +65,14 @@ impl Scalar {
     /// # Errors
     ///
     /// Returns error when the value is above the curve order.
-    pub fn from_be_bytes(value: [u8; 32]) -> Result<Self, OutOfRangeError> {
-        // Lexicographic ordering of arrays of the same length is same as ordering of BE numbers
-        if value <= MAX_RAW {
-            Ok(Scalar(value))
-        } else {
-            Err(OutOfRangeError {})
-        }
-    }
+    pub fn from_be_bytes(value: [u8; 32]) -> Result<Self, OutOfRangeError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Tries to deserialize from little endian bytes
     ///
@@ -82,30 +82,30 @@ impl Scalar {
     /// # Errors
     ///
     /// Returns error when the value is above the curve order.
-    pub fn from_le_bytes(mut value: [u8; 32]) -> Result<Self, OutOfRangeError> {
-        value.reverse();
-        Self::from_be_bytes(value)
-    }
+    pub fn from_le_bytes(mut value: [u8; 32]) -> Result<Self, OutOfRangeError> { unreachable!() 
+
+
+}
 
     /// Serializes to big endian bytes
     pub fn to_be_bytes(self) -> [u8; 32] { self.0 }
 
     /// Serializes to little endian bytes
-    pub fn to_le_bytes(self) -> [u8; 32] {
-        let mut res = self.0;
-        res.reverse();
-        res
-    }
+    pub fn to_le_bytes(self) -> [u8; 32] { unreachable!() 
+
+
+
+}
 
     // returns a reference to internal bytes
     // non-public to not leak the internal representation
     pub(crate) fn as_be_bytes(&self) -> &[u8; 32] { &self.0 }
 
-    pub(crate) fn as_c_ptr(&self) -> *const u8 {
-        use secp256k1_sys::CPtr;
+    pub(crate) fn as_c_ptr(&self) -> *const u8 { unreachable!() 
 
-        self.as_be_bytes().as_c_ptr()
-    }
+
+
+}
 }
 
 impl<I> ops::Index<I> for Scalar
@@ -131,9 +131,9 @@ impl From<crate::SecretKey> for Scalar {
 pub struct OutOfRangeError {}
 
 impl fmt::Display for OutOfRangeError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt("the value is not a member of secp256k1 field", f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

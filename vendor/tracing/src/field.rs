@@ -138,31 +138,31 @@ pub trait AsField: crate::sealed::Sealed {
 
 impl AsField for Field {
     #[inline]
-    fn as_field(&self, metadata: &Metadata<'_>) -> Option<Field> {
-        if self.callsite() == metadata.callsite() {
-            Some(self.clone())
-        } else {
-            None
-        }
-    }
+    fn as_field(&self, metadata: &Metadata<'_>) -> Option<Field> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl AsField for &Field {
     #[inline]
-    fn as_field(&self, metadata: &Metadata<'_>) -> Option<Field> {
-        if self.callsite() == metadata.callsite() {
-            Some((*self).clone())
-        } else {
-            None
-        }
-    }
+    fn as_field(&self, metadata: &Metadata<'_>) -> Option<Field> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl AsField for str {
     #[inline]
-    fn as_field(&self, metadata: &Metadata<'_>) -> Option<Field> {
-        metadata.fields().field(&self)
-    }
+    fn as_field(&self, metadata: &Metadata<'_>) -> Option<Field> { unreachable!() 
+
+}
 }
 
 impl crate::sealed::Sealed for Field {}

@@ -107,59 +107,59 @@ impl Add<u32> for BigInt {
 
 impl AddAssign<u32> for BigInt {
     #[inline]
-    fn add_assign(&mut self, other: u32) {
-        let n = mem::replace(self, Self::ZERO);
-        *self = n + other;
-    }
+    fn add_assign(&mut self, other: u32) { unreachable!() 
+
+
+}
 }
 
 impl Add<u64> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn add(self, other: u64) -> BigInt {
-        match self.sign {
-            NoSign => From::from(other),
-            Plus => BigInt::from(self.data + other),
-            Minus => match self.data.cmp(&From::from(other)) {
-                Equal => Self::ZERO,
-                Less => BigInt::from(other - self.data),
-                Greater => -BigInt::from(self.data - other),
-            },
-        }
-    }
+    fn add(self, other: u64) -> BigInt { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AddAssign<u64> for BigInt {
     #[inline]
-    fn add_assign(&mut self, other: u64) {
-        let n = mem::replace(self, Self::ZERO);
-        *self = n + other;
-    }
+    fn add_assign(&mut self, other: u64) { unreachable!() 
+
+
+}
 }
 
 impl Add<u128> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn add(self, other: u128) -> BigInt {
-        match self.sign {
-            NoSign => BigInt::from(other),
-            Plus => BigInt::from(self.data + other),
-            Minus => match self.data.cmp(&From::from(other)) {
-                Equal => Self::ZERO,
-                Less => BigInt::from(other - self.data),
-                Greater => -BigInt::from(self.data - other),
-            },
-        }
-    }
+    fn add(self, other: u128) -> BigInt { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 impl AddAssign<u128> for BigInt {
     #[inline]
-    fn add_assign(&mut self, other: u128) {
-        let n = mem::replace(self, Self::ZERO);
-        *self = n + other;
-    }
+    fn add_assign(&mut self, other: u128) { unreachable!() 
+
+
+}
 }
 
 forward_all_scalar_binop_to_val_val_commutative!(impl Add<i32> for BigInt, add);
@@ -170,70 +170,70 @@ impl Add<i32> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn add(self, other: i32) -> BigInt {
-        match other.checked_uabs() {
-            Positive(u) => self + u,
-            Negative(u) => self - u,
-        }
-    }
+    fn add(self, other: i32) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 impl AddAssign<i32> for BigInt {
     #[inline]
-    fn add_assign(&mut self, other: i32) {
-        match other.checked_uabs() {
-            Positive(u) => *self += u,
-            Negative(u) => *self -= u,
-        }
-    }
+    fn add_assign(&mut self, other: i32) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Add<i64> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn add(self, other: i64) -> BigInt {
-        match other.checked_uabs() {
-            Positive(u) => self + u,
-            Negative(u) => self - u,
-        }
-    }
+    fn add(self, other: i64) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 impl AddAssign<i64> for BigInt {
     #[inline]
-    fn add_assign(&mut self, other: i64) {
-        match other.checked_uabs() {
-            Positive(u) => *self += u,
-            Negative(u) => *self -= u,
-        }
-    }
+    fn add_assign(&mut self, other: i64) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Add<i128> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn add(self, other: i128) -> BigInt {
-        match other.checked_uabs() {
-            Positive(u) => self + u,
-            Negative(u) => self - u,
-        }
-    }
+    fn add(self, other: i128) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 impl AddAssign<i128> for BigInt {
     #[inline]
-    fn add_assign(&mut self, other: i128) {
-        match other.checked_uabs() {
-            Positive(u) => *self += u,
-            Negative(u) => *self -= u,
-        }
-    }
+    fn add_assign(&mut self, other: i128) { unreachable!() 
+
+
+
+
+}
 }
 
 impl CheckedAdd for BigInt {
     #[inline]
-    fn checked_add(&self, v: &BigInt) -> Option<BigInt> {
-        Some(self.add(v))
-    }
+    fn checked_add(&self, v: &BigInt) -> Option<BigInt> { unreachable!() 
+
+}
 }
 
 impl_sum_iter_type!(BigInt);

@@ -33,110 +33,110 @@ impl CheckedSub for Limb {
     type Output = Self;
 
     #[inline]
-    fn checked_sub(&self, rhs: Self) -> CtOption<Self> {
-        let (result, underflow) = self.sbb(rhs, Limb::ZERO);
-        CtOption::new(result, underflow.is_zero())
-    }
+    fn checked_sub(&self, rhs: Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl Sub for Wrapping<Limb> {
     type Output = Self;
 
-    fn sub(self, rhs: Self) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_sub(rhs.0))
-    }
+    fn sub(self, rhs: Self) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl Sub<&Wrapping<Limb>> for Wrapping<Limb> {
     type Output = Wrapping<Limb>;
 
-    fn sub(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_sub(rhs.0))
-    }
+    fn sub(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl Sub<Wrapping<Limb>> for &Wrapping<Limb> {
     type Output = Wrapping<Limb>;
 
-    fn sub(self, rhs: Wrapping<Limb>) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_sub(rhs.0))
-    }
+    fn sub(self, rhs: Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl Sub<&Wrapping<Limb>> for &Wrapping<Limb> {
     type Output = Wrapping<Limb>;
 
-    fn sub(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_sub(rhs.0))
-    }
+    fn sub(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl SubAssign for Wrapping<Limb> {
-    fn sub_assign(&mut self, other: Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Wrapping<Limb>> for Wrapping<Limb> {
-    fn sub_assign(&mut self, other: &Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl Sub for Checked<Limb> {
     type Output = Self;
 
-    fn sub(self, rhs: Self) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_sub(rhs))),
-        )
-    }
+    fn sub(self, rhs: Self) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Sub<&Checked<Limb>> for Checked<Limb> {
     type Output = Checked<Limb>;
 
-    fn sub(self, rhs: &Checked<Limb>) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_sub(rhs))),
-        )
-    }
+    fn sub(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Sub<Checked<Limb>> for &Checked<Limb> {
     type Output = Checked<Limb>;
 
-    fn sub(self, rhs: Checked<Limb>) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_sub(rhs))),
-        )
-    }
+    fn sub(self, rhs: Checked<Limb>) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Sub<&Checked<Limb>> for &Checked<Limb> {
     type Output = Checked<Limb>;
 
-    fn sub(self, rhs: &Checked<Limb>) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_sub(rhs))),
-        )
-    }
+    fn sub(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl SubAssign for Checked<Limb> {
-    fn sub_assign(&mut self, other: Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Checked<Limb>> for Checked<Limb> {
-    fn sub_assign(&mut self, other: &Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

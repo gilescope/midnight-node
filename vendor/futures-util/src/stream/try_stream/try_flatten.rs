@@ -40,9 +40,9 @@ where
     St::Ok: TryStream,
     <St::Ok as TryStream>::Error: From<St::Error>,
 {
-    fn is_terminated(&self) -> bool {
-        self.next.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St> Stream for TryFlatten<St>

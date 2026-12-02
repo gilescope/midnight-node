@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "ucd-trie"
 version = "0.1.7"
 authors = ["Andrew Gallant <jamslam@gmail.com>"]
-build = false
 description = """
 A trie for storing Unicode codepoint sets and maps.
 """
@@ -37,7 +36,6 @@ repository = "https://github.com/BurntSushi/ucd-generate"
 
 [lib]
 name = "ucd_trie"
-path = "src/lib.rs"
 
 [dev-dependencies.once_cell]
 version = "1"

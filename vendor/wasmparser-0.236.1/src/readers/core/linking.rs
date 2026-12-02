@@ -403,25 +403,25 @@ impl<'a> Subsection<'a> for Linking<'a> {
 impl<'a> LinkingSectionReader<'a> {
     /// Creates a new reader for the linking section contents starting at
     /// `offset` within the original wasm file.
-    pub fn new(mut reader: BinaryReader<'a>) -> Result<Self> {
-        let range = reader.range();
-        let offset = reader.original_position();
+    pub fn new(mut reader: BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-        let version = reader.read_var_u32()?;
-        if version != 2 {
-            return Err(BinaryReaderError::new(
-                format!("unsupported linking section version: {version}"),
-                offset,
-            ));
-        }
 
-        let subsections = Subsections::new(reader.shrink());
-        Ok(Self {
-            version,
-            subsections,
-            range,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the version of linking metadata contained in this section.
     pub fn version(&self) -> u32 { unreachable!() 

@@ -1,10 +1,10 @@
 //! ASN.1 `OBJECT IDENTIFIER`
 
 use crate::{
-    DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader, Result, Tag, Writer,
+    DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader, Result, Tag, Tagged, Writer,
     asn1::AnyRef, ord::OrdIsValueOrd,
 };
-use const_oid::ObjectIdentifier;
+use const_oid::{ObjectIdentifier, ObjectIdentifierRef};
 
 #[cfg(feature = "alloc")]
 use super::Any;

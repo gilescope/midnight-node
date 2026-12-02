@@ -76,24 +76,24 @@ pub fn multi_exponentiate_montgomery_form_slice<const LIMBS: usize, const RHS_LI
     modulus: &Uint<LIMBS>,
     r: &Uint<LIMBS>,
     mod_neg_inv: Limb,
-) -> Uint<LIMBS> {
-    if exponent_bits == 0 {
-        return *r; // 1 in Montgomery form
-    }
+) -> Uint<LIMBS> { unreachable!() 
 
-    let powers_and_exponents: Vec<([Uint<LIMBS>; 1 << WINDOW], Uint<RHS_LIMBS>)> =
-        bases_and_exponents
-            .iter()
-            .map(|(base, exponent)| (compute_powers(base, modulus, r, mod_neg_inv), *exponent))
-            .collect();
 
-    multi_exponentiate_montgomery_form_internal(
-        powers_and_exponents.as_slice(),
-        exponent_bits,
-        modulus,
-        r,
-        mod_neg_inv,
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const fn compute_powers<const LIMBS: usize>(

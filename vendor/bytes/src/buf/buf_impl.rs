@@ -85,9 +85,9 @@ macro_rules! buf_get_impl {
 }
 
 // https://en.wikipedia.org/wiki/Sign_extension
-fn sign_extend(val: u64, nbytes: usize) -> i64 {
-    let shift = (8 - nbytes) * 8;
-    (val << shift) as i64 >> shift
+fn sign_extend(val: u64, nbytes: usize) -> i64 { unreachable!() 
+
+
 }
 
 /// Read bytes from a buffer.
@@ -340,17 +340,17 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is no more remaining data in `self`.
-    fn get_i8(&mut self) -> i8 {
-        if self.remaining() < 1 {
-            panic_advance(&TryGetError {
-                requested: 1,
-                available: 0,
-            });
-        }
-        let ret = self.chunk()[0] as i8;
-        self.advance(1);
-        ret
-    }
+    fn get_i8(&mut self) -> i8 { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets an unsigned 16 bit integer from `self` in big-endian byte order.
     ///
@@ -388,9 +388,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_u16_le(&mut self) -> u16 {
-        buf_get_impl!(self, u16::from_le_bytes);
-    }
+    fn get_u16_le(&mut self) -> u16 { unreachable!() 
+
+}
 
     /// Gets an unsigned 16 bit integer from `self` in native-endian byte order.
     ///
@@ -411,9 +411,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_u16_ne(&mut self) -> u16 {
-        buf_get_impl!(self, u16::from_ne_bytes);
-    }
+    fn get_u16_ne(&mut self) -> u16 { unreachable!() 
+
+}
 
     /// Gets a signed 16 bit integer from `self` in big-endian byte order.
     ///
@@ -451,9 +451,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i16_le(&mut self) -> i16 {
-        buf_get_impl!(self, i16::from_le_bytes);
-    }
+    fn get_i16_le(&mut self) -> i16 { unreachable!() 
+
+}
 
     /// Gets a signed 16 bit integer from `self` in native-endian byte order.
     ///
@@ -474,9 +474,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i16_ne(&mut self) -> i16 {
-        buf_get_impl!(self, i16::from_ne_bytes);
-    }
+    fn get_i16_ne(&mut self) -> i16 { unreachable!() 
+
+}
 
     /// Gets an unsigned 32 bit integer from `self` in the big-endian byte order.
     ///
@@ -514,9 +514,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_u32_le(&mut self) -> u32 {
-        buf_get_impl!(self, u32::from_le_bytes);
-    }
+    fn get_u32_le(&mut self) -> u32 { unreachable!() 
+
+}
 
     /// Gets an unsigned 32 bit integer from `self` in native-endian byte order.
     ///
@@ -537,9 +537,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_u32_ne(&mut self) -> u32 {
-        buf_get_impl!(self, u32::from_ne_bytes);
-    }
+    fn get_u32_ne(&mut self) -> u32 { unreachable!() 
+
+}
 
     /// Gets a signed 32 bit integer from `self` in big-endian byte order.
     ///
@@ -577,9 +577,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i32_le(&mut self) -> i32 {
-        buf_get_impl!(self, i32::from_le_bytes);
-    }
+    fn get_i32_le(&mut self) -> i32 { unreachable!() 
+
+}
 
     /// Gets a signed 32 bit integer from `self` in native-endian byte order.
     ///
@@ -600,9 +600,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i32_ne(&mut self) -> i32 {
-        buf_get_impl!(self, i32::from_ne_bytes);
-    }
+    fn get_i32_ne(&mut self) -> i32 { unreachable!() 
+
+}
 
     /// Gets an unsigned 64 bit integer from `self` in big-endian byte order.
     ///
@@ -620,9 +620,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_u64(&mut self) -> u64 {
-        buf_get_impl!(self, u64::from_be_bytes);
-    }
+    fn get_u64(&mut self) -> u64 { unreachable!() 
+
+}
 
     /// Gets an unsigned 64 bit integer from `self` in little-endian byte order.
     ///
@@ -663,9 +663,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_u64_ne(&mut self) -> u64 {
-        buf_get_impl!(self, u64::from_ne_bytes);
-    }
+    fn get_u64_ne(&mut self) -> u64 { unreachable!() 
+
+}
 
     /// Gets a signed 64 bit integer from `self` in big-endian byte order.
     ///
@@ -683,9 +683,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i64(&mut self) -> i64 {
-        buf_get_impl!(self, i64::from_be_bytes);
-    }
+    fn get_i64(&mut self) -> i64 { unreachable!() 
+
+}
 
     /// Gets a signed 64 bit integer from `self` in little-endian byte order.
     ///
@@ -703,9 +703,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i64_le(&mut self) -> i64 {
-        buf_get_impl!(self, i64::from_le_bytes);
-    }
+    fn get_i64_le(&mut self) -> i64 { unreachable!() 
+
+}
 
     /// Gets a signed 64 bit integer from `self` in native-endian byte order.
     ///
@@ -726,9 +726,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i64_ne(&mut self) -> i64 {
-        buf_get_impl!(self, i64::from_ne_bytes);
-    }
+    fn get_i64_ne(&mut self) -> i64 { unreachable!() 
+
+}
 
     /// Gets an unsigned 128 bit integer from `self` in big-endian byte order.
     ///
@@ -746,9 +746,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_u128(&mut self) -> u128 {
-        buf_get_impl!(self, u128::from_be_bytes);
-    }
+    fn get_u128(&mut self) -> u128 { unreachable!() 
+
+}
 
     /// Gets an unsigned 128 bit integer from `self` in little-endian byte order.
     ///
@@ -766,9 +766,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_u128_le(&mut self) -> u128 {
-        buf_get_impl!(self, u128::from_le_bytes);
-    }
+    fn get_u128_le(&mut self) -> u128 { unreachable!() 
+
+}
 
     /// Gets an unsigned 128 bit integer from `self` in native-endian byte order.
     ///
@@ -789,9 +789,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_u128_ne(&mut self) -> u128 {
-        buf_get_impl!(self, u128::from_ne_bytes);
-    }
+    fn get_u128_ne(&mut self) -> u128 { unreachable!() 
+
+}
 
     /// Gets a signed 128 bit integer from `self` in big-endian byte order.
     ///
@@ -809,9 +809,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i128(&mut self) -> i128 {
-        buf_get_impl!(self, i128::from_be_bytes);
-    }
+    fn get_i128(&mut self) -> i128 { unreachable!() 
+
+}
 
     /// Gets a signed 128 bit integer from `self` in little-endian byte order.
     ///
@@ -829,9 +829,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i128_le(&mut self) -> i128 {
-        buf_get_impl!(self, i128::from_le_bytes);
-    }
+    fn get_i128_le(&mut self) -> i128 { unreachable!() 
+
+}
 
     /// Gets a signed 128 bit integer from `self` in native-endian byte order.
     ///
@@ -852,9 +852,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_i128_ne(&mut self) -> i128 {
-        buf_get_impl!(self, i128::from_ne_bytes);
-    }
+    fn get_i128_ne(&mut self) -> i128 { unreachable!() 
+
+}
 
     /// Gets an unsigned n-byte integer from `self` in big-endian byte order.
     ///
@@ -918,13 +918,13 @@ pub trait Buf {
     ///
     /// This function panics if there is not enough remaining data in `self`, or
     /// if `nbytes` is greater than 8.
-    fn get_uint_ne(&mut self, nbytes: usize) -> u64 {
-        if cfg!(target_endian = "big") {
-            self.get_uint(nbytes)
-        } else {
-            self.get_uint_le(nbytes)
-        }
-    }
+    fn get_uint_ne(&mut self, nbytes: usize) -> u64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets a signed n-byte integer from `self` in big-endian byte order.
     ///
@@ -943,9 +943,9 @@ pub trait Buf {
     ///
     /// This function panics if there is not enough remaining data in `self`, or
     /// if `nbytes` is greater than 8.
-    fn get_int(&mut self, nbytes: usize) -> i64 {
-        sign_extend(self.get_uint(nbytes), nbytes)
-    }
+    fn get_int(&mut self, nbytes: usize) -> i64 { unreachable!() 
+
+}
 
     /// Gets a signed n-byte integer from `self` in little-endian byte order.
     ///
@@ -964,9 +964,9 @@ pub trait Buf {
     ///
     /// This function panics if there is not enough remaining data in `self`, or
     /// if `nbytes` is greater than 8.
-    fn get_int_le(&mut self, nbytes: usize) -> i64 {
-        sign_extend(self.get_uint_le(nbytes), nbytes)
-    }
+    fn get_int_le(&mut self, nbytes: usize) -> i64 { unreachable!() 
+
+}
 
     /// Gets a signed n-byte integer from `self` in native-endian byte order.
     ///
@@ -988,13 +988,13 @@ pub trait Buf {
     ///
     /// This function panics if there is not enough remaining data in `self`, or
     /// if `nbytes` is greater than 8.
-    fn get_int_ne(&mut self, nbytes: usize) -> i64 {
-        if cfg!(target_endian = "big") {
-            self.get_int(nbytes)
-        } else {
-            self.get_int_le(nbytes)
-        }
-    }
+    fn get_int_ne(&mut self, nbytes: usize) -> i64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets an IEEE754 single-precision (4 bytes) floating point number from
     /// `self` in big-endian byte order.
@@ -1013,9 +1013,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_f32(&mut self) -> f32 {
-        f32::from_bits(self.get_u32())
-    }
+    fn get_f32(&mut self) -> f32 { unreachable!() 
+
+}
 
     /// Gets an IEEE754 single-precision (4 bytes) floating point number from
     /// `self` in little-endian byte order.
@@ -1034,9 +1034,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_f32_le(&mut self) -> f32 {
-        f32::from_bits(self.get_u32_le())
-    }
+    fn get_f32_le(&mut self) -> f32 { unreachable!() 
+
+}
 
     /// Gets an IEEE754 single-precision (4 bytes) floating point number from
     /// `self` in native-endian byte order.
@@ -1058,9 +1058,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_f32_ne(&mut self) -> f32 {
-        f32::from_bits(self.get_u32_ne())
-    }
+    fn get_f32_ne(&mut self) -> f32 { unreachable!() 
+
+}
 
     /// Gets an IEEE754 double-precision (8 bytes) floating point number from
     /// `self` in big-endian byte order.
@@ -1079,9 +1079,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_f64(&mut self) -> f64 {
-        f64::from_bits(self.get_u64())
-    }
+    fn get_f64(&mut self) -> f64 { unreachable!() 
+
+}
 
     /// Gets an IEEE754 double-precision (8 bytes) floating point number from
     /// `self` in little-endian byte order.
@@ -1124,9 +1124,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if there is not enough remaining data in `self`.
-    fn get_f64_ne(&mut self) -> f64 {
-        f64::from_bits(self.get_u64_ne())
-    }
+    fn get_f64_ne(&mut self) -> f64 { unreachable!() 
+
+}
 
     /// Copies bytes from `self` into `dst`.
     ///
@@ -1201,17 +1201,17 @@ pub trait Buf {
     /// let mut buf = &b""[..];
     /// assert_eq!(Err(TryGetError{requested: 1, available: 0}), buf.try_get_u8());
     /// ```
-    fn try_get_u8(&mut self) -> Result<u8, TryGetError> {
-        if self.remaining() < 1 {
-            return Err(TryGetError {
-                requested: 1,
-                available: self.remaining(),
-            });
-        }
-        let ret = self.chunk()[0];
-        self.advance(1);
-        Ok(ret)
-    }
+    fn try_get_u8(&mut self) -> Result<u8, TryGetError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets a signed 8 bit integer from `self`.
     ///
@@ -1236,17 +1236,17 @@ pub trait Buf {
     /// let mut buf = &b""[..];
     /// assert_eq!(Err(TryGetError{requested: 1, available: 0}), buf.try_get_i8());
     /// ```
-    fn try_get_i8(&mut self) -> Result<i8, TryGetError> {
-        if self.remaining() < 1 {
-            return Err(TryGetError {
-                requested: 1,
-                available: self.remaining(),
-            });
-        }
-        let ret = self.chunk()[0] as i8;
-        self.advance(1);
-        Ok(ret)
-    }
+    fn try_get_i8(&mut self) -> Result<i8, TryGetError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets an unsigned 16 bit integer from `self` in big-endian byte order.
     ///
@@ -1272,9 +1272,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 2, available: 1}), buf.try_get_u16());
     /// assert_eq!(1, buf.remaining());
     /// ```
-    fn try_get_u16(&mut self) -> Result<u16, TryGetError> {
-        buf_try_get_impl!(self, u16::from_be_bytes)
-    }
+    fn try_get_u16(&mut self) -> Result<u16, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 16 bit integer from `self` in little-endian byte order.
     ///
@@ -1300,9 +1300,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 2, available: 1}), buf.try_get_u16_le());
     /// assert_eq!(1, buf.remaining());
     /// ```
-    fn try_get_u16_le(&mut self) -> Result<u16, TryGetError> {
-        buf_try_get_impl!(self, u16::from_le_bytes)
-    }
+    fn try_get_u16_le(&mut self) -> Result<u16, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 16 bit integer from `self` in native-endian byte order.
     ///
@@ -1331,9 +1331,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 2, available: 1}), buf.try_get_u16_ne());
     /// assert_eq!(1, buf.remaining());
     /// ```
-    fn try_get_u16_ne(&mut self) -> Result<u16, TryGetError> {
-        buf_try_get_impl!(self, u16::from_ne_bytes)
-    }
+    fn try_get_u16_ne(&mut self) -> Result<u16, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 16 bit integer from `self` in big-endian byte order.
     ///
@@ -1359,9 +1359,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 2, available: 1}), buf.try_get_i16());
     /// assert_eq!(1, buf.remaining());
     /// ```
-    fn try_get_i16(&mut self) -> Result<i16, TryGetError> {
-        buf_try_get_impl!(self, i16::from_be_bytes)
-    }
+    fn try_get_i16(&mut self) -> Result<i16, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an signed 16 bit integer from `self` in little-endian byte order.
     ///
@@ -1387,9 +1387,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 2, available: 1}), buf.try_get_i16_le());
     /// assert_eq!(1, buf.remaining());
     /// ```
-    fn try_get_i16_le(&mut self) -> Result<i16, TryGetError> {
-        buf_try_get_impl!(self, i16::from_le_bytes)
-    }
+    fn try_get_i16_le(&mut self) -> Result<i16, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 16 bit integer from `self` in native-endian byte order.
     ///
@@ -1418,9 +1418,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 2, available: 1}), buf.try_get_i16_ne());
     /// assert_eq!(1, buf.remaining());
     /// ```
-    fn try_get_i16_ne(&mut self) -> Result<i16, TryGetError> {
-        buf_try_get_impl!(self, i16::from_ne_bytes)
-    }
+    fn try_get_i16_ne(&mut self) -> Result<i16, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 32 bit integer from `self` in big-endian byte order.
     ///
@@ -1446,9 +1446,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 4, available: 3}), buf.try_get_u32());
     /// assert_eq!(3, buf.remaining());
     /// ```
-    fn try_get_u32(&mut self) -> Result<u32, TryGetError> {
-        buf_try_get_impl!(self, u32::from_be_bytes)
-    }
+    fn try_get_u32(&mut self) -> Result<u32, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 32 bit integer from `self` in little-endian byte order.
     ///
@@ -1474,9 +1474,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 4, available: 3}), buf.try_get_u32_le());
     /// assert_eq!(3, buf.remaining());
     /// ```
-    fn try_get_u32_le(&mut self) -> Result<u32, TryGetError> {
-        buf_try_get_impl!(self, u32::from_le_bytes)
-    }
+    fn try_get_u32_le(&mut self) -> Result<u32, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 32 bit integer from `self` in native-endian byte order.
     ///
@@ -1505,9 +1505,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 4, available: 3}), buf.try_get_u32_ne());
     /// assert_eq!(3, buf.remaining());
     /// ```
-    fn try_get_u32_ne(&mut self) -> Result<u32, TryGetError> {
-        buf_try_get_impl!(self, u32::from_ne_bytes)
-    }
+    fn try_get_u32_ne(&mut self) -> Result<u32, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 32 bit integer from `self` in big-endian byte order.
     ///
@@ -1533,9 +1533,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 4, available: 3}), buf.try_get_i32());
     /// assert_eq!(3, buf.remaining());
     /// ```
-    fn try_get_i32(&mut self) -> Result<i32, TryGetError> {
-        buf_try_get_impl!(self, i32::from_be_bytes)
-    }
+    fn try_get_i32(&mut self) -> Result<i32, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 32 bit integer from `self` in little-endian byte order.
     ///
@@ -1561,9 +1561,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 4, available: 3}), buf.try_get_i32_le());
     /// assert_eq!(3, buf.remaining());
     /// ```
-    fn try_get_i32_le(&mut self) -> Result<i32, TryGetError> {
-        buf_try_get_impl!(self, i32::from_le_bytes)
-    }
+    fn try_get_i32_le(&mut self) -> Result<i32, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 32 bit integer from `self` in native-endian byte order.
     ///
@@ -1592,9 +1592,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 4, available: 3}), buf.try_get_i32_ne());
     /// assert_eq!(3, buf.remaining());
     /// ```
-    fn try_get_i32_ne(&mut self) -> Result<i32, TryGetError> {
-        buf_try_get_impl!(self, i32::from_ne_bytes)
-    }
+    fn try_get_i32_ne(&mut self) -> Result<i32, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 64 bit integer from `self` in big-endian byte order.
     ///
@@ -1620,9 +1620,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 8, available: 7}), buf.try_get_u64());
     /// assert_eq!(7, buf.remaining());
     /// ```
-    fn try_get_u64(&mut self) -> Result<u64, TryGetError> {
-        buf_try_get_impl!(self, u64::from_be_bytes)
-    }
+    fn try_get_u64(&mut self) -> Result<u64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 64 bit integer from `self` in little-endian byte order.
     ///
@@ -1648,9 +1648,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 8, available: 7}), buf.try_get_u64_le());
     /// assert_eq!(7, buf.remaining());
     /// ```
-    fn try_get_u64_le(&mut self) -> Result<u64, TryGetError> {
-        buf_try_get_impl!(self, u64::from_le_bytes)
-    }
+    fn try_get_u64_le(&mut self) -> Result<u64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 64 bit integer from `self` in native-endian byte order.
     ///
@@ -1679,9 +1679,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 8, available: 7}), buf.try_get_u64_ne());
     /// assert_eq!(7, buf.remaining());
     /// ```
-    fn try_get_u64_ne(&mut self) -> Result<u64, TryGetError> {
-        buf_try_get_impl!(self, u64::from_ne_bytes)
-    }
+    fn try_get_u64_ne(&mut self) -> Result<u64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 64 bit integer from `self` in big-endian byte order.
     ///
@@ -1707,9 +1707,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 8, available: 7}), buf.try_get_i64());
     /// assert_eq!(7, buf.remaining());
     /// ```
-    fn try_get_i64(&mut self) -> Result<i64, TryGetError> {
-        buf_try_get_impl!(self, i64::from_be_bytes)
-    }
+    fn try_get_i64(&mut self) -> Result<i64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 64 bit integer from `self` in little-endian byte order.
     ///
@@ -1735,9 +1735,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 8, available: 7}), buf.try_get_i64_le());
     /// assert_eq!(7, buf.remaining());
     /// ```
-    fn try_get_i64_le(&mut self) -> Result<i64, TryGetError> {
-        buf_try_get_impl!(self, i64::from_le_bytes)
-    }
+    fn try_get_i64_le(&mut self) -> Result<i64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 64 bit integer from `self` in native-endian byte order.
     ///
@@ -1766,9 +1766,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 8, available: 7}), buf.try_get_i64_ne());
     /// assert_eq!(7, buf.remaining());
     /// ```
-    fn try_get_i64_ne(&mut self) -> Result<i64, TryGetError> {
-        buf_try_get_impl!(self, i64::from_ne_bytes)
-    }
+    fn try_get_i64_ne(&mut self) -> Result<i64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 128 bit integer from `self` in big-endian byte order.
     ///
@@ -1794,9 +1794,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 16, available: 15}), buf.try_get_u128());
     /// assert_eq!(15, buf.remaining());
     /// ```
-    fn try_get_u128(&mut self) -> Result<u128, TryGetError> {
-        buf_try_get_impl!(self, u128::from_be_bytes)
-    }
+    fn try_get_u128(&mut self) -> Result<u128, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 128 bit integer from `self` in little-endian byte order.
     ///
@@ -1822,9 +1822,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 16, available: 15}), buf.try_get_u128_le());
     /// assert_eq!(15, buf.remaining());
     /// ```
-    fn try_get_u128_le(&mut self) -> Result<u128, TryGetError> {
-        buf_try_get_impl!(self, u128::from_le_bytes)
-    }
+    fn try_get_u128_le(&mut self) -> Result<u128, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned 128 bit integer from `self` in native-endian byte order.
     ///
@@ -1853,9 +1853,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 16, available: 15}), buf.try_get_u128_ne());
     /// assert_eq!(15, buf.remaining());
     /// ```
-    fn try_get_u128_ne(&mut self) -> Result<u128, TryGetError> {
-        buf_try_get_impl!(self, u128::from_ne_bytes)
-    }
+    fn try_get_u128_ne(&mut self) -> Result<u128, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 128 bit integer from `self` in big-endian byte order.
     ///
@@ -1881,9 +1881,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 16, available: 15}), buf.try_get_i128());
     /// assert_eq!(15, buf.remaining());
     /// ```
-    fn try_get_i128(&mut self) -> Result<i128, TryGetError> {
-        buf_try_get_impl!(self, i128::from_be_bytes)
-    }
+    fn try_get_i128(&mut self) -> Result<i128, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 128 bit integer from `self` in little-endian byte order.
     ///
@@ -1909,9 +1909,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 16, available: 15}), buf.try_get_i128_le());
     /// assert_eq!(15, buf.remaining());
     /// ```
-    fn try_get_i128_le(&mut self) -> Result<i128, TryGetError> {
-        buf_try_get_impl!(self, i128::from_le_bytes)
-    }
+    fn try_get_i128_le(&mut self) -> Result<i128, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed 128 bit integer from `self` in native-endian byte order.
     ///
@@ -1940,9 +1940,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 16, available: 15}), buf.try_get_i128_ne());
     /// assert_eq!(15, buf.remaining());
     /// ```
-    fn try_get_i128_ne(&mut self) -> Result<i128, TryGetError> {
-        buf_try_get_impl!(self, i128::from_ne_bytes)
-    }
+    fn try_get_i128_ne(&mut self) -> Result<i128, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned n-byte integer from `self` in big-endian byte order.
     ///
@@ -1972,9 +1972,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if `nbytes` > 8.
-    fn try_get_uint(&mut self, nbytes: usize) -> Result<u64, TryGetError> {
-        buf_try_get_impl!(be => self, u64, nbytes);
-    }
+    fn try_get_uint(&mut self, nbytes: usize) -> Result<u64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned n-byte integer from `self` in little-endian byte order.
     ///
@@ -2004,9 +2004,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if `nbytes` > 8.
-    fn try_get_uint_le(&mut self, nbytes: usize) -> Result<u64, TryGetError> {
-        buf_try_get_impl!(le => self, u64, nbytes);
-    }
+    fn try_get_uint_le(&mut self, nbytes: usize) -> Result<u64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an unsigned n-byte integer from `self` in native-endian byte order.
     ///
@@ -2042,13 +2042,13 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if `nbytes` is greater than 8.
-    fn try_get_uint_ne(&mut self, nbytes: usize) -> Result<u64, TryGetError> {
-        if cfg!(target_endian = "big") {
-            self.try_get_uint(nbytes)
-        } else {
-            self.try_get_uint_le(nbytes)
-        }
-    }
+    fn try_get_uint_ne(&mut self, nbytes: usize) -> Result<u64, TryGetError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets a signed n-byte integer from `self` in big-endian byte order.
     ///
@@ -2078,9 +2078,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if `nbytes` is greater than 8.
-    fn try_get_int(&mut self, nbytes: usize) -> Result<i64, TryGetError> {
-        buf_try_get_impl!(be => self, i64, nbytes);
-    }
+    fn try_get_int(&mut self, nbytes: usize) -> Result<i64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed n-byte integer from `self` in little-endian byte order.
     ///
@@ -2110,9 +2110,9 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if `nbytes` is greater than 8.
-    fn try_get_int_le(&mut self, nbytes: usize) -> Result<i64, TryGetError> {
-        buf_try_get_impl!(le => self, i64, nbytes);
-    }
+    fn try_get_int_le(&mut self, nbytes: usize) -> Result<i64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets a signed n-byte integer from `self` in native-endian byte order.
     ///
@@ -2148,13 +2148,13 @@ pub trait Buf {
     /// # Panics
     ///
     /// This function panics if `nbytes` is greater than 8.
-    fn try_get_int_ne(&mut self, nbytes: usize) -> Result<i64, TryGetError> {
-        if cfg!(target_endian = "big") {
-            self.try_get_int(nbytes)
-        } else {
-            self.try_get_int_le(nbytes)
-        }
-    }
+    fn try_get_int_ne(&mut self, nbytes: usize) -> Result<i64, TryGetError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets an IEEE754 single-precision (4 bytes) floating point number from
     /// `self` in big-endian byte order.
@@ -2181,9 +2181,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 4, available: 3}), buf.try_get_f32());
     /// assert_eq!(3, buf.remaining());
     /// ```
-    fn try_get_f32(&mut self) -> Result<f32, TryGetError> {
-        Ok(f32::from_bits(self.try_get_u32()?))
-    }
+    fn try_get_f32(&mut self) -> Result<f32, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an IEEE754 single-precision (4 bytes) floating point number from
     /// `self` in little-endian byte order.
@@ -2210,9 +2210,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 4, available: 3}), buf.try_get_f32_le());
     /// assert_eq!(3, buf.remaining());
     /// ```
-    fn try_get_f32_le(&mut self) -> Result<f32, TryGetError> {
-        Ok(f32::from_bits(self.try_get_u32_le()?))
-    }
+    fn try_get_f32_le(&mut self) -> Result<f32, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an IEEE754 single-precision (4 bytes) floating point number from
     /// `self` in native-endian byte order.
@@ -2242,9 +2242,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 4, available: 3}), buf.try_get_f32_ne());
     /// assert_eq!(3, buf.remaining());
     /// ```
-    fn try_get_f32_ne(&mut self) -> Result<f32, TryGetError> {
-        Ok(f32::from_bits(self.try_get_u32_ne()?))
-    }
+    fn try_get_f32_ne(&mut self) -> Result<f32, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an IEEE754 double-precision (8 bytes) floating point number from
     /// `self` in big-endian byte order.
@@ -2271,9 +2271,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 8, available: 7}), buf.try_get_f64());
     /// assert_eq!(7, buf.remaining());
     /// ```
-    fn try_get_f64(&mut self) -> Result<f64, TryGetError> {
-        Ok(f64::from_bits(self.try_get_u64()?))
-    }
+    fn try_get_f64(&mut self) -> Result<f64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an IEEE754 double-precision (8 bytes) floating point number from
     /// `self` in little-endian byte order.
@@ -2300,9 +2300,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 8, available: 7}), buf.try_get_f64_le());
     /// assert_eq!(7, buf.remaining());
     /// ```
-    fn try_get_f64_le(&mut self) -> Result<f64, TryGetError> {
-        Ok(f64::from_bits(self.try_get_u64_le()?))
-    }
+    fn try_get_f64_le(&mut self) -> Result<f64, TryGetError> { unreachable!() 
+
+}
 
     /// Gets an IEEE754 double-precision (8 bytes) floating point number from
     /// `self` in native-endian byte order.
@@ -2332,9 +2332,9 @@ pub trait Buf {
     /// assert_eq!(Err(TryGetError{requested: 8, available: 7}), buf.try_get_f64_ne());
     /// assert_eq!(7, buf.remaining());
     /// ```
-    fn try_get_f64_ne(&mut self) -> Result<f64, TryGetError> {
-        Ok(f64::from_bits(self.try_get_u64_ne()?))
-    }
+    fn try_get_f64_ne(&mut self) -> Result<f64, TryGetError> { unreachable!() 
+
+}
 
     /// Consumes `len` bytes inside self and returns new instance of `Bytes`
     /// with this data.

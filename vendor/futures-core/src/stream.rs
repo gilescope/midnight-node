@@ -114,9 +114,9 @@ impl<S: ?Sized + Stream + Unpin> Stream for &mut S {
         S::poll_next(Pin::new(&mut **self), cx)
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (**self).size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<P> Stream for Pin<P>
@@ -219,27 +219,27 @@ mod if_alloc {
             Pin::new(&mut **self).poll_next(cx)
         }
 
-        fn size_hint(&self) -> (usize, Option<usize>) {
-            (**self).size_hint()
-        }
+        fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     }
 
     #[cfg(feature = "std")]
     impl<S: Stream> Stream for std::panic::AssertUnwindSafe<S> {
         type Item = S::Item;
 
-        fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<S::Item>> {
-            unsafe { self.map_unchecked_mut(|x| &mut x.0) }.poll_next(cx)
-        }
+        fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<S::Item>> { unreachable!() 
 
-        fn size_hint(&self) -> (usize, Option<usize>) {
-            self.0.size_hint()
-        }
+}
+
+        fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     }
 
     impl<S: ?Sized + FusedStream + Unpin> FusedStream for Box<S> {
-        fn is_terminated(&self) -> bool {
-            <S as FusedStream>::is_terminated(&**self)
-        }
+        fn is_terminated(&self) -> bool { unreachable!() 
+
+}
     }
 }

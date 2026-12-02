@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "scale-type-resolver"
 version = "0.2.0"
@@ -57,3 +57,6 @@ default = [
 ]
 scale-info = ["dep:scale-info"]
 visitor = ["dep:smallvec"]
+
+[lib]
+path = "src/lib.rs"

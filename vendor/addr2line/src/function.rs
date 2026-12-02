@@ -180,17 +180,17 @@ impl<R: gimli::Reader> Functions<R> {
             .ok()
     }
 
-    
+    pub(crate) fn parse_inlined_functions(
+        &self,
+        file: DebugFile,
+        unit: gimli::UnitRef<R>,
+        ctx: &Context<R>,
+    ) -> Result<(), Error> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
+}
 }
 
 impl<R: gimli::Reader> Function<R> {

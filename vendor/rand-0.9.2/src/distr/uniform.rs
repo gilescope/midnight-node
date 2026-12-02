@@ -234,9 +234,9 @@ impl<X: SampleUniform> Uniform<X> {
     where
         B1: SampleBorrow<X> + Sized,
         B2: SampleBorrow<X> + Sized,
-    {
-        X::Sampler::new(low, high).map(Uniform)
-    }
+    { unreachable!() 
+
+}
 
     /// Create a new `Uniform` instance, which samples uniformly from the closed
     /// range `[low, high]` (inclusive).
@@ -253,9 +253,9 @@ impl<X: SampleUniform> Uniform<X> {
 }
 
 impl<X: SampleUniform> Distribution<X> for Uniform<X> {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> X {
-        self.0.sample(rng)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> X { unreachable!() 
+
+}
 }
 
 /// Helper trait for creating objects using the correct implementation of

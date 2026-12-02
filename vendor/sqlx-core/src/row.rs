@@ -69,9 +69,9 @@ pub trait Row: Unpin + Send + Sync + 'static {
     where
         I: ColumnIndex<Self>,
         T: Decode<'r, Self::Database> + Type<Self::Database>,
-    {
-        self.try_get::<T, I>(index).unwrap()
-    }
+    { unreachable!() 
+
+}
 
     /// Index into the database row and decode a single value.
     ///

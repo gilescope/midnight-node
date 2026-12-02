@@ -39,134 +39,134 @@ struct ModuleScaffold {
 }
 
 impl From<elements::Module> for ModuleScaffold {
-	fn from(module: elements::Module) -> Self {
-		let mut types: Option<elements::TypeSection> = None;
-		let mut import: Option<elements::ImportSection> = None;
-		let mut funcs: Option<elements::FunctionSection> = None;
-		let mut table: Option<elements::TableSection> = None;
-		let mut memory: Option<elements::MemorySection> = None;
-		let mut global: Option<elements::GlobalSection> = None;
-		let mut export: Option<elements::ExportSection> = None;
-		let mut start: Option<u32> = None;
-		let mut element: Option<elements::ElementSection> = None;
-		let mut code: Option<elements::CodeSection> = None;
-		let mut data: Option<elements::DataSection> = None;
+	fn from(module: elements::Module) -> Self { unreachable!() 
 
-		let mut other = Vec::new();
-		let mut sections = module.into_sections();
-		while let Some(section) = sections.pop() {
-			match section {
-				elements::Section::Type(sect) => {
-					types = Some(sect);
-				},
-				elements::Section::Import(sect) => {
-					import = Some(sect);
-				},
-				elements::Section::Function(sect) => {
-					funcs = Some(sect);
-				},
-				elements::Section::Table(sect) => {
-					table = Some(sect);
-				},
-				elements::Section::Memory(sect) => {
-					memory = Some(sect);
-				},
-				elements::Section::Global(sect) => {
-					global = Some(sect);
-				},
-				elements::Section::Export(sect) => {
-					export = Some(sect);
-				},
-				elements::Section::Start(index) => {
-					start = Some(index);
-				},
-				elements::Section::Element(sect) => {
-					element = Some(sect);
-				},
-				elements::Section::Code(sect) => {
-					code = Some(sect);
-				},
-				elements::Section::Data(sect) => {
-					data = Some(sect);
-				},
-				section => other.push(section),
-			}
-		}
 
-		ModuleScaffold {
-			types: types.unwrap_or_default(),
-			import: import.unwrap_or_default(),
-			functions: funcs.unwrap_or_default(),
-			table: table.unwrap_or_default(),
-			memory: memory.unwrap_or_default(),
-			global: global.unwrap_or_default(),
-			export: export.unwrap_or_default(),
-			start,
-			element: element.unwrap_or_default(),
-			code: code.unwrap_or_default(),
-			data: data.unwrap_or_default(),
-			other,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<ModuleScaffold> for elements::Module {
-	fn from(module: ModuleScaffold) -> Self {
-		let mut sections = Vec::new();
+	fn from(module: ModuleScaffold) -> Self { unreachable!() 
 
-		let types = module.types;
-		if !types.types().is_empty() {
-			sections.push(elements::Section::Type(types));
-		}
-		let import = module.import;
-		if !import.entries().is_empty() {
-			sections.push(elements::Section::Import(import));
-		}
-		let functions = module.functions;
-		if !functions.entries().is_empty() {
-			sections.push(elements::Section::Function(functions));
-		}
-		let table = module.table;
-		if !table.entries().is_empty() {
-			sections.push(elements::Section::Table(table));
-		}
-		let memory = module.memory;
-		if !memory.entries().is_empty() {
-			sections.push(elements::Section::Memory(memory));
-		}
-		let global = module.global;
-		if !global.entries().is_empty() {
-			sections.push(elements::Section::Global(global));
-		}
-		let export = module.export;
-		if !export.entries().is_empty() {
-			sections.push(elements::Section::Export(export));
-		}
-		if let Some(start) = module.start {
-			sections.push(elements::Section::Start(start));
-		}
-		let element = module.element;
-		if !element.entries().is_empty() {
-			sections.push(elements::Section::Element(element));
-		}
-		let code = module.code;
-		if !code.bodies().is_empty() {
-			sections.push(elements::Section::Code(code));
-		}
-		let data = module.data;
-		if !data.entries().is_empty() {
-			sections.push(elements::Section::Data(data));
-		}
-		sections.extend(module.other);
-		elements::Module::new(sections)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ModuleBuilder {
 	/// New empty module builder
-	pub fn new() -> Self {
-		ModuleBuilder::with_callback(Identity)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for ModuleBuilder {
@@ -180,15 +180,15 @@ where
 	F: Invoke<elements::Module>,
 {
 	/// New module builder with bound callback
-	pub fn with_callback(callback: F) -> Self {
-		ModuleBuilder { callback, module: Default::default() }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+}
 
 	/// Builder from raw module
-	pub fn with_module(mut self, module: elements::Module) -> Self {
-		self.module = module.into();
-		self
-	}
+	pub fn with_module(mut self, module: elements::Module) -> Self { unreachable!() 
+
+
+}
 
 	/// Fill module with sections from iterator
 	pub fn with_sections<I>(mut self, sections: I) -> Self
@@ -214,23 +214,23 @@ where
 	/// Push stand-alone function definition, creating sections, signature and code blocks
 	/// in corresponding sections.
 	/// `FunctionDefinition` can be build using `builder::function` builder
-	pub fn push_function(&mut self, func: code::FunctionDefinition) -> CodeLocation {
-		let signature = func.signature;
-		let body = func.code;
+	pub fn push_function(&mut self, func: code::FunctionDefinition) -> CodeLocation { unreachable!() 
 
-		let type_ref = self.resolve_type_ref(signature);
 
-		self.module.functions.entries_mut().push(elements::Func::new(type_ref));
-		let signature_index = self.module.functions.entries_mut().len() as u32 - 1;
-		self.module.code.bodies_mut().push(body);
-		let body_index = self.module.code.bodies_mut().len() as u32 - 1;
 
-		if func.is_main {
-			self.module.start = Some(body_index);
-		}
 
-		CodeLocation { signature: signature_index, body: body_index }
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Push linear memory region
 	pub fn push_memory(&mut self, mut memory: memory::MemoryDefinition) -> u32 { unreachable!() 
@@ -269,22 +269,22 @@ where
 
 }
 
-	fn resolve_type_ref(&mut self, signature: code::Signature) -> u32 {
-		match signature {
-			code::Signature::Inline(func_type) => {
-				if let Some(existing_entry) =
-					self.module.types.types().iter().enumerate().find(|(_idx, t)| {
-						let elements::Type::Function(ref existing) = t;
-						*existing == func_type
-					}) {
-					return existing_entry.0 as u32
-				}
-				self.module.types.types_mut().push(elements::Type::Function(func_type));
-				self.module.types.types().len() as u32 - 1
-			},
-			code::Signature::TypeReference(type_ref) => type_ref,
-		}
-	}
+	fn resolve_type_ref(&mut self, signature: code::Signature) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Push one function signature, returning it's calling index.
 	/// Can create corresponding type in type section.
@@ -314,9 +314,9 @@ where
 }
 
 	/// Add new function using dedicated builder
-	pub fn function(self) -> FunctionBuilder<Self> {
-		FunctionBuilder::with_callback(self)
-	}
+	pub fn function(self) -> FunctionBuilder<Self> { unreachable!() 
+
+}
 
 	/// Add new linear memory using dedicated builder
 	pub fn memory(self) -> MemoryBuilder<Self> { unreachable!() 
@@ -430,9 +430,9 @@ where
 }
 
 	/// Build module (final step)
-	pub fn build(self) -> F::Result {
-		self.callback.invoke(self.module.into())
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<elements::FunctionSection> for ModuleBuilder<F>
@@ -463,11 +463,11 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, def: code::FunctionDefinition) -> Self {
-		let mut b = self;
-		b.push_function(def);
-		b
-	}
+	fn invoke(self, def: code::FunctionDefinition) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<F> Invoke<memory::MemoryDefinition> for ModuleBuilder<F>
@@ -562,8 +562,8 @@ pub fn module() -> ModuleBuilder { unreachable!()
 }
 
 /// Start builder to extend existing module
-pub fn from_module(module: elements::Module) -> ModuleBuilder {
-	ModuleBuilder::new().with_module(module)
+pub fn from_module(module: elements::Module) -> ModuleBuilder { unreachable!() 
+
 }
 
 #[cfg(test)]

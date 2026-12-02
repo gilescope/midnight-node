@@ -42,9 +42,9 @@ where
     fn serialize<T>(&self, serializer: T) -> Result<T::Ok, T::Error>
     where
         T: Serializer,
-    {
-        serializer.collect_seq(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Serializes a [`set::Slice`][SetSlice] as an ordered sequence.
@@ -55,9 +55,9 @@ where
     fn serialize<Se>(&self, serializer: Se) -> Result<Se::Ok, Se::Error>
     where
         Se: Serializer,
-    {
-        serializer.collect_seq(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Serializes an [`IndexMap`] as an ordered sequence.
@@ -79,8 +79,8 @@ where
     K: Serialize,
     V: Serialize,
     T: Serializer,
-{
-    serializer.collect_seq(map)
+{ unreachable!() 
+
 }
 
 /// Visitor to deserialize a *sequenced* `IndexMap`
@@ -94,23 +94,23 @@ where
 {
     type Value = IndexMap<K, V, S>;
 
-    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
-        write!(formatter, "a sequenced map")
-    }
+    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
-    {
-        let capacity = cautious_capacity::<K, V>(seq.size_hint());
-        let mut map = IndexMap::with_capacity_and_hasher(capacity, S::default());
+    { unreachable!() 
 
-        while let Some((key, value)) = seq.next_element()? {
-            map.insert(key, value);
-        }
 
-        Ok(map)
-    }
+
+
+
+
+
+
+}
 }
 
 /// Deserializes an [`IndexMap`] from an ordered sequence.
@@ -133,6 +133,6 @@ where
     K: Deserialize<'de> + Eq + Hash,
     V: Deserialize<'de>,
     S: Default + BuildHasher,
-{
-    deserializer.deserialize_seq(SeqVisitor(PhantomData))
+{ unreachable!() 
+
 }

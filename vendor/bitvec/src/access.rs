@@ -44,9 +44,9 @@ where <Self as Radium>::Item: BitRegister
 	///
 	/// [`BitMask`]: crate::index::BitMask
 	#[inline]
-	fn clear_bits(&self, mask: BitMask<Self::Item>) -> Self::Item {
-		self.fetch_and(!mask.into_inner(), Ordering::Relaxed)
-	}
+	fn clear_bits(&self, mask: BitMask<Self::Item>) -> Self::Item { unreachable!() 
+
+}
 
 	/// Sets bits within a memory element to `1`.
 	///
@@ -69,9 +69,9 @@ where <Self as Radium>::Item: BitRegister
 	/// All bits in `*self` corresponding to `1` bits in the `mask` are set to
 	/// `1`; all others retain their original value.
 	#[inline]
-	fn set_bits(&self, mask: BitMask<Self::Item>) -> Self::Item {
-		self.fetch_or(mask.into_inner(), Ordering::Relaxed)
-	}
+	fn set_bits(&self, mask: BitMask<Self::Item>) -> Self::Item { unreachable!() 
+
+}
 
 	/// Inverts bits within a memory element.
 	///
@@ -124,16 +124,16 @@ where <Self as Radium>::Item: BitRegister
 	/// bits remain unchanged.
 	#[inline]
 	fn write_bit<O>(&self, index: BitIdx<Self::Item>, value: bool) -> bool
-	where O: BitOrder {
-		let select = index.select::<O>().into_inner();
-		select
-			& if value {
-				self.fetch_or(select, Ordering::Relaxed)
-			}
-			else {
-				self.fetch_and(!select, Ordering::Relaxed)
-			} != <Self::Item>::ZERO
-	}
+	where O: BitOrder { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Gets the function that will write `value` into all bits under a mask.
 	///

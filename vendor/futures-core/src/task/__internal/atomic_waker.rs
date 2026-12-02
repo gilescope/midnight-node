@@ -408,15 +408,15 @@ impl AtomicWaker {
 }
 
 impl Default for AtomicWaker {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for AtomicWaker {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "AtomicWaker")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 unsafe impl Send for AtomicWaker {}

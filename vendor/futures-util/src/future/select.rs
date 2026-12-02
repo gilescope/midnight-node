@@ -127,7 +127,7 @@ where
     A: Future + Unpin,
     B: Future + Unpin,
 {
-    fn is_terminated(&self) -> bool {
-        self.inner.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }

@@ -402,9 +402,9 @@ where
     }
 
     #[inline]
-    fn is_undefined(&self) -> bool {
-        self.nlist.n_type() & macho::N_TYPE == macho::N_UNDF
-    }
+    fn is_undefined(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn is_definition(&self) -> bool {
@@ -422,23 +422,23 @@ where
 
 }
 
-    fn scope(&self) -> SymbolScope {
-        let n_type = self.nlist.n_type();
-        if n_type & macho::N_TYPE == macho::N_UNDF {
-            SymbolScope::Unknown
-        } else if n_type & macho::N_EXT == 0 {
-            SymbolScope::Compilation
-        } else if n_type & macho::N_PEXT != 0 {
-            SymbolScope::Linkage
-        } else {
-            SymbolScope::Dynamic
-        }
-    }
+    fn scope(&self) -> SymbolScope { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_global(&self) -> bool {
-        self.scope() != SymbolScope::Compilation
-    }
+    fn is_global(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn is_local(&self) -> bool { unreachable!() 

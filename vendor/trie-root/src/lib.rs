@@ -127,8 +127,8 @@ where
 	B: AsRef<[u8]>,
 	H: Hasher,
 	S: TrieStream,
-{
-	trie_root_inner::<H, S, I, A, B>(input, false, threshold)
+{ unreachable!() 
+
 }
 
 fn trie_root_inner<H, S, I, A, B>(input: I, no_extension: bool, threshold: Option<u32>) -> H::Out
@@ -190,8 +190,8 @@ where
 	B: AsRef<[u8]>,
 	H: Hasher,
 	S: TrieStream,
-{
-	unhashed_trie_inner::<H, S, I, A, B>(input, false, threshold)
+{ unreachable!() 
+
 }
 
 fn unhashed_trie_inner<H, S, I, A, B>(
@@ -205,31 +205,31 @@ where
 	B: AsRef<[u8]>,
 	H: Hasher,
 	S: TrieStream,
-{
-	// first put elements into btree to sort them and to remove duplicates
-	let input = input.into_iter().collect::<BTreeMap<_, _>>();
+{ unreachable!() 
 
-	let mut nibbles = Vec::with_capacity(input.keys().map(|k| k.as_ref().len()).sum::<usize>() * 2);
-	let mut lens = Vec::with_capacity(input.len() + 1);
-	lens.push(0);
-	for k in input.keys() {
-		for &b in k.as_ref() {
-			nibbles.push(b >> 4);
-			nibbles.push(b & 0x0F);
-		}
-		lens.push(nibbles.len());
-	}
 
-	// then move them to a vector
-	let input = input
-		.into_iter()
-		.zip(lens.windows(2))
-		.map(|((_, v), w)| (&nibbles[w[0]..w[1]], v))
-		.collect::<Vec<_>>();
 
-	let mut stream = S::new();
-	build_trie::<H, S, _, _>(&input, 0, &mut stream, no_extension, threshold);
-	stream.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Variant of `unhashed_trie` for patricia trie without extension node.
@@ -241,8 +241,8 @@ where
 	B: AsRef<[u8]>,
 	H: Hasher,
 	S: TrieStream,
-{
-	unhashed_trie_inner::<H, S, I, A, B>(input, true, threshold)
+{ unreachable!() 
+
 }
 
 /// Generates a key-hashed (secure) trie root hash for a vector of key-value tuples.
@@ -270,8 +270,8 @@ where
 	H: Hasher,
 	H::Out: Ord,
 	S: TrieStream,
-{
-	trie_root::<H, S, _, _, _>(input.into_iter().map(|(k, v)| (H::hash(k.as_ref()), v)), threshold)
+{ unreachable!() 
+
 }
 
 /// Takes a slice of key/value tuples where the key is a slice of nibbles

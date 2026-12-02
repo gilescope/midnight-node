@@ -15,27 +15,27 @@ const TRUE_OCTET: u8 = 0b11111111;
 const FALSE_OCTET: u8 = 0b00000000;
 
 impl<'a> DecodeValue<'a> for bool {
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        if header.length != Length::ONE {
-            return Err(reader.error(ErrorKind::Length { tag: Self::TAG }));
-        }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
 
-        match reader.read_byte()? {
-            FALSE_OCTET => Ok(false),
-            TRUE_OCTET => Ok(true),
-            _ => Err(Self::TAG.non_canonical_error()),
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl EncodeValue for bool {
-    fn value_len(&self) -> Result<Length> {
-        Ok(Length::ONE)
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        writer.write_byte(if *self { TRUE_OCTET } else { FALSE_OCTET })
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl FixedTag for bool {
@@ -47,9 +47,9 @@ impl OrdIsValueOrd for bool {}
 impl TryFrom<AnyRef<'_>> for bool {
     type Error = Error;
 
-    fn try_from(any: AnyRef<'_>) -> Result<bool> {
-        any.try_into()
-    }
+    fn try_from(any: AnyRef<'_>) -> Result<bool> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

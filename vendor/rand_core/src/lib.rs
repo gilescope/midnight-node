@@ -81,11 +81,11 @@ where
     }
 
     #[inline]
-    fn fill_bytes(&mut self, dst: &mut [u8]) {
-        match self.try_fill_bytes(dst) {
-            Ok(()) => (),
-        }
-    }
+    fn fill_bytes(&mut self, dst: &mut [u8]) { unreachable!() 
+
+
+
+}
 }
 
 /// A marker trait for securely unpredictable infallible RNGs
@@ -212,14 +212,14 @@ where
     }
 
     #[inline]
-    fn try_next_u64(&mut self) -> Result<u64, Self::Error> {
-        self.deref_mut().try_next_u64()
-    }
+    fn try_next_u64(&mut self) -> Result<u64, Self::Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Self::Error> {
-        self.deref_mut().try_fill_bytes(dst)
-    }
+    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Self::Error> { unreachable!() 
+
+}
 }
 
 /// A marker trait over [`TryRng`] for securely unpredictable RNGs

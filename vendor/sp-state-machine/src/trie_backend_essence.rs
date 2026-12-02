@@ -219,22 +219,22 @@ pub struct TrieBackendEssence<S: TrieBackendStorage<H>, H: Hasher, C, R> {
 
 impl<S: TrieBackendStorage<H>, H: Hasher, C, R> TrieBackendEssence<S, H, C, R> {
 	/// Create new trie-based backend.
-	pub fn new(storage: S, root: H::Out) -> Self {
-		Self::new_with_cache(storage, root, None)
-	}
+	pub fn new(storage: S, root: H::Out) -> Self { unreachable!() 
+
+}
 
 	/// Create new trie-based backend.
-	pub fn new_with_cache(storage: S, root: H::Out, cache: Option<C>) -> Self {
-		TrieBackendEssence {
-			storage,
-			root,
-			empty: H::hash(&[0u8]),
-			#[cfg(feature = "std")]
-			cache: Arc::new(RwLock::new(Cache::new())),
-			trie_node_cache: cache,
-			recorder: None,
-		}
-	}
+	pub fn new_with_cache(storage: S, root: H::Out, cache: Option<C>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Create new trie-based backend.
 	pub fn new_with_cache_and_recorder(
@@ -260,9 +260,9 @@ impl<S: TrieBackendStorage<H>, H: Hasher, C, R> TrieBackendEssence<S, H, C, R> {
 	}
 
 	/// Get backend storage mutable reference.
-	pub fn backend_storage_mut(&mut self) -> &mut S {
-		&mut self.storage
-	}
+	pub fn backend_storage_mut(&mut self) -> &mut S { unreachable!() 
+
+}
 
 	/// Get trie root.
 	pub fn root(&self) -> &H::Out {
@@ -270,16 +270,16 @@ impl<S: TrieBackendStorage<H>, H: Hasher, C, R> TrieBackendEssence<S, H, C, R> {
 	}
 
 	/// Set trie root. This is useful for testing.
-	pub fn set_root(&mut self, root: H::Out) {
-		// If root did change so can have cached content.
-		self.reset_cache();
-		self.root = root;
-	}
+	pub fn set_root(&mut self, root: H::Out) { unreachable!() 
+
+
+
+}
 
 	#[cfg(feature = "std")]
-	fn reset_cache(&mut self) {
-		self.cache = Arc::new(RwLock::new(Cache::new()));
-	}
+	fn reset_cache(&mut self) { unreachable!() 
+
+}
 
 	#[cfg(not(feature = "std"))]
 	fn reset_cache(&mut self) {}
@@ -768,13 +768,13 @@ impl<'a, S: 'a + TrieBackendStorage<H>, H: Hasher> hash_db::HashDB<H, DBValue>
 }
 
 impl<'a, S: 'a + TrieBackendStorage<H>, H: Hasher> HashDBRef<H, DBValue> for Ephemeral<'a, S, H> {
-	fn get(&self, key: &H::Out, prefix: Prefix) -> Option<DBValue> {
-		HashDB::get(self, key, prefix)
-	}
+	fn get(&self, key: &H::Out, prefix: Prefix) -> Option<DBValue> { unreachable!() 
 
-	fn contains(&self, key: &H::Out, prefix: Prefix) -> bool {
-		HashDB::contains(self, key, prefix)
-	}
+}
+
+	fn contains(&self, key: &H::Out, prefix: Prefix) -> bool { unreachable!() 
+
+}
 }
 
 /// Key-value pairs storage that is used by trie backend essence.
@@ -814,13 +814,13 @@ impl<
 		R: TrieRecorderProvider<H> + Send + Sync,
 	> AsHashDB<H, DBValue> for TrieBackendEssence<S, H, C, R>
 {
-	fn as_hash_db<'b>(&'b self) -> &'b (dyn HashDB<H, DBValue> + 'b) {
-		self
-	}
+	fn as_hash_db<'b>(&'b self) -> &'b (dyn HashDB<H, DBValue> + 'b) { unreachable!() 
 
-	fn as_hash_db_mut<'b>(&'b mut self) -> &'b mut (dyn HashDB<H, DBValue> + 'b) {
-		self
-	}
+}
+
+	fn as_hash_db_mut<'b>(&'b mut self) -> &'b mut (dyn HashDB<H, DBValue> + 'b) { unreachable!() 
+
+}
 }
 
 impl<
@@ -847,17 +847,17 @@ impl<
 		HashDB::get(self, key, prefix).is_some()
 	}
 
-	fn insert(&mut self, _prefix: Prefix, _value: &[u8]) -> H::Out {
-		unimplemented!();
-	}
+	fn insert(&mut self, _prefix: Prefix, _value: &[u8]) -> H::Out { unreachable!() 
 
-	fn emplace(&mut self, _key: H::Out, _prefix: Prefix, _value: DBValue) {
-		unimplemented!();
-	}
+}
 
-	fn remove(&mut self, _key: &H::Out, _prefix: Prefix) {
-		unimplemented!();
-	}
+	fn emplace(&mut self, _key: H::Out, _prefix: Prefix, _value: DBValue) { unreachable!() 
+
+}
+
+	fn remove(&mut self, _key: &H::Out, _prefix: Prefix) { unreachable!() 
+
+}
 }
 
 impl<

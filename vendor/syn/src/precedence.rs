@@ -190,9 +190,9 @@ impl Precedence {
 impl Copy for Precedence {}
 
 impl Clone for Precedence {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq for Precedence {

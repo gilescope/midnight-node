@@ -71,9 +71,9 @@ pub struct Extrinsics(Vec<u32>);
 
 impl Extrinsics {
 	/// Extracts extrinsics into a `BTreeSets`.
-	fn copy_extrinsics_into(&self, dest: &mut BTreeSet<u32>) {
-		dest.extend(self.0.iter())
-	}
+	fn copy_extrinsics_into(&self, dest: &mut BTreeSet<u32>) { unreachable!() 
+
+}
 
 	/// Add an extrinsics.
 	fn insert(&mut self, ext: u32) {
@@ -125,31 +125,31 @@ impl<H: Hasher> Default for OverlayedChanges<H> {
 }
 
 impl<H: Hasher> Clone for OverlayedChanges<H> {
-	fn clone(&self) -> Self {
-		Self {
-			top: self.top.clone(),
-			children: self.children.clone(),
-			offchain: self.offchain.clone(),
-			transaction_index_ops: self.transaction_index_ops.clone(),
-			collect_extrinsics: self.collect_extrinsics,
-			stats: self.stats.clone(),
-			storage_transaction_cache: self.storage_transaction_cache.clone(),
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H: Hasher> core::fmt::Debug for OverlayedChanges<H> {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		f.debug_struct("OverlayedChanges")
-			.field("top", &self.top)
-			.field("children", &self.children)
-			.field("offchain", &self.offchain)
-			.field("transaction_index_ops", &self.transaction_index_ops)
-			.field("collect_extrinsics", &self.collect_extrinsics)
-			.field("stats", &self.stats)
-			.field("storage_transaction_cache", &self.storage_transaction_cache)
-			.finish()
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Transaction index operation.
@@ -223,17 +223,17 @@ impl<H: Hasher> StorageChanges<H> {
 }
 
 impl<H: Hasher> Default for StorageChanges<H> {
-	fn default() -> Self {
-		Self {
-			main_storage_changes: Default::default(),
-			child_storage_changes: Default::default(),
-			offchain_storage_changes: Default::default(),
-			transaction: BackendTransaction::with_hasher(Default::default()),
-			transaction_storage_root: Default::default(),
-			#[cfg(feature = "std")]
-			transaction_index_changes: Default::default(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Storage transactions are calculated as part of the `storage_root`.
@@ -255,39 +255,39 @@ impl<H: Hasher> StorageTransactionCache<H> {
 }
 
 impl<H: Hasher> Clone for StorageTransactionCache<H> {
-	fn clone(&self) -> Self {
-		Self {
-			transaction: self.transaction.clone(),
-			transaction_storage_root: self.transaction_storage_root,
-			state_version: self.state_version,
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<H: Hasher> core::fmt::Debug for StorageTransactionCache<H> {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		let mut debug = f.debug_struct("StorageTransactionCache");
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-		#[cfg(feature = "std")]
-		debug.field("transaction_storage_root", &self.transaction_storage_root);
 
-		#[cfg(not(feature = "std"))]
-		debug.field("transaction_storage_root", &self.transaction_storage_root.as_ref());
 
-		debug.finish()
-	}
+
+
+
+
+
+
+}
 }
 
 impl<H: Hasher> OverlayedChanges<H> {
 	/// Whether no changes are contained in the top nor in any of the child changes.
-	pub fn is_empty(&self) -> bool {
-		self.top.is_empty() && self.children.is_empty()
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Ask to collect/not to collect extrinsics indices where key(s) has been changed.
-	pub fn set_collect_extrinsics(&mut self, collect_extrinsics: bool) {
-		self.collect_extrinsics = collect_extrinsics;
-	}
+	pub fn set_collect_extrinsics(&mut self, collect_extrinsics: bool) { unreachable!() 
+
+}
 
 	/// Returns a double-Option: None if the key is unknown (i.e. and the query should be referred
 	/// to the backend); Some(None) if the key has been deleted. Some(Some(...)) for a key whose
@@ -571,9 +571,9 @@ impl<H: Hasher> OverlayedChanges<H> {
 	}
 
 	/// Get an list of all index operations.
-	pub fn transaction_index_ops(&self) -> &[IndexOperation] {
-		&self.transaction_index_ops
-	}
+	pub fn transaction_index_ops(&self) -> &[IndexOperation] { unreachable!() 
+
+}
 
 	/// Drain all changes into a [`StorageChanges`] instance. Leave empty overlay in place.
 	pub fn drain_storage_changes<B: Backend<H>>(
@@ -760,9 +760,9 @@ impl<H: Hasher> OverlayedChanges<H> {
 	}
 
 	/// Read only access ot offchain overlay.
-	pub fn offchain(&self) -> &OffchainOverlayedChanges {
-		&self.offchain
-	}
+	pub fn offchain(&self) -> &OffchainOverlayedChanges { unreachable!() 
+
+}
 
 	/// Write a key value pair to the offchain storage overlay.
 	pub fn set_offchain_storage(&mut self, key: &[u8], value: Option<&[u8]>) {
@@ -808,13 +808,13 @@ fn retain_map<K, V, F>(map: &mut Map<K, V>, mut f: F)
 where
 	K: Ord,
 	F: FnMut(&K, &mut V) -> bool,
-{
-	let old = core::mem::replace(map, Map::default());
-	for (k, mut v) in old.into_iter() {
-		if f(&k, &mut v) {
-			map.insert(k, v);
-		}
-	}
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// An overlayed extension is either a mutable reference

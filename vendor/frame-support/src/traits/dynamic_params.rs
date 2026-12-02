@@ -76,9 +76,9 @@ impl AggregatedKeyValue for () {
 	type Key = ();
 	type Value = ();
 
-	fn into_parts(self) -> (Self::Key, Option<Self::Value>) {
-		((), None)
-	}
+	fn into_parts(self) -> (Self::Key, Option<Self::Value>) { unreachable!() 
+
+}
 }
 
 /// Allows to create a `ParameterStore` from a `RuntimeParameterStore`.
@@ -101,9 +101,9 @@ where
 	where
 		K: Key + Into<<KV as AggregatedKeyValue>::Key>,
 		<KV as AggregatedKeyValue>::Value: TryInto<K::WrappedValue>,
-	{
-		PS::get::<KV, K>(key)
-	}
+	{ unreachable!() 
+
+}
 }
 
 // workaround for rust bug https://github.com/rust-lang/rust/issues/51445
@@ -122,9 +122,9 @@ mod workaround {
 	where
 		U: FromKey<T>,
 	{
-		fn into_key(self) -> U {
-			U::from_key(self)
-		}
+		fn into_key(self) -> U { unreachable!() 
+
+}
 	}
 
 	pub trait TryIntoKey<T>: Sized {
@@ -145,9 +145,9 @@ mod workaround {
 	{
 		type Error = U::Error;
 
-		fn try_into_key(self) -> Result<U, U::Error> {
-			U::try_from_key(self)
-		}
+		fn try_into_key(self) -> Result<U, U::Error> { unreachable!() 
+
+}
 	}
 }
 pub use workaround::*;

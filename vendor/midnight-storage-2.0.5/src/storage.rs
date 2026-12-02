@@ -737,13 +737,13 @@ impl<V: Storable<D>, D: DB> Array<V, D> {
     }
 
     /// Generates a new [Array] from a value slice
-    pub fn new_from_slice(values: &[V]) -> Self {
-        let mut array = Array::<V, D>::new();
-        for v in values.iter() {
-            array = array.push(v.clone());
-        }
-        array
-    }
+    pub fn new_from_slice(values: &[V]) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Number of elements in Array.
     ///
@@ -1360,10 +1360,10 @@ where
     D: DB,
     A: Storable<D> + Annotation<V>,
 {
-    fn from_iter<T: IntoIterator<Item = (K, V)>>(iter: T) -> Self {
-        iter.into_iter()
-            .fold(Map::new(), |map, (k, v)| map.insert(k, v))
-    }
+    fn from_iter<T: IntoIterator<Item = (K, V)>>(iter: T) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "proptest")]

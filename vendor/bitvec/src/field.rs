@@ -116,39 +116,39 @@ where T: BitStore
 	#[inline]
 	#[doc = include_str!("../doc/field/BitField_Lsb0_load_le.md")]
 	fn load_le<I>(&self) -> I
-	where I: Integral {
-		let len = self.len();
-		check::<I>("load", len);
+	where I: Integral { unreachable!() 
 
-		match self.domain() {
-			//  In Lsb0, the head counts distance from LSedge to first live bit.
-			Domain::Enclave(elem) => get(elem, elem.head().into_inner()),
-			Domain::Region { head, body, tail } => {
-				let mut accum = I::ZERO;
 
-				if let Some(elem) = tail {
-					accum = get(elem, 0);
-				}
 
-				for elem in body.iter().rev().map(BitStore::load_value) {
-					maybe_shift_left(&mut accum, bits_of::<T>());
-					accum |= resize::<T::Mem, I>(elem);
-				}
 
-				if let Some(elem) = head {
-					let shamt = elem.head().into_inner();
-					maybe_shift_left(
-						&mut accum,
-						bits_of::<T>() - shamt as usize,
-					);
-					accum |= get::<_, _, I>(elem, shamt);
-				}
 
-				accum
-			},
-		}
-		.pipe(|elem| sign(elem, len))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	#[doc = include_str!("../doc/field/BitField_Lsb0_load_be.md")]
@@ -186,33 +186,33 @@ where T: BitStore
 	#[inline]
 	#[doc = include_str!("../doc/field/BitField_Lsb0_store_le.md")]
 	fn store_le<I>(&mut self, mut value: I)
-	where I: Integral {
-		check::<I>("store", self.len());
+	where I: Integral { unreachable!() 
 
-		match self.domain_mut() {
-			Domain::Enclave(elem) => {
-				let shamt = elem.head().into_inner();
-				set(elem, value, shamt);
-			},
-			Domain::Region { head, body, tail } => {
-				if let Some(elem) = head {
-					let shamt = elem.head().into_inner();
-					set(elem, value, shamt);
-					let rshamt = bits_of::<T>() - shamt as usize;
-					maybe_shift_right(&mut value, rshamt);
-				}
 
-				for elem in body.iter_mut() {
-					elem.store_value(resize(value));
-					maybe_shift_right(&mut value, bits_of::<T>());
-				}
 
-				if let Some(elem) = tail {
-					set(elem, value, 0);
-				}
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	#[doc = include_str!("../doc/field/BitField_Lsb0_store_be.md")]
@@ -291,38 +291,38 @@ where T: BitStore
 	#[inline]
 	#[doc = include_str!("../doc/field/BitField_Msb0_load_be.md")]
 	fn load_be<I>(&self) -> I
-	where I: Integral {
-		let len = self.len();
-		check::<I>("load", len);
+	where I: Integral { unreachable!() 
 
-		match self.domain() {
-			Domain::Enclave(elem) => {
-				let shamt = bits_of::<T>() as u8 - elem.tail().into_inner();
-				get(elem, shamt)
-			},
-			Domain::Region { head, body, tail } => {
-				let mut accum = I::ZERO;
 
-				if let Some(elem) = head {
-					accum = get(elem, 0);
-				}
 
-				for elem in body.iter().map(BitStore::load_value) {
-					maybe_shift_left(&mut accum, bits_of::<T>());
-					accum |= resize::<T::Mem, I>(elem);
-				}
 
-				if let Some(elem) = tail {
-					let shamt = elem.tail().into_inner();
-					maybe_shift_left(&mut accum, shamt as usize);
-					accum |= get::<_, _, I>(elem, bits_of::<T>() as u8 - shamt);
-				}
 
-				accum
-			},
-		}
-		.pipe(|elem| sign(elem, len))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	#[doc = include_str!("../doc/field/BitField_Msb0_store_le.md")]
@@ -359,33 +359,33 @@ where T: BitStore
 	#[inline]
 	#[doc = include_str!("../doc/field/BitField_Msb0_store_be.md")]
 	fn store_be<I>(&mut self, mut value: I)
-	where I: Integral {
-		check::<I>("store", self.len());
+	where I: Integral { unreachable!() 
 
-		match self.domain_mut() {
-			Domain::Enclave(elem) => {
-				let shamt = bits_of::<T>() as u8 - elem.tail().into_inner();
-				set(elem, value, shamt);
-			},
-			Domain::Region { head, body, tail } => {
-				if let Some(elem) = tail {
-					let tail = elem.tail().into_inner() as usize;
-					let shamt = bits_of::<T>() - tail;
-					set(elem, value, shamt as u8);
-					maybe_shift_right(&mut value, tail);
-				}
 
-				for elem in body.iter_mut().rev() {
-					elem.store_value(resize(value));
-					maybe_shift_right(&mut value, bits_of::<T>());
-				}
 
-				if let Some(elem) = head {
-					set(elem, value, 0);
-				}
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[doc = include_str!("../doc/field/impl_BitArray.md")]
@@ -522,28 +522,28 @@ where
 This panics if `len` is not in `1 ..= U::BITS`.
 **/
 fn check<I>(action: &'static str, len: usize)
-where I: Integral {
-	assert!(
-		(1 ..= bits_of::<I>()).contains(&len),
-		"cannot {} {} bits from a {}-bit region",
-		action,
-		bits_of::<I>(),
-		len,
-	);
+where I: Integral { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Shifts a value to the left, if it can support the shift amount.
-fn maybe_shift_left<T: Integral>(elem: &mut T, shamt: usize) {
-	if bits_of::<T>() > shamt {
-		*elem <<= shamt;
-	}
+fn maybe_shift_left<T: Integral>(elem: &mut T, shamt: usize) { unreachable!() 
+
+
+
 }
 
 /// Shifts a value to the right, if it can support the shift amount.
-fn maybe_shift_right<T: Integral>(elem: &mut T, shamt: usize) {
-	if bits_of::<T>() > shamt {
-		*elem >>= shamt;
-	}
+fn maybe_shift_right<T: Integral>(elem: &mut T, shamt: usize) { unreachable!() 
+
+
+
 }
 
 #[doc = include_str!("../doc/field/get.md")]
@@ -552,8 +552,8 @@ where
 	T: BitStore,
 	O: BitOrder,
 	I: Integral,
-{
-	resize::<T::Mem, I>(elem.load_value() >> shamt)
+{ unreachable!() 
+
 }
 
 #[doc = include_str!("../doc/field/set.md")]
@@ -562,22 +562,22 @@ where
 	T: BitStore,
 	O: BitOrder,
 	I: Integral,
-{
-	elem.store_value(resize::<I, T::Mem>(value) << shamt);
+{ unreachable!() 
+
 }
 
 #[doc = include_str!("../doc/field/sign.md")]
 fn sign<I>(elem: I, width: usize) -> I
-where I: Integral {
-	if dvl::is_unsigned::<I>() {
-		return elem;
-	}
-	//  Find the number of high bits that are not loaded.
-	let shamt = bits_of::<I>() - width;
-	//  Shift left, so that the highest loaded bit is now in the sign position.
-	let shl: I = elem << shamt;
-	//  Shift right with sign extension back to the original place.
-	shl >> shamt
+where I: Integral { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 #[doc = include_str!("../doc/field/resize.md")]
@@ -585,16 +585,16 @@ fn resize<T, U>(value: T) -> U
 where
 	T: Integral,
 	U: Integral,
-{
-	let mut out = U::ZERO;
-	let size_t = mem::size_of::<T>();
-	let size_u = mem::size_of::<U>();
+{ unreachable!() 
 
-	unsafe {
-		resize_inner::<T, U>(&value, &mut out, size_t, size_u);
-	}
 
-	out
+
+
+
+
+
+
+
 }
 
 /// Performs little-endian byte-order register resizing.
@@ -604,14 +604,14 @@ unsafe fn resize_inner<T, U>(
 	dst: &mut U,
 	size_t: usize,
 	size_u: usize,
-) {
-	//  In LE, the least-significant byte is the base address, so resizing is
-	//  just a `memmove` into a zeroed slot, taking only the lesser width.
-	ptr::copy_nonoverlapping(
-		src as *const T as *const u8,
-		dst as *mut U as *mut u8,
-		size_t.min(size_u),
-	);
+) { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Performs big-endian byte-order register resizing.

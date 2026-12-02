@@ -485,9 +485,9 @@ impl<const LIMBS: usize> AsRef<[u8]> for EncodedUint<LIMBS> {
 }
 
 impl<const LIMBS: usize> AsMut<[u8]> for EncodedUint<LIMBS> {
-    fn as_mut(&mut self) -> &mut [u8] {
-        self.as_mut_slice()
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Deref for EncodedUint<LIMBS> {
@@ -590,9 +590,9 @@ impl<const LIMBS: usize> Encoding for Uint<LIMBS> {
     }
 
     #[inline]
-    fn to_be_bytes(&self) -> Self::Repr {
-        self.to_be_bytes()
-    }
+    fn to_be_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 
     #[inline]
     fn to_le_bytes(&self) -> Self::Repr { unreachable!() 

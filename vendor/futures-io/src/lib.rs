@@ -337,17 +337,17 @@ mod if_std {
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             buf: &mut [u8],
-        ) -> Poll<Result<usize>> {
-            self.get_mut().as_mut().poll_read(cx, buf)
-        }
+        ) -> Poll<Result<usize>> { unreachable!() 
+
+}
 
         fn poll_read_vectored(
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             bufs: &mut [IoSliceMut<'_>],
-        ) -> Poll<Result<usize>> {
-            self.get_mut().as_mut().poll_read_vectored(cx, bufs)
-        }
+        ) -> Poll<Result<usize>> { unreachable!() 
+
+}
     }
 
     macro_rules! delegate_async_read_to_stdio {
@@ -427,17 +427,17 @@ mod if_std {
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             bufs: &[IoSlice<'_>],
-        ) -> Poll<Result<usize>> {
-            self.get_mut().as_mut().poll_write_vectored(cx, bufs)
-        }
+        ) -> Poll<Result<usize>> { unreachable!() 
 
-        fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<()>> {
-            self.get_mut().as_mut().poll_flush(cx)
-        }
+}
 
-        fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<()>> {
-            self.get_mut().as_mut().poll_close(cx)
-        }
+        fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<()>> { unreachable!() 
+
+}
+
+        fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<()>> { unreachable!() 
+
+}
     }
 
     macro_rules! delegate_async_write_to_stdio {
@@ -501,9 +501,9 @@ mod if_std {
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             pos: SeekFrom,
-        ) -> Poll<Result<u64>> {
-            self.get_mut().as_mut().poll_seek(cx, pos)
-        }
+        ) -> Poll<Result<u64>> { unreachable!() 
+
+}
     }
 
     macro_rules! deref_async_buf_read {
@@ -531,13 +531,13 @@ mod if_std {
         P: DerefMut + Unpin,
         P::Target: AsyncBufRead,
     {
-        fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<&[u8]>> {
-            self.get_mut().as_mut().poll_fill_buf(cx)
-        }
+        fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<&[u8]>> { unreachable!() 
 
-        fn consume(self: Pin<&mut Self>, amt: usize) {
-            self.get_mut().as_mut().consume(amt)
-        }
+}
+
+        fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
+
+}
     }
 
     macro_rules! delegate_async_buf_read_to_stdio {

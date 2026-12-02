@@ -101,12 +101,12 @@ where
     D: DiffHook,
     Old::Output: Hash + Eq + Ord,
     New::Output: PartialEq<Old::Output> + Hash + Eq + Ord,
-{
-    match alg {
-        Algorithm::Myers => myers::diff_deadline(d, old, old_range, new, new_range, deadline),
-        Algorithm::Patience => patience::diff_deadline(d, old, old_range, new, new_range, deadline),
-        Algorithm::Lcs => lcs::diff_deadline(d, old, old_range, new, new_range, deadline),
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Shortcut for diffing slices with a specific algorithm.

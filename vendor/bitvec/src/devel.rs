@@ -64,8 +64,8 @@ pub fn match_order<O, P>() -> bool
 where
 	O: BitOrder,
 	P: BitOrder,
-{
-	eq_types::<O, P>()
+{ unreachable!() 
+
 }
 
 /// Tests if two `BitStore` implementors are the same.
@@ -74,8 +74,8 @@ pub fn match_store<T, U>() -> bool
 where
 	T: BitStore,
 	U: BitStore,
-{
-	eq_types::<T, U>()
+{ unreachable!() 
+
 }
 
 /// Tests if two `BitSlice` type parameter pairs match each other.
@@ -86,8 +86,8 @@ where
 	T1: BitStore,
 	O2: BitOrder,
 	T2: BitStore,
-{
-	match_order::<O1, O2>() && match_store::<T1, T2>()
+{ unreachable!() 
+
 }
 
 /// Tests if a type is known to be an unsigned integer.
@@ -95,13 +95,13 @@ where
 /// Returns `true` for `u{8,16,32,64,128,size}` and `false` for all others.
 #[inline]
 pub fn is_unsigned<T>() -> bool
-where T: 'static {
-	eq_types::<T, u8>()
-		|| eq_types::<T, u16>()
-		|| eq_types::<T, u32>()
-		|| eq_types::<T, u64>()
-		|| eq_types::<T, u128>()
-		|| eq_types::<T, usize>()
+where T: 'static { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Tests if two types are identical, even through different names.
@@ -110,6 +110,6 @@ fn eq_types<T, U>() -> bool
 where
 	T: 'static,
 	U: 'static,
-{
-	TypeId::of::<T>() == TypeId::of::<U>()
+{ unreachable!() 
+
 }

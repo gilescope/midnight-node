@@ -53,12 +53,12 @@ pub trait PolynomialRepresentation: Copy + Debug + Send + Sync {
     /// appropriate for the given domain.
     fn empty<F: WithSmallOrderMulGroup<3>>(
         evaluation_domain: &EvaluationDomain<F>,
-    ) -> Polynomial<F, Self> {
-        Polynomial {
-            values: vec![F::ZERO; Self::len(evaluation_domain)],
-            _marker: Default::default(),
-        }
-    }
+    ) -> Polynomial<F, Self> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the generator `ω` associated with the evaluation domain.
     fn omega<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> F;
@@ -140,28 +140,28 @@ impl PolynomialRepresentation for LagrangeCoeff {
 #[derive(Clone, Copy, Debug)]
 pub struct ExtendedLagrangeCoeff;
 impl PolynomialRepresentation for ExtendedLagrangeCoeff {
-    fn len<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> usize {
-        evaluation_domain.extended_len()
-    }
+    fn len<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> usize { unreachable!() 
 
-    fn omega<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> F {
-        evaluation_domain.get_extended_omega()
-    }
+}
 
-    fn k<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> u32 {
-        evaluation_domain.extended_k()
-    }
+    fn omega<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> F { unreachable!() 
+
+}
+
+    fn k<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> u32 { unreachable!() 
+
+}
 
     fn coeff_to_self<F: WithSmallOrderMulGroup<3>>(
         evaluation_domain: &EvaluationDomain<F>,
         poly: Polynomial<F, Coeff>,
-    ) -> Polynomial<F, Self> {
-        evaluation_domain.coeff_to_extended(poly)
-    }
+    ) -> Polynomial<F, Self> { unreachable!() 
 
-    fn g_coset<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> F {
-        evaluation_domain.g_coset
-    }
+}
+
+    fn g_coset<F: WithSmallOrderMulGroup<3>>(evaluation_domain: &EvaluationDomain<F>) -> F { unreachable!() 
+
+}
 }
 
 /// Represents a univariate polynomial defined over a field and a particular
@@ -185,57 +185,57 @@ impl<F: PrimeField, B> Polynomial<F, B> {
 impl<F, B> Index<usize> for Polynomial<F, B> {
     type Output = F;
 
-    fn index(&self, index: usize) -> &F {
-        self.values.index(index)
-    }
+    fn index(&self, index: usize) -> &F { unreachable!() 
+
+}
 }
 
 impl<F, B> IndexMut<usize> for Polynomial<F, B> {
-    fn index_mut(&mut self, index: usize) -> &mut F {
-        self.values.index_mut(index)
-    }
+    fn index_mut(&mut self, index: usize) -> &mut F { unreachable!() 
+
+}
 }
 
 impl<F, B> Index<RangeFrom<usize>> for Polynomial<F, B> {
     type Output = [F];
 
-    fn index(&self, index: RangeFrom<usize>) -> &[F] {
-        self.values.index(index)
-    }
+    fn index(&self, index: RangeFrom<usize>) -> &[F] { unreachable!() 
+
+}
 }
 
 impl<F, B> IndexMut<RangeFrom<usize>> for Polynomial<F, B> {
-    fn index_mut(&mut self, index: RangeFrom<usize>) -> &mut [F] {
-        self.values.index_mut(index)
-    }
+    fn index_mut(&mut self, index: RangeFrom<usize>) -> &mut [F] { unreachable!() 
+
+}
 }
 
 impl<F, B> Index<RangeFull> for Polynomial<F, B> {
     type Output = [F];
 
-    fn index(&self, index: RangeFull) -> &[F] {
-        self.values.index(index)
-    }
+    fn index(&self, index: RangeFull) -> &[F] { unreachable!() 
+
+}
 }
 
 impl<F, B> IndexMut<RangeFull> for Polynomial<F, B> {
-    fn index_mut(&mut self, index: RangeFull) -> &mut [F] {
-        self.values.index_mut(index)
-    }
+    fn index_mut(&mut self, index: RangeFull) -> &mut [F] { unreachable!() 
+
+}
 }
 
 impl<F, B> Deref for Polynomial<F, B> {
     type Target = [F];
 
-    fn deref(&self) -> &[F] {
-        &self.values[..]
-    }
+    fn deref(&self) -> &[F] { unreachable!() 
+
+}
 }
 
 impl<F, B> DerefMut for Polynomial<F, B> {
-    fn deref_mut(&mut self) -> &mut [F] {
-        &mut self.values[..]
-    }
+    fn deref_mut(&mut self) -> &mut [F] { unreachable!() 
+
+}
 }
 
 impl<F, B> Polynomial<F, B> {
@@ -260,106 +260,106 @@ impl<F, B> Polynomial<F, B> {
 
 impl<F: PrimeField + SerdeObject, B> Polynomial<F, B> {
     /// Reads polynomial from buffer using `SerdePrimeField::read`.
-    pub(crate) fn read<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self> {
-        let mut poly_len = [0u8; 4];
-        reader.read_exact(&mut poly_len)?;
-        let poly_len = u32::from_be_bytes(poly_len);
+    pub(crate) fn read<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self> { unreachable!() 
 
-        (0..poly_len)
-            .map(|_| read_f(reader, format))
-            .collect::<io::Result<Vec<_>>>()
-            .map(|values| Self {
-                values,
-                _marker: PhantomData,
-            })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes polynomial to buffer using `SerdePrimeField::write`.
-    pub(crate) fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> {
-        writer.write_all(&(self.values.len() as u32).to_be_bytes())?;
-        for value in self.values.iter() {
-            value.write_raw(writer)?;
-        }
-        Ok(())
-    }
+    pub(crate) fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub(crate) fn batch_invert_rational<F: Field>(
     assigned: Vec<Polynomial<Rational<F>, LagrangeCoeff>>,
-) -> Vec<Polynomial<F, LagrangeCoeff>> {
-    let mut assigned_denominators: Vec<_> = assigned
-        .iter()
-        .map(|f| f.iter().map(|value| value.denominator()).collect::<Vec<_>>())
-        .collect();
+) -> Vec<Polynomial<F, LagrangeCoeff>> { unreachable!() 
 
-    assigned_denominators
-        .iter_mut()
-        .flat_map(|f| {
-            f.iter_mut()
-                // If the denominator is trivial, we can skip it, reducing the
-                // size of the batch inversion.
-                .filter_map(|d| d.as_mut())
-        })
-        .batch_invert();
 
-    assigned
-        .iter()
-        .zip(assigned_denominators)
-        .map(|(poly, inv_denoms)| poly.invert(inv_denoms.into_iter().map(|d| d.unwrap_or(F::ONE))))
-        .collect()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<F: Field> Polynomial<Rational<F>, LagrangeCoeff> {
     pub(crate) fn invert(
         &self,
         inv_denoms: impl ExactSizeIterator<Item = F>,
-    ) -> Polynomial<F, LagrangeCoeff> {
-        assert_eq!(inv_denoms.len(), self.values.len());
-        Polynomial {
-            values: self
-                .values
-                .iter()
-                .zip(inv_denoms)
-                .map(|(a, inv_den)| a.numerator() * inv_den)
-                .collect(),
-            _marker: self._marker,
-        }
-    }
+    ) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, F: Field, B: PolynomialRepresentation> Add<&'a Polynomial<F, B>> for Polynomial<F, B> {
     type Output = Polynomial<F, B>;
 
-    fn add(mut self, rhs: &'a Polynomial<F, B>) -> Polynomial<F, B> {
-        self.add_assign(rhs);
-        self
-    }
+    fn add(mut self, rhs: &'a Polynomial<F, B>) -> Polynomial<F, B> { unreachable!() 
+
+
+}
 }
 
 impl<'a, F: Field, B: PolynomialRepresentation> AddAssign<&'a Polynomial<F, B>>
     for Polynomial<F, B>
 {
-    fn add_assign(&mut self, rhs: &'a Polynomial<F, B>) {
-        parallelize(&mut self.values, |lhs, start| {
-            for (lhs, rhs) in lhs.iter_mut().zip(rhs.values[start..].iter()) {
-                *lhs += *rhs;
-            }
-        });
-    }
+    fn add_assign(&mut self, rhs: &'a Polynomial<F, B>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<F: Field, B: PolynomialRepresentation> Add<Polynomial<F, B>> for Polynomial<F, B> {
     type Output = Polynomial<F, B>;
 
-    fn add(mut self, rhs: Polynomial<F, B>) -> Polynomial<F, B> {
-        parallelize(&mut self.values, |lhs, start| {
-            for (lhs, rhs) in lhs.iter_mut().zip(rhs.values[start..].iter()) {
-                *lhs += *rhs;
-            }
-        });
+    fn add(mut self, rhs: Polynomial<F, B>) -> Polynomial<F, B> { unreachable!() 
 
-        self
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'a, F: Field, B: PolynomialRepresentation> Sub<&'a Polynomial<F, B>> for Polynomial<F, B> {
@@ -395,38 +395,38 @@ impl<F: Field> Polynomial<F, LagrangeCoeff> {
 impl<F: Field, B: PolynomialRepresentation> Mul<F> for Polynomial<F, B> {
     type Output = Polynomial<F, B>;
 
-    fn mul(mut self, rhs: F) -> Polynomial<F, B> {
-        self.mul_assign(rhs);
-        self
-    }
+    fn mul(mut self, rhs: F) -> Polynomial<F, B> { unreachable!() 
+
+
+}
 }
 
 impl<F: Field, B: PolynomialRepresentation> MulAssign<F> for Polynomial<F, B> {
-    fn mul_assign(&mut self, rhs: F) {
-        if rhs == F::ZERO {
-            parallelize(&mut self.values, |lhs, _| {
-                for lhs in lhs.iter_mut() {
-                    *lhs = F::ZERO;
-                }
-            });
-        } else if rhs != F::ONE {
-            parallelize(&mut self.values, |lhs, _| {
-                for lhs in lhs.iter_mut() {
-                    *lhs *= rhs;
-                }
-            });
-        }
-    }
+    fn mul_assign(&mut self, rhs: F) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: Field, B: PolynomialRepresentation> Sub<F> for &Polynomial<F, B> {
     type Output = Polynomial<F, B>;
 
-    fn sub(self, rhs: F) -> Polynomial<F, B> {
-        let mut res = self.clone();
-        res.values[0] -= rhs;
-        res
-    }
+    fn sub(self, rhs: F) -> Polynomial<F, B> { unreachable!() 
+
+
+
+}
 }
 
 /// Describes the relative rotation of a vector. Negative numbers represent

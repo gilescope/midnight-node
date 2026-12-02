@@ -82,97 +82,97 @@ pub trait WeightInfo {
 pub struct SubstrateWeight<T>(PhantomData<T>);
 impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// The range of component `n` is `[2, 512]`.
-	fn n_leafs_proof_is_optimal(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 624_000 picoseconds.
-		Weight::from_parts(1_113_539, 0)
-			// Standard Error: 66
-			.saturating_add(Weight::from_parts(1_511, 0).saturating_mul(n.into()))
-	}
+	fn n_leafs_proof_is_optimal(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `System::BlockHash` (r:1 w:0)
 	/// Proof: `System::BlockHash` (`max_values`: None, `max_size`: Some(44), added: 2519, mode: `MaxEncodedLen`)
-	fn extract_validation_context() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `14`
-		//  Estimated: `3509`
-		// Minimum execution time: 4_653_000 picoseconds.
-		Weight::from_parts(4_840_000, 3509)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-	}
+	fn extract_validation_context() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Mmr::Nodes` (r:1 w:0)
 	/// Proof: `Mmr::Nodes` (`max_values`: None, `max_size`: Some(40), added: 2515, mode: `MaxEncodedLen`)
-	fn read_peak() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `129`
-		//  Estimated: `3505`
-		// Minimum execution time: 4_524_000 picoseconds.
-		Weight::from_parts(4_667_000, 3505)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-	}
+	fn read_peak() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Mmr::RootHash` (r:1 w:0)
 	/// Proof: `Mmr::RootHash` (`max_values`: Some(1), `max_size`: Some(32), added: 527, mode: `MaxEncodedLen`)
 	/// Storage: `Mmr::NumberOfLeaves` (r:1 w:0)
 	/// Proof: `Mmr::NumberOfLeaves` (`max_values`: Some(1), `max_size`: Some(8), added: 503, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[2, 512]`.
-	fn n_items_proof_is_non_canonical(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `121`
-		//  Estimated: `1517`
-		// Minimum execution time: 8_958_000 picoseconds.
-		Weight::from_parts(14_508_704, 1517)
-			// Standard Error: 1_624
-			.saturating_add(Weight::from_parts(982_244, 0).saturating_mul(n.into()))
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-	}
+	fn n_items_proof_is_non_canonical(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // For backwards compatibility and tests.
 impl WeightInfo for () {
 	/// The range of component `n` is `[2, 512]`.
-	fn n_leafs_proof_is_optimal(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 624_000 picoseconds.
-		Weight::from_parts(1_113_539, 0)
-			// Standard Error: 66
-			.saturating_add(Weight::from_parts(1_511, 0).saturating_mul(n.into()))
-	}
+	fn n_leafs_proof_is_optimal(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `System::BlockHash` (r:1 w:0)
 	/// Proof: `System::BlockHash` (`max_values`: None, `max_size`: Some(44), added: 2519, mode: `MaxEncodedLen`)
-	fn extract_validation_context() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `14`
-		//  Estimated: `3509`
-		// Minimum execution time: 4_653_000 picoseconds.
-		Weight::from_parts(4_840_000, 3509)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-	}
+	fn extract_validation_context() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Mmr::Nodes` (r:1 w:0)
 	/// Proof: `Mmr::Nodes` (`max_values`: None, `max_size`: Some(40), added: 2515, mode: `MaxEncodedLen`)
-	fn read_peak() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `129`
-		//  Estimated: `3505`
-		// Minimum execution time: 4_524_000 picoseconds.
-		Weight::from_parts(4_667_000, 3505)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-	}
+	fn read_peak() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Mmr::RootHash` (r:1 w:0)
 	/// Proof: `Mmr::RootHash` (`max_values`: Some(1), `max_size`: Some(32), added: 527, mode: `MaxEncodedLen`)
 	/// Storage: `Mmr::NumberOfLeaves` (r:1 w:0)
 	/// Proof: `Mmr::NumberOfLeaves` (`max_values`: Some(1), `max_size`: Some(8), added: 503, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[2, 512]`.
-	fn n_items_proof_is_non_canonical(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `121`
-		//  Estimated: `1517`
-		// Minimum execution time: 8_958_000 picoseconds.
-		Weight::from_parts(14_508_704, 1517)
-			// Standard Error: 1_624
-			.saturating_add(Weight::from_parts(982_244, 0).saturating_mul(n.into()))
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-	}
+	fn n_items_proof_is_non_canonical(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

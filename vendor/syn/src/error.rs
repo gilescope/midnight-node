@@ -398,9 +398,9 @@ impl Clone for ErrorMessage {
 }
 
 impl Clone for SpanRange {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl Copy for SpanRange {}

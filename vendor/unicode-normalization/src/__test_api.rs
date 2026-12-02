@@ -9,8 +9,8 @@ use crate::no_std_prelude::*;
 
 use crate::stream_safe::StreamSafe;
 
-pub fn stream_safe(s: &str) -> String {
-    StreamSafe::new(s.chars()).collect()
+pub fn stream_safe(s: &str) -> String { unreachable!() 
+
 }
 
 pub mod quick_check {

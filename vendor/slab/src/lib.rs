@@ -156,25 +156,25 @@ impl<T> Clone for Slab<T>
 where
     T: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            entries: self.entries.clone(),
-            len: self.len,
-            next: self.next,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
 
-    fn clone_from(&mut self, source: &Self) {
-        self.entries.clone_from(&source.entries);
-        self.len = source.len;
-        self.next = source.next;
-    }
+
+
+
+
+}
+
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Default for Slab<T> {
-    fn default() -> Self {
-        Slab::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -191,14 +191,14 @@ pub enum GetDisjointMutError {
 }
 
 impl fmt::Display for GetDisjointMutError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let msg = match self {
-            GetDisjointMutError::IndexVacant => "an index is vacant",
-            GetDisjointMutError::IndexOutOfBounds => "an index is out of bounds",
-            GetDisjointMutError::OverlappingIndices => "there were overlapping indices",
-        };
-        fmt::Display::fmt(msg, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -245,12 +245,12 @@ pub struct Iter<'a, T> {
 }
 
 impl<T> Clone for Iter<'_, T> {
-    fn clone(&self) -> Self {
-        Self {
-            entries: self.entries.clone(),
-            len: self.len,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// A mutable iterator over the values stored in the `Slab`
@@ -318,13 +318,13 @@ impl<T> Slab<T> {
     /// // ...but this may make the slab reallocate
     /// slab.insert(11);
     /// ```
-    pub fn with_capacity(capacity: usize) -> Slab<T> {
-        Slab {
-            entries: Vec::with_capacity(capacity),
-            next: 0,
-            len: 0,
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> Slab<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the number of values the slab can store without reallocating.
     ///
@@ -335,9 +335,9 @@ impl<T> Slab<T> {
     /// let slab: Slab<i32> = Slab::with_capacity(10);
     /// assert_eq!(slab.capacity(), 10);
     /// ```
-    pub fn capacity(&self) -> usize {
-        self.entries.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Reserve capacity for at least `additional` more values to be stored
     /// without allocating.
@@ -365,13 +365,13 @@ impl<T> Slab<T> {
     /// slab.reserve(10);
     /// assert!(slab.capacity() >= 11);
     /// ```
-    pub fn reserve(&mut self, additional: usize) {
-        if self.capacity() - self.len >= additional {
-            return;
-        }
-        let need_add = additional - (self.entries.len() - self.len);
-        self.entries.reserve(need_add);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+
+
+
+
+}
 
     /// Reserve the minimum capacity required to store exactly `additional`
     /// more values.
@@ -399,13 +399,13 @@ impl<T> Slab<T> {
     /// slab.reserve_exact(10);
     /// assert!(slab.capacity() >= 11);
     /// ```
-    pub fn reserve_exact(&mut self, additional: usize) {
-        if self.capacity() - self.len >= additional {
-            return;
-        }
-        let need_add = additional - (self.entries.len() - self.len);
-        self.entries.reserve_exact(need_add);
-    }
+    pub fn reserve_exact(&mut self, additional: usize) { unreachable!() 
+
+
+
+
+
+}
 
     /// Shrink the capacity of the slab as much as possible without invalidating keys.
     ///
@@ -448,57 +448,57 @@ impl<T> Slab<T> {
     /// slab.shrink_to_fit();
     /// assert!(slab.capacity() >= 3 && slab.capacity() < 10);
     /// ```
-    pub fn shrink_to_fit(&mut self) {
-        // Remove all vacant entries after the last occupied one, so that
-        // the capacity can be reduced to what is actually needed.
-        // If the slab is empty the vector can simply be cleared, but that
-        // optimization would not affect time complexity when T: Drop.
-        let len_before = self.entries.len();
-        while let Some(&Entry::Vacant(_)) = self.entries.last() {
-            self.entries.pop();
-        }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
 
-        // Removing entries breaks the list of vacant entries,
-        // so it must be repaired
-        if self.entries.len() != len_before {
-            // Some vacant entries were removed, so the list now likely¹
-            // either contains references to the removed entries, or has an
-            // invalid end marker. Fix this by recreating the list.
-            self.recreate_vacant_list();
-            // ¹: If the removed entries formed the tail of the list, with the
-            // most recently popped entry being the head of them, (so that its
-            // index is now the end marker) the list is still valid.
-            // Checking for that unlikely scenario of this infrequently called
-            // is not worth the code complexity.
-        }
 
-        self.entries.shrink_to_fit();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterate through all entries to recreate and repair the vacant list.
     /// self.len must be correct and is not modified.
-    fn recreate_vacant_list(&mut self) {
-        self.next = self.entries.len();
-        // We can stop once we've found all vacant entries
-        let mut remaining_vacant = self.entries.len() - self.len;
-        if remaining_vacant == 0 {
-            return;
-        }
+    fn recreate_vacant_list(&mut self) { unreachable!() 
 
-        // Iterate in reverse order so that lower keys are at the start of
-        // the vacant list. This way future shrinks are more likely to be
-        // able to remove vacant entries.
-        for (i, entry) in self.entries.iter_mut().enumerate().rev() {
-            if let Entry::Vacant(ref mut next) = *entry {
-                *next = self.next;
-                self.next = i;
-                remaining_vacant -= 1;
-                if remaining_vacant == 0 {
-                    break;
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reduce the capacity as much as possible, changing the key for elements when necessary.
     ///
@@ -544,57 +544,57 @@ impl<T> Slab<T> {
     pub fn compact<F>(&mut self, mut rekey: F)
     where
         F: FnMut(&mut T, usize, usize) -> bool,
-    {
-        // If the closure unwinds, we need to restore a valid list of vacant entries
-        struct CleanupGuard<'a, T> {
-            slab: &'a mut Slab<T>,
-            decrement: bool,
-        }
-        impl<T> Drop for CleanupGuard<'_, T> {
-            fn drop(&mut self) {
-                if self.decrement {
-                    // Value was popped and not pushed back on
-                    self.slab.len -= 1;
-                }
-                self.slab.recreate_vacant_list();
-            }
-        }
-        let mut guard = CleanupGuard {
-            slab: self,
-            decrement: true,
-        };
+    { unreachable!() 
 
-        let mut occupied_until = 0;
-        // While there are vacant entries
-        while guard.slab.entries.len() > guard.slab.len {
-            // Find a value that needs to be moved,
-            // by popping entries until we find an occupied one.
-            // (entries cannot be empty because 0 is not greater than anything)
-            if let Some(Entry::Occupied(mut value)) = guard.slab.entries.pop() {
-                // Found one, now find a vacant entry to move it to
-                while let Some(&Entry::Occupied(_)) = guard.slab.entries.get(occupied_until) {
-                    occupied_until += 1;
-                }
-                // Let the caller try to update references to the key
-                if !rekey(&mut value, guard.slab.entries.len(), occupied_until) {
-                    // Changing the key failed, so push the entry back on at its old index.
-                    guard.slab.entries.push(Entry::Occupied(value));
-                    guard.decrement = false;
-                    guard.slab.entries.shrink_to_fit();
-                    return;
-                    // Guard drop handles cleanup
-                }
-                // Put the value in its new spot
-                guard.slab.entries[occupied_until] = Entry::Occupied(value);
-                // ... and mark it as occupied (this is optional)
-                occupied_until += 1;
-            }
-        }
-        guard.slab.next = guard.slab.len;
-        guard.slab.entries.shrink_to_fit();
-        // Normal cleanup is not necessary
-        mem::forget(guard);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Clear the slab of all values.
     ///
@@ -611,11 +611,11 @@ impl<T> Slab<T> {
     /// slab.clear();
     /// assert!(slab.is_empty());
     /// ```
-    pub fn clear(&mut self) {
-        self.entries.clear();
-        self.len = 0;
-        self.next = 0;
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+}
 
     /// Return the number of stored values.
     ///
@@ -675,12 +675,12 @@ impl<T> Slab<T> {
     /// assert_eq!(iterator.next(), Some((2, &2)));
     /// assert_eq!(iterator.next(), None);
     /// ```
-    pub fn iter(&self) -> Iter<'_, T> {
-        Iter {
-            entries: self.entries.iter().enumerate(),
-            len: self.len,
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+
+
+
+}
 
     /// Return an iterator that allows modifying each value.
     ///
@@ -787,29 +787,29 @@ impl<T> Slab<T> {
     /// assert_eq!(slab[key1], 2);
     /// assert_eq!(slab[key2], 1);
     /// ```
-    pub fn get2_mut(&mut self, key1: usize, key2: usize) -> Option<(&mut T, &mut T)> {
-        assert!(key1 != key2);
+    pub fn get2_mut(&mut self, key1: usize, key2: usize) -> Option<(&mut T, &mut T)> { unreachable!() 
 
-        let (entry1, entry2);
 
-        if key1 > key2 {
-            let (slice1, slice2) = self.entries.split_at_mut(key1);
-            entry1 = slice2.get_mut(0);
-            entry2 = slice1.get_mut(key2);
-        } else {
-            let (slice1, slice2) = self.entries.split_at_mut(key2);
-            entry1 = slice1.get_mut(key1);
-            entry2 = slice2.get_mut(0);
-        }
 
-        match (entry1, entry2) {
-            (
-                Some(&mut Entry::Occupied(ref mut val1)),
-                Some(&mut Entry::Occupied(ref mut val2)),
-            ) => Some((val1, val2)),
-            _ => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns mutable references to many indices at once.
     ///
@@ -818,42 +818,42 @@ impl<T> Slab<T> {
     pub fn get_disjoint_mut<const N: usize>(
         &mut self,
         keys: [usize; N],
-    ) -> Result<[&mut T; N], GetDisjointMutError> {
-        // NB: The optimizer should inline the loops into a sequence
-        // of instructions without additional branching.
-        for (i, &key) in keys.iter().enumerate() {
-            for &prev_key in &keys[..i] {
-                if key == prev_key {
-                    return Err(GetDisjointMutError::OverlappingIndices);
-                }
-            }
-        }
+    ) -> Result<[&mut T; N], GetDisjointMutError> { unreachable!() 
 
-        let entries_ptr = self.entries.as_mut_ptr();
-        let entries_len = self.entries.len();
 
-        let mut res = MaybeUninit::<[&mut T; N]>::uninit();
-        let res_ptr = res.as_mut_ptr() as *mut &mut T;
 
-        for (i, &key) in keys.iter().enumerate() {
-            // `key` won't be greater than `entries_len`.
-            if key >= entries_len {
-                return Err(GetDisjointMutError::IndexOutOfBounds);
-            }
-            // SAFETY: we made sure above that this key is in bounds.
-            match unsafe { &mut *entries_ptr.add(key) } {
-                Entry::Vacant(_) => return Err(GetDisjointMutError::IndexVacant),
-                Entry::Occupied(entry) => {
-                    // SAFETY: `res` and `keys` both have N elements so `i` must be in bounds.
-                    // We checked above that all selected `entry`s are distinct.
-                    unsafe { res_ptr.add(i).write(entry) };
-                }
-            }
-        }
-        // SAFETY: the loop above only terminates successfully if it initialized
-        // all elements of this array.
-        Ok(unsafe { res.assume_init() })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a reference to the value associated with the given key without
     /// performing bounds checking.
@@ -877,12 +877,12 @@ impl<T> Slab<T> {
     ///     assert_eq!(slab.get_unchecked(key), &2);
     /// }
     /// ```
-    pub unsafe fn get_unchecked(&self, key: usize) -> &T {
-        match *self.entries.get_unchecked(key) {
-            Entry::Occupied(ref val) => val,
-            _ => unreachable!(),
-        }
-    }
+    pub unsafe fn get_unchecked(&self, key: usize) -> &T { unreachable!() 
+
+
+
+
+}
 
     /// Return a mutable reference to the value associated with the given key
     /// without performing bounds checking.
@@ -909,12 +909,12 @@ impl<T> Slab<T> {
     ///
     /// assert_eq!(slab[key], 13);
     /// ```
-    pub unsafe fn get_unchecked_mut(&mut self, key: usize) -> &mut T {
-        match *self.entries.get_unchecked_mut(key) {
-            Entry::Occupied(ref mut val) => val,
-            _ => unreachable!(),
-        }
-    }
+    pub unsafe fn get_unchecked_mut(&mut self, key: usize) -> &mut T { unreachable!() 
+
+
+
+
+}
 
     /// Return two mutable references to the values associated with the two
     /// given keys simultaneously without performing bounds checking and safety
@@ -943,18 +943,18 @@ impl<T> Slab<T> {
     /// assert_eq!(slab[key1], 2);
     /// assert_eq!(slab[key2], 1);
     /// ```
-    pub unsafe fn get2_unchecked_mut(&mut self, key1: usize, key2: usize) -> (&mut T, &mut T) {
-        debug_assert_ne!(key1, key2);
-        let ptr = self.entries.as_mut_ptr();
-        let ptr1 = ptr.add(key1);
-        let ptr2 = ptr.add(key2);
-        match (&mut *ptr1, &mut *ptr2) {
-            (&mut Entry::Occupied(ref mut val1), &mut Entry::Occupied(ref mut val2)) => {
-                (val1, val2)
-            }
-            _ => unreachable!(),
-        }
-    }
+    pub unsafe fn get2_unchecked_mut(&mut self, key1: usize, key2: usize) -> (&mut T, &mut T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the key for an element in the slab.
     ///
@@ -992,21 +992,21 @@ impl<T> Slab<T> {
     /// unreachable!();
     /// ```
     #[track_caller]
-    pub fn key_of(&self, present_element: &T) -> usize {
-        let element_ptr = present_element as *const T as usize;
-        let base_ptr = self.entries.as_ptr() as usize;
-        // Use wrapping subtraction in case the reference is bad
-        let byte_offset = element_ptr.wrapping_sub(base_ptr);
-        // The division rounds away any offset of T inside Entry
-        // The size of Entry<T> is never zero even if T is due to Vacant(usize)
-        let key = byte_offset / mem::size_of::<Entry<T>>();
-        // Prevent returning unspecified (but out of bounds) values
-        if key >= self.entries.len() {
-            panic!("The reference points to a value outside this slab");
-        }
-        // The reference cannot point to a vacant entry, because then it would not be valid
-        key
-    }
+    pub fn key_of(&self, present_element: &T) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Insert a value in the slab, returning key assigned to the value.
     ///
@@ -1054,9 +1054,9 @@ impl<T> Slab<T> {
     /// slab.remove(0);
     /// assert_eq!(slab.vacant_key(), 0);
     /// ```
-    pub fn vacant_key(&self) -> usize {
-        self.next
-    }
+    pub fn vacant_key(&self) -> usize { unreachable!() 
+
+}
 
     /// Return a handle to a vacant entry allowing for further manipulation.
     ///
@@ -1081,12 +1081,12 @@ impl<T> Slab<T> {
     /// assert_eq!(hello, slab[hello].0);
     /// assert_eq!("hello", slab[hello].1);
     /// ```
-    pub fn vacant_entry(&mut self) -> VacantEntry<'_, T> {
-        VacantEntry {
-            key: self.next,
-            slab: self,
-        }
-    }
+    pub fn vacant_entry(&mut self) -> VacantEntry<'_, T> { unreachable!() 
+
+
+
+
+}
 
     fn insert_at(&mut self, key: usize, val: T) {
         self.len += 1;
@@ -1182,9 +1182,9 @@ impl<T> Slab<T> {
     ///
     /// assert!(!slab.contains(hello));
     /// ```
-    pub fn contains(&self, key: usize) -> bool {
-        matches!(self.entries.get(key), Some(&Entry::Occupied(_)))
-    }
+    pub fn contains(&self, key: usize) -> bool { unreachable!() 
+
+}
 
     /// Retain only the elements specified by the predicate.
     ///
@@ -1213,18 +1213,18 @@ impl<T> Slab<T> {
     pub fn retain<F>(&mut self, mut f: F)
     where
         F: FnMut(usize, &mut T) -> bool,
-    {
-        for i in 0..self.entries.len() {
-            let keep = match self.entries[i] {
-                Entry::Occupied(ref mut v) => f(i, v),
-                _ => true,
-            };
+    { unreachable!() 
 
-            if !keep {
-                self.remove(i);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a draining iterator that removes all elements from the slab and
     /// yields the removed items.
@@ -1268,12 +1268,12 @@ impl<T> ops::Index<usize> for Slab<T> {
     type Output = T;
 
     #[track_caller]
-    fn index(&self, key: usize) -> &T {
-        match self.entries.get(key) {
-            Some(Entry::Occupied(v)) => v,
-            _ => panic!("invalid key"),
-        }
-    }
+    fn index(&self, key: usize) -> &T { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> ops::IndexMut<usize> for Slab<T> {
@@ -1290,21 +1290,21 @@ impl<T> IntoIterator for Slab<T> {
     type Item = (usize, T);
     type IntoIter = IntoIter<T>;
 
-    fn into_iter(self) -> IntoIter<T> {
-        IntoIter {
-            entries: self.entries.into_iter().enumerate(),
-            len: self.len,
-        }
-    }
+    fn into_iter(self) -> IntoIter<T> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T> IntoIterator for &'a Slab<T> {
     type Item = (usize, &'a T);
     type IntoIter = Iter<'a, T>;
 
-    fn into_iter(self) -> Iter<'a, T> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T> { unreachable!() 
+
+}
 }
 
 impl<'a, T> IntoIterator for &'a mut Slab<T> {
@@ -1350,70 +1350,70 @@ impl<T> FromIterator<(usize, T)> for Slab<T> {
     fn from_iter<I>(iterable: I) -> Self
     where
         I: IntoIterator<Item = (usize, T)>,
-    {
-        let iterator = iterable.into_iter();
-        let mut builder = builder::Builder::with_capacity(iterator.size_hint().0);
+    { unreachable!() 
 
-        for (key, value) in iterator {
-            builder.pair(key, value);
-        }
-        builder.build()
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T> fmt::Debug for Slab<T>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if fmt.alternate() {
-            fmt.debug_map().entries(self.iter()).finish()
-        } else {
-            fmt.debug_struct("Slab")
-                .field("len", &self.len)
-                .field("cap", &self.capacity())
-                .finish()
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> fmt::Debug for IntoIter<T>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("IntoIter")
-            .field("remaining", &self.len)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> fmt::Debug for Iter<'_, T>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("Iter")
-            .field("remaining", &self.len)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> fmt::Debug for IterMut<'_, T>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("IterMut")
-            .field("remaining", &self.len)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T> fmt::Debug for Drain<'_, T> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("Drain").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== VacantEntry =====
@@ -1441,14 +1441,14 @@ impl<'a, T> VacantEntry<'a, T> {
     /// assert_eq!(hello, slab[hello].0);
     /// assert_eq!("hello", slab[hello].1);
     /// ```
-    pub fn insert(self, val: T) -> &'a mut T {
-        self.slab.insert_at(self.key, val);
+    pub fn insert(self, val: T) -> &'a mut T { unreachable!() 
 
-        match self.slab.entries.get_mut(self.key) {
-            Some(&mut Entry::Occupied(ref mut v)) => v,
-            _ => unreachable!(),
-        }
-    }
+
+
+
+
+
+}
 
     /// Return the key associated with this entry.
     ///
@@ -1471,9 +1471,9 @@ impl<'a, T> VacantEntry<'a, T> {
     /// assert_eq!(hello, slab[hello].0);
     /// assert_eq!("hello", slab[hello].1);
     /// ```
-    pub fn key(&self) -> usize {
-        self.key
-    }
+    pub fn key(&self) -> usize { unreachable!() 
+
+}
 }
 
 // ===== IntoIter =====
@@ -1481,41 +1481,41 @@ impl<'a, T> VacantEntry<'a, T> {
 impl<T> Iterator for IntoIter<T> {
     type Item = (usize, T);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        for (key, entry) in &mut self.entries {
-            if let Entry::Occupied(v) = entry {
-                self.len -= 1;
-                return Some((key, v));
-            }
-        }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        debug_assert_eq!(self.len, 0);
-        None
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> DoubleEndedIterator for IntoIter<T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        while let Some((key, entry)) = self.entries.next_back() {
-            if let Entry::Occupied(v) = entry {
-                self.len -= 1;
-                return Some((key, v));
-            }
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        debug_assert_eq!(self.len, 0);
-        None
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> ExactSizeIterator for IntoIter<T> {
-    fn len(&self) -> usize {
-        self.len
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for IntoIter<T> {}
@@ -1525,41 +1525,41 @@ impl<T> FusedIterator for IntoIter<T> {}
 impl<'a, T> Iterator for Iter<'a, T> {
     type Item = (usize, &'a T);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        for (key, entry) in &mut self.entries {
-            if let Entry::Occupied(ref v) = *entry {
-                self.len -= 1;
-                return Some((key, v));
-            }
-        }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        debug_assert_eq!(self.len, 0);
-        None
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> DoubleEndedIterator for Iter<'_, T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        while let Some((key, entry)) = self.entries.next_back() {
-            if let Entry::Occupied(ref v) = *entry {
-                self.len -= 1;
-                return Some((key, v));
-            }
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        debug_assert_eq!(self.len, 0);
-        None
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> ExactSizeIterator for Iter<'_, T> {
-    fn len(&self) -> usize {
-        self.len
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for Iter<'_, T> {}
@@ -1581,29 +1581,29 @@ impl<'a, T> Iterator for IterMut<'a, T> {
         None
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> DoubleEndedIterator for IterMut<'_, T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        while let Some((key, entry)) = self.entries.next_back() {
-            if let Entry::Occupied(ref mut v) = *entry {
-                self.len -= 1;
-                return Some((key, v));
-            }
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        debug_assert_eq!(self.len, 0);
-        None
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> ExactSizeIterator for IterMut<'_, T> {
-    fn len(&self) -> usize {
-        self.len
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for IterMut<'_, T> {}
@@ -1625,29 +1625,29 @@ impl<T> Iterator for Drain<'_, T> {
         None
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> DoubleEndedIterator for Drain<'_, T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        while let Some(entry) = self.inner.next_back() {
-            if let Entry::Occupied(v) = entry {
-                self.len -= 1;
-                return Some(v);
-            }
-        }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        debug_assert_eq!(self.len, 0);
-        None
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> ExactSizeIterator for Drain<'_, T> {
-    fn len(&self) -> usize {
-        self.len
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for Drain<'_, T> {}

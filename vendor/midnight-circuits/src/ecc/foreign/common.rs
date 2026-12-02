@@ -69,80 +69,80 @@ where
     SFI: ScalarFieldInstructions<F>,
     SFI::Scalar: InnerValue<Element = C::ScalarField>,
     EI::Point: PartialEq + Eq + Hash,
-{
-    // Phase 1:
-    // --------
+{ unreachable!() 
 
-    // Filter out bases that are known to be the identity at compile time.
-    // These contribute nothing to the MSM result.
-    let identity = ec_chip.assign_fixed(layouter, C::CryptographicGroup::identity())?;
-    let (scalars, bases): (Vec<_>, Vec<_>) = scalars
-        .iter()
-        .zip(bases.iter())
-        .filter(|(_, base)| *base != &identity)
-        .map(|(s, b)| (s.clone(), b.clone()))
-        .unzip();
 
-    // If any of the scalars is known to be 1, or has a bound of 1 (i.e. it is
-    // known to be either 0 or 1) remove it (with its base) from the list and
-    // simply add it at the end.
-    let one: EI::Scalar = scalar_chip.assign_fixed(layouter, C::ScalarField::ONE)?;
-    let mut bases_with_1bit_scalar = vec![];
-    let mut filtered_scalars = vec![];
-    let mut filtered_bases = vec![];
-    for (scalar, base) in scalars.iter().zip(bases.iter()) {
-        if scalar.0 == one || scalar.1 == 1 {
-            bases_with_1bit_scalar.push((base.clone(), scalar.0.clone()));
-        } else {
-            filtered_scalars.push(scalar.clone());
-            filtered_bases.push(base.clone());
-        }
-    }
 
-    let scalars = filtered_scalars;
-    let bases = filtered_bases;
 
-    // Phase 2:
-    // --------
 
-    // If two bases are exactly the same (as symbolic PLONK variables), we
-    // deduplicate them by adding their scalars.
-    let mut cache_bases: HashMap<EI::Point, (EI::Scalar, usize)> = HashMap::new();
-    let mut unique_bases: Vec<EI::Point> = vec![];
-    for (base, scalar) in bases.iter().zip(scalars.iter()) {
-        if let Some(acc) = cache_bases.insert(base.clone(), scalar.clone()) {
-            let new_scalar = scalar_chip.add(layouter, &acc.0, &scalar.0)?;
-            let new_bound = max(acc.1, scalar.1) + 1;
-            cache_bases.insert(base.clone(), (new_scalar, new_bound));
-        } else {
-            unique_bases.push(base.clone());
-        }
-    }
-    let scalars = unique_bases
-        .iter()
-        .map(|b| cache_bases.get(b).unwrap().clone())
-        .collect::<Vec<_>>();
-    let bases = unique_bases;
 
-    // If two scalars are exactly the same (as symbolic PLONK variables), we
-    // deduplicate them by adding their bases.
-    let mut cache_scalars: HashMap<(EI::Scalar, usize), EI::Point> = HashMap::new();
-    let mut unique_scalars: Vec<(EI::Scalar, usize)> = vec![];
-    for (scalar, base) in scalars.iter().zip(bases.iter()) {
-        if let Some(acc) = cache_scalars.insert(scalar.clone(), base.clone()) {
-            let new_acc = ec_chip.add(layouter, &acc, base)?;
-            cache_scalars.insert(scalar.clone(), new_acc);
-        } else {
-            unique_scalars.push(scalar.clone());
-        }
-    }
-    let bases = unique_scalars
-        .iter()
-        .map(|s| cache_scalars.get(s).unwrap().clone())
-        .collect::<Vec<_>>();
-    let scalars = unique_scalars;
 
-    Ok((scalars, bases, bases_with_1bit_scalar))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Adds the 1-bit scalar bases (as returned by [`msm_preprocess`]) into an
@@ -166,19 +166,19 @@ where
         + ControlFlowInstructions<F, EI::Point>,
     SFI: ScalarFieldInstructions<F>,
     SFI::Scalar: InnerValue<Element = C::ScalarField>,
-{
-    let identity = ec_chip.assign_fixed(layouter, C::CryptographicGroup::identity())?;
-    let one: EI::Scalar = scalar_chip.assign_fixed(layouter, C::ScalarField::ONE)?;
+{ unreachable!() 
 
-    bases_with_1bit_scalar.iter().try_fold(acc, |acc, (b, s)| {
-        let s_times_b = if s == &one {
-            b.clone()
-        } else {
-            let s_is_zero = scalar_chip.is_zero(layouter, s)?;
-            ec_chip.select(layouter, &s_is_zero, &identity, b)?
-        };
-        ec_chip.add(layouter, &acc, &s_times_b)
-    })
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Configures the self-referential dynamic lookup used by `multi_select`.
@@ -280,37 +280,37 @@ pub(crate) fn fill_dynamic_lookup_row<F: CircuitField>(
     q_multi_select: Selector,
     table_tag: F,
     enable_lookup: bool,
-) -> Result<(Vec<AssignedNative<F>>, Vec<AssignedNative<F>>), Error> {
-    layouter.assign_region(
-        || "multi_select table",
-        |mut region| {
-            if enable_lookup {
-                q_multi_select.enable(&mut region, 0)?;
-            };
+) -> Result<(Vec<AssignedNative<F>>, Vec<AssignedNative<F>>), Error> { unreachable!() 
 
-            let mut xs = vec![];
-            let mut ys = vec![];
-            for i in 0..x_limbs.len() {
-                // If the lookup is enabled, we do not copy the limbs into the current row,
-                // because copying imposes restrictions at compile-time (through the permutation
-                // argument). Instead, we want to give freedom to witness any value (from the
-                // table) and we will enforce that it is correct through the lookup check.
-                if enable_lookup {
-                    let x_val = x_limbs[i].value().copied();
-                    let y_val = y_limbs[i].value().copied();
-                    xs.push(region.assign_advice(|| "x", x_cols[i], 0, || x_val)?);
-                    ys.push(region.assign_advice(|| "y", y_cols[i], 0, || y_val)?);
-                }
-                // If the lookup is disabled we copy the limbs into the current row.
-                else {
-                    xs.push(x_limbs[i].copy_advice(|| "x", &mut region, x_cols[i], 0)?);
-                    ys.push(y_limbs[i].copy_advice(|| "y", &mut region, y_cols[i], 0)?);
-                }
-            }
-            index.copy_advice(|| "x", &mut region, idx_col, 0)?;
-            region.assign_fixed(|| "assign tag", tag_col, 0, || Value::known(table_tag))?;
 
-            Ok((xs, ys))
-        },
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

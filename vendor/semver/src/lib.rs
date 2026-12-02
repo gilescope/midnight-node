@@ -419,9 +419,9 @@ impl Version {
     ///   and `.` (dot).
     ///
     /// - `23456789999999999999.0.0` &mdash; overflow of a u64.
-    pub fn parse(text: &str) -> Result<Self, Error> {
-        Version::from_str(text)
-    }
+    pub fn parse(text: &str) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Compare the major, minor, patch, and pre-release value of two versions,
     /// disregarding build metadata. Versions that differ only in build metadata
@@ -463,12 +463,12 @@ impl Version {
     ///     "1.20.0+c144a98".parse().unwrap(),
     /// ]);
     /// ```
-    pub fn cmp_precedence(&self, other: &Self) -> Ordering {
-        Ord::cmp(
-            &(self.major, self.minor, self.patch, &self.pre),
-            &(other.major, other.minor, other.patch, &other.pre),
-        )
-    }
+    pub fn cmp_precedence(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+}
 }
 
 impl VersionReq {
@@ -504,9 +504,9 @@ impl VersionReq {
     /// - `>=1.0 <2.0` &mdash; missing comma between comparators.
     ///
     /// - `*.*` &mdash; unsupported wildcard syntax.
-    pub fn parse(text: &str) -> Result<Self, Error> {
-        VersionReq::from_str(text)
-    }
+    pub fn parse(text: &str) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Evaluate whether the given `Version` satisfies the version requirement
     /// described by `self`.
@@ -517,19 +517,19 @@ impl VersionReq {
 
 /// The default VersionReq is the same as [`VersionReq::STAR`].
 impl Default for VersionReq {
-    fn default() -> Self {
-        VersionReq::STAR
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Comparator {
-    pub fn parse(text: &str) -> Result<Self, Error> {
-        Comparator::from_str(text)
-    }
+    pub fn parse(text: &str) -> Result<Self, Error> { unreachable!() 
 
-    pub fn matches(&self, version: &Version) -> bool {
-        eval::matches_comparator(self, version)
-    }
+}
+
+    pub fn matches(&self, version: &Version) -> bool { unreachable!() 
+
+}
 }
 
 impl Prerelease {
@@ -537,9 +537,9 @@ impl Prerelease {
         identifier: Identifier::empty(),
     };
 
-    pub fn new(text: &str) -> Result<Self, Error> {
-        Prerelease::from_str(text)
-    }
+    pub fn new(text: &str) -> Result<Self, Error> { unreachable!() 
+
+}
 
     pub fn as_str(&self) -> &str {
         self.identifier.as_str()
@@ -555,9 +555,9 @@ impl BuildMetadata {
         identifier: Identifier::empty(),
     };
 
-    pub fn new(text: &str) -> Result<Self, Error> {
-        BuildMetadata::from_str(text)
-    }
+    pub fn new(text: &str) -> Result<Self, Error> { unreachable!() 
+
+}
 
     pub fn as_str(&self) -> &str {
         self.identifier.as_str()

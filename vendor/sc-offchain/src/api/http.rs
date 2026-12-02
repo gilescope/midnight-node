@@ -63,7 +63,8 @@ pub struct SharedClient(Arc<LazyClient>);
 impl SharedClient {
 	pub fn new() -> std::io::Result<Self> {
 		let builder = HttpsConnectorBuilder::new()
-			.with_provider_and_native_roots(rustls::crypto::ring::default_provider())?;
+			.with_provider_and_webpki_roots(rustls::crypto::ring::default_provider())
+			.map_err(std::io::Error::other)?;
 		Ok(Self(Arc::new(Lazy::new(Box::new(|| {
 			let connector = builder.https_or_http().enable_http1().enable_http2().build();
 			client::Client::builder(TokioExecutor::new()).build(connector)

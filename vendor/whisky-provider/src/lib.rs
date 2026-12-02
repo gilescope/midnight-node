@@ -1,4 +1,1 @@
-pub mod blockfrost;
-pub mod maestro;
-pub use blockfrost::BlockfrostProvider;
-pub use maestro::MaestroProvider;
+//! Stub: no build midnight-node ships reads this crate.

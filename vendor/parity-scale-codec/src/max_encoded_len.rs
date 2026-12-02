@@ -104,15 +104,15 @@ impl MaxEncodedLen for Tuple {
 }
 
 impl<T: MaxEncodedLen, const N: usize> MaxEncodedLen for [T; N] {
-	fn max_encoded_len() -> usize {
-		T::max_encoded_len().saturating_mul(N)
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl<T: MaxEncodedLen> MaxEncodedLen for Box<T> {
-	fn max_encoded_len() -> usize {
-		T::max_encoded_len()
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(target_has_atomic = "ptr")]
@@ -123,9 +123,9 @@ impl<T: MaxEncodedLen> MaxEncodedLen for Arc<T> {
 }
 
 impl<T: MaxEncodedLen> MaxEncodedLen for Option<T> {
-	fn max_encoded_len() -> usize {
-		T::max_encoded_len().saturating_add(1)
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl<T, E> MaxEncodedLen for Result<T, E>
@@ -133,33 +133,33 @@ where
 	T: MaxEncodedLen,
 	E: MaxEncodedLen,
 {
-	fn max_encoded_len() -> usize {
-		T::max_encoded_len().max(E::max_encoded_len()).saturating_add(1)
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl<T> MaxEncodedLen for PhantomData<T> {
-	fn max_encoded_len() -> usize {
-		0
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl MaxEncodedLen for Duration {
-	fn max_encoded_len() -> usize {
-		u64::max_encoded_len() + u32::max_encoded_len()
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl<T: MaxEncodedLen> MaxEncodedLen for Range<T> {
-	fn max_encoded_len() -> usize {
-		T::max_encoded_len().saturating_mul(2)
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl<T: MaxEncodedLen> MaxEncodedLen for RangeInclusive<T> {
-	fn max_encoded_len() -> usize {
-		T::max_encoded_len().saturating_mul(2)
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

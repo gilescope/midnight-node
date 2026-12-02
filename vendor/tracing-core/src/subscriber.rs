@@ -520,62 +520,62 @@ impl dyn Subscriber {
 
 impl dyn Subscriber + Send {
     /// Returns `true` if this [`Subscriber`] is the same type as `T`.
-    pub fn is<T: Any>(&self) -> bool {
-        self.downcast_ref::<T>().is_some()
-    }
+    pub fn is<T: Any>(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns some reference to this [`Subscriber`] value if it is of type `T`,
     /// or `None` if it isn't.
-    pub fn downcast_ref<T: Any>(&self) -> Option<&T> {
-        unsafe {
-            let raw = self.downcast_raw(TypeId::of::<T>())?;
-            if raw.is_null() {
-                None
-            } else {
-                Some(&*(raw as *const _))
-            }
-        }
-    }
+    pub fn downcast_ref<T: Any>(&self) -> Option<&T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl dyn Subscriber + Sync {
     /// Returns `true` if this [`Subscriber`] is the same type as `T`.
-    pub fn is<T: Any>(&self) -> bool {
-        self.downcast_ref::<T>().is_some()
-    }
+    pub fn is<T: Any>(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns some reference to this `[`Subscriber`] value if it is of type `T`,
     /// or `None` if it isn't.
-    pub fn downcast_ref<T: Any>(&self) -> Option<&T> {
-        unsafe {
-            let raw = self.downcast_raw(TypeId::of::<T>())?;
-            if raw.is_null() {
-                None
-            } else {
-                Some(&*(raw as *const _))
-            }
-        }
-    }
+    pub fn downcast_ref<T: Any>(&self) -> Option<&T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl dyn Subscriber + Send + Sync {
     /// Returns `true` if this [`Subscriber`] is the same type as `T`.
-    pub fn is<T: Any>(&self) -> bool {
-        self.downcast_ref::<T>().is_some()
-    }
+    pub fn is<T: Any>(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns some reference to this [`Subscriber`] value if it is of type `T`,
     /// or `None` if it isn't.
-    pub fn downcast_ref<T: Any>(&self) -> Option<&T> {
-        unsafe {
-            let raw = self.downcast_raw(TypeId::of::<T>())?;
-            if raw.is_null() {
-                None
-            } else {
-                Some(&*(raw as *const _))
-            }
-        }
-    }
+    pub fn downcast_ref<T: Any>(&self) -> Option<&T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Indicates a [`Subscriber`]'s interest in a particular callsite.
@@ -709,84 +709,84 @@ where
     S: Subscriber + ?Sized,
 {
     #[inline]
-    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest {
-        self.as_ref().register_callsite(metadata)
-    }
+    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+}
 
     #[inline]
-    fn enabled(&self, metadata: &Metadata<'_>) -> bool {
-        self.as_ref().enabled(metadata)
-    }
+    fn enabled(&self, metadata: &Metadata<'_>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        self.as_ref().max_level_hint()
-    }
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+}
 
     #[inline]
-    fn new_span(&self, span: &span::Attributes<'_>) -> span::Id {
-        self.as_ref().new_span(span)
-    }
+    fn new_span(&self, span: &span::Attributes<'_>) -> span::Id { unreachable!() 
+
+}
 
     #[inline]
-    fn record(&self, span: &span::Id, values: &span::Record<'_>) {
-        self.as_ref().record(span, values)
-    }
+    fn record(&self, span: &span::Id, values: &span::Record<'_>) { unreachable!() 
+
+}
 
     #[inline]
-    fn record_follows_from(&self, span: &span::Id, follows: &span::Id) {
-        self.as_ref().record_follows_from(span, follows)
-    }
+    fn record_follows_from(&self, span: &span::Id, follows: &span::Id) { unreachable!() 
+
+}
 
     #[inline]
-    fn event_enabled(&self, event: &Event<'_>) -> bool {
-        self.as_ref().event_enabled(event)
-    }
+    fn event_enabled(&self, event: &Event<'_>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn event(&self, event: &Event<'_>) {
-        self.as_ref().event(event)
-    }
+    fn event(&self, event: &Event<'_>) { unreachable!() 
+
+}
 
     #[inline]
-    fn enter(&self, span: &span::Id) {
-        self.as_ref().enter(span)
-    }
+    fn enter(&self, span: &span::Id) { unreachable!() 
+
+}
 
     #[inline]
-    fn exit(&self, span: &span::Id) {
-        self.as_ref().exit(span)
-    }
+    fn exit(&self, span: &span::Id) { unreachable!() 
+
+}
 
     #[inline]
-    fn clone_span(&self, id: &span::Id) -> span::Id {
-        self.as_ref().clone_span(id)
-    }
+    fn clone_span(&self, id: &span::Id) -> span::Id { unreachable!() 
+
+}
 
     #[inline]
-    fn try_close(&self, id: span::Id) -> bool {
-        self.as_ref().try_close(id)
-    }
+    fn try_close(&self, id: span::Id) -> bool { unreachable!() 
+
+}
 
     #[inline]
     #[allow(deprecated)]
-    fn drop_span(&self, id: span::Id) {
-        self.as_ref().try_close(id);
-    }
+    fn drop_span(&self, id: span::Id) { unreachable!() 
+
+}
 
     #[inline]
-    fn current_span(&self) -> span::Current {
-        self.as_ref().current_span()
-    }
+    fn current_span(&self) -> span::Current { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> {
-        if id == TypeId::of::<Self>() {
-            return Some(self as *const Self as *const _);
-        }
+    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> { unreachable!() 
 
-        unsafe { self.as_ref().downcast_raw(id) }
-    }
+
+
+
+
+}
 }
 
 impl<S> Subscriber for Arc<S>
@@ -794,82 +794,82 @@ where
     S: Subscriber + ?Sized,
 {
     #[inline]
-    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest {
-        self.as_ref().register_callsite(metadata)
-    }
+    fn register_callsite(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
+
+}
 
     #[inline]
-    fn enabled(&self, metadata: &Metadata<'_>) -> bool {
-        self.as_ref().enabled(metadata)
-    }
+    fn enabled(&self, metadata: &Metadata<'_>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn max_level_hint(&self) -> Option<LevelFilter> {
-        self.as_ref().max_level_hint()
-    }
+    fn max_level_hint(&self) -> Option<LevelFilter> { unreachable!() 
+
+}
 
     #[inline]
-    fn new_span(&self, span: &span::Attributes<'_>) -> span::Id {
-        self.as_ref().new_span(span)
-    }
+    fn new_span(&self, span: &span::Attributes<'_>) -> span::Id { unreachable!() 
+
+}
 
     #[inline]
-    fn record(&self, span: &span::Id, values: &span::Record<'_>) {
-        self.as_ref().record(span, values)
-    }
+    fn record(&self, span: &span::Id, values: &span::Record<'_>) { unreachable!() 
+
+}
 
     #[inline]
-    fn record_follows_from(&self, span: &span::Id, follows: &span::Id) {
-        self.as_ref().record_follows_from(span, follows)
-    }
+    fn record_follows_from(&self, span: &span::Id, follows: &span::Id) { unreachable!() 
+
+}
 
     #[inline]
-    fn event_enabled(&self, event: &Event<'_>) -> bool {
-        self.as_ref().event_enabled(event)
-    }
+    fn event_enabled(&self, event: &Event<'_>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn event(&self, event: &Event<'_>) {
-        self.as_ref().event(event)
-    }
+    fn event(&self, event: &Event<'_>) { unreachable!() 
+
+}
 
     #[inline]
-    fn enter(&self, span: &span::Id) {
-        self.as_ref().enter(span)
-    }
+    fn enter(&self, span: &span::Id) { unreachable!() 
+
+}
 
     #[inline]
-    fn exit(&self, span: &span::Id) {
-        self.as_ref().exit(span)
-    }
+    fn exit(&self, span: &span::Id) { unreachable!() 
+
+}
 
     #[inline]
-    fn clone_span(&self, id: &span::Id) -> span::Id {
-        self.as_ref().clone_span(id)
-    }
+    fn clone_span(&self, id: &span::Id) -> span::Id { unreachable!() 
+
+}
 
     #[inline]
-    fn try_close(&self, id: span::Id) -> bool {
-        self.as_ref().try_close(id)
-    }
+    fn try_close(&self, id: span::Id) -> bool { unreachable!() 
+
+}
 
     #[inline]
     #[allow(deprecated)]
-    fn drop_span(&self, id: span::Id) {
-        self.as_ref().try_close(id);
-    }
+    fn drop_span(&self, id: span::Id) { unreachable!() 
+
+}
 
     #[inline]
-    fn current_span(&self) -> span::Current {
-        self.as_ref().current_span()
-    }
+    fn current_span(&self) -> span::Current { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> {
-        if id == TypeId::of::<Self>() {
-            return Some(self as *const Self as *const _);
-        }
+    unsafe fn downcast_raw(&self, id: TypeId) -> Option<*const ()> { unreachable!() 
 
-        unsafe { self.as_ref().downcast_raw(id) }
-    }
+
+
+
+
+}
 }

@@ -67,6 +67,12 @@ where
 }
 }
 
+/// Compare the order of two iterators using [`DerCmp`] on the values.
+pub(crate) fn iter_cmp<'a, I, T>(a: I, b: I) -> Result<Ordering>
+where
+    I: Iterator<Item = &'a T> + ExactSizeIterator,
+    T: 'a + DerOrd,
+{ unreachable!() 
 
 
 
@@ -77,6 +83,15 @@ where
 
 
 
+}
+
+#[cfg(any(feature = "alloc", feature = "heapless"))]
+/// Compare the order of two iterators using [`DerCmp`] on the values.
+pub(crate) fn iter_cmp_owned<'a, I, T>(a: I, b: I) -> Result<Ordering>
+where
+    I: Iterator<Item = T> + ExactSizeIterator,
+    T: 'a + DerOrd,
+{ unreachable!() 
 
 
 
@@ -87,22 +102,7 @@ where
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
 
 /// Provide a no-op implementation for `PhantomData`
 impl<T> ValueOrd for PhantomData<T> {

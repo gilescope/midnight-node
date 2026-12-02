@@ -109,41 +109,41 @@ pub enum IrType {
 
 impl IrType {
     /// Number of raw `Fr` elements needed to represent a value of this type.
-    pub fn encoded_len(&self) -> usize {
-        match self {
-            IrType::Native => 1,
-            IrType::Bool => 1,
-            IrType::Byte => 1,
-            IrType::Bytes(n) => (*n as usize).div_ceil(BYTES_PER_FIELD_ELEMENT),
-            IrType::JubjubPoint => 2,
-            IrType::JubjubScalar => 1,
+    pub fn encoded_len(&self) -> usize { unreachable!() 
 
-            IrType::Secp256k1Point => 5,
-            IrType::Secp256k1Base => 2,
-            IrType::Secp256k1Scalar => 2,
 
-            IrType::Secp256r1Point => 5,
-            IrType::Secp256r1Base => 2,
-            IrType::Secp256r1Scalar => 2,
 
-            // Edwards points encode as (x, y), with no additional
-            // is-identity flag as needed for Weierstrass points.
-            IrType::Curve25519Point => 4,
-            IrType::Curve25519Base => 2,
-            IrType::Curve25519Scalar => 2,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Whether this is a curve point type.
-    pub(crate) fn is_point(&self) -> bool {
-        matches!(
-            self,
-            IrType::JubjubPoint
-                | IrType::Secp256k1Point
-                | IrType::Secp256r1Point
-                | IrType::Curve25519Point
-        )
-    }
+    pub(crate) fn is_point(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     
 
@@ -266,38 +266,38 @@ impl Serializable for IrType {
 }
 
 impl Deserializable for IrType {
-    fn deserialize(reader: &mut impl std::io::Read, recursion_depth: u32) -> std::io::Result<Self> {
-        let invalid = |msg: String| std::io::Error::new(std::io::ErrorKind::InvalidData, msg);
-        Ok(
-            match <u8 as Deserializable>::deserialize(reader, recursion_depth)? {
-                0 => IrType::Native,
-                1 => IrType::Bytes(32),
-                2 => IrType::JubjubPoint,
-                3 => IrType::JubjubScalar,
-                4 => IrType::Secp256k1Point,
-                5 => IrType::Secp256k1Base,
-                6 => IrType::Secp256k1Scalar,
-                7 => IrType::Secp256r1Point,
-                8 => IrType::Secp256r1Base,
-                9 => IrType::Secp256r1Scalar,
-                10 => IrType::Curve25519Point,
-                11 => IrType::Curve25519Base,
-                12 => IrType::Curve25519Scalar,
-                13 => IrType::Bool,
-                14 => IrType::Byte,
-                15 => {
-                    let n = <u32 as Deserializable>::deserialize(reader, recursion_depth)?;
-                    // `Bytes(32)` has its own discriminant, so reject it here to
-                    // keep the encoding canonical.
-                    if n == 0 || n == 32 || n > MAX_BYTES_LEN {
-                        return Err(invalid(format!("invalid Bytes length: {n}")));
-                    }
-                    IrType::Bytes(n)
-                }
-                d => return Err(invalid(format!("unrecognised IrType discriminant: {d}"))),
-            },
-        )
-    }
+    fn deserialize(reader: &mut impl std::io::Read, recursion_depth: u32) -> std::io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Tagged for IrType {
@@ -411,53 +411,53 @@ pub enum IrValue {
 }
 
 impl IrValue {
-    pub(crate) fn get_type(&self) -> IrType {
-        match self {
-            IrValue::Native(_) => IrType::Native,
-            IrValue::Bool(_) => IrType::Bool,
-            IrValue::Byte(_) => IrType::Byte,
-            IrValue::Bytes(bs) => IrType::Bytes(bs.len() as u32),
-            IrValue::JubjubPoint(_) => IrType::JubjubPoint,
-            IrValue::JubjubScalar(_) => IrType::JubjubScalar,
+    pub(crate) fn get_type(&self) -> IrType { unreachable!() 
 
-            IrValue::Secp256k1Point(_) => IrType::Secp256k1Point,
-            IrValue::Secp256k1Base(_) => IrType::Secp256k1Base,
-            IrValue::Secp256k1Scalar(_) => IrType::Secp256k1Scalar,
 
-            IrValue::Secp256r1Point(_) => IrType::Secp256r1Point,
-            IrValue::Secp256r1Base(_) => IrType::Secp256r1Base,
-            IrValue::Secp256r1Scalar(_) => IrType::Secp256r1Scalar,
 
-            IrValue::Curve25519Point(_) => IrType::Curve25519Point,
-            IrValue::Curve25519Base(_) => IrType::Curve25519Base,
-            IrValue::Curve25519Scalar(_) => IrType::Curve25519Scalar,
-        }
-    }
 
-    pub(crate) fn default(val_t: &IrType) -> Self {
-        match val_t {
-            IrType::Native => IrValue::Native(Fr::default()),
-            IrType::Bool => IrValue::Bool(bool::default()),
-            IrType::Byte => IrValue::Byte(u8::default()),
-            IrType::Bytes(n) => IrValue::Bytes(vec![u8::default(); *n as usize]),
-            IrType::JubjubPoint => IrValue::JubjubPoint(JubjubSubgroup::default()),
-            IrType::JubjubScalar => IrValue::JubjubScalar(JubjubFr::default()),
 
-            IrType::Secp256k1Point => IrValue::Secp256k1Point(k256::K256::default()),
-            IrType::Secp256k1Base => IrValue::Secp256k1Base(k256::Fp::default()),
-            IrType::Secp256k1Scalar => IrValue::Secp256k1Scalar(k256::Fq::default()),
 
-            IrType::Secp256r1Point => IrValue::Secp256r1Point(p256::P256::default()),
-            IrType::Secp256r1Base => IrValue::Secp256r1Base(p256::Fp::default()),
-            IrType::Secp256r1Scalar => IrValue::Secp256r1Scalar(p256::Fq::default()),
 
-            IrType::Curve25519Point => {
-                IrValue::Curve25519Point(curve25519::Curve25519Subgroup::default())
-            }
-            IrType::Curve25519Base => IrValue::Curve25519Base(curve25519::Fp::default()),
-            IrType::Curve25519Scalar => IrValue::Curve25519Scalar(curve25519::Scalar::default()),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn default(val_t: &IrType) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// In-circuit IR value, this is a placeholder for an [IrValue], a circuit
@@ -487,53 +487,53 @@ pub enum CircuitValue {
 }
 
 impl CircuitValue {
-    pub fn value(&self) -> Value<IrValue> {
-        match self {
-            CircuitValue::Native(x) => x.value().cloned().map(|x| IrValue::Native(Fr(x))),
-            CircuitValue::Bool(b) => b.value().map(IrValue::Bool),
-            CircuitValue::Byte(b) => b.value().map(IrValue::Byte),
-            CircuitValue::Bytes(bs) => {
-                Value::<Vec<u8>>::from_iter(bs.iter().map(|b| b.value())).map(IrValue::Bytes)
-            }
-            CircuitValue::JubjubPoint(p) => p.value().map(IrValue::JubjubPoint),
-            CircuitValue::JubjubScalar(s) => s.value().map(IrValue::JubjubScalar),
+    pub fn value(&self) -> Value<IrValue> { unreachable!() 
 
-            CircuitValue::Secp256k1Point(p) => p.value().map(IrValue::Secp256k1Point),
-            CircuitValue::Secp256k1Scalar(s) => s.value().map(IrValue::Secp256k1Scalar),
-            CircuitValue::Secp256k1Base(s) => s.value().map(IrValue::Secp256k1Base),
 
-            CircuitValue::Secp256r1Point(p) => p.value().map(IrValue::Secp256r1Point),
-            CircuitValue::Secp256r1Scalar(s) => s.value().map(IrValue::Secp256r1Scalar),
-            CircuitValue::Secp256r1Base(s) => s.value().map(IrValue::Secp256r1Base),
 
-            CircuitValue::Curve25519Point(p) => p.value().map(IrValue::Curve25519Point),
-            CircuitValue::Curve25519Scalar(s) => s.value().map(IrValue::Curve25519Scalar),
-            CircuitValue::Curve25519Base(s) => s.value().map(IrValue::Curve25519Base),
-        }
-    }
 
-    pub fn get_type(&self) -> IrType {
-        match self {
-            CircuitValue::Native(_) => IrType::Native,
-            CircuitValue::Bool(_) => IrType::Bool,
-            CircuitValue::Byte(_) => IrType::Byte,
-            CircuitValue::Bytes(bs) => IrType::Bytes(bs.len() as u32),
-            CircuitValue::JubjubPoint(_) => IrType::JubjubPoint,
-            CircuitValue::JubjubScalar(_) => IrType::JubjubScalar,
 
-            CircuitValue::Secp256k1Point(_) => IrType::Secp256k1Point,
-            CircuitValue::Secp256k1Base(_) => IrType::Secp256k1Base,
-            CircuitValue::Secp256k1Scalar(_) => IrType::Secp256k1Scalar,
 
-            CircuitValue::Secp256r1Point(_) => IrType::Secp256r1Point,
-            CircuitValue::Secp256r1Base(_) => IrType::Secp256r1Base,
-            CircuitValue::Secp256r1Scalar(_) => IrType::Secp256r1Scalar,
 
-            CircuitValue::Curve25519Point(_) => IrType::Curve25519Point,
-            CircuitValue::Curve25519Base(_) => IrType::Curve25519Base,
-            CircuitValue::Curve25519Scalar(_) => IrType::Curve25519Scalar,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn get_type(&self) -> IrType { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implements both `From<T> for Enum` (wrap) and `TryFrom<Enum> for T` (unwrap)

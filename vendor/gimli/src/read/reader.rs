@@ -409,10 +409,10 @@ pub trait Reader: Debug + Clone {
 
     /// Read an i16.
     #[inline]
-    fn read_i16(&mut self) -> Result<i16> {
-        let a: [u8; 2] = self.read_u8_array()?;
-        Ok(self.endian().read_i16(&a))
-    }
+    fn read_i16(&mut self) -> Result<i16> { unreachable!() 
+
+
+}
 
     /// Read a u32.
     #[inline]
@@ -423,10 +423,10 @@ pub trait Reader: Debug + Clone {
 
     /// Read an i32.
     #[inline]
-    fn read_i32(&mut self) -> Result<i32> {
-        let a: [u8; 4] = self.read_u8_array()?;
-        Ok(self.endian().read_i32(&a))
-    }
+    fn read_i32(&mut self) -> Result<i32> { unreachable!() 
+
+
+}
 
     /// Read a u64.
     #[inline]
@@ -437,10 +437,10 @@ pub trait Reader: Debug + Clone {
 
     /// Read an i64.
     #[inline]
-    fn read_i64(&mut self) -> Result<i64> {
-        let a: [u8; 8] = self.read_u8_array()?;
-        Ok(self.endian().read_i64(&a))
-    }
+    fn read_i64(&mut self) -> Result<i64> { unreachable!() 
+
+
+}
 
     /// Read a f32.
     #[inline]
@@ -487,11 +487,11 @@ pub trait Reader: Debug + Clone {
     }
 
     /// Read an unsigned LEB128 encoded u32.
-    fn read_uleb128_u32(&mut self) -> Result<u32> {
-        leb128::read::unsigned(self)?
-            .try_into()
-            .map_err(|_| Error::BadUnsignedLeb128)
-    }
+    fn read_uleb128_u32(&mut self) -> Result<u32> { unreachable!() 
+
+
+
+}
 
     /// Read an unsigned LEB128 encoded u16.
     fn read_uleb128_u16(&mut self) -> Result<u16> {

@@ -395,9 +395,9 @@ impl<H: WellBehavedHasher> InMemoryDB<H> {
         self.nodes.lock().expect("db lock poisoned")
     }
 
-    fn lock_roots(&self) -> std::sync::MutexGuard<'_, HashMap<ArenaHash<H>, u32>> {
-        self.roots.lock().expect("db lock poisoned")
-    }
+    fn lock_roots(&self) -> std::sync::MutexGuard<'_, HashMap<ArenaHash<H>, u32>> { unreachable!() 
+
+}
 }
 
 impl<H: WellBehavedHasher> DB for InMemoryDB<H> {
@@ -431,9 +431,9 @@ impl<H: WellBehavedHasher> DB for InMemoryDB<H> {
 
 }
 
-    fn get_root_count(&self, key: &ArenaHash<Self::Hasher>) -> u32 {
-        self.lock_roots().get(key).cloned().unwrap_or(0)
-    }
+    fn get_root_count(&self, key: &ArenaHash<Self::Hasher>) -> u32 { unreachable!() 
+
+}
 
     fn set_root_count(&mut self, key: ArenaHash<Self::Hasher>, count: u32) { unreachable!() 
 
@@ -443,9 +443,9 @@ impl<H: WellBehavedHasher> DB for InMemoryDB<H> {
 
 }
 
-    fn get_roots(&self) -> HashMap<ArenaHash<Self::Hasher>, u32> {
-        self.lock_roots().clone()
-    }
+    fn get_roots(&self) -> HashMap<ArenaHash<Self::Hasher>, u32> { unreachable!() 
+
+}
 
     fn size(&self) -> usize { unreachable!() 
 

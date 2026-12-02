@@ -188,24 +188,24 @@ impl SignPrimitive<Secp256k1> for Scalar {
     ) -> Result<(Signature, Option<RecoveryId>), Error>
     where
         K: AsRef<Self> + Invert<Output = CtOption<Self>>,
-    {
-        let (sig, recid) = hazmat::sign_prehashed::<Secp256k1, K>(self, k, z)?;
-        let is_y_odd = recid.is_y_odd() ^ bool::from(sig.s().is_high());
-        let sig_low = sig.normalize_s().unwrap_or(sig);
-        let recid = RecoveryId::new(is_y_odd, recid.is_x_reduced());
-        Ok((sig_low, Some(recid)))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "ecdsa")]
 impl VerifyPrimitive<Secp256k1> for AffinePoint {
-    fn verify_prehashed(&self, z: &FieldBytes, sig: &Signature) -> Result<(), Error> {
-        if sig.s().is_high().into() {
-            return Err(Error::new());
-        }
+    fn verify_prehashed(&self, z: &FieldBytes, sig: &Signature) -> Result<(), Error> { unreachable!() 
 
-        hazmat::verify_prehashed(&self.into(), z, sig)
-    }
+
+
+
+
+}
 }
 
 #[cfg(all(test, feature = "ecdsa", feature = "arithmetic"))]

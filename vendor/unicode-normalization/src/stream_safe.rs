@@ -18,45 +18,45 @@ pub struct StreamSafe<I> {
 }
 
 impl<I> StreamSafe<I> {
-    pub(crate) fn new(iter: I) -> Self {
-        Self {
-            iter,
-            nonstarter_count: 0,
-            buffer: None,
-        }
-    }
+    pub(crate) fn new(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<I: Iterator<Item = char>> Iterator for StreamSafe<I> {
     type Item = char;
 
     #[inline]
-    fn next(&mut self) -> Option<char> {
-        let next_ch = match self.buffer.take().or_else(|| self.iter.next()) {
-            None => return None,
-            Some(c) => c,
-        };
-        let d = classify_nonstarters(next_ch);
-        if self.nonstarter_count + d.leading_nonstarters > MAX_NONSTARTERS {
-            // Since we're emitting a CGJ, the suffix of the emitted string in NFKD has no trailing
-            // nonstarters, so we can reset the counter to zero. Put `next_ch` back into the
-            // iterator (via `self.buffer`), and we'll reclassify it next iteration.
-            self.nonstarter_count = 0;
-            self.buffer = Some(next_ch);
-            return Some(COMBINING_GRAPHEME_JOINER);
-        }
+    fn next(&mut self) -> Option<char> { unreachable!() 
 
-        // Is the character all nonstarters in NFKD? If so, increment our counter of contiguous
-        // nonstarters in NKFD.
-        if d.leading_nonstarters == d.decomposition_len {
-            self.nonstarter_count += d.decomposition_len;
-        }
-        // Otherwise, reset the counter to the decomposition's number of trailing nonstarters.
-        else {
-            self.nonstarter_count = d.trailing_nonstarters;
-        }
-        Some(next_ch)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]

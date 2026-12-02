@@ -87,10 +87,10 @@ impl<F: PrimeField, const N: usize> AssignedPlain<F, N> {
         layouter: &mut impl Layouter<F>,
         field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
         c: u32,
-    ) -> Result<Self, Error> {
-        assert!((c as u64) < (1 << N));
-        Ok(Self(field_chip.assign_fixed(layouter, F::from(c as u64))?))
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+}
 }
 
 impl<F: PrimeField, const N: usize> AssignedSpreaded<F, N> {
@@ -98,10 +98,10 @@ impl<F: PrimeField, const N: usize> AssignedSpreaded<F, N> {
         layouter: &mut impl Layouter<F>,
         field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
         c: u32,
-    ) -> Result<Self, Error> {
-        assert!((c as u64) < (1 << N));
-        Ok(Self(field_chip.assign_fixed(layouter, F::from(spread(c)))?))
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+}
 }
 
 impl<F: PrimeField, const N: usize> AssignedPlainSpreaded<F, N> {
@@ -109,12 +109,12 @@ impl<F: PrimeField, const N: usize> AssignedPlainSpreaded<F, N> {
         layouter: &mut impl Layouter<F>,
         field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
         c: u32,
-    ) -> Result<Self, Error> {
-        Ok(Self {
-            plain: AssignedPlain::<F, N>::fixed(layouter, field_chip, c)?,
-            spreaded: AssignedSpreaded::<F, N>::fixed(layouter, field_chip, c)?,
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: PrimeField> LimbsOfA<F> {
@@ -122,20 +122,20 @@ impl<F: PrimeField> LimbsOfA<F> {
         layouter: &mut impl Layouter<F>,
         field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
         constant: u32,
-    ) -> Result<Self, Error> {
-        let [c10, c09, c11, c02] = u32_in_be_limbs(constant, [10, 9, 11, 2]);
-        Ok(Self {
-            combined: AssignedPlainSpreaded::<F, 32>::fixed(layouter, field_chip, constant)?,
-            spreaded_limb_10: AssignedSpreaded::<F, 10>::fixed(layouter, field_chip, c10)?,
-            spreaded_limb_09: AssignedSpreaded::<F, 9>::fixed(layouter, field_chip, c09)?,
-            spreaded_limb_11: AssignedSpreaded::<F, 11>::fixed(layouter, field_chip, c11)?,
-            spreaded_limb_02: AssignedSpreaded::<F, 2>::fixed(layouter, field_chip, c02)?,
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
 
-    pub(super) fn plain(&self) -> AssignedPlain<F, 32> {
-        self.combined.plain.clone()
-    }
+
+
+
+
+
+
+
+}
+
+    pub(super) fn plain(&self) -> AssignedPlain<F, 32> { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> LimbsOfE<F> {
@@ -143,21 +143,21 @@ impl<F: PrimeField> LimbsOfE<F> {
         layouter: &mut impl Layouter<F>,
         field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
         constant: u32,
-    ) -> Result<Self, Error> {
-        let [c07, c12, c02, c05, c06] = u32_in_be_limbs(constant, [7, 12, 2, 5, 6]);
-        Ok(Self {
-            combined: AssignedPlainSpreaded::<F, 32>::fixed(layouter, field_chip, constant)?,
-            spreaded_limb_07: AssignedSpreaded::<F, 7>::fixed(layouter, field_chip, c07)?,
-            spreaded_limb_12: AssignedSpreaded::<F, 12>::fixed(layouter, field_chip, c12)?,
-            spreaded_limb_02: AssignedSpreaded::<F, 2>::fixed(layouter, field_chip, c02)?,
-            spreaded_limb_05: AssignedSpreaded::<F, 5>::fixed(layouter, field_chip, c05)?,
-            spreaded_limb_06: AssignedSpreaded::<F, 6>::fixed(layouter, field_chip, c06)?,
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
 
-    pub(super) fn plain(&self) -> AssignedPlain<F, 32> {
-        self.combined.plain.clone()
-    }
+
+
+
+
+
+
+
+
+}
+
+    pub(super) fn plain(&self) -> AssignedPlain<F, 32> { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> CompressionState<F> {
@@ -165,31 +165,31 @@ impl<F: PrimeField> CompressionState<F> {
         layouter: &mut impl Layouter<F>,
         field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
         [a, b, c, d, e, f, g, h]: [u32; 8],
-    ) -> Result<Self, Error> {
-        Ok(Self {
-            a: LimbsOfA::<F>::fixed(layouter, field_chip, a)?,
-            b: AssignedPlainSpreaded::<F, 32>::fixed(layouter, field_chip, b)?,
-            c: AssignedPlainSpreaded::<F, 32>::fixed(layouter, field_chip, c)?,
-            d: AssignedPlain::<F, 32>::fixed(layouter, field_chip, d)?,
-            e: LimbsOfE::<F>::fixed(layouter, field_chip, e)?,
-            f: AssignedPlainSpreaded::<F, 32>::fixed(layouter, field_chip, f)?,
-            g: AssignedPlainSpreaded::<F, 32>::fixed(layouter, field_chip, g)?,
-            h: AssignedPlain::<F, 32>::fixed(layouter, field_chip, h)?,
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
 
-    pub(super) fn plain(self) -> [AssignedPlain<F, 32>; 8] {
-        [
-            self.a.combined.plain,
-            self.b.plain,
-            self.c.plain,
-            self.d,
-            self.e.combined.plain,
-            self.f.plain,
-            self.g.plain,
-            self.h,
-        ]
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    pub(super) fn plain(self) -> [AssignedPlain<F, 32>; 8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField, const N: usize> AssignedPlain<F, N> {

@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt-signer"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 publish = true
 autolib = false
 description = "Sign extrinsics to be submitted by Subxt"
@@ -94,7 +93,6 @@ web = [
 
 [lib]
 name = "subxt_signer"
-path = "src/lib.rs"
 
 [dependencies.base64]
 version = "0.22.1"
@@ -157,9 +155,8 @@ version = "0.12.2"
 default-features = false
 
 [dependencies.regex]
-version = "1.11.0"
-features = ["unicode"]
-default-features = false
+version = "0.1.9"
+package = "regex-lite"
 
 [dependencies.schnorrkel]
 version = "0.11.4"

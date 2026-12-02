@@ -110,9 +110,9 @@ impl<K: EntityRef, V> Iterator for IntoIter<K, V> {
         self.enumerate.next().map(|(i, v)| (K::new(i), v))
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.enumerate.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K: EntityRef, V> DoubleEndedIterator for IntoIter<K, V> {

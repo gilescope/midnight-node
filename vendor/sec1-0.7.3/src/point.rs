@@ -86,35 +86,35 @@ where
     /// 2.3.3 (page 10).
     ///
     /// <http://www.secg.org/sec1-v2.pdf>
-    pub fn from_bytes(input: impl AsRef<[u8]>) -> Result<Self> {
-        let input = input.as_ref();
+    pub fn from_bytes(input: impl AsRef<[u8]>) -> Result<Self> { unreachable!() 
 
-        // Validate tag
-        let tag = input
-            .first()
-            .cloned()
-            .ok_or(Error::PointEncoding)
-            .and_then(Tag::from_u8)?;
 
-        // Validate length
-        let expected_len = tag.message_len(Size::to_usize());
 
-        if input.len() != expected_len {
-            return Err(Error::PointEncoding);
-        }
 
-        let mut bytes = GenericArray::default();
-        bytes[..expected_len].copy_from_slice(input);
-        Ok(Self { bytes })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode elliptic curve point from raw uncompressed coordinates, i.e.
     /// encoded as the concatenated `x || y` coordinates with no leading SEC1
     /// tag byte (which would otherwise be `0x04` for an uncompressed point).
-    pub fn from_untagged_bytes(bytes: &GenericArray<u8, Size::UntaggedPointSize>) -> Self {
-        let (x, y) = bytes.split_at(Size::to_usize());
-        Self::from_affine_coordinates(x.into(), y.into(), false)
-    }
+    pub fn from_untagged_bytes(bytes: &GenericArray<u8, Size::UntaggedPointSize>) -> Self { unreachable!() 
+
+
+}
 
     /// Encode an elliptic curve point from big endian serialized coordinates
     /// (with optional point compression)
@@ -122,123 +122,123 @@ where
         x: &GenericArray<u8, Size>,
         y: &GenericArray<u8, Size>,
         compress: bool,
-    ) -> Self {
-        let tag = if compress {
-            Tag::compress_y(y.as_slice())
-        } else {
-            Tag::Uncompressed
-        };
+    ) -> Self { unreachable!() 
 
-        let mut bytes = GenericArray::default();
-        bytes[0] = tag.into();
-        bytes[1..(Size::to_usize() + 1)].copy_from_slice(x);
 
-        if !compress {
-            bytes[(Size::to_usize() + 1)..].copy_from_slice(y);
-        }
 
-        Self { bytes }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return [`EncodedPoint`] representing the additive identity
     /// (a.k.a. point at infinity)
-    pub fn identity() -> Self {
-        Self::default()
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 
     /// Get the length of the encoded point in bytes
-    pub fn len(&self) -> usize {
-        self.tag().message_len(Size::to_usize())
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Get byte slice containing the serialized [`EncodedPoint`].
-    pub fn as_bytes(&self) -> &[u8] {
-        &self.bytes[..self.len()]
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Get boxed byte slice containing the serialized [`EncodedPoint`]
     #[cfg(feature = "alloc")]
-    pub fn to_bytes(&self) -> Box<[u8]> {
-        self.as_bytes().to_vec().into_boxed_slice()
-    }
+    pub fn to_bytes(&self) -> Box<[u8]> { unreachable!() 
+
+}
 
     /// Is this [`EncodedPoint`] compact?
-    pub fn is_compact(&self) -> bool {
-        self.tag().is_compact()
-    }
+    pub fn is_compact(&self) -> bool { unreachable!() 
+
+}
 
     /// Is this [`EncodedPoint`] compressed?
-    pub fn is_compressed(&self) -> bool {
-        self.tag().is_compressed()
-    }
+    pub fn is_compressed(&self) -> bool { unreachable!() 
+
+}
 
     /// Is this [`EncodedPoint`] the additive identity? (a.k.a. point at infinity)
-    pub fn is_identity(&self) -> bool {
-        self.tag().is_identity()
-    }
+    pub fn is_identity(&self) -> bool { unreachable!() 
+
+}
 
     /// Compress this [`EncodedPoint`], returning a new [`EncodedPoint`].
-    pub fn compress(&self) -> Self {
-        match self.coordinates() {
-            Coordinates::Compressed { .. }
-            | Coordinates::Compact { .. }
-            | Coordinates::Identity => self.clone(),
-            Coordinates::Uncompressed { x, y } => Self::from_affine_coordinates(x, y, true),
-        }
-    }
+    pub fn compress(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get the SEC1 tag for this [`EncodedPoint`]
-    pub fn tag(&self) -> Tag {
-        // Tag is ensured valid by the constructor
-        Tag::from_u8(self.bytes[0]).expect("invalid tag")
-    }
+    pub fn tag(&self) -> Tag { unreachable!() 
+
+
+}
 
     /// Get the [`Coordinates`] for this [`EncodedPoint`].
     #[inline]
-    pub fn coordinates(&self) -> Coordinates<'_, Size> {
-        if self.is_identity() {
-            return Coordinates::Identity;
-        }
+    pub fn coordinates(&self) -> Coordinates<'_, Size> { unreachable!() 
 
-        let (x, y) = self.bytes[1..].split_at(Size::to_usize());
 
-        if self.is_compressed() {
-            Coordinates::Compressed {
-                x: x.into(),
-                y_is_odd: self.tag() as u8 & 1 == 1,
-            }
-        } else if self.is_compact() {
-            Coordinates::Compact { x: x.into() }
-        } else {
-            Coordinates::Uncompressed {
-                x: x.into(),
-                y: y.into(),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the x-coordinate for this [`EncodedPoint`].
     ///
     /// Returns `None` if this point is the identity point.
-    pub fn x(&self) -> Option<&GenericArray<u8, Size>> {
-        match self.coordinates() {
-            Coordinates::Identity => None,
-            Coordinates::Compressed { x, .. } => Some(x),
-            Coordinates::Uncompressed { x, .. } => Some(x),
-            Coordinates::Compact { x } => Some(x),
-        }
-    }
+    pub fn x(&self) -> Option<&GenericArray<u8, Size>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get the y-coordinate for this [`EncodedPoint`].
     ///
     /// Returns `None` if this point is compressed or the identity point.
-    pub fn y(&self) -> Option<&GenericArray<u8, Size>> {
-        match self.coordinates() {
-            Coordinates::Compressed { .. } | Coordinates::Identity => None,
-            Coordinates::Uncompressed { y, .. } => Some(y),
-            Coordinates::Compact { .. } => None,
-        }
-    }
+    pub fn y(&self) -> Option<&GenericArray<u8, Size>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Size> AsRef<[u8]> for EncodedPoint<Size>
@@ -246,9 +246,9 @@ where
     Size: ModulusSize,
 {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -257,15 +257,15 @@ where
     Size: ModulusSize,
     <Size::UncompressedPointSize as ArrayLength<u8>>::ArrayType: Copy,
 {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        let mut bytes = GenericArray::default();
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
 
-        for (i, byte) in bytes.iter_mut().enumerate() {
-            *byte = u8::conditional_select(&a.bytes[i], &b.bytes[i], choice);
-        }
 
-        Self { bytes }
-    }
+
+
+
+
+
+}
 }
 
 impl<Size> Copy for EncodedPoint<Size>
@@ -279,9 +279,9 @@ impl<Size> Debug for EncodedPoint<Size>
 where
     Size: ModulusSize,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "EncodedPoint({:?})", self.coordinates())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Size: ModulusSize> Eq for EncodedPoint<Size> {}
@@ -290,36 +290,36 @@ impl<Size> PartialEq for EncodedPoint<Size>
 where
     Size: ModulusSize,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_bytes() == other.as_bytes()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Size> Hash for EncodedPoint<Size>
 where
     Size: ModulusSize,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.as_bytes().hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<Size: ModulusSize> PartialOrd for EncodedPoint<Size>
 where
     Size: ModulusSize,
 {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<Size: ModulusSize> Ord for EncodedPoint<Size>
 where
     Size: ModulusSize,
 {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_bytes().cmp(other.as_bytes())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<Size: ModulusSize> TryFrom<&[u8]> for EncodedPoint<Size>
@@ -328,9 +328,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(bytes: &[u8]) -> Result<Self> {
-        Self::from_bytes(bytes)
-    }
+    fn try_from(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
@@ -338,37 +338,37 @@ impl<Size> Zeroize for EncodedPoint<Size>
 where
     Size: ModulusSize,
 {
-    fn zeroize(&mut self) {
-        self.bytes.zeroize();
-        *self = Self::identity();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<Size> fmt::Display for EncodedPoint<Size>
 where
     Size: ModulusSize,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:X}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Size> fmt::LowerHex for EncodedPoint<Size>
 where
     Size: ModulusSize,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:x}", HexDisplay(self.as_bytes()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Size> fmt::UpperHex for EncodedPoint<Size>
 where
     Size: ModulusSize,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:X}", HexDisplay(self.as_bytes()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Decode a SEC1-encoded point from hexadecimal.
@@ -381,12 +381,12 @@ where
 {
     type Err = Error;
 
-    fn from_str(hex: &str) -> Result<Self> {
-        let mut buf = GenericArray::<u8, Size::UncompressedPointSize>::default();
-        base16ct::mixed::decode(hex, &mut buf)
-            .map_err(|_| Error::PointEncoding)
-            .and_then(Self::from_bytes)
-    }
+    fn from_str(hex: &str) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -397,9 +397,9 @@ where
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        serdect::slice::serialize_hex_upper_or_bin(&self.as_bytes(), serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -410,10 +410,10 @@ where
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        let bytes = serdect::slice::deserialize_hex_or_bin_vec(deserializer)?;
-        Self::from_bytes(bytes).map_err(de::Error::custom)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Enum representing the coordinates of either compressed or uncompressed
@@ -450,20 +450,20 @@ pub enum Coordinates<'a, Size: ModulusSize> {
 
 impl<'a, Size: ModulusSize> Coordinates<'a, Size> {
     /// Get the tag octet needed to encode this set of [`Coordinates`]
-    pub fn tag(&self) -> Tag {
-        match self {
-            Coordinates::Compact { .. } => Tag::Compact,
-            Coordinates::Compressed { y_is_odd, .. } => {
-                if *y_is_odd {
-                    Tag::CompressedOddY
-                } else {
-                    Tag::CompressedEvenY
-                }
-            }
-            Coordinates::Identity => Tag::Identity,
-            Coordinates::Uncompressed { .. } => Tag::Uncompressed,
-        }
-    }
+    pub fn tag(&self) -> Tag { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Tag byte used by the `Elliptic-Curve-Point-to-Octet-String` encoding.
@@ -488,67 +488,67 @@ pub enum Tag {
 
 impl Tag {
     /// Parse a tag value from a byte
-    pub fn from_u8(byte: u8) -> Result<Self> {
-        match byte {
-            0 => Ok(Tag::Identity),
-            2 => Ok(Tag::CompressedEvenY),
-            3 => Ok(Tag::CompressedOddY),
-            4 => Ok(Tag::Uncompressed),
-            5 => Ok(Tag::Compact),
-            _ => Err(Error::PointEncoding),
-        }
-    }
+    pub fn from_u8(byte: u8) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Is this point compact?
-    pub fn is_compact(self) -> bool {
-        matches!(self, Tag::Compact)
-    }
+    pub fn is_compact(self) -> bool { unreachable!() 
+
+}
 
     /// Is this point compressed?
-    pub fn is_compressed(self) -> bool {
-        matches!(self, Tag::CompressedEvenY | Tag::CompressedOddY)
-    }
+    pub fn is_compressed(self) -> bool { unreachable!() 
+
+}
 
     /// Is this point the identity point?
-    pub fn is_identity(self) -> bool {
-        self == Tag::Identity
-    }
+    pub fn is_identity(self) -> bool { unreachable!() 
+
+}
 
     /// Compute the expected total message length for a message prefixed
     /// with this tag (including the tag byte), given the field element size
     /// (in bytes) for a particular elliptic curve.
-    pub fn message_len(self, field_element_size: usize) -> usize {
-        1 + match self {
-            Tag::Identity => 0,
-            Tag::CompressedEvenY | Tag::CompressedOddY => field_element_size,
-            Tag::Uncompressed => field_element_size * 2,
-            Tag::Compact => field_element_size,
-        }
-    }
+    pub fn message_len(self, field_element_size: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Compress the given y-coordinate, returning a `Tag::Compressed*` value
-    fn compress_y(y: &[u8]) -> Self {
-        // Is the y-coordinate odd in the SEC1 sense: `self mod 2 == 1`?
-        if y.as_ref().last().expect("empty y-coordinate") & 1 == 1 {
-            Tag::CompressedOddY
-        } else {
-            Tag::CompressedEvenY
-        }
-    }
+    fn compress_y(y: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<u8> for Tag {
     type Error = Error;
 
-    fn try_from(byte: u8) -> Result<Self> {
-        Self::from_u8(byte)
-    }
+    fn try_from(byte: u8) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl From<Tag> for u8 {
-    fn from(tag: Tag) -> u8 {
-        tag as u8
-    }
+    fn from(tag: Tag) -> u8 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -27,26 +27,26 @@ impl<K: fmt::Debug> fmt::Debug for EntitySet<K>
 where
     K: EntityRef,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_set().entries(self.keys()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K: EntityRef> Default for EntitySet<K> {
-    fn default() -> Self {
-        Self {
-            bitset: CompoundBitSet::default(),
-            unused: PhantomData,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K: EntityRef> Extend<K> for EntitySet<K> {
-    fn extend<T: IntoIterator<Item = K>>(&mut self, iter: T) {
-        for k in iter {
-            self.insert(k);
-        }
-    }
+    fn extend<T: IntoIterator<Item = K>>(&mut self, iter: T) { unreachable!() 
+
+
+
+}
 }
 
 /// Shared `EntitySet` implementation for all value types.
@@ -55,9 +55,9 @@ where
     K: EntityRef,
 {
     /// Create a new empty set.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Creates a new empty set with the specified capacity.
     pub fn with_capacity(capacity: usize) -> Self {
@@ -80,14 +80,14 @@ where
     }
 
     /// Is this set completely empty?
-    pub fn is_empty(&self) -> bool {
-        self.bitset.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Remove all entries from this set.
-    pub fn clear(&mut self) {
-        self.bitset.clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Iterate over all the keys up to the maximum in this set.
     ///
@@ -110,9 +110,9 @@ where
     /// assert_eq!(keys.next(), Some(Entity::new(2)));
     /// assert!(keys.next().is_none());
     /// ```
-    pub fn keys(&self) -> Keys<K> {
-        Keys::with_len(self.bitset.max().map_or(0, |x| x + 1))
-    }
+    pub fn keys(&self) -> Keys<K> { unreachable!() 
+
+}
 
     /// Iterate over the elements of this set.
     ///
@@ -132,12 +132,12 @@ where
     /// assert_eq!(iter.next(), Some(Entity::new(3)));
     /// assert!(iter.next().is_none());
     /// ```
-    pub fn iter(&self) -> SetIter<'_, K> {
-        SetIter {
-            inner: self.bitset.iter(),
-            _phantom: PhantomData,
-        }
-    }
+    pub fn iter(&self) -> SetIter<'_, K> { unreachable!() 
+
+
+
+
+}
 
     /// Insert the element at `k`.
     ///
@@ -151,10 +151,10 @@ where
     /// Remove `k` from this bitset.
     ///
     /// Returns whether `k` was previously in this set or not.
-    pub fn remove(&mut self, k: K) -> bool {
-        let index = k.index();
-        self.bitset.remove(index)
-    }
+    pub fn remove(&mut self, k: K) -> bool { unreachable!() 
+
+
+}
 
     /// Removes and returns the entity from the set if it exists.
     pub fn pop(&mut self) -> Option<K> { unreachable!() 
@@ -176,10 +176,10 @@ where
     type Item = K;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        let k = self.inner.next()?;
-        Some(K::new(k))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

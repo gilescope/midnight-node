@@ -56,55 +56,55 @@ where
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 	where
 		D: Deserializer<'de>,
-	{
-		struct VecVisitor<T, S: Get<u32>>(PhantomData<(T, S)>);
+	{ unreachable!() 
 
-		impl<'de, T, S: Get<u32>> Visitor<'de> for VecVisitor<T, S>
-		where
-			T: Deserialize<'de>,
-		{
-			type Value = Vec<T>;
 
-			fn expecting(&self, formatter: &mut alloc::fmt::Formatter) -> alloc::fmt::Result {
-				formatter.write_str("a sequence")
-			}
 
-			fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-			where
-				A: SeqAccess<'de>,
-			{
-				let size = seq.size_hint().unwrap_or(0);
-				let max = match usize::try_from(S::get()) {
-					Ok(n) => n,
-					Err(_) => return Err(A::Error::custom("can't convert to usize")),
-				};
-				if size > max {
-					log::warn!(
-						target: "runtime",
-						"length of a bounded vector while deserializing is not respected.",
-					);
-				}
-				let mut values = Vec::with_capacity(size);
 
-				while let Some(value) = seq.next_element()? {
-					values.push(value);
-					if values.len() > max {
-						log::warn!(
-							target: "runtime",
-							"length of a bounded vector while deserializing is not respected.",
-						);
-					}
-				}
 
-				Ok(values)
-			}
-		}
 
-		let visitor: VecVisitor<T, S> = VecVisitor(PhantomData);
-		deserializer
-			.deserialize_seq(visitor)
-			.map(|v| WeakBoundedVec::<T, S>::try_from(v).map_err(|_| Error::custom("out of bounds")))?
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S> WeakBoundedVec<T, S> {
@@ -128,28 +128,28 @@ impl<T, S> WeakBoundedVec<T, S> {
 	/// # Panics
 	///
 	/// Panics if `index` is out of bounds.
-	pub fn remove(&mut self, index: usize) -> T {
-		self.0.remove(index)
-	}
+	pub fn remove(&mut self, index: usize) -> T { unreachable!() 
+
+}
 
 	/// Exactly the same semantics as [`Vec::swap_remove`].
 	///
 	/// # Panics
 	///
 	/// Panics if `index` is out of bounds.
-	pub fn swap_remove(&mut self, index: usize) -> T {
-		self.0.swap_remove(index)
-	}
+	pub fn swap_remove(&mut self, index: usize) -> T { unreachable!() 
+
+}
 
 	/// Exactly the same semantics as [`Vec::retain`].
-	pub fn retain<F: FnMut(&T) -> bool>(&mut self, f: F) {
-		self.0.retain(f)
-	}
+	pub fn retain<F: FnMut(&T) -> bool>(&mut self, f: F) { unreachable!() 
+
+}
 
 	/// Exactly the same semantics as [`slice::get_mut`].
-	pub fn get_mut<I: SliceIndex<[T]>>(&mut self, index: I) -> Option<&mut <I as SliceIndex<[T]>>::Output> {
-		self.0.get_mut(index)
-	}
+	pub fn get_mut<I: SliceIndex<[T]>>(&mut self, index: I) -> Option<&mut <I as SliceIndex<[T]>>::Output> { unreachable!() 
+
+}
 }
 
 impl<T, S: Get<u32>> WeakBoundedVec<T, S> {
@@ -180,10 +180,10 @@ impl<T, S: Get<u32>> WeakBoundedVec<T, S> {
 	///
 	/// This is essentially a *consuming* shorthand [`Self::into_inner`] -> `...` ->
 	/// [`Self::try_from`].
-	pub fn try_mutate(mut self, mut mutate: impl FnMut(&mut Vec<T>)) -> Option<Self> {
-		mutate(&mut self.0);
-		(self.0.len() <= Self::bound()).then(move || self)
-	}
+	pub fn try_mutate(mut self, mut mutate: impl FnMut(&mut Vec<T>)) -> Option<Self> { unreachable!() 
+
+
+}
 
 	/// Exactly the same semantics as [`Vec::insert`], but returns an `Err` (and is a noop) if the
 	/// new length of the vector exceeds `S`.
@@ -191,14 +191,14 @@ impl<T, S: Get<u32>> WeakBoundedVec<T, S> {
 	/// # Panics
 	///
 	/// Panics if `index > len`.
-	pub fn try_insert(&mut self, index: usize, element: T) -> Result<(), ()> {
-		if self.len() < Self::bound() {
-			self.0.insert(index, element);
-			Ok(())
-		} else {
-			Err(())
-		}
-	}
+	pub fn try_insert(&mut self, index: usize, element: T) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Exactly the same semantics as [`Vec::push`], but returns an `Err` (and is a noop) if the
 	/// new length of the vector exceeds `S`.
@@ -206,19 +206,19 @@ impl<T, S: Get<u32>> WeakBoundedVec<T, S> {
 	/// # Panics
 	///
 	/// Panics if the new capacity exceeds isize::MAX bytes.
-	pub fn try_push(&mut self, element: T) -> Result<(), ()> {
-		if self.len() < Self::bound() {
-			self.0.push(element);
-			Ok(())
-		} else {
-			Err(())
-		}
-	}
+	pub fn try_push(&mut self, element: T) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns true if this collection is full.
-	pub fn is_full(&self) -> bool {
-		self.len() >= Self::bound()
-	}
+	pub fn is_full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, S> Default for WeakBoundedVec<T, S> {
@@ -233,19 +233,19 @@ where
 	Vec<T>: core::fmt::Debug,
 	S: Get<u32>,
 {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		f.debug_tuple("WeakBoundedVec").field(&self.0).field(&Self::bound()).finish()
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, S> Clone for WeakBoundedVec<T, S>
 where
 	T: Clone,
 {
-	fn clone(&self) -> Self {
-		// bound is retained
-		Self::unchecked_from(self.0.clone())
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T, S: Get<u32>> TryFrom<Vec<T>> for WeakBoundedVec<T, S> {
@@ -262,21 +262,21 @@ impl<T, S: Get<u32>> TryFrom<Vec<T>> for WeakBoundedVec<T, S> {
 
 // It is okay to give a non-mutable reference of the inner vec to anyone.
 impl<T, S> AsRef<Vec<T>> for WeakBoundedVec<T, S> {
-	fn as_ref(&self) -> &Vec<T> {
-		&self.0
-	}
+	fn as_ref(&self) -> &Vec<T> { unreachable!() 
+
+}
 }
 
 impl<T, S> AsRef<[T]> for WeakBoundedVec<T, S> {
-	fn as_ref(&self) -> &[T] {
-		&self.0
-	}
+	fn as_ref(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 impl<T, S> AsMut<[T]> for WeakBoundedVec<T, S> {
-	fn as_mut(&mut self) -> &mut [T] {
-		&mut self.0
-	}
+	fn as_mut(&mut self) -> &mut [T] { unreachable!() 
+
+}
 }
 
 // will allow for immutable all operations of `Vec<T>` on `WeakBoundedVec<T>`.
@@ -296,9 +296,9 @@ where
 	type Output = I::Output;
 
 	#[inline]
-	fn index(&self, index: I) -> &Self::Output {
-		self.0.index(index)
-	}
+	fn index(&self, index: I) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<T, S, I> IndexMut<I> for WeakBoundedVec<T, S>
@@ -306,33 +306,33 @@ where
 	I: SliceIndex<[T]>,
 {
 	#[inline]
-	fn index_mut(&mut self, index: I) -> &mut Self::Output {
-		self.0.index_mut(index)
-	}
+	fn index_mut(&mut self, index: I) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 impl<T, S> core::iter::IntoIterator for WeakBoundedVec<T, S> {
 	type Item = T;
 	type IntoIter = alloc::vec::IntoIter<T>;
-	fn into_iter(self) -> Self::IntoIter {
-		self.0.into_iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T, S> core::iter::IntoIterator for &'a WeakBoundedVec<T, S> {
 	type Item = &'a T;
 	type IntoIter = core::slice::Iter<'a, T>;
-	fn into_iter(self) -> Self::IntoIter {
-		self.0.iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T, S> core::iter::IntoIterator for &'a mut WeakBoundedVec<T, S> {
 	type Item = &'a mut T;
 	type IntoIter = core::slice::IterMut<'a, T>;
-	fn into_iter(self) -> Self::IntoIter {
-		self.0.iter_mut()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T, BoundSelf, BoundRhs> PartialEq<WeakBoundedVec<T, BoundRhs>> for WeakBoundedVec<T, BoundSelf>
@@ -341,9 +341,9 @@ where
 	BoundSelf: Get<u32>,
 	BoundRhs: Get<u32>,
 {
-	fn eq(&self, rhs: &WeakBoundedVec<T, BoundRhs>) -> bool {
-		self.0 == rhs.0
-	}
+	fn eq(&self, rhs: &WeakBoundedVec<T, BoundRhs>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, BoundSelf, BoundRhs> PartialEq<BoundedVec<T, BoundRhs>> for WeakBoundedVec<T, BoundSelf>
@@ -352,9 +352,9 @@ where
 	BoundSelf: Get<u32>,
 	BoundRhs: Get<u32>,
 {
-	fn eq(&self, rhs: &BoundedVec<T, BoundRhs>) -> bool {
-		self.0 == rhs.0
-	}
+	fn eq(&self, rhs: &BoundedVec<T, BoundRhs>) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T, BoundSelf, BoundRhs> PartialEq<BoundedSlice<'a, T, BoundRhs>> for WeakBoundedVec<T, BoundSelf>
@@ -363,15 +363,15 @@ where
 	BoundSelf: Get<u32>,
 	BoundRhs: Get<u32>,
 {
-	fn eq(&self, rhs: &BoundedSlice<'a, T, BoundRhs>) -> bool {
-		self.0 == rhs.0
-	}
+	fn eq(&self, rhs: &BoundedSlice<'a, T, BoundRhs>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq, S: Get<u32>> PartialEq<Vec<T>> for WeakBoundedVec<T, S> {
-	fn eq(&self, other: &Vec<T>) -> bool {
-		&self.0 == other
-	}
+	fn eq(&self, other: &Vec<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, S: Get<u32>> Eq for WeakBoundedVec<T, S> where T: Eq {}
@@ -382,9 +382,9 @@ where
 	BoundSelf: Get<u32>,
 	BoundRhs: Get<u32>,
 {
-	fn partial_cmp(&self, other: &WeakBoundedVec<T, BoundRhs>) -> Option<core::cmp::Ordering> {
-		self.0.partial_cmp(&other.0)
-	}
+	fn partial_cmp(&self, other: &WeakBoundedVec<T, BoundRhs>) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T, BoundSelf, BoundRhs> PartialOrd<BoundedVec<T, BoundRhs>> for WeakBoundedVec<T, BoundSelf>
@@ -393,9 +393,9 @@ where
 	BoundSelf: Get<u32>,
 	BoundRhs: Get<u32>,
 {
-	fn partial_cmp(&self, other: &BoundedVec<T, BoundRhs>) -> Option<core::cmp::Ordering> {
-		self.0.partial_cmp(&other.0)
-	}
+	fn partial_cmp(&self, other: &BoundedVec<T, BoundRhs>) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, T, BoundSelf, BoundRhs> PartialOrd<BoundedSlice<'a, T, BoundRhs>> for WeakBoundedVec<T, BoundSelf>
@@ -404,15 +404,15 @@ where
 	BoundSelf: Get<u32>,
 	BoundRhs: Get<u32>,
 {
-	fn partial_cmp(&self, other: &BoundedSlice<'a, T, BoundRhs>) -> Option<core::cmp::Ordering> {
-		(&*self.0).partial_cmp(other.0)
-	}
+	fn partial_cmp(&self, other: &BoundedSlice<'a, T, BoundRhs>) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord, S: Get<u32>> Ord for WeakBoundedVec<T, S> {
-	fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-		self.0.cmp(&other.0)
-	}
+	fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "scale-codec", feature = "jam-codec"))]

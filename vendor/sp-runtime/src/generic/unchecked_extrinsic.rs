@@ -206,12 +206,12 @@ impl<Address, Signature, ExtensionV0, ExtensionOtherVersions>
 	Preamble<Address, Signature, ExtensionV0, ExtensionOtherVersions>
 {
 	/// Returns `Some` if this is a signed extrinsic, together with the relevant inner fields.
-	pub fn to_signed(self) -> Option<(Address, Signature, ExtensionV0)> {
-		match self {
-			Self::Signed(a, s, e) => Some((a, s, e)),
-			_ => None,
-		}
-	}
+	pub fn to_signed(self) -> Option<(Address, Signature, ExtensionV0)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Address, Signature, ExtensionV0, ExtensionOtherVersions> fmt::Debug
@@ -390,9 +390,9 @@ impl<
 		MAX_CALL_SIZE,
 	>
 {
-	fn eq(&self, other: &Self) -> bool {
-		self.preamble == other.preamble && self.function == other.function
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// Manual [`TypeInfo`] implementation because of custom encoding. The data is a valid encoded
@@ -457,20 +457,20 @@ impl<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions, const MAX_CA
 	/// old-school "unsigned transaction" (which are new being deprecated in favour of general
 	/// transactions).
 	#[deprecated = "Use new_bare instead"]
-	pub fn new_unsigned(function: Call) -> Self {
-		Self::new_bare(function)
-	}
+	pub fn new_unsigned(function: Call) -> Self { unreachable!() 
+
+}
 
 	/// Returns `true` if this extrinsic instance is an inherent, `false`` otherwise.
-	pub fn is_inherent(&self) -> bool {
-		matches!(self.preamble, Preamble::Bare(_))
-	}
+	pub fn is_inherent(&self) -> bool { unreachable!() 
+
+}
 
 	/// Returns `true` if this extrinsic instance is an old-school signed transaction, `false`
 	/// otherwise.
-	pub fn is_signed(&self) -> bool {
-		matches!(self.preamble, Preamble::Signed(..))
-	}
+	pub fn is_signed(&self) -> bool { unreachable!() 
+
+}
 
 	/// Create an `UncheckedExtrinsic` from a `Preamble` and the actual `Call`.
 	pub fn from_parts(
@@ -486,9 +486,9 @@ impl<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions, const MAX_CA
 	}
 
 	/// New instance of a bare (ne unsigned) extrinsic on extrinsic format version 4.
-	pub fn new_bare_legacy(function: Call) -> Self {
-		Self::from_parts(function, Preamble::Bare(LEGACY_EXTRINSIC_FORMAT_VERSION))
-	}
+	pub fn new_bare_legacy(function: Call) -> Self { unreachable!() 
+
+}
 
 	/// New instance of an old-school signed transaction on extrinsic format version 4.
 	pub fn new_signed(
@@ -496,14 +496,14 @@ impl<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions, const MAX_CA
 		signed: Address,
 		signature: Signature,
 		tx_ext: ExtensionV0,
-	) -> Self {
-		Self::from_parts(function, Preamble::Signed(signed, signature, tx_ext))
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// New instance of a new-school unsigned transaction.
-	pub fn new_transaction(function: Call, tx_ext: ExtensionV0) -> Self {
-		Self::from_parts(function, Preamble::General(ExtensionVariant::V0(tx_ext)))
-	}
+	pub fn new_transaction(function: Call, tx_ext: ExtensionV0) -> Self { unreachable!() 
+
+}
 
 	fn decode_with_len<I: Input>(input: &mut I, len: usize) -> Result<Self, codec::Error>
 	where
@@ -590,9 +590,9 @@ impl<Address, Call, Signature, ExtensionV0, const MAX_CALL_SIZE: usize, Extensio
 		MAX_CALL_SIZE,
 	>
 {
-	fn is_signed(&self) -> Option<bool> {
-		Some(matches!(self.preamble, Preamble::Signed(..)))
-	}
+	fn is_signed(&self) -> Option<bool> { unreachable!() 
+
+}
 
 	fn is_bare(&self) -> bool {
 		matches!(self.preamble, Preamble::Bare(_))
@@ -616,9 +616,9 @@ impl<Address, Call, Signature, ExtensionV0, const MAX_CALL_SIZE: usize, Extensio
 		&self.function
 	}
 
-	fn into_call(self) -> Self::Call {
-		self.function
-	}
+	fn into_call(self) -> Self::Call { unreachable!() 
+
+}
 }
 
 // TODO: Migrate existing extension pipelines to support current `Signed` transactions as `General`
@@ -691,24 +691,24 @@ where
 	fn unchecked_into_checked_i_know_what_i_am_doing(
 		self,
 		lookup: &Lookup,
-	) -> Result<Self::Checked, TransactionValidityError> {
-		Ok(match self.preamble {
-			Preamble::Signed(signed, _, tx_ext) => {
-				let signed = lookup.lookup(signed)?;
-				CheckedExtrinsic {
-					format: ExtrinsicFormat::Signed(signed, tx_ext),
-					function: self.function,
-				}
-			},
-			Preamble::General(tx_ext) => CheckedExtrinsic {
-				format: ExtrinsicFormat::General(tx_ext),
-				function: self.function,
-			},
-			Preamble::Bare(_) => {
-				CheckedExtrinsic { format: ExtrinsicFormat::Bare, function: self.function }
-			},
-		})
-	}
+	) -> Result<Self::Checked, TransactionValidityError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -742,13 +742,13 @@ where
 {
 	/// Returns the weight of the extension of this transaction, if present. If the transaction
 	/// doesn't use any extension, the weight returned is equal to zero.
-	pub fn extension_weight(&self) -> Weight {
-		match &self.preamble {
-			Preamble::Bare(_) => Weight::zero(),
-			Preamble::Signed(_, _, ext) => ext.weight(&self.function),
-			Preamble::General(ext) => ext.weight(&self.function),
-		}
-	}
+	pub fn extension_weight(&self) -> Weight { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions, const MAX_CALL_SIZE: usize>
@@ -846,9 +846,9 @@ where
 	fn serialize<S>(&self, seq: S) -> Result<S::Ok, S::Error>
 	where
 		S: ::serde::Serializer,
-	{
-		self.using_encoded(|bytes| seq.serialize_bytes(bytes))
-	}
+	{ unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -879,11 +879,11 @@ where
 	fn deserialize<D>(de: D) -> Result<Self, D::Error>
 	where
 		D: serde::Deserializer<'a>,
-	{
-		let r = sp_core::bytes::deserialize(de)?;
-		Self::decode(&mut &r[..])
-			.map_err(|e| serde::de::Error::custom(format!("Decode error: {}", e)))
-	}
+	{ unreachable!() 
+
+
+
+}
 }
 
 /// Something which holds the actual call and maybe its encoded form.
@@ -894,15 +894,15 @@ pub struct CallAndMaybeEncoded<T> {
 
 impl<T> CallAndMaybeEncoded<T> {
 	/// Converts `self` into the underlying call.
-	pub fn into_call(self) -> T {
-		self.call
-	}
+	pub fn into_call(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for CallAndMaybeEncoded<T> {
-	fn from(value: T) -> Self {
-		Self { call: value, encoded: None }
-	}
+	fn from(value: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Encode> Encode for CallAndMaybeEncoded<T> {
@@ -913,12 +913,12 @@ impl<T: Encode> Encode for CallAndMaybeEncoded<T> {
 		}
 	}
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		match &self.encoded {
-			Some(enc) => f(&enc),
-			None => self.call.using_encoded(f),
-		}
-	}
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+
+
+
+}
 }
 
 /// A payload that has been signed for an unchecked extrinsics.
@@ -951,9 +951,9 @@ where
 		call: impl Into<CallAndMaybeEncoded<Call>>,
 		tx_ext: ExtensionV0,
 		implicit: ExtensionV0::Implicit,
-	) -> Self {
-		Self((call.into(), tx_ext, implicit))
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Deconstruct the payload into it's components.
 	pub fn deconstruct(self) -> (Call, ExtensionV0, ExtensionV0::Implicit) {
@@ -968,15 +968,15 @@ where
 	ExtensionV0: TransactionExtension<Call>,
 {
 	/// Get an encoded version of this `blake2_256`-hashed payload.
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		self.0.using_encoded(|payload| {
-			if payload.len() > 256 {
-				f(&blake2_256(payload)[..])
-			} else {
-				f(payload)
-			}
-		})
-	}
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<Call, ExtensionV0> EncodeLike for SignedPayload<Call, ExtensionV0>
@@ -1012,9 +1012,9 @@ where
 			ExtensionOtherVersions,
 			MAX_CALL_SIZE,
 		>,
-	) -> Self {
-		Self::from_blob(extrinsic.encode_without_prefix())
-	}
+	) -> Self { unreachable!() 
+
+}
 }
 
 impl<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions, const MAX_CALL_SIZE: usize>

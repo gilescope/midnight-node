@@ -96,9 +96,9 @@ where
 }
 
 impl FormatTime for () {
-    fn format_time(&self, _: &mut Writer<'_>) -> fmt::Result {
-        Ok(())
-    }
+    fn format_time(&self, _: &mut Writer<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl FormatTime for fn(&mut Writer<'_>) -> fmt::Result {
@@ -134,13 +134,13 @@ impl From<Instant> for Uptime {
 }
 
 impl FormatTime for SystemTime {
-    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result {
-        write!(
-            w,
-            "{}",
-            datetime::DateTime::from(std::time::SystemTime::now())
-        )
-    }
+    fn format_time(&self, w: &mut Writer<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FormatTime for Uptime {

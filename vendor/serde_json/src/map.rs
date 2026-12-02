@@ -61,9 +61,9 @@ impl Map<String, Value> {
 
     /// Clears the map, removing all values.
     #[inline]
-    pub fn clear(&mut self) {
-        self.map.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns a reference to the value corresponding to the key.
     ///
@@ -87,9 +87,9 @@ impl Map<String, Value> {
     where
         String: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.contains_key(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the value corresponding to the key.
     ///
@@ -100,9 +100,9 @@ impl Map<String, Value> {
     where
         String: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.get_mut(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the key-value pair matching the given key.
     ///
@@ -113,9 +113,9 @@ impl Map<String, Value> {
     where
         String: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.get_key_value(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -137,9 +137,9 @@ impl Map<String, Value> {
     #[cfg(feature = "preserve_order")]
     #[cfg_attr(docsrs, doc(cfg(feature = "preserve_order")))]
     #[inline]
-    pub fn shift_insert(&mut self, index: usize, k: String, v: Value) -> Option<Value> {
-        self.map.shift_insert(index, k, v)
-    }
+    pub fn shift_insert(&mut self, index: usize, k: String, v: Value) -> Option<Value> { unreachable!() 
+
+}
 
     /// Removes a key from the map, returning the value at the key if the key
     /// was previously in the map.
@@ -157,12 +157,12 @@ impl Map<String, Value> {
     where
         String: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        #[cfg(feature = "preserve_order")]
-        return self.swap_remove(key);
-        #[cfg(not(feature = "preserve_order"))]
-        return self.map.remove(key);
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Removes a key from the map, returning the stored key and value if the
     /// key was previously in the map.
@@ -180,12 +180,12 @@ impl Map<String, Value> {
     where
         String: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        #[cfg(feature = "preserve_order")]
-        return self.swap_remove_entry(key);
-        #[cfg(not(feature = "preserve_order"))]
-        return self.map.remove_entry(key);
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Removes and returns the value corresponding to the key from the map.
     ///
@@ -201,9 +201,9 @@ impl Map<String, Value> {
     where
         String: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.swap_remove(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove and return the key-value pair.
     ///
@@ -219,9 +219,9 @@ impl Map<String, Value> {
     where
         String: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.swap_remove_entry(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes and returns the value corresponding to the key from the map.
     ///
@@ -237,9 +237,9 @@ impl Map<String, Value> {
     where
         String: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.shift_remove(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove and return the key-value pair.
     ///
@@ -255,9 +255,9 @@ impl Map<String, Value> {
     where
         String: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.shift_remove_entry(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Moves all elements from other into self, leaving other empty.
     #[inline]
@@ -294,25 +294,25 @@ impl Map<String, Value> {
 
     /// Returns true if the map contains no elements.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.map.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Gets an iterator over the entries of the map.
     #[inline]
-    pub fn iter(&self) -> Iter {
-        Iter {
-            iter: self.map.iter(),
-        }
-    }
+    pub fn iter(&self) -> Iter { unreachable!() 
+
+
+
+}
 
     /// Gets a mutable iterator over the entries of the map.
     #[inline]
-    pub fn iter_mut(&mut self) -> IterMut {
-        IterMut {
-            iter: self.map.iter_mut(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut { unreachable!() 
+
+
+
+}
 
     /// Gets an iterator over the keys of the map.
     #[inline]
@@ -324,27 +324,27 @@ impl Map<String, Value> {
 
     /// Gets an iterator over the values of the map.
     #[inline]
-    pub fn values(&self) -> Values {
-        Values {
-            iter: self.map.values(),
-        }
-    }
+    pub fn values(&self) -> Values { unreachable!() 
+
+
+
+}
 
     /// Gets an iterator over mutable values of the map.
     #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut {
-        ValuesMut {
-            iter: self.map.values_mut(),
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut { unreachable!() 
+
+
+
+}
 
     /// Gets an iterator over the values of the map.
     #[inline]
-    pub fn into_values(self) -> IntoValues {
-        IntoValues {
-            iter: self.map.into_values(),
-        }
-    }
+    pub fn into_values(self) -> IntoValues { unreachable!() 
+
+
+
+}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -354,9 +354,9 @@ impl Map<String, Value> {
     pub fn retain<F>(&mut self, f: F)
     where
         F: FnMut(&String, &mut Value) -> bool,
-    {
-        self.map.retain(f);
-    }
+    { unreachable!() 
+
+}
 
     /// Sorts this map's entries in-place using `str`'s usual ordering.
     ///
@@ -376,20 +376,20 @@ impl Map<String, Value> {
     ///
     /// [values_mut]: Map::values_mut
     #[inline]
-    pub fn sort_keys(&mut self) {
-        #[cfg(feature = "preserve_order")]
-        self.map.sort_unstable_keys();
-    }
+    pub fn sort_keys(&mut self) { unreachable!() 
+
+
+}
 }
 
 #[allow(clippy::derivable_impls)] // clippy bug: https://github.com/rust-lang/rust-clippy/issues/7655
 impl Default for Map<String, Value> {
     #[inline]
-    fn default() -> Self {
-        Map {
-            map: MapImpl::new(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Clone for Map<String, Value> {
@@ -401,9 +401,9 @@ impl Clone for Map<String, Value> {
     }
 
     #[inline]
-    fn clone_from(&mut self, source: &Self) {
-        self.map.clone_from(&source.map);
-    }
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+}
 }
 
 impl PartialEq for Map<String, Value> {
@@ -416,19 +416,19 @@ impl PartialEq for Map<String, Value> {
 impl Eq for Map<String, Value> {}
 
 impl Hash for Map<String, Value> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        #[cfg(not(feature = "preserve_order"))]
-        {
-            self.map.hash(state);
-        }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
 
-        #[cfg(feature = "preserve_order")]
-        {
-            let mut kv = Vec::from_iter(&self.map);
-            kv.sort_unstable_by(|a, b| a.0.cmp(b.0));
-            kv.hash(state);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Access an element of this map. Panics if the given key is not present in the
@@ -454,9 +454,9 @@ where
 {
     type Output = Value;
 
-    fn index(&self, index: &Q) -> &Value {
-        self.map.index(index)
-    }
+    fn index(&self, index: &Q) -> &Value { unreachable!() 
+
+}
 }
 
 /// Mutably access an element of this map. Panics if the given key is not
@@ -475,9 +475,9 @@ where
     String: Borrow<Q>,
     Q: ?Sized + Ord + Eq + Hash,
 {
-    fn index_mut(&mut self, index: &Q) -> &mut Value {
-        self.map.get_mut(index).expect("no entry found for key")
-    }
+    fn index_mut(&mut self, index: &Q) -> &mut Value { unreachable!() 
+
+}
 }
 
 impl Debug for Map<String, Value> {
@@ -550,20 +550,20 @@ impl FromIterator<(String, Value)> for Map<String, Value> {
     fn from_iter<T>(iter: T) -> Self
     where
         T: IntoIterator<Item = (String, Value)>,
-    {
-        Map {
-            map: FromIterator::from_iter(iter),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl Extend<(String, Value)> for Map<String, Value> {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = (String, Value)>,
-    {
-        self.map.extend(iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! delegate_iterator {
@@ -601,17 +601,17 @@ macro_rules! delegate_iterator {
 impl<'de> de::IntoDeserializer<'de, Error> for Map<String, Value> {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 impl<'de> de::IntoDeserializer<'de, Error> for &'de Map<String, Value> {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 //////////////////////////////////////////////////////////////////////////////
@@ -656,12 +656,12 @@ impl<'a> Entry<'a> {
     /// let mut map = serde_json::Map::new();
     /// assert_eq!(map.entry("serde").key(), &"serde");
     /// ```
-    pub fn key(&self) -> &String {
-        match self {
-            Entry::Vacant(e) => e.key(),
-            Entry::Occupied(e) => e.key(),
-        }
-    }
+    pub fn key(&self) -> &String { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default if empty, and
     /// returns a mutable reference to the value in the entry.
@@ -700,12 +700,12 @@ impl<'a> Entry<'a> {
     pub fn or_insert_with<F>(self, default: F) -> &'a mut Value
     where
         F: FnOnce() -> Value,
-    {
-        match self {
-            Entry::Vacant(entry) => entry.insert(default()),
-            Entry::Occupied(entry) => entry.into_mut(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Provides in-place mutable access to an occupied entry before any
     /// potential inserts into the map.
@@ -731,15 +731,15 @@ impl<'a> Entry<'a> {
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut Value),
-    {
-        match self {
-            Entry::Occupied(mut entry) => {
-                f(entry.get_mut());
-                Entry::Occupied(entry)
-            }
-            Entry::Vacant(entry) => Entry::Vacant(entry),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> VacantEntry<'a> {
@@ -761,9 +761,9 @@ impl<'a> VacantEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn key(&self) -> &String {
-        self.vacant.key()
-    }
+    pub fn key(&self) -> &String { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the VacantEntry's key, and returns a
     /// mutable reference to it.
@@ -811,9 +811,9 @@ impl<'a> OccupiedEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn key(&self) -> &String {
-        self.occupied.key()
-    }
+    pub fn key(&self) -> &String { unreachable!() 
+
+}
 
     /// Gets a reference to the value in the entry.
     ///
@@ -835,9 +835,9 @@ impl<'a> OccupiedEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn get(&self) -> &Value {
-        self.occupied.get()
-    }
+    pub fn get(&self) -> &Value { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the value in the entry.
     ///
@@ -861,9 +861,9 @@ impl<'a> OccupiedEntry<'a> {
     /// assert_eq!(map["serde"].as_array().unwrap().len(), 4);
     /// ```
     #[inline]
-    pub fn get_mut(&mut self) -> &mut Value {
-        self.occupied.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut Value { unreachable!() 
+
+}
 
     /// Converts the entry into a mutable reference to its value.
     ///
@@ -913,9 +913,9 @@ impl<'a> OccupiedEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn insert(&mut self, value: Value) -> Value {
-        self.occupied.insert(value)
-    }
+    pub fn insert(&mut self, value: Value) -> Value { unreachable!() 
+
+}
 
     /// Takes the value of the entry out of the map, and returns it.
     ///
@@ -943,12 +943,12 @@ impl<'a> OccupiedEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn remove(self) -> Value {
-        #[cfg(feature = "preserve_order")]
-        return self.swap_remove();
-        #[cfg(not(feature = "preserve_order"))]
-        return self.occupied.remove();
-    }
+    pub fn remove(self) -> Value { unreachable!() 
+
+
+
+
+}
 
     /// Takes the value of the entry out of the map, and returns it.
     ///
@@ -960,9 +960,9 @@ impl<'a> OccupiedEntry<'a> {
     #[cfg(feature = "preserve_order")]
     #[cfg_attr(docsrs, doc(cfg(feature = "preserve_order")))]
     #[inline]
-    pub fn swap_remove(self) -> Value {
-        self.occupied.swap_remove()
-    }
+    pub fn swap_remove(self) -> Value { unreachable!() 
+
+}
 
     /// Takes the value of the entry out of the map, and returns it.
     ///
@@ -974,9 +974,9 @@ impl<'a> OccupiedEntry<'a> {
     #[cfg(feature = "preserve_order")]
     #[cfg_attr(docsrs, doc(cfg(feature = "preserve_order")))]
     #[inline]
-    pub fn shift_remove(self) -> Value {
-        self.occupied.shift_remove()
-    }
+    pub fn shift_remove(self) -> Value { unreachable!() 
+
+}
 
     /// Removes the entry from the map, returning the stored key and value.
     ///
@@ -1006,12 +1006,12 @@ impl<'a> OccupiedEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn remove_entry(self) -> (String, Value) {
-        #[cfg(feature = "preserve_order")]
-        return self.swap_remove_entry();
-        #[cfg(not(feature = "preserve_order"))]
-        return self.occupied.remove_entry();
-    }
+    pub fn remove_entry(self) -> (String, Value) { unreachable!() 
+
+
+
+
+}
 
     /// Removes the entry from the map, returning the stored key and value.
     ///
@@ -1023,9 +1023,9 @@ impl<'a> OccupiedEntry<'a> {
     #[cfg(feature = "preserve_order")]
     #[cfg_attr(docsrs, doc(cfg(feature = "preserve_order")))]
     #[inline]
-    pub fn swap_remove_entry(self) -> (String, Value) {
-        self.occupied.swap_remove_entry()
-    }
+    pub fn swap_remove_entry(self) -> (String, Value) { unreachable!() 
+
+}
 
     /// Removes the entry from the map, returning the stored key and value.
     ///
@@ -1037,9 +1037,9 @@ impl<'a> OccupiedEntry<'a> {
     #[cfg(feature = "preserve_order")]
     #[cfg_attr(docsrs, doc(cfg(feature = "preserve_order")))]
     #[inline]
-    pub fn shift_remove_entry(self) -> (String, Value) {
-        self.occupied.shift_remove_entry()
-    }
+    pub fn shift_remove_entry(self) -> (String, Value) { unreachable!() 
+
+}
 }
 
 //////////////////////////////////////////////////////////////////////////////
@@ -1074,11 +1074,11 @@ impl<'a> IntoIterator for &'a mut Map<String, Value> {
     type Item = (&'a String, &'a mut Value);
     type IntoIter = IterMut<'a>;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IterMut {
-            iter: self.map.iter_mut(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// A mutable iterator over a serde_json::Map's entries.

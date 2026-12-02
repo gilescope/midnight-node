@@ -25,16 +25,16 @@ use crate::constants;
 pub struct Scalar52(pub [u64; 5]);
 
 impl Debug for Scalar52 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "Scalar52: {:?}", &self.0[..])
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl Zeroize for Scalar52 {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 impl Index<usize> for Scalar52 {
@@ -296,10 +296,10 @@ impl Scalar52 {
     /// Compute `a^2` (mod l)
     #[inline(never)]
     #[allow(dead_code)] // XXX we don't expose square() via the Scalar API
-    pub fn square(&self) -> Scalar52 {
-        let aa = Scalar52::montgomery_reduce(&Scalar52::square_internal(self));
-        Scalar52::montgomery_reduce(&Scalar52::mul_internal(&aa, &constants::RR))
-    }
+    pub fn square(&self) -> Scalar52 { unreachable!() 
+
+
+}
 
     /// Compute `(a * b) / R` (mod l), where R is the Montgomery modulus 2^260
     #[inline(never)]
@@ -309,26 +309,26 @@ impl Scalar52 {
 
     /// Compute `(a^2) / R` (mod l) in Montgomery form, where R is the Montgomery modulus 2^260
     #[inline(never)]
-    pub fn montgomery_square(&self) -> Scalar52 {
-        Scalar52::montgomery_reduce(&Scalar52::square_internal(self))
-    }
+    pub fn montgomery_square(&self) -> Scalar52 { unreachable!() 
+
+}
 
     /// Puts a Scalar52 in to Montgomery form, i.e. computes `a*R (mod l)`
     #[inline(never)]
-    pub fn as_montgomery(&self) -> Scalar52 {
-        Scalar52::montgomery_mul(self, &constants::RR)
-    }
+    pub fn as_montgomery(&self) -> Scalar52 { unreachable!() 
+
+}
 
     /// Takes a Scalar52 out of Montgomery form, i.e. computes `a/R (mod l)`
     #[allow(clippy::wrong_self_convention)]
     #[inline(never)]
-    pub fn from_montgomery(&self) -> Scalar52 {
-        let mut limbs = [0u128; 9];
-        for i in 0..5 {
-            limbs[i] = self[i] as u128;
-        }
-        Scalar52::montgomery_reduce(&limbs)
-    }
+    pub fn from_montgomery(&self) -> Scalar52 { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

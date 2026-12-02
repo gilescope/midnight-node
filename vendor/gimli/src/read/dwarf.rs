@@ -615,10 +615,10 @@ impl<R: Reader> Dwarf<R> {
         &self,
         unit: &Unit<R>,
         index: DebugLocListsIndex<R::Offset>,
-    ) -> Result<LocationListsOffset<R::Offset>> {
-        self.locations
-            .get_offset(unit.encoding(), unit.loclists_base, index)
-    }
+    ) -> Result<LocationListsOffset<R::Offset>> { unreachable!() 
+
+
+}
 
     /// Iterate over the `LocationListEntry`s starting at the given offset.
     pub fn locations(
@@ -669,15 +669,15 @@ impl<R: Reader> Dwarf<R> {
         &self,
         unit: &Unit<R>,
         attr: AttributeValue<R>,
-    ) -> Result<Option<LocationListsOffset<R::Offset>>> {
-        match attr {
-            AttributeValue::LocationListsRef(offset) => Ok(Some(offset)),
-            AttributeValue::DebugLocListsIndex(index) => {
-                self.locations_offset(unit, index).map(Some)
-            }
-            _ => Ok(None),
-        }
-    }
+    ) -> Result<Option<LocationListsOffset<R::Offset>>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Try to return an attribute value as a location list entry iterator.
     ///
@@ -1312,9 +1312,9 @@ impl<R: Reader> Unit<R> {
     pub fn entry(
         &self,
         offset: UnitOffset<R::Offset>,
-    ) -> Result<DebuggingInformationEntry<'_, '_, R>> {
-        self.header.entry(&self.abbreviations, offset)
-    }
+    ) -> Result<DebuggingInformationEntry<'_, '_, R>> { unreachable!() 
+
+}
 
     /// Navigate this unit's `DebuggingInformationEntry`s.
     #[inline]
@@ -1338,9 +1338,9 @@ impl<R: Reader> Unit<R> {
     pub fn entries_tree(
         &self,
         offset: Option<UnitOffset<R::Offset>>,
-    ) -> Result<EntriesTree<'_, '_, R>> {
-        self.header.entries_tree(&self.abbreviations, offset)
-    }
+    ) -> Result<EntriesTree<'_, '_, R>> { unreachable!() 
+
+}
 
     /// Read the raw data that defines the Debugging Information Entries.
     #[inline]
@@ -1611,16 +1611,16 @@ impl<T: ReaderOffset> UnitOffset<T> {
     pub fn to_unit_section_offset<R>(&self, unit: &Unit<R>) -> UnitSectionOffset<T>
     where
         R: Reader<Offset = T>,
-    {
-        match unit.header.offset() {
-            UnitSectionOffset::DebugInfoOffset(unit_offset) => {
-                DebugInfoOffset(unit_offset.0 + self.0).into()
-            }
-            UnitSectionOffset::DebugTypesOffset(unit_offset) => {
-                DebugTypesOffset(unit_offset.0 + self.0).into()
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator for the address ranges of a `DebuggingInformationEntry`.

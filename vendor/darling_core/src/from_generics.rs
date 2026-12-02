@@ -15,9 +15,9 @@ impl FromGenerics for () {
 }
 
 impl FromGenerics for Generics {
-    fn from_generics(generics: &Generics) -> Result<Self> { unreachable!() 
-
-}
+    fn from_generics(generics: &Generics) -> Result<Self> {
+        Ok(generics.clone())
+    }
 }
 
 impl<T: FromGenerics> FromGenerics for Result<T> {

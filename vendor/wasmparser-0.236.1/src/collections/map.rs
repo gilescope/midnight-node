@@ -59,11 +59,11 @@ pub struct Map<K, V> {
 
 impl<K, V> Default for Map<K, V> {
     #[inline]
-    fn default() -> Self {
-        Self {
-            inner: detail::MapImpl::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V> Map<K, V> {
@@ -75,15 +75,15 @@ impl<K, V> Map<K, V> {
 
     /// Clears the [`Map`], removing all elements.
     #[inline]
-    pub fn clear(&mut self) {
-        self.inner.clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns the number of elements in the [`Map`].
     #[inline]
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the [`Map`] contains no elements.
     #[inline]
@@ -189,9 +189,9 @@ where
     where
         K: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.get(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the key-value pair corresponding to the supplied key.
     ///
@@ -224,9 +224,9 @@ where
     /// value is returned. The key is not updated, though; this matters for
     /// types that can be `==` without being identical.
     #[inline]
-    pub fn insert(&mut self, key: K, value: V) -> Option<V> {
-        self.inner.insert(key, value)
-    }
+    pub fn insert(&mut self, key: K, value: V) -> Option<V> { unreachable!() 
+
+}
 
     /// Removes a key from the [`Map`], returning the value at the key if the key was previously in the map.
     #[inline]
@@ -254,12 +254,12 @@ where
 
     /// Gets the given key's corresponding entry in the [`Map`] for in-place manipulation.
     #[inline]
-    pub fn entry(&mut self, key: K) -> Entry<'_, K, V> {
-        match self.inner.entry(key) {
-            detail::EntryImpl::Occupied(entry) => Entry::Occupied(OccupiedEntry { inner: entry }),
-            detail::EntryImpl::Vacant(entry) => Entry::Vacant(VacantEntry { inner: entry }),
-        }
-    }
+    pub fn entry(&mut self, key: K) -> Entry<'_, K, V> { unreachable!() 
+
+
+
+
+}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -450,9 +450,9 @@ where
 
     /// Gets a reference to the value in the entry.
     #[inline]
-    pub fn get(&self) -> &V {
-        self.inner.get()
-    }
+    pub fn get(&self) -> &V { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the value in the entry.
     #[inline]
@@ -510,9 +510,9 @@ where
 {
     /// Gets a reference to the key in the entry.
     #[inline]
-    pub fn key(&self) -> &K {
-        self.inner.key()
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Take ownership of the key.
     #[inline]
@@ -525,9 +525,9 @@ where
     pub fn insert(self, value: V) -> &'a mut V
     where
         K: Hash,
-    {
-        self.inner.insert(value)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<K, V> FromIterator<(K, V)> for Map<K, V>

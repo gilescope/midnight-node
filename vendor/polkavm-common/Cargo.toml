@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.86.0"
 name = "polkavm-common"
@@ -22,7 +22,6 @@ authors = [
     "Jan Bujak <jan@parity.io>",
     "Parity Technologies <admin@parity.io>",
 ]
-build = false
 autolib = false
 description = "The common crate for PolkaVM"
 readme = "README.md"
@@ -50,7 +49,6 @@ unique-id = []
 
 [lib]
 name = "polkavm_common"
-path = "src/lib.rs"
 
 [dependencies.arbitrary]
 version = "1.4.2"

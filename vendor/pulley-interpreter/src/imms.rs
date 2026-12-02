@@ -20,16 +20,16 @@ impl<'a> arbitrary::Arbitrary<'a> for PcRelOffset {
 
 impl From<i32> for PcRelOffset {
     #[inline]
-    fn from(offset: i32) -> Self {
-        PcRelOffset(offset)
-    }
+    fn from(offset: i32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<PcRelOffset> for i32 {
     #[inline]
-    fn from(offset: PcRelOffset) -> Self {
-        offset.0
-    }
+    fn from(offset: PcRelOffset) -> Self { unreachable!() 
+
+}
 }
 
 /// A 6-byte unsigned integer.
@@ -38,13 +38,13 @@ pub struct U6(u8);
 
 impl U6 {
     /// Attempts to create a new `U6` from the provided byte
-    pub fn new(val: u8) -> Option<U6> {
-        if val << 2 >> 2 == val {
-            Some(U6(val))
-        } else {
-            None
-        }
-    }
+    pub fn new(val: u8) -> Option<U6> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -57,13 +57,13 @@ impl<'a> arbitrary::Arbitrary<'a> for U6 {
 
 impl From<U6> for u8 {
     #[inline]
-    fn from(val: U6) -> Self {
-        val.0
-    }
+    fn from(val: U6) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for U6 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        u8::from(*self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

@@ -15,12 +15,12 @@ pub(crate) fn inside_proc_macro() -> bool {
     inside_proc_macro()
 }
 
-pub(crate) fn force_fallback() {
-    WORKS.store(1, Ordering::Relaxed);
+pub(crate) fn force_fallback() { unreachable!() 
+
 }
 
-pub(crate) fn unforce_fallback() {
-    initialize();
+pub(crate) fn unforce_fallback() { unreachable!() 
+
 }
 
 #[cfg(not(no_is_available))]
@@ -54,22 +54,22 @@ fn initialize() {
 // not occur, they need to call e.g. `proc_macro2::Span::call_site()` from
 // the main thread before launching any other threads.
 #[cfg(no_is_available)]
-fn initialize() {
-    use std::panic::{self, PanicInfo};
+fn initialize() { unreachable!() 
 
-    type PanicHook = dyn Fn(&PanicInfo) + Sync + Send + 'static;
 
-    let null_hook: Box<PanicHook> = Box::new(|_panic_info| { /* ignore */ });
-    let sanity_check = &*null_hook as *const PanicHook;
-    let original_hook = panic::take_hook();
-    panic::set_hook(null_hook);
 
-    let works = panic::catch_unwind(proc_macro::Span::call_site).is_ok();
-    WORKS.store(works as usize + 1, Ordering::Relaxed);
 
-    let hopefully_null_hook = panic::take_hook();
-    panic::set_hook(original_hook);
-    if sanity_check != &*hopefully_null_hook {
-        panic!("observed race condition in proc_macro2::inside_proc_macro");
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

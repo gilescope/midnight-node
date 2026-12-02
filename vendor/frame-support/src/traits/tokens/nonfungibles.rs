@@ -48,9 +48,9 @@ pub trait Inspect<AccountId> {
 	/// Returns the owner of the `collection`, if there is one. For many NFTs this may not
 	/// make any sense, so users of this API should not be surprised to find a collection
 	/// results in `None` here.
-	fn collection_owner(_collection: &Self::CollectionId) -> Option<AccountId> {
-		None
-	}
+	fn collection_owner(_collection: &Self::CollectionId) -> Option<AccountId> { unreachable!() 
+
+}
 
 	/// Returns the attribute value of `item` of `collection` corresponding to `key`.
 	///
@@ -59,9 +59,9 @@ pub trait Inspect<AccountId> {
 		_collection: &Self::CollectionId,
 		_item: &Self::ItemId,
 		_key: &[u8],
-	) -> Option<Vec<u8>> {
-		None
-	}
+	) -> Option<Vec<u8>> { unreachable!() 
+
+}
 
 	/// Returns the strongly-typed attribute value of `item` of `collection` corresponding to
 	/// `key`.
@@ -71,17 +71,17 @@ pub trait Inspect<AccountId> {
 		collection: &Self::CollectionId,
 		item: &Self::ItemId,
 		key: &K,
-	) -> Option<V> {
-		key.using_encoded(|d| Self::attribute(collection, item, d))
-			.and_then(|v| V::decode(&mut &v[..]).ok())
-	}
+	) -> Option<V> { unreachable!() 
+
+
+}
 
 	/// Returns the attribute value of `collection` corresponding to `key`.
 	///
 	/// By default this is `None`; no attributes are defined.
-	fn collection_attribute(_collection: &Self::CollectionId, _key: &[u8]) -> Option<Vec<u8>> {
-		None
-	}
+	fn collection_attribute(_collection: &Self::CollectionId, _key: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+}
 
 	/// Returns the strongly-typed attribute value of `collection` corresponding to `key`.
 	///
@@ -89,17 +89,17 @@ pub trait Inspect<AccountId> {
 	fn typed_collection_attribute<K: Encode, V: Decode>(
 		collection: &Self::CollectionId,
 		key: &K,
-	) -> Option<V> {
-		key.using_encoded(|d| Self::collection_attribute(collection, d))
-			.and_then(|v| V::decode(&mut &v[..]).ok())
-	}
+	) -> Option<V> { unreachable!() 
+
+
+}
 
 	/// Returns `true` if the `item` of `collection` may be transferred.
 	///
 	/// Default implementation is that all items are transferable.
-	fn can_transfer(_collection: &Self::CollectionId, _item: &Self::ItemId) -> bool {
-		true
-	}
+	fn can_transfer(_collection: &Self::CollectionId, _item: &Self::ItemId) -> bool { unreachable!() 
+
+}
 }
 
 /// Interface for enumerating items in existence or owned by a given account over many collections
@@ -175,9 +175,9 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 		_collection: &Self::CollectionId,
 		_item: &Self::ItemId,
 		_who: &AccountId,
-	) -> DispatchResult {
-		Err(TokenError::Unsupported.into())
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 
 	/// Burn some `item` of `collection`.
 	///
@@ -186,9 +186,9 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 		_collection: &Self::CollectionId,
 		_item: &Self::ItemId,
 		_maybe_check_owner: Option<&AccountId>,
-	) -> DispatchResult {
-		Err(TokenError::Unsupported.into())
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 
 	/// Set attribute `value` of `item` of `collection`'s `key`.
 	///
@@ -198,9 +198,9 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 		_item: &Self::ItemId,
 		_key: &[u8],
 		_value: &[u8],
-	) -> DispatchResult {
-		Err(TokenError::Unsupported.into())
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 
 	/// Attempt to set the strongly-typed attribute `value` of `item` of `collection`'s `key`.
 	///
@@ -210,9 +210,9 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 		item: &Self::ItemId,
 		key: &K,
 		value: &V,
-	) -> DispatchResult {
-		key.using_encoded(|k| value.using_encoded(|v| Self::set_attribute(collection, item, k, v)))
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 
 	/// Set attribute `value` of `collection`'s `key`.
 	///
@@ -221,9 +221,9 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 		_collection: &Self::CollectionId,
 		_key: &[u8],
 		_value: &[u8],
-	) -> DispatchResult {
-		Err(TokenError::Unsupported.into())
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 
 	/// Attempt to set the strongly-typed attribute `value` of `collection`'s `key`.
 	///
@@ -232,11 +232,11 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 		collection: &Self::CollectionId,
 		key: &K,
 		value: &V,
-	) -> DispatchResult {
-		key.using_encoded(|k| {
-			value.using_encoded(|v| Self::set_collection_attribute(collection, k, v))
-		})
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for providing a non-fungible sets of items which can only be transferred.

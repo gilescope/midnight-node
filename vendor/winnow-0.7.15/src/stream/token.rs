@@ -49,10 +49,10 @@ where
     /// input.
     #[doc(alias = "fseek")]
     #[inline]
-    pub fn reset_to_start(&mut self) {
-        let start = self.initial.checkpoint();
-        self.input.reset(&start);
-    }
+    pub fn reset_to_start(&mut self) { unreachable!() 
+
+
+}
 
     /// Iterate over consumed tokens starting with the last emitted
     ///
@@ -87,9 +87,9 @@ impl<T> Default for TokenSlice<'_, T>
 where
     T: core::fmt::Debug + Clone,
 {
-    fn default() -> Self {
-        Self::new(&[])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> core::ops::Deref for TokenSlice<'_, T> {
@@ -101,9 +101,9 @@ impl<T> core::ops::Deref for TokenSlice<'_, T> {
 }
 
 impl<T: core::fmt::Debug> core::fmt::Debug for TokenSlice<'_, T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.input.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> SliceLen for TokenSlice<'_, T> {
@@ -190,9 +190,9 @@ where
         self.input.raw()
     }
 
-    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.input.trace(f)
-    }
+    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Location for TokenSlice<'_, T>
@@ -243,15 +243,15 @@ where
     type PartialState = <&'t [T] as StreamIsPartial>::PartialState;
 
     #[inline]
-    fn complete(&mut self) -> Self::PartialState {
-        #![allow(clippy::semicolon_if_nothing_returned)]
-        self.input.complete()
-    }
+    fn complete(&mut self) -> Self::PartialState { unreachable!() 
+
+
+}
 
     #[inline]
-    fn restore_partial(&mut self, state: Self::PartialState) {
-        self.input.restore_partial(state);
-    }
+    fn restore_partial(&mut self, state: Self::PartialState) { unreachable!() 
+
+}
 
     #[inline(always)]
     fn is_partial_supported() -> bool {
@@ -289,17 +289,17 @@ where
     T: PartialEq<O> + Eq,
 {
     #[inline]
-    fn compare(&self, t: O) -> CompareResult {
-        if let Some(token) = self.first() {
-            if *token == t {
-                CompareResult::Ok(1)
-            } else {
-                CompareResult::Error
-            }
-        } else {
-            CompareResult::Incomplete
-        }
-    }
+    fn compare(&self, t: O) -> CompareResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> UpdateSlice for TokenSlice<'_, T>

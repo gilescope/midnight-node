@@ -57,21 +57,21 @@ impl ToPrimitive for BigInt {
     }
 
     #[inline]
-    fn to_i128(&self) -> Option<i128> {
-        match self.sign {
-            Plus => self.data.to_i128(),
-            NoSign => Some(0),
-            Minus => {
-                let n = self.data.to_u128()?;
-                let m: u128 = 1 << 127;
-                match n.cmp(&m) {
-                    Less => Some(-(n as i128)),
-                    Equal => Some(i128::MIN),
-                    Greater => None,
-                }
-            }
-        }
-    }
+    fn to_i128(&self) -> Option<i128> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn to_u64(&self) -> Option<u64> {
@@ -83,25 +83,25 @@ impl ToPrimitive for BigInt {
     }
 
     #[inline]
-    fn to_u128(&self) -> Option<u128> {
-        match self.sign {
-            Plus => self.data.to_u128(),
-            NoSign => Some(0),
-            Minus => None,
-        }
-    }
+    fn to_u128(&self) -> Option<u128> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn to_f32(&self) -> Option<f32> {
-        let n = self.data.to_f32()?;
-        Some(if self.sign == Minus { -n } else { n })
-    }
+    fn to_f32(&self) -> Option<f32> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn to_f64(&self) -> Option<f64> {
-        let n = self.data.to_f64()?;
-        Some(if self.sign == Minus { -n } else { n })
-    }
+    fn to_f64(&self) -> Option<f64> { unreachable!() 
+
+
+}
 }
 
 macro_rules! impl_try_from_bigint {
@@ -142,34 +142,34 @@ impl_try_from_bigint!(i128, ToPrimitive::to_i128);
 
 impl FromPrimitive for BigInt {
     #[inline]
-    fn from_i64(n: i64) -> Option<BigInt> {
-        Some(BigInt::from(n))
-    }
+    fn from_i64(n: i64) -> Option<BigInt> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_i128(n: i128) -> Option<BigInt> {
-        Some(BigInt::from(n))
-    }
+    fn from_i128(n: i128) -> Option<BigInt> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u64(n: u64) -> Option<BigInt> {
-        Some(BigInt::from(n))
-    }
+    fn from_u64(n: u64) -> Option<BigInt> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u128(n: u128) -> Option<BigInt> {
-        Some(BigInt::from(n))
-    }
+    fn from_u128(n: u128) -> Option<BigInt> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_f64(n: f64) -> Option<BigInt> {
-        if n >= 0.0 {
-            BigUint::from_f64(n).map(BigInt::from)
-        } else {
-            let x = BigUint::from_f64(-n)?;
-            Some(-BigInt::from(x))
-        }
-    }
+    fn from_f64(n: f64) -> Option<BigInt> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<i64> for BigInt {
@@ -189,17 +189,17 @@ impl From<i64> for BigInt {
 
 impl From<i128> for BigInt {
     #[inline]
-    fn from(n: i128) -> Self {
-        if n >= 0 {
-            BigInt::from(n as u128)
-        } else {
-            let u = u128::MAX - (n as u128) + 1;
-            BigInt {
-                sign: Minus,
-                data: BigUint::from(u),
-            }
-        }
-    }
+    fn from(n: i128) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_bigint_from_int {
@@ -234,16 +234,16 @@ impl From<u64> for BigInt {
 
 impl From<u128> for BigInt {
     #[inline]
-    fn from(n: u128) -> Self {
-        if n > 0 {
-            BigInt {
-                sign: Plus,
-                data: BigUint::from(n),
-            }
-        } else {
-            Self::ZERO
-        }
-    }
+    fn from(n: u128) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_bigint_from_uint {
@@ -278,9 +278,9 @@ impl From<BigUint> for BigInt {
 
 impl ToBigInt for BigInt {
     #[inline]
-    fn to_bigint(&self) -> Option<BigInt> {
-        Some(self.clone())
-    }
+    fn to_bigint(&self) -> Option<BigInt> { unreachable!() 
+
+}
 }
 
 impl ToBigInt for BigUint {
@@ -299,37 +299,37 @@ impl ToBigInt for BigUint {
 
 impl ToBigUint for BigInt {
     #[inline]
-    fn to_biguint(&self) -> Option<BigUint> {
-        match self.sign() {
-            Plus => Some(self.data.clone()),
-            NoSign => Some(BigUint::ZERO),
-            Minus => None,
-        }
-    }
+    fn to_biguint(&self) -> Option<BigUint> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TryFrom<&BigInt> for BigUint {
     type Error = TryFromBigIntError<()>;
 
     #[inline]
-    fn try_from(value: &BigInt) -> Result<BigUint, TryFromBigIntError<()>> {
-        value
-            .to_biguint()
-            .ok_or_else(|| TryFromBigIntError::new(()))
-    }
+    fn try_from(value: &BigInt) -> Result<BigUint, TryFromBigIntError<()>> { unreachable!() 
+
+
+
+}
 }
 
 impl TryFrom<BigInt> for BigUint {
     type Error = TryFromBigIntError<BigInt>;
 
     #[inline]
-    fn try_from(value: BigInt) -> Result<BigUint, TryFromBigIntError<BigInt>> {
-        if value.sign() == Sign::Minus {
-            Err(TryFromBigIntError::new(value))
-        } else {
-            Ok(value.data)
-        }
-    }
+    fn try_from(value: BigInt) -> Result<BigUint, TryFromBigIntError<BigInt>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 macro_rules! impl_to_bigint {
@@ -361,97 +361,97 @@ impl_to_bigint!(f32, FromPrimitive::from_f32);
 impl_to_bigint!(f64, FromPrimitive::from_f64);
 
 impl From<bool> for BigInt {
-    fn from(x: bool) -> Self {
-        if x {
-            One::one()
-        } else {
-            Self::ZERO
-        }
-    }
+    fn from(x: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[inline]
-pub(super) fn from_signed_bytes_be(digits: &[u8]) -> BigInt {
-    let sign = match digits.first() {
-        Some(v) if *v > 0x7f => Sign::Minus,
-        Some(_) => Sign::Plus,
-        None => return BigInt::ZERO,
-    };
+pub(super) fn from_signed_bytes_be(digits: &[u8]) -> BigInt { unreachable!() 
 
-    if sign == Sign::Minus {
-        // two's-complement the content to retrieve the magnitude
-        let mut digits = Vec::from(digits);
-        twos_complement_be(&mut digits);
-        BigInt::from_biguint(sign, BigUint::from_bytes_be(&digits))
-    } else {
-        BigInt::from_biguint(sign, BigUint::from_bytes_be(digits))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(super) fn from_signed_bytes_le(digits: &[u8]) -> BigInt {
-    let sign = match digits.last() {
-        Some(v) if *v > 0x7f => Sign::Minus,
-        Some(_) => Sign::Plus,
-        None => return BigInt::ZERO,
-    };
+pub(super) fn from_signed_bytes_le(digits: &[u8]) -> BigInt { unreachable!() 
 
-    if sign == Sign::Minus {
-        // two's-complement the content to retrieve the magnitude
-        let mut digits = Vec::from(digits);
-        twos_complement_le(&mut digits);
-        BigInt::from_biguint(sign, BigUint::from_bytes_le(&digits))
-    } else {
-        BigInt::from_biguint(sign, BigUint::from_bytes_le(digits))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(super) fn to_signed_bytes_be(x: &BigInt) -> Vec<u8> {
-    let mut bytes = x.data.to_bytes_be();
-    let first_byte = bytes.first().cloned().unwrap_or(0);
-    if first_byte > 0x7f
-        && !(first_byte == 0x80 && bytes.iter().skip(1).all(Zero::is_zero) && x.sign == Sign::Minus)
-    {
-        // msb used by magnitude, extend by 1 byte
-        bytes.insert(0, 0);
-    }
-    if x.sign == Sign::Minus {
-        twos_complement_be(&mut bytes);
-    }
-    bytes
+pub(super) fn to_signed_bytes_be(x: &BigInt) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub(super) fn to_signed_bytes_le(x: &BigInt) -> Vec<u8> {
-    let mut bytes = x.data.to_bytes_le();
-    let last_byte = bytes.last().cloned().unwrap_or(0);
-    if last_byte > 0x7f
-        && !(last_byte == 0x80
-            && bytes.iter().rev().skip(1).all(Zero::is_zero)
-            && x.sign == Sign::Minus)
-    {
-        // msb used by magnitude, extend by 1 byte
-        bytes.push(0);
-    }
-    if x.sign == Sign::Minus {
-        twos_complement_le(&mut bytes);
-    }
-    bytes
+pub(super) fn to_signed_bytes_le(x: &BigInt) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Perform in-place two's complement of the given binary representation,
 /// in little-endian byte order.
 #[inline]
-fn twos_complement_le(digits: &mut [u8]) {
-    twos_complement(digits)
+fn twos_complement_le(digits: &mut [u8]) { unreachable!() 
+
 }
 
 /// Perform in-place two's complement of the given binary representation
 /// in big-endian byte order.
 #[inline]
-fn twos_complement_be(digits: &mut [u8]) {
-    twos_complement(digits.iter_mut().rev())
+fn twos_complement_be(digits: &mut [u8]) { unreachable!() 
+
 }
 
 /// Perform in-place two's complement of the given digit iterator
@@ -460,13 +460,13 @@ fn twos_complement_be(digits: &mut [u8]) {
 fn twos_complement<'a, I>(digits: I)
 where
     I: IntoIterator<Item = &'a mut u8>,
-{
-    let mut carry = true;
-    for d in digits {
-        *d = !*d;
-        if carry {
-            *d = d.wrapping_add(1);
-            carry = d.is_zero();
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }

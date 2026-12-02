@@ -55,19 +55,19 @@ mod params_builder {
 	impl ParamsBuilder {
 		/// Construct a new [`ParamsBuilder`] with custom start and end tokens.
 		/// The inserted values are wrapped by the _start_ and _end_ tokens.
-		fn new(start: char, end: char) -> Self {
-			ParamsBuilder { bytes: Vec::new(), start, end }
-		}
+		fn new(start: char, end: char) -> Self { unreachable!() 
+
+}
 
 		/// Construct a new [`ParamsBuilder`] for positional parameters equivalent to a JSON array object.
-		pub(crate) fn positional() -> Self {
-			Self::new('[', ']')
-		}
+		pub(crate) fn positional() -> Self { unreachable!() 
+
+}
 
 		/// Construct a new [`ParamsBuilder`] for named parameters equivalent to a JSON map object.
-		pub(crate) fn named() -> Self {
-			Self::new('{', '}')
-		}
+		pub(crate) fn named() -> Self { unreachable!() 
+
+}
 
 		/// Initialize the internal vector if it is empty:
 		///  - allocate [`PARAM_BYTES_CAPACITY`] to avoid resizing
@@ -76,52 +76,52 @@ mod params_builder {
 		/// # Note
 		///
 		/// Initialization is needed prior to inserting elements.
-		fn maybe_initialize(&mut self) {
-			if self.bytes.is_empty() {
-				self.bytes.reserve(PARAM_BYTES_CAPACITY);
-				self.bytes.push(self.start as u8);
-			}
-		}
+		fn maybe_initialize(&mut self) { unreachable!() 
+
+
+
+
+}
 
 		/// Insert a named value (key, value) pair into the builder.
 		/// The _name_ and _value_ are delimited by the `:` token.
-		pub(crate) fn insert_named<P: Serialize>(&mut self, name: &str, value: P) -> Result<(), serde_json::Error> {
-			self.maybe_initialize();
+		pub(crate) fn insert_named<P: Serialize>(&mut self, name: &str, value: P) -> Result<(), serde_json::Error> { unreachable!() 
 
-			serde_json::to_writer(&mut self.bytes, name)?;
-			self.bytes.push(b':');
-			serde_json::to_writer(&mut self.bytes, &value)?;
-			self.bytes.push(b',');
 
-			Ok(())
-		}
+
+
+
+
+
+
+}
 
 		/// Insert a plain value into the builder.
-		pub(crate) fn insert<P: Serialize>(&mut self, value: P) -> Result<(), serde_json::Error> {
-			self.maybe_initialize();
+		pub(crate) fn insert<P: Serialize>(&mut self, value: P) -> Result<(), serde_json::Error> { unreachable!() 
 
-			serde_json::to_writer(&mut self.bytes, &value)?;
-			self.bytes.push(b',');
 
-			Ok(())
-		}
+
+
+
+
+}
 
 		/// Finish the building process and return a JSON compatible string.
-		pub(crate) fn build(mut self) -> Option<String> {
-			if self.bytes.is_empty() {
-				return None;
-			}
+		pub(crate) fn build(mut self) -> Option<String> { unreachable!() 
 
-			let idx = self.bytes.len() - 1;
-			if self.bytes[idx] == b',' {
-				self.bytes[idx] = self.end as u8;
-			} else {
-				self.bytes.push(self.end as u8);
-			}
 
-			// Safety: This is safe because JSON does not emit invalid UTF-8.
-			Some(unsafe { String::from_utf8_unchecked(self.bytes) })
-		}
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 }
 
@@ -145,31 +145,31 @@ pub struct ObjectParams(params_builder::ParamsBuilder);
 
 impl ObjectParams {
 	/// Construct a new [`ObjectParams`].
-	pub fn new() -> Self {
-		Self::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Insert a named value (key, value) pair into the builder.
 	/// The _name_ and _value_ are delimited by the `:` token.
-	pub fn insert<P: Serialize>(&mut self, name: &str, value: P) -> Result<(), serde_json::Error> {
-		self.0.insert_named(name, value)
-	}
+	pub fn insert<P: Serialize>(&mut self, name: &str, value: P) -> Result<(), serde_json::Error> { unreachable!() 
+
+}
 }
 
 impl Default for ObjectParams {
-	fn default() -> Self {
-		Self(params_builder::ParamsBuilder::named())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ToRpcParams for ObjectParams {
-	fn to_rpc_params(self) -> Result<Option<Box<RawValue>>, serde_json::Error> {
-		if let Some(json) = self.0.build() {
-			RawValue::from_string(json).map(Some)
-		} else {
-			Ok(None)
-		}
-	}
+	fn to_rpc_params(self) -> Result<Option<Box<RawValue>>, serde_json::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Parameter builder that serializes plain value parameters to a JSON compatible string.
@@ -192,30 +192,30 @@ pub struct ArrayParams(params_builder::ParamsBuilder);
 
 impl ArrayParams {
 	/// Construct a new [`ArrayParams`].
-	pub fn new() -> Self {
-		Self::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Insert a plain value into the builder.
-	pub fn insert<P: Serialize>(&mut self, value: P) -> Result<(), serde_json::Error> {
-		self.0.insert(value)
-	}
+	pub fn insert<P: Serialize>(&mut self, value: P) -> Result<(), serde_json::Error> { unreachable!() 
+
+}
 }
 
 impl Default for ArrayParams {
-	fn default() -> Self {
-		Self(params_builder::ParamsBuilder::positional())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ToRpcParams for ArrayParams {
-	fn to_rpc_params(self) -> Result<Option<Box<RawValue>>, serde_json::Error> {
-		if let Some(json) = self.0.build() {
-			RawValue::from_string(json).map(Some)
-		} else {
-			Ok(None)
-		}
-	}
+	fn to_rpc_params(self) -> Result<Option<Box<RawValue>>, serde_json::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Initial number of parameters in a batch request.

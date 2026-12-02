@@ -45,9 +45,9 @@ pub type LazyBuffer<B> = BlockBuffer<B, Lazy>;
 pub struct Error;
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Block buffer error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 /// Buffer for block processing of data.
@@ -215,11 +215,11 @@ where
     /// # Panics
     /// If `pos` is bigger or equal to block size.
     #[inline]
-    pub fn set(&mut self, buf: Block<BlockSize>, pos: usize) {
-        assert!(Kind::invariant(pos, BlockSize::USIZE));
-        self.buffer = buf;
-        self.set_pos_unchecked(pos);
-    }
+    pub fn set(&mut self, buf: Block<BlockSize>, pos: usize) { unreachable!() 
+
+
+
+}
 
     /// Return size of the internal buffer in bytes.
     #[inline(always)]
@@ -251,34 +251,34 @@ where
         &mut self,
         mut data: &mut [u8],
         mut process_blocks: impl FnMut(&mut [Block<BlockSize>]),
-    ) {
-        let pos = self.get_pos();
-        let r = self.remaining();
-        let n = data.len();
-        if pos != 0 {
-            if n < r {
-                // double slicing allows to remove panic branches
-                data.copy_from_slice(&self.buffer[pos..][..n]);
-                self.set_pos_unchecked(pos + n);
-                return;
-            }
-            let (left, right) = data.split_at_mut(r);
-            data = right;
-            left.copy_from_slice(&self.buffer[pos..]);
-        }
+    ) { unreachable!() 
 
-        let (blocks, leftover) = to_blocks_mut(data);
-        process_blocks(blocks);
 
-        let n = leftover.len();
-        if n != 0 {
-            let mut block = Default::default();
-            process_blocks(slice::from_mut(&mut block));
-            leftover.copy_from_slice(&block[..n]);
-            self.buffer = block;
-        }
-        self.set_pos_unchecked(n);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Compress remaining data after padding it with `delim`, zeros and
     /// the `suffix` bytes. If there is not enough unused space, `compress`

@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.63"
 name = "tokio-tungstenite"
@@ -22,7 +22,6 @@ authors = [
     "Daniel Abramov <dabramov@snapview.de>",
     "Alexey Galakhov <agalakhov@snapview.de>",
 ]
-build = false
 include = [
     "examples/**/*",
     "src/**/*",
@@ -96,7 +95,6 @@ url = ["tungstenite/url"]
 
 [lib]
 name = "tokio_tungstenite"
-path = "src/lib.rs"
 
 [dependencies.futures-util]
 version = "0.3.28"

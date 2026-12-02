@@ -120,9 +120,9 @@ mod printing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "printing")))]
     impl ToTokens for File {
-        fn to_tokens(&self, tokens: &mut TokenStream) {
-            tokens.append_all(self.attrs.inner());
-            tokens.append_all(&self.items);
-        }
+        fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+}
     }
 }

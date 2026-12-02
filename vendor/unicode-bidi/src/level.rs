@@ -14,7 +14,7 @@
 //! <http://www.unicode.org/reports/tr9/#BD2>
 
 use alloc::{
-    string::String,
+    string::{String, ToString},
     vec::Vec,
 };
 use core::slice;

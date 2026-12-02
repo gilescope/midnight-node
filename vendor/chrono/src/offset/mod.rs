@@ -584,13 +584,13 @@ pub trait TimeZone: Sized + Clone {
 
     /// Converts the local `NaiveDateTime` to the timezone-aware `DateTime` if possible.
     #[allow(clippy::wrong_self_convention)]
-    fn from_local_datetime(&self, local: &NaiveDateTime) -> MappedLocalTime<DateTime<Self>> {
-        self.offset_from_local_datetime(local).and_then(|off| {
-            local
-                .checked_sub_offset(off.fix())
-                .map(|dt| DateTime::from_naive_utc_and_offset(dt, off))
-        })
-    }
+    fn from_local_datetime(&self, local: &NaiveDateTime) -> MappedLocalTime<DateTime<Self>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates the offset for given UTC `NaiveDate`. This cannot fail.
     fn offset_from_utc_date(&self, utc: &NaiveDate) -> Self::Offset;

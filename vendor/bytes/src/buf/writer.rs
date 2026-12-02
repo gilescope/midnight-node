@@ -12,8 +12,8 @@ pub struct Writer<B> {
     buf: B,
 }
 
-pub fn new<B>(buf: B) -> Writer<B> {
-    Writer { buf }
+pub fn new<B>(buf: B) -> Writer<B> { unreachable!() 
+
 }
 
 impl<B: BufMut> Writer<B> {
@@ -30,9 +30,9 @@ impl<B: BufMut> Writer<B> {
     ///
     /// assert_eq!(1024, buf.get_ref().capacity());
     /// ```
-    pub fn get_ref(&self) -> &B {
-        &self.buf
-    }
+    pub fn get_ref(&self) -> &B { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the underlying `BufMut`.
     ///
@@ -49,9 +49,9 @@ impl<B: BufMut> Writer<B> {
     ///
     /// assert_eq!(1024, buf.get_ref().capacity());
     /// ```
-    pub fn get_mut(&mut self) -> &mut B {
-        &mut self.buf
-    }
+    pub fn get_mut(&mut self) -> &mut B { unreachable!() 
+
+}
 
     /// Consumes this `Writer`, returning the underlying value.
     ///
@@ -69,20 +69,20 @@ impl<B: BufMut> Writer<B> {
     /// let buf = buf.into_inner();
     /// assert_eq!(*buf, b"hello world"[..]);
     /// ```
-    pub fn into_inner(self) -> B {
-        self.buf
-    }
+    pub fn into_inner(self) -> B { unreachable!() 
+
+}
 }
 
 impl<B: BufMut + Sized> io::Write for Writer<B> {
-    fn write(&mut self, src: &[u8]) -> io::Result<usize> {
-        let n = cmp::min(self.buf.remaining_mut(), src.len());
+    fn write(&mut self, src: &[u8]) -> io::Result<usize> { unreachable!() 
 
-        self.buf.put_slice(&src[..n]);
-        Ok(n)
-    }
 
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }

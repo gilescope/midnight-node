@@ -159,13 +159,13 @@ pub trait RawEntryApiV1<K, V, S>: Sealed {
 }
 
 impl<K, V, S> RawEntryApiV1<K, V, S> for IndexMap<K, V, S> {
-    fn raw_entry_v1(&self) -> RawEntryBuilder<'_, K, V, S> {
-        RawEntryBuilder { map: self }
-    }
+    fn raw_entry_v1(&self) -> RawEntryBuilder<'_, K, V, S> { unreachable!() 
 
-    fn raw_entry_mut_v1(&mut self) -> RawEntryBuilderMut<'_, K, V, S> {
-        RawEntryBuilderMut { map: self }
-    }
+}
+
+    fn raw_entry_mut_v1(&mut self) -> RawEntryBuilderMut<'_, K, V, S> { unreachable!() 
+
+}
 }
 
 /// A builder for computing where in an [`IndexMap`] a key-value pair would be stored.
@@ -177,9 +177,9 @@ pub struct RawEntryBuilder<'a, K, V, S> {
 }
 
 impl<K, V, S> fmt::Debug for RawEntryBuilder<'_, K, V, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RawEntryBuilder").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> RawEntryBuilder<'a, K, V, S> {
@@ -188,49 +188,49 @@ impl<'a, K, V, S> RawEntryBuilder<'a, K, V, S> {
     where
         S: BuildHasher,
         Q: ?Sized + Hash + Equivalent<K>,
-    {
-        self.map.get_key_value(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Access an entry by a key and its hash.
     pub fn from_key_hashed_nocheck<Q>(self, hash: u64, key: &Q) -> Option<(&'a K, &'a V)>
     where
         Q: ?Sized + Equivalent<K>,
-    {
-        let hash = HashValue(hash as usize);
-        let i = self.map.core.get_index_of(hash, key)?;
-        self.map.get_index(i)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Access an entry by hash.
     pub fn from_hash<F>(self, hash: u64, is_match: F) -> Option<(&'a K, &'a V)>
     where
         F: FnMut(&K) -> bool,
-    {
-        let map = self.map;
-        let i = self.index_from_hash(hash, is_match)?;
-        map.get_index(i)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Access an entry by hash, including its index.
     pub fn from_hash_full<F>(self, hash: u64, is_match: F) -> Option<(usize, &'a K, &'a V)>
     where
         F: FnMut(&K) -> bool,
-    {
-        let map = self.map;
-        let i = self.index_from_hash(hash, is_match)?;
-        let (key, value) = map.get_index(i)?;
-        Some((i, key, value))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Access the index of an entry by hash.
     pub fn index_from_hash<F>(self, hash: u64, is_match: F) -> Option<usize>
     where
         F: FnMut(&K) -> bool,
-    {
-        let hash = HashValue(hash as usize);
-        self.map.core.get_index_of_raw(hash, is_match)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// A builder for computing where in an [`IndexMap`] a key-value pair would be stored.
@@ -242,9 +242,9 @@ pub struct RawEntryBuilderMut<'a, K, V, S> {
 }
 
 impl<K, V, S> fmt::Debug for RawEntryBuilderMut<'_, K, V, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RawEntryBuilderMut").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> RawEntryBuilderMut<'a, K, V, S> {
@@ -253,36 +253,36 @@ impl<'a, K, V, S> RawEntryBuilderMut<'a, K, V, S> {
     where
         S: BuildHasher,
         Q: ?Sized + Hash + Equivalent<K>,
-    {
-        let hash = self.map.hash(key);
-        self.from_key_hashed_nocheck(hash.get(), key)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Access an entry by a key and its hash.
     pub fn from_key_hashed_nocheck<Q>(self, hash: u64, key: &Q) -> RawEntryMut<'a, K, V, S>
     where
         Q: ?Sized + Equivalent<K>,
-    {
-        self.from_hash(hash, |k| Q::equivalent(key, k))
-    }
+    { unreachable!() 
+
+}
 
     /// Access an entry by hash.
     pub fn from_hash<F>(self, hash: u64, is_match: F) -> RawEntryMut<'a, K, V, S>
     where
         F: FnMut(&K) -> bool,
-    {
-        let hash = HashValue(hash as usize);
-        match OccupiedEntry::from_hash(&mut self.map.core, hash, is_match) {
-            Ok(inner) => RawEntryMut::Occupied(RawOccupiedEntryMut {
-                inner,
-                hash_builder: PhantomData,
-            }),
-            Err(map) => RawEntryMut::Vacant(RawVacantEntryMut {
-                map,
-                hash_builder: &self.map.hash_builder,
-            }),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Raw entry for an existing key-value pair or a vacant location to
@@ -295,25 +295,25 @@ pub enum RawEntryMut<'a, K, V, S> {
 }
 
 impl<K: fmt::Debug, V: fmt::Debug, S> fmt::Debug for RawEntryMut<'_, K, V, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut tuple = f.debug_tuple("RawEntryMut");
-        match self {
-            Self::Vacant(v) => tuple.field(v),
-            Self::Occupied(o) => tuple.field(o),
-        };
-        tuple.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V, S> RawEntryMut<'a, K, V, S> {
     /// Return the index where the key-value pair exists or may be inserted.
     #[inline]
-    pub fn index(&self) -> usize {
-        match self {
-            Self::Occupied(entry) => entry.index(),
-            Self::Vacant(entry) => entry.index(),
-        }
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Inserts the given default key and value in the entry if it is vacant and returns mutable
     /// references to them. Otherwise mutable references to an already existent pair are returned.
@@ -321,12 +321,12 @@ impl<'a, K, V, S> RawEntryMut<'a, K, V, S> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Self::Occupied(entry) => entry.into_key_value_mut(),
-            Self::Vacant(entry) => entry.insert(default_key, default_value),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Inserts the result of the `call` function in the entry if it is vacant and returns mutable
     /// references to them. Otherwise mutable references to an already existent pair are returned.
@@ -335,27 +335,27 @@ impl<'a, K, V, S> RawEntryMut<'a, K, V, S> {
         F: FnOnce() -> (K, V),
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Self::Occupied(entry) => entry.into_key_value_mut(),
-            Self::Vacant(entry) => {
-                let (key, value) = call();
-                entry.insert(key, value)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Modifies the entry if it is occupied.
     pub fn and_modify<F>(mut self, f: F) -> Self
     where
         F: FnOnce(&mut K, &mut V),
-    {
-        if let Self::Occupied(entry) = &mut self {
-            let (k, v) = entry.get_key_value_mut();
-            f(k, v);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A raw view into an occupied entry in an [`IndexMap`].
@@ -366,38 +366,38 @@ pub struct RawOccupiedEntryMut<'a, K, V, S> {
 }
 
 impl<K: fmt::Debug, V: fmt::Debug, S> fmt::Debug for RawOccupiedEntryMut<'_, K, V, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RawOccupiedEntryMut")
-            .field("key", self.key())
-            .field("value", self.get())
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     /// Return the index of the key-value pair
     #[inline]
-    pub fn index(&self) -> usize {
-        self.inner.index()
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 
     /// Gets a reference to the entry's key in the map.
     ///
     /// Note that this is not the key that was used to find the entry. There may be an observable
     /// difference if the key type has any distinguishing features outside of `Hash` and `Eq`, like
     /// extra fields or the memory address of an allocation.
-    pub fn key(&self) -> &K {
-        self.inner.key()
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the entry's key in the map.
     ///
     /// Note that this is not the key that was used to find the entry. There may be an observable
     /// difference if the key type has any distinguishing features outside of `Hash` and `Eq`, like
     /// extra fields or the memory address of an allocation.
-    pub fn key_mut(&mut self) -> &mut K {
-        &mut self.inner.get_bucket_mut().key
-    }
+    pub fn key_mut(&mut self) -> &mut K { unreachable!() 
+
+}
 
     /// Converts into a mutable reference to the entry's key in the map,
     /// with a lifetime bound to the map itself.
@@ -405,54 +405,54 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     /// Note that this is not the key that was used to find the entry. There may be an observable
     /// difference if the key type has any distinguishing features outside of `Hash` and `Eq`, like
     /// extra fields or the memory address of an allocation.
-    pub fn into_key(self) -> &'a mut K {
-        &mut self.inner.into_bucket().key
-    }
+    pub fn into_key(self) -> &'a mut K { unreachable!() 
+
+}
 
     /// Gets a reference to the entry's value in the map.
-    pub fn get(&self) -> &V {
-        self.inner.get()
-    }
+    pub fn get(&self) -> &V { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the entry's value in the map.
     ///
     /// If you need a reference which may outlive the destruction of the
     /// [`RawEntryMut`] value, see [`into_mut`][Self::into_mut].
-    pub fn get_mut(&mut self) -> &mut V {
-        self.inner.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut V { unreachable!() 
+
+}
 
     /// Converts into a mutable reference to the entry's value in the map,
     /// with a lifetime bound to the map itself.
-    pub fn into_mut(self) -> &'a mut V {
-        self.inner.into_mut()
-    }
+    pub fn into_mut(self) -> &'a mut V { unreachable!() 
+
+}
 
     /// Gets a reference to the entry's key and value in the map.
-    pub fn get_key_value(&self) -> (&K, &V) {
-        self.inner.get_bucket().refs()
-    }
+    pub fn get_key_value(&self) -> (&K, &V) { unreachable!() 
+
+}
 
     /// Gets a reference to the entry's key and value in the map.
-    pub fn get_key_value_mut(&mut self) -> (&mut K, &mut V) {
-        self.inner.get_bucket_mut().muts()
-    }
+    pub fn get_key_value_mut(&mut self) -> (&mut K, &mut V) { unreachable!() 
+
+}
 
     /// Converts into a mutable reference to the entry's key and value in the map,
     /// with a lifetime bound to the map itself.
-    pub fn into_key_value_mut(self) -> (&'a mut K, &'a mut V) {
-        self.inner.into_bucket().muts()
-    }
+    pub fn into_key_value_mut(self) -> (&'a mut K, &'a mut V) { unreachable!() 
+
+}
 
     /// Sets the value of the entry, and returns the entry's old value.
-    pub fn insert(&mut self, value: V) -> V {
-        self.inner.insert(value)
-    }
+    pub fn insert(&mut self, value: V) -> V { unreachable!() 
+
+}
 
     /// Sets the key of the entry, and returns the entry's old key.
-    pub fn insert_key(&mut self, key: K) -> K {
-        mem::replace(self.key_mut(), key)
-    }
+    pub fn insert_key(&mut self, key: K) -> K { unreachable!() 
+
+}
 
     /// Remove the key, value pair stored in the map for this entry, and return the value.
     ///
@@ -462,9 +462,9 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     /// [`.shift_remove()`][Self::shift_remove] instead.
     #[deprecated(note = "`remove` disrupts the map order -- \
         use `swap_remove` or `shift_remove` for explicit behavior.")]
-    pub fn remove(self) -> V {
-        self.swap_remove()
-    }
+    pub fn remove(self) -> V { unreachable!() 
+
+}
 
     /// Remove the key, value pair stored in the map for this entry, and return the value.
     ///
@@ -473,9 +473,9 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     /// **This perturbs the position of what used to be the last element!**
     ///
     /// Computes in **O(1)** time (average).
-    pub fn swap_remove(self) -> V {
-        self.inner.swap_remove()
-    }
+    pub fn swap_remove(self) -> V { unreachable!() 
+
+}
 
     /// Remove the key, value pair stored in the map for this entry, and return the value.
     ///
@@ -484,9 +484,9 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     /// **This perturbs the index of all of those elements!**
     ///
     /// Computes in **O(n)** time (average).
-    pub fn shift_remove(self) -> V {
-        self.inner.shift_remove()
-    }
+    pub fn shift_remove(self) -> V { unreachable!() 
+
+}
 
     /// Remove and return the key, value pair stored in the map for this entry
     ///
@@ -496,9 +496,9 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     /// use [`.shift_remove_entry()`][Self::shift_remove_entry] instead.
     #[deprecated(note = "`remove_entry` disrupts the map order -- \
         use `swap_remove_entry` or `shift_remove_entry` for explicit behavior.")]
-    pub fn remove_entry(self) -> (K, V) {
-        self.swap_remove_entry()
-    }
+    pub fn remove_entry(self) -> (K, V) { unreachable!() 
+
+}
 
     /// Remove and return the key, value pair stored in the map for this entry
     ///
@@ -507,9 +507,9 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     /// **This perturbs the position of what used to be the last element!**
     ///
     /// Computes in **O(1)** time (average).
-    pub fn swap_remove_entry(self) -> (K, V) {
-        self.inner.swap_remove_entry()
-    }
+    pub fn swap_remove_entry(self) -> (K, V) { unreachable!() 
+
+}
 
     /// Remove and return the key, value pair stored in the map for this entry
     ///
@@ -518,9 +518,9 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     /// **This perturbs the index of all of those elements!**
     ///
     /// Computes in **O(n)** time (average).
-    pub fn shift_remove_entry(self) -> (K, V) {
-        self.inner.shift_remove_entry()
-    }
+    pub fn shift_remove_entry(self) -> (K, V) { unreachable!() 
+
+}
 
     /// Moves the position of the entry to a new index
     /// by shifting all other entries in-between.
@@ -535,9 +535,9 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     ///
     /// Computes in **O(n)** time (average).
     #[track_caller]
-    pub fn move_index(self, to: usize) {
-        self.inner.move_index(to);
-    }
+    pub fn move_index(self, to: usize) { unreachable!() 
+
+}
 
     /// Swaps the position of entry with another.
     ///
@@ -548,9 +548,9 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     ///
     /// Computes in **O(1)** time (average).
     #[track_caller]
-    pub fn swap_indices(self, other: usize) {
-        self.inner.swap_indices(other);
-    }
+    pub fn swap_indices(self, other: usize) { unreachable!() 
+
+}
 }
 
 /// A view into a vacant raw entry in an [`IndexMap`].
@@ -561,16 +561,16 @@ pub struct RawVacantEntryMut<'a, K, V, S> {
 }
 
 impl<K, V, S> fmt::Debug for RawVacantEntryMut<'_, K, V, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RawVacantEntryMut").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> RawVacantEntryMut<'a, K, V, S> {
     /// Return the index where a key-value pair may be inserted.
-    pub fn index(&self) -> usize {
-        self.map.len()
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 
     /// Inserts the given key and value into the map,
     /// and returns mutable references to them.
@@ -578,17 +578,17 @@ impl<'a, K, V, S> RawVacantEntryMut<'a, K, V, S> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        let h = self.hash_builder.hash_one(&key);
-        self.insert_hashed_nocheck(h, key, value)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Inserts the given key and value into the map with the provided hash,
     /// and returns mutable references to them.
-    pub fn insert_hashed_nocheck(self, hash: u64, key: K, value: V) -> (&'a mut K, &'a mut V) {
-        let hash = HashValue(hash as usize);
-        self.map.insert_unique(hash, key, value).muts()
-    }
+    pub fn insert_hashed_nocheck(self, hash: u64, key: K, value: V) -> (&'a mut K, &'a mut V) { unreachable!() 
+
+
+}
 
     /// Inserts the given key and value into the map at the given index,
     /// shifting others to the right, and returns mutable references to them.
@@ -601,10 +601,10 @@ impl<'a, K, V, S> RawVacantEntryMut<'a, K, V, S> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        let h = self.hash_builder.hash_one(&key);
-        self.shift_insert_hashed_nocheck(index, h, key, value)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Inserts the given key and value into the map with the provided hash
     /// at the given index, and returns mutable references to them.
@@ -619,10 +619,10 @@ impl<'a, K, V, S> RawVacantEntryMut<'a, K, V, S> {
         hash: u64,
         key: K,
         value: V,
-    ) -> (&'a mut K, &'a mut V) {
-        let hash = HashValue(hash as usize);
-        self.map.shift_insert_unique(index, hash, key, value).muts()
-    }
+    ) -> (&'a mut K, &'a mut V) { unreachable!() 
+
+
+}
 }
 
 trait Sealed {}

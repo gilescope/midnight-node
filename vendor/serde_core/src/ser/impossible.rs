@@ -75,14 +75,14 @@ where
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: ?Sized + Serialize,
-    {
-        let _ = value;
-        match self.void {}
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Ok, Error> {
-        match self.void {}
-    }
+
+}
+
+    fn end(self) -> Result<Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<Ok, Error> SerializeTuple for Impossible<Ok, Error>
@@ -95,14 +95,14 @@ where
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: ?Sized + Serialize,
-    {
-        let _ = value;
-        match self.void {}
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Ok, Error> {
-        match self.void {}
-    }
+
+}
+
+    fn end(self) -> Result<Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<Ok, Error> SerializeTupleStruct for Impossible<Ok, Error>
@@ -115,14 +115,14 @@ where
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: ?Sized + Serialize,
-    {
-        let _ = value;
-        match self.void {}
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Ok, Error> {
-        match self.void {}
-    }
+
+}
+
+    fn end(self) -> Result<Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<Ok, Error> SerializeTupleVariant for Impossible<Ok, Error>
@@ -135,14 +135,14 @@ where
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: ?Sized + Serialize,
-    {
-        let _ = value;
-        match self.void {}
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Ok, Error> {
-        match self.void {}
-    }
+
+}
+
+    fn end(self) -> Result<Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<Ok, Error> SerializeMap for Impossible<Ok, Error>
@@ -155,22 +155,22 @@ where
     fn serialize_key<T>(&mut self, key: &T) -> Result<(), Error>
     where
         T: ?Sized + Serialize,
-    {
-        let _ = key;
-        match self.void {}
-    }
+    { unreachable!() 
+
+
+}
 
     fn serialize_value<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: ?Sized + Serialize,
-    {
-        let _ = value;
-        match self.void {}
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Ok, Error> {
-        match self.void {}
-    }
+
+}
+
+    fn end(self) -> Result<Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<Ok, Error> SerializeStruct for Impossible<Ok, Error>
@@ -183,15 +183,15 @@ where
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Error>
     where
         T: ?Sized + Serialize,
-    {
-        let _ = key;
-        let _ = value;
-        match self.void {}
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Ok, Error> {
-        match self.void {}
-    }
+
+
+}
+
+    fn end(self) -> Result<Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<Ok, Error> SerializeStructVariant for Impossible<Ok, Error>
@@ -204,13 +204,13 @@ where
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Error>
     where
         T: ?Sized + Serialize,
-    {
-        let _ = key;
-        let _ = value;
-        match self.void {}
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Ok, Error> {
-        match self.void {}
-    }
+
+
+}
+
+    fn end(self) -> Result<Ok, Error> { unreachable!() 
+
+}
 }

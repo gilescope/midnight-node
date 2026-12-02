@@ -114,12 +114,12 @@ pub trait StorageValue<T: FullCodec> {
 
 	/// Mutate the value under a key if the value already exists. Do nothing and return the default
 	/// value if not.
-	fn mutate_extant<R: Default, F: FnOnce(&mut T) -> R>(f: F) -> R {
-		Self::mutate_exists(|maybe_v| match maybe_v {
-			Some(ref mut value) => f(value),
-			None => R::default(),
-		})
-	}
+	fn mutate_extant<R: Default, F: FnOnce(&mut T) -> R>(f: F) -> R { unreachable!() 
+
+
+
+
+}
 
 	/// Mutate the value if closure returns `Ok`
 	fn try_mutate<R, E, F: FnOnce(&mut Self::Query) -> Result<R, E>>(f: F) -> Result<R, E>;
@@ -191,9 +191,9 @@ pub trait StorageValue<T: FullCodec> {
 	fn decode_non_dedup_len() -> Option<usize>
 	where
 		T: StorageDecodeNonDedupLength,
-	{
-		T::decode_non_dedup_len(&Self::hashed_key())
-	}
+	{ unreachable!() 
+
+}
 }
 
 /// A non-continuous container type.
@@ -223,9 +223,9 @@ pub trait StorageList<V: FullCodec> {
 	fn append_one<EncodeLikeValue>(item: EncodeLikeValue)
 	where
 		EncodeLikeValue: EncodeLike<V>,
-	{
-		Self::append_many(core::iter::once(item));
-	}
+	{ unreachable!() 
+
+}
 
 	/// Append many elements.
 	///
@@ -236,10 +236,10 @@ pub trait StorageList<V: FullCodec> {
 	where
 		EncodeLikeValue: EncodeLike<V>,
 		I: IntoIterator<Item = EncodeLikeValue>,
-	{
-		let mut ap = Self::appender();
-		ap.append_many(items);
-	}
+	{ unreachable!() 
+
+
+}
 }
 
 /// Append iterator to append values to a storage struct.
@@ -258,11 +258,11 @@ pub trait StorageAppender<V: FullCodec> {
 	where
 		EncodeLikeValue: EncodeLike<V>,
 		I: IntoIterator<Item = EncodeLikeValue>,
-	{
-		for item in items.into_iter() {
-			self.append(item);
-		}
-	}
+	{ unreachable!() 
+
+
+
+}
 }
 
 /// A strongly-typed map in storage.
@@ -312,12 +312,12 @@ pub trait StorageMap<K: FullEncode, V: FullCodec> {
 	fn mutate_extant<KeyArg: EncodeLike<K>, R: Default, F: FnOnce(&mut V) -> R>(
 		key: KeyArg,
 		f: F,
-	) -> R {
-		Self::mutate_exists(key, |maybe_v| match maybe_v {
-			Some(ref mut value) => f(value),
-			None => R::default(),
-		})
-	}
+	) -> R { unreachable!() 
+
+
+
+
+}
 
 	/// Mutate the value under a key.
 	///
@@ -369,9 +369,9 @@ pub trait StorageMap<K: FullEncode, V: FullCodec> {
 	fn decode_len<KeyArg: EncodeLike<K>>(key: KeyArg) -> Option<usize>
 	where
 		V: StorageDecodeLength,
-	{
-		V::decode_len(&Self::hashed_key_for(key))
-	}
+	{ unreachable!() 
+
+}
 
 	/// Read the length of the storage value without decoding the entire value.
 	///
@@ -391,9 +391,9 @@ pub trait StorageMap<K: FullEncode, V: FullCodec> {
 	fn decode_non_dedup_len<KeyArg: EncodeLike<K>>(key: KeyArg) -> Option<usize>
 	where
 		V: StorageDecodeNonDedupLength,
-	{
-		V::decode_non_dedup_len(&Self::hashed_key_for(key))
-	}
+	{ unreachable!() 
+
+}
 
 	/// Migrate an item with the given `key` from a defunct `OldHasher` to the current hasher.
 	///
@@ -403,9 +403,9 @@ pub trait StorageMap<K: FullEncode, V: FullCodec> {
 	/// Migrate an item with the given `key` from a `blake2_256` hasher to the current hasher.
 	///
 	/// If the key doesn't exist, then it's a no-op. If it does, then it returns its value.
-	fn migrate_key_from_blake<KeyArg: EncodeLike<K>>(key: KeyArg) -> Option<V> {
-		Self::migrate_key::<crate::hash::Blake2_256, KeyArg>(key)
-	}
+	fn migrate_key_from_blake<KeyArg: EncodeLike<K>>(key: KeyArg) -> Option<V> { unreachable!() 
+
+}
 }
 
 /// A strongly-typed map in storage whose keys and values can be iterated over.
@@ -786,9 +786,9 @@ pub trait StorageDoubleMap<K1: FullEncode, K2: FullEncode, V: FullCodec> {
 		KArg1: EncodeLike<K1>,
 		KArg2: EncodeLike<K2>,
 		V: StorageDecodeLength,
-	{
-		V::decode_len(&Self::hashed_key_for(key1, key2))
-	}
+	{ unreachable!() 
+
+}
 
 	/// Read the length of the storage value without decoding the entire value under the
 	/// given `key1` and `key2`.
@@ -807,9 +807,9 @@ pub trait StorageDoubleMap<K1: FullEncode, K2: FullEncode, V: FullCodec> {
 		KArg1: EncodeLike<K1>,
 		KArg2: EncodeLike<K2>,
 		V: StorageDecodeNonDedupLength,
-	{
-		V::decode_non_dedup_len(&Self::hashed_key_for(key1, key2))
-	}
+	{ unreachable!() 
+
+}
 
 	/// Migrate an item with the given `key1` and `key2` from defunct `OldHasher1` and
 	/// `OldHasher2` to the current hashers.
@@ -987,9 +987,9 @@ pub trait StorageNMap<K: KeyGenerator, V: FullCodec> {
 	fn decode_len<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> Option<usize>
 	where
 		V: StorageDecodeLength,
-	{
-		V::decode_len(&Self::hashed_key_for(key))
-	}
+	{ unreachable!() 
+
+}
 
 	/// Migrate an item with the given `key` from defunct `hash_fns` to the current hashers.
 	///
@@ -1017,15 +1017,15 @@ pub struct PrefixIterator<T, OnRemoval = ()> {
 
 impl<T, OnRemoval1> PrefixIterator<T, OnRemoval1> {
 	/// Converts to the same iterator but with the different 'OnRemoval' type
-	pub fn convert_on_removal<OnRemoval2>(self) -> PrefixIterator<T, OnRemoval2> {
-		PrefixIterator::<T, OnRemoval2> {
-			prefix: self.prefix,
-			previous_key: self.previous_key,
-			drain: self.drain,
-			closure: self.closure,
-			phantom: Default::default(),
-		}
-	}
+	pub fn convert_on_removal<OnRemoval2>(self) -> PrefixIterator<T, OnRemoval2> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Trait for specialising on removal logic of [`PrefixIterator`].
@@ -1052,36 +1052,36 @@ impl<T, OnRemoval> PrefixIterator<T, OnRemoval> {
 		prefix: Vec<u8>,
 		previous_key: Vec<u8>,
 		decode_fn: fn(&[u8], &[u8]) -> Result<T, codec::Error>,
-	) -> Self {
-		PrefixIterator {
-			prefix,
-			previous_key,
-			drain: false,
-			closure: decode_fn,
-			phantom: Default::default(),
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Get the last key that has been iterated upon and return it.
-	pub fn last_raw_key(&self) -> &[u8] {
-		&self.previous_key
-	}
+	pub fn last_raw_key(&self) -> &[u8] { unreachable!() 
+
+}
 
 	/// Get the prefix that is being iterated upon for this iterator and return it.
-	pub fn prefix(&self) -> &[u8] {
-		&self.prefix
-	}
+	pub fn prefix(&self) -> &[u8] { unreachable!() 
+
+}
 
 	/// Set the key that the iterator should start iterating after.
-	pub fn set_last_raw_key(&mut self, previous_key: Vec<u8>) {
-		self.previous_key = previous_key;
-	}
+	pub fn set_last_raw_key(&mut self, previous_key: Vec<u8>) { unreachable!() 
+
+}
 
 	/// Mutate this iterator into a draining iterator; items iterated are removed from storage.
-	pub fn drain(mut self) -> Self {
-		self.drain = true;
-		self
-	}
+	pub fn drain(mut self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T, OnRemoval: PrefixIteratorOnRemoval> Iterator for PrefixIterator<T, OnRemoval> {
@@ -1154,30 +1154,30 @@ impl<T> KeyPrefixIterator<T> {
 		prefix: Vec<u8>,
 		previous_key: Vec<u8>,
 		decode_fn: fn(&[u8]) -> Result<T, codec::Error>,
-	) -> Self {
-		KeyPrefixIterator { prefix, previous_key, drain: false, closure: decode_fn }
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Get the last key that has been iterated upon and return it.
-	pub fn last_raw_key(&self) -> &[u8] {
-		&self.previous_key
-	}
+	pub fn last_raw_key(&self) -> &[u8] { unreachable!() 
+
+}
 
 	/// Get the prefix that is being iterated upon for this iterator and return it.
-	pub fn prefix(&self) -> &[u8] {
-		&self.prefix
-	}
+	pub fn prefix(&self) -> &[u8] { unreachable!() 
+
+}
 
 	/// Set the key that the iterator should start iterating after.
-	pub fn set_last_raw_key(&mut self, previous_key: Vec<u8>) {
-		self.previous_key = previous_key;
-	}
+	pub fn set_last_raw_key(&mut self, previous_key: Vec<u8>) { unreachable!() 
+
+}
 
 	/// Mutate this iterator into a draining iterator; items iterated are removed from storage.
-	pub fn drain(mut self) -> Self {
-		self.drain = true;
-		self
-	}
+	pub fn drain(mut self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T> Iterator for KeyPrefixIterator<T> {
@@ -1230,10 +1230,10 @@ pub struct ChildTriePrefixIterator<T> {
 
 impl<T> ChildTriePrefixIterator<T> {
 	/// Mutate this iterator into a draining iterator; items iterated are removed from storage.
-	pub fn drain(mut self) -> Self {
-		self.drain = true;
-		self
-	}
+	pub fn drain(mut self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: Decode + Sized> ChildTriePrefixIterator<(Vec<u8>, T)> {
@@ -1241,23 +1241,23 @@ impl<T: Decode + Sized> ChildTriePrefixIterator<(Vec<u8>, T)> {
 	/// `prefix`.
 	///
 	/// NOTE: Iterator with [`Self::drain`] will remove any value who failed to decode
-	pub fn with_prefix(child_info: &ChildInfo, prefix: &[u8]) -> Self {
-		let prefix = prefix.to_vec();
-		let previous_key = prefix.clone();
-		let closure = |raw_key_without_prefix: &[u8], mut raw_value: &[u8]| {
-			let value = T::decode(&mut raw_value)?;
-			Ok((raw_key_without_prefix.to_vec(), value))
-		};
+	pub fn with_prefix(child_info: &ChildInfo, prefix: &[u8]) -> Self { unreachable!() 
 
-		Self {
-			prefix,
-			child_info: child_info.clone(),
-			previous_key,
-			drain: false,
-			fetch_previous_key: true,
-			closure,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K: Decode + Sized, T: Decode + Sized> ChildTriePrefixIterator<(K, T)> {
@@ -1268,77 +1268,77 @@ impl<K: Decode + Sized, T: Decode + Sized> ChildTriePrefixIterator<(K, T)> {
 	pub fn with_prefix_over_key<H: ReversibleStorageHasher>(
 		child_info: &ChildInfo,
 		prefix: &[u8],
-	) -> Self {
-		let prefix = prefix.to_vec();
-		let previous_key = prefix.clone();
-		let closure = |raw_key_without_prefix: &[u8], mut raw_value: &[u8]| {
-			let mut key_material = H::reverse(raw_key_without_prefix);
-			let key = K::decode(&mut key_material)?;
-			let value = T::decode(&mut raw_value)?;
-			Ok((key, value))
-		};
+	) -> Self { unreachable!() 
 
-		Self {
-			prefix,
-			child_info: child_info.clone(),
-			previous_key,
-			drain: false,
-			fetch_previous_key: true,
-			closure,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Iterator for ChildTriePrefixIterator<T> {
 	type Item = T;
 
-	fn next(&mut self) -> Option<Self::Item> {
-		loop {
-			let maybe_next = if self.fetch_previous_key {
-				self.fetch_previous_key = false;
-				Some(self.previous_key.clone())
-			} else {
-				sp_io::default_child_storage::next_key(
-					self.child_info.storage_key(),
-					&self.previous_key,
-				)
-				.filter(|n| n.starts_with(&self.prefix))
-			};
-			break match maybe_next {
-				Some(next) => {
-					self.previous_key = next;
-					let raw_value = match child::get_raw(&self.child_info, &self.previous_key) {
-						Some(raw_value) => raw_value,
-						None => {
-							log::error!(
-								"next_key returned a key with no value at {:?}",
-								self.previous_key,
-							);
-							continue;
-						},
-					};
-					if self.drain {
-						child::kill(&self.child_info, &self.previous_key)
-					}
-					let raw_key_without_prefix = &self.previous_key[self.prefix.len()..];
-					let item = match (self.closure)(raw_key_without_prefix, &raw_value[..]) {
-						Ok(item) => item,
-						Err(e) => {
-							log::error!(
-								"(key, value) failed to decode at {:?}: {:?}",
-								self.previous_key,
-								e,
-							);
-							continue;
-						},
-					};
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-					Some(item)
-				},
-				None => None,
-			};
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Trait for storage types that store all its value after a unique prefix.
@@ -1350,9 +1350,9 @@ pub trait StoragePrefixedContainer {
 	fn storage_prefix() -> &'static [u8];
 
 	/// Final full prefix that prefixes all keys.
-	fn final_prefix() -> [u8; 32] {
-		crate::storage::storage_prefix(Self::pallet_prefix(), Self::storage_prefix())
-	}
+	fn final_prefix() -> [u8; 32] { unreachable!() 
+
+}
 }
 
 /// Trait for maps that store all its value after a unique prefix.
@@ -1385,9 +1385,9 @@ pub trait StoragePrefixedMap<Value: FullCodec> {
 	/// removed and the same result being returned. This happens because the keys to delete in the
 	/// overlay are not taken into account when deleting keys in the backend.
 	#[deprecated = "Use `clear` instead"]
-	fn remove_all(limit: Option<u32>) -> sp_io::KillStorageResult {
-		unhashed::clear_prefix(&Self::final_prefix(), limit, None).into()
-	}
+	fn remove_all(limit: Option<u32>) -> sp_io::KillStorageResult { unreachable!() 
+
+}
 
 	/// Attempt to remove all items from the map.
 	///
@@ -1419,16 +1419,16 @@ pub trait StoragePrefixedMap<Value: FullCodec> {
 	/// Iter over all value of the storage.
 	///
 	/// NOTE: If a value failed to decode because storage is corrupted then it is skipped.
-	fn iter_values() -> PrefixIterator<Value> {
-		let prefix = Self::final_prefix();
-		PrefixIterator {
-			prefix: prefix.to_vec(),
-			previous_key: prefix.to_vec(),
-			drain: false,
-			closure: |_raw_key, mut raw_value| Value::decode(&mut raw_value),
-			phantom: Default::default(),
-		}
-	}
+	fn iter_values() -> PrefixIterator<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Translate the values of all elements by a function `f`, in the map in no particular order.
 	/// By returning `None` from `f` for an element, you'll remove it from the map.
@@ -1443,26 +1443,26 @@ pub trait StoragePrefixedMap<Value: FullCodec> {
 	/// # Usage
 	///
 	/// This would typically be called inside the module implementation of on_runtime_upgrade.
-	fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(mut f: F) {
-		let prefix = Self::final_prefix();
-		let mut previous_key = prefix.clone().to_vec();
-		while let Some(next) =
-			sp_io::storage::next_key(&previous_key).filter(|n| n.starts_with(&prefix))
-		{
-			previous_key = next;
-			let maybe_value = unhashed::get::<OldValue>(&previous_key);
-			match maybe_value {
-				Some(value) => match f(value) {
-					Some(new) => unhashed::put::<Value>(&previous_key, &new),
-					None => unhashed::kill(&previous_key),
-				},
-				None => {
-					log::error!("old key failed to decode at {:?}", previous_key);
-					continue;
-				},
-			}
-		}
-	}
+	fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(mut f: F) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Marker trait that will be implemented for types that support the `storage::append` api.
@@ -1505,12 +1505,12 @@ pub trait StorageDecodeNonDedupLength: private::Sealed + codec::DecodeLength {
 	/// `Compact<u32>`.
 	///
 	/// Returns `None` if the storage value does not exist or the decoding failed.
-	fn decode_non_dedup_len(key: &[u8]) -> Option<usize> {
-		let mut data = [0u8; 5];
-		let len = sp_io::storage::read(key, &mut data, 0)?;
-		let len = data.len().min(len as usize);
-		<Self as codec::DecodeLength>::len(&data[..len]).ok()
-	}
+	fn decode_non_dedup_len(key: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Provides `Sealed` trait to prevent implementing trait `StorageAppend` & `StorageDecodeLength`
@@ -1567,9 +1567,9 @@ impl<T: Encode> StorageDecodeNonDedupLength for BTreeSet<T> {}
 
 // Blanket implementation StorageDecodeNonDedupLength for all types that are StorageDecodeLength.
 impl<T: StorageDecodeLength> StorageDecodeNonDedupLength for T {
-	fn decode_non_dedup_len(key: &[u8]) -> Option<usize> {
-		T::decode_len(key)
-	}
+	fn decode_non_dedup_len(key: &[u8]) -> Option<usize> { unreachable!() 
+
+}
 }
 
 /// We abuse the fact that SCALE does not put any marker into the encoding, i.e. we only encode the
@@ -1599,19 +1599,19 @@ where
 	T: FullCodec + StorageTryAppend<I>,
 	StorageValueT: generator::StorageValue<T>,
 {
-	fn try_append<LikeI: EncodeLike<I>>(item: LikeI) -> Result<(), ()> {
-		let bound = T::bound();
-		let current = Self::decode_len().unwrap_or_default();
-		if current < bound {
-			// NOTE: we cannot reuse the implementation for `Vec<T>` here because we never want to
-			// mark `BoundedVec<T, S>` as `StorageAppend`.
-			let key = Self::storage_value_final_key();
-			sp_io::storage::append(&key, item.encode());
-			Ok(())
-		} else {
-			Err(())
-		}
-	}
+	fn try_append<LikeI: EncodeLike<I>>(item: LikeI) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Storage map that is capable of [`StorageTryAppend`].
@@ -1635,17 +1635,17 @@ where
 	fn try_append<LikeK: EncodeLike<K> + Clone, LikeI: EncodeLike<I>>(
 		key: LikeK,
 		item: LikeI,
-	) -> Result<(), ()> {
-		let bound = T::bound();
-		let current = Self::decode_len(key.clone()).unwrap_or_default();
-		if current < bound {
-			let key = Self::storage_map_final_key(key);
-			sp_io::storage::append(&key, item.encode());
-			Ok(())
-		} else {
-			Err(())
-		}
-	}
+	) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Storage double map that is capable of [`StorageTryAppend`].
@@ -1680,17 +1680,17 @@ where
 		key1: LikeK1,
 		key2: LikeK2,
 		item: LikeI,
-	) -> Result<(), ()> {
-		let bound = T::bound();
-		let current = Self::decode_len(key1.clone(), key2.clone()).unwrap_or_default();
-		if current < bound {
-			let double_map_key = Self::storage_double_map_final_key(key1, key2);
-			sp_io::storage::append(&double_map_key, item.encode());
-			Ok(())
-		} else {
-			Err(())
-		}
-	}
+	) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Storage N map that is capable of [`StorageTryAppend`].
@@ -1720,17 +1720,17 @@ where
 	>(
 		key: LikeK,
 		item: LikeI,
-	) -> Result<(), ()> {
-		let bound = T::bound();
-		let current = Self::decode_len(key.clone()).unwrap_or_default();
-		if current < bound {
-			let key = Self::storage_n_map_final_key::<K, _>(key);
-			sp_io::storage::append(&key, item.encode());
-			Ok(())
-		} else {
-			Err(())
-		}
-	}
+	) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Returns the storage prefix for a specific pallet name and storage name.

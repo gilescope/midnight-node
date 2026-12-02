@@ -227,12 +227,12 @@ impl TokenStream {
         }
     }
 
-    fn _new_fallback(inner: fallback::TokenStream) -> Self {
-        TokenStream {
-            inner: imp::TokenStream::from(inner),
-            _marker: MARKER,
-        }
-    }
+    fn _new_fallback(inner: fallback::TokenStream) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns an empty `TokenStream` containing no token trees.
     pub fn new() -> Self {
@@ -311,28 +311,28 @@ impl Extend<TokenStream> for TokenStream {
 }
 
 impl Extend<Group> for TokenStream {
-    fn extend<I: IntoIterator<Item = Group>>(&mut self, tokens: I) {
-        self.inner.extend(tokens.into_iter().map(TokenTree::Group));
-    }
+    fn extend<I: IntoIterator<Item = Group>>(&mut self, tokens: I) { unreachable!() 
+
+}
 }
 
 impl Extend<Ident> for TokenStream {
-    fn extend<I: IntoIterator<Item = Ident>>(&mut self, tokens: I) {
-        self.inner.extend(tokens.into_iter().map(TokenTree::Ident));
-    }
+    fn extend<I: IntoIterator<Item = Ident>>(&mut self, tokens: I) { unreachable!() 
+
+}
 }
 
 impl Extend<Punct> for TokenStream {
-    fn extend<I: IntoIterator<Item = Punct>>(&mut self, tokens: I) {
-        self.inner.extend(tokens.into_iter().map(TokenTree::Punct));
-    }
+    fn extend<I: IntoIterator<Item = Punct>>(&mut self, tokens: I) { unreachable!() 
+
+}
 }
 
 impl Extend<Literal> for TokenStream {
-    fn extend<I: IntoIterator<Item = Literal>>(&mut self, tokens: I) {
-        self.inner
-            .extend(tokens.into_iter().map(TokenTree::Literal));
-    }
+    fn extend<I: IntoIterator<Item = Literal>>(&mut self, tokens: I) { unreachable!() 
+
+
+}
 }
 
 /// Collects a number of token trees into a single stream.
@@ -428,9 +428,9 @@ impl Span {
     /// This method is semver exempt and not exposed by default.
     #[cfg(procmacro2_semver_exempt)]
     #[cfg_attr(docsrs, doc(cfg(procmacro2_semver_exempt)))]
-    pub fn def_site() -> Self {
-        Span::_new(imp::Span::def_site())
-    }
+    pub fn def_site() -> Self { unreachable!() 
+
+}
 
     /// Creates a new span with the same line/column information as `self` but
     /// that resolves symbols as though it were at `other`.
@@ -455,16 +455,16 @@ impl Span {
     /// `proc_macro2::Span`, the `proc_macro::Span` type can only exist within
     /// the context of a procedural macro invocation.
     #[cfg(wrap_proc_macro)]
-    pub fn unwrap(self) -> proc_macro::Span {
-        self.inner.unwrap()
-    }
+    pub fn unwrap(self) -> proc_macro::Span { unreachable!() 
+
+}
 
     // Soft deprecated. Please use Span::unwrap.
     #[cfg(wrap_proc_macro)]
     #[doc(hidden)]
-    pub fn unstable(self) -> proc_macro::Span {
-        self.unwrap()
-    }
+    pub fn unstable(self) -> proc_macro::Span { unreachable!() 
+
+}
 
     /// Returns the span's byte position range in the source file.
     ///
@@ -477,9 +477,9 @@ impl Span {
     /// accurate regardless of toolchain.
     #[cfg(span_locations)]
     #[cfg_attr(docsrs, doc(cfg(feature = "span-locations")))]
-    pub fn byte_range(&self) -> Range<usize> {
-        self.inner.byte_range()
-    }
+    pub fn byte_range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     /// Get the starting line/column in the source file for this span.
     ///
@@ -518,9 +518,9 @@ impl Span {
     /// remapped, or might be an artificial path such as `"<macro expansion>"`.
     #[cfg(span_locations)]
     #[cfg_attr(docsrs, doc(cfg(feature = "span-locations")))]
-    pub fn file(&self) -> String {
-        self.inner.file()
-    }
+    pub fn file(&self) -> String { unreachable!() 
+
+}
 
     /// The path to the source file in which this span occurs on disk.
     ///
@@ -530,9 +530,9 @@ impl Span {
     /// `file()` instead.
     #[cfg(span_locations)]
     #[cfg_attr(docsrs, doc(cfg(feature = "span-locations")))]
-    pub fn local_file(&self) -> Option<PathBuf> {
-        self.inner.local_file()
-    }
+    pub fn local_file(&self) -> Option<PathBuf> { unreachable!() 
+
+}
 
     /// Create a new span encompassing `self` and `other`.
     ///
@@ -550,9 +550,9 @@ impl Span {
     /// This method is semver exempt and not exposed by default.
     #[cfg(procmacro2_semver_exempt)]
     #[cfg_attr(docsrs, doc(cfg(procmacro2_semver_exempt)))]
-    pub fn eq(&self, other: &Span) -> bool {
-        self.inner.eq(&other.inner)
-    }
+    pub fn eq(&self, other: &Span) -> bool { unreachable!() 
+
+}
 
     /// Returns the source text behind a span. This preserves the original
     /// source code, including spaces and comments. It only returns a result if
@@ -561,9 +561,9 @@ impl Span {
     /// Note: The observable result of a macro should only rely on the tokens
     /// and not on this source text. The result of this function is a best
     /// effort to be used for diagnostics only.
-    pub fn source_text(&self) -> Option<String> {
-        self.inner.source_text()
-    }
+    pub fn source_text(&self) -> Option<String> { unreachable!() 
+
+}
 }
 
 /// Prints a span in a form convenient for debugging.
@@ -1202,10 +1202,10 @@ impl Literal {
     ///
     /// This function requires that the specified float is finite, for example
     /// if it is infinity or NaN this function will panic.
-    pub fn f64_unsuffixed(f: f64) -> Literal {
-        assert!(f.is_finite());
-        Literal::_new(imp::Literal::f64_unsuffixed(f))
-    }
+    pub fn f64_unsuffixed(f: f64) -> Literal { unreachable!() 
+
+
+}
 
     /// Creates a new suffixed floating-point literal.
     ///
@@ -1238,10 +1238,10 @@ impl Literal {
     ///
     /// This function requires that the specified float is finite, for example
     /// if it is infinity or NaN this function will panic.
-    pub fn f32_unsuffixed(f: f32) -> Literal {
-        assert!(f.is_finite());
-        Literal::_new(imp::Literal::f32_unsuffixed(f))
-    }
+    pub fn f32_unsuffixed(f: f32) -> Literal { unreachable!() 
+
+
+}
 
     /// Creates a new suffixed floating-point literal.
     ///
@@ -1272,9 +1272,9 @@ impl Literal {
     }
 
     /// Byte character literal.
-    pub fn byte_character(byte: u8) -> Literal {
-        Literal::_new(imp::Literal::byte_character(byte))
-    }
+    pub fn byte_character(byte: u8) -> Literal { unreachable!() 
+
+}
 
     /// Byte string literal.
     pub fn byte_string(bytes: &[u8]) -> Literal {
@@ -1282,9 +1282,9 @@ impl Literal {
     }
 
     /// C string literal.
-    pub fn c_string(string: &CStr) -> Literal {
-        Literal::_new(imp::Literal::c_string(string))
-    }
+    pub fn c_string(string: &CStr) -> Literal { unreachable!() 
+
+}
 
     /// Returns the span encompassing this literal.
     pub fn span(&self) -> Span {
@@ -1309,118 +1309,118 @@ impl Literal {
 
     /// Returns the unescaped string value if this is a string literal.
     #[cfg(procmacro2_semver_exempt)]
-    pub fn str_value(&self) -> Result<String, ConversionErrorKind> {
-        let repr = self.to_string();
+    pub fn str_value(&self) -> Result<String, ConversionErrorKind> { unreachable!() 
 
-        if repr.starts_with('"') && repr[1..].ends_with('"') {
-            let quoted = &repr[1..repr.len() - 1];
-            let mut value = String::with_capacity(quoted.len());
-            let mut error = None;
-            rustc_literal_escaper::unescape_str(quoted, |_range, res| match res {
-                Ok(ch) => value.push(ch),
-                Err(err) => {
-                    if err.is_fatal() {
-                        error = Some(ConversionErrorKind::FailedToUnescape(err));
-                    }
-                }
-            });
-            return match error {
-                Some(error) => Err(error),
-                None => Ok(value),
-            };
-        }
 
-        if repr.starts_with('r') {
-            if let Some(raw) = get_raw(&repr[1..]) {
-                return Ok(raw.to_owned());
-            }
-        }
 
-        Err(ConversionErrorKind::InvalidLiteralKind)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the unescaped string value (including nul terminator) if this is
     /// a c-string literal.
     #[cfg(procmacro2_semver_exempt)]
-    pub fn cstr_value(&self) -> Result<Vec<u8>, ConversionErrorKind> {
-        let repr = self.to_string();
+    pub fn cstr_value(&self) -> Result<Vec<u8>, ConversionErrorKind> { unreachable!() 
 
-        if repr.starts_with("c\"") && repr[2..].ends_with('"') {
-            let quoted = &repr[2..repr.len() - 1];
-            let mut value = Vec::with_capacity(quoted.len());
-            let mut error = None;
-            rustc_literal_escaper::unescape_c_str(quoted, |_range, res| match res {
-                Ok(MixedUnit::Char(ch)) => {
-                    value.extend_from_slice(ch.get().encode_utf8(&mut [0; 4]).as_bytes());
-                }
-                Ok(MixedUnit::HighByte(byte)) => value.push(byte.get()),
-                Err(err) => {
-                    if err.is_fatal() {
-                        error = Some(ConversionErrorKind::FailedToUnescape(err));
-                    }
-                }
-            });
-            return match error {
-                Some(error) => Err(error),
-                None => {
-                    value.push(b'\0');
-                    Ok(value)
-                }
-            };
-        }
 
-        if repr.starts_with("cr") {
-            if let Some(raw) = get_raw(&repr[2..]) {
-                let mut value = Vec::with_capacity(raw.len() + 1);
-                value.extend_from_slice(raw.as_bytes());
-                value.push(b'\0');
-                return Ok(value);
-            }
-        }
 
-        Err(ConversionErrorKind::InvalidLiteralKind)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the unescaped string value if this is a byte string literal.
     #[cfg(procmacro2_semver_exempt)]
-    pub fn byte_str_value(&self) -> Result<Vec<u8>, ConversionErrorKind> {
-        let repr = self.to_string();
+    pub fn byte_str_value(&self) -> Result<Vec<u8>, ConversionErrorKind> { unreachable!() 
 
-        if repr.starts_with("b\"") && repr[2..].ends_with('"') {
-            let quoted = &repr[2..repr.len() - 1];
-            let mut value = Vec::with_capacity(quoted.len());
-            let mut error = None;
-            rustc_literal_escaper::unescape_byte_str(quoted, |_range, res| match res {
-                Ok(byte) => value.push(byte),
-                Err(err) => {
-                    if err.is_fatal() {
-                        error = Some(ConversionErrorKind::FailedToUnescape(err));
-                    }
-                }
-            });
-            return match error {
-                Some(error) => Err(error),
-                None => Ok(value),
-            };
-        }
 
-        if repr.starts_with("br") {
-            if let Some(raw) = get_raw(&repr[2..]) {
-                return Ok(raw.as_bytes().to_owned());
-            }
-        }
 
-        Err(ConversionErrorKind::InvalidLiteralKind)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Intended for the `quote!` macro to use when constructing a proc-macro2
     // token out of a macro_rules $:literal token, which is already known to be
     // a valid literal. This avoids reparsing/validating the literal's string
     // representation. This is not public API other than for quote.
     #[doc(hidden)]
-    pub unsafe fn from_str_unchecked(repr: &str) -> Self {
-        Literal::_new(unsafe { imp::Literal::from_str_unchecked(repr) })
-    }
+    pub unsafe fn from_str_unchecked(repr: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl FromStr for Literal {
@@ -1463,17 +1463,17 @@ pub enum ConversionErrorKind {
 
 // ###"..."### -> ...
 #[cfg(procmacro2_semver_exempt)]
-fn get_raw(repr: &str) -> Option<&str> {
-    let pounds = repr.len() - repr.trim_start_matches('#').len();
-    if repr.len() >= pounds + 1 + 1 + pounds
-        && repr[pounds..].starts_with('"')
-        && repr.trim_end_matches('#').len() + pounds == repr.len()
-        && repr[..repr.len() - pounds].ends_with('"')
-    {
-        Some(&repr[pounds + 1..repr.len() - pounds - 1])
-    } else {
-        None
-    }
+fn get_raw(repr: &str) -> Option<&str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Public implementation details for the `TokenStream` type, such as iterators.
@@ -1507,10 +1507,10 @@ pub mod token_stream {
     }
 
     impl Debug for IntoIter {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            f.write_str("TokenStream ")?;
-            f.debug_list().entries(self.clone()).finish()
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
     }
 
     impl IntoIterator for TokenStream {

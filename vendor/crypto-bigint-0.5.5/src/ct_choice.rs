@@ -78,15 +78,15 @@ impl CtChoice {
 }
 
 impl From<CtChoice> for Choice {
-    fn from(choice: CtChoice) -> Self {
-        Choice::from(choice.to_u8())
-    }
+    fn from(choice: CtChoice) -> Self { unreachable!() 
+
+}
 }
 
 impl From<CtChoice> for bool {
-    fn from(choice: CtChoice) -> Self {
-        choice.is_true_vartime()
-    }
+    fn from(choice: CtChoice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt-utils-fetchmetadata"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 publish = true
 autolib = false
 description = "subxt utility to fetch metadata"
@@ -46,7 +45,6 @@ url = [
 
 [lib]
 name = "subxt_utils_fetchmetadata"
-path = "src/lib.rs"
 
 [dependencies.codec]
 version = "3.7.4"

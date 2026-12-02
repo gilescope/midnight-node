@@ -109,9 +109,9 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + Eq + Hash + ?Sized,
-    { unreachable!() 
-
-}
+    {
+        self.map.contains_key(key)
+    }
 
     /// Returns a mutable reference to the value corresponding to the key.
     ///
@@ -122,9 +122,9 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + Eq + Hash + ?Sized,
-    { unreachable!() 
-
-}
+    {
+        self.map.get_mut(key)
+    }
 
     /// Returns the key-value pair matching the given key.
     ///
@@ -161,16 +161,16 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + Eq + Hash + ?Sized,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
+    {
+        #[cfg(not(feature = "preserve_order"))]
+        {
+            self.map.remove(key)
+        }
+        #[cfg(feature = "preserve_order")]
+        {
+            self.map.shift_remove(key)
+        }
+    }
 
     /// Removes a key from the map, returning the stored key and value if the key was previously in the map.
     #[inline]
@@ -223,9 +223,9 @@ where
 
     /// Returns the number of elements in the map.
     #[inline]
-    pub fn len(&self) -> usize { unreachable!() 
-
-}
+    pub fn len(&self) -> usize {
+        self.map.len()
+    }
 
     /// Returns true if the map contains no elements.
     #[inline]
@@ -243,19 +243,19 @@ where
 
     /// Gets a mutable iterator over the entries of the map.
     #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
+    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
+        IterMut {
+            iter: self.map.iter_mut(),
+        }
+    }
+
+    /// Gets an iterator over the keys of the map.
+    #[inline]
+    pub fn keys(&self) -> Keys<'_, K, V> { unreachable!() 
 
 
 
 }
-
-    /// Gets an iterator over the keys of the map.
-    #[inline]
-    pub fn keys(&self) -> Keys<'_, K, V> {
-        Keys {
-            iter: self.map.keys(),
-        }
-    }
 
     /// Gets an iterator over the values of the map.
     #[inline]
@@ -265,7 +265,18 @@ where
 
 }
 
-    
+    /// Scan through each key-value pair in the map and keep those where the
+    /// closure `keep` returns `true`.
+    ///
+    /// The elements are visited in order, and remaining elements keep their
+    /// order.
+    ///
+    /// Computes in **O(n)** time (average).
+    #[allow(unused_mut)]
+    pub(crate) fn mut_entries<F>(&mut self, mut op: F)
+    where
+        F: FnMut(&mut K, &mut V),
+    { unreachable!() 
 
 
 
@@ -283,18 +294,7 @@ where
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+}
 }
 
 impl<K, V> Map<K, V>
@@ -338,14 +338,14 @@ where
 
 impl<K: Clone, V: Clone> Clone for Map<K, V> {
     #[inline]
-    fn clone(&self) -> Self { unreachable!() 
-
-
-
-
-
-
-}
+    fn clone(&self) -> Self {
+        Self {
+            map: self.map.clone(),
+            dotted: self.dotted,
+            implicit: self.implicit,
+            inline: self.inline,
+        }
+    }
 }
 
 impl<K: Eq + Hash, V: PartialEq> PartialEq for Map<K, V> {
@@ -406,9 +406,9 @@ impl<K: Ord + Hash, V> Extend<(K, V)> for Map<K, V> {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = (K, V)>,
-    { unreachable!() 
-
-}
+    {
+        self.map.extend(iter);
+    }
 }
 
 macro_rules! delegate_iterator {
@@ -579,11 +579,11 @@ impl<'a, K, V> IntoIterator for &'a Map<K, V> {
     type Item = (&'a K, &'a V);
     type IntoIter = Iter<'a, K, V>;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter { unreachable!() 
-
-
-
-}
+    fn into_iter(self) -> Self::IntoIter {
+        Iter {
+            iter: self.map.iter(),
+        }
+    }
 }
 
 /// An iterator over a `toml::Map`'s entries.

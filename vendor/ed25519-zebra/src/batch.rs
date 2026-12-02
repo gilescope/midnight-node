@@ -65,10 +65,10 @@ use crate::{Error, VerificationKey, VerificationKeyBytes};
 use ed25519::Signature;
 
 // Shim to generate a u128 without importing `rand`.
-fn gen_u128<R: RngCore + CryptoRng>(mut rng: R) -> u128 {
-    let mut bytes = [0u8; 16];
-    rng.fill_bytes(&mut bytes[..]);
-    u128::from_le_bytes(bytes)
+fn gen_u128<R: RngCore + CryptoRng>(mut rng: R) -> u128 { unreachable!() 
+
+
+
 }
 
 /// A batch verification item.
@@ -84,17 +84,17 @@ pub struct Item {
 }
 
 impl<'msg, M: AsRef<[u8]> + ?Sized> From<(VerificationKeyBytes, Signature, &'msg M)> for Item {
-    fn from(tup: (VerificationKeyBytes, Signature, &'msg M)) -> Self {
-        let (vk_bytes, sig, msg) = tup;
-        // Compute k now to avoid dependency on the msg lifetime.
-        let k = Scalar::from_hash(
-            Sha512::default()
-                .chain(&sig.r_bytes()[..])
-                .chain(&vk_bytes.0[..])
-                .chain(msg),
-        );
-        Self { vk_bytes, sig, k }
-    }
+    fn from(tup: (VerificationKeyBytes, Signature, &'msg M)) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Item {
@@ -105,10 +105,10 @@ impl Item {
     /// [`VerificationKey::verify`](crate::VerificationKey::verify), which requires
     /// borrowing the message data, the `Item` type is unlinked from the lifetime of
     /// the message.
-    pub fn verify_single(self) -> Result<(), Error> {
-        VerificationKey::try_from(self.vk_bytes)
-            .and_then(|vk| vk.verify_prehashed(&self.sig, self.k))
-    }
+    pub fn verify_single(self) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 /// A batch verification context.
@@ -123,94 +123,94 @@ pub struct Verifier {
 
 impl Verifier {
     /// Construct a new batch verifier.
-    pub fn new() -> Verifier {
-        Verifier::default()
-    }
+    pub fn new() -> Verifier { unreachable!() 
+
+}
 
     /// Queue a (key, signature, message) tuple for verification.
-    pub fn queue<I: Into<Item>>(&mut self, item: I) {
-        let Item { vk_bytes, sig, k } = item.into();
+    pub fn queue<I: Into<Item>>(&mut self, item: I) { unreachable!() 
 
-        self.signatures
-            .entry(vk_bytes)
-            // The common case is 1 signature per public key.
-            // We could also consider using a smallvec here.
-            .or_insert_with(|| Vec::with_capacity(1))
-            .push((k, sig));
-        self.batch_size += 1;
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Perform batch verification, returning `Ok(())` if all signatures were
     /// valid and `Err` otherwise.
     #[allow(non_snake_case)]
-    pub fn verify<R: RngCore + CryptoRng>(self, mut rng: R) -> Result<(), Error> {
-        // The batch verification equation is
-        //
-        // 8*[-sum(z_i * s_i)]B + 8*sum([z_i]R_i) + 8*sum([z_i * k_i]A_i) = 0.
-        //
-        // where for each signature i,
-        // - A_i is the verification key;
-        // - R_i is the signature's R value;
-        // - s_i is the signature's s value;
-        // - k_i is the hash of the message and other data;
-        // - z_i is a random 128-bit Scalar.
-        //
-        // Normally n signatures would require a multiscalar multiplication of
-        // size 2*n + 1, together with 2*n point decompressions (to obtain A_i
-        // and R_i). However, because we store batch entries in a HashMap
-        // indexed by the verification key, we can "coalesce" all z_i * k_i
-        // terms for each distinct verification key into a single coefficient.
-        //
-        // For n signatures from m verification keys, this approach instead
-        // requires a multiscalar multiplication of size n + m + 1 together with
-        // n + m point decompressions. When m = n, so all signatures are from
-        // distinct verification keys, this is as efficient as the usual method.
-        // However, when m = 1 and all signatures are from a single verification
-        // key, this is nearly twice as fast.
+    pub fn verify<R: RngCore + CryptoRng>(self, mut rng: R) -> Result<(), Error> { unreachable!() 
 
-        let m = self.signatures.keys().count();
 
-        let mut A_coeffs = Vec::with_capacity(m);
-        let mut As = Vec::with_capacity(m);
-        let mut R_coeffs = Vec::with_capacity(self.batch_size);
-        let mut Rs = Vec::with_capacity(self.batch_size);
-        let mut B_coeff = Scalar::ZERO;
 
-        for (vk_bytes, sigs) in self.signatures.iter() {
-            let A = CompressedEdwardsY(vk_bytes.0)
-                .decompress()
-                .ok_or(Error::InvalidSignature)?;
 
-            let mut A_coeff = Scalar::ZERO;
 
-            for (k, sig) in sigs.iter() {
-                let R = CompressedEdwardsY(*sig.r_bytes())
-                    .decompress()
-                    .ok_or(Error::InvalidSignature)?;
-                let s = Option::<Scalar>::from(Scalar::from_canonical_bytes(*sig.s_bytes()))
-                    .ok_or(Error::InvalidSignature)?;
-                let z = Scalar::from(gen_u128(&mut rng));
-                B_coeff -= z * s;
-                Rs.push(R);
-                R_coeffs.push(z);
-                A_coeff += z * k;
-            }
 
-            As.push(A);
-            A_coeffs.push(A_coeff);
-        }
 
-        use core::iter::once;
-        use curve25519_dalek::constants::ED25519_BASEPOINT_POINT as B;
-        let check = EdwardsPoint::vartime_multiscalar_mul(
-            once(&B_coeff).chain(A_coeffs.iter()).chain(R_coeffs.iter()),
-            once(&B).chain(As.iter()).chain(Rs.iter()),
-        );
 
-        if check.mul_by_cofactor().is_identity() {
-            Ok(())
-        } else {
-            Err(Error::InvalidSignature)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

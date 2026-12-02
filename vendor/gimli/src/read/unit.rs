@@ -59,10 +59,10 @@ impl<T: ReaderOffset> UnitOffset<T> {
     pub fn to_debug_info_offset<R>(&self, unit: &UnitHeader<R>) -> Option<DebugInfoOffset<T>>
     where
         R: Reader<Offset = T>,
-    {
-        let unit_offset = unit.offset().as_debug_info_offset()?;
-        Some(DebugInfoOffset(unit_offset.0 + self.0))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Convert an offset to be relative to the start of the .debug_types section,
     /// instead of relative to the start of the given unit. Returns None if the
@@ -101,9 +101,9 @@ where
     /// # let read_debug_info_section_somehow = || &buf;
     /// let debug_info = DebugInfo::new(read_debug_info_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(debug_info_section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(debug_info_section, endian))
-    }
+    pub fn new(debug_info_section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugInfo<R> {
@@ -479,11 +479,11 @@ where
         &'me self,
         abbreviations: &'abbrev Abbreviations,
         offset: UnitOffset<Offset>,
-    ) -> Result<DebuggingInformationEntry<'abbrev, 'me, R>> {
-        let mut input = self.range_from(offset..)?;
-        let entry = DebuggingInformationEntry::parse(&mut input, self, abbreviations)?;
-        entry.ok_or(Error::NoEntryAtGivenOffset)
-    }
+    ) -> Result<DebuggingInformationEntry<'abbrev, 'me, R>> { unreachable!() 
+
+
+
+}
 
     /// Navigate this unit's `DebuggingInformationEntry`s.
     pub fn entries<'me, 'abbrev>(
@@ -522,13 +522,13 @@ where
         &'me self,
         abbreviations: &'abbrev Abbreviations,
         offset: Option<UnitOffset<Offset>>,
-    ) -> Result<EntriesTree<'abbrev, 'me, R>> {
-        let input = match offset {
-            Some(offset) => self.range_from(offset..)?,
-            None => self.entries_buf.clone(),
-        };
-        Ok(EntriesTree::new(input, self, abbreviations))
-    }
+    ) -> Result<EntriesTree<'abbrev, 'me, R>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Read the raw data that defines the Debugging Information Entries.
     pub fn entries_raw<'me, 'abbrev>(
@@ -683,9 +683,9 @@ where
 }
 
     /// Get this entry's offset.
-    pub fn offset(&self) -> UnitOffset<Offset> {
-        self.offset
-    }
+    pub fn offset(&self) -> UnitOffset<Offset> { unreachable!() 
+
+}
 
     /// Get this entry's `DW_TAG_whatever` tag.
     ///
@@ -750,9 +750,9 @@ where
     ///         println!("this entry is some other kind of data: {:?}", otherwise),
     /// };
     /// ```
-    pub fn tag(&self) -> constants::DwTag {
-        self.abbrev.tag()
-    }
+    pub fn tag(&self) -> constants::DwTag { unreachable!() 
+
+}
 
     /// Return true if this entry's type can have children, false otherwise.
     pub fn has_children(&self) -> bool {
@@ -887,17 +887,17 @@ where
 
     /// Use the `DW_AT_sibling` attribute to find the input buffer for the
     /// next sibling. Returns `None` if the attribute is missing or invalid.
-    fn sibling(&self) -> Option<R> {
-        let attr = self.attr_value(constants::DW_AT_sibling);
-        if let Ok(Some(AttributeValue::UnitRef(offset))) = attr {
-            if offset.0 > self.offset.0 {
-                if let Ok(input) = self.unit.range_from(offset..) {
-                    return Some(input);
-                }
-            }
-        }
-        None
-    }
+    fn sibling(&self) -> Option<R> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse an entry. Returns `Ok(None)` for null entries.
     #[inline(always)]
@@ -2857,118 +2857,118 @@ where
 }
 
 impl<'abbrev, 'unit, R: Reader> EntriesTree<'abbrev, 'unit, R> {
-    fn new(root: R, unit: &'unit UnitHeader<R>, abbreviations: &'abbrev Abbreviations) -> Self {
-        let input = root.clone();
-        EntriesTree {
-            root,
-            unit,
-            abbreviations,
-            input,
-            entry: None,
-            depth: 0,
-        }
-    }
+    fn new(root: R, unit: &'unit UnitHeader<R>, abbreviations: &'abbrev Abbreviations) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the root node of the tree.
-    pub fn root<'me>(&'me mut self) -> Result<EntriesTreeNode<'abbrev, 'unit, 'me, R>> {
-        self.input = self.root.clone();
-        self.entry =
-            DebuggingInformationEntry::parse(&mut self.input, self.unit, self.abbreviations)?;
-        if self.entry.is_none() {
-            return Err(Error::UnexpectedNull);
-        }
-        self.depth = 0;
-        Ok(EntriesTreeNode::new(self, 1))
-    }
+    pub fn root<'me>(&'me mut self) -> Result<EntriesTreeNode<'abbrev, 'unit, 'me, R>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Move the cursor to the next entry at the specified depth.
     ///
     /// Requires `depth <= self.depth + 1`.
     ///
     /// Returns `true` if successful.
-    fn next(&mut self, depth: isize) -> Result<bool> {
-        if self.depth < depth {
-            debug_assert_eq!(self.depth + 1, depth);
+    fn next(&mut self, depth: isize) -> Result<bool> { unreachable!() 
 
-            match self.entry {
-                Some(ref entry) => {
-                    if !entry.has_children() {
-                        return Ok(false);
-                    }
-                    self.depth += 1;
-                    self.input = entry.after_attrs()?;
-                }
-                None => return Ok(false),
-            }
 
-            if self.input.is_empty() {
-                self.entry = None;
-                return Ok(false);
-            }
 
-            return match DebuggingInformationEntry::parse(
-                &mut self.input,
-                self.unit,
-                self.abbreviations,
-            ) {
-                Ok(entry) => {
-                    self.entry = entry;
-                    Ok(self.entry.is_some())
-                }
-                Err(e) => {
-                    self.input.empty();
-                    self.entry = None;
-                    Err(e)
-                }
-            };
-        }
 
-        loop {
-            match self.entry {
-                Some(ref entry) => {
-                    if entry.has_children() {
-                        if let Some(sibling_input) = entry.sibling() {
-                            // Fast path: this entry has a DW_AT_sibling
-                            // attribute pointing to its sibling, so jump
-                            // to it (which keeps us at the same depth).
-                            self.input = sibling_input;
-                        } else {
-                            // This entry has children, so the next entry is
-                            // down one level.
-                            self.depth += 1;
-                            self.input = entry.after_attrs()?;
-                        }
-                    } else {
-                        // This entry has no children, so next entry is at same depth.
-                        self.input = entry.after_attrs()?;
-                    }
-                }
-                None => {
-                    // This entry is a null, so next entry is up one level.
-                    self.depth -= 1;
-                }
-            }
 
-            if self.input.is_empty() {
-                self.entry = None;
-                return Ok(false);
-            }
 
-            match DebuggingInformationEntry::parse(&mut self.input, self.unit, self.abbreviations) {
-                Ok(entry) => {
-                    self.entry = entry;
-                    if self.depth == depth {
-                        return Ok(self.entry.is_some());
-                    }
-                }
-                Err(e) => {
-                    self.input.empty();
-                    self.entry = None;
-                    return Err(e);
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A node in the Debugging Information Entry tree.
@@ -2985,24 +2985,24 @@ impl<'abbrev, 'unit, 'tree, R: Reader> EntriesTreeNode<'abbrev, 'unit, 'tree, R>
     fn new(
         tree: &'tree mut EntriesTree<'abbrev, 'unit, R>,
         depth: isize,
-    ) -> EntriesTreeNode<'abbrev, 'unit, 'tree, R> {
-        debug_assert!(tree.entry.is_some());
-        EntriesTreeNode { tree, depth }
-    }
+    ) -> EntriesTreeNode<'abbrev, 'unit, 'tree, R> { unreachable!() 
+
+
+}
 
     /// Returns the current entry in the tree.
-    pub fn entry(&self) -> &DebuggingInformationEntry<'abbrev, 'unit, R> {
-        // We never create a node without an entry.
-        self.tree.entry.as_ref().unwrap()
-    }
+    pub fn entry(&self) -> &DebuggingInformationEntry<'abbrev, 'unit, R> { unreachable!() 
+
+
+}
 
     /// Create an iterator for the children of the current entry.
     ///
     /// The current entry can no longer be accessed after creating the
     /// iterator.
-    pub fn children(self) -> EntriesTreeIter<'abbrev, 'unit, 'tree, R> {
-        EntriesTreeIter::new(self.tree, self.depth)
-    }
+    pub fn children(self) -> EntriesTreeIter<'abbrev, 'unit, 'tree, R> { unreachable!() 
+
+}
 }
 
 /// An iterator that allows traversal of the children of an
@@ -3021,27 +3021,27 @@ impl<'abbrev, 'unit, 'tree, R: Reader> EntriesTreeIter<'abbrev, 'unit, 'tree, R>
     fn new(
         tree: &'tree mut EntriesTree<'abbrev, 'unit, R>,
         depth: isize,
-    ) -> EntriesTreeIter<'abbrev, 'unit, 'tree, R> {
-        EntriesTreeIter {
-            tree,
-            depth,
-            empty: false,
-        }
-    }
+    ) -> EntriesTreeIter<'abbrev, 'unit, 'tree, R> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns an `EntriesTreeNode` for the next child entry.
     ///
     /// Returns `None` if there are no more children.
-    pub fn next<'me>(&'me mut self) -> Result<Option<EntriesTreeNode<'abbrev, 'unit, 'me, R>>> {
-        if self.empty {
-            Ok(None)
-        } else if self.tree.next(self.depth)? {
-            Ok(Some(EntriesTreeNode::new(self.tree, self.depth + 1)))
-        } else {
-            self.empty = true;
-            Ok(None)
-        }
-    }
+    pub fn next<'me>(&'me mut self) -> Result<Option<EntriesTreeNode<'abbrev, 'unit, 'me, R>>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parse a type unit header's unique type signature. Callers should handle

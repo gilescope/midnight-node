@@ -28,12 +28,12 @@ where
     Fut: Future,
     Fut::Output: Future,
 {
-    fn is_terminated(&self) -> bool {
-        match self {
-            Self::Empty => true,
-            _ => false,
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Fut> Future for Flatten<Fut, Fut::Output>
@@ -66,12 +66,12 @@ where
     Fut: Future,
     Fut::Output: Stream,
 {
-    fn is_terminated(&self) -> bool {
-        match self {
-            Self::Empty => true,
-            _ => false,
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Fut> Stream for Flatten<Fut, Fut::Output>
@@ -81,24 +81,24 @@ where
 {
     type Item = <Fut::Output as Stream>::Item;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        Poll::Ready(loop {
-            match self.as_mut().project() {
-                FlattenProj::First { f } => {
-                    let f = ready!(f.poll(cx));
-                    self.set(Self::Second { f });
-                }
-                FlattenProj::Second { f } => {
-                    let output = ready!(f.poll_next(cx));
-                    if output.is_none() {
-                        self.set(Self::Empty);
-                    }
-                    break output;
-                }
-                FlattenProj::Empty => break None,
-            }
-        })
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "sink")]
@@ -109,45 +109,45 @@ where
 {
     type Error = <Fut::Output as Sink<Item>>::Error;
 
-    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(loop {
-            match self.as_mut().project() {
-                FlattenProj::First { f } => {
-                    let f = ready!(f.poll(cx));
-                    self.set(Self::Second { f });
-                }
-                FlattenProj::Second { f } => {
-                    break ready!(f.poll_ready(cx));
-                }
-                FlattenProj::Empty => panic!("poll_ready called after eof"),
-            }
-        })
-    }
+    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, item: Item) -> Result<(), Self::Error> {
-        match self.project() {
-            FlattenProj::First { .. } => panic!("poll_ready not called first"),
-            FlattenProj::Second { f } => f.start_send(item),
-            FlattenProj::Empty => panic!("start_send called after eof"),
-        }
-    }
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        match self.project() {
-            FlattenProj::First { .. } => Poll::Ready(Ok(())),
-            FlattenProj::Second { f } => f.poll_flush(cx),
-            FlattenProj::Empty => panic!("poll_flush called after eof"),
-        }
-    }
 
-    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        let res = match self.as_mut().project() {
-            FlattenProj::Second { f } => f.poll_close(cx),
-            _ => Poll::Ready(Ok(())),
-        };
-        if res.is_ready() {
-            self.set(Self::Empty);
-        }
-        res
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn start_send(self: Pin<&mut Self>, item: Item) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+
+
+}
+
+    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

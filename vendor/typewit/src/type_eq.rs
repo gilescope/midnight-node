@@ -183,7 +183,7 @@ pub const fn type_eq<T: ?Sized>() -> TypeEq<T, T> {
 // two different type arguments in the `crate::type_eq` module.
 mod type_eq_ {
     use core::{
-        any::Any,
+        any::{Any, TypeId},
         marker::PhantomData,
     };
 

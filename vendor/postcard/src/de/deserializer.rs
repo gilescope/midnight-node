@@ -205,9 +205,9 @@ impl<'de, F: Flavor<'de>> de::Deserializer<'de> for &mut Deserializer<'de, F> {
     type Error = Error;
 
     #[inline]
-    fn is_human_readable(&self) -> bool {
-        false
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     // Postcard does not support structures not known at compile time
     #[inline]
@@ -393,21 +393,21 @@ impl<'de, F: Flavor<'de>> de::Deserializer<'de> for &mut Deserializer<'de, F> {
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let sz = self.try_take_varint_usize()?;
-        let bytes: &'de [u8] = self.flavor.try_take_n(sz)?;
-        visitor.visit_borrowed_bytes(bytes)
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let sz = self.try_take_varint_usize()?;
-        let bytes: &[u8] = self.flavor.try_take_n_temp(sz)?;
-        visitor.visit_bytes(bytes)
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value>

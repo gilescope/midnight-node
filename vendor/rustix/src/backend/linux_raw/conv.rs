@@ -101,8 +101,8 @@ pub(super) fn size_of<'a, T: Sized, Num: ArgNumber>() -> ArgReg<'a, Num> { unrea
 /// For passing pointers, use `void_star` or other functions which take a raw
 /// pointer instead of casting to `usize`, so that provenance is preserved.
 #[inline]
-pub(super) fn pass_usize<'a, Num: ArgNumber>(t: usize) -> ArgReg<'a, Num> {
-    raw_arg(t as *mut _)
+pub(super) fn pass_usize<'a, Num: ArgNumber>(t: usize) -> ArgReg<'a, Num> { unreachable!() 
+
 }
 
 impl<'a, Num: ArgNumber, T> From<*mut T> for ArgReg<'a, Num> {
@@ -122,10 +122,10 @@ impl<'a, Num: ArgNumber, T> From<*const T> for ArgReg<'a, Num> {
 
 impl<'a, Num: ArgNumber> From<&'a CStr> for ArgReg<'a, Num> {
     #[inline]
-    fn from(c: &'a CStr) -> Self {
-        let mut_ptr = c.as_ptr() as *mut u8;
-        raw_arg(mut_ptr.cast())
-    }
+    fn from(c: &'a CStr) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'a, Num: ArgNumber> From<Option<&'a CStr>> for ArgReg<'a, Num> {
@@ -144,12 +144,12 @@ impl<'a, Num: ArgNumber> From<Option<&'a CStr>> for ArgReg<'a, Num> {
 /// Pass a borrowed file-descriptor argument.
 impl<'a, Num: ArgNumber> From<BorrowedFd<'a>> for ArgReg<'a, Num> {
     #[inline]
-    fn from(fd: BorrowedFd<'a>) -> Self {
-        // SAFETY: `BorrowedFd` ensures that the file descriptor is valid, and
-        // the lifetime parameter on the resulting `ArgReg` ensures that the
-        // result is bounded by the `BorrowedFd`'s lifetime.
-        unsafe { raw_fd(fd.as_raw_fd()) }
-    }
+    fn from(fd: BorrowedFd<'a>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Pass a raw file-descriptor argument. Most users should use [`ArgReg::from`]
@@ -159,20 +159,20 @@ impl<'a, Num: ArgNumber> From<BorrowedFd<'a>> for ArgReg<'a, Num> {
 ///
 /// `fd` must be a valid open file descriptor.
 #[inline]
-pub(super) unsafe fn raw_fd<'a, Num: ArgNumber>(fd: RawFd) -> ArgReg<'a, Num> {
-    // Use `no_fd` when passing `-1` is intended.
-    #[cfg(feature = "fs")]
-    debug_assert!(fd == crate::fs::CWD.as_raw_fd() || fd == crate::fs::ABS.as_raw_fd() || fd >= 0);
+pub(super) unsafe fn raw_fd<'a, Num: ArgNumber>(fd: RawFd) -> ArgReg<'a, Num> { unreachable!() 
 
-    // Don't pass the `IORING_REGISTER_FILES_SKIP` sentry value this way.
-    #[cfg(feature = "io_uring")]
-    debug_assert_ne!(fd, crate::io_uring::IORING_REGISTER_FILES_SKIP.as_raw_fd());
 
-    // Linux doesn't look at the high bits beyond the `c_int`, so use
-    // zero-extension rather than sign-extension because it's a smaller
-    // instruction.
-    let fd: c::c_int = fd;
-    pass_usize(fd as c::c_uint as usize)
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Deliberately pass `-1` to a file-descriptor argument, for system calls
@@ -252,8 +252,8 @@ pub(super) fn c_int<'a, Num: ArgNumber>(i: c::c_int) -> ArgReg<'a, Num> { unreac
 
 /// Convert a `c_uint` into an `ArgReg`.
 #[inline]
-pub(super) fn c_uint<'a, Num: ArgNumber>(i: c::c_uint) -> ArgReg<'a, Num> {
-    pass_usize(i as usize)
+pub(super) fn c_uint<'a, Num: ArgNumber>(i: c::c_uint) -> ArgReg<'a, Num> { unreachable!() 
+
 }
 
 #[cfg(target_pointer_width = "64")]
@@ -882,8 +882,8 @@ impl<'a, Num: ArgNumber> From<crate::runtime::How> for ArgReg<'a, Num> {
 /// The caller must ensure that this is the return value of a syscall which
 /// just returns 0 on success.
 #[inline]
-pub(super) unsafe fn ret(raw: RetReg<R0>) -> io::Result<()> {
-    try_decode_void(raw)
+pub(super) unsafe fn ret(raw: RetReg<R0>) -> io::Result<()> { unreachable!() 
+
 }
 
 /// Convert a `usize` returned from a syscall that doesn't return on success.

@@ -94,32 +94,32 @@ where
 	const ID: Kind = *b"beefy:equivocati";
 	type Slot = Slot<N>;
 
-	fn offenders(&self) -> Vec<Offender> {
-		vec![self.offender.clone()]
-	}
+	fn offenders(&self) -> Vec<Offender> { unreachable!() 
 
-	fn session_index(&self) -> SessionIndex {
-		self.session_index
-	}
+}
 
-	fn validator_set_count(&self) -> u32 {
-		self.validator_set_count
-	}
+	fn session_index(&self) -> SessionIndex { unreachable!() 
 
-	fn slot(&self) -> Self::Slot {
-		self.slot
-	}
+}
 
-	fn slash_fraction(&self, offenders_count: u32) -> Perbill {
-		if let Some(slash_fraction) = self.maybe_slash_fraction {
-			return slash_fraction;
-		}
+	fn validator_set_count(&self) -> u32 { unreachable!() 
 
-		// `Perbill` type domain is [0, 1] by definition
-		// The formula is min((3k / n)^2, 1)
-		// where k = offenders_number and n = validators_number
-		Perbill::from_rational(3 * offenders_count, self.validator_set_count).square()
-	}
+}
+
+	fn slot(&self) -> Self::Slot { unreachable!() 
+
+}
+
+	fn slash_fraction(&self, offenders_count: u32) -> Perbill { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// BEEFY equivocation offence report system.
@@ -154,13 +154,13 @@ pub enum EquivocationEvidenceFor<T: Config> {
 }
 
 impl<T: Config> EquivocationEvidenceFor<T> {
-	fn equivocation_type(&self) -> u8 {
-		match self {
-			EquivocationEvidenceFor::DoubleVotingProof(..) => 1,
-			EquivocationEvidenceFor::ForkVotingProof(..) => 2,
-			EquivocationEvidenceFor::FutureBlockVotingProof(..) => 3,
-		}
-	}
+	fn equivocation_type(&self) -> u8 { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns the authority id of the equivocator.
 	fn offender_id(&self) -> &T::BeefyId {
@@ -208,94 +208,94 @@ impl<T: Config> EquivocationEvidenceFor<T> {
 	}
 
 	/// Returns the set id at which the equivocation occurred.
-	fn key_owner_proof(&self) -> &T::KeyOwnerProof {
-		match self {
-			EquivocationEvidenceFor::DoubleVotingProof(_, key_owner_proof) => key_owner_proof,
-			EquivocationEvidenceFor::ForkVotingProof(_, key_owner_proof) => key_owner_proof,
-			EquivocationEvidenceFor::FutureBlockVotingProof(_, key_owner_proof) => key_owner_proof,
-		}
-	}
+	fn key_owner_proof(&self) -> &T::KeyOwnerProof { unreachable!() 
+
+
+
+
+
+}
 
 	fn checked_offender<P>(&self) -> Option<P::IdentificationTuple>
 	where
 		P: KeyOwnerProofSystem<(KeyTypeId, T::BeefyId), Proof = T::KeyOwnerProof>,
-	{
-		let key = (BEEFY_KEY_TYPE, self.offender_id().clone());
-		P::check_proof(key, self.key_owner_proof().clone())
-	}
+	{ unreachable!() 
 
-	fn check_equivocation_proof(self) -> Result<(), Error<T>> {
-		match self {
-			EquivocationEvidenceFor::DoubleVotingProof(equivocation_proof, _) => {
-				// Validate equivocation proof (check votes are different and signatures are valid).
-				if !sp_consensus_beefy::check_double_voting_proof(&equivocation_proof) {
-					return Err(Error::<T>::InvalidDoubleVotingProof);
-				}
 
-				Ok(())
-			},
-			EquivocationEvidenceFor::ForkVotingProof(equivocation_proof, _) => {
-				let ForkVotingProof { vote, ancestry_proof, header } = equivocation_proof;
+}
 
-				if !<T::AncestryHelper as AncestryHelper<HeaderFor<T>>>::is_proof_optimal(
-					&ancestry_proof,
-				) {
-					return Err(Error::<T>::InvalidForkVotingProof);
-				}
+	fn check_equivocation_proof(self) -> Result<(), Error<T>> { unreachable!() 
 
-				let maybe_validation_context = <T::AncestryHelper as AncestryHelper<
-					HeaderFor<T>,
-				>>::extract_validation_context(header);
-				let validation_context = match maybe_validation_context {
-					Some(validation_context) => validation_context,
-					None => {
-						return Err(Error::<T>::InvalidForkVotingProof);
-					},
-				};
 
-				let is_non_canonical =
-					<T::AncestryHelper as AncestryHelper<HeaderFor<T>>>::is_non_canonical(
-						&vote.commitment,
-						ancestry_proof,
-						validation_context,
-					);
-				if !is_non_canonical {
-					return Err(Error::<T>::InvalidForkVotingProof);
-				}
 
-				let is_signature_valid =
-					check_commitment_signature(&vote.commitment, &vote.id, &vote.signature);
-				if !is_signature_valid {
-					return Err(Error::<T>::InvalidForkVotingProof);
-				}
 
-				Ok(())
-			},
-			EquivocationEvidenceFor::FutureBlockVotingProof(equivocation_proof, _) => {
-				let FutureBlockVotingProof { vote } = equivocation_proof;
-				// Check if the commitment actually targets a future block
-				if vote.commitment.block_number < frame_system::Pallet::<T>::block_number() {
-					return Err(Error::<T>::InvalidFutureBlockVotingProof);
-				}
 
-				let is_signature_valid =
-					check_commitment_signature(&vote.commitment, &vote.id, &vote.signature);
-				if !is_signature_valid {
-					return Err(Error::<T>::InvalidFutureBlockVotingProof);
-				}
 
-				Ok(())
-			},
-		}
-	}
 
-	fn slash_fraction(&self) -> Option<Perbill> {
-		match self {
-			EquivocationEvidenceFor::DoubleVotingProof(_, _) => None,
-			EquivocationEvidenceFor::ForkVotingProof(_, _) |
-			EquivocationEvidenceFor::FutureBlockVotingProof(_, _) => Some(Perbill::from_percent(50)),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn slash_fraction(&self) -> Option<Perbill> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, R, P, L> OffenceReportSystem<Option<T::AccountId>, EquivocationEvidenceFor<T>>
@@ -313,77 +313,77 @@ where
 {
 	type Longevity = L;
 
-	fn publish_evidence(evidence: EquivocationEvidenceFor<T>) -> Result<(), ()> {
-		use frame_system::offchain::SubmitTransaction;
+	fn publish_evidence(evidence: EquivocationEvidenceFor<T>) -> Result<(), ()> { unreachable!() 
 
-		let call: Call<T> = evidence.into();
-		let xt = T::create_bare(call.into());
-		let res = SubmitTransaction::<T, Call<T>>::submit_transaction(xt);
-		match res {
-			Ok(_) => info!(target: LOG_TARGET, "Submitted equivocation report."),
-			Err(e) => error!(target: LOG_TARGET, "Error submitting equivocation report: {:?}", e),
-		}
-		res
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	fn check_evidence(
 		evidence: EquivocationEvidenceFor<T>,
-	) -> Result<(), TransactionValidityError> {
-		let offender = evidence.checked_offender::<P>().ok_or(InvalidTransaction::BadProof)?;
+	) -> Result<(), TransactionValidityError> { unreachable!() 
 
-		// Check if the offence has already been reported, and if so then we can discard the report.
-		let slot = Slot {
-			set_id: evidence.set_id(),
-			round: *evidence.round_number(),
-			equivocation_type: evidence.equivocation_type(),
-		};
-		if R::is_known_offence(&[offender], &slot) {
-			Err(InvalidTransaction::Stale.into())
-		} else {
-			Ok(())
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn process_evidence(
 		reporter: Option<T::AccountId>,
 		evidence: EquivocationEvidenceFor<T>,
-	) -> Result<(), DispatchError> {
-		let maybe_slash_fraction = evidence.slash_fraction();
-		let reporter = reporter.or_else(|| pallet_authorship::Pallet::<T>::author());
+	) -> Result<(), DispatchError> { unreachable!() 
 
-		// We check the equivocation within the context of its set id (and associated session).
-		let set_id = evidence.set_id();
-		let set_id_session_index = crate::SetIdSession::<T>::get(set_id)
-			.ok_or(Error::<T>::InvalidEquivocationProofSessionMember)?;
 
-		// Check that the session id for the membership proof is within the bounds
-		// of the set id reported in the equivocation.
-		let key_owner_proof = evidence.key_owner_proof();
-		let validator_count = key_owner_proof.validator_count();
-		let session_index = key_owner_proof.session();
-		if session_index != set_id_session_index {
-			return Err(Error::<T>::InvalidEquivocationProofSession.into());
-		}
 
-		// Validate the key ownership proof extracting the id of the offender.
-		let offender =
-			evidence.checked_offender::<P>().ok_or(Error::<T>::InvalidKeyOwnershipProof)?;
 
-		let round = *evidence.round_number();
-		let equivocation_type = evidence.equivocation_type();
 
-		evidence.check_equivocation_proof()?;
 
-		let offence = EquivocationOffence {
-			slot: Slot { set_id, round, equivocation_type },
-			session_index,
-			validator_set_count: validator_count,
-			offender,
-			maybe_slash_fraction,
-		};
-		R::report_offence(reporter.into_iter().collect(), offence)
-			.map_err(|_| Error::<T>::DuplicateOffenceReport.into())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Methods for the `ValidateUnsigned` implementation:

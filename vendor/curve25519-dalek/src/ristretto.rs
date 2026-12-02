@@ -219,9 +219,9 @@ use crate::traits::{MultiscalarMul, VartimeMultiscalarMul, VartimePrecomputedMul
 pub struct CompressedRistretto(pub [u8; 32]);
 
 impl ConstantTimeEq for CompressedRistretto {
-    fn ct_eq(&self, other: &CompressedRistretto) -> Choice {
-        self.as_bytes().ct_eq(other.as_bytes())
-    }
+    fn ct_eq(&self, other: &CompressedRistretto) -> Choice { unreachable!() 
+
+}
 }
 
 impl CompressedRistretto {
@@ -241,9 +241,9 @@ impl CompressedRistretto {
     ///
     /// Returns [`TryFromSliceError`] if the input `bytes` slice does not have
     /// a length of 32.
-    pub fn from_slice(bytes: &[u8]) -> Result<CompressedRistretto, TryFromSliceError> {
-        bytes.try_into().map(CompressedRistretto)
-    }
+    pub fn from_slice(bytes: &[u8]) -> Result<CompressedRistretto, TryFromSliceError> { unreachable!() 
+
+}
 
     /// Attempt to decompress to an `RistrettoPoint`.
     ///
@@ -334,23 +334,23 @@ mod decompress {
 }
 
 impl Identity for CompressedRistretto {
-    fn identity() -> CompressedRistretto {
-        CompressedRistretto([0u8; 32])
-    }
+    fn identity() -> CompressedRistretto { unreachable!() 
+
+}
 }
 
 impl Default for CompressedRistretto {
-    fn default() -> CompressedRistretto {
-        CompressedRistretto::identity()
-    }
+    fn default() -> CompressedRistretto { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for CompressedRistretto {
     type Error = TryFromSliceError;
 
-    fn try_from(slice: &[u8]) -> Result<CompressedRistretto, TryFromSliceError> {
-        Self::from_slice(slice)
-    }
+    fn try_from(slice: &[u8]) -> Result<CompressedRistretto, TryFromSliceError> { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -371,14 +371,14 @@ impl Serialize for RistrettoPoint {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use serde::ser::SerializeTuple;
-        let mut tup = serializer.serialize_tuple(32)?;
-        for byte in self.compress().as_bytes().iter() {
-            tup.serialize_element(byte)?;
-        }
-        tup.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -386,14 +386,14 @@ impl Serialize for CompressedRistretto {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use serde::ser::SerializeTuple;
-        let mut tup = serializer.serialize_tuple(32)?;
-        for byte in self.as_bytes().iter() {
-            tup.serialize_element(byte)?;
-        }
-        tup.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -401,35 +401,35 @@ impl<'de> Deserialize<'de> for RistrettoPoint {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct RistrettoPointVisitor;
+    { unreachable!() 
 
-        impl<'de> Visitor<'de> for RistrettoPointVisitor {
-            type Value = RistrettoPoint;
 
-            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-                formatter.write_str("a valid point in Ristretto format")
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<RistrettoPoint, A::Error>
-            where
-                A: serde::de::SeqAccess<'de>,
-            {
-                let mut bytes = [0u8; 32];
-                #[allow(clippy::needless_range_loop)]
-                for i in 0..32 {
-                    bytes[i] = seq
-                        .next_element()?
-                        .ok_or_else(|| serde::de::Error::invalid_length(i, &"expected 32 bytes"))?;
-                }
-                CompressedRistretto(bytes)
-                    .decompress()
-                    .ok_or_else(|| serde::de::Error::custom("decompression failed"))
-            }
-        }
 
-        deserializer.deserialize_tuple(32, RistrettoPointVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -437,33 +437,33 @@ impl<'de> Deserialize<'de> for CompressedRistretto {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct CompressedRistrettoVisitor;
+    { unreachable!() 
 
-        impl<'de> Visitor<'de> for CompressedRistrettoVisitor {
-            type Value = CompressedRistretto;
 
-            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-                formatter.write_str("32 bytes of data")
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<CompressedRistretto, A::Error>
-            where
-                A: serde::de::SeqAccess<'de>,
-            {
-                let mut bytes = [0u8; 32];
-                #[allow(clippy::needless_range_loop)]
-                for i in 0..32 {
-                    bytes[i] = seq
-                        .next_element()?
-                        .ok_or_else(|| serde::de::Error::invalid_length(i, &"expected 32 bytes"))?;
-                }
-                Ok(CompressedRistretto(bytes))
-            }
-        }
 
-        deserializer.deserialize_tuple(32, CompressedRistrettoVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -553,97 +553,97 @@ impl RistrettoPoint {
     pub fn double_and_compress_batch<'a, I>(points: I) -> Vec<CompressedRistretto>
     where
         I: IntoIterator<Item = &'a RistrettoPoint>,
-    {
-        #[derive(Copy, Clone, Debug)]
-        struct BatchCompressState {
-            e: FieldElement,
-            f: FieldElement,
-            g: FieldElement,
-            h: FieldElement,
-            eg: FieldElement,
-            fh: FieldElement,
-        }
+    { unreachable!() 
 
-        impl BatchCompressState {
-            fn efgh(&self) -> FieldElement {
-                &self.eg * &self.fh
-            }
-        }
 
-        impl<'a> From<&'a RistrettoPoint> for BatchCompressState {
-            #[rustfmt::skip] // keep alignment of explanatory comments
-            fn from(P: &'a RistrettoPoint) -> BatchCompressState {
-                let XX = P.0.X.square();
-                let YY = P.0.Y.square();
-                let ZZ = P.0.Z.square();
-                let dTT = &P.0.T.square() * &constants::EDWARDS_D;
 
-                let e = &P.0.X * &(&P.0.Y + &P.0.Y); // = 2*X*Y
-                let f = &ZZ + &dTT;                  // = Z^2 + d*T^2
-                let g = &YY + &XX;                   // = Y^2 - a*X^2
-                let h = &ZZ - &dTT;                  // = Z^2 - d*T^2
 
-                let eg = &e * &g;
-                let fh = &f * &h;
 
-                BatchCompressState{ e, f, g, h, eg, fh }
-            }
-        }
 
-        let states: Vec<BatchCompressState> =
-            points.into_iter().map(BatchCompressState::from).collect();
 
-        let mut invs: Vec<FieldElement> = states.iter().map(|state| state.efgh()).collect();
 
-        FieldElement::batch_invert(&mut invs[..]);
 
-        states
-            .iter()
-            .zip(invs.iter())
-            .map(|(state, inv): (&BatchCompressState, &FieldElement)| {
-                let Zinv = &state.eg * inv;
-                let Tinv = &state.fh * inv;
 
-                let mut magic = constants::INVSQRT_A_MINUS_D;
 
-                let negcheck1 = (&state.eg * &Zinv).is_negative();
 
-                let mut e = state.e;
-                let mut g = state.g;
-                let mut h = state.h;
 
-                let minus_e = -&e;
-                let f_times_sqrta = &state.f * &constants::SQRT_M1;
 
-                e.conditional_assign(&state.g, negcheck1);
-                g.conditional_assign(&minus_e, negcheck1);
-                h.conditional_assign(&f_times_sqrta, negcheck1);
 
-                magic.conditional_assign(&constants::SQRT_M1, negcheck1);
 
-                let negcheck2 = (&(&h * &e) * &Zinv).is_negative();
 
-                g.conditional_negate(negcheck2);
 
-                let mut s = &(&h - &g) * &(&magic * &(&g * &Tinv));
 
-                let s_is_negative = s.is_negative();
-                s.conditional_negate(s_is_negative);
 
-                CompressedRistretto(s.as_bytes())
-            })
-            .collect()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the coset self + E\[4\], for debugging.
-    fn coset4(&self) -> [EdwardsPoint; 4] {
-        [
-            self.0,
-            self.0 + constants::EIGHT_TORSION[2],
-            self.0 + constants::EIGHT_TORSION[4],
-            self.0 + constants::EIGHT_TORSION[6],
-        ]
-    }
+    fn coset4(&self) -> [EdwardsPoint; 4] { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Computes the Ristretto Elligator map. This is the
     /// [`MAP`](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-ristretto255-decaf448-04#section-4.3.4)
@@ -749,11 +749,11 @@ impl RistrettoPoint {
     pub fn hash_from_bytes<D>(input: &[u8]) -> RistrettoPoint
     where
         D: Digest<OutputSize = U64> + Default,
-    {
-        let mut hash = D::default();
-        hash.update(input);
-        RistrettoPoint::from_hash(hash)
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "digest")]
     /// Construct a `RistrettoPoint` from an existing `Digest` instance.
@@ -764,14 +764,14 @@ impl RistrettoPoint {
     pub fn from_hash<D>(hash: D) -> RistrettoPoint
     where
         D: Digest<OutputSize = U64> + Default,
-    {
-        // dealing with generic arrays is clumsy, until const generics land
-        let output = hash.finalize();
-        let mut output_bytes = [0u8; 64];
-        output_bytes.copy_from_slice(output.as_slice());
+    { unreachable!() 
 
-        RistrettoPoint::from_uniform_bytes(&output_bytes)
-    }
+
+
+
+
+
+}
 
     /// Construct a `RistrettoPoint` from 64 bytes of data.
     ///
@@ -810,9 +810,9 @@ impl Identity for RistrettoPoint {
 }
 
 impl Default for RistrettoPoint {
-    fn default() -> RistrettoPoint {
-        RistrettoPoint::identity()
-    }
+    fn default() -> RistrettoPoint { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -820,9 +820,9 @@ impl Default for RistrettoPoint {
 // ------------------------------------------------------------------------
 
 impl PartialEq for RistrettoPoint {
-    fn eq(&self, other: &RistrettoPoint) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &RistrettoPoint) -> bool { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for RistrettoPoint {
@@ -863,9 +863,9 @@ define_add_variants!(
 );
 
 impl<'b> AddAssign<&'b RistrettoPoint> for RistrettoPoint {
-    fn add_assign(&mut self, _rhs: &RistrettoPoint) {
-        *self = (self as &RistrettoPoint) + _rhs;
-    }
+    fn add_assign(&mut self, _rhs: &RistrettoPoint) { unreachable!() 
+
+}
 }
 
 define_add_assign_variants!(LHS = RistrettoPoint, RHS = RistrettoPoint);
@@ -873,9 +873,9 @@ define_add_assign_variants!(LHS = RistrettoPoint, RHS = RistrettoPoint);
 impl<'a, 'b> Sub<&'b RistrettoPoint> for &'a RistrettoPoint {
     type Output = RistrettoPoint;
 
-    fn sub(self, other: &'b RistrettoPoint) -> RistrettoPoint {
-        RistrettoPoint(self.0 - other.0)
-    }
+    fn sub(self, other: &'b RistrettoPoint) -> RistrettoPoint { unreachable!() 
+
+}
 }
 
 define_sub_variants!(
@@ -885,9 +885,9 @@ define_sub_variants!(
 );
 
 impl<'b> SubAssign<&'b RistrettoPoint> for RistrettoPoint {
-    fn sub_assign(&mut self, _rhs: &RistrettoPoint) {
-        *self = (self as &RistrettoPoint) - _rhs;
-    }
+    fn sub_assign(&mut self, _rhs: &RistrettoPoint) { unreachable!() 
+
+}
 }
 
 define_sub_assign_variants!(LHS = RistrettoPoint, RHS = RistrettoPoint);
@@ -899,9 +899,9 @@ where
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        iter.fold(RistrettoPoint::identity(), |acc, item| acc + item.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a> Neg for &'a RistrettoPoint {
@@ -915,24 +915,24 @@ impl<'a> Neg for &'a RistrettoPoint {
 impl Neg for RistrettoPoint {
     type Output = RistrettoPoint;
 
-    fn neg(self) -> RistrettoPoint {
-        -&self
-    }
+    fn neg(self) -> RistrettoPoint { unreachable!() 
+
+}
 }
 
 impl<'b> MulAssign<&'b Scalar> for RistrettoPoint {
-    fn mul_assign(&mut self, scalar: &'b Scalar) {
-        let result = (self as &RistrettoPoint) * scalar;
-        *self = result;
-    }
+    fn mul_assign(&mut self, scalar: &'b Scalar) { unreachable!() 
+
+
+}
 }
 
 impl<'a, 'b> Mul<&'b Scalar> for &'a RistrettoPoint {
     type Output = RistrettoPoint;
     /// Scalar multiplication: compute `scalar * self`.
-    fn mul(self, scalar: &'b Scalar) -> RistrettoPoint {
-        RistrettoPoint(self.0 * scalar)
-    }
+    fn mul(self, scalar: &'b Scalar) -> RistrettoPoint { unreachable!() 
+
+}
 }
 
 impl<'a, 'b> Mul<&'b RistrettoPoint> for &'a Scalar {
@@ -949,17 +949,17 @@ impl RistrettoPoint {
     ///
     /// Uses precomputed basepoint tables when the `precomputed-tables` feature
     /// is enabled, trading off increased code size for ~4x better performance.
-    pub fn mul_base(scalar: &Scalar) -> Self {
-        #[cfg(not(feature = "precomputed-tables"))]
-        {
-            scalar * constants::RISTRETTO_BASEPOINT_POINT
-        }
+    pub fn mul_base(scalar: &Scalar) -> Self { unreachable!() 
 
-        #[cfg(feature = "precomputed-tables")]
-        {
-            scalar * constants::RISTRETTO_BASEPOINT_TABLE
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 define_mul_assign_variants!(LHS = RistrettoPoint, RHS = Scalar);
@@ -984,10 +984,10 @@ impl MultiscalarMul for RistrettoPoint {
         I::Item: Borrow<Scalar>,
         J: IntoIterator,
         J::Item: Borrow<RistrettoPoint>,
-    {
-        let extended_points = points.into_iter().map(|P| P.borrow().0);
-        RistrettoPoint(EdwardsPoint::multiscalar_mul(scalars, extended_points))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1021,11 +1021,11 @@ impl VartimePrecomputedMultiscalarMul for VartimeRistrettoPrecomputation {
     where
         I: IntoIterator,
         I::Item: Borrow<Self::Point>,
-    {
-        Self(crate::backend::VartimePrecomputedStraus::new(
-            static_points.into_iter().map(|P| P.borrow().0),
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn optional_mixed_multiscalar_mul<I, J, K>(
         &self,
@@ -1039,15 +1039,15 @@ impl VartimePrecomputedMultiscalarMul for VartimeRistrettoPrecomputation {
         J: IntoIterator,
         J::Item: Borrow<Scalar>,
         K: IntoIterator<Item = Option<Self::Point>>,
-    {
-        self.0
-            .optional_mixed_multiscalar_mul(
-                static_scalars,
-                dynamic_scalars,
-                dynamic_points.into_iter().map(|P_opt| P_opt.map(|P| P.0)),
-            )
-            .map(RistrettoPoint)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl RistrettoPoint {
@@ -1085,9 +1085,9 @@ pub struct RistrettoBasepointTable(pub(crate) EdwardsBasepointTable);
 impl<'a, 'b> Mul<&'b Scalar> for &'a RistrettoBasepointTable {
     type Output = RistrettoPoint;
 
-    fn mul(self, scalar: &'b Scalar) -> RistrettoPoint {
-        RistrettoPoint(&self.0 * scalar)
-    }
+    fn mul(self, scalar: &'b Scalar) -> RistrettoPoint { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "precomputed-tables")]
@@ -1102,14 +1102,14 @@ impl<'a, 'b> Mul<&'a RistrettoBasepointTable> for &'b Scalar {
 #[cfg(feature = "precomputed-tables")]
 impl RistrettoBasepointTable {
     /// Create a precomputed table of multiples of the given `basepoint`.
-    pub fn create(basepoint: &RistrettoPoint) -> RistrettoBasepointTable {
-        RistrettoBasepointTable(EdwardsBasepointTable::create(&basepoint.0))
-    }
+    pub fn create(basepoint: &RistrettoPoint) -> RistrettoBasepointTable { unreachable!() 
+
+}
 
     /// Get the basepoint for this table as a `RistrettoPoint`.
-    pub fn basepoint(&self) -> RistrettoPoint {
-        RistrettoPoint(self.0.basepoint())
-    }
+    pub fn basepoint(&self) -> RistrettoPoint { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -1145,9 +1145,9 @@ impl ConditionallySelectable for RistrettoPoint {
         a: &RistrettoPoint,
         b: &RistrettoPoint,
         choice: Choice,
-    ) -> RistrettoPoint {
-        RistrettoPoint(EdwardsPoint::conditional_select(&a.0, &b.0, choice))
-    }
+    ) -> RistrettoPoint { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -1155,20 +1155,20 @@ impl ConditionallySelectable for RistrettoPoint {
 // ------------------------------------------------------------------------
 
 impl Debug for CompressedRistretto {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "CompressedRistretto: {:?}", self.as_bytes())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl Debug for RistrettoPoint {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let coset = self.coset4();
-        write!(
-            f,
-            "RistrettoPoint: coset \n{:?}\n{:?}\n{:?}\n{:?}",
-            coset[0], coset[1], coset[2], coset[3]
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -1181,53 +1181,53 @@ impl Debug for RistrettoPoint {
 impl group::Group for RistrettoPoint {
     type Scalar = Scalar;
 
-    fn random(mut rng: impl RngCore) -> Self {
-        // NOTE: this is duplicated due to different `rng` bounds
-        let mut uniform_bytes = [0u8; 64];
-        rng.fill_bytes(&mut uniform_bytes);
-        RistrettoPoint::from_uniform_bytes(&uniform_bytes)
-    }
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-    fn identity() -> Self {
-        Identity::identity()
-    }
 
-    fn generator() -> Self {
-        constants::RISTRETTO_BASEPOINT_POINT
-    }
 
-    fn is_identity(&self) -> Choice {
-        self.ct_eq(&Identity::identity())
-    }
 
-    fn double(&self) -> Self {
-        self + self
-    }
+}
+
+    fn identity() -> Self { unreachable!() 
+
+}
+
+    fn generator() -> Self { unreachable!() 
+
+}
+
+    fn is_identity(&self) -> Choice { unreachable!() 
+
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
 impl GroupEncoding for RistrettoPoint {
     type Repr = [u8; 32];
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        let (s_encoding_is_canonical, s_is_negative, s) =
-            decompress::step_1(&CompressedRistretto(*bytes));
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-        let s_is_valid = s_encoding_is_canonical & !s_is_negative;
 
-        let (ok, t_is_negative, y_is_zero, res) = decompress::step_2(s);
 
-        CtOption::new(res, s_is_valid & ok & !t_is_negative & !y_is_zero)
-    }
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        // Just use the checked API; the checks we could skip aren't expensive.
-        Self::from_bytes(bytes)
-    }
 
-    fn to_bytes(&self) -> Self::Repr {
-        self.compress().to_bytes()
-    }
+
+
+
+}
+
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1238,17 +1238,17 @@ impl PrimeGroup for RistrettoPoint {}
 impl CofactorGroup for RistrettoPoint {
     type Subgroup = Self;
 
-    fn clear_cofactor(&self) -> Self::Subgroup {
-        *self
-    }
+    fn clear_cofactor(&self) -> Self::Subgroup { unreachable!() 
 
-    fn into_subgroup(self) -> CtOption<Self::Subgroup> {
-        CtOption::new(self, Choice::from(1))
-    }
+}
 
-    fn is_torsion_free(&self) -> Choice {
-        Choice::from(1)
-    }
+    fn into_subgroup(self) -> CtOption<Self::Subgroup> { unreachable!() 
+
+}
+
+    fn is_torsion_free(&self) -> Choice { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -1257,16 +1257,16 @@ impl CofactorGroup for RistrettoPoint {
 
 #[cfg(feature = "zeroize")]
 impl Zeroize for CompressedRistretto {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl Zeroize for RistrettoPoint {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------

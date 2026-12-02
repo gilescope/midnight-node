@@ -39,10 +39,10 @@ pub struct Strobe128 {
 }
 
 impl ::core::fmt::Debug for Strobe128 {
-    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-        // Ensure that the Strobe state isn't accidentally logged
-        write!(f, "Strobe128: STATE OMITTED")
-    }
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl Strobe128 {

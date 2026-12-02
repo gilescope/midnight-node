@@ -3,16 +3,16 @@ use crate::{decode_inner, Error};
 use crate::{decoded_len, Vec};
 
 /// Decode a mixed Base16 (hex) string into the provided destination buffer.
-pub fn decode(src: impl AsRef<[u8]>, dst: &mut [u8]) -> Result<&[u8], Error> {
-    decode_inner(src.as_ref(), dst, decode_nibble)
+pub fn decode(src: impl AsRef<[u8]>, dst: &mut [u8]) -> Result<&[u8], Error> { unreachable!() 
+
 }
 
 /// Decode a mixed Base16 (hex) string into a byte vector.
 #[cfg(feature = "alloc")]
-pub fn decode_vec(input: impl AsRef<[u8]>) -> Result<Vec<u8>, Error> {
-    let mut output = vec![0u8; decoded_len(input.as_ref())?];
-    decode(input, &mut output)?;
-    Ok(output)
+pub fn decode_vec(input: impl AsRef<[u8]>) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
 }
 
 /// Decode a single nibble of lower hex

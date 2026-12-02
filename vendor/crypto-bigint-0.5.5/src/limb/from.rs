@@ -32,23 +32,23 @@ impl Limb {
 
 impl From<u8> for Limb {
     #[inline]
-    fn from(n: u8) -> Limb {
-        Limb(n.into())
-    }
+    fn from(n: u8) -> Limb { unreachable!() 
+
+}
 }
 
 impl From<u16> for Limb {
     #[inline]
-    fn from(n: u16) -> Limb {
-        Limb(n.into())
-    }
+    fn from(n: u16) -> Limb { unreachable!() 
+
+}
 }
 
 impl From<u32> for Limb {
     #[inline]
-    fn from(n: u32) -> Limb {
-        Limb(n.into())
-    }
+    fn from(n: u32) -> Limb { unreachable!() 
+
+}
 }
 
 #[cfg(target_pointer_width = "64")]
@@ -61,14 +61,14 @@ impl From<u64> for Limb {
 
 impl From<Limb> for Word {
     #[inline]
-    fn from(limb: Limb) -> Word {
-        limb.0
-    }
+    fn from(limb: Limb) -> Word { unreachable!() 
+
+}
 }
 
 impl From<Limb> for WideWord {
     #[inline]
-    fn from(limb: Limb) -> WideWord {
-        limb.0.into()
-    }
+    fn from(limb: Limb) -> WideWord { unreachable!() 
+
+}
 }

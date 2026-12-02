@@ -20,11 +20,11 @@
 use crate::RngCore;
 
 /// Implement `next_u64` via `next_u32`, little-endian order.
-pub fn next_u64_via_u32<R: RngCore + ?Sized>(rng: &mut R) -> u64 {
-    // Use LE; we explicitly generate one value before the next.
-    let x = u64::from(rng.next_u32());
-    let y = u64::from(rng.next_u32());
-    (y << 32) | x
+pub fn next_u64_via_u32<R: RngCore + ?Sized>(rng: &mut R) -> u64 { unreachable!() 
+
+
+
+
 }
 
 /// Implement `fill_bytes` via `next_u64` and `next_u32`, little-endian order.
@@ -33,22 +33,22 @@ pub fn next_u64_via_u32<R: RngCore + ?Sized>(rng: &mut R) -> u64 {
 /// integers. That is why this method mostly uses `next_u64`, and only when
 /// there are 4 or less bytes remaining at the end of the slice it uses
 /// `next_u32` once.
-pub fn fill_bytes_via_next<R: RngCore + ?Sized>(rng: &mut R, dest: &mut [u8]) {
-    let mut left = dest;
-    while left.len() >= 8 {
-        let (l, r) = { left }.split_at_mut(8);
-        left = r;
-        let chunk: [u8; 8] = rng.next_u64().to_le_bytes();
-        l.copy_from_slice(&chunk);
-    }
-    let n = left.len();
-    if n > 4 {
-        let chunk: [u8; 8] = rng.next_u64().to_le_bytes();
-        left.copy_from_slice(&chunk[..n]);
-    } else if n > 0 {
-        let chunk: [u8; 4] = rng.next_u32().to_le_bytes();
-        left.copy_from_slice(&chunk[..n]);
-    }
+pub fn fill_bytes_via_next<R: RngCore + ?Sized>(rng: &mut R, dest: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(crate) trait Observable: Copy {
@@ -58,9 +58,9 @@ pub(crate) trait Observable: Copy {
 impl Observable for u32 {
     type Bytes = [u8; 4];
 
-    fn to_le_bytes(self) -> Self::Bytes {
-        Self::to_le_bytes(self)
-    }
+    fn to_le_bytes(self) -> Self::Bytes { unreachable!() 
+
+}
 }
 impl Observable for u64 {
     type Bytes = [u8; 8];
@@ -75,29 +75,29 @@ impl Observable for u64 {
 /// Returns `(n, byte_len)`. `src[..n]` is consumed,
 /// `dest[..byte_len]` is filled. `src[n..]` and `dest[byte_len..]` are left
 /// unaltered.
-pub(crate) fn fill_via_chunks<T: Observable>(src: &[T], dest: &mut [u8]) -> (usize, usize) {
-    let size = core::mem::size_of::<T>();
+pub(crate) fn fill_via_chunks<T: Observable>(src: &[T], dest: &mut [u8]) -> (usize, usize) { unreachable!() 
 
-    // Always use little endian for portability of results.
 
-    let mut dest = dest.chunks_exact_mut(size);
-    let mut src = src.iter();
 
-    let zipped = dest.by_ref().zip(src.by_ref());
-    let num_chunks = zipped.len();
-    zipped.for_each(|(dest, src)| dest.copy_from_slice(src.to_le_bytes().as_ref()));
 
-    let byte_len = num_chunks * size;
-    if let Some(src) = src.next() {
-        // We have consumed all full chunks of dest, but not src.
-        let dest = dest.into_remainder();
-        let n = dest.len();
-        if n > 0 {
-            dest.copy_from_slice(&src.to_le_bytes().as_ref()[..n]);
-            return (num_chunks + 1, byte_len + n);
-        }
-    }
-    (num_chunks, byte_len)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Implement `fill_bytes` by reading chunks from the output buffer of a block

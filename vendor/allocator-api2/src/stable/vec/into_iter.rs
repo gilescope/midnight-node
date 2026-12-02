@@ -36,9 +36,9 @@ pub struct IntoIter<T, A: Allocator = Global> {
 }
 
 impl<T: fmt::Debug, A: Allocator> fmt::Debug for IntoIter<T, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("IntoIter").field(&self.as_slice()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, A: Allocator> IntoIter<T, A> {
@@ -53,9 +53,9 @@ impl<T, A: Allocator> IntoIter<T, A> {
     /// let _ = into_iter.next().unwrap();
     /// assert_eq!(into_iter.as_slice(), &['b', 'c']);
     /// ```
-    pub fn as_slice(&self) -> &[T] {
-        unsafe { slice::from_raw_parts(self.ptr, self.len()) }
-    }
+    pub fn as_slice(&self) -> &[T] { unreachable!() 
+
+}
 
     /// Returns the remaining items of this iterator as a mutable slice.
     ///
@@ -70,9 +70,9 @@ impl<T, A: Allocator> IntoIter<T, A> {
     /// assert_eq!(into_iter.next().unwrap(), 'b');
     /// assert_eq!(into_iter.next().unwrap(), 'z');
     /// ```
-    pub fn as_mut_slice(&mut self) -> &mut [T] {
-        unsafe { &mut *self.as_raw_mut_slice() }
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [T] { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying allocator.
     #[inline(always)]
@@ -80,15 +80,15 @@ impl<T, A: Allocator> IntoIter<T, A> {
         &self.alloc
     }
 
-    fn as_raw_mut_slice(&mut self) -> *mut [T] {
-        ptr::slice_from_raw_parts_mut(self.ptr as *mut T, self.len())
-    }
+    fn as_raw_mut_slice(&mut self) -> *mut [T] { unreachable!() 
+
+}
 }
 
 impl<T, A: Allocator> AsRef<[T]> for IntoIter<T, A> {
-    fn as_ref(&self) -> &[T] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 unsafe impl<T: Send, A: Allocator + Send> Send for IntoIter<T, A> {}
@@ -159,33 +159,33 @@ impl<T, A: Allocator> FusedIterator for IntoIter<T, A> {}
 
 #[cfg(not(no_global_oom_handling))]
 impl<T: Clone, A: Allocator + Clone> Clone for IntoIter<T, A> {
-    fn clone(&self) -> Self {
-        let mut vec = Vec::<T, A>::with_capacity_in(self.len(), (*self.alloc).clone());
-        vec.extend(self.as_slice().iter().cloned());
-        vec.into_iter()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, A: Allocator> Drop for IntoIter<T, A> {
-    fn drop(&mut self) {
-        struct DropGuard<'a, T, A: Allocator>(&'a mut IntoIter<T, A>);
+    fn drop(&mut self) { unreachable!() 
 
-        impl<T, A: Allocator> Drop for DropGuard<'_, T, A> {
-            fn drop(&mut self) {
-                unsafe {
-                    // `IntoIter::alloc` is not used anymore after this and will be dropped by RawVec
-                    let alloc = ManuallyDrop::take(&mut self.0.alloc);
-                    // RawVec handles deallocation
-                    let _ = RawVec::from_raw_parts_in(self.0.buf.as_ptr(), self.0.cap, alloc);
-                }
-            }
-        }
 
-        let guard = DropGuard(self);
-        // destroy the remaining elements
-        unsafe {
-            ptr::drop_in_place(guard.0.as_raw_mut_slice());
-        }
-        // now `guard` will be dropped and do the rest
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

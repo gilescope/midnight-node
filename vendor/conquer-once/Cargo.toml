@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "conquer-once"
 version = "0.4.0"
@@ -45,3 +45,6 @@ default-features = false
 [features]
 default = ["std"]
 std = []
+
+[lib]
+path = "src/lib.rs"

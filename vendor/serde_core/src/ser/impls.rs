@@ -63,9 +63,9 @@ impl<'a> Serialize for fmt::Arguments<'a> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.collect_str(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -77,9 +77,9 @@ impl Serialize for CStr {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(self.to_bytes())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", all(not(no_core_cstr), feature = "alloc")))]
@@ -89,9 +89,9 @@ impl Serialize for CString {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(self.to_bytes())
-    }
+    { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -135,9 +135,9 @@ impl<T> Serialize for [T; 0] {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        tri!(serializer.serialize_tuple(0)).end()
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! array_impls {
@@ -251,13 +251,13 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use super::SerializeStruct;
-        let mut state = tri!(serializer.serialize_struct("Range", 2));
-        tri!(state.serialize_field("start", &self.start));
-        tri!(state.serialize_field("end", &self.end));
-        state.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -269,12 +269,12 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use super::SerializeStruct;
-        let mut state = tri!(serializer.serialize_struct("RangeFrom", 1));
-        tri!(state.serialize_field("start", &self.start));
-        state.end()
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -286,13 +286,13 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use super::SerializeStruct;
-        let mut state = tri!(serializer.serialize_struct("RangeInclusive", 2));
-        tri!(state.serialize_field("start", &self.start()));
-        tri!(state.serialize_field("end", &self.end()));
-        state.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -304,12 +304,12 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use super::SerializeStruct;
-        let mut state = tri!(serializer.serialize_struct("RangeTo", 1));
-        tri!(state.serialize_field("end", &self.end));
-        state.end()
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -321,17 +321,17 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match *self {
-            Bound::Unbounded => serializer.serialize_unit_variant("Bound", 0, "Unbounded"),
-            Bound::Included(ref value) => {
-                serializer.serialize_newtype_variant("Bound", 1, "Included", value)
-            }
-            Bound::Excluded(ref value) => {
-                serializer.serialize_newtype_variant("Bound", 2, "Excluded", value)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -352,9 +352,9 @@ impl Serialize for ! {
     fn serialize<S>(&self, _serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        *self
-    }
+    { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -540,9 +540,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.upgrade().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// This impl requires the [`"rc"`] Cargo feature of Serde.
@@ -560,9 +560,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.upgrade().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -604,9 +604,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.get().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> Serialize for RefCell<T>
@@ -616,12 +616,12 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match self.try_borrow() {
-            Ok(value) => value.serialize(serializer),
-            Err(_) => Err(S::Error::custom("already mutably borrowed")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -633,12 +633,12 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match self.lock() {
-            Ok(locked) => locked.serialize(serializer),
-            Err(_) => Err(S::Error::custom("lock poison error while serializing")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -650,12 +650,12 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match self.read() {
-            Ok(locked) => locked.serialize(serializer),
-            Err(_) => Err(S::Error::custom("lock poison error while serializing")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -670,14 +670,14 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match *self {
-            Result::Ok(ref value) => serializer.serialize_newtype_variant("Result", 0, "Ok", value),
-            Result::Err(ref value) => {
-                serializer.serialize_newtype_variant("Result", 1, "Err", value)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -703,17 +703,17 @@ impl Serialize for SystemTime {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use super::SerializeStruct;
-        let duration_since_epoch = match self.duration_since(UNIX_EPOCH) {
-            Ok(duration_since_epoch) => duration_since_epoch,
-            Err(_) => return Err(S::Error::custom("SystemTime must be later than UNIX_EPOCH")),
-        };
-        let mut state = tri!(serializer.serialize_struct("SystemTime", 2));
-        tri!(state.serialize_field("secs_since_epoch", &duration_since_epoch.as_secs()));
-        tri!(state.serialize_field("nanos_since_epoch", &duration_since_epoch.subsec_nanos()));
-        state.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -737,23 +737,23 @@ impl Serialize for net::IpAddr {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        if serializer.is_human_readable() {
-            match *self {
-                net::IpAddr::V4(ref a) => a.serialize(serializer),
-                net::IpAddr::V6(ref a) => a.serialize(serializer),
-            }
-        } else {
-            match *self {
-                net::IpAddr::V4(ref a) => {
-                    serializer.serialize_newtype_variant("IpAddr", 0, "V4", a)
-                }
-                net::IpAddr::V6(ref a) => {
-                    serializer.serialize_newtype_variant("IpAddr", 1, "V6", a)
-                }
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", not(no_core_net)))]
@@ -766,23 +766,23 @@ const DEC_DIGITS_LUT: &[u8] = b"\
 
 #[cfg(any(feature = "std", not(no_core_net)))]
 #[inline]
-fn format_u8(mut n: u8, out: &mut [u8]) -> usize {
-    if n >= 100 {
-        let d1 = ((n % 100) << 1) as usize;
-        n /= 100;
-        out[0] = b'0' + n;
-        out[1] = DEC_DIGITS_LUT[d1];
-        out[2] = DEC_DIGITS_LUT[d1 + 1];
-        3
-    } else if n >= 10 {
-        let d1 = (n << 1) as usize;
-        out[0] = DEC_DIGITS_LUT[d1];
-        out[1] = DEC_DIGITS_LUT[d1 + 1];
-        2
-    } else {
-        out[0] = b'0' + n;
-        1
-    }
+fn format_u8(mut n: u8, out: &mut [u8]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(any(feature = "std", not(no_core_net)))]
@@ -807,23 +807,23 @@ impl Serialize for net::Ipv4Addr {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        if serializer.is_human_readable() {
-            const MAX_LEN: usize = 15;
-            debug_assert_eq!(MAX_LEN, "101.102.103.104".len());
-            let mut buf = [b'.'; MAX_LEN];
-            let mut written = format_u8(self.octets()[0], &mut buf);
-            for oct in &self.octets()[1..] {
-                // Skip over delimiters that we initialized buf with
-                written += format_u8(*oct, &mut buf[written + 1..]) + 1;
-            }
-            // Safety: We've only written ASCII bytes to the buffer, so it is valid UTF-8
-            let buf = unsafe { str::from_utf8_unchecked(&buf[..written]) };
-            serializer.serialize_str(buf)
-        } else {
-            self.octets().serialize(serializer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", not(no_core_net)))]
@@ -831,15 +831,15 @@ impl Serialize for net::Ipv6Addr {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        if serializer.is_human_readable() {
-            const MAX_LEN: usize = 39;
-            debug_assert_eq!(MAX_LEN, "1001:1002:1003:1004:1005:1006:1007:1008".len());
-            serialize_display_bounded_length!(self, MAX_LEN, serializer)
-        } else {
-            self.octets().serialize(serializer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", not(no_core_net)))]
@@ -847,23 +847,23 @@ impl Serialize for net::SocketAddr {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        if serializer.is_human_readable() {
-            match *self {
-                net::SocketAddr::V4(ref addr) => addr.serialize(serializer),
-                net::SocketAddr::V6(ref addr) => addr.serialize(serializer),
-            }
-        } else {
-            match *self {
-                net::SocketAddr::V4(ref addr) => {
-                    serializer.serialize_newtype_variant("SocketAddr", 0, "V4", addr)
-                }
-                net::SocketAddr::V6(ref addr) => {
-                    serializer.serialize_newtype_variant("SocketAddr", 1, "V6", addr)
-                }
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", not(no_core_net)))]
@@ -871,15 +871,15 @@ impl Serialize for net::SocketAddrV4 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        if serializer.is_human_readable() {
-            const MAX_LEN: usize = 21;
-            debug_assert_eq!(MAX_LEN, "101.102.103.104:65000".len());
-            serialize_display_bounded_length!(self, MAX_LEN, serializer)
-        } else {
-            (self.ip(), self.port()).serialize(serializer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", not(no_core_net)))]
@@ -887,18 +887,18 @@ impl Serialize for net::SocketAddrV6 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        if serializer.is_human_readable() {
-            const MAX_LEN: usize = 58;
-            debug_assert_eq!(
-                MAX_LEN,
-                "[1001:1002:1003:1004:1005:1006:1007:1008%4294967295]:65000".len()
-            );
-            serialize_display_bounded_length!(self, MAX_LEN, serializer)
-        } else {
-            (self.ip(), self.port()).serialize(serializer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -909,12 +909,12 @@ impl Serialize for Path {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match self.to_str() {
-            Some(s) => s.serialize(serializer),
-            None => Err(Error::custom("path contains invalid UTF-8 characters")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -923,9 +923,9 @@ impl Serialize for PathBuf {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.as_path().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "std", any(unix, windows)))]
@@ -972,9 +972,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(not(no_core_num_saturating))]
@@ -986,9 +986,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> Serialize for Reverse<T>
@@ -999,9 +999,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////

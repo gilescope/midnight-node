@@ -87,13 +87,13 @@ impl Display for CheckFailures {
 
 impl Metric {
 	/// The category of the metric.
-	pub fn category(&self) -> &'static str {
-		match self {
-			Self::Sr25519Verify | Self::Blake2256 | Self::Blake2256Parallel { .. } => "CPU",
-			Self::MemCopy => "Memory",
-			Self::DiskSeqWrite | Self::DiskRndWrite => "Disk",
-		}
-	}
+	pub fn category(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
 
 	/// The name of the metric. It is always prefixed by the `self.category()`.
 	pub fn name(&self) -> Cow<'static, str> {
@@ -152,9 +152,9 @@ impl Throughput {
 }
 
 	/// [`Self`] as number of byte/s.
-	pub fn as_bytes(&self) -> f64 {
-		self.0
-	}
+	pub fn as_bytes(&self) -> f64 { unreachable!() 
+
+}
 
 	/// [`Self`] as number of kibibyte/s.
 	pub fn as_kibs(&self) -> f64 {
@@ -345,12 +345,12 @@ fn clobber_slice<T>(slice: &mut [T]) {
 }
 
 #[inline(never)]
-fn clobber_value<T>(input: &mut T) {
-	// Look into `clobber_slice` for a comment.
-	unsafe {
-		let value = std::ptr::read_volatile(input);
-		std::ptr::write_volatile(input, value);
-	}
+fn clobber_value<T>(input: &mut T) { unreachable!() 
+
+
+
+
+
 }
 
 /// A default [`ExecutionLimit`] that can be used to call [`benchmark_cpu`].
@@ -627,38 +627,38 @@ pub fn benchmark_disk_random_writes(
 ///
 /// Returns the throughput in B/s by convention.
 /// The values are rather small (0.4-0.8) so it is advised to convert them into KB/s.
-pub fn benchmark_sr25519_verify(limit: ExecutionLimit) -> Throughput {
-	const INPUT_SIZE: usize = 32;
-	const ITERATION_SIZE: usize = 2048;
-	let pair = sr25519::Pair::from_string("//Alice", None).unwrap();
+pub fn benchmark_sr25519_verify(limit: ExecutionLimit) -> Throughput { unreachable!() 
 
-	let mut rng = rng();
-	let mut msgs = Vec::new();
-	let mut sigs = Vec::new();
 
-	for _ in 0..ITERATION_SIZE {
-		let mut msg = vec![0u8; INPUT_SIZE];
-		rng.fill_bytes(&mut msg[..]);
 
-		sigs.push(pair.sign(&msg));
-		msgs.push(msg);
-	}
 
-	let run = || -> Result<(), String> {
-		for (sig, msg) in sigs.iter().zip(msgs.iter()) {
-			let mut ok = sr25519_verify(&sig, &msg[..], &pair.public());
-			clobber_value(&mut ok);
-		}
-		Ok(())
-	};
-	benchmark(
-		"sr25519 verification score",
-		INPUT_SIZE * ITERATION_SIZE,
-		limit.max_iterations(),
-		limit.max_duration(),
-		run,
-	)
-	.expect("sr25519 verification cannot fail; qed")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Benchmarks the hardware and returns the results of those benchmarks.

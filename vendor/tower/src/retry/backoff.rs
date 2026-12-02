@@ -132,7 +132,24 @@ where
 }
 
 impl<R: Rng> ExponentialBackoff<R> {
-    
+    fn base(&self) -> time::Duration { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    /// Returns a random, uniform duration on `[0, base*self.jitter]` no greater
+    /// than `self.max`.
+    fn jitter(&mut self, base: time::Duration) -> time::Duration { unreachable!() 
 
 
 
@@ -147,24 +164,7 @@ impl<R: Rng> ExponentialBackoff<R> {
 
 
 
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
 }
 
 impl<R> Backoff for ExponentialBackoff<R>

@@ -59,321 +59,321 @@ pub trait TargetMatcher {
 }
 
 impl TargetMatcher for targ::TargetInfo {
-    fn matches(&self, tp: &TargetPredicate) -> bool {
-        use TargetPredicate::{
-            Abi, Arch, Endian, Env, Family, HasAtomic, Os, Panic, PointerWidth, Vendor,
-        };
+    fn matches(&self, tp: &TargetPredicate) -> bool { unreachable!() 
 
-        match tp {
-            // The ABI is allowed to be an empty string
-            Abi(abi) => match &self.abi {
-                Some(a) => abi == a,
-                None => abi.0.is_empty(),
-            },
-            Arch(a) => a == &self.arch,
-            Endian(end) => *end == self.endian,
-            // The environment is allowed to be an empty string
-            Env(env) => match &self.env {
-                Some(e) => env == e,
-                None => env.0.is_empty(),
-            },
-            Family(fam) => self.families.contains(fam),
-            HasAtomic(has_atomic) => self.has_atomics.contains(*has_atomic),
-            Os(os) => match &self.os {
-                Some(self_os) => os == self_os,
-                // os = "none" means it should be matched against None. Note that this is different
-                // from "env" above.
-                None => os.as_str() == "none",
-            },
-            PointerWidth(w) => *w == self.pointer_width,
-            Vendor(ven) => match &self.vendor {
-                Some(v) => ven == v,
-                None => ven == &targ::Vendor::unknown,
-            },
-            Panic(panic) => &self.panic == panic,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "targets")]
 impl TargetMatcher for target_lexicon::Triple {
     #[allow(clippy::cognitive_complexity)]
     #[allow(clippy::match_same_arms)]
-    fn matches(&self, tp: &TargetPredicate) -> bool {
-        use target_lexicon::*;
-        use TargetPredicate::{
-            Abi, Arch, Endian, Env, Family, HasAtomic, Os, Panic, PointerWidth, Vendor,
-        };
+    fn matches(&self, tp: &TargetPredicate) -> bool { unreachable!() 
 
-        match tp {
-            Abi(_) => {
-                // `target_abi` is unstable. Assume false for this.
-                false
-            }
-            Arch(arch) => {
-                if arch == &targ::Arch::x86 {
-                    matches!(self.architecture, Architecture::X86_32(_))
-                } else if arch == &targ::Arch::wasm32 {
-                    self.architecture == Architecture::Wasm32
-                        || self.architecture == Architecture::Asmjs
-                } else if arch == &targ::Arch::arm {
-                    matches!(self.architecture, Architecture::Arm(_))
-                } else if arch == &targ::Arch::bpf {
-                    self.architecture == Architecture::Bpfeb
-                        || self.architecture == Architecture::Bpfel
-                } else if arch == &targ::Arch::x86_64 {
-                    self.architecture == Architecture::X86_64
-                        || self.architecture == Architecture::X86_64h
-                } else if arch == &targ::Arch::mips32r6 {
-                    matches!(
-                        self.architecture,
-                        Architecture::Mips32(
-                            Mips32Architecture::Mipsisa32r6 | Mips32Architecture::Mipsisa32r6el
-                        )
-                    )
-                } else if arch == &targ::Arch::mips64r6 {
-                    matches!(
-                        self.architecture,
-                        Architecture::Mips64(
-                            Mips64Architecture::Mipsisa64r6 | Mips64Architecture::Mipsisa64r6el
-                        )
-                    )
-                } else {
-                    match arch.0.parse::<Architecture>() {
-                        Ok(a) => match (self.architecture, a) {
-                            (Architecture::Aarch64(_), Architecture::Aarch64(_))
-                            | (Architecture::Mips32(_), Architecture::Mips32(_))
-                            | (Architecture::Mips64(_), Architecture::Mips64(_))
-                            | (Architecture::Powerpc64le, Architecture::Powerpc64)
-                            | (Architecture::Riscv32(_), Architecture::Riscv32(_))
-                            | (Architecture::Riscv64(_), Architecture::Riscv64(_))
-                            | (Architecture::Sparcv9, Architecture::Sparc64) => true,
-                            (a, b) => a == b,
-                        },
-                        Err(_) => false,
-                    }
-                }
-            }
-            Endian(end) => match self.architecture.endianness() {
-                Ok(endian) => matches!(
-                    (end, endian),
-                    (crate::targets::Endian::little, Endianness::Little)
-                        | (crate::targets::Endian::big, Endianness::Big)
-                ),
 
-                Err(_) => false,
-            },
-            Env(env) => {
-                // The environment is implied by some operating systems
-                match self.operating_system {
-                    OperatingSystem::Redox => env == &targ::Env::relibc,
-                    OperatingSystem::VxWorks => env == &targ::Env::gnu,
-                    OperatingSystem::Freebsd => match self.architecture {
-                        Architecture::Arm(ArmArchitecture::Armv6 | ArmArchitecture::Armv7) => {
-                            env == &targ::Env::gnueabihf
-                        }
-                        _ => env.0.is_empty(),
-                    },
-                    OperatingSystem::Netbsd => match self.architecture {
-                        Architecture::Arm(ArmArchitecture::Armv6 | ArmArchitecture::Armv7) => {
-                            env == &targ::Env::eabihf
-                        }
-                        _ => env.0.is_empty(),
-                    },
-                    OperatingSystem::None_
-                    | OperatingSystem::Cloudabi
-                    | OperatingSystem::Hermit
-                    | OperatingSystem::Ios => match self.environment {
-                        Environment::LinuxKernel => env == &targ::Env::gnu,
-                        _ => env.0.is_empty(),
-                    },
-                    _ => {
-                        if env.0.is_empty() {
-                            matches!(
-                                self.environment,
-                                Environment::Unknown
-                                    | Environment::Android
-                                    | Environment::Softfloat
-                                    | Environment::Androideabi
-                                    | Environment::Eabi
-                                    | Environment::Eabihf
-                                    | Environment::Sim
-                            )
-                        } else {
-                            match env.0.parse::<Environment>() {
-                                Ok(e) => {
-                                    // Rustc shortens multiple "gnu*" environments to just "gnu"
-                                    if env == &targ::Env::gnu {
-                                        match self.environment {
-                                            Environment::Gnu
-                                            | Environment::Gnuabi64
-                                            | Environment::Gnueabi
-                                            | Environment::Gnuspe
-                                            | Environment::Gnux32
-                                            | Environment::GnuIlp32
-                                            | Environment::Gnueabihf
-                                            | Environment::GnuLlvm => true,
-                                            // Rust 1.49.0 changed all android targets to have the
-                                            // gnu environment
-                                            Environment::Android | Environment::Androideabi
-                                                if self.operating_system
-                                                    == OperatingSystem::Linux =>
-                                            {
-                                                true
-                                            }
-                                            Environment::Kernel => {
-                                                self.operating_system == OperatingSystem::Linux
-                                            }
-                                            _ => false,
-                                        }
-                                    } else if env == &targ::Env::musl {
-                                        matches!(
-                                            self.environment,
-                                            Environment::Musl
-                                                | Environment::Musleabi
-                                                | Environment::Musleabihf
-                                                | Environment::Muslabi64
-                                        )
-                                    } else if env == &targ::Env::uclibc {
-                                        matches!(
-                                            self.environment,
-                                            Environment::Uclibc
-                                                | Environment::Uclibceabi
-                                                | Environment::Uclibceabihf
-                                        )
-                                    } else if env == &targ::Env::newlib {
-                                        matches!(
-                                            self.operating_system,
-                                            OperatingSystem::Horizon | OperatingSystem::Espidf
-                                        )
-                                    } else {
-                                        self.environment == e
-                                    }
-                                }
-                                Err(_) => false,
-                            }
-                        }
-                    }
-                }
-            }
-            Family(fam) => {
-                use OperatingSystem::{
-                    Aix, AmdHsa, Bitrig, Cloudabi, Cuda, Darwin, Dragonfly, Emscripten, Espidf,
-                    Freebsd, Fuchsia, Haiku, Hermit, Horizon, Illumos, Ios, L4re, Linux, MacOSX,
-                    Nebulet, Netbsd, None_, Openbsd, Redox, Solaris, Tvos, Uefi, Unknown, VxWorks,
-                    Wasi, Watchos, Windows,
-                };
-                match self.operating_system {
-                    AmdHsa | Bitrig | Cloudabi | Cuda | Hermit | Nebulet | None_ | Uefi => false,
-                    Aix
-                    | Darwin
-                    | Dragonfly
-                    | Espidf
-                    | Freebsd
-                    | Fuchsia
-                    | Haiku
-                    | Illumos
-                    | Ios
-                    | L4re
-                    | MacOSX { .. }
-                    | Horizon
-                    | Netbsd
-                    | Openbsd
-                    | Redox
-                    | Solaris
-                    | Tvos
-                    | VxWorks
-                    | Watchos => fam == &crate::targets::Family::unix,
-                    Emscripten => {
-                        match self.architecture {
-                            // asmjs, wasm32 and wasm64 are part of both the wasm and unix families
-                            Architecture::Asmjs | Architecture::Wasm32 => {
-                                fam == &crate::targets::Family::wasm
-                                    || fam == &crate::targets::Family::unix
-                            }
-                            _ => false,
-                        }
-                    }
-                    Unknown => {
-                        // asmjs, wasm32 and wasm64 are part of the wasm family.
-                        match self.architecture {
-                            Architecture::Asmjs | Architecture::Wasm32 | Architecture::Wasm64 => {
-                                fam == &crate::targets::Family::wasm
-                            }
-                            _ => false,
-                        }
-                    }
-                    Linux => {
-                        // The 'kernel' environment is treated specially as not-unix
-                        if self.environment != Environment::Kernel {
-                            fam == &crate::targets::Family::unix
-                        } else {
-                            false
-                        }
-                    }
-                    Wasi => fam == &crate::targets::Family::wasm,
-                    Windows => fam == &crate::targets::Family::windows,
-                    // I really dislike non-exhaustive :(
-                    _ => false,
-                }
-            }
-            HasAtomic(_) => {
-                // atomic support depends on both the architecture and the OS. Assume false for
-                // this.
-                false
-            }
-            Os(os) => match os.0.parse::<OperatingSystem>() {
-                Ok(o) => match self.environment {
-                    Environment::HermitKernel => os == &targ::Os::hermit,
-                    _ => self.operating_system == o,
-                },
-                Err(_) => {
-                    // Handle special case for darwin/macos, where the triple is
-                    // "darwin", but rustc identifies the OS as "macos"
-                    if os == &targ::Os::macos && self.operating_system == OperatingSystem::Darwin {
-                        true
-                    } else {
-                        // For android, the os is still linux, but the environment is android
-                        os == &targ::Os::android
-                            && self.operating_system == OperatingSystem::Linux
-                            && (self.environment == Environment::Android
-                                || self.environment == Environment::Androideabi)
-                    }
-                }
-            },
-            Panic(_) => {
-                // panic support depends on the OS. Assume false for this.
-                false
-            }
-            Vendor(ven) => match ven.0.parse::<target_lexicon::Vendor>() {
-                Ok(v) => {
-                    if self.vendor == v {
-                        true
-                    } else if let target_lexicon::Vendor::Custom(custom) = &self.vendor {
-                        custom.as_str() == "esp" && v == target_lexicon::Vendor::Espressif
-                    } else {
-                        false
-                    }
-                }
-                Err(_) => false,
-            },
-            PointerWidth(pw) => {
-                // The gnux32 environment is a special case, where it has an
-                // x86_64 architecture, but a 32-bit pointer width
-                if !matches!(
-                    self.environment,
-                    Environment::Gnux32 | Environment::GnuIlp32
-                ) {
-                    *pw == match self.pointer_width() {
-                        Ok(pw) => pw.bits(),
-                        Err(_) => return false,
-                    }
-                } else {
-                    *pw == 32
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TargetPredicate {
@@ -399,9 +399,9 @@ impl TargetPredicate {
     pub fn matches<T>(&self, target: &T) -> bool
     where
         T: TargetMatcher,
-    {
-        target.matches(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -675,9 +675,9 @@ impl Expression {
 /// );
 /// ```
 impl PartialEq for Expression {
-    fn eq(&self, other: &Self) -> bool {
-        self.original.eq(&other.original)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// A propositional logic used to evaluate `Expression` instances.
@@ -735,41 +735,41 @@ impl Logic for bool {
 /// [Wikipedia](https://en.wikipedia.org/wiki/Three-valued_logic#Kleene_and_Priest_logics).
 impl Logic for Option<bool> {
     #[inline]
-    fn top() -> Self {
-        Some(true)
-    }
+    fn top() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn bottom() -> Self {
-        Some(false)
-    }
+    fn bottom() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn and(self, other: Self) -> Self {
-        match (self, other) {
-            // If either is false, the expression is false.
-            (Some(false), _) | (_, Some(false)) => Some(false),
-            // If both are true, the expression is true.
-            (Some(true), Some(true)) => Some(true),
-            // One or both are unknown -- the result is unknown.
-            _ => None,
-        }
-    }
+    fn and(self, other: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn or(self, other: Self) -> Self {
-        match (self, other) {
-            // If either is true, the expression is true.
-            (Some(true), _) | (_, Some(true)) => Some(true),
-            // If both are false, the expression is false.
-            (Some(false), Some(false)) => Some(false),
-            // One or both are unknown -- the result is unknown.
-            _ => None,
-        }
-    }
+    fn or(self, other: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn not(self) -> Self {
-        self.map(|v| !v)
-    }
+    fn not(self) -> Self { unreachable!() 
+
+}
 }

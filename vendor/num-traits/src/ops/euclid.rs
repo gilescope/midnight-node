@@ -64,9 +64,9 @@ pub trait Euclid: Sized + Div<Self, Output = Self> + Rem<Self, Output = Self> {
     ///
     /// assert_eq!((div, rem), Euclid::div_rem_euclid(&x, &y));
     /// ```
-    fn div_rem_euclid(&self, v: &Self) -> (Self, Self) {
-        (self.div_euclid(v), self.rem_euclid(v))
-    }
+    fn div_rem_euclid(&self, v: &Self) -> (Self, Self) { unreachable!() 
+
+}
 }
 
 macro_rules! euclid_forward_impl {
@@ -94,45 +94,45 @@ euclid_forward_impl!(f32 f64);
 #[cfg(not(feature = "std"))]
 impl Euclid for f32 {
     #[inline]
-    fn div_euclid(&self, v: &f32) -> f32 {
-        let q = <f32 as crate::float::FloatCore>::trunc(self / v);
-        if self % v < 0.0 {
-            return if *v > 0.0 { q - 1.0 } else { q + 1.0 };
-        }
-        q
-    }
+    fn div_euclid(&self, v: &f32) -> f32 { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn rem_euclid(&self, v: &f32) -> f32 {
-        let r = self % v;
-        if r < 0.0 {
-            r + <f32 as crate::float::FloatCore>::abs(*v)
-        } else {
-            r
-        }
-    }
+    fn rem_euclid(&self, v: &f32) -> f32 { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(feature = "std"))]
 impl Euclid for f64 {
     #[inline]
-    fn div_euclid(&self, v: &f64) -> f64 {
-        let q = <f64 as crate::float::FloatCore>::trunc(self / v);
-        if self % v < 0.0 {
-            return if *v > 0.0 { q - 1.0 } else { q + 1.0 };
-        }
-        q
-    }
+    fn div_euclid(&self, v: &f64) -> f64 { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn rem_euclid(&self, v: &f64) -> f64 {
-        let r = self % v;
-        if r < 0.0 {
-            r + <f64 as crate::float::FloatCore>::abs(*v)
-        } else {
-            r
-        }
-    }
+    fn rem_euclid(&self, v: &f64) -> f64 { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub trait CheckedEuclid: Euclid {
@@ -160,9 +160,9 @@ pub trait CheckedEuclid: Euclid {
     ///
     /// assert_eq!(Some((div.unwrap(), rem.unwrap())), CheckedEuclid::checked_div_rem_euclid(&x, &y));
     /// ```
-    fn checked_div_rem_euclid(&self, v: &Self) -> Option<(Self, Self)> {
-        Some((self.checked_div_euclid(v)?, self.checked_rem_euclid(v)?))
-    }
+    fn checked_div_rem_euclid(&self, v: &Self) -> Option<(Self, Self)> { unreachable!() 
+
+}
 }
 
 macro_rules! checked_euclid_forward_impl {

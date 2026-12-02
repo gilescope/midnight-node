@@ -47,19 +47,19 @@ pub struct Export<'a> {
 }
 
 impl<'a> FromReader<'a> for Export<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        Ok(Export {
-            name: reader.read_string()?,
-            kind: reader.read()?,
-            index: reader.read_var_u32()?,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> FromReader<'a> for ExternalKind {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let offset = reader.original_position();
-        let byte = reader.read_u8()?;
-        BinaryReader::external_kind_from_byte(byte, offset)
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+}
 }

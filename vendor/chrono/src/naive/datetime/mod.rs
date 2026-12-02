@@ -1024,9 +1024,9 @@ impl Datelike for NaiveDateTime {
     /// assert_eq!(dt.month0(), 8);
     /// ```
     #[inline]
-    fn month0(&self) -> u32 {
-        self.date.month0()
-    }
+    fn month0(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the day of month starting from 1.
     ///
@@ -1122,9 +1122,9 @@ impl Datelike for NaiveDateTime {
     /// assert_eq!(dt.weekday(), Weekday::Fri);
     /// ```
     #[inline]
-    fn weekday(&self) -> Weekday {
-        self.date.weekday()
-    }
+    fn weekday(&self) -> Weekday { unreachable!() 
+
+}
 
     #[inline]
     fn iso_week(&self) -> IsoWeek { unreachable!() 
@@ -2131,32 +2131,32 @@ impl fmt::Display for NaiveDateTime {
 impl str::FromStr for NaiveDateTime {
     type Err = ParseError;
 
-    fn from_str(s: &str) -> ParseResult<NaiveDateTime> {
-        const ITEMS: &[Item<'static>] = &[
-            Item::Numeric(Numeric::Year, Pad::Zero),
-            Item::Space(""),
-            Item::Literal("-"),
-            Item::Numeric(Numeric::Month, Pad::Zero),
-            Item::Space(""),
-            Item::Literal("-"),
-            Item::Numeric(Numeric::Day, Pad::Zero),
-            Item::Space(""),
-            Item::Literal("T"), // XXX shouldn't this be case-insensitive?
-            Item::Numeric(Numeric::Hour, Pad::Zero),
-            Item::Space(""),
-            Item::Literal(":"),
-            Item::Numeric(Numeric::Minute, Pad::Zero),
-            Item::Space(""),
-            Item::Literal(":"),
-            Item::Numeric(Numeric::Second, Pad::Zero),
-            Item::Fixed(Fixed::Nanosecond),
-            Item::Space(""),
-        ];
+    fn from_str(s: &str) -> ParseResult<NaiveDateTime> { unreachable!() 
 
-        let mut parsed = Parsed::new();
-        parse(&mut parsed, s, ITEMS.iter())?;
-        parsed.to_naive_datetime_with_offset(0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The default value for a NaiveDateTime is 1st of January 1970 at 00:00:00.

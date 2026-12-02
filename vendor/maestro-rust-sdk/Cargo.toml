@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "maestro-rust-sdk"
 version = "1.2.5"
 authors = ["Maestro Team <support@gomaestro.org"]
-build = false
 exclude = [
     ".github",
     ".vscode",
@@ -37,7 +36,6 @@ repository = "https://github.com/maestro-org/rust-sdk"
 
 [lib]
 name = "maestro_rust_sdk"
-path = "src/lib.rs"
 
 [dependencies.chrono]
 version = "0.4"

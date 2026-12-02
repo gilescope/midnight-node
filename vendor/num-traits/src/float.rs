@@ -168,9 +168,9 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// ```
     #[inline]
     #[allow(clippy::eq_op)]
-    fn is_nan(self) -> bool {
-        self != self
-    }
+    fn is_nan(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the number is infinite.
     ///
@@ -192,9 +192,9 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(0.0f64, false);
     /// ```
     #[inline]
-    fn is_infinite(self) -> bool {
-        self == Self::infinity() || self == Self::neg_infinity()
-    }
+    fn is_infinite(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the number is neither infinite or NaN.
     ///
@@ -215,9 +215,9 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(f64::NAN, false);
     /// ```
     #[inline]
-    fn is_finite(self) -> bool {
-        !(self.is_nan() || self.is_infinite())
-    }
+    fn is_finite(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the number is neither zero, infinite, subnormal or NaN.
     ///
@@ -238,9 +238,9 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(0.0f64, false);
     /// ```
     #[inline]
-    fn is_normal(self) -> bool {
-        self.classify() == FpCategory::Normal
-    }
+    fn is_normal(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the number is [subnormal].
     ///
@@ -264,9 +264,9 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// ```
     /// [subnormal]: https://en.wikipedia.org/wiki/Subnormal_number
     #[inline]
-    fn is_subnormal(self) -> bool {
-        self.classify() == FpCategory::Subnormal
-    }
+    fn is_subnormal(self) -> bool { unreachable!() 
+
+}
 
     /// Returns the floating point category of the number. If only one property
     /// is going to be tested, it is generally faster to use the specific
@@ -315,16 +315,16 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(f64::MIN, f64::MIN);
     /// ```
     #[inline]
-    fn floor(self) -> Self {
-        let f = self.fract();
-        if f.is_nan() || f.is_zero() {
-            self
-        } else if self < Self::zero() {
-            self - f - Self::one()
-        } else {
-            self - f
-        }
-    }
+    fn floor(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the smallest integer greater than or equal to a number.
     ///
@@ -349,16 +349,16 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(f64::MIN, f64::MIN);
     /// ```
     #[inline]
-    fn ceil(self) -> Self {
-        let f = self.fract();
-        if f.is_nan() || f.is_zero() {
-            self
-        } else if self > Self::zero() {
-            self - f + Self::one()
-        } else {
-            self - f
-        }
-    }
+    fn ceil(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the nearest integer to a number. Round half-way cases away from `0.0`.
     ///
@@ -382,24 +382,24 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(f64::MIN, f64::MIN);
     /// ```
     #[inline]
-    fn round(self) -> Self {
-        let one = Self::one();
-        let h = Self::from(0.5).expect("Unable to cast from 0.5");
-        let f = self.fract();
-        if f.is_nan() || f.is_zero() {
-            self
-        } else if self > Self::zero() {
-            if f < h {
-                self - f
-            } else {
-                self - f + one
-            }
-        } else if -f < h {
-            self - f
-        } else {
-            self - f - one
-        }
-    }
+    fn round(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the integer part of a number.
     ///
@@ -424,14 +424,14 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(f64::MIN, f64::MIN);
     /// ```
     #[inline]
-    fn trunc(self) -> Self {
-        let f = self.fract();
-        if f.is_nan() {
-            self
-        } else {
-            self - f
-        }
-    }
+    fn trunc(self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the fractional part of a number.
     ///
@@ -456,13 +456,13 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(f64::MIN, 0.0);
     /// ```
     #[inline]
-    fn fract(self) -> Self {
-        if self.is_zero() {
-            Self::zero()
-        } else {
-            self % Self::one()
-        }
-    }
+    fn fract(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Computes the absolute value of `self`. Returns `FloatCore::nan()` if the
     /// number is `FloatCore::nan()`.
@@ -485,15 +485,15 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(f64::MIN, f64::MAX);
     /// ```
     #[inline]
-    fn abs(self) -> Self {
-        if self.is_sign_positive() {
-            return self;
-        }
-        if self.is_sign_negative() {
-            return -self;
-        }
-        Self::nan()
-    }
+    fn abs(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns a number that represents the sign of `self`.
     ///
@@ -519,15 +519,15 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(f64::MIN, -1.0);
     /// ```
     #[inline]
-    fn signum(self) -> Self {
-        if self.is_nan() {
-            Self::nan()
-        } else if self.is_sign_negative() {
-            -Self::one()
-        } else {
-            Self::one()
-        }
-    }
+    fn signum(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if `self` is positive, including `+0.0` and
     /// `FloatCore::infinity()`, and `FloatCore::nan()`.
@@ -552,9 +552,9 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(-f64::NAN, false);
     /// ```
     #[inline]
-    fn is_sign_positive(self) -> bool {
-        !self.is_sign_negative()
-    }
+    fn is_sign_positive(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if `self` is negative, including `-0.0` and
     /// `FloatCore::neg_infinity()`, and `-FloatCore::nan()`.
@@ -579,10 +579,10 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(-f64::NAN, true);
     /// ```
     #[inline]
-    fn is_sign_negative(self) -> bool {
-        let (_, _, sign) = self.integer_decode();
-        sign < 0
-    }
+    fn is_sign_negative(self) -> bool { unreachable!() 
+
+
+}
 
     /// Returns the minimum of the two numbers.
     ///
@@ -604,19 +604,19 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(1.0f64, f64::NAN, 1.0);
     /// ```
     #[inline]
-    fn min(self, other: Self) -> Self {
-        if self.is_nan() {
-            return other;
-        }
-        if other.is_nan() {
-            return self;
-        }
-        if self < other {
-            self
-        } else {
-            other
-        }
-    }
+    fn min(self, other: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the maximum of the two numbers.
     ///
@@ -638,19 +638,19 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(-1.0f64, f64::NAN, -1.0);
     /// ```
     #[inline]
-    fn max(self, other: Self) -> Self {
-        if self.is_nan() {
-            return other;
-        }
-        if other.is_nan() {
-            return self;
-        }
-        if self > other {
-            self
-        } else {
-            other
-        }
-    }
+    fn max(self, other: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// A value bounded by a minimum and a maximum
     ///
@@ -678,9 +678,9 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(1.0f64, 2.0, 3.0, 2.0);
     /// check(3.0f64, 0.0, 2.0, 2.0);
     /// ```
-    fn clamp(self, min: Self, max: Self) -> Self {
-        crate::clamp(self, min, max)
-    }
+    fn clamp(self, min: Self, max: Self) -> Self { unreachable!() 
+
+}
 
     /// Returns the reciprocal (multiplicative inverse) of the number.
     ///
@@ -701,9 +701,9 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(-0.0f64, f64::NEG_INFINITY);
     /// ```
     #[inline]
-    fn recip(self) -> Self {
-        Self::one() / self
-    }
+    fn recip(self) -> Self { unreachable!() 
+
+}
 
     /// Raise a number to an integer power.
     ///
@@ -725,16 +725,16 @@ pub trait FloatCore: Num + NumCast + Neg<Output = Self> + PartialOrd + Copy {
     /// check(-1.0f64, std::i32::MIN, 1.0);
     /// ```
     #[inline]
-    fn powi(mut self, mut exp: i32) -> Self {
-        if exp < 0 {
-            exp = exp.wrapping_neg();
-            self = self.recip();
-        }
-        // It should always be possible to convert a positive `i32` to a `usize`.
-        // Note, `i32::MIN` will wrap and still be negative, so we need to convert
-        // to `u32` without sign-extension before growing to `usize`.
-        super::pow(self, (exp as u32).to_usize().unwrap())
-    }
+    fn powi(mut self, mut exp: i32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Converts to degrees, assuming the number is in radians.
     ///
@@ -811,9 +811,9 @@ impl FloatCore for f32 {
     }
 
     #[inline]
-    fn integer_decode(self) -> (u64, i16, i8) {
-        integer_decode_f32(self)
-    }
+    fn integer_decode(self) -> (u64, i16, i8) { unreachable!() 
+
+}
 
     forward! {
         Self::is_nan(self) -> bool;
@@ -855,9 +855,9 @@ impl FloatCore for f32 {
 
     #[cfg(all(not(feature = "std"), feature = "libm"))]
     #[inline]
-    fn fract(self) -> Self {
-        self - libm::truncf(self)
-    }
+    fn fract(self) -> Self { unreachable!() 
+
+}
 }
 
 impl FloatCore for f64 {
@@ -917,9 +917,9 @@ impl FloatCore for f64 {
 
     #[cfg(all(not(feature = "std"), feature = "libm"))]
     #[inline]
-    fn fract(self) -> Self {
-        self - libm::trunc(self)
-    }
+    fn fract(self) -> Self { unreachable!() 
+
+}
 }
 
 // FIXME: these doctests aren't actually helpful, because they're using and
@@ -1020,9 +1020,9 @@ pub trait Float: Num + Copy + NumCast + PartialOrd + Neg<Output = Self> {
     ///
     /// The default implementation will panic if `f32::EPSILON` cannot
     /// be cast to `Self`.
-    fn epsilon() -> Self {
-        Self::from(f32::EPSILON).expect("Unable to cast from f32::EPSILON")
-    }
+    fn epsilon() -> Self { unreachable!() 
+
+}
 
     /// Returns the largest finite value that this type can represent.
     ///
@@ -1134,9 +1134,9 @@ pub trait Float: Num + Copy + NumCast + PartialOrd + Neg<Output = Self> {
     /// ```
     /// [subnormal]: https://en.wikipedia.org/wiki/Subnormal_number
     #[inline]
-    fn is_subnormal(self) -> bool {
-        self.classify() == FpCategory::Subnormal
-    }
+    fn is_subnormal(self) -> bool { unreachable!() 
+
+}
 
     /// Returns the floating point category of the number. If only one property
     /// is going to be tested, it is generally faster to use the specific
@@ -1481,11 +1481,11 @@ pub trait Float: Num + Copy + NumCast + PartialOrd + Neg<Output = Self> {
     /// assert!(abs_difference < 1e-10);
     /// ```
     #[inline]
-    fn to_degrees(self) -> Self {
-        let halfpi = Self::zero().acos();
-        let ninety = Self::from(90u8).unwrap();
-        self * ninety / halfpi
-    }
+    fn to_degrees(self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Converts degrees to radians.
     ///
@@ -1499,11 +1499,11 @@ pub trait Float: Num + Copy + NumCast + PartialOrd + Neg<Output = Self> {
     /// assert!(abs_difference < 1e-10);
     /// ```
     #[inline]
-    fn to_radians(self) -> Self {
-        let halfpi = Self::zero().acos();
-        let ninety = Self::from(90u8).unwrap();
-        self * halfpi / ninety
-    }
+    fn to_radians(self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns the maximum of the two numbers.
     ///
@@ -1542,9 +1542,9 @@ pub trait Float: Num + Copy + NumCast + PartialOrd + Neg<Output = Self> {
     ///
     /// assert_eq!(x.clamp(y, z), 2.0);
     /// ```
-    fn clamp(self, min: Self, max: Self) -> Self {
-        crate::clamp(self, min, max)
-    }
+    fn clamp(self, min: Self, max: Self) -> Self { unreachable!() 
+
+}
 
     /// The positive difference of two numbers.
     ///
@@ -1902,13 +1902,13 @@ pub trait Float: Num + Copy + NumCast + PartialOrd + Neg<Output = Self> {
     ///
     /// assert!(f32::nan().copysign(1.0).is_nan());
     /// ```
-    fn copysign(self, sign: Self) -> Self {
-        if self.is_sign_negative() == sign.is_sign_negative() {
-            self
-        } else {
-            self.neg()
-        }
-    }
+    fn copysign(self, sign: Self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -2046,18 +2046,18 @@ macro_rules! float_impl_libm {
     };
 }
 
-fn integer_decode_f32(f: f32) -> (u64, i16, i8) {
-    let bits: u32 = f.to_bits();
-    let sign: i8 = if bits >> 31 == 0 { 1 } else { -1 };
-    let mut exponent: i16 = ((bits >> 23) & 0xff) as i16;
-    let mantissa = if exponent == 0 {
-        (bits & 0x7fffff) << 1
-    } else {
-        (bits & 0x7fffff) | 0x800000
-    };
-    // Exponent bias + mantissa shift
-    exponent -= 127 + 23;
-    (mantissa as u64, exponent, sign)
+fn integer_decode_f32(f: f32) -> (u64, i16, i8) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn integer_decode_f64(f: f64) -> (u64, i16, i8) {
@@ -2085,9 +2085,9 @@ impl Float for f32 {
 
     #[inline]
     #[allow(deprecated)]
-    fn abs_sub(self, other: Self) -> Self {
-        libm::fdimf(self, other)
-    }
+    fn abs_sub(self, other: Self) -> Self { unreachable!() 
+
+}
 
     forward! {
         libm::floorf as floor(self) -> Self;
@@ -2131,9 +2131,9 @@ impl Float for f64 {
 
     #[inline]
     #[allow(deprecated)]
-    fn abs_sub(self, other: Self) -> Self {
-        libm::fdim(self, other)
-    }
+    fn abs_sub(self, other: Self) -> Self { unreachable!() 
+
+}
 
     forward! {
         libm::floor as floor(self) -> Self;

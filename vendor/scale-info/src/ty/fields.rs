@@ -106,9 +106,9 @@ where
     T: Form,
 {
     /// Returns a new [`FieldBuilder`] for constructing a field.
-    pub fn builder() -> FieldBuilder<T> {
-        FieldBuilder::new()
-    }
+    pub fn builder() -> FieldBuilder<T> { unreachable!() 
+
+}
 
     /// Creates a new field.
     ///
@@ -137,18 +137,18 @@ where
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn name(&self) -> Option<&T::String> {
-        self.name.as_ref()
-    }
+    pub fn name(&self) -> Option<&T::String> { unreachable!() 
+
+}
 
     /// Returns the type of the field.
     #[deprecated(
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn ty(&self) -> &T::Type {
-        &self.ty
-    }
+    pub fn ty(&self) -> &T::Type { unreachable!() 
+
+}
 
     /// Returns a string which is the name of the type of the field as it
     /// appears in the source code. The exact contents and format of the type
@@ -159,16 +159,16 @@ where
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn type_name(&self) -> Option<&T::String> {
-        self.type_name.as_ref()
-    }
+    pub fn type_name(&self) -> Option<&T::String> { unreachable!() 
+
+}
 
     /// Returns the documentation of the field.
     #[deprecated(
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn docs(&self) -> &[T::String] {
-        &self.docs
-    }
+    pub fn docs(&self) -> &[T::String] { unreachable!() 
+
+}
 }

@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "ed25519-bip32"
 version = "0.4.1"
@@ -30,3 +30,6 @@ version = "0.4"
 [features]
 default = []
 with-bench = []
+
+[lib]
+path = "src/lib.rs"

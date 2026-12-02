@@ -23,14 +23,14 @@ impl NumberFormatting {
 }
 
 impl ToTokens for NumberFormatting {
-    fn to_tokens(&self, ts: &mut TokenStream2) {
-        ts.append_all(match self {
-            Self::Decimal => return,
-            Self::Hexadecimal => quote!(.set_hexadecimal()),
-            Self::LowerHexadecimal => quote!(.set_lower_hexadecimal()),
-            Self::Binary => quote!(.set_binary()),
-        });
-    }
+    fn to_tokens(&self, ts: &mut TokenStream2) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -88,14 +88,14 @@ impl FormattingFlags {
     }
 
     #[allow(dead_code)]
-    pub(crate) fn len_method_name(self) -> Ident {
-        let name = match self.formatting {
-            Formatting::Display => "const_display_fmt",
-            Formatting::Debug { .. } => "const_debug_fmt",
-        };
+    pub(crate) fn len_method_name(self) -> Ident { unreachable!() 
 
-        Ident::new(name, Span::mixed_site())
-    }
+
+
+
+
+
+}
 }
 
 impl ToTokens for FormattingFlags {

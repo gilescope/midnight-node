@@ -294,24 +294,24 @@ impl Case<'_> {
     /// | Lower, Upper, Title | [Space](Boundary::Space) |
     /// | Pascal, UpperCamel, Camel | [LowerUpper](Boundary::LowerUpper), [LowerDigit](Boundary::LowerDigit), [UpperDigit](Boundary::UpperDigit), [DigitLower](Boundary::DigitLower), [DigitUpper](Boundary::DigitUpper), [Acronym](Boundary::Acronym) |
     /// | Flat, UpperFlat | No boundaries |
-    pub fn boundaries(&self) -> &[Boundary] {
-        use Case::*;
-        match self {
-            Snake | Constant | UpperSnake | Ada => &[Boundary::Underscore],
-            Kebab | Cobol | UpperKebab | Train => &[Boundary::Hyphen],
-            Upper | Lower | Title | Sentence => &[Boundary::Space],
-            Camel | UpperCamel | Pascal => &[
-                Boundary::LowerUpper,
-                Boundary::Acronym,
-                Boundary::LowerDigit,
-                Boundary::UpperDigit,
-                Boundary::DigitLower,
-                Boundary::DigitUpper,
-            ],
-            UpperFlat | Flat => &[],
-            Custom { boundaries, .. } => boundaries,
-        }
-    }
+    pub fn boundaries(&self) -> &[Boundary] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the delimiter used in the corresponding case.  The following
     /// table outlines which cases use which delimeter.
@@ -365,9 +365,9 @@ impl Case<'_> {
     pub fn split<T>(self, s: &T) -> Vec<&str>
     where
         T: AsRef<str>,
-    {
-        boundary::split(s, self.boundaries())
-    }
+    { unreachable!() 
+
+}
 
     /// Mutate a list of words based on the pattern of this case.
     /// ```
@@ -377,9 +377,9 @@ impl Case<'_> {
     ///     vec!["get", "total", "length"],
     /// );
     /// ```
-    pub fn mutate(self, words: &[&str]) -> Vec<String> {
-        self.pattern().mutate(words)
-    }
+    pub fn mutate(self, words: &[&str]) -> Vec<String> { unreachable!() 
+
+}
 
     /// Join a list of words into a single identifier using the delimiter of this case.
     /// ```
@@ -393,16 +393,16 @@ impl Case<'_> {
     ///     String::from("get_total_length"),
     /// );
     /// ```
-    pub fn join(self, words: &[String]) -> String {
-        words.join(self.delim())
-    }
+    pub fn join(self, words: &[String]) -> String { unreachable!() 
+
+}
 
     /// Array of all non-custom case enum variants.  Does not include aliases.
-    pub fn all_cases() -> &'static [Case<'static>] {
-        use Case::*;
-        &[
-            Snake, Constant, Ada, Kebab, Cobol, Train, Flat, UpperFlat, Pascal, Camel, Upper,
-            Lower, Title, Sentence,
-        ]
-    }
+    pub fn all_cases() -> &'static [Case<'static>] { unreachable!() 
+
+
+
+
+
+}
 }

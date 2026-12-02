@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "hyperlocal"
 version = "0.9.1"
@@ -87,3 +87,6 @@ server = [
     "hyper/server",
     "hyper-util/tokio",
 ]
+
+[lib]
+path = "src/lib.rs"

@@ -23,9 +23,9 @@ pub enum Algorithm {
 
 impl Default for Algorithm {
     /// Returns the default algorithm ([`Algorithm::Myers`]).
-    fn default() -> Algorithm {
-        Algorithm::Myers
-    }
+    fn default() -> Algorithm { unreachable!() 
+
+}
 }
 
 /// The tag of a change.
@@ -80,19 +80,19 @@ pub struct Change<T> {
 /// These methods are available for all change types.
 impl<T: Clone> Change<T> {
     /// Returns the change tag.
-    pub fn tag(&self) -> ChangeTag {
-        self.tag
-    }
+    pub fn tag(&self) -> ChangeTag { unreachable!() 
+
+}
 
     /// Returns the old index if available.
-    pub fn old_index(&self) -> Option<usize> {
-        self.old_index
-    }
+    pub fn old_index(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the new index if available.
-    pub fn new_index(&self) -> Option<usize> {
-        self.new_index
-    }
+    pub fn new_index(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the underlying changed value.
     ///
@@ -100,9 +100,9 @@ impl<T: Clone> Change<T> {
     /// this value is more or less useful.  If you always want to have a utf-8
     /// string it's best to use the [`Change::as_str`] and
     /// [`Change::to_string_lossy`] methods.
-    pub fn value(&self) -> T {
-        self.value.clone()
-    }
+    pub fn value(&self) -> T { unreachable!() 
+
+}
 
     /// Returns the underlying changed value as reference.
     pub fn value_ref(&self) -> &T { unreachable!() 
@@ -185,19 +185,19 @@ pub enum DiffTag {
 
 impl DiffOp {
     /// Returns the tag of the operation.
-    pub fn tag(self) -> DiffTag {
-        self.as_tag_tuple().0
-    }
+    pub fn tag(self) -> DiffTag { unreachable!() 
+
+}
 
     /// Returns the old range.
-    pub fn old_range(&self) -> Range<usize> {
-        self.as_tag_tuple().1
-    }
+    pub fn old_range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     /// Returns the new range.
-    pub fn new_range(&self) -> Range<usize> {
-        self.as_tag_tuple().2
-    }
+    pub fn new_range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     /// Transform the op into a tuple of diff tag and ranges.
     ///
@@ -208,74 +208,74 @@ impl DiffOp {
     /// * `Delete`: `a[i1..i2]` should be deleted (`j1 == j2` in this case).
     /// * `Insert`: `b[j1..j2]` should be inserted at `a[i1..i2]` (`i1 == i2` in this case).
     /// * `Equal`: `a[i1..i2]` is equal to `b[j1..j2]`.
-    pub fn as_tag_tuple(&self) -> (DiffTag, Range<usize>, Range<usize>) {
-        match *self {
-            DiffOp::Equal {
-                old_index,
-                new_index,
-                len,
-            } => (
-                DiffTag::Equal,
-                old_index..old_index + len,
-                new_index..new_index + len,
-            ),
-            DiffOp::Delete {
-                old_index,
-                new_index,
-                old_len,
-            } => (
-                DiffTag::Delete,
-                old_index..old_index + old_len,
-                new_index..new_index,
-            ),
-            DiffOp::Insert {
-                old_index,
-                new_index,
-                new_len,
-            } => (
-                DiffTag::Insert,
-                old_index..old_index,
-                new_index..new_index + new_len,
-            ),
-            DiffOp::Replace {
-                old_index,
-                old_len,
-                new_index,
-                new_len,
-            } => (
-                DiffTag::Replace,
-                old_index..old_index + old_len,
-                new_index..new_index + new_len,
-            ),
-        }
-    }
+    pub fn as_tag_tuple(&self) -> (DiffTag, Range<usize>, Range<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Apply this operation to a diff hook.
-    pub fn apply_to_hook<D: DiffHook>(&self, d: &mut D) -> Result<(), D::Error> {
-        match *self {
-            DiffOp::Equal {
-                old_index,
-                new_index,
-                len,
-            } => d.equal(old_index, new_index, len),
-            DiffOp::Delete {
-                old_index,
-                old_len,
-                new_index,
-            } => d.delete(old_index, old_len, new_index),
-            DiffOp::Insert {
-                old_index,
-                new_index,
-                new_len,
-            } => d.insert(old_index, new_index, new_len),
-            DiffOp::Replace {
-                old_index,
-                old_len,
-                new_index,
-                new_len,
-            } => d.replace(old_index, old_len, new_index, new_len),
-        }
-    }
+    pub fn apply_to_hook<D: DiffHook>(&self, d: &mut D) -> Result<(), D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterates over all changes encoded in the diff op against old and new
     /// sequences.
@@ -309,9 +309,9 @@ impl DiffOp {
     where
         Old: Index<usize, Output = T> + ?Sized,
         New: Index<usize, Output = T> + ?Sized,
-    {
-        ChangesIter::new(old, new, *self)
-    }
+    { unreachable!() 
+
+}
 
     /// Given a diffop yields the changes it encodes against the given slices.
     ///
@@ -377,86 +377,86 @@ impl DiffOp {
         }
     }
 
-    pub(crate) fn is_empty(&self) -> bool {
-        let (_, old, new) = self.as_tag_tuple();
-        is_empty_range(&old) && is_empty_range(&new)
-    }
+    pub(crate) fn is_empty(&self) -> bool { unreachable!() 
 
-    pub(crate) fn shift_left(&mut self, adjust: usize) {
-        self.adjust((adjust, true), (0, false));
-    }
 
-    pub(crate) fn shift_right(&mut self, adjust: usize) {
-        self.adjust((adjust, false), (0, false));
-    }
+}
 
-    pub(crate) fn grow_left(&mut self, adjust: usize) {
-        self.adjust((adjust, true), (adjust, false));
-    }
+    pub(crate) fn shift_left(&mut self, adjust: usize) { unreachable!() 
 
-    pub(crate) fn grow_right(&mut self, adjust: usize) {
-        self.adjust((0, false), (adjust, false));
-    }
+}
 
-    pub(crate) fn shrink_left(&mut self, adjust: usize) {
-        self.adjust((0, false), (adjust, true));
-    }
+    pub(crate) fn shift_right(&mut self, adjust: usize) { unreachable!() 
 
-    pub(crate) fn shrink_right(&mut self, adjust: usize) {
-        self.adjust((adjust, false), (adjust, true));
-    }
+}
 
-    fn adjust(&mut self, adjust_offset: (usize, bool), adjust_len: (usize, bool)) {
-        #[inline(always)]
-        fn modify(val: &mut usize, adj: (usize, bool)) {
-            if adj.1 {
-                *val -= adj.0;
-            } else {
-                *val += adj.0;
-            }
-        }
+    pub(crate) fn grow_left(&mut self, adjust: usize) { unreachable!() 
 
-        match self {
-            DiffOp::Equal {
-                old_index,
-                new_index,
-                len,
-            } => {
-                modify(old_index, adjust_offset);
-                modify(new_index, adjust_offset);
-                modify(len, adjust_len);
-            }
-            DiffOp::Delete {
-                old_index,
-                old_len,
-                new_index,
-            } => {
-                modify(old_index, adjust_offset);
-                modify(old_len, adjust_len);
-                modify(new_index, adjust_offset);
-            }
-            DiffOp::Insert {
-                old_index,
-                new_index,
-                new_len,
-            } => {
-                modify(old_index, adjust_offset);
-                modify(new_index, adjust_offset);
-                modify(new_len, adjust_len);
-            }
-            DiffOp::Replace {
-                old_index,
-                old_len,
-                new_index,
-                new_len,
-            } => {
-                modify(old_index, adjust_offset);
-                modify(old_len, adjust_len);
-                modify(new_index, adjust_offset);
-                modify(new_len, adjust_len);
-            }
-        }
-    }
+}
+
+    pub(crate) fn grow_right(&mut self, adjust: usize) { unreachable!() 
+
+}
+
+    pub(crate) fn shrink_left(&mut self, adjust: usize) { unreachable!() 
+
+}
+
+    pub(crate) fn shrink_right(&mut self, adjust: usize) { unreachable!() 
+
+}
+
+    fn adjust(&mut self, adjust_offset: (usize, bool), adjust_len: (usize, bool)) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "text")]

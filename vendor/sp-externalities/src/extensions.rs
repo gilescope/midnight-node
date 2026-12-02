@@ -49,9 +49,9 @@ impl TransactionType {
 	}
 
 	/// Is `self` set to [`Self::Runtime`].
-	pub fn is_runtime(self) -> bool {
-		matches!(self, Self::Runtime)
-	}
+	pub fn is_runtime(self) -> bool { unreachable!() 
+
+}
 }
 
 /// Marker trait for types that should be registered as [`Externalities`](crate::Externalities)
@@ -258,9 +258,9 @@ pub struct Extensions {
 }
 
 impl core::fmt::Debug for Extensions {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		write!(f, "Extensions: ({})", self.extensions.len())
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl Extensions {
@@ -276,9 +276,9 @@ impl Extensions {
 	}
 
 	/// Returns `true` if an extension for the given `type_id` is already registered.
-	pub fn is_registered(&self, type_id: TypeId) -> bool {
-		self.extensions.contains_key(&type_id)
-	}
+	pub fn is_registered(&self, type_id: TypeId) -> bool { unreachable!() 
+
+}
 
 	/// Register extension `extension` using the given `type_id`.
 	pub fn register_with_type_id(
@@ -345,49 +345,49 @@ impl Extensions {
 }
 
 impl Extend<Extensions> for Extensions {
-	fn extend<T: IntoIterator<Item = Extensions>>(&mut self, iter: T) {
-		iter.into_iter()
-			.for_each(|ext| self.extensions.extend(ext.extensions.into_iter()));
-	}
+	fn extend<T: IntoIterator<Item = Extensions>>(&mut self, iter: T) { unreachable!() 
+
+
+}
 }
 
 impl<A: Extension> From<A> for Extensions {
-	fn from(ext: A) -> Self {
-		Self {
-			extensions: FromIterator::from_iter(
-				[(Extension::type_id(&ext), Box::new(ext) as Box<dyn Extension>)].into_iter(),
-			),
-		}
-	}
+	fn from(ext: A) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A: Extension, B: Extension> From<(A, B)> for Extensions {
-	fn from((ext, ext2): (A, B)) -> Self {
-		Self {
-			extensions: FromIterator::from_iter(
-				[
-					(Extension::type_id(&ext), Box::new(ext) as Box<dyn Extension>),
-					(Extension::type_id(&ext2), Box::new(ext2) as Box<dyn Extension>),
-				]
-				.into_iter(),
-			),
-		}
-	}
+	fn from((ext, ext2): (A, B)) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Extension, B: Extension, C: Extension> From<(A, B, C)> for Extensions {
-	fn from((ext, ext2, ext3): (A, B, C)) -> Self {
-		Self {
-			extensions: FromIterator::from_iter(
-				[
-					(Extension::type_id(&ext), Box::new(ext) as Box<dyn Extension>),
-					(Extension::type_id(&ext2), Box::new(ext2) as Box<dyn Extension>),
-					(Extension::type_id(&ext3), Box::new(ext3) as Box<dyn Extension>),
-				]
-				.into_iter(),
-			),
-		}
-	}
+	fn from((ext, ext2, ext3): (A, B, C)) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

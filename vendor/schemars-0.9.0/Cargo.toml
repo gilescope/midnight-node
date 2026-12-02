@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.74"
 name = "schemars"
 version = "0.9.0"
 authors = ["Graham Esau <gesau@hotmail.co.uk>"]
-build = false
 autolib = false
 description = "Generate JSON Schemas from Rust code"
 homepage = "https://graham.cool/schemars/"
@@ -56,7 +55,6 @@ std = []
 
 [lib]
 name = "schemars"
-path = "src/lib.rs"
 
 [dependencies.arrayvec07]
 version = "0.7"

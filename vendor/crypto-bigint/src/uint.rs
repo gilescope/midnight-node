@@ -316,9 +316,9 @@ impl<const LIMBS: usize> AsMut<[Word; LIMBS]> for Uint<LIMBS> {
 }
 
 impl<const LIMBS: usize> AsRef<[Limb]> for Uint<LIMBS> {
-    fn as_ref(&self) -> &[Limb] {
-        self.as_limbs()
-    }
+    fn as_ref(&self) -> &[Limb] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AsMut<[Limb]> for Uint<LIMBS> {

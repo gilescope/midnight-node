@@ -70,37 +70,37 @@ impl FieldElementImpl {
         Self::new_normalized(&FieldElementUnsafeImpl::from_u64(val))
     }
 
-    pub fn from_bytes(bytes: &FieldBytes) -> CtOption<Self> {
-        let value = FieldElementUnsafeImpl::from_bytes(bytes);
-        CtOption::map(value, |x| Self::new_normalized(&x))
-    }
+    pub fn from_bytes(bytes: &FieldBytes) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     pub fn to_bytes(self) -> FieldBytes {
         debug_assert!(self.normalized);
         self.value.to_bytes()
     }
 
-    pub fn normalize_weak(&self) -> Self {
-        Self::new_weak_normalized(&self.value.normalize_weak())
-    }
+    pub fn normalize_weak(&self) -> Self { unreachable!() 
+
+}
 
     pub fn normalize(&self) -> Self {
         Self::new_normalized(&self.value.normalize())
     }
 
-    pub fn normalizes_to_zero(&self) -> Choice {
-        self.value.normalizes_to_zero()
-    }
+    pub fn normalizes_to_zero(&self) -> Choice { unreachable!() 
 
-    pub fn is_zero(&self) -> Choice {
-        debug_assert!(self.normalized);
-        self.value.is_zero()
-    }
+}
 
-    pub fn is_odd(&self) -> Choice {
-        debug_assert!(self.normalized);
-        self.value.is_odd()
-    }
+    pub fn is_zero(&self) -> Choice { unreachable!() 
+
+
+}
+
+    pub fn is_odd(&self) -> Choice { unreachable!() 
+
+
+}
 
     pub fn negate(&self, magnitude: u32) -> Self {
         debug_assert!(self.magnitude <= magnitude);
@@ -109,36 +109,36 @@ impl FieldElementImpl {
         Self::new(&(self.value.negate(magnitude)), new_magnitude)
     }
 
-    pub fn add(&self, rhs: &Self) -> Self {
-        let new_magnitude = self.magnitude + rhs.magnitude;
-        debug_assert!(new_magnitude <= FieldElementUnsafeImpl::max_magnitude());
-        Self::new(&(self.value.add(&(rhs.value))), new_magnitude)
-    }
+    pub fn add(&self, rhs: &Self) -> Self { unreachable!() 
 
-    pub fn mul_single(&self, rhs: u32) -> Self {
-        let new_magnitude = self.magnitude * rhs;
-        debug_assert!(new_magnitude <= FieldElementUnsafeImpl::max_magnitude());
-        Self::new(&(self.value.mul_single(rhs)), new_magnitude)
-    }
+
+
+}
+
+    pub fn mul_single(&self, rhs: u32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns self * rhs mod p
-    pub fn mul(&self, rhs: &Self) -> Self {
-        debug_assert!(self.magnitude <= 8);
-        debug_assert!(rhs.magnitude <= 8);
-        Self::new_weak_normalized(&(self.value.mul(&(rhs.value))))
-    }
+    pub fn mul(&self, rhs: &Self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns self * self mod p
-    pub fn square(&self) -> Self {
-        debug_assert!(self.magnitude <= 8);
-        Self::new_weak_normalized(&(self.value.square()))
-    }
+    pub fn square(&self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Default for FieldElementImpl {
-    fn default() -> Self {
-        Self::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for FieldElementImpl {
@@ -161,18 +161,18 @@ impl ConditionallySelectable for FieldElementImpl {
 }
 
 impl ConstantTimeEq for FieldElementImpl {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.value.ct_eq(&(other.value))
-            & self.magnitude.ct_eq(&(other.magnitude))
-            // See the comment in `conditional_select()`
-            & Choice::from((self.normalized == other.normalized) as u8)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+}
 }
 
 impl Zeroize for FieldElementImpl {
-    fn zeroize(&mut self) {
-        self.value.zeroize();
-        self.magnitude.zeroize();
-        self.normalized.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+
+}
 }

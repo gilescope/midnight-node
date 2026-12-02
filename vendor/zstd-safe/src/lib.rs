@@ -130,12 +130,12 @@ fn parse_code(code: usize) -> SafeResult {
 /// zstd uses 2 special content size values to indicate either unknown size or parsing error.
 fn parse_content_size(
     content_size: u64,
-) -> Result<Option<u64>, ContentSizeError> {
-    match content_size {
-        CONTENTSIZE_ERROR => Err(ContentSizeError),
-        CONTENTSIZE_UNKNOWN => Ok(None),
-        other => Ok(Some(other)),
-    }
+) -> Result<Option<u64>, ContentSizeError> { unreachable!() 
+
+
+
+
+
 }
 
 fn ptr_void(src: &[u8]) -> *const c_void {
@@ -2706,10 +2706,10 @@ pub fn find_frame_compressed_size(src: &[u8]) -> SafeResult { unreachable!()
 /// * `Ok(Some(content_size_in_bytes))` otherwise.
 pub fn get_frame_content_size(
     src: &[u8],
-) -> Result<Option<u64>, ContentSizeError> {
-    parse_content_size(unsafe {
-        zstd_sys::ZSTD_getFrameContentSize(ptr_void(src), src.len())
-    })
+) -> Result<Option<u64>, ContentSizeError> { unreachable!() 
+
+
+
 }
 
 /// Wraps the `ZSTD_findDecompressedSize()` function.

@@ -27,14 +27,14 @@ pub struct FunctionBody<'a> {
 
 impl<'a> FunctionBody<'a> {
     /// Constructs a new `FunctionBody` for the given data and offset.
-    pub fn new(reader: BinaryReader<'a>) -> Self {
-        Self { reader }
-    }
+    pub fn new(reader: BinaryReader<'a>) -> Self { unreachable!() 
+
+}
 
     /// Gets a binary reader for this function body.
-    pub fn get_binary_reader(&self) -> BinaryReader<'a> {
-        self.reader.clone()
-    }
+    pub fn get_binary_reader(&self) -> BinaryReader<'a> { unreachable!() 
+
+}
 
     fn skip_locals(reader: &mut BinaryReader) -> Result<()> { unreachable!() 
 
@@ -46,15 +46,15 @@ impl<'a> FunctionBody<'a> {
 }
 
     /// Gets the locals reader for this function body.
-    pub fn get_locals_reader(&self) -> Result<LocalsReader<'a>> {
-        let mut reader = self.reader.clone();
-        let declaration_count = reader.read_var_u32()?;
-        Ok(LocalsReader {
-            reader,
-            declaration_count,
-            total_count: 0,
-        })
-    }
+    pub fn get_locals_reader(&self) -> Result<LocalsReader<'a>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Gets a binary reader for this function body, after skipping locals.
     pub fn get_binary_reader_for_operators(&self) -> Result<BinaryReader<'a>> { unreachable!() 
@@ -72,9 +72,9 @@ impl<'a> FunctionBody<'a> {
 }
 
     /// Gets the range of the function body.
-    pub fn range(&self) -> Range<usize> {
-        self.reader.range()
-    }
+    pub fn range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     /// Returns the body of this function as a list of bytes.
     ///
@@ -110,15 +110,15 @@ impl<'a> LocalsReader<'a> {
 }
 
     /// Reads an item from the reader.
-    pub fn read(&mut self) -> Result<(u32, ValType)> {
-        let count = self.reader.read()?;
-        match self.total_count.checked_add(count) {
-            Some(total) => self.total_count = total,
-            None => bail!(self.reader.original_position(), "too many locals"),
-        }
-        let value_type = self.reader.read()?;
-        Ok((count, value_type))
-    }
+    pub fn read(&mut self) -> Result<(u32, ValType)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Gets the binary reader from this LocalsReader
     pub fn get_binary_reader(self) -> BinaryReader<'a> { unreachable!() 
@@ -129,14 +129,14 @@ impl<'a> LocalsReader<'a> {
 impl<'a> IntoIterator for LocalsReader<'a> {
     type Item = Result<(u32, ValType)>;
     type IntoIter = LocalsIterator<'a>;
-    fn into_iter(self) -> Self::IntoIter {
-        let count = self.declaration_count;
-        LocalsIterator {
-            reader: self,
-            left: count,
-            err: false,
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An iterator over locals in a function body.
@@ -148,15 +148,15 @@ pub struct LocalsIterator<'a> {
 
 impl<'a> Iterator for LocalsIterator<'a> {
     type Item = Result<(u32, ValType)>;
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.err || self.left == 0 {
-            return None;
-        }
-        let result = self.reader.read();
-        self.err = result.is_err();
-        self.left -= 1;
-        Some(result)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
     fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
 

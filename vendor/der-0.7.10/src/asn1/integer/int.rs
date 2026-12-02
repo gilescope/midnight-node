@@ -95,63 +95,63 @@ pub struct IntRef<'a> {
 
 impl<'a> IntRef<'a> {
     /// Create a new [`IntRef`] from a byte slice.
-    pub fn new(bytes: &'a [u8]) -> Result<Self> {
-        let inner = BytesRef::new(strip_leading_ones(bytes))
-            .map_err(|_| ErrorKind::Length { tag: Self::TAG })?;
+    pub fn new(bytes: &'a [u8]) -> Result<Self> { unreachable!() 
 
-        Ok(Self { inner })
-    }
+
+
+
+}
 
     /// Borrow the inner byte slice which contains the least significant bytes
     /// of a big endian integer value with all leading ones stripped.
-    pub fn as_bytes(&self) -> &'a [u8] {
-        self.inner.as_slice()
-    }
+    pub fn as_bytes(&self) -> &'a [u8] { unreachable!() 
+
+}
 
     /// Get the length of this [`IntRef`] in bytes.
-    pub fn len(&self) -> Length {
-        self.inner.len()
-    }
+    pub fn len(&self) -> Length { unreachable!() 
+
+}
 
     /// Is the inner byte slice empty?
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl_any_conversions!(IntRef<'a>, 'a);
 
 impl<'a> DecodeValue<'a> for IntRef<'a> {
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        let bytes = BytesRef::decode_value(reader, header)?;
-        validate_canonical(bytes.as_slice())?;
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
 
-        let result = Self::new(bytes.as_slice())?;
 
-        // Ensure we compute the same encoded length as the original any value.
-        if result.value_len()? != header.length {
-            return Err(Self::TAG.non_canonical_error());
-        }
 
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> EncodeValue for IntRef<'a> {
-    fn value_len(&self) -> Result<Length> {
-        // Signed integers always hold their full encoded form.
-        Ok(self.inner.len())
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        writer.write(self.as_bytes())
-    }
+
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a> From<&IntRef<'a>> for IntRef<'a> {
-    fn from(value: &IntRef<'a>) -> IntRef<'a> {
-        *value
-    }
+    fn from(value: &IntRef<'a>) -> IntRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> FixedTag for IntRef<'a> {
@@ -187,80 +187,80 @@ mod allocating {
 
     impl Int {
         /// Create a new [`Int`] from a byte slice.
-        pub fn new(bytes: &[u8]) -> Result<Self> {
-            let inner = BytesOwned::new(strip_leading_ones(bytes))
-                .map_err(|_| ErrorKind::Length { tag: Self::TAG })?;
+        pub fn new(bytes: &[u8]) -> Result<Self> { unreachable!() 
 
-            Ok(Self { inner })
-        }
+
+
+
+}
 
         /// Borrow the inner byte slice which contains the least significant bytes
         /// of a big endian integer value with all leading ones stripped.
-        pub fn as_bytes(&self) -> &[u8] {
-            self.inner.as_slice()
-        }
+        pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
         /// Get the length of this [`Int`] in bytes.
-        pub fn len(&self) -> Length {
-            self.inner.len()
-        }
+        pub fn len(&self) -> Length { unreachable!() 
+
+}
 
         /// Is the inner byte slice empty?
-        pub fn is_empty(&self) -> bool {
-            self.inner.is_empty()
-        }
+        pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
     }
 
     impl_any_conversions!(Int);
 
     impl<'a> DecodeValue<'a> for Int {
-        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-            let bytes = BytesOwned::decode_value(reader, header)?;
-            validate_canonical(bytes.as_slice())?;
+        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
 
-            let result = Self::new(bytes.as_slice())?;
 
-            // Ensure we compute the same encoded length as the original any value.
-            if result.value_len()? != header.length {
-                return Err(Self::TAG.non_canonical_error());
-            }
 
-            Ok(result)
-        }
+
+
+
+
+
+
+
+
+}
     }
 
     impl EncodeValue for Int {
-        fn value_len(&self) -> Result<Length> {
-            // Signed integers always hold their full encoded form.
-            Ok(self.inner.len())
-        }
+        fn value_len(&self) -> Result<Length> { unreachable!() 
 
-        fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-            writer.write(self.as_bytes())
-        }
+
+}
+
+        fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
     }
 
     impl<'a> From<&IntRef<'a>> for Int {
-        fn from(value: &IntRef<'a>) -> Int {
-            let inner = BytesOwned::new(value.as_bytes()).expect("Invalid Int");
-            Int { inner }
-        }
+        fn from(value: &IntRef<'a>) -> Int { unreachable!() 
+
+
+}
     }
 
     impl From<Uint> for Int {
-        fn from(value: Uint) -> Self {
-            let mut inner: Vec<u8> = Vec::new();
+        fn from(value: Uint) -> Self { unreachable!() 
 
-            // Add leading `0x00` byte if required
-            if value.value_len().expect("invalid Uint") > value.len() {
-                inner.push(0x00);
-            }
 
-            inner.extend_from_slice(value.as_bytes());
-            let inner = BytesOwned::new(inner).expect("invalid Uint");
 
-            Int { inner }
-        }
+
+
+
+
+
+
+
+
+}
     }
 
     impl FixedTag for Int {
@@ -271,85 +271,85 @@ mod allocating {
 
     impl<'a> RefToOwned<'a> for IntRef<'a> {
         type Owned = Int;
-        fn ref_to_owned(&self) -> Self::Owned {
-            let inner = self.inner.ref_to_owned();
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
 
-            Int { inner }
-        }
+
+
+}
     }
 
     impl OwnedToRef for Int {
         type Borrowed<'a> = IntRef<'a>;
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            let inner = self.inner.owned_to_ref();
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
 
-            IntRef { inner }
-        }
+
+
+}
     }
 }
 
 /// Ensure `INTEGER` is canonically encoded.
-fn validate_canonical(bytes: &[u8]) -> Result<()> {
-    // The `INTEGER` type always encodes a signed value and we're decoding
-    // as signed here, so we allow a zero extension or sign extension byte,
-    // but only as permitted under DER canonicalization.
-    match bytes {
-        [] => Err(Tag::Integer.non_canonical_error()),
-        [0x00, byte, ..] if *byte < 0x80 => Err(Tag::Integer.non_canonical_error()),
-        [0xFF, byte, ..] if *byte >= 0x80 => Err(Tag::Integer.non_canonical_error()),
-        _ => Ok(()),
-    }
+fn validate_canonical(bytes: &[u8]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Decode an signed integer of the specified size.
 ///
 /// Returns a byte array of the requested size containing a big endian integer.
-fn decode_to_array<const N: usize>(bytes: &[u8]) -> Result<[u8; N]> {
-    match N.checked_sub(bytes.len()) {
-        Some(offset) => {
-            let mut output = [0xFFu8; N];
-            output[offset..].copy_from_slice(bytes);
-            Ok(output)
-        }
-        None => {
-            let expected_len = Length::try_from(N)?;
-            let actual_len = Length::try_from(bytes.len())?;
+fn decode_to_array<const N: usize>(bytes: &[u8]) -> Result<[u8; N]> { unreachable!() 
 
-            Err(ErrorKind::Incomplete {
-                expected_len,
-                actual_len,
-            }
-            .into())
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode the given big endian bytes representing an integer as ASN.1 DER.
 fn encode_bytes<W>(writer: &mut W, bytes: &[u8]) -> Result<()>
 where
     W: Writer + ?Sized,
-{
-    writer.write(strip_leading_ones(bytes))
+{ unreachable!() 
+
 }
 
 /// Get the encoded length for the given **negative** integer serialized as bytes.
 #[inline]
-fn negative_encoded_len(bytes: &[u8]) -> Result<Length> {
-    Length::try_from(strip_leading_ones(bytes).len())
+fn negative_encoded_len(bytes: &[u8]) -> Result<Length> { unreachable!() 
+
 }
 
 /// Strip the leading all-ones bytes from the given byte slice.
-pub(crate) fn strip_leading_ones(mut bytes: &[u8]) -> &[u8] {
-    while let Some((byte, rest)) = bytes.split_first() {
-        if *byte == 0xFF && is_highest_bit_set(rest) {
-            bytes = rest;
-            continue;
-        }
+pub(crate) fn strip_leading_ones(mut bytes: &[u8]) -> &[u8] { unreachable!() 
 
-        break;
-    }
 
-    bytes
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

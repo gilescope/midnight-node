@@ -75,9 +75,9 @@ impl<R> Section<R> for DebugAranges<R> {
         SectionId::DebugAranges
     }
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugAranges<R> {

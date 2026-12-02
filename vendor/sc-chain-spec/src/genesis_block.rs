@@ -61,22 +61,22 @@ where
 pub fn construct_genesis_block<Block: BlockT>(
 	state_root: Block::Hash,
 	state_version: StateVersion,
-) -> Block {
-	let extrinsics_root = <<<Block as BlockT>::Header as HeaderT>::Hashing as HashT>::trie_root(
-		Vec::new(),
-		state_version,
-	);
+) -> Block { unreachable!() 
 
-	Block::new(
-		<<Block as BlockT>::Header as HeaderT>::new(
-			Zero::zero(),
-			extrinsics_root,
-			state_root,
-			Default::default(),
-			Default::default(),
-		),
-		Default::default(),
-	)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Trait for building the genesis block.
@@ -105,11 +105,11 @@ impl<Block: BlockT, B: Backend<Block>, E: RuntimeVersionOf> GenesisBlockBuilder<
 		commit_genesis_state: bool,
 		backend: Arc<B>,
 		executor: E,
-	) -> sp_blockchain::Result<Self> {
-		let genesis_storage =
-			build_genesis_storage.build_storage().map_err(sp_blockchain::Error::Storage)?;
-		Self::new_with_storage(genesis_storage, commit_genesis_state, backend, executor)
-	}
+	) -> sp_blockchain::Result<Self> { unreachable!() 
+
+
+
+}
 
 	/// Constructs a new instance of [`GenesisBlockBuilder`] using provided storage.
 	pub fn new_with_storage(
@@ -117,15 +117,15 @@ impl<Block: BlockT, B: Backend<Block>, E: RuntimeVersionOf> GenesisBlockBuilder<
 		commit_genesis_state: bool,
 		backend: Arc<B>,
 		executor: E,
-	) -> sp_blockchain::Result<Self> {
-		Ok(Self {
-			genesis_storage,
-			commit_genesis_state,
-			backend,
-			executor,
-			_phantom: PhantomData::<Block>,
-		})
-	}
+	) -> sp_blockchain::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<Block: BlockT, B: Backend<Block>, E: RuntimeVersionOf> BuildGenesisBlock<Block>
@@ -133,16 +133,16 @@ impl<Block: BlockT, B: Backend<Block>, E: RuntimeVersionOf> BuildGenesisBlock<Bl
 {
 	type BlockImportOperation = <B as Backend<Block>>::BlockImportOperation;
 
-	fn build_genesis_block(self) -> sp_blockchain::Result<(Block, Self::BlockImportOperation)> {
-		let Self { genesis_storage, commit_genesis_state, backend, executor, _phantom } = self;
+	fn build_genesis_block(self) -> sp_blockchain::Result<(Block, Self::BlockImportOperation)> { unreachable!() 
 
-		let genesis_state_version =
-			resolve_state_version_from_wasm::<_, HashingFor<Block>>(&genesis_storage, &executor)?;
-		let mut op = backend.begin_operation()?;
-		let state_root =
-			op.set_genesis_state(genesis_storage, commit_genesis_state, genesis_state_version)?;
-		let genesis_block = construct_genesis_block::<Block>(state_root, genesis_state_version);
 
-		Ok((genesis_block, op))
-	}
+
+
+
+
+
+
+
+
+}
 }

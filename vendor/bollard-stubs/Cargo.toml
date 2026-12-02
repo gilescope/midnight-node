@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "bollard-stubs"
 version = "1.53.1-rc.29.3.1"
 authors = ["Bollard contributors"]
-build = false
 autolib = false
 description = "Stubs used for the Bollard rust async Docker client API"
 readme = "README.md"
@@ -34,7 +33,6 @@ buildkit = [
 
 [lib]
 name = "bollard_stubs"
-path = "src/lib.rs"
 
 [dependencies.base64]
 version = "0.22"

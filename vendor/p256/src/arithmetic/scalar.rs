@@ -130,9 +130,9 @@ impl Scalar {
     }
 
     /// Returns the multiplicative inverse of self, if self is non-zero
-    pub fn invert(&self) -> CtOption<Self> {
-        CtOption::new(self.invert_unchecked(), !self.is_zero())
-    }
+    pub fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Returns the multiplicative inverse of self.
     ///
@@ -200,25 +200,25 @@ impl Field for Scalar {
     const ZERO: Self = Self::ZERO;
     const ONE: Self = Self::ONE;
 
-    fn random(mut rng: impl RngCore) -> Self {
-        let mut bytes = FieldBytes::default();
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-        // Generate a uniformly random scalar using rejection sampling,
-        // which produces a uniformly random distribution of scalars.
-        //
-        // This method is not constant time, but should be secure so long as
-        // rejected RNG outputs are unrelated to future ones (which is a
-        // necessary property of a `CryptoRng`).
-        //
-        // With an unbiased RNG, the probability of failing to complete after 4
-        // iterations is vanishingly small.
-        loop {
-            rng.fill_bytes(&mut bytes);
-            if let Some(scalar) = Scalar::from_repr(bytes).into() {
-                return scalar;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
     fn square(&self) -> Self { unreachable!() 
@@ -226,13 +226,13 @@ impl Field for Scalar {
 }
 
     #[must_use]
-    fn double(&self) -> Self {
-        self.add(self)
-    }
+    fn double(&self) -> Self { unreachable!() 
 
-    fn invert(&self) -> CtOption<Self> {
-        Scalar::invert(self)
-    }
+}
+
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Tonelli-Shank's algorithm for q mod 16 = 1
     /// <https://eprint.iacr.org/2012/685.pdf> (page 12, algorithm 5)
@@ -300,10 +300,10 @@ impl PrimeField for Scalar {
     ///
     /// Returns None if the byte array does not contain a big-endian integer in the range
     /// [0, p).
-    fn from_repr(bytes: FieldBytes) -> CtOption<Self> {
-        let inner = U256::from_be_byte_array(bytes);
-        CtOption::new(Self(inner), inner.ct_lt(&NistP256::ORDER))
-    }
+    fn from_repr(bytes: FieldBytes) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     fn to_repr(&self) -> FieldBytes {
         self.to_bytes()
@@ -438,9 +438,9 @@ impl ShrAssign<usize> for Scalar {
 }
 
 impl PartialEq for Scalar {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Scalar {
@@ -462,9 +462,9 @@ impl From<u32> for Scalar {
 }
 
 impl From<u64> for Scalar {
-    fn from(k: u64) -> Self {
-        Scalar(k.into())
-    }
+    fn from(k: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u128> for Scalar {
@@ -516,9 +516,9 @@ impl From<&SecretKey> for Scalar {
 }
 
 impl From<Scalar> for U256 {
-    fn from(scalar: Scalar) -> U256 {
-        scalar.0
-    }
+    fn from(scalar: Scalar) -> U256 { unreachable!() 
+
+}
 }
 
 impl From<&Scalar> for U256 {
@@ -545,9 +545,9 @@ impl Add<Scalar> for Scalar {
 impl Add<&Scalar> for &Scalar {
     type Output = Scalar;
 
-    fn add(self, other: &Scalar) -> Scalar {
-        Scalar::add(self, other)
-    }
+    fn add(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Add<&Scalar> for Scalar {
@@ -559,9 +559,9 @@ impl Add<&Scalar> for Scalar {
 }
 
 impl AddAssign<Scalar> for Scalar {
-    fn add_assign(&mut self, rhs: Scalar) {
-        *self = Scalar::add(self, &rhs);
-    }
+    fn add_assign(&mut self, rhs: Scalar) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&Scalar> for Scalar {
@@ -609,9 +609,9 @@ impl SubAssign<&Scalar> for Scalar {
 impl Mul<Scalar> for Scalar {
     type Output = Scalar;
 
-    fn mul(self, other: Scalar) -> Scalar {
-        Scalar::multiply(&self, &other)
-    }
+    fn mul(self, other: Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Mul<&Scalar> for &Scalar {
@@ -716,15 +716,15 @@ impl ConditionallySelectable for Scalar {
 }
 
 impl ConstantTimeEq for Scalar {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0.ct_eq(&other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl Debug for Scalar {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Scalar(0x{:X})", &self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]

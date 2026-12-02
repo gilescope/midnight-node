@@ -33,21 +33,21 @@ pub struct SequenceRef<'a> {
 }
 
 impl<'a> DecodeValue<'a> for SequenceRef<'a> {
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        Ok(Self {
-            body: BytesRef::decode_value(reader, header)?,
-        })
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl EncodeValue for SequenceRef<'_> {
-    fn value_len(&self) -> Result<Length> {
-        Ok(self.body.len())
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        self.body.encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a> Sequence<'a> for SequenceRef<'a> {}

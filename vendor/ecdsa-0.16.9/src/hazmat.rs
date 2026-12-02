@@ -78,9 +78,9 @@ where
     ) -> Result<(Signature<C>, Option<RecoveryId>)>
     where
         K: AsRef<Self> + Invert<Output = CtOption<Self>>,
-    {
-        sign_prehashed(self, k, z).map(|(sig, recid)| (sig, (Some(recid))))
-    }
+    { unreachable!() 
+
+}
 
     /// Try to sign the given message digest deterministically using the method
     /// described in [RFC6979] for computing ECDSA ephemeral scalar `k`.
@@ -99,17 +99,17 @@ where
     where
         Self: From<ScalarPrimitive<C>> + Invert<Output = CtOption<Self>>,
         D: Digest + BlockSizeUser + FixedOutput<OutputSize = FieldBytesSize<C>> + FixedOutputReset,
-    {
-        let k = Scalar::<C>::from_repr(rfc6979::generate_k::<D, _>(
-            &self.to_repr(),
-            &C::ORDER.encode_field_bytes(),
-            z,
-            ad,
-        ))
-        .unwrap();
+    { unreachable!() 
 
-        self.try_sign_prehashed::<Self>(k, z)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /// Verify the given prehashed message using ECDSA.
@@ -130,18 +130,18 @@ where
     /// - `z`: message digest to be verified. MUST BE OUTPUT OF A
     ///        CRYPTOGRAPHICALLY SECURE DIGEST ALGORITHM!!!
     /// - `sig`: signature to be verified against the key and message
-    fn verify_prehashed(&self, z: &FieldBytes<C>, sig: &Signature<C>) -> Result<()> {
-        verify_prehashed(&ProjectivePoint::<C>::from(*self), z, sig)
-    }
+    fn verify_prehashed(&self, z: &FieldBytes<C>, sig: &Signature<C>) -> Result<()> { unreachable!() 
+
+}
 
     /// Verify message digest against the provided signature.
     #[cfg(feature = "digest")]
     fn verify_digest<D>(&self, msg_digest: D, sig: &Signature<C>) -> Result<()>
     where
         D: FixedOutput<OutputSize = FieldBytesSize<C>>,
-    {
-        self.verify_prehashed(&msg_digest.finalize_fixed(), sig)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Bind a preferred [`Digest`] algorithm to an elliptic curve type.
@@ -182,27 +182,27 @@ where
 ///
 /// [RFC6979 § 2.3.2]: https://datatracker.ietf.org/doc/html/rfc6979#section-2.3.2
 /// [SEC1]: https://www.secg.org/sec1-v2.pdf
-pub fn bits2field<C: PrimeCurve>(bits: &[u8]) -> Result<FieldBytes<C>> {
-    // Minimum allowed bits size is half the field size
-    if bits.len() < C::FieldBytesSize::USIZE / 2 {
-        return Err(Error::new());
-    }
+pub fn bits2field<C: PrimeCurve>(bits: &[u8]) -> Result<FieldBytes<C>> { unreachable!() 
 
-    let mut field_bytes = FieldBytes::<C>::default();
 
-    match bits.len().cmp(&C::FieldBytesSize::USIZE) {
-        cmp::Ordering::Equal => field_bytes.copy_from_slice(bits),
-        cmp::Ordering::Less => {
-            // If bits is smaller than the field size, pad with zeroes on the left
-            field_bytes[(C::FieldBytesSize::USIZE - bits.len())..].copy_from_slice(bits);
-        }
-        cmp::Ordering::Greater => {
-            // If bits is larger than the field size, truncate
-            field_bytes.copy_from_slice(&bits[..C::FieldBytesSize::USIZE]);
-        }
-    }
 
-    Ok(field_bytes)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Sign a prehashed message digest using the provided secret scalar and
@@ -230,32 +230,32 @@ where
     C: PrimeCurve + CurveArithmetic,
     K: AsRef<Scalar<C>> + Invert<Output = CtOption<Scalar<C>>>,
     SignatureSize<C>: ArrayLength<u8>,
-{
-    // TODO(tarcieri): use `NonZeroScalar<C>` for `k`.
-    if k.as_ref().is_zero().into() {
-        return Err(Error::new());
-    }
+{ unreachable!() 
 
-    let z = <Scalar<C> as Reduce<C::Uint>>::reduce_bytes(z);
 
-    // Compute scalar inversion of 𝑘
-    let k_inv = Option::<Scalar<C>>::from(k.invert()).ok_or_else(Error::new)?;
 
-    // Compute 𝑹 = 𝑘×𝑮
-    let R = ProjectivePoint::<C>::mul_by_generator(k.as_ref()).to_affine();
 
-    // Lift x-coordinate of 𝑹 (element of base field) into a serialized big
-    // integer, then reduce it into an element of the scalar field
-    let r = Scalar::<C>::reduce_bytes(&R.x());
-    let x_is_reduced = r.to_repr() != R.x();
 
-    // Compute 𝒔 as a signature over 𝒓 and 𝒛.
-    let s = k_inv * (z + (r * d));
 
-    // NOTE: `Signature::from_scalars` checks that both `r` and `s` are non-zero.
-    let signature = Signature::from_scalars(r, s)?;
-    let recovery_id = RecoveryId::new(R.y_is_odd().into(), x_is_reduced);
-    Ok((signature, recovery_id))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Verify the prehashed message against the provided ECDSA signature.
@@ -275,21 +275,21 @@ pub fn verify_prehashed<C>(
 where
     C: PrimeCurve + CurveArithmetic,
     SignatureSize<C>: ArrayLength<u8>,
-{
-    let z = Scalar::<C>::reduce_bytes(z);
-    let (r, s) = sig.split_scalars();
-    let s_inv = *s.invert_vartime();
-    let u1 = z * s_inv;
-    let u2 = *r * s_inv;
-    let x = ProjectivePoint::<C>::lincomb(&ProjectivePoint::<C>::generator(), &u1, q, &u2)
-        .to_affine()
-        .x();
+{ unreachable!() 
 
-    if *r == Scalar::<C>::reduce_bytes(&x) {
-        Ok(())
-    } else {
-        Err(Error::new())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

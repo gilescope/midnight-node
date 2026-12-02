@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "thousands"
 version = "0.2.0"
 authors = ["Jesse A. Tov <jesse.tov@gmail.com>"]
@@ -26,3 +26,6 @@ license = "MIT/Apache-2.0"
 repository = "https://github.com/tov/thousands-rs"
 [badges.travis-ci]
 repository = "tov/thousands-rs"
+
+[lib]
+path = "src/lib.rs"

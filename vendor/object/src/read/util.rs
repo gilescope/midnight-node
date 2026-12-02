@@ -142,20 +142,20 @@ impl<'data> Bytes<'data> {
     /// Does not assume any encoding.
     /// Reads past the null byte, but doesn't return it.
     #[inline]
-    pub fn read_string(&mut self) -> Result<&'data [u8], ()> {
-        match memchr::memchr(b'\0', self.0) {
-            Some(null) => {
-                // These will never fail.
-                let bytes = self.read_bytes(null)?;
-                self.skip(1)?;
-                Ok(bytes.0)
-            }
-            None => {
-                self.0 = &[];
-                Err(())
-            }
-        }
-    }
+    pub fn read_string(&mut self) -> Result<&'data [u8], ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Read a null terminated string at an offset.
     ///

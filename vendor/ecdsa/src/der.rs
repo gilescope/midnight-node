@@ -14,7 +14,7 @@ use der::{
 };
 use elliptic_curve::{
     FieldBytesSize,
-    array::{Array, ArraySize},
+    array::{Array, ArraySize, typenum::Unsigned},
     consts::U9,
 };
 

@@ -71,9 +71,9 @@ impl<P: Atomic> GenericCounter<P> {
 
     /// Return the counter value.
     #[inline]
-    pub fn get(&self) -> P::T {
-        self.v.get()
-    }
+    pub fn get(&self) -> P::T { unreachable!() 
+
+}
 
     /// Restart the counter, resetting its value back to 0.
     #[inline]

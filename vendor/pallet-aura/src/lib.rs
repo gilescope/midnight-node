@@ -71,9 +71,9 @@ const LOG_TARGET: &str = "runtime::aura";
 pub struct MinimumPeriodTimesTwo<T>(core::marker::PhantomData<T>);
 
 impl<T: pallet_timestamp::Config> Get<T::Moment> for MinimumPeriodTimesTwo<T> {
-	fn get() -> T::Moment {
-		<T as pallet_timestamp::Config>::MinimumPeriod::get().saturating_mul(2u32.into())
-	}
+	fn get() -> T::Moment { unreachable!() 
+
+}
 }
 
 #[frame_support::pallet]
@@ -269,13 +269,13 @@ impl<T: Config> Pallet<T> {
 
 	/// Map a slot to an author index in the current authority set, or `None` if the set is
 	/// empty. The set size is read from [`Authorities`].
-	pub fn slot_author_index(slot: Slot) -> Option<u32> {
-		let authorities_count = Self::authorities_len();
-		if authorities_count == 0 {
-			return None;
-		}
-		Some((u64::from(slot) % authorities_count as u64) as u32)
-	}
+	pub fn slot_author_index(slot: Slot) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Get the current slot from the pre-runtime digests.
 	fn current_slot_from_digests() -> Option<Slot> {
@@ -400,30 +400,30 @@ impl<T: Config> OneSessionHandler<T::AccountId> for Pallet<T> {
 		}
 	}
 
-	fn on_disabled(i: u32) {
-		let log = DigestItem::Consensus(
-			AURA_ENGINE_ID,
-			ConsensusLog::<T::AuthorityId>::OnDisabled(i as AuthorityIndex).encode(),
-		);
+	fn on_disabled(i: u32) { unreachable!() 
 
-		<frame_system::Pallet<T>>::deposit_log(log);
-	}
+
+
+
+
+
+}
 }
 
 impl<T: Config> FindAuthor<u32> for Pallet<T> {
 	fn find_author<'a, I>(digests: I) -> Option<u32>
 	where
 		I: 'a + IntoIterator<Item = (ConsensusEngineId, &'a [u8])>,
-	{
-		for (id, mut data) in digests.into_iter() {
-			if id == AURA_ENGINE_ID {
-				let slot = Slot::decode(&mut data).ok()?;
-				return Self::slot_author_index(slot);
-			}
-		}
+	{ unreachable!() 
 
-		None
-	}
+
+
+
+
+
+
+
+}
 }
 
 /// We can not implement `FindAuthor` twice, because the compiler does not know if
@@ -437,21 +437,21 @@ impl<T: Config, Inner: FindAuthor<u32>> FindAuthor<T::AuthorityId>
 	fn find_author<'a, I>(digests: I) -> Option<T::AuthorityId>
 	where
 		I: 'a + IntoIterator<Item = (ConsensusEngineId, &'a [u8])>,
-	{
-		let i = Inner::find_author(digests)?;
+	{ unreachable!() 
 
-		let validators = Authorities::<T>::get();
-		validators.get(i as usize).cloned()
-	}
+
+
+
+}
 }
 
 /// Find the authority ID of the Aura authority who authored the current block.
 pub type AuraAuthorId<T> = FindAccountFromAuthorIndex<T, Pallet<T>>;
 
 impl<T: Config> IsMember<T::AuthorityId> for Pallet<T> {
-	fn is_member(authority_id: &T::AuthorityId) -> bool {
-		Authorities::<T>::get().iter().any(|id| id == authority_id)
-	}
+	fn is_member(authority_id: &T::AuthorityId) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Config> OnTimestampSet<T::Moment> for Pallet<T> {

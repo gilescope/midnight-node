@@ -86,9 +86,9 @@ impl<K, V> Slot<K, V> {
 }
 
     /// Converts the [`Slot`] into a pair of its `key` and `value`.
-    pub fn into_pair(self) -> (K, V) {
-        (self.key, self.value)
-    }
+    pub fn into_pair(self) -> (K, V) { unreachable!() 
+
+}
 
     /// Returns a shared reference to the key of the [`Slot`].
     pub fn key(&self) -> &K { unreachable!() 
@@ -96,14 +96,14 @@ impl<K, V> Slot<K, V> {
 }
 
     /// Returns a shared reference to the value of the [`Slot`].
-    pub fn value(&self) -> &V {
-        &self.value
-    }
+    pub fn value(&self) -> &V { unreachable!() 
+
+}
 
     /// Returns an exclusive reference to the value of the [`Slot`].
-    pub fn value_mut(&mut self) -> &mut V {
-        &mut self.value
-    }
+    pub fn value_mut(&mut self) -> &mut V { unreachable!() 
+
+}
 }
 
 /// A b-tree map where the iteration order of the key-value
@@ -164,19 +164,19 @@ impl<K, V> IndexMap<K, V> {
     }
 
     /// Reserve capacity for at least `additional` more key-value pairs.
-    pub fn reserve(&mut self, additional: usize) {
-        self.slots.reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Returns the number of elements in the map.
-    pub fn len(&self) -> usize {
-        self.slots.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the map contains no elements.
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if the map contains a value for the specified key.
     ///
@@ -186,9 +186,9 @@ impl<K, V> IndexMap<K, V> {
     where
         K: Borrow<Q> + Ord,
         Q: Ord,
-    {
-        self.key2slot.contains_key(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -245,10 +245,10 @@ impl<K, V> IndexMap<K, V> {
     where
         K: Borrow<Q> + Ord,
         Q: ?Sized + Ord,
-    {
-        self.swap_remove_full(key)
-            .map(|(_index, _key, value)| value)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Remove and return the key-value pair equivalent to `key`.
     ///
@@ -263,10 +263,10 @@ impl<K, V> IndexMap<K, V> {
     where
         K: Borrow<Q> + Ord,
         Q: ?Sized + Ord,
-    {
-        self.swap_remove_full(key)
-            .map(|(_index, key, value)| (key, value))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Remove the key-value pair equivalent to `key` and return it and
     /// the index it had.
@@ -280,39 +280,39 @@ impl<K, V> IndexMap<K, V> {
     where
         K: Borrow<Q> + Ord,
         Q: ?Sized + Ord,
-    {
-        let index = self.key2slot.remove(key)?.0;
-        let removed = self.slots.swap_remove(index);
-        if index != self.len() {
-            // If the index was referring the last element
-            // `swap_remove` would not swap any other element
-            // thus adjustments are only needed if this was not the case.
-            let swapped = self.slots[index].key.borrow();
-            let swapped_index = self
-                .key2slot
-                .get_mut(swapped)
-                .expect("the swapped entry's key must be present");
-            *swapped_index = SlotIndex(index);
-        }
-        Some((index, removed.key, removed.value))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets the given key’s corresponding entry in the map for in-place manipulation.
     pub fn entry(&mut self, key: K) -> Entry<'_, K, V>
     where
         K: Ord + Clone,
-    {
-        match self.key2slot.entry(key) {
-            btree_map::Entry::Vacant(entry) => Entry::Vacant(VacantEntry {
-                vacant: entry,
-                slots: &mut self.slots,
-            }),
-            btree_map::Entry::Occupied(entry) => Entry::Occupied(OccupiedEntry {
-                occupied: entry,
-                slots: &mut self.slots,
-            }),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the value corresponding to the key.
     ///
@@ -351,11 +351,11 @@ impl<K, V> IndexMap<K, V> {
     where
         K: Borrow<Q> + Ord,
         Q: Ord,
-    {
-        self.key2slot
-            .get_key_value(key)
-            .map(|(key, slot)| (key, &self.slots[slot.index()].value))
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Returns the key-value pair corresponding to the supplied key
     /// as well as the unique index of the returned key-value pair.
@@ -389,9 +389,9 @@ impl<K, V> IndexMap<K, V> {
 }
 
     /// Returns a shared reference to the key-value pair at the given index.
-    pub fn get_index(&self, index: usize) -> Option<(&K, &V)> {
-        self.slots.get(index).map(Slot::as_pair)
-    }
+    pub fn get_index(&self, index: usize) -> Option<(&K, &V)> { unreachable!() 
+
+}
 
     /// Returns an exclusive reference to the key-value pair at the given index.
     pub fn get_index_mut(&mut self, index: usize) -> Option<(&K, &mut V)> { unreachable!() 
@@ -420,24 +420,24 @@ impl<K, V> IndexMap<K, V> {
 }
 
     /// Gets an iterator over the values of the map, in order by key.
-    pub fn values(&self) -> Values<'_, K, V> {
-        Values {
-            iter: self.slots.iter(),
-        }
-    }
+    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Gets a mutable iterator over the values of the map, in order by key.
-    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> {
-        ValuesMut {
-            iter: self.slots.iter_mut(),
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Clears the map, removing all elements.
-    pub fn clear(&mut self) {
-        self.key2slot.clear();
-        self.slots.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<'a, K, Q, V> Index<&'a Q> for IndexMap<K, V>
@@ -447,9 +447,9 @@ where
 {
     type Output = V;
 
-    fn index(&self, key: &'a Q) -> &Self::Output {
-        self.get(key).expect("no entry found for key")
-    }
+    fn index(&self, key: &'a Q) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<K, V> Index<usize> for IndexMap<K, V> {
@@ -492,11 +492,11 @@ where
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = (K, V)>,
-    {
-        iter.into_iter().for_each(move |(k, v)| {
-            self.insert(k, v);
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V> FromIterator<(K, V)> for IndexMap<K, V>
@@ -506,11 +506,11 @@ where
     fn from_iter<T>(iter: T) -> Self
     where
         T: IntoIterator<Item = (K, V)>,
-    {
-        let mut map = IndexMap::new();
-        map.extend(iter);
-        map
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V, const N: usize> From<[(K, V); N]> for IndexMap<K, V>
@@ -544,11 +544,11 @@ impl<K, V> IntoIterator for IndexMap<K, V> {
     type Item = (K, V);
     type IntoIter = IntoIter<K, V>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter {
-            iter: self.slots.into_iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over the entries of an [`IndexMap`].
@@ -565,9 +565,9 @@ pub struct Iter<'a, K, V> {
 impl<'a, K, V> Iterator for Iter<'a, K, V> {
     type Item = (&'a K, &'a V);
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn count(self) -> usize { unreachable!() 
 
@@ -648,17 +648,17 @@ pub struct IntoIter<K, V> {
 impl<K, V> Iterator for IntoIter<K, V> {
     type Item = (K, V);
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn count(self) -> usize { unreachable!() 
 
 }
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(Slot::into_pair)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<K, V> DoubleEndedIterator for IntoIter<K, V> {
@@ -738,9 +738,9 @@ impl<'a, K, V> Iterator for Values<'a, K, V> {
 
 }
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(Slot::value)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for Values<'a, K, V> {
@@ -750,9 +750,9 @@ impl<'a, K, V> DoubleEndedIterator for Values<'a, K, V> {
 }
 
 impl<'a, K, V> ExactSizeIterator for Values<'a, K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> FusedIterator for Values<'a, K, V> {}
@@ -779,9 +779,9 @@ impl<'a, K, V> Iterator for ValuesMut<'a, K, V> {
 
 }
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(Slot::value_mut)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for ValuesMut<'a, K, V> {
@@ -938,13 +938,13 @@ where
     pub fn insert(self, value: V) -> &'a mut V
     where
         K: Clone,
-    {
-        let index = self.slots.len();
-        let key = self.vacant.key().clone();
-        self.vacant.insert(SlotIndex(index));
-        self.slots.push(Slot::new(key, value));
-        &mut self.slots[index].value
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, K, V> fmt::Debug for VacantEntry<'a, K, V>
@@ -971,9 +971,9 @@ where
     K: Ord,
 {
     /// Gets a reference to the key in the entry.
-    pub fn key(&self) -> &K {
-        self.occupied.key()
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Gets a reference to the value in the entry.
     pub fn get(&self) -> &V { unreachable!() 
@@ -997,10 +997,10 @@ where
     /// If you need multiple references to the `OccupiedEntry`, see [`get_mut`].
     ///
     /// [`get_mut`]: OccupiedEntry::get_mut
-    pub fn into_mut(self) -> &'a mut V {
-        let index = self.occupied.get().index();
-        &mut self.slots[index].value
-    }
+    pub fn into_mut(self) -> &'a mut V { unreachable!() 
+
+
+}
 
     /// Sets the value of the entry with the `OccupiedEntry`’s key,
     /// and returns the entry’s old value.
@@ -1045,13 +1045,13 @@ mod serde_impls {
         fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: Serializer,
-        {
-            let mut map = serializer.serialize_map(Some(self.len()))?;
-            for (k, v) in self.iter() {
-                map.serialize_entry(k, v)?;
-            }
-            map.end()
-        }
+        { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<'a, K, V> Deserialize<'a> for IndexMap<K, V>

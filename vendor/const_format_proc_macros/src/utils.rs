@@ -17,9 +17,9 @@ pub(crate) fn dummy_ident() -> proc_macro2::Ident {
 ////////////////////////////////////////////////////////////////////////////////////
 
 #[cfg(feature = "derive")]
-pub fn spanned_err(tokens: &dyn ToTokens, display: &dyn std::fmt::Display) -> crate::Error {
-    use syn::spanned::Spanned;
-    crate::Error::new(tokens.span(), display)
+pub fn spanned_err(tokens: &dyn ToTokens, display: &dyn std::fmt::Display) -> crate::Error { unreachable!() 
+
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -109,31 +109,31 @@ impl LinearResult {
 
 impl From<Result<(), crate::Error>> for LinearResult {
     #[inline]
-    fn from(res: Result<(), crate::Error>) -> Self {
-        Self::new(res)
-    }
+    fn from(res: Result<(), crate::Error>) -> Self { unreachable!() 
+
+}
 }
 
 impl Deref for LinearResult {
     type Target = Result<(), crate::Error>;
 
-    fn deref(&self) -> &Result<(), crate::Error> {
-        &self.errors
-    }
+    fn deref(&self) -> &Result<(), crate::Error> { unreachable!() 
+
+}
 }
 
 impl DerefMut for LinearResult {
-    fn deref_mut(&mut self) -> &mut Result<(), crate::Error> {
-        &mut self.errors
-    }
+    fn deref_mut(&mut self) -> &mut Result<(), crate::Error> { unreachable!() 
+
+}
 }
 
 #[allow(dead_code)]
 impl LinearResult {
     #[inline]
-    pub fn into_result(mut self) -> Result<(), crate::Error> {
-        mem::replace(&mut self.errors, Ok(()))
-    }
+    pub fn into_result(mut self) -> Result<(), crate::Error> { unreachable!() 
+
+}
 
     #[inline]
     pub fn take(&mut self) -> Result<(), crate::Error> {
@@ -161,10 +161,10 @@ impl LinearResult {
     pub fn combine_err<E>(&mut self, res: Result<(), E>)
     where
         E: Into<crate::Error>,
-    {
-        if let Err(err) = res {
-            let err = err.into();
-            self.push_err(err);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }

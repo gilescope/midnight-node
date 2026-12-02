@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.63"
 name = "stacker"
@@ -22,7 +22,6 @@ authors = [
     "Alex Crichton <alex@alexcrichton.com>",
     "Simonas Kazlauskas <stacker@kazlauskas.me>",
 ]
-build = "build.rs"
 autolib = false
 description = """
 A stack growth library useful when implementing deeply recursive algorithms that
@@ -36,7 +35,6 @@ repository = "https://github.com/rust-lang/stacker"
 
 [lib]
 name = "stacker"
-path = "src/lib.rs"
 test = false
 doctest = false
 

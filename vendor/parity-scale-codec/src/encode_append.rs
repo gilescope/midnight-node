@@ -59,9 +59,9 @@ impl<T: Encode> EncodeAppend for Vec<T> {
 		I: IntoIterator<Item = EncodeLikeItem>,
 		EncodeLikeItem: EncodeLike<Self::Item>,
 		I::IntoIter: ExactSizeIterator,
-	{
-		append_or_new_impl(self_encoded, iter)
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl<T: Encode> EncodeAppend for crate::alloc::collections::VecDeque<T> {
@@ -72,9 +72,9 @@ impl<T: Encode> EncodeAppend for crate::alloc::collections::VecDeque<T> {
 		I: IntoIterator<Item = EncodeLikeItem>,
 		EncodeLikeItem: EncodeLike<Self::Item>,
 		I::IntoIter: ExactSizeIterator,
-	{
-		append_or_new_impl(self_encoded, iter)
-	}
+	{ unreachable!() 
+
+}
 }
 
 /// Extends a SCALE-encoded vector with elements from the given `iter`.
@@ -85,49 +85,49 @@ where
 	Item: Encode,
 	I: IntoIterator<Item = Item>,
 	I::IntoIter: ExactSizeIterator,
-{
-	let iter = iter.into_iter();
-	let items_to_append = iter.len();
+{ unreachable!() 
 
-	if vec.is_empty() {
-		crate::codec::compact_encode_len_to(&mut vec, items_to_append)?;
-	} else {
-		let old_item_count = u32::from(Compact::<u32>::decode(&mut &vec[..])?);
-		let new_item_count = old_item_count
-			.checked_add(items_to_append as u32)
-			.ok_or("cannot append new items into a SCALE-encoded vector: length overflow due to too many items")?;
 
-		let old_item_count_encoded_bytesize = Compact::<u32>::compact_len(&old_item_count);
-		let new_item_count_encoded_bytesize = Compact::<u32>::compact_len(&new_item_count);
 
-		if old_item_count_encoded_bytesize == new_item_count_encoded_bytesize {
-			// The size of the length as encoded by SCALE didn't change, so we can just
-			// keep the old buffer as-is. We just need to update the length prefix.
-			Compact(new_item_count).using_encoded(|length_encoded| {
-				vec[..old_item_count_encoded_bytesize].copy_from_slice(length_encoded)
-			});
-		} else {
-			// We can't update the length as the new length prefix will take up more
-			// space when encoded, so we need to move our data to make space for it.
 
-			// If this overflows then it means that `vec` is bigger that half of the
-			// total address space, which means that it will be impossible to allocate
-			// enough memory for another vector of at least the same size.
-			//
-			// So let's just immediately bail with an error if this happens.
-			let new_capacity = vec.len().checked_mul(2)
-				.ok_or("cannot append new items into a SCALE-encoded vector: new vector won't fit in memory")?;
-			let mut new_vec = Vec::with_capacity(new_capacity);
 
-			crate::codec::compact_encode_len_to(&mut new_vec, new_item_count as usize)?;
-			new_vec.extend_from_slice(&vec[old_item_count_encoded_bytesize..]);
-			vec = new_vec;
-		}
-	}
 
-	// And now we just need to append the new items.
-	iter.for_each(|e| e.encode_to(&mut vec));
-	Ok(vec)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

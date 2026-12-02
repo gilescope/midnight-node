@@ -24,11 +24,11 @@ pub struct ParamsKZG<E: Engine> {
 }
 
 impl<E: Engine> Params for ParamsKZG<E> {
-    fn max_k(&self) -> u32 {
-        assert_eq!(self.g.len(), self.g_lagrange.len());
+    fn max_k(&self) -> u32 { unreachable!() 
 
-        self.g.len().ilog2()
-    }
+
+
+}
 
     fn downsize(&mut self, new_k: u32) { unreachable!() 
 

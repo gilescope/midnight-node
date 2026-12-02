@@ -29,12 +29,12 @@ impl<T> DerOrd for T
 where
     T: EncodeValue + ValueOrd + Tagged,
 {
-    fn der_cmp(&self, other: &Self) -> Result<Ordering> {
-        match self.header()?.der_cmp(&other.header()?)? {
-            Ordering::Equal => self.value_cmp(other),
-            ordering => Ok(ordering),
-        }
-    }
+    fn der_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Marker trait for types whose `Ord` impl can be used as `ValueOrd`.
@@ -47,9 +47,9 @@ impl<T> ValueOrd for T
 where
     T: OrdIsValueOrd,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> {
-        Ok(self.cmp(other))
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+}
 }
 
 /// Compare the order of two iterators using [`DerCmp`] on the values.
@@ -57,29 +57,29 @@ pub(crate) fn iter_cmp<'a, I, T: 'a>(a: I, b: I) -> Result<Ordering>
 where
     I: Iterator<Item = &'a T> + ExactSizeIterator,
     T: DerOrd,
-{
-    let length_ord = a.len().cmp(&b.len());
+{ unreachable!() 
 
-    for (value1, value2) in a.zip(b) {
-        match value1.der_cmp(value2)? {
-            Ordering::Equal => (),
-            other => return Ok(other),
-        }
-    }
 
-    Ok(length_ord)
+
+
+
+
+
+
+
+
 }
 
 /// Provide a no-op implementation for PhantomData
 impl<T> ValueOrd for PhantomData<T> {
-    fn value_cmp(&self, _other: &Self) -> Result<Ordering> {
-        Ok(Ordering::Equal)
-    }
+    fn value_cmp(&self, _other: &Self) -> Result<Ordering> { unreachable!() 
+
+}
 }
 
 /// Provide a no-op implementation for PhantomData
 impl<T> DerOrd for PhantomData<T> {
-    fn der_cmp(&self, _other: &Self) -> Result<Ordering> {
-        Ok(Ordering::Equal)
-    }
+    fn der_cmp(&self, _other: &Self) -> Result<Ordering> { unreachable!() 
+
+}
 }

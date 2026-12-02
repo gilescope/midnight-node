@@ -149,9 +149,9 @@ impl<T> BiLock<T> {
     }
 
     /// Returns `true` only if the other `BiLock<T>` originated from the same call to `BiLock::new`.
-    pub fn is_pair_of(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.arc, &other.arc)
-    }
+    pub fn is_pair_of(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Attempts to put the two "halves" of a `BiLock<T>` back together and
     /// recover the original value. Succeeds only if the two `BiLock<T>`s
@@ -159,17 +159,17 @@ impl<T> BiLock<T> {
     pub fn reunite(self, other: Self) -> Result<T, ReuniteError<T>>
     where
         T: Unpin,
-    {
-        if self.is_pair_of(&other) {
-            drop(other);
-            let inner = Arc::try_unwrap(self.arc)
-                .ok()
-                .expect("futures: try_unwrap failed in BiLock<T>::reunite");
-            Ok(unsafe { inner.into_value() })
-        } else {
-            Err(ReuniteError(self, other))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn unlock(&self) {
         let n = self.arc.state.swap(ptr::null_mut(), SeqCst);
@@ -191,9 +191,9 @@ impl<T> BiLock<T> {
 }
 
 impl<T: Unpin> Inner<T> {
-    unsafe fn into_value(mut self) -> T {
-        self.value.take().unwrap().into_inner()
-    }
+    unsafe fn into_value(mut self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> Drop for Inner<T> {
@@ -208,15 +208,15 @@ impl<T> Drop for Inner<T> {
 pub struct ReuniteError<T>(pub BiLock<T>, pub BiLock<T>);
 
 impl<T> fmt::Debug for ReuniteError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("ReuniteError").field(&"...").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for ReuniteError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "tried to reunite two BiLocks that don't form a pair")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -238,9 +238,9 @@ unsafe impl<T: Send + Sync> Sync for BiLockGuard<'_, T> {}
 
 impl<T> Deref for BiLockGuard<'_, T> {
     type Target = T;
-    fn deref(&self) -> &T {
-        unsafe { &*self.bilock.arc.value.as_ref().unwrap().get() }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: Unpin> DerefMut for BiLockGuard<'_, T> {

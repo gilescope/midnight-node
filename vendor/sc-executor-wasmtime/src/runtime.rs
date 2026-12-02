@@ -36,12 +36,9 @@ use sp_runtime_interface::unpack_ptr_and_len;
 use sp_wasm_interface::{HostFunctions, Pointer, WordSize};
 use std::{
 	path::{Path, PathBuf},
-	sync::{
-		atomic::{AtomicBool, Ordering},
-		Arc,
-	},
+	sync::Arc,
 };
-use wasmtime::{AsContext, Cache, CacheConfig, Engine, Memory};
+use wasmtime::{AsContext, Engine, Memory};
 
 const MAX_INSTANCE_COUNT: u32 = 64;
 
@@ -213,50 +210,10 @@ impl WasmInstance for WasmtimeInstance {
 	}
 }
 
-/// Prepare a directory structure and a config file to enable wasmtime caching.
-///
-/// In case of an error the caching will not be enabled.
-fn setup_wasmtime_caching(
-	cache_path: &Path,
-	config: &mut wasmtime::Config,
-) -> std::result::Result<(), String> {
-	use std::fs;
-
-	let wasmtime_cache_root = cache_path.join("wasmtime");
-	fs::create_dir_all(&wasmtime_cache_root)
-		.map_err(|err| format!("cannot create the dirs to cache: {}", err))?;
-
-	let mut cache_config = CacheConfig::new();
-	cache_config.with_directory(cache_path);
-
-	let cache =
-		Cache::new(cache_config).map_err(|err| format!("failed to initiate Cache: {err:?}"))?;
-
-	config.cache(Some(cache));
-
-	Ok(())
-}
-
 fn common_config(semantics: &Semantics) -> std::result::Result<wasmtime::Config, WasmError> {
 	let mut config = wasmtime::Config::new();
-	config.cranelift_opt_level(wasmtime::OptLevel::SpeedAndSize);
-	config.cranelift_nan_canonicalization(semantics.canonicalize_nans);
-
-	let profiler = match std::env::var_os("WASMTIME_PROFILING_STRATEGY") {
-		Some(os_string) if os_string == "jitdump" => wasmtime::ProfilingStrategy::JitDump,
-		Some(os_string) if os_string == "perfmap" => wasmtime::ProfilingStrategy::PerfMap,
-		None => wasmtime::ProfilingStrategy::None,
-		Some(_) => {
-			// Remember if we have already logged a warning due to an unknown profiling strategy.
-			static UNKNOWN_PROFILING_STRATEGY: AtomicBool = AtomicBool::new(false);
-			// Make sure that the warning will not be relogged regularly.
-			if !UNKNOWN_PROFILING_STRATEGY.swap(true, Ordering::Relaxed) {
-				log::warn!("WASMTIME_PROFILING_STRATEGY is set to unknown value, ignored.");
-			}
-			wasmtime::ProfilingStrategy::None
-		},
-	};
-	config.profiler(profiler);
+	// Code generation settings (optimisation level, NaN canonicalisation, parallel compilation,
+	// profiling hooks) belong to the external compiler: see `crate::compiler`.
 
 	let native_stack_max = match semantics.deterministic_stack_limit {
 		Some(DeterministicStackLimit { native_stack_max, .. }) => native_stack_max,
@@ -269,8 +226,6 @@ fn common_config(semantics: &Semantics) -> std::result::Result<wasmtime::Config,
 	};
 
 	config.max_wasm_stack(native_stack_max as usize);
-
-	config.parallel_compilation(semantics.parallel_compilation);
 
 	// Be clear and specific about the extensions we support. If an update brings new features
 	// they should be introduced here as well.
@@ -478,9 +433,6 @@ pub struct Config {
 }
 
 enum CodeSupplyMode<'a> {
-	/// The runtime is instantiated using the given runtime blob.
-	Fresh(RuntimeBlob),
-
 	/// The runtime is instantiated using a precompiled module at the given path.
 	///
 	/// This assumes that the code is already prepared for execution and the same `Config` was
@@ -509,8 +461,12 @@ pub fn create_runtime<H>(
 where
 	H: HostFunctions,
 {
-	// SAFETY: this is safe because it doesn't use `CodeSupplyMode::Precompiled`.
-	unsafe { do_create_runtime::<H>(CodeSupplyMode::Fresh(blob), config) }
+	let artifact = crate::compiler::compile(blob, &config.semantics)?;
+	// SAFETY: `artifact` is what the wasm compiler shipped with this node wrote for `blob` under
+	// `config.semantics`, held in memory and passed on unmodified. That executable is trusted
+	// exactly as far as this one; wasmtime rejects an artifact built by another version or
+	// configuration.
+	unsafe { do_create_runtime::<H>(CodeSupplyMode::PrecompiledBytes(&artifact), config) }
 }
 
 /// The same as [`create_runtime`] but takes a path to a precompiled artifact,
@@ -577,36 +533,11 @@ where
 {
 	replace_strategy_if_broken(&mut config.semantics.instantiation_strategy);
 
-	let mut wasmtime_config = common_config(&config.semantics)?;
-	if let Some(ref cache_path) = config.cache_path {
-		if let Err(reason) = setup_wasmtime_caching(cache_path, &mut wasmtime_config) {
-			log::warn!(
-				"failed to setup wasmtime cache. Performance may degrade significantly: {}.",
-				reason,
-			);
-		}
-	}
-
+	let wasmtime_config = common_config(&config.semantics)?;
 	let engine = Engine::new(&wasmtime_config)
 		.map_err(|e| WasmError::Other(format!("cannot create the wasmtime engine: {:#}", e)))?;
 
 	let (module, instantiation_strategy) = match code_supply_mode {
-		CodeSupplyMode::Fresh(blob) => {
-			let blob = prepare_blob_for_compilation(blob, &config.semantics)?;
-			let serialized_blob = blob.clone().serialize();
-
-			let module = wasmtime::Module::new(&engine, &serialized_blob)
-				.map_err(|e| WasmError::Other(format!("cannot create module: {:#}", e)))?;
-
-			match config.semantics.instantiation_strategy {
-				InstantiationStrategy::Pooling |
-				InstantiationStrategy::PoolingCopyOnWrite |
-				InstantiationStrategy::RecreateInstance |
-				InstantiationStrategy::RecreateInstanceCopyOnWrite => {
-					(module, InternalInstantiationStrategy::Builtin)
-				},
-			}
-		},
 		CodeSupplyMode::Precompiled(compiled_artifact_path) => {
 			// SAFETY: The unsafety of `deserialize_file` is covered by this function. The
 			//         responsibilities to maintain the invariants are passed to the caller.
@@ -644,40 +575,12 @@ where
 	})
 }
 
-fn prepare_blob_for_compilation(
-	mut blob: RuntimeBlob,
-	semantics: &Semantics,
-) -> std::result::Result<RuntimeBlob, WasmError> {
-	if let Some(DeterministicStackLimit { logical_max, .. }) = semantics.deterministic_stack_limit {
-		blob = blob.inject_stack_depth_metering(logical_max)?;
-	}
-
-	// We don't actually need the memory to be imported so we can just convert any memory
-	// import into an export with impunity. This simplifies our code since `wasmtime` will
-	// now automatically take care of creating the memory for us, and it is also necessary
-	// to enable `wasmtime`'s instance pooling. (Imported memories are ineligible for pooling.)
-	blob.convert_memory_import_into_export()?;
-	blob.clear_memory_max_limit()?;
-
-	Ok(blob)
-}
-
 /// Takes a [`RuntimeBlob`] and precompiles it returning the serialized result of compilation. It
 /// can then be used for calling [`create_runtime`] avoiding long compilation times.
 pub fn prepare_runtime_artifact(
 	blob: RuntimeBlob,
 	semantics: &Semantics,
 ) -> std::result::Result<Vec<u8>, WasmError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
 
 }
 

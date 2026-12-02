@@ -18,15 +18,15 @@ impl Tool {
     /// This is useful for when the compiler needs to be executed and the
     /// command returned will already have the initial arguments and environment
     /// variables configured.
-    pub fn to_command(&self) -> Command {
-        let mut cmd = Command::new(&self.tool);
+    pub fn to_command(&self) -> Command { unreachable!() 
 
-        for (k, v) in self.env.iter() {
-            cmd.env(k, v);
-        }
 
-        cmd
-    }
+
+
+
+
+
+}
 
     /// Check is the tool clang-cl related
     pub fn is_clang_cl(&self) -> bool {

@@ -1,7 +1,7 @@
 use super::plumbing::*;
 use super::*;
 use std::cell::Cell;
-use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 #[cfg(test)]
 mod test;
@@ -29,14 +29,14 @@ enum MatchPosition {
     Rightmost,
 }
 
+/// Returns true if pos1 is a better match than pos2 according to MatchPosition
+#[inline]
+fn better_position(pos1: usize, pos2: usize, mp: MatchPosition) -> bool { unreachable!() 
 
 
 
 
-
-
-
-
+}
 
 pub(super) fn find_first<I, P>(pi: I, find_op: P) -> Option<I::Item>
 where
@@ -77,12 +77,12 @@ impl<'p, P> FindConsumer<'p, P> {
 
 }
 
-    
+    fn current_index(&self) -> usize { unreachable!() 
 
 
 
 
-
+}
 }
 
 impl<'p, T, P> Consumer<T> for FindConsumer<'p, P>

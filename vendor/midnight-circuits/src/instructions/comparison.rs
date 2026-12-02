@@ -135,10 +135,10 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBounded<F>,
         y: &AssignedBounded<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.leq(layouter, x, y)?;
-        self.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     /// Returns `true` iff `x <= y`.
     fn leq(

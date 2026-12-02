@@ -165,9 +165,9 @@ pub trait AsyncReadExt: AsyncRead {
     where
         Self: Sized,
         R: AsyncRead,
-    {
-        assert_read(Chain::new(self, next))
-    }
+    { unreachable!() 
+
+}
 
     /// Tries to read some bytes directly into the given `buf` in asynchronous
     /// manner, returning a future type.
@@ -208,9 +208,9 @@ pub trait AsyncReadExt: AsyncRead {
     fn read_vectored<'a>(&'a mut self, bufs: &'a mut [IoSliceMut<'a>]) -> ReadVectored<'a, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<usize>, _>(ReadVectored::new(self, bufs))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a future which will read exactly enough bytes to fill `buf`,
     /// returning an error if end of file (EOF) is hit sooner.
@@ -278,9 +278,9 @@ pub trait AsyncReadExt: AsyncRead {
     fn read_to_end<'a>(&'a mut self, buf: &'a mut Vec<u8>) -> ReadToEnd<'a, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<usize>, _>(ReadToEnd::new(self, buf))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a future which will read all the bytes from this `AsyncRead`.
     ///
@@ -304,9 +304,9 @@ pub trait AsyncReadExt: AsyncRead {
     fn read_to_string<'a>(&'a mut self, buf: &'a mut String) -> ReadToString<'a, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<usize>, _>(ReadToString::new(self, buf))
-    }
+    { unreachable!() 
+
+}
 
     /// Helper method for splitting this read/write object into two halves.
     ///
@@ -382,9 +382,9 @@ pub trait AsyncReadExt: AsyncRead {
     fn compat(self) -> Compat<Self>
     where
         Self: Sized + Unpin,
-    {
-        Compat::new(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R: AsyncRead + ?Sized> AsyncReadExt for R {}
@@ -435,9 +435,9 @@ pub trait AsyncWriteExt: AsyncWrite {
     fn write<'a>(&'a mut self, buf: &'a [u8]) -> Write<'a, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<usize>, _>(Write::new(self, buf))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a future which will write bytes from `bufs` into the object using vectored
     /// IO operations.
@@ -447,9 +447,9 @@ pub trait AsyncWriteExt: AsyncWrite {
     fn write_vectored<'a>(&'a mut self, bufs: &'a [IoSlice<'a>]) -> WriteVectored<'a, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<usize>, _>(WriteVectored::new(self, bufs))
-    }
+    { unreachable!() 
+
+}
 
     /// Write data into this object.
     ///
@@ -529,9 +529,9 @@ pub trait AsyncWriteExt: AsyncWrite {
     ) -> WriteAllVectored<'a, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<()>, _>(WriteAllVectored::new(self, bufs))
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps an [`AsyncWrite`] in a compatibility wrapper that allows it to be
     /// used as a futures 0.1 / tokio-io 0.1 `AsyncWrite`.
@@ -541,9 +541,9 @@ pub trait AsyncWriteExt: AsyncWrite {
     fn compat_write(self) -> Compat<Self>
     where
         Self: Sized + Unpin,
-    {
-        Compat::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Allow using an [`AsyncWrite`] as a [`Sink`](futures_sink::Sink)`<Item: AsRef<[u8]>>`.
     ///
@@ -576,9 +576,9 @@ pub trait AsyncWriteExt: AsyncWrite {
     fn into_sink<Item: AsRef<[u8]>>(self) -> IntoSink<Self, Item>
     where
         Self: Sized,
-    {
-        crate::sink::assert_sink::<Item, Error, _>(IntoSink::new(self))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<W: AsyncWrite + ?Sized> AsyncWriteExt for W {}
@@ -593,9 +593,9 @@ pub trait AsyncSeekExt: AsyncSeek {
     fn seek(&mut self, pos: SeekFrom) -> Seek<'_, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<u64>, _>(Seek::new(self, pos))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a future which will return the current seek position from the
     /// start of the stream.
@@ -604,9 +604,9 @@ pub trait AsyncSeekExt: AsyncSeek {
     fn stream_position(&mut self) -> Seek<'_, Self>
     where
         Self: Unpin,
-    {
-        self.seek(SeekFrom::Current(0))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<S: AsyncSeek + ?Sized> AsyncSeekExt for S {}
@@ -639,9 +639,9 @@ pub trait AsyncBufReadExt: AsyncBufRead {
     fn fill_buf(&mut self) -> FillBuf<'_, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<&[u8]>, _>(FillBuf::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// A convenience for calling [`AsyncBufRead::consume`] on [`Unpin`] IO types.
     ///
@@ -663,9 +663,9 @@ pub trait AsyncBufReadExt: AsyncBufRead {
     fn consume_unpin(&mut self, amt: usize)
     where
         Self: Unpin,
-    {
-        Pin::new(self).consume(amt)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a future which will read all the bytes associated with this I/O
     /// object into `buf` until the delimiter `byte` or EOF is reached.
@@ -711,9 +711,9 @@ pub trait AsyncBufReadExt: AsyncBufRead {
     fn read_until<'a>(&'a mut self, byte: u8, buf: &'a mut Vec<u8>) -> ReadUntil<'a, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<usize>, _>(ReadUntil::new(self, byte, buf))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a future which will read all the bytes associated with this I/O
     /// object into `buf` until a newline (the 0xA byte) or EOF is reached,
@@ -769,9 +769,9 @@ pub trait AsyncBufReadExt: AsyncBufRead {
     fn read_line<'a>(&'a mut self, buf: &'a mut String) -> ReadLine<'a, Self>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<usize>, _>(ReadLine::new(self, buf))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a stream over the lines of this reader.
     /// This method is the async equivalent to [`BufRead::lines`](std::io::BufRead::lines).
@@ -808,9 +808,9 @@ pub trait AsyncBufReadExt: AsyncBufRead {
     fn lines(self) -> Lines<Self>
     where
         Self: Sized,
-    {
-        assert_stream::<Result<String>, _>(Lines::new(self))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R: AsyncBufRead + ?Sized> AsyncBufReadExt for R {}

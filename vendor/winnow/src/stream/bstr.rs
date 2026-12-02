@@ -27,19 +27,19 @@ pub struct BStr([u8]);
 impl BStr {
     /// Make a stream out of a byte slice-like.
     #[inline]
-    pub fn new<B: ?Sized + AsRef<[u8]>>(bytes: &B) -> &Self {
-        Self::from_bytes(bytes.as_ref())
-    }
+    pub fn new<B: ?Sized + AsRef<[u8]>>(bytes: &B) -> &Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_bytes(slice: &[u8]) -> &Self {
-        unsafe { core::mem::transmute(slice) }
-    }
+    fn from_bytes(slice: &[u8]) -> &Self { unreachable!() 
+
+}
 
     #[inline]
-    fn as_bytes(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl SliceLen for &BStr {
@@ -142,9 +142,9 @@ impl<'i> Stream for &'i BStr {
         *self = checkpoint.inner;
     }
 
-    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{self:#?}")
-    }
+    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "unstable-recover")]
@@ -171,9 +171,9 @@ impl StreamIsPartial for &BStr {
     type PartialState = ();
 
     #[inline]
-    fn complete(&mut self) -> Self::PartialState {
-        // Already complete
-    }
+    fn complete(&mut self) -> Self::PartialState { unreachable!() 
+
+}
 
     #[inline]
     fn restore_partial(&mut self, _state: Self::PartialState) {}
@@ -238,119 +238,119 @@ impl UpdateSlice for &BStr {
 #[cfg(feature = "alloc")]
 impl fmt::Display for BStr {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        alloc::string::String::from_utf8_lossy(self.as_bytes()).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for BStr {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if !f.alternate() {
-            write!(f, "\"")?;
-        }
-        for byte in self.as_bytes() {
-            let c = *byte as char;
-            write!(f, "{}", c.escape_debug())?;
-        }
-        if !f.alternate() {
-            write!(f, "\"")?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ops::Deref for BStr {
     type Target = [u8];
 
     #[inline]
-    fn deref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn deref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl ops::Index<usize> for BStr {
     type Output = u8;
 
     #[inline]
-    fn index(&self, idx: usize) -> &u8 {
-        &self.as_bytes()[idx]
-    }
+    fn index(&self, idx: usize) -> &u8 { unreachable!() 
+
+}
 }
 
 impl ops::Index<ops::RangeFull> for BStr {
     type Output = BStr;
 
     #[inline]
-    fn index(&self, _: ops::RangeFull) -> &BStr {
-        self
-    }
+    fn index(&self, _: ops::RangeFull) -> &BStr { unreachable!() 
+
+}
 }
 
 impl ops::Index<ops::Range<usize>> for BStr {
     type Output = BStr;
 
     #[inline]
-    fn index(&self, r: ops::Range<usize>) -> &BStr {
-        BStr::new(&self.as_bytes()[r.start..r.end])
-    }
+    fn index(&self, r: ops::Range<usize>) -> &BStr { unreachable!() 
+
+}
 }
 
 impl ops::Index<ops::RangeInclusive<usize>> for BStr {
     type Output = BStr;
 
     #[inline]
-    fn index(&self, r: ops::RangeInclusive<usize>) -> &BStr {
-        BStr::new(&self.as_bytes()[*r.start()..=*r.end()])
-    }
+    fn index(&self, r: ops::RangeInclusive<usize>) -> &BStr { unreachable!() 
+
+}
 }
 
 impl ops::Index<ops::RangeFrom<usize>> for BStr {
     type Output = BStr;
 
     #[inline]
-    fn index(&self, r: ops::RangeFrom<usize>) -> &BStr {
-        BStr::new(&self.as_bytes()[r.start..])
-    }
+    fn index(&self, r: ops::RangeFrom<usize>) -> &BStr { unreachable!() 
+
+}
 }
 
 impl ops::Index<ops::RangeTo<usize>> for BStr {
     type Output = BStr;
 
     #[inline]
-    fn index(&self, r: ops::RangeTo<usize>) -> &BStr {
-        BStr::new(&self.as_bytes()[..r.end])
-    }
+    fn index(&self, r: ops::RangeTo<usize>) -> &BStr { unreachable!() 
+
+}
 }
 
 impl ops::Index<ops::RangeToInclusive<usize>> for BStr {
     type Output = BStr;
 
     #[inline]
-    fn index(&self, r: ops::RangeToInclusive<usize>) -> &BStr {
-        BStr::new(&self.as_bytes()[..=r.end])
-    }
+    fn index(&self, r: ops::RangeToInclusive<usize>) -> &BStr { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for BStr {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<BStr> for [u8] {
     #[inline]
-    fn as_ref(&self) -> &BStr {
-        BStr::new(self)
-    }
+    fn as_ref(&self) -> &BStr { unreachable!() 
+
+}
 }
 
 impl AsRef<BStr> for str {
     #[inline]
-    fn as_ref(&self) -> &BStr {
-        BStr::new(self)
-    }
+    fn as_ref(&self) -> &BStr { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -358,53 +358,53 @@ impl alloc::borrow::ToOwned for BStr {
     type Owned = alloc::vec::Vec<u8>;
 
     #[inline]
-    fn to_owned(&self) -> Self::Owned {
-        alloc::vec::Vec::from(self.as_bytes())
-    }
+    fn to_owned(&self) -> Self::Owned { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl core::borrow::Borrow<BStr> for alloc::vec::Vec<u8> {
     #[inline]
-    fn borrow(&self) -> &BStr {
-        BStr::from_bytes(self.as_slice())
-    }
+    fn borrow(&self) -> &BStr { unreachable!() 
+
+}
 }
 
 impl<'a> Default for &'a BStr {
-    fn default() -> &'a BStr {
-        BStr::new(b"")
-    }
+    fn default() -> &'a BStr { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a [u8]> for &'a BStr {
     #[inline]
-    fn from(s: &'a [u8]) -> &'a BStr {
-        BStr::new(s)
-    }
+    fn from(s: &'a [u8]) -> &'a BStr { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a BStr> for &'a [u8] {
     #[inline]
-    fn from(s: &'a BStr) -> &'a [u8] {
-        BStr::as_bytes(s)
-    }
+    fn from(s: &'a BStr) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a str> for &'a BStr {
     #[inline]
-    fn from(s: &'a str) -> &'a BStr {
-        BStr::new(s.as_bytes())
-    }
+    fn from(s: &'a str) -> &'a BStr { unreachable!() 
+
+}
 }
 
 impl Eq for BStr {}
 
 impl PartialEq<BStr> for BStr {
     #[inline]
-    fn eq(&self, other: &BStr) -> bool {
-        self.as_bytes() == other.as_bytes()
-    }
+    fn eq(&self, other: &BStr) -> bool { unreachable!() 
+
+}
 }
 
 impl_partial_eq!(BStr, [u8]);
@@ -414,16 +414,16 @@ impl_partial_eq!(BStr, &'a str);
 
 impl PartialOrd for BStr {
     #[inline]
-    fn partial_cmp(&self, other: &BStr) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &BStr) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for BStr {
     #[inline]
-    fn cmp(&self, other: &BStr) -> Ordering {
-        Ord::cmp(self.as_bytes(), other.as_bytes())
-    }
+    fn cmp(&self, other: &BStr) -> Ordering { unreachable!() 
+
+}
 }
 
 impl_partial_ord!(BStr, [u8]);

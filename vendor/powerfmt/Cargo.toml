@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.67.0"
 name = "powerfmt"
@@ -61,3 +61,6 @@ default = [
 ]
 macros = ["dep:powerfmt-macros"]
 std = ["alloc"]
+
+[lib]
+path = "src/lib.rs"

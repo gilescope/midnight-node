@@ -18,9 +18,9 @@ pin_project! {
 }
 
 impl<St: Stream + UnwindSafe> CatchUnwind<St> {
-    pub(super) fn new(stream: St) -> Self {
-        Self { stream, caught_unwind: false }
-    }
+    pub(super) fn new(stream: St) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(stream, St, ());
 }
@@ -28,35 +28,35 @@ impl<St: Stream + UnwindSafe> CatchUnwind<St> {
 impl<St: Stream + UnwindSafe> Stream for CatchUnwind<St> {
     type Item = Result<St::Item, Box<dyn Any + Send>>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        if *this.caught_unwind {
-            Poll::Ready(None)
-        } else {
-            let res = catch_unwind(AssertUnwindSafe(|| this.stream.as_mut().poll_next(cx)));
 
-            match res {
-                Ok(poll) => poll.map(|opt| opt.map(Ok)),
-                Err(e) => {
-                    *this.caught_unwind = true;
-                    Poll::Ready(Some(Err(e)))
-                }
-            }
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.caught_unwind {
-            (0, Some(0))
-        } else {
-            self.stream.size_hint()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<St: FusedStream + UnwindSafe> FusedStream for CatchUnwind<St> {
-    fn is_terminated(&self) -> bool {
-        self.caught_unwind || self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }

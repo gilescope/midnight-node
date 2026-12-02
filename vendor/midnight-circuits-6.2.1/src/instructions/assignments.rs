@@ -104,10 +104,10 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         values: &[Assigned::Element],
-    ) -> Result<Vec<Assigned>, Error> {
-        values
-            .iter()
-            .map(|v| self.assign_fixed(layouter, v.clone()))
-            .collect::<Result<Vec<Assigned>, Error>>()
-    }
+    ) -> Result<Vec<Assigned>, Error> { unreachable!() 
+
+
+
+
+}
 }

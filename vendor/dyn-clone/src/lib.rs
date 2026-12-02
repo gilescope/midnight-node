@@ -134,8 +134,8 @@ pub trait DynClone: Sealed {
 pub fn clone<T>(t: &T) -> T
 where
     T: DynClone,
-{
-    unsafe { *Box::from_raw(<T as DynClone>::__clone_box(t, Private) as *mut T) }
+{ unreachable!() 
+
 }
 
 /// `&T`&ensp;&mdash;&blacktriangleright;&ensp;`Box<T>`
@@ -183,14 +183,14 @@ where
 pub fn rc_make_mut<T>(rc: &mut Rc<T>) -> &mut T
 where
     T: ?Sized + DynClone,
-{
-    let is_unique = Rc::get_mut(rc).is_some();
-    if !is_unique {
-        let clone = Rc::from(clone_box(&**rc));
-        *rc = clone;
-    }
-    let ptr = Rc::as_ptr(rc) as *mut T;
-    unsafe { &mut *ptr }
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 impl<T> DynClone for T
@@ -203,16 +203,16 @@ where
 }
 
 impl DynClone for str {
-    fn __clone_box(&self, _: Private) -> *mut () {
-        Box::<str>::into_raw(Box::from(self)) as *mut ()
-    }
+    fn __clone_box(&self, _: Private) -> *mut () { unreachable!() 
+
+}
 }
 
 impl<T> DynClone for [T]
 where
     T: Clone,
 {
-    fn __clone_box(&self, _: Private) -> *mut () {
-        Box::<[T]>::into_raw(self.iter().cloned().collect()) as *mut ()
-    }
+    fn __clone_box(&self, _: Private) -> *mut () { unreachable!() 
+
+}
 }

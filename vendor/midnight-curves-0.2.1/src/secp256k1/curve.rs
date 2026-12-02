@@ -28,9 +28,9 @@ const SECP_B: Fp = Fp::from_raw([7, 0, 0, 0]);
 impl group::cofactor::CofactorGroup for Secp256k1 {
     type Subgroup = Secp256k1;
 
-    fn clear_cofactor(&self) -> Self {
-        *self
-    }
+    fn clear_cofactor(&self) -> Self { unreachable!() 
+
+}
 
     fn into_subgroup(self) -> CtOption<Self::Subgroup> { unreachable!() 
 

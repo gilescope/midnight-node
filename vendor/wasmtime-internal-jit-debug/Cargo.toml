@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "wasmtime-internal-jit-debug"
 version = "36.0.19"
 authors = ["The Wasmtime Project Developers"]
-build = "build.rs"
 autolib = false
 description = "INTERNAL: JIT debug interfaces support for Wasmtime"
 readme = "README.md"
@@ -43,7 +42,6 @@ std = []
 
 [lib]
 name = "wasmtime_internal_jit_debug"
-path = "src/lib.rs"
 
 [dependencies.object]
 version = "0.37.0"

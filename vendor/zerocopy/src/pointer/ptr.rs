@@ -85,20 +85,20 @@ mod def {
         ///    [`I::Alignment`](invariant::Alignment).
         /// 2. `ptr` conforms to the validity invariant of
         ///    [`I::Validity`](invariant::Validity).
-        pub(crate) unsafe fn from_inner(ptr: PtrInner<'a, T>) -> Ptr<'a, T, I> {
-            // SAFETY: The caller has promised to satisfy all safety invariants
-            // of `Ptr`.
-            Self { ptr, _invariants: PhantomData }
-        }
+        pub(crate) unsafe fn from_inner(ptr: PtrInner<'a, T>) -> Ptr<'a, T, I> { unreachable!() 
+
+
+
+}
 
         /// Converts this `Ptr<T>` to a [`PtrInner<T>`].
         ///
         /// Note that this method does not consume `self`. The caller should
         /// watch out for `unsafe` code which uses the returned value in a way
         /// that violates the safety invariants of `self`.
-        pub(crate) fn as_inner(&self) -> PtrInner<'a, T> {
-            self.ptr
-        }
+        pub(crate) fn as_inner(&self) -> PtrInner<'a, T> { unreachable!() 
+
+}
     }
 }
 
@@ -140,9 +140,9 @@ mod _external {
         I: Invariants<Aliasing = Shared>,
     {
         #[inline]
-        fn clone(&self) -> Self {
-            *self
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+}
     }
 
     impl<'a, T, I> Debug for Ptr<'a, T, I>
@@ -151,9 +151,9 @@ mod _external {
         I: Invariants,
     {
         #[inline]
-        fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-            self.as_inner().as_non_null().fmt(f)
-        }
+        fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
     }
 }
 
@@ -229,47 +229,47 @@ mod _conversions {
         // this doesn't prevent the caller from still using the pointer after
         // calling `as_ref`.
         #[allow(clippy::wrong_self_convention)]
-        pub(crate) fn as_ref(self) -> &'a T {
-            let raw = self.as_inner().as_non_null();
-            // SAFETY: `self` satisfies the `Aligned` invariant, so we know that
-            // `raw` is validly-aligned for `T`.
-            #[cfg(miri)]
-            unsafe {
-                crate::util::miri_promise_symbolic_alignment(
-                    raw.as_ptr().cast(),
-                    core::mem::align_of_val_raw(raw.as_ptr()),
-                );
-            }
-            // SAFETY: This invocation of `NonNull::as_ref` satisfies its
-            // documented safety preconditions:
-            //
-            // 1. The pointer is properly aligned. This is ensured by-contract
-            //    on `Ptr`, because the `I::Alignment` is `Aligned`.
-            //
-            // 2. If the pointer's referent is not zero-sized, then the pointer
-            //    must be “dereferenceable” in the sense defined in the module
-            //    documentation; i.e.:
-            //
-            //    > The memory range of the given size starting at the pointer
-            //    > must all be within the bounds of a single allocated object.
-            //    > [2]
-            //
-            //   This is ensured by contract on all `PtrInner`s.
-            //
-            // 3. The pointer must point to a validly-initialized instance of
-            //    `T`. This is ensured by-contract on `Ptr`, because the
-            //    `I::Validity` is `Valid`.
-            //
-            // 4. You must enforce Rust’s aliasing rules. This is ensured by
-            //    contract on `Ptr`, because `I::Aliasing: Reference`. Either it
-            //    is `Shared` or `Exclusive`. If it is `Shared`, other
-            //    references may not mutate the referent outside of
-            //    `UnsafeCell`s.
-            //
-            // [1]: https://doc.rust-lang.org/std/ptr/struct.NonNull.html#method.as_ref
-            // [2]: https://doc.rust-lang.org/std/ptr/index.html#safety
-            unsafe { raw.as_ref() }
-        }
+        pub(crate) fn as_ref(self) -> &'a T { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl<'a, T, I> Ptr<'a, T, I>
@@ -288,40 +288,40 @@ mod _conversions {
         pub fn reborrow<'b>(&'b mut self) -> Ptr<'b, T, I>
         where
             'a: 'b,
-        {
-            // SAFETY: The following all hold by invariant on `self`, and thus
-            // hold of `ptr = self.as_inner()`:
-            // 0. SEE BELOW.
-            // 1. `ptr` conforms to the alignment invariant of
-            //    [`I::Alignment`](invariant::Alignment).
-            // 2. `ptr` conforms to the validity invariant of
-            //    [`I::Validity`](invariant::Validity). `self` and the returned
-            //    `Ptr` permit the same bit values in their referents since they
-            //    have the same referent type (`T`) and the same validity
-            //    (`I::Validity`). Thus, regardless of what mutation is
-            //    permitted (`Exclusive` aliasing or `Shared`-aliased interior
-            //    mutation), neither can be used to write a value to the
-            //    referent which violates the other's validity invariant.
-            //
-            // For aliasing (0 above), since `I::Aliasing: Reference`,
-            // there are two cases for `I::Aliasing`:
-            // - For `invariant::Shared`: `'a` outlives `'b`, and so the
-            //   returned `Ptr` does not permit accessing the referent any
-            //   longer than is possible via `self`. For shared aliasing, it is
-            //   sound for multiple `Ptr`s to exist simultaneously which
-            //   reference the same memory, so creating a new one is not
-            //   problematic.
-            // - For `invariant::Exclusive`: Since `self` is `&'b mut` and we
-            //   return a `Ptr` with lifetime `'b`, `self` is inaccessible to
-            //   the caller for the lifetime `'b` - in other words, `self` is
-            //   inaccessible to the caller as long as the returned `Ptr`
-            //   exists. Since `self` is an exclusive `Ptr`, no other live
-            //   references or `Ptr`s may exist which refer to the same memory
-            //   while `self` is live. Thus, as long as the returned `Ptr`
-            //   exists, no other references or `Ptr`s which refer to the same
-            //   memory may be live.
-            unsafe { Ptr::from_inner(self.as_inner()) }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Reborrows `self` as shared, producing another `Ptr` with `Shared`
         /// aliasing.
@@ -334,40 +334,40 @@ mod _conversions {
         pub fn reborrow_shared<'b>(&'b mut self) -> Ptr<'b, T, (Shared, I::Alignment, I::Validity)>
         where
             'a: 'b,
-        {
-            // SAFETY: The following all hold by invariant on `self`, and thus
-            // hold of `ptr = self.as_inner()`:
-            // 0. SEE BELOW.
-            // 1. `ptr` conforms to the alignment invariant of
-            //    [`I::Alignment`](invariant::Alignment).
-            // 2. `ptr` conforms to the validity invariant of
-            //    [`I::Validity`](invariant::Validity). `self` and the returned
-            //    `Ptr` permit the same bit values in their referents since they
-            //    have the same referent type (`T`) and the same validity
-            //    (`I::Validity`). Thus, regardless of what mutation is
-            //    permitted (`Exclusive` aliasing or `Shared`-aliased interior
-            //    mutation), neither can be used to write a value to the
-            //    referent which violates the other's validity invariant.
-            //
-            // For aliasing (0 above), since `I::Aliasing: Reference`,
-            // there are two cases for `I::Aliasing`:
-            // - For `invariant::Shared`: `'a` outlives `'b`, and so the
-            //   returned `Ptr` does not permit accessing the referent any
-            //   longer than is possible via `self`. For shared aliasing, it is
-            //   sound for multiple `Ptr`s to exist simultaneously which
-            //   reference the same memory, so creating a new one is not
-            //   problematic.
-            // - For `invariant::Exclusive`: Since `self` is `&'b mut` and we
-            //   return a `Ptr` with lifetime `'b`, `self` is inaccessible to
-            //   the caller for the lifetime `'b` - in other words, `self` is
-            //   inaccessible to the caller as long as the returned `Ptr`
-            //   exists. Since `self` is an exclusive `Ptr`, no other live
-            //   references or `Ptr`s may exist which refer to the same memory
-            //   while `self` is live. Thus, as long as the returned `Ptr`
-            //   exists, no other references or `Ptr`s which refer to the same
-            //   memory may be live.
-            unsafe { Ptr::from_inner(self.as_inner()) }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     /// `Ptr<'a, T>` → `&'a mut T`
@@ -377,45 +377,45 @@ mod _conversions {
     {
         /// Converts `self` to a mutable reference.
         #[allow(clippy::wrong_self_convention)]
-        pub(crate) fn as_mut(self) -> &'a mut T {
-            let mut raw = self.as_inner().as_non_null();
-            // SAFETY: `self` satisfies the `Aligned` invariant, so we know that
-            // `raw` is validly-aligned for `T`.
-            #[cfg(miri)]
-            unsafe {
-                crate::util::miri_promise_symbolic_alignment(
-                    raw.as_ptr().cast(),
-                    core::mem::align_of_val_raw(raw.as_ptr()),
-                );
-            }
-            // SAFETY: This invocation of `NonNull::as_mut` satisfies its
-            // documented safety preconditions:
-            //
-            // 1. The pointer is properly aligned. This is ensured by-contract
-            //    on `Ptr`, because the `ALIGNMENT_INVARIANT` is `Aligned`.
-            //
-            // 2. If the pointer's referent is not zero-sized, then the pointer
-            //    must be “dereferenceable” in the sense defined in the module
-            //    documentation; i.e.:
-            //
-            //    > The memory range of the given size starting at the pointer
-            //    > must all be within the bounds of a single allocated object.
-            //    > [2]
-            //
-            //   This is ensured by contract on all `PtrInner`s.
-            //
-            // 3. The pointer must point to a validly-initialized instance of
-            //    `T`. This is ensured by-contract on `Ptr`, because the
-            //    validity invariant is `Valid`.
-            //
-            // 4. You must enforce Rust’s aliasing rules. This is ensured by
-            //    contract on `Ptr`, because the `ALIASING_INVARIANT` is
-            //    `Exclusive`.
-            //
-            // [1]: https://doc.rust-lang.org/std/ptr/struct.NonNull.html#method.as_mut
-            // [2]: https://doc.rust-lang.org/std/ptr/index.html#safety
-            unsafe { raw.as_mut() }
-        }
+        pub(crate) fn as_mut(self) -> &'a mut T { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     /// `Ptr<'a, T>` → `Ptr<'a, U>`
@@ -440,22 +440,22 @@ mod _conversions {
             V: Validity,
             U: TransmuteFromPtr<T, I::Aliasing, I::Validity, V, C, R> + ?Sized,
             C: CastExact<T, U>,
-        {
-            // SAFETY:
-            // - By `C: CastExact`, `C` preserves referent address, and so we
-            //   don't need to consider projections in the following safety
-            //   arguments.
-            // - If aliasing is `Shared`, then by `U: TransmuteFromPtr<T>`, at
-            //   least one of the following holds:
-            //   - `T: Immutable` and `U: Immutable`, in which case it is
-            //     trivially sound for shared code to operate on a `&T` and `&U`
-            //     at the same time, as neither can perform interior mutation
-            //   - It is directly guaranteed that it is sound for shared code to
-            //     operate on these references simultaneously
-            // - By `U: TransmuteFromPtr<T, I::Aliasing, I::Validity, C, V>`, it
-            //   is sound to perform this transmute using `C`.
-            unsafe { self.project_transmute_unchecked::<_, _, C>() }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline(always)]
@@ -548,32 +548,32 @@ mod _conversions {
         /// `Unalign<T>`.
         pub(crate) fn into_unalign(
             self,
-        ) -> Ptr<'a, crate::Unalign<T>, (I::Aliasing, Aligned, I::Validity)> {
-            // FIXME(#1359): This should be a `transmute_with` call.
-            // Unfortunately, to avoid blanket impl conflicts, we only implement
-            // `TransmuteFrom<T>` for `Unalign<T>` (and vice versa) specifically
-            // for `Valid` validity, not for all validity types.
+        ) -> Ptr<'a, crate::Unalign<T>, (I::Aliasing, Aligned, I::Validity)> { unreachable!() 
 
-            // SAFETY:
-            // - By `CastSized: Cast`, `CastSized` preserves referent address,
-            //   and so we don't need to consider projections in the following
-            //   safety arguments.
-            // - Since `Unalign<T>` has the same layout as `T`, the returned
-            //   pointer refers to `UnsafeCell`s at the same locations as
-            //   `self`.
-            // - `Unalign<T>` promises to have the same bit validity as `T`. By
-            //   invariant on `Validity`, the set of bit patterns allowed in the
-            //   referent of a `Ptr<X, (_, _, V)>` is only a function of the
-            //   validity of `X` and of `V`. Thus, the set of bit patterns
-            //   allowed in the referent of a `Ptr<T, (_, _, I::Validity)>` is
-            //   the same as the set of bit patterns allowed in the referent of
-            //   a `Ptr<Unalign<T>, (_, _, I::Validity)>`. As a result, `self`
-            //   and the returned `Ptr` permit the same set of bit patterns in
-            //   their referents, and so neither can be used to violate the
-            //   validity of the other.
-            let ptr = unsafe { self.project_transmute_unchecked::<_, _, CastSized>() };
-            ptr.bikeshed_recall_aligned()
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl<'a, T, I> Ptr<'a, T, I>
@@ -601,9 +601,9 @@ mod _conversions {
         pub fn unaligned_as_ref(self) -> &'a T
         where
             T: crate::Unaligned,
-        {
-            self.bikeshed_recall_aligned().as_ref()
-        }
+        { unreachable!() 
+
+}
     }
 }
 
@@ -625,12 +625,12 @@ mod _transitions {
         /// # Safety
         ///
         /// The caller promises that `self` satisfies the invariants `H`.
-        unsafe fn assume_invariants<H: Invariants>(self) -> Ptr<'a, T, H> {
-            // SAFETY: The caller has promised to satisfy all parameterized
-            // invariants of `Ptr`. `Ptr`'s other invariants are satisfied
-            // by-contract by the source `Ptr`.
-            unsafe { Ptr::from_inner(self.as_inner()) }
-        }
+        unsafe fn assume_invariants<H: Invariants>(self) -> Ptr<'a, T, H> { unreachable!() 
+
+
+
+
+}
 
         /// Helps the type system unify two distinct invariant types which are
         /// actually the same.
@@ -638,11 +638,11 @@ mod _transitions {
             H: Invariants<Aliasing = I::Aliasing, Alignment = I::Alignment, Validity = I::Validity>,
         >(
             self,
-        ) -> Ptr<'a, T, H> {
-            // SAFETY: The associated type bounds on `H` ensure that the
-            // invariants are unchanged.
-            unsafe { self.assume_invariants::<H>() }
-        }
+        ) -> Ptr<'a, T, H> { unreachable!() 
+
+
+
+}
 
         /// Assumes that `self`'s referent is validly-aligned for `T` if
         /// required by `A`.
@@ -654,11 +654,11 @@ mod _transitions {
         #[inline]
         pub(crate) unsafe fn assume_alignment<A: Alignment>(
             self,
-        ) -> Ptr<'a, T, (I::Aliasing, A, I::Validity)> {
-            // SAFETY: The caller promises that `self`'s referent is
-            // well-aligned for `T` if required by `A` .
-            unsafe { self.assume_invariants() }
-        }
+        ) -> Ptr<'a, T, (I::Aliasing, A, I::Validity)> { unreachable!() 
+
+
+
+}
 
         /// Checks the `self`'s alignment at runtime, returning an aligned `Ptr`
         /// on success.
@@ -667,16 +667,16 @@ mod _transitions {
         ) -> Result<Ptr<'a, T, (I::Aliasing, Aligned, I::Validity)>, AlignmentError<Self, T>>
         where
             T: Sized,
-        {
-            if let Err(err) =
-                crate::util::validate_aligned_to::<_, T>(self.as_inner().as_non_null())
-            {
-                return Err(err.with_src(self));
-            }
+        { unreachable!() 
 
-            // SAFETY: We just checked the alignment.
-            Ok(unsafe { self.assume_alignment::<Aligned>() })
-        }
+
+
+
+
+
+
+
+}
 
         /// Recalls that `self`'s referent is validly-aligned for `T`.
         #[inline]
@@ -687,11 +687,11 @@ mod _transitions {
         ) -> Ptr<'a, T, (I::Aliasing, Aligned, I::Validity)>
         where
             T: crate::Unaligned,
-        {
-            // SAFETY: The bound `T: Unaligned` ensures that `T` has no
-            // non-trivial alignment requirement.
-            unsafe { self.assume_alignment::<Aligned>() }
-        }
+        { unreachable!() 
+
+
+
+}
 
         /// Assumes that `self`'s referent conforms to the validity requirement
         /// of `V`.
@@ -705,11 +705,11 @@ mod _transitions {
         #[inline]
         pub unsafe fn assume_validity<V: Validity>(
             self,
-        ) -> Ptr<'a, T, (I::Aliasing, I::Alignment, V)> {
-            // SAFETY: The caller promises that `self`'s referent conforms to
-            // the validity requirement of `V`.
-            unsafe { self.assume_invariants() }
-        }
+        ) -> Ptr<'a, T, (I::Aliasing, I::Alignment, V)> { unreachable!() 
+
+
+
+}
 
         /// A shorthand for `self.assume_validity<invariant::Initialized>()`.
         ///
@@ -722,11 +722,11 @@ mod _transitions {
         #[inline]
         pub unsafe fn assume_initialized(
             self,
-        ) -> Ptr<'a, T, (I::Aliasing, I::Alignment, Initialized)> {
-            // SAFETY: The caller has promised to uphold the safety
-            // preconditions.
-            unsafe { self.assume_validity::<Initialized>() }
-        }
+        ) -> Ptr<'a, T, (I::Aliasing, I::Alignment, Initialized)> { unreachable!() 
+
+
+
+}
 
         /// A shorthand for `self.assume_validity<Valid>()`.
         ///
@@ -737,11 +737,11 @@ mod _transitions {
         #[doc(hidden)]
         #[must_use]
         #[inline]
-        pub unsafe fn assume_valid(self) -> Ptr<'a, T, (I::Aliasing, I::Alignment, Valid)> {
-            // SAFETY: The caller has promised to uphold the safety
-            // preconditions.
-            unsafe { self.assume_validity::<Valid>() }
-        }
+        pub unsafe fn assume_valid(self) -> Ptr<'a, T, (I::Aliasing, I::Alignment, Valid)> { unreachable!() 
+
+
+
+}
 
         /// Checks that `self`'s referent is validly initialized for `T`,
         /// returning a `Ptr` with `Valid` on success.
@@ -766,31 +766,31 @@ mod _transitions {
             ReadOnly<T>: Read<I::Aliasing, R>,
             I::Aliasing: Reference,
             I: Invariants<Validity = Initialized>,
-        {
-            // This call may panic. If that happens, it doesn't cause any
-            // soundness issues, as we have not generated any invalid state
-            // which we need to fix before returning.
-            if T::is_bit_valid(self.reborrow().transmute::<_, _, _>().reborrow_shared()) {
-                // SAFETY: If `T::is_bit_valid`, code may assume that `self`
-                // contains a bit-valid instance of `T`. By `T:
-                // TryTransmuteFromPtr<T, I::Aliasing, I::Validity, Valid>`, so
-                // long as `self`'s referent conforms to the `Valid` validity
-                // for `T` (which we just confirmed), then this transmute is
-                // sound.
-                Ok(unsafe { self.assume_valid() })
-            } else {
-                Err(ValidityError::new(self))
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Forgets that `self`'s referent is validly-aligned for `T`.
         #[doc(hidden)]
         #[must_use]
         #[inline]
-        pub fn forget_aligned(self) -> Ptr<'a, T, (I::Aliasing, Unaligned, I::Validity)> {
-            // SAFETY: `Unaligned` is less restrictive than `Aligned`.
-            unsafe { self.assume_invariants() }
-        }
+        pub fn forget_aligned(self) -> Ptr<'a, T, (I::Aliasing, Unaligned, I::Validity)> { unreachable!() 
+
+
+}
     }
 }
 
@@ -1011,9 +1011,9 @@ mod _casts {
         pub fn as_bytes<R>(self) -> Ptr<'a, [u8], (I::Aliasing, Aligned, Valid)>
         where
             [u8]: TransmuteFromPtr<T, I::Aliasing, I::Validity, Valid, AsBytesCast, R>,
-        {
-            self.transmute_with::<[u8], Valid, AsBytesCast, _>().bikeshed_recall_aligned()
-        }
+        { unreachable!() 
+
+}
     }
 
     impl<'a, T, I, const N: usize> Ptr<'a, [T; N], I>
@@ -1023,38 +1023,38 @@ mod _casts {
     {
         /// Casts this pointer-to-array into a slice.
         #[allow(clippy::wrong_self_convention)]
-        pub(crate) fn as_slice(self) -> Ptr<'a, [T], I> {
-            let slice = self.as_inner().as_slice();
-            // SAFETY: Note that, by post-condition on `PtrInner::as_slice`,
-            // `slice` refers to the same byte range as `self.as_inner()`.
-            //
-            // 0. Thus, `slice` conforms to the aliasing invariant of
-            //    `I::Aliasing` because `self` does.
-            // 1. By the above lemma, `slice` conforms to the alignment
-            //    invariant of `I::Alignment` because `self` does.
-            // 2. Since `[T; N]` and `[T]` have the same bit validity [1][2],
-            //    and since `self` and the returned `Ptr` have the same validity
-            //    invariant, neither `self` nor the returned `Ptr` can be used
-            //    to write a value to the referent which violates the other's
-            //    validity invariant.
-            //
-            // [1] Per https://doc.rust-lang.org/1.81.0/reference/type-layout.html#array-layout:
-            //
-            //   An array of `[T; N]` has a size of `size_of::<T>() * N` and the
-            //   same alignment of `T`. Arrays are laid out so that the
-            //   zero-based `nth` element of the array is offset from the start
-            //   of the array by `n * size_of::<T>()` bytes.
-            //
-            //   ...
-            //
-            //   Slices have the same layout as the section of the array they
-            //   slice.
-            //
-            // [2] Per https://doc.rust-lang.org/1.81.0/reference/types/array.html#array-types:
-            //
-            //   All elements of arrays are always initialized
-            unsafe { Ptr::from_inner(slice) }
-        }
+        pub(crate) fn as_slice(self) -> Ptr<'a, [T], I> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     /// For caller convenience, these methods are generic over alignment
@@ -1292,9 +1292,9 @@ mod _project {
         I: Invariants,
     {
         /// The number of slice elements in the object referenced by `self`.
-        pub(crate) fn len(&self) -> usize {
-            self.as_inner().meta().get()
-        }
+        pub(crate) fn len(&self) -> usize { unreachable!() 
+
+}
     }
 }
 

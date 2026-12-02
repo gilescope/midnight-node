@@ -430,9 +430,9 @@ impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
 }
 
     #[inline]
-    fn is_undefined(&self) -> bool {
-        self.symbol.is_undefined(self.endian)
-    }
+    fn is_undefined(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn is_definition(&self) -> bool {
@@ -468,9 +468,9 @@ impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
 }
 
     #[inline]
-    fn is_global(&self) -> bool {
-        !self.symbol.is_local()
-    }
+    fn is_global(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn is_local(&self) -> bool { unreachable!() 
@@ -515,9 +515,9 @@ pub trait Sym: Debug + Pod {
 
     /// Return true if the symbol section is `SHN_UNDEF`.
     #[inline]
-    fn is_undefined(&self, endian: Self::Endian) -> bool {
-        self.st_shndx(endian) == elf::SHN_UNDEF
-    }
+    fn is_undefined(&self, endian: Self::Endian) -> bool { unreachable!() 
+
+}
 
     /// Return true if the symbol is a definition of a function or data object.
     fn is_definition(&self, endian: Self::Endian) -> bool {
@@ -543,9 +543,9 @@ pub trait Sym: Debug + Pod {
 }
 
     /// Return true if the symbol binding is `STB_LOCAL`.
-    fn is_local(&self) -> bool {
-        self.st_bind() == elf::STB_LOCAL
-    }
+    fn is_local(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if the symbol binding is `STB_WEAK`.
     fn is_weak(&self) -> bool { unreachable!() 
@@ -568,9 +568,9 @@ impl<Endian: endian::Endian> Sym for elf::Sym32<Endian> {
 }
 
     #[inline]
-    fn st_bind(&self) -> u8 {
-        self.st_bind()
-    }
+    fn st_bind(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
     fn st_type(&self) -> u8 {
@@ -618,9 +618,9 @@ impl<Endian: endian::Endian> Sym for elf::Sym64<Endian> {
 }
 
     #[inline]
-    fn st_bind(&self) -> u8 {
-        self.st_bind()
-    }
+    fn st_bind(&self) -> u8 { unreachable!() 
+
+}
 
     #[inline]
     fn st_type(&self) -> u8 {

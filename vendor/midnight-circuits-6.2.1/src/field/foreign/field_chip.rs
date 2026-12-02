@@ -1298,13 +1298,13 @@ where
     N: NativeInstructions<F>,
 {
     /// Given config creates new emulated field chip.
-    pub fn new(config: &FieldChipConfig, native_gadget: &N) -> Self {
-        Self {
-            config: config.clone(),
-            native_gadget: native_gadget.clone(),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(config: &FieldChipConfig, native_gadget: &N) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Configures the emulated field chip.
     /// `advice_columns` should contain at least as many columns as this chip

@@ -1,4 +1,4 @@
-use super::{Action, Attempt, Policy};
+use super::{eq_origin, Action, Attempt, Policy};
 use http::{
     header::{self, HeaderName},
     Request,

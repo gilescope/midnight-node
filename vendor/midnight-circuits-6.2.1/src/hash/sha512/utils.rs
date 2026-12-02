@@ -34,8 +34,8 @@ fn assert_in_valid_spreaded_form(x: u128) { unreachable!()
 
 /// Spreads the input value, which is by definition inserting a zero between all
 /// its bits: [bn, ..., b1, b0] ->  [0, bn,..., 0, b1, 0, b0].
-pub fn spread(x: u64) -> u128 {
-    (0..64).fold(0u128, |acc, i| acc | (((x as u128 >> i) & 1) << (2 * i)))
+pub fn spread(x: u64) -> u128 { unreachable!() 
+
 }
 
 /// Negates the even bits of u128 (in little-endian representation).

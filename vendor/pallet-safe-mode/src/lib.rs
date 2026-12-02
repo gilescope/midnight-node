@@ -611,16 +611,16 @@ where
 impl<T: Config> frame::traits::SafeMode for Pallet<T> {
 	type BlockNumber = BlockNumberFor<T>;
 
-	fn is_entered() -> bool {
-		Self::is_entered()
-	}
+	fn is_entered() -> bool { unreachable!() 
 
-	fn remaining() -> Option<BlockNumberFor<T>> {
-		EnteredUntil::<T>::get().map(|until| {
-			let now = <frame_system::Pallet<T>>::block_number();
-			until.saturating_sub(now)
-		})
-	}
+}
+
+	fn remaining() -> Option<BlockNumberFor<T>> { unreachable!() 
+
+
+
+
+}
 
 	fn enter(duration: BlockNumberFor<T>) -> Result<(), frame::traits::SafeModeError> {
 		Self::do_enter(None, duration).map_err(Into::into)
@@ -630,9 +630,9 @@ impl<T: Config> frame::traits::SafeMode for Pallet<T> {
 		Self::do_extend(None, duration).map_err(Into::into)
 	}
 
-	fn exit() -> Result<(), frame::traits::SafeModeError> {
-		Self::do_exit(ExitReason::Force).map_err(Into::into)
-	}
+	fn exit() -> Result<(), frame::traits::SafeModeError> { unreachable!() 
+
+}
 }
 
 impl<T: Config> From<Error<T>> for frame::traits::SafeModeError {

@@ -106,19 +106,19 @@ pub trait SeedableRng: Sized {
     /// this function, but the default implementation should be good enough for
     /// all purposes. *Changing* the implementation of this function should be
     /// considered a value-breaking change.
-    fn seed_from_u64(mut state: u64) -> Self {
-        let mut seed = Self::Seed::default();
-        let mut iter = seed.as_mut().chunks_exact_mut(4);
-        for chunk in &mut iter {
-            chunk.copy_from_slice(&pcg32(&mut state));
-        }
-        let rem = iter.into_remainder();
-        if !rem.is_empty() {
-            rem.copy_from_slice(&pcg32(&mut state)[..rem.len()]);
-        }
+    fn seed_from_u64(mut state: u64) -> Self { unreachable!() 
 
-        Self::from_seed(seed)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new PRNG seeded from an infallible `Rng`.
     ///
@@ -144,20 +144,20 @@ pub trait SeedableRng: Sized {
     /// (in prior versions this was not required).
     ///
     /// [`rand`]: https://docs.rs/rand
-    fn from_rng<R: Rng + ?Sized>(rng: &mut R) -> Self {
-        let mut seed = Self::Seed::default();
-        rng.fill_bytes(seed.as_mut());
-        Self::from_seed(seed)
-    }
+    fn from_rng<R: Rng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a new PRNG seeded from a potentially fallible `Rng`.
     ///
     /// See [`from_rng`][SeedableRng::from_rng] docs for more information.
-    fn try_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        let mut seed = Self::Seed::default();
-        rng.try_fill_bytes(seed.as_mut())?;
-        Ok(Self::from_seed(seed))
-    }
+    fn try_from_rng<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
+
+
+
+}
 
     /// Fork this PRNG
     ///
@@ -168,9 +168,9 @@ pub trait SeedableRng: Sized {
     fn fork(&mut self) -> Self
     where
         Self: Rng,
-    {
-        Self::from_rng(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Fork this PRNG
     ///
@@ -183,24 +183,24 @@ pub trait SeedableRng: Sized {
     fn try_fork(&mut self) -> Result<Self, Self::Error>
     where
         Self: TryRng,
-    {
-        Self::try_from_rng(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// PCG32 generator function
-fn pcg32(state: &mut u64) -> [u8; 4] {
-    const MUL: u64 = 0x5851_F42D_4C95_7F2D;
-    const INC: u64 = 0xA176_54E4_6FBE_17F3;
+fn pcg32(state: &mut u64) -> [u8; 4] { unreachable!() 
 
-    // We advance the state first (to get away from the input value,
-    // in case it has low Hamming Weight).
-    *state = state.wrapping_mul(MUL).wrapping_add(INC);
-    let state = *state;
 
-    // Use PCG output function with to_le to generate x:
-    let xorshifted = (((state >> 18) ^ state) >> 27) as u32;
-    let rot = (state >> 59) as u32;
-    let x = xorshifted.rotate_right(rot);
-    x.to_le_bytes()
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -61,7 +61,7 @@ impl<Fut: Future> Stream for Once<Fut> {
 }
 
 impl<Fut: Future> FusedStream for Once<Fut> {
-    fn is_terminated(&self) -> bool {
-        self.future.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }

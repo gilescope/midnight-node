@@ -169,16 +169,16 @@ where
     pub fn event_span(&self, event: &Event<'_>) -> Option<SpanRef<'_, S>>
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        if event.is_root() {
-            None
-        } else if event.is_contextual() {
-            self.lookup_current()
-        } else {
-            // TODO(eliza): this should handle parent IDs
-            event.parent().and_then(|id| self.span(id))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns metadata for the span with the given `id`, if it exists.
     ///
@@ -363,9 +363,9 @@ where
     pub fn event_scope(&self, event: &Event<'_>) -> Option<registry::Scope<'_, S>>
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        Some(self.event_span(event)?.scope())
-    }
+    { unreachable!() 
+
+}
 
     #[cfg(all(feature = "registry", feature = "std"))]
     pub(crate) fn with_filter(self, filter: FilterId) -> Self { unreachable!() 

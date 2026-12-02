@@ -218,10 +218,10 @@ where
 	/// assert_eq!(bv.len(), 32);
 	/// ```
 	#[inline]
-	pub fn from_vec(vec: Vec<T>) -> Self {
-		Self::try_from_vec(vec)
-			.expect("vector was too long to be converted into a `BitVec`")
-	}
+	pub fn from_vec(vec: Vec<T>) -> Self { unreachable!() 
+
+
+}
 
 	/// Attempts to convert a regular vector in-place into a bit-vector.
 	///
@@ -240,15 +240,15 @@ where
 	///
 	/// It is not practical to allocate a vector that will fail this conversion.
 	#[inline]
-	pub fn try_from_vec(vec: Vec<T>) -> Result<Self, Vec<T>> {
-		let mut vec = ManuallyDrop::new(vec);
-		let capacity = vec.capacity();
+	pub fn try_from_vec(vec: Vec<T>) -> Result<Self, Vec<T>> { unreachable!() 
 
-		BitPtr::from_mut_slice(vec.as_mut_slice())
-			.span(vec.len() * bits_of::<T::Mem>())
-			.map(|bitspan| Self { bitspan, capacity })
-			.map_err(|_| ManuallyDrop::into_inner(vec))
-	}
+
+
+
+
+
+
+}
 
 	/// Appends the contents of a bit-slice to a bit-vector.
 	///
@@ -318,9 +318,9 @@ where
 
 	/// Explicitly views the bit-vector as a mutable bit-slice.
 	#[inline]
-	pub fn as_mut_bitslice(&mut self) -> &mut BitSlice<T, O> {
-		unsafe { self.bitspan.into_bitslice_mut() }
-	}
+	pub fn as_mut_bitslice(&mut self) -> &mut BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Views the bit-vector as a slice of its underlying memory elements.
 	#[inline]
@@ -419,17 +419,17 @@ where
 	///
 	/// [`.set_uninitialized()`]: Self::set_uninitialized
 	#[inline]
-	pub fn into_vec(self) -> Vec<T> {
-		let (bitspan, capacity) = (self.bitspan, self.capacity);
-		mem::forget(self);
-		unsafe {
-			Vec::from_raw_parts(
-				bitspan.address().to_mut(),
-				bitspan.elements(),
-				capacity,
-			)
-		}
-	}
+	pub fn into_vec(self) -> Vec<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Utilities.
@@ -651,16 +651,16 @@ where
 	/// and capacity.
 	#[inline]
 	fn with_vec<F, R>(&mut self, func: F) -> R
-	where F: FnOnce(&mut ManuallyDrop<Vec<T>>) -> R {
-		let mut vec = unsafe { ptr::read(self) }
-			.into_vec()
-			.pipe(ManuallyDrop::new);
-		let out = func(&mut vec);
+	where F: FnOnce(&mut ManuallyDrop<Vec<T>>) -> R { unreachable!() 
 
-		unsafe {
-			self.bitspan.set_address(vec.as_mut_ptr().into_address());
-		}
-		self.capacity = vec.capacity();
-		out
-	}
+
+
+
+
+
+
+
+
+
+}
 }

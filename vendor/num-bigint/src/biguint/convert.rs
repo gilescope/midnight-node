@@ -34,9 +34,9 @@ impl FromStr for BigUint {
     type Err = ParseBigIntError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<BigUint, ParseBigIntError> {
-        BigUint::from_str_radix(s, 10)
-    }
+    fn from_str(s: &str) -> Result<BigUint, ParseBigIntError> { unreachable!() 
+
+}
 }
 
 // Convert from a power of two radix (bits == ilog2(radix)) where bits evenly divides
@@ -183,35 +183,35 @@ pub(super) fn from_radix_be(buf: &[u8], radix: u32) -> Option<BigUint> {
     Some(res)
 }
 
-pub(super) fn from_radix_le(buf: &[u8], radix: u32) -> Option<BigUint> {
-    assert!(
-        2 <= radix && radix <= 256,
-        "The radix must be within 2...256"
-    );
+pub(super) fn from_radix_le(buf: &[u8], radix: u32) -> Option<BigUint> { unreachable!() 
 
-    if buf.is_empty() {
-        return Some(BigUint::ZERO);
-    }
 
-    if radix != 256 && buf.iter().any(|&b| b >= radix as u8) {
-        return None;
-    }
 
-    let res = if radix.is_power_of_two() {
-        // Powers of two can use bitwise masks and shifting instead of multiplication
-        let bits = ilog2(radix);
-        if big_digit::BITS % bits == 0 {
-            from_bitwise_digits_le(buf, bits)
-        } else {
-            from_inexact_bitwise_digits_le(buf, bits)
-        }
-    } else {
-        let mut v = Vec::from(buf);
-        v.reverse();
-        from_radix_digits_be(&v, radix)
-    };
 
-    Some(res)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Num for BigUint {
@@ -269,54 +269,54 @@ impl Num for BigUint {
     }
 }
 
-fn high_bits_to_u64(v: &BigUint) -> u64 {
-    match v.data.len() {
-        0 => 0,
-        1 => {
-            // XXX Conversion is useless if already 64-bit.
-            #[allow(clippy::useless_conversion)]
-            let v0 = u64::from(v.data[0]);
-            v0
-        }
-        _ => {
-            let mut bits = v.bits();
-            let mut ret = 0u64;
-            let mut ret_bits = 0;
+fn high_bits_to_u64(v: &BigUint) -> u64 { unreachable!() 
 
-            for d in v.data.iter().rev() {
-                let digit_bits = (bits - 1) % u64::from(big_digit::BITS) + 1;
-                let bits_want = Ord::min(64 - ret_bits, digit_bits);
 
-                if bits_want != 0 {
-                    if bits_want != 64 {
-                        ret <<= bits_want;
-                    }
-                    // XXX Conversion is useless if already 64-bit.
-                    #[allow(clippy::useless_conversion)]
-                    let d0 = u64::from(*d) >> (digit_bits - bits_want);
-                    ret |= d0;
-                }
 
-                // Implement round-to-odd: If any lower bits are 1, set LSB to 1
-                // so that rounding again to floating point value using
-                // nearest-ties-to-even is correct.
-                //
-                // See: https://en.wikipedia.org/wiki/Rounding#Rounding_to_prepare_for_shorter_precision
 
-                if digit_bits - bits_want != 0 {
-                    // XXX Conversion is useless if already 64-bit.
-                    #[allow(clippy::useless_conversion)]
-                    let masked = u64::from(*d) << (64 - (digit_bits - bits_want) as u32);
-                    ret |= (masked != 0) as u64;
-                }
 
-                ret_bits += bits_want;
-                bits -= bits_want;
-            }
 
-            ret
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl ToPrimitive for BigUint {
@@ -326,9 +326,9 @@ impl ToPrimitive for BigUint {
     }
 
     #[inline]
-    fn to_i128(&self) -> Option<i128> {
-        self.to_u128().as_ref().and_then(u128::to_i128)
-    }
+    fn to_i128(&self) -> Option<i128> { unreachable!() 
+
+}
 
     #[allow(clippy::useless_conversion)]
     #[inline]
@@ -367,28 +367,28 @@ impl ToPrimitive for BigUint {
     }
 
     #[inline]
-    fn to_f32(&self) -> Option<f32> {
-        let mantissa = high_bits_to_u64(self);
-        let exponent = self.bits() - u64::from(fls(mantissa));
+    fn to_f32(&self) -> Option<f32> { unreachable!() 
 
-        if exponent > f32::MAX_EXP as u64 {
-            Some(f32::INFINITY)
-        } else {
-            Some((mantissa as f32) * 2.0f32.powi(exponent as i32))
-        }
-    }
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn to_f64(&self) -> Option<f64> {
-        let mantissa = high_bits_to_u64(self);
-        let exponent = self.bits() - u64::from(fls(mantissa));
+    fn to_f64(&self) -> Option<f64> { unreachable!() 
 
-        if exponent > f64::MAX_EXP as u64 {
-            Some(f64::INFINITY)
-        } else {
-            Some((mantissa as f64) * 2.0f64.powi(exponent as i32))
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_try_from_biguint {
@@ -429,22 +429,22 @@ impl_try_from_biguint!(i128, ToPrimitive::to_i128);
 
 impl FromPrimitive for BigUint {
     #[inline]
-    fn from_i64(n: i64) -> Option<BigUint> {
-        if n >= 0 {
-            Some(BigUint::from(n as u64))
-        } else {
-            None
-        }
-    }
+    fn from_i64(n: i64) -> Option<BigUint> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn from_i128(n: i128) -> Option<BigUint> {
-        if n >= 0 {
-            Some(BigUint::from(n as u128))
-        } else {
-            None
-        }
-    }
+    fn from_i128(n: i128) -> Option<BigUint> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn from_u64(n: u64) -> Option<BigUint> {
@@ -452,39 +452,39 @@ impl FromPrimitive for BigUint {
     }
 
     #[inline]
-    fn from_u128(n: u128) -> Option<BigUint> {
-        Some(BigUint::from(n))
-    }
+    fn from_u128(n: u128) -> Option<BigUint> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_f64(mut n: f64) -> Option<BigUint> {
-        // handle NAN, INFINITY, NEG_INFINITY
-        if !n.is_finite() {
-            return None;
-        }
+    fn from_f64(mut n: f64) -> Option<BigUint> { unreachable!() 
 
-        // match the rounding of casting from float to int
-        n = n.trunc();
 
-        // handle 0.x, -0.x
-        if n.is_zero() {
-            return Some(Self::ZERO);
-        }
 
-        let (mantissa, exponent, sign) = FloatCore::integer_decode(n);
 
-        if sign == -1 {
-            return None;
-        }
 
-        let mut ret = BigUint::from(mantissa);
-        match exponent.cmp(&0) {
-            Greater => ret <<= exponent as usize,
-            Equal => {}
-            Less => ret >>= (-exponent) as usize,
-        }
-        Some(ret)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<u64> for BigUint {
@@ -554,9 +554,9 @@ impl_biguint_try_from_int!(i128, FromPrimitive::from_i128);
 
 impl ToBigUint for BigUint {
     #[inline]
-    fn to_biguint(&self) -> Option<BigUint> {
-        Some(self.clone())
-    }
+    fn to_biguint(&self) -> Option<BigUint> { unreachable!() 
+
+}
 }
 
 macro_rules! impl_to_biguint {
@@ -588,13 +588,13 @@ impl_to_biguint!(f32, FromPrimitive::from_f32);
 impl_to_biguint!(f64, FromPrimitive::from_f64);
 
 impl From<bool> for BigUint {
-    fn from(x: bool) -> Self {
-        if x {
-            One::one()
-        } else {
-            Self::ZERO
-        }
-    }
+    fn from(x: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 // Extract bitwise digits that evenly divide BigDigit

@@ -58,26 +58,26 @@ where
     fn get_full_mut2<Q>(&mut self, value: &Q) -> Option<(usize, &mut T)>
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        match self.map.get_full_mut2(value) {
-            Some((index, value, ())) => Some((index, value)),
-            None => None,
-        }
-    }
+    { unreachable!() 
 
-    fn get_index_mut2(&mut self, index: usize) -> Option<&mut T> {
-        match self.map.get_index_mut2(index) {
-            Some((value, ())) => Some(value),
-            None => None,
-        }
-    }
+
+
+
+}
+
+    fn get_index_mut2(&mut self, index: usize) -> Option<&mut T> { unreachable!() 
+
+
+
+
+}
 
     fn retain2<F>(&mut self, mut keep: F)
     where
         F: FnMut(&mut T) -> bool,
-    {
-        self.map.retain2(move |value, ()| keep(value));
-    }
+    { unreachable!() 
+
+}
 }
 
 trait Sealed {}

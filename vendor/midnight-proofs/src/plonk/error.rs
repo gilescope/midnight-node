@@ -53,49 +53,49 @@ impl From<io::Error> for Error {
 
 impl Error {
     /// Constructs an `Error::NotEnoughRowsAvailable`.
-    pub(crate) fn not_enough_rows_available(current_k: u32) -> Self {
-        Error::NotEnoughRowsAvailable { current_k }
-    }
+    pub(crate) fn not_enough_rows_available(current_k: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Error::Synthesis(msg) => write!(f, "Synthesis error: {msg}"),
-            Error::InvalidInstances => write!(f, "Provided instances do not match the circuit"),
-            Error::ConstraintSystemFailure => write!(f, "The constraint system is not satisfied"),
-            Error::BoundsFailure => write!(f, "An out-of-bounds index was passed to the backend"),
-            Error::Opening => write!(f, "Multi-opening proof was invalid"),
-            Error::Transcript(e) => write!(f, "Transcript error: {e}"),
-            Error::NotEnoughRowsAvailable { current_k } => write!(
-                f,
-                "k = {current_k} is too small for the given circuit. Try using a larger value of k",
-            ),
-            Error::InstanceTooLarge => write!(f, "Instance vectors are larger than the circuit"),
-            Error::NotEnoughColumnsForConstants => {
-                write!(
-                    f,
-                    "Too few fixed columns are enabled for global constants usage"
-                )
-            }
-            Error::ColumnNotInPermutation(column) => write!(
-                f,
-                "Column {column:?} must be included in the permutation. Help: try applying `meta.enable_equalty` on the column",
-            ),
-            Error::TableError(error) => write!(f, "{error}"),
-            Error::SrsError(srs_k, circuit_k) => write!(f, "The SRS (with size {srs_k}) does not match for the given circuit (of size {circuit_k})"),
-            Self::CompletenessFailure => write!(f, "Completeness failure due to bad luck in random sampling. This error is expected to be almost impossible to trigger."),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl error::Error for Error {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match self {
-            Error::Transcript(e) => Some(e),
-            _ => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 /// This is an error that could occur during table synthesis.
@@ -112,27 +112,27 @@ pub enum TableError {
 }
 
 impl fmt::Display for TableError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            TableError::ColumnNotAssigned(col) => {
-                write!(
-                    f,
-                    "{col:?} not fully assigned. Help: assign a value at offset 0.",
-                )
-            }
-            TableError::UnevenColumnLengths((col, col_len), (table, table_len)) => write!(
-                f,
-                "{col:?} has length {col_len} while {table:?} has length {table_len}",
-            ),
-            TableError::UsedColumn(col) => {
-                write!(f, "{col:?} has already been used")
-            }
-            TableError::OverwriteDefault(col, default, val) => {
-                write!(
-                    f,
-                    "Attempted to overwrite default value {default} with {val} in {col:?}",
-                )
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

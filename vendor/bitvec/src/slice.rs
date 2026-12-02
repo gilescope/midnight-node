@@ -125,9 +125,9 @@ where
 	/// assert_eq!(bits![mut], BitSlice::<u8, Msb0>::empty_mut());
 	/// ```
 	#[inline]
-	pub fn empty_mut<'a>() -> &'a mut Self {
-		unsafe { BitSpan::<Mut, T, O>::EMPTY.into_bitslice_mut() }
-	}
+	pub fn empty_mut<'a>() -> &'a mut Self { unreachable!() 
+
+}
 
 	/// Constructs a shared `&BitSlice` reference over a shared element.
 	///
@@ -202,13 +202,13 @@ where
 	/// [`BitView`]: crate::view::BitView
 	/// [`.view_bits_mut::<O>()`]: crate::view::BitView::view_bits_mut
 	#[inline]
-	pub fn from_element_mut(elem: &mut T) -> &mut Self {
-		unsafe {
-			BitPtr::from_mut(elem)
-				.span_unchecked(mem::bits_of::<T::Mem>())
-				.into_bitslice_mut()
-		}
-	}
+	pub fn from_element_mut(elem: &mut T) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Constructs a shared `&BitSlice` reference over a slice of elements.
 	///
@@ -446,9 +446,9 @@ where
 	/// This is renamed in order to indicate that it is returning a `bitvec`
 	/// structure, not a raw pointer.
 	#[inline]
-	pub fn as_bitptr(&self) -> BitPtr<Const, T, O> {
-		self.as_bitspan().to_bitptr()
-	}
+	pub fn as_bitptr(&self) -> BitPtr<Const, T, O> { unreachable!() 
+
+}
 
 	/// Gets a raw, write-capable pointer to the zeroth bit of the bit-slice.
 	///
@@ -461,9 +461,9 @@ where
 	/// This is renamed in order to indicate that it is returning a `bitvec`
 	/// structure, not a raw pointer.
 	#[inline]
-	pub fn as_mut_bitptr(&mut self) -> BitPtr<Mut, T, O> {
-		self.as_mut_bitspan().to_bitptr()
-	}
+	pub fn as_mut_bitptr(&mut self) -> BitPtr<Mut, T, O> { unreachable!() 
+
+}
 
 	/// Views the bit-slice as a half-open range of bit-pointers, to its first
 	/// bit *in* the bit-slice and first bit *beyond* it.
@@ -485,9 +485,9 @@ where
 	///
 	/// [`.as_ptr_range()`]: Self::as_ptr_range
 	#[inline]
-	pub fn as_bitptr_range(&self) -> BitPtrRange<Const, T, O> {
-		self.as_bitspan().to_bitptr_range()
-	}
+	pub fn as_bitptr_range(&self) -> BitPtrRange<Const, T, O> { unreachable!() 
+
+}
 
 	/// Views the bit-slice as a half-open range of write-capable bit-pointers,
 	/// to its first bit *in* the bit-slice and the first bit *beyond* it.
@@ -507,9 +507,9 @@ where
 	/// `Range<BitPtr>`. `BitPtrRange` has additional capabilities that
 	/// `Range<*mut T>` and `Range<BitPtr>` do not.
 	#[inline]
-	pub fn as_mut_bitptr_range(&mut self) -> BitPtrRange<Mut, T, O> {
-		self.as_mut_bitspan().to_bitptr_range()
-	}
+	pub fn as_mut_bitptr_range(&mut self) -> BitPtrRange<Mut, T, O> { unreachable!() 
+
+}
 
 	/// Copies the bits from `src` into `self`.
 	///
@@ -553,27 +553,27 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		assert_eq!(
-			self.len(),
-			src.len(),
-			"cloning between bit-slices requires equal lengths",
-		);
+	{ unreachable!() 
 
-		if let Some(that) = src.coerce::<T, O>() {
-			self.copy_from_bitslice(that);
-		}
-		//  TODO(myrrlyn): Test if `<T::Mem, O>` matches `<T2::Mem, O>` and
-		//  specialize cloning.
-		else {
-			for (to, bit) in self.as_mut_bitptr_range().zip(src.iter().by_vals())
-			{
-				unsafe {
-					to.write(bit);
-				}
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Copies all bits from `src` into `self`, using batched acceleration when
 	/// possible.
@@ -594,64 +594,64 @@ where
 	/// use bitvec::prelude::*;
 	/// ```
 	#[inline]
-	pub fn copy_from_bitslice(&mut self, src: &Self) {
-		assert_eq!(
-			self.len(),
-			src.len(),
-			"copying between bit-slices requires equal lengths",
-		);
+	pub fn copy_from_bitslice(&mut self, src: &Self) { unreachable!() 
 
-		let (to_head, from_head) =
-			(self.as_bitspan().head(), src.as_bitspan().head());
-		if to_head == from_head {
-			match (self.domain_mut(), src.domain()) {
-				(Domain::Enclave(mut to), Domain::Enclave(from)) => {
-					to.store_value(from.load_value());
-				},
-				(
-					Domain::Region {
-						head: to_head,
-						body: to_body,
-						tail: to_tail,
-					},
-					Domain::Region {
-						head: from_head,
-						body: from_body,
-						tail: from_tail,
-					},
-				) => {
-					if let (Some(mut to), Some(from)) = (to_head, from_head) {
-						to.store_value(from.load_value());
-					}
-					for (to, from) in to_body.iter_mut().zip(from_body) {
-						to.store_value(from.load_value());
-					}
-					if let (Some(mut to), Some(from)) = (to_tail, from_tail) {
-						to.store_value(from.load_value());
-					}
-				},
-				_ => unreachable!(
-					"bit-slices with equal type parameters, lengths, and heads \
-					 will always have equal domains"
-				),
-			}
-		}
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T, Lsb0>(), src.coerce::<T, Lsb0>())
-		{
-			return this.sp_copy_from_bitslice(that);
-		}
-		if let (Some(this), Some(that)) =
-			(self.coerce_mut::<T, Msb0>(), src.coerce::<T, Msb0>())
-		{
-			return this.sp_copy_from_bitslice(that);
-		}
-		for (to, bit) in self.as_mut_bitptr_range().zip(src.iter().by_vals()) {
-			unsafe {
-				to.write(bit);
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Swaps the contents of two bit-slices.
 	///
@@ -874,16 +874,16 @@ where
 	///
 	/// [`.split_at()`]: Self::split_at
 	#[inline]
-	pub unsafe fn split_at_unchecked(&self, mid: usize) -> (&Self, &Self) {
-		let len = self.len();
-		let left = self.as_bitptr();
-		let right = left.add(mid);
-		let left = left.span_unchecked(mid);
-		let right = right.span_unchecked(len - mid);
-		let left = left.into_bitslice_ref();
-		let right = right.into_bitslice_ref();
-		(left, right)
-	}
+	pub unsafe fn split_at_unchecked(&self, mid: usize) -> (&Self, &Self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Splits a mutable bit-slice at an index, without bounds checking.
 	///
@@ -903,15 +903,15 @@ where
 	pub unsafe fn split_at_unchecked_mut(
 		&mut self,
 		mid: usize,
-	) -> (&mut BitSlice<T::Alias, O>, &mut BitSlice<T::Alias, O>) {
-		let len = self.len();
-		let left = self.alias_mut().as_mut_bitptr();
-		let right = left.add(mid);
-		(
-			left.span_unchecked(mid).into_bitslice_mut(),
-			right.span_unchecked(len - mid).into_bitslice_mut(),
-		)
-	}
+	) -> (&mut BitSlice<T::Alias, O>, &mut BitSlice<T::Alias, O>) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Copies bits from one region of the bit-slice to another region of
 	/// itself, without doing bounds checks.
@@ -948,26 +948,26 @@ where
 	/// ```
 	#[inline]
 	pub unsafe fn copy_within_unchecked<R>(&mut self, src: R, dest: usize)
-	where R: RangeExt<usize> {
-		if let Some(this) = self.coerce_mut::<T, Lsb0>() {
-			return this.sp_copy_within_unchecked(src, dest);
-		}
-		if let Some(this) = self.coerce_mut::<T, Msb0>() {
-			return this.sp_copy_within_unchecked(src, dest);
-		}
-		let source = src.normalize(0, self.len());
-		let source_len = source.len();
-		let rev = source.contains(&dest);
-		let dest = dest .. dest + source_len;
-		for (from, to) in self
-			.get_unchecked(source)
-			.as_bitptr_range()
-			.zip(self.get_unchecked_mut(dest).as_mut_bitptr_range())
-			.bidi(rev)
-		{
-			to.write(from.read());
-		}
-	}
+	where R: RangeExt<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	#[doc(hidden)]
@@ -1022,9 +1022,9 @@ where
 	/// either the front or back edge of the slice are returned separately.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn domain(&self) -> Domain<Const, T, O> {
-		Domain::new(self)
-	}
+	pub fn domain(&self) -> Domain<Const, T, O> { unreachable!() 
+
+}
 
 	/// Views the underlying memory of a bit-slice, removing alias protections
 	/// where possible.
@@ -1035,9 +1035,9 @@ where
 	/// elements on the front or back edge of the slice are returned separately.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn domain_mut(&mut self) -> Domain<Mut, T, O> {
-		Domain::new(self)
-	}
+	pub fn domain_mut(&mut self) -> Domain<Mut, T, O> { unreachable!() 
+
+}
 }
 
 /// Bit-value queries.
@@ -1471,27 +1471,27 @@ where
 	/// assert_eq!(bits, bits![0; 2]);
 	/// ```
 	#[inline]
-	pub fn shift_left(&mut self, by: usize) {
-		if by == 0 {
-			return;
-		}
+	pub fn shift_left(&mut self, by: usize) { unreachable!() 
 
-		let len = self.len();
-		if by == len {
-			return self.fill(false);
-		}
-		assert!(
-			by <= len,
-			"shift must be less than the length of the bit-slice: {} >= {}",
-			by,
-			len,
-		);
 
-		unsafe {
-			self.copy_within_unchecked(by .., 0);
-			self.get_unchecked_mut(len - by ..).fill(false);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Shifts the contents of a bit-slice “right” (away from the zero-index),
 	/// clearing the “left” bits to `0`.
@@ -1529,27 +1529,27 @@ where
 	/// assert_eq!(bits, bits![0; 2]);
 	/// ```
 	#[inline]
-	pub fn shift_right(&mut self, by: usize) {
-		if by == 0 {
-			return;
-		}
+	pub fn shift_right(&mut self, by: usize) { unreachable!() 
 
-		let len = self.len();
-		if by == len {
-			return self.fill(false);
-		}
-		assert!(
-			by <= len,
-			"shift must be less than the length of the bit-slice: {} >= {}",
-			by,
-			len,
-		);
 
-		unsafe {
-			self.copy_within_unchecked(.. len - by, by);
-			self.get_unchecked_mut(.. by).fill(false);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Crate internals.
@@ -1559,14 +1559,14 @@ where
 	O: BitOrder,
 {
 	/// Gets the structural form of the encoded reference.
-	pub(crate) fn as_bitspan(&self) -> BitSpan<Const, T, O> {
-		BitSpan::from_bitslice_ptr(self)
-	}
+	pub(crate) fn as_bitspan(&self) -> BitSpan<Const, T, O> { unreachable!() 
+
+}
 
 	/// Gets the structural form of the encoded reference.
-	pub(crate) fn as_mut_bitspan(&mut self) -> BitSpan<Mut, T, O> {
-		BitSpan::from_bitslice_ptr_mut(self)
-	}
+	pub(crate) fn as_mut_bitspan(&mut self) -> BitSpan<Mut, T, O> { unreachable!() 
+
+}
 
 	/// Asserts that `index` is within the given bounds.
 	///
@@ -1591,9 +1591,9 @@ where
 }
 
 	/// Marks an exclusive bit-slice as covering an aliased memory region.
-	pub(crate) fn alias_mut(&mut self) -> &mut BitSlice<T::Alias, O> {
-		unsafe { self.as_mut_bitspan().cast::<T::Alias>().into_bitslice_mut() }
-	}
+	pub(crate) fn alias_mut(&mut self) -> &mut BitSlice<T::Alias, O> { unreachable!() 
+
+}
 
 	/// Removes an aliasing marker from an exclusive bit-slice handle.
 	///
@@ -1605,9 +1605,9 @@ where
 	/// unchanged.
 	pub(crate) unsafe fn unalias_mut(
 		this: &mut BitSlice<T::Alias, O>,
-	) -> &mut Self {
-		this.as_mut_bitspan().cast::<T>().into_bitslice_mut()
-	}
+	) -> &mut Self { unreachable!() 
+
+}
 
 	/// Splits a mutable bit-slice at a midpoint, without either doing bounds
 	/// checks or adding an alias marker to the returned sections.
@@ -1625,12 +1625,12 @@ where
 	pub(crate) unsafe fn split_at_unchecked_mut_noalias(
 		&mut self,
 		mid: usize,
-	) -> (&mut Self, &mut Self) {
-		//  Split the slice at the requested midpoint, adding an alias layer
-		let (head, tail) = self.split_at_unchecked_mut(mid);
-		//  Remove the new alias layer.
-		(Self::unalias_mut(head), Self::unalias_mut(tail))
-	}
+	) -> (&mut Self, &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Methods available only when `T` allows shared mutability.

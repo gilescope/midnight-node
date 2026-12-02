@@ -521,9 +521,9 @@ impl TryFrom<String> for HeaderValue {
     type Error = InvalidHeaderValue;
 
     #[inline]
-    fn try_from(t: String) -> Result<Self, Self::Error> {
-        HeaderValue::from_shared(t.into())
-    }
+    fn try_from(t: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Vec<u8>> for HeaderValue {
@@ -575,9 +575,9 @@ impl fmt::Display for InvalidHeaderValue {
 impl Error for InvalidHeaderValue {}
 
 impl fmt::Display for ToStrError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("failed to convert header to a str")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for ToStrError {}
@@ -671,9 +671,9 @@ impl PartialOrd<HeaderValue> for [u8] {
 
 impl PartialEq<String> for HeaderValue {
     #[inline]
-    fn eq(&self, other: &String) -> bool {
-        *self == other[..]
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<String> for HeaderValue {

@@ -107,119 +107,7 @@ pub struct GzHeaderParser {
 }
 
 impl GzHeaderParser {
-    fn new() -> Self {
-        GzHeaderParser {
-            state: GzHeaderState::Start(0, [0; 10]),
-            flags: 0,
-            header: GzHeader::default(),
-        }
-    }
-
-    fn parse<R: BufRead>(&mut self, r: &mut R) -> Result<()> {
-        loop {
-            match &mut self.state {
-                GzHeaderState::Start(count, buffer) => {
-                    while (*count as usize) < buffer.len() {
-                        *count += read_into(r, &mut buffer[*count as usize..])? as u8;
-                    }
-                    // Gzip identification bytes
-                    if buffer[0] != 0x1f || buffer[1] != 0x8b {
-                        return Err(bad_header());
-                    }
-                    // Gzip compression method (8 = deflate)
-                    if buffer[2] != 8 {
-                        return Err(bad_header());
-                    }
-                    self.flags = buffer[3];
-                    // RFC1952: "must give an error indication if any reserved bit is non-zero"
-                    if self.flags & FRESERVED != 0 {
-                        return Err(bad_header());
-                    }
-                    self.header.mtime = (buffer[4] as u32)
-                        | ((buffer[5] as u32) << 8)
-                        | ((buffer[6] as u32) << 16)
-                        | ((buffer[7] as u32) << 24);
-                    let _xfl = buffer[8];
-                    self.header.operating_system = buffer[9];
-                    let crc = if self.flags & FHCRC != 0 {
-                        let mut crc = Box::new(Crc::new());
-                        crc.update(buffer);
-                        Some(crc)
-                    } else {
-                        None
-                    };
-                    self.state = GzHeaderState::Xlen(crc, 0, [0; 2]);
-                }
-                GzHeaderState::Xlen(crc, count, buffer) => {
-                    if self.flags & FEXTRA != 0 {
-                        while (*count as usize) < buffer.len() {
-                            *count += read_into(r, &mut buffer[*count as usize..])? as u8;
-                        }
-                        if let Some(crc) = crc {
-                            crc.update(buffer);
-                        }
-                        let xlen = parse_le_u16(buffer);
-                        self.header.extra = Some(vec![0; xlen as usize]);
-                        self.state = GzHeaderState::Extra(crc.take(), 0);
-                    } else {
-                        self.state = GzHeaderState::Filename(crc.take());
-                    }
-                }
-                GzHeaderState::Extra(crc, count) => {
-                    debug_assert!(self.header.extra.is_some());
-                    let extra = self.header.extra.as_mut().unwrap();
-                    while (*count as usize) < extra.len() {
-                        *count += read_into(r, &mut extra[*count as usize..])? as u16;
-                    }
-                    if let Some(crc) = crc {
-                        crc.update(extra);
-                    }
-                    self.state = GzHeaderState::Filename(crc.take());
-                }
-                GzHeaderState::Filename(crc) => {
-                    if self.flags & FNAME != 0 {
-                        let filename = self.header.filename.get_or_insert_with(Vec::new);
-                        read_to_nul(r, filename)?;
-                        if let Some(crc) = crc {
-                            crc.update(filename);
-                            crc.update(b"\0");
-                        }
-                    }
-                    self.state = GzHeaderState::Comment(crc.take());
-                }
-                GzHeaderState::Comment(crc) => {
-                    if self.flags & FCOMMENT != 0 {
-                        let comment = self.header.comment.get_or_insert_with(Vec::new);
-                        read_to_nul(r, comment)?;
-                        if let Some(crc) = crc {
-                            crc.update(comment);
-                            crc.update(b"\0");
-                        }
-                    }
-                    self.state = GzHeaderState::Crc(crc.take(), 0, [0; 2]);
-                }
-                GzHeaderState::Crc(crc, count, buffer) => {
-                    if let Some(crc) = crc {
-                        debug_assert!(self.flags & FHCRC != 0);
-                        while (*count as usize) < buffer.len() {
-                            *count += read_into(r, &mut buffer[*count as usize..])? as u8;
-                        }
-                        let stored_crc = parse_le_u16(buffer);
-                        let calced_crc = crc.sum() as u16;
-                        if stored_crc != calced_crc {
-                            return Err(corrupt());
-                        }
-                    }
-                    self.state = GzHeaderState::Complete;
-                }
-                GzHeaderState::Complete => {
-                    return Ok(());
-                }
-            }
-        }
-    }
-
-    
+    fn new() -> Self { unreachable!() 
 
 
 
@@ -227,61 +115,173 @@ impl GzHeaderParser {
 
 }
 
+    fn parse<R: BufRead>(&mut self, r: &mut R) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn header(&self) -> Option<&GzHeader> { unreachable!() 
+
+
+
+
+}
+}
+
 impl From<GzHeaderParser> for GzHeader {
-    fn from(parser: GzHeaderParser) -> Self {
-        debug_assert!(matches!(parser.state, GzHeaderState::Complete));
-        parser.header
-    }
+    fn from(parser: GzHeaderParser) -> Self { unreachable!() 
+
+
+}
 }
 
 // Attempt to fill the `buffer` from `r`. Return the number of bytes read.
 // Return an error if EOF is read before the buffer is full.  This differs
 // from `read` in that Ok(0) means that more data may be available.
-fn read_into<R: Read>(r: &mut R, buffer: &mut [u8]) -> Result<usize> {
-    debug_assert!(!buffer.is_empty());
-    match r.read(buffer) {
-        Ok(0) => Err(ErrorKind::UnexpectedEof.into()),
-        Ok(n) => Ok(n),
-        Err(ref e) if e.kind() == ErrorKind::Interrupted => Ok(0),
-        Err(e) => Err(e),
-    }
+fn read_into<R: Read>(r: &mut R, buffer: &mut [u8]) -> Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 // Read `r` up to the first nul byte, pushing non-nul bytes to `buffer`.
-fn read_to_nul<R: BufRead>(r: &mut R, buffer: &mut Vec<u8>) -> Result<()> {
-    let mut bytes = r.bytes();
-    loop {
-        match bytes.next().transpose()? {
-            Some(0) => return Ok(()),
-            Some(_) if buffer.len() == MAX_HEADER_BUF => {
-                return Err(Error::new(
-                    ErrorKind::InvalidInput,
-                    "gzip header field too long",
-                ));
-            }
-            Some(byte) => {
-                buffer.push(byte);
-            }
-            None => {
-                return Err(ErrorKind::UnexpectedEof.into());
-            }
-        }
-    }
+fn read_to_nul<R: BufRead>(r: &mut R, buffer: &mut Vec<u8>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_le_u16(buffer: &[u8; 2]) -> u16 {
-    u16::from_le_bytes(*buffer)
+fn parse_le_u16(buffer: &[u8; 2]) -> u16 { unreachable!() 
+
 }
 
-fn bad_header() -> Error {
-    Error::new(ErrorKind::InvalidInput, "invalid gzip header")
+fn bad_header() -> Error { unreachable!() 
+
 }
 
-fn corrupt() -> Error {
-    Error::new(
-        ErrorKind::InvalidInput,
-        "corrupt gzip stream does not have a matching checksum",
-    )
+fn corrupt() -> Error { unreachable!() 
+
+
+
+
 }
 
 /// A builder structure to create a new gzip Encoder.
@@ -321,9 +321,9 @@ pub struct GzBuilder {
 
 impl GzBuilder {
     /// Create a new blank builder with no header by default.
-    pub fn new() -> GzBuilder {
-        Self::default()
-    }
+    pub fn new() -> GzBuilder { unreachable!() 
+
+}
 
     /// Configure the `mtime` field in the gzip header.
     pub fn mtime(mut self, mtime: u32) -> GzBuilder { unreachable!() 
@@ -367,9 +367,9 @@ impl GzBuilder {
     ///
     /// The data written to the returned encoder will be compressed and then
     /// written out to the supplied parameter `w`.
-    pub fn write<W: Write>(self, w: W, lvl: Compression) -> write::GzEncoder<W> {
-        write::gz_encoder(self.into_header(lvl), w, lvl)
-    }
+    pub fn write<W: Write>(self, w: W, lvl: Compression) -> write::GzEncoder<W> { unreachable!() 
+
+}
 
     /// Consume this builder, creating a reader encoder in the process.
     ///
@@ -390,52 +390,52 @@ impl GzBuilder {
 
 }
 
-    fn into_header(self, lvl: Compression) -> Vec<u8> {
-        let GzBuilder {
-            extra,
-            filename,
-            comment,
-            operating_system,
-            mtime,
-        } = self;
-        let mut flg = 0;
-        let mut header = vec![0u8; 10];
-        if let Some(v) = extra {
-            flg |= FEXTRA;
-            header.extend((v.len() as u16).to_le_bytes());
-            header.extend(v);
-        }
-        if let Some(filename) = filename {
-            flg |= FNAME;
-            header.extend(filename.as_bytes_with_nul().iter().copied());
-        }
-        if let Some(comment) = comment {
-            flg |= FCOMMENT;
-            header.extend(comment.as_bytes_with_nul().iter().copied());
-        }
-        header[0] = 0x1f;
-        header[1] = 0x8b;
-        header[2] = 8;
-        header[3] = flg;
-        header[4] = mtime as u8;
-        header[5] = (mtime >> 8) as u8;
-        header[6] = (mtime >> 16) as u8;
-        header[7] = (mtime >> 24) as u8;
-        header[8] = if lvl.0 >= Compression::best().0 {
-            2
-        } else if lvl.0 <= Compression::fast().0 {
-            4
-        } else {
-            0
-        };
+    fn into_header(self, lvl: Compression) -> Vec<u8> { unreachable!() 
 
-        // Typically this byte indicates what OS the gz stream was created on,
-        // but in an effort to have cross-platform reproducible streams just
-        // default this value to 255. I'm not sure that if we "correctly" set
-        // this it'd do anything anyway...
-        header[9] = operating_system.unwrap_or(255);
-        header
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -159,36 +159,36 @@ where
 impl<St1, St2, Clos, State> SelectWithStrategy<St1, St2, Clos, State> {
     /// Acquires a reference to the underlying streams that this combinator is
     /// pulling from.
-    pub fn get_ref(&self) -> (&St1, &St2) {
-        (&self.stream1, &self.stream2)
-    }
+    pub fn get_ref(&self) -> (&St1, &St2) { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying streams that this
     /// combinator is pulling from.
     ///
     /// Note that care must be taken to avoid tampering with the state of the
     /// stream which may otherwise confuse this combinator.
-    pub fn get_mut(&mut self) -> (&mut St1, &mut St2) {
-        (&mut self.stream1, &mut self.stream2)
-    }
+    pub fn get_mut(&mut self) -> (&mut St1, &mut St2) { unreachable!() 
+
+}
 
     /// Acquires a pinned mutable reference to the underlying streams that this
     /// combinator is pulling from.
     ///
     /// Note that care must be taken to avoid tampering with the state of the
     /// stream which may otherwise confuse this combinator.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> (Pin<&mut St1>, Pin<&mut St2>) {
-        let this = self.project();
-        (this.stream1, this.stream2)
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> (Pin<&mut St1>, Pin<&mut St2>) { unreachable!() 
+
+
+}
 
     /// Consumes this combinator, returning the underlying streams.
     ///
     /// Note that this may discard intermediate state of this combinator, so
     /// care should be taken to avoid losing resources when this is called.
-    pub fn into_inner(self) -> (St1, St2) {
-        (self.stream1, self.stream2)
-    }
+    pub fn into_inner(self) -> (St1, St2) { unreachable!() 
+
+}
 }
 
 impl<St1, St2, Clos, State> FusedStream for SelectWithStrategy<St1, St2, Clos, State>
@@ -197,12 +197,12 @@ where
     St2: Stream<Item = St1::Item>,
     Clos: FnMut(&mut State) -> PollNext,
 {
-    fn is_terminated(&self) -> bool {
-        match self.internal_state {
-            InternalState::BothFinished => true,
-            _ => false,
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[inline]
@@ -294,11 +294,11 @@ where
     St2: fmt::Debug,
     State: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SelectWithStrategy")
-            .field("stream1", &self.stream1)
-            .field("stream2", &self.stream2)
-            .field("state", &self.state)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }

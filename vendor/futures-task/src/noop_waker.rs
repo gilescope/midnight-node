@@ -42,14 +42,14 @@ pub fn noop_waker() -> Waker {
 /// waker.wake_by_ref();
 /// ```
 #[inline]
-pub fn noop_waker_ref() -> &'static Waker {
-    struct SyncRawWaker(RawWaker);
-    unsafe impl Sync for SyncRawWaker {}
+pub fn noop_waker_ref() -> &'static Waker { unreachable!() 
 
-    static NOOP_WAKER_INSTANCE: SyncRawWaker = SyncRawWaker(noop_raw_waker());
 
-    // SAFETY: `Waker` is #[repr(transparent)] over its `RawWaker`.
-    unsafe { &*(&NOOP_WAKER_INSTANCE.0 as *const RawWaker as *const Waker) }
+
+
+
+
+
 }
 
 #[cfg(test)]

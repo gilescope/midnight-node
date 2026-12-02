@@ -72,28 +72,28 @@ impl<Offender: Clone> Offence<Offender> for EquivocationOffence<Offender> {
 	const ID: Kind = *b"babe:equivocatio";
 	type Slot = Slot;
 
-	fn offenders(&self) -> Vec<Offender> {
-		vec![self.offender.clone()]
-	}
+	fn offenders(&self) -> Vec<Offender> { unreachable!() 
 
-	fn session_index(&self) -> SessionIndex {
-		self.session_index
-	}
+}
 
-	fn validator_set_count(&self) -> u32 {
-		self.validator_set_count
-	}
+	fn session_index(&self) -> SessionIndex { unreachable!() 
 
-	fn slot(&self) -> Self::Slot {
-		self.slot
-	}
+}
+
+	fn validator_set_count(&self) -> u32 { unreachable!() 
+
+}
+
+	fn slot(&self) -> Self::Slot { unreachable!() 
+
+}
 
 	// The formula is min((3k / n)^2, 1)
 	// where k = offenders_number and n = validators_number
-	fn slash_fraction(&self, offenders_count: u32) -> Perbill {
-		// Perbill type domain is [0, 1] by definition
-		Perbill::from_rational(3 * offenders_count, self.validator_set_count).square()
-	}
+	fn slash_fraction(&self, offenders_count: u32) -> Perbill { unreachable!() 
+
+
+}
 }
 
 /// BABE equivocation offence report system.
@@ -124,78 +124,78 @@ where
 
 	fn publish_evidence(
 		evidence: (EquivocationProof<HeaderFor<T>>, T::KeyOwnerProof),
-	) -> Result<(), ()> {
-		use frame_system::offchain::SubmitTransaction;
-		let (equivocation_proof, key_owner_proof) = evidence;
+	) -> Result<(), ()> { unreachable!() 
 
-		let call = Call::report_equivocation_unsigned {
-			equivocation_proof: Box::new(equivocation_proof),
-			key_owner_proof,
-		};
-		let xt = T::create_bare(call.into());
-		let res = SubmitTransaction::<T, Call<T>>::submit_transaction(xt);
-		match res {
-			Ok(_) => info!(target: LOG_TARGET, "Submitted equivocation report"),
-			Err(e) => error!(target: LOG_TARGET, "Error submitting equivocation report: {:?}", e),
-		}
-		res
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn check_evidence(
 		evidence: (EquivocationProof<HeaderFor<T>>, T::KeyOwnerProof),
-	) -> Result<(), TransactionValidityError> {
-		let (equivocation_proof, key_owner_proof) = evidence;
+	) -> Result<(), TransactionValidityError> { unreachable!() 
 
-		// Check the membership proof to extract the offender's id
-		let key = (sp_consensus_babe::KEY_TYPE, equivocation_proof.offender.clone());
-		let offender =
-			P::check_proof(key, key_owner_proof.clone()).ok_or(InvalidTransaction::BadProof)?;
 
-		// Check if the offence has already been reported, and if so then we can discard the report.
-		if R::is_known_offence(&[offender], &equivocation_proof.slot) {
-			Err(InvalidTransaction::Stale.into())
-		} else {
-			Ok(())
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn process_evidence(
 		reporter: Option<T::AccountId>,
 		evidence: (EquivocationProof<HeaderFor<T>>, T::KeyOwnerProof),
-	) -> Result<(), DispatchError> {
-		let (equivocation_proof, key_owner_proof) = evidence;
-		let reporter = reporter.or_else(|| <pallet_authorship::Pallet<T>>::author());
-		let offender = equivocation_proof.offender.clone();
-		let slot = equivocation_proof.slot;
+	) -> Result<(), DispatchError> { unreachable!() 
 
-		// Validate the equivocation proof (check votes are different and signatures are valid)
-		if !sp_consensus_babe::check_equivocation_proof(equivocation_proof) {
-			return Err(Error::<T>::InvalidEquivocationProof.into());
-		}
 
-		let validator_set_count = key_owner_proof.validator_count();
-		let session_index = key_owner_proof.session();
 
-		let epoch_index =
-			*slot.saturating_sub(crate::GenesisSlot::<T>::get()) / T::EpochDuration::get();
 
-		// Check that the slot number is consistent with the session index
-		// in the key ownership proof (i.e. slot is for that epoch)
-		if Pallet::<T>::session_index_for_epoch(epoch_index) != session_index {
-			return Err(Error::<T>::InvalidKeyOwnershipProof.into());
-		}
 
-		// Check the membership proof and extract the offender's id
-		let offender = P::check_proof((KEY_TYPE, offender), key_owner_proof)
-			.ok_or(Error::<T>::InvalidKeyOwnershipProof)?;
 
-		let offence = EquivocationOffence { slot, validator_set_count, offender, session_index };
 
-		R::report_offence(reporter.into_iter().collect(), offence)
-			.map_err(|_| Error::<T>::DuplicateOffenceReport)?;
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Methods for the `ValidateUnsigned` implementation:

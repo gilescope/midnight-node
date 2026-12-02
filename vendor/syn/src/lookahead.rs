@@ -314,9 +314,9 @@ pub struct End;
 impl Copy for End {}
 
 impl Clone for End {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl Peek for End {
@@ -328,9 +328,9 @@ impl CustomToken for End {
         cursor.eof()
     }
 
-    fn display() -> &'static str {
-        "`)`" // Lookahead1 error message will fill in the expected close delimiter
-    }
+    fn display() -> &'static str { unreachable!() 
+
+}
 }
 
 impl<F: Copy + FnOnce(TokenMarker) -> T, T: Token> Peek for F {
@@ -340,9 +340,9 @@ impl<F: Copy + FnOnce(TokenMarker) -> T, T: Token> Peek for F {
 pub enum TokenMarker {}
 
 impl<S> IntoSpans<S> for TokenMarker {
-    fn into_spans(self) -> S {
-        match self {}
-    }
+    fn into_spans(self) -> S { unreachable!() 
+
+}
 }
 
 impl<F: Copy + FnOnce(TokenMarker) -> T, T: Token> Sealed for F {}

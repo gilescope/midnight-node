@@ -33,21 +33,21 @@ pub type P256 = p256::ProjectivePoint;
 pub type P256Affine = p256::AffinePoint;
 
 /// Returns the affine x-coordinate as an `Fp` element.
-pub fn affine_x(point: &P256Affine) -> Fp {
-    Fp::from_repr(point.x()).expect("valid affine x coordinate")
+pub fn affine_x(point: &P256Affine) -> Fp { unreachable!() 
+
 }
 
 /// Returns the affine y-coordinate as an `Fp` element.
-pub fn affine_y(point: &P256Affine) -> Fp {
-    let encoded = point.to_encoded_point(false);
-    let y_bytes = *encoded.y().expect("uncompressed point has y coordinate");
-    Fp::from_repr(y_bytes).expect("valid affine y coordinate")
+pub fn affine_y(point: &P256Affine) -> Fp { unreachable!() 
+
+
+
 }
 
 /// Constructs an affine point from `x` and `y` field elements.
-pub fn affine_from_xy(x: Fp, y: Fp) -> Option<P256Affine> {
-    let encoded = p256::EncodedPoint::from_affine_coordinates(&x.to_repr(), &y.to_repr(), false);
-    P256Affine::from_encoded_point(&encoded).into_option()
+pub fn affine_from_xy(x: Fp, y: Fp) -> Option<P256Affine> { unreachable!() 
+
+
 }
 
 /// P-256 curve coefficient `a = -3`.

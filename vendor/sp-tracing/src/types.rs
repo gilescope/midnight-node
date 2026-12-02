@@ -37,21 +37,21 @@ pub enum WasmLevel {
 }
 
 impl From<&tracing_core::Level> for WasmLevel {
-	fn from(l: &tracing_core::Level) -> WasmLevel {
-		match *l {
-			tracing_core::Level::ERROR => WasmLevel::ERROR,
-			tracing_core::Level::WARN => WasmLevel::WARN,
-			tracing_core::Level::INFO => WasmLevel::INFO,
-			tracing_core::Level::DEBUG => WasmLevel::DEBUG,
-			tracing_core::Level::TRACE => WasmLevel::TRACE,
-		}
-	}
+	fn from(l: &tracing_core::Level) -> WasmLevel { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl core::default::Default for WasmLevel {
-	fn default() -> Self {
-		WasmLevel::TRACE
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A parameter value provided to the span/event
@@ -101,83 +101,83 @@ impl core::fmt::Debug for WasmValue {
 }
 
 impl From<u8> for WasmValue {
-	fn from(u: u8) -> WasmValue {
-		WasmValue::U8(u)
-	}
+	fn from(u: u8) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<&i8> for WasmValue {
-	fn from(inp: &i8) -> WasmValue {
-		WasmValue::I8(*inp)
-	}
+	fn from(inp: &i8) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<&str> for WasmValue {
-	fn from(inp: &str) -> WasmValue {
-		WasmValue::Str(inp.as_bytes().to_vec())
-	}
+	fn from(inp: &str) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<&&str> for WasmValue {
-	fn from(inp: &&str) -> WasmValue {
-		WasmValue::Str((*inp).as_bytes().to_vec())
-	}
+	fn from(inp: &&str) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<bool> for WasmValue {
-	fn from(inp: bool) -> WasmValue {
-		WasmValue::Bool(inp)
-	}
+	fn from(inp: bool) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<core::fmt::Arguments<'_>> for WasmValue {
-	fn from(inp: core::fmt::Arguments<'_>) -> WasmValue {
-		let mut buf = alloc::string::String::default();
-		core::fmt::write(&mut buf, inp).expect("Writing of arguments doesn't fail");
-		WasmValue::Formatted(buf.into_bytes())
-	}
+	fn from(inp: core::fmt::Arguments<'_>) -> WasmValue { unreachable!() 
+
+
+
+}
 }
 
 impl From<i8> for WasmValue {
-	fn from(u: i8) -> WasmValue {
-		WasmValue::I8(u)
-	}
+	fn from(u: i8) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<i32> for WasmValue {
-	fn from(u: i32) -> WasmValue {
-		WasmValue::I32(u)
-	}
+	fn from(u: i32) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<&i32> for WasmValue {
-	fn from(u: &i32) -> WasmValue {
-		WasmValue::I32(*u)
-	}
+	fn from(u: &i32) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<u32> for WasmValue {
-	fn from(u: u32) -> WasmValue {
-		WasmValue::U32(u)
-	}
+	fn from(u: u32) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<&u32> for WasmValue {
-	fn from(u: &u32) -> WasmValue {
-		WasmValue::U32(*u)
-	}
+	fn from(u: &u32) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<u64> for WasmValue {
-	fn from(u: u64) -> WasmValue {
-		WasmValue::U64(u)
-	}
+	fn from(u: u64) -> WasmValue { unreachable!() 
+
+}
 }
 
 impl From<i64> for WasmValue {
-	fn from(u: i64) -> WasmValue {
-		WasmValue::I64(u)
-	}
+	fn from(u: i64) -> WasmValue { unreachable!() 
+
+}
 }
 
 /// The name of a field provided as the argument name when constructing an
@@ -188,28 +188,28 @@ impl From<i64> for WasmValue {
 pub struct WasmFieldName(Vec<u8>);
 
 impl core::fmt::Debug for WasmFieldName {
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		if let Ok(v) = core::str::from_utf8(&self.0) {
-			f.write_fmt(format_args!("{}", v))
-		} else {
-			for byte in self.0.iter() {
-				f.write_fmt(format_args!("{:02x}", byte))?;
-			}
-			Ok(())
-		}
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Vec<u8>> for WasmFieldName {
-	fn from(v: Vec<u8>) -> Self {
-		WasmFieldName(v)
-	}
+	fn from(v: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&str> for WasmFieldName {
-	fn from(v: &str) -> Self {
-		WasmFieldName(v.as_bytes().to_vec())
-	}
+	fn from(v: &str) -> Self { unreachable!() 
+
+}
 }
 
 /// A list of `WasmFieldName`s in the order provided
@@ -218,34 +218,34 @@ pub struct WasmFields(Vec<WasmFieldName>);
 
 impl WasmFields {
 	/// Iterate over the fields
-	pub fn iter(&self) -> core::slice::Iter<'_, WasmFieldName> {
-		self.0.iter()
-	}
+	pub fn iter(&self) -> core::slice::Iter<'_, WasmFieldName> { unreachable!() 
+
+}
 }
 
 impl From<Vec<WasmFieldName>> for WasmFields {
-	fn from(v: Vec<WasmFieldName>) -> WasmFields {
-		WasmFields(v)
-	}
+	fn from(v: Vec<WasmFieldName>) -> WasmFields { unreachable!() 
+
+}
 }
 
 impl From<Vec<&str>> for WasmFields {
-	fn from(v: Vec<&str>) -> WasmFields {
-		WasmFields(v.into_iter().map(|v| v.into()).collect())
-	}
+	fn from(v: Vec<&str>) -> WasmFields { unreachable!() 
+
+}
 }
 
 impl WasmFields {
 	/// Create an empty entry
-	pub fn empty() -> Self {
-		WasmFields(Vec::with_capacity(0))
-	}
+	pub fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl From<&tracing_core::field::FieldSet> for WasmFields {
-	fn from(wm: &tracing_core::field::FieldSet) -> WasmFields {
-		WasmFields(wm.iter().map(|s| s.name().into()).collect())
-	}
+	fn from(wm: &tracing_core::field::FieldSet) -> WasmFields { unreachable!() 
+
+}
 }
 
 /// A list of `WasmFieldName`s with the given `WasmValue` (if provided)
@@ -279,46 +279,46 @@ impl core::fmt::Debug for WasmValuesSet {
 }
 
 impl From<Vec<(WasmFieldName, Option<WasmValue>)>> for WasmValuesSet {
-	fn from(v: Vec<(WasmFieldName, Option<WasmValue>)>) -> Self {
-		WasmValuesSet(v)
-	}
+	fn from(v: Vec<(WasmFieldName, Option<WasmValue>)>) -> Self { unreachable!() 
+
+}
 }
 impl From<Vec<(&&WasmFieldName, Option<WasmValue>)>> for WasmValuesSet {
-	fn from(v: Vec<(&&WasmFieldName, Option<WasmValue>)>) -> Self {
-		WasmValuesSet(v.into_iter().map(|(k, v)| ((**k).clone(), v)).collect())
-	}
+	fn from(v: Vec<(&&WasmFieldName, Option<WasmValue>)>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Vec<(&&str, Option<WasmValue>)>> for WasmValuesSet {
-	fn from(v: Vec<(&&str, Option<WasmValue>)>) -> Self {
-		WasmValuesSet(v.into_iter().map(|(k, v)| ((*k).into(), v)).collect())
-	}
+	fn from(v: Vec<(&&str, Option<WasmValue>)>) -> Self { unreachable!() 
+
+}
 }
 
 impl WasmValuesSet {
 	/// Create an empty entry
-	pub fn empty() -> Self {
-		WasmValuesSet(Vec::with_capacity(0))
-	}
+	pub fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl tracing_core::field::Visit for WasmValuesSet {
-	fn record_debug(&mut self, field: &tracing_core::field::Field, value: &dyn Debug) {
-		self.0
-			.push((field.name().into(), Some(WasmValue::from(format_args!("{:?}", value)))))
-	}
-	fn record_i64(&mut self, field: &tracing_core::field::Field, value: i64) {
-		self.0.push((field.name().into(), Some(WasmValue::from(value))))
-	}
-	fn record_u64(&mut self, field: &tracing_core::field::Field, value: u64) {
-		self.0.push((field.name().into(), Some(WasmValue::from(value))))
-	}
-	fn record_bool(&mut self, field: &tracing_core::field::Field, value: bool) {
-		self.0.push((field.name().into(), Some(WasmValue::from(value))))
-	}
-	fn record_str(&mut self, field: &tracing_core::field::Field, value: &str) {
-		self.0.push((field.name().into(), Some(WasmValue::from(value))))
-	}
+	fn record_debug(&mut self, field: &tracing_core::field::Field, value: &dyn Debug) { unreachable!() 
+
+
+}
+	fn record_i64(&mut self, field: &tracing_core::field::Field, value: i64) { unreachable!() 
+
+}
+	fn record_u64(&mut self, field: &tracing_core::field::Field, value: u64) { unreachable!() 
+
+}
+	fn record_bool(&mut self, field: &tracing_core::field::Field, value: bool) { unreachable!() 
+
+}
+	fn record_str(&mut self, field: &tracing_core::field::Field, value: &str) { unreachable!() 
+
+}
 }
 /// Metadata provides generic information about the specific location of the
 /// `span!` or `event!` call on the wasm-side.
@@ -343,53 +343,53 @@ pub struct WasmMetadata {
 }
 
 impl From<&tracing_core::Metadata<'_>> for WasmMetadata {
-	fn from(wm: &tracing_core::Metadata<'_>) -> WasmMetadata {
-		WasmMetadata {
-			name: wm.name().as_bytes().to_vec(),
-			target: wm.target().as_bytes().to_vec(),
-			level: wm.level().into(),
-			file: wm.file().map(|f| f.as_bytes().to_vec()).unwrap_or_default(),
-			line: wm.line().unwrap_or_default(),
-			module_path: wm.module_path().map(|m| m.as_bytes().to_vec()).unwrap_or_default(),
-			is_span: wm.is_span(),
-			fields: wm.fields().into(),
-		}
-	}
+	fn from(wm: &tracing_core::Metadata<'_>) -> WasmMetadata { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for WasmMetadata {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		f.debug_struct("WasmMetadata")
-			.field("name", &decode_field(&self.name))
-			.field("target", &decode_field(&self.target))
-			.field("level", &self.level)
-			.field("file", &decode_field(&self.file))
-			.field("line", &self.line)
-			.field("module_path", &decode_field(&self.module_path))
-			.field("is_span", &self.is_span)
-			.field("fields", &self.fields)
-			.finish()
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::default::Default for WasmMetadata {
-	fn default() -> Self {
-		let target = "default".as_bytes().to_vec();
-		WasmMetadata {
-			target,
-			name: Default::default(),
-			level: Default::default(),
-			file: Default::default(),
-			line: Default::default(),
-			module_path: Default::default(),
-			is_span: true,
-			fields: WasmFields::empty(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn decode_field(field: &[u8]) -> &str {
-	core::str::from_utf8(field).unwrap_or_default()
+fn decode_field(field: &[u8]) -> &str { unreachable!() 
+
 }
 
 /// Span or Event Attributes
@@ -404,37 +404,37 @@ pub struct WasmEntryAttributes {
 }
 
 impl From<&tracing_core::Event<'_>> for WasmEntryAttributes {
-	fn from(evt: &tracing_core::Event<'_>) -> WasmEntryAttributes {
-		let mut fields = WasmValuesSet(Vec::new());
-		evt.record(&mut fields);
-		WasmEntryAttributes {
-			parent_id: evt.parent().map(|id| id.into_u64()),
-			metadata: evt.metadata().into(),
-			fields,
-		}
-	}
+	fn from(evt: &tracing_core::Event<'_>) -> WasmEntryAttributes { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<&tracing_core::span::Attributes<'_>> for WasmEntryAttributes {
-	fn from(attrs: &tracing_core::span::Attributes<'_>) -> WasmEntryAttributes {
-		let mut fields = WasmValuesSet(Vec::new());
-		attrs.record(&mut fields);
-		WasmEntryAttributes {
-			parent_id: attrs.parent().map(|id| id.into_u64()),
-			metadata: attrs.metadata().into(),
-			fields,
-		}
-	}
+	fn from(attrs: &tracing_core::span::Attributes<'_>) -> WasmEntryAttributes { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl core::default::Default for WasmEntryAttributes {
-	fn default() -> Self {
-		WasmEntryAttributes {
-			parent_id: None,
-			metadata: Default::default(),
-			fields: WasmValuesSet(vec![]),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(not(substrate_runtime))]

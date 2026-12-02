@@ -12,7 +12,7 @@ use std::ffi::OsStr;
 #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
 use std::io::IoSlice;
 use std::marker::PhantomData;
-use std::mem::{self, MaybeUninit};
+use std::mem::{self, size_of, MaybeUninit};
 use std::net::Shutdown;
 use std::net::{Ipv4Addr, Ipv6Addr};
 #[cfg(all(
@@ -53,7 +53,7 @@ use std::os::unix::net::{UnixDatagram, UnixListener, UnixStream};
 #[cfg(not(target_os = "wasi"))]
 use std::path::Path;
 use std::ptr;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use std::{io, slice};
 
 #[cfg(not(any(
@@ -216,10 +216,10 @@ pub(crate) use libc::SO_PASSCRED;
 ))]
 pub(crate) use libc::SO_PRIORITY;
 pub(crate) use libc::{
-    linger, IPPROTO_IP, IPPROTO_IPV6
-, IP_ADD_MEMBERSHIP, IP_DROP_MEMBERSHIP
-, SOL_SOCKET, SO_KEEPALIVE, SO_RCVBUF,
-    SO_REUSEADDR, SO_SNDBUF,
+    ip_mreq as IpMreq, linger, IPPROTO_IP, IPPROTO_IPV6, IPV6_MULTICAST_LOOP, IPV6_UNICAST_HOPS,
+    IPV6_V6ONLY, IP_ADD_MEMBERSHIP, IP_DROP_MEMBERSHIP, IP_MULTICAST_LOOP, IP_MULTICAST_TTL,
+    IP_TTL, MSG_PEEK, SOL_SOCKET, SO_BROADCAST, SO_ERROR, SO_KEEPALIVE, SO_RCVBUF, SO_RCVTIMEO,
+    SO_REUSEADDR, SO_SNDBUF, SO_SNDTIMEO, SO_TYPE, TCP_NODELAY,
 };
 #[cfg(not(any(
     target_os = "dragonfly",
@@ -931,6 +931,7 @@ pub(crate) fn connect(fd: RawSocket, addr: &SockAddr) -> io::Result<()> {
     syscall!(connect(fd, addr.as_ptr().cast::<sockaddr>(), addr.len())).map(|_| ())
 }
 
+pub(crate) fn poll_connect(socket: &crate::Socket, timeout: Duration) -> io::Result<()> { unreachable!() 
 
 
 
@@ -970,11 +971,10 @@ pub(crate) fn connect(fd: RawSocket, addr: &SockAddr) -> io::Result<()> {
 
 
 
+}
 
-
-
-pub(crate) fn listen(fd: RawSocket, backlog: c_int) -> io::Result<()> { unreachable!() 
-
+pub(crate) fn listen(fd: RawSocket, backlog: c_int) -> io::Result<()> {
+    syscall!(listen(fd, backlog)).map(|_| ())
 }
 
 pub(crate) fn accept(fd: RawSocket) -> io::Result<(RawSocket, SockAddr)> { unreachable!() 

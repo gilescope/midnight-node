@@ -213,21 +213,21 @@ where
     ///   range `1..n` when serialized as concatenated big endian integers.
     /// - `Err(err)` if the `r` and/or `s` component of the signature is
     ///   out-of-range when interpreted as a big endian integer.
-    pub fn from_bytes(bytes: &SignatureBytes<C>) -> Result<Self> {
-        let (r_bytes, s_bytes) = bytes.split_at(C::FieldBytesSize::USIZE);
-        let r = FieldBytes::<C>::clone_from_slice(r_bytes);
-        let s = FieldBytes::<C>::clone_from_slice(s_bytes);
-        Self::from_scalars(r, s)
-    }
+    pub fn from_bytes(bytes: &SignatureBytes<C>) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 
     /// Parse a signature from a byte slice.
-    pub fn from_slice(slice: &[u8]) -> Result<Self> {
-        if slice.len() == SignatureSize::<C>::USIZE {
-            Self::from_bytes(SignatureBytes::<C>::from_slice(slice))
-        } else {
-            Err(Error::new())
-        }
-    }
+    pub fn from_slice(slice: &[u8]) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Parse a signature from ASN.1 DER.
     #[cfg(feature = "der")]
@@ -235,9 +235,9 @@ where
     where
         der::MaxSize<C>: ArrayLength<u8>,
         <FieldBytesSize<C> as Add>::Output: Add<der::MaxOverhead> + ArrayLength<u8>,
-    {
-        der::Signature::<C>::try_from(bytes).and_then(Self::try_from)
-    }
+    { unreachable!() 
+
+}
 
     /// Create a [`Signature`] from the serialized `r` and `s` scalar values
     /// which comprise the signature.
@@ -247,30 +247,30 @@ where
     ///   range `1..n` when serialized as concatenated big endian integers.
     /// - `Err(err)` if the `r` and/or `s` component of the signature is
     ///   out-of-range when interpreted as a big endian integer.
-    pub fn from_scalars(r: impl Into<FieldBytes<C>>, s: impl Into<FieldBytes<C>>) -> Result<Self> {
-        let r = ScalarPrimitive::from_slice(&r.into()).map_err(|_| Error::new())?;
-        let s = ScalarPrimitive::from_slice(&s.into()).map_err(|_| Error::new())?;
+    pub fn from_scalars(r: impl Into<FieldBytes<C>>, s: impl Into<FieldBytes<C>>) -> Result<Self> { unreachable!() 
 
-        if r.is_zero().into() || s.is_zero().into() {
-            return Err(Error::new());
-        }
 
-        Ok(Self { r, s })
-    }
+
+
+
+
+
+
+}
 
     /// Split the signature into its `r` and `s` components, represented as bytes.
-    pub fn split_bytes(&self) -> (FieldBytes<C>, FieldBytes<C>) {
-        (self.r.to_bytes(), self.s.to_bytes())
-    }
+    pub fn split_bytes(&self) -> (FieldBytes<C>, FieldBytes<C>) { unreachable!() 
+
+}
 
     /// Serialize this signature as bytes.
-    pub fn to_bytes(&self) -> SignatureBytes<C> {
-        let mut bytes = SignatureBytes::<C>::default();
-        let (r_bytes, s_bytes) = bytes.split_at_mut(C::FieldBytesSize::USIZE);
-        r_bytes.copy_from_slice(&self.r.to_bytes());
-        s_bytes.copy_from_slice(&self.s.to_bytes());
-        bytes
-    }
+    pub fn to_bytes(&self) -> SignatureBytes<C> { unreachable!() 
+
+
+
+
+
+}
 
     /// Serialize this signature as ASN.1 DER.
     #[cfg(feature = "der")]
@@ -278,16 +278,16 @@ where
     where
         der::MaxSize<C>: ArrayLength<u8>,
         <FieldBytesSize<C> as Add>::Output: Add<der::MaxOverhead> + ArrayLength<u8>,
-    {
-        let (r, s) = self.split_bytes();
-        der::Signature::from_components(&r, &s).expect("DER encoding error")
-    }
+    { unreachable!() 
+
+
+}
 
     /// Convert this signature into a byte vector.
     #[cfg(feature = "alloc")]
-    pub fn to_vec(&self) -> Vec<u8> {
-        self.to_bytes().to_vec()
-    }
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arithmetic")]
@@ -297,35 +297,35 @@ where
     SignatureSize<C>: ArrayLength<u8>,
 {
     /// Get the `r` component of this signature
-    pub fn r(&self) -> NonZeroScalar<C> {
-        NonZeroScalar::new(self.r.into()).unwrap()
-    }
+    pub fn r(&self) -> NonZeroScalar<C> { unreachable!() 
+
+}
 
     /// Get the `s` component of this signature
-    pub fn s(&self) -> NonZeroScalar<C> {
-        NonZeroScalar::new(self.s.into()).unwrap()
-    }
+    pub fn s(&self) -> NonZeroScalar<C> { unreachable!() 
+
+}
 
     /// Split the signature into its `r` and `s` scalars.
-    pub fn split_scalars(&self) -> (NonZeroScalar<C>, NonZeroScalar<C>) {
-        (self.r(), self.s())
-    }
+    pub fn split_scalars(&self) -> (NonZeroScalar<C>, NonZeroScalar<C>) { unreachable!() 
+
+}
 
     /// Normalize signature into "low S" form as described in
     /// [BIP 0062: Dealing with Malleability][1].
     ///
     /// [1]: https://github.com/bitcoin/bips/blob/master/bip-0062.mediawiki
-    pub fn normalize_s(&self) -> Option<Self> {
-        let s = self.s();
+    pub fn normalize_s(&self) -> Option<Self> { unreachable!() 
 
-        if s.is_high().into() {
-            let mut result = self.clone();
-            result.s = ScalarPrimitive::from(-s);
-            Some(result)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> Copy for Signature<C>
@@ -341,9 +341,9 @@ where
     C: PrimeCurve,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn from(signature: Signature<C>) -> SignatureBytes<C> {
-        signature.to_bytes()
-    }
+    fn from(signature: Signature<C>) -> SignatureBytes<C> { unreachable!() 
+
+}
 }
 
 impl<C> SignatureEncoding for Signature<C>
@@ -361,9 +361,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(slice: &[u8]) -> Result<Self> {
-        Self::from_slice(slice)
-    }
+    fn try_from(slice: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<C> fmt::Debug for Signature<C>
@@ -371,15 +371,15 @@ where
     C: PrimeCurve,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "ecdsa::Signature<{:?}>(", C::default())?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for byte in self.to_bytes() {
-            write!(f, "{:02X}", byte)?;
-        }
 
-        write!(f, ")")
-    }
+
+
+
+
+
+}
 }
 
 impl<C> fmt::Display for Signature<C>
@@ -387,9 +387,9 @@ where
     C: PrimeCurve,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:X}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> fmt::LowerHex for Signature<C>
@@ -397,12 +397,12 @@ where
     C: PrimeCurve,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for byte in self.to_bytes() {
-            write!(f, "{:02x}", byte)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C> fmt::UpperHex for Signature<C>
@@ -410,12 +410,12 @@ where
     C: PrimeCurve,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for byte in self.to_bytes() {
-            write!(f, "{:02X}", byte)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "arithmetic")]
@@ -426,32 +426,32 @@ where
 {
     type Err = Error;
 
-    fn from_str(hex: &str) -> Result<Self> {
-        if hex.as_bytes().len() != C::FieldBytesSize::USIZE * 4 {
-            return Err(Error::new());
-        }
+    fn from_str(hex: &str) -> Result<Self> { unreachable!() 
 
-        // This check is mainly to ensure `hex.split_at` below won't panic
-        if !hex
-            .as_bytes()
-            .iter()
-            .all(|&byte| matches!(byte, b'0'..=b'9' | b'a'..=b'z' | b'A'..=b'Z'))
-        {
-            return Err(Error::new());
-        }
 
-        let (r_hex, s_hex) = hex.split_at(C::FieldBytesSize::USIZE * 2);
 
-        let r = r_hex
-            .parse::<NonZeroScalar<C>>()
-            .map_err(|_| Error::new())?;
 
-        let s = s_hex
-            .parse::<NonZeroScalar<C>>()
-            .map_err(|_| Error::new())?;
 
-        Self::from_scalars(r, s)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// ECDSA [`ObjectIdentifier`] which identifies the digest used by default
@@ -496,9 +496,9 @@ where
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        serdect::array::serialize_hex_upper_or_bin(&self.to_bytes(), serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -510,11 +510,11 @@ where
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        let mut bytes = SignatureBytes::<C>::default();
-        serdect::array::deserialize_hex_or_bin(&mut bytes, deserializer)?;
-        Self::try_from(bytes.as_slice()).map_err(de::Error::custom)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// An extended [`Signature`] type which is parameterized by an
@@ -554,19 +554,19 @@ where
     /// ECDSA variants.
     ///
     /// [RFC5758]: https://www.rfc-editor.org/rfc/rfc5758#section-3.2
-    pub fn new(signature: Signature<C>, oid: ObjectIdentifier) -> Result<Self> {
-        // TODO(tarcieri): use `ObjectIdentifier::starts_with`
-        for (arc1, arc2) in ObjectIdentifier::new_unwrap("1.2.840.10045.4.3")
-            .arcs()
-            .zip(oid.arcs())
-        {
-            if arc1 != arc2 {
-                return Err(Error::new());
-            }
-        }
+    pub fn new(signature: Signature<C>, oid: ObjectIdentifier) -> Result<Self> { unreachable!() 
 
-        Ok(Self { signature, oid })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new signature, determining the OID from the given digest.
     ///
@@ -577,46 +577,46 @@ where
     pub fn new_with_digest<D>(signature: Signature<C>) -> Result<Self>
     where
         D: AssociatedOid + Digest,
-    {
-        let oid = ecdsa_oid_for_digest(D::OID).ok_or_else(Error::new)?;
-        Ok(Self { signature, oid })
-    }
+    { unreachable!() 
+
+
+}
 
     /// Parse a signature from fixed-with bytes.
     pub fn from_bytes_with_digest<D>(bytes: &SignatureBytes<C>) -> Result<Self>
     where
         D: AssociatedOid + Digest,
         SignatureSize<C>: ArrayLength<u8>,
-    {
-        Self::new_with_digest::<D>(Signature::<C>::from_bytes(bytes)?)
-    }
+    { unreachable!() 
+
+}
 
     /// Parse a signature from a byte slice.
     pub fn from_slice_with_digest<D>(slice: &[u8]) -> Result<Self>
     where
         D: AssociatedOid + Digest,
         SignatureSize<C>: ArrayLength<u8>,
-    {
-        Self::new_with_digest::<D>(Signature::<C>::from_slice(slice)?)
-    }
+    { unreachable!() 
+
+}
 
     /// Get the fixed-width ECDSA signature.
-    pub fn signature(&self) -> &Signature<C> {
-        &self.signature
-    }
+    pub fn signature(&self) -> &Signature<C> { unreachable!() 
+
+}
 
     /// Get the ECDSA OID for this signature.
-    pub fn oid(&self) -> ObjectIdentifier {
-        self.oid
-    }
+    pub fn oid(&self) -> ObjectIdentifier { unreachable!() 
+
+}
 
     /// Serialize this signature as bytes.
     pub fn to_bytes(&self) -> SignatureBytes<C>
     where
         SignatureSize<C>: ArrayLength<u8>,
-    {
-        self.signature.to_bytes()
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "digest")]
@@ -633,9 +633,9 @@ impl<C> From<SignatureWithOid<C>> for Signature<C>
 where
     C: PrimeCurve,
 {
-    fn from(sig: SignatureWithOid<C>) -> Signature<C> {
-        sig.signature
-    }
+    fn from(sig: SignatureWithOid<C>) -> Signature<C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "digest")]
@@ -644,9 +644,9 @@ where
     C: PrimeCurve,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn from(signature: SignatureWithOid<C>) -> SignatureBytes<C> {
-        signature.to_bytes()
-    }
+    fn from(signature: SignatureWithOid<C>) -> SignatureBytes<C> { unreachable!() 
+
+}
 }
 
 /// NOTE: this implementation assumes the default digest for the given elliptic
@@ -678,9 +678,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(slice: &[u8]) -> Result<Self> {
-        Self::new(Signature::<C>::from_slice(slice)?, C::Digest::OID)
-    }
+    fn try_from(slice: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "pkcs8"))]
@@ -688,12 +688,12 @@ impl<C> DynAssociatedAlgorithmIdentifier for SignatureWithOid<C>
 where
     C: PrimeCurve,
 {
-    fn algorithm_identifier(&self) -> spki::Result<AlgorithmIdentifierOwned> {
-        Ok(AlgorithmIdentifierOwned {
-            oid: self.oid,
-            parameters: None,
-        })
-    }
+    fn algorithm_identifier(&self) -> spki::Result<AlgorithmIdentifierOwned> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Get the ECDSA OID for a given digest OID.

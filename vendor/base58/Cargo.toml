@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "base58"
 version = "0.2.0"
 authors = ["debris <marek.kotewicz@gmail.com>"]
@@ -25,3 +25,6 @@ license = "MIT"
 repository = "https://github.com/debris/base58"
 
 [dependencies]
+
+[lib]
+path = "src/lib.rs"

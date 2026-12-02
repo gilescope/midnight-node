@@ -93,9 +93,9 @@ impl<RpcMiddleware, HttpMiddleware> std::fmt::Debug for Server<RpcMiddleware, Ht
 
 impl<RpcMiddleware, HttpMiddleware> Server<RpcMiddleware, HttpMiddleware> {
 	/// Returns socket address to which the server is bound.
-	pub fn local_addr(&self) -> std::io::Result<SocketAddr> {
-		self.listener.local_addr()
-	}
+	pub fn local_addr(&self) -> std::io::Result<SocketAddr> { unreachable!() 
+
+}
 }
 
 impl<HttpMiddleware, RpcMiddleware, Body> Server<HttpMiddleware, RpcMiddleware>
@@ -113,65 +113,65 @@ where
 	/// Start responding to connections requests.
 	///
 	/// This will run on the tokio runtime until the server is stopped or the `ServerHandle` is dropped.
-	pub fn start(mut self, methods: impl Into<Methods>) -> ServerHandle {
-		let methods = methods.into();
-		let (stop_tx, stop_rx) = watch::channel(());
+	pub fn start(mut self, methods: impl Into<Methods>) -> ServerHandle { unreachable!() 
 
-		let stop_handle = StopHandle::new(stop_rx);
 
-		match self.server_cfg.tokio_runtime.take() {
-			Some(rt) => rt.spawn(self.start_inner(methods, stop_handle)),
-			None => tokio::spawn(self.start_inner(methods, stop_handle)),
-		};
 
-		ServerHandle::new(stop_tx)
-	}
 
-	async fn start_inner(self, methods: Methods, stop_handle: StopHandle) {
-		let mut id: u32 = 0;
-		let connection_guard = ConnectionGuard::new(self.server_cfg.max_connections as usize);
-		let listener = self.listener;
 
-		let stopped = stop_handle.clone().shutdown();
-		tokio::pin!(stopped);
 
-		let (drop_on_completion, mut process_connection_awaiter) = mpsc::channel::<()>(1);
 
-		loop {
-			match try_accept_conn(&listener, stopped).await {
-				AcceptConnection::Established { socket, remote_addr, stop } => {
-					process_connection(ProcessConnection {
-						http_middleware: &self.http_middleware,
-						rpc_middleware: self.rpc_middleware.clone(),
-						remote_addr,
-						methods: methods.clone(),
-						stop_handle: stop_handle.clone(),
-						conn_id: id,
-						server_cfg: self.server_cfg.clone(),
-						conn_guard: &connection_guard,
-						socket,
-						drop_on_completion: drop_on_completion.clone(),
-					});
-					id = id.wrapping_add(1);
-					stopped = stop;
-				}
-				AcceptConnection::Err((e, stop)) => {
-					tracing::debug!(target: LOG_TARGET, "Error while awaiting a new connection: {:?}", e);
-					stopped = stop;
-				}
-				AcceptConnection::Shutdown => break,
-			}
-		}
 
-		// Drop the last Sender
-		drop(drop_on_completion);
 
-		// Once this channel is closed it is safe to assume that all connections have been gracefully shutdown
-		while process_connection_awaiter.recv().await.is_some() {
-			// Generally, messages should not be sent across this channel,
-			// but we'll loop here to wait for `None` just to be on the safe side
-		}
-	}
+
+
+}
+
+	async fn start_inner(self, methods: Methods, stop_handle: StopHandle) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Static server configuration which is shared per connection.
@@ -878,16 +878,16 @@ impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
 	/// }
 	/// ```
 	///
-	pub async fn build(self, addrs: impl ToSocketAddrs) -> std::io::Result<Server<HttpMiddleware, RpcMiddleware>> {
-		let listener = TcpListener::bind(addrs).await?;
+	pub async fn build(self, addrs: impl ToSocketAddrs) -> std::io::Result<Server<HttpMiddleware, RpcMiddleware>> { unreachable!() 
 
-		Ok(Server {
-			listener,
-			server_cfg: self.server_cfg,
-			rpc_middleware: self.rpc_middleware,
-			http_middleware: self.http_middleware,
-		})
-	}
+
+
+
+
+
+
+
+}
 
 	/// Finalizes the configuration of the server with customized TCP settings on the socket.
 	///
@@ -1023,9 +1023,9 @@ where
 
 	type Future = Pin<Box<dyn Future<Output = Result<Self::Response, Self::Error>> + Send>>;
 
-	fn poll_ready(&mut self, _cx: &mut std::task::Context<'_>) -> std::task::Poll<Result<(), Self::Error>> {
-		Poll::Ready(Ok(()))
-	}
+	fn poll_ready(&mut self, _cx: &mut std::task::Context<'_>) -> std::task::Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
 	fn call(&mut self, request: HttpRequest<Body>) -> Self::Future {
 		let mut request = request.map(HttpBody::new);
@@ -1258,17 +1258,17 @@ enum AcceptConnection<S> {
 async fn try_accept_conn<S>(listener: &TcpListener, stopped: S) -> AcceptConnection<S>
 where
 	S: Future + Unpin,
-{
-	let accept = listener.accept();
-	tokio::pin!(accept);
+{ unreachable!() 
 
-	match futures_util::future::select(accept, stopped).await {
-		Either::Left((res, stop)) => match res {
-			Ok((socket, remote_addr)) => AcceptConnection::Established { socket, remote_addr, stop },
-			Err(e) => AcceptConnection::Err((e, stop)),
-		},
-		Either::Right(_) => AcceptConnection::Shutdown,
-	}
+
+
+
+
+
+
+
+
+
 }
 
 pub(crate) async fn handle_rpc_call<S>(

@@ -40,34 +40,34 @@ pub trait StoredMap<K, T: Default> {
 	// Everything past here has a default implementation.
 
 	/// Mutate the item.
-	fn mutate<R>(k: &K, f: impl FnOnce(&mut T) -> R) -> Result<R, DispatchError> {
-		Self::mutate_exists(k, |maybe_account| match maybe_account {
-			Some(ref mut account) => f(account),
-			x @ None => {
-				let mut account = Default::default();
-				let r = f(&mut account);
-				*x = Some(account);
-				r
-			},
-		})
-	}
+	fn mutate<R>(k: &K, f: impl FnOnce(&mut T) -> R) -> Result<R, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Mutate the item, removing or resetting to default value if it has been mutated to `None`.
 	///
 	/// This is infallible as long as the value does not get destroyed.
-	fn mutate_exists<R>(k: &K, f: impl FnOnce(&mut Option<T>) -> R) -> Result<R, DispatchError> {
-		Self::try_mutate_exists(k, |x| -> Result<R, DispatchError> { Ok(f(x)) })
-	}
+	fn mutate_exists<R>(k: &K, f: impl FnOnce(&mut Option<T>) -> R) -> Result<R, DispatchError> { unreachable!() 
+
+}
 
 	/// Set the item to something new.
-	fn insert(k: &K, t: T) -> Result<(), DispatchError> {
-		Self::mutate(k, |i| *i = t)
-	}
+	fn insert(k: &K, t: T) -> Result<(), DispatchError> { unreachable!() 
+
+}
 
 	/// Remove the item or otherwise replace it with its default value; we don't care which.
-	fn remove(k: &K) -> Result<(), DispatchError> {
-		Self::mutate_exists(k, |x| *x = None)
-	}
+	fn remove(k: &K) -> Result<(), DispatchError> { unreachable!() 
+
+}
 }
 
 /// A shim for placing around a storage item in order to use it as a `StoredValue`. Ideally this
@@ -85,35 +85,35 @@ pub struct StorageMapShim<S, K, T>(core::marker::PhantomData<(S, K, T)>);
 impl<S: StorageMap<K, T, Query = T>, K: FullCodec, T: FullCodec + Default> StoredMap<K, T>
 	for StorageMapShim<S, K, T>
 {
-	fn get(k: &K) -> T {
-		S::get(k)
-	}
-	fn insert(k: &K, t: T) -> Result<(), DispatchError> {
-		S::insert(k, t);
-		Ok(())
-	}
-	fn remove(k: &K) -> Result<(), DispatchError> {
-		if S::contains_key(&k) {
-			S::remove(k);
-		}
-		Ok(())
-	}
-	fn mutate<R>(k: &K, f: impl FnOnce(&mut T) -> R) -> Result<R, DispatchError> {
-		Ok(S::mutate(k, f))
-	}
-	fn mutate_exists<R>(k: &K, f: impl FnOnce(&mut Option<T>) -> R) -> Result<R, DispatchError> {
-		S::try_mutate_exists(k, |maybe_value| {
-			let r = f(maybe_value);
-			Ok(r)
-		})
-	}
+	fn get(k: &K) -> T { unreachable!() 
+
+}
+	fn insert(k: &K, t: T) -> Result<(), DispatchError> { unreachable!() 
+
+
+}
+	fn remove(k: &K) -> Result<(), DispatchError> { unreachable!() 
+
+
+
+
+}
+	fn mutate<R>(k: &K, f: impl FnOnce(&mut T) -> R) -> Result<R, DispatchError> { unreachable!() 
+
+}
+	fn mutate_exists<R>(k: &K, f: impl FnOnce(&mut Option<T>) -> R) -> Result<R, DispatchError> { unreachable!() 
+
+
+
+
+}
 	fn try_mutate_exists<R, E: From<DispatchError>>(
 		k: &K,
 		f: impl FnOnce(&mut Option<T>) -> Result<R, E>,
-	) -> Result<R, E> {
-		S::try_mutate_exists(k, |maybe_value| {
-			let r = f(maybe_value)?;
-			Ok(r)
-		})
-	}
+	) -> Result<R, E> { unreachable!() 
+
+
+
+
+}
 }

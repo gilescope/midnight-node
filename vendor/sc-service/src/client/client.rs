@@ -171,16 +171,16 @@ pub struct ClientConfig<Block: BlockT> {
 }
 
 impl<Block: BlockT> Default for ClientConfig<Block> {
-	fn default() -> Self {
-		Self {
-			offchain_worker_enabled: false,
-			offchain_indexing_api: false,
-			wasm_runtime_overrides: None,
-			no_genesis: false,
-			wasm_runtime_substitutes: HashMap::new(),
-			enable_import_proof_recording: false,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Create a client with the explicitly provided backend.

@@ -63,23 +63,23 @@ pub trait CurrencyToVote<B> {
 pub struct U128CurrencyToVote;
 
 impl U128CurrencyToVote {
-	fn factor(issuance: u128) -> u128 {
-		(issuance / u64::MAX as u128).max(1)
-	}
+	fn factor(issuance: u128) -> u128 { unreachable!() 
+
+}
 }
 
 impl CurrencyToVote<u128> for U128CurrencyToVote {
-	fn to_vote(value: u128, issuance: u128) -> u64 {
-		(value / Self::factor(issuance)).saturated_into()
-	}
+	fn to_vote(value: u128, issuance: u128) -> u64 { unreachable!() 
 
-	fn to_currency(value: u128, issuance: u128) -> u128 {
-		value.saturating_mul(Self::factor(issuance))
-	}
+}
 
-	fn will_downscale(issuance: u128) -> Option<bool> {
-		Some(issuance > u64::MAX as u128)
-	}
+	fn to_currency(value: u128, issuance: u128) -> u128 { unreachable!() 
+
+}
+
+	fn will_downscale(issuance: u128) -> Option<bool> { unreachable!() 
+
+}
 }
 
 /// A naive implementation of `CurrencyConvert` that simply saturates all conversions.
@@ -92,31 +92,31 @@ pub struct SaturatingCurrencyToVote;
 impl<B: UniqueSaturatedInto<u64> + UniqueSaturatedFrom<u128>> CurrencyToVote<B>
 	for SaturatingCurrencyToVote
 {
-	fn to_vote(value: B, _: B) -> u64 {
-		value.unique_saturated_into()
-	}
+	fn to_vote(value: B, _: B) -> u64 { unreachable!() 
 
-	fn to_currency(value: u128, _: B) -> B {
-		B::unique_saturated_from(value)
-	}
+}
 
-	fn will_downscale(_issuance: B) -> Option<bool> {
-		None
-	}
+	fn to_currency(value: u128, _: B) -> B { unreachable!() 
+
+}
+
+	fn will_downscale(_issuance: B) -> Option<bool> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<B: UniqueSaturatedInto<u64> + UniqueSaturatedFrom<u128>> CurrencyToVote<B> for () {
-	fn to_vote(value: B, issuance: B) -> u64 {
-		SaturatingCurrencyToVote::to_vote(value, issuance)
-	}
+	fn to_vote(value: B, issuance: B) -> u64 { unreachable!() 
+
+}
 
 	/// Convert u128 to balance.
-	fn to_currency(value: u128, issuance: B) -> B {
-		SaturatingCurrencyToVote::to_currency(value, issuance)
-	}
+	fn to_currency(value: u128, issuance: B) -> B { unreachable!() 
 
-	fn will_downscale(_issuance: B) -> Option<bool> {
-		None
-	}
+}
+
+	fn will_downscale(_issuance: B) -> Option<bool> { unreachable!() 
+
+}
 }

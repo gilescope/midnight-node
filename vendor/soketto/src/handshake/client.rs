@@ -20,7 +20,7 @@ use base64::Engine;
 use bytes::{Buf, BytesMut};
 use futures::prelude::*;
 use sha1::{Digest, Sha1};
-use std::str;
+use std::{mem, str};
 
 pub use httparse::Header;
 
@@ -76,10 +76,10 @@ impl<'a, T: AsyncRead + AsyncWrite + Unpin> Client<'a, T> {
 	/// Set connection headers to a slice. These headers are not checked for validity,
 	/// the caller of this method is responsible for verification as well as avoiding
 	/// conflicts with internally set headers.
-	pub fn set_headers(&mut self, h: &'a [Header]) -> &mut Self {
-		self.headers = h;
-		self
-	}
+	pub fn set_headers(&mut self, h: &'a [Header]) -> &mut Self { unreachable!() 
+
+
+}
 
 	/// Add a protocol to be included in the handshake.
 	pub fn add_protocol(&mut self, p: &'a str) -> &mut Self { unreachable!() 

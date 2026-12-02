@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.31.0"
 name = "unit-prefix"
@@ -22,7 +22,6 @@ authors = [
     "Fabio Valentini <decathorpe@gmail.com>",
     "Benjamin Sago <ogham@bsago.me>",
 ]
-build = false
 exclude = [
     "/Cargo.lock",
     "/rustfmt.toml",
@@ -47,5 +46,4 @@ std = []
 
 [lib]
 name = "unit_prefix"
-path = "src/lib.rs"
 

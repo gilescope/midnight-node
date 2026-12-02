@@ -203,10 +203,10 @@ pub trait Stream: Offset<<Self as Stream>::Checkpoint> + core::fmt::Debug {
     /// * Indexes must uphold invariants of the stream, like for `str` they must lie on UTF-8
     ///   sequence boundaries.
     ///
-    unsafe fn next_slice_unchecked(&mut self, offset: usize) -> Self::Slice {
-        // Inherent impl to allow callers to have `unsafe`-free code
-        self.next_slice(offset)
-    }
+    unsafe fn next_slice_unchecked(&mut self, offset: usize) -> Self::Slice { unreachable!() 
+
+
+}
     /// Split off a slice of tokens from the input
     fn peek_slice(&self, offset: usize) -> Self::Slice;
     /// Split off a slice of tokens from the input
@@ -218,10 +218,10 @@ pub trait Stream: Offset<<Self as Stream>::Checkpoint> + core::fmt::Debug {
     /// * Indexes must be within bounds of the original input;
     /// * Indexes must uphold invariants of the stream, like for `str` they must lie on UTF-8
     ///   sequence boundaries.
-    unsafe fn peek_slice_unchecked(&self, offset: usize) -> Self::Slice {
-        // Inherent impl to allow callers to have `unsafe`-free code
-        self.peek_slice(offset)
-    }
+    unsafe fn peek_slice_unchecked(&self, offset: usize) -> Self::Slice { unreachable!() 
+
+
+}
 
     /// Advance to the end of the stream
     #[inline(always)]
@@ -270,26 +270,26 @@ pub enum Needed {
 
 impl Needed {
     /// Creates `Needed` instance, returns `Needed::Unknown` if the argument is zero
-    pub fn new(s: usize) -> Self {
-        match NonZeroUsize::new(s) {
-            Some(sz) => Needed::Size(sz),
-            None => Needed::Unknown,
-        }
-    }
+    pub fn new(s: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Indicates if we know how many bytes we need
-    pub fn is_known(&self) -> bool {
-        *self != Needed::Unknown
-    }
+    pub fn is_known(&self) -> bool { unreachable!() 
+
+}
 
     /// Maps a `Needed` to `Needed` by applying a function to a contained `Size` value.
     #[inline]
-    pub fn map<F: Fn(NonZeroUsize) -> usize>(self, f: F) -> Needed {
-        match self {
-            Needed::Unknown => Needed::Unknown,
-            Needed::Size(n) => Needed::new(f(n)),
-        }
-    }
+    pub fn map<F: Fn(NonZeroUsize) -> usize>(self, f: F) -> Needed { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'i, T> Stream for &'i [T]
@@ -384,9 +384,9 @@ where
         *self = checkpoint.inner;
     }
 
-    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{self:?}")
-    }
+    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'i> Stream for &'i str {
@@ -432,21 +432,21 @@ impl<'i> Stream for &'i str {
         None
     }
     #[inline]
-    fn offset_at(&self, tokens: usize) -> Result<usize, Needed> {
-        let mut cnt = 0;
-        for (offset, _) in self.iter_offsets() {
-            if cnt == tokens {
-                return Ok(offset);
-            }
-            cnt += 1;
-        }
+    fn offset_at(&self, tokens: usize) -> Result<usize, Needed> { unreachable!() 
 
-        if cnt == tokens {
-            Ok(self.eof_offset())
-        } else {
-            Err(Needed::Unknown)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
     #[inline(always)]
     fn next_slice(&mut self, offset: usize) -> Self::Slice {
         let (slice, next) = self.split_at(offset);
@@ -490,9 +490,9 @@ impl<'i> Stream for &'i str {
         *self = checkpoint.inner;
     }
 
-    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{self:#?}")
-    }
+    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Current parse locations offset
@@ -612,9 +612,9 @@ impl StreamIsPartial for &str {
     type PartialState = ();
 
     #[inline]
-    fn complete(&mut self) -> Self::PartialState {
-        // Already complete
-    }
+    fn complete(&mut self) -> Self::PartialState { unreachable!() 
+
+}
 
     #[inline]
     fn restore_partial(&mut self, _state: Self::PartialState) {}
@@ -742,15 +742,15 @@ pub trait Compare<T> {
 
 impl<'b> Compare<&'b [u8]> for &[u8] {
     #[inline]
-    fn compare(&self, t: &'b [u8]) -> CompareResult {
-        if t.iter().zip(*self).any(|(a, b)| a != b) {
-            CompareResult::Error
-        } else if self.len() < t.slice_len() {
-            CompareResult::Incomplete
-        } else {
-            CompareResult::Ok(t.slice_len())
-        }
-    }
+    fn compare(&self, t: &'b [u8]) -> CompareResult { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<const LEN: usize> Compare<[u8; LEN]> for &[u8] {
@@ -776,13 +776,13 @@ impl<'b> Compare<&'b str> for &[u8] {
 
 impl Compare<u8> for &[u8] {
     #[inline]
-    fn compare(&self, t: u8) -> CompareResult {
-        match self.first().copied() {
-            Some(c) if t == c => CompareResult::Ok(t.slice_len()),
-            Some(_) => CompareResult::Error,
-            None => CompareResult::Incomplete,
-        }
-    }
+    fn compare(&self, t: u8) -> CompareResult { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Compare<char> for &[u8] {
@@ -1101,9 +1101,9 @@ impl<T: PartialEq, S> PartialEq for Checkpoint<T, S> {
 impl<T: Eq, S> Eq for Checkpoint<T, S> {}
 
 impl<T: core::fmt::Debug, S> core::fmt::Debug for Checkpoint<T, S> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Abstracts something which can extend an `Extend`.
@@ -1369,20 +1369,20 @@ impl<'i, T: Clone> Accumulate<&'i [T]> for VecDeque<T> {
 
 #[cfg(feature = "alloc")]
 #[inline]
-pub(crate) fn clamp_capacity<T>(capacity: usize) -> usize {
-    /// Don't pre-allocate more than 64KiB when calling `Vec::with_capacity`.
-    ///
-    /// Pre-allocating memory is a nice optimization but count fields can't
-    /// always be trusted. We should clamp initial capacities to some reasonable
-    /// amount. This reduces the risk of a bogus count value triggering a panic
-    /// due to an OOM error.
-    ///
-    /// This does not affect correctness. `winnow` will always read the full number
-    /// of elements regardless of the capacity cap.
-    const MAX_INITIAL_CAPACITY_BYTES: usize = 65536;
+pub(crate) fn clamp_capacity<T>(capacity: usize) -> usize { unreachable!() 
 
-    let max_initial_capacity = MAX_INITIAL_CAPACITY_BYTES / core::mem::size_of::<T>().max(1);
-    capacity.min(max_initial_capacity)
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Helper trait to convert numbers to usize.
@@ -1475,37 +1475,37 @@ impl AsChar for u8 {
         self as char
     }
     #[inline]
-    fn is_alpha(self) -> bool {
-        matches!(self, 0x41..=0x5A | 0x61..=0x7A)
-    }
+    fn is_alpha(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_alphanum(self) -> bool {
-        self.is_alpha() || self.is_dec_digit()
-    }
+    fn is_alphanum(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_dec_digit(self) -> bool {
-        matches!(self, 0x30..=0x39)
-    }
+    fn is_dec_digit(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_hex_digit(self) -> bool {
-        matches!(self, 0x30..=0x39 | 0x41..=0x46 | 0x61..=0x66)
-    }
+    fn is_hex_digit(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_oct_digit(self) -> bool {
-        matches!(self, 0x30..=0x37)
-    }
+    fn is_oct_digit(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn len(self) -> usize {
-        1
-    }
+    fn len(self) -> usize { unreachable!() 
+
+}
     #[inline]
-    fn is_space(self) -> bool {
-        self == b' ' || self == b'\t'
-    }
+    fn is_space(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_newline(self) -> bool {
-        self == b'\n'
-    }
+    fn is_newline(self) -> bool { unreachable!() 
+
+}
 }
 
 impl AsChar for &u8 {
@@ -1553,37 +1553,37 @@ impl AsChar for char {
         self
     }
     #[inline]
-    fn is_alpha(self) -> bool {
-        self.is_ascii_alphabetic()
-    }
+    fn is_alpha(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_alphanum(self) -> bool {
-        self.is_alpha() || self.is_dec_digit()
-    }
+    fn is_alphanum(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_dec_digit(self) -> bool {
-        self.is_ascii_digit()
-    }
+    fn is_dec_digit(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_hex_digit(self) -> bool {
-        self.is_ascii_hexdigit()
-    }
+    fn is_hex_digit(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_oct_digit(self) -> bool {
-        self.is_digit(8)
-    }
+    fn is_oct_digit(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn len(self) -> usize {
-        self.len_utf8()
-    }
+    fn len(self) -> usize { unreachable!() 
+
+}
     #[inline]
-    fn is_space(self) -> bool {
-        self == ' ' || self == '\t'
-    }
+    fn is_space(self) -> bool { unreachable!() 
+
+}
     #[inline]
-    fn is_newline(self) -> bool {
-        self == '\n'
-    }
+    fn is_newline(self) -> bool { unreachable!() 
+
+}
 }
 
 impl AsChar for &char {
@@ -1757,42 +1757,42 @@ impl<C: AsChar> ContainsToken<C> for &'_ [u8] {
 
 impl<C: AsChar> ContainsToken<C> for &'_ [char] {
     #[inline]
-    fn contains_token(&self, token: C) -> bool {
-        let token = token.as_char();
-        self.contains(&token)
-    }
+    fn contains_token(&self, token: C) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<const LEN: usize, C: AsChar> ContainsToken<C> for &'_ [u8; LEN] {
     #[inline]
-    fn contains_token(&self, token: C) -> bool {
-        let token = token.as_char();
-        self.iter().any(|t| t.as_char() == token)
-    }
+    fn contains_token(&self, token: C) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<const LEN: usize, C: AsChar> ContainsToken<C> for &'_ [char; LEN] {
     #[inline]
-    fn contains_token(&self, token: C) -> bool {
-        let token = token.as_char();
-        self.contains(&token)
-    }
+    fn contains_token(&self, token: C) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<const LEN: usize, C: AsChar> ContainsToken<C> for [u8; LEN] {
     #[inline]
-    fn contains_token(&self, token: C) -> bool {
-        let token = token.as_char();
-        self.iter().any(|t| t.as_char() == token)
-    }
+    fn contains_token(&self, token: C) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<const LEN: usize, C: AsChar> ContainsToken<C> for [char; LEN] {
     #[inline]
-    fn contains_token(&self, token: C) -> bool {
-        let token = token.as_char();
-        self.contains(&token)
-    }
+    fn contains_token(&self, token: C) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T> ContainsToken<T> for () {
@@ -1917,49 +1917,49 @@ fn memmem_(slice: &[u8], literal: &[u8]) -> Option<core::ops::Range<usize>> {
 }
 
 #[cfg(feature = "simd")]
-fn memmem2_(slice: &[u8], literal: (&[u8], &[u8])) -> Option<core::ops::Range<usize>> {
-    let prefix = match (literal.0.first(), literal.1.first()) {
-        (Some(&a), Some(&b)) => (a, b),
-        _ => return Some(0..0),
-    };
-    #[allow(clippy::manual_find)] // faster this way
-    for i in memchr::memchr2_iter(prefix.0, prefix.1, slice) {
-        let subslice = &slice[i..];
-        if subslice.starts_with(literal.0) {
-            let i_end = i + literal.0.len();
-            return Some(i..i_end);
-        }
-        if subslice.starts_with(literal.1) {
-            let i_end = i + literal.1.len();
-            return Some(i..i_end);
-        }
-    }
-    None
+fn memmem2_(slice: &[u8], literal: (&[u8], &[u8])) -> Option<core::ops::Range<usize>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "simd")]
-fn memmem3_(slice: &[u8], literal: (&[u8], &[u8], &[u8])) -> Option<core::ops::Range<usize>> {
-    let prefix = match (literal.0.first(), literal.1.first(), literal.2.first()) {
-        (Some(&a), Some(&b), Some(&c)) => (a, b, c),
-        _ => return Some(0..0),
-    };
-    #[allow(clippy::manual_find)] // faster this way
-    for i in memchr::memchr3_iter(prefix.0, prefix.1, prefix.2, slice) {
-        let subslice = &slice[i..];
-        if subslice.starts_with(literal.0) {
-            let i_end = i + literal.0.len();
-            return Some(i..i_end);
-        }
-        if subslice.starts_with(literal.1) {
-            let i_end = i + literal.1.len();
-            return Some(i..i_end);
-        }
-        if subslice.starts_with(literal.2) {
-            let i_end = i + literal.2.len();
-            return Some(i..i_end);
-        }
-    }
-    None
+fn memmem3_(slice: &[u8], literal: (&[u8], &[u8], &[u8])) -> Option<core::ops::Range<usize>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "simd"))]
@@ -1991,21 +1991,21 @@ fn memmem2_(slice: &[u8], literal: (&[u8], &[u8])) -> Option<core::ops::Range<us
 }
 
 #[cfg(not(feature = "simd"))]
-fn memmem3_(slice: &[u8], literal: (&[u8], &[u8], &[u8])) -> Option<core::ops::Range<usize>> {
-    for i in 0..slice.len() {
-        let subslice = &slice[i..];
-        if subslice.starts_with(literal.0) {
-            let i_end = i + literal.0.len();
-            return Some(i..i_end);
-        }
-        if subslice.starts_with(literal.1) {
-            let i_end = i + literal.1.len();
-            return Some(i..i_end);
-        }
-        if subslice.starts_with(literal.2) {
-            let i_end = i + literal.2.len();
-            return Some(i..i_end);
-        }
-    }
-    None
+fn memmem3_(slice: &[u8], literal: (&[u8], &[u8], &[u8])) -> Option<core::ops::Range<usize>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

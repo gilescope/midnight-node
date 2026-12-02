@@ -160,9 +160,9 @@ impl<H: TranscriptHash<Input = Vec<u8>>> Hashable<H> for midnight_curves::Fq {
         self.to_repr().to_vec()
     }
 
-    fn to_bytes(&self) -> Vec<u8> {
-        self.to_repr().to_vec()
-    }
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
+
+}
 
     fn read(buffer: &mut impl Read) -> io::Result<Self> {
         let mut bytes = <Self as PrimeField>::Repr::default();

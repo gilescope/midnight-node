@@ -25,12 +25,12 @@ where
     St: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("AndThen")
-            .field("stream", &self.stream)
-            .field("future", &self.future)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<St, Fut, F> AndThen<St, Fut, F>
@@ -39,9 +39,9 @@ where
     F: FnMut(St::Ok) -> Fut,
     Fut: TryFuture<Error = St::Error>,
 {
-    pub(super) fn new(stream: St, f: F) -> Self {
-        Self { stream, future: None, f }
-    }
+    pub(super) fn new(stream: St, f: F) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(stream, St, ());
 }
@@ -54,32 +54,32 @@ where
 {
     type Item = Result<Fut::Ok, St::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        Poll::Ready(loop {
-            if let Some(fut) = this.future.as_mut().as_pin_mut() {
-                let item = ready!(fut.try_poll(cx));
-                this.future.set(None);
-                break Some(item);
-            } else if let Some(item) = ready!(this.stream.as_mut().try_poll_next(cx)?) {
-                this.future.set(Some((this.f)(item)));
-            } else {
-                break None;
-            }
-        })
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let future_len = usize::from(self.future.is_some());
-        let (lower, upper) = self.stream.size_hint();
-        let lower = lower.saturating_add(future_len);
-        let upper = match upper {
-            Some(x) => x.checked_add(future_len),
-            None => None,
-        };
-        (lower, upper)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<St, Fut, F> FusedStream for AndThen<St, Fut, F>
@@ -88,9 +88,9 @@ where
     F: FnMut(St::Ok) -> Fut,
     Fut: TryFuture<Error = St::Error>,
 {
-    fn is_terminated(&self) -> bool {
-        self.future.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

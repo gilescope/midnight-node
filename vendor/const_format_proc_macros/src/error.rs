@@ -102,9 +102,9 @@ impl Error {
 
 #[cfg(feature = "derive")]
 impl From<syn::Error> for Error {
-    fn from(err: syn::Error) -> Self {
-        Self {
-            messages: vec![CompileError::Syn(err.to_compile_error())],
-        }
-    }
+    fn from(err: syn::Error) -> Self { unreachable!() 
+
+
+
+}
 }

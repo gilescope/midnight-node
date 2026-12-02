@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "uplc"
@@ -22,7 +22,6 @@ authors = [
     "Lucas Rosa <x@rvcas.dev>",
     "Kasey White <kwhitemsg@gmail.com>",
 ]
-build = false
 exclude = ["test_data/*"]
 autolib = false
 description = "Utilities for working with Untyped Plutus Core"
@@ -35,7 +34,6 @@ resolver = "2"
 
 [lib]
 name = "uplc"
-path = "src/lib.rs"
 
 [dependencies.bitvec]
 version = "1.0.1"
@@ -53,10 +51,10 @@ version = "0.1.3"
 version = "0.4.3"
 
 [dependencies.indexmap]
-version = "1.9.2"
+version = "2"
 
 [dependencies.itertools]
-version = "0.10.5"
+version = "0.14"
 
 [dependencies.miette]
 version = "5.5.0"
@@ -103,7 +101,7 @@ features = ["derive"]
 version = "1.0.94"
 
 [dependencies.strum]
-version = "0.26.3"
+version = "0.28"
 features = ["derive"]
 
 [dependencies.thiserror]
@@ -130,7 +128,7 @@ version = "1.3.0"
 version = "2.3.2"
 
 [target.'cfg(not(target_family="wasm"))'.dependencies.secp256k1]
-version = "0.26.0"
+version = "0.30"
 
 [target.'cfg(target_family="wasm")'.dependencies.k256]
 version = "0.13.0"

@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "graphql-introspection-query"
 version = "0.3.0"
 authors = ["Tom Houlé <tom@tomhoule.com>"]
-build = false
 autolib = false
 description = "GraphQL introspection query and response types."
 readme = "README.md"
@@ -34,7 +33,6 @@ resolver = "2"
 
 [lib]
 name = "graphql_introspection_query"
-path = "src/lib.rs"
 
 [dependencies.serde]
 version = "1.0"

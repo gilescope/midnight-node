@@ -71,12 +71,12 @@ where
     N: NativeInstructions<F>,
 {
     /// Create a new gadget for big unsinged integers.
-    pub fn new(native_gadget: &N) -> Self {
-        Self {
-            native_gadget: native_gadget.clone(),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(native_gadget: &N) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F, N> AssertionInstructions<F, AssignedBigUint<F>> for BigUintGadget<F, N>

@@ -22,12 +22,12 @@ impl<'c, DB: Database> Deref for MaybePoolConnection<'c, DB> {
 
 impl<'c, DB: Database> DerefMut for MaybePoolConnection<'c, DB> {
     #[inline]
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        match self {
-            MaybePoolConnection::Connection(v) => v,
-            MaybePoolConnection::PoolConnection(v) => v,
-        }
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'c, DB: Database> From<PoolConnection<DB>> for MaybePoolConnection<'c, DB> {
@@ -37,7 +37,7 @@ impl<'c, DB: Database> From<PoolConnection<DB>> for MaybePoolConnection<'c, DB> 
 }
 
 impl<'c, DB: Database> From<&'c mut DB::Connection> for MaybePoolConnection<'c, DB> {
-    fn from(v: &'c mut DB::Connection) -> Self {
-        MaybePoolConnection::Connection(v)
-    }
+    fn from(v: &'c mut DB::Connection) -> Self { unreachable!() 
+
+}
 }

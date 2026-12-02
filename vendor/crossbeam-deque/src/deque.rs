@@ -15,7 +15,7 @@ use crossbeam_utils::{Backoff, CachePadded};
 // Minimum buffer capacity.
 const MIN_CAP: usize = 64;
 // Maximum number of tasks that can be stolen in `steal_batch()` and `steal_batch_and_pop()`.
-
+const MAX_BATCH: usize = 32;
 // If a buffer of at least this size is retired, thread-local garbage is flushed so that it gets
 // deallocated as soon as possible.
 const FLUSH_THRESHOLD_BYTES: usize = 1 << 10;
@@ -317,7 +317,9 @@ impl<T> Worker<T> {
         }
     }
 
-    
+    /// Reserves enough capacity so that `reserve_cap` tasks can be pushed without growing the
+    /// buffer.
+    fn reserve(&self, reserve_cap: usize) { unreachable!() 
 
 
 
@@ -341,9 +343,7 @@ impl<T> Worker<T> {
 
 
 
-
-
-
+}
 
     /// Returns `true` if the queue is empty.
     ///

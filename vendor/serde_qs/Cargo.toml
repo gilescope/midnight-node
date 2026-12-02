@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.36"
 name = "serde_qs"
@@ -130,3 +130,6 @@ warp = [
     "tracing",
     "warp-framework",
 ]
+
+[lib]
+path = "src/lib.rs"

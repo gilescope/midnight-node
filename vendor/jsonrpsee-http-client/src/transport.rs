@@ -14,10 +14,10 @@ use hyper_util::client::legacy::Client;
 use hyper_util::rt::TokioExecutor;
 use jsonrpsee_core::tracing::client::{rx_log_from_bytes, tx_log_from_str};
 use jsonrpsee_core::BoxError;
-use jsonrpsee_core::
-http_helpers::{self, HttpError}
-
-;
+use jsonrpsee_core::{
+	http_helpers::{self, HttpError},
+	TEN_MB_SIZE_BYTES,
+};
 use std::future::Future;
 use std::pin::Pin;
 use std::task::{Context, Poll};
@@ -44,13 +44,13 @@ pub enum HttpBackend<B = HttpBody> {
 }
 
 impl<B> Clone for HttpBackend<B> {
-	fn clone(&self) -> Self {
-		match self {
-			Self::Http(inner) => Self::Http(inner.clone()),
-			#[cfg(feature = "tls")]
-			Self::Https(inner) => Self::Https(inner.clone()),
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<B> tower::Service<HttpRequest<B>> for HttpBackend<B>
@@ -63,24 +63,24 @@ where
 	type Error = Error;
 	type Future = Pin<Box<dyn Future<Output = Result<Self::Response, Self::Error>> + Send>>;
 
-	fn poll_ready(&mut self, ctx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-		match self {
-			Self::Http(inner) => inner.poll_ready(ctx),
-			#[cfg(feature = "tls")]
-			Self::Https(inner) => inner.poll_ready(ctx),
-		}
-		.map_err(|e| Error::Http(HttpError::Stream(e.into())))
-	}
+	fn poll_ready(&mut self, ctx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-	fn call(&mut self, req: HttpRequest<B>) -> Self::Future {
-		let resp = match self {
-			Self::Http(inner) => inner.call(req),
-			#[cfg(feature = "tls")]
-			Self::Https(inner) => inner.call(req),
-		};
 
-		Box::pin(async move { resp.await.map_err(|e| Error::Http(HttpError::Stream(e.into()))) })
-	}
+
+
+
+
+}
+
+	fn call(&mut self, req: HttpRequest<B>) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Builder for [`HttpTransportClient`].
@@ -193,103 +193,104 @@ impl<L> HttpTransportClientBuilder<L> {
 		B: http_body::Body<Data = Bytes> + Send + 'static,
 		B::Data: Send,
 		B::Error: Into<BoxError>,
-	{
-		let Self {
-			#[cfg(feature = "tls")]
-			certificate_store,
-			max_request_size,
-			max_response_size,
-			max_log_length,
-			headers,
-			service_builder,
-			tcp_no_delay,
-		} = self;
-		let mut url = Url::parse(target.as_ref()).map_err(|e| Error::Url(format!("Invalid URL: {e}")))?;
+	{ unreachable!() 
 
-		if url.host_str().is_none() {
-			return Err(Error::Url("Invalid host".into()));
-		}
-		url.set_fragment(None);
 
-		let client = match url.scheme() {
-			"http" => {
-				let mut connector = HttpConnector::new();
-				connector.set_nodelay(tcp_no_delay);
-				HttpBackend::Http(Client::builder(TokioExecutor::new()).build(connector))
-			}
-			#[cfg(feature = "tls")]
-			"https" => {
-				// Make sure that the TLS provider is set. If not, set a default one.
-				// Otherwise, creating `tls` configuration may panic if there are multiple
-				// providers available due to `rustls` features (e.g. both `ring` and `aws-lc-rs`).
-				// Function returns an error if the provider is already installed, and we're fine with it.
-				let _ = rustls::crypto::ring::default_provider().install_default();
 
-				let mut http_conn = HttpConnector::new();
-				http_conn.set_nodelay(tcp_no_delay);
-				http_conn.enforce_http(false);
 
-				let https_conn = match certificate_store {
-					CertificateStore::Native => {
-						use rustls_platform_verifier::ConfigVerifierExt;
 
-						hyper_rustls::HttpsConnectorBuilder::new()
-							.with_tls_config(rustls::ClientConfig::with_platform_verifier())
-							.https_or_http()
-							.enable_all_versions()
-							.wrap_connector(http_conn)
-					}
 
-					CertificateStore::Custom(tls_config) => hyper_rustls::HttpsConnectorBuilder::new()
-						.with_tls_config(tls_config)
-						.https_or_http()
-						.enable_all_versions()
-						.wrap_connector(http_conn),
-				};
 
-				HttpBackend::Https(Client::builder(TokioExecutor::new()).build(https_conn))
-			}
-			_ => {
-				#[cfg(feature = "tls")]
-				let err = "URL scheme not supported, expects 'http' or 'https'";
-				#[cfg(not(feature = "tls"))]
-				let err = "URL scheme not supported, expects 'http'";
-				return Err(Error::Url(err.into()));
-			}
-		};
 
-		// Cache request headers: 2 default headers, followed by user custom headers.
-		// Maintain order for headers in case of duplicate keys:
-		// https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.2
-		let mut cached_headers = HeaderMap::with_capacity(2 + headers.len());
-		cached_headers.insert(hyper::header::CONTENT_TYPE, HeaderValue::from_static(CONTENT_TYPE_JSON));
-		cached_headers.insert(hyper::header::ACCEPT, HeaderValue::from_static(CONTENT_TYPE_JSON));
-		for (key, value) in headers.into_iter() {
-			if let Some(key) = key {
-				cached_headers.insert(key, value);
-			}
-		}
 
-		if let Some(pwd) = url.password() {
-			if !cached_headers.contains_key(hyper::header::AUTHORIZATION) {
-				let digest = base64::engine::general_purpose::STANDARD.encode(format!("{}:{pwd}", url.username()));
-				cached_headers.insert(
-					hyper::header::AUTHORIZATION,
-					HeaderValue::from_str(&format!("Basic {digest}"))
-						.map_err(|_| Error::Url("Header value `authorization basic user:pwd` invalid".into()))?,
-				);
-			}
-		}
 
-		Ok(HttpTransportClient {
-			target: url.as_str().to_owned(),
-			client: service_builder.service(client),
-			max_request_size,
-			max_response_size,
-			max_log_length,
-			headers: cached_headers,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// HTTP Transport Client.
@@ -318,39 +319,39 @@ where
 	B::Data: Send,
 	B::Error: Into<BoxError>,
 {
-	async fn inner_send(&self, body: String) -> Result<HttpResponse<B>, Error> {
-		if body.len() > self.max_request_size as usize {
-			return Err(Error::RequestTooLarge);
-		}
+	async fn inner_send(&self, body: String) -> Result<HttpResponse<B>, Error> { unreachable!() 
 
-		let mut req = HttpRequest::post(&self.target);
-		if let Some(headers) = req.headers_mut() {
-			*headers = self.headers.clone();
-		}
 
-		let req = req.body(body.into()).expect("URI and request headers are valid; qed");
-		let response = self.client.clone().ready().await?.call(req).await?;
 
-		if response.status().is_success() {
-			Ok(response)
-		} else {
-			Err(Error::Rejected { status_code: response.status().into() })
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Send serialized message and wait until all bytes from the HTTP message body have been read.
-	pub(crate) async fn send_and_read_body(&self, body: String) -> Result<Vec<u8>, Error> {
-		tx_log_from_str(&body, self.max_log_length);
+	pub(crate) async fn send_and_read_body(&self, body: String) -> Result<Vec<u8>, Error> { unreachable!() 
 
-		let response = self.inner_send(body).await?;
-		let (parts, body) = response.into_parts();
 
-		let (body, _is_single) = http_helpers::read_body(&parts.headers, body, self.max_response_size).await?;
 
-		rx_log_from_bytes(&body, self.max_log_length);
 
-		Ok(body)
-	}
+
+
+
+
+
+
+}
 
 	/// Send serialized message without reading the HTTP message body.
 	pub(crate) async fn send(&self, body: String) -> Result<(), Error> { unreachable!() 

@@ -59,20 +59,20 @@ impl Item<'_> {
 
 	/// Returns `true` if any field uses `Zeroize(fqs)`.
 	#[cfg(feature = "zeroize")]
-	pub fn any_fqs(&self) -> bool {
-		use crate::Either;
+	pub fn any_fqs(&self) -> bool { unreachable!() 
 
-		match self {
-			Item::Item(data) => match data.fields() {
-				Either::Left(fields) => fields.fields.iter().any(|field| field.attr.zeroize_fqs.0),
-				Either::Right(_) => false,
-			},
-			Item::Enum { variants, .. } => variants.iter().any(|data| match data.fields() {
-				Either::Left(fields) => fields.fields.iter().any(|field| field.attr.zeroize_fqs.0),
-				Either::Right(_) => false,
-			}),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns `true` if all [`Fields`](crate::data::Fields) are empty for this
 	/// [`Trait`].

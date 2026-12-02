@@ -36,9 +36,9 @@ where
     /// # let read_debug_line_section_somehow = || &buf;
     /// let debug_line = DebugLine::new(read_debug_line_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(debug_line_section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(debug_line_section, endian))
-    }
+    pub fn new(debug_line_section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugLine<R> {
@@ -635,9 +635,9 @@ impl LineRow {
     /// > pointer that can reference any individual operation with the
     /// > instruction stream.
     #[inline]
-    pub fn op_index(&self) -> u64 {
-        self.op_index.0
-    }
+    pub fn op_index(&self) -> u64 { unreachable!() 
+
+}
 
     /// "An unsigned integer indicating the identity of the source file
     /// corresponding to a machine instruction."
@@ -679,16 +679,16 @@ impl LineRow {
     /// “represent” a line, a statement and/or a semantically distinct subpart
     /// of a statement."
     #[inline]
-    pub fn is_stmt(&self) -> bool {
-        self.is_stmt
-    }
+    pub fn is_stmt(&self) -> bool { unreachable!() 
+
+}
 
     /// "A boolean indicating that the current instruction is the beginning of a
     /// basic block."
     #[inline]
-    pub fn basic_block(&self) -> bool {
-        self.basic_block
-    }
+    pub fn basic_block(&self) -> bool { unreachable!() 
+
+}
 
     /// "A boolean indicating that the current address is that of the first byte
     /// after the end of a sequence of target machine instructions. end_sequence
@@ -703,17 +703,17 @@ impl LineRow {
     /// where execution should be suspended for an entry breakpoint of a
     /// function."
     #[inline]
-    pub fn prologue_end(&self) -> bool {
-        self.prologue_end
-    }
+    pub fn prologue_end(&self) -> bool { unreachable!() 
+
+}
 
     /// "A boolean indicating that the current address is one (of possibly many)
     /// where execution should be suspended for an exit breakpoint of a
     /// function."
     #[inline]
-    pub fn epilogue_begin(&self) -> bool {
-        self.epilogue_begin
-    }
+    pub fn epilogue_begin(&self) -> bool { unreachable!() 
+
+}
 
     /// Tag for the current instruction set architecture.
     ///
@@ -724,9 +724,9 @@ impl LineRow {
     /// > given architecture. It is recommended that this encoding be defined by
     /// > the ABI authoring committee for each architecture.
     #[inline]
-    pub fn isa(&self) -> u64 {
-        self.isa
-    }
+    pub fn isa(&self) -> u64 { unreachable!() 
+
+}
 
     /// "An unsigned integer identifying the block to which the current
     /// instruction belongs. Discriminator values are assigned arbitrarily by
@@ -735,9 +735,9 @@ impl LineRow {
     /// only one block exists for a given source position, the discriminator
     /// value should be zero."
     #[inline]
-    pub fn discriminator(&self) -> u64 {
-        self.discriminator
-    }
+    pub fn discriminator(&self) -> u64 { unreachable!() 
+
+}
 
     /// Execute the given instruction, and return true if a new row in the
     /// line number matrix needs to be generated.
@@ -1052,9 +1052,9 @@ where
     Offset: ReaderOffset,
 {
     /// Return the offset of the line number program header in the `.debug_line` section.
-    pub fn offset(&self) -> DebugLineOffset<R::Offset> {
-        self.offset
-    }
+    pub fn offset(&self) -> DebugLineOffset<R::Offset> { unreachable!() 
+
+}
 
     /// Return the length of the line number program and header, not including
     /// the length of the encoded length itself.
@@ -1095,31 +1095,31 @@ where
 
     /// Get the minimum instruction length any instruction in this header's line
     /// program may have.
-    pub fn minimum_instruction_length(&self) -> u8 {
-        self.line_encoding.minimum_instruction_length
-    }
+    pub fn minimum_instruction_length(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get the maximum number of operations each instruction in this header's
     /// line program may have.
-    pub fn maximum_operations_per_instruction(&self) -> u8 {
-        self.line_encoding.maximum_operations_per_instruction
-    }
+    pub fn maximum_operations_per_instruction(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get the default value of the `is_stmt` register for this header's line
     /// program.
-    pub fn default_is_stmt(&self) -> bool {
-        self.line_encoding.default_is_stmt
-    }
+    pub fn default_is_stmt(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the line base for this header's line program.
-    pub fn line_base(&self) -> i8 {
-        self.line_encoding.line_base
-    }
+    pub fn line_base(&self) -> i8 { unreachable!() 
+
+}
 
     /// Get the line range for this header's line program.
-    pub fn line_range(&self) -> u8 {
-        self.line_encoding.line_range
-    }
+    pub fn line_range(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get opcode base for this header's line program.
     pub fn opcode_base(&self) -> u8 { unreachable!() 
@@ -1141,9 +1141,9 @@ where
     ///
     /// For DWARF version <= 4, the compilation's current directory is not included
     /// in the return value, but is implicitly considered to be in the set per spec.
-    pub fn include_directories(&self) -> &[AttributeValue<R, Offset>] {
-        &self.include_directories[..]
-    }
+    pub fn include_directories(&self) -> &[AttributeValue<R, Offset>] { unreachable!() 
+
+}
 
     /// The include directory with the given directory index.
     ///
@@ -1205,9 +1205,9 @@ where
 }
 
     /// Get the list of source files that appear in this header's line program.
-    pub fn file_names(&self) -> &[FileEntry<R, Offset>] {
-        &self.file_names[..]
-    }
+    pub fn file_names(&self) -> &[FileEntry<R, Offset>] { unreachable!() 
+
+}
 
     /// The source file with the given file index.
     ///

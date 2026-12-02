@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "tokio-test"
 version = "0.4.5"
 authors = ["Tokio Contributors <team@tokio.rs>"]
-build = false
 autolib = false
 description = """
 Testing utilities for Tokio- and futures-based code
@@ -38,7 +37,6 @@ all-features = true
 
 [lib]
 name = "tokio_test"
-path = "src/lib.rs"
 
 [dependencies.futures-core]
 version = "0.3.0"

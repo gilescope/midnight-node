@@ -107,19 +107,19 @@ pub unsafe trait SplitByteSlice: ByteSlice {
     /// Unsafe code may rely on this function correctly implementing the above
     /// functionality.
     #[inline]
-    fn split_at(self, mid: usize) -> Result<(Self, Self), Self> {
-        if mid <= self.deref().len() {
-            // SAFETY: Above, we ensure that `mid <= self.deref().len()`. By
-            // invariant on `ByteSlice`, a supertrait of `SplitByteSlice`,
-            // `.deref()` is guaranteed to be "stable"; i.e., it will always
-            // dereference to a byte slice of the same address and length. Thus,
-            // we can be sure that the above precondition remains satisfied
-            // through the call to `split_at_unchecked`.
-            unsafe { Ok(self.split_at_unchecked(mid)) }
-        } else {
-            Err(self)
-        }
-    }
+    fn split_at(self, mid: usize) -> Result<(Self, Self), Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Splits the slice at the midpoint, possibly omitting bounds checks.
     ///
@@ -209,14 +209,14 @@ unsafe impl CloneableByteSlice for &[u8] {}
 // to correctly split `self` into two slices at the given `mid` point.
 unsafe impl SplitByteSlice for &[u8] {
     #[inline]
-    unsafe fn split_at_unchecked(self, mid: usize) -> (Self, Self) {
-        // SAFETY: By contract on caller, `mid` is not greater than
-        // `self.len()`.
-        #[allow(clippy::multiple_unsafe_ops_per_block)]
-        unsafe {
-            (<[u8]>::get_unchecked(self, ..mid), <[u8]>::get_unchecked(self, mid..))
-        }
-    }
+    unsafe fn split_at_unchecked(self, mid: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // SAFETY: See inline.
@@ -240,59 +240,59 @@ unsafe impl ByteSlice for &mut [u8] {}
 // point.
 unsafe impl SplitByteSlice for &mut [u8] {
     #[inline]
-    unsafe fn split_at_unchecked(self, mid: usize) -> (Self, Self) {
-        use core::slice::from_raw_parts_mut;
+    unsafe fn split_at_unchecked(self, mid: usize) -> (Self, Self) { unreachable!() 
 
-        // `l_ptr` is non-null, because `self` is non-null, by invariant on
-        // `&mut [u8]`.
-        let l_ptr = self.as_mut_ptr();
 
-        // SAFETY: By contract on caller, `mid` is not greater than
-        // `self.len()`.
-        let r_ptr = unsafe { l_ptr.add(mid) };
 
-        let l_len = mid;
 
-        // SAFETY: By contract on caller, `mid` is not greater than
-        // `self.len()`.
-        //
-        // FIXME(#67): Remove this allow. See NumExt for more details.
-        #[allow(unstable_name_collisions)]
-        let r_len = unsafe { self.len().unchecked_sub(mid) };
 
-        // SAFETY: These invocations of `from_raw_parts_mut` satisfy its
-        // documented safety preconditions [1]:
-        // - The data `l_ptr` and `r_ptr` are valid for both reads and writes of
-        //   `l_len` and `r_len` bytes, respectively, and they are trivially
-        //   aligned. In particular:
-        //   - The entire memory range of each slice is contained within a
-        //     single allocated object, since `l_ptr` and `r_ptr` are both
-        //     derived from within the address range of `self`.
-        //   - Both `l_ptr` and `r_ptr` are non-null and trivially aligned.
-        //     `self` is non-null by invariant on `&mut [u8]`, and the
-        //     operations that derive `l_ptr` and `r_ptr` from `self` do not
-        //     nullify either pointer.
-        // - The data `l_ptr` and `r_ptr` point to `l_len` and `r_len`,
-        //   respectively, consecutive properly initialized values of type `u8`.
-        //   This is true for `self` by invariant on `&mut [u8]`, and remains
-        //   true for these two sub-slices of `self`.
-        // - The memory referenced by the returned slice cannot be accessed
-        //   through any other pointer (not derived from the return value) for
-        //   the duration of lifetime `'a``, because:
-        //   - `split_at_unchecked` consumes `self` (which is not `Copy`),
-        //   - `split_at_unchecked` does not exfiltrate any references to this
-        //     memory, besides those references returned below,
-        //   - the returned slices are non-overlapping.
-        // - The individual sizes of the sub-slices of `self` are no larger than
-        //   `isize::MAX`, because their combined sizes are no larger than
-        //   `isize::MAX`, by invariant on `self`.
-        //
-        // [1] https://doc.rust-lang.org/std/slice/fn.from_raw_parts_mut.html#safety
-        #[allow(clippy::multiple_unsafe_ops_per_block)]
-        unsafe {
-            (from_raw_parts_mut(l_ptr, l_len), from_raw_parts_mut(r_ptr, r_len))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // SAFETY: See inline.
@@ -329,14 +329,14 @@ unsafe impl ByteSlice for cell::Ref<'_, [u8]> {}
 // point.
 unsafe impl SplitByteSlice for cell::Ref<'_, [u8]> {
     #[inline]
-    unsafe fn split_at_unchecked(self, mid: usize) -> (Self, Self) {
-        cell::Ref::map_split(self, |slice|
-            // SAFETY: By precondition on caller, `mid` is not greater than
-            // `slice.len()`.
-            unsafe {
-                SplitByteSlice::split_at_unchecked(slice, mid)
-            })
-    }
+    unsafe fn split_at_unchecked(self, mid: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // FIXME(#429): Add a "SAFETY" comment and remove this `allow`.
@@ -349,25 +349,25 @@ unsafe impl ByteSlice for cell::RefMut<'_, [u8]> {}
 // point.
 unsafe impl SplitByteSlice for cell::RefMut<'_, [u8]> {
     #[inline]
-    unsafe fn split_at_unchecked(self, mid: usize) -> (Self, Self) {
-        cell::RefMut::map_split(self, |slice|
-            // SAFETY: By precondition on caller, `mid` is not greater than
-            // `slice.len()`
-            unsafe {
-                SplitByteSlice::split_at_unchecked(slice, mid)
-            })
-    }
+    unsafe fn split_at_unchecked(self, mid: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(kani)]
 mod proofs {
     use super::*;
 
-    fn any_vec() -> Vec<u8> {
-        let len = kani::any();
-        kani::assume(len <= isize::MAX as usize);
-        vec![0u8; len]
-    }
+    fn any_vec() -> Vec<u8> { unreachable!() 
+
+
+
+}
 
     #[kani::proof]
     fn prove_split_at_unchecked() {

@@ -74,9 +74,9 @@ where
         }
     }
 
-    fn get_index_mut2(&mut self, index: usize) -> Option<(&mut K, &mut V)> {
-        self.as_entries_mut().get_mut(index).map(Bucket::muts)
-    }
+    fn get_index_mut2(&mut self, index: usize) -> Option<(&mut K, &mut V)> { unreachable!() 
+
+}
 
     fn iter_mut2(&mut self) -> IterMut2<'_, Self::Key, Self::Value> {
         IterMut2::new(self.as_entries_mut())
@@ -85,9 +85,9 @@ where
     fn retain2<F>(&mut self, keep: F)
     where
         F: FnMut(&mut K, &mut V) -> bool,
-    {
-        self.core.retain_in_order(keep);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Opt-in mutable access to [`Entry`] keys.
@@ -118,12 +118,12 @@ pub trait MutableEntryKey: Sealed {
 /// See [`MutableEntryKey`] for more information.
 impl<K, V> MutableEntryKey for Entry<'_, K, V> {
     type Key = K;
-    fn key_mut(&mut self) -> &mut Self::Key {
-        match self {
-            Entry::Occupied(e) => e.key_mut(),
-            Entry::Vacant(e) => e.key_mut(),
-        }
-    }
+    fn key_mut(&mut self) -> &mut Self::Key { unreachable!() 
+
+
+
+
+}
 }
 
 /// Opt-in mutable access to [`OccupiedEntry`] keys.
@@ -141,9 +141,9 @@ impl<K, V> MutableEntryKey for OccupiedEntry<'_, K, V> {
 /// See [`MutableEntryKey`] for more information.
 impl<K, V> MutableEntryKey for VacantEntry<'_, K, V> {
     type Key = K;
-    fn key_mut(&mut self) -> &mut Self::Key {
-        self.key_mut()
-    }
+    fn key_mut(&mut self) -> &mut Self::Key { unreachable!() 
+
+}
 }
 
 /// Opt-in mutable access to [`IndexedEntry`] keys.
@@ -151,9 +151,9 @@ impl<K, V> MutableEntryKey for VacantEntry<'_, K, V> {
 /// See [`MutableEntryKey`] for more information.
 impl<K, V> MutableEntryKey for IndexedEntry<'_, K, V> {
     type Key = K;
-    fn key_mut(&mut self) -> &mut Self::Key {
-        self.key_mut()
-    }
+    fn key_mut(&mut self) -> &mut Self::Key { unreachable!() 
+
+}
 }
 
 trait Sealed {}

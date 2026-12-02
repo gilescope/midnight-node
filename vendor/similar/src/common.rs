@@ -42,10 +42,10 @@ where
     New: Index<usize> + ?Sized,
     Old::Output: Hash + Eq + Ord,
     New::Output: PartialEq<Old::Output> + Hash + Eq + Ord,
-{
-    let mut d = Compact::new(Replace::new(Capture::new()), old, new);
-    diff_deadline(alg, &mut d, old, old_range, new, new_range, deadline).unwrap();
-    d.into_inner().into_inner().into_ops()
+{ unreachable!() 
+
+
+
 }
 
 /// Creates a diff between old and new with the given algorithm capturing the ops.
@@ -77,23 +77,23 @@ where
 /// ratio of `0.0` would indicate completely distinct sequences.  The input
 /// is the sequence of diff operations and the length of the old and new
 /// sequence.
-pub fn get_diff_ratio(ops: &[DiffOp], old_len: usize, new_len: usize) -> f32 {
-    let matches = ops
-        .iter()
-        .map(|op| {
-            if let DiffOp::Equal { len, .. } = *op {
-                len
-            } else {
-                0
-            }
-        })
-        .sum::<usize>();
-    let len = old_len + new_len;
-    if len == 0 {
-        1.0
-    } else {
-        2.0 * matches as f32 / len as f32
-    }
+pub fn get_diff_ratio(ops: &[DiffOp], old_len: usize, new_len: usize) -> f32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Isolate change clusters by eliminating ranges with no changes.

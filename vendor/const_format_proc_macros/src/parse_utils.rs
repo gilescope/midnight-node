@@ -243,9 +243,9 @@ pub struct StrRawness {
 }
 
 impl PartialEq for StrRawness {
-    fn eq(&self, other: &Self) -> bool {
-        self.is_raw == other.is_raw
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl StrRawness {
@@ -302,17 +302,17 @@ pub trait TokenTreeExt: Sized {
     }
 
     #[allow(dead_code)]
-    fn is_paren(&self) -> bool {
-        matches!(
-            self.as_token_tree(),
-            TokenTree2::Group(g) if g.delimiter() == Delimiter::Parenthesis
-        )
-    }
+    fn is_paren(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     #[allow(dead_code)]
-    fn is_ident(&self, ident: &str) -> bool {
-        matches!(self.as_token_tree(), TokenTree2::Ident(x)  if x == ident)
-    }
+    fn is_ident(&self, ident: &str) -> bool { unreachable!() 
+
+}
 
     fn set_span_recursive(self, span: Span) -> TokenTree2 {
         let mut tt = self.into_token_tree();
@@ -367,9 +367,9 @@ pub trait MyParse: Sized {
     }
 
     #[allow(dead_code)]
-    fn parse_token_stream_2(input: TokenStream2) -> Result<Self, crate::Error> {
-        Self::parse(&mut ParseBuffer::new(input))
-    }
+    fn parse_token_stream_2(input: TokenStream2) -> Result<Self, crate::Error> { unreachable!() 
+
+}
 }
 
 ///////////////////////////////////////////////////////////////////////////////

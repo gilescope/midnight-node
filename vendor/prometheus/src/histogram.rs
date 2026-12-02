@@ -249,11 +249,11 @@ impl ShardAndCount {
 
     /// Get the most significant bit i.e. the [`ShardIndex`] as well as the
     /// remaining 63 bits i.e. the observation count.
-    fn get(&self) -> (ShardIndex, u64) {
-        let n = self.inner.load(Ordering::Relaxed);
+    fn get(&self) -> (ShardIndex, u64) { unreachable!() 
 
-        ShardAndCount::split_shard_index_and_count(n)
-    }
+
+
+}
 
     /// Increment the observation count leaving the most significant bit i.e.
     /// the [`ShardIndex`] untouched.
@@ -464,18 +464,18 @@ impl HistogramCore {
         h
     }
 
-    fn sample_sum(&self) -> f64 {
-        // Make sure to not overlap with any collect calls, as they might flip
-        // the hot and cold shards.
-        let _guard = self.collect_lock.lock().expect("Lock poisoned");
+    fn sample_sum(&self) -> f64 { unreachable!() 
 
-        let (shard_index, _count) = self.shard_and_count.get();
-        self.shards[shard_index as usize].sum.get()
-    }
 
-    fn sample_count(&self) -> u64 {
-        self.shard_and_count.get().1
-    }
+
+
+
+
+}
+
+    fn sample_count(&self) -> u64 { unreachable!() 
+
+}
 }
 
 // We have to wrap libc::timespec in order to implement std::fmt::Debug.
@@ -738,14 +738,14 @@ impl Histogram {
 }
 
     /// Return accumulated sum of all samples.
-    pub fn get_sample_sum(&self) -> f64 {
-        self.core.sample_sum()
-    }
+    pub fn get_sample_sum(&self) -> f64 { unreachable!() 
+
+}
 
     /// Return count of all samples.
-    pub fn get_sample_count(&self) -> u64 {
-        self.core.sample_count()
-    }
+    pub fn get_sample_count(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl Metric for Histogram {

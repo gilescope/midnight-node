@@ -55,21 +55,21 @@ pub fn trace<I: Stream, O, E: ParserError<I>>(
 pub(crate) fn trace_result<T, I: Stream, E: ParserError<I>>(
     name: impl core::fmt::Display,
     res: &Result<T, E>,
-) {
-    #[cfg(feature = "debug")]
-    {
-        let depth = internals::Depth::existing();
-        let severity = internals::Severity::with_result(res);
-        internals::result(*depth, &name, severity);
-    }
+) { unreachable!() 
+
+
+
+
+
+
 }
 
 pub(crate) struct DisplayDebug<D>(pub(crate) D);
 
 impl<D: core::fmt::Debug> core::fmt::Display for DisplayDebug<D> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{:?}", self.0)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[test]

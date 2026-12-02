@@ -410,13 +410,13 @@ impl<F: CircuitField> ComposableChip<F> for Base64Chip<F> {
     type SharedResources = [Column<Advice>; NB_BASE64_ADVICE_COLS];
     type InstructionDeps = NG<F>;
 
-    fn new(config: &Self::Config, sub_chips: &Self::InstructionDeps) -> Self {
-        Self {
-            config: config.clone(),
-            native_gadget: sub_chips.clone(),
-            vector_gadget: VectorGadget::new(sub_chips),
-        }
-    }
+    fn new(config: &Self::Config, sub_chips: &Self::InstructionDeps) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     fn configure(
         meta: &mut midnight_proofs::plonk::ConstraintSystem<F>,
@@ -466,21 +466,21 @@ impl<F: CircuitField> ComposableChip<F> for Base64Chip<F> {
         }
     }
 
-    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        layouter.assign_table(
-            || "Base64 table",
-            |mut table| {
-                for (offset, (char, val)) in super::table::two_entry_table().into_iter().enumerate()
-                {
-                    let char = Value::known(F::from(char as u64));
-                    let val = Value::known(F::from(val as u64));
-                    table.assign_cell(|| "t_char", self.config.t_char, offset, || char)?;
-                    table.assign_cell(|| "t_val", self.config.t_val, offset, || val)?;
-                }
-                Ok(())
-            },
-        )
-    }
+    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

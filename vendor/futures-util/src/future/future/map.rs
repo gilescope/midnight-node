@@ -34,12 +34,12 @@ where
     Fut: Future,
     F: FnOnce1<Fut::Output, Output = T>,
 {
-    fn is_terminated(&self) -> bool {
-        match self {
-            Self::Incomplete { .. } => false,
-            Self::Complete => true,
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Fut, F, T> Future for Map<Fut, F>

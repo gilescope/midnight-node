@@ -128,19 +128,19 @@ pub(in crate::backend) unsafe fn syscall3_readonly(
     a0: ArgReg<'_, A0>,
     a1: ArgReg<'_, A1>,
     a2: ArgReg<'_, A2>,
-) -> RetReg<R0> {
-    let r0;
-    asm!(
-        "syscall",
-        inlateout("rax") nr.to_asm() => r0,
-        in("rdi") a0.to_asm(),
-        in("rsi") a1.to_asm(),
-        in("rdx") a2.to_asm(),
-        lateout("rcx") _,
-        lateout("r11") _,
-        options(nostack, preserves_flags, readonly)
-    );
-    FromAsm::from_asm(r0)
+) -> RetReg<R0> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -173,20 +173,20 @@ pub(in crate::backend) unsafe fn syscall4_readonly(
     a1: ArgReg<'_, A1>,
     a2: ArgReg<'_, A2>,
     a3: ArgReg<'_, A3>,
-) -> RetReg<R0> {
-    let r0;
-    asm!(
-        "syscall",
-        inlateout("rax") nr.to_asm() => r0,
-        in("rdi") a0.to_asm(),
-        in("rsi") a1.to_asm(),
-        in("rdx") a2.to_asm(),
-        in("r10") a3.to_asm(),
-        lateout("rcx") _,
-        lateout("r11") _,
-        options(nostack, preserves_flags, readonly)
-    );
-    FromAsm::from_asm(r0)
+) -> RetReg<R0> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -222,21 +222,21 @@ pub(in crate::backend) unsafe fn syscall5_readonly(
     a2: ArgReg<'_, A2>,
     a3: ArgReg<'_, A3>,
     a4: ArgReg<'_, A4>,
-) -> RetReg<R0> {
-    let r0;
-    asm!(
-        "syscall",
-        inlateout("rax") nr.to_asm() => r0,
-        in("rdi") a0.to_asm(),
-        in("rsi") a1.to_asm(),
-        in("rdx") a2.to_asm(),
-        in("r10") a3.to_asm(),
-        in("r8") a4.to_asm(),
-        lateout("rcx") _,
-        lateout("r11") _,
-        options(nostack, preserves_flags, readonly)
-    );
-    FromAsm::from_asm(r0)
+) -> RetReg<R0> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]

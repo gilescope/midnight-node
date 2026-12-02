@@ -334,62 +334,62 @@ impl<T> Unalign<T> {
     ///
     /// [`T: Unaligned`]: Unaligned
     #[inline]
-    pub fn update<O, F: FnOnce(&mut T) -> O>(&mut self, f: F) -> O {
-        if mem::align_of::<T>() == 1 {
-            // While we advise callers to use `DerefMut` when `T: Unaligned`,
-            // not all callers will be able to guarantee `T: Unaligned` in all
-            // cases. In particular, callers who are themselves providing an API
-            // which is generic over `T` may sometimes be called by *their*
-            // callers with `T` such that `align_of::<T>() == 1`, but cannot
-            // guarantee this in the general case. Thus, this optimization may
-            // sometimes be helpful.
+    pub fn update<O, F: FnOnce(&mut T) -> O>(&mut self, f: F) -> O { unreachable!() 
 
-            // SAFETY: Since `T`'s alignment is 1, `self` satisfies its
-            // alignment by definition.
-            let t = unsafe { self.deref_mut_unchecked() };
-            return f(t);
-        }
 
-        // On drop, this moves `copy` out of itself and uses `ptr::write` to
-        // overwrite `slf`.
-        struct WriteBackOnDrop<T> {
-            copy: ManuallyDrop<T>,
-            slf: *mut Unalign<T>,
-        }
 
-        impl<T> Drop for WriteBackOnDrop<T> {
-            fn drop(&mut self) {
-                // SAFETY: We never use `copy` again as required by
-                // `ManuallyDrop::take`.
-                let copy = unsafe { ManuallyDrop::take(&mut self.copy) };
-                // SAFETY: `slf` is the raw pointer value of `self`. We know it
-                // is valid for writes and properly aligned because `self` is a
-                // mutable reference, which guarantees both of these properties.
-                unsafe { ptr::write(self.slf, Unalign::new(copy)) };
-            }
-        }
 
-        // SAFETY: We know that `self` is valid for reads, properly aligned, and
-        // points to an initialized `Unalign<T>` because it is a mutable
-        // reference, which guarantees all of these properties.
-        //
-        // Since `T: !Copy`, it would be unsound in the general case to allow
-        // both the original `Unalign<T>` and the copy to be used by safe code.
-        // We guarantee that the copy is used to overwrite the original in the
-        // `Drop::drop` impl of `WriteBackOnDrop`. So long as this `drop` is
-        // called before any other safe code executes, soundness is upheld.
-        // While this method can terminate in two ways (by returning normally or
-        // by unwinding due to a panic in `f`), in both cases, `write_back` is
-        // dropped - and its `drop` called - before any other safe code can
-        // execute.
-        let copy = unsafe { ptr::read(self) }.into_inner();
-        let mut write_back = WriteBackOnDrop { copy: ManuallyDrop::new(copy), slf: self };
 
-        let ret = f(&mut write_back.copy);
 
-        drop(write_back);
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Copy> Unalign<T> {
@@ -565,14 +565,14 @@ impl<T: ?Sized + KnownLayout> MaybeUninit<T> {
     /// never to cause a panic or an abort.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn new_boxed_uninit(meta: T::PointerMetadata) -> Result<Box<Self>, AllocError> {
-        // SAFETY: `alloc::alloc::alloc_zeroed` is a valid argument of
-        // `new_box`. The referent of the pointer returned by `alloc` (and,
-        // consequently, the `Box` derived from it) is a valid instance of
-        // `Self`, because `Self` is `MaybeUninit` and thus admits arbitrary
-        // (un)initialized bytes.
-        unsafe { crate::util::new_box(meta, alloc::alloc::alloc) }
-    }
+    pub fn new_boxed_uninit(meta: T::PointerMetadata) -> Result<Box<Self>, AllocError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Extracts the value from the `MaybeUninit<T>` container.
     ///
@@ -593,9 +593,9 @@ impl<T: ?Sized + KnownLayout> MaybeUninit<T> {
 
 impl<T: ?Sized + KnownLayout> fmt::Debug for MaybeUninit<T> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad(core::any::type_name::<Self>())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[allow(unreachable_pub)] // False positive on MSRV

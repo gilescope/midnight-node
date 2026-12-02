@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.65"
 name = "regex"
@@ -22,7 +22,6 @@ authors = [
     "The Rust Project Developers",
     "Andrew Gallant <jamslam@gmail.com>",
 ]
-build = false
 include = [
     "/CHANGELOG.md",
     "/Cargo.toml",
@@ -143,7 +142,6 @@ use_std = ["std"]
 
 [lib]
 name = "regex"
-path = "src/lib.rs"
 
 [dependencies.aho-corasick]
 version = "1.0.0"

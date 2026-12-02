@@ -103,13 +103,13 @@ pub trait Distribution<T> {
     where
         F: Fn(T) -> S,
         Self: Sized,
-    {
-        DistMap {
-            distr: self,
-            func,
-            phantom: ::core::marker::PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, T, D: Distribution<T>> Distribution<T> for &'a D {
@@ -184,9 +184,9 @@ where
     D: Distribution<T>,
     F: Fn(T) -> S,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> S {
-        (self.func)(self.distr.sample(rng))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> S { unreachable!() 
+
+}
 }
 
 /// `String` sampler
@@ -200,11 +200,11 @@ pub trait DistString {
 
     /// Generate a `String` of `len` random chars
     #[inline]
-    fn sample_string<R: Rng + ?Sized>(&self, rng: &mut R, len: usize) -> String {
-        let mut s = String::new();
-        self.append_string(rng, &mut s, len);
-        s
-    }
+    fn sample_string<R: Rng + ?Sized>(&self, rng: &mut R, len: usize) -> String { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

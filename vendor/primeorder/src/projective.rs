@@ -6,7 +6,7 @@ use crate::{
     AffinePoint, ArraySize, Field, LookupTable, MulBackend, PrimeCurveParams, Radix16Decomposition,
     Radix16Digits, point_arithmetic::PointArithmetic,
 };
-use core::{borrow::Borrow, iter::Sum};
+use core::{array, borrow::Borrow, iter::Sum, iter::zip};
 use elliptic_curve::{
     BatchNormalize, CurveGroup, Error, Generate, PublicKey, Result, Scalar,
     array::{sizes::U5, typenum::Unsigned},

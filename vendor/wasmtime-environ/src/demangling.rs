@@ -2,11 +2,16 @@
 
 /// Demangles a single function name into a user-readable form.
 ///
-/// Currently supported: Rust function names.
+/// Currently supported: Rust/C/C++ function names.
 pub fn demangle_function_name(writer: &mut impl core::fmt::Write, name: &str) -> core::fmt::Result {
     #[cfg(feature = "demangle")]
     if let Ok(demangled) = rustc_demangle::try_demangle(name) {
         return write!(writer, "{demangled}");
+    } else if let Ok(symbol) = cpp_demangle::Symbol::new(name) {
+        let options = cpp_demangle::DemangleOptions::default();
+        if let Ok(demangled) = symbol.demangle(&options) {
+            return write!(writer, "{demangled}");
+        }
     }
 
     write!(writer, "{name}")

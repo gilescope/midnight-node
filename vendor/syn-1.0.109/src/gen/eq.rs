@@ -167,14 +167,14 @@ impl Eq for Data {}
 #[cfg(feature = "derive")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for Data {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (Data::Struct(self0), Data::Struct(other0)) => self0 == other0,
-            (Data::Enum(self0), Data::Enum(other0)) => self0 == other0,
-            (Data::Union(self0), Data::Union(other0)) => self0 == other0,
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
@@ -182,9 +182,9 @@ impl Eq for DataEnum {}
 #[cfg(feature = "derive")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for DataEnum {
-    fn eq(&self, other: &Self) -> bool {
-        self.variants == other.variants
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
@@ -192,9 +192,9 @@ impl Eq for DataStruct {}
 #[cfg(feature = "derive")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for DataStruct {
-    fn eq(&self, other: &Self) -> bool {
-        self.fields == other.fields && self.semi_token == other.semi_token
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
@@ -202,9 +202,9 @@ impl Eq for DataUnion {}
 #[cfg(feature = "derive")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for DataUnion {
-    fn eq(&self, other: &Self) -> bool {
-        self.fields == other.fields
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
@@ -212,10 +212,10 @@ impl Eq for DeriveInput {}
 #[cfg(feature = "derive")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for DeriveInput {
-    fn eq(&self, other: &Self) -> bool {
-        self.attrs == other.attrs && self.vis == other.vis && self.ident == other.ident
-            && self.generics == other.generics && self.data == other.data
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
@@ -783,10 +783,10 @@ impl Eq for File {}
 #[cfg(feature = "full")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for File {
-    fn eq(&self, other: &Self) -> bool {
-        self.shebang == other.shebang && self.attrs == other.attrs
-            && self.items == other.items
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 #[cfg(feature = "full")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
@@ -1320,14 +1320,14 @@ impl Eq for Meta {}
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for Meta {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (Meta::Path(self0), Meta::Path(other0)) => self0 == other0,
-            (Meta::List(self0), Meta::List(other0)) => self0 == other0,
-            (Meta::NameValue(self0), Meta::NameValue(other0)) => self0 == other0,
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
@@ -1335,9 +1335,9 @@ impl Eq for MetaList {}
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for MetaList {
-    fn eq(&self, other: &Self) -> bool {
-        self.path == other.path && self.nested == other.nested
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
@@ -1345,9 +1345,9 @@ impl Eq for MetaNameValue {}
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for MetaNameValue {
-    fn eq(&self, other: &Self) -> bool {
-        self.path == other.path && self.lit == other.lit
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 #[cfg(feature = "full")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
@@ -1365,13 +1365,13 @@ impl Eq for NestedMeta {}
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for NestedMeta {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (NestedMeta::Meta(self0), NestedMeta::Meta(other0)) => self0 == other0,
-            (NestedMeta::Lit(self0), NestedMeta::Lit(other0)) => self0 == other0,
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]

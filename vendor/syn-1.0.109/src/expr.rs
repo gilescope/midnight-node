@@ -857,21 +857,21 @@ ast_enum! {
 }
 
 impl From<Ident> for Member {
-    fn from(ident: Ident) -> Member {
-        Member::Named(ident)
-    }
+    fn from(ident: Ident) -> Member { unreachable!() 
+
+}
 }
 
 impl From<Index> for Member {
-    fn from(index: Index) -> Member {
-        Member::Unnamed(index)
-    }
+    fn from(index: Index) -> Member { unreachable!() 
+
+}
 }
 
 impl From<usize> for Member {
-    fn from(index: usize) -> Member {
-        Member::Unnamed(Index::from(index))
-    }
+    fn from(index: usize) -> Member { unreachable!() 
+
+}
 }
 
 impl Eq for Member {}
@@ -887,29 +887,29 @@ impl PartialEq for Member {
 }
 
 impl Hash for Member {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        match self {
-            Member::Named(m) => m.hash(state),
-            Member::Unnamed(m) => m.hash(state),
-        }
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "printing")]
 impl IdentFragment for Member {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            Member::Named(m) => Display::fmt(m, formatter),
-            Member::Unnamed(m) => Display::fmt(&m.index, formatter),
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-    fn span(&self) -> Option<Span> {
-        match self {
-            Member::Named(m) => Some(m.span()),
-            Member::Unnamed(m) => Some(m.span),
-        }
-    }
+
+
+
+}
+
+    fn span(&self) -> Option<Span> { unreachable!() 
+
+
+
+
+}
 }
 
 ast_struct! {
@@ -925,13 +925,13 @@ ast_struct! {
 }
 
 impl From<usize> for Index {
-    fn from(index: usize) -> Index {
-        assert!(index < u32::max_value() as usize);
-        Index {
-            index: index as u32,
-            span: Span::call_site(),
-        }
-    }
+    fn from(index: usize) -> Index { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Eq for Index {}
@@ -943,20 +943,20 @@ impl PartialEq for Index {
 }
 
 impl Hash for Index {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.index.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "printing")]
 impl IdentFragment for Index {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        Display::fmt(&self.index, formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-    fn span(&self) -> Option<Span> {
-        Some(self.span)
-    }
+}
+
+    fn span(&self) -> Option<Span> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "full")]
@@ -1254,17 +1254,17 @@ pub(crate) mod parsing {
     impl Copy for AllowStruct {}
 
     impl Clone for AllowStruct {
-        fn clone(&self) -> Self {
-            *self
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+}
     }
 
     impl Copy for Precedence {}
 
     impl Clone for Precedence {
-        fn clone(&self) -> Self {
-            *self
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+}
     }
 
     impl PartialEq for Precedence {
@@ -1406,49 +1406,49 @@ pub(crate) mod parsing {
         mut lhs: Expr,
         allow_struct: AllowStruct,
         base: Precedence,
-    ) -> Result<Expr> {
-        loop {
-            if input
-                .fork()
-                .parse::<BinOp>()
-                .ok()
-                .map_or(false, |op| Precedence::of(&op) >= base)
-            {
-                let op: BinOp = input.parse()?;
-                let precedence = Precedence::of(&op);
-                let mut rhs = unary_expr(input, allow_struct)?;
-                loop {
-                    let next = peek_precedence(input);
-                    if next > precedence || next == precedence && precedence == Precedence::Assign {
-                        rhs = parse_expr(input, rhs, allow_struct, next)?;
-                    } else {
-                        break;
-                    }
-                }
-                lhs = Expr::Binary(ExprBinary {
-                    attrs: Vec::new(),
-                    left: Box::new(lhs),
-                    op,
-                    right: Box::new(rhs),
-                });
-            } else if Precedence::Cast >= base && input.peek(Token![as]) {
-                let as_token: Token![as] = input.parse()?;
-                let allow_plus = false;
-                let allow_group_generic = false;
-                let ty = ty::parsing::ambig_ty(input, allow_plus, allow_group_generic)?;
-                check_cast(input)?;
-                lhs = Expr::Cast(ExprCast {
-                    attrs: Vec::new(),
-                    expr: Box::new(lhs),
-                    as_token,
-                    ty: Box::new(ty),
-                });
-            } else {
-                break;
-            }
-        }
-        Ok(lhs)
-    }
+    ) -> Result<Expr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn peek_precedence(input: ParseStream) -> Precedence {
         if let Ok(op) = input.fork().parse() {
@@ -1538,17 +1538,17 @@ pub(crate) mod parsing {
     }
 
     #[cfg(not(feature = "full"))]
-    fn unary_expr(input: ParseStream, allow_struct: AllowStruct) -> Result<Expr> {
-        if input.peek(Token![*]) || input.peek(Token![!]) || input.peek(Token![-]) {
-            Ok(Expr::Unary(ExprUnary {
-                attrs: Vec::new(),
-                op: input.parse()?,
-                expr: Box::new(unary_expr(input, allow_struct)?),
-            }))
-        } else {
-            trailer_expr(input, allow_struct)
-        }
-    }
+    fn unary_expr(input: ParseStream, allow_struct: AllowStruct) -> Result<Expr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     // <atom> (..<args>) ...
     // <atom> . <ident> (..<args>) ...
@@ -1666,48 +1666,48 @@ pub(crate) mod parsing {
     }
 
     #[cfg(not(feature = "full"))]
-    fn trailer_expr(input: ParseStream, allow_struct: AllowStruct) -> Result<Expr> {
-        let mut e = atom_expr(input, allow_struct)?;
+    fn trailer_expr(input: ParseStream, allow_struct: AllowStruct) -> Result<Expr> { unreachable!() 
 
-        loop {
-            if input.peek(token::Paren) {
-                let content;
-                e = Expr::Call(ExprCall {
-                    attrs: Vec::new(),
-                    func: Box::new(e),
-                    paren_token: parenthesized!(content in input),
-                    args: content.parse_terminated(Expr::parse)?,
-                });
-            } else if input.peek(Token![.]) && !input.peek(Token![..]) && !input.peek2(token::Await)
-            {
-                let mut dot_token: Token![.] = input.parse()?;
-                let float_token: Option<LitFloat> = input.parse()?;
-                if let Some(float_token) = float_token {
-                    if multi_index(&mut e, &mut dot_token, float_token)? {
-                        continue;
-                    }
-                }
-                e = Expr::Field(ExprField {
-                    attrs: Vec::new(),
-                    base: Box::new(e),
-                    dot_token,
-                    member: input.parse()?,
-                });
-            } else if input.peek(token::Bracket) {
-                let content;
-                e = Expr::Index(ExprIndex {
-                    attrs: Vec::new(),
-                    expr: Box::new(e),
-                    bracket_token: bracketed!(content in input),
-                    index: content.parse()?,
-                });
-            } else {
-                break;
-            }
-        }
 
-        Ok(e)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Parse all atomic expressions which don't have to worry about precedence
     // interactions, as they are fully contained.
@@ -1814,24 +1814,24 @@ pub(crate) mod parsing {
     }
 
     #[cfg(not(feature = "full"))]
-    fn atom_expr(input: ParseStream, _allow_struct: AllowStruct) -> Result<Expr> {
-        if input.peek(Lit) {
-            input.parse().map(Expr::Lit)
-        } else if input.peek(token::Paren) {
-            input.call(expr_paren).map(Expr::Paren)
-        } else if input.peek(Ident)
-            || input.peek(Token![::])
-            || input.peek(Token![<])
-            || input.peek(Token![self])
-            || input.peek(Token![Self])
-            || input.peek(Token![super])
-            || input.peek(Token![crate])
-        {
-            input.parse().map(Expr::Path)
-        } else {
-            Err(input.error("unsupported expression; enable syn's features=[\"full\"]"))
-        }
-    }
+    fn atom_expr(input: ParseStream, _allow_struct: AllowStruct) -> Result<Expr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "full")]
     fn path_or_macro_or_struct(input: ParseStream, allow_struct: AllowStruct) -> Result<Expr> {
@@ -1879,12 +1879,12 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprMacro {
-        fn parse(input: ParseStream) -> Result<Self> {
-            Ok(ExprMacro {
-                attrs: Vec::new(),
-                mac: input.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -1974,42 +1974,42 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprArray {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let content;
-            let bracket_token = bracketed!(content in input);
-            let mut elems = Punctuated::new();
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
 
-            while !content.is_empty() {
-                let first: Expr = content.parse()?;
-                elems.push_value(first);
-                if content.is_empty() {
-                    break;
-                }
-                let punct = content.parse()?;
-                elems.push_punct(punct);
-            }
 
-            Ok(ExprArray {
-                attrs: Vec::new(),
-                bracket_token,
-                elems,
-            })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprRepeat {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let content;
-            Ok(ExprRepeat {
-                bracket_token: bracketed!(content in input),
-                attrs: Vec::new(),
-                expr: content.parse()?,
-                semi_token: content.parse()?,
-                len: content.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -2083,19 +2083,19 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprParen {
-        fn parse(input: ParseStream) -> Result<Self> {
-            expr_paren(input)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+}
     }
 
-    fn expr_paren(input: ParseStream) -> Result<ExprParen> {
-        let content;
-        Ok(ExprParen {
-            attrs: Vec::new(),
-            paren_token: parenthesized!(content in input),
-            expr: content.parse()?,
-        })
-    }
+    fn expr_paren(input: ParseStream) -> Result<ExprParen> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
@@ -2325,11 +2325,11 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprBox {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let attrs = Vec::new();
-            let allow_struct = AllowStruct(true);
-            expr_box(input, attrs, allow_struct)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -2348,11 +2348,11 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprUnary {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let attrs = Vec::new();
-            let allow_struct = AllowStruct(true);
-            expr_unary(input, attrs, allow_struct)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -2371,43 +2371,43 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprClosure {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let allow_struct = AllowStruct(true);
-            expr_closure(input, allow_struct)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprReference {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let allow_struct = AllowStruct(true);
-            Ok(ExprReference {
-                attrs: Vec::new(),
-                and_token: input.parse()?,
-                raw: Reserved::default(),
-                mutability: input.parse()?,
-                expr: Box::new(unary_expr(input, allow_struct)?),
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprBreak {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let allow_struct = AllowStruct(true);
-            expr_break(input, allow_struct)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprReturn {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let allow_struct = AllowStruct(true);
-            expr_ret(input, allow_struct)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -2677,10 +2677,10 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for ExprStruct {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let path: Path = input.parse()?;
-            expr_struct_helper(input, path)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     #[cfg(feature = "full")]

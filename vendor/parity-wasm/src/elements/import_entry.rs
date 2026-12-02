@@ -18,9 +18,9 @@ pub struct GlobalType {
 
 impl GlobalType {
 	/// New global type
-	pub fn new(content_type: ValueType, is_mutable: bool) -> Self {
-		GlobalType { content_type, is_mutable }
-	}
+	pub fn new(content_type: ValueType, is_mutable: bool) -> Self { unreachable!() 
+
+}
 
 	/// Type of the global entry
 	pub fn content_type(&self) -> ValueType { unreachable!() 
@@ -107,18 +107,18 @@ pub struct ResizableLimits {
 
 impl ResizableLimits {
 	/// New memory limits definition.
-	pub fn new(min: u32, max: Option<u32>) -> Self {
-		ResizableLimits {
-			initial: min,
-			maximum: max,
-			#[cfg(feature = "atomics")]
-			shared: false,
-		}
-	}
+	pub fn new(min: u32, max: Option<u32>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 	/// Initial size.
-	pub fn initial(&self) -> u32 {
-		self.initial
-	}
+	pub fn initial(&self) -> u32 { unreachable!() 
+
+}
 	/// Maximum size.
 	pub fn maximum(&self) -> Option<u32> { unreachable!() 
 
@@ -197,10 +197,10 @@ pub struct MemoryType(ResizableLimits);
 
 impl MemoryType {
 	/// New memory definition
-	pub fn new(min: u32, max: Option<u32>) -> Self {
-		let r = ResizableLimits::new(min, max);
-		MemoryType(r)
-	}
+	pub fn new(min: u32, max: Option<u32>) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the `shared` flag that denotes a memory that can be shared between threads.
 	///
@@ -211,9 +211,9 @@ impl MemoryType {
 }
 
 	/// Limits of the memory entry.
-	pub fn limits(&self) -> &ResizableLimits {
-		&self.0
-	}
+	pub fn limits(&self) -> &ResizableLimits { unreachable!() 
+
+}
 }
 
 impl Deserialize for MemoryType {
@@ -315,9 +315,9 @@ impl ImportEntry {
 }
 
 	/// Field reference of the import entry.
-	pub fn field(&self) -> &str {
-		&self.field_str
-	}
+	pub fn field(&self) -> &str { unreachable!() 
+
+}
 
 	/// Field reference of the import entry (mutable)
 	pub fn field_mut(&mut self) -> &mut String { unreachable!() 
@@ -325,9 +325,9 @@ impl ImportEntry {
 }
 
 	/// Local binidng of the import entry.
-	pub fn external(&self) -> &External {
-		&self.external
-	}
+	pub fn external(&self) -> &External { unreachable!() 
+
+}
 
 	/// Local binidng of the import entry (mutable)
 	pub fn external_mut(&mut self) -> &mut External { unreachable!() 

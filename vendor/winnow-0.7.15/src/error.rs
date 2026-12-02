@@ -71,26 +71,26 @@ pub enum Needed {
 
 impl Needed {
     /// Creates `Needed` instance, returns `Needed::Unknown` if the argument is zero
-    pub fn new(s: usize) -> Self {
-        match NonZeroUsize::new(s) {
-            Some(sz) => Needed::Size(sz),
-            None => Needed::Unknown,
-        }
-    }
+    pub fn new(s: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Indicates if we know how many bytes we need
-    pub fn is_known(&self) -> bool {
-        *self != Needed::Unknown
-    }
+    pub fn is_known(&self) -> bool { unreachable!() 
+
+}
 
     /// Maps a `Needed` to `Needed` by applying a function to a contained `Size` value.
     #[inline]
-    pub fn map<F: Fn(NonZeroUsize) -> usize>(self, f: F) -> Needed {
-        match self {
-            Needed::Unknown => Needed::Unknown,
-            Needed::Size(n) => Needed::new(f(n)),
-        }
-    }
+    pub fn map<F: Fn(NonZeroUsize) -> usize>(self, f: F) -> Needed { unreachable!() 
+
+
+
+
+}
 }
 
 /// Add parse error state to [`ParserError`]s
@@ -131,45 +131,45 @@ pub enum ErrMode<E> {
 impl<E> ErrMode<E> {
     /// Tests if the result is Incomplete
     #[inline]
-    pub fn is_incomplete(&self) -> bool {
-        matches!(self, ErrMode::Incomplete(_))
-    }
+    pub fn is_incomplete(&self) -> bool { unreachable!() 
+
+}
 
     /// Prevent backtracking, bubbling the error up to the top
-    pub fn cut(self) -> Self {
-        match self {
-            ErrMode::Backtrack(e) => ErrMode::Cut(e),
-            rest => rest,
-        }
-    }
+    pub fn cut(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Enable backtracking support
-    pub fn backtrack(self) -> Self {
-        match self {
-            ErrMode::Cut(e) => ErrMode::Backtrack(e),
-            rest => rest,
-        }
-    }
+    pub fn backtrack(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Applies the given function to the inner error
     pub fn map<E2, F>(self, f: F) -> ErrMode<E2>
     where
         F: FnOnce(E) -> E2,
-    {
-        match self {
-            ErrMode::Incomplete(n) => ErrMode::Incomplete(n),
-            ErrMode::Cut(t) => ErrMode::Cut(f(t)),
-            ErrMode::Backtrack(t) => ErrMode::Backtrack(f(t)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Automatically converts between errors if the underlying type supports it
     pub fn convert<F>(self) -> ErrMode<F>
     where
         E: ErrorConvert<F>,
-    {
-        ErrorConvert::convert(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Unwrap the mode, returning the underlying error
     ///
@@ -205,20 +205,20 @@ impl<I: Stream, E: ParserError<I>> ParserError<I> for ErrMode<E> {
     }
 
     #[inline]
-    fn append(self, input: &I, token_start: &<I as Stream>::Checkpoint) -> Self {
-        match self {
-            ErrMode::Backtrack(e) => ErrMode::Backtrack(e.append(input, token_start)),
-            e => e,
-        }
-    }
+    fn append(self, input: &I, token_start: &<I as Stream>::Checkpoint) -> Self { unreachable!() 
 
-    fn or(self, other: Self) -> Self {
-        match (self, other) {
-            (ErrMode::Backtrack(e), ErrMode::Backtrack(o)) => ErrMode::Backtrack(e.or(o)),
-            (ErrMode::Incomplete(e), _) | (_, ErrMode::Incomplete(e)) => ErrMode::Incomplete(e),
-            (ErrMode::Cut(e), _) | (_, ErrMode::Cut(e)) => ErrMode::Cut(e),
-        }
-    }
+
+
+
+}
+
+    fn or(self, other: Self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[inline(always)]
     fn is_backtrack(&self) -> bool {
@@ -248,13 +248,13 @@ impl<I: Stream, E: ParserError<I>> ParserError<I> for ErrMode<E> {
 }
 
 impl<E> ModalError for ErrMode<E> {
-    fn cut(self) -> Self {
-        self.cut()
-    }
+    fn cut(self) -> Self { unreachable!() 
 
-    fn backtrack(self) -> Self {
-        self.backtrack()
-    }
+}
+
+    fn backtrack(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<E1, E2> ErrorConvert<ErrMode<E2>> for ErrMode<E1>
@@ -295,9 +295,9 @@ impl<I: Stream, E1: FromRecoverableError<I, E2>, E2> FromRecoverableError<I, Err
         err_start: &<I as Stream>::Checkpoint,
         input: &I,
         e: ErrMode<E2>,
-    ) -> Self {
-        e.map(|e| E1::from_recoverable_error(token_start, err_start, input, e))
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Clone> ErrMode<InputError<T>> {
@@ -305,15 +305,15 @@ impl<T: Clone> ErrMode<InputError<T>> {
     pub fn map_input<U: Clone, F>(self, f: F) -> ErrMode<InputError<U>>
     where
         F: FnOnce(T) -> U,
-    {
-        match self {
-            ErrMode::Incomplete(n) => ErrMode::Incomplete(n),
-            ErrMode::Cut(InputError { input }) => ErrMode::Cut(InputError { input: f(input) }),
-            ErrMode::Backtrack(InputError { input }) => {
-                ErrMode::Backtrack(InputError { input: f(input) })
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<E: Eq> Eq for ErrMode<E> {}
@@ -322,14 +322,14 @@ impl<E> fmt::Display for ErrMode<E>
 where
     E: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            ErrMode::Incomplete(Needed::Size(u)) => write!(f, "Parsing requires {u} more data"),
-            ErrMode::Incomplete(Needed::Unknown) => write!(f, "Parsing requires more data"),
-            ErrMode::Cut(c) => write!(f, "Parsing Failure: {c:?}"),
-            ErrMode::Backtrack(c) => write!(f, "Parsing Error: {c:?}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// The basic [`Parser`] trait for errors
@@ -375,18 +375,18 @@ pub trait ParserError<I: Stream>: Sized {
     /// This is useful when backtracking through a parse tree, accumulating error context on the
     /// way.
     #[inline]
-    fn append(self, _input: &I, _token_start: &<I as Stream>::Checkpoint) -> Self {
-        self
-    }
+    fn append(self, _input: &I, _token_start: &<I as Stream>::Checkpoint) -> Self { unreachable!() 
+
+}
 
     /// Combines errors from two different parse branches.
     ///
     /// For example, this would be used by [`alt`][crate::combinator::alt] to report the error from
     /// each case.
     #[inline]
-    fn or(self, other: Self) -> Self {
-        other
-    }
+    fn or(self, other: Self) -> Self { unreachable!() 
+
+}
 
     /// Is backtracking and trying new parse branches allowed?
     #[inline(always)]
@@ -437,9 +437,9 @@ pub trait AddContext<I: Stream, C = &'static str>: Sized {
         _input: &I,
         _token_start: &<I as Stream>::Checkpoint,
         _context: C,
-    ) -> Self {
-        self
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 /// Capture context from when an error was recovered
@@ -489,17 +489,17 @@ pub struct InputError<I: Clone> {
 impl<I: Clone> InputError<I> {
     /// Creates a new basic error
     #[inline]
-    pub fn at(input: I) -> Self {
-        Self { input }
-    }
+    pub fn at(input: I) -> Self { unreachable!() 
+
+}
 
     /// Translate the input type
     #[inline]
-    pub fn map_input<I2: Clone, O: Fn(I) -> I2>(self, op: O) -> InputError<I2> {
-        InputError {
-            input: op(self.input),
-        }
-    }
+    pub fn map_input<I2: Clone, O: Fn(I) -> I2>(self, op: O) -> InputError<I2> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -508,20 +508,20 @@ where
     <I as ToOwned>::Owned: Clone,
 {
     /// Obtaining ownership
-    pub fn into_owned(self) -> InputError<<I as ToOwned>::Owned> {
-        self.map_input(ToOwned::to_owned)
-    }
+    pub fn into_owned(self) -> InputError<<I as ToOwned>::Owned> { unreachable!() 
+
+}
 }
 
 impl<I: Stream + Clone> ParserError<I> for InputError<I> {
     type Inner = Self;
 
     #[inline]
-    fn from_input(input: &I) -> Self {
-        Self {
-            input: input.clone(),
-        }
-    }
+    fn from_input(input: &I) -> Self { unreachable!() 
+
+
+
+}
 
     #[inline(always)]
     fn into_inner(self) -> Result<Self::Inner, Self> {
@@ -540,40 +540,40 @@ impl<I: Clone + Stream> FromRecoverableError<I, Self> for InputError<I> {
         _err_start: &<I as Stream>::Checkpoint,
         _input: &I,
         e: Self,
-    ) -> Self {
-        e
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 impl<I: Clone, E> FromExternalError<I, E> for InputError<I> {
     /// Create a new error from an input position and an external error
     #[inline]
-    fn from_external_error(input: &I, _e: E) -> Self {
-        Self {
-            input: input.clone(),
-        }
-    }
+    fn from_external_error(input: &I, _e: E) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<I: Clone> ErrorConvert<InputError<(I, usize)>> for InputError<I> {
     #[inline]
-    fn convert(self) -> InputError<(I, usize)> {
-        self.map_input(|i| (i, 0))
-    }
+    fn convert(self) -> InputError<(I, usize)> { unreachable!() 
+
+}
 }
 
 impl<I: Clone> ErrorConvert<InputError<I>> for InputError<(I, usize)> {
     #[inline]
-    fn convert(self) -> InputError<I> {
-        self.map_input(|(i, _o)| i)
-    }
+    fn convert(self) -> InputError<I> { unreachable!() 
+
+}
 }
 
 /// The Display implementation allows the `std::error::Error` implementation
 impl<I: Clone + fmt::Display> fmt::Display for InputError<I> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "failed to parse starting at: {}", self.input)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -631,9 +631,9 @@ impl ErrorConvert<EmptyError> for EmptyError {
 }
 
 impl core::fmt::Display for EmptyError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        "failed to parse".fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I: Stream> ParserError<I> for () {
@@ -690,27 +690,27 @@ pub struct ContextError<C = StrContext> {
 impl<C> ContextError<C> {
     /// Create an empty error
     #[inline]
-    pub fn new() -> Self {
-        Self {
-            context: Default::default(),
-            #[cfg(feature = "std")]
-            cause: None,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Add more context
     #[inline]
-    pub fn push(&mut self, context: C) {
-        #[cfg(feature = "alloc")]
-        self.context.push(context);
-    }
+    pub fn push(&mut self, context: C) { unreachable!() 
+
+
+}
 
     /// Add more context
     #[inline]
-    pub fn extend<I: IntoIterator<Item = C>>(&mut self, context: I) {
-        #[cfg(feature = "alloc")]
-        self.context.extend(context);
-    }
+    pub fn extend<I: IntoIterator<Item = C>>(&mut self, context: I) { unreachable!() 
+
+
+}
 
     /// Access context from [`Parser::context`]
     #[inline]
@@ -722,35 +722,35 @@ impl<C> ContextError<C> {
     /// Originating [`std::error::Error`]
     #[inline]
     #[cfg(feature = "std")]
-    pub fn cause(&self) -> Option<&(dyn std::error::Error + Send + Sync + 'static)> {
-        self.cause.as_deref()
-    }
+    pub fn cause(&self) -> Option<&(dyn std::error::Error + Send + Sync + 'static)> { unreachable!() 
+
+}
 }
 
 impl<C: Clone> Clone for ContextError<C> {
-    fn clone(&self) -> Self {
-        Self {
-            context: self.context.clone(),
-            #[cfg(feature = "std")]
-            cause: self.cause.as_ref().map(|e| e.to_string().into()),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C> Default for ContextError<C> {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<I: Stream, C> ParserError<I> for ContextError<C> {
     type Inner = Self;
 
     #[inline]
-    fn from_input(_input: &I) -> Self {
-        Self::new()
-    }
+    fn from_input(_input: &I) -> Self { unreachable!() 
+
+}
 
     #[inline(always)]
     fn into_inner(self) -> Result<Self::Inner, Self> {
@@ -765,10 +765,10 @@ impl<C, I: Stream> AddContext<I, C> for ContextError<C> {
         _input: &I,
         _token_start: &<I as Stream>::Checkpoint,
         context: C,
-    ) -> Self {
-        self.push(context);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "unstable-recover")]
@@ -780,9 +780,9 @@ impl<I: Stream, C> FromRecoverableError<I, Self> for ContextError<C> {
         _err_start: &<I as Stream>::Checkpoint,
         _input: &I,
         e: Self,
-    ) -> Self {
-        e
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -790,105 +790,105 @@ impl<C, I, E: std::error::Error + Send + Sync + 'static> FromExternalError<I, E>
     for ContextError<C>
 {
     #[inline]
-    fn from_external_error(_input: &I, e: E) -> Self {
-        let mut err = Self::new();
-        {
-            err.cause = Some(Box::new(e));
-        }
-        err
-    }
+    fn from_external_error(_input: &I, e: E) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 // HACK: This is more general than `std`, making the features non-additive
 #[cfg(not(feature = "std"))]
 impl<C, I, E: Send + Sync + 'static> FromExternalError<I, E> for ContextError<C> {
     #[inline]
-    fn from_external_error(_input: &I, _e: E) -> Self {
-        let err = Self::new();
-        err
-    }
+    fn from_external_error(_input: &I, _e: E) -> Self { unreachable!() 
+
+
+}
 }
 
 // For tests
 impl<C: core::cmp::PartialEq> core::cmp::PartialEq for ContextError<C> {
-    fn eq(&self, other: &Self) -> bool {
-        #[cfg(feature = "alloc")]
-        {
-            if self.context != other.context {
-                return false;
-            }
-        }
-        #[cfg(feature = "std")]
-        {
-            if self.cause.as_ref().map(ToString::to_string)
-                != other.cause.as_ref().map(ToString::to_string)
-            {
-                return false;
-            }
-        }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Display for ContextError<StrContext> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        #[cfg(feature = "alloc")]
-        {
-            let expression = self.context().find_map(|c| match c {
-                StrContext::Label(c) => Some(c),
-                _ => None,
-            });
-            let expected = self
-                .context()
-                .filter_map(|c| match c {
-                    StrContext::Expected(c) => Some(c),
-                    _ => None,
-                })
-                .collect::<alloc::vec::Vec<_>>();
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-            let mut newline = false;
 
-            if let Some(expression) = expression {
-                newline = true;
 
-                write!(f, "invalid {expression}")?;
-            }
 
-            if !expected.is_empty() {
-                if newline {
-                    writeln!(f)?;
-                }
-                newline = true;
 
-                write!(f, "expected ")?;
-                for (i, expected) in expected.iter().enumerate() {
-                    if i != 0 {
-                        write!(f, ", ")?;
-                    }
-                    write!(f, "{expected}")?;
-                }
-            }
-            #[cfg(feature = "std")]
-            {
-                if let Some(cause) = self.cause() {
-                    if newline {
-                        writeln!(f)?;
-                    }
-                    write!(f, "{cause}")?;
-                }
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> ErrorConvert<ContextError<C>> for ContextError<C> {
     #[inline]
-    fn convert(self) -> ContextError<C> {
-        self
-    }
+    fn convert(self) -> ContextError<C> { unreachable!() 
+
+}
 }
 
 /// Additional parse context for [`ContextError`] added via [`Parser::context`]
@@ -902,12 +902,12 @@ pub enum StrContext {
 }
 
 impl core::fmt::Display for StrContext {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            Self::Label(name) => write!(f, "invalid {name}"),
-            Self::Expected(value) => write!(f, "expected {value}"),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// See [`StrContext`]
@@ -924,31 +924,31 @@ pub enum StrContextValue {
 
 impl From<char> for StrContextValue {
     #[inline]
-    fn from(inner: char) -> Self {
-        Self::CharLiteral(inner)
-    }
+    fn from(inner: char) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'static str> for StrContextValue {
     #[inline]
-    fn from(inner: &'static str) -> Self {
-        Self::StringLiteral(inner)
-    }
+    fn from(inner: &'static str) -> Self { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for StrContextValue {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            Self::CharLiteral('\n') => "newline".fmt(f),
-            Self::CharLiteral('`') => "'`'".fmt(f),
-            Self::CharLiteral(c) if c.is_ascii_control() => {
-                write!(f, "`{}`", c.escape_debug())
-            }
-            Self::CharLiteral(c) => write!(f, "`{c}`"),
-            Self::StringLiteral(c) => write!(f, "`{c}`"),
-            Self::Description(c) => write!(f, "{c}"),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Trace all error paths, particularly for tests
@@ -1001,57 +1001,57 @@ pub struct TreeErrorContext<I, C = StrContext> {
 #[cfg(feature = "std")]
 impl<I: ToOwned, C> TreeError<&I, C> {
     /// Obtaining ownership
-    pub fn into_owned(self) -> TreeError<<I as ToOwned>::Owned, C> {
-        self.map_input(ToOwned::to_owned)
-    }
+    pub fn into_owned(self) -> TreeError<<I as ToOwned>::Owned, C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<I, C> TreeError<I, C> {
     /// Translate the input type
-    pub fn map_input<I2, O: Clone + Fn(I) -> I2>(self, op: O) -> TreeError<I2, C> {
-        match self {
-            TreeError::Base(base) => TreeError::Base(TreeErrorBase {
-                input: op(base.input),
-                cause: base.cause,
-            }),
-            TreeError::Stack { base, stack } => {
-                let base = Box::new(base.map_input(op.clone()));
-                let stack = stack
-                    .into_iter()
-                    .map(|frame| match frame {
-                        TreeErrorFrame::Kind(kind) => TreeErrorFrame::Kind(TreeErrorBase {
-                            input: op(kind.input),
-                            cause: kind.cause,
-                        }),
-                        TreeErrorFrame::Context(context) => {
-                            TreeErrorFrame::Context(TreeErrorContext {
-                                input: op(context.input),
-                                context: context.context,
-                            })
-                        }
-                    })
-                    .collect();
-                TreeError::Stack { base, stack }
-            }
-            TreeError::Alt(alt) => {
-                TreeError::Alt(alt.into_iter().map(|e| e.map_input(op.clone())).collect())
-            }
-        }
-    }
+    pub fn map_input<I2, O: Clone + Fn(I) -> I2>(self, op: O) -> TreeError<I2, C> { unreachable!() 
 
-    fn append_frame(self, frame: TreeErrorFrame<I, C>) -> Self {
-        match self {
-            TreeError::Stack { base, mut stack } => {
-                stack.push(frame);
-                TreeError::Stack { base, stack }
-            }
-            base => TreeError::Stack {
-                base: Box::new(base),
-                stack: vec![frame],
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn append_frame(self, frame: TreeErrorFrame<I, C>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1061,37 +1061,37 @@ where
 {
     type Inner = Self;
 
-    fn from_input(input: &I) -> Self {
-        TreeError::Base(TreeErrorBase {
-            input: input.clone(),
-            cause: None,
-        })
-    }
+    fn from_input(input: &I) -> Self { unreachable!() 
 
-    fn append(self, input: &I, token_start: &<I as Stream>::Checkpoint) -> Self {
-        let mut input = input.clone();
-        input.reset(token_start);
-        let frame = TreeErrorFrame::Kind(TreeErrorBase { input, cause: None });
-        self.append_frame(frame)
-    }
 
-    fn or(self, other: Self) -> Self {
-        match (self, other) {
-            (TreeError::Alt(mut first), TreeError::Alt(second)) => {
-                // Just in case an implementation does a divide-and-conquer algorithm
-                //
-                // To prevent mixing `alt`s at different levels, parsers should
-                // `alt_err.append(input)`.
-                first.extend(second);
-                TreeError::Alt(first)
-            }
-            (TreeError::Alt(mut alt), new) | (new, TreeError::Alt(mut alt)) => {
-                alt.push(new);
-                TreeError::Alt(alt)
-            }
-            (first, second) => TreeError::Alt(vec![first, second]),
-        }
-    }
+
+
+}
+
+    fn append(self, input: &I, token_start: &<I as Stream>::Checkpoint) -> Self { unreachable!() 
+
+
+
+
+}
+
+    fn or(self, other: Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(always)]
     fn into_inner(self) -> Result<Self::Inner, Self> {
@@ -1104,12 +1104,12 @@ impl<I, C> AddContext<I, C> for TreeError<I, C>
 where
     I: Stream + Clone,
 {
-    fn add_context(self, input: &I, token_start: &<I as Stream>::Checkpoint, context: C) -> Self {
-        let mut input = input.clone();
-        input.reset(token_start);
-        let frame = TreeErrorFrame::Context(TreeErrorContext { input, context });
-        self.append_frame(frame)
-    }
+    fn add_context(self, input: &I, token_start: &<I as Stream>::Checkpoint, context: C) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1121,9 +1121,9 @@ impl<I: Stream, C> FromRecoverableError<I, Self> for TreeError<I, C> {
         _err_start: &<I as Stream>::Checkpoint,
         _input: &I,
         e: Self,
-    ) -> Self {
-        e
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1131,28 +1131,28 @@ impl<I, C, E: std::error::Error + Send + Sync + 'static> FromExternalError<I, E>
 where
     I: Clone,
 {
-    fn from_external_error(input: &I, e: E) -> Self {
-        TreeError::Base(TreeErrorBase {
-            input: input.clone(),
-            cause: Some(Box::new(e)),
-        })
-    }
+    fn from_external_error(input: &I, e: E) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<I, C> ErrorConvert<TreeError<(I, usize), C>> for TreeError<I, C> {
     #[inline]
-    fn convert(self) -> TreeError<(I, usize), C> {
-        self.map_input(|i| (i, 0))
-    }
+    fn convert(self) -> TreeError<(I, usize), C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<I, C> ErrorConvert<TreeError<I, C>> for TreeError<(I, usize), C> {
     #[inline]
-    fn convert(self) -> TreeError<I, C> {
-        self.map_input(|(i, _o)| i)
-    }
+    fn convert(self) -> TreeError<I, C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1161,57 +1161,57 @@ where
     I: core::fmt::Display,
     C: fmt::Display,
 {
-    fn write(&self, f: &mut fmt::Formatter<'_>, indent: usize) -> fmt::Result {
-        let child_indent = indent + 2;
-        match self {
-            TreeError::Base(base) => {
-                writeln!(f, "{:indent$}{base}", "")?;
-            }
-            TreeError::Stack { base, stack } => {
-                base.write(f, indent)?;
-                for (level, frame) in stack.iter().enumerate() {
-                    match frame {
-                        TreeErrorFrame::Kind(frame) => {
-                            writeln!(f, "{:child_indent$}{level}: {frame}", "")?;
-                        }
-                        TreeErrorFrame::Context(frame) => {
-                            writeln!(f, "{:child_indent$}{level}: {frame}", "")?;
-                        }
-                    }
-                }
-            }
-            TreeError::Alt(alt) => {
-                writeln!(f, "{:indent$}during one of:", "")?;
-                for child in alt {
-                    child.write(f, child_indent)?;
-                }
-            }
-        }
+    fn write(&self, f: &mut fmt::Formatter<'_>, indent: usize) -> fmt::Result { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<I: fmt::Display> fmt::Display for TreeErrorBase<I> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if let Some(cause) = self.cause.as_ref() {
-            write!(f, "caused by {cause}")?;
-        }
-        let input = abbreviate(self.input.to_string());
-        write!(f, " at '{input}'")?;
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<I: fmt::Display, C: fmt::Display> fmt::Display for TreeErrorContext<I, C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let context = &self.context;
-        let input = abbreviate(self.input.to_string());
-        write!(f, "{context} at '{input}'")?;
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1221,33 +1221,33 @@ impl<I: fmt::Debug + fmt::Display + Sync + Send + 'static, C: fmt::Display + fmt
 }
 
 #[cfg(feature = "std")]
-fn abbreviate(input: String) -> String {
-    let mut abbrev = None;
+fn abbreviate(input: String) -> String { unreachable!() 
 
-    if let Some((line, _)) = input.split_once('\n') {
-        abbrev = Some(line);
-    }
 
-    let max_len = 20;
-    let current = abbrev.unwrap_or(&input);
-    if max_len < current.len() {
-        if let Some((index, _)) = current.char_indices().nth(max_len) {
-            abbrev = Some(&current[..index]);
-        }
-    }
 
-    if let Some(abbrev) = abbrev {
-        format!("{abbrev}...")
-    } else {
-        input
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "std")]
 impl<I: fmt::Display, C: fmt::Display> fmt::Display for TreeError<I, C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.write(f, 0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// See [`Parser::parse`]
@@ -1259,23 +1259,23 @@ pub struct ParseError<I, E> {
 }
 
 impl<I: Stream, E: ParserError<I>> ParseError<I, E> {
-    pub(crate) fn new(mut input: I, start: I::Checkpoint, inner: E) -> Self {
-        let offset = input.offset_from(&start);
-        input.reset(&start);
-        Self {
-            input,
-            offset,
-            inner,
-        }
-    }
+    pub(crate) fn new(mut input: I, start: I::Checkpoint, inner: E) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<I, E> ParseError<I, E> {
     /// The [`Stream`] at the initial location when parsing started
     #[inline]
-    pub fn input(&self) -> &I {
-        &self.input
-    }
+    pub fn input(&self) -> &I { unreachable!() 
+
+}
 
     /// The location in [`ParseError::input`] where parsing failed
     ///
@@ -1288,57 +1288,57 @@ impl<I, E> ParseError<I, E> {
     ///
     /// </div>
     #[inline]
-    pub fn offset(&self) -> usize {
-        self.offset
-    }
+    pub fn offset(&self) -> usize { unreachable!() 
+
+}
 
     /// The original [`ParserError`]
     #[inline]
-    pub fn inner(&self) -> &E {
-        &self.inner
-    }
+    pub fn inner(&self) -> &E { unreachable!() 
+
+}
 
     /// The original [`ParserError`]
     #[inline]
-    pub fn into_inner(self) -> E {
-        self.inner
-    }
+    pub fn into_inner(self) -> E { unreachable!() 
+
+}
 }
 
 impl<I: AsBStr, E> ParseError<I, E> {
     /// The byte indices for the `char` at [`ParseError::offset`]
     #[inline]
-    pub fn char_span(&self) -> core::ops::Range<usize> {
-        char_boundary(self.input.as_bstr(), self.offset())
-    }
+    pub fn char_span(&self) -> core::ops::Range<usize> { unreachable!() 
+
+}
 }
 
-fn char_boundary(input: &[u8], offset: usize) -> core::ops::Range<usize> {
-    let len = input.len();
-    if offset == len {
-        return offset..offset;
-    }
+fn char_boundary(input: &[u8], offset: usize) -> core::ops::Range<usize> { unreachable!() 
 
-    let start = (0..(offset + 1).min(len))
-        .rev()
-        .find(|i| {
-            input
-                .get(*i)
-                .copied()
-                .map(is_utf8_char_boundary)
-                .unwrap_or(false)
-        })
-        .unwrap_or(0);
-    let end = (offset + 1..len)
-        .find(|i| {
-            input
-                .get(*i)
-                .copied()
-                .map(is_utf8_char_boundary)
-                .unwrap_or(false)
-        })
-        .unwrap_or(len);
-    start..end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Taken from `core::num`
@@ -1352,96 +1352,96 @@ where
     I: AsBStr,
     E: core::fmt::Display,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let input = self.input.as_bstr();
-        let span_start = self.offset;
-        let span_end = span_start;
-        #[cfg(feature = "std")]
-        if input.contains(&b'\n') {
-            let (line_idx, col_idx) = translate_position(input, span_start);
-            let line_num = line_idx + 1;
-            let col_num = col_idx + 1;
-            let gutter = line_num.to_string().len();
-            let content = input
-                .split(|c| *c == b'\n')
-                .nth(line_idx)
-                .expect("valid line number");
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-            writeln!(f, "parse error at line {line_num}, column {col_num}")?;
-            //   |
-            for _ in 0..gutter {
-                write!(f, " ")?;
-            }
-            writeln!(f, " |")?;
 
-            // 1 | 00:32:00.a999999
-            write!(f, "{line_num} | ")?;
-            writeln!(f, "{}", String::from_utf8_lossy(content))?;
 
-            //   |          ^
-            for _ in 0..gutter {
-                write!(f, " ")?;
-            }
-            write!(f, " | ")?;
-            for _ in 0..col_idx {
-                write!(f, " ")?;
-            }
-            // The span will be empty at eof, so we need to make sure we always print at least
-            // one `^`
-            write!(f, "^")?;
-            for _ in (span_start + 1)..(span_end.min(span_start + content.len())) {
-                write!(f, "^")?;
-            }
-            writeln!(f)?;
-        } else {
-            let content = input;
-            writeln!(f, "{}", String::from_utf8_lossy(content))?;
-            for _ in 0..span_start {
-                write!(f, " ")?;
-            }
-            // The span will be empty at eof, so we need to make sure we always print at least
-            // one `^`
-            write!(f, "^")?;
-            for _ in (span_start + 1)..(span_end.min(span_start + content.len())) {
-                write!(f, "^")?;
-            }
-            writeln!(f)?;
-        }
-        write!(f, "{}", self.inner)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
-fn translate_position(input: &[u8], index: usize) -> (usize, usize) {
-    if input.is_empty() {
-        return (0, index);
-    }
+fn translate_position(input: &[u8], index: usize) -> (usize, usize) { unreachable!() 
 
-    let safe_index = index.min(input.len() - 1);
-    let column_offset = index - safe_index;
-    let index = safe_index;
 
-    let nl = input[0..index]
-        .iter()
-        .rev()
-        .enumerate()
-        .find(|(_, b)| **b == b'\n')
-        .map(|(nl, _)| index - nl - 1);
-    let line_start = match nl {
-        Some(nl) => nl + 1,
-        None => 0,
-    };
-    let line = input[0..line_start].iter().filter(|b| **b == b'\n').count();
 
-    // HACK: This treats byte offset and column offsets the same
-    let column = core::str::from_utf8(&input[line_start..=index])
-        .map(|s| s.chars().count() - 1)
-        .unwrap_or_else(|_| index - line_start);
-    let column = column + column_offset;
 
-    (line, column)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

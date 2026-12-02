@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "pallas-codec"
 version = "0.33.0"
@@ -22,7 +22,6 @@ authors = [
     "Lucas Rosa <x@rvcas.dev>",
     "Kasey White <kwhitemsg@gmail.com>",
 ]
-build = false
 autolib = false
 description = "Pallas common CBOR encoding interface and utilities"
 homepage = "https://github.com/txpipe/pallas"
@@ -36,7 +35,6 @@ default = []
 
 [lib]
 name = "pallas_codec"
-path = "src/lib.rs"
 
 [dependencies.hex]
 version = "0.4.3"

@@ -35,12 +35,12 @@ pub trait VariableOutput: Sized {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn finalize_boxed(self) -> Box<[u8]> {
-        let n = self.output_size();
-        let mut buf = vec![0u8; n].into_boxed_slice();
-        self.finalize_variable(|res| buf.copy_from_slice(res));
-        buf
-    }
+    fn finalize_boxed(self) -> Box<[u8]> { unreachable!() 
+
+
+
+
+}
 
     /// Retrieve result into a boxed slice and reset hasher state.
     ///
@@ -48,12 +48,12 @@ pub trait VariableOutput: Sized {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn finalize_boxed_reset(&mut self) -> Box<[u8]> {
-        let n = self.output_size();
-        let mut buf = vec![0u8; n].into_boxed_slice();
-        self.finalize_variable_reset(|res| buf.copy_from_slice(res));
-        buf
-    }
+    fn finalize_boxed_reset(&mut self) -> Box<[u8]> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Trait for variable-sized output digest implementations to use to retrieve
@@ -85,22 +85,22 @@ pub trait VariableOutputDirty: Sized {
 }
 
 impl<D: VariableOutputDirty + Reset> VariableOutput for D {
-    fn new(output_size: usize) -> Result<Self, InvalidOutputSize> {
-        <Self as VariableOutputDirty>::new(output_size)
-    }
+    fn new(output_size: usize) -> Result<Self, InvalidOutputSize> { unreachable!() 
 
-    fn output_size(&self) -> usize {
-        <Self as VariableOutputDirty>::output_size(self)
-    }
+}
 
-    #[inline]
-    fn finalize_variable(mut self, f: impl FnOnce(&[u8])) {
-        self.finalize_variable_dirty(f);
-    }
+    fn output_size(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn finalize_variable_reset(&mut self, f: impl FnOnce(&[u8])) {
-        self.finalize_variable_dirty(f);
-        self.reset();
-    }
+    fn finalize_variable(mut self, f: impl FnOnce(&[u8])) { unreachable!() 
+
+}
+
+    #[inline]
+    fn finalize_variable_reset(&mut self, f: impl FnOnce(&[u8])) { unreachable!() 
+
+
+}
 }

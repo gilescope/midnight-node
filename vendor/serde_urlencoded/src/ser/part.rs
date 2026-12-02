@@ -7,9 +7,9 @@ pub struct PartSerializer<S> {
 }
 
 impl<S: Sink> PartSerializer<S> {
-    pub fn new(sink: S) -> Self {
-        PartSerializer { sink }
-    }
+    pub fn new(sink: S) -> Self { unreachable!() 
+
+}
 }
 
 pub trait Sink: Sized {
@@ -43,10 +43,10 @@ impl<S: Sink> ser::Serializer for PartSerializer<S> {
     type SerializeStruct = ser::Impossible<S::Ok, Error>;
     type SerializeStructVariant = ser::Impossible<S::Ok, Error>;
 
-    fn serialize_bool(self, v: bool) -> Result<S::Ok, Error> {
-        self.sink
-            .serialize_static_str(if v { "true" } else { "false" })
-    }
+    fn serialize_bool(self, v: bool) -> Result<S::Ok, Error> { unreachable!() 
+
+
+}
 
     fn serialize_i8(self, v: i8) -> Result<S::Ok, Error> { unreachable!() 
 
@@ -56,9 +56,9 @@ impl<S: Sink> ser::Serializer for PartSerializer<S> {
 
 }
 
-    fn serialize_i32(self, v: i32) -> Result<S::Ok, Error> {
-        self.serialize_integer(v)
-    }
+    fn serialize_i32(self, v: i32) -> Result<S::Ok, Error> { unreachable!() 
+
+}
 
     fn serialize_i64(self, v: i64) -> Result<S::Ok, Error> { unreachable!() 
 
@@ -100,9 +100,9 @@ impl<S: Sink> ser::Serializer for PartSerializer<S> {
 
 }
 
-    fn serialize_str(self, value: &str) -> Result<S::Ok, Error> {
-        self.sink.serialize_str(value)
-    }
+    fn serialize_str(self, value: &str) -> Result<S::Ok, Error> { unreachable!() 
+
+}
 
     fn serialize_bytes(self, value: &[u8]) -> Result<S::Ok, Error> { unreachable!() 
 
@@ -146,16 +146,16 @@ impl<S: Sink> ser::Serializer for PartSerializer<S> {
 
 }
 
-    fn serialize_none(self) -> Result<S::Ok, Error> {
-        self.sink.serialize_none()
-    }
+    fn serialize_none(self) -> Result<S::Ok, Error> { unreachable!() 
+
+}
 
     fn serialize_some<T: ?Sized + ser::Serialize>(
         self,
         value: &T,
-    ) -> Result<S::Ok, Error> {
-        self.sink.serialize_some(value)
-    }
+    ) -> Result<S::Ok, Error> { unreachable!() 
+
+}
 
     fn serialize_seq(
         self,
@@ -219,11 +219,11 @@ impl<S: Sink> PartSerializer<S> {
     fn serialize_integer<I>(self, value: I) -> Result<S::Ok, Error>
     where
         I: itoa::Integer,
-    {
-        let mut buf = itoa::Buffer::new();
-        let part = buf.format(value);
-        ser::Serializer::serialize_str(self, part)
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn serialize_floating<F>(self, value: F) -> Result<S::Ok, Error>
     where

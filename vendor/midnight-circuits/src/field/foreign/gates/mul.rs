@@ -216,105 +216,105 @@ where
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
     RangeGadget: RangeCheckInstructions<F, AssignedNative<F>>,
-{
-    let mut range_checks = layouter.assign_region(
-        || "Foreign multiplication",
-        |mut region| {
-            let mut offset = 0;
+{ unreachable!() 
 
-            let m = &K::modulus().to_bigint().unwrap();
-            let moduli = P::moduli();
-            let base_powers = P::base_powers();
-            let double_base_powers = P::double_base_powers();
 
-            let xs = x.bigint_limbs();
-            let ys = y.bigint_limbs();
-            let zs = z.bigint_limbs();
 
-            let xys = xs.clone().zip(ys.clone()).map(|(xs, ys)| pair_wise_prod(&xs, &ys));
-            let (k_min, u_max) = mul_config.u_bounds.clone();
 
-            let expr = xys.clone().map(|v| sum_bigints(&double_base_powers, &v))
-                + xs.clone().map(|v| sum_bigints(&base_powers, &v))
-                + ys.clone().map(|v| sum_bigints(&base_powers, &v))
-                - zs.clone().map(|v| sum_bigints(&base_powers, &v));
-            let u = expr.map(|e| compute_u(m, &e, (&k_min, &u_max), Value::known(true)));
 
-            let vs_values =
-                moduli.iter().zip(mul_config.vs_bounds.iter()).map(|(mj, vj_bounds)| {
-                    let base_powers_mj = base_powers.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                    let double_base_powers_mj =
-                        double_base_powers.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                    let (lj_min, vj_max) = vj_bounds.clone();
 
-                    let expr_mj = xys.clone().map(|v| sum_bigints(&double_base_powers_mj, &v))
-                        + xs.clone().map(|v| sum_bigints(&base_powers_mj, &v))
-                        + ys.clone().map(|v| sum_bigints(&base_powers_mj, &v))
-                        - zs.clone().map(|v| sum_bigints(&base_powers_mj, &v));
-                    expr_mj.zip(u.clone()).map(|(e, u)| {
-                        compute_vj(
-                            m,
-                            mj,
-                            &e,
-                            &u,
-                            &k_min,
-                            (&lj_min, &vj_max),
-                            Value::known(true),
-                        )
-                    })
-                });
 
-            mul_config.q_mul.enable(&mut region, offset)?;
 
-            x.limb_values()
-                .iter()
-                .zip(mul_config.xy_cols.iter())
-                .map(|(cell, &col)| cell.copy_advice(|| "assert_mul x", &mut region, col, offset))
-                .collect::<Result<Vec<_>, _>>()?;
 
-            z.limb_values()
-                .iter()
-                .zip(mul_config.z_cols.iter())
-                .map(|(cell, &col)| cell.copy_advice(|| "assert_mul z", &mut region, col, offset))
-                .collect::<Result<Vec<_>, _>>()?;
 
-            offset += 1;
 
-            y.limb_values()
-                .iter()
-                .zip(mul_config.xy_cols.iter())
-                .map(|(cell, &col)| cell.copy_advice(|| "assert_mul y", &mut region, col, offset))
-                .collect::<Result<Vec<_>, _>>()?;
 
-            let u_value = u.clone().map(|u| bigint_to_fe::<F>(&u));
-            let u_cell = region.assign_advice(
-                || "assert_mul u",
-                mul_config.z_cols[0],
-                offset,
-                || u_value,
-            )?;
 
-            let vs_cells = vs_values
-                .zip(mul_config.z_cols[1..=mul_config.vs_bounds.len()].iter())
-                .map(|(vj, &vj_col)| {
-                    let vj_value = vj.map(|vj| bigint_to_fe::<F>(&vj));
-                    region.assign_advice(|| "assert_mul vj", vj_col, offset, || vj_value)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            // u_cell will be range-checked in [0, u_max)
-            let u_range_check = (u_cell, u_max);
 
-            // Every vj_cell will be range-checked in [0, vj_max)
-            let vs_max = mul_config.vs_bounds.clone().into_iter().map(|(_, vj_max)| vj_max.clone());
-            let vs_range_checks =
-                vs_cells.into_iter().zip(vs_max.collect::<Vec<_>>()).collect::<Vec<_>>();
 
-            // Assert all range-checks
-            Ok([u_range_check].into_iter().chain(vs_range_checks.into_iter()))
-        },
-    )?;
-    range_checks.try_for_each(|(cell, ubound)| {
-        range_gadget.assert_lower_than_fixed(layouter, &cell, ubound.magnitude())
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

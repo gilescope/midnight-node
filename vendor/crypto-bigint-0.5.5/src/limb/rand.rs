@@ -18,21 +18,21 @@ impl Random for Limb {
 }
 
 impl RandomMod for Limb {
-    fn random_mod(rng: &mut impl CryptoRngCore, modulus: &NonZero<Self>) -> Self {
-        let mut bytes = <Self as Encoding>::Repr::default();
+    fn random_mod(rng: &mut impl CryptoRngCore, modulus: &NonZero<Self>) -> Self { unreachable!() 
 
-        let n_bits = modulus.bits();
-        let n_bytes = (n_bits + 7) / 8;
-        let mask = 0xff >> (8 * n_bytes - n_bits);
 
-        loop {
-            rng.fill_bytes(&mut bytes[..n_bytes]);
-            bytes[n_bytes - 1] &= mask;
 
-            let n = Limb::from_le_bytes(bytes);
-            if n.ct_lt(modulus).into() {
-                return n;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

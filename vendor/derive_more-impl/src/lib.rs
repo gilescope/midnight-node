@@ -73,9 +73,9 @@ trait Output {
 }
 
 impl Output for proc_macro2::TokenStream {
-    fn process(self) -> TokenStream {
-        self.into()
-    }
+    fn process(self) -> TokenStream { unreachable!() 
+
+}
 }
 
 impl Output for Result<proc_macro2::TokenStream, ParseError> {

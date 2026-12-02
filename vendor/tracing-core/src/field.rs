@@ -278,9 +278,9 @@ pub trait Visit {
     /// [`valuable`]: https://docs.rs/valuable
     #[cfg(all(tracing_unstable, feature = "valuable"))]
     #[cfg_attr(docsrs, doc(cfg(all(tracing_unstable, feature = "valuable"))))]
-    fn record_value(&mut self, field: &Field, value: valuable::Value<'_>) {
-        self.record_debug(field, &value)
-    }
+    fn record_value(&mut self, field: &Field, value: valuable::Value<'_>) { unreachable!() 
+
+}
 
     /// Visit a double-precision floating point value.
     fn record_f64(&mut self, field: &Field, value: f64) {
@@ -390,8 +390,8 @@ where
 pub fn valuable<T>(t: &T) -> valuable::Value<'_>
 where
     T: valuable::Valuable,
-{
-    t.as_value()
+{ unreachable!() 
+
 }
 
 struct HexBytes<'a>(&'a [u8]);
@@ -423,18 +423,18 @@ impl Visit for fmt::DebugStruct<'_, '_> {
 }
 
 impl Visit for fmt::DebugMap<'_, '_> {
-    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) {
-        self.entry(&format_args!("{}", field), value);
-    }
+    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) { unreachable!() 
+
+}
 }
 
 impl<F> Visit for F
 where
     F: FnMut(&Field, &dyn fmt::Debug),
 {
-    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) {
-        (self)(field, value)
-    }
+    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) { unreachable!() 
+
+}
 }
 
 // ===== impl Value =====
@@ -561,9 +561,9 @@ impl_values! {
 
 impl<T: crate::sealed::Sealed> crate::sealed::Sealed for Wrapping<T> {}
 impl<T: crate::field::Value> crate::field::Value for Wrapping<T> {
-    fn record(&self, key: &crate::field::Field, visitor: &mut dyn crate::field::Visit) {
-        self.0.record(key, visitor)
-    }
+    fn record(&self, key: &crate::field::Field, visitor: &mut dyn crate::field::Visit) { unreachable!() 
+
+}
 }
 
 impl crate::sealed::Sealed for str {}
@@ -577,9 +577,9 @@ impl Value for str {
 impl crate::sealed::Sealed for [u8] {}
 
 impl Value for [u8] {
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) {
-        visitor.record_bytes(key, self)
-    }
+    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -599,9 +599,9 @@ impl crate::sealed::Sealed for dyn std::error::Error + Send + 'static {}
 #[cfg(feature = "std")]
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
 impl Value for dyn std::error::Error + Send + 'static {
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) {
-        (self as &dyn std::error::Error).record(key, visitor)
-    }
+    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -610,9 +610,9 @@ impl crate::sealed::Sealed for dyn std::error::Error + Sync + 'static {}
 #[cfg(feature = "std")]
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
 impl Value for dyn std::error::Error + Sync + 'static {
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) {
-        (self as &dyn std::error::Error).record(key, visitor)
-    }
+    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -621,9 +621,9 @@ impl crate::sealed::Sealed for dyn std::error::Error + Send + Sync + 'static {}
 #[cfg(feature = "std")]
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
 impl Value for dyn std::error::Error + Send + Sync + 'static {
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) {
-        (self as &dyn std::error::Error).record(key, visitor)
-    }
+    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> crate::sealed::Sealed for &'a T where T: Value + crate::sealed::Sealed + 'a {}
@@ -643,11 +643,11 @@ impl<'a, T: ?Sized> Value for &'a mut T
 where
     T: Value + 'a,
 {
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) {
-        // Don't use `(*self).record(key, visitor)`, otherwise would
-        // cause stack overflow due to `unconditional_recursion`.
-        T::record(self, key, visitor)
-    }
+    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
+
+
+
+}
 }
 
 impl crate::sealed::Sealed for fmt::Arguments<'_> {}
@@ -665,9 +665,9 @@ where
     T: Value,
 {
     #[inline]
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) {
-        self.as_ref().record(key, visitor)
-    }
+    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
+
+}
 }
 
 impl crate::sealed::Sealed for String {}
@@ -678,38 +678,38 @@ impl Value for String {
 }
 
 impl fmt::Debug for dyn Value {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // We are only going to be recording the field value, so we don't
-        // actually care about the field name here.
-        struct NullCallsite;
-        static NULL_CALLSITE: NullCallsite = NullCallsite;
-        impl crate::callsite::Callsite for NullCallsite {
-            fn set_interest(&self, _: crate::subscriber::Interest) {
-                unreachable!("you somehow managed to register the null callsite?")
-            }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-            fn metadata(&self) -> &crate::Metadata<'_> {
-                unreachable!("you somehow managed to access the null callsite?")
-            }
-        }
 
-        static FIELD: Field = Field {
-            i: 0,
-            fields: FieldSet::new(&[], crate::identify_callsite!(&NULL_CALLSITE)),
-        };
 
-        let mut res = Ok(());
-        self.record(&FIELD, &mut |_: &Field, val: &dyn fmt::Debug| {
-            res = write!(f, "{:?}", val);
-        });
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for dyn Value {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl DisplayValue =====
@@ -751,9 +751,9 @@ where
 }
 
 impl<T: fmt::Debug> fmt::Debug for DebugValue<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl ValuableValue =====
@@ -764,9 +764,9 @@ impl crate::sealed::Sealed for valuable::Value<'_> {}
 #[cfg(all(tracing_unstable, feature = "valuable"))]
 #[cfg_attr(docsrs, doc(cfg(all(tracing_unstable, feature = "valuable"))))]
 impl Value for valuable::Value<'_> {
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) {
-        visitor.record_value(key, *self)
-    }
+    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
+
+}
 }
 
 #[cfg(all(tracing_unstable, feature = "valuable"))]
@@ -775,9 +775,9 @@ impl crate::sealed::Sealed for &'_ dyn valuable::Valuable {}
 #[cfg(all(tracing_unstable, feature = "valuable"))]
 #[cfg_attr(docsrs, doc(cfg(all(tracing_unstable, feature = "valuable"))))]
 impl Value for &'_ dyn valuable::Valuable {
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) {
-        visitor.record_value(key, self.as_value())
-    }
+    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
+
+}
 }
 
 impl crate::sealed::Sealed for Empty {}
@@ -789,11 +789,11 @@ impl Value for Empty {
 impl<T: Value> crate::sealed::Sealed for Option<T> {}
 
 impl<T: Value> Value for Option<T> {
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) {
-        if let Some(v) = &self {
-            v.record(key, visitor)
-        }
-    }
+    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
+
+
+
+}
 }
 
 // ===== impl Field =====
@@ -815,21 +815,21 @@ impl Field {
     }
 
     /// Returns the index of this field in its [`FieldSet`].
-    pub fn index(&self) -> usize {
-        self.i
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Field {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad(self.name())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Field {
-    fn as_ref(&self) -> &str {
-        self.name()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl PartialEq for Field {
@@ -905,9 +905,9 @@ impl FieldSet {
     /// named "foo", the <code>Field</code> corresponding to "foo" for each
     /// of those callsites are not equivalent.
     /// </pre></div>
-    pub fn contains(&self, field: &Field) -> bool {
-        field.callsite() == self.callsite() && field.i <= self.len()
-    }
+    pub fn contains(&self, field: &Field) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator over the `Field`s in this `FieldSet`.
     #[inline]
@@ -967,18 +967,18 @@ impl FieldSet {
 
     /// Returns whether or not this `FieldSet` has fields.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.names.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl IntoIterator for &FieldSet {
     type IntoIter = Iter;
     type Item = Field;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for FieldSet {
@@ -1001,35 +1001,35 @@ impl fmt::Display for FieldSet {
 impl Eq for FieldSet {}
 
 impl PartialEq for FieldSet {
-    fn eq(&self, other: &Self) -> bool {
-        if core::ptr::eq(&self, &other) {
-            true
-        } else if cfg!(not(debug_assertions)) {
-            // In a well-behaving application, two `FieldSet`s can be assumed to
-            // be totally equal so long as they share the same callsite.
-            self.callsite == other.callsite
-        } else {
-            // However, when debug-assertions are enabled, do NOT assume that
-            // the application is well-behaving; check every the field names of
-            // each `FieldSet` for equality.
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
 
-            // `FieldSet` is destructured here to ensure a compile-error if the
-            // fields of `FieldSet` change.
-            let Self {
-                names: lhs_names,
-                callsite: lhs_callsite,
-            } = self;
 
-            let Self {
-                names: rhs_names,
-                callsite: rhs_callsite,
-            } = &other;
 
-            // Check callsite equality first, as it is probably cheaper to do
-            // than str equality.
-            lhs_callsite == rhs_callsite && lhs_names == rhs_names
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl Iter =====
@@ -1093,31 +1093,31 @@ impl ValueSet<'_> {
     ///
     /// [visitor]: Visit
     /// [`ValueSet::record()`]: ValueSet::record()
-    pub fn len(&self) -> usize {
-        match self.values {
-            Values::Explicit(values) => {
-                let my_callsite = self.callsite();
-                values
-                    .iter()
-                    .filter(|(field, _)| field.callsite() == my_callsite)
-                    .count()
-            }
-            Values::All(values) => values.len(),
-        }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if this `ValueSet` contains a value for the given `Field`.
-    pub(crate) fn contains(&self, field: &Field) -> bool {
-        if field.callsite() != self.callsite() {
-            return false;
-        }
-        match self.values {
-            Values::Explicit(values) => values
-                .iter()
-                .any(|(key, val)| *key == field && val.is_some()),
-            Values::All(values) => values[field.i].is_some(),
-        }
-    }
+    pub(crate) fn contains(&self, field: &Field) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if this `ValueSet` contains _no_ values.
     pub fn is_empty(&self) -> bool {
@@ -1146,11 +1146,11 @@ impl fmt::Debug for ValueSet<'_> {
 }
 
 impl fmt::Display for ValueSet<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut s = f.debug_map();
-        self.record(&mut s);
-        s.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 // ===== impl ValidLen =====

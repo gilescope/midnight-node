@@ -20,45 +20,45 @@ impl<const LIMBS: usize> DynResidue<LIMBS> {
 
 impl<const LIMBS: usize> Add<&DynResidue<LIMBS>> for &DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
-    fn add(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        debug_assert_eq!(self.residue_params, rhs.residue_params);
-        self.add(rhs)
-    }
+    fn add(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Add<DynResidue<LIMBS>> for &DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn add(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        self + &rhs
-    }
+    fn add(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Add<&DynResidue<LIMBS>> for DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn add(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        &self + rhs
-    }
+    fn add(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Add<DynResidue<LIMBS>> for DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
-    fn add(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        &self + &rhs
-    }
+    fn add(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign<&DynResidue<LIMBS>> for DynResidue<LIMBS> {
-    fn add_assign(&mut self, rhs: &DynResidue<LIMBS>) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: &DynResidue<LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> AddAssign<DynResidue<LIMBS>> for DynResidue<LIMBS> {
-    fn add_assign(&mut self, rhs: DynResidue<LIMBS>) {
-        *self += &rhs;
-    }
+    fn add_assign(&mut self, rhs: DynResidue<LIMBS>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

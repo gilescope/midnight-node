@@ -106,7 +106,7 @@ features = ["getrandom"]
 [dependencies.reqwest]
 version = "0.12"
 features = [
-    "rustls-tls-native-roots",
+    "rustls-tls-webpki-roots",
     "stream",
 ]
 default-features = false

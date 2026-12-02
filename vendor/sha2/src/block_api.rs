@@ -152,11 +152,11 @@ impl BufferKindUser for Sha512VarCore {
 
 impl UpdateCore for Sha512VarCore {
     #[inline]
-    fn update_blocks(&mut self, blocks: &[Block<Self>]) {
-        self.block_len += blocks.len() as u128;
-        let blocks = Array::cast_slice_to_core(blocks);
-        compress512(&mut self.state, blocks);
-    }
+    fn update_blocks(&mut self, blocks: &[Block<Self>]) { unreachable!() 
+
+
+
+}
 }
 
 impl OutputSizeUser for Sha512VarCore {
@@ -167,28 +167,28 @@ impl VariableOutputCore for Sha512VarCore {
     const TRUNC_SIDE: TruncSide = TruncSide::Left;
 
     #[inline]
-    fn new(output_size: usize) -> Result<Self, InvalidOutputSize> {
-        let state = match output_size {
-            28 => consts::H512_224,
-            32 => consts::H512_256,
-            48 => consts::H512_384,
-            64 => consts::H512_512,
-            _ => return Err(InvalidOutputSize),
-        };
-        let block_len = 0;
-        Ok(Self { state, block_len })
-    }
+    fn new(output_size: usize) -> Result<Self, InvalidOutputSize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn finalize_variable_core(&mut self, buffer: &mut Buffer<Self>, out: &mut Output<Self>) {
-        let bs = Self::BlockSize::U64 as u128;
-        let bit_len = 8 * (buffer.get_pos() as u128 + bs * self.block_len);
-        buffer.len128_padding_be(bit_len, |b| compress512(&mut self.state, &[b.0]));
+    fn finalize_variable_core(&mut self, buffer: &mut Buffer<Self>, out: &mut Output<Self>) { unreachable!() 
 
-        for (chunk, v) in out.chunks_exact_mut(8).zip(self.state.iter()) {
-            chunk.copy_from_slice(&v.to_be_bytes());
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl AlgorithmName for Sha512VarCore {
@@ -206,14 +206,14 @@ impl fmt::Debug for Sha512VarCore {
 }
 
 impl Drop for Sha512VarCore {
-    fn drop(&mut self) {
-        #[cfg(feature = "zeroize")]
-        {
-            use digest::zeroize::Zeroize;
-            self.state.zeroize();
-            self.block_len.zeroize();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 #[cfg(feature = "zeroize")]
 impl digest::zeroize::ZeroizeOnDrop for Sha512VarCore {}

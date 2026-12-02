@@ -72,11 +72,11 @@ impl FieldElement5x52 {
     /// Returns None if the byte array does not contain a big-endian integer in the range
     /// [0, p).
     #[inline]
-    pub fn from_bytes(bytes: &FieldBytes) -> CtOption<Self> {
-        let res = Self::from_bytes_unchecked(bytes.as_ref());
-        let overflow = res.get_overflow();
-        CtOption::new(res, !overflow)
-    }
+    pub fn from_bytes(bytes: &FieldBytes) -> CtOption<Self> { unreachable!() 
+
+
+
+}
 
     pub const fn from_u64(val: u64) -> Self {
         let w0 = val & 0xFFFFFFFFFFFFF;
@@ -198,39 +198,39 @@ impl FieldElement5x52 {
     }
 
     /// Checks if the field element becomes zero if normalized.
-    pub fn normalizes_to_zero(&self) -> Choice {
-        let res = self.normalize_weak();
+    pub fn normalizes_to_zero(&self) -> Choice { unreachable!() 
 
-        let t0 = res.0[0];
-        let t1 = res.0[1];
-        let t2 = res.0[2];
-        let t3 = res.0[3];
-        let t4 = res.0[4];
 
-        // z0 tracks a possible raw value of 0, z1 tracks a possible raw value of the modulus
-        let z0 = t0 | t1 | t2 | t3 | t4;
-        let z1 = (t0 ^ 0x1000003D0u64) & t1 & t2 & t3 & (t4 ^ 0xF000000000000u64);
 
-        Choice::from(((z0 == 0) | (z1 == 0xFFFFFFFFFFFFFu64)) as u8)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Determine if this `FieldElement5x52` is zero.
     ///
     /// # Returns
     ///
     /// If zero, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_zero(&self) -> Choice {
-        Choice::from(((self.0[0] | self.0[1] | self.0[2] | self.0[3] | self.0[4]) == 0) as u8)
-    }
+    pub fn is_zero(&self) -> Choice { unreachable!() 
+
+}
 
     /// Determine if this `FieldElement5x52` is odd in the SEC1 sense: `self mod 2 == 1`.
     ///
     /// # Returns
     ///
     /// If odd, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_odd(&self) -> Choice {
-        (self.0[0] as u8 & 1).into()
-    }
+    pub fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     /// The maximum number `m` for which `0xFFFFFFFFFFFFF * 2 * (m + 1) < 2^64`
     #[cfg(debug_assertions)]
@@ -451,15 +451,15 @@ impl FieldElement5x52 {
     /// Returns self * self
     /// Brings the magnitude to 1 (but doesn't normalize the result).
     /// The magnitudes of arguments should be <= 8.
-    pub fn square(&self) -> Self {
-        self.mul_inner(self)
-    }
+    pub fn square(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for FieldElement5x52 {
-    fn default() -> Self {
-        Self::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for FieldElement5x52 {
@@ -480,19 +480,19 @@ impl ConditionallySelectable for FieldElement5x52 {
 }
 
 impl ConstantTimeEq for FieldElement5x52 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0[0].ct_eq(&other.0[0])
-            & self.0[1].ct_eq(&other.0[1])
-            & self.0[2].ct_eq(&other.0[2])
-            & self.0[3].ct_eq(&other.0[3])
-            & self.0[4].ct_eq(&other.0[4])
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Zeroize for FieldElement5x52 {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

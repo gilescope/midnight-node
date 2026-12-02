@@ -146,9 +146,9 @@ pub type EncodedPoint = elliptic_curve::sec1::EncodedPoint<NistP256>;
 pub type FieldBytes = elliptic_curve::FieldBytes<NistP256>;
 
 impl FieldBytesEncoding<NistP256> for U256 {
-    fn decode_field_bytes(field_bytes: &FieldBytes) -> Self {
-        U256::from_be_byte_array(*field_bytes)
-    }
+    fn decode_field_bytes(field_bytes: &FieldBytes) -> Self { unreachable!() 
+
+}
 
     fn encode_field_bytes(&self) -> FieldBytes {
         self.to_be_byte_array()

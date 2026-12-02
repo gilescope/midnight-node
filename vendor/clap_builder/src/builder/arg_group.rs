@@ -312,10 +312,10 @@ impl ArgGroup {
     /// [`Command`]: crate::Command
     #[inline]
     #[must_use]
-    pub fn required(mut self, yes: bool) -> Self {
-        self.required = yes;
-        self
-    }
+    pub fn required(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Specify an argument or group that must be present when this group is.
     ///

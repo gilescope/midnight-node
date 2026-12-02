@@ -119,23 +119,23 @@ where
   }
 
   #[inline]
-  fn clone_from(&mut self, o: &Self) {
-    let iter = self
-      .data
-      .as_slice_mut()
-      .iter_mut()
-      .zip(o.data.as_slice())
-      .take(self.len.max(o.len) as usize);
-    for (dst, src) in iter {
-      dst.clone_from(src)
-    }
-    if let Some(to_drop) =
-      self.data.as_slice_mut().get_mut((o.len as usize)..(self.len as usize))
-    {
-      to_drop.iter_mut().for_each(|x| drop(core::mem::take(x)));
-    }
-    self.len = o.len;
-  }
+  fn clone_from(&mut self, o: &Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A> Copy for ArrayVec<A>
@@ -191,13 +191,13 @@ where
   fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
   where
     S: Serializer,
-  {
-    let mut seq = serializer.serialize_seq(Some(self.len()))?;
-    for element in self.iter() {
-      seq.serialize_element(element)?;
-    }
-    seq.end()
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -209,9 +209,9 @@ where
   fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
   where
     D: Deserializer<'de>,
-  {
-    deserializer.deserialize_seq(ArrayVecVisitor(PhantomData))
-  }
+  { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "borsh")]
@@ -222,13 +222,13 @@ where
 {
   fn serialize<W: borsh::io::Write>(
     &self, writer: &mut W,
-  ) -> borsh::io::Result<()> {
-    <usize as borsh::BorshSerialize>::serialize(&self.len(), writer)?;
-    for elem in self.iter() {
-      <<A as Array>::Item as borsh::BorshSerialize>::serialize(elem, writer)?;
-    }
-    Ok(())
-  }
+  ) -> borsh::io::Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "borsh")]
@@ -239,26 +239,26 @@ where
 {
   fn deserialize_reader<R: borsh::io::Read>(
     reader: &mut R,
-  ) -> borsh::io::Result<Self> {
-    let len = <usize as borsh::BorshDeserialize>::deserialize_reader(reader)?;
-    let mut new_arrayvec = Self::default();
+  ) -> borsh::io::Result<Self> { unreachable!() 
 
-    for idx in 0..len {
-      let value =
-        <<A as Array>::Item as borsh::BorshDeserialize>::deserialize_reader(
-          reader,
-        )?;
-      if idx >= new_arrayvec.capacity() {
-        return Err(borsh::io::Error::new(
-          borsh::io::ErrorKind::InvalidData,
-          "invalid ArrayVec length",
-        ));
-      }
-      new_arrayvec.push(value)
-    }
 
-    Ok(new_arrayvec)
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -268,23 +268,23 @@ where
   A: Array,
   A::Item: arbitrary::Arbitrary<'a>,
 {
-  fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-    let max_len = A::CAPACITY.min(u16::MAX as usize) as u16;
-    let len = u.int_in_range::<u16>(0..=max_len)?;
-    let mut self_: Self = Default::default();
-    for _ in 0..len {
-      self_.push(u.arbitrary()?);
-    }
-    Ok(self_)
-  }
+  fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-  fn size_hint(depth: usize) -> (usize, Option<usize>) {
-    arbitrary::size_hint::recursion_guard(depth, |depth| {
-      let max_len = A::CAPACITY.min(u16::MAX as usize);
-      let inner = A::Item::size_hint(depth).1;
-      (0, inner.map(|inner| 2 + max_len * inner))
-    })
-  }
+
+
+
+
+
+
+}
+
+  fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A: Array> ArrayVec<A> {
@@ -303,14 +303,14 @@ impl<A: Array> ArrayVec<A> {
   /// assert_eq!(av2, &[][..]);
   /// ```
   #[inline]
-  pub fn append(&mut self, other: &mut Self) {
-    assert!(
-      self.try_append(other).is_none(),
-      "ArrayVec::append> total length {} exceeds capacity {}!",
-      self.len() + other.len(),
-      A::CAPACITY
-    );
-  }
+  pub fn append(&mut self, other: &mut Self) { unreachable!() 
+
+
+
+
+
+
+}
 
   /// Move all values from `other` into this vec.
   /// If appending would overflow the capacity, Some(other) is returned.
@@ -331,21 +331,21 @@ impl<A: Array> ArrayVec<A> {
   #[inline]
   pub fn try_append<'other>(
     &mut self, other: &'other mut Self,
-  ) -> Option<&'other mut Self> {
-    let new_len = self.len() + other.len();
-    if new_len > A::CAPACITY {
-      return Some(other);
-    }
+  ) -> Option<&'other mut Self> { unreachable!() 
 
-    let iter = other.iter_mut().map(core::mem::take);
-    for item in iter {
-      self.push(item);
-    }
 
-    other.set_len(0);
 
-    return None;
-  }
+
+
+
+
+
+
+
+
+
+
+}
 
   /// A `*mut` pointer to the backing array.
   ///
@@ -424,9 +424,9 @@ impl<A: Array> ArrayVec<A> {
   pub fn drain<R>(&mut self, range: R) -> ArrayVecDrain<'_, A::Item>
   where
     R: RangeBounds<usize>,
-  {
-    ArrayVecDrain::new(self, range)
-  }
+  { unreachable!() 
+
+}
 
   /// Returns the inner array of the `ArrayVec`.
   ///
@@ -454,9 +454,9 @@ impl<A: Array> ArrayVec<A> {
   /// assert_eq!(inner, [1, 2, 3, 1, 2, 3, 1, 2, 3, 1]);
   /// ```
   #[inline]
-  pub fn into_inner(self) -> A {
-    self.data
-  }
+  pub fn into_inner(self) -> A { unreachable!() 
+
+}
 
   /// Clone each element of the slice into this `ArrayVec`.
   ///
@@ -540,16 +540,16 @@ impl<A: Array> ArrayVec<A> {
   #[inline]
   #[must_use]
   #[allow(clippy::match_wild_err_arm)]
-  pub fn from_array_len(data: A, len: usize) -> Self {
-    match Self::try_from_array_len(data, len) {
-      Ok(out) => out,
-      Err(_) => panic!(
-        "ArrayVec::from_array_len> length {} exceeds capacity {}!",
-        len,
-        A::CAPACITY
-      ),
-    }
-  }
+  pub fn from_array_len(data: A, len: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
   /// Inserts an item at the position given, moving all following elements +1
   /// index.
@@ -568,10 +568,10 @@ impl<A: Array> ArrayVec<A> {
   /// assert_eq!(av.as_slice(), &[1, 4, 2, 3, 5]);
   /// ```
   #[inline]
-  pub fn insert(&mut self, index: usize, item: A::Item) {
-    let x = self.try_insert(index, item);
-    assert!(x.is_none(), "ArrayVec::insert> capacity overflow!");
-  }
+  pub fn insert(&mut self, index: usize, item: A::Item) { unreachable!() 
+
+
+}
 
   /// Tries to insert an item at the position given, moving all following
   /// elements +1 index.
@@ -592,34 +592,34 @@ impl<A: Array> ArrayVec<A> {
   #[inline]
   pub fn try_insert(
     &mut self, index: usize, mut item: A::Item,
-  ) -> Option<A::Item> {
-    assert!(
-      index <= self.len as usize,
-      "ArrayVec::try_insert> index {} is out of bounds {}",
-      index,
-      self.len
-    );
+  ) -> Option<A::Item> { unreachable!() 
 
-    // A previous implementation used self.try_push and slice::rotate_right
-    // rotate_right and rotate_left generate a huge amount of code and fail to
-    // inline; calling them here incurs the cost of all the cases they
-    // handle even though we're rotating a usually-small array by a constant
-    // 1 offset. This swap-based implementation benchmarks much better for
-    // small array lengths in particular.
 
-    if (self.len as usize) < A::CAPACITY {
-      self.len += 1;
-    } else {
-      return Some(item);
-    }
 
-    let target = &mut self.as_mut_slice()[index..];
-    #[allow(clippy::needless_range_loop)]
-    for i in 0..target.len() {
-      core::mem::swap(&mut item, &mut target[i]);
-    }
-    return None;
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Checks if the length is 0.
   #[inline(always)]
@@ -663,16 +663,16 @@ impl<A: Array> ArrayVec<A> {
   /// assert_eq!(av.pop(), None);
   /// ```
   #[inline]
-  pub fn pop(&mut self) -> Option<A::Item> {
-    if self.len > 0 {
-      self.len -= 1;
-      let out =
-        core::mem::take(&mut self.data.as_slice_mut()[self.len as usize]);
-      Some(out)
-    } else {
-      None
-    }
-  }
+  pub fn pop(&mut self) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
   /// Place an element onto the end of the vec.
   ///
@@ -740,23 +740,23 @@ impl<A: Array> ArrayVec<A> {
   /// assert_eq!(&av[..], [1, 3]);
   /// ```
   #[inline]
-  pub fn remove(&mut self, index: usize) -> A::Item {
-    let targets: &mut [A::Item] = &mut self.deref_mut()[index..];
-    let item = core::mem::take(&mut targets[0]);
+  pub fn remove(&mut self, index: usize) -> A::Item { unreachable!() 
 
-    // A previous implementation used rotate_left
-    // rotate_right and rotate_left generate a huge amount of code and fail to
-    // inline; calling them here incurs the cost of all the cases they
-    // handle even though we're rotating a usually-small array by a constant
-    // 1 offset. This swap-based implementation benchmarks much better for
-    // small array lengths in particular.
 
-    for i in 0..targets.len() - 1 {
-      targets.swap(i, i + 1);
-    }
-    self.len -= 1;
-    item
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// As [`resize_with`](ArrayVec::resize_with)
   /// and it clones the value as the closure.
@@ -778,9 +778,9 @@ impl<A: Array> ArrayVec<A> {
   pub fn resize(&mut self, new_len: usize, new_val: A::Item)
   where
     A::Item: Clone,
-  {
-    self.resize_with(new_len, || new_val.clone())
-  }
+  { unreachable!() 
+
+}
 
   /// Resize the vec to the new length.
   ///
@@ -807,16 +807,16 @@ impl<A: Array> ArrayVec<A> {
   #[inline]
   pub fn resize_with<F: FnMut() -> A::Item>(
     &mut self, new_len: usize, mut f: F,
-  ) {
-    match new_len.checked_sub(self.len as usize) {
-      None => self.truncate(new_len),
-      Some(new_elements) => {
-        for _ in 0..new_elements {
-          self.push(f());
-        }
-      }
-    }
-  }
+  ) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
   /// Walk the vec and keep only the elements that pass the predicate given.
   ///
@@ -830,41 +830,41 @@ impl<A: Array> ArrayVec<A> {
   /// assert_eq!(&av[..], [2, 4]);
   /// ```
   #[inline]
-  pub fn retain<F: FnMut(&A::Item) -> bool>(&mut self, mut acceptable: F) {
-    // Drop guard to contain exactly the remaining elements when the test
-    // panics.
-    struct JoinOnDrop<'vec, Item> {
-      items: &'vec mut [Item],
-      done_end: usize,
-      // Start of tail relative to `done_end`.
-      tail_start: usize,
-    }
+  pub fn retain<F: FnMut(&A::Item) -> bool>(&mut self, mut acceptable: F) { unreachable!() 
 
-    impl<Item> Drop for JoinOnDrop<'_, Item> {
-      fn drop(&mut self) {
-        self.items[self.done_end..].rotate_left(self.tail_start);
-      }
-    }
 
-    let mut rest = JoinOnDrop {
-      items: &mut self.data.as_slice_mut()[..self.len as usize],
-      done_end: 0,
-      tail_start: 0,
-    };
 
-    let len = self.len as usize;
-    for idx in 0..len {
-      // Loop start invariant: idx = rest.done_end + rest.tail_start
-      if !acceptable(&rest.items[idx]) {
-        let _ = core::mem::take(&mut rest.items[idx]);
-        self.len -= 1;
-        rest.tail_start += 1;
-      } else {
-        rest.items.swap(rest.done_end, idx);
-        rest.done_end += 1;
-      }
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Retains only the elements specified by the predicate, passing a mutable
   /// reference to it.
@@ -887,41 +887,41 @@ impl<A: Array> ArrayVec<A> {
   pub fn retain_mut<F>(&mut self, mut acceptable: F)
   where
     F: FnMut(&mut A::Item) -> bool,
-  {
-    // Drop guard to contain exactly the remaining elements when the test
-    // panics.
-    struct JoinOnDrop<'vec, Item> {
-      items: &'vec mut [Item],
-      done_end: usize,
-      // Start of tail relative to `done_end`.
-      tail_start: usize,
-    }
+  { unreachable!() 
 
-    impl<Item> Drop for JoinOnDrop<'_, Item> {
-      fn drop(&mut self) {
-        self.items[self.done_end..].rotate_left(self.tail_start);
-      }
-    }
 
-    let mut rest = JoinOnDrop {
-      items: &mut self.data.as_slice_mut()[..self.len as usize],
-      done_end: 0,
-      tail_start: 0,
-    };
 
-    let len = self.len as usize;
-    for idx in 0..len {
-      // Loop start invariant: idx = rest.done_end + rest.tail_start
-      if !acceptable(&mut rest.items[idx]) {
-        let _ = core::mem::take(&mut rest.items[idx]);
-        self.len -= 1;
-        rest.tail_start += 1;
-      } else {
-        rest.items.swap(rest.done_end, idx);
-        rest.done_end += 1;
-      }
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Forces the length of the vector to `new_len`.
   ///
@@ -971,25 +971,25 @@ impl<A: Array> ArrayVec<A> {
   /// assert_eq!(&av2[..], [2, 3]);
   /// ```
   #[inline]
-  pub fn split_off(&mut self, at: usize) -> Self {
-    // FIXME: should this just use drain into the output?
-    if at > self.len() {
-      panic!(
-        "ArrayVec::split_off> at value {} exceeds length of {}",
-        at, self.len
-      );
-    }
-    let mut new = Self::default();
-    let moves = &mut self.as_mut_slice()[at..];
-    let split_len = moves.len();
-    let targets = &mut new.data.as_slice_mut()[..split_len];
-    moves.swap_with_slice(targets);
+  pub fn split_off(&mut self, at: usize) -> Self { unreachable!() 
 
-    /* moves.len() <= u16::MAX, so these are surely in u16 range */
-    new.len = split_len as u16;
-    self.len = at as u16;
-    new
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Creates a splicing iterator that removes the specified range in the
   /// vector, yields the removed items, and replaces them with elements from
@@ -1024,38 +1024,38 @@ impl<A: Array> ArrayVec<A> {
   where
     R: RangeBounds<usize>,
     I: IntoIterator<Item = A::Item>,
-  {
-    use core::ops::Bound;
-    let start = match range.start_bound() {
-      Bound::Included(x) => *x,
-      Bound::Excluded(x) => x.saturating_add(1),
-      Bound::Unbounded => 0,
-    };
-    let end = match range.end_bound() {
-      Bound::Included(x) => x.saturating_add(1),
-      Bound::Excluded(x) => *x,
-      Bound::Unbounded => self.len(),
-    };
-    assert!(
-      start <= end,
-      "ArrayVec::splice> Illegal range, {} to {}",
-      start,
-      end
-    );
-    assert!(
-      end <= self.len(),
-      "ArrayVec::splice> Range ends at {} but length is only {}!",
-      end,
-      self.len()
-    );
+  { unreachable!() 
 
-    ArrayVecSplice {
-      removal_start: start,
-      removal_end: end,
-      parent: self,
-      replacement: replacement.into_iter().fuse(),
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Remove an element, swapping the end of the vec into its place.
   ///
@@ -1074,20 +1074,20 @@ impl<A: Array> ArrayVec<A> {
   /// assert_eq!(&av[..], ["quack", "zap"]);
   /// ```
   #[inline]
-  pub fn swap_remove(&mut self, index: usize) -> A::Item {
-    assert!(
-      index < self.len(),
-      "ArrayVec::swap_remove> index {} is out of bounds {}",
-      index,
-      self.len
-    );
-    if index == self.len() - 1 {
-      self.pop().unwrap()
-    } else {
-      let i = self.pop().unwrap();
-      replace(&mut self[index], i)
-    }
-  }
+  pub fn swap_remove(&mut self, index: usize) -> A::Item { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Reduces the vec's length to the given value.
   ///
@@ -1292,33 +1292,33 @@ impl<'p, A: Array, I: Iterator<Item = A::Item>> Iterator
   type Item = A::Item;
 
   #[inline]
-  fn next(&mut self) -> Option<A::Item> {
-    if self.removal_start < self.removal_end {
-      match self.replacement.next() {
-        Some(replacement) => {
-          let removed = core::mem::replace(
-            &mut self.parent[self.removal_start],
-            replacement,
-          );
-          self.removal_start += 1;
-          Some(removed)
-        }
-        None => {
-          let removed = self.parent.remove(self.removal_start);
-          self.removal_end -= 1;
-          Some(removed)
-        }
-      }
-    } else {
-      None
-    }
-  }
+  fn next(&mut self) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   #[inline]
-  fn size_hint(&self) -> (usize, Option<usize>) {
-    let len = self.len();
-    (len, Some(len))
-  }
+  fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'p, A, I> ExactSizeIterator for ArrayVecSplice<'p, A, I>
@@ -1327,9 +1327,9 @@ where
   I: Iterator<Item = A::Item>,
 {
   #[inline]
-  fn len(&self) -> usize {
-    self.removal_end - self.removal_start
-  }
+  fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'p, A, I> FusedIterator for ArrayVecSplice<'p, A, I>
@@ -1345,43 +1345,43 @@ where
   I: Iterator<Item = A::Item> + DoubleEndedIterator,
 {
   #[inline]
-  fn next_back(&mut self) -> Option<A::Item> {
-    if self.removal_start < self.removal_end {
-      match self.replacement.next_back() {
-        Some(replacement) => {
-          let removed = core::mem::replace(
-            &mut self.parent[self.removal_end - 1],
-            replacement,
-          );
-          self.removal_end -= 1;
-          Some(removed)
-        }
-        None => {
-          let removed = self.parent.remove(self.removal_end - 1);
-          self.removal_end -= 1;
-          Some(removed)
-        }
-      }
-    } else {
-      None
-    }
-  }
+  fn next_back(&mut self) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'p, A: Array, I: Iterator<Item = A::Item>> Drop
   for ArrayVecSplice<'p, A, I>
 {
   #[inline]
-  fn drop(&mut self) {
-    for _ in self.by_ref() {}
+  fn drop(&mut self) { unreachable!() 
 
-    // FIXME: reserve lower bound of size_hint
 
-    for replacement in self.replacement.by_ref() {
-      self.parent.insert(self.removal_end, replacement);
-      self.removal_end += 1;
-    }
-  }
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> AsMut<[A::Item]> for ArrayVec<A> {
@@ -1414,11 +1414,11 @@ impl<A: Array> BorrowMut<[A::Item]> for ArrayVec<A> {
 
 impl<A: Array> Extend<A::Item> for ArrayVec<A> {
   #[inline]
-  fn extend<T: IntoIterator<Item = A::Item>>(&mut self, iter: T) {
-    for t in iter {
-      self.push(t)
-    }
-  }
+  fn extend<T: IntoIterator<Item = A::Item>>(&mut self, iter: T) { unreachable!() 
+
+
+
+}
 }
 
 impl<A: Array> From<A> for ArrayVec<A> {
@@ -1445,9 +1445,9 @@ pub struct TryFromSliceError(());
 
 impl core::fmt::Display for TryFromSliceError {
   #[inline]
-  fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-    f.write_str("could not convert slice to ArrayVec")
-  }
+  fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1484,13 +1484,13 @@ where
 
 impl<A: Array> FromIterator<A::Item> for ArrayVec<A> {
   #[inline]
-  fn from_iter<T: IntoIterator<Item = A::Item>>(iter: T) -> Self {
-    let mut av = Self::default();
-    for i in iter {
-      av.push(i)
-    }
-    av
-  }
+  fn from_iter<T: IntoIterator<Item = A::Item>>(iter: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Iterator for consuming an `ArrayVec` and returning owned elements.
@@ -1504,21 +1504,21 @@ impl<A: Array> ArrayVecIterator<A> {
   /// Returns the remaining items of this iterator as a slice.
   #[inline]
   #[must_use]
-  pub fn as_slice(&self) -> &[A::Item] {
-    &self.data.as_slice()[self.base as usize..self.tail as usize]
-  }
+  pub fn as_slice(&self) -> &[A::Item] { unreachable!() 
+
+}
 }
 impl<A: Array> FusedIterator for ArrayVecIterator<A> {}
 impl<A: Array> Iterator for ArrayVecIterator<A> {
   type Item = A::Item;
   #[inline]
-  fn next(&mut self) -> Option<Self::Item> {
-    let slice =
-      &mut self.data.as_slice_mut()[self.base as usize..self.tail as usize];
-    let itemref = slice.first_mut()?;
-    self.base += 1;
-    return Some(core::mem::take(itemref));
-  }
+  fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
   #[inline(always)]
   fn size_hint(&self) -> (usize, Option<usize>) {
     let s = self.tail - self.base;
@@ -1530,59 +1530,59 @@ impl<A: Array> Iterator for ArrayVecIterator<A> {
     self.size_hint().0
   }
   #[inline]
-  fn last(mut self) -> Option<Self::Item> {
-    self.next_back()
-  }
+  fn last(mut self) -> Option<Self::Item> { unreachable!() 
+
+}
   #[inline]
-  fn nth(&mut self, n: usize) -> Option<A::Item> {
-    let slice = &mut self.data.as_slice_mut();
-    let slice = &mut slice[self.base as usize..self.tail as usize];
+  fn nth(&mut self, n: usize) -> Option<A::Item> { unreachable!() 
 
-    if let Some(x) = slice.get_mut(n) {
-      /* n is in range [0 .. self.tail - self.base) so in u16 range */
-      self.base += n as u16 + 1;
-      return Some(core::mem::take(x));
-    }
 
-    self.base = self.tail;
-    return None;
-  }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> DoubleEndedIterator for ArrayVecIterator<A> {
   #[inline]
-  fn next_back(&mut self) -> Option<Self::Item> {
-    let slice =
-      &mut self.data.as_slice_mut()[self.base as usize..self.tail as usize];
-    let item = slice.last_mut()?;
-    self.tail -= 1;
-    return Some(core::mem::take(item));
-  }
+  fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 
   #[inline]
-  fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-    let base = self.base as usize;
-    let tail = self.tail as usize;
-    let slice = &mut self.data.as_slice_mut()[base..tail];
-    let n = n.saturating_add(1);
+  fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
 
-    if let Some(n) = slice.len().checked_sub(n) {
-      let item = &mut slice[n];
-      /* n is in [0..self.tail - self.base] range, so in u16 range */
-      self.tail = self.base + n as u16;
-      return Some(core::mem::take(item));
-    }
 
-    self.tail = self.base;
-    return None;
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> ExactSizeIterator for ArrayVecIterator<A> {
   #[inline]
-  fn len(&self) -> usize {
-    self.size_hint().0
-  }
+  fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<A: Array> Debug for ArrayVecIterator<A>
@@ -1590,9 +1590,9 @@ where
   A::Item: Debug,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-    f.debug_tuple("ArrayVecIterator").field(&self.as_slice()).finish()
-  }
+  fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
@@ -1601,9 +1601,9 @@ impl<A: Array> defmt::Format for ArrayVecIterator<A>
 where
   A::Item: defmt::Format,
 {
-  fn format(&self, fmt: defmt::Formatter<'_>) {
-    defmt::write!(fmt, "ArrayVecIterator({:?})", self.as_slice())
-  }
+  fn format(&self, fmt: defmt::Formatter<'_>) { unreachable!() 
+
+}
 }
 
 impl<A: Array> IntoIterator for ArrayVec<A> {
@@ -1638,9 +1638,9 @@ where
   A::Item: PartialEq,
 {
   #[inline]
-  fn eq(&self, other: &Self) -> bool {
-    self.as_slice().eq(other.as_slice())
-  }
+  fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl<A: Array> Eq for ArrayVec<A> where A::Item: Eq {}
 
@@ -1649,18 +1649,18 @@ where
   A::Item: PartialOrd,
 {
   #[inline]
-  fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-    self.as_slice().partial_cmp(other.as_slice())
-  }
+  fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 impl<A: Array> Ord for ArrayVec<A>
 where
   A::Item: Ord,
 {
   #[inline]
-  fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-    self.as_slice().cmp(other.as_slice())
-  }
+  fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<A: Array> PartialEq<&A> for ArrayVec<A>
@@ -1668,9 +1668,9 @@ where
   A::Item: PartialEq,
 {
   #[inline]
-  fn eq(&self, other: &&A) -> bool {
-    self.as_slice().eq(other.as_slice())
-  }
+  fn eq(&self, other: &&A) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: Array> PartialEq<&[A::Item]> for ArrayVec<A>
@@ -1678,9 +1678,9 @@ where
   A::Item: PartialEq,
 {
   #[inline]
-  fn eq(&self, other: &&[A::Item]) -> bool {
-    self.as_slice().eq(*other)
-  }
+  fn eq(&self, other: &&[A::Item]) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: Array> Hash for ArrayVec<A>
@@ -1688,25 +1688,25 @@ where
   A::Item: Hash,
 {
   #[inline]
-  fn hash<H: Hasher>(&self, state: &mut H) {
-    self.as_slice().hash(state)
-  }
+  fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "experimental_write_impl")]
 impl<A: Array<Item = u8>> core::fmt::Write for ArrayVec<A> {
-  fn write_str(&mut self, s: &str) -> core::fmt::Result {
-    let my_len = self.len();
-    let str_len = s.as_bytes().len();
-    if my_len + str_len <= A::CAPACITY {
-      let remainder = &mut self.data.as_slice_mut()[my_len..];
-      let target = &mut remainder[..str_len];
-      target.copy_from_slice(s.as_bytes());
-      Ok(())
-    } else {
-      Err(core::fmt::Error)
-    }
-  }
+  fn write_str(&mut self, s: &str) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // // // // // // // //
@@ -1718,22 +1718,22 @@ where
   A::Item: Binary,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Binary::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> Debug for ArrayVec<A>
@@ -1741,9 +1741,9 @@ where
   A::Item: Debug,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    <[A::Item] as Debug>::fmt(self.as_slice(), f)
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
@@ -1752,9 +1752,9 @@ impl<A: Array> defmt::Format for ArrayVec<A>
 where
   A::Item: defmt::Format,
 {
-  fn format(&self, fmt: defmt::Formatter<'_>) {
-    defmt::Format::format(self.as_slice(), fmt)
-  }
+  fn format(&self, fmt: defmt::Formatter<'_>) { unreachable!() 
+
+}
 }
 
 impl<A: Array> Display for ArrayVec<A>
@@ -1762,22 +1762,22 @@ where
   A::Item: Display,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Display::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> LowerExp for ArrayVec<A>
@@ -1785,22 +1785,22 @@ where
   A::Item: LowerExp,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      LowerExp::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> LowerHex for ArrayVec<A>
@@ -1808,22 +1808,22 @@ where
   A::Item: LowerHex,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      LowerHex::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> Octal for ArrayVec<A>
@@ -1831,22 +1831,22 @@ where
   A::Item: Octal,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Octal::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> Pointer for ArrayVec<A>
@@ -1854,22 +1854,22 @@ where
   A::Item: Pointer,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Pointer::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> UpperExp for ArrayVec<A>
@@ -1877,22 +1877,22 @@ where
   A::Item: UpperExp,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      UpperExp::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> UpperHex for ArrayVec<A>
@@ -1900,22 +1900,22 @@ where
   A::Item: UpperHex,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      UpperHex::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1963,15 +1963,15 @@ impl<A: Array> ArrayVec<A> {
   #[cfg(feature = "rustc_1_57")]
   pub fn try_drain_to_vec_and_reserve(
     &mut self, n: usize,
-  ) -> Result<Vec<A::Item>, TryReserveError> {
-    let cap = n + self.len();
-    let mut v = Vec::new();
-    v.try_reserve(cap)?;
-    let iter = self.iter_mut().map(core::mem::take);
-    v.extend(iter);
-    self.set_len(0);
-    return Ok(v);
-  }
+  ) -> Result<Vec<A::Item>, TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
   /// Drains all elements to a Vec
   /// ```
@@ -1982,9 +1982,9 @@ impl<A: Array> ArrayVec<A> {
   /// assert_eq!(v.capacity(), 3);
   /// ```
   #[inline]
-  pub fn drain_to_vec(&mut self) -> Vec<A::Item> {
-    self.drain_to_vec_and_reserve(0)
-  }
+  pub fn drain_to_vec(&mut self) -> Vec<A::Item> { unreachable!() 
+
+}
 
   /// Tries to drain all elements to a Vec.
   ///
@@ -2004,9 +2004,9 @@ impl<A: Array> ArrayVec<A> {
   /// ```
   #[inline]
   #[cfg(feature = "rustc_1_57")]
-  pub fn try_drain_to_vec(&mut self) -> Result<Vec<A::Item>, TryReserveError> {
-    self.try_drain_to_vec_and_reserve(0)
-  }
+  pub fn try_drain_to_vec(&mut self) -> Result<Vec<A::Item>, TryReserveError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -2021,27 +2021,27 @@ where
 
   fn expecting(
     &self, formatter: &mut core::fmt::Formatter,
-  ) -> core::fmt::Result {
-    formatter.write_str("a sequence")
-  }
+  ) -> core::fmt::Result { unreachable!() 
+
+}
 
   fn visit_seq<S>(self, mut seq: S) -> Result<Self::Value, S::Error>
   where
     S: SeqAccess<'de>,
-  {
-    let mut new_arrayvec: ArrayVec<A> = Default::default();
+  { unreachable!() 
 
-    let mut idx = 0usize;
-    while let Some(value) = seq.next_element()? {
-      if new_arrayvec.len() >= new_arrayvec.capacity() {
-        return Err(DeserializeError::invalid_length(idx, &self));
-      }
-      new_arrayvec.push(value);
-      idx = idx + 1;
-    }
 
-    Ok(new_arrayvec)
-  }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

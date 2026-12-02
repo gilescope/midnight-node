@@ -194,9 +194,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn deref_mut(&mut self) -> &mut Self::Target {
-		self.as_mut_bitslice()
-	}
+	fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<A, O, Idx> Index<Idx> for BitArray<A, O>

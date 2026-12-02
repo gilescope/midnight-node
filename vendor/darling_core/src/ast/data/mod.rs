@@ -1,7 +1,7 @@
 use std::{slice, vec};
 
 use proc_macro2::{Span, TokenStream};
-use quote::ToTokens;
+use quote::{quote, quote_spanned, ToTokens};
 use syn::spanned::Spanned;
 
 use crate::usage::{
@@ -91,12 +91,12 @@ impl<V, F> Data<V, F> {
 }
 
     /// Consumes the `Data`, returning `Fields<F>` if it was a struct.
-    pub fn take_struct(self) -> Option<Fields<F>> { unreachable!() 
-
-
-
-
-}
+    pub fn take_struct(self) -> Option<Fields<F>> {
+        match self {
+            Data::Enum(_) => None,
+            Data::Struct(f) => Some(f),
+        }
+    }
 
     /// Consumes the `Data`, returning `Vec<V>` if it was an enum.
     pub fn take_enum(self) -> Option<Vec<V>> { unreachable!() 
@@ -122,25 +122,25 @@ impl<V, F> Data<V, F> {
 
 impl<V: FromVariant, F: FromField> Data<V, F> {
     /// Attempt to convert from a `syn::Data` instance.
-    pub fn try_from(body: &syn::Data) -> Result<Self> { unreachable!() 
+    pub fn try_from(body: &syn::Data) -> Result<Self> {
+        match *body {
+            syn::Data::Enum(ref data) => {
+                let mut errors = Error::accumulator();
+                let items = data
+                    .variants
+                    .iter()
+                    .filter_map(|v| errors.handle(FromVariant::from_variant(v)))
+                    .collect();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+                errors.finish_with(Data::Enum(items))
+            }
+            syn::Data::Struct(ref data) => Ok(Data::Struct(Fields::try_from(&data.fields)?)),
+            // This deliberately doesn't set a span on the error message, as the error is most useful if
+            // applied to the call site of the offending macro. Given that the message is very generic,
+            // putting it on the union keyword ends up being confusing.
+            syn::Data::Union(_) => Err(Error::custom("Unions are not supported")),
+        }
+    }
 }
 
 impl<V: UsesTypeParams, F: UsesTypeParams> UsesTypeParams for Data<V, F> {
@@ -190,12 +190,12 @@ impl<T> Fields<T> {
     }
 
     /// Adds a [`Span`] to [`Fields`].
-    pub fn with_span(mut self, span: Span) -> Self { unreachable!() 
-
-
-
-
-}
+    pub fn with_span(mut self, span: Span) -> Self {
+        if self.span.is_none() {
+            self.span = Some(span);
+        }
+        self
+    }
 
     pub fn empty_from(vd: &syn::Fields) -> Self {
         Self::new(vd.into(), Vec::new())
@@ -261,39 +261,39 @@ impl<T> Fields<T> {
 }
 
 impl<F: FromField> Fields<F> {
-    pub fn try_from(fields: &syn::Fields) -> Result<Self> { unreachable!() 
+    pub fn try_from(fields: &syn::Fields) -> Result<Self> {
+        let mut errors = Error::accumulator();
+        let items = {
+            match &fields {
+                syn::Fields::Named(fields) => fields
+                    .named
+                    .iter()
+                    .filter_map(|field| {
+                        errors.handle(FromField::from_field(field).map_err(|err| {
+                            // There should always be an ident here, since this is a collection
+                            // of named fields, but `syn` doesn't prevent someone from manually
+                            // constructing an invalid collection so a guard is still warranted.
+                            if let Some(ident) = &field.ident {
+                                err.at(ident)
+                            } else {
+                                err
+                            }
+                        }))
+                    })
+                    .collect(),
+                syn::Fields::Unnamed(fields) => fields
+                    .unnamed
+                    .iter()
+                    .filter_map(|field| errors.handle(FromField::from_field(field)))
+                    .collect(),
+                syn::Fields::Unit => vec![],
+            }
+        };
 
+        errors.finish()?;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        Ok(Self::new(fields.into(), items).with_span(fields.span()))
+    }
 }
 
 impl<T: ToTokens> ToTokens for Fields<T> {
@@ -341,9 +341,9 @@ impl<T> IntoIterator for Fields<T> {
 }
 
 impl<T> From<Style> for Fields<T> {
-    fn from(style: Style) -> Self { unreachable!() 
-
-}
+    fn from(style: Style) -> Self {
+        Self::new(style, Vec::new())
+    }
 }
 
 impl<T, U: Into<Vec<T>>> From<(Style, U)> for Fields<T> {
@@ -392,10 +392,10 @@ impl Style {
         self == Style::Struct
     }
 
-    
+    /// Creates a new `Fields` of the specified style with the passed-in fields.
+    fn with_fields<T, U: Into<Vec<T>>>(self, fields: U) -> Fields<T> { unreachable!() 
 
-
-
+}
 }
 
 impl From<syn::Fields> for Style {

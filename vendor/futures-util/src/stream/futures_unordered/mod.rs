@@ -66,17 +66,17 @@ unsafe impl<Fut: Send + Sync> Sync for FuturesUnordered<Fut> {}
 impl<Fut> Unpin for FuturesUnordered<Fut> {}
 
 impl Spawn for FuturesUnordered<FutureObj<'_, ()>> {
-    fn spawn_obj(&self, future_obj: FutureObj<'static, ()>) -> Result<(), SpawnError> {
-        self.push(future_obj);
-        Ok(())
-    }
+    fn spawn_obj(&self, future_obj: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
+
+
+}
 }
 
 impl LocalSpawn for FuturesUnordered<LocalFutureObj<'_, ()>> {
-    fn spawn_local_obj(&self, future_obj: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> {
-        self.push(future_obj);
-        Ok(())
-    }
+    fn spawn_local_obj(&self, future_obj: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
+
+
+}
 }
 
 // FuturesUnordered is implemented using two linked lists. One which links all
@@ -553,23 +553,23 @@ impl<Fut: Future> Stream for FuturesUnordered<Fut> {
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.len();
-        (len, Some(len))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<Fut> Debug for FuturesUnordered<Fut> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "FuturesUnordered {{ ... }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Fut> FuturesUnordered<Fut> {
     /// Clears the set, removing all futures.
-    pub fn clear(&mut self) {
-        *self = Self::new();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<Fut> Drop for FuturesUnordered<Fut> {
@@ -615,32 +615,32 @@ impl<'a, Fut: Unpin> IntoIterator for &'a FuturesUnordered<Fut> {
     type Item = &'a Fut;
     type IntoIter = Iter<'a, Fut>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, Fut: Unpin> IntoIterator for &'a mut FuturesUnordered<Fut> {
     type Item = &'a mut Fut;
     type IntoIter = IterMut<'a, Fut>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<Fut: Unpin> IntoIterator for FuturesUnordered<Fut> {
     type Item = Fut;
     type IntoIter = IntoIter<Fut>;
 
-    fn into_iter(mut self) -> Self::IntoIter {
-        // `head_all` can be accessed directly and we don't need to spin on
-        // `Task::next_all` since we have exclusive access to the set.
-        let task = *self.head_all.get_mut();
-        let len = if task.is_null() { 0 } else { unsafe { *(*task).len_all.get() } };
+    fn into_iter(mut self) -> Self::IntoIter { unreachable!() 
 
-        IntoIter { len, inner: self }
-    }
+
+
+
+
+
+}
 }
 
 impl<Fut> FromIterator<Fut> for FuturesUnordered<Fut> {
@@ -666,9 +666,9 @@ impl<Fut> Extend<Fut> for FuturesUnordered<Fut> {
     fn extend<I>(&mut self, iter: I)
     where
         I: IntoIterator<Item = Fut>,
-    {
-        for item in iter {
-            self.push(item);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }

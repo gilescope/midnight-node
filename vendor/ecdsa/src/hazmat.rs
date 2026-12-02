@@ -56,38 +56,38 @@ pub fn sign_prehashed<C>(
 ) -> Result<(Signature<C>, RecoveryId)>
 where
     C: EcdsaCurve + CurveArithmetic,
-{
-    // Reduce message hash into an element of the scalar field for `C`.
-    let z = bytes2scalar::<C>(z);
+{ unreachable!() 
 
-    // Compute scalar inversion of 𝑘.
-    let k_inv = k.invert();
 
-    // Compute 𝑹 = 𝑘×𝑮.
-    let R = ProjectivePoint::<C>::mul_by_generator(k).to_affine();
 
-    // Lift x-coordinate of 𝑹 (element of base field) into a serialized big
-    // integer, then reduce it into an element of the scalar field.
-    let r = bytes2scalar::<C>(&R.x());
 
-    // Compute 𝒔 as a signature over 𝒓 and 𝒛.
-    let s = *k_inv * (z + (r * d.as_ref()));
 
-    // NOTE: `Signature::from_scalars` checks that both `r` and `s` are non-zero.
-    let mut signature = Signature::from_scalars(r, s)?;
 
-    // Compute recovery ID.
-    let x_is_reduced = r.to_repr() != R.x();
-    let y_is_odd = R.y_is_odd();
-    let mut recovery_id = RecoveryId::new(y_is_odd.into(), x_is_reduced);
 
-    // Apply low-S normalization if the curve is configured for it
-    if C::NORMALIZE_S {
-        recovery_id.0 ^= s.is_high().unwrap_u8();
-        signature = signature.normalize_s();
-    }
 
-    Ok((signature, recovery_id))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Try to sign the given message digest deterministically using the method
@@ -107,20 +107,20 @@ pub fn sign_prehashed_rfc6979<C, D>(
 where
     C: EcdsaCurve + CurveArithmetic,
     D: Digest + BlockSizeUser,
-{
-    let order = C::ORDER;
-    let mut kgen = rfc6979::KGenerator::<D, C::Uint>::new(&d.to_repr(), z, ad, &order);
+{ unreachable!() 
 
-    loop {
-        let mut k_bytes = FieldBytes::<C>::default();
-        kgen.fill_next_k(&mut k_bytes);
 
-        if let Some(k) = NonZeroScalar::<C>::from_repr(k_bytes).into_option() {
-            if let Ok(ret) = sign_prehashed(d, &k, z) {
-                return ret;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Verify the prehashed message against the provided ECDSA signature.

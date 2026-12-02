@@ -11,14 +11,14 @@ impl BitAnd<&BigUint> for &BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn bitand(self, other: &BigUint) -> BigUint {
-        // forward to val-ref, choosing the smaller to clone
-        if self.data.len() <= other.data.len() {
-            self.clone() & other
-        } else {
-            other.clone() & self
-        }
-    }
+    fn bitand(self, other: &BigUint) -> BigUint { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 forward_val_assign!(impl BitAndAssign for BigUint, bitand_assign);
@@ -49,22 +49,22 @@ forward_val_assign!(impl BitOrAssign for BigUint, bitor_assign);
 impl BitOr<&BigUint> for BigUint {
     type Output = BigUint;
 
-    fn bitor(mut self, other: &BigUint) -> BigUint {
-        self |= other;
-        self
-    }
+    fn bitor(mut self, other: &BigUint) -> BigUint { unreachable!() 
+
+
+}
 }
 impl BitOrAssign<&BigUint> for BigUint {
     #[inline]
-    fn bitor_assign(&mut self, other: &BigUint) {
-        for (ai, &bi) in self.data.iter_mut().zip(other.data.iter()) {
-            *ai |= bi;
-        }
-        if other.data.len() > self.data.len() {
-            let extra = &other.data[self.data.len()..];
-            self.data.extend(extra.iter().cloned());
-        }
-    }
+    fn bitor_assign(&mut self, other: &BigUint) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 forward_all_binop_to_val_ref_commutative!(impl BitXor for BigUint, bitxor);
@@ -73,21 +73,21 @@ forward_val_assign!(impl BitXorAssign for BigUint, bitxor_assign);
 impl BitXor<&BigUint> for BigUint {
     type Output = BigUint;
 
-    fn bitxor(mut self, other: &BigUint) -> BigUint {
-        self ^= other;
-        self
-    }
+    fn bitxor(mut self, other: &BigUint) -> BigUint { unreachable!() 
+
+
+}
 }
 impl BitXorAssign<&BigUint> for BigUint {
     #[inline]
-    fn bitxor_assign(&mut self, other: &BigUint) {
-        for (ai, &bi) in self.data.iter_mut().zip(other.data.iter()) {
-            *ai ^= bi;
-        }
-        if other.data.len() > self.data.len() {
-            let extra = &other.data[self.data.len()..];
-            self.data.extend(extra.iter().cloned());
-        }
-        self.normalize();
-    }
+    fn bitxor_assign(&mut self, other: &BigUint) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

@@ -59,7 +59,7 @@ pub mod thread {
 	/// Returns if the current thread is panicking.
 	///
 	/// In wasm this always returns `false`, as we abort on any panic.
-	pub fn panicking() -> bool {
-		false
-	}
+	pub fn panicking() -> bool { unreachable!() 
+
+}
 }

@@ -87,18 +87,18 @@ impl<T: ?Sized> Unique<T> {
     /// (unbound) lifetime is needed, use `&mut *my_ptr.as_ptr()`.
     #[must_use]
     #[inline]
-    pub unsafe fn as_mut(&mut self) -> &mut T {
-        // SAFETY: the caller must guarantee that `self` meets all the
-        // requirements for a mutable reference.
-        unsafe { self.pointer.as_mut() }
-    }
+    pub unsafe fn as_mut(&mut self) -> &mut T { unreachable!() 
+
+
+
+}
 }
 
 impl<T: ?Sized> Clone for Unique<T> {
     #[inline]
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Copy for Unique<T> {}

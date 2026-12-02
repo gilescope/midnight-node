@@ -97,16 +97,16 @@ impl<L> HttpClientBuilder<L> {
 }
 
 	/// Set the maximum size of a response in bytes. Default is 10 MiB.
-	pub fn max_response_size(mut self, size: u32) -> Self {
-		self.max_response_size = size;
-		self
-	}
+	pub fn max_response_size(mut self, size: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Set request timeout (default is 60 seconds).
-	pub fn request_timeout(mut self, timeout: Duration) -> Self {
-		self.request_timeout = timeout;
-		self
-	}
+	pub fn request_timeout(mut self, timeout: Duration) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the maximum number of concurrent requests. Default disabled.
 	pub fn max_concurrent_requests(mut self, max_concurrent_requests: usize) -> Self { unreachable!() 
@@ -242,63 +242,63 @@ where
 	B::Error: Into<BoxError>,
 {
 	/// Build the HTTP client with target to connect to.
-	pub fn build(self, target: impl AsRef<str>) -> Result<HttpClient<S>, Error> {
-		let Self {
-			max_request_size,
-			max_response_size,
-			request_timeout,
-			#[cfg(feature = "tls")]
-			certificate_store,
-			id_kind,
-			headers,
-			max_log_length,
-			service_builder,
-			tcp_no_delay,
-			..
-		} = self;
+	pub fn build(self, target: impl AsRef<str>) -> Result<HttpClient<S>, Error> { unreachable!() 
 
-		let transport = HttpTransportClientBuilder {
-			max_request_size,
-			max_response_size,
-			headers,
-			max_log_length,
-			tcp_no_delay,
-			service_builder,
-			#[cfg(feature = "tls")]
-			certificate_store,
-		}
-		.build(target)
-		.map_err(|e| Error::Transport(e.into()))?;
 
-		let request_guard = self
-			.max_concurrent_requests
-			.map(|max_concurrent_requests| Arc::new(Semaphore::new(max_concurrent_requests)));
 
-		Ok(HttpClient {
-			transport,
-			id_manager: Arc::new(RequestIdManager::new(id_kind)),
-			request_timeout,
-			request_guard,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for HttpClientBuilder<Identity> {
-	fn default() -> Self {
-		Self {
-			max_request_size: TEN_MB_SIZE_BYTES,
-			max_response_size: TEN_MB_SIZE_BYTES,
-			request_timeout: Duration::from_secs(60),
-			#[cfg(feature = "tls")]
-			certificate_store: CertificateStore::Native,
-			id_kind: IdKind::Number,
-			max_log_length: 4096,
-			headers: HeaderMap::new(),
-			service_builder: tower::ServiceBuilder::new(),
-			tcp_no_delay: true,
-			max_concurrent_requests: None,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl HttpClientBuilder<Identity> {

@@ -85,19 +85,19 @@ impl From<MaxSizeReached> for Error {
 }
 
 impl From<status::InvalidStatusCode> for Error {
-    fn from(err: status::InvalidStatusCode) -> Error {
-        Error {
-            inner: ErrorKind::StatusCode(err),
-        }
-    }
+    fn from(err: status::InvalidStatusCode) -> Error { unreachable!() 
+
+
+
+}
 }
 
 impl From<method::InvalidMethod> for Error {
-    fn from(err: method::InvalidMethod) -> Error {
-        Error {
-            inner: ErrorKind::Method(err),
-        }
-    }
+    fn from(err: method::InvalidMethod) -> Error { unreachable!() 
+
+
+
+}
 }
 
 impl From<uri::InvalidUri> for Error {

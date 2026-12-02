@@ -12,9 +12,9 @@ pub struct Pending<T> {
 }
 
 impl<T> FusedFuture for Pending<T> {
-    fn is_terminated(&self) -> bool {
-        true
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Creates a future which never resolves, representing a computation that never
@@ -49,7 +49,7 @@ impl<T> Future for Pending<T> {
 impl<T> Unpin for Pending<T> {}
 
 impl<T> Clone for Pending<T> {
-    fn clone(&self) -> Self {
-        pending()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }

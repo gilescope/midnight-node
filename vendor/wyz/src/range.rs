@@ -58,24 +58,24 @@ where R: RangeBounds<usize>
 		self,
 		start: impl Into<Option<usize>>,
 		end: impl Into<Option<usize>>,
-	) -> Range<usize> {
-		let start = match self.start_bound() {
-			Bound::Unbounded => start.into().unwrap_or(0),
-			Bound::Included(&v) => v,
-			Bound::Excluded(&v) => v.saturating_add(1),
-		};
-		let end = match self.end_bound() {
-			Bound::Unbounded => end.into().unwrap_or(!0),
-			Bound::Included(&v) => v.saturating_add(1),
-			Bound::Excluded(&v) => v,
-		};
-		if start > end {
-			end .. start
-		}
-		else {
-			start .. end
-		}
-	}
+	) -> Range<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn intersection<R2>(self, other: R2) -> Option<Range<usize>>
 	where R2: RangeExt<usize> { unreachable!() 

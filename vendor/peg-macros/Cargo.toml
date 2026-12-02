@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "peg-macros"
 version = "0.8.5"
 authors = ["Kevin Mehall <km@kevinmehall.net>"]
-build = false
 autolib = false
 description = "Procedural macros for rust-peg. To use rust-peg, see the `peg` crate."
 readme = false
@@ -30,7 +29,6 @@ trace = []
 
 [lib]
 name = "peg_macros"
-path = "lib.rs"
 proc-macro = true
 
 [dependencies.peg-runtime]

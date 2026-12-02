@@ -37,9 +37,9 @@ impl<T: ReservedValue> PackedOption<T> {
     }
 
     /// Returns `true` if the packed option is a `Some` value.
-    pub fn is_some(&self) -> bool {
-        !self.0.is_reserved_value()
-    }
+    pub fn is_some(&self) -> bool { unreachable!() 
+
+}
 
     /// Expand the packed option into a normal `Option`.
     pub fn expand(self) -> Option<T> {
@@ -50,26 +50,26 @@ impl<T: ReservedValue> PackedOption<T> {
     pub fn map<U, F>(self, f: F) -> Option<U>
     where
         F: FnOnce(T) -> U,
-    {
-        self.expand().map(f)
-    }
+    { unreachable!() 
+
+}
 
     /// Unwrap a packed `Some` value or panic.
     #[track_caller]
-    pub fn unwrap(self) -> T {
-        self.expand().unwrap()
-    }
+    pub fn unwrap(self) -> T { unreachable!() 
+
+}
 
     /// Unwrap a packed `Some` value or panic.
     #[track_caller]
-    pub fn expect(self, msg: &str) -> T {
-        self.expand().expect(msg)
-    }
+    pub fn expect(self, msg: &str) -> T { unreachable!() 
+
+}
 
     /// Takes the value out of the packed option, leaving a `None` in its place.
-    pub fn take(&mut self) -> Option<T> {
-        mem::replace(self, None.into()).expand()
-    }
+    pub fn take(&mut self) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T: ReservedValue> Default for PackedOption<T> {
@@ -101,9 +101,9 @@ impl<T: ReservedValue> From<Option<T>> for PackedOption<T> {
 }
 
 impl<T: ReservedValue> From<PackedOption<T>> for Option<T> {
-    fn from(packed: PackedOption<T>) -> Option<T> {
-        packed.expand()
-    }
+    fn from(packed: PackedOption<T>) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for PackedOption<T>

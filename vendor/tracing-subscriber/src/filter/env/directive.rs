@@ -150,7 +150,7 @@ impl Directive {
                     r"(?x)
                 (
                     # field name
-                    [[:word:]][[[:word:]]\.]*
+                    [[:word:]][[:word:]\.]*
                     # value part (optional)
                     (?:=[^,]+)?
                 )
@@ -364,12 +364,12 @@ impl fmt::Display for Directive {
 }
 
 impl From<LevelFilter> for Directive {
-    fn from(level: LevelFilter) -> Self {
-        Self {
-            level,
-            ..Self::default()
-        }
-    }
+    fn from(level: LevelFilter) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Level> for Directive {

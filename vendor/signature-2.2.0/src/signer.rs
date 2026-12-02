@@ -29,9 +29,9 @@ pub trait Signer<S> {
 /// digital signature.
 pub trait SignerMut<S> {
     /// Sign the given message, update the state, and return a digital signature.
-    fn sign(&mut self, msg: &[u8]) -> S {
-        self.try_sign(msg).expect("signature operation failed")
-    }
+    fn sign(&mut self, msg: &[u8]) -> S { unreachable!() 
+
+}
 
     /// Attempt to sign the given message, updating the state, and returning a
     /// digital signature on success, or an error if something went wrong.
@@ -43,9 +43,9 @@ pub trait SignerMut<S> {
 
 /// Blanket impl of [`SignerMut`] for all [`Signer`] types.
 impl<S, T: Signer<S>> SignerMut<S> for T {
-    fn try_sign(&mut self, msg: &[u8]) -> Result<S, Error> {
-        T::try_sign(self, msg)
-    }
+    fn try_sign(&mut self, msg: &[u8]) -> Result<S, Error> { unreachable!() 
+
+}
 }
 
 /// Sign the given prehashed message [`Digest`] using `Self`.
@@ -72,10 +72,10 @@ pub trait DigestSigner<D: Digest, S> {
     /// Sign the given prehashed message [`Digest`], returning a signature.
     ///
     /// Panics in the event of a signing error.
-    fn sign_digest(&self, digest: D) -> S {
-        self.try_sign_digest(digest)
-            .expect("signature operation failed")
-    }
+    fn sign_digest(&self, digest: D) -> S { unreachable!() 
+
+
+}
 
     /// Attempt to sign the given prehashed message [`Digest`], returning a
     /// digital signature on success, or an error if something went wrong.
@@ -86,10 +86,10 @@ pub trait DigestSigner<D: Digest, S> {
 #[cfg(feature = "rand_core")]
 pub trait RandomizedSigner<S> {
     /// Sign the given message and return a digital signature
-    fn sign_with_rng(&self, rng: &mut impl CryptoRngCore, msg: &[u8]) -> S {
-        self.try_sign_with_rng(rng, msg)
-            .expect("signature operation failed")
-    }
+    fn sign_with_rng(&self, rng: &mut impl CryptoRngCore, msg: &[u8]) -> S { unreachable!() 
+
+
+}
 
     /// Attempt to sign the given message, returning a digital signature on
     /// success, or an error if something went wrong.
@@ -106,10 +106,10 @@ pub trait RandomizedDigestSigner<D: Digest, S> {
     /// Sign the given prehashed message `Digest`, returning a signature.
     ///
     /// Panics in the event of a signing error.
-    fn sign_digest_with_rng(&self, rng: &mut impl CryptoRngCore, digest: D) -> S {
-        self.try_sign_digest_with_rng(rng, digest)
-            .expect("signature operation failed")
-    }
+    fn sign_digest_with_rng(&self, rng: &mut impl CryptoRngCore, digest: D) -> S { unreachable!() 
+
+
+}
 
     /// Attempt to sign the given prehashed message `Digest`, returning a
     /// digital signature on success, or an error if something went wrong.

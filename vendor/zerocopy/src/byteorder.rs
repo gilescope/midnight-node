@@ -115,9 +115,9 @@ impl ByteOrder for BigEndian {
 
 impl Display for BigEndian {
     #[inline]
-    fn fmt(&self, _: &mut Formatter<'_>) -> fmt::Result {
-        match *self {}
-    }
+    fn fmt(&self, _: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Little-endian byte order.
@@ -132,9 +132,9 @@ impl ByteOrder for LittleEndian {
 
 impl Display for LittleEndian {
     #[inline]
-    fn fmt(&self, _: &mut Formatter<'_>) -> fmt::Result {
-        match *self {}
-    }
+    fn fmt(&self, _: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// The endianness used by this platform.

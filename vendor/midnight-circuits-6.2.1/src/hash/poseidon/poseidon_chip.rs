@@ -166,12 +166,12 @@ impl<F: PoseidonField> ComposableChip<F> for PoseidonChip<F> {
 
     type InstructionDeps = NativeChip<F>;
 
-    fn new(config: &PoseidonConfig<F>, native_chip: &Self::InstructionDeps) -> Self {
-        Self {
-            config: config.clone(),
-            native_chip: native_chip.clone(),
-        }
-    }
+    fn new(config: &PoseidonConfig<F>, native_chip: &Self::InstructionDeps) -> Self { unreachable!() 
+
+
+
+
+}
 
     fn configure(
         meta: &mut ConstraintSystem<F>,
@@ -279,22 +279,22 @@ impl<F: PoseidonField> PoseidonChip<F> {
         region: &mut Region<'_, F>,
         round_index: usize,
         offset: usize,
-    ) -> Result<(), Error> {
-        let round_constants = if round_index == NB_FULL_ROUNDS + NB_PARTIAL_ROUNDS - 1 {
-            [F::ZERO; WIDTH]
-        } else {
-            F::ROUND_CONSTANTS[round_index + 1]
-        };
-        for (col, constant) in self.config.constant_cols[0..WIDTH].iter().zip(round_constants) {
-            region.assign_fixed(
-                || "load constant for a full round",
-                *col,
-                offset,
-                || Value::known(constant),
-            )?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assign constants in the circuit for a partial round.
     fn assign_constants_partial(
@@ -302,22 +302,22 @@ impl<F: PoseidonField> PoseidonChip<F> {
         region: &mut Region<'_, F>,
         round_batch_index: usize,
         offset: usize,
-    ) -> Result<(), Error> {
-        for (col, constant) in self
-            .config
-            .constant_cols
-            .iter()
-            .zip(&self.config.pre_computed.round_constants[round_batch_index])
-        {
-            region.assign_fixed(
-                || format!("load constant for partial a round with {NB_SKIPS_CIRCUIT} skips"),
-                *col,
-                offset,
-                || Value::known(*constant),
-            )?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Operates a full round in-circuit. The variable assignment in the circuit
     /// is done by calling `full_round_cpu`.
@@ -330,40 +330,40 @@ impl<F: PoseidonField> PoseidonChip<F> {
         inputs: &mut [AssignedNative<F>; WIDTH],
         round_index: usize,
         offset: &mut usize,
-    ) -> Result<(), Error> {
-        self.config.q_full_round.enable(region, *offset)?;
-        self.assign_constants_full(region, round_index, *offset)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        // Assign the hints (inputs cubed).
-        for (x, col) in inputs.iter().zip(self.config.register_cols[WIDTH..(2 * WIDTH)].iter()) {
-            region.assign_advice(
-                || "full round hint",
-                *col,
-                *offset,
-                || x.value().map(|x| *x * x.square()),
-            )?;
-        }
 
-        *offset += 1;
 
-        let outputs = Value::from_iter(inputs.iter().map(|x| x.value().copied()))
-            .map(|inputs: Vec<F>| {
-                let mut inputs = inputs;
-                full_round_cpu(round_index, &mut inputs);
-                inputs
-            })
-            .transpose_vec(WIDTH);
 
-        outputs
-            .iter()
-            .zip(self.config.register_cols[0..WIDTH].iter())
-            .zip(inputs)
-            .try_for_each(|((output, column), input)| {
-                region
-                    .assign_advice(|| "full round output", *column, *offset, || *output)
-                    .map(|assigned| *input = assigned)
-            })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Analogue for optimised partial rounds.
     ///
@@ -377,44 +377,44 @@ impl<F: PoseidonField> PoseidonChip<F> {
         inputs: &mut [AssignedNative<F>], // Length `WIDTH`.
         round_batch_index: usize,
         offset: &mut usize,
-    ) -> Result<(), Error> {
-        self.config.q_partial_round.enable(region, *offset)?;
-        self.assign_constants_partial(region, round_batch_index, *offset)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        let outputs = Value::from_iter(inputs.iter().map(|x| x.value().copied()))
-            .map(|inputs: Vec<F>| {
-                let mut state = inputs;
-                let skip_advice_vals = partial_round_cpu_for_circuits(
-                    &self.config.pre_computed,
-                    round_batch_index,
-                    &mut state,
-                );
-                for (col, skip_advice) in self.config.register_cols[WIDTH..WIDTH + NB_SKIPS_CIRCUIT]
-                    .iter()
-                    .zip(skip_advice_vals)
-                {
-                    let _ = region.assign_advice(
-                        || "partial round intermediary inputs",
-                        *col,
-                        *offset,
-                        || Value::known(skip_advice),
-                    );
-                }
-                state
-            })
-            .transpose_vec(WIDTH);
 
-        *offset += 1;
-        outputs
-            .iter()
-            .zip(self.config.register_cols[0..WIDTH].iter())
-            .zip(inputs)
-            .try_for_each(|((output, column), input)| {
-                region
-                    .assign_advice(|| "partial round outputs", *column, *offset, || *output)
-                    .map(|assigned| *input = assigned)
-            })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// A combination of the different circuit gates to produce the full
     /// Poseidon permutation (`NB_FULL_ROUNDS` full rounds, separated in the
@@ -424,48 +424,48 @@ impl<F: PoseidonField> PoseidonChip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         inputs: &AssignedRegister<F>,
-    ) -> Result<AssignedRegister<F>, Error> {
-        layouter.assign_region(
-            || "permutation layout",
-            |mut region| {
-                let mut offset: usize = 0;
+    ) -> Result<AssignedRegister<F>, Error> { unreachable!() 
 
-                let mut state: AssignedRegister<F> = self
-                    .native_chip
-                    .add_constants_in_region(
-                        &mut region,
-                        inputs,
-                        &F::ROUND_CONSTANTS[0],
-                        &mut offset,
-                    )?
-                    .try_into()
-                    .unwrap();
 
-                // The first full round assumes that `add_constants_in_region` above assigns
-                // `state` in the same columns as Poseidon in the region. This is checked by the
-                // below assertion.
-                assert!(
-                    state.iter().zip(self.config.register_cols).all(|(acell, col)| {
-                        let col1: Column<Advice> = acell.cell().column.try_into().unwrap();
-                        col1 == col
-                    })
-                );
 
-                for round_index in 0..NB_FULL_ROUNDS / 2 {
-                    self.full_round(&mut region, &mut state, round_index, &mut offset)?;
-                }
-                for round_batch_index in 0..NB_PARTIAL_ROUNDS / (1 + NB_SKIPS_CIRCUIT) {
-                    self.partial_round(&mut region, &mut state, round_batch_index, &mut offset)?;
-                }
-                for round_index in
-                    (NB_FULL_ROUNDS / 2 + NB_PARTIAL_ROUNDS..).take(NB_FULL_ROUNDS / 2)
-                {
-                    self.full_round(&mut region, &mut state, round_index, &mut offset)?;
-                }
-                Ok(state)
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PoseidonField> SpongeInstructions<F, AssignedNative<F>, AssignedNative<F>>
@@ -477,74 +477,74 @@ impl<F: PoseidonField> SpongeInstructions<F, AssignedNative<F>, AssignedNative<F
         &self,
         layouter: &mut impl Layouter<F>,
         input_len: Option<usize>,
-    ) -> Result<Self::State, Error> {
-        let zero = self.native_chip.assign_fixed(layouter, F::ZERO)?;
-        let mut register: AssignedRegister<F> = vec![zero; WIDTH].try_into().unwrap();
-        register[RATE] = self.native_chip.assign_fixed(
-            layouter,
-            F::from_u128(input_len.map(|len| len as u128).unwrap_or(1 << 64)),
-        )?;
-        Ok(AssignedPoseidonState {
-            register,
-            queue: Vec::new(),
-            squeeze_position: 0,
-            input_len,
-        })
-    }
+    ) -> Result<Self::State, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn absorb(
         &self,
         _layouter: &mut impl Layouter<F>,
         state: &mut Self::State,
         inputs: &[AssignedNative<F>],
-    ) -> Result<(), Error> {
-        state.queue.extend(inputs.to_vec());
-        state.squeeze_position = 0;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     fn squeeze(
         &self,
         layouter: &mut impl Layouter<F>,
         state: &mut Self::State,
-    ) -> Result<AssignedNative<F>, Error> {
-        if state.squeeze_position > 0 {
-            // If `input_len` was specified, we only allow 1 squeeze.
-            if state.input_len.is_some() {
-                panic!(
-                    "Attempting to squeeze multiple times a fixed-size Poseidon sponge (Circuit)."
-                )
-            };
-            debug_assert!(state.queue.is_empty());
-            let output = state.register[state.squeeze_position % RATE].clone();
-            state.squeeze_position = (state.squeeze_position + 1) % RATE;
-            return Ok(output);
-        }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        match state.input_len {
-            None => {
-                let padding =
-                    self.native_chip.assign_fixed(layouter, F::from(state.queue.len() as u64))?;
-                state.queue.push(padding);
-            }
-            Some(len) => {
-                if state.queue.len() != len {
-                    panic!("Inconsistent lengths in fixed-size Poseidon sponge (Circuit). Expected: {}, found: {}.", len, state.queue.len())
-                };
-            }
-        }
 
-        for chunk in state.queue.chunks(RATE) {
-            for (entry, value) in state.register.iter_mut().zip(chunk.iter()) {
-                *entry = self.native_chip.add(layouter, entry, value)?;
-            }
-            state.register = self.permutation(layouter, &state.register)?;
-        }
 
-        state.queue = Vec::new();
-        state.squeeze_position = 1 % RATE;
-        Ok(state.register[0].clone())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PoseidonField> HashInstructions<F, AssignedNative<F>, AssignedNative<F>>
@@ -554,11 +554,11 @@ impl<F: PoseidonField> HashInstructions<F, AssignedNative<F>, AssignedNative<F>>
         &self,
         layouter: &mut impl Layouter<F>,
         inputs: &[AssignedNative<F>],
-    ) -> Result<AssignedNative<F>, Error> {
-        let mut state = self.init(layouter, Some(inputs.len()))?;
-        self.absorb(layouter, &mut state, inputs)?;
-        self.squeeze(layouter, &mut state)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

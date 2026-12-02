@@ -83,11 +83,11 @@ pub enum BernoulliError {
 }
 
 impl fmt::Display for BernoulliError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            BernoulliError::InvalidProbability => "p is outside [0, 1] in Bernoulli distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl core::error::Error for BernoulliError {}
@@ -104,17 +104,17 @@ impl Bernoulli {
     /// a multiple of 2<sup>-64</sup>. (Note that not all multiples of
     /// 2<sup>-64</sup> in `[0, 1]` can be represented as a `f64`.)
     #[inline]
-    pub fn new(p: f64) -> Result<Bernoulli, BernoulliError> {
-        if !(0.0..1.0).contains(&p) {
-            if p == 1.0 {
-                return Ok(Bernoulli { p_int: ALWAYS_TRUE });
-            }
-            return Err(BernoulliError::InvalidProbability);
-        }
-        Ok(Bernoulli {
-            p_int: (p * SCALE) as u64,
-        })
-    }
+    pub fn new(p: f64) -> Result<Bernoulli, BernoulliError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a new `Bernoulli` with the probability of success of
     /// `numerator`-in-`denominator`. I.e. `new_ratio(2, 3)` will return
@@ -125,40 +125,40 @@ impl Bernoulli {
     /// error. Otherwise, for `numerator == denominator`, samples are always
     /// true; for `numerator == 0` samples are always false.
     #[inline]
-    pub fn from_ratio(numerator: u32, denominator: u32) -> Result<Bernoulli, BernoulliError> {
-        if numerator > denominator || denominator == 0 {
-            return Err(BernoulliError::InvalidProbability);
-        }
-        if numerator == denominator {
-            return Ok(Bernoulli { p_int: ALWAYS_TRUE });
-        }
-        let p_int = ((f64::from(numerator) / f64::from(denominator)) * SCALE) as u64;
-        Ok(Bernoulli { p_int })
-    }
+    pub fn from_ratio(numerator: u32, denominator: u32) -> Result<Bernoulli, BernoulliError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     /// Returns the probability (`p`) of the distribution.
     ///
     /// This value may differ slightly from the input due to loss of precision.
-    pub fn p(&self) -> f64 {
-        if self.p_int == ALWAYS_TRUE {
-            1.0
-        } else {
-            (self.p_int as f64) / SCALE
-        }
-    }
+    pub fn p(&self) -> f64 { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Distribution<bool> for Bernoulli {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> bool {
-        // Make sure to always return true for p = 1.0.
-        if self.p_int == ALWAYS_TRUE {
-            return true;
-        }
-        let v: u64 = rng.random();
-        v < self.p_int
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

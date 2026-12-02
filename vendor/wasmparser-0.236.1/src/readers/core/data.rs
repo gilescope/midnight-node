@@ -45,50 +45,50 @@ pub enum DataKind<'a> {
 pub type DataSectionReader<'a> = SectionLimited<'a, Data<'a>>;
 
 impl<'a> FromReader<'a> for Data<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let segment_start = reader.original_position();
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-        // The current handling of the flags is largely specified in the `bulk-memory` proposal,
-        // which at the time this comment is written has been merged to the main specification
-        // draft.
-        //
-        // Notably, this proposal allows multiple different encodings of the memory index 0. `00`
-        // and `02 00` are both valid ways to specify the 0-th memory. However it also makes
-        // another encoding of the 0-th memory `80 00` no longer valid.
-        //
-        // We, however maintain this by parsing `flags` as a LEB128 integer. In that case, `80 00`
-        // encoding is parsed out as `0` and is therefore assigned a `memidx` 0, even though the
-        // current specification draft does not allow for this.
-        //
-        // See also https://github.com/WebAssembly/spec/issues/1439
-        let flags = reader.read_var_u32()?;
-        let kind = match flags {
-            1 => DataKind::Passive,
-            0 | 2 => {
-                let memory_index = if flags == 0 {
-                    0
-                } else {
-                    reader.read_var_u32()?
-                };
-                let offset_expr = reader.read()?;
-                DataKind::Active {
-                    memory_index,
-                    offset_expr,
-                }
-            }
-            _ => {
-                return Err(BinaryReaderError::new(
-                    "invalid flags byte in data segment",
-                    segment_start,
-                ));
-            }
-        };
 
-        let data = reader.read_reader()?;
-        Ok(Data {
-            kind,
-            data: data.remaining_buffer(),
-            range: segment_start..data.range().end,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

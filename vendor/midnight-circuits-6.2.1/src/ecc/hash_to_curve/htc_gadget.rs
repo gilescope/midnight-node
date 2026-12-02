@@ -60,13 +60,13 @@ where
     E: EccInstructions<F, C> + MapToCurveInstructions<F, C> + Clone,
 {
     /// Create a new hash-to-curve gadget.
-    pub fn new(sponge_chip: &H, ecc_chip: &E) -> Self {
-        Self {
-            sponge_chip: sponge_chip.clone(),
-            ecc_chip: ecc_chip.clone(),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(sponge_chip: &H, ecc_chip: &E) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<F, C, I, H, E> HashToCurveCPU<C, I::Element> for HashToCurveGadget<F, C, I, H, E>
@@ -100,15 +100,15 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         inputs: &[I],
-    ) -> Result<E::Point, Error> {
-        let mut state = self.sponge_chip.init(layouter, None)?;
-        self.sponge_chip.absorb(layouter, &mut state, inputs)?;
-        let x1 = self.sponge_chip.squeeze(layouter, &mut state)?;
-        let x2 = self.sponge_chip.squeeze(layouter, &mut state)?;
-        let p1 = self.ecc_chip.map_to_curve(layouter, &x1)?;
-        let p2 = self.ecc_chip.map_to_curve(layouter, &x2)?;
-        self.ecc_chip.add(layouter, &p1, &p2)
-    }
+    ) -> Result<E::Point, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn ecc_chip(&self) -> &E { unreachable!() 
 

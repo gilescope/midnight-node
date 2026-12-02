@@ -52,8 +52,8 @@ pub fn encode_engine_slice<E: Engine, T: AsRef<[u8]>>(
     input: T,
     output_buf: &mut [u8],
     engine: &E,
-) -> Result<usize, EncodeSliceError> {
-    engine.encode_slice(input, output_buf)
+) -> Result<usize, EncodeSliceError> { unreachable!() 
+
 }
 
 /// B64-encode and pad (if configured).
@@ -149,11 +149,11 @@ pub enum EncodeSliceError {
 }
 
 impl fmt::Display for EncodeSliceError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::OutputSliceTooSmall => write!(f, "Output slice too small"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", test))]

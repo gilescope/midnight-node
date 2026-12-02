@@ -54,12 +54,12 @@ pub enum DispatchTime<BlockNumber> {
 }
 
 impl<BlockNumber: Saturating + Copy> DispatchTime<BlockNumber> {
-	pub fn evaluate(&self, since: BlockNumber) -> BlockNumber {
-		match &self {
-			Self::At(m) => *m,
-			Self::After(m) => m.saturating_add(since),
-		}
-	}
+	pub fn evaluate(&self, since: BlockNumber) -> BlockNumber { unreachable!() 
+
+
+
+
+}
 }
 
 /// The highest priority. We invert the value so that normal sorting will place the highest
@@ -81,9 +81,9 @@ pub enum MaybeHashed<T, Hash> {
 }
 
 impl<T, H> From<T> for MaybeHashed<T, H> {
-	fn from(t: T) -> Self {
-		MaybeHashed::Value(t)
-	}
+	fn from(t: T) -> Self { unreachable!() 
+
+}
 }
 
 /// Error type for `MaybeHashed::lookup`.
@@ -96,49 +96,49 @@ pub enum LookupError {
 }
 
 impl<T: Decode, H> MaybeHashed<T, H> {
-	pub fn as_value(&self) -> Option<&T> {
-		match &self {
-			Self::Value(c) => Some(c),
-			Self::Hash(_) => None,
-		}
-	}
+	pub fn as_value(&self) -> Option<&T> { unreachable!() 
 
-	pub fn as_hash(&self) -> Option<&H> {
-		match &self {
-			Self::Value(_) => None,
-			Self::Hash(h) => Some(h),
-		}
-	}
 
-	pub fn ensure_requested<P: PreimageProvider<H>>(&self) {
-		match &self {
-			Self::Value(_) => (),
-			Self::Hash(hash) => P::request_preimage(hash),
-		}
-	}
 
-	pub fn ensure_unrequested<P: PreimageProvider<H>>(&self) {
-		match &self {
-			Self::Value(_) => (),
-			Self::Hash(hash) => P::unrequest_preimage(hash),
-		}
-	}
 
-	pub fn resolved<P: PreimageProvider<H>>(self) -> (Self, Option<H>) {
-		match self {
-			Self::Value(c) => (Self::Value(c), None),
-			Self::Hash(h) => {
-				let data = match P::get_preimage(&h) {
-					Some(p) => p,
-					None => return (Self::Hash(h), None),
-				};
-				match T::decode(&mut &data[..]) {
-					Ok(c) => (Self::Value(c), Some(h)),
-					Err(_) => (Self::Hash(h), None),
-				}
-			},
-		}
-	}
+}
+
+	pub fn as_hash(&self) -> Option<&H> { unreachable!() 
+
+
+
+
+}
+
+	pub fn ensure_requested<P: PreimageProvider<H>>(&self) { unreachable!() 
+
+
+
+
+}
+
+	pub fn ensure_unrequested<P: PreimageProvider<H>>(&self) { unreachable!() 
+
+
+
+
+}
+
+	pub fn resolved<P: PreimageProvider<H>>(self) -> (Self, Option<H>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub mod v3 {

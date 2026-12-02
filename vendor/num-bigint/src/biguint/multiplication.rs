@@ -564,10 +564,10 @@ impl Mul<u128> for BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn mul(mut self, other: u128) -> BigUint {
-        self *= other;
-        self
-    }
+    fn mul(mut self, other: u128) -> BigUint { unreachable!() 
+
+
+}
 }
 
 impl MulAssign<u128> for BigUint {
@@ -599,9 +599,9 @@ impl MulAssign<u128> for BigUint {
 
 impl CheckedMul for BigUint {
     #[inline]
-    fn checked_mul(&self, v: &BigUint) -> Option<BigUint> {
-        Some(self.mul(v))
-    }
+    fn checked_mul(&self, v: &BigUint) -> Option<BigUint> { unreachable!() 
+
+}
 }
 
 impl_product_iter_type!(BigUint);

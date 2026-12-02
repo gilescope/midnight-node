@@ -35,6 +35,6 @@ path = "src/lib.rs"
 version = "1.0.64"
 
 [dependencies.zstd]
-version = "0.12.4"
+version = "0.14"
 default-features = false
 

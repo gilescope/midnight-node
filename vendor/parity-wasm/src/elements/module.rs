@@ -38,20 +38,20 @@ pub enum ImportCountType {
 }
 
 impl Default for Module {
-	fn default() -> Self {
-		Module {
-			magic: u32::from_le_bytes(WASM_MAGIC_NUMBER),
-			version: 1,
-			sections: Vec::with_capacity(16),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Module {
 	/// New module with sections
-	pub fn new(sections: Vec<Section>) -> Self {
-		Module { sections, ..Default::default() }
-	}
+	pub fn new(sections: Vec<Section>) -> Self { unreachable!() 
+
+}
 
 	/// Construct a module from a slice.
 	pub fn from_bytes<T: AsRef<[u8]>>(input: T) -> Result<Self, Error> { unreachable!() 
@@ -64,9 +64,9 @@ impl Module {
 }
 
 	/// Destructure the module, yielding sections
-	pub fn into_sections(self) -> Vec<Section> {
-		self.sections
-	}
+	pub fn into_sections(self) -> Vec<Section> { unreachable!() 
+
+}
 
 	/// Version of module.
 	pub fn version(&self) -> u32 { unreachable!() 
@@ -83,35 +83,35 @@ impl Module {
 	/// Sections list (mutable).
 	///
 	/// Each known section is optional and may appear at most once.
-	pub fn sections_mut(&mut self) -> &mut Vec<Section> {
-		&mut self.sections
-	}
+	pub fn sections_mut(&mut self) -> &mut Vec<Section> { unreachable!() 
+
+}
 
 	/// Insert a section, in the correct section ordering. This will fail with an error,
 	/// if the section can only appear once.
-	pub fn insert_section(&mut self, section: Section) -> Result<(), Error> {
-		let sections = self.sections_mut();
+	pub fn insert_section(&mut self, section: Section) -> Result<(), Error> { unreachable!() 
 
-		// Custom sections can be inserted anywhere. Lets always insert them last here.
-		if section.order() == 0 {
-			sections.push(section);
-			return Ok(())
-		}
 
-		// Check if the section already exists.
-		if sections.iter().any(|s| s.order() == section.order()) {
-			return Err(Error::DuplicatedSections(section.order()))
-		}
 
-		// Assume that the module is already well-ordered.
-		if let Some(pos) = sections.iter().position(|s| section.order() < s.order()) {
-			sections.insert(pos, section);
-		} else {
-			sections.push(section);
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Code section reference, if any.
 	pub fn code_section(&self) -> Option<&CodeSection> {
@@ -134,14 +134,14 @@ impl Module {
 }
 
 	/// Types section reference, if any.
-	pub fn type_section(&self) -> Option<&TypeSection> {
-		for section in self.sections() {
-			if let Section::Type(ref type_section) = *section {
-				return Some(type_section)
-			}
-		}
-		None
-	}
+	pub fn type_section(&self) -> Option<&TypeSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Types section mutable reference, if any.
 	pub fn type_section_mut(&mut self) -> Option<&mut TypeSection> { unreachable!() 
@@ -154,24 +154,24 @@ impl Module {
 }
 
 	/// Imports section reference, if any.
-	pub fn import_section(&self) -> Option<&ImportSection> {
-		for section in self.sections() {
-			if let Section::Import(ref import_section) = *section {
-				return Some(import_section)
-			}
-		}
-		None
-	}
+	pub fn import_section(&self) -> Option<&ImportSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Imports section mutable reference, if any.
-	pub fn import_section_mut(&mut self) -> Option<&mut ImportSection> {
-		for section in self.sections_mut() {
-			if let Section::Import(ref mut import_section) = *section {
-				return Some(import_section)
-			}
-		}
-		None
-	}
+	pub fn import_section_mut(&mut self) -> Option<&mut ImportSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Globals section reference, if any.
 	pub fn global_section(&self) -> Option<&GlobalSection> { unreachable!() 
@@ -194,24 +194,24 @@ impl Module {
 }
 
 	/// Exports section reference, if any.
-	pub fn export_section(&self) -> Option<&ExportSection> {
-		for section in self.sections() {
-			if let Section::Export(ref export_section) = *section {
-				return Some(export_section)
-			}
-		}
-		None
-	}
+	pub fn export_section(&self) -> Option<&ExportSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Exports section mutable reference, if any.
-	pub fn export_section_mut(&mut self) -> Option<&mut ExportSection> {
-		for section in self.sections_mut() {
-			if let Section::Export(ref mut export_section) = *section {
-				return Some(export_section)
-			}
-		}
-		None
-	}
+	pub fn export_section_mut(&mut self) -> Option<&mut ExportSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Table section reference, if any.
 	pub fn table_section(&self) -> Option<&TableSection> { unreachable!() 
@@ -254,14 +254,14 @@ impl Module {
 }
 
 	/// Element section reference, if any.
-	pub fn elements_section(&self) -> Option<&ElementSection> {
-		for section in self.sections() {
-			if let Section::Element(ref section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn elements_section(&self) -> Option<&ElementSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Element section mutable reference, if any.
 	pub fn elements_section_mut(&mut self) -> Option<&mut ElementSection> { unreachable!() 
@@ -284,14 +284,14 @@ impl Module {
 }
 
 	/// Memory section mutable reference, if any.
-	pub fn memory_section_mut(&mut self) -> Option<&mut MemorySection> {
-		for section in self.sections_mut() {
-			if let Section::Memory(ref mut section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn memory_section_mut(&mut self) -> Option<&mut MemorySection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Functions signatures section reference, if any.
 	pub fn function_section(&self) -> Option<&FunctionSection> {
@@ -314,14 +314,14 @@ impl Module {
 }
 
 	/// Start section, if any.
-	pub fn start_section(&self) -> Option<u32> {
-		for section in self.sections() {
-			if let Section::Start(sect) = *section {
-				return Some(sect)
-			}
-		}
-		None
-	}
+	pub fn start_section(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Changes the module's start section.
 	pub fn set_start_section(&mut self, new_start: u32) { unreachable!() 
@@ -529,30 +529,30 @@ impl Module {
 }
 
 	/// Count imports by provided type.
-	pub fn import_count(&self, count_type: ImportCountType) -> usize {
-		self.import_section()
-			.map(|is| {
-				is.entries()
-					.iter()
-					.filter(|import| {
-						matches!(
-							(count_type, *import.external()),
-							(ImportCountType::Function, External::Function(_)) |
-								(ImportCountType::Global, External::Global(_)) |
-								(ImportCountType::Table, External::Table(_)) |
-								(ImportCountType::Memory, External::Memory(_))
-						)
-					})
-					.count()
-			})
-			.unwrap_or(0)
-	}
+	pub fn import_count(&self, count_type: ImportCountType) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Query functions space.
-	pub fn functions_space(&self) -> usize {
-		self.import_count(ImportCountType::Function) +
-			self.function_section().map(|fs| fs.entries().len()).unwrap_or(0)
-	}
+	pub fn functions_space(&self) -> usize { unreachable!() 
+
+
+}
 
 	/// Query globals space.
 	pub fn globals_space(&self) -> usize { unreachable!() 

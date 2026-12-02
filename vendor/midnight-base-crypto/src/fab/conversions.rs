@@ -260,13 +260,13 @@ where
 }
 
 impl<T: Into<Value> + Default> From<Option<T>> for Value {
-    fn from(inp: Option<T>) -> Value {
-        let (is_some, value) = match inp {
-            Some(val) => (true, val),
-            None => (false, T::default()),
-        };
-        Value::concat([Value::from(is_some), value.into()].iter())
-    }
+    fn from(inp: Option<T>) -> Value { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const N: usize> From<[u8; N]> for ValueAtom {

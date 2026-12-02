@@ -33,28 +33,28 @@ pub struct UnicodeWords<'a> {
 impl<'a> Iterator for UnicodeWords<'a> {
     type Item = &'a str;
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        match &mut self.inner {
-            WordsIter::Ascii(i) => i.next(),
-            WordsIter::Unicode(i) => i.next(),
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        match &self.inner {
-            WordsIter::Ascii(i) => i.size_hint(),
-            WordsIter::Unicode(i) => i.size_hint(),
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }
 impl<'a> DoubleEndedIterator for UnicodeWords<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        match &mut self.inner {
-            WordsIter::Ascii(i) => i.next_back(),
-            WordsIter::Unicode(i) => i.next_back(),
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator over the substrings of a string which, after splitting the string on
@@ -78,28 +78,28 @@ pub struct UnicodeWordIndices<'a> {
 impl<'a> Iterator for UnicodeWordIndices<'a> {
     type Item = (usize, &'a str);
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        match &mut self.inner {
-            IndicesIter::Ascii(i) => i.next(),
-            IndicesIter::Unicode(i) => i.next(),
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        match &self.inner {
-            IndicesIter::Ascii(i) => i.size_hint(),
-            IndicesIter::Unicode(i) => i.size_hint(),
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }
 impl<'a> DoubleEndedIterator for UnicodeWordIndices<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        match &mut self.inner {
-            IndicesIter::Ascii(i) => i.next_back(),
-            IndicesIter::Unicode(i) => i.next_back(),
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 /// External iterator for a string's
@@ -143,34 +143,34 @@ impl<'a> UWordBoundIndices<'a> {
     /// iter.next();
     /// assert_eq!(iter.as_str(), "world");
     /// ```
-    pub fn as_str(&self) -> &'a str {
-        self.iter.as_str()
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for UWordBoundIndices<'a> {
     type Item = (usize, &'a str);
 
     #[inline]
-    fn next(&mut self) -> Option<(usize, &'a str)> {
-        self.iter
-            .next()
-            .map(|s| (s.as_ptr() as usize - self.start_offset, s))
-    }
+    fn next(&mut self) -> Option<(usize, &'a str)> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for UWordBoundIndices<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<(usize, &'a str)> {
-        self.iter
-            .next_back()
-            .map(|s| (s.as_ptr() as usize - self.start_offset, s))
-    }
+    fn next_back(&mut self) -> Option<(usize, &'a str)> { unreachable!() 
+
+
+
+}
 }
 
 // state machine for word boundary rules
@@ -207,504 +207,504 @@ enum RegionalState {
     Unknown,
 }
 
-fn is_emoji(ch: char) -> bool {
-    use crate::tables::emoji;
-    emoji::emoji_category(ch).2 == emoji::EmojiCat::EC_Extended_Pictographic
+fn is_emoji(ch: char) -> bool { unreachable!() 
+
+
 }
 
 impl<'a> Iterator for UWordBounds<'a> {
     type Item = &'a str;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let slen = self.string.len();
-        (cmp::min(slen, 1), Some(slen))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<&'a str> {
-        use self::FormatExtendType::*;
-        use self::UWordBoundsState::*;
-        use crate::tables::word as wd;
-        if self.string.is_empty() {
-            return None;
-        }
+    fn next(&mut self) -> Option<&'a str> { unreachable!() 
 
-        let mut take_curr = true;
-        let mut take_cat = true;
-        let mut idx = 0;
-        let mut saveidx = 0;
-        let mut state = Start;
-        let mut cat = wd::WC_Any;
-        let mut savecat = wd::WC_Any;
 
-        // If extend/format/zwj were skipped. Handles precedence of WB3d over WB4
-        let mut skipped_format_extend = false;
-        for (curr, ch) in self.string.char_indices() {
-            idx = curr;
-            // Whether or not the previous category was ZWJ
-            // ZWJs get collapsed, so this handles precedence of WB3c over WB4
-            let prev_zwj = cat == wd::WC_ZWJ;
-            // if there's a category cached, grab it
-            cat = match self.cat {
-                None => wd::word_category(ch).2,
-                _ => self.cat.take().unwrap(),
-            };
-            take_cat = true;
 
-            // handle rule WB4
-            // just skip all format, extend, and zwj chars
-            // note that Start is a special case: if there's a bunch of Format | Extend
-            // characters at the beginning of a block of text, dump them out as one unit.
-            //
-            // (This is not obvious from the wording of UAX#29, but if you look at the
-            // test cases http://www.unicode.org/Public/UNIDATA/auxiliary/WordBreakTest.txt
-            // then the "correct" interpretation of WB4 becomes apparent.)
-            if state != Start {
-                match cat {
-                    wd::WC_Extend | wd::WC_Format | wd::WC_ZWJ => {
-                        skipped_format_extend = true;
-                        continue;
-                    }
-                    _ => {}
-                }
-            }
 
-            // rule WB3c
-            // WB4 makes all ZWJs collapse into the previous state
-            // but you can still be in a Zwj state if you started with Zwj
-            //
-            // This means that an EP + Zwj will collapse into EP, which is wrong,
-            // since EP+EP is not a boundary but EP+ZWJ+EP is
-            //
-            // Thus, we separately keep track of whether or not the last character
-            // was a ZWJ. This is an additional bit of state tracked outside of the
-            // state enum; the state enum represents the last non-zwj state encountered.
-            // When prev_zwj is true, for the purposes of WB3c, we are in the Zwj state,
-            // however we are in the previous state for the purposes of all other rules.
-            if prev_zwj && is_emoji(ch) {
-                state = Emoji;
-                continue;
-            }
-            // Don't use `continue` in this match without updating `cat`
-            state = match state {
-                Start if cat == wd::WC_CR => {
-                    idx += match self.get_next_cat(idx) {
-                        Some(wd::WC_LF) => 1, // rule WB3
-                        _ => 0,
-                    };
-                    break; // rule WB3a
-                }
-                Start => match cat {
-                    wd::WC_ALetter => Letter,            // rule WB5, WB6, WB9, WB13a
-                    wd::WC_Hebrew_Letter => HLetter,     // rule WB5, WB6, WB7a, WB7b, WB9, WB13a
-                    wd::WC_Numeric => Numeric,           // rule WB8, WB10, WB12, WB13a
-                    wd::WC_Katakana => Katakana,         // rule WB13, WB13a
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13a, WB13b
-                    wd::WC_Regional_Indicator => Regional(RegionalState::Half), // rule WB13c
-                    wd::WC_LF | wd::WC_Newline => break, // rule WB3a
-                    wd::WC_ZWJ => Zwj,                   // rule WB3c
-                    wd::WC_WSegSpace => WSegSpace,       // rule WB3d
-                    _ => {
-                        if let Some(ncat) = self.get_next_cat(idx) {
-                            // rule WB4
-                            if ncat == wd::WC_Format || ncat == wd::WC_Extend || ncat == wd::WC_ZWJ
-                            {
-                                state = FormatExtend(AcceptNone);
-                                self.cat = Some(ncat);
-                                continue;
-                            }
-                        }
-                        break; // rule WB999
-                    }
-                },
-                WSegSpace => match cat {
-                    wd::WC_WSegSpace if !skipped_format_extend => WSegSpace,
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Zwj => {
-                    // We already handle WB3c above.
-                    take_curr = false;
-                    break;
-                }
-                Letter | HLetter => match cat {
-                    wd::WC_ALetter => Letter,            // rule WB5
-                    wd::WC_Hebrew_Letter => HLetter,     // rule WB5
-                    wd::WC_Numeric => Numeric,           // rule WB9
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13a
-                    wd::WC_Double_Quote if state == HLetter => {
-                        savecat = cat;
-                        saveidx = idx;
-                        FormatExtend(RequireHLetter) // rule WB7b
-                    }
-                    wd::WC_Single_Quote if state == HLetter => {
-                        FormatExtend(AcceptQLetter) // rule WB7a
-                    }
-                    wd::WC_MidLetter | wd::WC_MidNumLet | wd::WC_Single_Quote => {
-                        savecat = cat;
-                        saveidx = idx;
-                        FormatExtend(RequireLetter) // rule WB6
-                    }
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Numeric => match cat {
-                    wd::WC_Numeric => Numeric,           // rule WB8
-                    wd::WC_ALetter => Letter,            // rule WB10
-                    wd::WC_Hebrew_Letter => HLetter,     // rule WB10
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13a
-                    wd::WC_MidNum | wd::WC_MidNumLet | wd::WC_Single_Quote => {
-                        savecat = cat;
-                        saveidx = idx;
-                        FormatExtend(RequireNumeric) // rule WB12
-                    }
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Katakana => match cat {
-                    wd::WC_Katakana => Katakana,         // rule WB13
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13a
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                ExtendNumLet => match cat {
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13a
-                    wd::WC_ALetter => Letter,            // rule WB13b
-                    wd::WC_Hebrew_Letter => HLetter,     // rule WB13b
-                    wd::WC_Numeric => Numeric,           // rule WB13b
-                    wd::WC_Katakana => Katakana,         // rule WB13b
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Regional(RegionalState::Full) => {
-                    // if it reaches here we've gone too far,
-                    // a full flag can only compose with ZWJ/Extend/Format
-                    // proceeding it.
-                    take_curr = false;
-                    break;
-                }
-                Regional(RegionalState::Half) => match cat {
-                    wd::WC_Regional_Indicator => Regional(RegionalState::Full), // rule WB13c
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Regional(_) => {
-                    unreachable!("RegionalState::Unknown should not occur on forward iteration")
-                }
-                Emoji => {
-                    // We already handle WB3c above. If you've reached this point, the emoji sequence is over.
-                    take_curr = false;
-                    break;
-                }
-                FormatExtend(t) => match t {
-                    // handle FormatExtends depending on what type
-                    RequireNumeric if cat == wd::WC_Numeric => Numeric, // rule WB11
-                    RequireLetter | AcceptQLetter if cat == wd::WC_ALetter => Letter, // rule WB7
-                    RequireLetter | AcceptQLetter if cat == wd::WC_Hebrew_Letter => HLetter, // WB7a
-                    RequireHLetter if cat == wd::WC_Hebrew_Letter => HLetter, // rule WB7b
-                    AcceptNone | AcceptQLetter => {
-                        take_curr = false; // emit all the Format|Extend characters
-                        take_cat = false;
-                        break;
-                    }
-                    _ => break, // rewind (in if statement below)
-                },
-            }
-        }
 
-        if let FormatExtend(t) = state {
-            // we were looking for something and didn't find it; we have to back up
-            if t == RequireLetter || t == RequireHLetter || t == RequireNumeric {
-                idx = saveidx;
-                cat = savecat;
-                take_curr = false;
-            }
-        }
 
-        self.cat = if take_curr {
-            idx = idx + self.string[idx..].chars().next().unwrap().len_utf8();
-            None
-        } else if take_cat {
-            Some(cat)
-        } else {
-            None
-        };
 
-        let retstr = &self.string[..idx];
-        self.string = &self.string[idx..];
-        Some(retstr)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> DoubleEndedIterator for UWordBounds<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<&'a str> {
-        use self::FormatExtendType::*;
-        use self::UWordBoundsState::*;
-        use crate::tables::word as wd;
-        if self.string.is_empty() {
-            return None;
-        }
+    fn next_back(&mut self) -> Option<&'a str> { unreachable!() 
 
-        let mut take_curr = true;
-        let mut take_cat = true;
-        let mut idx = self.string.len();
-        idx -= self.string.chars().next_back().unwrap().len_utf8();
-        let mut previdx = idx;
-        let mut saveidx = idx;
-        let mut state = Start;
-        let mut savestate = Start;
-        let mut cat = wd::WC_Any;
 
-        // WB3c is context-sensitive (ZWJ + Extended_Pictographic),
-        // while WB4 collapses Extend/Format and would otherwise hide that context.
-        // We therefore keep this context outside the main state machine:
-        // whether the nearest non-(Extend|Format) char to the right is emoji.
-        let mut right_significant_is_emoji: bool = false;
 
-        let mut skipped_format_extend = false;
 
-        for (curr, ch) in self.string.char_indices().rev() {
-            previdx = idx;
-            idx = curr;
 
-            // if there's a category cached, grab it
-            cat = match self.catb {
-                None => wd::word_category(ch).2,
-                _ => self.catb.take().unwrap(),
-            };
-            take_cat = true;
 
-            // backward iterator over word boundaries. Mostly the same as the forward
-            // iterator, with two weirdnesses:
-            // (1) If we encounter a single quote in the Start state, we have to check for a
-            //     Hebrew Letter immediately before it.
-            // (2) Format and Extend char handling takes some gymnastics.
 
-            // Reverse-direction WB3c check: when we encounter ZWJ and the nearest
-            // significant right-side char is emoji, do not break here.
-            if cat == wd::WC_ZWJ && state != Zwj && right_significant_is_emoji {
-                continue;
-            }
 
-            // Keep the right-side WB3c context up to date as we move left.
-            // Ignore Extend/Format here to mirror WB4 collapsing behavior.
-            if cat != wd::WC_Extend && cat != wd::WC_Format {
-                right_significant_is_emoji = is_emoji(ch);
-            }
 
-            if cat == wd::WC_Extend || cat == wd::WC_Format || (cat == wd::WC_ZWJ && state != Zwj) {
-                // WB3c has more priority so we should not
-                // fold in that case
-                if !matches!(state, FormatExtend(_) | Start) {
-                    saveidx = previdx;
-                    savestate = state;
-                    state = FormatExtend(AcceptNone);
-                }
 
-                if state != Start {
-                    continue;
-                }
-            } else if state == FormatExtend(AcceptNone) {
-                // finished a scan of some Format|Extend chars, restore previous state
-                state = savestate;
-                previdx = saveidx;
-                take_cat = false;
-                skipped_format_extend = true;
-            }
 
-            // Don't use `continue` in this match without updating `catb`
-            state = match state {
-                Start | FormatExtend(AcceptAny) => match cat {
-                    wd::WC_ALetter => Letter,            // rule WB5, WB7, WB10, WB13b
-                    wd::WC_Hebrew_Letter => HLetter,     // rule WB5, WB7, WB7c, WB10, WB13b
-                    wd::WC_Numeric => Numeric,           // rule WB8, WB9, WB11, WB13b
-                    wd::WC_Katakana => Katakana,         // rule WB13, WB13b
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13a
-                    wd::WC_Regional_Indicator => Regional(RegionalState::Unknown), // rule WB13c
-                    // rule WB4:
-                    wd::WC_Extend | wd::WC_Format | wd::WC_ZWJ => FormatExtend(AcceptAny),
-                    wd::WC_Single_Quote => {
-                        saveidx = idx;
-                        FormatExtend(AcceptQLetter) // rule WB7a
-                    }
-                    wd::WC_WSegSpace => WSegSpace,
-                    wd::WC_CR | wd::WC_LF | wd::WC_Newline => {
-                        if state == Start {
-                            if cat == wd::WC_LF {
-                                idx -= match self.get_prev_cat(idx) {
-                                    Some(wd::WC_CR) => 1, // rule WB3
-                                    _ => 0,
-                                };
-                            }
-                        } else {
-                            take_curr = false;
-                        }
-                        break; // rule WB3a
-                    }
-                    _ if is_emoji(ch) => Zwj,
-                    _ => break, // rule WB999
-                },
-                Zwj => match cat {
-                    // rule WB3c
-                    wd::WC_ZWJ => FormatExtend(AcceptAny),
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                WSegSpace => match cat {
-                    // rule WB3d
-                    wd::WC_WSegSpace if !skipped_format_extend => WSegSpace,
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Letter | HLetter => match cat {
-                    wd::WC_ALetter => Letter,            // rule WB5
-                    wd::WC_Hebrew_Letter => HLetter,     // rule WB5
-                    wd::WC_Numeric => Numeric,           // rule WB10
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13b
-                    wd::WC_Double_Quote if state == HLetter => {
-                        saveidx = previdx;
-                        FormatExtend(RequireHLetter) // rule WB7c
-                    }
-                    wd::WC_MidLetter | wd::WC_MidNumLet | wd::WC_Single_Quote => {
-                        saveidx = previdx;
-                        FormatExtend(RequireLetter) // rule WB7
-                    }
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Numeric => match cat {
-                    wd::WC_Numeric => Numeric,           // rule WB8
-                    wd::WC_ALetter => Letter,            // rule WB9
-                    wd::WC_Hebrew_Letter => HLetter,     // rule WB9
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13b
-                    wd::WC_MidNum | wd::WC_MidNumLet | wd::WC_Single_Quote => {
-                        saveidx = previdx;
-                        FormatExtend(RequireNumeric) // rule WB11
-                    }
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Katakana => match cat {
-                    wd::WC_Katakana => Katakana,         // rule WB13
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13b
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                ExtendNumLet => match cat {
-                    wd::WC_ExtendNumLet => ExtendNumLet, // rule WB13a
-                    wd::WC_ALetter => Letter,            // rule WB13a
-                    wd::WC_Hebrew_Letter => HLetter,     // rule WB13a
-                    wd::WC_Numeric => Numeric,           // rule WB13a
-                    wd::WC_Katakana => Katakana,         // rule WB13a
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Regional(mut regional_state) => match cat {
-                    // rule WB13c
-                    wd::WC_Regional_Indicator => {
-                        if regional_state == RegionalState::Unknown {
-                            let count = self.string[..previdx]
-                                .chars()
-                                .rev()
-                                .map(|c| wd::word_category(c).2)
-                                .filter(|&c| {
-                                    !(c == wd::WC_ZWJ || c == wd::WC_Extend || c == wd::WC_Format)
-                                })
-                                .take_while(|&c| c == wd::WC_Regional_Indicator)
-                                .count();
-                            regional_state = if count % 2 == 0 {
-                                RegionalState::Full
-                            } else {
-                                RegionalState::Half
-                            };
-                        }
-                        if regional_state == RegionalState::Full {
-                            take_curr = false;
-                            break;
-                        } else {
-                            Regional(RegionalState::Full)
-                        }
-                    }
-                    _ => {
-                        take_curr = false;
-                        break;
-                    }
-                },
-                Emoji => {
-                    if is_emoji(ch) {
-                        // rule WB3c
-                        Zwj
-                    } else {
-                        take_curr = false;
-                        break;
-                    }
-                }
-                FormatExtend(t) => match t {
-                    RequireNumeric if cat == wd::WC_Numeric => Numeric, // rule WB12
-                    RequireLetter if cat == wd::WC_ALetter => Letter,   // rule WB6
-                    RequireLetter if cat == wd::WC_Hebrew_Letter => HLetter, // rule WB6
-                    AcceptQLetter if cat == wd::WC_Hebrew_Letter => HLetter, // rule WB7a
-                    RequireHLetter if cat == wd::WC_Hebrew_Letter => HLetter, // rule WB7b
-                    _ => break,                                         // backtrack will happens
-                },
-            }
-        }
 
-        if let FormatExtend(t) = state {
-            // if we required something but didn't find it, backtrack
-            if t == RequireLetter
-                || t == RequireHLetter
-                || t == RequireNumeric
-                || t == AcceptNone
-                || t == AcceptQLetter
-            {
-                previdx = saveidx;
-                take_cat = false;
-                take_curr = false;
-            }
-        }
 
-        self.catb = if take_curr {
-            None
-        } else {
-            idx = previdx;
-            if take_cat {
-                Some(cat)
-            } else {
-                None
-            }
-        };
 
-        let retstr = &self.string[idx..];
-        self.string = &self.string[..idx];
-        Some(retstr)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> UWordBounds<'a> {
@@ -720,32 +720,32 @@ impl<'a> UWordBounds<'a> {
     /// iter.next();
     /// assert_eq!(iter.as_str(), "world");
     /// ```
-    pub fn as_str(&self) -> &'a str {
-        self.string
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 
     #[inline]
-    fn get_next_cat(&self, idx: usize) -> Option<WordCat> {
-        use crate::tables::word as wd;
-        let nidx = idx + self.string[idx..].chars().next().unwrap().len_utf8();
-        if nidx < self.string.len() {
-            let nch = self.string[nidx..].chars().next().unwrap();
-            Some(wd::word_category(nch).2)
-        } else {
-            None
-        }
-    }
+    fn get_next_cat(&self, idx: usize) -> Option<WordCat> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn get_prev_cat(&self, idx: usize) -> Option<WordCat> {
-        use crate::tables::word as wd;
-        if idx > 0 {
-            let nch = self.string[..idx].chars().next_back().unwrap();
-            Some(wd::word_category(nch).2)
-        } else {
-            None
-        }
-    }
+    fn get_prev_cat(&self, idx: usize) -> Option<WordCat> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// ASCII‑fast‑path word‑boundary iterator for strings that contain only ASCII characters.
@@ -780,172 +780,172 @@ struct AsciiWordBoundIter<'a> {
 }
 
 impl<'a> AsciiWordBoundIter<'a> {
-    pub fn new(s: &'a str) -> Self {
-        AsciiWordBoundIter { rest: s, offset: 0 }
-    }
+    pub fn new(s: &'a str) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn is_core(b: u8) -> bool {
-        b.is_ascii_alphanumeric() || b == b'_'
-    }
+    fn is_core(b: u8) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn is_infix(b: u8, prev: u8, next: u8) -> bool {
-        match b {
-            // Numeric separators such as "1,000" or "3.14" (WB11/WB12)
-            //
-            // "Numeric (MidNum | MidNumLetQ) Numeric"
-            b'.' | b',' | b';' | b'\'' if prev.is_ascii_digit() && next.is_ascii_digit() => true,
+    fn is_infix(b: u8, prev: u8, next: u8) -> bool { unreachable!() 
 
-            // Dot or colon inside an alphabetic word ("e.g.", "http://") (WB6/WB7)
-            //
-            // "(MidLetter | MidNumLetQ) AHLetter (MidLetter | MidNumLetQ)"
-            // MidLetter  = b':'
-            // MidNumLetQ = b'.' | b'\''
-            b'\'' | b'.' | b':' if prev.is_ascii_alphabetic() && next.is_ascii_alphabetic() => true,
-            _ => false,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Iterator for AsciiWordBoundIter<'a> {
     type Item = (usize, &'a str);
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.rest.is_empty() {
-            return None;
-        }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        let bytes = self.rest.as_bytes();
-        let len = bytes.len();
 
-        // 1) Keep horizontal whitespace together.
-        // Spec: WB3d joins adjacent *WSegSpace* into a single segment.
-        if bytes[0] == b' ' {
-            let mut i = 1;
-            while i < len && bytes[i] == b' ' {
-                i += 1;
-            }
-            let word = &self.rest[..i];
-            let pos = self.offset;
-            self.rest = &self.rest[i..];
-            self.offset += i;
-            return Some((pos, word));
-        }
 
-        // 2) Core-run (letters/digits/underscore + infix)
-        // Spec: ALetter × ALetter, Numeric × Numeric etc. (WB5–WB13b)
-        if Self::is_core(bytes[0]) {
-            let mut i = 1;
-            while i < len {
-                let b = bytes[i];
-                if Self::is_core(b)
-                    || (i + 1 < len && Self::is_infix(b, bytes[i - 1], bytes[i + 1]))
-                {
-                    i += 1;
-                } else {
-                    break;
-                }
-            }
-            let word = &self.rest[..i];
-            let pos = self.offset;
-            self.rest = &self.rest[i..];
-            self.offset += i;
-            return Some((pos, word));
-        }
 
-        // 3) Do not break within CRLF.
-        // Spec: WB3 treats CR+LF as a single non‑breaking pair.
-        if bytes[0] == b'\r' && len >= 2 && bytes[1] == b'\n' {
-            let word = &self.rest[..2];
-            let pos = self.offset;
-            self.rest = &self.rest[2..];
-            self.offset += 2;
-            Some((pos, word))
-        } else {
-            // 4) Otherwise, break everywhere
-            // Spec: the catch‑all rule WB999.
-            let word = &self.rest[..1];
-            let pos = self.offset;
-            self.rest = &self.rest[1..];
-            self.offset += 1;
-            Some((pos, word))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> DoubleEndedIterator for AsciiWordBoundIter<'a> {
-    fn next_back(&mut self) -> Option<(usize, &'a str)> {
-        let rest = self.rest;
-        if rest.is_empty() {
-            return None;
-        }
-        let bytes = rest.as_bytes();
-        let len = bytes.len();
+    fn next_back(&mut self) -> Option<(usize, &'a str)> { unreachable!() 
 
-        // 1) Group runs of spaces
-        // Spec: WB3d joins adjacent *WSegSpace* into a single segment.
-        if bytes[len - 1] == b' ' {
-            // find start of this last run of spaces
-            let mut start = len - 1;
-            while start > 0 && bytes[start - 1] == b' ' {
-                start -= 1;
-            }
-            let word = &rest[start..];
-            let pos = self.offset + start;
-            self.rest = &rest[..start];
-            return Some((pos, word));
-        }
 
-        // 2) Trailing Core-run (letters/digits/underscore + infix)
-        // Spec: ALetter × ALetter, Numeric × Numeric etc. (WB5–WB13b)
-        if Self::is_core(bytes[len - 1]) {
-            // scan backwards as long as we see `is_core` or an `is_infix`
-            let mut start = len - 1;
-            while start > 0 {
-                let b = bytes[start - 1];
-                let prev = if start >= 2 { bytes[start - 2] } else { b };
-                let next = bytes[start]; // the byte we just included
-                if Self::is_core(b) || Self::is_infix(b, prev, next) {
-                    start -= 1;
-                } else {
-                    break;
-                }
-            }
-            let word = &rest[start..];
-            let pos = self.offset + start;
-            self.rest = &rest[..start];
-            return Some((pos, word));
-        }
 
-        // 3) Non-core: CR+LF as one token, otherwise single char
-        // Spec: WB3 treats CR+LF as a single non‑breaking pair.
-        if len >= 2 && bytes[len - 2] == b'\r' && bytes[len - 1] == b'\n' {
-            let start = len - 2;
-            let word = &rest[start..];
-            let pos = self.offset + start;
-            self.rest = &rest[..start];
-            return Some((pos, word));
-        }
 
-        // 4) Fallback – every other byte is its own segment
-        // Spec: the catch‑all rule WB999.
-        let start = len - 1;
-        let word = &rest[start..];
-        let pos = self.offset + start;
-        self.rest = &rest[..start];
-        Some((pos, word))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]
-fn ascii_word_ok(t: &(usize, &str)) -> bool {
-    has_ascii_alphanumeric(&t.1)
+fn ascii_word_ok(t: &(usize, &str)) -> bool { unreachable!() 
+
 }
 #[inline]
-fn unicode_word_ok(t: &(usize, &str)) -> bool {
-    has_alphanumeric(&t.1)
+fn unicode_word_ok(t: &(usize, &str)) -> bool { unreachable!() 
+
 }
 
 type AsciiWordsIter<'a> = Filter<
@@ -969,57 +969,57 @@ enum IndicesIter<'a> {
 }
 
 #[inline]
-pub fn new_unicode_words(s: &str) -> UnicodeWords<'_> {
-    let inner = if s.is_ascii() {
-        WordsIter::Ascii(new_unicode_words_ascii(s))
-    } else {
-        WordsIter::Unicode(new_unicode_words_general(s))
-    };
-    UnicodeWords { inner }
+pub fn new_unicode_words(s: &str) -> UnicodeWords<'_> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
-pub fn new_unicode_word_indices(s: &str) -> UnicodeWordIndices<'_> {
-    let inner = if s.is_ascii() {
-        IndicesIter::Ascii(new_ascii_word_bound_indices(s).filter(ascii_word_ok))
-    } else {
-        IndicesIter::Unicode(new_word_bound_indices(s).filter(unicode_word_ok))
-    };
-    UnicodeWordIndices { inner }
+pub fn new_unicode_word_indices(s: &str) -> UnicodeWordIndices<'_> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
-pub fn new_word_bounds(s: &str) -> UWordBounds<'_> {
-    UWordBounds {
-        string: s,
-        cat: None,
-        catb: None,
-    }
+pub fn new_word_bounds(s: &str) -> UWordBounds<'_> { unreachable!() 
+
+
+
+
+
 }
 
 #[inline]
-pub fn new_word_bound_indices(s: &str) -> UWordBoundIndices<'_> {
-    UWordBoundIndices {
-        start_offset: s.as_ptr() as usize,
-        iter: new_word_bounds(s),
-    }
+pub fn new_word_bound_indices(s: &str) -> UWordBoundIndices<'_> { unreachable!() 
+
+
+
+
 }
 
 #[inline]
-fn new_ascii_word_bound_indices(s: &str) -> AsciiWordBoundIter<'_> {
-    AsciiWordBoundIter::new(s)
+fn new_ascii_word_bound_indices(s: &str) -> AsciiWordBoundIter<'_> { unreachable!() 
+
 }
 
 #[inline]
-fn has_alphanumeric(s: &&str) -> bool {
-    use crate::tables::util::is_alphanumeric;
+fn has_alphanumeric(s: &&str) -> bool { unreachable!() 
 
-    s.chars().any(is_alphanumeric)
+
+
 }
 
 #[inline]
-fn has_ascii_alphanumeric(s: &&str) -> bool {
-    s.chars().any(|c| c.is_ascii_alphanumeric())
+fn has_ascii_alphanumeric(s: &&str) -> bool { unreachable!() 
+
 }
 
 #[inline(always)]
@@ -1028,15 +1028,15 @@ fn strip_pos((_, w): (usize, &str)) -> &str {
 }
 
 #[inline]
-fn new_unicode_words_ascii<'a>(s: &'a str) -> AsciiWordsIter<'a> {
-    new_ascii_word_bound_indices(s)
-        .map(strip_pos as fn(_) -> _)
-        .filter(has_ascii_alphanumeric)
+fn new_unicode_words_ascii<'a>(s: &'a str) -> AsciiWordsIter<'a> { unreachable!() 
+
+
+
 }
 
 #[inline]
-fn new_unicode_words_general<'a>(s: &'a str) -> UnicodeWordsIter<'a> {
-    new_word_bounds(s).filter(has_alphanumeric)
+fn new_unicode_words_general<'a>(s: &'a str) -> UnicodeWordsIter<'a> { unreachable!() 
+
 }
 
 #[cfg(test)]

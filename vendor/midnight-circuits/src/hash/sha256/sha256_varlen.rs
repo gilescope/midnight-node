@@ -41,11 +41,11 @@ pub struct VarLenSha256Gadget<F: CircuitField> {
 
 impl<F: CircuitField> VarLenSha256Gadget<F> {
     /// Create a new variable-length SHA256 gadget from its dependencies.
-    pub fn new(sha256chip: &Sha256Chip<F>) -> Self {
-        Self {
-            sha256chip: sha256chip.clone(),
-        }
-    }
+    pub fn new(sha256chip: &Sha256Chip<F>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<F: CircuitField> VarLenSha256Gadget<F> {

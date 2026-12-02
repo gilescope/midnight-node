@@ -408,13 +408,13 @@ impl ValidTransactionBuilder {
 	///
 	/// The tag will be encoded and prefixed with module prefix (if any).
 	/// If you'd rather add a raw `require` tag, consider using `#combine_with` method.
-	pub fn and_requires(mut self, tag: impl Encode) -> Self {
-		self.validity.requires.push(match self.prefix.as_ref() {
-			Some(prefix) => (prefix, tag).encode(),
-			None => tag.encode(),
-		});
-		self
-	}
+	pub fn and_requires(mut self, tag: impl Encode) -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Add a `TransactionTag` to the set of provided tags.
 	///
@@ -431,10 +431,10 @@ impl ValidTransactionBuilder {
 	/// Augment the builder with existing `ValidTransaction`.
 	///
 	/// This method does add the prefix to `require` or `provides` tags.
-	pub fn combine_with(mut self, validity: ValidTransaction) -> Self {
-		self.validity = core::mem::take(&mut self.validity).combine_with(validity);
-		self
-	}
+	pub fn combine_with(mut self, validity: ValidTransaction) -> Self { unreachable!() 
+
+
+}
 
 	/// Finalize the builder and produce `TransactionValidity`.
 	///

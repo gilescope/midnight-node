@@ -165,11 +165,11 @@ where
 }
 
 impl Encode<'_, Postgres> for PgMoney {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        buf.extend(&self.0.to_be_bytes());
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-        Ok(IsNull::No)
-    }
+
+
+}
 }
 
 impl Decode<'_, Postgres> for PgMoney {

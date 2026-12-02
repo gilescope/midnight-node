@@ -258,13 +258,13 @@ pub struct ConstParamsMut<'a>(IterMut<'a, GenericParam>);
 impl<'a> Iterator for ConstParamsMut<'a> {
     type Item = &'a mut ConstParam;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if let GenericParam::Const(const_param) = self.0.next()? {
-            Some(const_param)
-        } else {
-            self.next()
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Returned by `Generics::split_for_impl`.

@@ -30,13 +30,13 @@ where
     St::Item: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Filter")
-            .field("stream", &self.stream)
-            .field("pending_fut", &self.pending_fut)
-            .field("pending_item", &self.pending_item)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[allow(single_use_lifetimes)] // https://github.com/rust-lang/rust/issues/55058
@@ -59,9 +59,9 @@ where
     F: FnMut(&St::Item) -> Fut,
     Fut: Future<Output = bool>,
 {
-    fn is_terminated(&self) -> bool {
-        self.pending_fut.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[allow(single_use_lifetimes)] // https://github.com/rust-lang/rust/issues/55058
@@ -92,15 +92,15 @@ where
         })
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let pending_len = usize::from(self.pending_item.is_some());
-        let (_, upper) = self.stream.size_hint();
-        let upper = match upper {
-            Some(x) => x.checked_add(pending_len),
-            None => None,
-        };
-        (0, upper) // can't know a lower bound, due to the predicate
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

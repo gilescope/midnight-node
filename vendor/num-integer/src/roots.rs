@@ -77,9 +77,9 @@ pub trait Roots: Integer {
     /// assert_eq!((x * x - 1).sqrt(), x - 1);
     /// ```
     #[inline]
-    fn sqrt(&self) -> Self {
-        self.nth_root(2)
-    }
+    fn sqrt(&self) -> Self { unreachable!() 
+
+}
 
     /// Returns the truncated principal cube root of an integer --
     /// `if x >= 0 { ⌊∛x⌋ } else { ⌈∛x⌉ }`
@@ -103,30 +103,30 @@ pub trait Roots: Integer {
     /// assert_eq!((-(x * x * x - 1)).cbrt(), -(x - 1));
     /// ```
     #[inline]
-    fn cbrt(&self) -> Self {
-        self.nth_root(3)
-    }
+    fn cbrt(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// Returns the truncated principal square root of an integer --
 /// see [Roots::sqrt](trait.Roots.html#method.sqrt).
 #[inline]
-pub fn sqrt<T: Roots>(x: T) -> T {
-    x.sqrt()
+pub fn sqrt<T: Roots>(x: T) -> T { unreachable!() 
+
 }
 
 /// Returns the truncated principal cube root of an integer --
 /// see [Roots::cbrt](trait.Roots.html#method.cbrt).
 #[inline]
-pub fn cbrt<T: Roots>(x: T) -> T {
-    x.cbrt()
+pub fn cbrt<T: Roots>(x: T) -> T { unreachable!() 
+
 }
 
 /// Returns the truncated principal `n`th root of an integer --
 /// see [Roots::nth_root](trait.Roots.html#tymethod.nth_root).
 #[inline]
-pub fn nth_root<T: Roots>(x: T, n: u32) -> T {
-    x.nth_root(n)
+pub fn nth_root<T: Roots>(x: T, n: u32) -> T { unreachable!() 
+
 }
 
 macro_rules! signed_roots {
@@ -191,9 +191,9 @@ fn bits<T>() -> u32 {
 }
 
 #[inline]
-fn log2<T: PrimInt>(x: T) -> u32 {
-    debug_assert!(x > T::zero());
-    bits::<T>() - 1 - x.leading_zeros()
+fn log2<T: PrimInt>(x: T) -> u32 { unreachable!() 
+
+
 }
 
 macro_rules! unsigned_roots {

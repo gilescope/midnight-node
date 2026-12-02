@@ -46,11 +46,11 @@ where
     F: PrimeField,
 {
     /// Create a new vector gadgets.
-    pub fn new(native_gadget: &NG<F>) -> Self {
-        Self {
-            native_gadget: native_gadget.clone(),
-        }
-    }
+    pub fn new(native_gadget: &NG<F>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<F, T, const M: usize, const A: usize> VectorInstructions<F, T, M, A> for VectorGadget<F>

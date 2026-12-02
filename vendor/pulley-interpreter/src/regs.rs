@@ -16,13 +16,13 @@ pub trait Reg: Sized + Copy + Eq + Ord + Hash + Into<AnyReg> + fmt::Debug + fmt:
     unsafe fn new_unchecked(index: u8) -> Self;
 
     /// Convert a register index to a register, with bounds checking.
-    fn new(index: u8) -> Option<Self> {
-        if Self::RANGE.contains(&index) {
-            Some(unsafe { Self::new_unchecked(index) })
-        } else {
-            None
-        }
-    }
+    fn new(index: u8) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Convert a register to its index.
     fn to_u8(self) -> u8;
@@ -86,9 +86,9 @@ impl XReg {
     pub const SPECIAL_START: u8 = XReg::sp as u8;
 
     /// Is this `x` register a special register?
-    pub fn is_special(self) -> bool {
-        matches!(self, Self::sp | Self::spilltmp0)
-    }
+    pub fn is_special(self) -> bool { unreachable!() 
+
+}
 }
 
 #[test]
@@ -179,23 +179,23 @@ pub struct BinaryOperands<D, S1 = D, S2 = D> {
 
 impl<D, S1, S2> BinaryOperands<D, S1, S2> {
     /// Convenience constructor for applying `Into`
-    pub fn new(dst: impl Into<D>, src1: impl Into<S1>, src2: impl Into<S2>) -> Self {
-        Self {
-            dst: dst.into(),
-            src1: src1.into(),
-            src2: src2.into(),
-        }
-    }
+    pub fn new(dst: impl Into<D>, src1: impl Into<S1>, src2: impl Into<S2>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<D: Reg, S1: Reg, S2: Reg> BinaryOperands<D, S1, S2> {
     /// Convert to dense 16 bit encoding.
-    pub fn to_bits(self) -> u16 {
-        let dst = self.dst.to_u8();
-        let src1 = self.src1.to_u8();
-        let src2 = self.src2.to_u8();
-        (dst as u16) | ((src1 as u16) << 5) | ((src2 as u16) << 10)
-    }
+    pub fn to_bits(self) -> u16 { unreachable!() 
+
+
+
+
+}
 
     /// Convert from dense 16 bit encoding. The topmost bit is ignored.
     pub fn from_bits(bits: u16) -> Self { unreachable!() 
@@ -209,12 +209,12 @@ impl<D: Reg, S1: Reg, S2: Reg> BinaryOperands<D, S1, S2> {
 
 impl<D: Reg, S1: Reg> BinaryOperands<D, S1, U6> {
     /// Convert to dense 16 bit encoding.
-    pub fn to_bits(self) -> u16 {
-        let dst = self.dst.to_u8();
-        let src1 = self.src1.to_u8();
-        let src2 = u8::from(self.src2);
-        (dst as u16) | ((src1 as u16) << 5) | ((src2 as u16) << 10)
-    }
+    pub fn to_bits(self) -> u16 { unreachable!() 
+
+
+
+
+}
 
     /// Convert from dense 16 bit encoding. The topmost bit is ignored.
     pub fn from_bits(bits: u16) -> Self { unreachable!() 
@@ -237,17 +237,17 @@ pub struct UpperRegSet<R> {
 
 impl<R: Reg> UpperRegSet<R> {
     /// Create a `RegSet` from a `ScalarBitSet`.
-    pub fn from_bitset(bitset: ScalarBitSet<u16>) -> Self {
-        Self {
-            bitset,
-            phantom: PhantomData,
-        }
-    }
+    pub fn from_bitset(bitset: ScalarBitSet<u16>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Convert a `UpperRegSet` into a `ScalarBitSet`.
-    pub fn to_bitset(self) -> ScalarBitSet<u16> {
-        self.bitset
-    }
+    pub fn to_bitset(self) -> ScalarBitSet<u16> { unreachable!() 
+
+}
 }
 
 impl<R: Reg> From<ScalarBitSet<u16>> for UpperRegSet<R> {
@@ -269,12 +269,12 @@ impl<R: Reg> IntoIterator for UpperRegSet<R> {
     type Item = R;
     type IntoIter = UpperRegSetIntoIter<R>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        UpperRegSetIntoIter {
-            iter: self.bitset.into_iter(),
-            _marker: PhantomData,
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+}
 }
 
 /// Returned iterator from `UpperRegSet::into_iter`
@@ -285,9 +285,9 @@ pub struct UpperRegSetIntoIter<R> {
 
 impl<R: Reg> Iterator for UpperRegSetIntoIter<R> {
     type Item = R;
-    fn next(&mut self) -> Option<R> {
-        Some(R::new(self.iter.next()? + 16).unwrap())
-    }
+    fn next(&mut self) -> Option<R> { unreachable!() 
+
+}
 }
 
 impl<R: Reg> DoubleEndedIterator for UpperRegSetIntoIter<R> {
@@ -307,9 +307,9 @@ impl<R: Reg> Default for UpperRegSet<R> {
 
 impl<R: Reg> Copy for UpperRegSet<R> {}
 impl<R: Reg> Clone for UpperRegSet<R> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reg> PartialEq for UpperRegSet<R> {
@@ -320,9 +320,9 @@ impl<R: Reg> PartialEq for UpperRegSet<R> {
 impl<R: Reg> Eq for UpperRegSet<R> {}
 
 impl<R: Reg> fmt::Debug for UpperRegSet<R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_set().entries(*self).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -404,12 +404,12 @@ impl AddrG32 {
 }
 
     /// Encodes this immediate into a 32-bit integer.
-    pub fn to_bits(&self) -> u32 {
-        u32::from(self.offset)
-            | (u32::from(self.wasm_addr.to_u8()) << 16)
-            | (u32::from(self.host_heap_bound.to_u8()) << 21)
-            | (u32::from(self.host_heap_base.to_u8()) << 26)
-    }
+    pub fn to_bits(&self) -> u32 { unreachable!() 
+
+
+
+
+}
 }
 
 /// Similar structure to the [`AddrG32`] addressing mode but "g32bne" also
@@ -464,13 +464,13 @@ impl AddrG32Bne {
 }
 
     /// Encodes this immediate into a 32-bit integer.
-    pub fn to_bits(&self) -> u32 {
-        u32::from(self.offset)
-            | (u32::from(self.host_heap_bound_offset) << 8)
-            | (u32::from(self.wasm_addr.to_u8()) << 16)
-            | (u32::from(self.host_heap_bound_addr.to_u8()) << 21)
-            | (u32::from(self.host_heap_base.to_u8()) << 26)
-    }
+    pub fn to_bits(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

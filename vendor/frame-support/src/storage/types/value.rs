@@ -75,12 +75,12 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 {
 	type Query = QueryKind::Query;
-	fn pallet_prefix() -> &'static [u8] {
-		Prefix::pallet_prefix().as_bytes()
-	}
-	fn storage_prefix() -> &'static [u8] {
-		Prefix::STORAGE_PREFIX.as_bytes()
-	}
+	fn pallet_prefix() -> &'static [u8] { unreachable!() 
+
+}
+	fn storage_prefix() -> &'static [u8] { unreachable!() 
+
+}
 	fn from_optional_value_to_query(v: Option<Value>) -> Self::Query {
 		QueryKind::from_optional_value_to_query(v)
 	}
@@ -165,9 +165,9 @@ where
 	}
 
 	/// Mutate the value under a key iff it exists. Do nothing and return the default value if not.
-	pub fn mutate_extant<R: Default, F: FnOnce(&mut Value) -> R>(f: F) -> R {
-		<Self as crate::storage::StorageValue<Value>>::mutate_extant(f)
-	}
+	pub fn mutate_extant<R: Default, F: FnOnce(&mut Value) -> R>(f: F) -> R { unreachable!() 
+
+}
 
 	/// Mutate the value if closure returns `Ok`
 	pub fn try_mutate<R, E, F: FnOnce(&mut QueryKind::Query) -> Result<R, E>>(
@@ -177,16 +177,16 @@ where
 	}
 
 	/// Mutate the value. Deletes the item if mutated to a `None`.
-	pub fn mutate_exists<R, F: FnOnce(&mut Option<Value>) -> R>(f: F) -> R {
-		<Self as crate::storage::StorageValue<Value>>::mutate_exists(f)
-	}
+	pub fn mutate_exists<R, F: FnOnce(&mut Option<Value>) -> R>(f: F) -> R { unreachable!() 
+
+}
 
 	/// Mutate the value if closure returns `Ok`. Deletes the item if mutated to a `None`.
 	pub fn try_mutate_exists<R, E, F: FnOnce(&mut Option<Value>) -> Result<R, E>>(
 		f: F,
-	) -> Result<R, E> {
-		<Self as crate::storage::StorageValue<Value>>::try_mutate_exists(f)
-	}
+	) -> Result<R, E> { unreachable!() 
+
+}
 
 	/// Clear the storage value.
 	pub fn kill() {
@@ -252,9 +252,9 @@ where
 	pub fn decode_non_dedup_len() -> Option<usize>
 	where
 		Value: StorageDecodeNonDedupLength,
-	{
-		<Self as crate::storage::StorageValue<Value>>::decode_non_dedup_len()
-	}
+	{ unreachable!() 
+
+}
 
 	/// Try and append the given item to the value in the storage.
 	///
@@ -264,9 +264,9 @@ where
 		Item: Encode,
 		EncodeLikeItem: EncodeLike<Item>,
 		Value: StorageTryAppend<Item>,
-	{
-		<Self as crate::storage::TryAppendValue<Value, Item>>::try_append(item)
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl<Prefix, Value, QueryKind, OnEmpty> StorageEntryMetadataBuilder
@@ -305,15 +305,15 @@ where
 	QueryKind: QueryKindTrait<Value, OnEmpty>,
 	OnEmpty: crate::traits::Get<QueryKind::Query> + 'static,
 {
-	fn storage_info() -> Vec<StorageInfo> {
-		vec![StorageInfo {
-			pallet_name: Self::pallet_prefix().to_vec(),
-			storage_name: Self::storage_prefix().to_vec(),
-			prefix: Self::hashed_key().to_vec(),
-			max_values: Some(1),
-			max_size: Some(Value::max_encoded_len().saturated_into()),
-		}]
-	}
+	fn storage_info() -> Vec<StorageInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// It doesn't require to implement `MaxEncodedLen` and give no information for `max_size`.
@@ -325,15 +325,15 @@ where
 	QueryKind: QueryKindTrait<Value, OnEmpty>,
 	OnEmpty: crate::traits::Get<QueryKind::Query> + 'static,
 {
-	fn partial_storage_info() -> Vec<StorageInfo> {
-		vec![StorageInfo {
-			pallet_name: Self::pallet_prefix().to_vec(),
-			storage_name: Self::storage_prefix().to_vec(),
-			prefix: Self::hashed_key().to_vec(),
-			max_values: Some(1),
-			max_size: None,
-		}]
-	}
+	fn partial_storage_info() -> Vec<StorageInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

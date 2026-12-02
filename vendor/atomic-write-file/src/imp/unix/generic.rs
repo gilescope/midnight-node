@@ -19,39 +19,39 @@ pub(crate) struct TemporaryFile {
 }
 
 impl TemporaryFile {
-    pub(crate) fn open(opts: &OpenOptions, path: &Path) -> Result<Self> {
-        let dir_path = path.parent().ok_or(Errno::EISDIR)?;
-        let name = path.file_name().ok_or(Errno::EISDIR)?.to_os_string();
+    pub(crate) fn open(opts: &OpenOptions, path: &Path) -> Result<Self> { unreachable!() 
 
-        let dir = if !dir_path.as_os_str().is_empty() {
-            Dir::open(dir_path)?
-        } else {
-            Dir::open(".")?
-        };
 
-        let (file, temporary_name) = create_temporary_file(&dir, opts, &name)?;
 
-        if opts.preserve_mode || opts.preserve_owner.is_yes() {
-            copy_file_perms(&dir, &name, &file, opts)?;
-        }
 
-        Ok(Self {
-            dir,
-            file,
-            name,
-            temporary_name,
-        })
-    }
 
-    pub(crate) fn rename_file(&self) -> Result<()> {
-        rename_temporary_file(&self.dir, &self.temporary_name, &self.name)?;
-        Ok(())
-    }
 
-    pub(crate) fn remove_file(&self) -> Result<()> {
-        remove_temporary_file(&self.dir, &self.temporary_name)?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn rename_file(&self) -> Result<()> { unreachable!() 
+
+
+}
+
+    pub(crate) fn remove_file(&self) -> Result<()> { unreachable!() 
+
+
+}
 
     #[inline]
     pub(crate) fn directory(&self) -> Option<&Dir> { unreachable!() 

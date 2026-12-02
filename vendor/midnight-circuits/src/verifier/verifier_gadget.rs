@@ -79,13 +79,13 @@ impl<S: SelfEmulation> VerifierGadget<S> {
         curve_chip: &S::CurveChip,
         scalar_chip: &S::ScalarChip,
         sponge_chip: &S::SpongeChip,
-    ) -> Self {
-        Self {
-            curve_chip: curve_chip.clone(),
-            scalar_chip: scalar_chip.clone(),
-            sponge_chip: sponge_chip.clone(),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> PublicInputInstructions<S::F, AssignedVk<S>> for VerifierGadget<S> {

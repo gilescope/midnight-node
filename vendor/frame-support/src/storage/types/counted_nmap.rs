@@ -126,9 +126,9 @@ pub struct OnRemovalCounterUpdate<Prefix>(core::marker::PhantomData<Prefix>);
 impl<Prefix: CountedStorageNMapInstance> crate::storage::PrefixIteratorOnRemoval
 	for OnRemovalCounterUpdate<Prefix>
 {
-	fn on_removal(_key: &[u8], _value: &[u8]) {
-		CounterFor::<Prefix>::mutate(|value| value.saturating_dec());
-	}
+	fn on_removal(_key: &[u8], _value: &[u8]) { unreachable!() 
+
+}
 }
 
 impl<Prefix, Key, Value, QueryKind, OnEmpty, MaxValues>
@@ -142,68 +142,68 @@ where
 	MaxValues: Get<Option<u32>>,
 {
 	/// The key used to store the counter of the map.
-	pub fn counter_storage_final_key() -> [u8; 32] {
-		CounterFor::<Prefix>::hashed_key()
-	}
+	pub fn counter_storage_final_key() -> [u8; 32] { unreachable!() 
+
+}
 
 	/// The prefix used to generate the key of the map.
-	pub fn map_storage_final_prefix() -> Vec<u8> {
-		use crate::storage::generator::StorageNMap;
-		<Self as MapWrapper>::Map::prefix_hash().to_vec()
-	}
+	pub fn map_storage_final_prefix() -> Vec<u8> { unreachable!() 
+
+
+}
 
 	/// Get the storage key used to fetch a value corresponding to a specific key.
 	pub fn hashed_key_for<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
-	) -> Vec<u8> {
-		<Self as MapWrapper>::Map::hashed_key_for(key)
-	}
+	) -> Vec<u8> { unreachable!() 
+
+}
 
 	/// Does the value (explicitly) exist in storage?
-	pub fn contains_key<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(key: KArg) -> bool {
-		<Self as MapWrapper>::Map::contains_key(key)
-	}
+	pub fn contains_key<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(key: KArg) -> bool { unreachable!() 
+
+}
 
 	/// Load the value associated with the given key from the map.
 	pub fn get<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
-	) -> QueryKind::Query {
-		<Self as MapWrapper>::Map::get(key)
-	}
+	) -> QueryKind::Query { unreachable!() 
+
+}
 
 	/// Try to get the value for the given key from the map.
 	///
 	/// Returns `Ok` if it exists, `Err` if not.
 	pub fn try_get<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
-	) -> Result<Value, ()> {
-		<Self as MapWrapper>::Map::try_get(key)
-	}
+	) -> Result<Value, ()> { unreachable!() 
+
+}
 
 	/// Store or remove the value to be associated with `key` so that `get` returns the `query`.
 	/// It decrements the counter when the value is removed.
 	pub fn set<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
 		query: QueryKind::Query,
-	) {
-		let option = QueryKind::from_query_to_optional_value(query);
-		if option.is_none() {
-			CounterFor::<Prefix>::mutate(|value| value.saturating_dec());
-		}
-		<Self as MapWrapper>::Map::set(key, QueryKind::from_optional_value_to_query(option))
-	}
+	) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Take a value from storage, removing it afterwards.
 	pub fn take<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
-	) -> QueryKind::Query {
-		let removed_value =
-			<Self as MapWrapper>::Map::mutate_exists(key, |value| core::mem::replace(value, None));
-		if removed_value.is_some() {
-			CounterFor::<Prefix>::mutate(|value| value.saturating_dec());
-		}
-		QueryKind::from_optional_value_to_query(removed_value)
-	}
+	) -> QueryKind::Query { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Swap the values of two key-pairs.
 	pub fn swap<KOther, KArg1, KArg2>(key1: KArg1, key2: KArg2)
@@ -211,31 +211,31 @@ where
 		KOther: KeyGenerator,
 		KArg1: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		KArg2: EncodeLikeTuple<KOther::KArg> + TupleToEncodedIter,
-	{
-		<Self as MapWrapper>::Map::swap::<KOther, _, _>(key1, key2)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Store a value to be associated with the given keys from the map.
 	pub fn insert<KArg, VArg>(key: KArg, val: VArg)
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + EncodeLike<Key::KArg> + TupleToEncodedIter,
 		VArg: EncodeLike<Value>,
-	{
-		if !<Self as MapWrapper>::Map::contains_key(Ref::from(&key)) {
-			CounterFor::<Prefix>::mutate(|value| value.saturating_inc());
-		}
-		<Self as MapWrapper>::Map::insert(key, val)
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	/// Remove the value under the given keys.
 	pub fn remove<KArg: EncodeLikeTuple<Key::KArg> + EncodeLike<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
-	) {
-		if <Self as MapWrapper>::Map::contains_key(Ref::from(&key)) {
-			CounterFor::<Prefix>::mutate(|value| value.saturating_dec());
-		}
-		<Self as MapWrapper>::Map::remove(key)
-	}
+	) { unreachable!() 
+
+
+
+
+}
 
 	/// Attempt to remove items from the map matching a `partial_key` prefix.
 	///
@@ -267,58 +267,58 @@ where
 	) -> sp_io::MultiRemovalResults
 	where
 		Key: HasKeyPrefix<KP>,
-	{
-		let result = <Self as MapWrapper>::Map::clear_prefix(partial_key, limit, maybe_cursor);
-		match result.maybe_cursor {
-			None => CounterFor::<Prefix>::kill(),
-			Some(_) => CounterFor::<Prefix>::mutate(|x| x.saturating_reduce(result.unique)),
-		}
-		result
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Iterate over values that share the first key.
 	pub fn iter_prefix_values<KP>(partial_key: KP) -> PrefixIterator<Value>
 	where
 		Key: HasKeyPrefix<KP>,
-	{
-		<Self as MapWrapper>::Map::iter_prefix_values(partial_key)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Mutate the value under the given keys.
 	pub fn mutate<KArg, R, F>(key: KArg, f: F) -> R
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut QueryKind::Query) -> R,
-	{
-		Self::try_mutate(key, |v| Ok::<R, Never>(f(v)))
-			.expect("`Never` can not be constructed; qed")
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Mutate the value under the given keys when the closure returns `Ok`.
 	pub fn try_mutate<KArg, R, E, F>(key: KArg, f: F) -> Result<R, E>
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut QueryKind::Query) -> Result<R, E>,
-	{
-		Self::try_mutate_exists(key, |option_value_ref| {
-			let option_value = core::mem::replace(option_value_ref, None);
-			let mut query = QueryKind::from_optional_value_to_query(option_value);
-			let res = f(&mut query);
-			let option_value = QueryKind::from_query_to_optional_value(query);
-			let _ = core::mem::replace(option_value_ref, option_value);
-			res
-		})
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Mutate the value under the given keys. Deletes the item if mutated to a `None`.
 	pub fn mutate_exists<KArg, R, F>(key: KArg, f: F) -> R
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut Option<Value>) -> R,
-	{
-		Self::try_mutate_exists(key, |v| Ok::<R, Never>(f(v)))
-			.expect("`Never` can not be constructed; qed")
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Mutate the item, only if an `Ok` value is returned. Deletes the item if mutated to a `None`.
 	/// `f` will always be called with an option representing if the storage item exists (`Some<V>`)
@@ -327,24 +327,24 @@ where
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut Option<Value>) -> Result<R, E>,
-	{
-		<Self as MapWrapper>::Map::try_mutate_exists(key, |option_value| {
-			let existed = option_value.is_some();
-			let res = f(option_value);
-			let exist = option_value.is_some();
+	{ unreachable!() 
 
-			if res.is_ok() {
-				if existed && !exist {
-					// Value was deleted
-					CounterFor::<Prefix>::mutate(|value| value.saturating_dec());
-				} else if !existed && exist {
-					// Value was added
-					CounterFor::<Prefix>::mutate(|value| value.saturating_inc());
-				}
-			}
-			res
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Append the given item to the value in the storage.
 	///
@@ -361,12 +361,12 @@ where
 		Item: Encode,
 		EncodeLikeItem: EncodeLike<Item>,
 		Value: StorageAppend<Item>,
-	{
-		if !<Self as MapWrapper>::Map::contains_key(Ref::from(&key)) {
-			CounterFor::<Prefix>::mutate(|value| value.saturating_inc());
-		}
-		<Self as MapWrapper>::Map::append(key, item)
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	/// Read the length of the storage value without decoding the entire value under the
 	/// given `key1` and `key2`.
@@ -385,9 +385,9 @@ where
 	) -> Option<usize>
 	where
 		Value: StorageDecodeLength,
-	{
-		<Self as MapWrapper>::Map::decode_len(key)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Migrate an item with the given `key` from defunct `hash_fns` to the current hashers.
 	///
@@ -395,9 +395,9 @@ where
 	pub fn migrate_keys<KArg>(key: KArg, hash_fns: Key::HArg) -> Option<Value>
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
-	{
-		<Self as MapWrapper>::Map::migrate_keys::<_>(key, hash_fns)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Attempt to remove all items from the map.
 	///
@@ -422,21 +422,21 @@ where
 	/// passed once (in the initial call) for any given storage map. Subsequent calls
 	/// operating on the same map should always pass `Some`, and this should be equal to the
 	/// previous call result's `maybe_cursor` field.
-	pub fn clear(limit: u32, maybe_cursor: Option<&[u8]>) -> sp_io::MultiRemovalResults {
-		let result = <Self as MapWrapper>::Map::clear(limit, maybe_cursor);
-		match result.maybe_cursor {
-			None => CounterFor::<Prefix>::kill(),
-			Some(_) => CounterFor::<Prefix>::mutate(|x| x.saturating_reduce(result.unique)),
-		}
-		result
-	}
+	pub fn clear(limit: u32, maybe_cursor: Option<&[u8]>) -> sp_io::MultiRemovalResults { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Iter over all value of the storage.
 	///
 	/// NOTE: If a value failed to decode because storage is corrupted then it is skipped.
-	pub fn iter_values() -> crate::storage::PrefixIterator<Value> {
-		<Self as MapWrapper>::Map::iter_values()
-	}
+	pub fn iter_values() -> crate::storage::PrefixIterator<Value> { unreachable!() 
+
+}
 
 	/// Translate the values of all elements by a function `f`, in the map in no particular order.
 	/// By returning `None` from `f` for an element, you'll remove it from the map.
@@ -451,15 +451,15 @@ where
 	/// # Usage
 	///
 	/// This would typically be called inside the module implementation of on_runtime_upgrade.
-	pub fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(mut f: F) {
-		<Self as MapWrapper>::Map::translate_values(|old_value| {
-			let res = f(old_value);
-			if res.is_none() {
-				CounterFor::<Prefix>::mutate(|value| value.saturating_dec());
-			}
-			res
-		})
-	}
+	pub fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(mut f: F) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Initialize the counter with the actual number of items in the map.
 	///
@@ -467,16 +467,16 @@ where
 	/// can be very heavy, so use with caution.
 	///
 	/// Returns the number of items in the map which is used to set the counter.
-	pub fn initialize_counter() -> u32 {
-		let count = Self::iter_values().count() as u32;
-		CounterFor::<Prefix>::set(count);
-		count
-	}
+	pub fn initialize_counter() -> u32 { unreachable!() 
+
+
+
+}
 
 	/// Return the count.
-	pub fn count() -> Counter {
-		CounterFor::<Prefix>::get()
-	}
+	pub fn count() -> Counter { unreachable!() 
+
+}
 }
 
 impl<Prefix, Key, Value, QueryKind, OnEmpty, MaxValues>
@@ -498,9 +498,9 @@ where
 	) -> crate::storage::PrefixIterator<(<Key as HasKeyPrefix<KP>>::Suffix, Value)>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as MapWrapper>::Map::iter_prefix(kp)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Enumerate all elements in the map with prefix key `kp` after a specified `starting_raw_key`
 	/// in no particular order.
@@ -516,9 +516,9 @@ where
 	>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as MapWrapper>::Map::iter_prefix_from(kp, starting_raw_key).convert_on_removal()
-	}
+	{ unreachable!() 
+
+}
 
 	/// Enumerate all suffix keys in the map with prefix key `kp` in no particular order.
 	///
@@ -529,9 +529,9 @@ where
 	) -> crate::storage::KeyPrefixIterator<<Key as HasKeyPrefix<KP>>::Suffix>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as MapWrapper>::Map::iter_key_prefix(kp)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Enumerate all suffix keys in the map with prefix key `kp` after a specified
 	/// `starting_raw_key` in no particular order.
@@ -544,9 +544,9 @@ where
 	) -> crate::storage::KeyPrefixIterator<<Key as HasKeyPrefix<KP>>::Suffix>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as MapWrapper>::Map::iter_key_prefix_from(kp, starting_raw_key)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Remove all elements from the map with prefix key `kp` and iterate through them in no
 	/// particular order.
@@ -561,65 +561,65 @@ where
 	>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as MapWrapper>::Map::drain_prefix(kp).convert_on_removal()
-	}
+	{ unreachable!() 
+
+}
 
 	/// Enumerate all elements in the map in no particular order.
 	///
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
 	pub fn iter(
-	) -> crate::storage::PrefixIterator<(Key::Key, Value), OnRemovalCounterUpdate<Prefix>> {
-		<Self as MapWrapper>::Map::iter().convert_on_removal()
-	}
+	) -> crate::storage::PrefixIterator<(Key::Key, Value), OnRemovalCounterUpdate<Prefix>> { unreachable!() 
+
+}
 
 	/// Enumerate all elements in the map after a specified `starting_key` in no particular order.
 	///
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
 	pub fn iter_from(
 		starting_raw_key: Vec<u8>,
-	) -> crate::storage::PrefixIterator<(Key::Key, Value), OnRemovalCounterUpdate<Prefix>> {
-		<Self as MapWrapper>::Map::iter_from(starting_raw_key).convert_on_removal()
-	}
+	) -> crate::storage::PrefixIterator<(Key::Key, Value), OnRemovalCounterUpdate<Prefix>> { unreachable!() 
+
+}
 
 	/// Enumerate all keys in the map in no particular order.
 	///
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
-	pub fn iter_keys() -> crate::storage::KeyPrefixIterator<Key::Key> {
-		<Self as MapWrapper>::Map::iter_keys()
-	}
+	pub fn iter_keys() -> crate::storage::KeyPrefixIterator<Key::Key> { unreachable!() 
+
+}
 
 	/// Enumerate all keys in the map after a specified `starting_raw_key` in no particular order.
 	///
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
 	pub fn iter_keys_from(
 		starting_raw_key: Vec<u8>,
-	) -> crate::storage::KeyPrefixIterator<Key::Key> {
-		<Self as MapWrapper>::Map::iter_keys_from(starting_raw_key)
-	}
+	) -> crate::storage::KeyPrefixIterator<Key::Key> { unreachable!() 
+
+}
 
 	/// Remove all elements from the map and iterate through them in no particular order.
 	///
 	/// If you add elements to the map while doing this, you'll get undefined results.
 	pub fn drain(
-	) -> crate::storage::PrefixIterator<(Key::Key, Value), OnRemovalCounterUpdate<Prefix>> {
-		<Self as MapWrapper>::Map::drain().convert_on_removal()
-	}
+	) -> crate::storage::PrefixIterator<(Key::Key, Value), OnRemovalCounterUpdate<Prefix>> { unreachable!() 
+
+}
 
 	/// Translate the values of all elements by a function `f`, in the map in no particular order.
 	///
 	/// By returning `None` from `f` for an element, you'll remove it from the map.
 	///
 	/// NOTE: If a value can't be decoded because the storage is corrupted, then it is skipped.
-	pub fn translate<O: Decode, F: FnMut(Key::Key, O) -> Option<Value>>(mut f: F) {
-		<Self as MapWrapper>::Map::translate(|key, old_value| {
-			let res = f(key, old_value);
-			if res.is_none() {
-				CounterFor::<Prefix>::mutate(|value| value.saturating_dec());
-			}
-			res
-		})
-	}
+	pub fn translate<O: Decode, F: FnMut(Key::Key, O) -> Option<Value>>(mut f: F) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<Prefix, Key, Value, QueryKind, OnEmpty, MaxValues> StorageEntryMetadataBuilder
@@ -636,14 +636,14 @@ where
 		deprecation_status: sp_metadata_ir::ItemDeprecationInfoIR,
 		docs: Vec<&'static str>,
 		entries: &mut Vec<StorageEntryMetadataIR>,
-	) {
-		<Self as MapWrapper>::Map::build_metadata(deprecation_status.clone(), docs, entries);
-		CounterFor::<Prefix>::build_metadata(
-			deprecation_status,
-			vec![&"Counter for the related counted storage map"],
-			entries,
-		);
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<Prefix, Key, Value, QueryKind, OnEmpty, MaxValues> crate::traits::StorageInfoTrait
@@ -656,9 +656,9 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	fn storage_info() -> Vec<StorageInfo> {
-		[<Self as MapWrapper>::Map::storage_info(), CounterFor::<Prefix>::storage_info()].concat()
-	}
+	fn storage_info() -> Vec<StorageInfo> { unreachable!() 
+
+}
 }
 
 /// It doesn't require to implement `MaxEncodedLen` and give no information for `max_size`.
@@ -672,13 +672,13 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	fn partial_storage_info() -> Vec<StorageInfo> {
-		[
-			<Self as MapWrapper>::Map::partial_storage_info(),
-			CounterFor::<Prefix>::partial_storage_info(),
-		]
-		.concat()
-	}
+	fn partial_storage_info() -> Vec<StorageInfo> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

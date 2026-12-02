@@ -48,9 +48,9 @@ impl Distribution<u32> for StandardUniform {
 
 impl Distribution<u64> for StandardUniform {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u64 {
-        rng.next_u64()
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u64 { unreachable!() 
+
+}
 }
 
 impl Distribution<u128> for StandardUniform {

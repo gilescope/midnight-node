@@ -250,40 +250,40 @@ impl Bytes {
     pub fn from_owner<T>(owner: T) -> Self
     where
         T: AsRef<[u8]> + Send + 'static,
-    {
-        // Safety & Miri:
-        // The ownership of `owner` is first transferred to the `Owned` wrapper and `Bytes` object.
-        // This ensures that the owner is pinned in memory, allowing us to call `.as_ref()` safely
-        // since the lifetime of the owner is controlled by the lifetime of the new `Bytes` object,
-        // and the lifetime of the resulting borrowed `&[u8]` matches that of the owner.
-        // Note that this remains safe so long as we only call `.as_ref()` once.
-        //
-        // There are some additional special considerations here:
-        //   * We rely on Bytes's Drop impl to clean up memory should `.as_ref()` panic.
-        //   * Setting the `ptr` and `len` on the bytes object last (after moving the owner to
-        //     Bytes) allows Miri checks to pass since it avoids obtaining the `&[u8]` slice
-        //     from a stack-owned Box.
-        // More details on this: https://github.com/tokio-rs/bytes/pull/742/#discussion_r1813375863
-        //                  and: https://github.com/tokio-rs/bytes/pull/742/#discussion_r1813316032
+    { unreachable!() 
 
-        let owned = Box::into_raw(Box::new(Owned {
-            ref_cnt: AtomicUsize::new(1),
-            owner,
-        }));
 
-        let mut ret = Bytes {
-            ptr: NonNull::dangling().as_ptr(),
-            len: 0,
-            data: AtomicPtr::new(owned.cast()),
-            vtable: &Owned::<T>::VTABLE,
-        };
 
-        let buf = unsafe { &*owned }.owner.as_ref();
-        ret.ptr = buf.as_ptr();
-        ret.len = buf.len();
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the number of bytes contained in this `Bytes`.
     ///
@@ -612,9 +612,9 @@ impl Bytes {
     /// assert!(buf.is_empty());
     /// ```
     #[inline]
-    pub fn clear(&mut self) {
-        self.truncate(0);
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Try to convert self into `BytesMut`.
     ///
@@ -747,33 +747,33 @@ impl hash::Hash for Bytes {
 }
 
 impl Borrow<[u8]> for Bytes {
-    fn borrow(&self) -> &[u8] {
-        self.as_slice()
-    }
+    fn borrow(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl IntoIterator for Bytes {
     type Item = u8;
     type IntoIter = IntoIter<Bytes>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter::new(self)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a Bytes {
     type Item = &'a u8;
     type IntoIter = core::slice::Iter<'a, u8>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.as_slice().iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl FromIterator<u8> for Bytes {
-    fn from_iter<T: IntoIterator<Item = u8>>(into_iter: T) -> Self {
-        Vec::from_iter(into_iter).into()
-    }
+    fn from_iter<T: IntoIterator<Item = u8>>(into_iter: T) -> Self { unreachable!() 
+
+}
 }
 
 // impl Eq
@@ -785,15 +785,15 @@ impl PartialEq for Bytes {
 }
 
 impl PartialOrd for Bytes {
-    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Bytes {
-    fn cmp(&self, other: &Bytes) -> cmp::Ordering {
-        self.as_slice().cmp(other.as_slice())
-    }
+    fn cmp(&self, other: &Bytes) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl Eq for Bytes {}
@@ -805,117 +805,117 @@ impl PartialEq<[u8]> for Bytes {
 }
 
 impl PartialOrd<[u8]> for Bytes {
-    fn partial_cmp(&self, other: &[u8]) -> Option<cmp::Ordering> {
-        self.as_slice().partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &[u8]) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<Bytes> for [u8] {
-    fn eq(&self, other: &Bytes) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &Bytes) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Bytes> for [u8] {
-    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self, other)
-    }
+    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for Bytes {
-    fn eq(&self, other: &str) -> bool {
-        self.as_slice() == other.as_bytes()
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<str> for Bytes {
-    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> {
-        self.as_slice().partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<Bytes> for str {
-    fn eq(&self, other: &Bytes) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &Bytes) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Bytes> for str {
-    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self.as_bytes(), other)
-    }
+    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<Vec<u8>> for Bytes {
-    fn eq(&self, other: &Vec<u8>) -> bool {
-        *self == other[..]
-    }
+    fn eq(&self, other: &Vec<u8>) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Vec<u8>> for Bytes {
-    fn partial_cmp(&self, other: &Vec<u8>) -> Option<cmp::Ordering> {
-        self.as_slice().partial_cmp(&other[..])
-    }
+    fn partial_cmp(&self, other: &Vec<u8>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<Bytes> for Vec<u8> {
-    fn eq(&self, other: &Bytes) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &Bytes) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Bytes> for Vec<u8> {
-    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self, other)
-    }
+    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for Bytes {
-    fn eq(&self, other: &String) -> bool {
-        *self == other[..]
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<String> for Bytes {
-    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> {
-        self.as_slice().partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<Bytes> for String {
-    fn eq(&self, other: &Bytes) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &Bytes) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Bytes> for String {
-    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self.as_bytes(), other)
-    }
+    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<Bytes> for &[u8] {
-    fn eq(&self, other: &Bytes) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &Bytes) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Bytes> for &[u8] {
-    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self, other)
-    }
+    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<Bytes> for &str {
-    fn eq(&self, other: &Bytes) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &Bytes) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Bytes> for &str {
-    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self.as_bytes(), other)
-    }
+    fn partial_cmp(&self, other: &Bytes) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> PartialEq<&'a T> for Bytes
@@ -931,24 +931,24 @@ impl<'a, T: ?Sized> PartialOrd<&'a T> for Bytes
 where
     Bytes: PartialOrd<T>,
 {
-    fn partial_cmp(&self, other: &&'a T) -> Option<cmp::Ordering> {
-        self.partial_cmp(&**other)
-    }
+    fn partial_cmp(&self, other: &&'a T) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 // impl From
 
 impl Default for Bytes {
     #[inline]
-    fn default() -> Bytes {
-        Bytes::new()
-    }
+    fn default() -> Bytes { unreachable!() 
+
+}
 }
 
 impl From<&'static [u8]> for Bytes {
-    fn from(slice: &'static [u8]) -> Bytes {
-        Bytes::from_static(slice)
-    }
+    fn from(slice: &'static [u8]) -> Bytes { unreachable!() 
+
+}
 }
 
 impl From<&'static str> for Bytes {
@@ -1061,12 +1061,12 @@ impl From<Bytes> for Vec<u8> {
 // ===== impl Vtable =====
 
 impl fmt::Debug for Vtable {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Vtable")
-            .field("clone", &(self.clone as *const ()))
-            .field("drop", &(self.drop as *const ()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // ===== impl StaticVtable =====
@@ -1120,57 +1120,57 @@ impl<T> Owned<T> {
     };
 }
 
-unsafe fn owned_clone<T>(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> Bytes {
-    let owned = data.load(Ordering::Relaxed);
-    let old_cnt = (*owned.cast::<AtomicUsize>()).fetch_add(1, Ordering::Relaxed);
-    if old_cnt > usize::MAX >> 1 {
-        crate::abort();
-    }
+unsafe fn owned_clone<T>(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> Bytes { unreachable!() 
 
-    Bytes {
-        ptr,
-        len,
-        data: AtomicPtr::new(owned as _),
-        vtable: &Owned::<T>::VTABLE,
-    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
-unsafe fn owned_to_vec<T>(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> Vec<u8> {
-    let slice = slice::from_raw_parts(ptr, len);
-    let vec = slice.to_vec();
-    owned_drop_impl::<T>(data.load(Ordering::Relaxed));
-    vec
+unsafe fn owned_to_vec<T>(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> Vec<u8> { unreachable!() 
+
+
+
+
 }
 
-unsafe fn owned_to_mut<T>(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> BytesMut {
-    BytesMut::from_vec(owned_to_vec::<T>(data, ptr, len))
+unsafe fn owned_to_mut<T>(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> BytesMut { unreachable!() 
+
 }
 
-unsafe fn owned_is_unique(_data: &AtomicPtr<()>) -> bool {
-    false
+unsafe fn owned_is_unique(_data: &AtomicPtr<()>) -> bool { unreachable!() 
+
 }
 
-unsafe fn owned_drop_impl<T>(owned: *mut ()) {
-    {
-        let ref_cnt = &*owned.cast::<AtomicUsize>();
+unsafe fn owned_drop_impl<T>(owned: *mut ()) { unreachable!() 
 
-        let old_cnt = ref_cnt.fetch_sub(1, Ordering::Release);
-        debug_assert!(
-            old_cnt > 0 && old_cnt <= usize::MAX >> 1,
-            "expected non-zero refcount and no underflow"
-        );
-        if old_cnt != 1 {
-            return;
-        }
-        ref_cnt.load(Ordering::Acquire);
-    }
 
-    drop(Box::<Owned<T>>::from_raw(owned.cast()));
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-unsafe fn owned_drop<T>(data: &mut AtomicPtr<()>, _ptr: *const u8, _len: usize) {
-    let owned = data.load(Ordering::Relaxed);
-    owned_drop_impl::<T>(owned);
+unsafe fn owned_drop<T>(data: &mut AtomicPtr<()>, _ptr: *const u8, _len: usize) { unreachable!() 
+
+
 }
 
 // ===== impl PromotableVtable =====
@@ -1589,11 +1589,11 @@ unsafe fn release_shared(ptr: *mut Shared) {
 fn ptr_map<F>(ptr: *mut u8, f: F) -> *mut u8
 where
     F: FnOnce(usize) -> usize,
-{
-    let old_addr = ptr as usize;
-    let new_addr = f(old_addr);
-    let diff = new_addr.wrapping_sub(old_addr);
-    ptr.wrapping_add(diff)
+{ unreachable!() 
+
+
+
+
 }
 
 #[cfg(not(miri))]

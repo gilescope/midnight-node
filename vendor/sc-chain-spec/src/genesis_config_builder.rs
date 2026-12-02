@@ -160,17 +160,17 @@ where
 
 }
 
-	pub fn preset_names(&self) -> core::result::Result<Vec<PresetId>, String> {
-		let mut t = BasicExternalities::new_empty();
-		let call_result = self
-			.call(&mut t, "GenesisBuilder_preset_names", &vec![])
-			.map_err(|e| format!("wasm call error {e}"))?;
+	pub fn preset_names(&self) -> core::result::Result<Vec<PresetId>, String> { unreachable!() 
 
-		let preset_names = Vec::<PresetId>::decode(&mut &call_result[..])
-			.map_err(|e| format!("scale codec error: {e}"))?;
 
-		Ok(preset_names)
-	}
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

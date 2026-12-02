@@ -205,14 +205,14 @@ impl<R: Reader> LocationLists<R> {
         base_address: u64,
         debug_addr: &DebugAddr<R>,
         debug_addr_base: DebugAddrBase<R::Offset>,
-    ) -> Result<LocListIter<R>> {
-        Ok(LocListIter::new(
-            self.raw_locations(offset, unit_encoding)?,
-            base_address,
-            debug_addr.clone(),
-            debug_addr_base,
-        ))
-    }
+    ) -> Result<LocListIter<R>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Similar to `locations`, but with special handling for .dwo files.
     /// This should only been used when this `LocationLists` was loaded from a
@@ -247,15 +247,15 @@ impl<R: Reader> LocationLists<R> {
         &self,
         offset: LocationListsOffset<R::Offset>,
         unit_encoding: Encoding,
-    ) -> Result<RawLocListIter<R>> {
-        let (mut input, format) = if unit_encoding.version <= 4 {
-            (self.debug_loc.section.clone(), LocListsFormat::Bare)
-        } else {
-            (self.debug_loclists.section.clone(), LocListsFormat::Lle)
-        };
-        input.skip(offset.0)?;
-        Ok(RawLocListIter::new(input, unit_encoding, format))
-    }
+    ) -> Result<RawLocListIter<R>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Similar to `raw_locations`, but with special handling for .dwo files.
     /// This should only been used when this `LocationLists` was loaded from a
@@ -292,17 +292,17 @@ impl<R: Reader> LocationLists<R> {
         unit_encoding: Encoding,
         base: DebugLocListsBase<R::Offset>,
         index: DebugLocListsIndex<R::Offset>,
-    ) -> Result<LocationListsOffset<R::Offset>> {
-        let format = unit_encoding.format;
-        let input = &mut self.debug_loclists.section.clone();
-        input.skip(base.0)?;
-        input.skip(R::Offset::from_u64(
-            index.0.into_u64() * u64::from(format.word_size()),
-        )?)?;
-        input
-            .read_offset(format)
-            .map(|x| LocationListsOffset(base.0 + x))
-    }
+    ) -> Result<LocationListsOffset<R::Offset>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Call `Reader::lookup_offset_id` for each section, and return the first match.
     pub fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<(SectionId, R::Offset)> { unreachable!() 
@@ -406,115 +406,115 @@ pub enum RawLocListEntry<R: Reader> {
     },
 }
 
-fn parse_data<R: Reader>(input: &mut R, encoding: Encoding) -> Result<Expression<R>> {
-    if encoding.version >= 5 {
-        let len = R::Offset::from_u64(input.read_uleb128()?)?;
-        Ok(Expression(input.split(len)?))
-    } else {
-        // In the GNU split-dwarf extension this is a fixed 2 byte value.
-        let len = R::Offset::from_u16(input.read_u16()?);
-        Ok(Expression(input.split(len)?))
-    }
+fn parse_data<R: Reader>(input: &mut R, encoding: Encoding) -> Result<Expression<R>> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 impl<R: Reader> RawLocListEntry<R> {
     /// Parse a location list entry from `.debug_loclists`
-    fn parse(input: &mut R, encoding: Encoding, format: LocListsFormat) -> Result<Option<Self>> {
-        Ok(match format {
-            LocListsFormat::Bare => {
-                let range = RawRange::parse(input, encoding.address_size)?;
-                if range.is_end() {
-                    None
-                } else if range.is_base_address(encoding.address_size) {
-                    Some(RawLocListEntry::BaseAddress { addr: range.end })
-                } else {
-                    let len = R::Offset::from_u16(input.read_u16()?);
-                    let data = Expression(input.split(len)?);
-                    Some(RawLocListEntry::AddressOrOffsetPair {
-                        begin: range.begin,
-                        end: range.end,
-                        data,
-                    })
-                }
-            }
-            LocListsFormat::Lle => match constants::DwLle(input.read_u8()?) {
-                constants::DW_LLE_end_of_list => None,
-                constants::DW_LLE_base_addressx => Some(RawLocListEntry::BaseAddressx {
-                    addr: DebugAddrIndex(input.read_uleb128().and_then(R::Offset::from_u64)?),
-                }),
-                constants::DW_LLE_startx_endx => Some(RawLocListEntry::StartxEndx {
-                    begin: DebugAddrIndex(input.read_uleb128().and_then(R::Offset::from_u64)?),
-                    end: DebugAddrIndex(input.read_uleb128().and_then(R::Offset::from_u64)?),
-                    data: parse_data(input, encoding)?,
-                }),
-                constants::DW_LLE_startx_length => Some(RawLocListEntry::StartxLength {
-                    begin: DebugAddrIndex(input.read_uleb128().and_then(R::Offset::from_u64)?),
-                    length: if encoding.version >= 5 {
-                        input.read_uleb128()?
-                    } else {
-                        // In the GNU split-dwarf extension this is a fixed 4 byte value.
-                        input.read_u32()? as u64
-                    },
-                    data: parse_data(input, encoding)?,
-                }),
-                constants::DW_LLE_offset_pair => Some(RawLocListEntry::OffsetPair {
-                    begin: input.read_uleb128()?,
-                    end: input.read_uleb128()?,
-                    data: parse_data(input, encoding)?,
-                }),
-                constants::DW_LLE_default_location => Some(RawLocListEntry::DefaultLocation {
-                    data: parse_data(input, encoding)?,
-                }),
-                constants::DW_LLE_base_address => Some(RawLocListEntry::BaseAddress {
-                    addr: input.read_address(encoding.address_size)?,
-                }),
-                constants::DW_LLE_start_end => Some(RawLocListEntry::StartEnd {
-                    begin: input.read_address(encoding.address_size)?,
-                    end: input.read_address(encoding.address_size)?,
-                    data: parse_data(input, encoding)?,
-                }),
-                constants::DW_LLE_start_length => Some(RawLocListEntry::StartLength {
-                    begin: input.read_address(encoding.address_size)?,
-                    length: input.read_uleb128()?,
-                    data: parse_data(input, encoding)?,
-                }),
-                entry => {
-                    return Err(Error::UnknownLocListsEntry(entry));
-                }
-            },
-        })
-    }
+    fn parse(input: &mut R, encoding: Encoding, format: LocListsFormat) -> Result<Option<Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: Reader> RawLocListIter<R> {
     /// Construct a `RawLocListIter`.
-    fn new(input: R, encoding: Encoding, format: LocListsFormat) -> RawLocListIter<R> {
-        RawLocListIter {
-            input,
-            encoding,
-            format,
-        }
-    }
+    fn new(input: R, encoding: Encoding, format: LocListsFormat) -> RawLocListIter<R> { unreachable!() 
+
+
+
+
+
+}
 
     /// Advance the iterator to the next location.
-    pub fn next(&mut self) -> Result<Option<RawLocListEntry<R>>> {
-        if self.input.is_empty() {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<RawLocListEntry<R>>> { unreachable!() 
 
-        match RawLocListEntry::parse(&mut self.input, self.encoding, self.format) {
-            Ok(entry) => {
-                if entry.is_none() {
-                    self.input.empty();
-                }
-                Ok(entry)
-            }
-            Err(e) => {
-                self.input.empty();
-                Err(e)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -547,35 +547,35 @@ impl<R: Reader> LocListIter<R> {
         base_address: u64,
         debug_addr: DebugAddr<R>,
         debug_addr_base: DebugAddrBase<R::Offset>,
-    ) -> LocListIter<R> {
-        LocListIter {
-            raw,
-            base_address,
-            debug_addr,
-            debug_addr_base,
-        }
-    }
+    ) -> LocListIter<R> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn get_address(&self, index: DebugAddrIndex<R::Offset>) -> Result<u64> {
-        self.debug_addr
-            .get_address(self.raw.encoding.address_size, self.debug_addr_base, index)
-    }
+    fn get_address(&self, index: DebugAddrIndex<R::Offset>) -> Result<u64> { unreachable!() 
+
+
+}
 
     /// Advance the iterator to the next location.
-    pub fn next(&mut self) -> Result<Option<LocationListEntry<R>>> {
-        loop {
-            let raw_loc = match self.raw.next()? {
-                Some(loc) => loc,
-                None => return Ok(None),
-            };
+    pub fn next(&mut self) -> Result<Option<LocationListEntry<R>>> { unreachable!() 
 
-            let loc = self.convert_raw(raw_loc)?;
-            if loc.is_some() {
-                return Ok(loc);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the next raw location.
     ///
@@ -592,76 +592,76 @@ impl<R: Reader> LocListIter<R> {
     pub fn convert_raw(
         &mut self,
         raw_loc: RawLocListEntry<R>,
-    ) -> Result<Option<LocationListEntry<R>>> {
-        let address_size = self.raw.encoding.address_size;
+    ) -> Result<Option<LocationListEntry<R>>> { unreachable!() 
 
-        let (range, data) = match raw_loc {
-            RawLocListEntry::BaseAddress { addr } => {
-                self.base_address = addr;
-                return Ok(None);
-            }
-            RawLocListEntry::BaseAddressx { addr } => {
-                self.base_address = self.get_address(addr)?;
-                return Ok(None);
-            }
-            RawLocListEntry::StartxEndx { begin, end, data } => {
-                let begin = self.get_address(begin)?;
-                let end = self.get_address(end)?;
-                (Range { begin, end }, data)
-            }
-            RawLocListEntry::StartxLength {
-                begin,
-                length,
-                data,
-            } => {
-                let begin = self.get_address(begin)?;
-                let end = begin.wrapping_add_sized(length, address_size);
-                (Range { begin, end }, data)
-            }
-            RawLocListEntry::DefaultLocation { data } => (
-                Range {
-                    begin: 0,
-                    end: u64::MAX,
-                },
-                data,
-            ),
-            RawLocListEntry::AddressOrOffsetPair { begin, end, data }
-            | RawLocListEntry::OffsetPair { begin, end, data } => {
-                // Skip tombstone entries (see below).
-                if self.base_address >= u64::min_tombstone(address_size) {
-                    return Ok(None);
-                }
-                let mut range = Range { begin, end };
-                range.add_base_address(self.base_address, address_size);
-                (range, data)
-            }
-            RawLocListEntry::StartEnd { begin, end, data } => (Range { begin, end }, data),
-            RawLocListEntry::StartLength {
-                begin,
-                length,
-                data,
-            } => {
-                let end = begin.wrapping_add_sized(length, address_size);
-                (Range { begin, end }, data)
-            }
-        };
 
-        // Skip tombstone entries.
-        //
-        // DWARF specifies a tombstone value of -1 or -2, but many linkers use 0 or 1.
-        // However, 0/1 may be a valid address, so we can't always reliably skip them.
-        // One case where we can skip them is for address pairs, where both values are
-        // replaced by tombstones and thus `begin` equals `end`. Since these entries
-        // are empty, it's safe to skip them even if they aren't tombstones.
-        //
-        // In addition to skipping tombstone entries, we also skip invalid entries
-        // where `begin` is greater than `end`. This can occur due to compiler bugs.
-        if range.begin >= u64::min_tombstone(address_size) || range.begin >= range.end {
-            return Ok(None);
-        }
 
-        Ok(Some(LocationListEntry { range, data }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]

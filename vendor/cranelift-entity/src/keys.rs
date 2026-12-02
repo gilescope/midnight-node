@@ -37,22 +37,22 @@ impl<K: EntityRef> Iterator for Keys<K> {
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let size = self.rev_pos - self.pos;
-        (size, Some(size))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<K: EntityRef> DoubleEndedIterator for Keys<K> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if self.rev_pos > self.pos {
-            let k = K::new(self.rev_pos - 1);
-            self.rev_pos -= 1;
-            Some(k)
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<K: EntityRef> ExactSizeIterator for Keys<K> {}

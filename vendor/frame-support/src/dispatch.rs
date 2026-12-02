@@ -103,22 +103,22 @@ impl<AccountId> From<Option<AccountId>> for RawOrigin<AccountId> {
 
 impl<AccountId> RawOrigin<AccountId> {
 	/// Returns `Some` with a reference to the `AccountId` if `self` is `Signed`, `None` otherwise.
-	pub fn as_signed(&self) -> Option<&AccountId> {
-		match &self {
-			Self::Signed(x) => Some(x),
-			_ => None,
-		}
-	}
+	pub fn as_signed(&self) -> Option<&AccountId> { unreachable!() 
+
+
+
+
+}
 
 	/// Returns `true` if `self` is `Root`, `None` otherwise.
-	pub fn is_root(&self) -> bool {
-		matches!(&self, Self::Root)
-	}
+	pub fn is_root(&self) -> bool { unreachable!() 
+
+}
 
 	/// Returns `true` if `self` is `None`, `None` otherwise.
-	pub fn is_none(&self) -> bool {
-		matches!(&self, Self::None)
-	}
+	pub fn is_none(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A type that can be used as a parameter in a dispatchable function.
@@ -207,9 +207,9 @@ pub enum DispatchClass {
 }
 
 impl Default for DispatchClass {
-	fn default() -> Self {
-		Self::Normal
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl DispatchClass {
@@ -219,9 +219,9 @@ impl DispatchClass {
 	}
 
 	/// Returns an array of all dispatch classes except `Mandatory`.
-	pub fn non_mandatory() -> &'static [DispatchClass] {
-		&[DispatchClass::Normal, DispatchClass::Operational]
-	}
+	pub fn non_mandatory() -> &'static [DispatchClass] { unreachable!() 
+
+}
 }
 
 /// A trait that represents one or many values of given type.
@@ -244,9 +244,9 @@ impl OneOrMany<DispatchClass> for DispatchClass {
 
 impl<'a> OneOrMany<DispatchClass> for &'a [DispatchClass] {
 	type Iter = core::iter::Cloned<core::slice::Iter<'a, DispatchClass>>;
-	fn into_iter(self) -> Self::Iter {
-		self.iter().cloned()
-	}
+	fn into_iter(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 /// A bundle of static information collected from the `#[pallet::weight]` attributes.
@@ -279,9 +279,9 @@ pub trait GetDispatchInfo {
 }
 
 impl GetDispatchInfo for () {
-	fn get_dispatch_info(&self) -> DispatchInfo {
-		DispatchInfo::default()
-	}
+	fn get_dispatch_info(&self) -> DispatchInfo { unreachable!() 
+
+}
 }
 
 /// Extract the actual weight from a dispatch result if any or fall back to the default weight.
@@ -363,18 +363,18 @@ impl From<()> for PostDispatchInfo {
 }
 
 impl sp_runtime::traits::Printable for PostDispatchInfo {
-	fn print(&self) {
-		"actual_weight=".print();
-		match self.actual_weight {
-			Some(weight) => weight.print(),
-			None => "max-weight".print(),
-		};
-		"pays_fee=".print();
-		match self.pays_fee {
-			Pays::Yes => "Yes".print(),
-			Pays::No => "No".print(),
-		}
-	}
+	fn print(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Allows easy conversion from `DispatchError` to `DispatchErrorWithPostInfo` for dispatchables
@@ -395,15 +395,15 @@ impl<T> WithPostDispatchInfo for T
 where
 	T: Into<DispatchError>,
 {
-	fn with_weight(self, actual_weight: Weight) -> DispatchErrorWithPostInfo {
-		DispatchErrorWithPostInfo {
-			post_info: PostDispatchInfo {
-				actual_weight: Some(actual_weight),
-				pays_fee: Default::default(),
-			},
-			error: self.into(),
-		}
-	}
+	fn with_weight(self, actual_weight: Weight) -> DispatchErrorWithPostInfo { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Implementation for unchecked extrinsic.
@@ -415,11 +415,11 @@ where
 	ExtensionOtherVersions: sp_runtime::traits::Pipeline<Call>,
 	<Call as Dispatchable>::RuntimeOrigin: sp_runtime::traits::AsTransactionAuthorizedOrigin,
 {
-	fn get_dispatch_info(&self) -> DispatchInfo {
-		let mut info = self.function.get_dispatch_info();
-		info.extension_weight = self.extension_weight();
-		info
-	}
+	fn get_dispatch_info(&self) -> DispatchInfo { unreachable!() 
+
+
+
+}
 }
 
 /// Implementation for checked extrinsic.
@@ -480,11 +480,11 @@ impl<T> PerDispatchClass<T> {
 
 impl<T: Clone> PerDispatchClass<T> {
 	/// Set the value of given class.
-	pub fn set(&mut self, new: T, class: impl OneOrMany<DispatchClass>) {
-		for class in class.into_iter() {
-			*self.get_mut(class) = new.clone();
-		}
-	}
+	pub fn set(&mut self, new: T, class: impl OneOrMany<DispatchClass>) { unreachable!() 
+
+
+
+}
 }
 
 impl PerDispatchClass<Weight> {
@@ -500,10 +500,10 @@ impl PerDispatchClass<Weight> {
 	}
 
 	/// Add some weight to the given class. Saturates at the numeric bounds.
-	pub fn add(mut self, weight: Weight, class: DispatchClass) -> Self {
-		self.accrue(weight, class);
-		self
-	}
+	pub fn add(mut self, weight: Weight, class: DispatchClass) -> Self { unreachable!() 
+
+
+}
 
 	/// Increase the weight of the given class. Saturates at the numeric bounds.
 	pub fn accrue(&mut self, weight: Weight, class: DispatchClass) {
@@ -535,9 +535,9 @@ impl<T> WeighData<T> for Weight {
 }
 
 impl<T> PaysFee<T> for (Weight, DispatchClass, Pays) {
-	fn pays_fee(&self, _: T) -> Pays {
-		self.2
-	}
+	fn pays_fee(&self, _: T) -> Pays { unreachable!() 
+
+}
 }
 
 impl<T> WeighData<T> for (Weight, DispatchClass) {
@@ -547,9 +547,9 @@ impl<T> WeighData<T> for (Weight, DispatchClass) {
 }
 
 impl<T> WeighData<T> for (Weight, DispatchClass, Pays) {
-	fn weigh_data(&self, args: T) -> Weight {
-		return self.0.weigh_data(args);
-	}
+	fn weigh_data(&self, args: T) -> Weight { unreachable!() 
+
+}
 }
 
 impl<T> ClassifyDispatch<T> for (Weight, DispatchClass) {
@@ -565,21 +565,21 @@ impl<T> PaysFee<T> for (Weight, DispatchClass) {
 }
 
 impl<T> WeighData<T> for (Weight, Pays) {
-	fn weigh_data(&self, args: T) -> Weight {
-		return self.0.weigh_data(args);
-	}
+	fn weigh_data(&self, args: T) -> Weight { unreachable!() 
+
+}
 }
 
 impl<T> ClassifyDispatch<T> for (Weight, Pays) {
-	fn classify_dispatch(&self, _: T) -> DispatchClass {
-		DispatchClass::Normal
-	}
+	fn classify_dispatch(&self, _: T) -> DispatchClass { unreachable!() 
+
+}
 }
 
 impl<T> PaysFee<T> for (Weight, Pays) {
-	fn pays_fee(&self, _: T) -> Pays {
-		self.1
-	}
+	fn pays_fee(&self, _: T) -> Pays { unreachable!() 
+
+}
 }
 
 impl From<(Option<Weight>, Pays)> for PostDispatchInfo {
@@ -608,9 +608,9 @@ impl<T> PaysFee<T> for Weight {
 }
 
 impl<T> ClassifyDispatch<T> for (Weight, DispatchClass, Pays) {
-	fn classify_dispatch(&self, _: T) -> DispatchClass {
-		self.1
-	}
+	fn classify_dispatch(&self, _: T) -> DispatchClass { unreachable!() 
+
+}
 }
 
 impl RefundWeight for PostDispatchInfo {
@@ -638,75 +638,75 @@ impl ExtensionPostDispatchWeightHandler<()> for PostDispatchInfo {
 // TODO: Eventually remove these
 
 impl<T> ClassifyDispatch<T> for u64 {
-	fn classify_dispatch(&self, _: T) -> DispatchClass {
-		DispatchClass::Normal
-	}
+	fn classify_dispatch(&self, _: T) -> DispatchClass { unreachable!() 
+
+}
 }
 
 impl<T> PaysFee<T> for u64 {
-	fn pays_fee(&self, _: T) -> Pays {
-		Pays::Yes
-	}
+	fn pays_fee(&self, _: T) -> Pays { unreachable!() 
+
+}
 }
 
 impl<T> WeighData<T> for u64 {
-	fn weigh_data(&self, _: T) -> Weight {
-		return Weight::from_parts(*self, 0);
-	}
+	fn weigh_data(&self, _: T) -> Weight { unreachable!() 
+
+}
 }
 
 impl<T> WeighData<T> for (u64, DispatchClass, Pays) {
-	fn weigh_data(&self, args: T) -> Weight {
-		return self.0.weigh_data(args);
-	}
+	fn weigh_data(&self, args: T) -> Weight { unreachable!() 
+
+}
 }
 
 impl<T> ClassifyDispatch<T> for (u64, DispatchClass, Pays) {
-	fn classify_dispatch(&self, _: T) -> DispatchClass {
-		self.1
-	}
+	fn classify_dispatch(&self, _: T) -> DispatchClass { unreachable!() 
+
+}
 }
 
 impl<T> PaysFee<T> for (u64, DispatchClass, Pays) {
-	fn pays_fee(&self, _: T) -> Pays {
-		self.2
-	}
+	fn pays_fee(&self, _: T) -> Pays { unreachable!() 
+
+}
 }
 
 impl<T> WeighData<T> for (u64, DispatchClass) {
-	fn weigh_data(&self, args: T) -> Weight {
-		return self.0.weigh_data(args);
-	}
+	fn weigh_data(&self, args: T) -> Weight { unreachable!() 
+
+}
 }
 
 impl<T> ClassifyDispatch<T> for (u64, DispatchClass) {
-	fn classify_dispatch(&self, _: T) -> DispatchClass {
-		self.1
-	}
+	fn classify_dispatch(&self, _: T) -> DispatchClass { unreachable!() 
+
+}
 }
 
 impl<T> PaysFee<T> for (u64, DispatchClass) {
-	fn pays_fee(&self, _: T) -> Pays {
-		Pays::Yes
-	}
+	fn pays_fee(&self, _: T) -> Pays { unreachable!() 
+
+}
 }
 
 impl<T> WeighData<T> for (u64, Pays) {
-	fn weigh_data(&self, args: T) -> Weight {
-		return self.0.weigh_data(args);
-	}
+	fn weigh_data(&self, args: T) -> Weight { unreachable!() 
+
+}
 }
 
 impl<T> ClassifyDispatch<T> for (u64, Pays) {
-	fn classify_dispatch(&self, _: T) -> DispatchClass {
-		DispatchClass::Normal
-	}
+	fn classify_dispatch(&self, _: T) -> DispatchClass { unreachable!() 
+
+}
 }
 
 impl<T> PaysFee<T> for (u64, Pays) {
-	fn pays_fee(&self, _: T) -> Pays {
-		self.1
-	}
+	fn pays_fee(&self, _: T) -> Pays { unreachable!() 
+
+}
 }
 
 // END TODO

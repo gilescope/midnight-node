@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "frame-benchmarking-cli"
 version = "61.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = "build.rs"
 autolib = false
 description = "CLI for benchmarking FRAME"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
@@ -49,7 +48,6 @@ runtime-benchmarks = [
 
 [lib]
 name = "frame_benchmarking_cli"
-path = "src/lib.rs"
 
 [dependencies.Inflector]
 version = "0.11.4"

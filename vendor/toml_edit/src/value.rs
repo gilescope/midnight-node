@@ -51,35 +51,35 @@ impl Value {
     }
 
     /// Returns true if `self` is a string.
-    pub fn is_str(&self) -> bool {
-        self.as_str().is_some()
-    }
+    pub fn is_str(&self) -> bool { unreachable!() 
+
+}
 
     /// Casts `self` to integer.
-    pub fn as_integer(&self) -> Option<i64> {
-        match *self {
-            Self::Integer(ref value) => Some(*value.value()),
-            _ => None,
-        }
-    }
+    pub fn as_integer(&self) -> Option<i64> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if `self` is an integer.
-    pub fn is_integer(&self) -> bool {
-        self.as_integer().is_some()
-    }
+    pub fn is_integer(&self) -> bool { unreachable!() 
+
+}
 
     /// Casts `self` to float.
-    pub fn as_float(&self) -> Option<f64> {
-        match *self {
-            Self::Float(ref value) => Some(*value.value()),
-            _ => None,
-        }
-    }
+    pub fn as_float(&self) -> Option<f64> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if `self` is a float.
-    pub fn is_float(&self) -> bool {
-        self.as_float().is_some()
-    }
+    pub fn is_float(&self) -> bool { unreachable!() 
+
+}
 
     /// Casts `self` to boolean.
     pub fn as_bool(&self) -> Option<bool> {
@@ -90,43 +90,43 @@ impl Value {
     }
 
     /// Returns true if `self` is a boolean.
-    pub fn is_bool(&self) -> bool {
-        self.as_bool().is_some()
-    }
+    pub fn is_bool(&self) -> bool { unreachable!() 
+
+}
 
     /// Casts `self` to date-time.
-    pub fn as_datetime(&self) -> Option<&Datetime> {
-        match *self {
-            Self::Datetime(ref value) => Some(value.value()),
-            _ => None,
-        }
-    }
+    pub fn as_datetime(&self) -> Option<&Datetime> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if `self` is a date-time.
-    pub fn is_datetime(&self) -> bool {
-        self.as_datetime().is_some()
-    }
+    pub fn is_datetime(&self) -> bool { unreachable!() 
+
+}
 
     /// Casts `self` to array.
-    pub fn as_array(&self) -> Option<&Array> {
-        match *self {
-            Self::Array(ref value) => Some(value),
-            _ => None,
-        }
-    }
+    pub fn as_array(&self) -> Option<&Array> { unreachable!() 
+
+
+
+
+}
 
     /// Casts `self` to mutable array.
-    pub fn as_array_mut(&mut self) -> Option<&mut Array> {
-        match *self {
-            Self::Array(ref mut value) => Some(value),
-            _ => None,
-        }
-    }
+    pub fn as_array_mut(&mut self) -> Option<&mut Array> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if `self` is an array.
-    pub fn is_array(&self) -> bool {
-        self.as_array().is_some()
-    }
+    pub fn is_array(&self) -> bool { unreachable!() 
+
+}
 
     /// Casts `self` to inline table.
     pub fn as_inline_table(&self) -> Option<&InlineTable> {
@@ -145,9 +145,9 @@ impl Value {
     }
 
     /// Returns true if `self` is an inline table.
-    pub fn is_inline_table(&self) -> bool {
-        self.as_inline_table().is_some()
-    }
+    pub fn is_inline_table(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Value {
@@ -175,17 +175,17 @@ impl Value {
     /// let v = toml_edit::Value::from(true);
     /// assert_eq!(v.decor().suffix(), None);
     ///```
-    pub fn decor(&self) -> &Decor {
-        match *self {
-            Self::String(ref f) => f.decor(),
-            Self::Integer(ref f) => f.decor(),
-            Self::Float(ref f) => f.decor(),
-            Self::Boolean(ref f) => f.decor(),
-            Self::Datetime(ref f) => f.decor(),
-            Self::Array(ref a) => a.decor(),
-            Self::InlineTable(ref t) => t.decor(),
-        }
-    }
+    pub fn decor(&self) -> &Decor { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the prefix and the suffix for value.
     /// # Example
@@ -197,10 +197,10 @@ impl Value {
     /// assert_eq!(&d.to_string(), " 42 ");
     /// # }
     /// ```
-    pub fn decorated(mut self, prefix: impl Into<RawString>, suffix: impl Into<RawString>) -> Self {
-        self.decorate(prefix, suffix);
-        self
-    }
+    pub fn decorated(mut self, prefix: impl Into<RawString>, suffix: impl Into<RawString>) -> Self { unreachable!() 
+
+
+}
 
     pub(crate) fn decorate(&mut self, prefix: impl Into<RawString>, suffix: impl Into<RawString>) {
         let decor = self.decor_mut();
@@ -240,121 +240,121 @@ impl FromStr for Value {
     type Err = crate::TomlError;
 
     /// Parses a value from a &str
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let source = toml_parser::Source::new(s);
-        let mut sink = crate::error::TomlSink::<Option<_>>::new(source);
-        let mut value = crate::parser::parse_value(source, &mut sink);
-        if let Some(err) = sink.into_inner() {
-            Err(err)
-        } else {
-            // Only take the repr and not decor, as its probably not intended
-            value.decor_mut().clear();
-            value.despan(s);
-            Ok(value)
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'b> From<&'b Self> for Value {
-    fn from(s: &'b Self) -> Self {
-        s.clone()
-    }
+    fn from(s: &'b Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'b> From<&'b str> for Value {
-    fn from(s: &'b str) -> Self {
-        s.to_owned().into()
-    }
+    fn from(s: &'b str) -> Self { unreachable!() 
+
+}
 }
 
 impl<'b> From<&'b String> for Value {
-    fn from(s: &'b String) -> Self {
-        s.to_owned().into()
-    }
+    fn from(s: &'b String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Value {
-    fn from(s: String) -> Self {
-        Self::String(Formatted::new(s))
-    }
+    fn from(s: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<i64> for Value {
-    fn from(i: i64) -> Self {
-        Self::Integer(Formatted::new(i))
-    }
+    fn from(i: i64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<f64> for Value {
-    fn from(f: f64) -> Self {
-        // Preserve sign of NaN. It may get written to TOML as `-nan`.
-        Self::Float(Formatted::new(f))
-    }
+    fn from(f: f64) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<bool> for Value {
-    fn from(b: bool) -> Self {
-        Self::Boolean(Formatted::new(b))
-    }
+    fn from(b: bool) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Datetime> for Value {
-    fn from(d: Datetime) -> Self {
-        Self::Datetime(Formatted::new(d))
-    }
+    fn from(d: Datetime) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Date> for Value {
-    fn from(d: Date) -> Self {
-        let d: Datetime = d.into();
-        d.into()
-    }
+    fn from(d: Date) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<Time> for Value {
-    fn from(d: Time) -> Self {
-        let d: Datetime = d.into();
-        d.into()
-    }
+    fn from(d: Time) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<Array> for Value {
-    fn from(array: Array) -> Self {
-        Self::Array(array)
-    }
+    fn from(array: Array) -> Self { unreachable!() 
+
+}
 }
 
 impl From<InlineTable> for Value {
-    fn from(table: InlineTable) -> Self {
-        Self::InlineTable(table)
-    }
+    fn from(table: InlineTable) -> Self { unreachable!() 
+
+}
 }
 
 impl<V: Into<Self>> FromIterator<V> for Value {
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = V>,
-    {
-        let array: Array = iter.into_iter().collect();
-        Self::Array(array)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<K: Into<Key>, V: Into<Self>> FromIterator<(K, V)> for Value {
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = (K, V)>,
-    {
-        let table: InlineTable = iter.into_iter().collect();
-        Self::InlineTable(table)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "display")]
 impl std::fmt::Display for Value {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        crate::encode::encode_value(self, f, None, ("", ""))
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 // `key1 = value1`

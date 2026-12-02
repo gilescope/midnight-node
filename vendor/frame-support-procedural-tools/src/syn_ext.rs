@@ -93,12 +93,12 @@ pub type Punctuated<P, T> = PunctuatedInner<P, T, NoTrailing>;
 pub type PunctuatedTrailing<P, T> = PunctuatedInner<P, T, Trailing>;
 
 impl<P: Parse, T: Parse + syn::token::Token> Parse for PunctuatedInner<P, T, Trailing> {
-	fn parse(input: ParseStream) -> Result<Self> {
-		Ok(PunctuatedInner {
-			inner: syn::punctuated::Punctuated::parse_separated_nonempty(input)?,
-			variant: Trailing,
-		})
-	}
+	fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<P: Parse, T: Parse> Parse for PunctuatedInner<P, T, NoTrailing> {
@@ -111,15 +111,15 @@ impl<P: Parse, T: Parse> Parse for PunctuatedInner<P, T, NoTrailing> {
 }
 
 impl<P: ToTokens, T: ToTokens, V> ToTokens for PunctuatedInner<P, T, V> {
-	fn to_tokens(&self, tokens: &mut TokenStream) {
-		self.inner.to_tokens(tokens)
-	}
+	fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl<P: Clone, T: Clone, V: Clone> Clone for PunctuatedInner<P, T, V> {
-	fn clone(&self) -> Self {
-		Self { inner: self.inner.clone(), variant: self.variant.clone() }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// Note that syn Meta is almost fine for use case (lacks only `ToToken`)
@@ -129,19 +129,19 @@ pub struct Meta {
 }
 
 impl Parse for Meta {
-	fn parse(input: ParseStream) -> Result<Self> {
-		Ok(Meta { inner: syn::Meta::parse(input)? })
-	}
+	fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl ToTokens for Meta {
-	fn to_tokens(&self, tokens: &mut TokenStream) {
-		match self.inner {
-			syn::Meta::Path(ref path) => path.to_tokens(tokens),
-			syn::Meta::List(ref l) => l.to_tokens(tokens),
-			syn::Meta::NameValue(ref n) => n.to_tokens(tokens),
-		}
-	}
+	fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -150,34 +150,34 @@ pub struct OuterAttributes {
 }
 
 impl Parse for OuterAttributes {
-	fn parse(input: ParseStream) -> Result<Self> {
-		let inner = syn::Attribute::parse_outer(input)?;
-		Ok(OuterAttributes { inner })
-	}
+	fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
 }
 
 impl ToTokens for OuterAttributes {
-	fn to_tokens(&self, tokens: &mut TokenStream) {
-		for att in self.inner.iter() {
-			att.to_tokens(tokens);
-		}
-	}
+	fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+}
 }
 
-pub fn extract_type_option(typ: &syn::Type) -> Option<syn::Type> {
-	if let syn::Type::Path(ref path) = typ {
-		let v = path.path.segments.last()?;
-		if v.ident == "Option" {
-			// Option has only one type argument in angle bracket.
-			if let syn::PathArguments::AngleBracketed(a) = &v.arguments {
-				if let syn::GenericArgument::Type(typ) = a.args.last()? {
-					return Some(typ.clone());
-				}
-			}
-		}
-	}
+pub fn extract_type_option(typ: &syn::Type) -> Option<syn::Type> { unreachable!() 
 
-	None
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Auxiliary structure to check if a given `Ident` is contained in an ast.
@@ -187,44 +187,44 @@ struct ContainsIdent<'a> {
 }
 
 impl<'ast> ContainsIdent<'ast> {
-	fn visit_tokenstream(&mut self, stream: TokenStream) {
-		stream.into_iter().for_each(|tt| match tt {
-			TokenTree::Ident(id) => self.visit_ident(&id),
-			TokenTree::Group(ref group) => self.visit_tokenstream(group.stream()),
-			_ => {},
-		})
-	}
+	fn visit_tokenstream(&mut self, stream: TokenStream) { unreachable!() 
 
-	fn visit_ident(&mut self, ident: &Ident) {
-		if ident == self.ident {
-			self.result = true;
-		}
-	}
+
+
+
+
+}
+
+	fn visit_ident(&mut self, ident: &Ident) { unreachable!() 
+
+
+
+}
 }
 
 impl<'ast> Visit<'ast> for ContainsIdent<'ast> {
-	fn visit_ident(&mut self, input: &'ast Ident) {
-		self.visit_ident(input);
-	}
+	fn visit_ident(&mut self, input: &'ast Ident) { unreachable!() 
 
-	fn visit_macro(&mut self, input: &'ast syn::Macro) {
-		self.visit_tokenstream(input.tokens.clone());
-		visit::visit_macro(self, input);
-	}
+}
+
+	fn visit_macro(&mut self, input: &'ast syn::Macro) { unreachable!() 
+
+
+}
 }
 
 /// Check if a `Type` contains the given `Ident`.
-pub fn type_contains_ident(typ: &syn::Type, ident: &Ident) -> bool {
-	let mut visit = ContainsIdent { result: false, ident };
+pub fn type_contains_ident(typ: &syn::Type, ident: &Ident) -> bool { unreachable!() 
 
-	visit::visit_type(&mut visit, typ);
-	visit.result
+
+
+
 }
 
 /// Check if a `Expr` contains the given `Ident`.
-pub fn expr_contains_ident(expr: &syn::Expr, ident: &Ident) -> bool {
-	let mut visit = ContainsIdent { result: false, ident };
+pub fn expr_contains_ident(expr: &syn::Expr, ident: &Ident) -> bool { unreachable!() 
 
-	visit::visit_expr(&mut visit, expr);
-	visit.result
+
+
+
 }

@@ -104,16 +104,16 @@ where
 
 	type Query = Result<Value, Error>;
 
-	fn from_optional_value_to_query(v: Option<Value>) -> Self::Query {
-		match v {
-			Some(v) => Ok(v),
-			None => OnEmpty::get(),
-		}
-	}
+	fn from_optional_value_to_query(v: Option<Value>) -> Self::Query { unreachable!() 
 
-	fn from_query_to_optional_value(v: Self::Query) -> Option<Value> {
-		v.ok()
-	}
+
+
+
+}
+
+	fn from_query_to_optional_value(v: Self::Query) -> Option<Value> { unreachable!() 
+
+}
 }
 
 /// Implements [`QueryKindTrait`] with `Query` type being `Value`.

@@ -142,18 +142,18 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     /// Serialize this [`Uint`] as little-endian, writing it into the provided
     /// byte slice.
     #[inline]
-    pub(crate) fn write_le_bytes(&self, out: &mut [u8]) {
-        debug_assert_eq!(out.len(), Limb::BYTES * LIMBS);
+    pub(crate) fn write_le_bytes(&self, out: &mut [u8]) { unreachable!() 
 
-        for (src, dst) in self
-            .limbs
-            .iter()
-            .cloned()
-            .zip(out.chunks_exact_mut(Limb::BYTES))
-        {
-            dst.copy_from_slice(&src.to_le_bytes());
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Decode a single nibble of upper or lower hex

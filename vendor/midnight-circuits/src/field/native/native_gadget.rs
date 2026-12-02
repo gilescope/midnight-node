@@ -84,34 +84,34 @@ where
     NativeArith: ArithInstructions<F, AssignedNative<F>>,
 {
     /// Create a new gadget.
-    pub fn new(core_decomposition_chip: CoreDecomposition, native_chip: NativeArith) -> Self {
-        Self {
-            core_decomposition_chip,
-            native_chip,
-            constrained_cells: Rc::new(RefCell::new(HashMap::new())),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(core_decomposition_chip: CoreDecomposition, native_chip: NativeArith) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Updates the (strict) upper-bound of the given assigned cell to the
     /// minimum between its current bound and the given `bound`.
-    fn update_bound(&self, x: &AssignedNative<F>, bound: BigUint) {
-        let mut map = self.constrained_cells.borrow_mut();
-        map.entry(x.clone())
-            .and_modify(|v| *v = min(v.clone(), bound.clone()))
-            .or_insert(bound);
-    }
+    fn update_bound(&self, x: &AssignedNative<F>, bound: BigUint) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: CircuitField> Instantiable<F> for AssignedByte<F> {
-    fn as_public_input(element: &u8) -> Vec<F> {
-        vec![F::from(*element as u64)]
-    }
+    fn as_public_input(element: &u8) -> Vec<F> { unreachable!() 
 
-    fn from_public_input(fields: &[F]) -> Option<u8> {
-        let [f] = fields else { return None };
-        u8::try_from(f.to_biguint()).ok()
-    }
+}
+
+    fn from_public_input(fields: &[F]) -> Option<u8> { unreachable!() 
+
+
+}
 }
 
 /// This wrapper type on `AssignedNative<F>` is designed to enforce type safety
@@ -125,26 +125,26 @@ pub struct AssignedByte<F: CircuitField>(AssignedNative<F>);
 impl<F: CircuitField> InnerValue for AssignedByte<F> {
     type Element = u8;
 
-    fn value(&self) -> Value<u8> {
-        self.0.value().map(|v| {
-            let bi_v = v.to_biguint();
-            #[cfg(not(test))]
-            assert!(bi_v <= BigUint::from(255u8));
-            bi_v.to_bytes_le().first().copied().unwrap_or(0u8)
-        })
-    }
+    fn value(&self) -> Value<u8> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F: CircuitField> From<AssignedByte<F>> for AssignedNative<F> {
-    fn from(value: AssignedByte<F>) -> Self {
-        value.0
-    }
+    fn from(value: AssignedByte<F>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> From<&AssignedByte<F>> for AssignedNative<F> {
-    fn from(value: &AssignedByte<F>) -> Self {
-        value.clone().0
-    }
+    fn from(value: &AssignedByte<F>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> From<AssignedBit<F>> for AssignedByte<F> {
@@ -169,22 +169,22 @@ pub struct BoundedElement<F: CircuitField> {
 
 impl<F: CircuitField> BoundedElement<F> {
     /// Creates a new bounded element
-    pub fn new(value: F, bound: u32) -> Self {
-        #[cfg(not(test))]
-        {
-            use num_traits::One;
+    pub fn new(value: F, bound: u32) -> Self { unreachable!() 
 
-            let v_as_bint = value.to_biguint();
-            let bound_as_bint = BigUint::one() << bound;
-            assert!(
-                v_as_bint < bound_as_bint,
-                "Trying to convert {:?} to an AssignedBounded less than 2^{:?}!",
-                value,
-                bound
-            );
-        }
-        BoundedElement { value, bound }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// gets the field value of a BoundedElement
     pub fn field_value(&self) -> F { unreachable!() 
@@ -215,19 +215,19 @@ impl<F: CircuitField> AssignedBounded<F> {
     /// bound.
     ///
     /// *It should be used only when the input x is already rangechecked
-    pub(crate) fn to_assigned_bounded_unsafe(x: &AssignedNative<F>, bound: u32) -> Self {
-        // we create the element to enforce the runtime assertions
-        let _new = x.value().map(|&x| BoundedElement::new(x, bound));
-        AssignedBounded {
-            value: x.clone(),
-            bound,
-        }
-    }
+    pub(crate) fn to_assigned_bounded_unsafe(x: &AssignedNative<F>, bound: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// gets the bound of an AssignedBounded
-    pub fn bound(&self) -> u32 {
-        self.bound
-    }
+    pub fn bound(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> InnerValue for AssignedBounded<F> {
@@ -257,54 +257,54 @@ where
         layouter: &mut impl Layouter<F>,
         value: Value<F>,
         bound: &BigUint,
-    ) -> Result<AssignedNative<F>, Error> {
-        if bound.is_zero() {
-            return self.assign_fixed(layouter, F::ZERO);
-        }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        // compute largest k such that 2^k <= bound
-        let k = (bound.bits() - 1) as usize;
-        if *bound == BigUint::from(1u8) << k {
-            return self.core_decomposition_chip.assign_less_than_pow2(layouter, value, k);
-        }
-        let x = self.assign(layouter, value)?;
-        self.assert_lower_than_fixed(layouter, &x, bound)?;
-        Ok(x)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assert_lower_than_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         bound: &BigUint,
-    ) -> Result<(), Error> {
-        if let Some(current_bound) = self.constrained_cells.borrow().get(x) {
-            if current_bound <= bound {
-                return Ok(());
-            }
-        }
-        self.update_bound(x, bound.clone());
+    ) -> Result<(), Error> { unreachable!() 
 
-        // compute largest k such that 2^k <= bound
-        let k = (bound.bits() - 1) as usize;
-        let two_pow_k = BigUint::from(1u8) << k; // 2^k
 
-        // if the bound is a power of 2, the check is easier
-        if two_pow_k == *bound {
-            return self.core_decomposition_chip.assert_less_than_pow2(layouter, x, k);
-        }
 
-        // b := x in [0, 2^k)
-        let b_value = x.value().map(|x| x.to_biguint() < two_pow_k);
-        let b: AssignedBit<F> = self.assign(layouter, b_value)?;
 
-        let diff: F = big_to_fe(bound - two_pow_k);
 
-        // x in [0, bound) <=> x in [0, 2^k) or (x - diff) in [0, 2^k)
-        let shifted_x = self.add_constant(layouter, x, -diff)?;
-        let y = self.select(layouter, &b, x, &shifted_x)?;
-        self.core_decomposition_chip.assert_less_than_pow2(layouter, &y, k)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, CoreDecomposition, NativeArith> ComparisonInstructions<F, AssignedNative<F>>
@@ -334,26 +334,26 @@ where
         layouter: &mut impl Layouter<F>,
         n: usize,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedBounded<F>, Error> {
-        #[cfg(not(test))]
-        assert!(
-            n <= Self::MAX_BOUND_IN_BITS as usize,
-            "Cannot bound an element with a bound {} > {} = MAX_BOUND",
-            n,
-            Self::MAX_BOUND_IN_BITS,
-        );
+    ) -> Result<AssignedBounded<F>, Error> { unreachable!() 
 
-        self.assert_lower_than_fixed(layouter, x, &(BigUint::from(1u32) << n))?;
-        Ok(AssignedBounded::to_assigned_bounded_unsafe(x, n as u32))
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn element_of_bounded(
         &self,
         _layouter: &mut impl Layouter<F>,
         bounded: &AssignedBounded<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        Ok(bounded.value.clone())
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     /// Returns `true` iff the given assigned element is strictly lower than the
     /// given bound.
@@ -418,60 +418,60 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBounded<F>,
         y: &AssignedBounded<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let x_as_bint = x.value.value().map(|x| x.to_biguint());
-        let y_as_bint = y.value.value().map(|x| x.to_biguint());
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
 
-        // we will now assert the equation
-        // we know 0 <= x,y < 2^bound. There are two cases:
-        //  1. x <  y    ==>    0 < y - x < 2^bound    ==>    0 <= y - x - 1 < 2^bound
-        //  2. x >= y    ==>                                  0 <=  x - y < 2^bound
 
-        // define z = 2by - b + x + bx(-2) - y
-        //   - if b = 0 ==> z = x - y
-        //   - if b = 1 ==> z = 2y-1 + x -2x - y =  y - 1 - x
 
-        // assign b
-        let result_bit =
-            x_as_bint.zip(y_as_bint).map(|(x_as_bint, y_as_bint)| x_as_bint < y_as_bint);
-        let assigned_result = self.assign(layouter, result_bit)?;
 
-        // assign z: z is of the form "f1 a1 + f2 a2 + f a_1 a_2 + c"
-        let b_el: AssignedNative<F> = self.convert(layouter, &assigned_result)?;
-        let x_el = self.element_of_bounded(layouter, x)?;
-        let y_el = self.element_of_bounded(layouter, y)?;
 
-        let bx = self.mul(layouter, &x_el, &b_el, None)?;
-        let by = self.mul(layouter, &y_el, &b_el, None)?;
-        let terms = vec![
-            (F::from(2), by),
-            (-F::ONE, b_el),
-            (F::ONE, x_el),
-            (-F::from(2), bx),
-            (-F::ONE, y_el),
-        ];
-        let z = self.linear_combination(layouter, terms.as_slice(), F::ZERO)?;
 
-        let max_bound = x.bound().max(y.bound());
-        self.core_decomposition_chip
-            .assert_less_than_pow2(layouter, &z, max_bound as usize)?;
-        Ok(assigned_result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn leq(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedBounded<F>,
         y: &AssignedBounded<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        // This is reimplemented this way because doing x < y + 1 might break things in
-        // some weird edge case
-        let b1 = self.lower_than(layouter, x, y)?;
-        let x_el = self.element_of_bounded(layouter, x)?;
-        let y_el = self.element_of_bounded(layouter, y)?;
-        let b2 = self.is_equal(layouter, &x_el, &y_el)?;
-        self.or(layouter, &[b1, b2])
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns `true` iff the given assigned element is greater than or equal
     /// to the given bound.
@@ -514,9 +514,9 @@ where
         &self,
         _layouter: &mut impl Layouter<F>,
         assigned: &AssignedByte<F>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        Ok(vec![assigned.clone().into()])
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+}
 
     fn constrain_as_public_input(
         &self,
@@ -560,35 +560,35 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         byte: Value<u8>,
-    ) -> Result<AssignedByte<F>, Error> {
-        let byte_as_f = byte.map(|b| F::from(b as u64));
-        let assigned =
-            self.core_decomposition_chip.assign_less_than_pow2(layouter, byte_as_f, 8)?;
-        Ok(AssignedByte(assigned))
-    }
+    ) -> Result<AssignedByte<F>, Error> { unreachable!() 
+
+
+
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: u8,
-    ) -> Result<AssignedByte<F>, Error> {
-        let assigned = self.assign_fixed(layouter, F::from(constant as u64))?;
-        Ok(AssignedByte(assigned))
-    }
+    ) -> Result<AssignedByte<F>, Error> { unreachable!() 
+
+
+}
 
     fn assign_many(
         &self,
         layouter: &mut impl Layouter<F>,
         values: &[Value<u8>],
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        let values_as_f: Vec<_> = values.iter().map(|v| v.map(|b| F::from(b as u64))).collect();
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
 
-        self.core_decomposition_chip
-            .assign_many_small(layouter, &values_as_f, 8)?
-            .iter()
-            .map(|assigned_native| self.convert_unsafe(layouter, assigned_native))
-            .collect()
-    }
+
+
+
+
+
+
+}
 }
 
 /// The set of AssertionInstructions for bytes.
@@ -604,11 +604,11 @@ where
         layouter: &mut impl Layouter<F>,
         byte1: &AssignedByte<F>,
         byte2: &AssignedByte<F>,
-    ) -> Result<(), Error> {
-        let x1: AssignedNative<F> = self.convert(layouter, byte1)?;
-        let x2: AssignedNative<F> = self.convert(layouter, byte2)?;
-        self.assert_equal(layouter, &x1, &x2)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     fn assert_not_equal(
         &self,
@@ -626,10 +626,10 @@ where
         layouter: &mut impl Layouter<F>,
         byte: &AssignedByte<F>,
         constant: u8,
-    ) -> Result<(), Error> {
-        let x: AssignedNative<F> = self.convert(layouter, byte)?;
-        self.assert_equal_to_fixed(layouter, &x, F::from(constant as u64))
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
@@ -656,11 +656,11 @@ where
         layouter: &mut impl Layouter<F>,
         byte1: &AssignedByte<F>,
         byte2: &AssignedByte<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let x1: AssignedNative<F> = self.convert(layouter, byte1)?;
-        let x2: AssignedNative<F> = self.convert(layouter, byte2)?;
-        self.native_chip.is_equal(layouter, &x1, &x2)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+}
 
     fn is_not_equal(
         &self,
@@ -759,36 +759,36 @@ where
     CoreDecomposition: CoreDecompositionInstructions<F>,
     NativeArith: ArithInstructions<F, AssignedNative<F>>,
 {
-    fn convert_value(&self, x: &F) -> Option<u8> {
-        let b_as_bn = x.to_biguint();
-        #[cfg(not(test))]
-        assert!(
-            b_as_bn <= BigUint::from(255u8),
-            "Trying to convert {:?} to AssignedByte in-circuit",
-            x
-        );
-        b_as_bn.to_bytes_le().first().cloned()
-    }
+    fn convert_value(&self, x: &F) -> Option<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn convert(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedByte<F>, Error> {
-        if let Some(current_bound) = self.constrained_cells.borrow().get(x) {
-            if *current_bound <= BigUint::from(256u32) {
-                return self.convert_unsafe(layouter, x);
-            }
-        }
-        self.update_bound(x, BigUint::from(256u32));
-        let b_value = x.value().map(|x| {
-            <Self as ConversionInstructions<_, _, AssignedByte<F>>>::convert_value(self, x)
-                .unwrap_or(0u8)
-        });
-        let b: AssignedByte<F> = self.assign(layouter, b_value)?;
-        self.assert_equal(layouter, x, &b.0)?;
-        Ok(b)
-    }
+    ) -> Result<AssignedByte<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Conversion from AssignedByte to AssignedNative.
@@ -808,10 +808,10 @@ where
         &self,
         _layouter: &mut impl Layouter<F>,
         byte: &AssignedByte<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.update_bound(&byte.0, BigUint::from(256u32));
-        Ok(byte.0.clone())
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+}
 }
 
 /// Unsafe conversion from AssignedNative to AssignedByte.
@@ -835,18 +835,18 @@ where
         &self,
         _layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedByte<F>, Error> {
-        #[cfg(not(test))]
-        x.value().map(|&x| {
-            let x = x.to_biguint();
-            assert!(
-                x <= BigUint::from(255u8),
-                "Trying to convert {:?} to an AssignedByte!",
-                x
-            );
-        });
-        Ok(AssignedByte(x.clone()))
-    }
+    ) -> Result<AssignedByte<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The set of circuit instructions for decomposition operations.
@@ -875,79 +875,79 @@ where
         x: &AssignedNative<F>,
         nb_bits: Option<usize>,
         enforce_canonical: bool,
-    ) -> Result<Vec<AssignedBit<F>>, Error> {
-        let nb_bits = nb_bits.unwrap_or(F::NUM_BITS as usize);
+    ) -> Result<Vec<AssignedBit<F>>, Error> { unreachable!() 
 
-        assert!(
-            nb_bits <= F::NUM_BITS as usize,
-            "assigned_to_le_bits: why do you need the output to have more bits than necessary?"
-        );
 
-        let limbs = self
-            .core_decomposition_chip
-            .decompose_fixed_limb_size(layouter, x, nb_bits, 1)?;
-        let bits = limbs
-            .iter()
-            .map(|x| self.native_chip.convert_unsafe(layouter, x))
-            .collect::<Result<Vec<_>, Error>>()?;
-        if enforce_canonical && nb_bits == F::NUM_BITS as usize {
-            debug_assert_eq!(F::modulus().bits(), F::NUM_BITS as u64);
-            // To enforce canonicity, we leverage the fact that `F::NUM_BITS` is tight:
-            // field elements have at most 2 representations as bitstrings of length
-            // `F::NUM_BITS`, and when 2 representations exist, they differ in the LSB
-            // (since the modulus is a large prime, which is odd).
-            // Thus, we can enforce canonicity by checking that the least significant bit of
-            // our output matches `sgn0(x)`.
-            // NB: `self.sgn0` is significantly more efficient than `self.is_canonical`.
-            let b0 = self.sgn0(layouter, x)?;
-            self.assert_equal(layouter, &bits[0], &b0)?;
-        }
-        Ok(bits)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assigned_to_le_bytes(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         nb_bytes: Option<usize>,
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        let f_num_bytes = F::NUM_BITS.div_ceil(8);
-        let nb_bytes = nb_bytes.unwrap_or(f_num_bytes as usize);
-        if nb_bytes > f_num_bytes as usize {
-            panic!("assigned_to_le_bytes: why do you need the output to have more bytes than necessary?");
-        }
-        // If nb_bytes equals ⌈F::NUM_BITS / 8⌉, we need extra care to
-        // guarantee that the output is canonical: we split in bits enforcing canonicity
-        // and then group the bits in bytes.
-        if nb_bytes == f_num_bytes as usize {
-            let bits = self.assigned_to_le_bits(layouter, x, Some(F::NUM_BITS as usize), true)?;
-            bits.chunks(8)
-                .map(|chunk| {
-                    let terms = chunk
-                        .iter()
-                        .enumerate()
-                        .map(|(i, bit)| (F::from(1 << i), bit.clone().into()))
-                        .collect::<Vec<_>>();
-                    let byte = self.linear_combination(layouter, &terms, F::ZERO)?;
-                    self.convert_unsafe(layouter, &byte)
-                })
-                .collect::<Result<Vec<AssignedByte<F>>, Error>>()
-        }
-        // If nb_bytes < ⌈F::NUM_BITS / 8⌉, wrap-arounds are not possible, so canonicity is always
-        // guaranteed. In this case we can split in bytes more efficiently.
-        else {
-            let limbs = self.core_decomposition_chip.decompose_fixed_limb_size(
-                layouter,
-                x,
-                8 * nb_bytes,
-                8,
-            )?;
-            limbs
-                .iter()
-                .map(|x| self.convert_unsafe(layouter, x))
-                .collect::<Result<Vec<_>, Error>>()
-        }
-    }
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assigned_to_le_chunks(
         &self,
@@ -955,49 +955,49 @@ where
         x: &AssignedNative<F>,
         nb_bits_per_chunk: usize,
         nb_chunks: Option<usize>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        assert!(nb_bits_per_chunk < F::NUM_BITS as usize);
-        let nb_chunks = nb_chunks.unwrap_or((F::NUM_BITS as usize).div_ceil(nb_bits_per_chunk));
-        self.core_decomposition_chip.decompose_fixed_limb_size(
-            layouter,
-            x,
-            nb_bits_per_chunk * nb_chunks,
-            nb_bits_per_chunk,
-        )
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn sgn0(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        // Any element in Zp can be uniquely represented as 2 * w + e, where
-        // w in [0, (p-1)/2] and e in {0, 1}, with the exception of zero, which
-        // admits two representations: (w = 0, e = 0) and (w = (p-1)/2, e = 1).
-        let x_val = x.value().copied().map(|v| v.to_biguint());
-        let w_val = x_val.clone().map(|x| &x / BigUint::from(2u8));
-        let e_val = x_val.clone().map(|x| x.bit(0));
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
 
-        let e: AssignedBit<F> = self.assign(layouter, e_val)?;
-        let w = self.assign_lower_than_fixed(
-            layouter,
-            w_val.map(big_to_fe::<F>),
-            &(&(F::modulus() + BigUint::from(1u8)) / BigUint::from(2u8)),
-        )?;
-        let must_be_x = self.linear_combination(
-            layouter,
-            &[(F::ONE, e.clone().into()), (F::from(2), w.clone())],
-            F::ZERO,
-        )?;
-        self.assert_equal(layouter, x, &must_be_x)?;
-        // The edge case x = 0 is no problem because `x_is_not_zero` is false in that
-        // case and we will still assign sgn0(0) = 0.
-        let x_is_zero: AssignedBit<F> = self.is_zero(layouter, x)?;
-        let x_is_not_zero: AssignedBit<F> = self.not(layouter, &x_is_zero)?;
-        let sgn0 = self.and(layouter, &[x_is_not_zero, e])?;
 
-        Ok(sgn0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Inherit F Public Input Instructions.
@@ -1013,17 +1013,17 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &AssignedNative<F>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        self.native_chip.as_public_input(layouter, assigned)
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+}
 
     fn constrain_as_public_input(
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &AssignedNative<F>,
-    ) -> Result<(), Error> {
-        self.native_chip.constrain_as_public_input(layouter, assigned)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 // Inherit F Assignment Instructions.
@@ -1038,25 +1038,25 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_chip.assign(layouter, value)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: F,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_chip.assign_fixed(layouter, constant)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn assign_many(
         &self,
         layouter: &mut impl Layouter<F>,
         value: &[Value<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        self.native_chip.assign_many(layouter, value)
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+}
 }
 
 // Inherit Bit Public Input Instructions.
@@ -1072,9 +1072,9 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &AssignedBit<F>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        self.native_chip.as_public_input(layouter, assigned)
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+}
 
     fn constrain_as_public_input(
         &self,
@@ -1099,31 +1099,31 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<bool>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.assign(layouter, value)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: bool,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.assign_fixed(layouter, constant)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn assign_many(
         &self,
         layouter: &mut impl Layouter<F>,
         values: &[Value<bool>],
-    ) -> Result<Vec<AssignedBit<F>>, Error> {
-        let values_as_f: Vec<_> = values.iter().map(|v| v.map(|b| F::from(b as u64))).collect();
+    ) -> Result<Vec<AssignedBit<F>>, Error> { unreachable!() 
 
-        self.core_decomposition_chip
-            .assign_many_small(layouter, &values_as_f, 1)?
-            .iter()
-            .map(|assigned_native| self.native_chip.convert_unsafe(layouter, assigned_native))
-            .collect()
-    }
+
+
+
+
+
+
+}
 }
 
 // Inherit F Assertion Instructions.
@@ -1139,19 +1139,19 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
-    ) -> Result<(), Error> {
-        let x_bound_opt = self.constrained_cells.borrow().get(x).cloned();
-        if let Some(x_bound) = x_bound_opt {
-            self.update_bound(y, x_bound.clone());
-        }
+    ) -> Result<(), Error> { unreachable!() 
 
-        let y_bound_opt = self.constrained_cells.borrow().get(y).cloned();
-        if let Some(y_bound) = y_bound_opt {
-            self.update_bound(x, y_bound.clone());
-        }
 
-        self.native_chip.assert_equal(layouter, x, y)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn assert_not_equal(
         &self,
@@ -1167,18 +1167,18 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         constant: F,
-    ) -> Result<(), Error> {
-        self.native_chip.assert_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         constant: F,
-    ) -> Result<(), Error> {
-        self.native_chip.assert_not_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 // Inherit Bit Assertion Instructions.
@@ -1194,9 +1194,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
         y: &AssignedBit<F>,
-    ) -> Result<(), Error> {
-        self.native_chip.assert_equal(layouter, x, y)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_not_equal(
         &self,
@@ -1212,9 +1212,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
         constant: bool,
-    ) -> Result<(), Error> {
-        self.native_chip.assert_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
@@ -1239,9 +1239,9 @@ where
         layouter: &mut impl Layouter<F>,
         terms: &[(F, AssignedNative<F>)],
         constant: F,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_chip.linear_combination(layouter, terms, constant)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn mul(
         &self,
@@ -1249,9 +1249,9 @@ where
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
         multiplying_constant: Option<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_chip.mul(layouter, x, y, multiplying_constant)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn div(
         &self,
@@ -1266,17 +1266,17 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_chip.inv(layouter, x)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn inv0(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_chip.inv0(layouter, x)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn add_and_mul(
         &self,
@@ -1286,18 +1286,18 @@ where
         c_and_z: (F, &AssignedNative<F>),
         k: F,
         m: F,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_chip.add_and_mul(layouter, a_and_x, b_and_y, c_and_z, k, m)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn add_constants(
         &self,
         layouter: &mut impl Layouter<F>,
         xs: &[AssignedNative<F>],
         constants: &[F],
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        self.native_chip.add_constants(layouter, xs, constants)
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+}
 }
 
 // Inherit Conversion Instructions to AssignedBit.
@@ -1318,15 +1318,15 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        if let Some(current_bound) = self.constrained_cells.borrow().get(x) {
-            if *current_bound <= BigUint::from(2u32) {
-                return self.native_chip.convert_unsafe(layouter, x);
-            }
-        }
-        self.update_bound(x, BigUint::from(2u32));
-        self.native_chip.convert(layouter, x)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // Inherit Conversion Instructions from AssignedBit.
@@ -1346,11 +1346,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        let x = self.native_chip.convert(layouter, x)?;
-        self.update_bound(&x, BigUint::from(2u32));
-        Ok(x)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+}
 }
 
 // Inherit Binary Instructions.
@@ -1365,33 +1365,33 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.and(layouter, bits)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn or(
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.or(layouter, bits)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn xor(
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.xor(layouter, bits)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn not(
         &self,
         layouter: &mut impl Layouter<F>,
         b: &AssignedBit<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.not(layouter, b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 }
 
 // Inherit F Equality Instructions.
@@ -1408,9 +1408,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.is_equal(layouter, x, y)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn is_not_equal(
         &self,
@@ -1426,9 +1426,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         constant: F,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.is_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn is_not_equal_to_fixed(
         &self,
@@ -1453,9 +1453,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
         y: &AssignedBit<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.is_equal(layouter, x, y)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn is_not_equal(
         &self,
@@ -1512,9 +1512,9 @@ where
         bit: &AssignedBit<F>,
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_chip.select(layouter, bit, x, y)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn cond_swap(
         &self,
@@ -1542,9 +1542,9 @@ where
         bit: &AssignedBit<F>,
         x: &AssignedBit<F>,
         y: &AssignedBit<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.select(layouter, bit, x, y)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn cond_swap(
         &self,
@@ -1572,10 +1572,10 @@ where
         bit: &AssignedBit<F>,
         x: &AssignedByte<F>,
         y: &AssignedByte<F>,
-    ) -> Result<AssignedByte<F>, Error> {
-        let byte = self.native_chip.select(layouter, bit, &x.into(), &y.into())?;
-        self.convert_unsafe(layouter, &byte)
-    }
+    ) -> Result<AssignedByte<F>, Error> { unreachable!() 
+
+
+}
 
     fn cond_swap(
         &self,
@@ -1640,9 +1640,9 @@ where
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
         bound: BigUint,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_chip.le_bits_lower_than(layouter, bits, bound)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn le_bits_geq_than(
         &self,

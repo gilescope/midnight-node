@@ -43,9 +43,9 @@ const REPOLL: usize = 2; // --> POLLING
 const COMPLETE: usize = 3; // No transitions out
 
 impl<D> UnparkMutex<D> {
-    pub(crate) fn new() -> Self {
-        Self { status: AtomicUsize::new(WAITING), inner: UnsafeCell::new(None) }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+}
 
     /// Attempt to "notify" the mutex that a poll should occur.
     ///
@@ -53,42 +53,42 @@ impl<D> UnparkMutex<D> {
     /// the caller can proceed to poll the future. An `Err` result indicates
     /// that polling is not necessary (because the task is finished or the
     /// polling has been delegated).
-    pub(crate) fn notify(&self) -> Result<D, ()> {
-        let mut status = self.status.load(SeqCst);
-        loop {
-            match status {
-                // The task is idle, so try to run it immediately.
-                WAITING => {
-                    match self.status.compare_exchange(WAITING, POLLING, SeqCst, SeqCst) {
-                        Ok(_) => {
-                            let data = unsafe {
-                                // SAFETY: we've ensured mutual exclusion via
-                                // the status protocol; we are the only thread
-                                // that has transitioned to the POLLING state,
-                                // and we won't transition back to QUEUED until
-                                // the lock is "released" by this thread. See
-                                // the protocol diagram above.
-                                (*self.inner.get()).take().unwrap()
-                            };
-                            return Ok(data);
-                        }
-                        Err(cur) => status = cur,
-                    }
-                }
+    pub(crate) fn notify(&self) -> Result<D, ()> { unreachable!() 
 
-                // The task is being polled, so we need to record that it should
-                // be *repolled* when complete.
-                POLLING => match self.status.compare_exchange(POLLING, REPOLL, SeqCst, SeqCst) {
-                    Ok(_) => return Err(()),
-                    Err(cur) => status = cur,
-                },
 
-                // The task is already scheduled for polling, or is complete, so
-                // we've got nothing to do.
-                _ => return Err(()),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Alert the mutex that polling is about to begin, clearing any accumulated
     /// re-poll requests.
@@ -97,9 +97,9 @@ impl<D> UnparkMutex<D> {
     ///
     /// Callable only from the `POLLING`/`REPOLL` states, i.e. between
     /// successful calls to `notify` and `wait`/`complete`.
-    pub(crate) unsafe fn start_poll(&self) {
-        self.status.store(POLLING, SeqCst);
-    }
+    pub(crate) unsafe fn start_poll(&self) { unreachable!() 
+
+}
 
     /// Alert the mutex that polling completed with `Pending`.
     ///
@@ -107,22 +107,22 @@ impl<D> UnparkMutex<D> {
     ///
     /// Callable only from the `POLLING`/`REPOLL` states, i.e. between
     /// successful calls to `notify` and `wait`/`complete`.
-    pub(crate) unsafe fn wait(&self, data: D) -> Result<(), D> {
-        unsafe { *self.inner.get() = Some(data) }
+    pub(crate) unsafe fn wait(&self, data: D) -> Result<(), D> { unreachable!() 
 
-        match self.status.compare_exchange(POLLING, WAITING, SeqCst, SeqCst) {
-            // no unparks came in while we were running
-            Ok(_) => Ok(()),
 
-            // guaranteed to be in REPOLL state; just clobber the
-            // state and run again.
-            Err(status) => {
-                assert_eq!(status, REPOLL);
-                self.status.store(POLLING, SeqCst);
-                Err(unsafe { (*self.inner.get()).take().unwrap() })
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Alert the mutex that the task has completed execution and should not be
     /// notified again.
@@ -131,7 +131,7 @@ impl<D> UnparkMutex<D> {
     ///
     /// Callable only from the `POLLING`/`REPOLL` states, i.e. between
     /// successful calls to `notify` and `wait`/`complete`.
-    pub(crate) unsafe fn complete(&self) {
-        self.status.store(COMPLETE, SeqCst);
-    }
+    pub(crate) unsafe fn complete(&self) { unreachable!() 
+
+}
 }

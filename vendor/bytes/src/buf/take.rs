@@ -77,9 +77,9 @@ impl<T> Take<T> {
     /// dst.put(&mut buf);
     /// assert_eq!(*dst, b"ll"[..]);
     /// ```
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Returns the maximum number of bytes that can be read.
     ///
@@ -99,9 +99,9 @@ impl<T> Take<T> {
     /// assert_eq!(b'h', buf.get_u8());
     /// assert_eq!(1, buf.limit());
     /// ```
-    pub fn limit(&self) -> usize {
-        self.limit
-    }
+    pub fn limit(&self) -> usize { unreachable!() 
+
+}
 
     /// Sets the maximum number of bytes that can be read.
     ///
@@ -127,9 +127,9 @@ impl<T> Take<T> {
     /// dst.put(&mut buf);
     /// assert_eq!(*dst, b"llo"[..]);
     /// ```
-    pub fn set_limit(&mut self, lim: usize) {
-        self.limit = lim
-    }
+    pub fn set_limit(&mut self, lim: usize) { unreachable!() 
+
+}
 }
 
 impl<T: Buf> Buf for Take<T> {

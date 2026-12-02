@@ -76,16 +76,16 @@ pub struct LineEncoding {
 }
 
 impl Default for LineEncoding {
-    fn default() -> Self {
-        // Values from LLVM.
-        LineEncoding {
-            minimum_instruction_length: 1,
-            maximum_operations_per_instruction: 1,
-            default_is_stmt: true,
-            line_base: -5,
-            line_range: 14,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A DWARF register number.
@@ -227,9 +227,9 @@ impl<T> From<DebugInfoOffset<T>> for UnitSectionOffset<T> {
 }
 
 impl<T> From<DebugTypesOffset<T>> for UnitSectionOffset<T> {
-    fn from(offset: DebugTypesOffset<T>) -> Self {
-        UnitSectionOffset::DebugTypesOffset(offset)
-    }
+    fn from(offset: DebugTypesOffset<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> UnitSectionOffset<T>
@@ -395,7 +395,7 @@ pub enum DwarfFileType {
 }
 
 impl Default for DwarfFileType {
-    fn default() -> Self {
-        DwarfFileType::Main
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

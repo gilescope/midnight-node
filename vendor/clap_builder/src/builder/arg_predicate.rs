@@ -13,7 +13,7 @@ pub enum ArgPredicate {
 }
 
 impl<S: Into<OsStr>> From<S> for ArgPredicate {
-    fn from(other: S) -> Self {
-        Self::Equals(other.into())
-    }
+    fn from(other: S) -> Self { unreachable!() 
+
+}
 }

@@ -37,11 +37,11 @@ where
     T: crate::Immutable + crate::KnownLayout,
     I: invariant::Invariants<Validity = invariant::Initialized>,
     I::Aliasing: invariant::Reference,
-{
-    ptr.as_bytes().as_ref().iter().all(
-        #[inline(always)]
-        |&byte| byte == 0,
-    )
+{ unreachable!() 
+
+
+
+
 }
 
 #[doc(hidden)]

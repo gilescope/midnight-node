@@ -11,24 +11,24 @@ pub trait Write {
 impl<W: Write + ?Sized> Write for &mut W {
     type Error = W::Error;
 
-    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> {
-        (**self).write_all(buf)
-    }
+    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> { unreachable!() 
+
+}
 }
 
 impl Write for &mut [u8] {
     type Error = EndOfSlice;
 
-    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> {
-        if self.len() < buf.len() {
-            return Err(EndOfSlice(()))
-        }
-        let this = core::mem::take(self);
-        let (prefix, suffix) = this.split_at_mut(buf.len());
-        prefix.copy_from_slice(buf);
-        *self = suffix;
-        Ok(())
-    }
+    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -49,74 +49,74 @@ pub struct Cursor<W> {
 }
 
 impl<W> Cursor<W> {
-    pub fn new(w: W) -> Self {
-        Cursor { wrt: w, pos: 0 }
-    }
+    pub fn new(w: W) -> Self { unreachable!() 
+
+}
 
     /// Get the current position.
-    pub fn position(&self) -> usize {
-        self.pos
-    }
+    pub fn position(&self) -> usize { unreachable!() 
+
+}
 
     /// Set the current position.
-    pub fn set_position(&mut self, pos: usize) {
-        self.pos = pos
-    }
+    pub fn set_position(&mut self, pos: usize) { unreachable!() 
+
+}
 
     /// Access the inner writer.
-    pub fn get_ref(&self) -> &W {
-        &self.wrt
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Unique access to the inner writer.
-    pub fn get_mut(&mut self) -> &mut W {
-        &mut self.wrt
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Deconstruct into the inner writer.
-    pub fn into_inner(self) -> W {
-        self.wrt
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 }
 
 impl Write for Cursor<&mut [u8]> {
     type Error = EndOfSlice;
 
-    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> {
-        let Some(slice) = self.wrt.get_mut(self.pos .. self.pos + buf.len()) else {
-            return Err(EndOfSlice(()))
-        };
-        slice.copy_from_slice(buf);
-        self.pos += buf.len();
-        Ok(())
-    }
+    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<const N: usize> Write for Cursor<[u8; N]> {
     type Error = EndOfArray;
 
-    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> {
-        let Some(slice) = self.wrt.get_mut(self.pos .. self.pos + buf.len()) else {
-            return Err(EndOfArray(()))
-        };
-        slice.copy_from_slice(buf);
-        self.pos += buf.len();
-        Ok(())
-    }
+    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Write for Cursor<alloc::boxed::Box<[u8]>> {
     type Error = EndOfSlice;
 
-    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> {
-        let Some(slice) = self.wrt.get_mut(self.pos .. self.pos + buf.len()) else {
-            return Err(EndOfSlice(()))
-        };
-        slice.copy_from_slice(buf);
-        self.pos += buf.len();
-        Ok(())
-    }
+    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An adapter for `std::io::Write` types that implements [`Write`].
@@ -126,33 +126,33 @@ pub struct Writer<W>(W);
 
 #[cfg(feature = "std")]
 impl<W> Writer<W> {
-    pub fn new(w: W) -> Self {
-        Writer(w)
-    }
+    pub fn new(w: W) -> Self { unreachable!() 
+
+}
 
     /// Access the inner writer.
-    pub fn get_ref(&self) -> &W {
-        &self.0
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Unique access to the inner writer.
-    pub fn get_mut(&mut self) -> &mut W {
-        &mut self.0
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Deconstruct into the inner writer.
-    pub fn into_inner(self) -> W {
-        self.0
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<W: std::io::Write> Write for Writer<W> {
     type Error = std::io::Error;
 
-    fn write_all(&mut self, buf: &[u8]) -> std::io::Result<()> {
-        std::io::Write::write_all(&mut self.0, buf)
-    }
+    fn write_all(&mut self, buf: &[u8]) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 /// An error indicating the end of a slice.
@@ -160,9 +160,9 @@ impl<W: std::io::Write> Write for Writer<W> {
 pub struct EndOfSlice(());
 
 impl core::fmt::Display for EndOfSlice {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.write_str("end of slice")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for EndOfSlice {}
@@ -172,9 +172,9 @@ impl core::error::Error for EndOfSlice {}
 pub struct EndOfArray(());
 
 impl core::fmt::Display for EndOfArray {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.write_str("end of array")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for EndOfArray {}

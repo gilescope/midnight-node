@@ -99,7 +99,7 @@ features = [
 default-features = false
 
 [dependencies.hashbrown]
-version = "0.15.0"
+version = "0.17"
 
 [dependencies.hashlink]
 version = "0.10.0"

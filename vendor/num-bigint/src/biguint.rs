@@ -46,17 +46,17 @@ impl Clone for BigUint {
     }
 
     #[inline]
-    fn clone_from(&mut self, other: &Self) {
-        self.data.clone_from(&other.data);
-    }
+    fn clone_from(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl hash::Hash for BigUint {
     #[inline]
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        debug_assert!(self.data.last() != Some(&0));
-        self.data.hash(state);
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl PartialEq for BigUint {
@@ -96,9 +96,9 @@ fn cmp_slice(a: &[BigDigit], b: &[BigDigit]) -> Ordering {
 
 impl Default for BigUint {
     #[inline]
-    fn default() -> BigUint {
-        Self::ZERO
-    }
+    fn default() -> BigUint { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for BigUint {
@@ -114,36 +114,36 @@ impl fmt::Display for BigUint {
 }
 
 impl fmt::LowerHex for BigUint {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad_integral(true, "0x", &self.to_str_radix(16))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::UpperHex for BigUint {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut s = self.to_str_radix(16);
-        s.make_ascii_uppercase();
-        f.pad_integral(true, "0x", &s)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Binary for BigUint {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad_integral(true, "0b", &self.to_str_radix(2))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Octal for BigUint {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad_integral(true, "0o", &self.to_str_radix(8))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Zero for BigUint {
     #[inline]
-    fn zero() -> BigUint {
-        Self::ZERO
-    }
+    fn zero() -> BigUint { unreachable!() 
+
+}
 
     #[inline]
     fn set_zero(&mut self) {
@@ -174,9 +174,9 @@ impl One for BigUint {
     }
 
     #[inline]
-    fn is_one(&self) -> bool {
-        self.data[..] == [1]
-    }
+    fn is_one(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Unsigned for BigUint {}
@@ -188,16 +188,16 @@ impl Integer for BigUint {
     }
 
     #[inline]
-    fn div_floor(&self, other: &BigUint) -> BigUint {
-        let (d, _) = division::div_rem_ref(self, other);
-        d
-    }
+    fn div_floor(&self, other: &BigUint) -> BigUint { unreachable!() 
+
+
+}
 
     #[inline]
-    fn mod_floor(&self, other: &BigUint) -> BigUint {
-        let (_, m) = division::div_rem_ref(self, other);
-        m
-    }
+    fn mod_floor(&self, other: &BigUint) -> BigUint { unreachable!() 
+
+
+}
 
     #[inline]
     fn div_mod_floor(&self, other: &BigUint) -> (BigUint, BigUint) {
@@ -205,14 +205,14 @@ impl Integer for BigUint {
     }
 
     #[inline]
-    fn div_ceil(&self, other: &BigUint) -> BigUint {
-        let (d, m) = division::div_rem_ref(self, other);
-        if m.is_zero() {
-            d
-        } else {
-            d + 1u32
-        }
-    }
+    fn div_ceil(&self, other: &BigUint) -> BigUint { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Calculates the Greatest Common Divisor (GCD) of the number and `other`.
     ///
@@ -265,30 +265,30 @@ impl Integer for BigUint {
     /// Calculates the Greatest Common Divisor (GCD) and
     /// Lowest Common Multiple (LCM) together.
     #[inline]
-    fn gcd_lcm(&self, other: &Self) -> (Self, Self) {
-        let gcd = self.gcd(other);
-        let lcm = if gcd.is_zero() {
-            Self::ZERO
-        } else {
-            self / &gcd * other
-        };
-        (gcd, lcm)
-    }
+    fn gcd_lcm(&self, other: &Self) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Deprecated, use `is_multiple_of` instead.
     #[inline]
-    fn divides(&self, other: &BigUint) -> bool {
-        self.is_multiple_of(other)
-    }
+    fn divides(&self, other: &BigUint) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the number is a multiple of `other`.
     #[inline]
-    fn is_multiple_of(&self, other: &BigUint) -> bool {
-        if other.is_zero() {
-            return self.is_zero();
-        }
-        (self % other).is_zero()
-    }
+    fn is_multiple_of(&self, other: &BigUint) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the number is divisible by `2`.
     #[inline]
@@ -308,56 +308,56 @@ impl Integer for BigUint {
 
     /// Rounds up to nearest multiple of argument.
     #[inline]
-    fn next_multiple_of(&self, other: &Self) -> Self {
-        let m = self.mod_floor(other);
-        if m.is_zero() {
-            self.clone()
-        } else {
-            self + (other - m)
-        }
-    }
+    fn next_multiple_of(&self, other: &Self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
     /// Rounds down to nearest multiple of argument.
     #[inline]
-    fn prev_multiple_of(&self, other: &Self) -> Self {
-        self - self.mod_floor(other)
-    }
+    fn prev_multiple_of(&self, other: &Self) -> Self { unreachable!() 
 
-    fn dec(&mut self) {
-        *self -= 1u32;
-    }
+}
 
-    fn inc(&mut self) {
-        *self += 1u32;
-    }
+    fn dec(&mut self) { unreachable!() 
+
+}
+
+    fn inc(&mut self) { unreachable!() 
+
+}
 }
 
 #[inline]
 fn fixpoint<F>(mut x: BigUint, max_bits: u64, f: F) -> BigUint
 where
     F: Fn(&BigUint) -> BigUint,
-{
-    let mut xn = f(&x);
+{ unreachable!() 
 
-    // If the value increased, then the initial guess must have been low.
-    // Repeat until we reverse course.
-    while x < xn {
-        // Sometimes an increase will go way too far, especially with large
-        // powers, and then take a long time to walk back.  We know an upper
-        // bound based on bit size, so saturate on that.
-        x = if xn.bits() > max_bits {
-            BigUint::one() << max_bits
-        } else {
-            xn
-        };
-        xn = f(&x);
-    }
 
-    // Now keep repeating while the estimate is decreasing.
-    while x > xn {
-        x = xn;
-        xn = f(&x);
-    }
-    x
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Roots for BigUint {
@@ -366,151 +366,151 @@ impl Roots for BigUint {
 
     // Reference:
     // Brent & Zimmermann, Modern Computer Arithmetic, v0.5.9, Algorithm 1.14
-    fn nth_root(&self, n: u32) -> Self {
-        assert!(n > 0, "root degree n must be at least 1");
+    fn nth_root(&self, n: u32) -> Self { unreachable!() 
 
-        if self.is_zero() || self.is_one() {
-            return self.clone();
-        }
 
-        match n {
-            // Optimize for small n
-            1 => return self.clone(),
-            2 => return self.sqrt(),
-            3 => return self.cbrt(),
-            _ => (),
-        }
 
-        // The root of non-zero values less than 2ⁿ can only be 1.
-        let bits = self.bits();
-        let n64 = u64::from(n);
-        if bits <= n64 {
-            return BigUint::one();
-        }
 
-        // If we fit in `u64`, compute the root that way.
-        if let Some(x) = self.to_u64() {
-            return x.nth_root(n).into();
-        }
 
-        let max_bits = bits / n64 + 1;
 
-        #[cfg(feature = "std")]
-        let guess = match self.to_f64() {
-            Some(f) if f.is_finite() => {
-                use num_traits::FromPrimitive;
 
-                // We fit in `f64` (lossy), so get a better initial guess from that.
-                BigUint::from_f64((f.ln() / f64::from(n)).exp()).unwrap()
-            }
-            _ => {
-                // Try to guess by scaling down such that it does fit in `f64`.
-                // With some (x * 2ⁿᵏ), its nth root ≈ (ⁿ√x * 2ᵏ)
-                let extra_bits = bits - (f64::MAX_EXP as u64 - 1);
-                let root_scale = Integer::div_ceil(&extra_bits, &n64);
-                let scale = root_scale * n64;
-                if scale < bits && bits - scale > n64 {
-                    (self >> scale).nth_root(n) << root_scale
-                } else {
-                    BigUint::one() << max_bits
-                }
-            }
-        };
 
-        #[cfg(not(feature = "std"))]
-        let guess = BigUint::one() << max_bits;
 
-        let n_min_1 = n - 1;
-        fixpoint(guess, max_bits, move |s| {
-            let q = self / s.pow(n_min_1);
-            let t = n_min_1 * s + q;
-            t / n
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Reference:
     // Brent & Zimmermann, Modern Computer Arithmetic, v0.5.9, Algorithm 1.13
-    fn sqrt(&self) -> Self {
-        if self.is_zero() || self.is_one() {
-            return self.clone();
-        }
+    fn sqrt(&self) -> Self { unreachable!() 
 
-        // If we fit in `u64`, compute the root that way.
-        if let Some(x) = self.to_u64() {
-            return x.sqrt().into();
-        }
 
-        let bits = self.bits();
-        let max_bits = bits / 2 + 1;
 
-        #[cfg(feature = "std")]
-        let guess = match self.to_f64() {
-            Some(f) if f.is_finite() => {
-                use num_traits::FromPrimitive;
 
-                // We fit in `f64` (lossy), so get a better initial guess from that.
-                BigUint::from_f64(f.sqrt()).unwrap()
-            }
-            _ => {
-                // Try to guess by scaling down such that it does fit in `f64`.
-                // With some (x * 2²ᵏ), its sqrt ≈ (√x * 2ᵏ)
-                let extra_bits = bits - (f64::MAX_EXP as u64 - 1);
-                let root_scale = (extra_bits + 1) / 2;
-                let scale = root_scale * 2;
-                (self >> scale).sqrt() << root_scale
-            }
-        };
 
-        #[cfg(not(feature = "std"))]
-        let guess = BigUint::one() << max_bits;
 
-        fixpoint(guess, max_bits, move |s| {
-            let q = self / s;
-            let t = s + q;
-            t >> 1
-        })
-    }
 
-    fn cbrt(&self) -> Self {
-        if self.is_zero() || self.is_one() {
-            return self.clone();
-        }
 
-        // If we fit in `u64`, compute the root that way.
-        if let Some(x) = self.to_u64() {
-            return x.cbrt().into();
-        }
 
-        let bits = self.bits();
-        let max_bits = bits / 3 + 1;
 
-        #[cfg(feature = "std")]
-        let guess = match self.to_f64() {
-            Some(f) if f.is_finite() => {
-                use num_traits::FromPrimitive;
 
-                // We fit in `f64` (lossy), so get a better initial guess from that.
-                BigUint::from_f64(f.cbrt()).unwrap()
-            }
-            _ => {
-                // Try to guess by scaling down such that it does fit in `f64`.
-                // With some (x * 2³ᵏ), its cbrt ≈ (∛x * 2ᵏ)
-                let extra_bits = bits - (f64::MAX_EXP as u64 - 1);
-                let root_scale = (extra_bits + 2) / 3;
-                let scale = root_scale * 3;
-                (self >> scale).cbrt() << root_scale
-            }
-        };
 
-        #[cfg(not(feature = "std"))]
-        let guess = BigUint::one() << max_bits;
 
-        fixpoint(guess, max_bits, move |s| {
-            let q = self / (s * s);
-            let t = (s << 1) + q;
-            t / 3u32
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn cbrt(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A generic trait for converting a value to a [`BigUint`].
@@ -535,29 +535,29 @@ impl BigUint {
     ///
     /// The base 2<sup>32</sup> digits are ordered least significant digit first.
     #[inline]
-    pub fn new(digits: Vec<u32>) -> BigUint {
-        let mut big = Self::ZERO;
+    pub fn new(digits: Vec<u32>) -> BigUint { unreachable!() 
 
-        cfg_digit_expr!(
-            {
-                big.data = digits;
-                big.normalize();
-            },
-            big.assign_from_slice(&digits)
-        );
 
-        big
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates and initializes a [`BigUint`].
     ///
     /// The base 2<sup>32</sup> digits are ordered least significant digit first.
     #[inline]
-    pub fn from_slice(slice: &[u32]) -> BigUint {
-        let mut big = Self::ZERO;
-        big.assign_from_slice(slice);
-        big
-    }
+    pub fn from_slice(slice: &[u32]) -> BigUint { unreachable!() 
+
+
+
+}
 
     /// Assign a value to a [`BigUint`].
     ///
@@ -632,10 +632,10 @@ impl BigUint {
     /// assert_eq!(BigUint::parse_bytes(b"G", 16), None);
     /// ```
     #[inline]
-    pub fn parse_bytes(buf: &[u8], radix: u32) -> Option<BigUint> {
-        let s = str::from_utf8(buf).ok()?;
-        BigUint::from_str_radix(s, radix).ok()
-    }
+    pub fn parse_bytes(buf: &[u8], radix: u32) -> Option<BigUint> { unreachable!() 
+
+
+}
 
     /// Creates and initializes a [`BigUint`]. Each `u8` of the input slice is
     /// interpreted as one digit of the number
@@ -673,9 +673,9 @@ impl BigUint {
     /// let a = BigUint::from_radix_be(inbase190, 190).unwrap();
     /// assert_eq!(a.to_radix_be(190), inbase190);
     /// ```
-    pub fn from_radix_le(buf: &[u8], radix: u32) -> Option<BigUint> {
-        convert::from_radix_le(buf, radix)
-    }
+    pub fn from_radix_le(buf: &[u8], radix: u32) -> Option<BigUint> { unreachable!() 
+
+}
 
     /// Returns the byte representation of the [`BigUint`] in big-endian byte order.
     ///
@@ -727,9 +727,9 @@ impl BigUint {
     /// assert_eq!(BigUint::from(112500000000u64).to_u32_digits(), vec![830850304, 26]);
     /// ```
     #[inline]
-    pub fn to_u32_digits(&self) -> Vec<u32> {
-        self.iter_u32_digits().collect()
-    }
+    pub fn to_u32_digits(&self) -> Vec<u32> { unreachable!() 
+
+}
 
     /// Returns the `u64` digits representation of the [`BigUint`] ordered least significant digit
     /// first.
@@ -764,9 +764,9 @@ impl BigUint {
     /// assert_eq!(BigUint::from(112500000000u64).iter_u32_digits().collect::<Vec<u32>>(), vec![830850304, 26]);
     /// ```
     #[inline]
-    pub fn iter_u32_digits(&self) -> U32Digits<'_> {
-        U32Digits::new(self.data.as_slice())
-    }
+    pub fn iter_u32_digits(&self) -> U32Digits<'_> { unreachable!() 
+
+}
 
     /// Returns an iterator of `u64` digits representation of the [`BigUint`] ordered least
     /// significant digit first.
@@ -820,11 +820,11 @@ impl BigUint {
     /// // 0xFFFF = 65535 = 2*(159^2) + 94*159 + 27
     /// ```
     #[inline]
-    pub fn to_radix_be(&self, radix: u32) -> Vec<u8> {
-        let mut v = convert::to_radix_le(self, radix);
-        v.reverse();
-        v
-    }
+    pub fn to_radix_be(&self, radix: u32) -> Vec<u8> { unreachable!() 
+
+
+
+}
 
     /// Returns the integer in the requested base in little-endian digit order.
     /// The output is not given in a human readable alphabet but as a zero
@@ -841,9 +841,9 @@ impl BigUint {
     /// // 0xFFFF = 65535 = 27 + 94*159 + 2*(159^2)
     /// ```
     #[inline]
-    pub fn to_radix_le(&self, radix: u32) -> Vec<u8> {
-        convert::to_radix_le(self, radix)
-    }
+    pub fn to_radix_le(&self, radix: u32) -> Vec<u8> { unreachable!() 
+
+}
 
     /// Determines the fewest bits necessary to express the [`BigUint`].
     #[inline]
@@ -876,9 +876,9 @@ impl BigUint {
     }
 
     /// Returns `self ^ exponent`.
-    pub fn pow(&self, exponent: u32) -> Self {
-        Pow::pow(self, exponent)
-    }
+    pub fn pow(&self, exponent: u32) -> Self { unreachable!() 
+
+}
 
     /// Returns `(self ^ exponent) % modulus`.
     ///
@@ -910,80 +910,80 @@ impl BigUint {
     /// assert_eq!(x.modinv(&m).unwrap(), a);
     /// assert!((a * x % m).is_one());
     /// ```
-    pub fn modinv(&self, modulus: &Self) -> Option<Self> {
-        // Based on the inverse pseudocode listed here:
-        // https://en.wikipedia.org/wiki/Extended_Euclidean_algorithm#Modular_integers
-        // TODO: consider Binary or Lehmer's GCD algorithms for optimization.
+    pub fn modinv(&self, modulus: &Self) -> Option<Self> { unreachable!() 
 
-        assert!(
-            !modulus.is_zero(),
-            "attempt to calculate with zero modulus!"
-        );
-        if modulus.is_one() {
-            return Some(Self::zero());
-        }
 
-        let mut r0; // = modulus.clone();
-        let mut r1 = self % modulus;
-        let mut t0; // = Self::zero();
-        let mut t1; // = Self::one();
 
-        // Lift and simplify the first iteration to avoid some initial allocations.
-        if r1.is_zero() {
-            return None;
-        } else if r1.is_one() {
-            return Some(r1);
-        } else {
-            let (q, r2) = modulus.div_rem(&r1);
-            if r2.is_zero() {
-                return None;
-            }
-            r0 = r1;
-            r1 = r2;
-            t0 = Self::one();
-            t1 = modulus - q;
-        }
 
-        while !r1.is_zero() {
-            let (q, r2) = r0.div_rem(&r1);
-            r0 = r1;
-            r1 = r2;
 
-            // let t2 = (t0 - q * t1) % modulus;
-            let qt1 = q * &t1 % modulus;
-            let t2 = if t0 < qt1 {
-                t0 + (modulus - qt1)
-            } else {
-                t0 - qt1
-            };
-            t0 = t1;
-            t1 = t2;
-        }
 
-        if r0.is_one() {
-            Some(t0)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the truncated principal square root of `self` --
     /// see [Roots::sqrt](https://docs.rs/num-integer/0.1/num_integer/trait.Roots.html#method.sqrt)
-    pub fn sqrt(&self) -> Self {
-        Roots::sqrt(self)
-    }
+    pub fn sqrt(&self) -> Self { unreachable!() 
+
+}
 
     /// Returns the truncated principal cube root of `self` --
     /// see [Roots::cbrt](https://docs.rs/num-integer/0.1/num_integer/trait.Roots.html#method.cbrt).
-    pub fn cbrt(&self) -> Self {
-        Roots::cbrt(self)
-    }
+    pub fn cbrt(&self) -> Self { unreachable!() 
+
+}
 
     /// Returns the truncated principal `n`th root of `self` --
     /// see [Roots::nth_root](https://docs.rs/num-integer/0.1/num_integer/trait.Roots.html#tymethod.nth_root).
-    pub fn nth_root(&self, n: u32) -> Self {
-        Roots::nth_root(self, n)
-    }
+    pub fn nth_root(&self, n: u32) -> Self { unreachable!() 
+
+}
 
     /// Returns the number of least-significant bits that are zero,
     /// or `None` if the entire number is zero.
@@ -994,78 +994,78 @@ impl BigUint {
     }
 
     /// Returns the number of least-significant bits that are ones.
-    pub fn trailing_ones(&self) -> u64 {
-        if let Some(i) = self.data.iter().position(|&digit| !digit != 0) {
-            let ones: u64 = self.data[i].trailing_ones().into();
-            i as u64 * u64::from(big_digit::BITS) + ones
-        } else {
-            self.data.len() as u64 * u64::from(big_digit::BITS)
-        }
-    }
+    pub fn trailing_ones(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the number of one bits.
-    pub fn count_ones(&self) -> u64 {
-        self.data.iter().map(|&d| u64::from(d.count_ones())).sum()
-    }
+    pub fn count_ones(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns whether the bit in the given position is set
-    pub fn bit(&self, bit: u64) -> bool {
-        let bits_per_digit = u64::from(big_digit::BITS);
-        if let Some(digit_index) = (bit / bits_per_digit).to_usize() {
-            if let Some(digit) = self.data.get(digit_index) {
-                let bit_mask = (1 as BigDigit) << (bit % bits_per_digit);
-                return (digit & bit_mask) != 0;
-            }
-        }
-        false
-    }
+    pub fn bit(&self, bit: u64) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Sets or clears the bit in the given position
     ///
     /// Note that setting a bit greater than the current bit length, a reallocation may be needed
     /// to store the new digits
-    pub fn set_bit(&mut self, bit: u64, value: bool) {
-        // Note: we're saturating `digit_index` and `new_len` -- any such case is guaranteed to
-        // fail allocation, and that's more consistent than adding our own overflow panics.
-        let bits_per_digit = u64::from(big_digit::BITS);
-        let digit_index = (bit / bits_per_digit).to_usize().unwrap_or(usize::MAX);
-        let bit_mask = (1 as BigDigit) << (bit % bits_per_digit);
-        if value {
-            if digit_index >= self.data.len() {
-                let new_len = digit_index.saturating_add(1);
-                self.data.resize(new_len, 0);
-            }
-            self.data[digit_index] |= bit_mask;
-        } else if digit_index < self.data.len() {
-            self.data[digit_index] &= !bit_mask;
-            // the top bit may have been cleared, so normalize
-            self.normalize();
-        }
-    }
+    pub fn set_bit(&mut self, bit: u64, value: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl num_traits::FromBytes for BigUint {
     type Bytes = [u8];
 
-    fn from_be_bytes(bytes: &Self::Bytes) -> Self {
-        Self::from_bytes_be(bytes)
-    }
+    fn from_be_bytes(bytes: &Self::Bytes) -> Self { unreachable!() 
 
-    fn from_le_bytes(bytes: &Self::Bytes) -> Self {
-        Self::from_bytes_le(bytes)
-    }
+}
+
+    fn from_le_bytes(bytes: &Self::Bytes) -> Self { unreachable!() 
+
+}
 }
 
 impl num_traits::ToBytes for BigUint {
     type Bytes = Vec<u8>;
 
-    fn to_be_bytes(&self) -> Self::Bytes {
-        self.to_bytes_be()
-    }
+    fn to_be_bytes(&self) -> Self::Bytes { unreachable!() 
 
-    fn to_le_bytes(&self) -> Self::Bytes {
-        self.to_bytes_le()
-    }
+}
+
+    fn to_le_bytes(&self) -> Self::Bytes { unreachable!() 
+
+}
 }
 
 pub(crate) trait IntDigits {
@@ -1082,13 +1082,13 @@ impl IntDigits for BigUint {
         &self.data
     }
     #[inline]
-    fn digits_mut(&mut self) -> &mut Vec<BigDigit> {
-        &mut self.data
-    }
+    fn digits_mut(&mut self) -> &mut Vec<BigDigit> { unreachable!() 
+
+}
     #[inline]
-    fn normalize(&mut self) {
-        self.normalize();
-    }
+    fn normalize(&mut self) { unreachable!() 
+
+}
     #[inline]
     fn capacity(&self) -> usize {
         self.data.capacity()

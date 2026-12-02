@@ -1,6 +1,6 @@
 //! Upgrade utilities.
 
-use bytes::Bytes;
+use bytes::{Bytes, BytesMut};
 use hyper::{
     rt::{Read, Write},
     upgrade::Upgraded,

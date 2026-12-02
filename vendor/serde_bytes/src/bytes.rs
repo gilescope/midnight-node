@@ -50,9 +50,9 @@ pub struct Bytes {
 
 impl Bytes {
     /// Wrap an existing `&[u8]`.
-    pub fn new(bytes: &[u8]) -> &Self {
-        unsafe { &*(bytes as *const [u8] as *const Bytes) }
-    }
+    pub fn new(bytes: &[u8]) -> &Self { unreachable!() 
+
+}
 }
 
 impl Debug for Bytes {
@@ -168,9 +168,9 @@ impl Serialize for Bytes {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(&self.bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, 'de: 'a> Deserialize<'de> for &'a Bytes {

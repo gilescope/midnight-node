@@ -67,10 +67,10 @@ impl<'i> ValueDeserializer<'i> {
         }
     }
 
-    
+    pub(crate) fn with_struct_key_validation(mut self) -> Self { unreachable!() 
 
 
-
+}
 }
 
 impl<'i> From<Spanned<DeValue<'i>>> for ValueDeserializer<'i> {
@@ -181,42 +181,42 @@ impl<'de> serde_core::Deserializer<'de> for ValueDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        if serde_spanned::de::is_spanned(name) {
-            let span = self.span.clone();
-            return visitor.visit_map(super::SpannedDeserializer::new(self, span));
-        }
+    { unreachable!() 
 
-        if toml_datetime::de::is_datetime(name) {
-            let span = self.span.clone();
-            if let DeValue::Datetime(d) = self.input {
-                return visitor.visit_map(DatetimeDeserializer::new(d)).map_err(
-                    |mut e: Self::Error| {
-                        if e.span().is_none() {
-                            e.set_span(Some(span));
-                        }
-                        e
-                    },
-                );
-            }
-        }
 
-        if self.validate_struct_keys {
-            let span = self.span.clone();
-            match &self.input {
-                DeValue::Table(values) => validate_struct_keys(values, fields),
-                _ => Ok(()),
-            }
-            .map_err(|mut e: Self::Error| {
-                if e.span().is_none() {
-                    e.set_span(Some(span));
-                }
-                e
-            })?;
-        }
 
-        self.deserialize_any(visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Called when the type to deserialize is an enum, as opposed to a field in the type.
     fn deserialize_enum<V>(
@@ -254,9 +254,9 @@ impl<'de> serde_core::Deserializer<'de> for ValueDeserializer<'de> {
 impl<'de> serde_core::de::IntoDeserializer<'de, Error> for ValueDeserializer<'de> {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 impl<'de> serde_core::de::IntoDeserializer<'de, Error> for Spanned<DeValue<'de>> {
@@ -270,32 +270,32 @@ impl<'de> serde_core::de::IntoDeserializer<'de, Error> for Spanned<DeValue<'de>>
 pub(crate) fn validate_struct_keys(
     table: &DeTable<'_>,
     fields: &'static [&'static str],
-) -> Result<(), Error> {
-    let extra_fields = table
-        .keys()
-        .filter_map(|key| {
-            if !fields.contains(&key.get_ref().as_ref()) {
-                Some(key.clone())
-            } else {
-                None
-            }
-        })
-        .collect::<Vec<_>>();
+) -> Result<(), Error> { unreachable!() 
 
-    if extra_fields.is_empty() {
-        Ok(())
-    } else {
-        Err(Error::custom(
-            format!(
-                "unexpected keys in table: {}, available keys: {}",
-                extra_fields
-                    .iter()
-                    .map(|k| k.get_ref().as_ref())
-                    .collect::<Vec<_>>()
-                    .join(", "),
-                fields.join(", "),
-            ),
-            Some(extra_fields[0].span()),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

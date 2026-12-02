@@ -344,83 +344,83 @@ impl Item {
 }
 
 impl From<DeriveInput> for Item {
-    fn from(input: DeriveInput) -> Item {
-        match input.data {
-            Data::Struct(data) => Item::Struct(ItemStruct {
-                attrs: input.attrs,
-                vis: input.vis,
-                struct_token: data.struct_token,
-                ident: input.ident,
-                generics: input.generics,
-                fields: data.fields,
-                semi_token: data.semi_token,
-            }),
-            Data::Enum(data) => Item::Enum(ItemEnum {
-                attrs: input.attrs,
-                vis: input.vis,
-                enum_token: data.enum_token,
-                ident: input.ident,
-                generics: input.generics,
-                brace_token: data.brace_token,
-                variants: data.variants,
-            }),
-            Data::Union(data) => Item::Union(ItemUnion {
-                attrs: input.attrs,
-                vis: input.vis,
-                union_token: data.union_token,
-                ident: input.ident,
-                generics: input.generics,
-                fields: data.fields,
-            }),
-        }
-    }
+    fn from(input: DeriveInput) -> Item { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<ItemStruct> for DeriveInput {
-    fn from(input: ItemStruct) -> DeriveInput {
-        DeriveInput {
-            attrs: input.attrs,
-            vis: input.vis,
-            ident: input.ident,
-            generics: input.generics,
-            data: Data::Struct(DataStruct {
-                struct_token: input.struct_token,
-                fields: input.fields,
-                semi_token: input.semi_token,
-            }),
-        }
-    }
+    fn from(input: ItemStruct) -> DeriveInput { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<ItemEnum> for DeriveInput {
-    fn from(input: ItemEnum) -> DeriveInput {
-        DeriveInput {
-            attrs: input.attrs,
-            vis: input.vis,
-            ident: input.ident,
-            generics: input.generics,
-            data: Data::Enum(DataEnum {
-                enum_token: input.enum_token,
-                brace_token: input.brace_token,
-                variants: input.variants,
-            }),
-        }
-    }
+    fn from(input: ItemEnum) -> DeriveInput { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<ItemUnion> for DeriveInput {
-    fn from(input: ItemUnion) -> DeriveInput {
-        DeriveInput {
-            attrs: input.attrs,
-            vis: input.vis,
-            ident: input.ident,
-            generics: input.generics,
-            data: Data::Union(DataUnion {
-                union_token: input.union_token,
-                fields: input.fields,
-            }),
-        }
-    }
+    fn from(input: ItemUnion) -> DeriveInput { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 ast_enum_of_structs! {
@@ -851,9 +851,9 @@ ast_struct! {
 }
 
 impl Receiver {
-    pub fn lifetime(&self) -> Option<&Lifetime> {
-        self.reference.as_ref()?.1.as_ref()
-    }
+    pub fn lifetime(&self) -> Option<&Lifetime> { unreachable!() 
+
+}
 }
 
 ast_struct! {
@@ -1325,10 +1325,10 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ItemUse {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let allow_crate_root_in_path = false;
-            parse_item_use(input, allow_crate_root_in_path).map(Option::unwrap)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     fn parse_item_use(
@@ -1654,10 +1654,10 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for Receiver {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let (reference, mutability, self_token) = parse_receiver_begin(input)?;
-            parse_rest_of_receiver(reference, mutability, self_token, input)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     fn parse_receiver_begin(
@@ -1980,36 +1980,36 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ForeignItemStatic {
-        fn parse(input: ParseStream) -> Result<Self> {
-            Ok(ForeignItemStatic {
-                attrs: input.call(Attribute::parse_outer)?,
-                vis: input.parse()?,
-                static_token: input.parse()?,
-                mutability: input.parse()?,
-                ident: input.parse()?,
-                colon_token: input.parse()?,
-                ty: input.parse()?,
-                semi_token: input.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ForeignItemType {
-        fn parse(input: ParseStream) -> Result<Self> {
-            Ok(ForeignItemType {
-                attrs: input.call(Attribute::parse_outer)?,
-                vis: input.parse()?,
-                type_token: input.parse()?,
-                ident: input.parse()?,
-                generics: {
-                    let mut generics: Generics = input.parse()?;
-                    generics.where_clause = input.parse()?;
-                    generics
-                },
-                semi_token: input.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     fn parse_foreign_item_type(begin: ParseBuffer, input: ParseStream) -> Result<ForeignItem> {
@@ -2063,22 +2063,22 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ItemType {
-        fn parse(input: ParseStream) -> Result<Self> {
-            Ok(ItemType {
-                attrs: input.call(Attribute::parse_outer)?,
-                vis: input.parse()?,
-                type_token: input.parse()?,
-                ident: input.parse()?,
-                generics: {
-                    let mut generics: Generics = input.parse()?;
-                    generics.where_clause = input.parse()?;
-                    generics
-                },
-                eq_token: input.parse()?,
-                ty: input.parse()?,
-                semi_token: input.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     fn parse_item_type(begin: ParseBuffer, input: ParseStream) -> Result<Item> {
@@ -2295,10 +2295,10 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ItemTraitAlias {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let (attrs, vis, trait_token, ident, generics) = parse_start_of_trait_alias(input)?;
-            parse_rest_of_trait_alias(input, attrs, vis, trait_token, ident, generics)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     fn parse_start_of_trait_alias(
@@ -2441,39 +2441,39 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for TraitItemConst {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let attrs = input.call(Attribute::parse_outer)?;
-            let const_token: Token![const] = input.parse()?;
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
 
-            let lookahead = input.lookahead1();
-            let ident = if lookahead.peek(Ident) || lookahead.peek(Token![_]) {
-                input.call(Ident::parse_any)?
-            } else {
-                return Err(lookahead.error());
-            };
 
-            let colon_token: Token![:] = input.parse()?;
-            let ty: Type = input.parse()?;
-            let default = if input.peek(Token![=]) {
-                let eq_token: Token![=] = input.parse()?;
-                let default: Expr = input.parse()?;
-                Some((eq_token, default))
-            } else {
-                None
-            };
-            let semi_token: Token![;] = input.parse()?;
 
-            Ok(TraitItemConst {
-                attrs,
-                const_token,
-                ident,
-                generics: Generics::default(),
-                colon_token,
-                ty,
-                default,
-                semi_token,
-            })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
@@ -2782,39 +2782,39 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ImplItemConst {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let attrs = input.call(Attribute::parse_outer)?;
-            let vis: Visibility = input.parse()?;
-            let defaultness: Option<Token![default]> = input.parse()?;
-            let const_token: Token![const] = input.parse()?;
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
 
-            let lookahead = input.lookahead1();
-            let ident = if lookahead.peek(Ident) || lookahead.peek(Token![_]) {
-                input.call(Ident::parse_any)?
-            } else {
-                return Err(lookahead.error());
-            };
 
-            let colon_token: Token![:] = input.parse()?;
-            let ty: Type = input.parse()?;
-            let eq_token: Token![=] = input.parse()?;
-            let expr: Expr = input.parse()?;
-            let semi_token: Token![;] = input.parse()?;
 
-            Ok(ImplItemConst {
-                attrs,
-                vis,
-                defaultness,
-                const_token,
-                ident,
-                generics: Generics::default(),
-                colon_token,
-                ty,
-                eq_token,
-                expr,
-                semi_token,
-            })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
@@ -2860,29 +2860,29 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ImplItemType {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let attrs = input.call(Attribute::parse_outer)?;
-            let vis: Visibility = input.parse()?;
-            let defaultness: Option<Token![default]> = input.parse()?;
-            let type_token: Token![type] = input.parse()?;
-            let ident: Ident = input.parse()?;
-            let mut generics: Generics = input.parse()?;
-            let eq_token: Token![=] = input.parse()?;
-            let ty: Type = input.parse()?;
-            generics.where_clause = input.parse()?;
-            let semi_token: Token![;] = input.parse()?;
-            Ok(ImplItemType {
-                attrs,
-                vis,
-                defaultness,
-                type_token,
-                ident,
-                generics,
-                eq_token,
-                ty,
-                semi_token,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     fn parse_impl_item_type(begin: ParseBuffer, input: ParseStream) -> Result<ImplItem> {

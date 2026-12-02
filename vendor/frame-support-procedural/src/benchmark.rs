@@ -190,13 +190,13 @@ impl ToString for PovEstimationMode {
 }
 
 impl quote::ToTokens for PovEstimationMode {
-	fn to_tokens(&self, tokens: &mut TokenStream2) {
-		match self {
-			PovEstimationMode::MaxEncodedLen => tokens.extend(quote!(MaxEncodedLen)),
-			PovEstimationMode::Measured => tokens.extend(quote!(Measured)),
-			PovEstimationMode::Ignored => tokens.extend(quote!(Ignored)),
-		}
-	}
+	fn to_tokens(&self, tokens: &mut TokenStream2) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl syn::parse::Parse for BenchmarkAttrs {

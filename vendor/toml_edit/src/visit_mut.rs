@@ -98,145 +98,145 @@ use crate::{
 ///
 /// See the [module documentation](self) for details.
 pub trait VisitMut {
-    fn visit_document_mut(&mut self, node: &mut DocumentMut) {
-        visit_document_mut(self, node);
-    }
+    fn visit_document_mut(&mut self, node: &mut DocumentMut) { unreachable!() 
 
-    fn visit_item_mut(&mut self, node: &mut Item) {
-        visit_item_mut(self, node);
-    }
+}
 
-    fn visit_table_mut(&mut self, node: &mut Table) {
-        visit_table_mut(self, node);
-    }
+    fn visit_item_mut(&mut self, node: &mut Item) { unreachable!() 
 
-    fn visit_inline_table_mut(&mut self, node: &mut InlineTable) {
-        visit_inline_table_mut(self, node);
-    }
+}
+
+    fn visit_table_mut(&mut self, node: &mut Table) { unreachable!() 
+
+}
+
+    fn visit_inline_table_mut(&mut self, node: &mut InlineTable) { unreachable!() 
+
+}
 
     /// [`visit_table_mut`](Self::visit_table_mut) and
     /// [`visit_inline_table_mut`](Self::visit_inline_table_mut) both recurse into this method.
-    fn visit_table_like_mut(&mut self, node: &mut dyn TableLike) {
-        visit_table_like_mut(self, node);
-    }
+    fn visit_table_like_mut(&mut self, node: &mut dyn TableLike) { unreachable!() 
 
-    fn visit_table_like_kv_mut(&mut self, key: KeyMut<'_>, node: &mut Item) {
-        visit_table_like_kv_mut(self, key, node);
-    }
+}
 
-    fn visit_array_mut(&mut self, node: &mut Array) {
-        visit_array_mut(self, node);
-    }
+    fn visit_table_like_kv_mut(&mut self, key: KeyMut<'_>, node: &mut Item) { unreachable!() 
 
-    fn visit_array_of_tables_mut(&mut self, node: &mut ArrayOfTables) {
-        visit_array_of_tables_mut(self, node);
-    }
+}
 
-    fn visit_value_mut(&mut self, node: &mut Value) {
-        visit_value_mut(self, node);
-    }
+    fn visit_array_mut(&mut self, node: &mut Array) { unreachable!() 
 
-    fn visit_boolean_mut(&mut self, node: &mut Formatted<bool>) {
-        visit_boolean_mut(self, node);
-    }
+}
 
-    fn visit_datetime_mut(&mut self, node: &mut Formatted<Datetime>) {
-        visit_datetime_mut(self, node);
-    }
+    fn visit_array_of_tables_mut(&mut self, node: &mut ArrayOfTables) { unreachable!() 
 
-    fn visit_float_mut(&mut self, node: &mut Formatted<f64>) {
-        visit_float_mut(self, node);
-    }
+}
 
-    fn visit_integer_mut(&mut self, node: &mut Formatted<i64>) {
-        visit_integer_mut(self, node);
-    }
+    fn visit_value_mut(&mut self, node: &mut Value) { unreachable!() 
 
-    fn visit_string_mut(&mut self, node: &mut Formatted<String>) {
-        visit_string_mut(self, node);
-    }
+}
+
+    fn visit_boolean_mut(&mut self, node: &mut Formatted<bool>) { unreachable!() 
+
+}
+
+    fn visit_datetime_mut(&mut self, node: &mut Formatted<Datetime>) { unreachable!() 
+
+}
+
+    fn visit_float_mut(&mut self, node: &mut Formatted<f64>) { unreachable!() 
+
+}
+
+    fn visit_integer_mut(&mut self, node: &mut Formatted<i64>) { unreachable!() 
+
+}
+
+    fn visit_string_mut(&mut self, node: &mut Formatted<String>) { unreachable!() 
+
+}
 }
 
 pub fn visit_document_mut<V>(v: &mut V, node: &mut DocumentMut)
 where
     V: VisitMut + ?Sized,
-{
-    v.visit_table_mut(node.as_table_mut());
+{ unreachable!() 
+
 }
 
 pub fn visit_item_mut<V>(v: &mut V, node: &mut Item)
 where
     V: VisitMut + ?Sized,
-{
-    match node {
-        Item::None => {}
-        Item::Value(value) => v.visit_value_mut(value),
-        Item::Table(table) => v.visit_table_mut(table),
-        Item::ArrayOfTables(array) => v.visit_array_of_tables_mut(array),
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 pub fn visit_table_mut<V>(v: &mut V, node: &mut Table)
 where
     V: VisitMut + ?Sized,
-{
-    v.visit_table_like_mut(node);
+{ unreachable!() 
+
 }
 
 pub fn visit_inline_table_mut<V>(v: &mut V, node: &mut InlineTable)
 where
     V: VisitMut + ?Sized,
-{
-    v.visit_table_like_mut(node);
+{ unreachable!() 
+
 }
 
 pub fn visit_table_like_mut<V>(v: &mut V, node: &mut dyn TableLike)
 where
     V: VisitMut + ?Sized,
-{
-    for (key, item) in node.iter_mut() {
-        v.visit_table_like_kv_mut(key, item);
-    }
+{ unreachable!() 
+
+
+
 }
 
 pub fn visit_table_like_kv_mut<V>(v: &mut V, _key: KeyMut<'_>, node: &mut Item)
 where
     V: VisitMut + ?Sized,
-{
-    v.visit_item_mut(node);
+{ unreachable!() 
+
 }
 
 pub fn visit_array_mut<V>(v: &mut V, node: &mut Array)
 where
     V: VisitMut + ?Sized,
-{
-    for value in node.iter_mut() {
-        v.visit_value_mut(value);
-    }
+{ unreachable!() 
+
+
+
 }
 
 pub fn visit_array_of_tables_mut<V>(v: &mut V, node: &mut ArrayOfTables)
 where
     V: VisitMut + ?Sized,
-{
-    for table in node.iter_mut() {
-        v.visit_table_mut(table);
-    }
+{ unreachable!() 
+
+
+
 }
 
 pub fn visit_value_mut<V>(v: &mut V, node: &mut Value)
 where
     V: VisitMut + ?Sized,
-{
-    match node {
-        Value::String(s) => v.visit_string_mut(s),
-        Value::Integer(i) => v.visit_integer_mut(i),
-        Value::Float(f) => v.visit_float_mut(f),
-        Value::Boolean(b) => v.visit_boolean_mut(b),
-        Value::Datetime(dt) => v.visit_datetime_mut(dt),
-        Value::Array(array) => v.visit_array_mut(array),
-        Value::InlineTable(table) => v.visit_inline_table_mut(table),
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 macro_rules! empty_visit_mut {

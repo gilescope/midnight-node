@@ -158,9 +158,9 @@ pub trait FutureExt: Future {
     where
         Self::Output: Into<U>,
         Self: Sized,
-    {
-        assert_future::<U, _>(MapInto::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Chain on a computation for when a future finished, passing the result of
     /// the future to the provided closure `f`.
@@ -221,9 +221,9 @@ pub trait FutureExt: Future {
     where
         B: Future<Output = Self::Output>,
         Self: Sized,
-    {
-        assert_future::<Self::Output, _>(Either::Left(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Wrap this future in an `Either` future, making it the right-hand variant
     /// of that `Either`.
@@ -306,10 +306,10 @@ pub trait FutureExt: Future {
     where
         Self::Output: Future,
         Self: Sized,
-    {
-        let f = Flatten::new(self);
-        assert_future::<<<Self as Future>::Output as Future>::Output, _>(f)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Flatten the execution of this future when the successful result of this
     /// future is a stream.
@@ -340,9 +340,9 @@ pub trait FutureExt: Future {
     where
         Self::Output: Stream,
         Self: Sized,
-    {
-        assert_stream::<<Self::Output as Stream>::Item, _>(FlattenStream::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Fuse a future such that `poll` will never again be called once it has
     /// completed. This method can be used to turn any `Future` into a
@@ -390,9 +390,9 @@ pub trait FutureExt: Future {
     where
         F: FnOnce(&Self::Output),
         Self: Sized,
-    {
-        assert_future::<Self::Output, _>(Inspect::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Catches unwinding panics while polling the future.
     ///
@@ -499,10 +499,10 @@ pub trait FutureExt: Future {
     fn remote_handle(self) -> (Remote<Self>, RemoteHandle<Self::Output>)
     where
         Self: Sized,
-    {
-        let (wrapped, handle) = remote_handle::remote_handle(self);
-        (assert_future::<(), _>(wrapped), handle)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Wrap the future in a Box, pinning it.
     ///
@@ -526,27 +526,27 @@ pub trait FutureExt: Future {
     fn boxed_local<'a>(self) -> LocalBoxFuture<'a, Self::Output>
     where
         Self: Sized + 'a,
-    {
-        assert_future::<Self::Output, _>(Box::pin(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Turns a [`Future<Output = T>`](Future) into a
     /// [`TryFuture<Ok = T, Error = ()`>](futures_core::future::TryFuture).
     fn unit_error(self) -> UnitError<Self>
     where
         Self: Sized,
-    {
-        assert_future::<Result<Self::Output, ()>, _>(UnitError::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Turns a [`Future<Output = T>`](Future) into a
     /// [`TryFuture<Ok = T, Error = Never`>](futures_core::future::TryFuture).
     fn never_error(self) -> NeverError<Self>
     where
         Self: Sized,
-    {
-        assert_future::<Result<Self::Output, Never>, _>(NeverError::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// A convenience for calling `Future::poll` on `Unpin` future types.
     fn poll_unpin(&mut self, cx: &mut Context<'_>) -> Poll<Self::Output>

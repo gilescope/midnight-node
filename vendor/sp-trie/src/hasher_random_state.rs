@@ -50,33 +50,33 @@ static EXTRA_RANDOMNESS: GlobalExtraRandomnesss = GlobalExtraRandomnesss {
 };
 
 /// Adds extra randomness to be used by all new instances of RandomState.
-pub fn add_extra_randomness(extra_randomness: [u8; 16]) {
-	match EXTRA_RANDOMNESS.initialized.compare_exchange(
-		UNINITIALIZED,
-		LOCKED,
-		Ordering::Acquire,
-		Ordering::Acquire,
-	) {
-		Ok(_) => {
-			// SAFETY: We are the only ones writing exclusively to this memory.
-			unsafe { *EXTRA_RANDOMNESS.randomness.get() = extra_randomness };
-			EXTRA_RANDOMNESS.initialized.store(INITIALIZED, Ordering::Release);
-		},
-		Err(_) => {
-			panic!("Extra randomness has already been set, cannot set it again.");
-		},
-	}
+pub fn add_extra_randomness(extra_randomness: [u8; 16]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Returns the extra randomness if it has been set, otherwise returns None.
-fn extra_randomness() -> Option<&'static [u8; 16]> {
-	// SAFETY: We are reading from a static memory location that is initialized
-	// only once, so it is safe to read from it.
-	if EXTRA_RANDOMNESS.initialized.load(Ordering::Acquire) == INITIALIZED {
-		Some(unsafe { &*EXTRA_RANDOMNESS.randomness.get() })
-	} else {
-		None
-	}
+fn extra_randomness() -> Option<&'static [u8; 16]> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// A wrapper around `FoldHashBuilder` that adds extra randomness to the hashers it creates.

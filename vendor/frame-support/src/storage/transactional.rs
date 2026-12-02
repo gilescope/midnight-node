@@ -90,8 +90,8 @@ impl Drop for StorageLayerGuard {
 }
 
 /// Check if the current call is within a transactional layer.
-pub fn is_transactional() -> bool {
-	get_transaction_level() > 0
+pub fn is_transactional() -> bool { unreachable!() 
+
 }
 
 /// Execute the supplied function in a new storage transaction.
@@ -133,14 +133,14 @@ where
 pub fn with_transaction_opaque_err<T, E, F>(f: F) -> Result<Result<T, E>, ()>
 where
 	F: FnOnce() -> TransactionOutcome<Result<T, E>>,
-{
-	with_transaction(move || -> TransactionOutcome<Result<Result<T, E>, DispatchError>> {
-		match f() {
-			TransactionOutcome::Commit(res) => TransactionOutcome::Commit(Ok(res)),
-			TransactionOutcome::Rollback(res) => TransactionOutcome::Rollback(Ok(res)),
-		}
-	})
-	.map_err(|_| ())
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Same as [`with_transaction`] but without a limit check on nested transactional layers.
@@ -151,33 +151,33 @@ where
 pub fn with_transaction_unchecked<R, F>(f: F) -> R
 where
 	F: FnOnce() -> TransactionOutcome<R>,
-{
-	// This needs to happen before `start_transaction` below.
-	// Otherwise we may rollback the increase, then decrease as the guard goes out of scope
-	// and then end in some bad state.
-	let maybe_guard = inc_transaction_level();
+{ unreachable!() 
 
-	if maybe_guard.is_err() {
-		log::warn!(
-			"The transactional layer limit has been reached, and new transactional layers are being
-			spawned with `with_transaction_unchecked`. This could be caused by someone trying to
-			attack your chain, and you should investigate usage of `with_transaction_unchecked` and
-			potentially migrate to `with_transaction`, which enforces a transactional limit.",
-		);
-	}
 
-	start_transaction();
 
-	match f() {
-		TransactionOutcome::Commit(res) => {
-			commit_transaction();
-			res
-		},
-		TransactionOutcome::Rollback(res) => {
-			rollback_transaction();
-			res
-		},
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Execute the supplied function, adding a new storage layer.
@@ -208,12 +208,12 @@ pub fn in_storage_layer<T, E, F>(f: F) -> Result<T, E>
 where
 	E: From<DispatchError>,
 	F: FnOnce() -> Result<T, E>,
-{
-	if is_transactional() {
-		f()
-	} else {
-		with_storage_layer(f)
-	}
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(test)]

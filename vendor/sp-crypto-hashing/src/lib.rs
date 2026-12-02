@@ -36,8 +36,8 @@ fn blake2<const N: usize>(data: &[u8]) -> [u8; N] {
 }
 
 /// Do a Blake2 512-bit hash and place result in `dest`.
-pub fn blake2_512_into(data: &[u8], dest: &mut [u8; 64]) {
-	*dest = blake2(data);
+pub fn blake2_512_into(data: &[u8], dest: &mut [u8; 64]) { unreachable!() 
+
 }
 
 /// Do a Blake2 512-bit hash and return result.

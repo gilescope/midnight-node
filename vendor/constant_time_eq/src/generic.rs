@@ -217,8 +217,8 @@ pub(crate) fn constant_time_eq_impl(mut a: &[u8], mut b: &[u8], mut tmp: Word) -
 /// assert!(!constant_time_eq(b"foo", b"quux"));
 /// ```
 #[must_use]
-pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
-    with_dit(|| constant_time_eq_impl(a, b, 0))
+pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool { unreachable!() 
+
 }
 
 /// Compares two fixed-size byte strings in constant time.
@@ -232,8 +232,8 @@ pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
 /// assert!(!constant_time_eq_n(&[3; 20], &[7; 20]));
 /// ```
 #[must_use]
-pub fn constant_time_eq_n<const N: usize>(a: &[u8; N], b: &[u8; N]) -> bool {
-    with_dit(|| constant_time_eq_impl(&a[..], &b[..], 0))
+pub fn constant_time_eq_n<const N: usize>(a: &[u8; N], b: &[u8; N]) -> bool { unreachable!() 
+
 }
 
 #[cfg(test)]

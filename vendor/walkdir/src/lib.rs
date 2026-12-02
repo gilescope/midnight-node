@@ -258,24 +258,24 @@ impl fmt::Debug for WalkDirOptions {
     fn fmt(
         &self,
         f: &mut fmt::Formatter<'_>,
-    ) -> result::Result<(), fmt::Error> {
-        let sorter_str = if self.sorter.is_some() {
-            // FnMut isn't `Debug`
-            "Some(...)"
-        } else {
-            "None"
-        };
-        f.debug_struct("WalkDirOptions")
-            .field("follow_links", &self.follow_links)
-            .field("follow_root_link", &self.follow_root_links)
-            .field("max_open", &self.max_open)
-            .field("min_depth", &self.min_depth)
-            .field("max_depth", &self.max_depth)
-            .field("sorter", &sorter_str)
-            .field("contents_first", &self.contents_first)
-            .field("same_file_system", &self.same_file_system)
-            .finish()
-    }
+    ) -> result::Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl WalkDir {
@@ -307,13 +307,13 @@ impl WalkDir {
     /// The smallest depth is `0` and always corresponds to the path given
     /// to the `new` function on this type. Its direct descendents have depth
     /// `1`, and their descendents have depth `2`, and so on.
-    pub fn min_depth(mut self, depth: usize) -> Self {
-        self.opts.min_depth = depth;
-        if self.opts.min_depth > self.opts.max_depth {
-            self.opts.min_depth = self.opts.max_depth;
-        }
-        self
-    }
+    pub fn min_depth(mut self, depth: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the maximum depth of entries yield by the iterator.
     ///
@@ -324,13 +324,13 @@ impl WalkDir {
     /// Note that this will not simply filter the entries of the iterator, but
     /// it will actually avoid descending into directories when the depth is
     /// exceeded.
-    pub fn max_depth(mut self, depth: usize) -> Self {
-        self.opts.max_depth = depth;
-        if self.opts.max_depth < self.opts.min_depth {
-            self.opts.max_depth = self.opts.min_depth;
-        }
-        self
-    }
+    pub fn max_depth(mut self, depth: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Follow symbolic links. By default, this is disabled.
     ///
@@ -343,10 +343,10 @@ impl WalkDir {
     /// type for more details.
     ///
     /// [`DirEntry`]: struct.DirEntry.html
-    pub fn follow_links(mut self, yes: bool) -> Self {
-        self.opts.follow_links = yes;
-        self
-    }
+    pub fn follow_links(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Follow symbolic links if these are the root of the traversal.
     /// By default, this is enabled.
@@ -362,10 +362,10 @@ impl WalkDir {
     /// the resolved directory behind the symbolic link of the root path.
     ///
     /// [`DirEntry`]: struct.DirEntry.html
-    pub fn follow_root_links(mut self, yes: bool) -> Self {
-        self.opts.follow_root_links = yes;
-        self
-    }
+    pub fn follow_root_links(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Set the maximum number of simultaneously open file descriptors used
     /// by the iterator.
@@ -392,13 +392,13 @@ impl WalkDir {
     /// On Windows, if `follow_links` is enabled, then this limit is not
     /// respected. In particular, the maximum number of file descriptors opened
     /// is proportional to the depth of the directory tree traversed.
-    pub fn max_open(mut self, mut n: usize) -> Self {
-        if n == 0 {
-            n = 1;
-        }
-        self.opts.max_open = n;
-        self
-    }
+    pub fn max_open(mut self, mut n: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set a function for sorting directory entries with a comparator
     /// function.
@@ -417,10 +417,10 @@ impl WalkDir {
     pub fn sort_by<F>(mut self, cmp: F) -> Self
     where
         F: FnMut(&DirEntry, &DirEntry) -> Ordering + Send + Sync + 'static,
-    {
-        self.opts.sorter = Some(Box::new(cmp));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set a function for sorting directory entries with a key extraction
     /// function.
@@ -440,9 +440,9 @@ impl WalkDir {
     where
         F: FnMut(&DirEntry) -> K + Send + Sync + 'static,
         K: Ord,
-    {
-        self.sort_by(move |a, b| cmp(a).cmp(&cmp(b)))
-    }
+    { unreachable!() 
+
+}
 
     /// Sort directory entries by file name, to ensure a deterministic order.
     ///
@@ -453,9 +453,9 @@ impl WalkDir {
     ///
     /// WalkDir::new("foo").sort_by_file_name();
     /// ```
-    pub fn sort_by_file_name(self) -> Self {
-        self.sort_by(|a, b| a.file_name().cmp(b.file_name()))
-    }
+    pub fn sort_by_file_name(self) -> Self { unreachable!() 
+
+}
 
     /// Yield a directory's contents before the directory itself. By default,
     /// this is disabled.
@@ -514,10 +514,10 @@ impl WalkDir {
     /// // foo/def
     /// // foo
     /// ```
-    pub fn contents_first(mut self, yes: bool) -> Self {
-        self.opts.contents_first = yes;
-        self
-    }
+    pub fn contents_first(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Do not cross file system boundaries.
     ///
@@ -527,10 +527,10 @@ impl WalkDir {
     /// Currently, this option is only supported on Unix and Windows. If this
     /// option is used on an unsupported platform, then directory traversal
     /// will immediately return an error and will not yield any entries.
-    pub fn same_file_system(mut self, yes: bool) -> Self {
-        self.opts.same_file_system = yes;
-        self
-    }
+    pub fn same_file_system(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 }
 
 impl IntoIterator for WalkDir {
@@ -1141,9 +1141,9 @@ where
     /// [`skip_current_dir`]: #method.skip_current_dir
     /// [`min_depth`]: struct.WalkDir.html#method.min_depth
     /// [`max_depth`]: struct.WalkDir.html#method.max_depth
-    pub fn filter_entry(self, predicate: P) -> FilterEntry<Self, P> {
-        FilterEntry { it: self, predicate }
-    }
+    pub fn filter_entry(self, predicate: P) -> FilterEntry<Self, P> { unreachable!() 
+
+}
 
     /// Skips the current directory.
     ///
@@ -1188,7 +1188,7 @@ where
     /// above.)
     ///
     /// [`filter_entry`]: #method.filter_entry
-    pub fn skip_current_dir(&mut self) {
-        self.it.skip_current_dir();
-    }
+    pub fn skip_current_dir(&mut self) { unreachable!() 
+
+}
 }

@@ -76,18 +76,18 @@ pub struct MontgomeryPoint(pub [u8; 32]);
 
 /// Equality of `MontgomeryPoint`s is defined mod p.
 impl ConstantTimeEq for MontgomeryPoint {
-    fn ct_eq(&self, other: &MontgomeryPoint) -> Choice {
-        let self_fe = FieldElement::from_bytes(&self.0);
-        let other_fe = FieldElement::from_bytes(&other.0);
+    fn ct_eq(&self, other: &MontgomeryPoint) -> Choice { unreachable!() 
 
-        self_fe.ct_eq(&other_fe)
-    }
+
+
+
+}
 }
 
 impl PartialEq for MontgomeryPoint {
-    fn eq(&self, other: &MontgomeryPoint) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &MontgomeryPoint) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for MontgomeryPoint {}
@@ -95,33 +95,33 @@ impl Eq for MontgomeryPoint {}
 // Equal MontgomeryPoints must hash to the same value. So we have to get them into a canonical
 // encoding first
 impl Hash for MontgomeryPoint {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        // Do a round trip through a `FieldElement`. `as_bytes` is guaranteed to give a canonical
-        // 32-byte encoding
-        let canonical_bytes = FieldElement::from_bytes(&self.0).as_bytes();
-        canonical_bytes.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Identity for MontgomeryPoint {
     /// Return the group identity element, which has order 4.
-    fn identity() -> MontgomeryPoint {
-        MontgomeryPoint([0u8; 32])
-    }
+    fn identity() -> MontgomeryPoint { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl Zeroize for MontgomeryPoint {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 impl MontgomeryPoint {
     /// Fixed-base scalar multiplication (i.e. multiplication by the base point).
-    pub fn mul_base(scalar: &Scalar) -> Self {
-        EdwardsPoint::mul_base(scalar).to_montgomery()
-    }
+    pub fn mul_base(scalar: &Scalar) -> Self { unreachable!() 
+
+}
 
     /// Multiply this point by `clamp_integer(bytes)`. For a description of clamping, see
     /// [`clamp_integer`].
@@ -141,15 +141,15 @@ impl MontgomeryPoint {
 
     /// Multiply the basepoint by `clamp_integer(bytes)`. For a description of clamping, see
     /// [`clamp_integer`].
-    pub fn mul_base_clamped(bytes: [u8; 32]) -> Self {
-        // See reasoning in Self::mul_clamped why it is OK to make an unreduced Scalar here. We
-        // note that fixed-base multiplication is also defined for all values of `bytes` less than
-        // 2^255.
-        let s = Scalar {
-            bytes: clamp_integer(bytes),
-        };
-        Self::mul_base(&s)
-    }
+    pub fn mul_base_clamped(bytes: [u8; 32]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Given `self` \\( = u\_0(P) \\), and a big-endian bit representation of an integer
     /// \\(n\\), return \\( u\_0(\[n\]P) \\). This is constant time in the length of `bits`.
@@ -214,36 +214,36 @@ impl MontgomeryPoint {
     /// * `None` if `self` is the \\(u\\)-coordinate of a point on the
     /// twist of (the Montgomery form of) Curve25519;
     ///
-    pub fn to_edwards(&self, sign: u8) -> Option<EdwardsPoint> {
-        // To decompress the Montgomery u coordinate to an
-        // `EdwardsPoint`, we apply the birational map to obtain the
-        // Edwards y coordinate, then do Edwards decompression.
-        //
-        // The birational map is y = (u-1)/(u+1).
-        //
-        // The exceptional points are the zeros of the denominator,
-        // i.e., u = -1.
-        //
-        // But when u = -1, v^2 = u*(u^2+486662*u+1) = 486660.
-        //
-        // Since this is nonsquare mod p, u = -1 corresponds to a point
-        // on the twist, not the curve, so we can reject it early.
+    pub fn to_edwards(&self, sign: u8) -> Option<EdwardsPoint> { unreachable!() 
 
-        let u = FieldElement::from_bytes(&self.0);
 
-        if u == FieldElement::MINUS_ONE {
-            return None;
-        }
 
-        let one = FieldElement::ONE;
 
-        let y = &(&u - &one) * &(&u + &one).invert();
 
-        let mut y_bytes = y.as_bytes();
-        y_bytes[31] ^= sign << 7;
 
-        CompressedEdwardsY(y_bytes).decompress()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Perform the Elligator2 mapping to a Montgomery point.
@@ -253,26 +253,26 @@ impl MontgomeryPoint {
 // TODO Determine how much of the hash-to-group API should be exposed after the CFRG
 //      draft gets into a more polished/accepted state.
 #[allow(unused)]
-pub(crate) fn elligator_encode(r_0: &FieldElement) -> MontgomeryPoint {
-    let one = FieldElement::ONE;
-    let d_1 = &one + &r_0.square2(); /* 2r^2 */
+pub(crate) fn elligator_encode(r_0: &FieldElement) -> MontgomeryPoint { unreachable!() 
 
-    let d = &MONTGOMERY_A_NEG * &(d_1.invert()); /* A/(1+2r^2) */
 
-    let d_sq = &d.square();
-    let au = &MONTGOMERY_A * &d;
 
-    let inner = &(d_sq + &au) + &one;
-    let eps = &d * &inner; /* eps = d^3 + Ad^2 + d */
 
-    let (eps_is_sq, _eps) = FieldElement::sqrt_ratio_i(&eps, &one);
 
-    let zero = FieldElement::ZERO;
-    let Atemp = FieldElement::conditional_select(&MONTGOMERY_A, &zero, eps_is_sq); /* 0, or A if nonsquare*/
-    let mut u = &d + &Atemp; /* d, or d+A if nonsquare */
-    u.conditional_negate(!eps_is_sq); /* d, or -d-A if nonsquare */
 
-    MontgomeryPoint(u.as_bytes())
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A `ProjectivePoint` holds a point on the projective line
@@ -294,9 +294,9 @@ impl Identity for ProjectivePoint {
 }
 
 impl Default for ProjectivePoint {
-    fn default() -> ProjectivePoint {
-        ProjectivePoint::identity()
-    }
+    fn default() -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for ProjectivePoint {
@@ -406,9 +406,9 @@ impl Mul<&Scalar> for &MontgomeryPoint {
 }
 
 impl MulAssign<&Scalar> for MontgomeryPoint {
-    fn mul_assign(&mut self, scalar: &Scalar) {
-        *self = (self as &MontgomeryPoint) * scalar;
-    }
+    fn mul_assign(&mut self, scalar: &Scalar) { unreachable!() 
+
+}
 }
 
 impl Mul<&MontgomeryPoint> for &Scalar {

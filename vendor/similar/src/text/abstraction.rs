@@ -23,9 +23,9 @@ pub trait DiffableStrRef {
 impl<T: DiffableStr + ?Sized> DiffableStrRef for T {
     type Output = T;
 
-    fn as_diffable_str(&self) -> &T {
-        self
-    }
+    fn as_diffable_str(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl DiffableStrRef for String {
@@ -98,54 +98,54 @@ pub trait DiffableStr: Hash + PartialEq + PartialOrd + Ord + Eq + ToOwned {
 }
 
 impl DiffableStr for str {
-    fn tokenize_lines(&self) -> Vec<&Self> {
-        let mut iter = self.char_indices().peekable();
-        let mut last_pos = 0;
-        let mut lines = vec![];
+    fn tokenize_lines(&self) -> Vec<&Self> { unreachable!() 
 
-        while let Some((idx, c)) = iter.next() {
-            if c == '\r' {
-                if iter.peek().map_or(false, |x| x.1 == '\n') {
-                    lines.push(&self[last_pos..=idx + 1]);
-                    iter.next();
-                    last_pos = idx + 2;
-                } else {
-                    lines.push(&self[last_pos..=idx]);
-                    last_pos = idx + 1;
-                }
-            } else if c == '\n' {
-                lines.push(&self[last_pos..=idx]);
-                last_pos = idx + 1;
-            }
-        }
 
-        if last_pos < self.len() {
-            lines.push(&self[last_pos..]);
-        }
 
-        lines
-    }
 
-    fn tokenize_lines_and_newlines(&self) -> Vec<&Self> {
-        let mut rv = vec![];
-        let mut iter = self.char_indices().peekable();
 
-        while let Some((idx, c)) = iter.next() {
-            let is_newline = c == '\r' || c == '\n';
-            let start = idx;
-            let mut end = idx + c.len_utf8();
-            while let Some(&(_, next_char)) = iter.peek() {
-                if (next_char == '\r' || next_char == '\n') != is_newline {
-                    break;
-                }
-                iter.next();
-                end += next_char.len_utf8();
-            }
-            rv.push(&self[start..end]);
-        }
 
-        rv
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn tokenize_lines_and_newlines(&self) -> Vec<&Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn tokenize_words(&self) -> Vec<&Self> { unreachable!() 
 
@@ -175,9 +175,9 @@ impl DiffableStr for str {
 }
 
     #[cfg(feature = "unicode")]
-    fn tokenize_unicode_words(&self) -> Vec<&Self> {
-        unicode_segmentation::UnicodeSegmentation::split_word_bounds(self).collect()
-    }
+    fn tokenize_unicode_words(&self) -> Vec<&Self> { unreachable!() 
+
+}
 
     #[cfg(feature = "unicode")]
     fn tokenize_graphemes(&self) -> Vec<&Self> { unreachable!() 
@@ -192,17 +192,17 @@ impl DiffableStr for str {
 
 }
 
-    fn ends_with_newline(&self) -> bool {
-        self.ends_with(&['\r', '\n'][..])
-    }
+    fn ends_with_newline(&self) -> bool { unreachable!() 
 
-    fn len(&self) -> usize {
-        str::len(self)
-    }
+}
 
-    fn slice(&self, rng: Range<usize>) -> &Self {
-        &self[rng]
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
+
+    fn slice(&self, rng: Range<usize>) -> &Self { unreachable!() 
+
+}
 
     fn as_bytes(&self) -> &[u8] { unreachable!() 
 

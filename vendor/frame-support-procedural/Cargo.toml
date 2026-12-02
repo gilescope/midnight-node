@@ -73,7 +73,7 @@ path = "../frame-support-procedural-tools"
 default-features = true
 
 [dependencies.itertools]
-version = "0.11"
+version = "0.14"
 
 [dependencies.macro_magic]
 version = "0.5.1"

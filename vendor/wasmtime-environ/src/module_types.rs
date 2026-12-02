@@ -48,9 +48,9 @@ impl ModuleTypes {
     }
 
     /// Get the type at the specified index, if it exists.
-    pub fn get(&self, ty: ModuleInternedTypeIndex) -> Option<&WasmSubType> {
-        self.wasm_types.get(ty)
-    }
+    pub fn get(&self, ty: ModuleInternedTypeIndex) -> Option<&WasmSubType> { unreachable!() 
+
+}
 
     /// Get an iterator over all recursion groups defined in this module and
     /// their elements.
@@ -71,14 +71,14 @@ impl ModuleTypes {
     }
 
     /// Returns the number of types interned.
-    pub fn len_types(&self) -> usize {
-        self.wasm_types.len()
-    }
+    pub fn len_types(&self) -> usize { unreachable!() 
+
+}
 
     /// Adds a new type to this interned list of types.
-    pub fn push(&mut self, ty: WasmSubType) -> ModuleInternedTypeIndex {
-        self.wasm_types.push(ty)
-    }
+    pub fn push(&mut self, ty: WasmSubType) -> ModuleInternedTypeIndex { unreachable!() 
+
+}
 
     /// Iterate over the trampoline function types that this module requires.
     ///
@@ -99,10 +99,10 @@ impl ModuleTypes {
     ///
     /// See the docs for `WasmFuncType::trampoline_type` for details on
     /// trampoline types.
-    pub fn trampoline_type(&self, ty: ModuleInternedTypeIndex) -> ModuleInternedTypeIndex {
-        debug_assert!(self[ty].is_func());
-        self.trampoline_types[ty].unwrap()
-    }
+    pub fn trampoline_type(&self, ty: ModuleInternedTypeIndex) -> ModuleInternedTypeIndex { unreachable!() 
+
+
+}
 
     /// Iterate over ever type in this set, mutably.
     pub fn iter_mut(&mut self) -> impl ExactSizeIterator<Item = &mut WasmSubType> {
@@ -118,44 +118,44 @@ impl ModuleTypes {
         &mut self,
         for_ty: ModuleInternedTypeIndex,
         trampoline_ty: ModuleInternedTypeIndex,
-    ) {
-        use cranelift_entity::packed_option::ReservedValue;
+    ) { unreachable!() 
 
-        debug_assert!(!for_ty.is_reserved_value());
-        debug_assert!(!trampoline_ty.is_reserved_value());
-        debug_assert!(self.wasm_types[for_ty].is_func());
-        debug_assert!(self.trampoline_types[for_ty].is_none());
-        debug_assert!(
-            self.wasm_types[trampoline_ty]
-                .unwrap_func()
-                .is_trampoline_type()
-        );
 
-        self.trampoline_types[for_ty] = Some(trampoline_ty).into();
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Adds a new rec group to this interned list of types.
     pub fn push_rec_group(
         &mut self,
         range: Range<ModuleInternedTypeIndex>,
-    ) -> ModuleInternedRecGroupIndex {
-        self.rec_groups.push(range)
-    }
+    ) -> ModuleInternedRecGroupIndex { unreachable!() 
+
+}
 
     /// Reserves space for `amt` more types.
-    pub fn reserve(&mut self, amt: usize) {
-        self.wasm_types.reserve(amt)
-    }
+    pub fn reserve(&mut self, amt: usize) { unreachable!() 
+
+}
 
     /// Returns the next return value of `push_rec_group`.
-    pub fn next_rec_group(&self) -> ModuleInternedRecGroupIndex {
-        self.rec_groups.next_key()
-    }
+    pub fn next_rec_group(&self) -> ModuleInternedRecGroupIndex { unreachable!() 
+
+}
 
     /// Returns the next return value of `push`.
-    pub fn next_ty(&self) -> ModuleInternedTypeIndex {
-        self.wasm_types.next_key()
-    }
+    pub fn next_ty(&self) -> ModuleInternedTypeIndex { unreachable!() 
+
+}
 }
 
 impl Index<ModuleInternedTypeIndex> for ModuleTypes {

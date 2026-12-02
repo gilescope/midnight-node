@@ -20,9 +20,9 @@ impl Display for Error {
 }
 
 impl Error {
-    pub(crate) fn new(_kind: ErrorKind, _error: &'static str) -> Error {
-        Error
-    }
+    pub(crate) fn new(_kind: ErrorKind, _error: &'static str) -> Error { unreachable!() 
+
+}
 }
 
 pub type Result<T> = result::Result<T, Error>;
@@ -30,23 +30,23 @@ pub type Result<T> = result::Result<T, Error>;
 pub trait Write {
     fn write(&mut self, buf: &[u8]) -> Result<usize>;
 
-    fn write_all(&mut self, buf: &[u8]) -> Result<()> {
-        // All our Write impls in no_std mode always write the whole buffer in
-        // one call infallibly.
-        let result = self.write(buf);
-        debug_assert!(result.is_ok());
-        debug_assert_eq!(result.unwrap_or(0), buf.len());
-        Ok(())
-    }
+    fn write_all(&mut self, buf: &[u8]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn flush(&mut self) -> Result<()>;
 }
 
 impl<W: Write> Write for &mut W {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> Result<usize> {
-        (*self).write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> Result<usize> { unreachable!() 
+
+}
 
     #[inline]
     fn write_all(&mut self, buf: &[u8]) -> Result<()> {
@@ -54,17 +54,17 @@ impl<W: Write> Write for &mut W {
     }
 
     #[inline]
-    fn flush(&mut self) -> Result<()> {
-        (*self).flush()
-    }
+    fn flush(&mut self) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl Write for Vec<u8> {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> Result<usize> {
-        self.extend_from_slice(buf);
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> Result<usize> { unreachable!() 
+
+
+}
 
     #[inline]
     fn write_all(&mut self, buf: &[u8]) -> Result<()> {
@@ -73,7 +73,7 @@ impl Write for Vec<u8> {
     }
 
     #[inline]
-    fn flush(&mut self) -> Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> Result<()> { unreachable!() 
+
+}
 }

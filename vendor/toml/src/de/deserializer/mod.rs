@@ -124,15 +124,15 @@ impl<'de> serde_core::Deserializer<'de> for Deserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        let raw = self.raw;
-        self.into_table_de()
-            .deserialize_struct(name, fields, visitor)
-            .map_err(|mut e: Self::Error| {
-                e.set_input(raw);
-                e
-            })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     // Called when the type to deserialize is an enum, as opposed to a field in the type.
     fn deserialize_enum<V>(

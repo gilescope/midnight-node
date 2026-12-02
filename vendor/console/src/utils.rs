@@ -62,8 +62,8 @@ pub fn true_colors_enabled() -> bool { unreachable!()
 /// This overrides the default for the current process and changes the return value of the
 /// `colors_enabled` function.
 #[inline]
-pub fn set_colors_enabled(val: bool) { unreachable!() 
-
+pub fn set_colors_enabled(val: bool) {
+    stdout_colors().store(val, Ordering::Relaxed)
 }
 
 /// Forces true colorization on or off for stdout.
@@ -98,8 +98,8 @@ pub fn true_colors_enabled_stderr() -> bool { unreachable!()
 /// This overrides the default for the current process and changes the return value of the
 /// `colors_enabled_stderr` function.
 #[inline]
-pub fn set_colors_enabled_stderr(val: bool) { unreachable!() 
-
+pub fn set_colors_enabled_stderr(val: bool) {
+    stderr_colors().store(val, Ordering::Relaxed)
 }
 
 /// Forces true colorization on or off for stderr.
@@ -112,20 +112,20 @@ pub fn set_true_colors_enabled_stderr(val: bool) { unreachable!()
 }
 
 /// Measure the width of a string in terminal characters.
-pub fn measure_text_width(s: &str) -> usize {
-    #[cfg(feature = "ansi-parsing")]
-    {
-        AnsiCodeIterator::new(s)
-            .filter_map(|(s, is_ansi)| match is_ansi {
-                false => Some(str_width(s)),
-                true => None,
-            })
-            .sum()
-    }
-    #[cfg(not(feature = "ansi-parsing"))]
-    {
-        str_width(s)
-    }
+pub fn measure_text_width(s: &str) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A terminal color.
@@ -311,76 +311,76 @@ impl Style {
     /// create a string that is red on blue background. `9.on_12` is
     /// the same, but using 256 color numbers. Unknown terms are
     /// ignored.
-    pub fn from_dotted_str(s: &str) -> Self {
-        let mut rv = Self::new();
-        for part in s.split('.') {
-            rv = match part {
-                "black" => rv.black(),
-                "red" => rv.red(),
-                "green" => rv.green(),
-                "yellow" => rv.yellow(),
-                "blue" => rv.blue(),
-                "magenta" => rv.magenta(),
-                "cyan" => rv.cyan(),
-                "white" => rv.white(),
-                "bright" => rv.bright(),
-                "on_black" => rv.on_black(),
-                "on_red" => rv.on_red(),
-                "on_green" => rv.on_green(),
-                "on_yellow" => rv.on_yellow(),
-                "on_blue" => rv.on_blue(),
-                "on_magenta" => rv.on_magenta(),
-                "on_cyan" => rv.on_cyan(),
-                "on_white" => rv.on_white(),
-                "on_bright" => rv.on_bright(),
-                "bold" => rv.bold(),
-                "dim" => rv.dim(),
-                "underlined" => rv.underlined(),
-                "blink" => rv.blink(),
-                "blink_fast" => rv.blink_fast(),
-                "reverse" => rv.reverse(),
-                "hidden" => rv.hidden(),
-                "strikethrough" => rv.strikethrough(),
-                on_true_color if on_true_color.starts_with("on_#") && on_true_color.len() == 10 => {
-                    if let (Ok(r), Ok(g), Ok(b)) = (
-                        u8::from_str_radix(&on_true_color[4..6], 16),
-                        u8::from_str_radix(&on_true_color[6..8], 16),
-                        u8::from_str_radix(&on_true_color[8..10], 16),
-                    ) {
-                        rv.on_true_color(r, g, b)
-                    } else {
-                        continue;
-                    }
-                }
-                true_color if true_color.starts_with('#') && true_color.len() == 7 => {
-                    if let (Ok(r), Ok(g), Ok(b)) = (
-                        u8::from_str_radix(&true_color[1..3], 16),
-                        u8::from_str_radix(&true_color[3..5], 16),
-                        u8::from_str_radix(&true_color[5..7], 16),
-                    ) {
-                        rv.true_color(r, g, b)
-                    } else {
-                        continue;
-                    }
-                }
-                on_c if on_c.starts_with("on_") => {
-                    if let Ok(n) = on_c[3..].parse::<u8>() {
-                        rv.on_color256(n)
-                    } else {
-                        continue;
-                    }
-                }
-                c => {
-                    if let Ok(n) = c.parse::<u8>() {
-                        rv.color256(n)
-                    } else {
-                        continue;
-                    }
-                }
-            };
-        }
-        rv
-    }
+    pub fn from_dotted_str(s: &str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Apply the style to something that can be displayed.
     pub fn apply_to<D>(&self, val: D) -> StyledObject<D> {
@@ -584,8 +584,8 @@ impl Style {
 /// # use console::Style;
 /// format!("Hello {}", Style::new().cyan().apply_to("World"));
 /// ```
-pub fn style<D>(val: D) -> StyledObject<D> { unreachable!() 
-
+pub fn style<D>(val: D) -> StyledObject<D> {
+    Style::new().apply_to(val)
 }
 
 /// A formatting wrapper that can be styled for a terminal.
@@ -867,16 +867,16 @@ impl fmt::Display for Emoji<'_, '_> {
 }
 }
 
-fn str_width(s: &str) -> usize {
-    #[cfg(feature = "unicode-width")]
-    {
-        use unicode_width::UnicodeWidthStr;
-        s.width()
-    }
-    #[cfg(not(feature = "unicode-width"))]
-    {
-        s.chars().count()
-    }
+fn str_width(s: &str) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "ansi-parsing")]

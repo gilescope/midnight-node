@@ -38,5 +38,6 @@ path = "src/lib.rs"
 version = "0.3.71"
 
 [dependencies.regex]
-version = "1.10.2"
+version = "0.1.9"
+package = "regex-lite"
 

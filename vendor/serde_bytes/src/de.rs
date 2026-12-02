@@ -67,10 +67,10 @@ impl<'de, const N: usize> Deserialize<'de> for [u8; N] {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let arr: ByteArray<N> = serde::Deserialize::deserialize(deserializer)?;
-        Ok(*arr)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<'de, const N: usize> Deserialize<'de> for &'de [u8; N] {

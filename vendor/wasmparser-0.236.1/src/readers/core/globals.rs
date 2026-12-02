@@ -28,24 +28,24 @@ pub struct Global<'a> {
 pub type GlobalSectionReader<'a> = SectionLimited<'a, Global<'a>>;
 
 impl<'a> FromReader<'a> for Global<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let ty = reader.read()?;
-        let init_expr = reader.read()?;
-        Ok(Global { ty, init_expr })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> FromReader<'a> for GlobalType {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let content_type = reader.read()?;
-        let flags = reader.read_u8()?;
-        if flags > 0b11 {
-            bail!(reader.original_position() - 1, "malformed global flags")
-        }
-        Ok(GlobalType {
-            content_type,
-            mutable: (flags & 0b01) > 0,
-            shared: (flags & 0b10) > 0,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

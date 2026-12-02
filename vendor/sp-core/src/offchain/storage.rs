@@ -43,27 +43,27 @@ impl InMemOffchainStorage {
 	}
 
 	/// Remove a key and its associated value from the offchain database.
-	pub fn remove(&mut self, prefix: &[u8], key: &[u8]) {
-		let key: Vec<u8> = prefix.iter().chain(key).cloned().collect();
-		self.storage.remove(&key);
-	}
+	pub fn remove(&mut self, prefix: &[u8], key: &[u8]) { unreachable!() 
+
+
+}
 }
 
 impl OffchainStorage for InMemOffchainStorage {
-	fn set(&mut self, prefix: &[u8], key: &[u8], value: &[u8]) {
-		let key = prefix.iter().chain(key).cloned().collect();
-		self.storage.insert(key, value.to_vec());
-	}
+	fn set(&mut self, prefix: &[u8], key: &[u8], value: &[u8]) { unreachable!() 
 
-	fn remove(&mut self, prefix: &[u8], key: &[u8]) {
-		let key: Vec<u8> = prefix.iter().chain(key).cloned().collect();
-		self.storage.remove(&key);
-	}
 
-	fn get(&self, prefix: &[u8], key: &[u8]) -> Option<Vec<u8>> {
-		let key: Vec<u8> = prefix.iter().chain(key).cloned().collect();
-		self.storage.get(&key).cloned()
-	}
+}
+
+	fn remove(&mut self, prefix: &[u8], key: &[u8]) { unreachable!() 
+
+
+}
+
+	fn get(&self, prefix: &[u8], key: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+
+}
 
 	fn compare_and_set(
 		&mut self,
@@ -71,25 +71,25 @@ impl OffchainStorage for InMemOffchainStorage {
 		key: &[u8],
 		old_value: Option<&[u8]>,
 		new_value: &[u8],
-	) -> bool {
-		let key = prefix.iter().chain(key).cloned().collect();
+	) -> bool { unreachable!() 
 
-		match self.storage.entry(key) {
-			Entry::Vacant(entry) => {
-				if old_value.is_none() {
-					entry.insert(new_value.to_vec());
-					true
-				} else {
-					false
-				}
-			},
-			Entry::Occupied(ref mut entry) if Some(entry.get().as_slice()) == old_value => {
-				entry.insert(new_value.to_vec());
-				true
-			},
-			_ => false,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn unavailable_yet<R: Default>(name: &str) -> R {

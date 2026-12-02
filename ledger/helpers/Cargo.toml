@@ -43,8 +43,8 @@ serde = { workspace = true, features = ["derive"] }
 num_enum = "0.7"
 strum.workspace = true
 bip39 = "2.2.2"
-subxt.workspace = true
-subxt-signer.workspace = true
+subxt = { workspace = true, optional = true }
+subxt-signer = { workspace = true, optional = true }
 serde_bytes = "0.11"
 zeroize = { workspace = true }
 
@@ -55,6 +55,9 @@ serde_json.workspace = true
 
 [features]
 default = []
+# sr25519 keys from a secret URI, phrase or seed, for tools that sign extrinsics with subxt.
+# The node never signs that way, so subxt stays out of its build.
+keypair = ["dep:subxt", "dep:subxt-signer"]
 fixed-point-custom-serde = ["mn-ledger-8/fixed-point-custom-serde", "mn-ledger-9/fixed-point-custom-serde"]
 
 [lints]

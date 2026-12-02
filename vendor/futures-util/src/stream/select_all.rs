@@ -29,9 +29,9 @@ pub struct SelectAll<St> {
 }
 
 impl<St: Debug> Debug for SelectAll<St> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "SelectAll {{ ... }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<St: Stream + Unpin> SelectAll<St> {
@@ -51,9 +51,9 @@ impl<St: Stream + Unpin> SelectAll<St> {
     }
 
     /// Returns `true` if the set contains no streams
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Push a stream into the set.
     ///
@@ -66,9 +66,9 @@ impl<St: Stream + Unpin> SelectAll<St> {
     }
 
     /// Returns an iterator that allows inspecting each stream in the set.
-    pub fn iter(&self) -> Iter<'_, St> {
-        Iter(self.inner.iter())
-    }
+    pub fn iter(&self) -> Iter<'_, St> { unreachable!() 
+
+}
 
     /// Returns an iterator that allows modifying each stream in the set.
     pub fn iter_mut(&mut self) -> IterMut<'_, St> {
@@ -76,9 +76,9 @@ impl<St: Stream + Unpin> SelectAll<St> {
     }
 
     /// Clears the set, removing all streams.
-    pub fn clear(&mut self) {
-        self.inner.clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<St: Stream + Unpin> Default for SelectAll<St> {
@@ -110,9 +110,9 @@ impl<St: Stream + Unpin> Stream for SelectAll<St> {
 }
 
 impl<St: Stream + Unpin> FusedStream for SelectAll<St> {
-    fn is_terminated(&self) -> bool {
-        self.inner.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Convert a list of streams into a `Stream` of results from the streams.
@@ -131,55 +131,55 @@ pub fn select_all<I>(streams: I) -> SelectAll<I::Item>
 where
     I: IntoIterator,
     I::Item: Stream + Unpin,
-{
-    let mut set = SelectAll::new();
+{ unreachable!() 
 
-    for stream in streams {
-        set.push(stream);
-    }
 
-    assert_stream::<<I::Item as Stream>::Item, _>(set)
+
+
+
+
+
 }
 
 impl<St: Stream + Unpin> FromIterator<St> for SelectAll<St> {
-    fn from_iter<T: IntoIterator<Item = St>>(iter: T) -> Self {
-        select_all(iter)
-    }
+    fn from_iter<T: IntoIterator<Item = St>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<St: Stream + Unpin> Extend<St> for SelectAll<St> {
-    fn extend<T: IntoIterator<Item = St>>(&mut self, iter: T) {
-        for st in iter {
-            self.push(st)
-        }
-    }
+    fn extend<T: IntoIterator<Item = St>>(&mut self, iter: T) { unreachable!() 
+
+
+
+}
 }
 
 impl<St: Stream + Unpin> IntoIterator for SelectAll<St> {
     type Item = St;
     type IntoIter = IntoIter<St>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter(self.inner.into_iter())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, St: Stream + Unpin> IntoIterator for &'a SelectAll<St> {
     type Item = &'a St;
     type IntoIter = Iter<'a, St>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, St: Stream + Unpin> IntoIterator for &'a mut SelectAll<St> {
     type Item = &'a mut St;
     type IntoIter = IterMut<'a, St>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// Immutable iterator over all streams in the unordered set.
@@ -197,17 +197,17 @@ pub struct IntoIter<St: Unpin>(futures_unordered::IntoIter<StreamFuture<St>>);
 impl<'a, St: Stream + Unpin> Iterator for Iter<'a, St> {
     type Item = &'a St;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let st = self.0.next()?;
-        let next = st.get_ref();
-        // This should always be true because FuturesUnordered removes completed futures.
-        debug_assert!(next.is_some());
-        next
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<St: Stream + Unpin> ExactSizeIterator for Iter<'_, St> {}
@@ -223,9 +223,9 @@ impl<'a, St: Stream + Unpin> Iterator for IterMut<'a, St> {
         next
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<St: Stream + Unpin> ExactSizeIterator for IterMut<'_, St> {}
@@ -233,17 +233,17 @@ impl<St: Stream + Unpin> ExactSizeIterator for IterMut<'_, St> {}
 impl<St: Stream + Unpin> Iterator for IntoIter<St> {
     type Item = St;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let st = self.0.next()?;
-        let next = st.into_inner();
-        // This should always be true because FuturesUnordered removes completed futures.
-        debug_assert!(next.is_some());
-        next
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<St: Stream + Unpin> ExactSizeIterator for IntoIter<St> {}

@@ -283,22 +283,22 @@ impl Hash for crate::Data {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        match self {
-            crate::Data::Struct(v0) => {
-                state.write_u8(0u8);
-                v0.hash(state);
-            }
-            crate::Data::Enum(v0) => {
-                state.write_u8(1u8);
-                v0.hash(state);
-            }
-            crate::Data::Union(v0) => {
-                state.write_u8(2u8);
-                v0.hash(state);
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -306,9 +306,9 @@ impl Hash for crate::DataEnum {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.variants.hash(state);
-    }
+    { unreachable!() 
+
+}
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -316,10 +316,10 @@ impl Hash for crate::DataStruct {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.fields.hash(state);
-        self.semi_token.hash(state);
-    }
+    { unreachable!() 
+
+
+}
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -327,9 +327,9 @@ impl Hash for crate::DataUnion {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.fields.hash(state);
-    }
+    { unreachable!() 
+
+}
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -337,13 +337,13 @@ impl Hash for crate::DeriveInput {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.attrs.hash(state);
-        self.vis.hash(state);
-        self.ident.hash(state);
-        self.generics.hash(state);
-        self.data.hash(state);
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -1114,11 +1114,11 @@ impl Hash for crate::File {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.shebang.hash(state);
-        self.attrs.hash(state);
-        self.items.hash(state);
-    }
+    { unreachable!() 
+
+
+
+}
 }
 #[cfg(feature = "full")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -1386,9 +1386,9 @@ impl Hash for crate::ImplRestriction {
     fn hash<H>(&self, _state: &mut H)
     where
         H: Hasher,
-    {
-        match *self {}
-    }
+    { unreachable!() 
+
+}
 }
 #[cfg(feature = "full")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]

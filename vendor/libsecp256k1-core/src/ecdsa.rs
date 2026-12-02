@@ -19,41 +19,41 @@ impl ECMultContext {
         sigs: &Scalar,
         pubkey: &Affine,
         message: &Scalar,
-    ) -> bool {
-        let c;
-        let (sn, u1, u2): (Scalar, Scalar, Scalar);
+    ) -> bool { unreachable!() 
 
-        if sigr.is_zero() || sigs.is_zero() {
-            return false;
-        }
 
-        sn = sigs.inv_var();
-        u1 = &sn * message;
-        u2 = &sn * sigr;
-        let mut pubkeyj: Jacobian = Jacobian::default();
-        pubkeyj.set_ge(pubkey);
-        let mut pr: Jacobian = Jacobian::default();
-        self.ecmult(&mut pr, &pubkeyj, &u2, &u1);
-        if pr.is_infinity() {
-            return false;
-        }
 
-        c = sigr.b32();
-        let mut xr: Field = Default::default();
-        let _ = xr.set_b32(&c);
 
-        if pr.eq_x_var(&xr) {
-            return true;
-        }
-        if xr >= P_MINUS_ORDER {
-            return false;
-        }
-        xr += ORDER_AS_FE;
-        if pr.eq_x_var(&xr) {
-            return true;
-        }
-        false
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn recover_raw(
         &self,
@@ -109,34 +109,34 @@ impl ECMultGenContext {
         seckey: &Scalar,
         message: &Scalar,
         nonce: &Scalar,
-    ) -> Result<(Scalar, Scalar, u8), Error> {
-        let mut rp = Jacobian::default();
-        self.ecmult_gen(&mut rp, nonce);
-        let mut r = Affine::default();
-        r.set_gej(&rp);
-        r.x.normalize();
-        r.y.normalize();
-        let b = r.x.b32();
-        let mut sigr = Scalar::default();
-        let overflow = bool::from(sigr.set_b32(&b));
-        debug_assert!(!sigr.is_zero());
-        debug_assert!(!overflow);
+    ) -> Result<(Scalar, Scalar, u8), Error> { unreachable!() 
 
-        let mut recid = (if overflow { 2 } else { 0 }) | (if r.y.is_odd() { 1 } else { 0 });
-        let mut n = &sigr * seckey;
-        n += message;
-        let mut sigs = nonce.inv();
-        sigs *= &n;
-        n.clear();
-        rp.clear();
-        r.clear();
-        if sigs.is_zero() {
-            return Err(Error::InvalidMessage);
-        }
-        if sigs.is_high() {
-            sigs = -sigs;
-            recid ^= 1;
-        }
-        Ok((sigr, sigs, recid))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

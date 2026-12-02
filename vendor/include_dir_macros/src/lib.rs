@@ -251,8 +251,8 @@ fn take_while(s: &str, mut predicate: impl FnMut(char) -> bool) -> (&str, &str) 
 }
 
 #[cfg(feature = "nightly")]
-fn get_env(variable: &str) -> Option<String> {
-    proc_macro::tracked_env::var(variable).ok()
+fn get_env(variable: &str) -> Option<String> { unreachable!() 
+
 }
 
 #[cfg(not(feature = "nightly"))]

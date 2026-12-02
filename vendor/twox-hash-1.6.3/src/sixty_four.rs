@@ -112,13 +112,13 @@ impl XxCore {
 }
 
 impl core::fmt::Debug for XxCore {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> Result<(), core::fmt::Error> {
-        write!(
-            f,
-            "XxCore {{ {:016x} {:016x} {:016x} {:016x} }}",
-            self.v1, self.v2, self.v3, self.v4
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg_attr(feature = "serialize", derive(Serialize, Deserialize))]
@@ -257,19 +257,19 @@ impl XxHash64 {
         hash
     }
 
-    pub fn seed(&self) -> u64 {
-        self.seed
-    }
+    pub fn seed(&self) -> u64 { unreachable!() 
 
-    pub fn total_len(&self) -> u64 {
-        self.total_len
-    }
+}
+
+    pub fn total_len(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl Default for XxHash64 {
-    fn default() -> XxHash64 {
-        XxHash64::with_seed(0)
-    }
+    fn default() -> XxHash64 { unreachable!() 
+
+}
 }
 
 impl Hasher for XxHash64 {
@@ -277,9 +277,9 @@ impl Hasher for XxHash64 {
         XxHash64::finish(self)
     }
 
-    fn write(&mut self, bytes: &[u8]) {
-        XxHash64::write(self, bytes)
-    }
+    fn write(&mut self, bytes: &[u8]) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

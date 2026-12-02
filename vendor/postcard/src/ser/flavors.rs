@@ -455,9 +455,9 @@ mod alloc_vec {
     impl AllocVec {
         /// Create a new, currently empty, [`alloc::vec::Vec`] to be used for storing serialized
         /// output data.
-        pub fn new() -> Self {
-            Self::default()
-        }
+        pub fn new() -> Self { unreachable!() 
+
+}
     }
 
     impl Flavor for AllocVec {
@@ -475,9 +475,9 @@ mod alloc_vec {
             Ok(())
         }
 
-        fn finalize(self) -> Result<Self::Output> {
-            Ok(self.vec)
-        }
+        fn finalize(self) -> Result<Self::Output> { unreachable!() 
+
+}
     }
 
     impl Index<usize> for AllocVec {

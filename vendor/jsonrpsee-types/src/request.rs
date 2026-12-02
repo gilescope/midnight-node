@@ -133,19 +133,19 @@ pub struct RequestSer<'a> {
 
 impl<'a> RequestSer<'a> {
 	/// Create a borrowed serializable JSON-RPC method call.
-	pub fn borrowed(id: &'a Id<'a>, method: &'a impl AsRef<str>, params: Option<&'a RawValue>) -> Self {
-		Self {
-			jsonrpc: TwoPointZero,
-			id: id.clone(),
-			method: method.as_ref().into(),
-			params: params.map(Cow::Borrowed),
-		}
-	}
+	pub fn borrowed(id: &'a Id<'a>, method: &'a impl AsRef<str>, params: Option<&'a RawValue>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Create a owned serializable JSON-RPC method call.
-	pub fn owned(id: Id<'a>, method: impl Into<String>, params: Option<Box<RawValue>>) -> Self {
-		Self { jsonrpc: TwoPointZero, id, method: method.into().into(), params: params.map(Cow::Owned) }
-	}
+	pub fn owned(id: Id<'a>, method: impl Into<String>, params: Option<Box<RawValue>>) -> Self { unreachable!() 
+
+}
 }
 
 /// Serializable [JSON-RPC notification object](https://www.jsonrpc.org/specification#request-object).

@@ -3,7 +3,7 @@
 use super::SecretKey;
 use crate::{
     ALGORITHM_OID, Curve, FieldBytesSize,
-    pkcs8::AssociatedOid,
+    pkcs8::{AssociatedOid, der::Decode},
     sec1::{ModulusSize, ValidatePublicKey},
 };
 use pkcs8::spki::{AlgorithmIdentifier, AssociatedAlgorithmIdentifier, ObjectIdentifier};
@@ -18,9 +18,9 @@ use {
     },
     pkcs8::{
         EncodePrivateKey,
-        der::{self},
-    }
-,
+        der::{self, Encode, asn1::OctetStringRef},
+    },
+    zeroize::Zeroizing,
 };
 
 // Imports for actual PEM support

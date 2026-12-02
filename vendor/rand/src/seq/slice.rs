@@ -28,9 +28,9 @@ pub trait IndexedRandom: Index<usize> {
 
     /// True when the length is zero
     #[inline]
-    fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Uniformly sample one element
     ///
@@ -52,13 +52,13 @@ pub trait IndexedRandom: Index<usize> {
     fn choose<R>(&self, rng: &mut R) -> Option<&Self::Output>
     where
         R: Rng + ?Sized,
-    {
-        if self.is_empty() {
-            None
-        } else {
-            Some(&self[rng.random_range(..self.len())])
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Return an iterator which samples from `self` with replacement
     ///
@@ -114,14 +114,14 @@ pub trait IndexedRandom: Index<usize> {
     where
         Self::Output: Sized,
         R: Rng + ?Sized,
-    {
-        let amount = core::cmp::min(amount, self.len());
-        IndexedSamples {
-            slice: self,
-            _phantom: Default::default(),
-            indices: index::sample(rng, self.len(), amount).into_iter(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Uniformly sample a fixed-size array of distinct elements from self
     ///
@@ -143,10 +143,10 @@ pub trait IndexedRandom: Index<usize> {
     where
         Self::Output: Clone + Sized,
         R: Rng + ?Sized,
-    {
-        let indices = index::sample_array(rng, self.len())?;
-        Some(indices.map(|index| self[index].clone()))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Biased sampling for one element
     ///
@@ -188,11 +188,11 @@ pub trait IndexedRandom: Index<usize> {
         F: Fn(&Self::Output) -> B,
         B: SampleBorrow<X>,
         X: SampleUniform + Weight + PartialOrd<X>,
-    {
-        use crate::distr::weighted::WeightedIndex;
-        let distr = WeightedIndex::new((0..self.len()).map(|idx| weight(&self[idx])))?;
-        Ok(&self[rng.sample(distr)])
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Biased sampling with replacement
     ///
@@ -262,20 +262,20 @@ pub trait IndexedRandom: Index<usize> {
         R: Rng + ?Sized,
         F: Fn(&Self::Output) -> X,
         X: Into<f64>,
-    {
-        let amount = core::cmp::min(amount, self.len());
-        Ok(IndexedSamples {
-            slice: self,
-            _phantom: Default::default(),
-            indices: index::sample_weighted(
-                rng,
-                self.len(),
-                |idx| weight(&self[idx]).into(),
-                amount,
-            )?
-            .into_iter(),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Deprecated: use [`Self::sample`] instead
     #[cfg(feature = "alloc")]
@@ -288,9 +288,9 @@ pub trait IndexedRandom: Index<usize> {
     where
         Self::Output: Sized,
         R: Rng + ?Sized,
-    {
-        self.sample(rng, amount)
-    }
+    { unreachable!() 
+
+}
 
     /// Deprecated: use [`Self::sample_array`] instead
     #[deprecated(since = "0.10.0", note = "Renamed to `sample_array`")]
@@ -298,9 +298,9 @@ pub trait IndexedRandom: Index<usize> {
     where
         Self::Output: Clone + Sized,
         R: Rng + ?Sized,
-    {
-        self.sample_array(rng)
-    }
+    { unreachable!() 
+
+}
 
     /// Deprecated: use [`Self::sample_weighted`] instead
     #[cfg(feature = "std")]
@@ -316,9 +316,9 @@ pub trait IndexedRandom: Index<usize> {
         R: Rng + ?Sized,
         F: Fn(&Self::Output) -> X,
         X: Into<f64>,
-    {
-        self.sample_weighted(rng, amount, weight)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extension trait on indexable lists, providing random sampling methods.
@@ -335,14 +335,14 @@ pub trait IndexedMutRandom: IndexedRandom + IndexMut<usize> {
     fn choose_mut<R>(&mut self, rng: &mut R) -> Option<&mut Self::Output>
     where
         R: Rng + ?Sized,
-    {
-        if self.is_empty() {
-            None
-        } else {
-            let len = self.len();
-            Some(&mut self[rng.random_range(..len)])
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Biased sampling for one element (mut)
     ///
@@ -373,12 +373,12 @@ pub trait IndexedMutRandom: IndexedRandom + IndexMut<usize> {
         F: Fn(&Self::Output) -> B,
         B: SampleBorrow<X>,
         X: SampleUniform + Weight + PartialOrd<X>,
-    {
-        use crate::distr::{Distribution, weighted::WeightedIndex};
-        let distr = WeightedIndex::new((0..self.len()).map(|idx| weight(&self[idx])))?;
-        let index = distr.sample(rng);
-        Ok(&mut self[index])
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Extension trait on slices, providing shuffling methods.
@@ -448,9 +448,9 @@ pub trait SliceRandom: IndexedMutRandom {
 }
 
 impl<T> IndexedRandom for [T] {
-    fn len(&self) -> usize {
-        self.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<IR: IndexedRandom + IndexMut<usize> + ?Sized> IndexedMutRandom for IR {}
@@ -515,23 +515,23 @@ pub struct IndexedSamples<'a, S: ?Sized + 'a, T: 'a> {
 impl<'a, S: Index<usize, Output = T> + ?Sized + 'a, T: 'a> Iterator for IndexedSamples<'a, S, T> {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        // TODO: investigate using SliceIndex::get_unchecked when stable
-        self.indices.next().map(|i| &self.slice[i])
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.indices.len(), Some(self.indices.len()))
-    }
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a, S: Index<usize, Output = T> + ?Sized + 'a, T: 'a> ExactSizeIterator
     for IndexedSamples<'a, S, T>
 {
-    fn len(&self) -> usize {
-        self.indices.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Deprecated: renamed to [`IndexedSamples`]

@@ -43,13 +43,13 @@ impl Error {
     /// the error will include the path passed to [`std::fs::read_dir`].
     ///
     /// [`std::fs::read_dir`]: https://doc.rust-lang.org/stable/std/fs/fn.read_dir.html
-    pub fn path(&self) -> Option<&Path> {
-        match self.inner {
-            ErrorInner::Io { path: None, .. } => None,
-            ErrorInner::Io { path: Some(ref path), .. } => Some(path),
-            ErrorInner::Loop { ref child, .. } => Some(child),
-        }
-    }
+    pub fn path(&self) -> Option<&Path> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the path at which a cycle was detected.
     ///
@@ -63,12 +63,12 @@ impl Error {
     ///
     /// [`None`]: https://doc.rust-lang.org/stable/std/option/enum.Option.html#variant.None
     /// [`path`]: struct.Error.html#path
-    pub fn loop_ancestor(&self) -> Option<&Path> {
-        match self.inner {
-            ErrorInner::Loop { ref ancestor, .. } => Some(ancestor),
-            _ => None,
-        }
-    }
+    pub fn loop_ancestor(&self) -> Option<&Path> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the depth at which this error occurred relative to the root.
     ///
@@ -78,9 +78,9 @@ impl Error {
     ///
     /// [`new`]: struct.WalkDir.html#method.new
     /// [`WalkDir`]: struct.WalkDir.html
-    pub fn depth(&self) -> usize {
-        self.depth
-    }
+    pub fn depth(&self) -> usize { unreachable!() 
+
+}
 
     /// Inspect the original [`io::Error`] if there is one.
     ///
@@ -140,24 +140,24 @@ impl Error {
     /// [`Error`]: struct.Error.html
     /// [`into_io_error`]: struct.Error.html#method.into_io_error
     /// [impl]: struct.Error.html#impl-From%3CError%3E
-    pub fn io_error(&self) -> Option<&io::Error> {
-        match self.inner {
-            ErrorInner::Io { ref err, .. } => Some(err),
-            ErrorInner::Loop { .. } => None,
-        }
-    }
+    pub fn io_error(&self) -> Option<&io::Error> { unreachable!() 
+
+
+
+
+}
 
     /// Similar to [`io_error`] except consumes self to convert to the original
     /// [`io::Error`] if one exists.
     ///
     /// [`io_error`]: struct.Error.html#method.io_error
     /// [`io::Error`]: https://doc.rust-lang.org/stable/std/io/struct.Error.html
-    pub fn into_io_error(self) -> Option<io::Error> {
-        match self.inner {
-            ErrorInner::Io { err, .. } => Some(err),
-            ErrorInner::Loop { .. } => None,
-        }
-    }
+    pub fn into_io_error(self) -> Option<io::Error> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn from_path(
         depth: usize,
@@ -198,44 +198,44 @@ impl Error {
 
 impl error::Error for Error {
     #[allow(deprecated)]
-    fn description(&self) -> &str {
-        match self.inner {
-            ErrorInner::Io { ref err, .. } => err.description(),
-            ErrorInner::Loop { .. } => "file system loop found",
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
 
-    fn cause(&self) -> Option<&dyn error::Error> {
-        self.source()
-    }
 
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match self.inner {
-            ErrorInner::Io { ref err, .. } => Some(err),
-            ErrorInner::Loop { .. } => None,
-        }
-    }
+
+
+}
+
+    fn cause(&self) -> Option<&dyn error::Error> { unreachable!() 
+
+}
+
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.inner {
-            ErrorInner::Io { path: None, ref err } => err.fmt(f),
-            ErrorInner::Io { path: Some(ref path), ref err } => write!(
-                f,
-                "IO error for operation on {}: {}",
-                path.display(),
-                err
-            ),
-            ErrorInner::Loop { ref ancestor, ref child } => write!(
-                f,
-                "File system loop found: \
-                 {} points to an ancestor {}",
-                child.display(),
-                ancestor.display()
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Error> for io::Error {
@@ -250,13 +250,13 @@ impl From<Error> for io::Error {
     /// [`io::Error`]: https://doc.rust-lang.org/stable/std/io/struct.Error.html
     /// ["inner error"]: https://doc.rust-lang.org/std/io/struct.Error.html#method.into_inner
     /// [`into_io_error`]: struct.WalkDir.html#method.into_io_error
-    fn from(walk_err: Error) -> io::Error {
-        let kind = match walk_err {
-            Error { inner: ErrorInner::Io { ref err, .. }, .. } => err.kind(),
-            Error { inner: ErrorInner::Loop { .. }, .. } => {
-                io::ErrorKind::Other
-            }
-        };
-        io::Error::new(kind, walk_err)
-    }
+    fn from(walk_err: Error) -> io::Error { unreachable!() 
+
+
+
+
+
+
+
+}
 }

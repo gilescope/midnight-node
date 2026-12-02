@@ -43,9 +43,9 @@ use sp_weights::Weight;
 pub struct CheckWeight<T: Config + Send + Sync>(core::marker::PhantomData<T>);
 
 impl<T: Config + Send + Sync> Default for CheckWeight<T> {
-	fn default() -> Self {
-		Self(Default::default())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config + Send + Sync> CheckWeight<T>
@@ -102,9 +102,9 @@ where
 	}
 
 	/// Creates new `TransactionExtension` to check weight of the extrinsic.
-	pub fn new() -> Self {
-		Self(Default::default())
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Do the validate checks. This can be applied to both signed and unsigned.
 	///
@@ -148,9 +148,9 @@ where
 	pub fn do_post_dispatch(
 		info: &DispatchInfoOf<T::RuntimeCall>,
 		post_info: &PostDispatchInfoOf<T::RuntimeCall>,
-	) -> Result<(), TransactionValidityError> {
-		crate::Pallet::<T>::reclaim_weight(info, post_info)
-	}
+	) -> Result<(), TransactionValidityError> { unreachable!() 
+
+}
 }
 
 /// Returns the weight that `CheckWeight` books for an extrinsic before dispatch.
@@ -313,9 +313,9 @@ where
 
 impl<T: Config + Send + Sync> core::fmt::Debug for CheckWeight<T> {
 	#[cfg(feature = "std")]
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		write!(f, "CheckWeight")
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
 	#[cfg(not(feature = "std"))]
 	fn fmt(&self, _: &mut core::fmt::Formatter) -> core::fmt::Result {

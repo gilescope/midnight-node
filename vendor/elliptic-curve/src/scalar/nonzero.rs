@@ -96,20 +96,20 @@ impl<C> AsRef<Scalar<C>> for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn as_ref(&self) -> &Scalar<C> {
-        &self.scalar
-    }
+    fn as_ref(&self) -> &Scalar<C> { unreachable!() 
+
+}
 }
 
 impl<C> ConditionallySelectable for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self {
-            scalar: Scalar::<C>::conditional_select(&a.scalar, &b.scalar, choice),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<C> ConstantTimeEq for NonZeroScalar<C>
@@ -159,18 +159,18 @@ where
     C: CurveArithmetic,
 {
     #[inline]
-    fn from(scalar: NonZeroScalar<C>) -> ScalarValue<C> {
-        Self::from(&scalar)
-    }
+    fn from(scalar: NonZeroScalar<C>) -> ScalarValue<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&NonZeroScalar<C>> for ScalarValue<C>
 where
     C: CurveArithmetic,
 {
-    fn from(scalar: &NonZeroScalar<C>) -> ScalarValue<C> {
-        scalar.scalar.into()
-    }
+    fn from(scalar: &NonZeroScalar<C>) -> ScalarValue<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<SecretKey<C>> for NonZeroScalar<C>
@@ -186,27 +186,27 @@ impl<C> From<&SecretKey<C>> for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn from(sk: &SecretKey<C>) -> NonZeroScalar<C> {
-        let scalar = sk.as_scalar_value().to_scalar();
-        debug_assert!(!bool::from(scalar.is_zero()));
-        Self { scalar }
-    }
+    fn from(sk: &SecretKey<C>) -> NonZeroScalar<C> { unreachable!() 
+
+
+
+}
 }
 
 impl<C> Generate for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        // Use rejection sampling to eliminate zero values.
-        // While this method isn't constant-time, the attacker shouldn't learn
-        // anything about unrelated outputs so long as `rng` is a secure `CryptoRng`.
-        loop {
-            if let Some(result) = Self::new(Scalar::<C>::try_generate_from_rng(rng)?).into() {
-                break Ok(result);
-            }
-        }
-    }
+    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> Invert for NonZeroScalar<C>
@@ -216,12 +216,12 @@ where
 {
     type Output = Self;
 
-    fn invert(&self) -> Self {
-        Self {
-            // This will always succeed since `scalar` will never be 0
-            scalar: Invert::invert(&self.scalar).unwrap(),
-        }
-    }
+    fn invert(&self) -> Self { unreachable!() 
+
+
+
+
+}
 
     fn invert_vartime(&self) -> Self::Output {
         Self {
@@ -246,11 +246,11 @@ where
 {
     type Output = NonZeroScalar<C>;
 
-    fn neg(self) -> NonZeroScalar<C> {
-        let scalar = -self.scalar;
-        debug_assert!(!bool::from(scalar.is_zero()));
-        NonZeroScalar { scalar }
-    }
+    fn neg(self) -> NonZeroScalar<C> { unreachable!() 
+
+
+
+}
 }
 
 impl<C> Mul<NonZeroScalar<C>> for NonZeroScalar<C>
@@ -385,14 +385,14 @@ impl<C> Zeroize for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn zeroize(&mut self) {
-        // Use zeroize's volatile writes to ensure value is cleared.
-        self.scalar.zeroize();
+    fn zeroize(&mut self) { unreachable!() 
 
-        // Write a 1 instead of a 0 to ensure this type's non-zero invariant
-        // is upheld.
-        self.scalar = Scalar::<C>::ONE;
-    }
+
+
+
+
+
+}
 }
 
 impl<C> fmt::Display for NonZeroScalar<C>

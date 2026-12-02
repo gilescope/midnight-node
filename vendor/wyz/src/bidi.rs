@@ -65,27 +65,27 @@ where I: DoubleEndedIterator
 	/// - `iter`: anything that can be made into a double-ended iterator
 	/// - `cond`: determines whether iteration proceeds ordinarily or reversed
 	pub fn new<II>(iter: II, cond: bool) -> Self
-	where II: IntoIterator<IntoIter = I> {
-		let inner = iter.into_iter();
-		if cond {
-			Self {
-				inner,
-				next: <I as DoubleEndedIterator>::next_back,
-				next_back: <I as Iterator>::next,
-				nth: <I as DoubleEndedIterator>::nth_back,
-				nth_back: <I as Iterator>::nth,
-			}
-		}
-		else {
-			Self {
-				inner,
-				next: <I as Iterator>::next,
-				next_back: <I as DoubleEndedIterator>::next_back,
-				nth: <I as Iterator>::nth,
-				nth_back: <I as DoubleEndedIterator>::nth_back,
-			}
-		}
-	}
+	where II: IntoIterator<IntoIter = I> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I> Iterator for Bidi<I>
@@ -94,9 +94,9 @@ where I: DoubleEndedIterator
 	type Item = <I as Iterator>::Item;
 
 	#[inline]
-	fn next(&mut self) -> Option<Self::Item> {
-		(&mut self.next)(&mut self.inner)
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
 	#[inline]
 	fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
@@ -176,9 +176,9 @@ where
 	/// assert_eq!(iter.next(), Some(3));
 	/// assert_eq!(iter.next_back(), Some(1));
 	/// ```
-	fn bidi(self, cond: bool) -> Bidi<Self::IntoIter> {
-		Bidi::new(self, cond)
-	}
+	fn bidi(self, cond: bool) -> Bidi<Self::IntoIter> { unreachable!() 
+
+}
 }
 
 impl<I> BidiIterator for I

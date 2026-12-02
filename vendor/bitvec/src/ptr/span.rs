@@ -171,18 +171,18 @@ where
 		addr: Address<M, T>,
 		head: BitIdx<T::Mem>,
 		bits: usize,
-	) -> Result<Self, BitSpanError<T>> {
-		if bits > Self::REGION_MAX_BITS {
-			return Err(BitSpanError::TooLong(bits));
-		}
-		let base = BitPtr::<M, T, O>::new(addr, head)?;
-		let last = base.wrapping_add(bits);
-		if last < base {
-			return Err(BitSpanError::TooHigh(addr.to_const()));
-		}
+	) -> Result<Self, BitSpanError<T>> { unreachable!() 
 
-		Ok(unsafe { Self::new_unchecked(addr, head, bits) })
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	/// Creates a new bit-span from its components, without any validity checks.
 	///
@@ -201,33 +201,33 @@ where
 		addr: Address<M, T>,
 		head: BitIdx<T::Mem>,
 		bits: usize,
-	) -> Self {
-		let addr = addr.to_const().cast::<u8>();
+	) -> Self { unreachable!() 
 
-		let head = head.into_inner() as usize;
-		let ptr_data = addr as usize & Self::PTR_ADDR_MASK;
-		let ptr_head = head >> Self::LEN_HEAD_BITS;
 
-		let len_head = head & Self::LEN_HEAD_MASK;
-		let len_bits = bits << Self::LEN_HEAD_BITS;
 
-		/* See <https://github.com/bitvecto-rs/bitvec/issues/135#issuecomment-986357842>.
-		 * This attempts to retain inbound provenance information and may help
-		 * Miri better understand pointer operations this module performs.
-		 *
-		 * This performs `a + (p - a)` in `addr`’s provenance zone, which is
-		 * numerically equivalent to `p` but does not require conjuring a new,
-		 * uninformed, pointer value.
-		 */
-		let ptr_raw = ptr_data | ptr_head;
-		let ptr = addr.wrapping_add(ptr_raw.wrapping_sub(addr as usize));
 
-		Self {
-			ptr: NonNull::new_unchecked(ptr.cast::<()>() as *mut ()),
-			len: len_bits | len_head,
-			..Self::EMPTY
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Encoded fields.
@@ -248,13 +248,13 @@ where
 	/// The address of the starting element of the memory region. This address
 	/// is weakly typed so that it can be cast by call sites to the most useful
 	/// access type.
-	pub(crate) fn address(&self) -> Address<M, T> {
-		Address::new(unsafe {
-			NonNull::new_unchecked(
-				(self.ptr.as_ptr() as usize & Self::PTR_ADDR_MASK) as *mut T,
-			)
-		})
-	}
+	pub(crate) fn address(&self) -> Address<M, T> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Overwrites the data pointer with a new address. This method does not
 	/// perform safety checks on the new pointer.
@@ -270,12 +270,12 @@ where
 	///
 	/// [`::new`]: Self::new
 	#[cfg(feature = "alloc")]
-	pub(crate) unsafe fn set_address(&mut self, addr: Address<M, T>) {
-		let mut addr_value = addr.to_const() as usize;
-		addr_value &= Self::PTR_ADDR_MASK;
-		addr_value |= self.ptr.as_ptr() as usize & Self::PTR_HEAD_MASK;
-		self.ptr = NonNull::new_unchecked(addr_value as *mut ())
-	}
+	pub(crate) unsafe fn set_address(&mut self, addr: Address<M, T>) { unreachable!() 
+
+
+
+
+}
 
 	/// Gets the starting bit index of the referent region.
 	///
@@ -290,12 +290,12 @@ where
 	///
 	/// [`BitIdx`]: crate::index::BitIdx
 	/// [`self.address()`]: Self::address
-	pub(crate) fn head(&self) -> BitIdx<T::Mem> {
-		let ptr = self.ptr.as_ptr() as usize;
-		let ptr_head = (ptr & Self::PTR_HEAD_MASK) << Self::LEN_HEAD_BITS;
-		let len_head = self.len & Self::LEN_HEAD_MASK;
-		unsafe { BitIdx::new_unchecked((ptr_head | len_head) as u8) }
-	}
+	pub(crate) fn head(&self) -> BitIdx<T::Mem> { unreachable!() 
+
+
+
+
+}
 
 	/// Writes a new `head` value into the pointer, with no other effects.
 	///
@@ -330,9 +330,9 @@ where
 	/// # Returns
 	///
 	/// A count of how many live bits the region pointer describes.
-	pub(crate) fn len(&self) -> usize {
-		self.len >> Self::LEN_HEAD_BITS
-	}
+	pub(crate) fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Sets the `.bits` logical member to a new value.
 	///
@@ -347,15 +347,15 @@ where
 	/// The `new_len` value is written directly into the `.bits` logical field.
 	///
 	/// [`REGION_MAX_BITS`]: Self::REGION_MAX_BITS
-	pub(crate) unsafe fn set_len(&mut self, new_len: usize) {
-		if cfg!(debug_assertions) {
-			*self = Self::new(self.address(), self.head(), new_len).unwrap();
-		}
-		else {
-			self.len &= Self::LEN_HEAD_MASK;
-			self.len |= new_len << Self::LEN_HEAD_BITS;
-		}
-	}
+	pub(crate) unsafe fn set_len(&mut self, new_len: usize) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Gets the three logical components of the pointer.
 	///
@@ -372,9 +372,9 @@ where
 	/// - `.1`: The index of the first live bit in the first element of the
 	///   region.
 	/// - `.2`: The number of live bits in the region.
-	pub(crate) fn raw_parts(&self) -> (Address<M, T>, BitIdx<T::Mem>, usize) {
-		(self.address(), self.head(), self.len())
-	}
+	pub(crate) fn raw_parts(&self) -> (Address<M, T>, BitIdx<T::Mem>, usize) { unreachable!() 
+
+}
 }
 
 /// Virtual fields.
@@ -397,9 +397,9 @@ where
 	/// live bits included in the referent region.
 	///
 	/// [`self.address()`]: Self::address
-	pub(crate) fn elements(&self) -> usize {
-		crate::mem::elts::<T>(self.len() + self.head().into_inner() as usize)
-	}
+	pub(crate) fn elements(&self) -> usize { unreachable!() 
+
+}
 
 	/// Computes the tail index for the first dead bit after the live bits.
 	///
@@ -414,11 +414,11 @@ where
 	/// T::Mem::BITS`.
 	///
 	/// It will be zero only when `self` is empty.
-	pub(crate) fn tail(&self) -> BitEnd<T::Mem> {
-		let (head, len) = (self.head(), self.len());
-		let (_, tail) = head.span(len);
-		tail
-	}
+	pub(crate) fn tail(&self) -> BitEnd<T::Mem> { unreachable!() 
+
+
+
+}
 }
 
 /// Conversions.
@@ -434,14 +434,14 @@ where
 	/// reinterprets the element type, and the encoded value may shift
 	/// significantly in the result type. Use with caution.
 	pub(crate) fn cast<U>(self) -> BitSpan<M, U, O>
-	where U: BitStore {
-		let Self { ptr, len, .. } = self;
-		BitSpan {
-			ptr,
-			len,
-			..BitSpan::EMPTY
-		}
-	}
+	where U: BitStore { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Reäligns a bit-span to a different base memory type.
 	///
@@ -495,23 +495,23 @@ where
 }
 
 	/// Casts a mutable bit-slice pointer into its structural representation.
-	pub(crate) fn from_bitslice_ptr_mut(raw: *mut BitSlice<T, O>) -> Self {
-		let BitSpan { ptr, len, .. } =
-			BitSpan::from_bitslice_ptr(raw as *const BitSlice<T, O>);
-		Self {
-			ptr,
-			len,
-			..Self::EMPTY
-		}
-	}
+	pub(crate) fn from_bitslice_ptr_mut(raw: *mut BitSlice<T, O>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Converts the span descriptor into a raw `BitSlice` pointer.
 	///
 	/// This is a noöp.
-	pub(crate) fn into_bitslice_ptr(self) -> *const BitSlice<T, O> {
-		let Self { ptr, len, .. } = self;
-		ptr::slice_from_raw_parts(ptr.as_ptr(), len) as *const BitSlice<T, O>
-	}
+	pub(crate) fn into_bitslice_ptr(self) -> *const BitSlice<T, O> { unreachable!() 
+
+
+}
 
 	/// Converts the span descriptor into a shared `BitSlice` reference.
 	///
@@ -521,27 +521,27 @@ where
 	///
 	/// The span must describe memory that is safe to dereference, and to which
 	/// no `&mut BitSlice` references exist.
-	pub(crate) unsafe fn into_bitslice_ref<'a>(self) -> &'a BitSlice<T, O> {
-		&*self.into_bitslice_ptr()
-	}
+	pub(crate) unsafe fn into_bitslice_ref<'a>(self) -> &'a BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Produces a bit-pointer to the start of the span.
 	///
 	/// This is **not** a noöp: the base address and starting bit index are
 	/// decoded into the bit-pointer structure.
-	pub(crate) fn to_bitptr(self) -> BitPtr<M, T, O> {
-		unsafe { BitPtr::new_unchecked(self.address(), self.head()) }
-	}
+	pub(crate) fn to_bitptr(self) -> BitPtr<M, T, O> { unreachable!() 
+
+}
 
 	/// Produces a bit-pointer range to either end of the span.
 	///
 	/// This is **not** a noöp: all three logical fields are decoded in order to
 	/// construct the range.
-	pub(crate) fn to_bitptr_range(self) -> BitPtrRange<M, T, O> {
-		let start = self.to_bitptr();
-		let end = unsafe { start.add(self.len()) };
-		BitPtrRange { start, end }
-	}
+	pub(crate) fn to_bitptr_range(self) -> BitPtrRange<M, T, O> { unreachable!() 
+
+
+
+}
 
 	/// Converts the span descriptor into an `Address<>` generic pointer.
 	///
@@ -568,19 +568,19 @@ where
 	O: BitOrder,
 {
 	/// Creates a `Const` span descriptor from a `const` bit-slice pointer.
-	pub(crate) fn from_bitslice_ptr(raw: *const BitSlice<T, O>) -> Self {
-		let slice_nn = match NonNull::new(raw as *const [()] as *mut [()]) {
-			Some(nn) => nn,
-			None => return Self::EMPTY,
-		};
-		let ptr = slice_nn.cast::<()>();
-		let len = unsafe { slice_nn.as_ref() }.len();
-		Self {
-			ptr,
-			len,
-			..Self::EMPTY
-		}
-	}
+	pub(crate) fn from_bitslice_ptr(raw: *const BitSlice<T, O>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Conversions.
@@ -592,9 +592,9 @@ where
 	/// Converts the span descriptor into a raw mutable `BitSlice` pointer.
 	///
 	/// This is a noöp.
-	pub(crate) fn into_bitslice_ptr_mut(self) -> *mut BitSlice<T, O> {
-		self.into_bitslice_ptr() as *mut BitSlice<T, O>
-	}
+	pub(crate) fn into_bitslice_ptr_mut(self) -> *mut BitSlice<T, O> { unreachable!() 
+
+}
 
 	/// Converts the span descriptor into an exclusive `BitSlice` reference.
 	///
@@ -604,9 +604,9 @@ where
 	///
 	/// The span must describe memory that is safe to dereference. In addition,
 	/// no other `BitSlice` reference of any kind (`&` or `&mut`) may exist.
-	pub(crate) unsafe fn into_bitslice_mut<'a>(self) -> &'a mut BitSlice<T, O> {
-		&mut *self.into_bitslice_ptr_mut()
-	}
+	pub(crate) unsafe fn into_bitslice_mut<'a>(self) -> &'a mut BitSlice<T, O> { unreachable!() 
+
+}
 }
 
 /// Utilities.
@@ -700,14 +700,14 @@ where
 	T2: BitStore,
 {
 	#[inline]
-	fn eq(&self, other: &BitSpan<M2, T2, O>) -> bool {
-		let (addr_a, head_a, bits_a) = self.raw_parts();
-		let (addr_b, head_b, bits_b) = other.raw_parts();
-		bits_of::<T1::Mem>() == bits_of::<T2::Mem>()
-			&& addr_a.to_const() as usize == addr_b.to_const() as usize
-			&& head_a.into_inner() == head_b.into_inner()
-			&& bits_a == bits_b
-	}
+	fn eq(&self, other: &BitSpan<M2, T2, O>) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, O> From<&BitSlice<T, O>> for BitSpan<Const, T, O>
@@ -716,9 +716,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn from(bits: &BitSlice<T, O>) -> Self {
-		Self::from_bitslice_ptr(bits)
-	}
+	fn from(bits: &BitSlice<T, O>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, O> From<&mut BitSlice<T, O>> for BitSpan<Mut, T, O>
@@ -727,9 +727,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn from(bits: &mut BitSlice<T, O>) -> Self {
-		Self::from_bitslice_ptr_mut(bits)
-	}
+	fn from(bits: &mut BitSlice<T, O>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -815,9 +815,9 @@ impl<T> From<MisalignError<T>> for BitSpanError<T>
 where T: BitStore
 {
 	#[inline]
-	fn from(err: MisalignError<T>) -> Self {
-		Self::Misaligned(err)
-	}
+	fn from(err: MisalignError<T>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -825,19 +825,19 @@ impl<T> Debug for BitSpanError<T>
 where T: BitStore
 {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "BitSpanError<{}>::", any::type_name::<T::Mem>())?;
-		match self {
-			Self::Null(err) => fmt.debug_tuple("Null").field(&err).finish(),
-			Self::Misaligned(err) => {
-				fmt.debug_tuple("Misaligned").field(&err).finish()
-			},
-			Self::TooLong(len) => fmt.debug_tuple("TooLong").field(len).finish(),
-			Self::TooHigh(addr) => {
-				fmt.debug_tuple("TooHigh").field(addr).finish()
-			},
-		}
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]

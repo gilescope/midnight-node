@@ -16,72 +16,72 @@ struct MultiLookup<'bufs, 's, T: DiffableStr + ?Sized> {
 }
 
 impl<'bufs, 's, T: DiffableStr + ?Sized> MultiLookup<'bufs, 's, T> {
-    fn new(strings: &'bufs [&'s T]) -> MultiLookup<'bufs, 's, T> {
-        let mut seqs = Vec::new();
-        for (string_idx, string) in strings.iter().enumerate() {
-            let mut offset = 0;
-            let iter = {
-                #[cfg(feature = "unicode")]
-                {
-                    string.tokenize_unicode_words()
-                }
-                #[cfg(not(feature = "unicode"))]
-                {
-                    string.tokenize_words()
-                }
-            };
-            for word in iter {
-                seqs.push((word, string_idx, offset));
-                offset += word.len();
-            }
-        }
-        MultiLookup { strings, seqs }
-    }
+    fn new(strings: &'bufs [&'s T]) -> MultiLookup<'bufs, 's, T> { unreachable!() 
 
-    pub fn len(&self) -> usize {
-        self.seqs.len()
-    }
 
-    fn get_original_slices(&self, idx: usize, len: usize) -> Vec<(usize, &'s T)> {
-        let mut last = None;
-        let mut rv = Vec::new();
 
-        for offset in 0..len {
-            let (s, str_idx, char_idx) = self.seqs[idx + offset];
-            last = match last {
-                None => Some((str_idx, char_idx, s.len())),
-                Some((last_str_idx, start_char_idx, last_len)) => {
-                    if last_str_idx == str_idx {
-                        Some((str_idx, start_char_idx, last_len + s.len()))
-                    } else {
-                        rv.push((
-                            last_str_idx,
-                            self.strings[last_str_idx]
-                                .slice(start_char_idx..start_char_idx + last_len),
-                        ));
-                        Some((str_idx, char_idx, s.len()))
-                    }
-                }
-            };
-        }
 
-        if let Some((str_idx, start_char_idx, len)) = last {
-            rv.push((
-                str_idx,
-                self.strings[str_idx].slice(start_char_idx..start_char_idx + len),
-            ));
-        }
 
-        rv
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
+
+    fn get_original_slices(&self, idx: usize, len: usize) -> Vec<(usize, &'s T)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: DiffableStr + ?Sized> Index<usize> for MultiLookup<'_, '_, T> {
     type Output = T;
 
-    fn index(&self, index: usize) -> &Self::Output {
-        self.seqs[index].0
-    }
+    fn index(&self, index: usize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 fn push_values<'s, T: DiffableStr + ?Sized>(
@@ -89,17 +89,17 @@ fn push_values<'s, T: DiffableStr + ?Sized>(
     idx: usize,
     emphasized: bool,
     s: &'s T,
-) {
-    v.resize_with(v.len().max(idx + 1), Vec::new);
-    // newlines cause all kinds of wacky stuff if they end up highlighted.
-    // because of this we want to unemphasize all newlines we encounter.
-    if emphasized {
-        for seg in s.tokenize_lines_and_newlines() {
-            v[idx].push((!seg.ends_with_newline(), seg));
-        }
-    } else {
-        v[idx].push((false, s));
-    }
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Represents the expanded textual change with inline highlights.
@@ -116,19 +116,19 @@ pub struct InlineChange<'s, T: DiffableStr + ?Sized> {
 
 impl<'s, T: DiffableStr + ?Sized> InlineChange<'s, T> {
     /// Returns the change tag.
-    pub fn tag(&self) -> ChangeTag {
-        self.tag
-    }
+    pub fn tag(&self) -> ChangeTag { unreachable!() 
+
+}
 
     /// Returns the old index if available.
-    pub fn old_index(&self) -> Option<usize> {
-        self.old_index
-    }
+    pub fn old_index(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the new index if available.
-    pub fn new_index(&self) -> Option<usize> {
-        self.new_index
-    }
+    pub fn new_index(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the changed values.
     ///
@@ -138,9 +138,9 @@ impl<'s, T: DiffableStr + ?Sized> InlineChange<'s, T> {
     /// Depending on the type of the underlying [`DiffableStr`] this value is
     /// more or less useful.  If you always want to have a utf-8 string it's
     /// better to use the [`InlineChange::iter_strings_lossy`] method.
-    pub fn values(&self) -> &[(bool, &'s T)] {
-        &self.values
-    }
+    pub fn values(&self) -> &[(bool, &'s T)] { unreachable!() 
+
+}
 
     /// Iterates over all (potentially lossy) utf-8 decoded values.
     ///
@@ -160,20 +160,20 @@ impl<'s, T: DiffableStr + ?Sized> InlineChange<'s, T> {
 
     /// Returns `true` if this change does not end in a newline and must be
     /// followed up by one if line based diffs are used.
-    pub fn missing_newline(&self) -> bool {
-        !self.values.last().map_or(true, |x| x.1.ends_with_newline())
-    }
+    pub fn missing_newline(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'s, T: DiffableStr + ?Sized> From<Change<&'s T>> for InlineChange<'s, T> {
-    fn from(change: Change<&'s T>) -> InlineChange<'s, T> {
-        InlineChange {
-            tag: change.tag(),
-            old_index: change.old_index(),
-            new_index: change.new_index(),
-            values: vec![(false, change.value())],
-        }
-    }
+    fn from(change: Change<&'s T>) -> InlineChange<'s, T> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: DiffableStr + ?Sized> fmt::Display for InlineChange<'_, T> {

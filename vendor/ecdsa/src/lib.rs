@@ -302,12 +302,12 @@ where
     ///
     /// [1]: https://github.com/bitcoin/bips/blob/master/bip-0062.mediawiki
     #[must_use]
-    pub fn normalize_s(&self) -> Self {
-        let mut result = *self;
-        let s_inv = ScalarValue::from(-self.s());
-        result.s.conditional_assign(&s_inv, self.s.is_high());
-        result
-    }
+    pub fn normalize_s(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C> From<Signature<C>> for SignatureBytes<C>

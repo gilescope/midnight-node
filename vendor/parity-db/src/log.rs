@@ -98,9 +98,9 @@ pub struct LogOverlays {
 }
 
 impl LogOverlays {
-	pub fn last_record_id(&self, col: ColId) -> u64 {
-		self.last_record_ids.get(col as usize).cloned().unwrap_or(u64::MAX)
-	}
+	pub fn last_record_id(&self, col: ColId) -> u64 { unreachable!() 
+
+}
 
 	pub fn with_columns(count: usize) -> Self {
 		Self {

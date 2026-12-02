@@ -91,26 +91,17 @@ impl<F, B> DecomposeWriter<'_, F, B>
 where
     F: FnMut(PctEncodedFragments<'_>) -> ControlFlow<B>,
 {
-    
+    /// Returns `Ok(_)` if the stored result is `Continue`, and `Err(_)` otherwise.
+    #[inline(always)]
+    fn result_continue_or_err(&self) -> fmt::Result {
+        if self.result.is_break() {
+            return Err(fmt::Error);
+        }
+        Ok(())
+    }
 
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
+    /// Calls the output functions with the undecodable fragments.
+    fn output_as_undecodable(&mut self, len_undecodable: u8) -> fmt::Result { unreachable!() 
 
 
 
@@ -131,6 +122,15 @@ where
 
 
 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, B> fmt::Write for DecomposeWriter<'_, F, B>
@@ -215,7 +215,8 @@ struct DecoderBuffer {
 }
 
 impl DecoderBuffer {
-    
+    /// Writes the data of the given length to the destination, and remove that part from buffer.
+    fn write_and_pop(&mut self, dest: &mut [u8], remove_len: u8) { unreachable!() 
 
 
 
@@ -229,10 +230,12 @@ impl DecoderBuffer {
 
 
 
+}
 
+    /// Pushes a byte of a (possible) percent-encoded tripet to the buffer.
+    fn push_single_encoded_byte(&mut self, byte: u8) { unreachable!() 
 
 
-    
 
 
 
@@ -249,12 +252,22 @@ impl DecoderBuffer {
 
 
 
+}
 
+    /// Pushes the (possibly) encoded string to the buffer.
+    ///
+    /// When the push result is not `PctTripletPushResult::NeedMoreBytes`, the
+    /// caller should call `Self::clear()` before pushing more bytes.
+    ///
+    /// # Preconditions
+    ///
+    /// * `buf` should be more than 12 bytes. If not, this method may panic.
+    #[must_use]
+    pub(crate) fn push_encoded(&mut self, buf: &mut [u8], s: &str) -> (usize, PushResult) { unreachable!() 
 
 
 
 
-    
 
 
 
@@ -333,7 +346,11 @@ impl DecoderBuffer {
 
 
 
+}
 
+    /// Writes the incomplete data completely to the destination, and clears the internal buffer.
+    #[must_use]
+    pub(crate) fn flush(&mut self, buf: &mut [u8]) -> Option<NonZeroU8> { unreachable!() 
 
 
 
@@ -342,22 +359,5 @@ impl DecoderBuffer {
 
 
 
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
+}
 }

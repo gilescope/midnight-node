@@ -98,16 +98,16 @@ pub enum OffenceError {
 }
 
 impl sp_runtime::traits::Printable for OffenceError {
-	fn print(&self) {
-		"OffenceError".print();
-		match self {
-			Self::DuplicateReport => "DuplicateReport".print(),
-			Self::Other(e) => {
-				"Other".print();
-				e.print();
-			},
-		}
-	}
+	fn print(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for decoupling offence reporters from the actual handling of offence reports.
@@ -122,13 +122,13 @@ pub trait ReportOffence<Reporter, Offender, O: Offence<Offender>> {
 }
 
 impl<Reporter, Offender, O: Offence<Offender>> ReportOffence<Reporter, Offender, O> for () {
-	fn report_offence(_reporters: Vec<Reporter>, _offence: O) -> Result<(), OffenceError> {
-		Ok(())
-	}
+	fn report_offence(_reporters: Vec<Reporter>, _offence: O) -> Result<(), OffenceError> { unreachable!() 
 
-	fn is_known_offence(_offenders: &[Offender], _time_slot: &O::Slot) -> bool {
-		true
-	}
+}
+
+	fn is_known_offence(_offenders: &[Offender], _time_slot: &O::Slot) -> bool { unreachable!() 
+
+}
 }
 
 /// A trait to take action on an offence.
@@ -164,9 +164,9 @@ impl<Reporter, Offender, Res: Default> OnOffenceHandler<Reporter, Offender, Res>
 		_offenders: &[OffenceDetails<Reporter, Offender>],
 		_slash_fraction: &[Perbill],
 		_session: SessionIndex,
-	) -> Res {
-		Default::default()
-	}
+	) -> Res { unreachable!() 
+
+}
 }
 
 /// A details about an offending authority for a particular kind of offence.
@@ -231,17 +231,17 @@ pub trait OffenceReportSystem<Reporter, Evidence> {
 impl<Reporter, Evidence> OffenceReportSystem<Reporter, Evidence> for () {
 	type Longevity = ();
 
-	fn publish_evidence(_evidence: Evidence) -> Result<(), ()> {
-		Ok(())
-	}
+	fn publish_evidence(_evidence: Evidence) -> Result<(), ()> { unreachable!() 
+
+}
 
 	fn check_evidence(_evidence: Evidence) -> Result<(), TransactionValidityError> {
 		Ok(())
 	}
 
-	fn process_evidence(_reporter: Reporter, _evidence: Evidence) -> Result<(), DispatchError> {
-		Ok(())
-	}
+	fn process_evidence(_reporter: Reporter, _evidence: Evidence) -> Result<(), DispatchError> { unreachable!() 
+
+}
 }
 
 /// Wrapper type representing the severity of an offence.
@@ -272,27 +272,27 @@ impl OffenceSeverity {
 	}
 
 	/// Returns the minimum severity.
-	pub fn min_severity() -> Self {
-		Self(Perbill::from_percent(0))
-	}
+	pub fn min_severity() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for OffenceSeverity {
 	/// Default is the maximum severity.
 	/// When severity is unclear it is best to assume the worst.
-	fn default() -> Self {
-		Self::max_severity()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl PartialOrd for OffenceSeverity {
-	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-		self.0.partial_cmp(&other.0)
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for OffenceSeverity {
-	fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-		self.0.cmp(&other.0)
-	}
+	fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }

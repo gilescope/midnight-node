@@ -93,25 +93,25 @@ impl<T> OnceLock<T> {
         unsafe { self.get_unchecked() }
     }
 
-    pub(crate) fn get(&self) -> Option<&T> {
-        if self.is_initialized() {
-            // Safe b/c checked is_initialized
-            Some(unsafe { self.get_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub(crate) fn get(&self) -> Option<&T> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for OnceLock<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut d = f.debug_tuple("OnceLock");
-        match self.get() {
-            Some(v) => d.field(v),
-            None => d.field(&format_args!("<uninit>")),
-        };
-        d.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T: Sync + Send> Sync for OnceLock<T> {}

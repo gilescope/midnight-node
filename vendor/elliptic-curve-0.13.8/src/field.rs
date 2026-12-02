@@ -29,23 +29,23 @@ where
     /// Decode unsigned integer from serialized field element.
     ///
     /// The default implementation assumes a big endian encoding.
-    fn decode_field_bytes(field_bytes: &FieldBytes<C>) -> Self {
-        debug_assert!(field_bytes.len() <= Self::ByteSize::USIZE);
-        let mut byte_array = ByteArray::<Self>::default();
-        let offset = Self::ByteSize::USIZE.saturating_sub(field_bytes.len());
-        byte_array[offset..].copy_from_slice(field_bytes);
-        Self::from_be_byte_array(byte_array)
-    }
+    fn decode_field_bytes(field_bytes: &FieldBytes<C>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Encode unsigned integer into serialized field element.
     ///
     /// The default implementation assumes a big endian encoding.
-    fn encode_field_bytes(&self) -> FieldBytes<C> {
-        let mut field_bytes = FieldBytes::<C>::default();
-        debug_assert!(field_bytes.len() <= Self::ByteSize::USIZE);
+    fn encode_field_bytes(&self) -> FieldBytes<C> { unreachable!() 
 
-        let offset = Self::ByteSize::USIZE.saturating_sub(field_bytes.len());
-        field_bytes.copy_from_slice(&self.to_be_byte_array()[offset..]);
-        field_bytes
-    }
+
+
+
+
+
+}
 }

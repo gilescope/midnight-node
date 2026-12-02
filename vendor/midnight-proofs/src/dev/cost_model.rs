@@ -75,12 +75,12 @@ struct Poly {
 impl FromStr for Poly {
     type Err = ParseIntError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let mut rotations: Vec<isize> =
-            s.split(',').map(|r| r.parse()).collect::<Result<_, _>>()?;
-        rotations.sort_unstable();
-        Ok(Poly { rotations })
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Structure holding the Lookup related data for circuit benchmarks.
@@ -161,94 +161,94 @@ pub struct CircuitModel {
 impl CostOptions {
     /// Convert [CostOptions] to [CircuitModel]. The proof sizè is computed
     /// depending on the base and scalar field size of the curve used.
-    fn into_circuit_model<const COMM: usize, const SCALAR: usize>(self) -> CircuitModel {
-        let mut queries: Vec<_> = iter::empty()
-            .chain(self.advice.iter())
-            .chain(self.instance.iter())
-            .chain(self.fixed.iter())
-            .cloned()
-            .chain(self.lookup.iter().flat_map(|l| l.queries()))
-            .chain(self.permutation.queries())
-            .chain(iter::repeat("0".parse().unwrap()).take(self.max_degree - 1))
-            .filter(|p| !p.rotations.is_empty())
-            .collect();
+    fn into_circuit_model<const COMM: usize, const SCALAR: usize>(self) -> CircuitModel { unreachable!() 
 
-        let column_queries = queries.len();
-        queries.iter_mut().for_each(|p| p.rotations.sort());
-        queries.sort_unstable();
-        queries.dedup();
-        let point_sets = queries.len();
 
-        let comp_bytes = |points: usize, scalars: usize| points * COMM + scalars * SCALAR;
 
-        // PLONK:
-        // - COMM bytes (commitment) per advice column
-        // - 3 * COMM bytes per lookup
-        // - COMM bytes per ((self.permutation.columns - 1) / (self.max_degree - 2)) + 1
-        // - 3 * SCALAR bytes per ((self.permutation.columns - 1) / (self.max_degree -
-        //   2)) + 1
-        // - SCALAR bytes per advice per query
-        // - SCALAR bytes per fixed per query <- missing
-        // - SCALAR bytes per permutation column
-        // - 5 * SCALAR bytes per lookup argument
-        let nb_perm_chunks =
-            (self.permutation.columns.saturating_sub(1) / self.max_degree.saturating_sub(2)) + 1;
-        let plonk = comp_bytes(1, 0) * self.advice.len()
-            + self
-                .advice
-                .iter()
-                .map(|polys| comp_bytes(0, polys.rotations.len()))
-                .sum::<usize>()
-            + self
-                .fixed
-                .iter()
-                .map(|polys| comp_bytes(0, polys.rotations.len()))
-                .sum::<usize>()
-            + comp_bytes(3, 5) * self.lookup.len()
-            + (comp_bytes(1, 3) * nb_perm_chunks).saturating_sub(comp_bytes(0, 1)) // we don't need the permutation_product_last_eval of the last chunk
-            + comp_bytes(0, 1) * self.permutation.columns;
 
-        // Vanishing argument:
-        // - COMM bytes for random poly
-        // - (max_deg - 1) COMM bytes for the pieces
-        // - SCALAR bytes for random piece eval
-        let vanishing = comp_bytes(self.max_degree, 1);
 
-        // Multiopening argument:
-        // - COMM bytes for f_commitment
-        // - SCALAR bytes per set of points in multiopen argument
-        // - COMM bytes for proof
-        let multiopen = comp_bytes(2, point_sets);
 
-        let mut nr_rotations = HashSet::new();
-        for poly in self.advice.iter() {
-            nr_rotations.extend(poly.rotations.clone());
-        }
-        for poly in self.fixed.iter() {
-            nr_rotations.extend(poly.rotations.clone());
-        }
-        for poly in self.instance.iter() {
-            nr_rotations.extend(poly.rotations.clone());
-        }
 
-        let size = plonk + vanishing + multiopen;
 
-        CircuitModel {
-            k: self.min_k,
-            rows: self.rows_count,
-            table_rows: self.table_rows_count,
-            nb_unusable_rows: self.nb_unusable_rows,
-            max_deg: self.max_degree,
-            advice_columns: self.advice.len(),
-            // Note that we have one fixed commitment per column in the permutation argument
-            fixed_columns: self.fixed.len() + self.permutation.columns,
-            lookups: self.lookup.len(),
-            permutations: self.permutation.columns,
-            column_queries,
-            point_sets,
-            size,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Given a Plonk circuit, this function returns a [CircuitModel]
@@ -258,9 +258,9 @@ pub fn circuit_model<
     const SCALAR: usize,
 >(
     circuit: &impl Circuit<F>,
-) -> CircuitModel {
-    let options = cost_model_options(circuit);
-    options.into_circuit_model::<COMM, SCALAR>()
+) -> CircuitModel { unreachable!() 
+
+
 }
 
 /// Namespace marker that signals the start of the region to measure.
@@ -282,120 +282,120 @@ pub const COST_MEASURE_END: &str = "__cost_model_measure_end__";
 /// computation).
 pub(crate) fn cost_model_options<F: Ord + Field + FromUniformBytes<64>, C: Circuit<F>>(
     circuit: &C,
-) -> CostOptions {
-    let prover = DevAssembly::run(circuit).unwrap();
+) -> CostOptions { unreachable!() 
 
-    let cs = prover.cs;
 
-    let fixed = {
-        // init the fixed polynomials with no rotations
-        let mut fixed = vec![Poly { rotations: vec![] }; cs.num_fixed_columns()];
-        for (col, rot) in cs.fixed_queries() {
-            fixed[col.index()].rotations.push(rot.0 as isize);
-        }
-        fixed
-    };
 
-    let advice = {
-        // init the advice polynomials with at least X as a rotation (always opens at
-        // least once)
-        let mut advice = vec![Poly { rotations: vec![] }; cs.num_advice_columns()];
-        for (col, rot) in cs.advice_queries() {
-            advice[col.index()].rotations.push(rot.0 as isize);
-            advice[col.index()].rotations.sort()
-        }
-        advice
-    };
 
-    let instance = {
-        // init the instance polynomials with no rotations
-        let mut instance = vec![Poly { rotations: vec![] }; cs.num_instance_columns()];
-        for (col, rot) in cs.instance_queries() {
-            instance[col.index()].rotations.push(rot.0 as isize);
-            instance[col.index()].rotations.sort()
-        }
-        instance
-    };
 
-    let lookup = { cs.lookups().iter().map(|_| Lookup).collect::<Vec<_>>() };
 
-    let permutation = Permutation {
-        chunk_len: cs.degree() - 2,
-        columns: cs.permutation().get_columns().len(),
-        u: -((cs.blinding_factors() + 1) as isize),
-    };
 
-    // Note that this computation does't assume that `regions` is already in
-    // order of increasing row indices.
-    let (table_rows_count, rows_count) = {
-        let mut rows_count = 0usize;
-        let mut table_rows_count = 0usize;
 
-        // When the circuit uses COST_MEASURE_START / COST_MEASURE_END markers,
-        // report only the row span covered by the marked regions. Table rows
-        // are always counted in full (they are a global cost).
-        let mut min_measured_row = usize::MAX;
-        let mut max_measured_row = 0usize;
-        let mut has_any_measured = false;
 
-        for region in &prover.regions {
-            if let Some((start, end)) = region.rows {
-                // A region is a _table region_ if all of its columns are `Fixed`
-                // columns (see that [`plonk::circuit::TableColumn` is a wrapper
-                // around `Column<Fixed>`]). All of a table region's rows are
-                // counted towards `table_rows_count.`
-                if region.columns.iter().all(|c| *c.column_type() == Fixed) {
-                    table_rows_count = std::cmp::max(table_rows_count, end + 1);
-                } else if prover.has_measured_regions {
-                    if region.is_measured {
-                        min_measured_row = std::cmp::min(min_measured_row, start);
-                        max_measured_row = std::cmp::max(max_measured_row, end);
-                        has_any_measured = true;
-                    }
-                } else {
-                    // Note that `end` is the index of the last row, so when
-                    // counting rows this last row needs to be counted via `end + 1`.
-                    rows_count = std::cmp::max(rows_count, end + 1);
-                }
-            }
-        }
 
-        if has_any_measured {
-            rows_count = max_measured_row - min_measured_row + 1;
-        }
 
-        (table_rows_count, rows_count)
-    };
 
-    let nb_unusable_rows = cs.blinding_factors() + 1;
 
-    let nb_instances = prover.instance_rows.take();
-    let min_circuit_size = [
-        rows_count + nb_unusable_rows,
-        table_rows_count + nb_unusable_rows,
-        nb_instances + nb_unusable_rows,
-        cs.minimum_rows() + 1,
-    ]
-    .into_iter()
-    .max()
-    .unwrap();
 
-    if min_circuit_size == nb_instances {
-        println!("WARNING: The dominant factor in your circuit's size is the number of public inputs, which causes the verifier to perform linear work.");
-    }
 
-    CostOptions {
-        advice,
-        instance,
-        fixed,
-        max_degree: cs.degree(),
-        lookup,
-        permutation,
-        min_k: min_circuit_size.next_power_of_two().ilog2(),
-        rows_count,
-        table_rows_count,
-        nb_unusable_rows,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // DevAssembly is only used to compute the cost model, meaning that we only care
@@ -420,47 +420,47 @@ struct DevAssembly<F: Field> {
 impl<F: FromUniformBytes<64> + Ord> DevAssembly<F> {
     /// Runs a synthetic keygen-and-prove operation on the given circuit,
     /// collecting data about the constraints and their assignments.
-    pub fn run<ConcreteCircuit: Circuit<F>>(circuit: &ConcreteCircuit) -> Result<Self, Error> {
-        let mut cs = ConstraintSystem::default();
-        #[cfg(feature = "circuit-params")]
-        let config = ConcreteCircuit::configure_with_params(&mut cs, circuit.params());
-        #[cfg(not(feature = "circuit-params"))]
-        let config = ConcreteCircuit::configure(&mut cs);
-        let cs = cs;
-        let constants = cs.constants.clone();
+    pub fn run<ConcreteCircuit: Circuit<F>>(circuit: &ConcreteCircuit) -> Result<Self, Error> { unreachable!() 
 
-        let mut prover = DevAssembly {
-            cs,
-            instance_rows: RefCell::new(0),
-            regions: vec![],
-            current_region: None,
-            current_phase: FirstPhase.to_sealed(),
-            in_measured_region: false,
-            has_measured_regions: false,
-        };
 
-        for current_phase in prover.cs.phases() {
-            prover.current_phase = current_phase;
-            ConcreteCircuit::FloorPlanner::synthesize(
-                &mut prover,
-                circuit,
-                config.clone(),
-                constants.clone(),
-            )?;
-        }
 
-        let selectors = vec![vec![]; prover.cs.num_selectors];
-        let (cs, _selector_polys) = prover.cs.directly_convert_selectors_to_fixed(selectors);
-        prover.cs = cs;
 
-        Ok(prover)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: Field> DevAssembly<F> {
-    fn in_phase<P: Phase>(&self, phase: P) -> bool {
-        self.current_phase == phase.to_sealed()
-    }
+    fn in_phase<P: Phase>(&self, phase: P) -> bool { unreachable!() 
+
+}
 }
 
 impl<F: Field> Assignment<F> for DevAssembly<F> {
@@ -468,60 +468,60 @@ impl<F: Field> Assignment<F> for DevAssembly<F> {
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        if !self.in_phase(FirstPhase) {
-            return;
-        }
+    { unreachable!() 
 
-        assert!(self.current_region.is_none());
-        self.current_region = Some(Region {
-            name: name().into(),
-            columns: HashSet::default(),
-            rows: None,
-            annotations: HashMap::default(),
-            enabled_selectors: HashMap::default(),
-            cells: HashMap::default(),
-            is_measured: self.in_measured_region,
-        });
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn annotate_column<A, AR>(&mut self, _annotation: A, _column: Column<Any>)
     where
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        // Do nothing
-    }
+    { unreachable!() 
 
-    fn exit_region(&mut self) {
-        if !self.in_phase(FirstPhase) {
-            return;
-        }
+}
 
-        self.regions.push(self.current_region.take().unwrap());
-    }
+    fn exit_region(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     fn enable_selector<A, AR>(&mut self, _: A, selector: &Selector, row: usize) -> Result<(), Error>
     where
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        // Track that this selector was enabled. We require that all selectors are
-        // enabled inside some region (i.e. no floating selectors).
-        self.current_region
-            .as_mut()
-            .unwrap()
-            .enabled_selectors
-            .entry(*selector)
-            .or_default()
-            .push(row);
+    { unreachable!() 
 
-        Ok(())
-    }
 
-    fn query_instance(&self, _column: Column<Instance>, _row: usize) -> Result<Value<F>, Error> {
-        Ok(Value::unknown())
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn query_instance(&self, _column: Column<Instance>, _row: usize) -> Result<Value<F>, Error> { unreachable!() 
+
+}
 
     fn assign_advice<V, VR, A, AR>(
         &mut self,
@@ -535,20 +535,20 @@ impl<F: Field> Assignment<F> for DevAssembly<F> {
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        if self.in_phase(FirstPhase) {
-            if let Some(region) = self.current_region.as_mut() {
-                region.update_extent(column.into(), row);
-                region
-                    .cells
-                    .entry((column.into(), row))
-                    .and_modify(|count| *count += 1)
-                    .or_default();
-            }
-        }
+    { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_fixed<V, VR, A, AR>(
         &mut self,
@@ -562,22 +562,22 @@ impl<F: Field> Assignment<F> for DevAssembly<F> {
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        if !self.in_phase(FirstPhase) {
-            return Ok(());
-        }
+    { unreachable!() 
 
-        if let Some(region) = self.current_region.as_mut() {
-            region.update_extent(column.into(), row);
-            region
-                .cells
-                .entry((column.into(), row))
-                .and_modify(|count| *count += 1)
-                .or_default();
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn copy(
         &mut self,
@@ -585,26 +585,26 @@ impl<F: Field> Assignment<F> for DevAssembly<F> {
         left_row: usize,
         right_column: Column<Any>,
         right_row: usize,
-    ) -> Result<(), crate::plonk::Error> {
-        if let Any::Instance = left_column.column_type() {
-            *self.instance_rows.borrow_mut() = max(left_row + 1, self.instance_rows.take());
-        }
+    ) -> Result<(), crate::plonk::Error> { unreachable!() 
 
-        if let Any::Instance = right_column.column_type() {
-            *self.instance_rows.borrow_mut() = max(right_row + 1, self.instance_rows.take());
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 
     fn fill_from_row(
         &mut self,
         _col: Column<crate::plonk::Fixed>,
         _from_row: usize,
         _to: circuit::Value<Rational<F>>,
-    ) -> Result<(), Error> {
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn get_challenge(&self, _challenge: Challenge) -> circuit::Value<F> { unreachable!() 
 
@@ -614,15 +614,15 @@ impl<F: Field> Assignment<F> for DevAssembly<F> {
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        let name: String = name_fn().into();
-        if name == COST_MEASURE_START {
-            self.in_measured_region = true;
-            self.has_measured_regions = true;
-        } else if name == COST_MEASURE_END {
-            self.in_measured_region = false;
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn pop_namespace(&mut self, _: Option<String>) { unreachable!() 
 

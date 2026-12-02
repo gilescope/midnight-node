@@ -27,23 +27,23 @@ pub struct Scalar(pub [u32; 8]);
 
 impl Scalar {
     /// Clear a scalar to prevent the leak of sensitive data.
-    pub fn clear(&mut self) {
-        unsafe {
-            core::ptr::write_volatile(&mut self.0, [0u32; 8]);
-        }
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+}
 
     /// Set a scalar to an unsigned integer.
-    pub fn set_int(&mut self, v: u32) {
-        self.0 = [v, 0, 0, 0, 0, 0, 0, 0];
-    }
+    pub fn set_int(&mut self, v: u32) { unreachable!() 
+
+}
 
     /// Create a scalar from an unsigned integer.
-    pub fn from_int(v: u32) -> Self {
-        let mut scalar = Self::default();
-        scalar.set_int(v);
-        scalar
-    }
+    pub fn from_int(v: u32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Access bits from a scalar. All requested bits must belong to
     /// the same 32-bit limb.
@@ -124,36 +124,36 @@ impl Scalar {
 
     /// Conditionally add a power of two to a scalar. The result is
     /// not allowed to overflow.
-    pub fn cadd_bit(&mut self, mut bit: usize, flag: bool) {
-        let mut t: u64;
-        debug_assert!(bit < 256);
-        bit += if flag { 0 } else { usize::max_value() } & 0x100;
-        t = (self.0[0] as u64) + ((if (bit >> 5) == 0 { 1 } else { 0 }) << (bit & 0x1F));
-        self.0[0] = (t & 0xFFFFFFFF) as u32;
-        t >>= 32;
-        t += (self.0[1] as u64) + ((if (bit >> 5) == 1 { 1 } else { 0 }) << (bit & 0x1F));
-        self.0[1] = (t & 0xFFFFFFFF) as u32;
-        t >>= 32;
-        t += (self.0[2] as u64) + ((if (bit >> 5) == 2 { 1 } else { 0 }) << (bit & 0x1F));
-        self.0[2] = (t & 0xFFFFFFFF) as u32;
-        t >>= 32;
-        t += (self.0[3] as u64) + ((if (bit >> 5) == 3 { 1 } else { 0 }) << (bit & 0x1F));
-        self.0[3] = (t & 0xFFFFFFFF) as u32;
-        t >>= 32;
-        t += (self.0[4] as u64) + ((if (bit >> 5) == 4 { 1 } else { 0 }) << (bit & 0x1F));
-        self.0[4] = (t & 0xFFFFFFFF) as u32;
-        t >>= 32;
-        t += (self.0[5] as u64) + ((if (bit >> 5) == 5 { 1 } else { 0 }) << (bit & 0x1F));
-        self.0[5] = (t & 0xFFFFFFFF) as u32;
-        t >>= 32;
-        t += (self.0[6] as u64) + ((if (bit >> 5) == 6 { 1 } else { 0 }) << (bit & 0x1F));
-        self.0[6] = (t & 0xFFFFFFFF) as u32;
-        t >>= 32;
-        t += (self.0[7] as u64) + ((if (bit >> 5) == 7 { 1 } else { 0 }) << (bit & 0x1F));
-        self.0[7] = (t & 0xFFFFFFFF) as u32;
-        debug_assert!((t >> 32) == 0);
-        debug_assert!(!bool::from(self.check_overflow()));
-    }
+    pub fn cadd_bit(&mut self, mut bit: usize, flag: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set a scalar from a big endian byte array, return whether it overflowed.
     #[must_use]
@@ -254,37 +254,37 @@ impl Scalar {
     }
 
     /// Check whether a scalar equals one.
-    pub fn is_one(&self) -> bool {
-        ((self.0[0] ^ 1)
-            | self.0[1]
-            | self.0[2]
-            | self.0[3]
-            | self.0[4]
-            | self.0[5]
-            | self.0[6]
-            | self.0[7])
-            == 0
-    }
+    pub fn is_one(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Check whether a scalar is higher than the group order divided
     /// by 2.
-    pub fn is_high(&self) -> bool {
-        let mut yes: Choice = 0.into();
-        let mut no: Choice = 0.into();
-        no |= Choice::from((self.0[7] < SECP256K1_N_H_7) as u8);
-        yes |= Choice::from((self.0[7] > SECP256K1_N_H_7) as u8) & !no;
-        no |= Choice::from((self.0[6] < SECP256K1_N_H_6) as u8) & !yes; /* No need for a > check. */
-        no |= Choice::from((self.0[5] < SECP256K1_N_H_5) as u8) & !yes; /* No need for a > check. */
-        no |= Choice::from((self.0[4] < SECP256K1_N_H_4) as u8) & !yes; /* No need for a > check. */
-        no |= Choice::from((self.0[3] < SECP256K1_N_H_3) as u8) & !yes;
-        yes |= Choice::from((self.0[3] > SECP256K1_N_H_3) as u8) & !no;
-        no |= Choice::from((self.0[2] < SECP256K1_N_H_2) as u8) & !yes;
-        yes |= Choice::from((self.0[2] > SECP256K1_N_H_2) as u8) & !no;
-        no |= Choice::from((self.0[1] < SECP256K1_N_H_1) as u8) & !yes;
-        yes |= Choice::from((self.0[1] > SECP256K1_N_H_1) as u8) & !no;
-        yes |= Choice::from((self.0[0] >= SECP256K1_N_H_0) as u8) & !no;
-        yes.into()
-    }
+    pub fn is_high(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Conditionally negate a number, in constant time.
     pub fn cond_neg_assign(&mut self, flag: Choice) {
@@ -737,21 +737,21 @@ impl Scalar {
 
     /// Shift a scalar right by some amount strictly between 0 and 16,
     /// returning the low bits that were shifted off.
-    pub fn shr_int(&mut self, n: usize) -> u32 {
-        let ret: u32;
-        debug_assert!(n > 0);
-        debug_assert!(n < 16);
-        ret = self.0[0] & ((1 << n) - 1);
-        self.0[0] = (self.0[0] >> n) + (self.0[1] << (32 - n));
-        self.0[1] = (self.0[1] >> n) + (self.0[2] << (32 - n));
-        self.0[2] = (self.0[2] >> n) + (self.0[3] << (32 - n));
-        self.0[3] = (self.0[3] >> n) + (self.0[4] << (32 - n));
-        self.0[4] = (self.0[4] >> n) + (self.0[5] << (32 - n));
-        self.0[5] = (self.0[5] >> n) + (self.0[6] << (32 - n));
-        self.0[6] = (self.0[6] >> n) + (self.0[7] << (32 - n));
-        self.0[7] >>= n;
-        ret
-    }
+    pub fn shr_int(&mut self, n: usize) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn sqr_in_place(&mut self, a: &Scalar) {
         let mut l = [0u32; 16];
@@ -917,13 +917,13 @@ impl Scalar {
         ret
     }
 
-    pub fn inv_var(&self) -> Scalar {
-        self.inv()
-    }
+    pub fn inv_var(&self) -> Scalar { unreachable!() 
 
-    pub fn is_even(&self) -> bool {
-        self.0[0] & 1 == 0
-    }
+}
+
+    pub fn is_even(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Default for Scalar {
@@ -934,42 +934,42 @@ impl Default for Scalar {
 
 impl Add<Scalar> for Scalar {
     type Output = Scalar;
-    fn add(mut self, other: Scalar) -> Scalar {
-        self.add_assign(&other);
-        self
-    }
+    fn add(mut self, other: Scalar) -> Scalar { unreachable!() 
+
+
+}
 }
 
 impl<'a, 'b> Add<&'a Scalar> for &'b Scalar {
     type Output = Scalar;
-    fn add(self, other: &'a Scalar) -> Scalar {
-        let mut ret = *self;
-        ret.add_assign(other);
-        ret
-    }
+    fn add(self, other: &'a Scalar) -> Scalar { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> AddAssign<&'a Scalar> for Scalar {
-    fn add_assign(&mut self, other: &'a Scalar) {
-        let mut t = 0u64;
+    fn add_assign(&mut self, other: &'a Scalar) { unreachable!() 
 
-        unroll! {
-            for i in 0..8 {
-                t += (self.0[i] as u64) + (other.0[i] as u64);
-                self.0[i] = (t & 0xFFFFFFFF) as u32;
-                t >>= 32;
-            }
-        }
 
-        let overflow = self.check_overflow();
-        self.reduce(Choice::from(t as u8) | overflow);
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AddAssign<Scalar> for Scalar {
-    fn add_assign(&mut self, other: Scalar) {
-        self.add_assign(&other)
-    }
+    fn add_assign(&mut self, other: Scalar) { unreachable!() 
+
+}
 }
 
 impl Mul<Scalar> for Scalar {
@@ -999,9 +999,9 @@ impl<'a> MulAssign<&'a Scalar> for Scalar {
 }
 
 impl MulAssign<Scalar> for Scalar {
-    fn mul_assign(&mut self, other: Scalar) {
-        self.mul_assign(&other)
-    }
+    fn mul_assign(&mut self, other: Scalar) { unreachable!() 
+
+}
 }
 
 impl Neg for Scalar {
@@ -1014,19 +1014,19 @@ impl Neg for Scalar {
 
 impl<'a> Neg for &'a Scalar {
     type Output = Scalar;
-    fn neg(self) -> Scalar {
-        let value = *self;
-        -value
-    }
+    fn neg(self) -> Scalar { unreachable!() 
+
+
+}
 }
 
 impl core::fmt::LowerHex for Scalar {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        for word in &self.0[..] {
-            for byte in word.to_be_bytes().iter() {
-                write!(f, "{:02x}", byte)?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }

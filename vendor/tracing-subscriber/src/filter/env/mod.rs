@@ -8,6 +8,7 @@ pub use self::{builder::Builder, directive::Directive, field::BadName as BadFiel
 mod builder;
 mod directive;
 mod field;
+mod pattern;
 
 use crate::{
     filter::LevelFilter,
@@ -239,9 +240,9 @@ impl EnvFilter {
     /// [`EnvFilter`] from a string or environment variable.
     ///
     /// [builder]: https://rust-unofficial.github.io/patterns/patterns/creational/builder.html
-    pub fn builder() -> Builder {
-        Builder::default()
-    }
+    pub fn builder() -> Builder { unreachable!() 
+
+}
 
     /// Returns a new `EnvFilter` from the value of the `RUST_LOG` environment
     /// variable, ignoring any invalid filter directives.
@@ -266,11 +267,11 @@ impl EnvFilter {
     /// ```
     ///
     /// [`ERROR`]: tracing::Level::ERROR
-    pub fn from_default_env() -> Self {
-        Self::builder()
-            .with_default_directive(LevelFilter::ERROR.into())
-            .from_env_lossy()
-    }
+    pub fn from_default_env() -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns a new `EnvFilter` from the value of the given environment
     /// variable, ignoring any invalid filter directives.
@@ -327,11 +328,11 @@ impl EnvFilter {
     /// ```
     ///
     /// [`ERROR`]: tracing::Level::ERROR
-    pub fn new<S: AsRef<str>>(directives: S) -> Self {
-        Self::builder()
-            .with_default_directive(LevelFilter::ERROR.into())
-            .parse_lossy(directives)
-    }
+    pub fn new<S: AsRef<str>>(directives: S) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns a new `EnvFilter` from the directives in the given string,
     /// or an error if any are invalid.
@@ -376,9 +377,9 @@ impl EnvFilter {
     /// EnvFilter::builder().try_from_env()
     /// # }
     /// ```
-    pub fn try_from_default_env() -> Result<Self, FromEnvError> {
-        Self::builder().try_from_env()
-    }
+    pub fn try_from_default_env() -> Result<Self, FromEnvError> { unreachable!() 
+
+}
 
     /// Returns a new `EnvFilter` from the value of the given environment
     /// variable, or an error if the environment variable is unset or contains
@@ -740,9 +741,9 @@ impl<S> From<S> for EnvFilter
 where
     S: AsRef<str>,
 {
-    fn from(s: S) -> Self {
-        Self::new(s)
-    }
+    fn from(s: S) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for EnvFilter {
@@ -781,19 +782,19 @@ impl fmt::Display for EnvFilter {
 // ===== impl FromEnvError =====
 
 impl From<directive::ParseError> for FromEnvError {
-    fn from(p: directive::ParseError) -> Self {
-        Self {
-            kind: ErrorKind::Parse(p),
-        }
-    }
+    fn from(p: directive::ParseError) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<env::VarError> for FromEnvError {
-    fn from(v: env::VarError) -> Self {
-        Self {
-            kind: ErrorKind::Env(v),
-        }
-    }
+    fn from(v: env::VarError) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for FromEnvError {

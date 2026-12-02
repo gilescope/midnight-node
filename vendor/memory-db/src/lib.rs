@@ -119,16 +119,16 @@ where
 	T: Eq + MaybeDebug,
 	S: BuildHasher,
 {
-	fn eq(&self, other: &MemoryDB<H, KF, T, S>) -> bool {
-		for a in self.data.iter() {
-			match other.data.get(a.0) {
-				Some(v) if v != a.1 => return false,
-				None => return false,
-				_ => (),
-			}
-		}
-		true
-	}
+	fn eq(&self, other: &MemoryDB<H, KF, T, S>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H, KF, T, S> Eq for MemoryDB<H, KF, T, S>
@@ -150,15 +150,15 @@ pub trait KeyFunction<H: KeyHasher> {
 pub struct HashKey<H>(PhantomData<H>);
 
 impl<H> Clone for HashKey<H> {
-	fn clone(&self) -> Self {
-		Self(Default::default())
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<H> core::fmt::Debug for HashKey<H> {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		core::write!(f, "HashKey")
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<H: KeyHasher> KeyFunction<H> for HashKey<H> {
@@ -178,15 +178,15 @@ pub fn hash_key<H: KeyHasher>(key: &H::Out, _prefix: Prefix) -> H::Out {
 pub struct PrefixedKey<H>(PhantomData<H>);
 
 impl<H> Clone for PrefixedKey<H> {
-	fn clone(&self) -> Self {
-		Self(Default::default())
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<H> core::fmt::Debug for PrefixedKey<H> {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		core::write!(f, "PrefixedKey")
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<H: KeyHasher> KeyFunction<H> for PrefixedKey<H> {
@@ -220,29 +220,29 @@ pub struct LegacyPrefixedKey<H: KeyHasher>(PhantomData<H>);
 impl<H: KeyHasher> KeyFunction<H> for LegacyPrefixedKey<H> {
 	type Key = Vec<u8>;
 
-	fn key(hash: &H::Out, prefix: Prefix) -> Vec<u8> {
-		legacy_prefixed_key::<H>(hash, prefix)
-	}
+	fn key(hash: &H::Out, prefix: Prefix) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 /// Legacy method for db using previous version of prefix encoding.
 /// Only for trie radix 16 trie.
 #[deprecated(since = "0.22.0")]
-pub fn legacy_prefixed_key<H: KeyHasher>(key: &H::Out, prefix: Prefix) -> Vec<u8> {
-	let mut prefixed_key = Vec::with_capacity(key.as_ref().len() + prefix.0.len() + 1);
-	if let Some(last) = prefix.1 {
-		let mut prev = 0x01u8;
-		for i in prefix.0.iter() {
-			prefixed_key.push((prev << 4) + (*i >> 4));
-			prev = *i;
-		}
-		prefixed_key.push((prev << 4) + (last >> 4));
-	} else {
-		prefixed_key.push(0);
-		prefixed_key.extend_from_slice(prefix.0);
-	}
-	prefixed_key.extend_from_slice(key.as_ref());
-	prefixed_key
+pub fn legacy_prefixed_key<H: KeyHasher>(key: &H::Out, prefix: Prefix) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<H, KF, T> Default for MemoryDB<H, KF, T, RandomState>
@@ -266,36 +266,36 @@ where
 {
 	/// Remove an element and delete it from storage if reference count reaches zero.
 	/// If the value was purged, return the old value.
-	pub fn remove_and_purge(&mut self, key: &<H as KeyHasher>::Out, prefix: Prefix) -> Option<T> {
-		if key == &self.hashed_null_node {
-			return None
-		}
-		let key = KF::key(key, prefix);
-		match self.data.entry(key) {
-			Entry::Occupied(mut entry) =>
-				if entry.get().1 == 1 {
-					let (value, _) = entry.remove();
-					Some(value)
-				} else {
-					entry.get_mut().1 -= 1;
-					None
-				},
-			Entry::Vacant(entry) => {
-				let value = T::default();
-				entry.insert((value, -1));
-				None
-			},
-		}
-	}
+	pub fn remove_and_purge(&mut self, key: &<H as KeyHasher>::Out, prefix: Prefix) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Shrinks the capacity of the map as much as possible. It will drop
 	/// down as much as possible while maintaining the internal rules
 	/// and possibly leaving some space in accordance with the resize policy.
 	#[inline]
-	pub fn shrink_to_fit(&mut self) {
-		#[cfg(feature = "std")]
-		self.data.shrink_to_fit();
-	}
+	pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<H, KF, T, S> MemoryDB<H, KF, T, S>
@@ -326,12 +326,12 @@ where
 	}
 
 	/// Create a new default instance of `Self` and returns `Self` and the root hash.
-	pub fn default_with_root() -> (Self, H::Out) {
-		let db = Self::new(&[0u8][..]);
-		let root = db.hashed_null_node;
+	pub fn default_with_root() -> (Self, H::Out) { unreachable!() 
 
-		(db, root)
-	}
+
+
+
+}
 
 	/// Create a new instance of `Self` with a custom hasher.
 	pub fn with_hasher(hasher: S) -> Self {
@@ -359,17 +359,17 @@ where
 	///   assert!(!m.contains(&hash, EMPTY_PREFIX));
 	/// }
 	/// ```
-	pub fn clear(&mut self) {
-		self.data.clear();
-	}
+	pub fn clear(&mut self) { unreachable!() 
+
+}
 
 	/// Purge all zero-referenced data from the database.
-	pub fn purge(&mut self) {
-		self.data.retain(|_, (_, rc)| {
-			let keep = *rc != 0;
-			keep
-		});
-	}
+	pub fn purge(&mut self) { unreachable!() 
+
+
+
+
+}
 
 	/// Return the internal key-value Map, clearing the current state.
 	pub fn drain(&mut self) -> Map<KF::Key, (T, i32), S> {
@@ -381,12 +381,12 @@ where
 	///
 	/// Even when Some is returned, the data is only guaranteed to be useful
 	/// when the refs > 0.
-	pub fn raw(&self, key: &<H as KeyHasher>::Out, prefix: Prefix) -> Option<(&T, i32)> {
-		if key == &self.hashed_null_node {
-			return Some((&self.null_node_data, 1))
-		}
-		self.data.get(&KF::key(key, prefix)).map(|(value, count)| (value, *count))
-	}
+	pub fn raw(&self, key: &<H as KeyHasher>::Out, prefix: Prefix) -> Option<(&T, i32)> { unreachable!() 
+
+
+
+
+}
 
 	/// Consolidate all the entries of `other` into `self`.
 	pub fn consolidate(&mut self, mut other: Self) {
@@ -407,12 +407,12 @@ where
 	}
 
 	/// Get the keys in the database together with number of underlying references.
-	pub fn keys(&self) -> Map<KF::Key, i32> {
-		self.data
-			.iter()
-			.filter_map(|(k, v)| if v.1 != 0 { Some((k.clone(), v.1)) } else { None })
-			.collect()
-	}
+	pub fn keys(&self) -> Map<KF::Key, i32> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<H, KF, T, S> PlainDB<H::Out, T> for MemoryDB<H, KF, T, S>
@@ -423,47 +423,47 @@ where
 	KF::Key: Borrow<[u8]> + for<'a> From<&'a [u8]>,
 	S: BuildHasher + Default + Send + Sync,
 {
-	fn get(&self, key: &H::Out) -> Option<T> {
-		match self.data.get(key.as_ref()) {
-			Some(&(ref d, rc)) if rc > 0 => Some(d.clone()),
-			_ => None,
-		}
-	}
+	fn get(&self, key: &H::Out) -> Option<T> { unreachable!() 
 
-	fn contains(&self, key: &H::Out) -> bool {
-		match self.data.get(key.as_ref()) {
-			Some(&(_, x)) if x > 0 => true,
-			_ => false,
-		}
-	}
 
-	fn emplace(&mut self, key: H::Out, value: T) {
-		match self.data.entry(key.as_ref().into()) {
-			Entry::Occupied(mut entry) => {
-				let &mut (ref mut old_value, ref mut rc) = entry.get_mut();
-				if *rc <= 0 {
-					*old_value = value;
-				}
-				*rc += 1;
-			},
-			Entry::Vacant(entry) => {
-				entry.insert((value, 1));
-			},
-		}
-	}
 
-	fn remove(&mut self, key: &H::Out) {
-		match self.data.entry(key.as_ref().into()) {
-			Entry::Occupied(mut entry) => {
-				let &mut (_, ref mut rc) = entry.get_mut();
-				*rc -= 1;
-			},
-			Entry::Vacant(entry) => {
-				let value = T::default();
-				entry.insert((value, -1));
-			},
-		}
-	}
+
+}
+
+	fn contains(&self, key: &H::Out) -> bool { unreachable!() 
+
+
+
+
+}
+
+	fn emplace(&mut self, key: H::Out, value: T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn remove(&mut self, key: &H::Out) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H, KF, T, S> PlainDBRef<H::Out, T> for MemoryDB<H, KF, T, S>
@@ -474,12 +474,12 @@ where
 	KF::Key: Borrow<[u8]> + for<'a> From<&'a [u8]>,
 	S: BuildHasher + Default + Send + Sync,
 {
-	fn get(&self, key: &H::Out) -> Option<T> {
-		PlainDB::get(self, key)
-	}
-	fn contains(&self, key: &H::Out) -> bool {
-		PlainDB::contains(self, key)
-	}
+	fn get(&self, key: &H::Out) -> Option<T> { unreachable!() 
+
+}
+	fn contains(&self, key: &H::Out) -> bool { unreachable!() 
+
+}
 }
 
 impl<H, KF, T, S> HashDB<H, T> for MemoryDB<H, KF, T, S>
@@ -585,12 +585,12 @@ where
 	KF::Key: Borrow<[u8]> + for<'a> From<&'a [u8]>,
 	S: BuildHasher + Default + Send + Sync,
 {
-	fn as_plain_db(&self) -> &dyn PlainDB<H::Out, T> {
-		self
-	}
-	fn as_plain_db_mut(&mut self) -> &mut dyn PlainDB<H::Out, T> {
-		self
-	}
+	fn as_plain_db(&self) -> &dyn PlainDB<H::Out, T> { unreachable!() 
+
+}
+	fn as_plain_db_mut(&mut self) -> &mut dyn PlainDB<H::Out, T> { unreachable!() 
+
+}
 }
 
 impl<H, KF, T, S> AsHashDB<H, T> for MemoryDB<H, KF, T, S>

@@ -122,9 +122,9 @@ impl<const LIMBS: usize> Shr<usize> for Uint<LIMBS> {
     ///
     /// When used with a fixed `rhs`, this function is constant-time with respect
     /// to `self`.
-    fn shr(self, rhs: usize) -> Uint<LIMBS> {
-        Uint::<LIMBS>::shr(&self, rhs)
-    }
+    fn shr(self, rhs: usize) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Shr<usize> for &Uint<LIMBS> {
@@ -134,15 +134,15 @@ impl<const LIMBS: usize> Shr<usize> for &Uint<LIMBS> {
     ///
     /// When used with a fixed `rhs`, this function is constant-time with respect
     /// to `self`.
-    fn shr(self, rhs: usize) -> Uint<LIMBS> {
-        self.shr(rhs)
-    }
+    fn shr(self, rhs: usize) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> ShrAssign<usize> for Uint<LIMBS> {
-    fn shr_assign(&mut self, rhs: usize) {
-        *self = self.shr(rhs);
-    }
+    fn shr_assign(&mut self, rhs: usize) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

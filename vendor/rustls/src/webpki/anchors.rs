@@ -32,31 +32,31 @@ impl RootCertStore {
     pub fn add_parsable_certificates<'a>(
         &mut self,
         der_certs: impl IntoIterator<Item = CertificateDer<'a>>,
-    ) -> (usize, usize) {
-        let mut valid_count = 0;
-        let mut invalid_count = 0;
+    ) -> (usize, usize) { unreachable!() 
 
-        for der_cert in der_certs {
-            #[cfg_attr(not(feature = "logging"), allow(unused_variables))]
-            match anchor_from_trusted_cert(&der_cert) {
-                Ok(anchor) => {
-                    self.roots.push(anchor.to_owned());
-                    valid_count += 1;
-                }
-                Err(err) => {
-                    trace!("invalid cert der {:?}", der_cert.as_ref());
-                    debug!("certificate parsing failed: {err:?}");
-                    invalid_count += 1;
-                }
-            };
-        }
 
-        debug!(
-            "add_parsable_certificates processed {valid_count} valid and {invalid_count} invalid certs"
-        );
 
-        (valid_count, invalid_count)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add a single DER-encoded certificate to the store.
     ///

@@ -39,15 +39,15 @@ pub struct RistrettoBoth {
 }
 
 impl Debug for RistrettoBoth {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "RistrettoPoint( {:?} )", self.compressed)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for RistrettoBoth {
-    fn ct_eq(&self, other: &RistrettoBoth) -> Choice {
-        self.compressed.ct_eq(&other.compressed)
-    }
+    fn ct_eq(&self, other: &RistrettoBoth) -> Choice { unreachable!() 
+
+}
 }
 
 #[rustfmt::skip]
@@ -145,27 +145,27 @@ serde_boilerplate!(RistrettoBoth);
 
 /// We hide fields largely so that only comparing the compressed forms works.
 impl PartialEq<Self> for RistrettoBoth {
-    fn eq(&self, other: &Self) -> bool {
-        let r = self.compressed.eq(&other.compressed);
-        debug_assert_eq!(r, self.point.eq(&other.point));
-        r
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl PartialOrd<RistrettoBoth> for RistrettoBoth {
-    fn partial_cmp(&self, other: &RistrettoBoth) -> Option<::core::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &RistrettoBoth) -> Option<::core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for RistrettoBoth {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        self.compressed.0.cmp(&other.compressed.0)
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for RistrettoBoth {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.compressed.0.hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }

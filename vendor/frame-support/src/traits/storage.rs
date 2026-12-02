@@ -76,9 +76,9 @@ pub trait StorageInstance {
 	/// Return the prefix hash of storage instance.
 	///
 	/// NOTE: This hash must be `twox_128(STORAGE_PREFIX)`.
-	fn storage_prefix_hash() -> [u8; 16] {
-		sp_io::hashing::twox_128(Self::STORAGE_PREFIX.as_bytes())
-	}
+	fn storage_prefix_hash() -> [u8; 16] { unreachable!() 
+
+}
 
 	/// Return the prefix hash of instance.
 	///
@@ -119,11 +119,11 @@ pub trait StorageInfoTrait {
 #[cfg_attr(all(feature = "tuples-96", not(feature = "tuples-128")), impl_for_tuples(96))]
 #[cfg_attr(feature = "tuples-128", impl_for_tuples(128))]
 impl StorageInfoTrait for Tuple {
-	fn storage_info() -> Vec<StorageInfo> {
-		let mut res = vec![];
-		for_tuples!( #( res.extend_from_slice(&Tuple::storage_info()); )* );
-		res
-	}
+	fn storage_info() -> Vec<StorageInfo> { unreachable!() 
+
+
+
+}
 }
 
 /// Similar to [`StorageInfoTrait`], a trait to give partial information about storage.
@@ -148,16 +148,16 @@ pub trait WhitelistedStorageKeys {
 #[cfg_attr(all(feature = "tuples-96", not(feature = "tuples-128")), impl_for_tuples(96))]
 #[cfg_attr(feature = "tuples-128", impl_for_tuples(128))]
 impl WhitelistedStorageKeys for Tuple {
-	fn whitelisted_storage_keys() -> Vec<TrackedStorageKey> {
-		// de-duplicate the storage keys
-		let mut combined_keys: BTreeSet<TrackedStorageKey> = BTreeSet::new();
-		for_tuples!( #(
-			for storage_key in Tuple::whitelisted_storage_keys() {
-				combined_keys.insert(storage_key);
-			}
-		 )* );
-		combined_keys.into_iter().collect::<Vec<_>>()
-	}
+	fn whitelisted_storage_keys() -> Vec<TrackedStorageKey> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The resource footprint of a bunch of blobs. We assume only the number of blobs and their total
@@ -189,14 +189,14 @@ impl Footprint {
 	}
 
 	/// Construct a footprint with one item, and size equal to the encoded size of `e`.
-	pub fn from_encodable(e: impl Encode) -> Self {
-		Self::from_parts(1, e.encoded_size())
-	}
+	pub fn from_encodable(e: impl Encode) -> Self { unreachable!() 
+
+}
 
 	/// Construct a footprint with one item, and size equal to the max encoded length of `E`.
-	pub fn from_mel<E: MaxEncodedLen>() -> Self {
-		Self::from_parts(1, E::max_encoded_len())
-	}
+	pub fn from_mel<E: MaxEncodedLen>() -> Self { unreachable!() 
+
+}
 }
 
 /// A storage price that increases linearly with the number of elements and their size.
@@ -207,10 +207,10 @@ where
 	Slope: Get<Balance>,
 	Balance: From<u64> + sp_runtime::Saturating,
 {
-	fn convert(a: Footprint) -> Balance {
-		let s: Balance = (a.count.saturating_mul(a.size)).into();
-		s.saturating_mul(Slope::get()).saturating_add(Base::get())
-	}
+	fn convert(a: Footprint) -> Balance { unreachable!() 
+
+
+}
 }
 
 /// Constant `Price` regardless of the given [`Footprint`].
@@ -220,24 +220,24 @@ where
 	Price: Get<Balance>,
 	Balance: From<u64> + sp_runtime::Saturating,
 {
-	fn convert(_: Footprint) -> Balance {
-		Price::get()
-	}
+	fn convert(_: Footprint) -> Balance { unreachable!() 
+
+}
 }
 
 /// Placeholder marking functionality disabled. Useful for disabling various (sub)features.
 #[derive(CloneNoBound, Debug, Encode, Eq, Decode, TypeInfo, MaxEncodedLen, PartialEq)]
 pub struct Disabled;
 impl<A, F> Consideration<A, F> for Disabled {
-	fn new(_: &A, _: F) -> Result<Self, DispatchError> {
-		Err(DispatchError::Other("Disabled"))
-	}
-	fn update(self, _: &A, _: F) -> Result<Self, DispatchError> {
-		Err(DispatchError::Other("Disabled"))
-	}
-	fn drop(self, _: &A) -> Result<(), DispatchError> {
-		Ok(())
-	}
+	fn new(_: &A, _: F) -> Result<Self, DispatchError> { unreachable!() 
+
+}
+	fn update(self, _: &A, _: F) -> Result<Self, DispatchError> { unreachable!() 
+
+}
+	fn drop(self, _: &A) -> Result<(), DispatchError> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
 	fn ensure_successful(_: &A, _: F) {}
 }
@@ -293,9 +293,9 @@ impl<A, F> Consideration<A, F> for () {
 	fn new(_: &A, _: F) -> Result<Self, DispatchError> {
 		Ok(())
 	}
-	fn update(self, _: &A, _: F) -> Result<(), DispatchError> {
-		Ok(())
-	}
+	fn update(self, _: &A, _: F) -> Result<(), DispatchError> { unreachable!() 
+
+}
 	fn drop(self, _: &A) -> Result<(), DispatchError> {
 		Ok(())
 	}
@@ -365,9 +365,9 @@ impl_incrementable!(u8, u16, u32, u64, u128, i8, i16, i32, i64, i128);
 pub struct NoDrop<T: Default>(T);
 
 impl<T: Default> Drop for NoDrop<T> {
-	fn drop(&mut self) {
-		mem::forget(mem::take(&mut self.0))
-	}
+	fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// Sealed trait that marks a type with a suppressed Drop implementation.
@@ -387,41 +387,41 @@ pub trait SuppressedDrop: sealed::Sealed {
 impl SuppressedDrop for () {
 	type Inner = ();
 
-	fn new(inner: Self::Inner) -> Self {
-		inner
-	}
+	fn new(inner: Self::Inner) -> Self { unreachable!() 
 
-	fn as_ref(&self) -> &Self::Inner {
-		self
-	}
+}
 
-	fn as_mut(&mut self) -> &mut Self::Inner {
-		self
-	}
+	fn as_ref(&self) -> &Self::Inner { unreachable!() 
 
-	fn into_inner(self) -> Self::Inner {
-		self
-	}
+}
+
+	fn as_mut(&mut self) -> &mut Self::Inner { unreachable!() 
+
+}
+
+	fn into_inner(self) -> Self::Inner { unreachable!() 
+
+}
 }
 
 impl<T: Default> SuppressedDrop for NoDrop<T> {
 	type Inner = T;
 
-	fn as_ref(&self) -> &Self::Inner {
-		&self.0
-	}
+	fn as_ref(&self) -> &Self::Inner { unreachable!() 
 
-	fn as_mut(&mut self) -> &mut Self::Inner {
-		&mut self.0
-	}
+}
 
-	fn into_inner(mut self) -> Self::Inner {
-		mem::take(&mut self.0)
-	}
+	fn as_mut(&mut self) -> &mut Self::Inner { unreachable!() 
 
-	fn new(inner: Self::Inner) -> Self {
-		Self(inner)
-	}
+}
+
+	fn into_inner(mut self) -> Self::Inner { unreachable!() 
+
+}
+
+	fn new(inner: Self::Inner) -> Self { unreachable!() 
+
+}
 }
 
 mod sealed {

@@ -88,9 +88,9 @@ impl Derive for Public {
 impl std::str::FromStr for Public {
 	type Err = crate::crypto::PublicError;
 
-	fn from_str(s: &str) -> Result<Self, Self::Err> {
-		Self::from_ss58check(s)
-	}
+	fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -118,9 +118,9 @@ impl Serialize for Public {
 	fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
 	where
 		S: Serializer,
-	{
-		serializer.serialize_str(&self.to_ss58check())
-	}
+	{ unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -128,10 +128,10 @@ impl<'de> Deserialize<'de> for Public {
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 	where
 		D: Deserializer<'de>,
-	{
-		Public::from_ss58check(&String::deserialize(deserializer)?)
-			.map_err(|e| de::Error::custom(format!("{:?}", e)))
-	}
+	{ unreachable!() 
+
+
+}
 }
 
 /// An Schnorrkel/Ristretto x25519 ("sr25519") signature.
@@ -151,48 +151,48 @@ impl From<schnorrkel::Signature> for Signature {
 pub struct Pair(Keypair);
 
 impl Clone for Pair {
-	fn clone(&self) -> Self {
-		Pair(schnorrkel::Keypair {
-			public: self.0.public,
-			secret: schnorrkel::SecretKey::from_bytes(&self.0.secret.to_bytes()[..])
-				.expect("key is always the correct size; qed"),
-		})
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<MiniSecretKey> for Pair {
-	fn from(sec: MiniSecretKey) -> Pair {
-		Pair(sec.expand_to_keypair(ExpansionMode::Ed25519))
-	}
+	fn from(sec: MiniSecretKey) -> Pair { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<SecretKey> for Pair {
-	fn from(sec: SecretKey) -> Pair {
-		Pair(Keypair::from(sec))
-	}
+	fn from(sec: SecretKey) -> Pair { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "full_crypto")]
 impl From<schnorrkel::Keypair> for Pair {
-	fn from(p: schnorrkel::Keypair) -> Pair {
-		Pair(p)
-	}
+	fn from(p: schnorrkel::Keypair) -> Pair { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "full_crypto")]
 impl From<Pair> for schnorrkel::Keypair {
-	fn from(p: Pair) -> schnorrkel::Keypair {
-		p.0
-	}
+	fn from(p: Pair) -> schnorrkel::Keypair { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "full_crypto")]
 impl AsRef<schnorrkel::Keypair> for Pair {
-	fn as_ref(&self) -> &schnorrkel::Keypair {
-		&self.0
-	}
+	fn as_ref(&self) -> &schnorrkel::Keypair { unreachable!() 
+
+}
 }
 
 /// Derive a single hard junction.
@@ -268,9 +268,9 @@ impl TraitPair for Pair {
 		public.verify_simple(SIGNING_CTX, message.as_ref(), &signature).is_ok()
 	}
 
-	fn to_raw_vec(&self) -> Vec<u8> {
-		self.0.secret.to_bytes().to_vec()
-	}
+	fn to_raw_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 #[cfg(not(substrate_runtime))]
@@ -369,17 +369,17 @@ pub mod vrf {
 		/// Build a new instance ready to be used for VRF signer and verifier.
 		///
 		/// `input` will contribute to the VRF output bytes.
-		pub fn new(input: VrfTranscript) -> Self {
-			input.into()
-		}
+		pub fn new(input: VrfTranscript) -> Self { unreachable!() 
+
+}
 
 		/// Add some extra data to be signed.
 		///
 		/// `extra` will not contribute to the VRF output bytes.
-		pub fn with_extra(mut self, extra: VrfTranscript) -> Self {
-			self.extra = Some(extra);
-			self
-		}
+		pub fn with_extra(mut self, extra: VrfTranscript) -> Self { unreachable!() 
+
+
+}
 	}
 
 	/// VRF signature data
@@ -409,9 +409,9 @@ pub mod vrf {
 	}
 
 	impl MaxEncodedLen for VrfPreOutput {
-		fn max_encoded_len() -> usize {
-			<[u8; VRF_PREOUT_LENGTH]>::max_encoded_len()
-		}
+		fn max_encoded_len() -> usize { unreachable!() 
+
+}
 	}
 
 	impl TypeInfo for VrfPreOutput {
@@ -440,9 +440,9 @@ pub mod vrf {
 	}
 
 	impl MaxEncodedLen for VrfProof {
-		fn max_encoded_len() -> usize {
-			<[u8; VRF_PROOF_LENGTH]>::max_encoded_len()
-		}
+		fn max_encoded_len() -> usize { unreachable!() 
+
+}
 	}
 
 	impl TypeInfo for VrfProof {
@@ -557,10 +557,10 @@ pub mod vrf {
 		pub fn make_bytes<const N: usize>(&self, context: &[u8], input: &VrfInput) -> [u8; N]
 		where
 			[u8; N]: Default,
-		{
-			let inout = self.0.vrf_create_hash(input.0.clone());
-			inout.make_bytes::<[u8; N]>(context)
-		}
+		{ unreachable!() 
+
+
+}
 	}
 
 	impl Public {
@@ -593,9 +593,9 @@ pub mod vrf {
 		) -> Result<[u8; N], codec::Error>
 		where
 			[u8; N]: Default,
-		{
-			public.make_bytes(context, input, self)
-		}
+		{ unreachable!() 
+
+}
 	}
 }
 

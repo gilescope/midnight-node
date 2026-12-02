@@ -271,156 +271,156 @@ where
     C: CircuitCurve,
     P: FieldEmulationParams<F, C::Base>,
     N: NativeInstructions<F>,
-{
-    let m = &C::Base::modulus().to_bigint().unwrap();
-    let moduli = P::moduli();
-    let bs = P::base_powers();
-    let bs_sqrd = P::double_base_powers();
-    let field_chip_config = base_chip.config();
+{ unreachable!() 
 
-    let x_norm = &base_chip.normalize(layouter, x)?;
-    let y_norm = &base_chip.normalize(layouter, y)?;
-    let z_norm = &base_chip.normalize(layouter, z)?;
-    let w_norm = &base_chip.normalize(layouter, w)?;
 
-    let sign: BI = if negate_w { -BI::one() } else { BI::one() };
-    let sx_coeff = BI::one() + &sign; // 2 or 0
-    let const_offset = &sign - BI::one(); // 0 or -2
 
-    let range_checks = layouter.assign_region(
-        || "Foreign-Edwards addition",
-        |mut region| {
-            let xs_val = x_norm.bigint_limbs();
-            let ys_val = y_norm.bigint_limbs();
-            let zs_val = z_norm.bigint_limbs();
-            let ws_val = w_norm.bigint_limbs();
-            let xw_val = xs_val.clone().zip(ws_val.clone()).map(|(x, w)| pair_wise_prod(&x, &w));
 
-            let (k_min, u_max) = addition_config.u_bounds.clone();
 
-            // (1 + s) * sum_x + s * (sum_w + sum_xw) - sum_y - sum_z + (s-1)
-            //   = (u + k_min) * m
-            let w_term = ws_val.clone().map(|v| sum_bigints(&bs, &v))
-                + xw_val.clone().map(|v| sum_bigints(&bs_sqrd, &v));
-            let expr = xs_val.clone().map(|v| &sx_coeff * sum_bigints(&bs, &v))
-                + w_term.map(|v| &sign * v)
-                - ys_val.clone().map(|v| sum_bigints(&bs, &v))
-                - zs_val.clone().map(|v| sum_bigints(&bs, &v))
-                + Value::known(const_offset.clone());
 
-            let u = expr.map(|e| compute_u(m, &e, (&k_min, &u_max), Value::unknown()));
 
-            let vs_values =
-                moduli.iter().zip(addition_config.vs_bounds.iter()).map(|(mj, vj_bounds)| {
-                    let bs_mj = bs.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                    let bs_sqrd_mj = bs_sqrd.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                    let (lj_min, vj_max) = vj_bounds.clone();
 
-                    let w_term_mj = ws_val.clone().map(|v| sum_bigints(&bs_mj, &v))
-                        + xw_val.clone().map(|v| sum_bigints(&bs_sqrd_mj, &v));
-                    let expr_mj = xs_val.clone().map(|v| &sx_coeff * sum_bigints(&bs_mj, &v))
-                        + w_term_mj.map(|v| &sign * v)
-                        - ys_val.clone().map(|v| sum_bigints(&bs_mj, &v))
-                        - zs_val.clone().map(|v| sum_bigints(&bs_mj, &v))
-                        + Value::known(const_offset.clone());
 
-                    expr_mj.zip(u.clone()).map(|(e, u)| {
-                        compute_vj(m, mj, &e, &u, &k_min, (&lj_min, &vj_max), Value::unknown())
-                    })
-                });
 
-            let x_limbs = x_norm.limb_values();
-            let y_limbs = y_norm.limb_values();
-            let z_limbs = z_norm.limb_values();
-            let w_limbs = w_norm.limb_values();
 
-            // The layout is in three rows:
-            // | x_0 ... x_k | w_0    ... w_k |
-            // | y_0 ... y_k |                |  <-- selector enabled here (`sign` too)
-            // | z_0 ... z_k | u v_0  ... v_l |
 
-            let mut offset = 0;
 
-            // 1st row
-            x_limbs
-                .iter()
-                .zip(field_chip_config.x_cols.iter())
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "Edwards.addition x", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            w_limbs
-                .iter()
-                .zip(field_chip_config.z_cols.iter())
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "Edwards.addition w", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            offset += 1;
 
-            // 2nd row
-            addition_config.q.enable(&mut region, offset)?;
-            let sign_fe = if negate_w { -F::ONE } else { F::ONE };
-            region.assign_fixed(
-                || "Edwards.addition sign",
-                addition_config.sign_col,
-                offset,
-                || Value::known(sign_fe),
-            )?;
 
-            y_limbs
-                .iter()
-                .zip(field_chip_config.x_cols.iter())
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "Edwards.addition y", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            offset += 1;
 
-            // 3rd row
-            z_limbs
-                .iter()
-                .zip(field_chip_config.x_cols.iter())
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "Edwards.addition z", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            let u_value = u.clone().map(|u| bigint_to_fe::<F>(&u));
-            let u_cell = region.assign_advice(
-                || "Edwards.addition u",
-                field_chip_config.u_col,
-                offset,
-                || u_value,
-            )?;
 
-            let vs_cells = vs_values
-                .zip(field_chip_config.v_cols.iter())
-                .map(|(vj, &col)| {
-                    let vj_value = vj.map(|vj| bigint_to_fe::<F>(&vj));
-                    region.assign_advice(|| "Edwards.addition vj", col, offset, || vj_value)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            // u_cell will be range-checked in [0, u_max)
-            let u_range_check = (u_cell, u_max);
 
-            let vs_max = addition_config.vs_bounds.iter().map(|(_, vj_max)| vj_max.clone());
 
-            // Every vj_cell will be range-checked in [0, vj_max)
-            let vs_range_checks = vs_cells.into_iter().zip(vs_max);
 
-            // Assert all range-checks
-            Ok([u_range_check].into_iter().chain(vs_range_checks).collect::<Vec<_>>())
-        },
-    )?;
 
-    range_checks.iter().try_for_each(|(cell, ubound)| {
-        base_chip
-            .native_gadget
-            .assert_lower_than_fixed(layouter, cell, ubound.magnitude())
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -136,13 +136,13 @@ impl Hasher {
     }
 
     /// Reset the hash state.
-    pub fn reset(&mut self) {
-        self.amount = 0;
-        match self.state {
-            State::Baseline(ref mut state) => state.reset(),
-            State::Specialized(ref mut state) => state.reset(),
-        }
-    }
+    pub fn reset(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Combine the hash state with the hash state for the subsequent block of bytes.
     pub fn combine(&mut self, other: &Self) { unreachable!() 

@@ -14,32 +14,32 @@ pub struct Pending<T> {
 /// Creates a stream which never returns any elements.
 ///
 /// The returned stream will always return `Pending` when polled.
-pub fn pending<T>() -> Pending<T> {
-    assert_stream::<T, _>(Pending { _data: marker::PhantomData })
+pub fn pending<T>() -> Pending<T> { unreachable!() 
+
 }
 
 impl<T> Unpin for Pending<T> {}
 
 impl<T> FusedStream for Pending<T> {
-    fn is_terminated(&self) -> bool {
-        true
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Stream for Pending<T> {
     type Item = T;
 
-    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        Poll::Pending
-    }
+    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, Some(0))
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Pending<T> {
-    fn clone(&self) -> Self {
-        pending()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }

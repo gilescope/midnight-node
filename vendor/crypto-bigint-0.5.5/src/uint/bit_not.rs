@@ -24,17 +24,17 @@ impl<const LIMBS: usize> Not for Uint<LIMBS> {
     type Output = Self;
 
     #[allow(clippy::needless_borrow)]
-    fn not(self) -> <Self as Not>::Output {
-        (&self).not()
-    }
+    fn not(self) -> <Self as Not>::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Not for Wrapping<Uint<LIMBS>> {
     type Output = Self;
 
-    fn not(self) -> <Self as Not>::Output {
-        Wrapping(self.0.not())
-    }
+    fn not(self) -> <Self as Not>::Output { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

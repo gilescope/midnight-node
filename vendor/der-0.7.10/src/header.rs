@@ -17,44 +17,44 @@ impl Header {
     /// Create a new [`Header`] from a [`Tag`] and a specified length.
     ///
     /// Returns an error if the length exceeds the limits of [`Length`].
-    pub fn new(tag: Tag, length: impl TryInto<Length>) -> Result<Self> {
-        let length = length.try_into().map_err(|_| ErrorKind::Overflow)?;
-        Ok(Self { tag, length })
-    }
+    pub fn new(tag: Tag, length: impl TryInto<Length>) -> Result<Self> { unreachable!() 
+
+
+}
 }
 
 impl<'a> Decode<'a> for Header {
-    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Header> {
-        let tag = Tag::decode(reader)?;
+    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Header> { unreachable!() 
 
-        let length = Length::decode(reader).map_err(|e| {
-            if e.kind() == ErrorKind::Overlength {
-                ErrorKind::Length { tag }.into()
-            } else {
-                e
-            }
-        })?;
 
-        Ok(Self { tag, length })
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for Header {
-    fn encoded_len(&self) -> Result<Length> {
-        self.tag.encoded_len()? + self.length.encoded_len()?
-    }
+    fn encoded_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> Result<()> {
-        self.tag.encode(writer)?;
-        self.length.encode(writer)
-    }
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 impl DerOrd for Header {
-    fn der_cmp(&self, other: &Self) -> Result<Ordering> {
-        match self.tag.der_cmp(&other.tag)? {
-            Ordering::Equal => self.length.der_cmp(&other.length),
-            ordering => Ok(ordering),
-        }
-    }
+    fn der_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+
+
+
+}
 }

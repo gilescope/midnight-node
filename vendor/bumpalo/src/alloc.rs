@@ -17,7 +17,7 @@
 use core::cmp;
 use core::fmt;
 use core::mem;
-use core::ptr::NonNull;
+use core::ptr::{self, NonNull};
 use core::usize;
 
 pub use core::alloc::{Layout, LayoutErr};

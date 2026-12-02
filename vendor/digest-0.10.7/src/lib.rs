@@ -131,11 +131,11 @@ pub trait XofReader {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn read_boxed(&mut self, n: usize) -> Box<[u8]> {
-        let mut buf = vec![0u8; n].into_boxed_slice();
-        self.read(&mut buf);
-        buf
-    }
+    fn read_boxed(&mut self, n: usize) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for hash functions with extendable-output (XOF).
@@ -147,19 +147,19 @@ pub trait ExtendableOutput: Sized + Update {
     fn finalize_xof(self) -> Self::Reader;
 
     /// Finalize XOF and write result into `out`.
-    fn finalize_xof_into(self, out: &mut [u8]) {
-        self.finalize_xof().read(out);
-    }
+    fn finalize_xof_into(self, out: &mut [u8]) { unreachable!() 
+
+}
 
     /// Compute hash of `data` and write it into `output`.
     fn digest_xof(input: impl AsRef<[u8]>, output: &mut [u8])
     where
         Self: Default,
-    {
-        let mut hasher = Self::default();
-        hasher.update(input.as_ref());
-        hasher.finalize_xof().read(output);
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Retrieve result into a boxed slice of the specified size and consume
     /// the hasher.
@@ -168,11 +168,11 @@ pub trait ExtendableOutput: Sized + Update {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn finalize_boxed(self, output_size: usize) -> Box<[u8]> {
-        let mut buf = vec![0u8; output_size].into_boxed_slice();
-        self.finalize_xof().read(&mut buf);
-        buf
-    }
+    fn finalize_boxed(self, output_size: usize) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for hash functions with extendable-output (XOF) able to reset themselves.
@@ -181,9 +181,9 @@ pub trait ExtendableOutputReset: ExtendableOutput + Reset {
     fn finalize_xof_reset(&mut self) -> Self::Reader;
 
     /// Finalize XOF, write result into `out`, and reset the hasher state.
-    fn finalize_xof_reset_into(&mut self, out: &mut [u8]) {
-        self.finalize_xof_reset().read(out);
-    }
+    fn finalize_xof_reset_into(&mut self, out: &mut [u8]) { unreachable!() 
+
+}
 
     /// Retrieve result into a boxed slice of the specified size and reset
     /// the hasher state.
@@ -192,11 +192,11 @@ pub trait ExtendableOutputReset: ExtendableOutput + Reset {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn finalize_boxed_reset(&mut self, output_size: usize) -> Box<[u8]> {
-        let mut buf = vec![0u8; output_size].into_boxed_slice();
-        self.finalize_xof_reset().read(&mut buf);
-        buf
-    }
+    fn finalize_boxed_reset(&mut self, output_size: usize) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for hash functions with variable-size output.
@@ -227,13 +227,13 @@ pub trait VariableOutput: Sized + Update {
     fn digest_variable(
         input: impl AsRef<[u8]>,
         output: &mut [u8],
-    ) -> Result<(), InvalidOutputSize> {
-        let mut hasher = Self::new(output.len())?;
-        hasher.update(input.as_ref());
-        hasher
-            .finalize_variable(output)
-            .map_err(|_| InvalidOutputSize)
-    }
+    ) -> Result<(), InvalidOutputSize> { unreachable!() 
+
+
+
+
+
+}
 
     /// Retrieve result into a boxed slice and consume hasher.
     ///
@@ -241,13 +241,13 @@ pub trait VariableOutput: Sized + Update {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn finalize_boxed(self) -> Box<[u8]> {
-        let n = self.output_size();
-        let mut buf = vec![0u8; n].into_boxed_slice();
-        self.finalize_variable(&mut buf)
-            .expect("buf length is equal to output_size");
-        buf
-    }
+    fn finalize_boxed(self) -> Box<[u8]> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Trait for hash functions with variable-size output able to reset themselves.
@@ -264,13 +264,13 @@ pub trait VariableOutputReset: VariableOutput + Reset {
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    fn finalize_boxed_reset(&mut self) -> Box<[u8]> {
-        let n = self.output_size();
-        let mut buf = vec![0u8; n].into_boxed_slice();
-        self.finalize_variable_reset(&mut buf)
-            .expect("buf length is equal to output_size");
-        buf
-    }
+    fn finalize_boxed_reset(&mut self) -> Box<[u8]> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The error type used in variable hash traits.
@@ -278,9 +278,9 @@ pub trait VariableOutputReset: VariableOutput + Reset {
 pub struct InvalidOutputSize;
 
 impl fmt::Display for InvalidOutputSize {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("invalid output size")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -292,9 +292,9 @@ impl std::error::Error for InvalidOutputSize {}
 pub struct InvalidBufferSize;
 
 impl fmt::Display for InvalidBufferSize {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("invalid buffer length")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

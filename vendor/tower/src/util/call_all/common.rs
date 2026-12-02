@@ -4,7 +4,7 @@ use std::{
     fmt,
     future::Future,
     pin::Pin,
-    task::{Context, Poll},
+    task::{ready, Context, Poll},
 };
 use tower_service::Service;
 
@@ -51,34 +51,34 @@ where
     S: Stream,
     Q: Drive<Svc::Future>,
 {
-    
+    pub(crate) const fn new(service: Svc, stream: S, queue: Q) -> CallAll<Svc, S, Q> {
+        CallAll {
+            service: Some(service),
+            stream,
+            queue,
+            eof: false,
+            curr_req: None,
+        }
+    }
+
+    /// Extract the wrapped [`Service`].
+    pub(crate) fn into_inner(mut self) -> Svc { unreachable!() 
+
+}
+
+    /// Extract the wrapped [`Service`].
+    pub(crate) fn take_service(self: Pin<&mut Self>) -> Svc { unreachable!() 
 
 
 
 
+}
+
+    pub(crate) fn unordered(mut self) -> super::CallAllUnordered<Svc, S> { unreachable!() 
 
 
 
-
-
-    
-
-
-
-
-    
-
-
-
-
-
-
-
-    
-
-
-
-
+}
 }
 
 impl<Svc, S, Q> Stream for CallAll<Svc, S, Q>

@@ -56,9 +56,9 @@ pub struct Signature {
 }
 
 impl Debug for Signature {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "Signature( R: {:?}, s: {:?} )", &self.R, &self.s)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 pub(crate) fn check_scalar(bytes: [u8; 32]) -> SignatureResult<Scalar> {
@@ -190,17 +190,17 @@ impl SecretKey {
     pub fn sign_doublecheck<T>(&self, t: T, public_key: &PublicKey) -> SignatureResult<Signature>
     where
         T: SigningTranscript + Clone,
-    {
-        let sig = self.sign(t.clone(), public_key);
-        let sig = Signature::from_bytes(&sig.to_bytes())?;
-        PublicKey::from_bytes(&public_key.to_bytes())?.verify(t, &sig).map(|()| sig)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sign a message with this `SecretKey`.
-    pub fn sign_simple(&self, ctx: &[u8], msg: &[u8], public_key: &PublicKey) -> Signature {
-        let t = SigningContext::new(ctx).bytes(msg);
-        self.sign(t, public_key)
-    }
+    pub fn sign_simple(&self, ctx: &[u8], msg: &[u8], public_key: &PublicKey) -> Signature { unreachable!() 
+
+
+}
 
     /// Sign a message with this `SecretKey`, but doublecheck the result.
     pub fn sign_simple_doublecheck(
@@ -208,14 +208,14 @@ impl SecretKey {
         ctx: &[u8],
         msg: &[u8],
         public_key: &PublicKey,
-    ) -> SignatureResult<Signature> {
-        let t = SigningContext::new(ctx).bytes(msg);
-        let sig = self.sign(t, public_key);
-        let sig = Signature::from_bytes(&sig.to_bytes())?;
-        PublicKey::from_bytes(&public_key.to_bytes())?
-            .verify_simple(ctx, msg, &sig)
-            .map(|()| sig)
-    }
+    ) -> SignatureResult<Signature> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl PublicKey {
@@ -360,9 +360,9 @@ impl Keypair {
     }
 
     /// Sign a message with this keypair's secret key.
-    pub fn sign_simple(&self, ctx: &[u8], msg: &[u8]) -> Signature {
-        self.secret.sign_simple(ctx, msg, &self.public)
-    }
+    pub fn sign_simple(&self, ctx: &[u8], msg: &[u8]) -> Signature { unreachable!() 
+
+}
 
     /// Verify a signature by keypair's public key on a transcript.
     ///
@@ -391,9 +391,9 @@ impl Keypair {
     /// # }
     /// # }
     /// ```
-    pub fn verify<T: SigningTranscript>(&self, t: T, signature: &Signature) -> SignatureResult<()> {
-        self.public.verify(t, signature)
-    }
+    pub fn verify<T: SigningTranscript>(&self, t: T, signature: &Signature) -> SignatureResult<()> { unreachable!() 
+
+}
 
     /// Verify a signature by keypair's public key on a message.
     pub fn verify_simple(
@@ -401,29 +401,29 @@ impl Keypair {
         ctx: &[u8],
         msg: &[u8],
         signature: &Signature,
-    ) -> SignatureResult<()> {
-        self.public.verify_simple(ctx, msg, signature)
-    }
+    ) -> SignatureResult<()> { unreachable!() 
+
+}
 
     /// Sign a message with this `SecretKey`, but doublecheck the result.
     pub fn sign_doublecheck<T>(&self, t: T) -> SignatureResult<Signature>
     where
         T: SigningTranscript + Clone,
-    {
-        let sig = self.sign(t.clone());
-        let sig = Signature::from_bytes(&sig.to_bytes())?;
-        PublicKey::from_bytes(&self.public.to_bytes())?.verify(t, &sig).map(|()| sig)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sign a message with this `SecretKey`, but doublecheck the result.
-    pub fn sign_simple_doublecheck(&self, ctx: &[u8], msg: &[u8]) -> SignatureResult<Signature> {
-        let t = SigningContext::new(ctx).bytes(msg);
-        let sig = self.sign(t);
-        let sig = Signature::from_bytes(&sig.to_bytes())?;
-        PublicKey::from_bytes(&self.public.to_bytes())?
-            .verify_simple(ctx, msg, &sig)
-            .map(|()| sig)
-    }
+    pub fn sign_simple_doublecheck(&self, ctx: &[u8], msg: &[u8]) -> SignatureResult<Signature> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

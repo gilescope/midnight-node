@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "apollo-parser"
 version = "0.8.7"
 authors = ["Irina Shestak <shestak.irina@gmail.com>"]
-build = false
 autolib = false
 description = "Spec-compliant GraphQL parser."
 documentation = "https://docs.rs/apollo-parser"
@@ -41,7 +40,6 @@ repository = "https://github.com/apollographql/apollo-rs"
 
 [lib]
 name = "apollo_parser"
-path = "src/lib.rs"
 
 [dependencies.memchr]
 version = "2.6.1"

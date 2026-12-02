@@ -88,15 +88,15 @@ impl<F: PrimeField> Instantiable<F> for AssignedNative<F> {
 impl<F: PrimeField> InnerValue for AssignedNative<F> {
     type Element = F;
 
-    fn value(&self) -> Value<F> {
-        self.value().cloned()
-    }
+    fn value(&self) -> Value<F> { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> InnerConstants for AssignedNative<F> {
-    fn inner_zero() -> F {
-        F::ZERO
-    }
+    fn inner_zero() -> F { unreachable!() 
+
+}
 
     fn inner_one() -> F { unreachable!() 
 

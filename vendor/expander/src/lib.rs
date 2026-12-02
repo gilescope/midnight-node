@@ -15,9 +15,9 @@ pub enum Edition {
 }
 
 impl std::default::Default for Edition {
-    fn default() -> Self {
-        Self::Unspecified
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl std::fmt::Display for Edition {
@@ -65,19 +65,19 @@ enum RustFmt {
 }
 
 impl std::default::Default for RustFmt {
-    fn default() -> Self {
-        RustFmt::No
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl From<Edition> for RustFmt {
-    fn from(edition: Edition) -> Self {
-        RustFmt::Yes {
-            edition,
-            channel: Channel::Default,
-            allow_failure: false,
-        }
-    }
+    fn from(edition: Edition) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Expander to replace a tokenstream by a include to a file
@@ -111,20 +111,20 @@ impl Expander {
     }
 
     /// Add a header comment.
-    pub fn add_comment(mut self, comment: impl Into<Option<String>>) -> Self {
-        self.comment = comment.into().map(|comment| format!("/* {} */\n", comment));
-        self
-    }
+    pub fn add_comment(mut self, comment: impl Into<Option<String>>) -> Self { unreachable!() 
+
+
+}
 
     /// Format the resulting file, for readability.
-    pub fn fmt(mut self, edition: impl Into<Edition>) -> Self {
-        self.rustfmt = RustFmt::Yes {
-            edition: edition.into(),
-            channel: Channel::Default,
-            allow_failure: false,
-        };
-        self
-    }
+    pub fn fmt(mut self, edition: impl Into<Edition>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Format the resulting file, for readability.
     ///
@@ -136,14 +136,14 @@ impl Expander {
         channel: impl Into<Channel>,
         edition: impl Into<Edition>,
         allow_failure: bool,
-    ) -> Self {
-        self.rustfmt = RustFmt::Yes {
-            edition: edition.into(),
-            channel: channel.into(),
-            allow_failure,
-        };
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Do not modify the provided tokenstream.
     pub fn dry(mut self, dry: bool) -> Self {

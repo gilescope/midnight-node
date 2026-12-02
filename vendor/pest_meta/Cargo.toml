@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.83"
 name = "pest_meta"
 version = "2.8.6"
 authors = ["Dragoș Tiselice <dragostiselice@gmail.com>"]
-build = false
 exclude = ["src/grammar.pest"]
 include = [
     "Cargo.toml",
@@ -50,7 +49,6 @@ not-bootstrap-in-src = ["dep:cargo"]
 
 [lib]
 name = "pest_meta"
-path = "src/lib.rs"
 
 [dependencies.pest]
 version = "2.8.6"

@@ -38,9 +38,9 @@ pub struct ModuleError {
 }
 
 impl PartialEq for ModuleError {
-	fn eq(&self, other: &Self) -> bool {
-		(self.index == other.index) && (self.error == other.error)
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// [`DispatchError`] type definition before BlockBuilder API version 6.

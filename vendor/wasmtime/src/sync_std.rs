@@ -31,9 +31,9 @@ impl<T> OnceLock<T> {
 }
 
 impl<T> Default for OnceLock<T> {
-    fn default() -> OnceLock<T> {
-        OnceLock::new()
-    }
+    fn default() -> OnceLock<T> { unreachable!() 
+
+}
 }
 
 /// Small wrapper around `std::sync::RwLock` which undoes poisoning.

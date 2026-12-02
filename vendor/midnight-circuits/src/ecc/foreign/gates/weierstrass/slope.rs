@@ -269,159 +269,159 @@ where
     C: CircuitCurve,
     P: FieldEmulationParams<F, C::Base>,
     N: NativeInstructions<F>,
-{
-    let m = &C::Base::modulus().to_bigint().unwrap();
-    let moduli = P::moduli();
-    let bs = P::base_powers();
-    let bs2 = P::double_base_powers();
-    let base_chip_config = base_chip.config();
+{ unreachable!() 
 
-    let px = &base_chip.normalize(layouter, p.0)?;
-    let py = &base_chip.normalize(layouter, p.1)?;
-    let qx = &base_chip.normalize(layouter, q.0)?;
-    let qy = &base_chip.normalize(layouter, q.1)?;
-    let lambda = &base_chip.normalize(layouter, lambda)?;
-    let negate_q = q.2;
 
-    // If `negate_q = true`, we negate `cond` so that the sign becomes `-1`.
-    // In case `cond` was `0`, it will remain `0`.
-    let mut cond_as_assigned_value = cond.clone().into();
-    if negate_q {
-        cond_as_assigned_value = base_chip.native_gadget.neg(layouter, &cond_as_assigned_value)?;
-    };
 
-    let mut range_checks = layouter.assign_region(
-        || "Slope",
-        |mut region| {
-            let mut offset = 0;
 
-            let pxs = px.bigint_limbs();
-            let pys = py.bigint_limbs();
-            let qxs = qx.bigint_limbs();
-            let qys = qy.bigint_limbs();
-            let lambdas = lambda.bigint_limbs();
 
-            let lpxs = lambdas.clone().zip(pxs.clone()).map(|(ls, pxs)| pair_wise_prod(&ls, &pxs));
-            let lqxs = lambdas.clone().zip(qxs.clone()).map(|(ls, qxs)| pair_wise_prod(&ls, &qxs));
 
-            let (k_min, u_max) = slope_config.u_bounds.clone();
 
-            let sign = cond_as_assigned_value.value().map(|v| {
-                let bi: BI = (*v + F::ONE).to_biguint().into();
-                bi - BI::one()
-            });
 
-            // sign - 1 + sign * sum_qy - sum_py - sum_qx + sum_px - sum_lqx + sum_lpx
-            //  = (u + k_min) * m
-            let expr = sign.clone()
-                + sign
-                    .clone()
-                    .zip(qys.clone())
-                    .map(|(s, qys)| s * sum_bigints(&bs, &qys) - BI::one())
-                - pys.clone().map(|v| sum_bigints(&bs, &v))
-                - qxs.clone().map(|v| sum_bigints(&bs, &v))
-                + pxs.clone().map(|v| sum_bigints(&bs, &v))
-                - lqxs.clone().map(|v| sum_bigints(&bs2, &v))
-                + lpxs.clone().map(|v| sum_bigints(&bs2, &v));
-            let u = expr.map(|e| compute_u(m, &e, (&k_min, &u_max), cond.value()));
 
-            let vs_values =
-                moduli.iter().zip(slope_config.vs_bounds.iter()).map(|(mj, vj_bounds)| {
-                    let bs_mj = bs.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                    let bs2_mj = bs2.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                    let (lj_min, vj_max) = vj_bounds.clone();
 
-                    // sign - 1 + sign * sum_qy_mj - sum_py_mj
-                    //  - sum_qx_mj + sum_px_mj - sum_lqx_mj + sum_lpx_mj
-                    //  - u * (m % mj) - (k_min * m) % mj = (vj + lj_min) * mj
-                    let expr_mj = sign.clone()
-                        + sign
-                            .clone()
-                            .zip(qys.clone())
-                            .map(|(s, qys)| s * sum_bigints(&bs_mj, &qys) - BI::one())
-                        - pys.clone().map(|v| sum_bigints(&bs_mj, &v))
-                        - qxs.clone().map(|v| sum_bigints(&bs_mj, &v))
-                        + pxs.clone().map(|v| sum_bigints(&bs_mj, &v))
-                        - lqxs.clone().map(|v| sum_bigints(&bs2_mj, &v))
-                        + lpxs.clone().map(|v| sum_bigints(&bs2_mj, &v));
-                    expr_mj.zip(u.clone()).map(|(e, u)| {
-                        compute_vj(m, mj, &e, &u, &k_min, (&lj_min, &vj_max), cond.value())
-                    })
-                });
 
-            let px_limbs = px.limb_values();
-            let qx_limbs = qx.limb_values();
-            let lambda_limbs = lambda.limb_values();
-            let px_iter = px_limbs.iter().zip(base_chip_config.x_cols.iter());
-            let qx_iter = qx_limbs.iter().zip(base_chip_config.z_cols.iter());
 
-            px_iter
-                .chain(qx_iter)
-                .map(|(cell, &col)| cell.copy_advice(|| "ECC.slope x", &mut region, col, offset))
-                .collect::<Result<Vec<_>, _>>()?;
 
-            offset += 1;
 
-            slope_config.q_slope.enable(&mut region, offset)?;
 
-            let py_limbs = py.limb_values();
-            let qy_limbs = qy.limb_values();
-            let py_iter = py_limbs.iter().zip(base_chip_config.x_cols.iter());
-            let qy_iter = qy_limbs.iter().zip(base_chip_config.z_cols.iter());
-            py_iter
-                .chain(qy_iter)
-                .map(|(cell, &col)| cell.copy_advice(|| "ECC.slope y", &mut region, col, offset))
-                .collect::<Result<Vec<_>, _>>()?;
 
-            offset += 1;
 
-            lambda_limbs
-                .iter()
-                .zip(base_chip_config.x_cols.iter())
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "ECC.slope lambda", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            let u_value = u.clone().map(|u| bigint_to_fe::<F>(&u));
-            let u_cell = region.assign_advice(
-                || "ECC.slope u",
-                base_chip_config.u_col,
-                offset,
-                || u_value,
-            )?;
 
-            let vs_cells = vs_values
-                .zip(base_chip_config.v_cols.iter())
-                .map(|(vj, &vj_col)| {
-                    let vj_value = vj.map(|vj| bigint_to_fe::<F>(&vj));
-                    region.assign_advice(|| "ECC.slope vj", vj_col, offset, || vj_value)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            cond_as_assigned_value.copy_advice(
-                || "ECC.slope cond",
-                &mut region,
-                slope_config.cond_col,
-                offset,
-            )?;
 
-            // u_cell will be range-checked in [0, u_max)
-            let u_range_check = (u_cell, u_max);
 
-            // Every vj_cell will be range-checked in [0, vj_max)
-            let vs_max = slope_config.vs_bounds.clone().into_iter().map(|(_, vj_max)| vj_max);
-            let vs_range_checks =
-                vs_cells.into_iter().zip(vs_max.collect::<Vec<_>>()).collect::<Vec<_>>();
 
-            // Assert all range-checks
-            Ok([u_range_check].into_iter().chain(vs_range_checks.into_iter()))
-        },
-    )?;
 
-    range_checks.try_for_each(|(cell, ubound)| {
-        base_chip
-            .native_gadget
-            .assert_lower_than_fixed(layouter, &cell, ubound.magnitude())
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

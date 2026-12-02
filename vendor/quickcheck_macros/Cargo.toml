@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.85.0"
 name = "quickcheck_macros"
 version = "1.2.0"
 authors = ["Andrew Gallant <jamslam@gmail.com>"]
-build = false
 autolib = false
 description = "A macro attribute for quickcheck."
 homepage = "https://github.com/BurntSushi/quickcheck"
@@ -37,7 +36,6 @@ repository = "https://github.com/BurntSushi/quickcheck"
 
 [lib]
 name = "quickcheck_macros"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.proc-macro2]

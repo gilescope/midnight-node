@@ -55,12 +55,12 @@ impl<K: Eq, V> VecMap<K, V> {
         None
     }
 
-    pub fn remove(&mut self, key: &K) -> Option<V> {
-        match self.find(key) {
-            Some(i) => Some(self.0.remove(i).1),
-            None => None,
-        }
-    }
+    pub fn remove(&mut self, key: &K) -> Option<V> { unreachable!() 
+
+
+
+
+}
 
     pub fn values(&self) -> impl Iterator<Item = &V> {
         self.0.iter().map(|kv| &kv.1)

@@ -73,10 +73,10 @@ pub trait BitStore: 'static + Debug {
 	/// [`BitAccess`]: crate::access::BitAccess
 	#[inline]
 	fn get_bit<O>(&self, index: BitIdx<Self::Mem>) -> bool
-	where O: BitOrder {
-		self.load_value() & index.select::<O>().into_inner()
-			!= <Self::Mem as Integral>::ZERO
-	}
+	where O: BitOrder { unreachable!() 
+
+
+}
 
 	/// All implementors are required to have their alignment match their size.
 	///

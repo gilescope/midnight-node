@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.83.0"
 name = "astral-tokio-tar"
@@ -24,7 +24,6 @@ authors = [
     "Artem Vorotnikov <artem@vorotnikov.me>",
     "Aiden McClelland <me@drbonez.dev>",
 ]
-build = false
 autolib = false
 description = """
 A Rust implementation of an async TAR file reader and writer. This library does not
@@ -48,7 +47,6 @@ default = ["xattr"]
 
 [lib]
 name = "tokio_tar"
-path = "src/lib.rs"
 
 [dependencies.filetime]
 version = "0.2"

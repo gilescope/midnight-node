@@ -335,9 +335,9 @@ impl IntoPortable for PalletCallMetadata {
 }
 
 impl From<MetaType> for PalletCallMetadata {
-	fn from(ty: MetaType) -> Self {
-		Self { ty }
-	}
+	fn from(ty: MetaType) -> Self { unreachable!() 
+
+}
 }
 
 /// Metadata about the pallet Event type.
@@ -360,9 +360,9 @@ impl IntoPortable for PalletEventMetadata {
 }
 
 impl From<MetaType> for PalletEventMetadata {
-	fn from(ty: MetaType) -> Self {
-		Self { ty }
-	}
+	fn from(ty: MetaType) -> Self { unreachable!() 
+
+}
 }
 
 /// Metadata about one pallet constant.
@@ -418,7 +418,7 @@ impl IntoPortable for PalletErrorMetadata {
 }
 
 impl From<MetaType> for PalletErrorMetadata {
-	fn from(ty: MetaType) -> Self {
-		Self { ty }
-	}
+	fn from(ty: MetaType) -> Self { unreachable!() 
+
+}
 }

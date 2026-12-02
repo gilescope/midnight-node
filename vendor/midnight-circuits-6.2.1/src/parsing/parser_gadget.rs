@@ -43,12 +43,12 @@ where
     N: NativeInstructions<F>,
 {
     /// Create a new parser gadget.
-    pub fn new(native_gadget: &N) -> Self {
-        Self {
-            native_gadget: native_gadget.clone(),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(native_gadget: &N) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Given a `sequence` of assigned native values, an index `idx`
     /// (represented with an assigned native value) and a length `len`,

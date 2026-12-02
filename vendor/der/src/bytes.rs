@@ -10,8 +10,8 @@ use core::cmp::Ordering;
 pub(crate) struct BytesRef([u8]);
 
 impl BytesRef {
-    
-
+    /// Constant value representing an empty byte slice.
+    pub const EMPTY: &'static Self = Self::new_unchecked(&[]);
 
     /// Create a new [`BytesRef`], ensuring that the provided `slice` value
     /// is shorter than `Length::MAX`.
@@ -31,38 +31,38 @@ impl BytesRef {
         }
     }
 
-    
-
-
-
+    /// Get a pointer to this [`BytesRef`].
+    pub(crate) const fn as_ptr(&self) -> *const BytesRef {
+        core::ptr::from_ref::<BytesRef>(self)
+    }
 
     /// Borrow the inner byte slice
     pub const fn as_slice(&self) -> &[u8] {
         &self.0
     }
 
-    
+    /// Get the [`Length`] of this [`BytesRef`].
+    pub fn len(&self) -> Length { unreachable!() 
+
+
+
+
+}
+
+    /// Is this [`BytesRef`] empty?
+    pub const fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    /// Get a prefix of a [`crate::bytes_ref::BytesRef`] of the given length.
+    pub fn prefix(&self, length: Length) -> Result<&Self> { unreachable!() 
 
 
 
 
 
 
-
-    
-
-
-
-
-    
-
-
-
-
-
-
-
-
+}
 }
 
 impl AsRef<[u8]> for BytesRef {
@@ -126,7 +126,7 @@ pub(crate) mod allocating {
     use crate::{ErrorKind, length::indefinite::read_constructed_vec};
 
     use crate::{
-        DecodeValue, DerOrd, EncodeValue, Error, Header, Length, Reader, Result, Writer,
+        DecodeValue, DerOrd, EncodeValue, Error, Header, Length, Reader, Result, Tag, Writer,
     };
 
     use alloc::{borrow::ToOwned, boxed::Box, vec::Vec};
@@ -143,32 +143,22 @@ pub(crate) mod allocating {
     }
 
     impl BytesOwned {
-        
+        /// Create a new [`BytesOwned`], ensuring that the provided `slice` value
+        /// is shorter than `Length::max()`.
+        pub fn new(data: impl Into<Box<[u8]>>) -> Result<Self> { unreachable!() 
 
 
 
 
 
 
-
-
-
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
+        /// Decodes [`BytesOwned`] as DER, or from parts, when using a BER reader.
+        pub fn decode_value_parts<'a, R: Reader<'a>>(
+            reader: &mut R,
+            header: Header,
+            inner_tag: Tag,
+        ) -> Result<Self> { unreachable!() 
 
 
 
@@ -184,6 +174,16 @@ pub(crate) mod allocating {
 
 
 
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl AsRef<[u8]> for BytesOwned {

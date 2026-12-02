@@ -11,13 +11,13 @@ pub struct And<A, B> {
 }
 
 impl<A, B> And<A, B> {
-    
+    pub(crate) fn new<Bd, E>(a: A, b: B) -> Self
+    where
+        A: Policy<Bd, E>,
+        B: Policy<Bd, E>,
+    { unreachable!() 
 
-
-
-
-
-
+}
 }
 
 impl<Bd, E, A, B> Policy<Bd, E> for And<A, B>

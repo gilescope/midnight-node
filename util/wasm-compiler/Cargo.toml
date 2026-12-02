@@ -1,0 +1,20 @@
+[package]
+name = "midnight-wasm-compiler"
+version = "0.1.0"
+description = "Compiles a Midnight runtime to a wasmtime artifact for the node, which links no compiler."
+edition = "2024"
+license-file = "../../LICENSE"
+authors = ["Midnight Foundation"]
+publish = false
+
+# A workspace of its own: the compiler's dependencies (cranelift and friends) must never be
+# unified into the node's build, which is the point of keeping it a separate executable.
+[workspace]
+
+[dependencies]
+# Same tag as the node: both sides must derive the same wasmtime engine configuration.
+sc-executor-common = { git = "https://github.com/shieldedtech/polkadot-sdk.git", tag = "midnight-polkadot-stable2609" }
+sc-executor-wasmtime = { git = "https://github.com/shieldedtech/polkadot-sdk.git", tag = "midnight-polkadot-stable2609" }
+
+[profile.release]
+panic = "abort"

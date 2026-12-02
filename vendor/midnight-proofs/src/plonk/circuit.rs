@@ -80,15 +80,15 @@ impl<C: ColumnType> Column<C> {
 }
 
 impl<C: ColumnType> Ord for Column<C> {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        // This ordering is consensus-critical! The layouters rely on deterministic
-        // column orderings.
-        match self.column_type.into().cmp(&other.column_type.into()) {
-            // Indices are assigned within column types.
-            std::cmp::Ordering::Equal => self.index.cmp(&other.index),
-            order => order,
-        }
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<C: ColumnType> PartialOrd for Column<C> {
@@ -243,21 +243,21 @@ impl std::fmt::Debug for Any {
 }
 
 impl Ord for Any {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        // This ordering is consensus-critical! The layouters rely on deterministic
-        // column orderings.
-        match (self, other) {
-            (Any::Instance, Any::Instance) | (Any::Fixed, Any::Fixed) => std::cmp::Ordering::Equal,
-            (Any::Advice(lhs), Any::Advice(rhs)) => lhs.phase.cmp(&rhs.phase),
-            // Across column types, sort Instance < Advice < Fixed.
-            (Any::Instance, Any::Advice(_))
-            | (Any::Advice(_), Any::Fixed)
-            | (Any::Instance, Any::Fixed) => std::cmp::Ordering::Less,
-            (Any::Fixed, Any::Instance)
-            | (Any::Fixed, Any::Advice(_))
-            | (Any::Advice(_), Any::Instance) => std::cmp::Ordering::Greater,
-        }
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd for Any {
@@ -324,9 +324,9 @@ impl From<Advice> for Any {
 }
 
 impl From<Fixed> for Any {
-    fn from(_: Fixed) -> Any {
-        Any::Fixed
-    }
+    fn from(_: Fixed) -> Any { unreachable!() 
+
+}
 }
 
 impl From<Instance> for Any {
@@ -465,9 +465,9 @@ pub struct Selector(pub(crate) usize, bool);
 
 impl Selector {
     /// Enable this selector at the given offset within the given region.
-    pub fn enable<F: Field>(&self, region: &mut Region<F>, offset: usize) -> Result<(), Error> {
-        region.enable_selector(|| "", self, offset)
-    }
+    pub fn enable<F: Field>(&self, region: &mut Region<F>, offset: usize) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Is this selector "simple"? Simple selectors can only be multiplied
     /// by expressions that contain no other simple selectors.
@@ -503,9 +503,9 @@ impl FixedQuery {
 
 }
     /// Column index
-    pub fn column_index(&self) -> usize {
-        self.column_index
-    }
+    pub fn column_index(&self) -> usize { unreachable!() 
+
+}
 
     /// Rotation of this query
     pub fn rotation(&self) -> Rotation { unreachable!() 
@@ -2378,30 +2378,30 @@ impl<F: Field> ConstraintSystem<F> {
 
     /// Returns the minimum necessary rows that need to exist in order to
     /// account for e.g. blinding factors.
-    pub fn minimum_rows(&self) -> usize {
-        self.blinding_factors() // m blinding factors
-            + 1 // for l_{-(m + 1)} (l_last)
-            + 1 // for l_0 (just for extra breathing room for the permutation
-                // argument, to essentially force a separation in the
-                // permutation polynomial between the roles of l_last, l_0
-                // and the interstitial values.)
-            + 1 // for at least one row
-    }
+    pub fn minimum_rows(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns number of fixed columns
-    pub fn num_fixed_columns(&self) -> usize {
-        self.num_fixed_columns
-    }
+    pub fn num_fixed_columns(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns number of advice columns
-    pub fn num_advice_columns(&self) -> usize {
-        self.num_advice_columns
-    }
+    pub fn num_advice_columns(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns number of instance columns
-    pub fn num_instance_columns(&self) -> usize {
-        self.num_instance_columns
-    }
+    pub fn num_instance_columns(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns number of selectors
     pub fn num_selectors(&self) -> usize { unreachable!() 
@@ -2434,29 +2434,29 @@ impl<F: Field> ConstraintSystem<F> {
 }
 
     /// Returns advice queries
-    pub fn advice_queries(&self) -> &Vec<(Column<Advice>, Rotation)> {
-        &self.advice_queries
-    }
+    pub fn advice_queries(&self) -> &Vec<(Column<Advice>, Rotation)> { unreachable!() 
+
+}
 
     /// Returns instance queries
-    pub fn instance_queries(&self) -> &Vec<(Column<Instance>, Rotation)> {
-        &self.instance_queries
-    }
+    pub fn instance_queries(&self) -> &Vec<(Column<Instance>, Rotation)> { unreachable!() 
+
+}
 
     /// Returns fixed queries
-    pub fn fixed_queries(&self) -> &Vec<(Column<Fixed>, Rotation)> {
-        &self.fixed_queries
-    }
+    pub fn fixed_queries(&self) -> &Vec<(Column<Fixed>, Rotation)> { unreachable!() 
+
+}
 
     /// Returns permutation argument
-    pub fn permutation(&self) -> &permutation::Argument {
-        &self.permutation
-    }
+    pub fn permutation(&self) -> &permutation::Argument { unreachable!() 
+
+}
 
     /// Returns lookup arguments
-    pub fn lookups(&self) -> &Vec<lookup::Argument<F>> {
-        &self.lookups
-    }
+    pub fn lookups(&self) -> &Vec<lookup::Argument<F>> { unreachable!() 
+
+}
 
     /// Returns trash arguments
     pub fn trashcans(&self) -> &Vec<trash::Argument<F>> { unreachable!() 

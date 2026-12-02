@@ -211,9 +211,9 @@ impl Attribute {
     /// feature.*
     #[cfg(feature = "parsing")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
-    pub fn parse_args<T: Parse>(&self) -> Result<T> {
-        self.parse_args_with(T::parse)
-    }
+    pub fn parse_args<T: Parse>(&self) -> Result<T> { unreachable!() 
+
+}
 
     /// Parse the arguments to the attribute using the given parser.
     ///
@@ -400,13 +400,13 @@ impl Meta {
     ///
     /// For example this would return the `test` in `#[test]`, the `derive` in
     /// `#[derive(Copy)]`, and the `path` in `#[path = "sys/windows.rs"]`.
-    pub fn path(&self) -> &Path {
-        match self {
-            Meta::Path(path) => path,
-            Meta::List(meta) => &meta.path,
-            Meta::NameValue(meta) => &meta.path,
-        }
-    }
+    pub fn path(&self) -> &Path { unreachable!() 
+
+
+
+
+
+}
 }
 
 ast_enum_of_structs! {
@@ -564,18 +564,18 @@ pub mod parsing {
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for MetaList {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let path = input.call(parse_meta_path)?;
-            parse_meta_list_after_path(path, input)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for MetaNameValue {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let path = input.call(parse_meta_path)?;
-            parse_meta_name_value_after_path(path, input)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]

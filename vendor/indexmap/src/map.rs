@@ -112,10 +112,10 @@ where
         }
     }
 
-    fn clone_from(&mut self, other: &Self) {
-        self.core.clone_from(&other.core);
-        self.hash_builder.clone_from(&other.hash_builder);
-    }
+    fn clone_from(&mut self, other: &Self) { unreachable!() 
+
+
+}
 }
 
 impl<K, V, S> fmt::Debug for IndexMap<K, V, S>
@@ -212,14 +212,14 @@ impl<K, V, S> IndexMap<K, V, S> {
     /// but is guaranteed to be able to hold at least this many.
     ///
     /// Computes in **O(1)** time.
-    pub fn capacity(&self) -> usize {
-        self.core.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Return a reference to the map's `BuildHasher`.
-    pub fn hasher(&self) -> &S {
-        &self.hash_builder
-    }
+    pub fn hasher(&self) -> &S { unreachable!() 
+
+}
 
     /// Return the number of key-value pairs in the map.
     ///
@@ -253,14 +253,14 @@ impl<K, V, S> IndexMap<K, V, S> {
     }
 
     /// Return an owning iterator over the keys of the map, in their order
-    pub fn into_keys(self) -> IntoKeys<K, V> {
-        IntoKeys::new(self.into_entries())
-    }
+    pub fn into_keys(self) -> IntoKeys<K, V> { unreachable!() 
+
+}
 
     /// Return an iterator over the values of the map, in their order
-    pub fn values(&self) -> Values<'_, K, V> {
-        Values::new(self.as_entries())
-    }
+    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
+
+}
 
     /// Return an iterator over mutable references to the values of the map,
     /// in their order
@@ -283,9 +283,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     /// Shortens the map, keeping the first `len` elements and dropping the rest.
     ///
     /// If `len` is greater than the map's current length, this has no effect.
-    pub fn truncate(&mut self, len: usize) {
-        self.core.truncate(len);
-    }
+    pub fn truncate(&mut self, len: usize) { unreachable!() 
+
+}
 
     /// Clears the `IndexMap` in the given index range, returning those
     /// key-value pairs as a drain iterator.
@@ -304,9 +304,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn drain<R>(&mut self, range: R) -> Drain<'_, K, V>
     where
         R: RangeBounds<usize>,
-    {
-        Drain::new(self.core.drain(range))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an iterator which uses a closure to determine if an element should be removed,
     /// for all elements in the given range.
@@ -353,9 +353,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     where
         F: FnMut(&K, &mut V) -> bool,
         R: RangeBounds<usize>,
-    {
-        ExtractIf::new(&mut self.core, range, pred)
-    }
+    { unreachable!() 
+
+}
 
     /// Splits the collection into two at the given index.
     ///
@@ -368,12 +368,12 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn split_off(&mut self, at: usize) -> Self
     where
         S: Clone,
-    {
-        Self {
-            core: self.core.split_off(at),
-            hash_builder: self.hash_builder.clone(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Reserve capacity for `additional` more key-value pairs.
     ///
@@ -390,16 +390,16 @@ impl<K, V, S> IndexMap<K, V, S> {
     /// cannot be relied upon to be precisely minimal.
     ///
     /// Computes in **O(n)** time.
-    pub fn reserve_exact(&mut self, additional: usize) {
-        self.core.reserve_exact(additional);
-    }
+    pub fn reserve_exact(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Try to reserve capacity for `additional` more key-value pairs.
     ///
     /// Computes in **O(n)** time.
-    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        self.core.try_reserve(additional)
-    }
+    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+}
 
     /// Try to reserve capacity for `additional` more key-value pairs, without over-allocating.
     ///
@@ -409,23 +409,23 @@ impl<K, V, S> IndexMap<K, V, S> {
     /// cannot be relied upon to be precisely minimal.
     ///
     /// Computes in **O(n)** time.
-    pub fn try_reserve_exact(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        self.core.try_reserve_exact(additional)
-    }
+    pub fn try_reserve_exact(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+}
 
     /// Shrink the capacity of the map as much as possible.
     ///
     /// Computes in **O(n)** time.
-    pub fn shrink_to_fit(&mut self) {
-        self.core.shrink_to(0);
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     /// Shrink the capacity of the map with a lower limit.
     ///
     /// Computes in **O(n)** time.
-    pub fn shrink_to(&mut self, min_capacity: usize) {
-        self.core.shrink_to(min_capacity);
-    }
+    pub fn shrink_to(&mut self, min_capacity: usize) { unreachable!() 
+
+}
 }
 
 impl<K, V, S> IndexMap<K, V, S>
@@ -490,12 +490,12 @@ where
     pub fn insert_sorted(&mut self, key: K, value: V) -> (usize, Option<V>)
     where
         K: Ord,
-    {
-        match self.binary_search_keys(&key) {
-            Ok(i) => (i, Some(mem::replace(&mut self[i], value))),
-            Err(i) => self.insert_before(i, key, value),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Insert a key-value pair in the map at its ordered position among keys
     /// sorted by `cmp`.
@@ -512,10 +512,10 @@ where
     pub fn insert_sorted_by<F>(&mut self, key: K, value: V, mut cmp: F) -> (usize, Option<V>)
     where
         F: FnMut(&K, &V, &K, &V) -> Ordering,
-    {
-        let (Ok(i) | Err(i)) = self.binary_search_by(|k, v| cmp(k, v, &key, &value));
-        self.insert_before(i, key, value)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Insert a key-value pair in the map at its ordered position
     /// using a sort-key extraction function.
@@ -538,11 +538,11 @@ where
     where
         B: Ord,
         F: FnMut(&K, &V) -> B,
-    {
-        let search_key = sort_key(&key, &value);
-        let (Ok(i) | Err(i)) = self.binary_search_by_key(&search_key, sort_key);
-        self.insert_before(i, key, value)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Insert a key-value pair in the map before the entry at the given index, or at the end.
     ///
@@ -593,32 +593,32 @@ where
     /// assert_eq!(map.len(), 28);
     /// ```
     #[track_caller]
-    pub fn insert_before(&mut self, mut index: usize, key: K, value: V) -> (usize, Option<V>) {
-        let len = self.len();
+    pub fn insert_before(&mut self, mut index: usize, key: K, value: V) -> (usize, Option<V>) { unreachable!() 
 
-        assert!(
-            index <= len,
-            "index out of bounds: the len is {len} but the index is {index}. Expected index <= len"
-        );
 
-        match self.entry(key) {
-            Entry::Occupied(mut entry) => {
-                if index > entry.index() {
-                    // Some entries will shift down when this one moves up,
-                    // so "insert before index" becomes "move to index - 1",
-                    // keeping the entry at the original index unmoved.
-                    index -= 1;
-                }
-                let old = mem::replace(entry.get_mut(), value);
-                entry.move_index(index);
-                (index, Some(old))
-            }
-            Entry::Vacant(entry) => {
-                entry.shift_insert(index, value);
-                (index, None)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Insert a key-value pair in the map at the given index.
     ///
@@ -678,30 +678,30 @@ where
     /// map.shift_insert(map.len(), 'a', ());
     /// ```
     #[track_caller]
-    pub fn shift_insert(&mut self, index: usize, key: K, value: V) -> Option<V> {
-        let len = self.len();
-        match self.entry(key) {
-            Entry::Occupied(mut entry) => {
-                assert!(
-                    index < len,
-                    "index out of bounds: the len is {len} but the index is {index}"
-                );
+    pub fn shift_insert(&mut self, index: usize, key: K, value: V) -> Option<V> { unreachable!() 
 
-                let old = mem::replace(entry.get_mut(), value);
-                entry.move_index(index);
-                Some(old)
-            }
-            Entry::Vacant(entry) => {
-                assert!(
-                    index <= len,
-                    "index out of bounds: the len is {len} but the index is {index}. Expected index <= len"
-                );
 
-                entry.shift_insert(index, value);
-                None
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Replaces the key at the given index. The new key does not need to be
     /// equivalent to the one it is replacing, but it must be unique to the rest
@@ -719,20 +719,20 @@ where
     ///
     /// Computes in **O(1)** time (average).
     #[track_caller]
-    pub fn replace_index(&mut self, index: usize, key: K) -> Result<K, (usize, K)> {
-        // If there's a direct match, we don't even need to hash it.
-        let entry = &mut self.as_entries_mut()[index];
-        if key == entry.key {
-            return Ok(mem::replace(&mut entry.key, key));
-        }
+    pub fn replace_index(&mut self, index: usize, key: K) -> Result<K, (usize, K)> { unreachable!() 
 
-        let hash = self.hash(&key);
-        if let Some(i) = self.core.get_index_of(hash, &key) {
-            debug_assert_ne!(i, index);
-            return Err((i, key));
-        }
-        Ok(self.core.replace_index_unique(index, hash, key))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the given key's corresponding entry in the map for insertion and/or
     /// in-place manipulation.
@@ -778,9 +778,9 @@ where
     where
         R: RangeBounds<usize>,
         I: IntoIterator<Item = (K, V)>,
-    {
-        Splice::new(self, range, replace_with.into_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// Moves all key-value pairs from `other` into `self`, leaving `other` empty.
     ///
@@ -807,9 +807,9 @@ where
     /// assert!(a.keys().eq(&[3, 2, 1, 4, 5]));
     /// assert_eq!(a[&3], "d"); // "c" was overwritten.
     /// ```
-    pub fn append<S2>(&mut self, other: &mut IndexMap<K, V, S2>) {
-        self.extend(other.drain(..));
-    }
+    pub fn append<S2>(&mut self, other: &mut IndexMap<K, V, S2>) { unreachable!() 
+
+}
 }
 
 impl<K, V, S> IndexMap<K, V, S>
@@ -854,14 +854,14 @@ where
     pub fn get_key_value<Q>(&self, key: &Q) -> Option<(&K, &V)>
     where
         Q: ?Sized + Hash + Equivalent<K>,
-    {
-        if let Some(i) = self.get_index_of(key) {
-            let entry = &self.as_entries()[i];
-            Some((&entry.key, &entry.value))
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the index with references to the stored key-value pair for the
     /// lookup `key`, if it is present, else `None`.
@@ -919,14 +919,14 @@ where
     pub fn get_key_value_mut<Q>(&mut self, key: &Q) -> Option<(&K, &mut V)>
     where
         Q: ?Sized + Hash + Equivalent<K>,
-    {
-        if let Some(i) = self.get_index_of(key) {
-            let entry = &mut self.as_entries_mut()[i];
-            Some((&entry.key, &mut entry.value))
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the index with a reference and mutable reference to the stored
     /// key-value pair for the lookup `key`, if it is present, else `None`.
@@ -935,14 +935,14 @@ where
     pub fn get_full_mut<Q>(&mut self, key: &Q) -> Option<(usize, &K, &mut V)>
     where
         Q: ?Sized + Hash + Equivalent<K>,
-    {
-        if let Some(i) = self.get_index_of(key) {
-            let entry = &mut self.as_entries_mut()[i];
-            Some((i, &entry.key, &mut entry.value))
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the values for `N` keys. If any key is duplicated, this function will panic.
     ///
@@ -955,20 +955,20 @@ where
     pub fn get_disjoint_mut<Q, const N: usize>(&mut self, keys: [&Q; N]) -> [Option<&mut V>; N]
     where
         Q: ?Sized + Hash + Equivalent<K>,
-    {
-        let indices = keys.map(|key| self.get_index_of(key));
-        match self.as_mut_slice().get_disjoint_opt_mut(indices) {
-            Err(GetDisjointMutError::IndexOutOfBounds) => {
-                unreachable!(
-                    "Internal error: indices should never be OOB as we got them from get_index_of"
-                );
-            }
-            Err(GetDisjointMutError::OverlappingIndices) => {
-                panic!("duplicate keys found");
-            }
-            Ok(key_values) => key_values.map(|kv_opt| kv_opt.map(|kv| kv.1)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove the key-value pair equivalent to `key` and return
     /// its value.
@@ -982,9 +982,9 @@ where
     pub fn remove<Q>(&mut self, key: &Q) -> Option<V>
     where
         Q: ?Sized + Hash + Equivalent<K>,
-    {
-        self.swap_remove(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove and return the key-value pair equivalent to `key`.
     ///
@@ -997,9 +997,9 @@ where
     pub fn remove_entry<Q>(&mut self, key: &Q) -> Option<(K, V)>
     where
         Q: ?Sized + Hash + Equivalent<K>,
-    {
-        self.swap_remove_entry(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove the key-value pair equivalent to `key` and return
     /// its value.
@@ -1030,12 +1030,12 @@ where
     pub fn swap_remove_entry<Q>(&mut self, key: &Q) -> Option<(K, V)>
     where
         Q: ?Sized + Hash + Equivalent<K>,
-    {
-        match self.swap_remove_full(key) {
-            Some((_, key, value)) => Some((key, value)),
-            None => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Remove the key-value pair equivalent to `key` and return it and
     /// the index it had.
@@ -1135,9 +1135,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     ///
     /// Computes in **O(1)** time (average).
     #[doc(alias = "pop_last")] // like `BTreeMap`
-    pub fn pop(&mut self) -> Option<(K, V)> {
-        self.core.pop()
-    }
+    pub fn pop(&mut self) -> Option<(K, V)> { unreachable!() 
+
+}
 
     /// Removes and returns the last key-value pair from a map if the predicate
     /// returns `true`, or [`None`] if the predicate returns false or the map
@@ -1160,14 +1160,14 @@ impl<K, V, S> IndexMap<K, V, S> {
     /// assert_eq!(map.as_slice(), &init[..3]);
     /// assert_eq!(map.pop_if(pred), None);
     /// ```
-    pub fn pop_if(&mut self, predicate: impl FnOnce(&K, &mut V) -> bool) -> Option<(K, V)> {
-        let (last_key, last_value) = self.last_mut()?;
-        if predicate(last_key, last_value) {
-            self.core.pop()
-        } else {
-            None
-        }
-    }
+    pub fn pop_if(&mut self, predicate: impl FnOnce(&K, &mut V) -> bool) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Scan through each key-value pair in the map and keep those where the
     /// closure `keep` returns `true`.
@@ -1179,9 +1179,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn retain<F>(&mut self, mut keep: F)
     where
         F: FnMut(&K, &mut V) -> bool,
-    {
-        self.core.retain_in_order(move |k, v| keep(k, v));
-    }
+    { unreachable!() 
+
+}
 
     /// Sort the map's key-value pairs by the default ordering of the keys.
     ///
@@ -1210,11 +1210,11 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn sort_by<F>(&mut self, mut cmp: F)
     where
         F: FnMut(&K, &V, &K, &V) -> Ordering,
-    {
-        self.with_entries(move |entries| {
-            entries.sort_by(move |a, b| cmp(&a.key, &a.value, &b.key, &b.value));
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the key-value pairs of the map and return a by-value iterator of
     /// the key-value pairs with the result.
@@ -1223,11 +1223,11 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn sorted_by<F>(self, mut cmp: F) -> IntoIter<K, V>
     where
         F: FnMut(&K, &V, &K, &V) -> Ordering,
-    {
-        let mut entries = self.into_entries();
-        entries.sort_by(move |a, b| cmp(&a.key, &a.value, &b.key, &b.value));
-        IntoIter::new(entries)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the map's key-value pairs in place using a sort-key extraction function.
     ///
@@ -1237,11 +1237,11 @@ impl<K, V, S> IndexMap<K, V, S> {
     where
         T: Ord,
         F: FnMut(&K, &V) -> T,
-    {
-        self.with_entries(move |entries| {
-            entries.sort_by_key(move |a| sort_key(&a.key, &a.value));
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the map's key-value pairs by the default ordering of the keys, but
     /// may not preserve the order of equal elements.
@@ -1250,11 +1250,11 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn sort_unstable_keys(&mut self)
     where
         K: Ord,
-    {
-        self.with_entries(move |entries| {
-            entries.sort_unstable_by(move |a, b| K::cmp(&a.key, &b.key));
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the map's key-value pairs in place using the comparison function `cmp`, but
     /// may not preserve the order of equal elements.
@@ -1267,11 +1267,11 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn sort_unstable_by<F>(&mut self, mut cmp: F)
     where
         F: FnMut(&K, &V, &K, &V) -> Ordering,
-    {
-        self.with_entries(move |entries| {
-            entries.sort_unstable_by(move |a, b| cmp(&a.key, &a.value, &b.key, &b.value));
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the key-value pairs of the map and return a by-value iterator of
     /// the key-value pairs with the result.
@@ -1281,11 +1281,11 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn sorted_unstable_by<F>(self, mut cmp: F) -> IntoIter<K, V>
     where
         F: FnMut(&K, &V, &K, &V) -> Ordering,
-    {
-        let mut entries = self.into_entries();
-        entries.sort_unstable_by(move |a, b| cmp(&a.key, &a.value, &b.key, &b.value));
-        IntoIter::new(entries)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the map's key-value pairs in place using a sort-key extraction function.
     ///
@@ -1295,11 +1295,11 @@ impl<K, V, S> IndexMap<K, V, S> {
     where
         T: Ord,
         F: FnMut(&K, &V) -> T,
-    {
-        self.with_entries(move |entries| {
-            entries.sort_unstable_by_key(move |a| sort_key(&a.key, &a.value));
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the map's key-value pairs in place using a sort-key extraction function.
     ///
@@ -1313,11 +1313,11 @@ impl<K, V, S> IndexMap<K, V, S> {
     where
         T: Ord,
         F: FnMut(&K, &V) -> T,
-    {
-        self.with_entries(move |entries| {
-            entries.sort_by_cached_key(move |a| sort_key(&a.key, &a.value));
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Search over a sorted map for a key.
     ///
@@ -1329,9 +1329,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn binary_search_keys(&self, x: &K) -> Result<usize, usize>
     where
         K: Ord,
-    {
-        self.as_slice().binary_search_keys(x)
-    }
+    { unreachable!() 
+
+}
 
     /// Search over a sorted map with a comparator function.
     ///
@@ -1343,9 +1343,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn binary_search_by<'a, F>(&'a self, f: F) -> Result<usize, usize>
     where
         F: FnMut(&'a K, &'a V) -> Ordering,
-    {
-        self.as_slice().binary_search_by(f)
-    }
+    { unreachable!() 
+
+}
 
     /// Search over a sorted map with an extraction function.
     ///
@@ -1358,27 +1358,27 @@ impl<K, V, S> IndexMap<K, V, S> {
     where
         F: FnMut(&'a K, &'a V) -> B,
         B: Ord,
-    {
-        self.as_slice().binary_search_by_key(b, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if the keys of this map are sorted.
     #[inline]
     pub fn is_sorted(&self) -> bool
     where
         K: PartialOrd,
-    {
-        self.as_slice().is_sorted()
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if this map is sorted using the given comparator function.
     #[inline]
     pub fn is_sorted_by<'a, F>(&'a self, cmp: F) -> bool
     where
         F: FnMut(&'a K, &'a V, &'a K, &'a V) -> bool,
-    {
-        self.as_slice().is_sorted_by(cmp)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if this map is sorted using the given sort-key function.
     #[inline]
@@ -1386,9 +1386,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     where
         F: FnMut(&'a K, &'a V) -> T,
         T: PartialOrd,
-    {
-        self.as_slice().is_sorted_by_key(sort_key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the index of the partition point of a sorted map according to the given predicate
     /// (the index of the first element of the second partition).
@@ -1400,37 +1400,37 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn partition_point<P>(&self, pred: P) -> usize
     where
         P: FnMut(&K, &V) -> bool,
-    {
-        self.as_slice().partition_point(pred)
-    }
+    { unreachable!() 
+
+}
 
     /// Reverses the order of the map's key-value pairs in place.
     ///
     /// Computes in **O(n)** time and **O(1)** space.
-    pub fn reverse(&mut self) {
-        self.core.reverse()
-    }
+    pub fn reverse(&mut self) { unreachable!() 
+
+}
 
     /// Returns a slice of all the key-value pairs in the map.
     ///
     /// Computes in **O(1)** time.
-    pub fn as_slice(&self) -> &Slice<K, V> {
-        Slice::from_slice(self.as_entries())
-    }
+    pub fn as_slice(&self) -> &Slice<K, V> { unreachable!() 
+
+}
 
     /// Returns a mutable slice of all the key-value pairs in the map.
     ///
     /// Computes in **O(1)** time.
-    pub fn as_mut_slice(&mut self) -> &mut Slice<K, V> {
-        Slice::from_mut_slice(self.as_entries_mut())
-    }
+    pub fn as_mut_slice(&mut self) -> &mut Slice<K, V> { unreachable!() 
+
+}
 
     /// Converts into a boxed slice of all the key-value pairs in the map.
     ///
     /// Note that this will drop the inner hash table and any excess capacity.
-    pub fn into_boxed_slice(self) -> Box<Slice<K, V>> {
-        Slice::from_boxed(self.into_entries().into_boxed_slice())
-    }
+    pub fn into_boxed_slice(self) -> Box<Slice<K, V>> { unreachable!() 
+
+}
 
     /// Get a key-value pair by index
     ///
@@ -1446,18 +1446,18 @@ impl<K, V, S> IndexMap<K, V, S> {
     /// Valid indices are `0 <= index < self.len()`.
     ///
     /// Computes in **O(1)** time.
-    pub fn get_index_mut(&mut self, index: usize) -> Option<(&K, &mut V)> {
-        self.as_entries_mut().get_mut(index).map(Bucket::ref_mut)
-    }
+    pub fn get_index_mut(&mut self, index: usize) -> Option<(&K, &mut V)> { unreachable!() 
+
+}
 
     /// Get an entry in the map by index for in-place manipulation.
     ///
     /// Valid indices are `0 <= index < self.len()`.
     ///
     /// Computes in **O(1)** time.
-    pub fn get_index_entry(&mut self, index: usize) -> Option<IndexedEntry<'_, K, V>> {
-        IndexedEntry::new(&mut self.core, index)
-    }
+    pub fn get_index_entry(&mut self, index: usize) -> Option<IndexedEntry<'_, K, V>> { unreachable!() 
+
+}
 
     /// Get an array of `N` key-value pairs by `N` indices
     ///
@@ -1472,75 +1472,75 @@ impl<K, V, S> IndexMap<K, V, S> {
     pub fn get_disjoint_indices_mut<const N: usize>(
         &mut self,
         indices: [usize; N],
-    ) -> Result<[(&K, &mut V); N], GetDisjointMutError> {
-        self.as_mut_slice().get_disjoint_mut(indices)
-    }
+    ) -> Result<[(&K, &mut V); N], GetDisjointMutError> { unreachable!() 
+
+}
 
     /// Returns a slice of key-value pairs in the given range of indices.
     ///
     /// Valid indices are `0 <= index < self.len()`.
     ///
     /// Computes in **O(1)** time.
-    pub fn get_range<R: RangeBounds<usize>>(&self, range: R) -> Option<&Slice<K, V>> {
-        let entries = self.as_entries();
-        let range = try_simplify_range(range, entries.len())?;
-        entries.get(range).map(Slice::from_slice)
-    }
+    pub fn get_range<R: RangeBounds<usize>>(&self, range: R) -> Option<&Slice<K, V>> { unreachable!() 
+
+
+
+}
 
     /// Returns a mutable slice of key-value pairs in the given range of indices.
     ///
     /// Valid indices are `0 <= index < self.len()`.
     ///
     /// Computes in **O(1)** time.
-    pub fn get_range_mut<R: RangeBounds<usize>>(&mut self, range: R) -> Option<&mut Slice<K, V>> {
-        let entries = self.as_entries_mut();
-        let range = try_simplify_range(range, entries.len())?;
-        entries.get_mut(range).map(Slice::from_mut_slice)
-    }
+    pub fn get_range_mut<R: RangeBounds<usize>>(&mut self, range: R) -> Option<&mut Slice<K, V>> { unreachable!() 
+
+
+
+}
 
     /// Get the first key-value pair
     ///
     /// Computes in **O(1)** time.
     #[doc(alias = "first_key_value")] // like `BTreeMap`
-    pub fn first(&self) -> Option<(&K, &V)> {
-        self.as_entries().first().map(Bucket::refs)
-    }
+    pub fn first(&self) -> Option<(&K, &V)> { unreachable!() 
+
+}
 
     /// Get the first key-value pair, with mutable access to the value
     ///
     /// Computes in **O(1)** time.
-    pub fn first_mut(&mut self) -> Option<(&K, &mut V)> {
-        self.as_entries_mut().first_mut().map(Bucket::ref_mut)
-    }
+    pub fn first_mut(&mut self) -> Option<(&K, &mut V)> { unreachable!() 
+
+}
 
     /// Get the first entry in the map for in-place manipulation.
     ///
     /// Computes in **O(1)** time.
-    pub fn first_entry(&mut self) -> Option<IndexedEntry<'_, K, V>> {
-        self.get_index_entry(0)
-    }
+    pub fn first_entry(&mut self) -> Option<IndexedEntry<'_, K, V>> { unreachable!() 
+
+}
 
     /// Get the last key-value pair
     ///
     /// Computes in **O(1)** time.
     #[doc(alias = "last_key_value")] // like `BTreeMap`
-    pub fn last(&self) -> Option<(&K, &V)> {
-        self.as_entries().last().map(Bucket::refs)
-    }
+    pub fn last(&self) -> Option<(&K, &V)> { unreachable!() 
+
+}
 
     /// Get the last key-value pair, with mutable access to the value
     ///
     /// Computes in **O(1)** time.
-    pub fn last_mut(&mut self) -> Option<(&K, &mut V)> {
-        self.as_entries_mut().last_mut().map(Bucket::ref_mut)
-    }
+    pub fn last_mut(&mut self) -> Option<(&K, &mut V)> { unreachable!() 
+
+}
 
     /// Get the last entry in the map for in-place manipulation.
     ///
     /// Computes in **O(1)** time.
-    pub fn last_entry(&mut self) -> Option<IndexedEntry<'_, K, V>> {
-        self.get_index_entry(self.len().checked_sub(1)?)
-    }
+    pub fn last_entry(&mut self) -> Option<IndexedEntry<'_, K, V>> { unreachable!() 
+
+}
 
     /// Remove the key-value pair by index
     ///
@@ -1551,9 +1551,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     /// the position of what used to be the last element!**
     ///
     /// Computes in **O(1)** time (average).
-    pub fn swap_remove_index(&mut self, index: usize) -> Option<(K, V)> {
-        self.core.swap_remove_index(index)
-    }
+    pub fn swap_remove_index(&mut self, index: usize) -> Option<(K, V)> { unreachable!() 
+
+}
 
     /// Remove the key-value pair by index
     ///
@@ -1564,9 +1564,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     /// **This perturbs the index of all of those elements!**
     ///
     /// Computes in **O(n)** time (average).
-    pub fn shift_remove_index(&mut self, index: usize) -> Option<(K, V)> {
-        self.core.shift_remove_index(index)
-    }
+    pub fn shift_remove_index(&mut self, index: usize) -> Option<(K, V)> { unreachable!() 
+
+}
 
     /// Moves the position of a key-value pair from one index to another
     /// by shifting all other pairs in-between.
@@ -1578,9 +1578,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     ///
     /// Computes in **O(n)** time (average).
     #[track_caller]
-    pub fn move_index(&mut self, from: usize, to: usize) {
-        self.core.move_index(from, to)
-    }
+    pub fn move_index(&mut self, from: usize, to: usize) { unreachable!() 
+
+}
 
     /// Swaps the position of two key-value pairs in the map.
     ///
@@ -1588,9 +1588,9 @@ impl<K, V, S> IndexMap<K, V, S> {
     ///
     /// Computes in **O(1)** time (average).
     #[track_caller]
-    pub fn swap_indices(&mut self, a: usize, b: usize) {
-        self.core.swap_indices(a, b)
-    }
+    pub fn swap_indices(&mut self, a: usize, b: usize) { unreachable!() 
+
+}
 }
 
 /// Access [`IndexMap`] values corresponding to a key.
@@ -1625,9 +1625,9 @@ where
     /// Returns a reference to the value corresponding to the supplied `key`.
     ///
     /// ***Panics*** if `key` is not present in the map.
-    fn index(&self, key: &Q) -> &V {
-        self.get(key).expect("no entry found for key")
-    }
+    fn index(&self, key: &Q) -> &V { unreachable!() 
+
+}
 }
 
 /// Access [`IndexMap`] values corresponding to a key.
@@ -1667,9 +1667,9 @@ where
     /// Returns a mutable reference to the value corresponding to the supplied `key`.
     ///
     /// ***Panics*** if `key` is not present in the map.
-    fn index_mut(&mut self, key: &Q) -> &mut V {
-        self.get_mut(key).expect("no entry found for key")
-    }
+    fn index_mut(&mut self, key: &Q) -> &mut V { unreachable!() 
+
+}
 }
 
 /// Access [`IndexMap`] values at indexed positions.
@@ -1710,16 +1710,16 @@ impl<K, V, S> Index<usize> for IndexMap<K, V, S> {
     /// Returns a reference to the value at the supplied `index`.
     ///
     /// ***Panics*** if `index` is out of bounds.
-    fn index(&self, index: usize) -> &V {
-        if let Some((_, value)) = self.get_index(index) {
-            value
-        } else {
-            panic!(
-                "index out of bounds: the len is {len} but the index is {index}",
-                len = self.len()
-            );
-        }
-    }
+    fn index(&self, index: usize) -> &V { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Access [`IndexMap`] values at indexed positions.
@@ -1755,15 +1755,15 @@ impl<K, V, S> IndexMut<usize> for IndexMap<K, V, S> {
     /// Returns a mutable reference to the value at the supplied `index`.
     ///
     /// ***Panics*** if `index` is out of bounds.
-    fn index_mut(&mut self, index: usize) -> &mut V {
-        let len: usize = self.len();
+    fn index_mut(&mut self, index: usize) -> &mut V { unreachable!() 
 
-        if let Some((_, value)) = self.get_index_mut(index) {
-            value
-        } else {
-            panic!("index out of bounds: the len is {len} but the index is {index}");
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> FromIterator<(K, V)> for IndexMap<K, V, S>
@@ -1848,9 +1848,9 @@ where
     /// Extend the map with all key-value pairs in the iterable.
     ///
     /// See the first extend method for more details.
-    fn extend<I: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iterable: I) {
-        self.extend(iterable.into_iter().map(|(&key, &value)| (key, value)));
-    }
+    fn extend<I: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iterable: I) { unreachable!() 
+
+}
 }
 
 impl<K, V, S> Default for IndexMap<K, V, S>

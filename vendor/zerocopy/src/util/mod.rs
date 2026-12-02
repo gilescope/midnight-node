@@ -43,17 +43,17 @@ impl<T: ?Sized> Default for SendSyncPhantomData<T> {
 }
 
 impl<T: ?Sized> PartialEq for SendSyncPhantomData<T> {
-    fn eq(&self, _other: &Self) -> bool {
-        true
-    }
+    fn eq(&self, _other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Eq for SendSyncPhantomData<T> {}
 
 impl<T: ?Sized> Clone for SendSyncPhantomData<T> {
-    fn clone(&self) -> Self {
-        SendSyncPhantomData(PhantomData)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(miri)]
@@ -334,12 +334,12 @@ where
     Dst: SizeEq<Src>
         + TransmuteFromPtr<Src, Shared, Valid, Valid, <Dst as SizeEq<Src>>::CastFrom, R>
         + ?Sized,
-{
-    let dst = Ptr::from_ref(src).transmute();
-    // SAFETY: The caller promises that `Src`'s alignment is at least as large
-    // as `Dst`'s alignment.
-    let dst = unsafe { dst.assume_alignment() };
-    dst.as_ref()
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// # Safety
@@ -351,12 +351,12 @@ where
     Dst: SizeEq<Src>
         + TransmuteFromPtr<Src, Exclusive, Valid, Valid, <Dst as SizeEq<Src>>::CastFrom, R>
         + ?Sized,
-{
-    let dst = Ptr::from_mut(src).transmute();
-    // SAFETY: The caller promises that `Src`'s alignment is at least as large
-    // as `Dst`'s alignment.
-    let dst = unsafe { dst.assume_alignment() };
-    dst.as_mut()
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Uses `allocate` to create a `Box<T>`.
@@ -381,84 +381,84 @@ pub(crate) unsafe fn new_box<T>(
 ) -> Result<alloc::boxed::Box<T>, AllocError>
 where
     T: ?Sized + crate::KnownLayout,
-{
-    let size = match T::size_for_metadata(meta) {
-        Some(size) => size,
-        None => return Err(AllocError),
-    };
+{ unreachable!() 
 
-    let align = T::LAYOUT.align.get();
-    // On stable Rust versions <= 1.64.0, `Layout::from_size_align` has a bug in
-    // which sufficiently-large allocations (those which, when rounded up to the
-    // alignment, overflow `isize`) are not rejected, which can cause undefined
-    // behavior. See #64 for details.
-    //
-    // FIXME(#67): Once our MSRV is > 1.64.0, remove this assertion.
-    #[allow(clippy::as_conversions)]
-    let max_alloc = (isize::MAX as usize).saturating_sub(align);
-    if size > max_alloc {
-        return Err(AllocError);
-    }
 
-    // FIXME(https://github.com/rust-lang/rust/issues/55724): Use
-    // `Layout::repeat` once it's stabilized.
-    let layout = Layout::from_size_align(size, align).or(Err(AllocError))?;
 
-    let ptr = if layout.size() != 0 {
-        // SAFETY: By contract on the caller, `allocate` is either
-        // `alloc::alloc::alloc` or `alloc::alloc::alloc_zeroed`. The above
-        // check ensures their shared safety precondition: that the supplied
-        // layout is not zero-sized type [1].
-        //
-        // [1] Per https://doc.rust-lang.org/1.81.0/std/alloc/trait.GlobalAlloc.html#tymethod.alloc:
-        //
-        //     This function is unsafe because undefined behavior can result if
-        //     the caller does not ensure that layout has non-zero size.
-        let ptr = unsafe { allocate(layout) };
-        match NonNull::new(ptr) {
-            Some(ptr) => ptr,
-            None => return Err(AllocError),
-        }
-    } else {
-        let align = T::LAYOUT.align.get();
 
-        // We use `transmute` instead of an `as` cast since Miri (with strict
-        // provenance enabled) notices and complains that an `as` cast creates a
-        // pointer with no provenance. Miri isn't smart enough to realize that
-        // we're only executing this branch when we're constructing a zero-sized
-        // `Box`, which doesn't require provenance.
-        //
-        // SAFETY: any initialized bit sequence is a bit-valid `*mut u8`. All
-        // bits of a `usize` are initialized.
-        //
-        // `#[allow(unknown_lints)]` is for `integer_to_ptr_transmutes`
-        #[allow(unknown_lints)]
-        #[allow(clippy::useless_transmute, integer_to_ptr_transmutes)]
-        let dangling = unsafe { mem::transmute::<usize, *mut u8>(align) };
-        // SAFETY: `dangling` is constructed from `T::LAYOUT.align`, which is a
-        // `NonZeroUsize`, which is guaranteed to be non-zero.
-        //
-        // `Box<[T]>` does not allocate when `T` is zero-sized or when `len` is
-        // zero, but it does require a non-null dangling pointer for its
-        // allocation.
-        //
-        // FIXME(https://github.com/rust-lang/rust/issues/95228): Use
-        // `std::ptr::without_provenance` once it's stable. That may optimize
-        // better. As written, Rust may assume that this consumes "exposed"
-        // provenance, and thus Rust may have to assume that this may consume
-        // provenance from any pointer whose provenance has been exposed.
-        unsafe { NonNull::new_unchecked(dangling) }
-    };
 
-    let ptr = T::raw_from_ptr_len(ptr, meta);
 
-    // FIXME(#429): Add a "SAFETY" comment and remove this `allow`. Make sure to
-    // include a justification that `ptr.as_ptr()` is validly-aligned in the ZST
-    // case (in which we manually construct a dangling pointer) and to justify
-    // why `Box` is safe to drop (it's because `allocate` uses the system
-    // allocator).
-    #[allow(clippy::undocumented_unsafe_blocks)]
-    Ok(unsafe { alloc::boxed::Box::from_raw(ptr.as_ptr()) })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 mod len_of {
@@ -476,9 +476,9 @@ mod len_of {
 
     impl<T: ?Sized + KnownLayout> Copy for MetadataOf<T> {}
     impl<T: ?Sized + KnownLayout> Clone for MetadataOf<T> {
-        fn clone(&self) -> Self {
-            *self
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+}
     }
 
     impl<T: ?Sized> MetadataOf<T>
@@ -532,43 +532,43 @@ mod len_of {
         ///
         /// The size of an instance of `&T` with the given metadata is not
         /// larger than `isize::MAX`.
-        pub(crate) unsafe fn new_unchecked(meta: T::PointerMetadata) -> Self {
-            // SAFETY: The caller has promised that the size of an instance of
-            // `&T` with the given metadata is not larger than `isize::MAX`.
-            Self { meta, _p: PhantomData }
-        }
+        pub(crate) unsafe fn new_unchecked(meta: T::PointerMetadata) -> Self { unreachable!() 
+
+
+
+}
 
         pub(crate) fn get(&self) -> T::PointerMetadata
         where
             T::PointerMetadata: Copy,
-        {
-            self.meta
-        }
+        { unreachable!() 
+
+}
 
         #[inline]
         pub(crate) fn padding_needed_for(&self) -> usize
         where
             T: KnownLayout<PointerMetadata = usize>,
-        {
-            let trailing_slice_layout = crate::trailing_slice_layout::<T>();
+        { unreachable!() 
 
-            // FIXME(#67): Remove this allow. See NumExt for more details.
-            #[allow(
-                unstable_name_collisions,
-                clippy::incompatible_msrv,
-                clippy::multiple_unsafe_ops_per_block
-            )]
-            // SAFETY: By invariant on `self`, a `&T` with metadata `self.meta`
-            // describes an object of size `<= isize::MAX`. This computes the
-            // size of such a `&T` without any trailing padding, and so neither
-            // the multiplication nor the addition will overflow.
-            let unpadded_size = unsafe {
-                let trailing_size = self.meta.unchecked_mul(trailing_slice_layout.elem_size);
-                trailing_size.unchecked_add(trailing_slice_layout.offset)
-            };
 
-            util::padding_needed_for(unpadded_size, T::LAYOUT.align)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         #[inline(always)]
         pub(crate) fn validate_cast_and_convert_metadata(

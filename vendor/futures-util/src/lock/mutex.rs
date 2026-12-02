@@ -36,15 +36,15 @@ impl<T: ?Sized> fmt::Debug for Mutex<T> {
 }
 
 impl<T> From<T> for Mutex<T> {
-    fn from(t: T) -> Self {
-        Self::new(t)
-    }
+    fn from(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Default> Default for Mutex<T> {
-    fn default() -> Self {
-        Self::new(Default::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 enum Waiter {
@@ -91,9 +91,9 @@ impl<T> Mutex<T> {
     /// let mutex = Mutex::new(0);
     /// assert_eq!(mutex.into_inner(), 0);
     /// ```
-    pub fn into_inner(self) -> T {
-        self.value.into_inner()
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Mutex<T> {
@@ -112,14 +112,14 @@ impl<T: ?Sized> Mutex<T> {
     /// Attempt to acquire the lock immediately.
     ///
     /// If the lock is currently held, this will return `None`.
-    pub fn try_lock_owned(self: &Arc<Self>) -> Option<OwnedMutexGuard<T>> {
-        let old_state = self.state.fetch_or(IS_LOCKED, Ordering::Acquire);
-        if (old_state & IS_LOCKED) == 0 {
-            Some(OwnedMutexGuard { mutex: self.clone() })
-        } else {
-            None
-        }
-    }
+    pub fn try_lock_owned(self: &Arc<Self>) -> Option<OwnedMutexGuard<T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Acquire the lock asynchronously.
     ///
@@ -133,9 +133,9 @@ impl<T: ?Sized> Mutex<T> {
     ///
     /// This method returns a future that will resolve once the lock has been
     /// successfully acquired.
-    pub fn lock_owned(self: Arc<Self>) -> OwnedMutexLockFuture<T> {
-        OwnedMutexLockFuture { mutex: Some(self), wait_key: WAIT_KEY_NONE }
-    }
+    pub fn lock_owned(self: Arc<Self>) -> OwnedMutexLockFuture<T> { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying data.
     ///
@@ -153,11 +153,11 @@ impl<T: ?Sized> Mutex<T> {
     /// assert_eq!(*mutex.lock().await, 10);
     /// # });
     /// ```
-    pub fn get_mut(&mut self) -> &mut T {
-        // We know statically that there are no other references to `self`, so
-        // there's no need to lock the inner mutex.
-        unsafe { &mut *self.value.get() }
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+
+
+}
 
     fn remove_waker(&self, wait_key: usize, wake_another: bool) {
         if wait_key != WAIT_KEY_NONE {
@@ -205,72 +205,72 @@ pub struct OwnedMutexLockFuture<T: ?Sized> {
 }
 
 impl<T: ?Sized> fmt::Debug for OwnedMutexLockFuture<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OwnedMutexLockFuture")
-            .field("was_acquired", &self.mutex.is_none())
-            .field("mutex", &self.mutex)
-            .field(
-                "wait_key",
-                &(if self.wait_key == WAIT_KEY_NONE { None } else { Some(self.wait_key) }),
-            )
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized> FusedFuture for OwnedMutexLockFuture<T> {
-    fn is_terminated(&self) -> bool {
-        self.mutex.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Future for OwnedMutexLockFuture<T> {
     type Output = OwnedMutexGuard<T>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.get_mut();
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        let mutex = this.mutex.as_ref().expect("polled OwnedMutexLockFuture after completion");
 
-        if let Some(lock) = mutex.try_lock_owned() {
-            mutex.remove_waker(this.wait_key, false);
-            this.mutex = None;
-            return Poll::Ready(lock);
-        }
 
-        {
-            let mut waiters = mutex.waiters.lock().unwrap();
-            if this.wait_key == WAIT_KEY_NONE {
-                this.wait_key = waiters.insert(Waiter::Waiting(cx.waker().clone()));
-                if waiters.len() == 1 {
-                    mutex.state.fetch_or(HAS_WAITERS, Ordering::Relaxed); // released by mutex unlock
-                }
-            } else {
-                waiters[this.wait_key].register(cx.waker());
-            }
-        }
 
-        // Ensure that we haven't raced `MutexGuard::drop`'s unlock path by
-        // attempting to acquire the lock again.
-        if let Some(lock) = mutex.try_lock_owned() {
-            mutex.remove_waker(this.wait_key, false);
-            this.mutex = None;
-            return Poll::Ready(lock);
-        }
 
-        Poll::Pending
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized> Drop for OwnedMutexLockFuture<T> {
-    fn drop(&mut self) {
-        if let Some(mutex) = self.mutex.as_ref() {
-            // This future was dropped before it acquired the mutex.
-            //
-            // Remove ourselves from the map, waking up another waiter if we
-            // had been awoken to acquire the lock.
-            mutex.remove_waker(self.wait_key, true);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An RAII guard returned by the `lock_owned` and `try_lock_owned` methods.
@@ -282,31 +282,31 @@ pub struct OwnedMutexGuard<T: ?Sized> {
 }
 
 impl<T: ?Sized + fmt::Debug> fmt::Debug for OwnedMutexGuard<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OwnedMutexGuard")
-            .field("value", &&**self)
-            .field("mutex", &self.mutex)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ?Sized> Drop for OwnedMutexGuard<T> {
-    fn drop(&mut self) {
-        self.mutex.unlock()
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Deref for OwnedMutexGuard<T> {
     type Target = T;
-    fn deref(&self) -> &T {
-        unsafe { &*self.mutex.value.get() }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> DerefMut for OwnedMutexGuard<T> {
-    fn deref_mut(&mut self) -> &mut T {
-        unsafe { &mut *self.mutex.value.get() }
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 /// A future which resolves when the target mutex has been successfully acquired.
@@ -317,22 +317,22 @@ pub struct MutexLockFuture<'a, T: ?Sized> {
 }
 
 impl<T: ?Sized> fmt::Debug for MutexLockFuture<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MutexLockFuture")
-            .field("was_acquired", &self.mutex.is_none())
-            .field("mutex", &self.mutex)
-            .field(
-                "wait_key",
-                &(if self.wait_key == WAIT_KEY_NONE { None } else { Some(self.wait_key) }),
-            )
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized> FusedFuture for MutexLockFuture<'_, T> {
-    fn is_terminated(&self) -> bool {
-        self.mutex.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> Future for MutexLockFuture<'a, T> {
@@ -411,20 +411,20 @@ impl<'a, T: ?Sized> MutexGuard<'a, T> {
     pub fn map<U: ?Sized, F>(this: Self, f: F) -> MappedMutexGuard<'a, T, U>
     where
         F: FnOnce(&mut T) -> &mut U,
-    {
-        let mutex = this.mutex;
-        let value = f(unsafe { &mut *this.mutex.value.get() });
-        // Don't run the `drop` method for MutexGuard. The ownership of the underlying
-        // locked state is being moved to the returned MappedMutexGuard.
-        mem::forget(this);
-        MappedMutexGuard { mutex, value, _marker: PhantomData }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized + fmt::Debug> fmt::Debug for MutexGuard<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MutexGuard").field("value", &&**self).field("mutex", &self.mutex).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Drop for MutexGuard<'_, T> {
@@ -476,42 +476,42 @@ impl<'a, T: ?Sized, U: ?Sized> MappedMutexGuard<'a, T, U> {
     pub fn map<V: ?Sized, F>(this: Self, f: F) -> MappedMutexGuard<'a, T, V>
     where
         F: FnOnce(&mut U) -> &mut V,
-    {
-        let mutex = this.mutex;
-        let value = f(unsafe { &mut *this.value });
-        // Don't run the `drop` method for MappedMutexGuard. The ownership of the underlying
-        // locked state is being moved to the returned MappedMutexGuard.
-        mem::forget(this);
-        MappedMutexGuard { mutex, value, _marker: PhantomData }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized, U: ?Sized + fmt::Debug> fmt::Debug for MappedMutexGuard<'_, T, U> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MappedMutexGuard")
-            .field("value", &&**self)
-            .field("mutex", &self.mutex)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ?Sized, U: ?Sized> Drop for MappedMutexGuard<'_, T, U> {
-    fn drop(&mut self) {
-        self.mutex.unlock()
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized, U: ?Sized> Deref for MappedMutexGuard<'_, T, U> {
     type Target = U;
-    fn deref(&self) -> &U {
-        unsafe { &*self.value }
-    }
+    fn deref(&self) -> &U { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized, U: ?Sized> DerefMut for MappedMutexGuard<'_, T, U> {
-    fn deref_mut(&mut self) -> &mut U {
-        unsafe { &mut *self.value }
-    }
+    fn deref_mut(&mut self) -> &mut U { unreachable!() 
+
+}
 }
 
 // Mutexes can be moved freely between threads and acquired on any thread so long

@@ -292,9 +292,9 @@ where
         'q: 'e,
         A: 'e,
         E: Executor<'c, Database = DB>,
-    {
-        executor.fetch_optional(self).await
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'q, DB, F: Send, A: Send> Execute<'q, DB> for Map<'q, DB, F, A>

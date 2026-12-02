@@ -94,16 +94,16 @@ where
     pub fn random(rng: &mut impl CryptoRngCore) -> Self
     where
         C: CurveArithmetic,
-    {
-        Self {
-            inner: NonZeroScalar::<C>::random(rng).into(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Create a new secret key from a scalar value.
-    pub fn new(scalar: ScalarPrimitive<C>) -> Self {
-        Self { inner: scalar }
-    }
+    pub fn new(scalar: ScalarPrimitive<C>) -> Self { unreachable!() 
+
+}
 
     /// Borrow the inner secret [`ScalarPrimitive`] value.
     ///
@@ -112,9 +112,9 @@ where
     /// This value is key material.
     ///
     /// Please treat it with the care it deserves!
-    pub fn as_scalar_primitive(&self) -> &ScalarPrimitive<C> {
-        &self.inner
-    }
+    pub fn as_scalar_primitive(&self) -> &ScalarPrimitive<C> { unreachable!() 
+
+}
 
     /// Get the secret [`NonZeroScalar`] value for this key.
     ///
@@ -127,30 +127,30 @@ where
     pub fn to_nonzero_scalar(&self) -> NonZeroScalar<C>
     where
         C: CurveArithmetic,
-    {
-        self.into()
-    }
+    { unreachable!() 
+
+}
 
     /// Get the [`PublicKey`] which corresponds to this secret key
     #[cfg(feature = "arithmetic")]
     pub fn public_key(&self) -> PublicKey<C>
     where
         C: CurveArithmetic,
-    {
-        PublicKey::from_secret_scalar(&self.to_nonzero_scalar())
-    }
+    { unreachable!() 
+
+}
 
     /// Deserialize secret key from an encoded secret scalar.
-    pub fn from_bytes(bytes: &FieldBytes<C>) -> Result<Self> {
-        let inner: ScalarPrimitive<C> =
-            Option::from(ScalarPrimitive::from_bytes(bytes)).ok_or(Error)?;
+    pub fn from_bytes(bytes: &FieldBytes<C>) -> Result<Self> { unreachable!() 
 
-        if inner.is_zero().into() {
-            return Err(Error);
-        }
 
-        Ok(Self { inner })
-    }
+
+
+
+
+
+
+}
 
     /// Deserialize secret key from an encoded secret scalar passed as a byte slice.
     ///
@@ -158,23 +158,23 @@ where
     /// bytes in length.
     ///
     /// Byte slices shorter than the field size are handled by zero padding the input.
-    pub fn from_slice(slice: &[u8]) -> Result<Self> {
-        if slice.len() == C::FieldBytesSize::USIZE {
-            Self::from_bytes(FieldBytes::<C>::from_slice(slice))
-        } else if (Self::MIN_SIZE..C::FieldBytesSize::USIZE).contains(&slice.len()) {
-            let mut bytes = Zeroizing::new(FieldBytes::<C>::default());
-            let offset = C::FieldBytesSize::USIZE.saturating_sub(slice.len());
-            bytes[offset..].copy_from_slice(slice);
-            Self::from_bytes(&bytes)
-        } else {
-            Err(Error)
-        }
-    }
+    pub fn from_slice(slice: &[u8]) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize raw secret scalar as a big endian integer.
-    pub fn to_bytes(&self) -> FieldBytes<C> {
-        self.inner.to_bytes()
-    }
+    pub fn to_bytes(&self) -> FieldBytes<C> { unreachable!() 
+
+}
 
     /// Deserialize secret key encoded in the SEC1 ASN.1 DER `ECPrivateKey` format.
     #[cfg(feature = "sec1")]
@@ -182,11 +182,11 @@ where
     where
         C: Curve + ValidatePublicKey,
         FieldBytesSize<C>: ModulusSize,
-    {
-        sec1::EcPrivateKey::try_from(der_bytes)?
-            .try_into()
-            .map_err(|_| Error)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Serialize secret key in the SEC1 ASN.1 DER `ECPrivateKey` format.
     #[cfg(all(feature = "alloc", feature = "arithmetic", feature = "sec1"))]
@@ -195,21 +195,21 @@ where
         C: CurveArithmetic,
         AffinePoint<C>: FromEncodedPoint<C> + ToEncodedPoint<C>,
         FieldBytesSize<C>: ModulusSize,
-    {
-        let private_key_bytes = Zeroizing::new(self.to_bytes());
-        let public_key_bytes = self.public_key().to_encoded_point(false);
+    { unreachable!() 
 
-        let ec_private_key = Zeroizing::new(
-            sec1::EcPrivateKey {
-                private_key: &private_key_bytes,
-                parameters: None,
-                public_key: Some(public_key_bytes.as_bytes()),
-            }
-            .to_der()?,
-        );
 
-        Ok(ec_private_key)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse [`SecretKey`] from PEM-encoded SEC1 `ECPrivateKey` format.
     ///
@@ -223,15 +223,15 @@ where
     where
         C: Curve + ValidatePublicKey,
         FieldBytesSize<C>: ModulusSize,
-    {
-        let (label, der_bytes) = pem::decode_vec(s.as_bytes()).map_err(|_| Error)?;
+    { unreachable!() 
 
-        if label != sec1::EcPrivateKey::PEM_LABEL {
-            return Err(Error);
-        }
 
-        Self::from_sec1_der(&der_bytes).map_err(|_| Error)
-    }
+
+
+
+
+
+}
 
     /// Serialize private key as self-zeroizing PEM-encoded SEC1 `ECPrivateKey`
     /// with the given [`pem::LineEnding`].
@@ -243,15 +243,15 @@ where
         C: CurveArithmetic,
         AffinePoint<C>: FromEncodedPoint<C> + ToEncodedPoint<C>,
         FieldBytesSize<C>: ModulusSize,
-    {
-        self.to_sec1_der()
-            .ok()
-            .and_then(|der| {
-                pem::encode_string(sec1::EcPrivateKey::PEM_LABEL, line_ending, &der).ok()
-            })
-            .map(Zeroizing::new)
-            .ok_or(Error)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Parse a [`JwkEcKey`] JSON Web Key (JWK) into a [`SecretKey`].
     #[cfg(feature = "jwk")]
@@ -259,9 +259,9 @@ where
     where
         C: JwkParameters + ValidatePublicKey,
         FieldBytesSize<C>: ModulusSize,
-    {
-        Self::try_from(jwk)
-    }
+    { unreachable!() 
+
+}
 
     /// Parse a string containing a JSON Web Key (JWK) into a [`SecretKey`].
     #[cfg(feature = "jwk")]
@@ -269,9 +269,9 @@ where
     where
         C: JwkParameters + ValidatePublicKey,
         FieldBytesSize<C>: ModulusSize,
-    {
-        jwk.parse::<JwkEcKey>().and_then(|jwk| Self::from_jwk(&jwk))
-    }
+    { unreachable!() 
+
+}
 
     /// Serialize this secret key as [`JwkEcKey`] JSON Web Key (JWK).
     #[cfg(all(feature = "arithmetic", feature = "jwk"))]
@@ -280,9 +280,9 @@ where
         C: CurveArithmetic + JwkParameters,
         AffinePoint<C>: FromEncodedPoint<C> + ToEncodedPoint<C>,
         FieldBytesSize<C>: ModulusSize,
-    {
-        self.into()
-    }
+    { unreachable!() 
+
+}
 
     /// Serialize this secret key as JSON Web Key (JWK) string.
     #[cfg(all(feature = "arithmetic", feature = "jwk"))]
@@ -291,28 +291,28 @@ where
         C: CurveArithmetic + JwkParameters,
         AffinePoint<C>: FromEncodedPoint<C> + ToEncodedPoint<C>,
         FieldBytesSize<C>: ModulusSize,
-    {
-        Zeroizing::new(self.to_jwk().to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<C> ConstantTimeEq for SecretKey<C>
 where
     C: Curve,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.inner.ct_eq(&other.inner)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> Debug for SecretKey<C>
 where
     C: Curve,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct(core::any::type_name::<Self>())
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<C> ZeroizeOnDrop for SecretKey<C> where C: Curve {}
@@ -321,9 +321,9 @@ impl<C> Drop for SecretKey<C>
 where
     C: Curve,
 {
-    fn drop(&mut self) {
-        self.inner.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl<C: Curve> Eq for SecretKey<C> {}
@@ -332,9 +332,9 @@ impl<C> PartialEq for SecretKey<C>
 where
     C: Curve,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -345,22 +345,22 @@ where
 {
     type Error = der::Error;
 
-    fn try_from(sec1_private_key: sec1::EcPrivateKey<'_>) -> der::Result<Self> {
-        let secret_key = Self::from_slice(sec1_private_key.private_key)
-            .map_err(|_| der::Tag::Sequence.value_error())?;
+    fn try_from(sec1_private_key: sec1::EcPrivateKey<'_>) -> der::Result<Self> { unreachable!() 
 
-        // TODO(tarcieri): validate `sec1_private_key.params`?
-        if let Some(pk_bytes) = sec1_private_key.public_key {
-            let pk = EncodedPoint::<C>::from_bytes(pk_bytes)
-                .map_err(|_| der::Tag::BitString.value_error())?;
 
-            if C::validate_public_key(&secret_key, &pk).is_err() {
-                return Err(der::Tag::BitString.value_error());
-            }
-        }
 
-        Ok(secret_key)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arithmetic")]
@@ -368,9 +368,9 @@ impl<C> From<NonZeroScalar<C>> for SecretKey<C>
 where
     C: CurveArithmetic,
 {
-    fn from(scalar: NonZeroScalar<C>) -> SecretKey<C> {
-        SecretKey::from(&scalar)
-    }
+    fn from(scalar: NonZeroScalar<C>) -> SecretKey<C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arithmetic")]
@@ -378,9 +378,9 @@ impl<C> From<&NonZeroScalar<C>> for SecretKey<C>
 where
     C: CurveArithmetic,
 {
-    fn from(scalar: &NonZeroScalar<C>) -> SecretKey<C> {
-        SecretKey {
-            inner: scalar.into(),
-        }
-    }
+    fn from(scalar: &NonZeroScalar<C>) -> SecretKey<C> { unreachable!() 
+
+
+
+}
 }

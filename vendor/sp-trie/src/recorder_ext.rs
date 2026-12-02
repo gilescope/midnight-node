@@ -32,16 +32,16 @@ where
 	fn into_set(self) -> BTreeSet<Vec<u8>>;
 
 	/// Convert the recorder into a `RawStorageProof`, avoiding duplicate nodes.
-	fn into_raw_storage_proof(self) -> RawStorageProof {
-		// The recorder may record the same trie node multiple times,
-		// and we don't want duplicate nodes in our proofs
-		// => let's deduplicate it by collecting to a BTreeSet first
-		self.into_set().into_iter().collect()
-	}
+	fn into_raw_storage_proof(self) -> RawStorageProof { unreachable!() 
+
+
+
+
+}
 }
 
 impl<L: TrieLayout> RecorderExt<L> for Recorder<L> {
-	fn into_set(mut self) -> BTreeSet<Vec<u8>> {
-		self.drain().into_iter().map(|record| record.data).collect::<BTreeSet<_>>()
-	}
+	fn into_set(mut self) -> BTreeSet<Vec<u8>> { unreachable!() 
+
+}
 }

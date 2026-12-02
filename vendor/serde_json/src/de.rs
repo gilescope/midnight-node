@@ -86,9 +86,9 @@ where
 
 impl<'a> Deserializer<read::SliceRead<'a>> {
     /// Creates a JSON deserializer from a `&[u8]`.
-    pub fn from_slice(bytes: &'a [u8]) -> Self {
-        Deserializer::new(read::SliceRead::new(bytes))
-    }
+    pub fn from_slice(bytes: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Deserializer<read::StrRead<'a>> {
@@ -212,9 +212,9 @@ impl<'de, R: Read<'de>> Deserializer<R> {
     /// ```
     #[cfg(feature = "unbounded_depth")]
     #[cfg_attr(docsrs, doc(cfg(feature = "unbounded_depth")))]
-    pub fn disable_recursion_limit(&mut self) {
-        self.disable_recursion_limit = true;
-    }
+    pub fn disable_recursion_limit(&mut self) { unreachable!() 
+
+}
 
     pub(crate) fn peek(&mut self) -> Result<Option<u8>> {
         self.read.peek()
@@ -346,12 +346,12 @@ impl<'de, R: Read<'de>> Deserializer<R> {
     pub(crate) fn do_deserialize_f32<'any, V>(&mut self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'any>,
-    {
-        self.single_precision = true;
-        let val = self.deserialize_number(visitor);
-        self.single_precision = false;
-        val
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn do_deserialize_i128<'any, V>(&mut self, visitor: V) -> Result<V::Value>
     where
@@ -621,19 +621,19 @@ impl<'de, R: Read<'de>> Deserializer<R> {
     }
 
     #[cfg(feature = "float_roundtrip")]
-    fn f64_from_parts(&mut self, positive: bool, significand: u64, exponent: i32) -> Result<f64> {
-        let f = if self.single_precision {
-            lexical::parse_concise_float::<f32>(significand, exponent) as f64
-        } else {
-            lexical::parse_concise_float::<f64>(significand, exponent)
-        };
+    fn f64_from_parts(&mut self, positive: bool, significand: u64, exponent: i32) -> Result<f64> { unreachable!() 
 
-        if f.is_infinite() {
-            Err(self.error(ErrorCode::NumberOutOfRange))
-        } else {
-            Ok(if positive { f } else { -f })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "float_roundtrip"))]
     fn f64_from_parts(
@@ -674,42 +674,42 @@ impl<'de, R: Read<'de>> Deserializer<R> {
     #[cfg(feature = "float_roundtrip")]
     #[cold]
     #[inline(never)]
-    fn parse_long_integer(&mut self, positive: bool, partial_significand: u64) -> Result<f64> {
-        // To deserialize floats we'll first push the integer and fraction
-        // parts, both as byte strings, into the scratch buffer and then feed
-        // both slices to lexical's parser. For example if the input is
-        // `12.34e5` we'll push b"1234" into scratch and then pass b"12" and
-        // b"34" to lexical. `integer_end` will be used to track where to split
-        // the scratch buffer.
-        //
-        // Note that lexical expects the integer part to contain *no* leading
-        // zeroes and the fraction part to contain *no* trailing zeroes. The
-        // first requirement is already handled by the integer parsing logic.
-        // The second requirement will be enforced just before passing the
-        // slices to lexical in f64_long_from_parts.
-        self.scratch.clear();
-        self.scratch
-            .extend_from_slice(itoa::Buffer::new().format(partial_significand).as_bytes());
+    fn parse_long_integer(&mut self, positive: bool, partial_significand: u64) -> Result<f64> { unreachable!() 
 
-        loop {
-            match tri!(self.peek_or_null()) {
-                c @ b'0'..=b'9' => {
-                    self.scratch.push(c);
-                    self.eat_char();
-                }
-                b'.' => {
-                    self.eat_char();
-                    return self.parse_long_decimal(positive, self.scratch.len());
-                }
-                b'e' | b'E' => {
-                    return self.parse_long_exponent(positive, self.scratch.len());
-                }
-                _ => {
-                    return self.f64_long_from_parts(positive, self.scratch.len(), 0);
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "float_roundtrip"))]
     #[cold]
@@ -739,74 +739,74 @@ impl<'de, R: Read<'de>> Deserializer<R> {
 
     #[cfg(feature = "float_roundtrip")]
     #[cold]
-    fn parse_long_decimal(&mut self, positive: bool, integer_end: usize) -> Result<f64> {
-        let mut at_least_one_digit = integer_end < self.scratch.len();
-        while let c @ b'0'..=b'9' = tri!(self.peek_or_null()) {
-            self.scratch.push(c);
-            self.eat_char();
-            at_least_one_digit = true;
-        }
+    fn parse_long_decimal(&mut self, positive: bool, integer_end: usize) -> Result<f64> { unreachable!() 
 
-        if !at_least_one_digit {
-            match tri!(self.peek()) {
-                Some(_) => return Err(self.peek_error(ErrorCode::InvalidNumber)),
-                None => return Err(self.peek_error(ErrorCode::EofWhileParsingValue)),
-            }
-        }
 
-        match tri!(self.peek_or_null()) {
-            b'e' | b'E' => self.parse_long_exponent(positive, integer_end),
-            _ => self.f64_long_from_parts(positive, integer_end, 0),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "float_roundtrip")]
-    fn parse_long_exponent(&mut self, positive: bool, integer_end: usize) -> Result<f64> {
-        self.eat_char();
+    fn parse_long_exponent(&mut self, positive: bool, integer_end: usize) -> Result<f64> { unreachable!() 
 
-        let positive_exp = match tri!(self.peek_or_null()) {
-            b'+' => {
-                self.eat_char();
-                true
-            }
-            b'-' => {
-                self.eat_char();
-                false
-            }
-            _ => true,
-        };
 
-        let next = match tri!(self.next_char()) {
-            Some(b) => b,
-            None => {
-                return Err(self.error(ErrorCode::EofWhileParsingValue));
-            }
-        };
 
-        // Make sure a digit follows the exponent place.
-        let mut exp = match next {
-            c @ b'0'..=b'9' => (c - b'0') as i32,
-            _ => {
-                return Err(self.error(ErrorCode::InvalidNumber));
-            }
-        };
 
-        while let c @ b'0'..=b'9' = tri!(self.peek_or_null()) {
-            self.eat_char();
-            let digit = (c - b'0') as i32;
 
-            if overflow!(exp * 10 + digit, i32::MAX) {
-                let zero_significand = self.scratch.iter().all(|&digit| digit == b'0');
-                return self.parse_exponent_overflow(positive, zero_significand, positive_exp);
-            }
 
-            exp = exp * 10 + digit;
-        }
 
-        let final_exp = if positive_exp { exp } else { -exp };
 
-        self.f64_long_from_parts(positive, integer_end, final_exp)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // This cold code should not be inlined into the middle of the hot
     // decimal-parsing loop above.
@@ -818,18 +818,18 @@ impl<'de, R: Read<'de>> Deserializer<R> {
         positive: bool,
         significand: u64,
         exponent: i32,
-    ) -> Result<f64> {
-        let mut buffer = itoa::Buffer::new();
-        let significand = buffer.format(significand);
-        let fraction_digits = -exponent as usize;
-        self.scratch.clear();
-        if let Some(zeros) = fraction_digits.checked_sub(significand.len() + 1) {
-            self.scratch.extend(iter::repeat(b'0').take(zeros + 1));
-        }
-        self.scratch.extend_from_slice(significand.as_bytes());
-        let integer_end = self.scratch.len() - fraction_digits;
-        self.parse_long_decimal(positive, integer_end)
-    }
+    ) -> Result<f64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "float_roundtrip"))]
     #[cold]
@@ -879,22 +879,22 @@ impl<'de, R: Read<'de>> Deserializer<R> {
         positive: bool,
         integer_end: usize,
         exponent: i32,
-    ) -> Result<f64> {
-        let integer = &self.scratch[..integer_end];
-        let fraction = &self.scratch[integer_end..];
+    ) -> Result<f64> { unreachable!() 
 
-        let f = if self.single_precision {
-            lexical::parse_truncated_float::<f32>(integer, fraction, exponent) as f64
-        } else {
-            lexical::parse_truncated_float::<f64>(integer, fraction, exponent)
-        };
 
-        if f.is_infinite() {
-            Err(self.error(ErrorCode::NumberOutOfRange))
-        } else {
-            Ok(if positive { f } else { -f })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_any_signed_number(&mut self) -> Result<ParserNumber> {
         let peek = match tri!(self.peek()) {
@@ -1517,9 +1517,9 @@ impl<'de, R: Read<'de>> de::Deserializer<'de> for &mut Deserializer<R> {
     fn deserialize_char<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_str(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_str<V>(self, visitor: V) -> Result<V::Value>
     where
@@ -1781,9 +1781,9 @@ impl<'de, R: Read<'de>> de::Deserializer<'de> for &mut Deserializer<R> {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value>
     where
@@ -2075,9 +2075,9 @@ impl<'de, 'a, R: Read<'de> + 'a> de::VariantAccess<'de> for VariantAccess<'a, R>
     fn tuple_variant<V>(self, _len: usize, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        de::Deserializer::deserialize_seq(self.de, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn struct_variant<V>(self, fields: &'static [&'static str], visitor: V) -> Result<V::Value>
     where
@@ -2130,12 +2130,12 @@ impl<'de, 'a, R: Read<'de> + 'a> de::VariantAccess<'de> for UnitVariantAccess<'a
     fn tuple_variant<V>(self, _len: usize, _visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        Err(de::Error::invalid_type(
-            Unexpected::UnitVariant,
-            &"tuple variant",
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn struct_variant<V>(self, _fields: &'static [&'static str], _visitor: V) -> Result<V::Value>
     where
@@ -2233,46 +2233,46 @@ where
     fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.de.eat_char();
+    { unreachable!() 
 
-        let peek = match tri!(self.de.next_char()) {
-            Some(b) => b,
-            None => {
-                return Err(self.de.peek_error(ErrorCode::EofWhileParsingValue));
-            }
-        };
 
-        let value = match peek {
-            b't' => {
-                tri!(self.de.parse_ident(b"rue\""));
-                visitor.visit_bool(true)
-            }
-            b'f' => {
-                tri!(self.de.parse_ident(b"alse\""));
-                visitor.visit_bool(false)
-            }
-            _ => {
-                self.de.scratch.clear();
-                let s = tri!(self.de.read.parse_str(&mut self.de.scratch));
-                Err(de::Error::invalid_type(Unexpected::Str(&s), &visitor))
-            }
-        };
 
-        match value {
-            Ok(value) => Ok(value),
-            Err(err) => Err(self.de.fix_position(err)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        // Map keys cannot be null.
-        visitor.visit_some(self)
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline]
     fn deserialize_newtype_struct<V>(self, name: &'static str, visitor: V) -> Result<V::Value>
@@ -2299,25 +2299,25 @@ where
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.de.deserialize_enum(name, variants, visitor)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.de.deserialize_bytes(visitor)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.de.deserialize_bytes(visitor)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         char str string unit unit_struct seq tuple tuple_struct map struct
@@ -2369,16 +2369,16 @@ where
     ///   - Deserializer::from_str(...).into_iter()
     ///   - Deserializer::from_slice(...).into_iter()
     ///   - Deserializer::from_reader(...).into_iter()
-    pub fn new(read: R) -> Self {
-        let offset = read.byte_offset();
-        StreamDeserializer {
-            de: Deserializer::new(read),
-            offset,
-            failed: false,
-            output: PhantomData,
-            lifetime: PhantomData,
-        }
-    }
+    pub fn new(read: R) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the number of bytes so far deserialized into a successful `T`.
     ///

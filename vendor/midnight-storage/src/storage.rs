@@ -798,13 +798,13 @@ impl<V: Storable<D>, D: DB> Array<V, D> {
     }
 
     /// Generates a new [Array] from a value slice
-    pub fn new_from_slice(values: &[V]) -> Self {
-        let mut array = Array::<V, D>::new();
-        for v in values.iter() {
-            array = array.push(v.clone());
-        }
-        array
-    }
+    pub fn new_from_slice(values: &[V]) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Number of elements in Array.
     ///
@@ -1168,11 +1168,11 @@ impl Deserializable for BigEndianU64 {
     fn deserialize(
         reader: &mut impl std::io::Read,
         _recursion_depth: u32,
-    ) -> std::io::Result<Self> {
-        let mut buf = [0u8; 8];
-        reader.read_exact(&mut buf[..])?;
-        Ok(BigEndianU64(u64::from_be_bytes(buf)))
-    }
+    ) -> std::io::Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 /// A mapping from `Timestamp`s to values
@@ -1218,9 +1218,9 @@ impl<V: Container<D> + Debug + Storable<D> + Serializable, D: DB> Debug for Time
 where
     <V as Container<D>>::Item: Serializable,
 {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        self.time_map.fmt(f)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C: Container<D> + Debug + Storable<D> + Serializable, D: DB> Default for TimeFilterMap<C, D>
@@ -1918,36 +1918,36 @@ enum Decodable<T> {
 }
 
 impl<T, E> From<Result<T, E>> for Decodable<T> {
-    fn from(value: Result<T, E>) -> Self {
-        match value {
-            Ok(v) => Decodable::Yes(v),
-            Err(_) => Decodable::No,
-        }
-    }
+    fn from(value: Result<T, E>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Debug> Debug for Decodable<T> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Decodable::Yes(v) => v.fmt(f),
-            Decodable::No => write!(f, "!decode error!"),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K: Deserializable + Debug, V: Storable<D> + Debug, D: DB, A: Storable<D> + Annotation<V>> Debug
     for Map<K, V, D, A>
 {
-    fn fmt(&self, formatter: &mut Formatter) -> std::fmt::Result {
-        formatter
-            .debug_map()
-            .entries(
-                self.mpt
-                    .iter()
-                    .map(|(k, v)| (Decodable::from(from_nibbles::<K>(&k)), v)),
-            )
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut Formatter) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // TODO: remove and use clones at IntoIter callsite

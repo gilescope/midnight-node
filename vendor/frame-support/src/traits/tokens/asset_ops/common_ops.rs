@@ -32,13 +32,13 @@ where
 	S: CreateStrategy,
 	Op: Create<S>,
 {
-	fn create(strategy: CheckOrigin<O, S>) -> Result<S::Success, DispatchError> {
-		let CheckOrigin(origin, inner) = strategy;
+	fn create(strategy: CheckOrigin<O, S>) -> Result<S::Success, DispatchError> { unreachable!() 
 
-		E::ensure_origin(origin, &inner)?;
 
-		Op::create(inner)
-	}
+
+
+
+}
 }
 impl<E, Op: AssetDefinition> AssetDefinition for UseEnsuredOrigin<E, Op> {
 	type Id = Op::Id;
@@ -53,13 +53,13 @@ where
 		id: &Self::Id,
 		strategy: CheckOrigin<O, S>,
 		update_value: S::UpdateValue<'_>,
-	) -> Result<S::Success, DispatchError> {
-		let CheckOrigin(origin, inner) = strategy;
+	) -> Result<S::Success, DispatchError> { unreachable!() 
 
-		E::ensure_origin(origin, &inner)?;
 
-		Op::update(id, inner, update_value)
-	}
+
+
+
+}
 }
 impl<O, E, S, Op> Destroy<CheckOrigin<O, S>> for UseEnsuredOrigin<E, Op>
 where
@@ -67,13 +67,13 @@ where
 	S: DestroyStrategy,
 	Op: Destroy<S>,
 {
-	fn destroy(id: &Self::Id, strategy: CheckOrigin<O, S>) -> Result<S::Success, DispatchError> {
-		let CheckOrigin(origin, inner) = strategy;
+	fn destroy(id: &Self::Id, strategy: CheckOrigin<O, S>) -> Result<S::Success, DispatchError> { unreachable!() 
 
-		E::ensure_origin(origin, &inner)?;
 
-		Op::destroy(id, inner)
-	}
+
+
+
+}
 }
 impl<O, E, S, Op> Stash<CheckOrigin<O, S>> for UseEnsuredOrigin<E, Op>
 where
@@ -81,13 +81,13 @@ where
 	S: StashStrategy,
 	Op: Stash<S>,
 {
-	fn stash(id: &Self::Id, strategy: CheckOrigin<O, S>) -> Result<S::Success, DispatchError> {
-		let CheckOrigin(origin, inner) = strategy;
+	fn stash(id: &Self::Id, strategy: CheckOrigin<O, S>) -> Result<S::Success, DispatchError> { unreachable!() 
 
-		E::ensure_origin(origin, &inner)?;
 
-		Op::stash(id, inner)
-	}
+
+
+
+}
 }
 impl<O, E, S, Op> Restore<CheckOrigin<O, S>> for UseEnsuredOrigin<E, Op>
 where
@@ -95,13 +95,13 @@ where
 	S: RestoreStrategy,
 	Op: Restore<S>,
 {
-	fn restore(id: &Self::Id, strategy: CheckOrigin<O, S>) -> Result<S::Success, DispatchError> {
-		let CheckOrigin(origin, inner) = strategy;
+	fn restore(id: &Self::Id, strategy: CheckOrigin<O, S>) -> Result<S::Success, DispatchError> { unreachable!() 
 
-		E::ensure_origin(origin, &inner)?;
 
-		Op::restore(id, inner)
-	}
+
+
+
+}
 }
 
 /// The `MapId` is an adapter that implements all the asset ops implemented by the `Op`.
@@ -117,12 +117,12 @@ where
 {
 	fn create(
 		id_assignment: DeriveAndReportId<IdA, ReportedId>,
-	) -> Result<ReportedId, DispatchError> {
-		let id_a = id_assignment.params;
-		let id_b = M::convert(id_a)?;
+	) -> Result<ReportedId, DispatchError> { unreachable!() 
 
-		CreateOp::create(DeriveAndReportId::from(id_b))
-	}
+
+
+
+}
 }
 impl<Config, IdA, IdB, ReportedId, M, CreateOp>
 	Create<WithConfig<Config, DeriveAndReportId<IdA, ReportedId>>> for MapId<IdA, IdB, M, CreateOp>
@@ -133,13 +133,13 @@ where
 {
 	fn create(
 		strategy: WithConfig<Config, DeriveAndReportId<IdA, ReportedId>>,
-	) -> Result<ReportedId, DispatchError> {
-		let WithConfig { config, extra: id_assignment } = strategy;
-		let id_a = id_assignment.params;
-		let id_b = M::convert(id_a)?;
+	) -> Result<ReportedId, DispatchError> { unreachable!() 
 
-		CreateOp::create(WithConfig::new(config, DeriveAndReportId::from(id_b)))
-	}
+
+
+
+
+}
 }
 impl<Id, M: Convert<Id, Result<Op::Id, DispatchError>>, Op: AssetDefinition> AssetDefinition
 	for MapId<Id, Op::Id, M, Op>
@@ -153,11 +153,11 @@ where
 	Op: Inspect<S>,
 	Self::Id: Clone,
 {
-	fn inspect(id: &Self::Id, strategy: S) -> Result<S::Value, DispatchError> {
-		let id = M::convert(id.clone())?;
+	fn inspect(id: &Self::Id, strategy: S) -> Result<S::Value, DispatchError> { unreachable!() 
 
-		Op::inspect(&id, strategy)
-	}
+
+
+}
 }
 impl<Id, M, S, Op> Update<S> for MapId<Id, Op::Id, M, Op>
 where
@@ -170,11 +170,11 @@ where
 		id: &Self::Id,
 		strategy: S,
 		update_value: S::UpdateValue<'_>,
-	) -> Result<S::Success, DispatchError> {
-		let id = M::convert(id.clone())?;
+	) -> Result<S::Success, DispatchError> { unreachable!() 
 
-		Op::update(&id, strategy, update_value)
-	}
+
+
+}
 }
 impl<Id, M, S, Op> Destroy<S> for MapId<Id, Op::Id, M, Op>
 where
@@ -183,11 +183,11 @@ where
 	Op: Destroy<S>,
 	Self::Id: Clone,
 {
-	fn destroy(id: &Self::Id, strategy: S) -> Result<S::Success, DispatchError> {
-		let id = M::convert(id.clone())?;
+	fn destroy(id: &Self::Id, strategy: S) -> Result<S::Success, DispatchError> { unreachable!() 
 
-		Op::destroy(&id, strategy)
-	}
+
+
+}
 }
 impl<Id, M, S, Op> Stash<S> for MapId<Id, Op::Id, M, Op>
 where
@@ -196,11 +196,11 @@ where
 	Op: Stash<S>,
 	Self::Id: Clone,
 {
-	fn stash(id: &Self::Id, strategy: S) -> Result<S::Success, DispatchError> {
-		let id = M::convert(id.clone())?;
+	fn stash(id: &Self::Id, strategy: S) -> Result<S::Success, DispatchError> { unreachable!() 
 
-		Op::stash(&id, strategy)
-	}
+
+
+}
 }
 impl<Id, M, S, Op> Restore<S> for MapId<Id, Op::Id, M, Op>
 where
@@ -209,11 +209,11 @@ where
 	Op: Restore<S>,
 	Self::Id: Clone,
 {
-	fn restore(id: &Self::Id, strategy: S) -> Result<S::Success, DispatchError> {
-		let id = M::convert(id.clone())?;
+	fn restore(id: &Self::Id, strategy: S) -> Result<S::Success, DispatchError> { unreachable!() 
 
-		Op::restore(&id, strategy)
-	}
+
+
+}
 }
 
 /// The `CombinedAssetOps` is a tool for combining
@@ -240,9 +240,9 @@ where
 	UpdateOp: AssetDefinition<Id = RestoreOp::Id>,
 	StashOp: AssetDefinition<Id = RestoreOp::Id>,
 {
-	fn restore(id: &Self::Id, strategy: Strategy) -> Result<Strategy::Success, DispatchError> {
-		RestoreOp::restore(id, strategy)
-	}
+	fn restore(id: &Self::Id, strategy: Strategy) -> Result<Strategy::Success, DispatchError> { unreachable!() 
+
+}
 }
 impl<Strategy, RestoreOp, UpdateOp, StashOp> Update<Strategy>
 	for CombinedAssetOps<RestoreOp, UpdateOp, StashOp>
@@ -257,9 +257,9 @@ where
 		id: &Self::Id,
 		strategy: Strategy,
 		update: Strategy::UpdateValue<'_>,
-	) -> Result<Strategy::Success, DispatchError> {
-		UpdateOp::update(id, strategy, update)
-	}
+	) -> Result<Strategy::Success, DispatchError> { unreachable!() 
+
+}
 }
 impl<Strategy, RestoreOp, UpdateOp, StashOp> Stash<Strategy>
 	for CombinedAssetOps<RestoreOp, UpdateOp, StashOp>
@@ -270,9 +270,9 @@ where
 	UpdateOp: AssetDefinition<Id = RestoreOp::Id>,
 	StashOp: AssetDefinition<Id = RestoreOp::Id>,
 {
-	fn stash(id: &Self::Id, strategy: Strategy) -> Result<Strategy::Success, DispatchError> {
-		StashOp::stash(id, strategy)
-	}
+	fn stash(id: &Self::Id, strategy: Strategy) -> Result<Strategy::Success, DispatchError> { unreachable!() 
+
+}
 }
 
 /// The `StashAccountAssetOps` adds the `Stash` and `Restore` implementations to an NFT
@@ -297,9 +297,9 @@ where
 		id: &Self::Id,
 		strategy: ChangeOwnerFrom<StashAccount::Type>,
 		update: &StashAccount::Type,
-	) -> DispatchResult {
-		UpdateOp::update(id, strategy, update)
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 }
 impl<StashAccount, UpdateOp> Restore<WithConfig<ConfigValue<Owner<StashAccount::Type>>>>
 	for StashAccountAssetOps<StashAccount, UpdateOp>
@@ -311,11 +311,11 @@ where
 	fn restore(
 		id: &Self::Id,
 		strategy: WithConfig<ConfigValue<Owner<StashAccount::Type>>>,
-	) -> DispatchResult {
-		let WithConfig { config: ConfigValue(beneficiary), .. } = strategy;
+	) -> DispatchResult { unreachable!() 
 
-		UpdateOp::update(id, ChangeOwnerFrom::check(StashAccount::get()), &beneficiary)
-	}
+
+
+}
 }
 impl<StashAccount, UpdateOp> Stash<IfOwnedBy<StashAccount::Type>>
 	for StashAccountAssetOps<StashAccount, UpdateOp>
@@ -324,11 +324,11 @@ where
 	StashAccount::Type: 'static,
 	UpdateOp: Update<ChangeOwnerFrom<StashAccount::Type>>,
 {
-	fn stash(id: &Self::Id, strategy: IfOwnedBy<StashAccount::Type>) -> DispatchResult {
-		let CheckState(check_owner, ..) = strategy;
+	fn stash(id: &Self::Id, strategy: IfOwnedBy<StashAccount::Type>) -> DispatchResult { unreachable!() 
 
-		UpdateOp::update(id, ChangeOwnerFrom::check(check_owner), &StashAccount::get())
-	}
+
+
+}
 }
 
 /// Unique instance operations that always fail.
@@ -339,12 +339,12 @@ impl<Id> AssetDefinition for DisabledOps<Id> {
 	type Id = Id;
 }
 impl<Id, S: CreateStrategy> Create<S> for DisabledOps<Id> {
-	fn create(_strategy: S) -> Result<S::Success, DispatchError> {
-		Err(DispatchError::Other("Disabled"))
-	}
+	fn create(_strategy: S) -> Result<S::Success, DispatchError> { unreachable!() 
+
+}
 }
 impl<Id, S: DestroyStrategy> Destroy<S> for DisabledOps<Id> {
-	fn destroy(_id: &Self::Id, _strategy: S) -> Result<S::Success, DispatchError> {
-		Err(DispatchError::Other("Disabled"))
-	}
+	fn destroy(_id: &Self::Id, _strategy: S) -> Result<S::Success, DispatchError> { unreachable!() 
+
+}
 }

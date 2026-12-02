@@ -37,38 +37,38 @@ impl<'a> Dir<'a> {
     }
 
     /// Recursively search for a [`DirEntry`] with a particular path.
-    pub fn get_entry<S: AsRef<Path>>(&self, path: S) -> Option<&'a DirEntry<'a>> {
-        let path = path.as_ref();
+    pub fn get_entry<S: AsRef<Path>>(&self, path: S) -> Option<&'a DirEntry<'a>> { unreachable!() 
 
-        for entry in self.entries() {
-            if entry.path() == path {
-                return Some(entry);
-            }
 
-            if let DirEntry::Dir(d) = entry {
-                if let Some(nested) = d.get_entry(path) {
-                    return Some(nested);
-                }
-            }
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Look up a file by name.
-    pub fn get_file<S: AsRef<Path>>(&self, path: S) -> Option<&'a File<'a>> {
-        self.get_entry(path).and_then(DirEntry::as_file)
-    }
+    pub fn get_file<S: AsRef<Path>>(&self, path: S) -> Option<&'a File<'a>> { unreachable!() 
+
+}
 
     /// Look up a dir by name.
-    pub fn get_dir<S: AsRef<Path>>(&self, path: S) -> Option<&'a Dir<'a>> {
-        self.get_entry(path).and_then(DirEntry::as_dir)
-    }
+    pub fn get_dir<S: AsRef<Path>>(&self, path: S) -> Option<&'a Dir<'a>> { unreachable!() 
+
+}
 
     /// Does this directory contain `path`?
-    pub fn contains<S: AsRef<Path>>(&self, path: S) -> bool {
-        self.get_entry(path).is_some()
-    }
+    pub fn contains<S: AsRef<Path>>(&self, path: S) -> bool { unreachable!() 
+
+}
 
     /// Create directories and extract all files to real filesystem.
     /// Creates parent directories of `path` if they do not already exist.

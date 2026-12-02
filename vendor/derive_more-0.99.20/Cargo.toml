@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "derive_more"
 version = "0.99.20"
 authors = ["Jelte Fennema <github-tech@jeltef.nl>"]
-build = false
 include = [
     "src/**/*.rs",
     "Cargo.toml",
@@ -110,7 +109,6 @@ unwrap = [
 
 [lib]
 name = "derive_more"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.convert_case]

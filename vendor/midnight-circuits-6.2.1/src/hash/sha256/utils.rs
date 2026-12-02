@@ -7,31 +7,31 @@ pub(super) const MASK_ODD_64: u64 = 0xAAAA_AAAA_AAAA_AAAA; // 101010...10 (odd p
 const LOOKUP_LENGTHS: [u32; 10] = [2, 3, 4, 5, 6, 7, 9, 10, 11, 12]; // supported lookup bit lengths
 
 /// Returns the even and odd bits of little-endian binary representation of u64.
-pub fn get_even_and_odd_bits(value: u64) -> (u32, u32) {
-    (compact_even(value), compact_even(value >> 1))
+pub fn get_even_and_odd_bits(value: u64) -> (u32, u32) { unreachable!() 
+
 }
 
 /// Compacts the even bits of the u64 into the least-significant u32 half.
-fn compact_even(mut x: u64) -> u32 {
-    x &= 0x5555_5555_5555_5555;
-    x = (x | (x >> 1)) & 0x3333_3333_3333_3333;
-    x = (x | (x >> 2)) & 0x0f0f_0f0f_0f0f_0f0f;
-    x = (x | (x >> 4)) & 0x00ff_00ff_00ff_00ff;
-    x = (x | (x >> 8)) & 0x0000_ffff_0000_ffff;
-    x = (x | (x >> 16)) & 0x0000_0000_ffff_ffff;
-    x as u32
+fn compact_even(mut x: u64) -> u32 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Asserts x is in correct spreaded form, i.e. its little-endian binary
 /// representation has zeros in odd positions.
-fn assert_in_valid_spreaded_form(x: u64) {
-    assert_eq!(MASK_ODD_64 & x, 0, "Input must be in valid spreaded form")
+fn assert_in_valid_spreaded_form(x: u64) { unreachable!() 
+
 }
 
 /// Spreads the input value, which is by definition inserting a zero between all
 /// its bits: [bn, ..., b1, b0] ->  [0, bn,..., 0, b1, 0, b0].
-pub fn spread(x: u32) -> u64 {
-    (0..32).fold(0u64, |acc, i| acc | (((x as u64 >> i) & 1) << (2 * i)))
+pub fn spread(x: u32) -> u64 { unreachable!() 
+
 }
 
 /// Negates the even bits of u64 (in little-endian representation).
@@ -39,9 +39,9 @@ pub fn spread(x: u32) -> u64 {
 /// # Panics
 ///
 /// If the input is not in clean spreaded form.
-pub fn negate_spreaded(x: u64) -> u64 {
-    assert_in_valid_spreaded_form(x);
-    x ^ MASK_EVN_64
+pub fn negate_spreaded(x: u64) -> u64 { unreachable!() 
+
+
 }
 
 /// Breaks the value into big-endian limbs following the required limb lengths.
@@ -50,19 +50,19 @@ pub fn negate_spreaded(x: u64) -> u64 {
 ///
 /// If sum(limb_lengths) != 32.
 /// If any given limb length equals 0.
-pub fn u32_in_be_limbs<const N: usize>(value: u32, limb_lengths: [usize; N]) -> [u32; N] {
-    assert_eq!(limb_lengths.iter().sum::<usize>(), 32);
+pub fn u32_in_be_limbs<const N: usize>(value: u32, limb_lengths: [usize; N]) -> [u32; N] { unreachable!() 
 
-    let mut result = [0u32; N];
-    let mut shift = 32;
 
-    for (i, &len) in limb_lengths.iter().enumerate() {
-        assert!(len != 0);
-        shift -= len;
-        result[i] = (value >> shift) & ((1 << len) - 1);
-    }
 
-    result
+
+
+
+
+
+
+
+
+
 }
 
 /// Generates the plain-spreaded lookup table.
@@ -79,15 +79,15 @@ pub fn gen_spread_table<F: PrimeField>() -> impl Iterator<Item = (F, F, F)> {
 /// # Panics
 ///
 /// If A, B, C are not in clean spreaded form.
-pub fn spreaded_maj(spreaded_forms: [u64; 3]) -> u64 {
-    spreaded_forms.into_iter().for_each(assert_in_valid_spreaded_form);
+pub fn spreaded_maj(spreaded_forms: [u64; 3]) -> u64 { unreachable!() 
 
-    let [sA, sB, sC] = spreaded_forms;
 
-    // As each of sA, sB, sC is in valid spreaded form, their sum
-    // is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    sA + sB + sC
+
+
+
+
+
+
 }
 
 /// Computes off-circuit spreaded Σ₀(A) with A in (big endian) spreaded limbs.
@@ -95,17 +95,17 @@ pub fn spreaded_maj(spreaded_forms: [u64; 3]) -> u64 {
 /// # Panics
 ///
 /// If the limbs are not in clean spreaded form.
-pub fn spreaded_Sigma_0(spreaded_limbs: [u64; 4]) -> u64 {
-    spreaded_limbs.into_iter().for_each(assert_in_valid_spreaded_form);
+pub fn spreaded_Sigma_0(spreaded_limbs: [u64; 4]) -> u64 { unreachable!() 
 
-    let [sA_10, sA_09, sA_11, sA_02] = spreaded_limbs;
 
-    // As each limb is in valid spreaded form, the sum of three rotations composed
-    // by the limbs is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    pow4_ip([30, 20, 11, 0], [sA_02, sA_10, sA_09, sA_11])
-        + pow4_ip([21, 19, 9, 0], [sA_11, sA_02, sA_10, sA_09])
-        + pow4_ip([23, 12, 10, 0], [sA_09, sA_11, sA_02, sA_10])
+
+
+
+
+
+
+
+
 }
 
 /// Computes off-circuit spreaded Σ₁(E) with E in (big endian) spreaded limbs.
@@ -113,17 +113,17 @@ pub fn spreaded_Sigma_0(spreaded_limbs: [u64; 4]) -> u64 {
 /// # Panics
 ///
 /// If the limbs are not in clean spreaded form.
-pub fn spreaded_Sigma_1(spreaded_limbs: [u64; 5]) -> u64 {
-    spreaded_limbs.into_iter().for_each(assert_in_valid_spreaded_form);
+pub fn spreaded_Sigma_1(spreaded_limbs: [u64; 5]) -> u64 { unreachable!() 
 
-    let [sE_07, sE_12, sE_02, sE_05, sE_06] = spreaded_limbs;
 
-    // As each limb is in valid spreaded form, the sum of three rotations composed
-    // by the limbs is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    pow4_ip([26, 19, 7, 5, 0], [sE_06, sE_07, sE_12, sE_02, sE_05])
-        + pow4_ip([27, 21, 14, 2, 0], [sE_05, sE_06, sE_07, sE_12, sE_02])
-        + pow4_ip([20, 18, 13, 7, 0], [sE_12, sE_02, sE_05, sE_06, sE_07])
+
+
+
+
+
+
+
+
 }
 
 /// Computes off-circuit spreaded σ₀(W) with W in (big endian) spreaded limbs.
@@ -131,24 +131,24 @@ pub fn spreaded_Sigma_1(spreaded_limbs: [u64; 5]) -> u64 {
 /// # Panics
 ///
 /// If the limbs are not in clean spreaded form.
-pub fn spreaded_sigma_0(spreaded_limbs: [u64; 8]) -> u64 {
-    spreaded_limbs.into_iter().for_each(assert_in_valid_spreaded_form);
+pub fn spreaded_sigma_0(spreaded_limbs: [u64; 8]) -> u64 { unreachable!() 
 
-    let [sW_12, sW_1a, sW_1b, sW_1c, sW_07, sW_3a, sW_04, sW_3b] = spreaded_limbs;
 
-    // As each limb is in valid spreaded form, the sum of three rotations composed
-    // by the limbs is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    pow4_ip(
-        [17, 16, 15, 14, 7, 4, 0],
-        [sW_12, sW_1a, sW_1b, sW_1c, sW_07, sW_3a, sW_04],
-    ) + pow4_ip(
-        [28, 25, 13, 12, 11, 10, 3, 0],
-        [sW_04, sW_3b, sW_12, sW_1a, sW_1b, sW_1c, sW_07, sW_3a],
-    ) + pow4_ip(
-        [31, 24, 21, 17, 14, 2, 1, 0],
-        [sW_1c, sW_07, sW_3a, sW_04, sW_3b, sW_12, sW_1a, sW_1b],
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Computes off-circuit spreaded σ₁(W) with W in (big endian) spreaded limbs.
@@ -156,28 +156,28 @@ pub fn spreaded_sigma_0(spreaded_limbs: [u64; 8]) -> u64 {
 /// # Panics
 ///
 /// If the limbs are not in clean spreaded form.
-pub fn spreaded_sigma_1(spreaded_limbs: [u64; 8]) -> u64 {
-    spreaded_limbs.into_iter().for_each(assert_in_valid_spreaded_form);
+pub fn spreaded_sigma_1(spreaded_limbs: [u64; 8]) -> u64 { unreachable!() 
 
-    let [sW_12, sW_1a, sW_1b, sW_1c, sW_07, sW_3a, sW_04, sW_3b] = spreaded_limbs;
 
-    // As each limb is in valid spreaded form, the sum of three rotations composed
-    // by the limbs is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    pow4_ip([10, 9, 8, 7, 0], [sW_12, sW_1a, sW_1b, sW_1c, sW_07])
-        + pow4_ip(
-            [25, 22, 18, 15, 3, 2, 1, 0],
-            [sW_07, sW_3a, sW_04, sW_3b, sW_12, sW_1a, sW_1b, sW_1c],
-        )
-        + pow4_ip(
-            [31, 30, 23, 20, 16, 13, 1, 0],
-            [sW_1b, sW_1c, sW_07, sW_3a, sW_04, sW_3b, sW_12, sW_1a],
-        )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns sum_i 4^(exponents\[i\]) * terms\[i\].
-fn pow4_ip<const N: usize>(exponents: [u8; N], terms: [u64; N]) -> u64 {
-    exponents.iter().zip(terms.iter()).map(|(e, t)| (1 << (2 * e)) * t).sum()
+fn pow4_ip<const N: usize>(exponents: [u8; N], terms: [u64; N]) -> u64 { unreachable!() 
+
 }
 
 /// Returns sum_i 2^(exponents\[i\]) * terms\[i\].

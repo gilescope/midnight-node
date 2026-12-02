@@ -57,9 +57,9 @@ pub enum StakingAccount<AccountId> {
 
 #[cfg(feature = "std")]
 impl<AccountId> From<AccountId> for StakingAccount<AccountId> {
-	fn from(account: AccountId) -> Self {
-		StakingAccount::Stash(account)
-	}
+	fn from(account: AccountId) -> Self { unreachable!() 
+
+}
 }
 
 /// Representation of the status of a staker.
@@ -213,9 +213,9 @@ pub trait StakingInterface {
 	/// - Nominators who were recently validators use [`Self::bonding_duration`]
 	/// - Pure nominators (never validators, or not validators in recent eras) may use a shorter
 	///   duration when not slashable
-	fn nominator_bonding_duration() -> EraIndex {
-		Self::bonding_duration()
-	}
+	fn nominator_bonding_duration() -> EraIndex { unreachable!() 
+
+}
 
 	/// The current era index.
 	///
@@ -226,24 +226,24 @@ pub trait StakingInterface {
 	fn stake(who: &Self::AccountId) -> Result<Stake<Self::Balance>, DispatchError>;
 
 	/// Total stake of a staker, `Err` if not a staker.
-	fn total_stake(who: &Self::AccountId) -> Result<Self::Balance, DispatchError> {
-		Self::stake(who).map(|s| s.total)
-	}
+	fn total_stake(who: &Self::AccountId) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+}
 
 	/// Total active portion of a staker's [`Stake`], `Err` if not a staker.
-	fn active_stake(who: &Self::AccountId) -> Result<Self::Balance, DispatchError> {
-		Self::stake(who).map(|s| s.active)
-	}
+	fn active_stake(who: &Self::AccountId) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+}
 
 	/// Returns whether a staker is unbonding, `Err` if not a staker at all.
-	fn is_unbonding(who: &Self::AccountId) -> Result<bool, DispatchError> {
-		Self::stake(who).map(|s| s.active != s.total)
-	}
+	fn is_unbonding(who: &Self::AccountId) -> Result<bool, DispatchError> { unreachable!() 
+
+}
 
 	/// Returns whether a staker is FULLY unbonding, `Err` if not a staker at all.
-	fn fully_unbond(who: &Self::AccountId) -> DispatchResult {
-		Self::unbond(who, Self::stake(who)?.active)
-	}
+	fn fully_unbond(who: &Self::AccountId) -> DispatchResult { unreachable!() 
+
+}
 
 	/// Bond (lock) `value` of `who`'s balance, while forwarding any rewards to `payee`.
 	fn bond(who: &Self::AccountId, value: Self::Balance, payee: &Self::AccountId)
@@ -298,9 +298,9 @@ pub trait StakingInterface {
 	fn status(who: &Self::AccountId) -> Result<StakerStatus<Self::AccountId>, DispatchError>;
 
 	/// Checks whether or not this is a validator account.
-	fn is_validator(who: &Self::AccountId) -> bool {
-		Self::status(who).map(|s| matches!(s, StakerStatus::Validator)).unwrap_or(false)
-	}
+	fn is_validator(who: &Self::AccountId) -> bool { unreachable!() 
+
+}
 
 	/// Checks whether the staker is a virtual account.
 	///
@@ -310,12 +310,12 @@ pub trait StakingInterface {
 	fn is_virtual_staker(who: &Self::AccountId) -> bool;
 
 	/// Get the nominations of a stash, if they are a nominator, `None` otherwise.
-	fn nominations(who: &Self::AccountId) -> Option<Vec<Self::AccountId>> {
-		match Self::status(who) {
-			Ok(StakerStatus::Nominator(t)) => Some(t),
-			_ => None,
-		}
-	}
+	fn nominations(who: &Self::AccountId) -> Option<Vec<Self::AccountId>> { unreachable!() 
+
+
+
+
+}
 
 	/// Returns the fraction of the slash to be rewarded to reporter.
 	fn slash_reward_fraction() -> Perbill;
@@ -401,9 +401,9 @@ pub struct Exposure<AccountId, Balance: HasCompact> {
 }
 
 impl<AccountId, Balance: Default + HasCompact> Default for Exposure<AccountId, Balance> {
-	fn default() -> Self {
-		Self { total: Default::default(), own: Default::default(), others: vec![] }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<
@@ -418,57 +418,57 @@ impl<
 	///
 	/// Since this method splits `others` of a single exposure, `total.own` will be the same for
 	/// both `self` and the returned exposure.
-	pub fn split_others(&mut self, n_others: u32) -> Self {
-		let head_others: Vec<_> =
-			self.others.drain(..(n_others as usize).min(self.others.len())).collect();
+	pub fn split_others(&mut self, n_others: u32) -> Self { unreachable!() 
 
-		let total_others_head: Balance = head_others
-			.iter()
-			.fold(Zero::zero(), |acc: Balance, o| acc.saturating_add(o.value));
 
-		self.total = self.total.saturating_sub(total_others_head);
 
-		Self {
-			total: total_others_head.saturating_add(self.own),
-			own: self.own,
-			others: head_others,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Converts an `Exposure` into `PagedExposureMetadata` and multiple chunks of
 	/// `IndividualExposure` with each chunk having maximum of `page_size` elements.
 	pub fn into_pages(
 		self,
 		page_size: Page,
-	) -> (PagedExposureMetadata<Balance>, Vec<ExposurePage<AccountId, Balance>>) {
-		let individual_chunks = self.others.chunks(page_size as usize);
-		let mut exposure_pages: Vec<ExposurePage<AccountId, Balance>> =
-			Vec::with_capacity(individual_chunks.len());
+	) -> (PagedExposureMetadata<Balance>, Vec<ExposurePage<AccountId, Balance>>) { unreachable!() 
 
-		for chunk in individual_chunks {
-			let mut page_total: Balance = Zero::zero();
-			let mut others: Vec<IndividualExposure<AccountId, Balance>> =
-				Vec::with_capacity(chunk.len());
-			for individual in chunk.iter() {
-				page_total.saturating_accrue(individual.value);
-				others.push(IndividualExposure {
-					who: individual.who.clone(),
-					value: individual.value,
-				})
-			}
-			exposure_pages.push(ExposurePage { page_total, others });
-		}
 
-		(
-			PagedExposureMetadata {
-				total: self.total,
-				own: self.own,
-				nominator_count: self.others.len() as u32,
-				page_count: exposure_pages.len() as Page,
-			},
-			exposure_pages,
-		)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A snapshot of the stake backing a single validator in the system.
@@ -482,22 +482,22 @@ pub struct ExposurePage<AccountId, Balance: HasCompact> {
 }
 
 impl<A, B: Default + HasCompact> Default for ExposurePage<A, B> {
-	fn default() -> Self {
-		ExposurePage { page_total: Default::default(), others: vec![] }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Returns an exposure page from a set of individual exposures.
 impl<A, B: HasCompact + Default + AddAssign + SubAssign + Clone> From<Vec<IndividualExposure<A, B>>>
 	for ExposurePage<A, B>
 {
-	fn from(exposures: Vec<IndividualExposure<A, B>>) -> Self {
-		exposures.into_iter().fold(ExposurePage::default(), |mut page, e| {
-			page.page_total += e.value.clone();
-			page.others.push(e);
-			page
-		})
-	}
+	fn from(exposures: Vec<IndividualExposure<A, B>>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Metadata for Paged Exposure of a validator such as total stake across pages and page count.
@@ -551,21 +551,21 @@ where
 		self,
 		others_balance: Balance,
 		others_num: u32,
-	) -> Self {
-		let page_limit = Max::get().max(1);
-		let new_nominator_count = self.nominator_count.saturating_add(others_num);
-		let new_page_count = new_nominator_count
-			.saturating_add(page_limit)
-			.saturating_sub(1)
-			.saturating_div(page_limit);
+	) -> Self { unreachable!() 
 
-		Self {
-			total: self.total.saturating_add(others_balance),
-			own: self.own,
-			nominator_count: new_nominator_count,
-			page_count: new_page_count,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A type that belongs only in the context of an `Agent`.
@@ -580,15 +580,15 @@ where
 #[derive(Clone, Debug)]
 pub struct Agent<T>(T);
 impl<T> From<T> for Agent<T> {
-	fn from(acc: T) -> Self {
-		Agent(acc)
-	}
+	fn from(acc: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Agent<T> {
-	pub fn get(self) -> T {
-		self.0
-	}
+	pub fn get(self) -> T { unreachable!() 
+
+}
 }
 
 /// A type that belongs only in the context of a `Delegator`.
@@ -598,15 +598,15 @@ impl<T> Agent<T> {
 #[derive(Clone, Debug)]
 pub struct Delegator<T>(T);
 impl<T> From<T> for Delegator<T> {
-	fn from(acc: T) -> Self {
-		Delegator(acc)
-	}
+	fn from(acc: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Delegator<T> {
-	pub fn get(self) -> T {
-		self.0
-	}
+	pub fn get(self) -> T { unreachable!() 
+
+}
 }
 
 /// Trait to provide delegation functionality for stakers.
@@ -748,9 +748,9 @@ impl<Balance: Default> EraPayout<Balance> for () {
 		_total_staked: Balance,
 		_total_issuance: Balance,
 		_era_duration_millis: u64,
-	) -> (Balance, Balance) {
-		(Default::default(), Default::default())
-	}
+	) -> (Balance, Balance) { unreachable!() 
+
+}
 }
 
 /// Result of splitting a validator's staking reward between the validator and their nominators.
@@ -789,21 +789,21 @@ pub trait StakerRewardCalculator<Balance> {
 }
 
 impl<Balance: Default> StakerRewardCalculator<Balance> for () {
-	fn calculate_validator_incentive_weight(_self_stake: Balance) -> Balance {
-		Default::default()
-	}
+	fn calculate_validator_incentive_weight(_self_stake: Balance) -> Balance { unreachable!() 
+
+}
 
 	fn calculate_staker_reward(
 		_validator_total_reward: Balance,
 		_validator_commission: Perbill,
 		_validator_own_stake: Balance,
 		_total_exposure: Balance,
-	) -> StakerRewardResult<Balance> {
-		StakerRewardResult {
-			validator_payout: Default::default(),
-			nominator_payout: Default::default(),
-		}
-	}
+	) -> StakerRewardResult<Balance> { unreachable!() 
+
+
+
+
+}
 }
 
 sp_core::generate_feature_enabled_macro!(runtime_benchmarks_enabled, feature = "runtime-benchmarks", $);

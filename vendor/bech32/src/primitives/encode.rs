@@ -93,42 +93,42 @@ where
 {
     /// Constructs a new bech32 encoder.
     #[inline]
-    pub fn new(data: I, hrp: &'hrp Hrp) -> Self {
-        Self { data, hrp, witness_version: None, marker: PhantomData::<Ck> }
-    }
+    pub fn new(data: I, hrp: &'hrp Hrp) -> Self { unreachable!() 
+
+}
 
     /// Adds `witness_version` to the encoder (as first byte of encoded data).
     ///
     /// Note, caller to guarantee that witness version is within valid range (0-16).
     #[inline]
-    pub fn with_witness_version(mut self, witness_version: Fe32) -> Self {
-        self.witness_version = Some(witness_version);
-        self
-    }
+    pub fn with_witness_version(mut self, witness_version: Fe32) -> Self { unreachable!() 
+
+
+}
 
     /// Returns an iterator that yields the bech32 encoded address as field ASCII characters.
     #[inline]
-    pub fn chars(self) -> CharIter<'hrp, I, Ck> {
-        let witver_iter = WitnessVersionIter::new(self.witness_version, self.data);
-        CharIter::new(self.hrp, witver_iter)
-    }
+    pub fn chars(self) -> CharIter<'hrp, I, Ck> { unreachable!() 
+
+
+}
 
     /// Returns an iterator that yields the bech32 encoded address as field ASCII characters, as
     /// byte values.
     #[inline]
-    pub fn bytes(self) -> ByteIter<'hrp, I, Ck> {
-        let char_iter = self.chars();
-        ByteIter::new(char_iter)
-    }
+    pub fn bytes(self) -> ByteIter<'hrp, I, Ck> { unreachable!() 
+
+
+}
 
     /// Returns an iterator that yields the field elements that go into the checksum, as well as the checksum at the end.
     ///
     /// Each field element yielded has been input into the checksum algorithm (including the HRP as it is fed into the algorithm).
     #[inline]
-    pub fn fes(self) -> Fe32Iter<'hrp, I, Ck> {
-        let witver_iter = WitnessVersionIter::new(self.witness_version, self.data);
-        Fe32Iter::new(self.hrp, witver_iter)
-    }
+    pub fn fes(self) -> Fe32Iter<'hrp, I, Ck> { unreachable!() 
+
+
+}
 }
 
 /// Iterator adaptor that just prepends a single character to a field element stream.
@@ -161,13 +161,13 @@ where
     fn next(&mut self) -> Option<Fe32> { self.witness_version.take().or_else(|| self.iter.next()) }
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (min, max) = self.iter.size_hint();
-        match self.witness_version {
-            Some(_) => (min + 1, max.map(|max| max + 1)),
-            None => (min, max),
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Iterator adaptor which takes a stream of field elements, converts it to characters prefixed by
@@ -192,10 +192,10 @@ where
 {
     /// Adapts the `Fe32Iter` iterator to yield characters representing the bech32 encoding.
     #[inline]
-    pub fn new(hrp: &'hrp Hrp, data: WitnessVersionIter<I>) -> Self {
-        let checksummed = Checksummed::new_hrp(*hrp, data);
-        Self { hrp_iter: Some(hrp.lowercase_char_iter()), checksummed }
-    }
+    pub fn new(hrp: &'hrp Hrp, data: WitnessVersionIter<I>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'a, I, Ck> Iterator for CharIter<'a, I, Ck>
@@ -206,43 +206,43 @@ where
     type Item = char;
 
     #[inline]
-    fn next(&mut self) -> Option<char> {
-        if let Some(ref mut hrp_iter) = self.hrp_iter {
-            match hrp_iter.next() {
-                Some(c) => return Some(c),
-                None => {
-                    self.hrp_iter = None;
-                    return Some('1');
-                }
-            }
-        }
+    fn next(&mut self) -> Option<char> { unreachable!() 
 
-        self.checksummed.next().map(|fe| fe.to_char())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        match &self.hrp_iter {
-            // We have yielded the hrp and separator already.
-            None => self.checksummed.size_hint(),
-            // Yet to finish yielding the hrp (and the separator).
-            Some(hrp_iter) => {
-                let (hrp_min, hrp_max) = hrp_iter.size_hint();
-                let (chk_min, chk_max) = self.checksummed.size_hint();
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-                let min = hrp_min + 1 + chk_min; // +1 for the separator.
 
-                // To provide a max boundary we need to have gotten a value from the hrp iter as well as the
-                // checksummed iter, otherwise we have to return None since we cannot know the maximum.
-                let max = match (hrp_max, chk_max) {
-                    (Some(hrp_max), Some(chk_max)) => Some(hrp_max + 1 + chk_max),
-                    (_, _) => None,
-                };
 
-                (min, max)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Iterator adaptor which takes a stream of ASCII field elements (an encoded string) and yields a stream of bytes.
@@ -303,11 +303,11 @@ where
 {
     /// Creates a [`Fe32Iter`] which yields all the field elements which go into the checksum algorithm.
     #[inline]
-    pub fn new(hrp: &'hrp Hrp, data: WitnessVersionIter<I>) -> Self {
-        let hrp_iter = HrpFe32Iter::new(hrp);
-        let checksummed = Checksummed::new_hrp(*hrp, data);
-        Self { hrp_iter: Some(hrp_iter), checksummed }
-    }
+    pub fn new(hrp: &'hrp Hrp, data: WitnessVersionIter<I>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'hrp, I, Ck> Iterator for Fe32Iter<'hrp, I, Ck>
@@ -317,30 +317,30 @@ where
 {
     type Item = Fe32;
     #[inline]
-    fn next(&mut self) -> Option<Fe32> {
-        if let Some(ref mut hrp_iter) = &mut self.hrp_iter {
-            match hrp_iter.next() {
-                Some(fe) => return Some(fe),
-                None => self.hrp_iter = None,
-            }
-        }
-        self.checksummed.next()
-    }
+    fn next(&mut self) -> Option<Fe32> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let hrp = match &self.hrp_iter {
-            Some(hrp_iter) => hrp_iter.size_hint(),
-            None => (0, Some(0)),
-        };
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        let data = self.checksummed.size_hint();
 
-        let min = hrp.0 + data.0;
-        let max = hrp.1.zip(data.1).map(|(hrp, data)| hrp + data);
 
-        (min, max)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

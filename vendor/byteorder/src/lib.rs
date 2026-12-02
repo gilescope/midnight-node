@@ -91,79 +91,79 @@ fn extend_sign(val: u64, nbytes: usize) -> i64 {
 }
 
 #[inline]
-fn extend_sign128(val: u128, nbytes: usize) -> i128 {
-    let shift = (16 - nbytes) * 8;
-    (val << shift) as i128 >> shift
+fn extend_sign128(val: u128, nbytes: usize) -> i128 { unreachable!() 
+
+
 }
 
 #[inline]
-fn unextend_sign(val: i64, nbytes: usize) -> u64 {
-    let shift = (8 - nbytes) * 8;
-    (val << shift) as u64 >> shift
+fn unextend_sign(val: i64, nbytes: usize) -> u64 { unreachable!() 
+
+
 }
 
 #[inline]
-fn unextend_sign128(val: i128, nbytes: usize) -> u128 {
-    let shift = (16 - nbytes) * 8;
-    (val << shift) as u128 >> shift
+fn unextend_sign128(val: i128, nbytes: usize) -> u128 { unreachable!() 
+
+
 }
 
 #[inline]
-fn pack_size(n: u64) -> usize {
-    if n < 1 << 8 {
-        1
-    } else if n < 1 << 16 {
-        2
-    } else if n < 1 << 24 {
-        3
-    } else if n < 1 << 32 {
-        4
-    } else if n < 1 << 40 {
-        5
-    } else if n < 1 << 48 {
-        6
-    } else if n < 1 << 56 {
-        7
-    } else {
-        8
-    }
+fn pack_size(n: u64) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-fn pack_size128(n: u128) -> usize {
-    if n < 1 << 8 {
-        1
-    } else if n < 1 << 16 {
-        2
-    } else if n < 1 << 24 {
-        3
-    } else if n < 1 << 32 {
-        4
-    } else if n < 1 << 40 {
-        5
-    } else if n < 1 << 48 {
-        6
-    } else if n < 1 << 56 {
-        7
-    } else if n < 1 << 64 {
-        8
-    } else if n < 1 << 72 {
-        9
-    } else if n < 1 << 80 {
-        10
-    } else if n < 1 << 88 {
-        11
-    } else if n < 1 << 96 {
-        12
-    } else if n < 1 << 104 {
-        13
-    } else if n < 1 << 112 {
-        14
-    } else if n < 1 << 120 {
-        15
-    } else {
-        16
-    }
+fn pack_size128(n: u128) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 mod private {
@@ -245,9 +245,9 @@ pub trait ByteOrder:
     /// LittleEndian::write_u24(&mut buf, 1_000_000);
     /// assert_eq!(1_000_000, LittleEndian::read_u24(&buf));
     /// ```
-    fn read_u24(buf: &[u8]) -> u32 {
-        Self::read_uint(buf, 3) as u32
-    }
+    fn read_u24(buf: &[u8]) -> u32 { unreachable!() 
+
+}
 
     /// Reads an unsigned 32 bit integer from `buf`.
     ///
@@ -285,9 +285,9 @@ pub trait ByteOrder:
     /// LittleEndian::write_u48(&mut buf, 1_000_000_000_000);
     /// assert_eq!(1_000_000_000_000, LittleEndian::read_u48(&buf));
     /// ```
-    fn read_u48(buf: &[u8]) -> u64 {
-        Self::read_uint(buf, 6) as u64
-    }
+    fn read_u48(buf: &[u8]) -> u64 { unreachable!() 
+
+}
 
     /// Reads an unsigned 64 bit integer from `buf`.
     ///
@@ -403,9 +403,9 @@ pub trait ByteOrder:
     /// LittleEndian::write_u24(&mut buf, 1_000_000);
     /// assert_eq!(1_000_000, LittleEndian::read_u24(&buf));
     /// ```
-    fn write_u24(buf: &mut [u8], n: u32) {
-        Self::write_uint(buf, n as u64, 3)
-    }
+    fn write_u24(buf: &mut [u8], n: u32) { unreachable!() 
+
+}
 
     /// Writes an unsigned 32 bit integer `n` to `buf`.
     ///
@@ -443,9 +443,9 @@ pub trait ByteOrder:
     /// LittleEndian::write_u48(&mut buf, 1_000_000_000_000);
     /// assert_eq!(1_000_000_000_000, LittleEndian::read_u48(&buf));
     /// ```
-    fn write_u48(buf: &mut [u8], n: u64) {
-        Self::write_uint(buf, n as u64, 6)
-    }
+    fn write_u48(buf: &mut [u8], n: u64) { unreachable!() 
+
+}
 
     /// Writes an unsigned 64 bit integer `n` to `buf`.
     ///
@@ -543,9 +543,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000, LittleEndian::read_i16(&buf));
     /// ```
     #[inline]
-    fn read_i16(buf: &[u8]) -> i16 {
-        Self::read_u16(buf) as i16
-    }
+    fn read_i16(buf: &[u8]) -> i16 { unreachable!() 
+
+}
 
     /// Reads a signed 24 bit integer from `buf`, stored in i32.
     ///
@@ -565,9 +565,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000_000, LittleEndian::read_i24(&buf));
     /// ```
     #[inline]
-    fn read_i24(buf: &[u8]) -> i32 {
-        Self::read_int(buf, 3) as i32
-    }
+    fn read_i24(buf: &[u8]) -> i32 { unreachable!() 
+
+}
 
     /// Reads a signed 32 bit integer from `buf`.
     ///
@@ -609,9 +609,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000_000_000_000, LittleEndian::read_i48(&buf));
     /// ```
     #[inline]
-    fn read_i48(buf: &[u8]) -> i64 {
-        Self::read_int(buf, 6) as i64
-    }
+    fn read_i48(buf: &[u8]) -> i64 { unreachable!() 
+
+}
 
     /// Reads a signed 64 bit integer from `buf`.
     ///
@@ -631,9 +631,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000_000_000, LittleEndian::read_i64(&buf));
     /// ```
     #[inline]
-    fn read_i64(buf: &[u8]) -> i64 {
-        Self::read_u64(buf) as i64
-    }
+    fn read_i64(buf: &[u8]) -> i64 { unreachable!() 
+
+}
 
     /// Reads a signed 128 bit integer from `buf`.
     ///
@@ -653,9 +653,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000_000_000, LittleEndian::read_i128(&buf));
     /// ```
     #[inline]
-    fn read_i128(buf: &[u8]) -> i128 {
-        Self::read_u128(buf) as i128
-    }
+    fn read_i128(buf: &[u8]) -> i128 { unreachable!() 
+
+}
 
     /// Reads a signed n-bytes integer from `buf`.
     ///
@@ -699,9 +699,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000, LittleEndian::read_int128(&buf, 3));
     /// ```
     #[inline]
-    fn read_int128(buf: &[u8], nbytes: usize) -> i128 {
-        extend_sign128(Self::read_uint128(buf, nbytes), nbytes)
-    }
+    fn read_int128(buf: &[u8], nbytes: usize) -> i128 { unreachable!() 
+
+}
 
     /// Reads a IEEE754 single-precision (4 bytes) floating point number.
     ///
@@ -722,9 +722,9 @@ pub trait ByteOrder:
     /// assert_eq!(e, LittleEndian::read_f32(&buf));
     /// ```
     #[inline]
-    fn read_f32(buf: &[u8]) -> f32 {
-        f32::from_bits(Self::read_u32(buf))
-    }
+    fn read_f32(buf: &[u8]) -> f32 { unreachable!() 
+
+}
 
     /// Reads a IEEE754 double-precision (8 bytes) floating point number.
     ///
@@ -745,9 +745,9 @@ pub trait ByteOrder:
     /// assert_eq!(phi, LittleEndian::read_f64(&buf));
     /// ```
     #[inline]
-    fn read_f64(buf: &[u8]) -> f64 {
-        f64::from_bits(Self::read_u64(buf))
-    }
+    fn read_f64(buf: &[u8]) -> f64 { unreachable!() 
+
+}
 
     /// Writes a signed 16 bit integer `n` to `buf`.
     ///
@@ -767,9 +767,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000, LittleEndian::read_i16(&buf));
     /// ```
     #[inline]
-    fn write_i16(buf: &mut [u8], n: i16) {
-        Self::write_u16(buf, n as u16)
-    }
+    fn write_i16(buf: &mut [u8], n: i16) { unreachable!() 
+
+}
 
     /// Writes a signed 24 bit integer `n` to `buf`, stored in i32.
     ///
@@ -789,9 +789,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000_000, LittleEndian::read_i24(&buf));
     /// ```
     #[inline]
-    fn write_i24(buf: &mut [u8], n: i32) {
-        Self::write_int(buf, n as i64, 3)
-    }
+    fn write_i24(buf: &mut [u8], n: i32) { unreachable!() 
+
+}
 
     /// Writes a signed 32 bit integer `n` to `buf`.
     ///
@@ -833,9 +833,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000_000_000_000, LittleEndian::read_i48(&buf));
     /// ```
     #[inline]
-    fn write_i48(buf: &mut [u8], n: i64) {
-        Self::write_int(buf, n as i64, 6)
-    }
+    fn write_i48(buf: &mut [u8], n: i64) { unreachable!() 
+
+}
 
     /// Writes a signed 64 bit integer `n` to `buf`.
     ///
@@ -855,9 +855,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000_000_000, LittleEndian::read_i64(&buf));
     /// ```
     #[inline]
-    fn write_i64(buf: &mut [u8], n: i64) {
-        Self::write_u64(buf, n as u64)
-    }
+    fn write_i64(buf: &mut [u8], n: i64) { unreachable!() 
+
+}
 
     /// Writes a signed 128 bit integer `n` to `buf`.
     ///
@@ -877,9 +877,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000_000_000, LittleEndian::read_i128(&buf));
     /// ```
     #[inline]
-    fn write_i128(buf: &mut [u8], n: i128) {
-        Self::write_u128(buf, n as u128)
-    }
+    fn write_i128(buf: &mut [u8], n: i128) { unreachable!() 
+
+}
 
     /// Writes a signed integer `n` to `buf` using only `nbytes`.
     ///
@@ -900,9 +900,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000, LittleEndian::read_int(&buf, 3));
     /// ```
     #[inline]
-    fn write_int(buf: &mut [u8], n: i64, nbytes: usize) {
-        Self::write_uint(buf, unextend_sign(n, nbytes), nbytes)
-    }
+    fn write_int(buf: &mut [u8], n: i64, nbytes: usize) { unreachable!() 
+
+}
 
     /// Writes a signed integer `n` to `buf` using only `nbytes`.
     ///
@@ -923,9 +923,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000, LittleEndian::read_int128(&buf, 3));
     /// ```
     #[inline]
-    fn write_int128(buf: &mut [u8], n: i128, nbytes: usize) {
-        Self::write_uint128(buf, unextend_sign128(n, nbytes), nbytes)
-    }
+    fn write_int128(buf: &mut [u8], n: i128, nbytes: usize) { unreachable!() 
+
+}
 
     /// Writes a IEEE754 single-precision (4 bytes) floating point number.
     ///
@@ -946,9 +946,9 @@ pub trait ByteOrder:
     /// assert_eq!(e, LittleEndian::read_f32(&buf));
     /// ```
     #[inline]
-    fn write_f32(buf: &mut [u8], n: f32) {
-        Self::write_u32(buf, n.to_bits())
-    }
+    fn write_f32(buf: &mut [u8], n: f32) { unreachable!() 
+
+}
 
     /// Writes a IEEE754 double-precision (8 bytes) floating point number.
     ///
@@ -969,9 +969,9 @@ pub trait ByteOrder:
     /// assert_eq!(phi, LittleEndian::read_f64(&buf));
     /// ```
     #[inline]
-    fn write_f64(buf: &mut [u8], n: f64) {
-        Self::write_u64(buf, n.to_bits())
-    }
+    fn write_f64(buf: &mut [u8], n: f64) { unreachable!() 
+
+}
 
     /// Reads unsigned 16 bit integers from `src` into `dst`.
     ///
@@ -1087,12 +1087,12 @@ pub trait ByteOrder:
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
     #[inline]
-    fn read_i16_into(src: &[u8], dst: &mut [i16]) {
-        let dst = unsafe {
-            slice::from_raw_parts_mut(dst.as_mut_ptr() as *mut u16, dst.len())
-        };
-        Self::read_u16_into(src, dst)
-    }
+    fn read_i16_into(src: &[u8], dst: &mut [i16]) { unreachable!() 
+
+
+
+
+}
 
     /// Reads signed 32 bit integers from `src` into `dst`.
     ///
@@ -1116,12 +1116,12 @@ pub trait ByteOrder:
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
     #[inline]
-    fn read_i32_into(src: &[u8], dst: &mut [i32]) {
-        let dst = unsafe {
-            slice::from_raw_parts_mut(dst.as_mut_ptr() as *mut u32, dst.len())
-        };
-        Self::read_u32_into(src, dst);
-    }
+    fn read_i32_into(src: &[u8], dst: &mut [i32]) { unreachable!() 
+
+
+
+
+}
 
     /// Reads signed 64 bit integers from `src` into `dst`.
     ///
@@ -1145,12 +1145,12 @@ pub trait ByteOrder:
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
     #[inline]
-    fn read_i64_into(src: &[u8], dst: &mut [i64]) {
-        let dst = unsafe {
-            slice::from_raw_parts_mut(dst.as_mut_ptr() as *mut u64, dst.len())
-        };
-        Self::read_u64_into(src, dst);
-    }
+    fn read_i64_into(src: &[u8], dst: &mut [i64]) { unreachable!() 
+
+
+
+
+}
 
     /// Reads signed 128 bit integers from `src` into `dst`.
     ///
@@ -1174,12 +1174,12 @@ pub trait ByteOrder:
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
     #[inline]
-    fn read_i128_into(src: &[u8], dst: &mut [i128]) {
-        let dst = unsafe {
-            slice::from_raw_parts_mut(dst.as_mut_ptr() as *mut u128, dst.len())
-        };
-        Self::read_u128_into(src, dst);
-    }
+    fn read_i128_into(src: &[u8], dst: &mut [i128]) { unreachable!() 
+
+
+
+
+}
 
     /// Reads IEEE754 single-precision (4 bytes) floating point numbers from
     /// `src` into `dst`.
@@ -1204,13 +1204,13 @@ pub trait ByteOrder:
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
     #[inline]
-    fn read_f32_into(src: &[u8], dst: &mut [f32]) {
-        let dst = unsafe {
-            const _: () = assert!(align_of::<u32>() <= align_of::<f32>());
-            slice::from_raw_parts_mut(dst.as_mut_ptr() as *mut u32, dst.len())
-        };
-        Self::read_u32_into(src, dst);
-    }
+    fn read_f32_into(src: &[u8], dst: &mut [f32]) { unreachable!() 
+
+
+
+
+
+}
 
     /// **DEPRECATED**.
     ///
@@ -1239,9 +1239,9 @@ pub trait ByteOrder:
     /// ```
     #[inline]
     #[deprecated(since = "1.3.0", note = "please use `read_f32_into` instead")]
-    fn read_f32_into_unchecked(src: &[u8], dst: &mut [f32]) {
-        Self::read_f32_into(src, dst);
-    }
+    fn read_f32_into_unchecked(src: &[u8], dst: &mut [f32]) { unreachable!() 
+
+}
 
     /// Reads IEEE754 single-precision (4 bytes) floating point numbers from
     /// `src` into `dst`.
@@ -1266,13 +1266,13 @@ pub trait ByteOrder:
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
     #[inline]
-    fn read_f64_into(src: &[u8], dst: &mut [f64]) {
-        let dst = unsafe {
-            const _: () = assert!(align_of::<u64>() <= align_of::<f64>());
-            slice::from_raw_parts_mut(dst.as_mut_ptr() as *mut u64, dst.len())
-        };
-        Self::read_u64_into(src, dst);
-    }
+    fn read_f64_into(src: &[u8], dst: &mut [f64]) { unreachable!() 
+
+
+
+
+
+}
 
     /// **DEPRECATED**.
     ///
@@ -1302,9 +1302,9 @@ pub trait ByteOrder:
     /// ```
     #[inline]
     #[deprecated(since = "1.3.0", note = "please use `read_f64_into` instead")]
-    fn read_f64_into_unchecked(src: &[u8], dst: &mut [f64]) {
-        Self::read_f64_into(src, dst);
-    }
+    fn read_f64_into_unchecked(src: &[u8], dst: &mut [f64]) { unreachable!() 
+
+}
 
     /// Writes unsigned 16 bit integers from `src` into `dst`.
     ///
@@ -1425,12 +1425,12 @@ pub trait ByteOrder:
     /// bytes.as_ref().read_i8_into(&mut numbers_got);
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
-    fn write_i8_into(src: &[i8], dst: &mut [u8]) {
-        let src = unsafe {
-            slice::from_raw_parts(src.as_ptr() as *const u8, src.len())
-        };
-        dst.copy_from_slice(src);
-    }
+    fn write_i8_into(src: &[i8], dst: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Writes signed 16 bit integers from `src` into `dst`.
     ///
@@ -1453,12 +1453,12 @@ pub trait ByteOrder:
     /// LittleEndian::read_i16_into(&bytes, &mut numbers_got);
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
-    fn write_i16_into(src: &[i16], dst: &mut [u8]) {
-        let src = unsafe {
-            slice::from_raw_parts(src.as_ptr() as *const u16, src.len())
-        };
-        Self::write_u16_into(src, dst);
-    }
+    fn write_i16_into(src: &[i16], dst: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Writes signed 32 bit integers from `src` into `dst`.
     ///
@@ -1481,12 +1481,12 @@ pub trait ByteOrder:
     /// LittleEndian::read_i32_into(&bytes, &mut numbers_got);
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
-    fn write_i32_into(src: &[i32], dst: &mut [u8]) {
-        let src = unsafe {
-            slice::from_raw_parts(src.as_ptr() as *const u32, src.len())
-        };
-        Self::write_u32_into(src, dst);
-    }
+    fn write_i32_into(src: &[i32], dst: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Writes signed 64 bit integers from `src` into `dst`.
     ///
@@ -1509,12 +1509,12 @@ pub trait ByteOrder:
     /// LittleEndian::read_i64_into(&bytes, &mut numbers_got);
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
-    fn write_i64_into(src: &[i64], dst: &mut [u8]) {
-        let src = unsafe {
-            slice::from_raw_parts(src.as_ptr() as *const u64, src.len())
-        };
-        Self::write_u64_into(src, dst);
-    }
+    fn write_i64_into(src: &[i64], dst: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Writes signed 128 bit integers from `src` into `dst`.
     ///
@@ -1537,12 +1537,12 @@ pub trait ByteOrder:
     /// LittleEndian::read_i128_into(&bytes, &mut numbers_got);
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
-    fn write_i128_into(src: &[i128], dst: &mut [u8]) {
-        let src = unsafe {
-            slice::from_raw_parts(src.as_ptr() as *const u128, src.len())
-        };
-        Self::write_u128_into(src, dst);
-    }
+    fn write_i128_into(src: &[i128], dst: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Writes IEEE754 single-precision (4 bytes) floating point numbers from
     /// `src` into `dst`.
@@ -1566,12 +1566,12 @@ pub trait ByteOrder:
     /// LittleEndian::read_f32_into(&bytes, &mut numbers_got);
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
-    fn write_f32_into(src: &[f32], dst: &mut [u8]) {
-        let src = unsafe {
-            slice::from_raw_parts(src.as_ptr() as *const u32, src.len())
-        };
-        Self::write_u32_into(src, dst);
-    }
+    fn write_f32_into(src: &[f32], dst: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Writes IEEE754 double-precision (8 bytes) floating point numbers from
     /// `src` into `dst`.
@@ -1595,12 +1595,12 @@ pub trait ByteOrder:
     /// LittleEndian::read_f64_into(&bytes, &mut numbers_got);
     /// assert_eq!(numbers_given, numbers_got);
     /// ```
-    fn write_f64_into(src: &[f64], dst: &mut [u8]) {
-        let src = unsafe {
-            slice::from_raw_parts(src.as_ptr() as *const u64, src.len())
-        };
-        Self::write_u64_into(src, dst);
-    }
+    fn write_f64_into(src: &[f64], dst: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Converts the given slice of unsigned 16 bit integers to a particular
     /// endianness.
@@ -1696,12 +1696,12 @@ pub trait ByteOrder:
     /// assert_eq!(numbers, [5i16.to_be(), 6500i16.to_be()]);
     /// ```
     #[inline]
-    fn from_slice_i16(src: &mut [i16]) {
-        let src = unsafe {
-            slice::from_raw_parts_mut(src.as_mut_ptr() as *mut u16, src.len())
-        };
-        Self::from_slice_u16(src);
-    }
+    fn from_slice_i16(src: &mut [i16]) { unreachable!() 
+
+
+
+
+}
 
     /// Converts the given slice of signed 32 bit integers to a particular
     /// endianness.
@@ -1721,12 +1721,12 @@ pub trait ByteOrder:
     /// assert_eq!(numbers, [5i32.to_be(), 65000i32.to_be()]);
     /// ```
     #[inline]
-    fn from_slice_i32(src: &mut [i32]) {
-        let src = unsafe {
-            slice::from_raw_parts_mut(src.as_mut_ptr() as *mut u32, src.len())
-        };
-        Self::from_slice_u32(src);
-    }
+    fn from_slice_i32(src: &mut [i32]) { unreachable!() 
+
+
+
+
+}
 
     /// Converts the given slice of signed 64 bit integers to a particular
     /// endianness.
@@ -1746,12 +1746,12 @@ pub trait ByteOrder:
     /// assert_eq!(numbers, [5i64.to_be(), 65000i64.to_be()]);
     /// ```
     #[inline]
-    fn from_slice_i64(src: &mut [i64]) {
-        let src = unsafe {
-            slice::from_raw_parts_mut(src.as_mut_ptr() as *mut u64, src.len())
-        };
-        Self::from_slice_u64(src);
-    }
+    fn from_slice_i64(src: &mut [i64]) { unreachable!() 
+
+
+
+
+}
 
     /// Converts the given slice of signed 128 bit integers to a particular
     /// endianness.
@@ -1771,12 +1771,12 @@ pub trait ByteOrder:
     /// assert_eq!(numbers, [5i128.to_be(), 65000i128.to_be()]);
     /// ```
     #[inline]
-    fn from_slice_i128(src: &mut [i128]) {
-        let src = unsafe {
-            slice::from_raw_parts_mut(src.as_mut_ptr() as *mut u128, src.len())
-        };
-        Self::from_slice_u128(src);
-    }
+    fn from_slice_i128(src: &mut [i128]) { unreachable!() 
+
+
+
+
+}
 
     /// Converts the given slice of IEEE754 single-precision (4 bytes) floating
     /// point numbers to a particular endianness.
@@ -1813,9 +1813,9 @@ pub trait ByteOrder:
 pub enum BigEndian {}
 
 impl Default for BigEndian {
-    fn default() -> BigEndian {
-        panic!("BigEndian default")
-    }
+    fn default() -> BigEndian { unreachable!() 
+
+}
 }
 
 /// A type alias for [`BigEndian`].
@@ -1843,9 +1843,9 @@ pub type BE = BigEndian;
 pub enum LittleEndian {}
 
 impl Default for LittleEndian {
-    fn default() -> LittleEndian {
-        panic!("LittleEndian default")
-    }
+    fn default() -> LittleEndian { unreachable!() 
+
+}
 }
 
 /// A type alias for [`LittleEndian`].
@@ -1952,9 +1952,9 @@ impl ByteOrder for BigEndian {
     }
 
     #[inline]
-    fn read_u128(buf: &[u8]) -> u128 {
-        u128::from_be_bytes(buf[..16].try_into().unwrap())
-    }
+    fn read_u128(buf: &[u8]) -> u128 { unreachable!() 
+
+}
 
     #[inline]
     fn read_uint(buf: &[u8], nbytes: usize) -> u64 {
@@ -1966,13 +1966,13 @@ impl ByteOrder for BigEndian {
     }
 
     #[inline]
-    fn read_uint128(buf: &[u8], nbytes: usize) -> u128 {
-        let mut out = [0; 16];
-        assert!(1 <= nbytes && nbytes <= out.len() && nbytes <= buf.len());
-        let start = out.len() - nbytes;
-        out[start..].copy_from_slice(&buf[..nbytes]);
-        u128::from_be_bytes(out)
-    }
+    fn read_uint128(buf: &[u8], nbytes: usize) -> u128 { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn write_u16(buf: &mut [u8], n: u16) {
@@ -1980,9 +1980,9 @@ impl ByteOrder for BigEndian {
     }
 
     #[inline]
-    fn write_u32(buf: &mut [u8], n: u32) {
-        buf[..4].copy_from_slice(&n.to_be_bytes());
-    }
+    fn write_u32(buf: &mut [u8], n: u32) { unreachable!() 
+
+}
 
     #[inline]
     fn write_u64(buf: &mut [u8], n: u64) {
@@ -1990,137 +1990,137 @@ impl ByteOrder for BigEndian {
     }
 
     #[inline]
-    fn write_u128(buf: &mut [u8], n: u128) {
-        buf[..16].copy_from_slice(&n.to_be_bytes());
-    }
+    fn write_u128(buf: &mut [u8], n: u128) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_uint(buf: &mut [u8], n: u64, nbytes: usize) {
-        assert!(pack_size(n) <= nbytes && nbytes <= 8);
-        assert!(nbytes <= buf.len());
-        unsafe {
-            let bytes = *(&n.to_be() as *const u64 as *const [u8; 8]);
-            copy_nonoverlapping(
-                bytes.as_ptr().offset((8 - nbytes) as isize),
-                buf.as_mut_ptr(),
-                nbytes,
-            );
-        }
-    }
+    fn write_uint(buf: &mut [u8], n: u64, nbytes: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn write_uint128(buf: &mut [u8], n: u128, nbytes: usize) {
-        assert!(pack_size128(n) <= nbytes && nbytes <= 16);
-        assert!(nbytes <= buf.len());
-        unsafe {
-            let bytes = *(&n.to_be() as *const u128 as *const [u8; 16]);
-            copy_nonoverlapping(
-                bytes.as_ptr().offset((16 - nbytes) as isize),
-                buf.as_mut_ptr(),
-                nbytes,
-            );
-        }
-    }
+    fn write_uint128(buf: &mut [u8], n: u128, nbytes: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn read_u16_into(src: &[u8], dst: &mut [u16]) {
-        read_slice!(src, dst, u16, from_be_bytes);
-    }
+    fn read_u16_into(src: &[u8], dst: &mut [u16]) { unreachable!() 
+
+}
 
     #[inline]
-    fn read_u32_into(src: &[u8], dst: &mut [u32]) {
-        read_slice!(src, dst, u32, from_be_bytes);
-    }
+    fn read_u32_into(src: &[u8], dst: &mut [u32]) { unreachable!() 
+
+}
 
     #[inline]
-    fn read_u64_into(src: &[u8], dst: &mut [u64]) {
-        read_slice!(src, dst, u64, from_be_bytes);
-    }
+    fn read_u64_into(src: &[u8], dst: &mut [u64]) { unreachable!() 
+
+}
 
     #[inline]
-    fn read_u128_into(src: &[u8], dst: &mut [u128]) {
-        read_slice!(src, dst, u128, from_be_bytes);
-    }
+    fn read_u128_into(src: &[u8], dst: &mut [u128]) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u16_into(src: &[u16], dst: &mut [u8]) {
-        write_slice!(src, dst, u16, to_be_bytes);
-    }
+    fn write_u16_into(src: &[u16], dst: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32_into(src: &[u32], dst: &mut [u8]) {
-        write_slice!(src, dst, u32, to_be_bytes);
-    }
+    fn write_u32_into(src: &[u32], dst: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u64_into(src: &[u64], dst: &mut [u8]) {
-        write_slice!(src, dst, u64, to_be_bytes);
-    }
+    fn write_u64_into(src: &[u64], dst: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u128_into(src: &[u128], dst: &mut [u8]) {
-        write_slice!(src, dst, u128, to_be_bytes);
-    }
+    fn write_u128_into(src: &[u128], dst: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn from_slice_u16(numbers: &mut [u16]) {
-        if cfg!(target_endian = "little") {
-            for n in numbers {
-                *n = n.to_be();
-            }
-        }
-    }
+    fn from_slice_u16(numbers: &mut [u16]) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_u32(numbers: &mut [u32]) {
-        if cfg!(target_endian = "little") {
-            for n in numbers {
-                *n = n.to_be();
-            }
-        }
-    }
+    fn from_slice_u32(numbers: &mut [u32]) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_u64(numbers: &mut [u64]) {
-        if cfg!(target_endian = "little") {
-            for n in numbers {
-                *n = n.to_be();
-            }
-        }
-    }
+    fn from_slice_u64(numbers: &mut [u64]) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_u128(numbers: &mut [u128]) {
-        if cfg!(target_endian = "little") {
-            for n in numbers {
-                *n = n.to_be();
-            }
-        }
-    }
+    fn from_slice_u128(numbers: &mut [u128]) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_f32(numbers: &mut [f32]) {
-        if cfg!(target_endian = "little") {
-            for n in numbers {
-                unsafe {
-                    let int = *(n as *const f32 as *const u32);
-                    *n = *(&int.to_be() as *const u32 as *const f32);
-                }
-            }
-        }
-    }
+    fn from_slice_f32(numbers: &mut [f32]) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_f64(numbers: &mut [f64]) {
-        if cfg!(target_endian = "little") {
-            for n in numbers {
-                unsafe {
-                    let int = *(n as *const f64 as *const u64);
-                    *n = *(&int.to_be() as *const u64 as *const f64);
-                }
-            }
-        }
-    }
+    fn from_slice_f64(numbers: &mut [f64]) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ByteOrder for LittleEndian {
@@ -2135,9 +2135,9 @@ impl ByteOrder for LittleEndian {
     }
 
     #[inline]
-    fn read_u64(buf: &[u8]) -> u64 {
-        u64::from_le_bytes(buf[..8].try_into().unwrap())
-    }
+    fn read_u64(buf: &[u8]) -> u64 { unreachable!() 
+
+}
 
     #[inline]
     fn read_u128(buf: &[u8]) -> u128 {
@@ -2145,20 +2145,20 @@ impl ByteOrder for LittleEndian {
     }
 
     #[inline]
-    fn read_uint(buf: &[u8], nbytes: usize) -> u64 {
-        let mut out = [0; 8];
-        assert!(1 <= nbytes && nbytes <= out.len() && nbytes <= buf.len());
-        out[..nbytes].copy_from_slice(&buf[..nbytes]);
-        u64::from_le_bytes(out)
-    }
+    fn read_uint(buf: &[u8], nbytes: usize) -> u64 { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn read_uint128(buf: &[u8], nbytes: usize) -> u128 {
-        let mut out = [0; 16];
-        assert!(1 <= nbytes && nbytes <= out.len() && nbytes <= buf.len());
-        out[..nbytes].copy_from_slice(&buf[..nbytes]);
-        u128::from_le_bytes(out)
-    }
+    fn read_uint128(buf: &[u8], nbytes: usize) -> u128 { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn write_u16(buf: &mut [u8], n: u16) {
@@ -2181,124 +2181,124 @@ impl ByteOrder for LittleEndian {
     }
 
     #[inline]
-    fn write_uint(buf: &mut [u8], n: u64, nbytes: usize) {
-        assert!(pack_size(n as u64) <= nbytes && nbytes <= 8);
-        assert!(nbytes <= buf.len());
-        unsafe {
-            let bytes = *(&n.to_le() as *const u64 as *const [u8; 8]);
-            copy_nonoverlapping(bytes.as_ptr(), buf.as_mut_ptr(), nbytes);
-        }
-    }
+    fn write_uint(buf: &mut [u8], n: u64, nbytes: usize) { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn write_uint128(buf: &mut [u8], n: u128, nbytes: usize) {
-        assert!(pack_size128(n as u128) <= nbytes && nbytes <= 16);
-        assert!(nbytes <= buf.len());
-        unsafe {
-            let bytes = *(&n.to_le() as *const u128 as *const [u8; 16]);
-            copy_nonoverlapping(bytes.as_ptr(), buf.as_mut_ptr(), nbytes);
-        }
-    }
+    fn write_uint128(buf: &mut [u8], n: u128, nbytes: usize) { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn read_u16_into(src: &[u8], dst: &mut [u16]) {
-        read_slice!(src, dst, u16, from_le_bytes);
-    }
+    fn read_u16_into(src: &[u8], dst: &mut [u16]) { unreachable!() 
+
+}
 
     #[inline]
-    fn read_u32_into(src: &[u8], dst: &mut [u32]) {
-        read_slice!(src, dst, u32, from_le_bytes);
-    }
+    fn read_u32_into(src: &[u8], dst: &mut [u32]) { unreachable!() 
+
+}
 
     #[inline]
-    fn read_u64_into(src: &[u8], dst: &mut [u64]) {
-        read_slice!(src, dst, u64, from_le_bytes);
-    }
+    fn read_u64_into(src: &[u8], dst: &mut [u64]) { unreachable!() 
+
+}
 
     #[inline]
-    fn read_u128_into(src: &[u8], dst: &mut [u128]) {
-        read_slice!(src, dst, u128, from_le_bytes);
-    }
+    fn read_u128_into(src: &[u8], dst: &mut [u128]) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u16_into(src: &[u16], dst: &mut [u8]) {
-        write_slice!(src, dst, u16, to_le_bytes);
-    }
+    fn write_u16_into(src: &[u16], dst: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32_into(src: &[u32], dst: &mut [u8]) {
-        write_slice!(src, dst, u32, to_le_bytes);
-    }
+    fn write_u32_into(src: &[u32], dst: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u64_into(src: &[u64], dst: &mut [u8]) {
-        write_slice!(src, dst, u64, to_le_bytes);
-    }
+    fn write_u64_into(src: &[u64], dst: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u128_into(src: &[u128], dst: &mut [u8]) {
-        write_slice!(src, dst, u128, to_le_bytes);
-    }
+    fn write_u128_into(src: &[u128], dst: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn from_slice_u16(numbers: &mut [u16]) {
-        if cfg!(target_endian = "big") {
-            for n in numbers {
-                *n = n.to_le();
-            }
-        }
-    }
+    fn from_slice_u16(numbers: &mut [u16]) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_u32(numbers: &mut [u32]) {
-        if cfg!(target_endian = "big") {
-            for n in numbers {
-                *n = n.to_le();
-            }
-        }
-    }
+    fn from_slice_u32(numbers: &mut [u32]) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_u64(numbers: &mut [u64]) {
-        if cfg!(target_endian = "big") {
-            for n in numbers {
-                *n = n.to_le();
-            }
-        }
-    }
+    fn from_slice_u64(numbers: &mut [u64]) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_u128(numbers: &mut [u128]) {
-        if cfg!(target_endian = "big") {
-            for n in numbers {
-                *n = n.to_le();
-            }
-        }
-    }
+    fn from_slice_u128(numbers: &mut [u128]) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_f32(numbers: &mut [f32]) {
-        if cfg!(target_endian = "big") {
-            for n in numbers {
-                unsafe {
-                    let int = *(n as *const f32 as *const u32);
-                    *n = *(&int.to_le() as *const u32 as *const f32);
-                }
-            }
-        }
-    }
+    fn from_slice_f32(numbers: &mut [f32]) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn from_slice_f64(numbers: &mut [f64]) {
-        if cfg!(target_endian = "big") {
-            for n in numbers {
-                unsafe {
-                    let int = *(n as *const f64 as *const u64);
-                    *n = *(&int.to_le() as *const u64 as *const f64);
-                }
-            }
-        }
-    }
+    fn from_slice_f64(numbers: &mut [f64]) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

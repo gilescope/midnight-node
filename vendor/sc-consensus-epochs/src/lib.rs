@@ -369,9 +369,9 @@ where
 	Number: Ord + One + Zero + Add<Output = Number> + Sub<Output = Number> + Copy + std::fmt::Debug,
 {
 	/// Create a new epoch change.
-	pub fn new() -> Self {
-		Self::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Rebalances the tree of epoch changes so that it is sorted by length of
 	/// fork (longest fork first).
@@ -705,9 +705,9 @@ where
 }
 
 	/// Return the inner fork tree (mostly useful for testing)
-	pub fn tree(&self) -> &ForkTree<Hash, Number, PersistedEpochHeader<E>> {
-		&self.inner
-	}
+	pub fn tree(&self) -> &ForkTree<Hash, Number, PersistedEpochHeader<E>> { unreachable!() 
+
+}
 }
 
 /// Type alias to produce the epoch-changes tree from a block type.

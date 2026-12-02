@@ -17,7 +17,7 @@
 
 use syn::{Expr, Meta};
 
-use crate::FromMeta;
+use crate::{Error, FromMeta};
 
 /// Parse a [`Meta`] to an [`Expr`]; if the value is a string literal, the emitted
 /// expression will be a string literal.

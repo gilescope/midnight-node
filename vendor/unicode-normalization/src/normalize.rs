@@ -50,24 +50,24 @@ pub fn decompose_compatible<F: FnMut(char)>(c: char, emit_char: F) {
 pub fn decompose_cjk_compat_variants<F>(c: char, mut emit_char: F)
 where
     F: FnMut(char),
-{
-    // 7-bit ASCII never decomposes
-    if c <= '\x7f' {
-        emit_char(c);
-        return;
-    }
+{ unreachable!() 
 
-    // Don't perform decomposition for Hangul
 
-    if let Some(decomposed) = cjk_compat_variants_fully_decomposed(c) {
-        for &d in decomposed {
-            emit_char(d);
-        }
-        return;
-    }
 
-    // Finally bottom out.
-    emit_char(c);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]

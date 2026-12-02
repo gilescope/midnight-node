@@ -10,7 +10,7 @@ use alloc::boxed::Box;
 #[cfg(all(feature = "alloc", not(feature = "std")))]
 use alloc::string::String;
 
-use crate::template::error::{CreationError, Error};
+use crate::template::error::{CreationError, Error, ErrorKind};
 use crate::template::parser::validate_template_str;
 use crate::template::string::UriTemplateStr;
 

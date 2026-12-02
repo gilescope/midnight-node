@@ -19,12 +19,12 @@ impl Default for Sha3State {
 }
 
 impl Sha3State {
-    pub(crate) fn new(round_count: usize) -> Self {
-        Self {
-            state: [0u64; PLEN],
-            round_count,
-        }
-    }
+    pub(crate) fn new(round_count: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline(always)]
     pub(crate) fn absorb_block(&mut self, block: &[u8]) {

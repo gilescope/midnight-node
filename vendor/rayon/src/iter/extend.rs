@@ -46,23 +46,23 @@ fn len<T>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize { unreachable!()
 
 }
 
+/// Computes the total string length of a `fast_collect` result.
+fn string_len<T: AsRef<str>>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize { unreachable!() 
 
 
 
 
 
+}
+
+/// Computes the total OS-string length of a `fast_collect` result.
+fn osstring_len<T: AsRef<OsStr>>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
-
+}
 
 pub(super) fn fast_collect<I, T>(pi: I) -> Either<Vec<T>, LinkedList<Vec<T>>>
 where
@@ -106,13 +106,13 @@ impl<T: Send> Consumer<T> for ListVecConsumer {
 }
 
 impl<T: Send> UnindexedConsumer<T> for ListVecConsumer {
-    fn split_off_left(&self) -> Self {
-        Self
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        ListReducer
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 impl<T> Folder<T> for ListVecFolder<T> {

@@ -22,12 +22,12 @@ mod spin {
     }
 
     impl<T: fmt::Debug, F> fmt::Debug for Lazy<T, F> {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("Lazy")
-                .field("cell", &self.cell)
-                .field("init", &"..")
-                .finish()
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     // We never create a `&F` from a `&Lazy<T, F>` so it is fine to not impl
@@ -52,25 +52,25 @@ mod spin {
         /// the result.
         ///
         /// This is equivalent to the `Deref` impl, but is explicit.
-        pub(crate) fn force(this: &Lazy<T, F>) -> &T {
-            this.cell.call_once(|| match this.init.take() {
-                Some(f) => f(),
-                None => panic!("Lazy instance has previously been poisoned"),
-            })
-        }
+        pub(crate) fn force(this: &Lazy<T, F>) -> &T { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T, F: FnOnce() -> T> Deref for Lazy<T, F> {
         type Target = T;
-        fn deref(&self) -> &T {
-            Lazy::force(self)
-        }
+        fn deref(&self) -> &T { unreachable!() 
+
+}
     }
 
     impl<T: Default> Default for Lazy<T> {
         /// Creates a new lazy value using `Default` as the initializing function.
-        fn default() -> Lazy<T> {
-            Lazy::new(T::default)
-        }
+        fn default() -> Lazy<T> { unreachable!() 
+
+}
     }
 }

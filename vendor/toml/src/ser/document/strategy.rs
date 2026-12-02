@@ -11,9 +11,9 @@ impl<T> From<&T> for SerializationStrategy
 where
     T: serde_core::ser::Serialize + ?Sized,
 {
-    fn from(value: &T) -> Self { unreachable!() 
-
-}
+    fn from(value: &T) -> Self {
+        value.serialize(WalkValue).unwrap_err()
+    }
 }
 
 impl serde_core::ser::Error for SerializationStrategy {
@@ -49,9 +49,9 @@ impl serde_core::ser::Serializer for WalkValue {
     type SerializeStruct = StructWalkValue;
     type SerializeStructVariant = serde_core::ser::Impossible<Self::Ok, Self::Error>;
 
-    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> {
+        Err(SerializationStrategy::Value)
+    }
 
     fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
@@ -65,9 +65,9 @@ impl serde_core::ser::Serializer for WalkValue {
 
 }
 
-    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> {
+        Err(SerializationStrategy::Value)
+    }
 
     fn serialize_i128(self, _v: i128) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
@@ -97,17 +97,17 @@ impl serde_core::ser::Serializer for WalkValue {
 
 }
 
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> {
+        Err(SerializationStrategy::Value)
+    }
 
     fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
 }
 
-    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> {
+        Err(SerializationStrategy::Value)
+    }
 
     fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
@@ -165,9 +165,9 @@ impl serde_core::ser::Serializer for WalkValue {
 
 }
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
-
-}
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
+        Ok(ArrayWalkValue::new())
+    }
 
     fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
 
@@ -191,21 +191,21 @@ impl serde_core::ser::Serializer for WalkValue {
 
 }
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
-
-}
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
+        Err(SerializationStrategy::Table)
+    }
 
     fn serialize_struct(
         self,
         name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
-
-
-
-
-
-}
+    ) -> Result<Self::SerializeStruct, Self::Error> {
+        if toml_datetime::ser::is_datetime(name) {
+            Ok(StructWalkValue)
+        } else {
+            Err(SerializationStrategy::Table)
+        }
+    }
 
     fn serialize_struct_variant(
         self,
@@ -224,31 +224,31 @@ pub(crate) struct ArrayWalkValue {
 }
 
 impl ArrayWalkValue {
-    fn new() -> Self { unreachable!() 
-
-}
+    fn new() -> Self {
+        Self { is_empty: true }
+    }
 
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), SerializationStrategy>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    { unreachable!() 
+    {
+        self.is_empty = false;
+        match SerializationStrategy::from(value) {
+            SerializationStrategy::Value
+            | SerializationStrategy::ArrayOfTables
+            | SerializationStrategy::Unknown
+            | SerializationStrategy::Skip => Err(SerializationStrategy::Value),
+            SerializationStrategy::Table => Ok(()),
+        }
+    }
 
-
-
-
-
-
-
-
-}
-
-    fn end(self) -> Result<core::convert::Infallible, SerializationStrategy> { unreachable!() 
-
-
-
-
-
-}
+    fn end(self) -> Result<core::convert::Infallible, SerializationStrategy> {
+        if self.is_empty {
+            Err(SerializationStrategy::Value)
+        } else {
+            Err(SerializationStrategy::ArrayOfTables)
+        }
+    }
 }
 
 impl serde_core::ser::SerializeSeq for ArrayWalkValue {
@@ -258,13 +258,13 @@ impl serde_core::ser::SerializeSeq for ArrayWalkValue {
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    { unreachable!() 
+    {
+        self.serialize_element(value)
+    }
 
-}
-
-    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn end(self) -> Result<Self::Ok, Self::Error> {
+        self.end()
+    }
 }
 
 impl serde_core::ser::SerializeTuple for ArrayWalkValue {
@@ -332,12 +332,12 @@ impl serde_core::ser::SerializeStruct for StructWalkValue {
     fn serialize_field<T>(&mut self, _key: &'static str, _value: &T) -> Result<(), Self::Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    { unreachable!() 
+    {
+        Ok(())
+    }
 
-}
-
-    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-
-}
+    fn end(self) -> Result<Self::Ok, Self::Error> {
+        // is date time
+        Err(SerializationStrategy::Value)
+    }
 }

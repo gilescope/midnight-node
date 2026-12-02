@@ -14,9 +14,9 @@ pub struct Document<S> {
 
 impl Document<&'static str> {
     /// Creates an empty document
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parse")]
@@ -50,43 +50,43 @@ impl<S: AsRef<str>> Document<S> {
 
 impl<S> Document<S> {
     /// Returns a reference to the root item.
-    pub fn as_item(&self) -> &Item {
-        &self.root
-    }
+    pub fn as_item(&self) -> &Item { unreachable!() 
+
+}
 
     /// Returns the root item.
-    pub fn into_item(self) -> Item {
-        self.root
-    }
+    pub fn into_item(self) -> Item { unreachable!() 
+
+}
 
     /// Returns a reference to the root table.
-    pub fn as_table(&self) -> &Table {
-        self.root.as_table().expect("root should always be a table")
-    }
+    pub fn as_table(&self) -> &Table { unreachable!() 
+
+}
 
     /// Returns the root table.
-    pub fn into_table(self) -> Table {
-        self.root
-            .into_table()
-            .expect("root should always be a table")
-    }
+    pub fn into_table(self) -> Table { unreachable!() 
+
+
+
+}
 
     /// Returns an iterator over the root table.
-    pub fn iter(&self) -> Iter<'_> {
-        self.as_table().iter()
-    }
+    pub fn iter(&self) -> Iter<'_> { unreachable!() 
+
+}
 
     /// Whitespace after last element
-    pub fn trailing(&self) -> &RawString {
-        &self.trailing
-    }
+    pub fn trailing(&self) -> &RawString { unreachable!() 
+
+}
 }
 
 impl<S: AsRef<str>> Document<S> {
     /// Access the raw, unparsed document
-    pub fn raw(&self) -> &str {
-        self.raw.as_ref()
-    }
+    pub fn raw(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<S: AsRef<str>> Document<S> {
@@ -101,13 +101,13 @@ impl<S: AsRef<str>> Document<S> {
 }
 
 impl Default for Document<&'static str> {
-    fn default() -> Self {
-        Self {
-            root: Item::Table(Table::with_pos(Some(0))),
-            trailing: Default::default(),
-            raw: "",
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "parse")]
@@ -123,9 +123,9 @@ impl FromStr for Document<String> {
 impl<S> std::ops::Deref for Document<S> {
     type Target = Table;
 
-    fn deref(&self) -> &Self::Target {
-        self.as_table()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 /// The editable root TOML [`Table`], containing [`Key`][crate::Key]/[`Value`][crate::Value] pairs and all other logic [`Table`]s
@@ -138,24 +138,24 @@ pub struct DocumentMut {
 
 impl DocumentMut {
     /// Creates an empty document
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Returns a reference to the root item.
-    pub fn as_item(&self) -> &Item {
-        &self.root
-    }
+    pub fn as_item(&self) -> &Item { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the root item.
-    pub fn as_item_mut(&mut self) -> &mut Item {
-        &mut self.root
-    }
+    pub fn as_item_mut(&mut self) -> &mut Item { unreachable!() 
+
+}
 
     /// Returns the root item.
-    pub fn into_item(self) -> Item {
-        self.root
-    }
+    pub fn into_item(self) -> Item { unreachable!() 
+
+}
 
     /// Returns a reference to the root table.
     pub fn as_table(&self) -> &Table {
@@ -163,42 +163,42 @@ impl DocumentMut {
     }
 
     /// Returns a mutable reference to the root table.
-    pub fn as_table_mut(&mut self) -> &mut Table {
-        self.root
-            .as_table_mut()
-            .expect("root should always be a table")
-    }
+    pub fn as_table_mut(&mut self) -> &mut Table { unreachable!() 
+
+
+
+}
 
     /// Returns the root table.
-    pub fn into_table(self) -> Table {
-        self.root
-            .into_table()
-            .expect("root should always be a table")
-    }
+    pub fn into_table(self) -> Table { unreachable!() 
+
+
+
+}
 
     /// Returns an iterator over the root table.
-    pub fn iter(&self) -> Iter<'_> {
-        self.as_table().iter()
-    }
+    pub fn iter(&self) -> Iter<'_> { unreachable!() 
+
+}
 
     /// Set whitespace after last element
-    pub fn set_trailing(&mut self, trailing: impl Into<RawString>) {
-        self.trailing = trailing.into();
-    }
+    pub fn set_trailing(&mut self, trailing: impl Into<RawString>) { unreachable!() 
+
+}
 
     /// Whitespace after last element
-    pub fn trailing(&self) -> &RawString {
-        &self.trailing
-    }
+    pub fn trailing(&self) -> &RawString { unreachable!() 
+
+}
 }
 
 impl Default for DocumentMut {
-    fn default() -> Self {
-        Self {
-            root: Item::Table(Table::with_pos(Some(0))),
-            trailing: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "parse")]
@@ -221,18 +221,18 @@ impl std::ops::Deref for DocumentMut {
 }
 
 impl std::ops::DerefMut for DocumentMut {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        self.as_table_mut()
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl From<Table> for DocumentMut {
-    fn from(root: Table) -> Self {
-        Self {
-            root: Item::Table(root),
-            ..Default::default()
-        }
-    }
+    fn from(root: Table) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[test]

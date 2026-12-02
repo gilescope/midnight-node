@@ -40,9 +40,9 @@ trait SplittableMarker {}
 impl SplittableMarker for StdRng {}
 
 impl<R: SeedableRng + RngCore + SplittableMarker> SplittableRng for R {
-    fn split(&mut self) -> Self {
-        Self::from_rng(self).expect("Rng must survive splitting!")
-    }
+    fn split(&mut self) -> Self { unreachable!() 
+
+}
 }
 
 /// Adapts a `rand` 0.8 RNG to the `rand_core` 0.10 traits expected by `k256`.
@@ -59,10 +59,10 @@ impl<R: RngCore + ?Sized> k256::elliptic_curve::rand_core::TryRng for RngCompat<
 
 }
 
-    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Self::Error> {
-        self.0.fill_bytes(dst);
-        Ok(())
-    }
+    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Self::Error> { unreachable!() 
+
+
+}
 }
 
 impl<R: RngCore + rand::CryptoRng + ?Sized> k256::elliptic_curve::rand_core::TryCryptoRng

@@ -125,17 +125,17 @@ impl Alphabet {
     }
 
     /// Create a `&str` from the symbols in the `Alphabet`
-    pub fn as_str(&self) -> &str {
-        core::str::from_utf8(&self.symbols).unwrap()
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl convert::TryFrom<&str> for Alphabet {
     type Error = ParseAlphabetError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        Self::new(value)
-    }
+    fn try_from(value: &str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Possible errors when constructing an [Alphabet] from a `str`.
@@ -152,14 +152,14 @@ pub enum ParseAlphabetError {
 }
 
 impl fmt::Display for ParseAlphabetError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::InvalidLength => write!(f, "Invalid length - must be 64 bytes"),
-            Self::DuplicatedByte(b) => write!(f, "Duplicated byte: {:#04x}", b),
-            Self::UnprintableByte(b) => write!(f, "Unprintable byte: {:#04x}", b),
-            Self::ReservedByte(b) => write!(f, "Reserved byte: {:#04x}", b),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", test))]

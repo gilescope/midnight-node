@@ -70,11 +70,11 @@ impl Field {
         }
     }
 
-    pub fn from_int(a: u32) -> Field {
-        let mut f = Field::default();
-        f.set_int(a);
-        f
-    }
+    pub fn from_int(a: u32) -> Field { unreachable!() 
+
+
+
+}
 
     fn verify(&self) -> bool {
         let m = if self.normalized { 1 } else { 2 } * self.magnitude;
@@ -493,21 +493,21 @@ impl Field {
 
     /// Verify whether a field element is zero. Requires the input to
     /// be normalized.
-    pub fn is_zero(&self) -> bool {
-        debug_assert!(self.normalized);
-        debug_assert!(self.verify());
-        (self.n[0]
-            | self.n[1]
-            | self.n[2]
-            | self.n[3]
-            | self.n[4]
-            | self.n[5]
-            | self.n[6]
-            | self.n[7]
-            | self.n[8]
-            | self.n[9])
-            == 0
-    }
+    pub fn is_zero(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Check the "oddness" of a field element. Requires the input to
     /// be normalized.
@@ -621,11 +621,11 @@ impl Field {
 
     /// Convert a field element to a 32-byte big endian
     /// value. Requires the input to be normalized.
-    pub fn b32(&self) -> [u8; 32] {
-        let mut r = [0u8; 32];
-        self.fill_b32(&mut r);
-        r
-    }
+    pub fn b32(&self) -> [u8; 32] { unreachable!() 
+
+
+
+}
 
     /// Set a field element equal to the additive inverse of
     /// another. Takes a maximum magnitude of the input as an
@@ -697,11 +697,11 @@ impl Field {
         Ordering::Equal
     }
 
-    pub fn eq_var(&self, other: &Field) -> bool {
-        let mut na = self.neg(1);
-        na += other;
-        na.normalizes_to_zero_var()
-    }
+    pub fn eq_var(&self, other: &Field) -> bool { unreachable!() 
+
+
+
+}
 
     fn mul_inner(&mut self, a: &Field, b: &Field) {
         const M: u64 = 0x3ffffff;
@@ -1630,35 +1630,35 @@ impl Field {
     }
 
     /// Checks whether a field element is a quadratic residue.
-    pub fn is_quad_var(&self) -> bool {
-        let (_, ret) = self.sqrt();
-        ret
-    }
+    pub fn is_quad_var(&self) -> bool { unreachable!() 
+
+
+}
 
     /// If flag is true, set *r equal to *a; otherwise leave
     /// it. Constant-time.
-    pub fn cmov(&mut self, other: &Field, flag: bool) {
-        self.n[0] = if flag { other.n[0] } else { self.n[0] };
-        self.n[1] = if flag { other.n[1] } else { self.n[1] };
-        self.n[2] = if flag { other.n[2] } else { self.n[2] };
-        self.n[3] = if flag { other.n[3] } else { self.n[3] };
-        self.n[4] = if flag { other.n[4] } else { self.n[4] };
-        self.n[5] = if flag { other.n[5] } else { self.n[5] };
-        self.n[6] = if flag { other.n[6] } else { self.n[6] };
-        self.n[7] = if flag { other.n[7] } else { self.n[7] };
-        self.n[8] = if flag { other.n[8] } else { self.n[8] };
-        self.n[9] = if flag { other.n[9] } else { self.n[9] };
-        self.magnitude = if flag {
-            other.magnitude
-        } else {
-            self.magnitude
-        };
-        self.normalized = if flag {
-            other.normalized
-        } else {
-            self.normalized
-        };
-    }
+    pub fn cmov(&mut self, other: &Field, flag: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for Field {
@@ -1673,20 +1673,20 @@ impl Default for Field {
 
 impl Add<Field> for Field {
     type Output = Field;
-    fn add(self, other: Field) -> Field {
-        let mut ret = self;
-        ret.add_assign(&other);
-        ret
-    }
+    fn add(self, other: Field) -> Field { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, 'b> Add<&'a Field> for &'b Field {
     type Output = Field;
-    fn add(self, other: &'a Field) -> Field {
-        let mut ret = *self;
-        ret.add_assign(other);
-        ret
-    }
+    fn add(self, other: &'a Field) -> Field { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> AddAssign<&'a Field> for Field {
@@ -1792,16 +1792,16 @@ impl FieldStorage {
         Self([d0, d1, d2, d3, d4, d5, d6, d7])
     }
 
-    pub fn cmov(&mut self, other: &FieldStorage, flag: bool) {
-        self.0[0] = if flag { other.0[0] } else { self.0[0] };
-        self.0[1] = if flag { other.0[1] } else { self.0[1] };
-        self.0[2] = if flag { other.0[2] } else { self.0[2] };
-        self.0[3] = if flag { other.0[3] } else { self.0[3] };
-        self.0[4] = if flag { other.0[4] } else { self.0[4] };
-        self.0[5] = if flag { other.0[5] } else { self.0[5] };
-        self.0[6] = if flag { other.0[6] } else { self.0[6] };
-        self.0[7] = if flag { other.0[7] } else { self.0[7] };
-    }
+    pub fn cmov(&mut self, other: &FieldStorage, flag: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<FieldStorage> for Field {

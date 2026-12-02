@@ -287,14 +287,14 @@ pub trait Timelike: Sized {
     /// Returns the hour number from 1 to 12 with a boolean flag,
     /// which is false for AM and true for PM.
     #[inline]
-    fn hour12(&self) -> (bool, u32) {
-        let hour = self.hour();
-        let mut hour12 = hour % 12;
-        if hour12 == 0 {
-            hour12 = 12;
-        }
-        (hour >= 12, hour12)
-    }
+    fn hour12(&self) -> (bool, u32) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the minute number from 0 to 59.
     fn minute(&self) -> u32;

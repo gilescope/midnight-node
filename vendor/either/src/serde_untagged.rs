@@ -47,12 +47,12 @@ where
     S: Serializer,
     L: Serialize,
     R: Serialize,
-{
-    let untagged = match this {
-        super::Either::Left(left) => Either::Left(left),
-        super::Either::Right(right) => Either::Right(right),
-    };
-    untagged.serialize(serializer)
+{ unreachable!() 
+
+
+
+
+
 }
 
 pub fn deserialize<'de, L, R, D>(deserializer: D) -> Result<super::Either<L, R>, D::Error>
@@ -60,10 +60,10 @@ where
     D: Deserializer<'de>,
     L: Deserialize<'de>,
     R: Deserialize<'de>,
-{
-    match Either::deserialize(deserializer) {
-        Ok(Either::Left(left)) => Ok(super::Either::Left(left)),
-        Ok(Either::Right(right)) => Ok(super::Either::Right(right)),
-        Err(error) => Err(error),
-    }
+{ unreachable!() 
+
+
+
+
+
 }

@@ -19,9 +19,9 @@ pin_project! {
 }
 
 impl<St, U> Flatten<St, U> {
-    pub(super) fn new(stream: St) -> Self {
-        Self { stream, next: None }
-    }
+    pub(super) fn new(stream: St) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(stream, St, ());
 }
@@ -31,9 +31,9 @@ where
     St: FusedStream,
     St::Item: Stream,
 {
-    fn is_terminated(&self) -> bool {
-        self.next.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St> Stream for Flatten<St, St::Item>
@@ -43,22 +43,22 @@ where
 {
     type Item = <St::Item as Stream>::Item;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
-        Poll::Ready(loop {
-            if let Some(s) = this.next.as_mut().as_pin_mut() {
-                if let Some(item) = ready!(s.poll_next(cx)) {
-                    break Some(item);
-                } else {
-                    this.next.set(None);
-                }
-            } else if let Some(s) = ready!(this.stream.as_mut().poll_next(cx)) {
-                this.next.set(Some(s));
-            } else {
-                break None;
-            }
-        })
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

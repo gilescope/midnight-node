@@ -35,7 +35,7 @@ name = "derive_builder_core"
 path = "src/lib.rs"
 
 [dependencies.darling]
-version = "0.20.10"
+version = "0.23"
 
 [dependencies.proc-macro2]
 version = "1.0.37"

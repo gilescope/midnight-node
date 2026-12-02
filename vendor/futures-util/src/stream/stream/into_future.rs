@@ -24,9 +24,9 @@ impl<St: Stream + Unpin> StreamFuture<St> {
     /// implementation of `Future::poll` consumes the underlying stream during polling
     /// in order to return it to the caller of `Future::poll` if the stream yielded
     /// an element.
-    pub fn get_ref(&self) -> Option<&St> {
-        self.stream.as_ref()
-    }
+    pub fn get_ref(&self) -> Option<&St> { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying stream that this
     /// combinator is pulling from.
@@ -52,9 +52,9 @@ impl<St: Stream + Unpin> StreamFuture<St> {
     /// implementation of `Future::poll` consumes the underlying stream during polling
     /// in order to return it to the caller of `Future::poll` if the stream yielded
     /// an element.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Option<Pin<&mut St>> {
-        self.get_mut().stream.as_mut().map(Pin::new)
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> Option<Pin<&mut St>> { unreachable!() 
+
+}
 
     /// Consumes this combinator, returning the underlying stream.
     ///
@@ -65,15 +65,15 @@ impl<St: Stream + Unpin> StreamFuture<St> {
     /// implementation of `Future::poll` consumes the underlying stream during polling
     /// in order to return it to the caller of `Future::poll` if the stream yielded
     /// an element.
-    pub fn into_inner(self) -> Option<St> {
-        self.stream
-    }
+    pub fn into_inner(self) -> Option<St> { unreachable!() 
+
+}
 }
 
 impl<St: Stream + Unpin> FusedFuture for StreamFuture<St> {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St: Stream + Unpin> Future for StreamFuture<St> {

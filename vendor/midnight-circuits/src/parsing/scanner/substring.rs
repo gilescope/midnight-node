@@ -316,19 +316,19 @@ where
         start_idx: &AssignedNative<F>,
         idx_offsets: &[(F, AssignedNative<F>)],
         base_offset: u64,
-    ) -> Result<Sequence<F>, Error> {
-        let shift = F::from(ALPHABET_MAX_SIZE as u64 + 1);
-        (sequence.iter().enumerate())
-            .map(|(i, byte)| {
-                let constant = F::from(i as u64 + base_offset);
-                let mut terms = vec![(shift, start_idx.clone()), (F::ONE, byte.clone())];
-                for (coeff, val) in idx_offsets {
-                    terms.push((*coeff * shift, val.clone()));
-                }
-                self.native_gadget.linear_combination(layouter, &terms, constant * shift)
-            })
-            .collect()
-    }
+    ) -> Result<Sequence<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Drains the sequence cache, sorts entries by decreasing sequence length
     /// (then decreasing cumulative sub length), and packs query entries with
@@ -344,72 +344,72 @@ where
     fn index_and_pack_calls(
         &self,
         layouter: &mut impl Layouter<F>,
-    ) -> Result<SubstringCheckLayout<F>, Error> {
-        let ng = &self.native_gadget;
-        let mut calls: Vec<_> = self.sequence_cache.borrow_mut().drain().collect();
-        calls.sort_by(|a, b| b.0.len().cmp(&a.0.len()).then(b.1 .1.cmp(&a.1 .1)));
+    ) -> Result<SubstringCheckLayout<F>, Error> { unreachable!() 
 
-        // Padding for tables: a value that cannot be a valid byte.
-        let sequence_padding: AssignedNative<F> =
-            ng.assign_fixed(layouter, F::from(ALPHABET_MAX_SIZE as u64))?;
-        // Zero cell used for sentinels, masking, and unused parallel columns.
-        let zero: AssignedNative<F> = ng.assign_fixed(layouter, F::ZERO)?;
-        // The calls divided in regions of `SUBSTRING_PARALLELISM` parallel executions.
-        let mut layout: SubstringCheckLayout<F> =
-            Vec::with_capacity(calls.len().div_ceil(SUBSTRING_PARALLELISM));
 
-        for chunk in calls.chunks(SUBSTRING_PARALLELISM) {
-            let mut local_layout = Vec::with_capacity(NB_SUBSTRING_COLS * SUBSTRING_PARALLELISM);
-            let region_size = chunk.iter().map(|(s, (_, len))| s.len().max(*len)).max().unwrap();
-            // +1 for the sentinel row at index 0.
-            let padded_size = region_size + 1;
 
-            // Process real entries.
-            for (sequence, (subs, _)) in chunk {
-                // Table column: zero sentinel + sequence + padding.
-                let mut padded_sequence: Sequence<F> = Vec::with_capacity(padded_size);
-                padded_sequence.push(zero.clone());
-                padded_sequence.extend_from_slice(sequence);
-                padded_sequence.resize(padded_size, sequence_padding.clone());
 
-                // Query column: pack subs with base_offset=1, mask varlen fillers.
-                let subs_packed: Sequence<F> = (subs.iter())
-                    .map(|(idx, idx_offsets, sub, padding_flags)| {
-                        let packed =
-                            self.index_and_pack_sequence(layouter, sub, idx, idx_offsets, 1)?;
-                        if let Some(flags) = padding_flags {
-                            packed
-                                .iter()
-                                .zip(flags.iter())
-                                .map(|(val, is_pad)| ng.select(layouter, is_pad, &zero, val))
-                                .collect()
-                        } else {
-                            Ok(packed)
-                        }
-                    })
-                    .collect::<Result<Vec<Sequence<F>>, _>>()?
-                    .into_iter()
-                    .flatten()
-                    .collect();
 
-                // Zero sentinel + packed subs + zero padding.
-                let mut padded_subs_packed: Sequence<F> = Vec::with_capacity(padded_size);
-                padded_subs_packed.push(zero.clone());
-                padded_subs_packed.extend(subs_packed);
-                padded_subs_packed.resize(padded_size, zero.clone());
 
-                local_layout.extend_from_slice(&[padded_sequence, padded_subs_packed]);
-            }
 
-            // Fill unused parallel slots with zeros. These match the (tag, 0)
-            // sentinel entry.
-            let zero_col = vec![zero.clone(); padded_size];
-            local_layout.resize(NB_SUBSTRING_COLS * SUBSTRING_PARALLELISM, zero_col);
 
-            layout.push(local_layout.try_into().unwrap());
-        }
-        Ok(layout)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assigns a single row of the substring region.
     fn assign_substring_row(
@@ -419,39 +419,39 @@ where
         offset: usize,
         index: usize,
         tag: usize,
-    ) -> Result<(), Error> {
-        self.config.q_substring.enable(region, offset)?;
-        region.assign_fixed(
-            || "substring check (index)",
-            self.config.index_col,
-            offset,
-            || Value::known(F::from(index as u64)),
-        )?;
-        region.assign_fixed(
-            || "substring check (tag)",
-            self.config.tag_col,
-            offset,
-            || Value::known(F::from(tag as u64)),
-        )?;
-        for (i, cell) in lookups.iter().enumerate() {
-            cell.copy_advice(
-                || {
-                    format!(
-                        "substring check ({} #{offset})",
-                        if i.is_multiple_of(2) {
-                            "table"
-                        } else {
-                            "query"
-                        }
-                    )
-                },
-                region,
-                self.config.advice_cols[i],
-                offset,
-            )?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Finalises all deferred `check_bytes` calls. Called from
     /// `ComposableChip::load` at the end of circuit synthesis.
@@ -465,26 +465,26 @@ where
     pub(super) fn finalise_substring_checks(
         &self,
         layouter: &mut impl Layouter<F>,
-    ) -> Result<(), Error> {
-        // Pack all cached calls into indexed field elements.
-        let packed_calls = self.index_and_pack_calls(layouter)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        // Build the row layout and assign in a single region.
-        layouter.assign_region(
-            || "substring checks",
-            |mut region| {
-                let mut offset = 1;
-                for (tag, parallel_calls) in packed_calls.iter().enumerate() {
-                    for row in 0..parallel_calls[0].len() {
-                        let lookups = core::array::from_fn(|col| parallel_calls[col][row].clone());
-                        self.assign_substring_row(&mut region, &lookups, offset, row, tag + 1)?;
-                        offset += 1;
-                    }
-                }
-                Ok(())
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

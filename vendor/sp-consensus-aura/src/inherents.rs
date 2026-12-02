@@ -33,9 +33,9 @@ pub trait AuraInherentData {
 }
 
 impl AuraInherentData for InherentData {
-	fn aura_inherent_data(&self) -> Result<Option<InherentType>, Error> {
-		self.get_data(&INHERENT_IDENTIFIER)
-	}
+	fn aura_inherent_data(&self) -> Result<Option<InherentType>, Error> { unreachable!() 
+
+}
 
 	fn aura_replace_inherent_data(&mut self, new: InherentType) {
 		self.replace_data(INHERENT_IDENTIFIER, &new);
@@ -52,9 +52,9 @@ pub struct InherentDataProvider {
 #[cfg(feature = "std")]
 impl InherentDataProvider {
 	/// Create a new instance with the given slot.
-	pub fn new(slot: InherentType) -> Self {
-		Self { slot }
-	}
+	pub fn new(slot: InherentType) -> Self { unreachable!() 
+
+}
 
 	/// Creates the inherent data provider by calculating the slot from the given
 	/// `timestamp` and `duration`.

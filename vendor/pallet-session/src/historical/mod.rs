@@ -112,54 +112,54 @@ pub mod pallet {
 impl<T: Config> Pallet<T> {
 	/// Prune historical stored session roots up to (but not including)
 	/// `up_to`.
-	pub fn prune_up_to(up_to: SessionIndex) {
-		StoredRange::<T>::mutate(|range| {
-			let (start, end) = match *range {
-				Some(range) => range,
-				None => return, // nothing to prune.
-			};
+	pub fn prune_up_to(up_to: SessionIndex) { unreachable!() 
 
-			let up_to = core::cmp::min(up_to, end);
 
-			if up_to < start {
-				return; // out of bounds. harmless.
-			}
 
-			(start..up_to).for_each(HistoricalSessions::<T>::remove);
 
-			let new_start = up_to;
-			*range = if new_start == end {
-				None // nothing is stored.
-			} else {
-				Some((new_start, end))
-			}
-		});
 
-		Self::deposit_event(Event::<T>::RootsPruned { up_to });
-	}
 
-	fn full_id_validators() -> Vec<(T::ValidatorId, T::FullIdentification)> {
-		<Session<T>>::validators()
-			.into_iter()
-			.filter_map(|validator| {
-				T::FullIdentificationOf::convert(validator.clone())
-					.map(|full_id| (validator, full_id))
-			})
-			.collect::<Vec<_>>()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn full_id_validators() -> Vec<(T::ValidatorId, T::FullIdentification)> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> ValidatorSet<T::AccountId> for Pallet<T> {
 	type ValidatorId = T::ValidatorId;
 	type ValidatorIdOf = T::ValidatorIdOf;
 
-	fn session_index() -> sp_staking::SessionIndex {
-		super::Pallet::<T>::current_index()
-	}
+	fn session_index() -> sp_staking::SessionIndex { unreachable!() 
 
-	fn validators() -> Vec<Self::ValidatorId> {
-		super::Pallet::<T>::validators()
-	}
+}
+
+	fn validators() -> Vec<Self::ValidatorId> { unreachable!() 
+
+}
 }
 
 impl<T: Config> ValidatorSetWithIdentification<T::AccountId> for Pallet<T> {
@@ -177,9 +177,9 @@ pub trait SessionManager<ValidatorId, FullIdentification>:
 	fn new_session(new_index: SessionIndex) -> Option<Vec<(ValidatorId, FullIdentification)>>;
 	fn new_session_genesis(
 		new_index: SessionIndex,
-	) -> Option<Vec<(ValidatorId, FullIdentification)>> {
-		<Self as SessionManager<_, _>>::new_session(new_index)
-	}
+	) -> Option<Vec<(ValidatorId, FullIdentification)>> { unreachable!() 
+
+}
 	fn start_session(start_index: SessionIndex);
 	fn end_session(end_index: SessionIndex);
 }
@@ -189,64 +189,64 @@ pub trait SessionManager<ValidatorId, FullIdentification>:
 pub struct NoteHistoricalRoot<T, I>(core::marker::PhantomData<(T, I)>);
 
 impl<T: Config, I: SessionManager<T::ValidatorId, T::FullIdentification>> NoteHistoricalRoot<T, I> {
-	fn do_new_session(new_index: SessionIndex, is_genesis: bool) -> Option<Vec<T::ValidatorId>> {
-		<StoredRange<T>>::mutate(|range| {
-			range.get_or_insert_with(|| (new_index, new_index)).1 = new_index + 1;
-		});
+	fn do_new_session(new_index: SessionIndex, is_genesis: bool) -> Option<Vec<T::ValidatorId>> { unreachable!() 
 
-		let new_validators_and_id = if is_genesis {
-			<I as SessionManager<_, _>>::new_session_genesis(new_index)
-		} else {
-			<I as SessionManager<_, _>>::new_session(new_index)
-		};
-		let new_validators_opt = new_validators_and_id
-			.as_ref()
-			.map(|new_validators| new_validators.iter().map(|(v, _id)| v.clone()).collect());
 
-		if let Some(new_validators) = new_validators_and_id {
-			let count = new_validators.len() as ValidatorCount;
-			match ProvingTrie::<T>::generate_for(new_validators) {
-				Ok(trie) => {
-					<HistoricalSessions<T>>::insert(new_index, &(trie.root, count));
-					Pallet::<T>::deposit_event(Event::RootStored { index: new_index });
-				},
-				Err(reason) => {
-					print("Failed to generate historical ancestry-inclusion proof.");
-					print(reason);
-				},
-			};
-		} else {
-			let previous_index = new_index.saturating_sub(1);
-			if let Some(previous_session) = <HistoricalSessions<T>>::get(previous_index) {
-				<HistoricalSessions<T>>::insert(new_index, previous_session);
-				Pallet::<T>::deposit_event(Event::RootStored { index: new_index });
-			}
-		}
 
-		new_validators_opt
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config, I> pallet_session::SessionManager<T::ValidatorId> for NoteHistoricalRoot<T, I>
 where
 	I: SessionManager<T::ValidatorId, T::FullIdentification>,
 {
-	fn new_session(new_index: SessionIndex) -> Option<Vec<T::ValidatorId>> {
-		Self::do_new_session(new_index, false)
-	}
+	fn new_session(new_index: SessionIndex) -> Option<Vec<T::ValidatorId>> { unreachable!() 
 
-	fn new_session_genesis(new_index: SessionIndex) -> Option<Vec<T::ValidatorId>> {
-		Self::do_new_session(new_index, true)
-	}
+}
 
-	fn start_session(start_index: SessionIndex) {
-		<I as SessionManager<_, _>>::start_session(start_index)
-	}
+	fn new_session_genesis(new_index: SessionIndex) -> Option<Vec<T::ValidatorId>> { unreachable!() 
 
-	fn end_session(end_index: SessionIndex) {
-		onchain::store_session_validator_set_to_offchain::<T>(end_index);
-		<I as SessionManager<_, _>>::end_session(end_index)
-	}
+}
+
+	fn start_session(start_index: SessionIndex) { unreachable!() 
+
+}
+
+	fn end_session(end_index: SessionIndex) { unreachable!() 
+
+
+}
 }
 
 /// A tuple of the validator's ID and their full identification.
@@ -263,55 +263,55 @@ impl<T: Config> ProvingTrie<T> {
 	fn generate_for<I>(validators: I) -> Result<Self, &'static str>
 	where
 		I: IntoIterator<Item = (T::ValidatorId, T::FullIdentification)>,
-	{
-		let mut db = MemoryDB::with_hasher(RandomState::default());
-		let mut root = Default::default();
+	{ unreachable!() 
 
-		{
-			let mut trie = TrieDBMutBuilderV0::new(&mut db, &mut root).build();
-			for (i, (validator, full_id)) in validators.into_iter().enumerate() {
-				let i = i as u32;
-				let keys = match <Session<T>>::load_keys(&validator) {
-					None => continue,
-					Some(k) => k,
-				};
 
-				let id_tuple = (validator, full_id);
 
-				// map each key to the owner index.
-				for key_id in T::Keys::key_ids() {
-					let key = keys.get_raw(*key_id);
-					let res =
-						(key_id, key).using_encoded(|k| i.using_encoded(|v| trie.insert(k, v)));
 
-					res.map_err(|_| "failed to insert into trie")?;
-				}
 
-				// map each owner index to the full identification.
-				i.using_encoded(|k| id_tuple.using_encoded(|v| trie.insert(k, v)))
-					.map_err(|_| "failed to insert into trie")?;
-			}
-		}
 
-		Ok(ProvingTrie { db, root })
-	}
 
-	fn from_proof(root: T::Hash, proof: StorageProof) -> Self {
-		ProvingTrie { db: proof.into_memory_db(), root }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn from_proof(root: T::Hash, proof: StorageProof) -> Self { unreachable!() 
+
+}
 
 	/// Prove the full verification data for a given key and key ID.
-	pub fn prove(&self, key_id: KeyTypeId, key_data: &[u8]) -> Option<Vec<Vec<u8>>> {
-		let mut recorder = Recorder::<LayoutV0<T::Hashing>>::new();
-		self.query(key_id, key_data, Some(&mut recorder));
+	pub fn prove(&self, key_id: KeyTypeId, key_data: &[u8]) -> Option<Vec<Vec<u8>>> { unreachable!() 
 
-		Some(recorder.into_raw_storage_proof())
-	}
+
+
+
+}
 
 	/// Access the underlying trie root.
-	pub fn root(&self) -> &T::Hash {
-		&self.root
-	}
+	pub fn root(&self) -> &T::Hash { unreachable!() 
+
+}
 
 	/// Search for a key inside the proof.
 	fn query(
@@ -319,75 +319,75 @@ impl<T: Config> ProvingTrie<T> {
 		key_id: KeyTypeId,
 		key_data: &[u8],
 		recorder: Option<&mut dyn TrieRecorder<T::Hash>>,
-	) -> Option<IdentificationTuple<T>> {
-		let trie = TrieDBBuilder::new(&self.db, &self.root)
-			.with_optional_recorder(recorder)
-			.build();
+	) -> Option<IdentificationTuple<T>> { unreachable!() 
 
-		let val_idx = (key_id, key_data)
-			.using_encoded(|s| trie.get(s))
-			.ok()?
-			.and_then(|raw| u32::decode(&mut &*raw).ok())?;
 
-		val_idx
-			.using_encoded(|s| trie.get(s))
-			.ok()?
-			.and_then(|raw| <IdentificationTuple<T>>::decode(&mut &*raw).ok())
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config, D: AsRef<[u8]>> KeyOwnerProofSystem<(KeyTypeId, D)> for Pallet<T> {
 	type Proof = MembershipProof;
 	type IdentificationTuple = IdentificationTuple<T>;
 
-	fn prove(key: (KeyTypeId, D)) -> Option<Self::Proof> {
-		let session = <Session<T>>::current_index();
-		let validators = Self::full_id_validators();
+	fn prove(key: (KeyTypeId, D)) -> Option<Self::Proof> { unreachable!() 
 
-		let count = validators.len() as ValidatorCount;
 
-		let trie = ProvingTrie::<T>::generate_for(validators).ok()?;
 
-		let (id, data) = key;
-		trie.prove(id, data.as_ref()).map(|trie_nodes| MembershipProof {
-			session,
-			trie_nodes,
-			validator_count: count,
-		})
-	}
 
-	fn check_proof(key: (KeyTypeId, D), proof: Self::Proof) -> Option<IdentificationTuple<T>> {
-		fn print_error<E: Debug>(e: E) {
-			log::error!(
-				target: LOG_TARGET,
-				"Rejecting equivocation report because of key ownership proof error: {:?}", e
-			);
-		}
 
-		let (id, data) = key;
-		let (root, count) = if proof.session == <Session<T>>::current_index() {
-			let validators = Self::full_id_validators();
-			let count = validators.len() as ValidatorCount;
-			let trie = ProvingTrie::<T>::generate_for(validators).map_err(print_error).ok()?;
-			(trie.root, count)
-		} else {
-			<HistoricalSessions<T>>::get(&proof.session)?
-		};
 
-		if count != proof.validator_count {
-			print_error("InvalidCount");
-			return None;
-		}
 
-		let proof = StorageProof::new_with_duplicate_nodes_check(proof.trie_nodes)
-			.map_err(print_error)
-			.ok()?;
-		let mut accessed_nodes_tracker = AccessedNodesTracker::<T::Hash>::new(proof.len());
-		let trie = ProvingTrie::<T>::from_proof(root, proof);
-		let res = trie.query(id, data.as_ref(), Some(&mut accessed_nodes_tracker))?;
-		accessed_nodes_tracker.ensure_no_unused_nodes().map_err(print_error).ok()?;
-		Some(res)
-	}
+
+
+
+
+
+
+}
+
+	fn check_proof(key: (KeyTypeId, D), proof: Self::Proof) -> Option<IdentificationTuple<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

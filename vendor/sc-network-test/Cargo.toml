@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "sc-network-test"
 version = "0.8.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 publish = false
 autolib = false
 description = "Integration tests for Substrate network protocol"
@@ -32,7 +31,6 @@ targets = ["x86_64-unknown-linux-gnu"]
 
 [lib]
 name = "sc_network_test"
-path = "src/lib.rs"
 
 [dependencies.async-channel]
 version = "1.8.0"

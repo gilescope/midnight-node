@@ -97,12 +97,12 @@ where
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.limb_values
-            .iter()
-            .zip(other.limb_values.iter())
-            .all(|(s, o)| s.cell() == o.cell())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: CircuitField, K: CircuitField, P: FieldEmulationParams<F, K>> Eq
@@ -116,9 +116,9 @@ where
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.limb_values.iter().for_each(|elem| elem.hash(state));
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<F, K, P> Instantiable<F> for AssignedField<F, K, P>
@@ -127,43 +127,43 @@ where
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
 {
-    fn as_public_input(element: &K) -> Vec<F> {
-        // We shift the value of x by 1 for the unique-zero representation.
-        let element_as_bi = (*element - K::ONE).to_biguint().into();
-        let base = BI::from(2).pow(P::LOG2_BASE);
-        let nb_limbs_per_batch = (F::CAPACITY / P::LOG2_BASE) as usize;
-        bi_to_limbs(P::NB_LIMBS, &base, &element_as_bi)
-            .chunks(nb_limbs_per_batch)
-            .map(|chunk| bigint_to_fe::<F>(&bi_from_limbs(&base, chunk)))
-            .collect()
-    }
+    fn as_public_input(element: &K) -> Vec<F> { unreachable!() 
 
-    fn from_public_input(fields: &[F]) -> Option<K> {
-        let base = BI::from(2).pow(P::LOG2_BASE);
-        let nb_limbs_per_batch = (F::CAPACITY / P::LOG2_BASE) as usize;
-        if nb_limbs_per_batch == 0
-            || fields.len() != (P::NB_LIMBS as usize).div_ceil(nb_limbs_per_batch)
-        {
-            return None;
-        }
-        // Every batch must be expressible with `nb_limbs_per_batch` limbs in base
-        // `base`, otherwise the input is not a valid encoding.
-        let batch_bound = BI::pow(&base, nb_limbs_per_batch as u32);
-        let limbs: Vec<BI> = fields
-            .iter()
-            .map(|f| {
-                let bi: BI = f.to_biguint().into();
-                (bi < batch_bound).then(|| bi_to_limbs(nb_limbs_per_batch as u32, &base, &bi))
-            })
-            .collect::<Option<Vec<_>>>()?
-            .concat();
-        let (head, tail) = limbs.split_at(P::NB_LIMBS as usize);
-        if tail.iter().any(|l| !l.is_zero()) {
-            return None;
-        }
-        let element_as_bi = bi_from_limbs(&base, head) + BI::one();
-        Some(bigint_to_fe::<K>(&element_as_bi))
-    }
+
+
+
+
+
+
+
+}
+
+    fn from_public_input(fields: &[F]) -> Option<K> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, K, P> InnerValue for AssignedField<F, K, P>
@@ -174,26 +174,26 @@ where
 {
     type Element = K;
 
-    fn value(&self) -> Value<K> {
-        let bi_limbs = self
-            .limb_values
-            .iter()
-            .zip(self.limb_bounds.iter())
-            .map(|(xi, (lower_bound, _))| {
-                // We add a shift of |lbound| to correct possible wrap-arounds below 0, and
-                // shift back after the conversion from F to BigInt
-                let shift = BI::abs(lower_bound);
-                let fe_shift = bigint_to_fe::<F>(&shift);
-                xi.value().map(|xv| {
-                    let bi: BI = (*xv + fe_shift).to_biguint().into();
-                    bi - &shift
-                })
-            })
-            .collect::<Vec<_>>();
-        let bi_limbs: Value<Vec<BI>> = Value::from_iter(bi_limbs);
-        let base = BI::from(2).pow(P::LOG2_BASE);
-        bi_limbs.map(|limbs| bigint_to_fe::<K>(&(BI::one() + bi_from_limbs(&base, &limbs))))
-    }
+    fn value(&self) -> Value<K> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: CircuitField, K: CircuitField, P> InnerConstants for AssignedField<F, K, P>
@@ -222,14 +222,14 @@ where
     /// claimed bounds, it is the responsibility of the caller to make sure
     /// that was asserted elsewhere.
     /// DO NOT use this function unless you know what you are doing.
-    pub(crate) fn from_limbs_unsafe(limb_values: Vec<AssignedNative<F>>) -> Self {
-        debug_assert!(limb_values.len() as u32 == P::NB_LIMBS);
-        Self {
-            limb_values,
-            limb_bounds: well_formed_bounds::<F, K, P>(),
-            _marker: PhantomData,
-        }
-    }
+    pub(crate) fn from_limbs_unsafe(limb_values: Vec<AssignedNative<F>>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]
@@ -265,16 +265,16 @@ where
     F: CircuitField,
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
-{
-    // Let m be the emulated modulus.
-    // We want that m <= base^(nb_limbs - 1) * msl_bound < 2m,
-    // therefore msl_bound must be the first power of 2 higher than or equal to
-    // m / base^(nb_limbs - 1).
-    let m = &K::modulus().to_bigint().unwrap();
-    let log2_msl_bound = m.bits() as u32 - (P::NB_LIMBS - 1) * P::LOG2_BASE;
-    let mut bounds = vec![log2_msl_bound];
-    bounds.resize(P::NB_LIMBS as usize, P::LOG2_BASE);
-    bounds.into_iter().rev().collect::<Vec<_>>()
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Foreign Field Chip configuration.
@@ -321,50 +321,50 @@ where
     P: FieldEmulationParams<F, K>,
 {
     /// The modulus defining the domain of this emulated field element.
-    pub fn modulus(&self) -> BI {
-        K::modulus().to_bigint().unwrap().clone()
-    }
+    pub fn modulus(&self) -> BI { unreachable!() 
+
+}
 
     /// Tells whether the given emulated field element is well-formed, i.e., the
     /// limb_bounds match expected range.
     ///
     /// AssignedField whose range is more restricted but included in the
     /// expected one are also considered well-formed.
-    pub fn is_well_formed(&self) -> bool {
-        self.limb_bounds.iter().zip(well_formed_log2_bounds::<F, K, P>()).all(
-            |((lower, upper), expected_upper)| {
-                assert!(lower <= upper);
-                !BI::is_negative(lower) && upper.bits() <= expected_upper as u64
-            },
-        )
-    }
+    pub fn is_well_formed(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// The limb values associated to the given AssignedField.
     /// Recall that the integer represented by limbs [x0, ..., x_{n-1}] is
     /// x := 1 + sum_i base^i xi
-    pub fn limb_values(&self) -> Vec<AssignedNative<F>> {
-        self.limb_values.clone()
-    }
+    pub fn limb_values(&self) -> Vec<AssignedNative<F>> { unreachable!() 
+
+}
 
     /// The limb values (in BigInt form) associated to the given AssignedField.
-    pub fn bigint_limbs(&self) -> Value<Vec<BI>> {
-        let limbs = self
-            .limb_values
-            .iter()
-            .zip(self.limb_bounds.iter())
-            .map(|(xi, (lbound, _))| {
-                // We add a shift of |lbound| to correct possible wrap-arounds below 0, and
-                // shift back after the conversion from F to BigInt
-                let shift = BI::abs(lbound);
-                let fe_shift = bigint_to_fe::<F>(&shift);
-                xi.value().map(|xv| {
-                    let bi: BI = (*xv + fe_shift).to_biguint().into();
-                    bi - &shift
-                })
-            })
-            .collect::<Vec<_>>();
-        Value::from_iter(limbs)
-    }
+    pub fn bigint_limbs(&self) -> Value<Vec<BI>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A vector of `NB_LIMBS` bounds of the form [0, base), except for possibly the
@@ -376,11 +376,11 @@ where
     F: CircuitField,
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
-{
-    well_formed_log2_bounds::<F, K, P>()
-        .into_iter()
-        .map(|log2_base| (BI::zero(), BI::from(2).pow(log2_base) - BI::one()))
-        .collect()
+{ unreachable!() 
+
+
+
+
 }
 
 // The limbs of emulated zero.
@@ -389,12 +389,12 @@ where
     F: CircuitField,
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
-{
-    bi_to_limbs(
-        P::NB_LIMBS,
-        &BI::from(2).pow(P::LOG2_BASE),
-        &(K::modulus().to_bigint().unwrap() - BI::one()),
-    )
+{ unreachable!() 
+
+
+
+
+
 }
 
 impl<F, K, P, N> Chip<F> for FieldChip<F, K, P, N>
@@ -406,9 +406,9 @@ where
 {
     type Config = FieldChipConfig;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
     fn loaded(&self) -> &Self::Loaded { unreachable!() 
 
 }
@@ -425,65 +425,65 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: Value<K>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let base = BI::from(2).pow(P::LOG2_BASE);
-        // We shift the value of x by 1, remember that limbs {xi}_i represent integer
-        //   1 + sum_i base^i xi
-        let x = x.map(|v| {
-            let bi = (v - K::ONE).to_biguint().into();
-            bi_to_limbs(P::NB_LIMBS, &base, &bi)
-        });
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        // Range-check the cells in the range [0, base)
-        let x_cells = (0..P::NB_LIMBS)
-            .map(|i| x.clone().map(|limbs| bigint_to_fe::<F>(&limbs[i as usize])))
-            .zip(well_formed_log2_bounds::<F, K, P>().iter())
-            .map(|(xi_value, log2_bound)| {
-                self.native_gadget.assign_lower_than_fixed(
-                    layouter,
-                    xi_value,
-                    &(BigUint::one() << *log2_bound),
-                )
-            })
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        Ok(AssignedField::<F, K, P> {
-            limb_values: x_cells,
-            limb_bounds: well_formed_bounds::<F, K, P>(),
-            _marker: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: K,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let base = BI::from(2).pow(P::LOG2_BASE);
-        // We shift the value of x by 1, remember that limbs {xi}_i represent integer
-        //   1 + sum_i base^i xi
-        let constant = (constant - K::ONE).to_biguint().into();
-        let constant_limbs = bi_to_limbs(P::NB_LIMBS, &base, &constant);
-        let constant_cells = constant_limbs
-            .iter()
-            .map(|x| self.native_gadget.assign_fixed(layouter, bigint_to_fe::<F>(x)))
-            .collect::<Result<Vec<_>, _>>()?;
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        // All limbs will be in the range [0, base) by construction, no range-checks are
-        // needed.
-        // WARNING: We use "loose" bounds (`well_formed_bounds::<F, K, P>()`) here even
-        // if we know for certain that the cells contain a constant. This is to
-        // avoid a potential completeness issue when calling `assert_equal`.
-        // (Using tight bounds could result in an unsatisfiable equal assertion between
-        // two equal field elements: one in canonical form and the other one in the
-        // non-canonical (but well-formed) form, making the assertion fail when it
-        // should not.)
-        Ok(AssignedField::<F, K, P> {
-            limb_values: constant_cells,
-            limb_bounds: well_formed_bounds::<F, K, P>(),
-            _marker: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // This conversion should be treated as opaque, it is useful for dealing with
@@ -510,38 +510,38 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &AssignedField<F, K, P>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        let assigned = self.normalize(layouter, assigned)?;
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-        // Well-formed limbs encode an integer in [0, 2^k), where 2^k is the smallest
-        // power of 2 bigger than m, so it may be non-canonical. Assert canonicity so
-        // that the output is uniquely determined by the value.
-        let bits = (assigned.limb_values.iter())
-            .zip(well_formed_log2_bounds::<F, K, P>())
-            .map(|(limb, nb_bits)| {
-                self.native_gadget
-                    .assigned_to_le_bits(layouter, limb, Some(nb_bits as usize), true)
-            })
-            .collect::<Result<Vec<_>, Error>>()?
-            .concat();
-        let is_canonical = self.is_canonical(layouter, &bits)?;
-        self.assert_equal_to_fixed(layouter, &is_canonical, true)?;
 
-        let nb_limbs_per_batch = (F::CAPACITY / P::LOG2_BASE) as usize;
-        let base = BI::from(2).pow(P::LOG2_BASE);
-        assigned
-            .limb_values
-            .chunks(nb_limbs_per_batch)
-            .map(|chunk| {
-                let terms: Vec<(F, AssignedNative<F>)> = chunk
-                    .iter()
-                    .enumerate()
-                    .map(|(i, limb)| (bigint_to_fe::<F>(&base.pow(i as u32)), limb.clone()))
-                    .collect();
-                self.native_gadget.linear_combination(layouter, &terms, F::ZERO)
-            })
-            .collect()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn constrain_as_public_input(
         &self,
@@ -566,21 +566,21 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
-    ) -> Result<(), Error> {
-        // We normalize the x and y before comparing them.
-        // Even though field elements may admit several representations in
-        // well-formed limbs form, an honest prover will use the canonical one,
-        // which allows them to always pass the following equality assertion if the two
-        // emulated field elements are indeed equal.
-        let x = self.normalize(layouter, x)?;
-        let y = self.normalize(layouter, y)?;
-        x.limb_values
-            .iter()
-            .zip(y.limb_values.iter())
-            .map(|(xi, yi)| self.native_gadget.assert_equal(layouter, xi, yi))
-            .collect::<Result<Vec<_>, _>>()?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assert_not_equal(
         &self,
@@ -642,10 +642,10 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let diff = self.sub(layouter, x, y)?;
-        self.is_zero(layouter, &diff)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     fn is_not_equal(
         &self,
@@ -698,20 +698,20 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedBit<F>, Error> {
-        // Zero has a unique representation in limbs form, we can simply make sure that
-        // the limbs of x are all equal to the limbs of zero.
-        let x = self.normalize(layouter, x)?;
-        let bs = x
-            .limb_values
-            .iter()
-            .zip(limbs_of_zero::<F, K, P>().iter())
-            .map(|(xi, ci)| {
-                self.native_gadget.is_equal_to_fixed(layouter, xi, bigint_to_fe::<F>(ci))
-            })
-            .collect::<Result<Vec<_>, _>>()?;
-        self.native_gadget.and(layouter, &bs)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, K, P, N> ControlFlowInstructions<F, AssignedField<F, K, P>> for FieldChip<F, K, P, N>
@@ -727,30 +727,30 @@ where
         cond: &AssignedBit<F>,
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let z_limb_values = x
-            .limb_values
-            .iter()
-            .zip(y.limb_values.iter())
-            .map(|(xi, yi)| self.native_gadget.select(layouter, cond, xi, yi))
-            .collect::<Result<Vec<_>, _>>()?;
-        let z_limb_bounds = x
-            .limb_bounds
-            .iter()
-            .zip(y.limb_bounds.iter())
-            .map(|(xi_bounds, yi_bounds)| {
-                (
-                    min(&xi_bounds.0, &yi_bounds.0).clone(),
-                    max(&xi_bounds.1, &yi_bounds.1).clone(),
-                )
-            })
-            .collect::<Vec<_>>();
-        Ok(AssignedField::<F, K, P> {
-            limb_values: z_limb_values,
-            limb_bounds: z_limb_bounds,
-            _marker: PhantomData,
-        })
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, K, P, N> ArithInstructions<F, AssignedField<F, K, P>> for FieldChip<F, K, P, N>
@@ -765,139 +765,139 @@ where
         layouter: &mut impl Layouter<F>,
         terms: &[(K, AssignedField<F, K, P>)],
         constant: K,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        if terms.is_empty() {
-            return self.assign_fixed(layouter, constant);
-        }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        // Fast path: when all coefficients are +1 or -1, delegate to sum.
-        if terms.iter().all(|(c, _)| *c == K::ONE || *c == -K::ONE) {
-            let (pos, neg): (Vec<_>, Vec<_>) = terms.iter().partition(|(c, _)| *c == K::ONE);
-            let pos: Vec<_> = pos.into_iter().map(|(_, x)| x.clone()).collect();
-            let neg: Vec<_> = neg.into_iter().map(|(_, x)| x.clone()).collect();
-            return self.sum(layouter, &pos, &neg, constant);
-        }
 
-        // General path: fold over mul_by_constant and add.
-        let init: AssignedField<F, K, P> = self.assign_fixed(layouter, constant)?;
-        let res = terms.iter().try_fold(init, |acc, (c, x)| {
-            let prod = self.mul_by_constant(layouter, x, *c)?;
-            self.add(layouter, &acc, &prod)
-        })?;
-        self.normalize_if_approaching_limit(layouter, &res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn add(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let zero: AssignedField<F, K, P> = self.assign_fixed(layouter, K::ZERO)?;
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        if x == &zero {
-            return Ok(y.clone());
-        }
 
-        if y == &zero {
-            return Ok(x.clone());
-        }
 
-        // Note that x := 1 + sum_i base^i xi and y := 1 + sum_i base^i yi.
-        // Thus z = (x + y) is equal to 2 + sum_i base^i (xi + yi).
-        // Observe there is a 2 instead of the implicit 1, thus we cannot simply add the
-        // limbs of x and y pair-wise. We also need to add a factor of +1 to the
-        // least-significant limb to account for this difference.
 
-        let mut constants = vec![BI::one()];
-        constants.resize(P::NB_LIMBS as usize, BI::zero());
 
-        let z_limb_values = x
-            .limb_values
-            .iter()
-            .zip(y.limb_values.iter())
-            .zip(constants.iter().map(|ci| bigint_to_fe::<F>(ci)))
-            .map(|((xi, yi), ci)| {
-                self.native_gadget.linear_combination(
-                    layouter,
-                    &[(F::ONE, xi.clone()), (F::ONE, yi.clone())],
-                    ci,
-                )
-            })
-            .collect::<Result<Vec<_>, _>>()?;
 
-        let z = AssignedField::<F, K, P> {
-            limb_values: z_limb_values,
-            limb_bounds: x
-                .limb_bounds
-                .iter()
-                .zip(y.limb_bounds.iter())
-                .zip(constants.iter())
-                .map(|((xi_bounds, yi_bounds), ci)| {
-                    (
-                        &xi_bounds.0 + &yi_bounds.0 + ci,
-                        &xi_bounds.1 + &yi_bounds.1 + ci,
-                    )
-                })
-                .collect(),
-            _marker: PhantomData,
-        };
-        self.normalize_if_approaching_limit(layouter, &z)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn sub(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let zero: AssignedField<F, K, P> = self.assign_fixed(layouter, K::ZERO)?;
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        if y == &zero {
-            return Ok(x.clone());
-        }
 
-        // Note that x := 1 + sum_i base^i xi and y := 1 + sum_i base^i yi.
-        // Thus z = (x - y) is equal to 0 + sum_i base^i (xi + yi).
-        // Observe there is a 0 instead of the implicit 1, thus we cannot simply
-        // subtract the limbs of x and y pair-wise. We also need to add a factor
-        // of -1 to the least-significant limb to account for this difference.
 
-        let mut constants = vec![BI::from(-1)];
-        constants.resize(P::NB_LIMBS as usize, BI::zero());
 
-        let z_limb_values = x
-            .limb_values
-            .iter()
-            .zip(y.limb_values.iter())
-            .zip(constants.iter().map(|ci| bigint_to_fe::<F>(ci)))
-            .map(|((xi, yi), ci)| {
-                self.native_gadget.linear_combination(
-                    layouter,
-                    &[(F::ONE, xi.clone()), (-F::ONE, yi.clone())],
-                    ci,
-                )
-            })
-            .collect::<Result<Vec<_>, _>>()?;
 
-        let z = AssignedField::<F, K, P> {
-            limb_values: z_limb_values,
-            limb_bounds: x
-                .limb_bounds
-                .iter()
-                .zip(y.limb_bounds.iter())
-                .zip(constants.iter())
-                .map(|((xi_bounds, yi_bounds), ci)| {
-                    (
-                        &xi_bounds.0 - &yi_bounds.1 + ci,
-                        &xi_bounds.1 - &yi_bounds.0 + ci,
-                    )
-                })
-                .collect(),
-            _marker: PhantomData,
-        };
-        self.normalize_if_approaching_limit(layouter, &z)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn mul(
         &self,
@@ -905,34 +905,34 @@ where
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
         multiplying_constant: Option<K>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let zero: AssignedField<F, K, P> = self.assign_fixed(layouter, K::ZERO)?;
-        let one: AssignedField<F, K, P> = self.assign_fixed(layouter, K::ONE)?;
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        if x == &zero || y == &zero {
-            return Ok(zero);
-        }
 
-        if x == &one {
-            return match multiplying_constant {
-                None => Ok(y.clone()),
-                Some(k) => self.mul_by_constant(layouter, y, k),
-            };
-        }
 
-        if y == &one {
-            return match multiplying_constant {
-                None => Ok(x.clone()),
-                Some(k) => self.mul_by_constant(layouter, x, k),
-            };
-        }
 
-        let y = match multiplying_constant {
-            None => y.clone(),
-            Some(k) => self.mul_by_constant(layouter, y, k)?,
-        };
-        self.assign_mul(layouter, x, &y, false)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn div(
         &self,
@@ -954,59 +954,59 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let zero: AssignedField<F, K, P> = self.assign_fixed(layouter, K::ZERO)?;
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        if x == &zero {
-            return Ok(zero);
-        }
 
-        // Note that x := 1 + sum_i base^i xi.
-        // Thus z = -x is equal to -1 + sum_i base^i (xi + yi).
-        // Observe there is a -1 instead of the implicit 1, thus we cannot simply negate
-        // the limbs of x. We also need to add a factor of -2 to the least-significant
-        // limb to account for this difference.
 
-        let mut constants = vec![BI::from(-2)];
-        constants.resize(P::NB_LIMBS as usize, BI::zero());
 
-        let z_limb_values = x
-            .limb_values
-            .iter()
-            .zip(constants.iter().map(|ci| bigint_to_fe::<F>(ci)))
-            .map(|(xi, ci)| {
-                self.native_gadget.linear_combination(layouter, &[(-F::ONE, xi.clone())], ci)
-            })
-            .collect::<Result<Vec<_>, _>>()?;
 
-        let z = AssignedField::<F, K, P> {
-            limb_values: z_limb_values,
-            limb_bounds: x
-                .limb_bounds
-                .iter()
-                .zip(constants.iter())
-                .map(|(xi_bounds, ci)| (-&xi_bounds.1 + ci, -&xi_bounds.0 + ci))
-                .collect(),
-            _marker: PhantomData,
-        };
-        self.normalize_if_approaching_limit(layouter, &z)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn inv(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let one: AssignedField<F, K, P> = self.assign_fixed(layouter, K::ONE)?;
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        if x == &one {
-            return Ok(one);
-        }
 
-        // We do not need to assert that x != 0 because the equation enforced by
-        // [assign_mul] will be 1 = z * x, which is unsatisfiable if x = 0.
-        self.assign_mul(layouter, &one, x, true)
-    }
+
+
+
+
+
+
+
+}
 
     fn inv0(
         &self,
@@ -1026,118 +1026,118 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         k: K,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        // The following is more efficient than simply:
-        //
-        //   let constant = self.assign_fixed(layouter, k)?;
-        //   self.add(layouter, x, &assign_fixed)
-        //
-        // as we do not create cells for the constant limbs.
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        if k.is_zero().into() {
-            return Ok(x.clone());
-        }
 
-        let base = BI::from(2).pow(P::LOG2_BASE);
-        let k_limbs = bi_to_limbs(P::NB_LIMBS, &base, &k.to_biguint().into());
 
-        let z_limb_values = {
-            self.native_gadget.add_constants(
-                layouter,
-                &x.limb_values,
-                &k_limbs.iter().map(bigint_to_fe::<F>).collect::<Vec<_>>(),
-            )?
-        };
 
-        let z = AssignedField::<F, K, P> {
-            limb_values: z_limb_values,
-            limb_bounds: x
-                .limb_bounds
-                .iter()
-                .zip(k_limbs.iter())
-                .map(|(xi_bound, ki)| (&xi_bound.0 + ki, &xi_bound.1 + ki))
-                .collect(),
-            _marker: PhantomData,
-        };
-        self.normalize_if_approaching_limit(layouter, &z)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn mul_by_constant(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         k: K,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        if k.is_zero().into() {
-            return self.assign_fixed(layouter, K::ZERO);
-        }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        if k == K::ONE {
-            return Ok(x.clone());
-        }
 
-        if k == -K::ONE {
-            return self.neg(layouter, x);
-        }
 
-        // If the constant is too big, we should multiply normally instead.
-        // This threshold is just a heuristic, it will allow us to perform about 1000
-        // sums after this multiplication without normalization.
-        // We will get an error when compiling the circuit if the max_limb_bound is
-        // violated, so the choice of this threshold is not critical for soundness.
-        let threshold =
-            P::max_limb_bound().div_floor(&(BI::from(1000) * BI::from(2).pow(P::LOG2_BASE)));
-        if BI::from(k.to_biguint()) > threshold {
-            let assigned_k = self.assign_fixed(layouter, k)?;
-            return self.assign_mul(layouter, x, &assigned_k, false);
-        }
 
-        // At this point we know that k is small enough (k <= threshold) thus we can
-        // proceed by multiplying the constant by every limb.
 
-        // Note that x := 1 + sum_i base^i xi.
-        // Thus z = k * x is equal to k + sum_i base^i (k * xi).
-        // Observe there is a k instead of the implicit 1, thus we cannot simply
-        // multiply the limbs of x by k. We also need to add a factor of (k-1)
-        // to the least-significant limb to account for this difference.
 
-        // Yes, we convert it to F (the wrong - but native - field), but this is fine
-        // because the constant has been verified to be small.
-        let k_as_bigint: BI = k.to_biguint().into();
-        let kv = bigint_to_fe::<F>(&k_as_bigint);
-        // We've also checked k != 0 and k != 1, so it is fine to subtract one here.
-        // (for the unique-zero representation).
-        let mut constants = vec![k_as_bigint.clone() - BI::one()];
-        constants.resize(P::NB_LIMBS as usize, BI::zero());
 
-        let z_limb_values = x
-            .limb_values
-            .iter()
-            .zip(constants.iter().map(|ci| bigint_to_fe::<F>(ci)))
-            .map(|(xi, ci)| {
-                self.native_gadget.linear_combination(layouter, &[(kv, xi.clone())], ci)
-            })
-            .collect::<Result<Vec<_>, _>>()?;
 
-        let limb_bounds = x
-            .limb_bounds
-            .iter()
-            .zip(constants.iter())
-            .map(|(xi_bounds, ci)| {
-                (
-                    &xi_bounds.0 * k_as_bigint.clone() + ci,
-                    &xi_bounds.1 * k_as_bigint.clone() + ci,
-                )
-            })
-            .collect();
 
-        let z = AssignedField::<F, K, P> {
-            limb_values: z_limb_values,
-            limb_bounds,
-            _marker: PhantomData,
-        };
-        self.normalize_if_approaching_limit(layouter, &z)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, K, P, N> FieldInstructions<F, AssignedField<F, K, P>> for FieldChip<F, K, P, N>
@@ -1147,9 +1147,9 @@ where
     P: FieldEmulationParams<F, K>,
     N: NativeInstructions<F>,
 {
-    fn order(&self) -> BigUint {
-        K::modulus()
-    }
+    fn order(&self) -> BigUint { unreachable!() 
+
+}
 }
 
 impl<F, K, P, N> ScalarFieldInstructions<F> for FieldChip<F, K, P, N>
@@ -1175,78 +1175,78 @@ where
         x: &AssignedField<F, K, P>,
         nb_bits: Option<usize>,
         enforce_canonical: bool,
-    ) -> Result<Vec<AssignedBit<F>>, Error> {
-        // Add one to account for the extra +1 in the unique-zero representation.
-        let mut x = self.add_constant(layouter, x, K::ONE)?;
-        if enforce_canonical {
-            x = self.make_canonical(layouter, &x)?;
-        };
-        let mut bits = vec![];
-        x.limb_values
-            .iter()
-            .zip(well_formed_log2_bounds::<F, K, P>().iter())
-            .map(|(cell, log2_bound)| {
-                self.native_gadget.assigned_to_le_bits(
-                    layouter,
-                    cell,
-                    Some(*log2_bound as usize),
-                    true,
-                )
-            })
-            .collect::<Result<Vec<_>, _>>()?
-            .into_iter()
-            .for_each(|new_bits| bits.extend(new_bits));
+    ) -> Result<Vec<AssignedBit<F>>, Error> { unreachable!() 
 
-        let nb_bits = min(
-            K::NUM_BITS as usize,
-            nb_bits.unwrap_or(K::NUM_BITS as usize),
-        );
 
-        // Drop the most significant bits up to the desired length, but make sure
-        // they encode 0.
-        bits[nb_bits..]
-            .iter()
-            .try_for_each(|byte| self.native_gadget.assert_equal_to_fixed(layouter, byte, false))?;
-        bits = bits[0..nb_bits].to_vec();
 
-        // The case nb_bits > K::NUM_BITS cannot happen since by above definition
-        // nb_bits = min(K::NUM_BITS,...), and thus nb_bits <= K::NUM_BITS.
-        if enforce_canonical && nb_bits == K::NUM_BITS as usize {
-            let canonical = self.is_canonical(layouter, &bits)?;
-            self.assert_equal_to_fixed(layouter, &canonical, true)?;
-        }
-        Ok(bits)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assigned_to_le_bytes(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         nb_bytes: Option<usize>,
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        let nb_bytes = nb_bytes.unwrap_or(K::NUM_BITS.div_ceil(8) as usize);
-        // The following could be further optimzed when 8 divides LOG2_BASE.
-        let bits = self.assigned_to_le_bits(layouter, x, Some(nb_bytes * 8), true)?;
-        let bytes = bits
-            .chunks(8)
-            .map(|chunk| {
-                let terms = chunk
-                    .iter()
-                    .enumerate()
-                    .map(|(i, bit)| (F::from(1 << i), bit.clone().into()))
-                    .collect::<Vec<_>>();
-                let byte = self.native_gadget.linear_combination(layouter, &terms, F::ZERO)?;
-                self.native_gadget.convert_unsafe(layouter, &byte)
-            })
-            .collect::<Result<Vec<AssignedByte<F>>, Error>>()?;
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
 
-        // Drop the most significant bytes up to the desired length, but make sure
-        // they encode 0.
-        bytes[nb_bytes..]
-            .iter()
-            .try_for_each(|byte| self.native_gadget.assert_equal_to_fixed(layouter, byte, 0u8))?;
-        Ok(bytes[0..nb_bytes].to_vec())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assigned_from_le_bits(
         &self,
@@ -1279,29 +1279,29 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bytes: &[AssignedByte<F>],
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let mut coeff = K::ONE;
-        let mut terms = vec![];
-        let nb_bytes_per_chunk = P::LOG2_BASE / 8;
-        for chunk in bytes.chunks(nb_bytes_per_chunk as usize) {
-            let mut native_coeff = F::ONE;
-            let mut native_terms = vec![];
-            for b in chunk.iter() {
-                let byte: AssignedNative<F> = b.clone().into();
-                native_terms.push((native_coeff, byte));
-                native_coeff = F::from(256) * native_coeff;
-            }
-            let term = {
-                let limb =
-                    self.native_gadget.linear_combination(layouter, &native_terms, F::ZERO)?;
-                self.assigned_field_from_limb(layouter, &limb)?
-            };
-            terms.push((coeff, term));
-            coeff = bigint_to_fe::<K>(&BI::from(2).pow(8 * nb_bytes_per_chunk)) * coeff;
-        }
-        let x = self.linear_combination(layouter, &terms, K::ZERO)?;
-        self.normalize(layouter, &x)
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assigned_to_le_chunks(
         &self,
@@ -1309,44 +1309,44 @@ where
         x: &AssignedField<F, K, P>,
         nb_bits_per_chunk: usize,
         nb_chunks: Option<usize>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        assert!(nb_bits_per_chunk < F::NUM_BITS as usize);
-        if P::LOG2_BASE % (nb_bits_per_chunk as u32) == 0 {
-            let nb_chunks_per_limb = (P::LOG2_BASE / (nb_bits_per_chunk as u32)) as usize;
-            let mut nb_missing_chunks =
-                nb_chunks.unwrap_or(nb_chunks_per_limb * P::NB_LIMBS as usize);
-            // Add one to account for the extra +1 in the unique-zero representation.
-            let x = self.add_constant(layouter, x, K::ONE)?;
-            let x = self.normalize(layouter, &x)?;
-            let chunks = x
-                .limb_values
-                .iter()
-                .map(|limb| {
-                    let nb_chunks_on_this_limb = min(nb_missing_chunks, nb_chunks_per_limb);
-                    nb_missing_chunks -= nb_chunks_on_this_limb;
-                    self.native_gadget.assigned_to_le_chunks(
-                        layouter,
-                        limb,
-                        nb_bits_per_chunk,
-                        Some(nb_chunks_on_this_limb),
-                    )
-                })
-                .collect::<Result<Vec<_>, Error>>()?
-                .concat();
-            assert_eq!(nb_missing_chunks, 0);
-            Ok(chunks)
-        }
-        // When nb_bits_per_chunk does not divide P::LOG2_BASE we cannot proceed as above,
-        // let's split in bits and then aggregate chunks, this is a bit less efficient.
-        else {
-            let bits = self.assigned_to_le_bits(layouter, x, None, false)?;
-            bits.chunks(nb_bits_per_chunk)
-                .map(|bits_of_chunk| {
-                    self.native_gadget.assigned_from_le_bits(layouter, bits_of_chunk)
-                })
-                .collect::<Result<Vec<_>, Error>>()
-        }
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, K, P, N> FieldChip<F, K, P, N>
@@ -1357,13 +1357,13 @@ where
     N: NativeInstructions<F>,
 {
     /// Given config creates new emulated field chip.
-    pub fn new(config: &FieldChipConfig, native_gadget: &N) -> Self {
-        Self {
-            config: config.clone(),
-            native_gadget: native_gadget.clone(),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(config: &FieldChipConfig, native_gadget: &N) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Configures the emulated field chip.
     /// `advice_columns` should contain at least as many columns as this chip
@@ -1426,63 +1426,63 @@ where
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
         division: bool,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let base = BI::from(2).pow(P::LOG2_BASE);
-        let nb_limbs = P::NB_LIMBS;
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        let x = self.normalize(layouter, x)?;
-        let y = self.normalize(layouter, y)?;
 
-        y.value().error_if_known_and(|yv| division && K::is_zero(yv).into())?;
 
-        let zv = x
-            .value()
-            .zip(y.value())
-            .map(|(xv, yv)| {
-                if division {
-                    xv * yv.invert().unwrap()
-                } else {
-                    xv * yv
-                }
-            })
-            .map(|z| bi_to_limbs(nb_limbs, &base, &(z - K::ONE).to_biguint().into()));
-        let z_values = (0..nb_limbs)
-            .map(|i| zv.clone().map(|zs| bigint_to_fe::<F>(&zs[i as usize])))
-            .collect::<Vec<_>>();
 
-        // Assign and range-check the z limbs
-        let z_limbs = z_values
-            .iter()
-            .zip(well_formed_log2_bounds::<F, K, P>().iter())
-            .map(|(&z_value, &log2_bound)| {
-                self.native_gadget.assign_lower_than_fixed(
-                    layouter,
-                    z_value,
-                    &(BigUint::one() << log2_bound),
-                )
-            })
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        let z = AssignedField::<F, K, P> {
-            limb_values: z_limbs,
-            limb_bounds: well_formed_bounds::<F, K, P>(),
-            _marker: PhantomData,
-        };
 
-        // Divisions z = x / y are modeled as multiplications z * y = x.
-        // We swap x and z when division = true.
-        let (l, r) = if !division { (&x, &z) } else { (&z, &x) };
-        mul::assert_mul::<F, K, P, N>(
-            layouter,
-            l,
-            &y,
-            r,
-            &self.config.mul_config,
-            &self.native_gadget,
-        )?;
 
-        Ok(z)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, K, P, N> FieldChip<F, K, P, N>
@@ -1502,75 +1502,75 @@ where
         positives: &[AssignedField<F, K, P>],
         negatives: &[AssignedField<F, K, P>],
         constant: K,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        if positives.is_empty() && negatives.is_empty() {
-            return self.assign_fixed(layouter, constant);
-        }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        let base = BI::from(2).pow(P::LOG2_BASE);
-        let p = positives.len();
-        let n = negatives.len();
 
-        // In the +1 representation, each term is stored as 1 + sum_i B^i * t_i.
-        // sum(pos) - sum(neg) + c
-        //   = (P - N + c) + sum_i B^i * (sum_j pos_{j,i} - sum_k neg_{k,i})
-        // In +1 form (1 + sum_i B^i * z_i):
-        //   z_i = sum_j pos_{j,i} - sum_k neg_{k,i} + offset_i
-        // where sum_i B^i * offset_i = P - N - 1 + c.
-        //
-        // Since (c - 1) has base-B limbs c_i with sum B^i c_i = c - 1,
-        // we get P - N - 1 + c = (P - N) + (c - 1) = (P - N) + sum B^i c_i.
-        // So offset_0 = c_0 + (P - N), offset_i = c_i for i > 0.
-        // Note: offset_0 may be negative — bounds tracking handles this.
-        let constant_repr: BI = (constant - K::ONE).to_biguint().into();
-        let constant_limbs = bi_to_limbs(P::NB_LIMBS, &base, &constant_repr);
-        let mut offsets = constant_limbs;
-        offsets[0] += BI::from(p) - BI::from(n);
 
-        let z_limb_values = (0..P::NB_LIMBS as usize)
-            .map(|i| {
-                let pos_terms: Vec<(F, AssignedNative<F>)> =
-                    positives.iter().map(|x| (F::ONE, x.limb_values[i].clone())).collect();
-                let neg_terms: Vec<(F, AssignedNative<F>)> =
-                    negatives.iter().map(|x| (-F::ONE, x.limb_values[i].clone())).collect();
-                let native_terms: Vec<_> = pos_terms.into_iter().chain(neg_terms).collect();
-                self.native_gadget.linear_combination(
-                    layouter,
-                    &native_terms,
-                    bigint_to_fe::<F>(&offsets[i]),
-                )
-            })
-            .collect::<Result<Vec<_>, _>>()?;
 
-        // Bounds: positive terms contribute (lo, hi), negated terms contribute
-        // (-hi, -lo).
-        let all_terms = positives
-            .iter()
-            .zip(std::iter::repeat(false))
-            .chain(negatives.iter().zip(std::iter::repeat(true)));
-        let init_bounds: Vec<(BI, BI)> = (0..P::NB_LIMBS as usize)
-            .map(|i| (offsets[i].clone(), offsets[i].clone()))
-            .collect();
-        let z_bounds = all_terms.fold(init_bounds, |acc, (x, negated)| {
-            acc.into_iter()
-                .zip(x.limb_bounds.iter())
-                .map(|((lo, hi), b)| {
-                    if negated {
-                        (lo - &b.1, hi - &b.0)
-                    } else {
-                        (lo + &b.0, hi + &b.1)
-                    }
-                })
-                .collect()
-        });
 
-        let z = AssignedField::<F, K, P> {
-            limb_values: z_limb_values,
-            limb_bounds: z_bounds,
-            _marker: PhantomData,
-        };
-        self.normalize_if_approaching_limit(layouter, &z)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Normalizes the given assigned field element, but only if its bounds
     /// exceed the limits of the well-formed bounds.
@@ -1578,13 +1578,13 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        if x.is_well_formed() {
-            Ok(x.clone())
-        } else {
-            self.make_canonical(layouter, x)
-        }
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Normalizes the given assigned field element, but only if its bounds
     /// are approaching the limits of the well-formed bounds.
@@ -1592,17 +1592,17 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        // This threshold was chosen empirically.
-        let threshold: BI = P::max_limb_bound() / 10;
-        let dangerous_lower_bounds = x.limb_bounds.iter().any(|b| b.0 < -threshold.clone());
-        let dangerous_upper_bounds = x.limb_bounds.iter().any(|b| b.1 > threshold);
-        if dangerous_lower_bounds || dangerous_upper_bounds {
-            self.make_canonical(layouter, x)
-        } else {
-            Ok(x.clone())
-        }
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts the given assigned field element into an equivalent one
     /// represented in canonical form, through the normalization procedure.
@@ -1610,33 +1610,33 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let max_limb_bound = P::max_limb_bound();
-        x.limb_bounds.iter().for_each(|(lower, upper)| {
-            if lower < &(-&max_limb_bound) || upper > &max_limb_bound {
-                panic!(
-                    "make_canonical: the limb bounds of the input: [{}, {}] exceed the
-                     maximum limb bound value {}; consider applying a normalization
-                     earlier, when the bounds are still within the permited range;
-                     increasing the [max_limb_bound] of your FieldEmulationParams could also
-                     help, if possible.",
-                    lower, upper, max_limb_bound
-                );
-            }
-        });
-        let z_limbs = norm::normalize::<F, K, P, N>(
-            layouter,
-            x,
-            &self.config.norm_config,
-            &self.native_gadget,
-        )?;
-        let z = AssignedField::<F, K, P> {
-            limb_values: z_limbs,
-            limb_bounds: well_formed_bounds::<F, K, P>(),
-            _marker: PhantomData,
-        };
-        Ok(z)
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This function should only be called once the limb has been asserted to
     /// be in the range [0, base).
@@ -1644,20 +1644,20 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         limb: &AssignedNative<F>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        // Subtract one for the unique-zero representation.
-        let least_significant_limb = self.native_gadget.add_constant(layouter, limb, -F::ONE)?;
-        let mut limb_values = vec![least_significant_limb];
-        let mut limb_bounds = well_formed_bounds::<F, K, P>();
-        let zero = self.native_gadget.assign_fixed(layouter, F::ZERO)?;
-        limb_values.resize(P::NB_LIMBS as usize, zero);
-        limb_bounds[0] = (limb_bounds[0].clone().0 - 1, limb_bounds[0].clone().1 - 1);
-        Ok(AssignedField::<F, K, P> {
-            limb_values,
-            limb_bounds,
-            _marker: PhantomData,
-        })
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Inherit Bit Assignment Instructions from NativeGadget.
@@ -1680,9 +1680,9 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         constant: bool,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.assign_fixed(layouter, constant)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 }
 
 // Inherit Bit Assertion Instructions from NativeGadget.
@@ -1716,9 +1716,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
         constant: bool,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
@@ -1787,9 +1787,9 @@ where
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
         bound: BigUint,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.le_bits_lower_than(layouter, bits, bound)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn le_bits_geq_than(
         &self,

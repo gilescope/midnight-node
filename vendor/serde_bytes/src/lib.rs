@@ -93,8 +93,8 @@ pub fn serialize<T, S>(bytes: &T, serializer: S) -> Result<S::Ok, S::Error>
 where
     T: ?Sized + Serialize,
     S: Serializer,
-{
-    Serialize::serialize(bytes, serializer)
+{ unreachable!() 
+
 }
 
 /// Serde `deserialize_with` function to deserialize bytes efficiently.

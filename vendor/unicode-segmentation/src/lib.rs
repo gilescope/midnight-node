@@ -261,37 +261,37 @@ impl UnicodeSegmentation for str {
     }
 
     #[inline]
-    fn unicode_words(&self) -> UnicodeWords<'_> {
-        word::new_unicode_words(self)
-    }
+    fn unicode_words(&self) -> UnicodeWords<'_> { unreachable!() 
+
+}
 
     #[inline]
-    fn unicode_word_indices(&self) -> UnicodeWordIndices<'_> {
-        word::new_unicode_word_indices(self)
-    }
+    fn unicode_word_indices(&self) -> UnicodeWordIndices<'_> { unreachable!() 
+
+}
 
     #[inline]
-    fn split_word_bounds(&self) -> UWordBounds<'_> {
-        word::new_word_bounds(self)
-    }
+    fn split_word_bounds(&self) -> UWordBounds<'_> { unreachable!() 
+
+}
 
     #[inline]
-    fn split_word_bound_indices(&self) -> UWordBoundIndices<'_> {
-        word::new_word_bound_indices(self)
-    }
+    fn split_word_bound_indices(&self) -> UWordBoundIndices<'_> { unreachable!() 
+
+}
 
     #[inline]
-    fn unicode_sentences(&self) -> UnicodeSentences<'_> {
-        sentence::new_unicode_sentences(self)
-    }
+    fn unicode_sentences(&self) -> UnicodeSentences<'_> { unreachable!() 
+
+}
 
     #[inline]
-    fn split_sentence_bounds(&self) -> USentenceBounds<'_> {
-        sentence::new_sentence_bounds(self)
-    }
+    fn split_sentence_bounds(&self) -> USentenceBounds<'_> { unreachable!() 
+
+}
 
     #[inline]
-    fn split_sentence_bound_indices(&self) -> USentenceBoundIndices<'_> {
-        sentence::new_sentence_bound_indices(self)
-    }
+    fn split_sentence_bound_indices(&self) -> USentenceBoundIndices<'_> { unreachable!() 
+
+}
 }

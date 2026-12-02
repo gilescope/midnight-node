@@ -21,11 +21,11 @@ pin_project! {
 }
 
 impl<St: TryStream> TryReadyChunks<St> {
-    pub(super) fn new(stream: St, capacity: usize) -> Self {
-        assert!(capacity > 0);
+    pub(super) fn new(stream: St, capacity: usize) -> Self { unreachable!() 
 
-        Self { stream: IntoStream::new(stream).fuse(), cap: capacity }
-    }
+
+
+}
 
     delegate_access_inner!(stream, St, (. .));
 }
@@ -36,61 +36,61 @@ type TryReadyChunksStreamError<St> =
 impl<St: TryStream> Stream for TryReadyChunks<St> {
     type Item = Result<Vec<St::Ok>, TryReadyChunksStreamError<St>>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.as_mut().project();
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        let mut items: Vec<St::Ok> = Vec::new();
 
-        loop {
-            match this.stream.as_mut().poll_next(cx) {
-                // Flush all the collected data if the underlying stream doesn't
-                // contain more ready values
-                Poll::Pending => {
-                    return if items.is_empty() {
-                        Poll::Pending
-                    } else {
-                        Poll::Ready(Some(Ok(items)))
-                    }
-                }
 
-                // Push the ready item into the buffer and check whether it is full.
-                // If so, return the buffer.
-                Poll::Ready(Some(Ok(item))) => {
-                    if items.is_empty() {
-                        items.reserve_exact(*this.cap);
-                    }
-                    items.push(item);
-                    if items.len() >= *this.cap {
-                        return Poll::Ready(Some(Ok(items)));
-                    }
-                }
 
-                // Return the already collected items and the error.
-                Poll::Ready(Some(Err(e))) => {
-                    return Poll::Ready(Some(Err(TryReadyChunksError(items, e))));
-                }
 
-                // Since the underlying stream ran out of values, return what we
-                // have buffered, if we have anything.
-                Poll::Ready(None) => {
-                    let last = if items.is_empty() { None } else { Some(Ok(items)) };
-                    return Poll::Ready(last);
-                }
-            }
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (lower, upper) = self.stream.size_hint();
-        let lower = lower / self.cap;
-        (lower, upper)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+}
 }
 
 impl<St: TryStream + FusedStream> FusedStream for TryReadyChunks<St> {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream
@@ -111,15 +111,15 @@ where
 pub struct TryReadyChunksError<T, E>(pub Vec<T>, pub E);
 
 impl<T, E: fmt::Debug> fmt::Debug for TryReadyChunksError<T, E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.1.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, E: fmt::Display> fmt::Display for TryReadyChunksError<T, E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.1.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

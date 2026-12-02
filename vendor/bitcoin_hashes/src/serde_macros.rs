@@ -21,27 +21,27 @@ pub mod serde_details {
     {
         type Value = ValueT;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("an ASCII hex string")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_bytes<E>(self, v: &[u8]) -> core::result::Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            if let Ok(hex) = str::from_utf8(v) {
-                Self::Value::from_str(hex).map_err(E::custom)
-            } else {
-                return Err(E::invalid_value(de::Unexpected::Bytes(v), &self));
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+}
 
         fn visit_str<E>(self, v: &str) -> core::result::Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            Self::Value::from_str(v).map_err(E::custom)
-        }
+        { unreachable!() 
+
+}
     }
 
     struct BytesVisitor<ValueT>(PhantomData<ValueT>);
@@ -53,19 +53,19 @@ pub mod serde_details {
     {
         type Value = ValueT;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a bytestring")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_bytes<E>(self, v: &[u8]) -> core::result::Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            SerdeHash::from_slice_delegated(v).map_err(|_| {
-                // from_slice only errors on incorrect length
-                E::invalid_length(v.len(), &stringify!(N))
-            })
-        }
+        { unreachable!() 
+
+
+
+
+}
     }
 
     /// Default serialization/deserialization methods.
@@ -85,22 +85,22 @@ pub mod serde_details {
         fn from_slice_delegated(sl: &[u8]) -> core::result::Result<Self, FromSliceError>;
 
         /// Do serde serialization.
-        fn serialize<S: Serializer>(&self, s: S) -> core::result::Result<S::Ok, S::Error> {
-            if s.is_human_readable() {
-                s.collect_str(self)
-            } else {
-                s.serialize_bytes(&self[..])
-            }
-        }
+        fn serialize<S: Serializer>(&self, s: S) -> core::result::Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+}
 
         /// Do serde deserialization.
-        fn deserialize<'de, D: Deserializer<'de>>(d: D) -> core::result::Result<Self, D::Error> {
-            if d.is_human_readable() {
-                d.deserialize_str(HexVisitor::<Self>(PhantomData))
-            } else {
-                d.deserialize_bytes(BytesVisitor::<Self>(PhantomData))
-            }
-        }
+        fn deserialize<'de, D: Deserializer<'de>>(d: D) -> core::result::Result<Self, D::Error> { unreachable!() 
+
+
+
+
+
+}
     }
 }
 

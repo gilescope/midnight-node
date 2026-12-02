@@ -92,22 +92,22 @@ impl UsageInfo {
 	/// Empty statistics.
 	///
 	/// Means no data was collected.
-	pub fn empty() -> Self {
-		Self {
-			reads: UsageUnit::default(),
-			writes: UsageUnit::default(),
-			overlay_writes: UsageUnit::default(),
-			nodes_writes: UsageUnit::default(),
-			removed_nodes: UsageUnit::default(),
-			cache_reads: UsageUnit::default(),
-			modified_reads: UsageUnit::default(),
-			memory: 0,
-			#[cfg(feature = "std")]
-			started: Instant::now(),
-			#[cfg(feature = "std")]
-			span: Default::default(),
-		}
-	}
+	pub fn empty() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	/// Add collected state machine to this state.
 	pub fn include_state_machine_states(&mut self, count: &StateMachineStats) {
 		self.modified_reads.ops += *count.reads_modified.borrow();

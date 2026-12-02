@@ -26,13 +26,13 @@ pub trait IntoEither: Sized {
     /// assert_eq!(x.into_either(true), Left(x));
     /// assert_eq!(x.into_either(false), Right(x));
     /// ```
-    fn into_either(self, into_left: bool) -> Either<Self, Self> {
-        if into_left {
-            Left(self)
-        } else {
-            Right(self)
-        }
-    }
+    fn into_either(self, into_left: bool) -> Either<Self, Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts `self` into a [`Left`] variant of [`Either<Self, Self>`](Either)
     /// if `into_left(&self)` returns `true`.
@@ -55,10 +55,10 @@ pub trait IntoEither: Sized {
     fn into_either_with<F>(self, into_left: F) -> Either<Self, Self>
     where
         F: FnOnce(&Self) -> bool,
-    {
-        let into_left = into_left(&self);
-        self.into_either(into_left)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<T> IntoEither for T {}

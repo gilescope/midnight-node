@@ -319,14 +319,14 @@ impl TypeSection {
 }
 
 	/// List of type declarations.
-	pub fn types(&self) -> &[Type] {
-		&self.0
-	}
+	pub fn types(&self) -> &[Type] { unreachable!() 
+
+}
 
 	/// List of type declarations (mutable).
-	pub fn types_mut(&mut self) -> &mut Vec<Type> {
-		&mut self.0
-	}
+	pub fn types_mut(&mut self) -> &mut Vec<Type> { unreachable!() 
+
+}
 }
 
 impl Deserialize for TypeSection {
@@ -362,14 +362,14 @@ impl ImportSection {
 }
 
 	/// List of import entries.
-	pub fn entries(&self) -> &[ImportEntry] {
-		&self.0
-	}
+	pub fn entries(&self) -> &[ImportEntry] { unreachable!() 
+
+}
 
 	/// List of import entries (mutable).
-	pub fn entries_mut(&mut self) -> &mut Vec<ImportEntry> {
-		&mut self.0
-	}
+	pub fn entries_mut(&mut self) -> &mut Vec<ImportEntry> { unreachable!() 
+
+}
 
 	/// Returns number of functions.
 	pub fn functions(&self) -> usize { unreachable!() 
@@ -421,9 +421,9 @@ impl FunctionSection {
 }
 
 	/// List of all functions in the section, mutable.
-	pub fn entries_mut(&mut self) -> &mut Vec<Func> {
-		&mut self.0
-	}
+	pub fn entries_mut(&mut self) -> &mut Vec<Func> { unreachable!() 
+
+}
 
 	/// List of all functions in the section.
 	pub fn entries(&self) -> &[Func] {
@@ -461,9 +461,9 @@ pub struct TableSection(Vec<TableType>);
 
 impl TableSection {
 	/// Table entries.
-	pub fn entries(&self) -> &[TableType] {
-		&self.0
-	}
+	pub fn entries(&self) -> &[TableType] { unreachable!() 
+
+}
 
 	///  New table section with provided table entries.
 	pub fn with_entries(entries: Vec<TableType>) -> Self { unreachable!() 
@@ -504,19 +504,19 @@ pub struct MemorySection(Vec<MemoryType>);
 
 impl MemorySection {
 	/// List of all memory entries in the section
-	pub fn entries(&self) -> &[MemoryType] {
-		&self.0
-	}
+	pub fn entries(&self) -> &[MemoryType] { unreachable!() 
+
+}
 
 	///  New memory section with memory types.
-	pub fn with_entries(entries: Vec<MemoryType>) -> Self {
-		MemorySection(entries)
-	}
+	pub fn with_entries(entries: Vec<MemoryType>) -> Self { unreachable!() 
+
+}
 
 	/// Mutable list of all memory entries in the section.
-	pub fn entries_mut(&mut self) -> &mut Vec<MemoryType> {
-		&mut self.0
-	}
+	pub fn entries_mut(&mut self) -> &mut Vec<MemoryType> { unreachable!() 
+
+}
 }
 
 impl Deserialize for MemorySection {
@@ -547,19 +547,19 @@ pub struct GlobalSection(Vec<GlobalEntry>);
 
 impl GlobalSection {
 	/// List of all global entries in the section.
-	pub fn entries(&self) -> &[GlobalEntry] {
-		&self.0
-	}
+	pub fn entries(&self) -> &[GlobalEntry] { unreachable!() 
+
+}
 
 	/// New global section from list of global entries.
-	pub fn with_entries(entries: Vec<GlobalEntry>) -> Self {
-		GlobalSection(entries)
-	}
+	pub fn with_entries(entries: Vec<GlobalEntry>) -> Self { unreachable!() 
+
+}
 
 	/// List of all global entries in the section (mutable).
-	pub fn entries_mut(&mut self) -> &mut Vec<GlobalEntry> {
-		&mut self.0
-	}
+	pub fn entries_mut(&mut self) -> &mut Vec<GlobalEntry> { unreachable!() 
+
+}
 }
 
 impl Deserialize for GlobalSection {
@@ -590,9 +590,9 @@ pub struct ExportSection(Vec<ExportEntry>);
 
 impl ExportSection {
 	/// List of all export entries in the section.
-	pub fn entries(&self) -> &[ExportEntry] {
-		&self.0
-	}
+	pub fn entries(&self) -> &[ExportEntry] { unreachable!() 
+
+}
 
 	/// New export section from list of export entries.
 	pub fn with_entries(entries: Vec<ExportEntry>) -> Self { unreachable!() 
@@ -600,9 +600,9 @@ impl ExportSection {
 }
 
 	/// List of all export entries in the section (mutable).
-	pub fn entries_mut(&mut self) -> &mut Vec<ExportEntry> {
-		&mut self.0
-	}
+	pub fn entries_mut(&mut self) -> &mut Vec<ExportEntry> { unreachable!() 
+
+}
 }
 
 impl Deserialize for ExportSection {
@@ -643,9 +643,9 @@ impl CodeSection {
 	}
 
 	/// All function bodies in the section, mutable.
-	pub fn bodies_mut(&mut self) -> &mut Vec<FuncBody> {
-		&mut self.0
-	}
+	pub fn bodies_mut(&mut self) -> &mut Vec<FuncBody> { unreachable!() 
+
+}
 }
 
 impl Deserialize for CodeSection {
@@ -681,14 +681,14 @@ impl ElementSection {
 }
 
 	/// New elements entries in the section.
-	pub fn entries(&self) -> &[ElementSegment] {
-		&self.0
-	}
+	pub fn entries(&self) -> &[ElementSegment] { unreachable!() 
+
+}
 
 	/// List of all data entries in the section (mutable).
-	pub fn entries_mut(&mut self) -> &mut Vec<ElementSegment> {
-		&mut self.0
-	}
+	pub fn entries_mut(&mut self) -> &mut Vec<ElementSegment> { unreachable!() 
+
+}
 }
 
 impl Deserialize for ElementSection {
@@ -724,9 +724,9 @@ impl DataSection {
 }
 
 	/// List of all data entries in the section.
-	pub fn entries(&self) -> &[DataSegment] {
-		&self.0
-	}
+	pub fn entries(&self) -> &[DataSegment] { unreachable!() 
+
+}
 
 	/// List of all data entries in the section (mutable).
 	pub fn entries_mut(&mut self) -> &mut Vec<DataSegment> { unreachable!() 

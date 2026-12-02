@@ -2,9 +2,9 @@ use std::ops::Range;
 
 use rand::Rng;
 
-use crate::Faker;
+use crate::{Fake, Faker};
 
-
+const DEFAULT_LEN_RANGE: Range<usize> = 0..10;
 
 pub mod binary_heap;
 pub mod btree_map;
@@ -15,6 +15,8 @@ pub mod linked_list;
 pub mod vec;
 pub mod vec_deque;
 
+#[allow(unused_mut, unused_variables)]
+pub fn get_len<R: Rng + ?Sized>(config: &Faker, rng: &mut R) -> usize { unreachable!() 
 
 
 
@@ -22,6 +24,4 @@ pub mod vec_deque;
 
 
 
-
-
-
+}

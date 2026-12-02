@@ -212,9 +212,9 @@ pub fn pbkdf2_array<PRF, const N: usize>(
 ) -> Result<[u8; N], InvalidLength>
 where
     PRF: KeyInit + Update + FixedOutput + Clone + Sync,
-{
-    let mut buf = [0u8; N];
-    pbkdf2::<PRF>(password, salt, rounds, &mut buf).map(|()| buf)
+{ unreachable!() 
+
+
 }
 
 /// A variant of the [`pbkdf2`][crate::pbkdf2] function which uses HMAC for PRF.
@@ -243,9 +243,9 @@ where
         + Clone,
     <D::Core as BlockSizeUser>::BlockSize: IsLess<U256>,
     Le<<D::Core as BlockSizeUser>::BlockSize, U256>: NonZero,
-{
-    crate::pbkdf2::<hmac::Hmac<D>>(password, salt, rounds, res)
-        .expect("HMAC can be initialized with any key length");
+{ unreachable!() 
+
+
 }
 
 /// A variant of the [`pbkdf2_hmac`] function which returns an array
@@ -275,8 +275,8 @@ where
         + Clone,
     <D::Core as BlockSizeUser>::BlockSize: IsLess<U256>,
     Le<<D::Core as BlockSizeUser>::BlockSize, U256>: NonZero,
-{
-    let mut buf = [0u8; N];
-    pbkdf2_hmac::<D>(password, salt, rounds, &mut buf);
-    buf
+{ unreachable!() 
+
+
+
 }

@@ -55,9 +55,9 @@ fn low_bits_of_byte(byte: u8) -> u8 {
 
 #[inline]
 #[allow(dead_code)]
-fn low_bits_of_u64(val: u64) -> u8 {
-    let byte = val & u64::from(u8::MAX);
-    low_bits_of_byte(byte as u8)
+fn low_bits_of_u64(val: u64) -> u8 { unreachable!() 
+
+
 }
 
 /// A module for reading signed and unsigned integers that have been LEB128
@@ -167,37 +167,37 @@ pub mod write {
     pub fn unsigned<W>(w: &mut W, mut val: u64) -> Result<usize, io::Error>
     where
         W: io::Write,
-    {
-        let mut bytes_written = 0;
-        loop {
-            let mut byte = low_bits_of_u64(val);
-            val >>= 7;
-            if val != 0 {
-                // More bytes to come, so set the continuation bit.
-                byte |= CONTINUATION_BIT;
-            }
+    { unreachable!() 
 
-            let buf = [byte];
-            w.write_all(&buf)?;
-            bytes_written += 1;
 
-            if val == 0 {
-                return Ok(bytes_written);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the size of the LEB128 encoding of the given unsigned number.
-    pub fn uleb128_size(mut val: u64) -> usize {
-        let mut size = 0;
-        loop {
-            val >>= 7;
-            size += 1;
-            if val == 0 {
-                return size;
-            }
-        }
-    }
+    pub fn uleb128_size(mut val: u64) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Write the given signed number using the LEB128 encoding to the given
     /// `std::io::Write`able. Returns the number of bytes written to `w`, or an
@@ -205,45 +205,45 @@ pub mod write {
     pub fn signed<W>(w: &mut W, mut val: i64) -> Result<usize, io::Error>
     where
         W: io::Write,
-    {
-        let mut bytes_written = 0;
-        loop {
-            let mut byte = val as u8;
-            // Keep the sign bit for testing
-            val >>= 6;
-            let done = val == 0 || val == -1;
-            if done {
-                byte &= !CONTINUATION_BIT;
-            } else {
-                // Remove the sign bit
-                val >>= 1;
-                // More bytes to come, so set the continuation bit.
-                byte |= CONTINUATION_BIT;
-            }
+    { unreachable!() 
 
-            let buf = [byte];
-            w.write_all(&buf)?;
-            bytes_written += 1;
 
-            if done {
-                return Ok(bytes_written);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the size of the LEB128 encoding of the given signed number.
-    pub fn sleb128_size(mut val: i64) -> usize {
-        let mut size = 0;
-        loop {
-            val >>= 6;
-            let done = val == 0 || val == -1;
-            val >>= 1;
-            size += 1;
-            if done {
-                return size;
-            }
-        }
-    }
+    pub fn sleb128_size(mut val: i64) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

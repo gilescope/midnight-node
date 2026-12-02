@@ -79,9 +79,9 @@ pub struct Registry {
 }
 
 impl Default for Registry {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Registry {

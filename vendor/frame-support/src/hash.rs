@@ -34,27 +34,27 @@ pub trait Hashable: Sized {
 }
 
 impl<T: Codec> Hashable for T {
-	fn blake2_128(&self) -> [u8; 16] {
-		self.using_encoded(blake2_128)
-	}
-	fn blake2_256(&self) -> [u8; 32] {
-		self.using_encoded(blake2_256)
-	}
-	fn blake2_128_concat(&self) -> Vec<u8> {
-		self.using_encoded(Blake2_128Concat::hash)
-	}
-	fn twox_128(&self) -> [u8; 16] {
-		self.using_encoded(twox_128)
-	}
-	fn twox_256(&self) -> [u8; 32] {
-		self.using_encoded(twox_256)
-	}
-	fn twox_64_concat(&self) -> Vec<u8> {
-		self.using_encoded(Twox64Concat::hash)
-	}
-	fn identity(&self) -> Vec<u8> {
-		self.encode()
-	}
+	fn blake2_128(&self) -> [u8; 16] { unreachable!() 
+
+}
+	fn blake2_256(&self) -> [u8; 32] { unreachable!() 
+
+}
+	fn blake2_128_concat(&self) -> Vec<u8> { unreachable!() 
+
+}
+	fn twox_128(&self) -> [u8; 16] { unreachable!() 
+
+}
+	fn twox_256(&self) -> [u8; 32] { unreachable!() 
+
+}
+	fn twox_64_concat(&self) -> Vec<u8> { unreachable!() 
+
+}
+	fn identity(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 /// Hasher to use to hash keys to insert to storage.
@@ -85,14 +85,14 @@ impl StorageHasher for Identity {
 	fn hash(x: &[u8]) -> Vec<u8> {
 		x.to_vec()
 	}
-	fn max_len<K: MaxEncodedLen>() -> usize {
-		K::max_encoded_len()
-	}
+	fn max_len<K: MaxEncodedLen>() -> usize { unreachable!() 
+
+}
 }
 impl ReversibleStorageHasher for Identity {
-	fn reverse(x: &[u8]) -> &[u8] {
-		x
-	}
+	fn reverse(x: &[u8]) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// Hash storage keys with `concat(twox64(key), key)`
@@ -103,9 +103,9 @@ impl StorageHasher for Twox64Concat {
 	fn hash(x: &[u8]) -> Vec<u8> {
 		twox_64(x).iter().chain(x.iter()).cloned().collect::<Vec<_>>()
 	}
-	fn max_len<K: MaxEncodedLen>() -> usize {
-		K::max_encoded_len().saturating_add(8)
-	}
+	fn max_len<K: MaxEncodedLen>() -> usize { unreachable!() 
+
+}
 }
 impl ReversibleStorageHasher for Twox64Concat {
 	fn reverse(x: &[u8]) -> &[u8] {
@@ -125,9 +125,9 @@ impl StorageHasher for Blake2_128Concat {
 	fn hash(x: &[u8]) -> Vec<u8> {
 		blake2_128(x).iter().chain(x.iter()).cloned().collect::<Vec<_>>()
 	}
-	fn max_len<K: MaxEncodedLen>() -> usize {
-		K::max_encoded_len().saturating_add(16)
-	}
+	fn max_len<K: MaxEncodedLen>() -> usize { unreachable!() 
+
+}
 }
 impl ReversibleStorageHasher for Blake2_128Concat {
 	fn reverse(x: &[u8]) -> &[u8] {
@@ -144,12 +144,12 @@ pub struct Blake2_128;
 impl StorageHasher for Blake2_128 {
 	const METADATA: metadata_ir::StorageHasherIR = metadata_ir::StorageHasherIR::Blake2_128;
 	type Output = [u8; 16];
-	fn hash(x: &[u8]) -> [u8; 16] {
-		blake2_128(x)
-	}
-	fn max_len<K: MaxEncodedLen>() -> usize {
-		16
-	}
+	fn hash(x: &[u8]) -> [u8; 16] { unreachable!() 
+
+}
+	fn max_len<K: MaxEncodedLen>() -> usize { unreachable!() 
+
+}
 }
 
 /// Hash storage keys with blake2 256
@@ -160,9 +160,9 @@ impl StorageHasher for Blake2_256 {
 	fn hash(x: &[u8]) -> [u8; 32] {
 		blake2_256(x)
 	}
-	fn max_len<K: MaxEncodedLen>() -> usize {
-		32
-	}
+	fn max_len<K: MaxEncodedLen>() -> usize { unreachable!() 
+
+}
 }
 
 /// Hash storage keys with twox 128
@@ -170,12 +170,12 @@ pub struct Twox128;
 impl StorageHasher for Twox128 {
 	const METADATA: metadata_ir::StorageHasherIR = metadata_ir::StorageHasherIR::Twox128;
 	type Output = [u8; 16];
-	fn hash(x: &[u8]) -> [u8; 16] {
-		twox_128(x)
-	}
-	fn max_len<K: MaxEncodedLen>() -> usize {
-		16
-	}
+	fn hash(x: &[u8]) -> [u8; 16] { unreachable!() 
+
+}
+	fn max_len<K: MaxEncodedLen>() -> usize { unreachable!() 
+
+}
 }
 
 /// Hash storage keys with twox 256
@@ -183,12 +183,12 @@ pub struct Twox256;
 impl StorageHasher for Twox256 {
 	const METADATA: metadata_ir::StorageHasherIR = metadata_ir::StorageHasherIR::Twox256;
 	type Output = [u8; 32];
-	fn hash(x: &[u8]) -> [u8; 32] {
-		twox_256(x)
-	}
-	fn max_len<K: MaxEncodedLen>() -> usize {
-		32
-	}
+	fn hash(x: &[u8]) -> [u8; 32] { unreachable!() 
+
+}
+	fn max_len<K: MaxEncodedLen>() -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

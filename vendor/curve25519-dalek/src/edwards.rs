@@ -165,15 +165,15 @@ use crate::traits::{VartimeMultiscalarMul, VartimePrecomputedMultiscalarMul};
 pub struct CompressedEdwardsY(pub [u8; 32]);
 
 impl ConstantTimeEq for CompressedEdwardsY {
-    fn ct_eq(&self, other: &CompressedEdwardsY) -> Choice {
-        self.as_bytes().ct_eq(other.as_bytes())
-    }
+    fn ct_eq(&self, other: &CompressedEdwardsY) -> Choice { unreachable!() 
+
+}
 }
 
 impl Debug for CompressedEdwardsY {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "CompressedEdwardsY: {:?}", self.as_bytes())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl CompressedEdwardsY {
@@ -243,9 +243,9 @@ mod decompress {
 impl TryFrom<&[u8]> for CompressedEdwardsY {
     type Error = TryFromSliceError;
 
-    fn try_from(slice: &[u8]) -> Result<CompressedEdwardsY, TryFromSliceError> {
-        Self::from_slice(slice)
-    }
+    fn try_from(slice: &[u8]) -> Result<CompressedEdwardsY, TryFromSliceError> { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -266,14 +266,14 @@ impl Serialize for EdwardsPoint {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use serde::ser::SerializeTuple;
-        let mut tup = serializer.serialize_tuple(32)?;
-        for byte in self.compress().as_bytes().iter() {
-            tup.serialize_element(byte)?;
-        }
-        tup.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -281,14 +281,14 @@ impl Serialize for CompressedEdwardsY {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use serde::ser::SerializeTuple;
-        let mut tup = serializer.serialize_tuple(32)?;
-        for byte in self.as_bytes().iter() {
-            tup.serialize_element(byte)?;
-        }
-        tup.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -296,35 +296,35 @@ impl<'de> Deserialize<'de> for EdwardsPoint {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct EdwardsPointVisitor;
+    { unreachable!() 
 
-        impl<'de> Visitor<'de> for EdwardsPointVisitor {
-            type Value = EdwardsPoint;
 
-            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-                formatter.write_str("a valid point in Edwards y + sign format")
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<EdwardsPoint, A::Error>
-            where
-                A: serde::de::SeqAccess<'de>,
-            {
-                let mut bytes = [0u8; 32];
-                #[allow(clippy::needless_range_loop)]
-                for i in 0..32 {
-                    bytes[i] = seq
-                        .next_element()?
-                        .ok_or_else(|| serde::de::Error::invalid_length(i, &"expected 32 bytes"))?;
-                }
-                CompressedEdwardsY(bytes)
-                    .decompress()
-                    .ok_or_else(|| serde::de::Error::custom("decompression failed"))
-            }
-        }
 
-        deserializer.deserialize_tuple(32, EdwardsPointVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -332,33 +332,33 @@ impl<'de> Deserialize<'de> for CompressedEdwardsY {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct CompressedEdwardsYVisitor;
+    { unreachable!() 
 
-        impl<'de> Visitor<'de> for CompressedEdwardsYVisitor {
-            type Value = CompressedEdwardsY;
 
-            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-                formatter.write_str("32 bytes of data")
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<CompressedEdwardsY, A::Error>
-            where
-                A: serde::de::SeqAccess<'de>,
-            {
-                let mut bytes = [0u8; 32];
-                #[allow(clippy::needless_range_loop)]
-                for i in 0..32 {
-                    bytes[i] = seq
-                        .next_element()?
-                        .ok_or_else(|| serde::de::Error::invalid_length(i, &"expected 32 bytes"))?;
-                }
-                Ok(CompressedEdwardsY(bytes))
-            }
-        }
 
-        deserializer.deserialize_tuple(32, CompressedEdwardsYVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -380,18 +380,18 @@ pub struct EdwardsPoint {
 // ------------------------------------------------------------------------
 
 impl Identity for CompressedEdwardsY {
-    fn identity() -> CompressedEdwardsY {
-        CompressedEdwardsY([
-            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0,
-        ])
-    }
+    fn identity() -> CompressedEdwardsY { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for CompressedEdwardsY {
-    fn default() -> CompressedEdwardsY {
-        CompressedEdwardsY::identity()
-    }
+    fn default() -> CompressedEdwardsY { unreachable!() 
+
+}
 }
 
 impl CompressedEdwardsY {
@@ -401,9 +401,9 @@ impl CompressedEdwardsY {
     ///
     /// Returns [`TryFromSliceError`] if the input `bytes` slice does not have
     /// a length of 32.
-    pub fn from_slice(bytes: &[u8]) -> Result<CompressedEdwardsY, TryFromSliceError> {
-        bytes.try_into().map(CompressedEdwardsY)
-    }
+    pub fn from_slice(bytes: &[u8]) -> Result<CompressedEdwardsY, TryFromSliceError> { unreachable!() 
+
+}
 }
 
 impl Identity for EdwardsPoint {
@@ -418,9 +418,9 @@ impl Identity for EdwardsPoint {
 }
 
 impl Default for EdwardsPoint {
-    fn default() -> EdwardsPoint {
-        EdwardsPoint::identity()
-    }
+    fn default() -> EdwardsPoint { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -430,21 +430,21 @@ impl Default for EdwardsPoint {
 #[cfg(feature = "zeroize")]
 impl Zeroize for CompressedEdwardsY {
     /// Reset this `CompressedEdwardsY` to the compressed form of the identity element.
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-        self.0[0] = 1;
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl Zeroize for EdwardsPoint {
     /// Reset this `CompressedEdwardsPoint` to the identity element.
-    fn zeroize(&mut self) {
-        self.X.zeroize();
-        self.Y = FieldElement::ONE;
-        self.Z = FieldElement::ONE;
-        self.T.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -452,12 +452,12 @@ impl Zeroize for EdwardsPoint {
 // ------------------------------------------------------------------------
 
 impl ValidityCheck for EdwardsPoint {
-    fn is_valid(&self) -> bool {
-        let point_on_curve = self.as_projective().is_valid();
-        let on_segre_image = (&self.X * &self.Y) == (&self.Z * &self.T);
+    fn is_valid(&self) -> bool { unreachable!() 
 
-        point_on_curve && on_segre_image
-    }
+
+
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -465,14 +465,14 @@ impl ValidityCheck for EdwardsPoint {
 // ------------------------------------------------------------------------
 
 impl ConditionallySelectable for EdwardsPoint {
-    fn conditional_select(a: &EdwardsPoint, b: &EdwardsPoint, choice: Choice) -> EdwardsPoint {
-        EdwardsPoint {
-            X: FieldElement::conditional_select(&a.X, &b.X, choice),
-            Y: FieldElement::conditional_select(&a.Y, &b.Y, choice),
-            Z: FieldElement::conditional_select(&a.Z, &b.Z, choice),
-            T: FieldElement::conditional_select(&a.T, &b.T, choice),
-        }
-    }
+    fn conditional_select(a: &EdwardsPoint, b: &EdwardsPoint, choice: Choice) -> EdwardsPoint { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -493,9 +493,9 @@ impl ConstantTimeEq for EdwardsPoint {
 }
 
 impl PartialEq for EdwardsPoint {
-    fn eq(&self, other: &EdwardsPoint) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &EdwardsPoint) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for EdwardsPoint {}
@@ -529,17 +529,17 @@ impl EdwardsPoint {
 
     /// Dehomogenize to a AffineNielsPoint.
     /// Mainly for testing.
-    pub(crate) fn as_affine_niels(&self) -> AffineNielsPoint {
-        let recip = self.Z.invert();
-        let x = &self.X * &recip;
-        let y = &self.Y * &recip;
-        let xy2d = &(&x * &y) * &constants::EDWARDS_D2;
-        AffineNielsPoint {
-            y_plus_x: &y + &x,
-            y_minus_x: &y - &x,
-            xy2d,
-        }
-    }
+    pub(crate) fn as_affine_niels(&self) -> AffineNielsPoint { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert this `EdwardsPoint` on the Edwards model to the
     /// corresponding `MontgomeryPoint` on the Montgomery model.
@@ -550,17 +550,17 @@ impl EdwardsPoint {
     ///
     /// Note that this is a one-way conversion, since the Montgomery
     /// model does not retain sign information.
-    pub fn to_montgomery(&self) -> MontgomeryPoint {
-        // We have u = (1+y)/(1-y) = (Z+Y)/(Z-Y).
-        //
-        // The denominator is zero only when y=1, the identity point of
-        // the Edwards curve.  Since 0.invert() = 0, in this case we
-        // compute the 2-torsion point (0,0).
-        let U = &self.Z + &self.Y;
-        let W = &self.Z - &self.Y;
-        let u = &U * &W.invert();
-        MontgomeryPoint(u.as_bytes())
-    }
+    pub fn to_montgomery(&self) -> MontgomeryPoint { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Compress this point to `CompressedEdwardsY` format.
     pub fn compress(&self) -> CompressedEdwardsY {
@@ -587,24 +587,24 @@ impl EdwardsPoint {
     pub fn nonspec_map_to_curve<D>(bytes: &[u8]) -> EdwardsPoint
     where
         D: Digest<OutputSize = U64> + Default,
-    {
-        let mut hash = D::new();
-        hash.update(bytes);
-        let h = hash.finalize();
-        let mut res = [0u8; 32];
-        res.copy_from_slice(&h[..32]);
+    { unreachable!() 
 
-        let sign_bit = (res[31] & 0x80) >> 7;
 
-        let fe = FieldElement::from_bytes(&res);
 
-        let M1 = crate::montgomery::elligator_encode(&fe);
-        let E1_opt = M1.to_edwards(sign_bit);
 
-        E1_opt
-            .expect("Montgomery conversion to Edwards point in Elligator failed")
-            .mul_by_cofactor()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -657,9 +657,9 @@ define_sub_variants!(
 );
 
 impl<'b> SubAssign<&'b EdwardsPoint> for EdwardsPoint {
-    fn sub_assign(&mut self, _rhs: &'b EdwardsPoint) {
-        *self = (self as &EdwardsPoint) - _rhs;
-    }
+    fn sub_assign(&mut self, _rhs: &'b EdwardsPoint) { unreachable!() 
+
+}
 }
 
 define_sub_assign_variants!(LHS = EdwardsPoint, RHS = EdwardsPoint);
@@ -671,9 +671,9 @@ where
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        iter.fold(EdwardsPoint::identity(), |acc, item| acc + item.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -706,10 +706,10 @@ impl Neg for EdwardsPoint {
 // ------------------------------------------------------------------------
 
 impl<'b> MulAssign<&'b Scalar> for EdwardsPoint {
-    fn mul_assign(&mut self, scalar: &'b Scalar) {
-        let result = (self as &EdwardsPoint) * scalar;
-        *self = result;
-    }
+    fn mul_assign(&mut self, scalar: &'b Scalar) { unreachable!() 
+
+
+}
 }
 
 define_mul_assign_variants!(LHS = EdwardsPoint, RHS = Scalar);
@@ -759,31 +759,31 @@ impl EdwardsPoint {
 
     /// Multiply this point by `clamp_integer(bytes)`. For a description of clamping, see
     /// [`clamp_integer`].
-    pub fn mul_clamped(self, bytes: [u8; 32]) -> Self {
-        // We have to construct a Scalar that is not reduced mod l, which breaks scalar invariant
-        // #2. But #2 is not necessary for correctness of variable-base multiplication. All that
-        // needs to hold is invariant #1, i.e., the scalar is less than 2^255. This is guaranteed
-        // by clamping.
-        // Further, we don't do any reduction or arithmetic with this clamped value, so there's no
-        // issues arising from the fact that the curve point is not necessarily in the prime-order
-        // subgroup.
-        let s = Scalar {
-            bytes: clamp_integer(bytes),
-        };
-        s * self
-    }
+    pub fn mul_clamped(self, bytes: [u8; 32]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Multiply the basepoint by `clamp_integer(bytes)`. For a description of clamping, see
     /// [`clamp_integer`].
-    pub fn mul_base_clamped(bytes: [u8; 32]) -> Self {
-        // See reasoning in Self::mul_clamped why it is OK to make an unreduced Scalar here. We
-        // note that fixed-base multiplication is also defined for all values of `bytes` less than
-        // 2^255.
-        let s = Scalar {
-            bytes: clamp_integer(bytes),
-        };
-        Self::mul_base(&s)
-    }
+    pub fn mul_base_clamped(bytes: [u8; 32]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -803,26 +803,26 @@ impl MultiscalarMul for EdwardsPoint {
         I::Item: Borrow<Scalar>,
         J: IntoIterator,
         J::Item: Borrow<EdwardsPoint>,
-    {
-        // Sanity-check lengths of input iterators
-        let mut scalars = scalars.into_iter();
-        let mut points = points.into_iter();
+    { unreachable!() 
 
-        // Lower and upper bounds on iterators
-        let (s_lo, s_hi) = scalars.by_ref().size_hint();
-        let (p_lo, p_hi) = points.by_ref().size_hint();
 
-        // They should all be equal
-        assert_eq!(s_lo, p_lo);
-        assert_eq!(s_hi, Some(s_lo));
-        assert_eq!(p_hi, Some(p_lo));
 
-        // Now we know there's a single size.  When we do
-        // size-dependent algorithm dispatch, use this as the hint.
-        let _size = s_lo;
 
-        crate::backend::straus_multiscalar_mul(scalars, points)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -875,9 +875,9 @@ impl VartimePrecomputedMultiscalarMul for VartimeEdwardsPrecomputation {
     where
         I: IntoIterator,
         I::Item: Borrow<Self::Point>,
-    {
-        Self(crate::backend::VartimePrecomputedStraus::new(static_points))
-    }
+    { unreachable!() 
+
+}
 
     fn optional_mixed_multiscalar_mul<I, J, K>(
         &self,
@@ -891,10 +891,10 @@ impl VartimePrecomputedMultiscalarMul for VartimeEdwardsPrecomputation {
         J: IntoIterator,
         J::Item: Borrow<Scalar>,
         K: IntoIterator<Item = Option<Self::Point>>,
-    {
-        self.0
-            .optional_mixed_multiscalar_mul(static_scalars, dynamic_scalars, dynamic_points)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl EdwardsPoint {
@@ -1224,9 +1224,9 @@ impl EdwardsPoint {
     /// // Q has small order
     /// assert_eq!(Q.is_small_order(), true);
     /// ```
-    pub fn is_small_order(&self) -> bool {
-        self.mul_by_cofactor().is_identity()
-    }
+    pub fn is_small_order(&self) -> bool { unreachable!() 
+
+}
 
     /// Determine if this point is “torsion-free”, i.e., is contained in
     /// the prime-order subgroup.
@@ -1254,9 +1254,9 @@ impl EdwardsPoint {
     /// // P + Q is not torsion-free
     /// assert_eq!((P+Q).is_torsion_free(), false);
     /// ```
-    pub fn is_torsion_free(&self) -> bool {
-        (self * constants::BASEPOINT_ORDER_PRIVATE).is_identity()
-    }
+    pub fn is_torsion_free(&self) -> bool { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -1264,13 +1264,13 @@ impl EdwardsPoint {
 // ------------------------------------------------------------------------
 
 impl Debug for EdwardsPoint {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(
-            f,
-            "EdwardsPoint{{\n\tX: {:?},\n\tY: {:?},\n\tZ: {:?},\n\tT: {:?}\n}}",
-            &self.X, &self.Y, &self.Z, &self.T
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 // ------------------------------------------------------------------------
@@ -1283,53 +1283,53 @@ impl Debug for EdwardsPoint {
 impl group::Group for EdwardsPoint {
     type Scalar = Scalar;
 
-    fn random(mut rng: impl RngCore) -> Self {
-        let mut repr = CompressedEdwardsY([0u8; 32]);
-        loop {
-            rng.fill_bytes(&mut repr.0);
-            if let Some(p) = repr.decompress() {
-                if !IsIdentity::is_identity(&p) {
-                    break p;
-                }
-            }
-        }
-    }
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-    fn identity() -> Self {
-        Identity::identity()
-    }
 
-    fn generator() -> Self {
-        constants::ED25519_BASEPOINT_POINT
-    }
 
-    fn is_identity(&self) -> Choice {
-        self.ct_eq(&Identity::identity())
-    }
 
-    fn double(&self) -> Self {
-        self.double()
-    }
+
+
+
+
+
+}
+
+    fn identity() -> Self { unreachable!() 
+
+}
+
+    fn generator() -> Self { unreachable!() 
+
+}
+
+    fn is_identity(&self) -> Choice { unreachable!() 
+
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
 impl GroupEncoding for EdwardsPoint {
     type Repr = [u8; 32];
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        let repr = CompressedEdwardsY(*bytes);
-        let (is_valid_y_coord, X, Y, Z) = decompress::step_1(&repr);
-        CtOption::new(decompress::step_2(&repr, X, Y, Z), is_valid_y_coord)
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        // Just use the checked API; there are no checks we can skip.
-        Self::from_bytes(bytes)
-    }
 
-    fn to_bytes(&self) -> Self::Repr {
-        self.compress().to_bytes()
-    }
+
+}
+
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 /// A `SubgroupPoint` represents a point on the Edwards form of Curve25519, that is
@@ -1340,26 +1340,26 @@ pub struct SubgroupPoint(EdwardsPoint);
 
 #[cfg(feature = "group")]
 impl From<SubgroupPoint> for EdwardsPoint {
-    fn from(p: SubgroupPoint) -> Self {
-        p.0
-    }
+    fn from(p: SubgroupPoint) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
 impl Neg for SubgroupPoint {
     type Output = Self;
 
-    fn neg(self) -> Self::Output {
-        SubgroupPoint(-self.0)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
 impl Add<&SubgroupPoint> for &SubgroupPoint {
     type Output = SubgroupPoint;
-    fn add(self, other: &SubgroupPoint) -> SubgroupPoint {
-        SubgroupPoint(self.0 + other.0)
-    }
+    fn add(self, other: &SubgroupPoint) -> SubgroupPoint { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1372,9 +1372,9 @@ define_add_variants!(
 #[cfg(feature = "group")]
 impl Add<&SubgroupPoint> for &EdwardsPoint {
     type Output = EdwardsPoint;
-    fn add(self, other: &SubgroupPoint) -> EdwardsPoint {
-        self + other.0
-    }
+    fn add(self, other: &SubgroupPoint) -> EdwardsPoint { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1386,9 +1386,9 @@ define_add_variants!(
 
 #[cfg(feature = "group")]
 impl AddAssign<&SubgroupPoint> for SubgroupPoint {
-    fn add_assign(&mut self, rhs: &SubgroupPoint) {
-        self.0 += rhs.0
-    }
+    fn add_assign(&mut self, rhs: &SubgroupPoint) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1396,9 +1396,9 @@ define_add_assign_variants!(LHS = SubgroupPoint, RHS = SubgroupPoint);
 
 #[cfg(feature = "group")]
 impl AddAssign<&SubgroupPoint> for EdwardsPoint {
-    fn add_assign(&mut self, rhs: &SubgroupPoint) {
-        *self += rhs.0
-    }
+    fn add_assign(&mut self, rhs: &SubgroupPoint) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1407,9 +1407,9 @@ define_add_assign_variants!(LHS = EdwardsPoint, RHS = SubgroupPoint);
 #[cfg(feature = "group")]
 impl Sub<&SubgroupPoint> for &SubgroupPoint {
     type Output = SubgroupPoint;
-    fn sub(self, other: &SubgroupPoint) -> SubgroupPoint {
-        SubgroupPoint(self.0 - other.0)
-    }
+    fn sub(self, other: &SubgroupPoint) -> SubgroupPoint { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1422,9 +1422,9 @@ define_sub_variants!(
 #[cfg(feature = "group")]
 impl Sub<&SubgroupPoint> for &EdwardsPoint {
     type Output = EdwardsPoint;
-    fn sub(self, other: &SubgroupPoint) -> EdwardsPoint {
-        self - other.0
-    }
+    fn sub(self, other: &SubgroupPoint) -> EdwardsPoint { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1436,9 +1436,9 @@ define_sub_variants!(
 
 #[cfg(feature = "group")]
 impl SubAssign<&SubgroupPoint> for SubgroupPoint {
-    fn sub_assign(&mut self, rhs: &SubgroupPoint) {
-        self.0 -= rhs.0;
-    }
+    fn sub_assign(&mut self, rhs: &SubgroupPoint) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1446,9 +1446,9 @@ define_sub_assign_variants!(LHS = SubgroupPoint, RHS = SubgroupPoint);
 
 #[cfg(feature = "group")]
 impl SubAssign<&SubgroupPoint> for EdwardsPoint {
-    fn sub_assign(&mut self, rhs: &SubgroupPoint) {
-        *self -= rhs.0;
-    }
+    fn sub_assign(&mut self, rhs: &SubgroupPoint) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1462,10 +1462,10 @@ where
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        use group::Group;
-        iter.fold(SubgroupPoint::identity(), |acc, item| acc + item.borrow())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1476,9 +1476,9 @@ impl Mul<&Scalar> for &SubgroupPoint {
     ///
     /// For scalar multiplication of a basepoint,
     /// `EdwardsBasepointTable` is approximately 4x faster.
-    fn mul(self, scalar: &Scalar) -> SubgroupPoint {
-        SubgroupPoint(self.0 * scalar)
-    }
+    fn mul(self, scalar: &Scalar) -> SubgroupPoint { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1492,9 +1492,9 @@ impl Mul<&SubgroupPoint> for &Scalar {
     ///
     /// For scalar multiplication of a basepoint,
     /// `EdwardsBasepointTable` is approximately 4x faster.
-    fn mul(self, point: &SubgroupPoint) -> SubgroupPoint {
-        point * self
-    }
+    fn mul(self, point: &SubgroupPoint) -> SubgroupPoint { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1502,9 +1502,9 @@ define_mul_variants!(LHS = SubgroupPoint, RHS = Scalar, Output = SubgroupPoint);
 
 #[cfg(feature = "group")]
 impl MulAssign<&Scalar> for SubgroupPoint {
-    fn mul_assign(&mut self, scalar: &Scalar) {
-        self.0 *= scalar;
-    }
+    fn mul_assign(&mut self, scalar: &Scalar) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1514,54 +1514,54 @@ define_mul_assign_variants!(LHS = SubgroupPoint, RHS = Scalar);
 impl group::Group for SubgroupPoint {
     type Scalar = Scalar;
 
-    fn random(mut rng: impl RngCore) -> Self {
-        use group::ff::Field;
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-        // This will almost never loop, but `Group::random` is documented as returning a
-        // non-identity element.
-        let s = loop {
-            let s: Scalar = Field::random(&mut rng);
-            if !s.is_zero_vartime() {
-                break s;
-            }
-        };
 
-        // This gives an element of the prime-order subgroup.
-        Self::generator() * s
-    }
 
-    fn identity() -> Self {
-        SubgroupPoint(Identity::identity())
-    }
 
-    fn generator() -> Self {
-        SubgroupPoint(EdwardsPoint::generator())
-    }
 
-    fn is_identity(&self) -> Choice {
-        self.0.ct_eq(&Identity::identity())
-    }
 
-    fn double(&self) -> Self {
-        SubgroupPoint(self.0.double())
-    }
+
+
+
+
+
+
+
+}
+
+    fn identity() -> Self { unreachable!() 
+
+}
+
+    fn generator() -> Self { unreachable!() 
+
+}
+
+    fn is_identity(&self) -> Choice { unreachable!() 
+
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
 impl GroupEncoding for SubgroupPoint {
     type Repr = <EdwardsPoint as GroupEncoding>::Repr;
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        EdwardsPoint::from_bytes(bytes).and_then(|p| p.into_subgroup())
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        EdwardsPoint::from_bytes_unchecked(bytes).and_then(|p| p.into_subgroup())
-    }
+}
 
-    fn to_bytes(&self) -> Self::Repr {
-        self.0.compress().to_bytes()
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1572,17 +1572,17 @@ impl PrimeGroup for SubgroupPoint {}
 impl CofactorGroup for EdwardsPoint {
     type Subgroup = SubgroupPoint;
 
-    fn clear_cofactor(&self) -> Self::Subgroup {
-        SubgroupPoint(self.mul_by_cofactor())
-    }
+    fn clear_cofactor(&self) -> Self::Subgroup { unreachable!() 
 
-    fn into_subgroup(self) -> CtOption<Self::Subgroup> {
-        CtOption::new(SubgroupPoint(self), CofactorGroup::is_torsion_free(&self))
-    }
+}
 
-    fn is_torsion_free(&self) -> Choice {
-        (self * constants::BASEPOINT_ORDER_PRIVATE).ct_eq(&Self::identity())
-    }
+    fn into_subgroup(self) -> CtOption<Self::Subgroup> { unreachable!() 
+
+}
+
+    fn is_torsion_free(&self) -> Choice { unreachable!() 
+
+}
 }
 
 // ------------------------------------------------------------------------

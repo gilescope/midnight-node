@@ -550,9 +550,9 @@ impl BytesReader {
 
     /// Gets the remaining length of bytes not read yet
     #[cfg_attr(std, inline(always))]
-    pub fn len(&self) -> usize { unreachable!() 
-
-}
+    pub fn len(&self) -> usize {
+        self.end - self.start
+    }
 
     /// Checks if `self.len == 0`
     #[cfg_attr(std, inline(always))]

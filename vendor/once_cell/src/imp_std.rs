@@ -85,9 +85,9 @@ impl<T> OnceCell<T> {
     }
 
     #[cold]
-    pub(crate) fn wait(&self) {
-        initialize_or_wait(&self.queue, None);
-    }
+    pub(crate) fn wait(&self) { unreachable!() 
+
+}
 
     /// Get the reference to the underlying value, without checking if the cell
     /// is initialized.
@@ -104,20 +104,20 @@ impl<T> OnceCell<T> {
 
     /// Gets the mutable reference to the underlying value.
     /// Returns `None` if the cell is empty.
-    pub(crate) fn get_mut(&mut self) -> Option<&mut T> {
-        // Safe b/c we have a unique access.
-        unsafe { &mut *self.value.get() }.as_mut()
-    }
+    pub(crate) fn get_mut(&mut self) -> Option<&mut T> { unreachable!() 
+
+
+}
 
     /// Consumes this `OnceCell`, returning the wrapped value.
     /// Returns `None` if the cell was empty.
     #[inline]
-    pub(crate) fn into_inner(self) -> Option<T> {
-        // Because `into_inner` takes `self` by value, the compiler statically
-        // verifies that it is not currently borrowed.
-        // So, it is safe to move out `Option<T>`.
-        self.value.into_inner()
-    }
+    pub(crate) fn into_inner(self) -> Option<T> { unreachable!() 
+
+
+
+
+}
 }
 
 // Three states that a OnceCell can be in, encoded into the lower bits of `queue` in

@@ -70,7 +70,7 @@ name = "wasmparser"
 version = "2.4.1"
 
 [dependencies.hashbrown]
-version = "0.15.2"
+version = "0.17"
 features = ["default-hasher"]
 optional = true
 default-features = false

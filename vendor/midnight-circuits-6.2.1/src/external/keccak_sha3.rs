@@ -64,17 +64,17 @@ impl<F: PrimeField> ComposableChip<F> for KeccakSha3Wrapper<F> {
         [Column<Fixed>; PACKED_FIXED_COLS],
     );
     type InstructionDeps = NG<F>;
-    fn new(config: &Self::Config, sub_chips: &Self::InstructionDeps) -> Self {
-        let packed_chip = PackedChip::new(config);
-        Self {
-            keccak_chip: Keccak256::<F, PackedChip<F>>::new(packed_chip.clone()),
-            sha3_chip: Sha3_256::<F, PackedChip<F>>::new(packed_chip),
-            native_gadget: sub_chips.clone(),
-        }
-    }
-    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        self.keccak_chip.load_table(layouter)
-    }
+    fn new(config: &Self::Config, sub_chips: &Self::InstructionDeps) -> Self { unreachable!() 
+
+
+
+
+
+
+}
+    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+}
     fn configure(
         meta: &mut ConstraintSystem<F>,
         shared_resources: &Self::SharedResources,

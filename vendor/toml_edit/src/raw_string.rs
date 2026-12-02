@@ -17,13 +17,13 @@ impl RawString {
     /// Access the underlying string
     ///
     /// This generally requires a [`DocumentMut`][crate::DocumentMut].
-    pub fn as_str(&self) -> Option<&str> {
-        match &self.0 {
-            RawStringInner::Empty => Some(""),
-            RawStringInner::Explicit(s) => Some(s.as_str()),
-            RawStringInner::Spanned(_) => None,
-        }
-    }
+    pub fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+
+}
 
     /// The location within the original document
     ///
@@ -36,35 +36,35 @@ impl RawString {
         }
     }
 
-    pub(crate) fn to_str<'s>(&'s self, input: &'s str) -> &'s str {
-        match &self.0 {
-            RawStringInner::Empty => "",
-            RawStringInner::Explicit(s) => s.as_str(),
-            RawStringInner::Spanned(span) => input
-                .get(span.clone())
-                .unwrap_or_else(|| panic!("span {span:?} should be in input:\n```\n{input}\n```")),
-        }
-    }
+    pub(crate) fn to_str<'s>(&'s self, input: &'s str) -> &'s str { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub(crate) fn to_str_with_default<'s>(
         &'s self,
         input: Option<&'s str>,
         default: &'s str,
-    ) -> &'s str {
-        match &self.0 {
-            RawStringInner::Empty => "",
-            RawStringInner::Explicit(s) => s.as_str(),
-            RawStringInner::Spanned(span) => {
-                if let Some(input) = input {
-                    input.get(span.clone()).unwrap_or_else(|| {
-                        panic!("span {span:?} should be in input:\n```\n{input}\n```")
-                    })
-                } else {
-                    default
-                }
-            }
-        }
-    }
+    ) -> &'s str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn despan(&mut self, input: &str) {
         match &self.0 {
@@ -83,13 +83,13 @@ impl RawString {
     }
 
     #[cfg(feature = "display")]
-    pub(crate) fn encode(&self, buf: &mut dyn std::fmt::Write, input: &str) -> std::fmt::Result {
-        let raw = self.to_str(input);
-        for part in raw.split('\r') {
-            write!(buf, "{part}")?;
-        }
-        Ok(())
-    }
+    pub(crate) fn encode(&self, buf: &mut dyn std::fmt::Write, input: &str) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "display")]
     pub(crate) fn encode_with_default(
@@ -97,13 +97,13 @@ impl RawString {
         buf: &mut dyn std::fmt::Write,
         input: Option<&str>,
         default: &str,
-    ) -> std::fmt::Result {
-        let raw = self.to_str_with_default(input, default);
-        for part in raw.split('\r') {
-            write!(buf, "{part}")?;
-        }
-        Ok(())
-    }
+    ) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Default for RawString {
@@ -147,22 +147,22 @@ impl From<String> for RawString {
 
 impl From<&String> for RawString {
     #[inline]
-    fn from(s: &String) -> Self {
-        if s.is_empty() {
-            Self(RawStringInner::Empty)
-        } else {
-            String::from(s).into()
-        }
-    }
+    fn from(s: &String) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Box<str>> for RawString {
     #[inline]
-    fn from(s: Box<str>) -> Self {
-        if s.is_empty() {
-            Self(RawStringInner::Empty)
-        } else {
-            String::from(s).into()
-        }
-    }
+    fn from(s: Box<str>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

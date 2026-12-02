@@ -40,20 +40,20 @@ where
 
 }
 
-    fn call(&mut self, request: Request) -> Self::Future { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
+    fn call(&mut self, request: Request) -> Self::Future {
+        match self {
+            Either::Left(service) => EitherResponseFuture {
+                kind: Kind::Left {
+                    inner: service.call(request),
+                },
+            },
+            Either::Right(service) => EitherResponseFuture {
+                kind: Kind::Right {
+                    inner: service.call(request),
+                },
+            },
+        }
+    }
 }
 
 pin_project! {
@@ -79,12 +79,12 @@ where
 {
     type Output = A::Output;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-}
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
+        match self.project().kind.project() {
+            KindProj::Left { inner } => inner.poll(cx),
+            KindProj::Right { inner } => inner.poll(cx),
+        }
+    }
 }
 
 impl<S, A, B> Layer<S> for Either<A, B>
@@ -94,10 +94,10 @@ where
 {
     type Service = Either<A::Service, B::Service>;
 
-    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
-
-
-
-
-}
+    fn layer(&self, inner: S) -> Self::Service {
+        match self {
+            Either::Left(layer) => Either::Left(layer.layer(inner)),
+            Either::Right(layer) => Either::Right(layer.layer(inner)),
+        }
+    }
 }

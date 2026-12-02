@@ -178,7 +178,8 @@ pub enum Offset {
 }
 
 impl Datetime {
-    
+    #[cfg(feature = "serde")]
+    fn type_name(&self) -> &'static str { unreachable!() 
 
 
 
@@ -190,22 +191,21 @@ impl Datetime {
 
 
 
-
-
+}
 }
 
 impl Date {
-    
+    #[cfg(feature = "serde")]
+    fn type_name() -> &'static str { unreachable!() 
 
-
-
+}
 }
 
 impl Time {
-    
+    #[cfg(feature = "serde")]
+    fn type_name() -> &'static str { unreachable!() 
 
-
-
+}
 }
 
 impl From<Date> for Datetime {
@@ -776,14 +776,14 @@ impl serde_core::ser::Serialize for Datetime {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde_core::ser::Serializer,
-    { unreachable!() 
+    {
+        use crate::alloc::string::ToString as _;
+        use serde_core::ser::SerializeStruct;
 
-
-
-
-
-
-}
+        let mut s = serializer.serialize_struct(NAME, 1)?;
+        s.serialize_field(FIELD, &self.to_string())?;
+        s.end()
+    }
 }
 
 #[cfg(feature = "serde")]

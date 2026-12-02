@@ -2,7 +2,7 @@ use std::io;
 use std::io::prelude::*;
 
 use super::bufread;
-use super::GzHeader;
+use super::{GzBuilder, GzHeader};
 use crate::bufreader::BufReader;
 use crate::Compression;
 
@@ -36,9 +36,9 @@ pub struct GzEncoder<R> {
     inner: bufread::GzEncoder<BufReader<R>>,
 }
 
+pub fn gz_encoder<R: Read>(inner: bufread::GzEncoder<BufReader<R>>) -> GzEncoder<R> { unreachable!() 
 
-
-
+}
 
 impl<R: Read> GzEncoder<R> {
     /// Creates a new encoder which will use the given compression level.
@@ -140,11 +140,11 @@ pub struct GzDecoder<R> {
 impl<R: Read> GzDecoder<R> {
     /// Creates a new decoder from the given reader, immediately parsing the
     /// gzip header.
-    pub fn new(r: R) -> GzDecoder<R> {
-        GzDecoder {
-            inner: bufread::GzDecoder::new(BufReader::new(r)),
-        }
-    }
+    pub fn new(r: R) -> GzDecoder<R> { unreachable!() 
+
+
+
+}
 }
 
 impl<R> GzDecoder<R> {
@@ -183,9 +183,9 @@ impl<R> GzDecoder<R> {
 }
 
 impl<R: Read> Read for GzDecoder<R> {
-    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> {
-        self.inner.read(into)
-    }
+    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl<R: Read + Write> Write for GzDecoder<R> {

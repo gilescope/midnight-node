@@ -144,9 +144,9 @@ impl<S> From<S> for Secret<S>
 where
     S: Zeroize,
 {
-    fn from(secret: S) -> Self {
-        Self::new(secret)
-    }
+    fn from(secret: S) -> Self { unreachable!() 
+
+}
 }
 
 impl<S> Clone for Secret<S>
@@ -266,9 +266,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        T::deserialize(deserializer).map(Secret::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -279,7 +279,7 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        self.expose_secret().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }

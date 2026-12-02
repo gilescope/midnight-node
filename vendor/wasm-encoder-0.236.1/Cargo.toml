@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.76.0"
 name = "wasm-encoder"
 version = "0.236.1"
 authors = ["Nick Fitzgerald <fitzgen@gmail.com>"]
-build = "build.rs"
 autolib = false
 description = """
 A low-level WebAssembly encoder.
@@ -43,7 +42,6 @@ std = ["wasmparser?/std"]
 
 [lib]
 name = "wasm_encoder"
-path = "src/lib.rs"
 
 [dependencies.leb128fmt]
 version = "0.1.0"

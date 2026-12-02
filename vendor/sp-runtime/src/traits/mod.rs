@@ -91,31 +91,31 @@ pub trait IdentifyAccount {
 
 impl IdentifyAccount for sp_core::ed25519::Public {
 	type AccountId = Self;
-	fn into_account(self) -> Self {
-		self
-	}
+	fn into_account(self) -> Self { unreachable!() 
+
+}
 }
 
 impl IdentifyAccount for sp_core::sr25519::Public {
 	type AccountId = Self;
-	fn into_account(self) -> Self {
-		self
-	}
+	fn into_account(self) -> Self { unreachable!() 
+
+}
 }
 
 impl IdentifyAccount for sp_core::ecdsa::Public {
 	type AccountId = Self;
-	fn into_account(self) -> Self {
-		self
-	}
+	fn into_account(self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bls-experimental")]
 impl IdentifyAccount for sp_core::ecdsa_bls381::Public {
 	type AccountId = Self;
-	fn into_account(self) -> Self {
-		self
-	}
+	fn into_account(self) -> Self { unreachable!() 
+
+}
 }
 
 /// Means of signature verification.
@@ -164,9 +164,9 @@ impl Verify for sp_core::ecdsa::Signature {
 #[cfg(feature = "bls-experimental")]
 impl Verify for sp_core::ecdsa_bls381::Signature {
 	type Signer = sp_core::ecdsa_bls381::Public;
-	fn verify<L: Lazy<[u8]>>(&self, mut msg: L, signer: &sp_core::ecdsa_bls381::Public) -> bool {
-		<sp_core::ecdsa_bls381::Pair as sp_core::Pair>::verify(self, msg.get(), signer)
-	}
+	fn verify<L: Lazy<[u8]>>(&self, mut msg: L, signer: &sp_core::ecdsa_bls381::Public) -> bool { unreachable!() 
+
+}
 }
 
 /// Means of signature verification of an application key.
@@ -194,15 +194,15 @@ where
 	>,
 {
 	type AccountId = <T as AppCrypto>::Public;
-	fn verify<L: Lazy<[u8]>>(&self, msg: L, signer: &<T as AppCrypto>::Public) -> bool {
-		use sp_application_crypto::IsWrappedBy;
-		let inner: &S = self.as_ref();
-		let inner_pubkey =
-			<<T as AppCrypto>::Public as sp_application_crypto::AppPublic>::Generic::from_ref(
-				signer,
-			);
-		Verify::verify(inner, msg, inner_pubkey)
-	}
+	fn verify<L: Lazy<[u8]>>(&self, msg: L, signer: &<T as AppCrypto>::Public) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An error type that indicates that the origin is invalid.
@@ -210,9 +210,9 @@ where
 pub struct BadOrigin;
 
 impl From<BadOrigin> for &'static str {
-	fn from(_: BadOrigin) -> &'static str {
-		"Bad origin"
-	}
+	fn from(_: BadOrigin) -> &'static str { unreachable!() 
+
+}
 }
 
 /// An error that indicates that a lookup failed.
@@ -220,9 +220,9 @@ impl From<BadOrigin> for &'static str {
 pub struct LookupError;
 
 impl From<LookupError> for &'static str {
-	fn from(_: LookupError) -> &'static str {
-		"Can not lookup"
-	}
+	fn from(_: LookupError) -> &'static str { unreachable!() 
+
+}
 }
 
 impl From<LookupError> for TransactionValidityError {
@@ -259,28 +259,28 @@ pub trait StaticLookup {
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub struct IdentityLookup<T>(PhantomData<T>);
 impl<T> Default for IdentityLookup<T> {
-	fn default() -> Self {
-		Self(PhantomData::<T>::default())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Codec + Clone + PartialEq + Debug + TypeInfo> StaticLookup for IdentityLookup<T> {
 	type Source = T;
 	type Target = T;
-	fn lookup(x: T) -> Result<T, LookupError> {
-		Ok(x)
-	}
-	fn unlookup(x: T) -> T {
-		x
-	}
+	fn lookup(x: T) -> Result<T, LookupError> { unreachable!() 
+
+}
+	fn unlookup(x: T) -> T { unreachable!() 
+
+}
 }
 
 impl<T> Lookup for IdentityLookup<T> {
 	type Source = T;
 	type Target = T;
-	fn lookup(&self, x: T) -> Result<T, LookupError> {
-		Ok(x)
-	}
+	fn lookup(&self, x: T) -> Result<T, LookupError> { unreachable!() 
+
+}
 }
 
 /// A lookup implementation returning the `AccountId` from a `MultiAddress`.
@@ -299,9 +299,9 @@ where
 			_ => Err(LookupError),
 		}
 	}
-	fn unlookup(x: Self::Target) -> Self::Source {
-		crate::MultiAddress::Id(x)
-	}
+	fn unlookup(x: Self::Target) -> Self::Source { unreachable!() 
+
+}
 }
 
 /// Perform a StaticLookup where there are multiple lookup sources of the same type.
@@ -313,12 +313,12 @@ where
 	type Source = A::Source;
 	type Target = A::Target;
 
-	fn lookup(x: Self::Source) -> Result<Self::Target, LookupError> {
-		A::lookup(x.clone()).or_else(|_| B::lookup(x))
-	}
-	fn unlookup(x: Self::Target) -> Self::Source {
-		A::unlookup(x)
-	}
+	fn lookup(x: Self::Source) -> Result<Self::Target, LookupError> { unreachable!() 
+
+}
+	fn unlookup(x: Self::Target) -> Self::Source { unreachable!() 
+
+}
 }
 
 /// Extensible conversion trait. Generic over only source type, with destination type being
@@ -334,9 +334,9 @@ pub trait Morph<A> {
 /// A structure that performs identity conversion.
 impl<T> Morph<T> for Identity {
 	type Outcome = T;
-	fn morph(a: T) -> T {
-		a
-	}
+	fn morph(a: T) -> T { unreachable!() 
+
+}
 }
 
 /// Extensible conversion trait. Generic over only source type, with destination type being
@@ -352,54 +352,54 @@ pub trait TryMorph<A> {
 /// A structure that performs identity conversion.
 impl<T> TryMorph<T> for Identity {
 	type Outcome = T;
-	fn try_morph(a: T) -> Result<T, ()> {
-		Ok(a)
-	}
+	fn try_morph(a: T) -> Result<T, ()> { unreachable!() 
+
+}
 }
 
 /// Implementation of `Morph` which converts between types using `Into`.
 pub struct MorphInto<T>(core::marker::PhantomData<T>);
 impl<T, A: Into<T>> Morph<A> for MorphInto<T> {
 	type Outcome = T;
-	fn morph(a: A) -> T {
-		a.into()
-	}
+	fn morph(a: A) -> T { unreachable!() 
+
+}
 }
 
 /// Implementation of `TryMorph` which attempts to convert between types using `TryInto`.
 pub struct TryMorphInto<T>(core::marker::PhantomData<T>);
 impl<T, A: TryInto<T>> TryMorph<A> for TryMorphInto<T> {
 	type Outcome = T;
-	fn try_morph(a: A) -> Result<T, ()> {
-		a.try_into().map_err(|_| ())
-	}
+	fn try_morph(a: A) -> Result<T, ()> { unreachable!() 
+
+}
 }
 
 /// Implementation of `Morph` to retrieve just the first element of a tuple.
 pub struct TakeFirst;
 impl<T1> Morph<(T1,)> for TakeFirst {
 	type Outcome = T1;
-	fn morph(a: (T1,)) -> T1 {
-		a.0
-	}
+	fn morph(a: (T1,)) -> T1 { unreachable!() 
+
+}
 }
 impl<T1, T2> Morph<(T1, T2)> for TakeFirst {
 	type Outcome = T1;
-	fn morph(a: (T1, T2)) -> T1 {
-		a.0
-	}
+	fn morph(a: (T1, T2)) -> T1 { unreachable!() 
+
+}
 }
 impl<T1, T2, T3> Morph<(T1, T2, T3)> for TakeFirst {
 	type Outcome = T1;
-	fn morph(a: (T1, T2, T3)) -> T1 {
-		a.0
-	}
+	fn morph(a: (T1, T2, T3)) -> T1 { unreachable!() 
+
+}
 }
 impl<T1, T2, T3, T4> Morph<(T1, T2, T3, T4)> for TakeFirst {
 	type Outcome = T1;
-	fn morph(a: (T1, T2, T3, T4)) -> T1 {
-		a.0
-	}
+	fn morph(a: (T1, T2, T3, T4)) -> T1 { unreachable!() 
+
+}
 }
 
 /// Create a `Morph` and/or `TryMorph` impls with a simple closure-like expression.
@@ -603,9 +603,9 @@ pub trait Convert<A, B> {
 }
 
 impl<A, B: Default> Convert<A, B> for () {
-	fn convert(_: A) -> B {
-		Default::default()
-	}
+	fn convert(_: A) -> B { unreachable!() 
+
+}
 }
 
 /// Reversing infallible conversion trait. Generic over both source and destination types.
@@ -730,78 +730,78 @@ impl<A, B> MaybeEquivalence<A, B> for Tuple {
 /// in the same value no matter the input.
 pub struct ConvertToValue<T>(core::marker::PhantomData<T>);
 impl<X, Y, T: Get<Y>> Convert<X, Y> for ConvertToValue<T> {
-	fn convert(_: X) -> Y {
-		T::get()
-	}
+	fn convert(_: X) -> Y { unreachable!() 
+
+}
 }
 impl<X, Y, T: Get<Y>> MaybeConvert<X, Y> for ConvertToValue<T> {
-	fn maybe_convert(_: X) -> Option<Y> {
-		Some(T::get())
-	}
+	fn maybe_convert(_: X) -> Option<Y> { unreachable!() 
+
+}
 }
 impl<X, Y, T: Get<Y>> MaybeConvertBack<X, Y> for ConvertToValue<T> {
-	fn maybe_convert_back(_: Y) -> Option<X> {
-		None
-	}
+	fn maybe_convert_back(_: Y) -> Option<X> { unreachable!() 
+
+}
 }
 impl<X, Y, T: Get<Y>> TryConvert<X, Y> for ConvertToValue<T> {
-	fn try_convert(_: X) -> Result<Y, X> {
-		Ok(T::get())
-	}
+	fn try_convert(_: X) -> Result<Y, X> { unreachable!() 
+
+}
 }
 impl<X, Y, T: Get<Y>> TryConvertBack<X, Y> for ConvertToValue<T> {
-	fn try_convert_back(y: Y) -> Result<X, Y> {
-		Err(y)
-	}
+	fn try_convert_back(y: Y) -> Result<X, Y> { unreachable!() 
+
+}
 }
 impl<X, Y, T: Get<Y>> MaybeEquivalence<X, Y> for ConvertToValue<T> {
-	fn convert(_: &X) -> Option<Y> {
-		Some(T::get())
-	}
-	fn convert_back(_: &Y) -> Option<X> {
-		None
-	}
+	fn convert(_: &X) -> Option<Y> { unreachable!() 
+
+}
+	fn convert_back(_: &Y) -> Option<X> { unreachable!() 
+
+}
 }
 
 /// A structure that performs identity conversion.
 pub struct Identity;
 impl<T> Convert<T, T> for Identity {
-	fn convert(a: T) -> T {
-		a
-	}
+	fn convert(a: T) -> T { unreachable!() 
+
+}
 }
 impl<T> ConvertBack<T, T> for Identity {
-	fn convert_back(a: T) -> T {
-		a
-	}
+	fn convert_back(a: T) -> T { unreachable!() 
+
+}
 }
 impl<T> MaybeConvert<T, T> for Identity {
-	fn maybe_convert(a: T) -> Option<T> {
-		Some(a)
-	}
+	fn maybe_convert(a: T) -> Option<T> { unreachable!() 
+
+}
 }
 impl<T> MaybeConvertBack<T, T> for Identity {
-	fn maybe_convert_back(a: T) -> Option<T> {
-		Some(a)
-	}
+	fn maybe_convert_back(a: T) -> Option<T> { unreachable!() 
+
+}
 }
 impl<T> TryConvert<T, T> for Identity {
-	fn try_convert(a: T) -> Result<T, T> {
-		Ok(a)
-	}
+	fn try_convert(a: T) -> Result<T, T> { unreachable!() 
+
+}
 }
 impl<T> TryConvertBack<T, T> for Identity {
-	fn try_convert_back(a: T) -> Result<T, T> {
-		Ok(a)
-	}
+	fn try_convert_back(a: T) -> Result<T, T> { unreachable!() 
+
+}
 }
 impl<T: Clone> MaybeEquivalence<T, T> for Identity {
-	fn convert(a: &T) -> Option<T> {
-		Some(a.clone())
-	}
-	fn convert_back(a: &T) -> Option<T> {
-		Some(a.clone())
-	}
+	fn convert(a: &T) -> Option<T> { unreachable!() 
+
+}
+	fn convert_back(a: &T) -> Option<T> { unreachable!() 
+
+}
 }
 
 /// A structure that performs standard conversion using the standard Rust conversion traits.
@@ -812,63 +812,63 @@ impl<A: Into<B>, B> Convert<A, B> for ConvertInto {
 	}
 }
 impl<A: Into<B>, B> MaybeConvert<A, B> for ConvertInto {
-	fn maybe_convert(a: A) -> Option<B> {
-		Some(a.into())
-	}
+	fn maybe_convert(a: A) -> Option<B> { unreachable!() 
+
+}
 }
 impl<A: Into<B>, B: Into<A>> MaybeConvertBack<A, B> for ConvertInto {
-	fn maybe_convert_back(b: B) -> Option<A> {
-		Some(b.into())
-	}
+	fn maybe_convert_back(b: B) -> Option<A> { unreachable!() 
+
+}
 }
 impl<A: Into<B>, B> TryConvert<A, B> for ConvertInto {
-	fn try_convert(a: A) -> Result<B, A> {
-		Ok(a.into())
-	}
+	fn try_convert(a: A) -> Result<B, A> { unreachable!() 
+
+}
 }
 impl<A: Into<B>, B: Into<A>> TryConvertBack<A, B> for ConvertInto {
-	fn try_convert_back(b: B) -> Result<A, B> {
-		Ok(b.into())
-	}
+	fn try_convert_back(b: B) -> Result<A, B> { unreachable!() 
+
+}
 }
 impl<A: Clone + Into<B>, B: Clone + Into<A>> MaybeEquivalence<A, B> for ConvertInto {
-	fn convert(a: &A) -> Option<B> {
-		Some(a.clone().into())
-	}
-	fn convert_back(b: &B) -> Option<A> {
-		Some(b.clone().into())
-	}
+	fn convert(a: &A) -> Option<B> { unreachable!() 
+
+}
+	fn convert_back(b: &B) -> Option<A> { unreachable!() 
+
+}
 }
 
 /// A structure that performs standard conversion using the standard Rust conversion traits.
 pub struct TryConvertInto;
 impl<A: Clone + TryInto<B>, B> MaybeConvert<A, B> for TryConvertInto {
-	fn maybe_convert(a: A) -> Option<B> {
-		a.clone().try_into().ok()
-	}
+	fn maybe_convert(a: A) -> Option<B> { unreachable!() 
+
+}
 }
 impl<A: Clone + TryInto<B>, B: Clone + TryInto<A>> MaybeConvertBack<A, B> for TryConvertInto {
-	fn maybe_convert_back(b: B) -> Option<A> {
-		b.clone().try_into().ok()
-	}
+	fn maybe_convert_back(b: B) -> Option<A> { unreachable!() 
+
+}
 }
 impl<A: Clone + TryInto<B>, B> TryConvert<A, B> for TryConvertInto {
-	fn try_convert(a: A) -> Result<B, A> {
-		a.clone().try_into().map_err(|_| a)
-	}
+	fn try_convert(a: A) -> Result<B, A> { unreachable!() 
+
+}
 }
 impl<A: Clone + TryInto<B>, B: Clone + TryInto<A>> TryConvertBack<A, B> for TryConvertInto {
-	fn try_convert_back(b: B) -> Result<A, B> {
-		b.clone().try_into().map_err(|_| b)
-	}
+	fn try_convert_back(b: B) -> Result<A, B> { unreachable!() 
+
+}
 }
 impl<A: Clone + TryInto<B>, B: Clone + TryInto<A>> MaybeEquivalence<A, B> for TryConvertInto {
-	fn convert(a: &A) -> Option<B> {
-		a.clone().try_into().ok()
-	}
-	fn convert_back(b: &B) -> Option<A> {
-		b.clone().try_into().ok()
-	}
+	fn convert(a: &A) -> Option<B> { unreachable!() 
+
+}
+	fn convert_back(b: &B) -> Option<A> { unreachable!() 
+
+}
 }
 
 /// Convenience type to work around the highly unergonomic syntax needed
@@ -883,9 +883,9 @@ pub trait CheckedConversion {
 	fn checked_from<T>(t: T) -> Option<Self>
 	where
 		Self: TryFrom<T>,
-	{
-		<Self as TryFrom<T>>::try_from(t).ok()
-	}
+	{ unreachable!() 
+
+}
 	/// Consume self to return `Some` equivalent value of `Option<T>`.
 	///
 	/// This just uses `TryInto` internally but with this
@@ -894,9 +894,9 @@ pub trait CheckedConversion {
 	fn checked_into<T>(self) -> Option<T>
 	where
 		Self: TryInto<T>,
-	{
-		<Self as TryInto<T>>::try_into(self).ok()
-	}
+	{ unreachable!() 
+
+}
 }
 impl<T: Sized> CheckedConversion for T {}
 
@@ -958,12 +958,12 @@ pub trait Clear {
 }
 
 impl<T: Default + Eq + PartialEq> Clear for T {
-	fn is_clear(&self) -> bool {
-		*self == Self::clear()
-	}
-	fn clear() -> Self {
-		Default::default()
-	}
+	fn is_clear(&self) -> bool { unreachable!() 
+
+}
+	fn clear() -> Self { unreachable!() 
+
+}
 }
 
 /// A meta trait for all bit ops.
@@ -1082,9 +1082,9 @@ impl Hash for BlakeTwo256 {
 		sp_io::trie::blake2_256_ordered_root(input, version)
 	}
 
-	fn trie_root(input: Vec<(Vec<u8>, Vec<u8>)>, version: StateVersion) -> Self::Output {
-		sp_io::trie::blake2_256_root(input, version)
-	}
+	fn trie_root(input: Vec<(Vec<u8>, Vec<u8>)>, version: StateVersion) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Keccak-256 Hash implementation.
@@ -1105,13 +1105,13 @@ impl Hasher for Keccak256 {
 impl Hash for Keccak256 {
 	type Output = sp_core::H256;
 
-	fn ordered_trie_root(input: Vec<Vec<u8>>, version: StateVersion) -> Self::Output {
-		sp_io::trie::keccak_256_ordered_root(input, version)
-	}
+	fn ordered_trie_root(input: Vec<Vec<u8>>, version: StateVersion) -> Self::Output { unreachable!() 
 
-	fn trie_root(input: Vec<(Vec<u8>, Vec<u8>)>, version: StateVersion) -> Self::Output {
-		sp_io::trie::keccak_256_root(input, version)
-	}
+}
+
+	fn trie_root(input: Vec<(Vec<u8>, Vec<u8>)>, version: StateVersion) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Something that can be checked for equality and printed out to a debug channel if bad.
@@ -1122,16 +1122,16 @@ pub trait CheckEqual {
 
 impl CheckEqual for sp_core::H256 {
 	#[cfg(feature = "std")]
-	fn check_equal(&self, other: &Self) {
-		use sp_core::hexdisplay::HexDisplay;
-		if self != other {
-			println!(
-				"Hash: given={}, expected={}",
-				HexDisplay::from(self.as_fixed_bytes()),
-				HexDisplay::from(other.as_fixed_bytes()),
-			);
-		}
-	}
+	fn check_equal(&self, other: &Self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(not(feature = "std"))]
 	fn check_equal(&self, other: &Self) {
@@ -1145,11 +1145,11 @@ impl CheckEqual for sp_core::H256 {
 
 impl CheckEqual for super::generic::DigestItem {
 	#[cfg(feature = "std")]
-	fn check_equal(&self, other: &Self) {
-		if self != other {
-			println!("DigestItem: given={:?}, expected={:?}", self, other);
-		}
-	}
+	fn check_equal(&self, other: &Self) { unreachable!() 
+
+
+
+}
 
 	#[cfg(not(feature = "std"))]
 	fn check_equal(&self, other: &Self) {
@@ -1390,9 +1390,9 @@ pub trait Block:
 	/// Creates new block from header and extrinsics.
 	fn new(header: Self::Header, extrinsics: Vec<Self::Extrinsic>) -> Self;
 	/// Returns the hash of the block.
-	fn hash(&self) -> Self::Hash {
-		<<Self::Header as Header>::Hashing as Hash>::hash_of(self.header())
-	}
+	fn hash(&self) -> Self::Hash { unreachable!() 
+
+}
 }
 
 /// Something that acts like an `Extrinsic`.
@@ -1410,20 +1410,20 @@ pub trait Extrinsic: Sized {
 
 	/// Is this `Extrinsic` signed?
 	/// If no information are available about signed/unsigned, `None` should be returned.
-	fn is_signed(&self) -> Option<bool> {
-		None
-	}
+	fn is_signed(&self) -> Option<bool> { unreachable!() 
+
+}
 
 	/// Returns `true` if this `Extrinsic` is bare.
-	fn is_bare(&self) -> bool {
-		!self.is_signed().unwrap_or(true)
-	}
+	fn is_bare(&self) -> bool { unreachable!() 
+
+}
 
 	/// Create a new old-school extrinsic, either a bare extrinsic if `_signed_data` is `None` or
 	/// a signed transaction is it is `Some`.
-	fn new(_call: Self::Call, _signed_data: Option<Self::SignaturePayload>) -> Option<Self> {
-		None
-	}
+	fn new(_call: Self::Call, _signed_data: Option<Self::SignaturePayload>) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// Something that acts like an `Extrinsic`.
@@ -1431,15 +1431,15 @@ pub trait ExtrinsicLike: Sized {
 	/// Is this `Extrinsic` signed?
 	/// If no information are available about signed/unsigned, `None` should be returned.
 	#[deprecated = "Use and implement `!is_bare()` instead"]
-	fn is_signed(&self) -> Option<bool> {
-		None
-	}
+	fn is_signed(&self) -> Option<bool> { unreachable!() 
+
+}
 
 	/// Returns `true` if this `Extrinsic` is bare.
-	fn is_bare(&self) -> bool {
-		#[allow(deprecated)]
-		!self.is_signed().unwrap_or(true)
-	}
+	fn is_bare(&self) -> bool { unreachable!() 
+
+
+}
 }
 
 #[allow(deprecated)]
@@ -1447,14 +1447,14 @@ impl<T> ExtrinsicLike for T
 where
 	T: Extrinsic,
 {
-	fn is_signed(&self) -> Option<bool> {
-		#[allow(deprecated)]
-		<Self as Extrinsic>::is_signed(&self)
-	}
+	fn is_signed(&self) -> Option<bool> { unreachable!() 
 
-	fn is_bare(&self) -> bool {
-		<Self as Extrinsic>::is_bare(&self)
-	}
+
+}
+
+	fn is_bare(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// An extrinsic on which we can get access to call.
@@ -1558,17 +1558,17 @@ pub trait BlindCheckable: Sized {
 impl<T: BlindCheckable, Context> Checkable<Context> for T {
 	type Checked = <Self as BlindCheckable>::Checked;
 
-	fn check(self, _c: &Context) -> Result<Self::Checked, TransactionValidityError> {
-		BlindCheckable::check(self)
-	}
+	fn check(self, _c: &Context) -> Result<Self::Checked, TransactionValidityError> { unreachable!() 
+
+}
 
 	#[cfg(feature = "try-runtime")]
 	fn unchecked_into_checked_i_know_what_i_am_doing(
 		self,
 		_: &Context,
-	) -> Result<Self::Checked, TransactionValidityError> {
-		unreachable!();
-	}
+	) -> Result<Self::Checked, TransactionValidityError> { unreachable!() 
+
+}
 }
 
 /// A type that can handle weight refunds.
@@ -1635,29 +1635,29 @@ impl Dispatchable for () {
 	fn dispatch(
 		self,
 		_origin: Self::RuntimeOrigin,
-	) -> crate::DispatchResultWithInfo<Self::PostInfo> {
-		panic!("This implementation should not be used for actual dispatch.");
-	}
+	) -> crate::DispatchResultWithInfo<Self::PostInfo> { unreachable!() 
+
+}
 }
 
 /// Dispatchable impl containing an arbitrary value which panics if it actually is dispatched.
 #[derive(Clone, Eq, PartialEq, Encode, Decode, DecodeWithMemTracking, Debug, TypeInfo)]
 pub struct FakeDispatchable<Inner>(pub Inner);
 impl<Inner> From<Inner> for FakeDispatchable<Inner> {
-	fn from(inner: Inner) -> Self {
-		Self(inner)
-	}
+	fn from(inner: Inner) -> Self { unreachable!() 
+
+}
 }
 impl<Inner> FakeDispatchable<Inner> {
 	/// Take `self` and return the underlying inner value.
-	pub fn deconstruct(self) -> Inner {
-		self.0
-	}
+	pub fn deconstruct(self) -> Inner { unreachable!() 
+
+}
 }
 impl<Inner> AsRef<Inner> for FakeDispatchable<Inner> {
-	fn as_ref(&self) -> &Inner {
-		&self.0
-	}
+	fn as_ref(&self) -> &Inner { unreachable!() 
+
+}
 }
 
 impl<Inner> Dispatchable for FakeDispatchable<Inner> {
@@ -1668,9 +1668,9 @@ impl<Inner> Dispatchable for FakeDispatchable<Inner> {
 	fn dispatch(
 		self,
 		_origin: Self::RuntimeOrigin,
-	) -> crate::DispatchResultWithInfo<Self::PostInfo> {
-		panic!("This implementation should not be used for actual dispatch.");
-	}
+	) -> crate::DispatchResultWithInfo<Self::PostInfo> { unreachable!() 
+
+}
 }
 
 /// Runtime Origin which includes a System Origin variant whose `AccountId` is the parameter.
@@ -1750,9 +1750,9 @@ pub trait SignedExtension:
 		_call: &Self::Call,
 		_info: &DispatchInfoOf<Self::Call>,
 		_len: usize,
-	) -> TransactionValidity {
-		Ok(ValidTransaction::default())
-	}
+	) -> TransactionValidity { unreachable!() 
+
+}
 
 	/// Do any pre-flight stuff for a signed transaction.
 	///
@@ -1787,9 +1787,9 @@ pub trait SignedExtension:
 		_post_info: &PostDispatchInfoOf<Self::Call>,
 		_len: usize,
 		_result: &DispatchResult,
-	) -> Result<(), TransactionValidityError> {
-		Ok(())
-	}
+	) -> Result<(), TransactionValidityError> { unreachable!() 
+
+}
 
 	/// Returns the metadata for this signed extension.
 	///
@@ -1799,13 +1799,13 @@ pub trait SignedExtension:
 	///
 	/// This method provides a default implementation that returns a vec containing a single
 	/// [`TransactionExtensionMetadata`].
-	fn metadata() -> Vec<TransactionExtensionMetadata> {
-		alloc::vec![TransactionExtensionMetadata {
-			identifier: Self::IDENTIFIER,
-			ty: scale_info::meta_type::<Self>(),
-			implicit: scale_info::meta_type::<Self::AdditionalSigned>()
-		}]
-	}
+	fn metadata() -> Vec<TransactionExtensionMetadata> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Validate an unsigned transaction for the transaction queue.
 	///
@@ -1817,9 +1817,9 @@ pub trait SignedExtension:
 		_call: &Self::Call,
 		_info: &DispatchInfoOf<Self::Call>,
 		_len: usize,
-	) -> TransactionValidity {
-		Ok(ValidTransaction::default())
-	}
+	) -> TransactionValidity { unreachable!() 
+
+}
 
 	/// Do any pre-flight stuff for an unsigned transaction.
 	///
@@ -1833,9 +1833,9 @@ pub trait SignedExtension:
 		call: &Self::Call,
 		info: &DispatchInfoOf<Self::Call>,
 		len: usize,
-	) -> Result<(), TransactionValidityError> {
-		Self::validate_unsigned(call, info, len).map(|_| ()).map_err(Into::into)
-	}
+	) -> Result<(), TransactionValidityError> { unreachable!() 
+
+}
 }
 
 /// An "executable" piece of information, used by the standard Substrate Executive in order to
@@ -1980,42 +1980,42 @@ pub struct AppendZerosInput<'a, T>(&'a mut T);
 
 impl<'a, T> AppendZerosInput<'a, T> {
 	/// Create a new instance from the given byte array.
-	pub fn new(input: &'a mut T) -> Self {
-		Self(input)
-	}
+	pub fn new(input: &'a mut T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: codec::Input> codec::Input for AppendZerosInput<'a, T> {
-	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> {
-		Ok(None)
-	}
+	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> { unreachable!() 
 
-	fn read(&mut self, into: &mut [u8]) -> Result<(), codec::Error> {
-		let remaining = self.0.remaining_len()?;
-		let completed = if let Some(n) = remaining {
-			let readable = into.len().min(n);
-			// this should never fail if `remaining_len` API is implemented correctly.
-			self.0.read(&mut into[..readable])?;
-			readable
-		} else {
-			// Fill it byte-by-byte.
-			let mut i = 0;
-			while i < into.len() {
-				if let Ok(b) = self.0.read_byte() {
-					into[i] = b;
-					i += 1;
-				} else {
-					break;
-				}
-			}
-			i
-		};
-		// Fill the rest with zeros.
-		for i in &mut into[completed..] {
-			*i = 0;
-		}
-		Ok(())
-	}
+}
+
+	fn read(&mut self, into: &mut [u8]) -> Result<(), codec::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Input that adds infinite number of zero after wrapped input.
@@ -2023,51 +2023,51 @@ pub struct TrailingZeroInput<'a>(&'a [u8]);
 
 impl<'a> TrailingZeroInput<'a> {
 	/// Create a new instance from the given byte array.
-	pub fn new(data: &'a [u8]) -> Self {
-		Self(data)
-	}
+	pub fn new(data: &'a [u8]) -> Self { unreachable!() 
+
+}
 
 	/// Create a new instance which only contains zeroes as input.
-	pub fn zeroes() -> Self {
-		Self::new(&[][..])
-	}
+	pub fn zeroes() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> codec::Input for TrailingZeroInput<'a> {
-	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> {
-		Ok(None)
-	}
+	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> { unreachable!() 
 
-	fn read(&mut self, into: &mut [u8]) -> Result<(), codec::Error> {
-		let len_from_inner = into.len().min(self.0.len());
-		into[..len_from_inner].copy_from_slice(&self.0[..len_from_inner]);
-		for i in &mut into[len_from_inner..] {
-			*i = 0;
-		}
-		self.0 = &self.0[len_from_inner..];
+}
 
-		Ok(())
-	}
+	fn read(&mut self, into: &mut [u8]) -> Result<(), codec::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// This type can be converted into and possibly from an AccountId (which itself is generic).
 pub trait AccountIdConversion<AccountId>: Sized {
 	/// Convert into an account ID. This is infallible, and may truncate bytes to provide a result.
 	/// This may lead to duplicate accounts if the size of `AccountId` is less than the seed.
-	fn into_account_truncating(&self) -> AccountId {
-		self.into_sub_account_truncating(&())
-	}
+	fn into_account_truncating(&self) -> AccountId { unreachable!() 
+
+}
 
 	/// Convert into an account ID, checking that all bytes of the seed are being used in the final
 	/// `AccountId` generated. If any bytes are dropped, this returns `None`.
-	fn try_into_account(&self) -> Option<AccountId> {
-		self.try_into_sub_account(&())
-	}
+	fn try_into_account(&self) -> Option<AccountId> { unreachable!() 
+
+}
 
 	/// Try to convert an account ID into this type. Might not succeed.
-	fn try_from_account(a: &AccountId) -> Option<Self> {
-		Self::try_from_sub_account::<()>(a).map(|x| x.0)
-	}
+	fn try_from_account(a: &AccountId) -> Option<Self> { unreachable!() 
+
+}
 
 	/// Convert this value amalgamated with a secondary "sub" value into an account ID,
 	/// truncating any unused bytes. This is infallible.
@@ -2099,40 +2099,40 @@ impl<T: Encode + Decode, Id: Encode + Decode + TypeId> AccountIdConversion<T> fo
 	// Take the `sub` seed, and put as much of it as possible into the generated account, but
 	// allowing truncation of the seed if it would not fit into the account id in full. This can
 	// lead to two different `sub` seeds with the same account generated.
-	fn into_sub_account_truncating<S: Encode>(&self, sub: S) -> T {
-		(Id::TYPE_ID, self, sub)
-			.using_encoded(|b| T::decode(&mut TrailingZeroInput(b)))
-			.expect("All byte sequences are valid `AccountIds`; qed")
-	}
+	fn into_sub_account_truncating<S: Encode>(&self, sub: S) -> T { unreachable!() 
+
+
+
+}
 
 	// Same as `into_sub_account_truncating`, but returns `None` if any bytes would be truncated.
-	fn try_into_sub_account<S: Encode>(&self, sub: S) -> Option<T> {
-		let encoded_seed = (Id::TYPE_ID, self, sub).encode();
-		let account = T::decode(&mut TrailingZeroInput(&encoded_seed))
-			.expect("All byte sequences are valid `AccountIds`; qed");
-		// If the `account` generated has less bytes than the `encoded_seed`, then we know that
-		// bytes were truncated, and we return `None`.
-		if encoded_seed.len() <= account.encoded_size() {
-			Some(account)
-		} else {
-			None
-		}
-	}
+	fn try_into_sub_account<S: Encode>(&self, sub: S) -> Option<T> { unreachable!() 
 
-	fn try_from_sub_account<S: Decode>(x: &T) -> Option<(Self, S)> {
-		x.using_encoded(|d| {
-			if d[0..4] != Id::TYPE_ID {
-				return None;
-			}
-			let mut cursor = &d[4..];
-			let result = Decode::decode(&mut cursor).ok()?;
-			if cursor.iter().all(|x| *x == 0) {
-				Some(result)
-			} else {
-				None
-			}
-		})
-	}
+
+
+
+
+
+
+
+
+
+}
+
+	fn try_from_sub_account<S: Decode>(x: &T) -> Option<(Self, S)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Calls a given macro a number of times with a set of fixed params and an incrementing numeral.
@@ -2465,33 +2465,33 @@ pub trait Printable {
 }
 
 impl<T: Printable> Printable for &T {
-	fn print(&self) {
-		(*self).print()
-	}
+	fn print(&self) { unreachable!() 
+
+}
 }
 
 impl Printable for u8 {
-	fn print(&self) {
-		(*self as u64).print()
-	}
+	fn print(&self) { unreachable!() 
+
+}
 }
 
 impl Printable for u32 {
-	fn print(&self) {
-		(*self as u64).print()
-	}
+	fn print(&self) { unreachable!() 
+
+}
 }
 
 impl Printable for usize {
-	fn print(&self) {
-		(*self as u64).print()
-	}
+	fn print(&self) { unreachable!() 
+
+}
 }
 
 impl Printable for u64 {
-	fn print(&self) {
-		sp_io::misc::print_num(*self);
-	}
+	fn print(&self) { unreachable!() 
+
+}
 }
 
 impl Printable for &[u8] {
@@ -2501,9 +2501,9 @@ impl Printable for &[u8] {
 }
 
 impl<const N: usize> Printable for [u8; N] {
-	fn print(&self) {
-		sp_io::misc::print_hex(&self[..]);
-	}
+	fn print(&self) { unreachable!() 
+
+}
 }
 
 impl Printable for &str {
@@ -2513,25 +2513,25 @@ impl Printable for &str {
 }
 
 impl Printable for bool {
-	fn print(&self) {
-		if *self {
-			"true".print()
-		} else {
-			"false".print()
-		}
-	}
+	fn print(&self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Printable for sp_weights::Weight {
-	fn print(&self) {
-		self.ref_time().print()
-	}
+	fn print(&self) { unreachable!() 
+
+}
 }
 
 impl Printable for () {
-	fn print(&self) {
-		"()".print()
-	}
+	fn print(&self) { unreachable!() 
+
+}
 }
 
 #[impl_for_tuples(1, 12)]
@@ -2604,9 +2604,9 @@ pub trait BlockNumberProvider {
 
 impl BlockNumberProvider for () {
 	type BlockNumber = u32;
-	fn current_block_number() -> Self::BlockNumber {
-		0
-	}
+	fn current_block_number() -> Self::BlockNumber { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

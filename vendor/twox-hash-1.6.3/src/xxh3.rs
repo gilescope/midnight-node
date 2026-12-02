@@ -120,13 +120,13 @@ pub fn hash128_with_secret(data: &[u8], secret: &[u8]) -> u128 {
 pub struct Hash64(State);
 
 impl Hash64 {
-    pub fn with_seed(seed: u64) -> Self {
-        Self(State::with_seed(seed))
-    }
+    pub fn with_seed(seed: u64) -> Self { unreachable!() 
 
-    pub fn with_secret<S: Into<Vec<u8>>>(secret: S) -> Self {
-        Self(State::with_secret(secret))
-    }
+}
+
+    pub fn with_secret<S: Into<Vec<u8>>>(secret: S) -> Self { unreachable!() 
+
+}
 }
 
 impl Hasher for Hash64 {
@@ -147,13 +147,13 @@ impl Hasher for Hash64 {
 pub struct Hash128(State);
 
 impl Hash128 {
-    pub fn with_seed(seed: u64) -> Self {
-        Self(State::with_seed(seed))
-    }
+    pub fn with_seed(seed: u64) -> Self { unreachable!() 
 
-    pub fn with_secret<S: Into<Vec<u8>>>(secret: S) -> Self {
-        Self(State::with_secret(secret))
-    }
+}
+
+    pub fn with_secret<S: Into<Vec<u8>>>(secret: S) -> Self { unreachable!() 
+
+}
 }
 
 impl Hasher for Hash128 {
@@ -869,43 +869,43 @@ enum With {
 impl Deref for With {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        match self {
-            With::Default(secret) | With::Custom(secret) => &secret.0[..],
-            With::Ref(secret) => secret,
-        }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for State {
-    fn default() -> Self {
-        Self::new(0, With::Default(Secret::default()))
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl State {
-    fn new(seed: u64, secret: With) -> Self {
-        State {
-            acc: Acc::default(),
-            secret,
-            buf: Vec::with_capacity(INTERNAL_BUFFER_SIZE),
-            seed,
-            total_len: 0,
-            nb_stripes_so_far: 0,
-        }
-    }
+    fn new(seed: u64, secret: With) -> Self { unreachable!() 
 
-    fn with_seed(seed: u64) -> Self {
-        Self::new(seed, With::Custom(Secret::with_seed(seed)))
-    }
 
-    fn with_secret<S: Into<Vec<u8>>>(secret: S) -> State {
-        let secret = secret.into();
 
-        debug_assert!(secret.len() >= SECRET_SIZE_MIN);
 
-        Self::new(0, With::Ref(secret))
-    }
+
+
+
+
+}
+
+    fn with_seed(seed: u64) -> Self { unreachable!() 
+
+}
+
+    fn with_secret<S: Into<Vec<u8>>>(secret: S) -> State { unreachable!() 
+
+
+
+
+
+}
 
     #[inline(always)]
     fn secret_limit(&self) -> usize {
@@ -1295,24 +1295,24 @@ fn hash_len_129to240_128bits(data: &[u8], len: usize, secret: &[u8], seed: u64) 
 }
 
 #[inline]
-fn hash_long_128bits_with_default_secret(data: &[u8], len: usize) -> u128 {
-    hash_long_128bits_internal(data, len, &SECRET)
+fn hash_long_128bits_with_default_secret(data: &[u8], len: usize) -> u128 { unreachable!() 
+
 }
 
 #[inline]
-fn hash_long_128bits_with_secret(data: &[u8], len: usize, secret: &[u8]) -> u128 {
-    hash_long_128bits_internal(data, len, secret)
+fn hash_long_128bits_with_secret(data: &[u8], len: usize, secret: &[u8]) -> u128 { unreachable!() 
+
 }
 
 #[inline]
-fn hash_long_128bits_with_seed(data: &[u8], len: usize, seed: u64) -> u128 {
-    if seed == 0 {
-        hash_long_128bits_with_default_secret(data, len)
-    } else {
-        let secret = Secret::with_seed(seed);
+fn hash_long_128bits_with_seed(data: &[u8], len: usize, seed: u64) -> u128 { unreachable!() 
 
-        hash_long_128bits_internal(data, len, &secret)
-    }
+
+
+
+
+
+
 }
 
 #[inline(always)]

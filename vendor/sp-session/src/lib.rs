@@ -78,9 +78,9 @@ pub trait GetValidatorCount {
 }
 
 impl GetSessionNumber for sp_core::Void {
-	fn session(&self) -> SessionIndex {
-		Default::default()
-	}
+	fn session(&self) -> SessionIndex { unreachable!() 
+
+}
 }
 
 impl GetValidatorCount for sp_core::Void {
@@ -90,15 +90,15 @@ impl GetValidatorCount for sp_core::Void {
 }
 
 impl GetSessionNumber for MembershipProof {
-	fn session(&self) -> SessionIndex {
-		self.session
-	}
+	fn session(&self) -> SessionIndex { unreachable!() 
+
+}
 }
 
 impl GetValidatorCount for MembershipProof {
-	fn validator_count(&self) -> ValidatorCount {
-		self.validator_count
-	}
+	fn validator_count(&self) -> ValidatorCount { unreachable!() 
+
+}
 }
 
 /// Generate the initial session keys with the given seeds, at the given block and store them in

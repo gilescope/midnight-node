@@ -88,12 +88,12 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         values: &[Value<Assigned::Element>],
-    ) -> Result<Vec<Assigned>, Error> {
-        values
-            .iter()
-            .map(|v| self.assign(layouter, v.clone()))
-            .collect::<Result<Vec<Assigned>, Error>>()
-    }
+    ) -> Result<Vec<Assigned>, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Assigns several elements fixed values to the circuit.
     ///
@@ -103,10 +103,10 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         values: &[Assigned::Element],
-    ) -> Result<Vec<Assigned>, Error> {
-        values
-            .iter()
-            .map(|v| self.assign_fixed(layouter, v.clone()))
-            .collect::<Result<Vec<Assigned>, Error>>()
-    }
+    ) -> Result<Vec<Assigned>, Error> { unreachable!() 
+
+
+
+
+}
 }

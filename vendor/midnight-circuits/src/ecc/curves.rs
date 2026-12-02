@@ -66,9 +66,9 @@ pub trait CircuitCurve: Curve + Default {
     ///
     /// If the point is not part of the subgroup. Use
     /// [Self::try_into_subgroup] for a fallible version.
-    fn into_subgroup(self) -> Self::CryptographicGroup {
-        self.try_into_subgroup().expect("point must be in the prime-order subgroup")
-    }
+    fn into_subgroup(self) -> Self::CryptographicGroup { unreachable!() 
+
+}
 }
 
 /// A Weierstrass curve of the form `y^2 = x^3 + Ax + B`.
@@ -81,9 +81,9 @@ pub trait WeierstrassCurve: CircuitCurve {
 
     /// Whether this curve supports the cubic endomorphism used by the GLV MSM
     /// optimization.
-    fn has_cubic_endomorphism() -> bool {
-        true
-    }
+    fn has_cubic_endomorphism() -> bool { unreachable!() 
+
+}
 
     // Note:
     // There are 2 choices for each cubic root,
@@ -137,9 +137,9 @@ impl CircuitCurve for JubjubExtended {
         }
     }
 
-    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> {
-        <JubjubExtended as CofactorGroup>::into_subgroup(self).into_option()
-    }
+    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> { unreachable!() 
+
+}
 }
 
 impl EdwardsCurve for JubjubExtended {
@@ -168,19 +168,19 @@ impl CircuitCurve for Curve25519 {
     const COFACTOR: u128 = 8;
     const NUM_BITS_SUBGROUP: u32 = 253;
 
-    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> {
-        let affine = Curve25519Affine::from_edwards(self.0);
-        Some((*affine.x(), *affine.y()))
-    }
+    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> { unreachable!() 
 
-    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> {
-        let affine = Curve25519Affine::from_xy(x, y)?;
-        Some(Curve25519::from(affine))
-    }
 
-    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> {
-        Curve25519Subgroup::from_edwards(self.0)
-    }
+}
+
+    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> { unreachable!() 
+
+
+}
+
+    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> { unreachable!() 
+
+}
 }
 
 impl EdwardsCurve for Curve25519 {
@@ -198,34 +198,34 @@ impl CircuitCurve for K256 {
 
     const NUM_BITS_SUBGROUP: u32 = 256;
 
-    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> {
-        if self.is_identity().into() {
-            return None;
-        }
-        let affine = self.to_affine();
-        Some((affine.x(), affine.y()))
-    }
+    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> { unreachable!() 
 
-    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> {
-        K256Affine::from_xy(x, y).map(|p| p.into())
-    }
 
-    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> {
-        Some(self)
-    }
+
+
+
+}
+
+    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> { unreachable!() 
+
+}
+
+    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> { unreachable!() 
+
+}
 }
 
 impl WeierstrassCurve for K256 {
     const A: Self::Base = K256Fp::ZERO;
     const B: Self::Base = K256Fp::from_u64(7);
 
-    fn base_zeta() -> Self::Base {
-        K256::base_zeta()
-    }
+    fn base_zeta() -> Self::Base { unreachable!() 
 
-    fn scalar_zeta() -> Self::ScalarField {
-        K256::scalar_zeta()
-    }
+}
+
+    fn scalar_zeta() -> Self::ScalarField { unreachable!() 
+
+}
 }
 
 // Implementation for P256 (secp256r1 / NIST P-256).
@@ -240,38 +240,38 @@ impl CircuitCurve for P256 {
 
     const NUM_BITS_SUBGROUP: u32 = 256;
 
-    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> {
-        if bool::from(self.is_identity()) {
-            return Some((P256Fp::ZERO, P256Fp::ZERO));
-        }
-        let affine = self.to_affine();
-        Some((affine_x(&affine), affine_y(&affine)))
-    }
+    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> { unreachable!() 
 
-    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> {
-        affine_from_xy(x, y).map(Into::into)
-    }
 
-    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> {
-        Some(self)
-    }
+
+
+
+}
+
+    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> { unreachable!() 
+
+}
+
+    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> { unreachable!() 
+
+}
 }
 
 impl WeierstrassCurve for P256 {
     const A: Self::Base = CURVE_A;
     const B: Self::Base = CURVE_B;
 
-    fn has_cubic_endomorphism() -> bool {
-        false
-    }
+    fn has_cubic_endomorphism() -> bool { unreachable!() 
 
-    fn base_zeta() -> Self::Base {
-        unimplemented!("P256 does not have a cubic endomorphism")
-    }
+}
 
-    fn scalar_zeta() -> Self::ScalarField {
-        unimplemented!("P256 does not have a cubic endomorphism")
-    }
+    fn base_zeta() -> Self::Base { unreachable!() 
+
+}
+
+    fn scalar_zeta() -> Self::ScalarField { unreachable!() 
+
+}
 }
 
 // Implementation for Bls12-381.
@@ -307,9 +307,9 @@ impl CircuitCurve for G1Projective {
 
 }
 
-    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> {
-        Some(self)
-    }
+    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> { unreachable!() 
+
+}
 }
 
 impl WeierstrassCurve for G1Projective {

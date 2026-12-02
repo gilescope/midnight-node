@@ -99,9 +99,9 @@ impl Aligned for Vec<u8> {
 }
 
 impl<T: Aligned> Aligned for Option<T> {
-    fn alignment() -> Alignment {
-        Alignment::concat([&bool::alignment(), &T::alignment()])
-    }
+    fn alignment() -> Alignment { unreachable!() 
+
+}
 }
 
 impl Alignment {

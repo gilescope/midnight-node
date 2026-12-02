@@ -983,21 +983,21 @@ ast_enum! {
 }
 
 impl From<Ident> for Member {
-    fn from(ident: Ident) -> Member {
-        Member::Named(ident)
-    }
+    fn from(ident: Ident) -> Member { unreachable!() 
+
+}
 }
 
 impl From<Index> for Member {
-    fn from(index: Index) -> Member {
-        Member::Unnamed(index)
-    }
+    fn from(index: Index) -> Member { unreachable!() 
+
+}
 }
 
 impl From<usize> for Member {
-    fn from(index: usize) -> Member {
-        Member::Unnamed(Index::from(index))
-    }
+    fn from(index: usize) -> Member { unreachable!() 
+
+}
 }
 
 impl Eq for Member {}
@@ -1023,19 +1023,19 @@ impl Hash for Member {
 
 #[cfg(feature = "printing")]
 impl IdentFragment for Member {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            Member::Named(m) => Display::fmt(m, formatter),
-            Member::Unnamed(m) => Display::fmt(&m.index, formatter),
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-    fn span(&self) -> Option<Span> {
-        match self {
-            Member::Named(m) => Some(m.span()),
-            Member::Unnamed(m) => Some(m.span),
-        }
-    }
+
+
+
+}
+
+    fn span(&self) -> Option<Span> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "parsing", feature = "printing"))]
@@ -1307,9 +1307,9 @@ pub(crate) mod parsing {
 
     #[cfg(feature = "full")]
     impl Clone for AllowStruct {
-        fn clone(&self) -> Self {
-            *self
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -1394,47 +1394,47 @@ pub(crate) mod parsing {
     }
 
     #[cfg(not(feature = "full"))]
-    fn parse_expr(input: ParseStream, mut lhs: Expr, base: Precedence) -> Result<Expr> {
-        loop {
-            let ahead = input.fork();
-            if let Ok(op) = ahead.parse::<BinOp>() {
-                let precedence = Precedence::of_binop(&op);
-                if precedence < base {
-                    break;
-                }
-                if precedence == Precedence::Compare {
-                    if let Expr::Binary(lhs) = &lhs {
-                        if Precedence::of_binop(&lhs.op) == Precedence::Compare {
-                            return Err(input.error("comparison operators cannot be chained"));
-                        }
-                    }
-                }
-                input.advance_to(&ahead);
-                let right = parse_binop_rhs(input, precedence)?;
-                lhs = Expr::Binary(ExprBinary {
-                    attrs: Vec::new(),
-                    left: Box::new(lhs),
-                    op,
-                    right,
-                });
-            } else if Precedence::Cast >= base && input.peek(Token![as]) {
-                let as_token: Token![as] = input.parse()?;
-                let allow_plus = false;
-                let allow_group_generic = false;
-                let ty = ty::parsing::ambig_ty(input, allow_plus, allow_group_generic)?;
-                check_cast(input)?;
-                lhs = Expr::Cast(ExprCast {
-                    attrs: Vec::new(),
-                    expr: Box::new(lhs),
-                    as_token,
-                    ty: Box::new(ty),
-                });
-            } else {
-                break;
-            }
-        }
-        Ok(lhs)
-    }
+    fn parse_expr(input: ParseStream, mut lhs: Expr, base: Precedence) -> Result<Expr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_binop_rhs(
         input: ParseStream,
@@ -1568,24 +1568,24 @@ pub(crate) mod parsing {
     }
 
     #[cfg(not(feature = "full"))]
-    fn unary_expr(input: ParseStream) -> Result<Expr> {
-        if input.peek(Token![&]) {
-            Ok(Expr::Reference(ExprReference {
-                attrs: Vec::new(),
-                and_token: input.parse()?,
-                mutability: input.parse()?,
-                expr: Box::new(unary_expr(input)?),
-            }))
-        } else if input.peek(Token![*]) || input.peek(Token![!]) || input.peek(Token![-]) {
-            Ok(Expr::Unary(ExprUnary {
-                attrs: Vec::new(),
-                op: input.parse()?,
-                expr: Box::new(unary_expr(input)?),
-            }))
-        } else {
-            trailer_expr(input)
-        }
-    }
+    fn unary_expr(input: ParseStream) -> Result<Expr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // <atom> (..<args>) ...
     // <atom> . <ident> (..<args>) ...
@@ -1719,78 +1719,78 @@ pub(crate) mod parsing {
     }
 
     #[cfg(not(feature = "full"))]
-    fn trailer_expr(input: ParseStream) -> Result<Expr> {
-        let mut e = atom_expr(input)?;
+    fn trailer_expr(input: ParseStream) -> Result<Expr> { unreachable!() 
 
-        loop {
-            if input.peek(token::Paren) {
-                let content;
-                e = Expr::Call(ExprCall {
-                    attrs: Vec::new(),
-                    func: Box::new(e),
-                    paren_token: parenthesized!(content in input),
-                    args: content.parse_terminated(Expr::parse, Token![,])?,
-                });
-            } else if input.peek(Token![.])
-                && !input.peek(Token![..])
-                && !input.peek2(Token![await])
-            {
-                let mut dot_token: Token![.] = input.parse()?;
 
-                let float_token: Option<LitFloat> = input.parse()?;
-                if let Some(float_token) = float_token {
-                    if multi_index(&mut e, &mut dot_token, float_token)? {
-                        continue;
-                    }
-                }
 
-                let member: Member = input.parse()?;
-                let turbofish = if member.is_named() && input.peek(Token![::]) {
-                    let colon2_token: Token![::] = input.parse()?;
-                    let turbofish =
-                        AngleBracketedGenericArguments::do_parse(Some(colon2_token), input)?;
-                    Some(turbofish)
-                } else {
-                    None
-                };
 
-                if turbofish.is_some() || input.peek(token::Paren) {
-                    if let Member::Named(method) = member {
-                        let content;
-                        e = Expr::MethodCall(ExprMethodCall {
-                            attrs: Vec::new(),
-                            receiver: Box::new(e),
-                            dot_token,
-                            method,
-                            turbofish,
-                            paren_token: parenthesized!(content in input),
-                            args: content.parse_terminated(Expr::parse, Token![,])?,
-                        });
-                        continue;
-                    }
-                }
 
-                e = Expr::Field(ExprField {
-                    attrs: Vec::new(),
-                    base: Box::new(e),
-                    dot_token,
-                    member,
-                });
-            } else if input.peek(token::Bracket) {
-                let content;
-                e = Expr::Index(ExprIndex {
-                    attrs: Vec::new(),
-                    expr: Box::new(e),
-                    bracket_token: bracketed!(content in input),
-                    index: content.parse()?,
-                });
-            } else {
-                break;
-            }
-        }
 
-        Ok(e)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Parse all atomic expressions which don't have to worry about precedence
     // interactions, as they are fully contained.
@@ -1896,38 +1896,38 @@ pub(crate) mod parsing {
     }
 
     #[cfg(not(feature = "full"))]
-    fn atom_expr(input: ParseStream) -> Result<Expr> {
-        if input.peek(token::Group) {
-            expr_group(input)
-        } else if input.peek(Lit) {
-            input.parse().map(Expr::Lit)
-        } else if input.peek(token::Paren) {
-            paren_or_tuple(input)
-        } else if input.peek(Ident)
-            || input.peek(Token![::])
-            || input.peek(Token![<])
-            || input.peek(Token![self])
-            || input.peek(Token![Self])
-            || input.peek(Token![super])
-            || input.peek(Token![crate])
-        {
-            path_or_macro_or_struct(input)
-        } else if input.is_empty() {
-            Err(input.error("expected an expression"))
-        } else {
-            if input.peek(token::Brace) {
-                let scan = input.fork();
-                let content;
-                braced!(content in scan);
-                if content.parse::<Expr>().is_ok() && content.is_empty() {
-                    let expr_block = verbatim::between(input, &scan);
-                    input.advance_to(&scan);
-                    return Ok(Expr::Verbatim(expr_block));
-                }
-            }
-            Err(input.error("unsupported expression; enable syn's features=[\"full\"]"))
-        }
-    }
+    fn atom_expr(input: ParseStream) -> Result<Expr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "full")]
     fn expr_builtin(input: ParseStream) -> Result<Expr> {
@@ -1998,12 +1998,12 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ExprMacro {
-        fn parse(input: ParseStream) -> Result<Self> {
-            Ok(ExprMacro {
-                attrs: Vec::new(),
-                mac: input.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+}
     }
 
     fn paren_or_tuple(input: ParseStream) -> Result<Expr> {
@@ -2118,16 +2118,16 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ExprRepeat {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let content;
-            Ok(ExprRepeat {
-                bracket_token: bracketed!(content in input),
-                attrs: Vec::new(),
-                expr: content.parse()?,
-                semi_token: content.parse()?,
-                len: content.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -2196,23 +2196,23 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ExprParen {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let content;
-            Ok(ExprParen {
-                attrs: Vec::new(),
-                paren_token: parenthesized!(content in input),
-                expr: content.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ExprLet {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let allow_struct = AllowStruct(true);
-            expr_let(input, allow_struct)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -2412,11 +2412,11 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ExprUnary {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let attrs = Vec::new();
-            let allow_struct = AllowStruct(true);
-            expr_unary(input, attrs, allow_struct)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -2444,39 +2444,39 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ExprRawAddr {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let allow_struct = AllowStruct(true);
-            Ok(ExprRawAddr {
-                attrs: Vec::new(),
-                and_token: input.parse()?,
-                raw: input.parse()?,
-                mutability: input.parse()?,
-                expr: Box::new(unary_expr(input, allow_struct)?),
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ExprReference {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let allow_struct = AllowStruct(true);
-            Ok(ExprReference {
-                attrs: Vec::new(),
-                and_token: input.parse()?,
-                mutability: input.parse()?,
-                expr: Box::new(unary_expr(input, allow_struct)?),
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ExprBreak {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let allow_struct = AllowStruct(true);
-            expr_break(input, allow_struct)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     #[cfg(feature = "full")]
@@ -2783,11 +2783,11 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ExprStruct {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let expr_style = true;
-            let (qself, path) = path::parsing::qpath(input, expr_style)?;
-            expr_struct_helper(input, qself, path)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+}
     }
 
     fn expr_struct_helper(
@@ -3088,16 +3088,16 @@ pub(crate) mod parsing {
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for PointerMutability {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let lookahead = input.lookahead1();
-            if lookahead.peek(Token![const]) {
-                Ok(PointerMutability::Const(input.parse()?))
-            } else if lookahead.peek(Token![mut]) {
-                Ok(PointerMutability::Mut(input.parse()?))
-            } else {
-                Err(lookahead.error())
-            }
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
 
     fn check_cast(input: ParseStream) -> Result<()> {

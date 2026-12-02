@@ -69,14 +69,14 @@ impl Weight {
 	}
 
 	/// Return a mutable reference to the reference time part of the weight.
-	pub fn ref_time_mut(&mut self) -> &mut u64 {
-		&mut self.ref_time
-	}
+	pub fn ref_time_mut(&mut self) -> &mut u64 { unreachable!() 
+
+}
 
 	/// Return a mutable reference to the storage size part of the weight.
-	pub fn proof_size_mut(&mut self) -> &mut u64 {
-		&mut self.proof_size
-	}
+	pub fn proof_size_mut(&mut self) -> &mut u64 { unreachable!() 
+
+}
 
 	/// The maximal weight in all dimensions.
 	pub const MAX: Self = Self { ref_time: u64::MAX, proof_size: u64::MAX };
@@ -98,14 +98,14 @@ impl Weight {
 	}
 
 	/// Try to add some `other` weight while upholding the `limit`.
-	pub fn try_add(&self, other: &Self, limit: &Self) -> Option<Self> {
-		let total = self.checked_add(other)?;
-		if total.any_gt(*limit) {
-			None
-		} else {
-			Some(total)
-		}
-	}
+	pub fn try_add(&self, other: &Self, limit: &Self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Construct [`Weight`] from weight parts, namely reference time and proof size weights.
 	pub const fn from_parts(ref_time: u64, proof_size: u64) -> Self {
@@ -275,9 +275,9 @@ impl Weight {
 	}
 
 	/// Try to reduce `self` by `amount` via checked subtraction.
-	pub fn checked_reduce(&mut self, amount: Self) -> Option<()> {
-		self.checked_sub(&amount).map(|new_self| *self = new_self)
-	}
+	pub fn checked_reduce(&mut self, amount: Self) -> Option<()> { unreachable!() 
+
+}
 
 	/// Return a [`Weight`] where all fields are zero.
 	pub const fn zero() -> Self {
@@ -414,13 +414,13 @@ impl Weight {
 }
 
 impl Zero for Weight {
-	fn zero() -> Self {
-		Self::zero()
-	}
+	fn zero() -> Self { unreachable!() 
 
-	fn is_zero(&self) -> bool {
-		self == &Self::zero()
-	}
+}
+
+	fn is_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Add for Weight {
@@ -448,9 +448,9 @@ where
 	T: Mul<u64, Output = u64> + Copy,
 {
 	type Output = Self;
-	fn mul(self, b: T) -> Self {
-		Self { ref_time: b * self.ref_time, proof_size: b * self.proof_size }
-	}
+	fn mul(self, b: T) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "std"))]
@@ -513,21 +513,21 @@ where
 	T: Copy,
 {
 	type Output = Self;
-	fn div(self, b: T) -> Self {
-		Self { ref_time: self.ref_time / b, proof_size: self.proof_size / b }
-	}
+	fn div(self, b: T) -> Self { unreachable!() 
+
+}
 }
 
 impl CheckedAdd for Weight {
-	fn checked_add(&self, rhs: &Self) -> Option<Self> {
-		self.checked_add(rhs)
-	}
+	fn checked_add(&self, rhs: &Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl CheckedSub for Weight {
-	fn checked_sub(&self, rhs: &Self) -> Option<Self> {
-		self.checked_sub(rhs)
-	}
+	fn checked_sub(&self, rhs: &Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for Weight {
@@ -537,30 +537,30 @@ impl core::fmt::Display for Weight {
 }
 
 impl Bounded for Weight {
-	fn min_value() -> Self {
-		Zero::zero()
-	}
+	fn min_value() -> Self { unreachable!() 
+
+}
 	fn max_value() -> Self {
 		Self::MAX
 	}
 }
 
 impl AddAssign for Weight {
-	fn add_assign(&mut self, other: Self) {
-		*self = Self {
-			ref_time: self.ref_time + other.ref_time,
-			proof_size: self.proof_size + other.proof_size,
-		};
-	}
+	fn add_assign(&mut self, other: Self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl SubAssign for Weight {
-	fn sub_assign(&mut self, other: Self) {
-		*self = Self {
-			ref_time: self.ref_time - other.ref_time,
-			proof_size: self.proof_size - other.proof_size,
-		};
-	}
+	fn sub_assign(&mut self, other: Self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

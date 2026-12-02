@@ -648,9 +648,9 @@ impl Uri {
     ///
     /// assert_eq!(uri.port_u16(), Some(80));
     /// ```
-    pub fn port_u16(&self) -> Option<u16> {
-        self.port().map(|p| p.as_u16())
-    }
+    pub fn port_u16(&self) -> Option<u16> { unreachable!() 
+
+}
 
     /// Get the query string of this `Uri`, starting after the `?`.
     ///
@@ -727,9 +727,9 @@ impl<'a> TryFrom<&'a String> for Uri {
     type Error = InvalidUri;
 
     #[inline]
-    fn try_from(t: &'a String) -> Result<Self, Self::Error> {
-        t.parse()
-    }
+    fn try_from(t: &'a String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<String> for Uri {

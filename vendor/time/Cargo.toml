@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.88.0"
 name = "time"
@@ -22,7 +22,6 @@ authors = [
     "Jacob Pratt <open-source@jhpratt.dev>",
     "Time contributors",
 ]
-build = false
 include = [
     "{src,tests,benchmarks}/**/*",
     "LICENSE-*",
@@ -108,7 +107,6 @@ wasm-bindgen = ["dep:js-sys"]
 
 [lib]
 name = "time"
-path = "src/lib.rs"
 bench = false
 
 [dependencies.deranged]

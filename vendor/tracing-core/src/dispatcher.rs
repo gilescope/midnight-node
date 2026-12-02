@@ -407,19 +407,19 @@ where
 #[cfg(feature = "std")]
 #[doc(hidden)]
 #[inline(never)]
-pub fn get_current<T>(f: impl FnOnce(&Dispatch) -> T) -> Option<T> {
-    if SCOPED_COUNT.load(Ordering::Acquire) == 0 {
-        // fast path if no scoped dispatcher has been set; just use the global
-        // default.
-        return Some(f(get_global()));
-    }
+pub fn get_current<T>(f: impl FnOnce(&Dispatch) -> T) -> Option<T> { unreachable!() 
 
-    CURRENT_STATE
-        .try_with(|state| {
-            let entered = state.enter()?;
-            Some(f(&entered.current()))
-        })
-        .ok()?
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Executes a closure with a reference to the current [dispatcher].
@@ -427,8 +427,8 @@ pub fn get_current<T>(f: impl FnOnce(&Dispatch) -> T) -> Option<T> {
 /// [dispatcher]: super::dispatcher::Dispatch
 #[cfg(not(feature = "std"))]
 #[doc(hidden)]
-pub fn get_current<T>(f: impl FnOnce(&Dispatch) -> T) -> Option<T> {
-    Some(f(get_global()))
+pub fn get_current<T>(f: impl FnOnce(&Dispatch) -> T) -> Option<T> { unreachable!() 
+
 }
 
 /// Executes a closure with a reference to the current [dispatcher].
@@ -438,8 +438,8 @@ pub fn get_current<T>(f: impl FnOnce(&Dispatch) -> T) -> Option<T> {
 pub fn get_default<T, F>(mut f: F) -> T
 where
     F: FnMut(&Dispatch) -> T,
-{
-    f(&get_global())
+{ unreachable!() 
+
 }
 
 #[inline]
@@ -460,11 +460,11 @@ pub(crate) struct Registrar(Kind<Weak<dyn Subscriber + Send + Sync>>);
 impl Dispatch {
     /// Returns a new `Dispatch` that discards events and spans.
     #[inline]
-    pub fn none() -> Self {
-        Dispatch {
-            subscriber: Kind::Global(&NO_SUBSCRIBER),
-        }
-    }
+    pub fn none() -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns a `Dispatch` that forwards to the given [`Subscriber`].
     ///
@@ -499,11 +499,11 @@ impl Dispatch {
     ///
     /// [`Arc::downgrade`]: std::sync::Arc::downgrade
     /// [here]: Subscriber#avoiding-memory-leaks
-    pub fn downgrade(&self) -> WeakDispatch {
-        WeakDispatch {
-            subscriber: self.subscriber.downgrade(),
-        }
-    }
+    pub fn downgrade(&self) -> WeakDispatch { unreachable!() 
+
+
+
+}
 
     #[inline(always)]
     pub(crate) fn subscriber(&self) -> &(dyn Subscriber + Send + Sync) {
@@ -676,10 +676,10 @@ impl Dispatch {
     /// [`try_close`]: Self::try_close()
     #[inline]
     #[deprecated(since = "0.1.2", note = "use `Dispatch::try_close` instead")]
-    pub fn drop_span(&self, id: span::Id) {
-        #[allow(deprecated)]
-        self.subscriber().drop_span(id);
-    }
+    pub fn drop_span(&self, id: span::Id) { unreachable!() 
+
+
+}
 
     /// Notifies the subscriber that a [span ID] has been dropped, and returns
     /// `true` if there are now 0 IDs referring to that span.
@@ -714,9 +714,9 @@ impl Dispatch {
     /// Returns `true` if this `Dispatch` forwards to a `Subscriber` of type
     /// `T`.
     #[inline]
-    pub fn is<T: Any>(&self) -> bool {
-        <dyn Subscriber>::is::<T>(self.subscriber())
-    }
+    pub fn is<T: Any>(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns some reference to the `Subscriber` this `Dispatch` forwards to
     /// if it is of type `T`, or `None` if it isn't.
@@ -728,24 +728,24 @@ impl Dispatch {
 
 impl Default for Dispatch {
     /// Returns the current default dispatcher
-    fn default() -> Self {
-        get_default(|default| default.clone())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Dispatch {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.subscriber {
-            Kind::Scoped(ref s) => f
-                .debug_tuple("Dispatch::Scoped")
-                .field(&format_args!("{:p}", s))
-                .finish(),
-            Kind::Global(s) => f
-                .debug_tuple("Dispatch::Global")
-                .field(&format_args!("{:p}", s))
-                .finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S> From<S> for Dispatch
@@ -753,9 +753,9 @@ where
     S: Subscriber + Send + Sync + 'static,
 {
     #[inline]
-    fn from(subscriber: S) -> Self {
-        Dispatch::new(subscriber)
-    }
+    fn from(subscriber: S) -> Self { unreachable!() 
+
+}
 }
 
 // === impl WeakDispatch ===
@@ -779,26 +779,26 @@ impl WeakDispatch {
     /// drop(strong); // But not any more.
     /// assert!(weak.upgrade().is_none());
     /// ```
-    pub fn upgrade(&self) -> Option<Dispatch> {
-        self.subscriber
-            .upgrade()
-            .map(|subscriber| Dispatch { subscriber })
-    }
+    pub fn upgrade(&self) -> Option<Dispatch> { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Debug for WeakDispatch {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.subscriber {
-            Kind::Scoped(ref s) => f
-                .debug_tuple("WeakDispatch::Scoped")
-                .field(&format_args!("{:p}", s))
-                .finish(),
-            Kind::Global(s) => f
-                .debug_tuple("WeakDispatch::Global")
-                .field(&format_args!("{:p}", s))
-                .finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

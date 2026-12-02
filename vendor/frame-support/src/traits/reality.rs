@@ -135,37 +135,37 @@ pub trait PeopleTrait: AddOnlyPeopleTrait {
 
 impl AddOnlyPeopleTrait for () {
 	type Member = ();
-	fn reserve_new_id() -> PersonalId {
-		0
-	}
-	fn renew_id_reservation(_: PersonalId) -> Result<(), DispatchError> {
-		Ok(())
-	}
-	fn cancel_id_reservation(_: PersonalId) -> Result<(), DispatchError> {
-		Ok(())
-	}
-	fn recognize_personhood(_: PersonalId, _: Option<Self::Member>) -> Result<(), DispatchError> {
-		Ok(())
-	}
+	fn reserve_new_id() -> PersonalId { unreachable!() 
+
+}
+	fn renew_id_reservation(_: PersonalId) -> Result<(), DispatchError> { unreachable!() 
+
+}
+	fn cancel_id_reservation(_: PersonalId) -> Result<(), DispatchError> { unreachable!() 
+
+}
+	fn recognize_personhood(_: PersonalId, _: Option<Self::Member>) -> Result<(), DispatchError> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
 	type Secret = PersonalId;
 	#[cfg(feature = "runtime-benchmarks")]
-	fn mock_key(who: PersonalId) -> (Self::Member, Self::Secret) {
-		((), who)
-	}
+	fn mock_key(who: PersonalId) -> (Self::Member, Self::Secret) { unreachable!() 
+
+}
 }
 
 impl PeopleTrait for () {
-	fn suspend_personhood(_: &[PersonalId]) -> DispatchResult {
-		Ok(())
-	}
-	fn start_people_set_mutation_session() -> DispatchResult {
-		Ok(())
-	}
-	fn end_people_set_mutation_session() -> DispatchResult {
-		Ok(())
-	}
+	fn suspend_personhood(_: &[PersonalId]) -> DispatchResult { unreachable!() 
+
+}
+	fn start_people_set_mutation_session() -> DispatchResult { unreachable!() 
+
+}
+	fn end_people_set_mutation_session() -> DispatchResult { unreachable!() 
+
+}
 }
 
 /// Trait to get the total number of active members in a set.
@@ -219,14 +219,14 @@ pub enum Judgement {
 }
 
 impl Judgement {
-	pub fn matches_intent(&self, j: Self) -> bool {
-		use self::Truth::*;
-		use Judgement::*;
-		matches!(
-			(self, j),
-			(Truth(True), Truth(True)) | (Truth(False), Truth(False)) | (Contempt, Contempt)
-		)
-	}
+	pub fn matches_intent(&self, j: Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub mod identity {
@@ -242,13 +242,13 @@ pub mod identity {
 	}
 
 	impl Social {
-		pub fn eq_platform(&self, other: &Social) -> bool {
-			matches!(
-				(&self, &other),
-				(Social::Twitter { .. }, Social::Twitter { .. }) |
-					(Social::Github { .. }, Social::Github { .. })
-			)
-		}
+		pub fn eq_platform(&self, other: &Social) -> bool { unreachable!() 
+
+
+
+
+
+}
 	}
 }
 
@@ -289,9 +289,9 @@ impl<Params: Encode, RuntimeCall: Decode> Callback<Params, RuntimeCall> {
 	pub const fn from_parts(pallet_index: u8, call_index: u8) -> Self {
 		Self { pallet_index, call_index, phantom: PhantomData }
 	}
-	pub fn curry(&self, args: Params) -> Result<RuntimeCall, codec::Error> {
-		(self.pallet_index, self.call_index, args).using_encoded(|mut d| Decode::decode(&mut d))
-	}
+	pub fn curry(&self, args: Params) -> Result<RuntimeCall, codec::Error> { unreachable!() 
+
+}
 }
 
 /// A provider of wondrous magic: give it a `Statement` and it will tell you if it's true, with
@@ -326,7 +326,7 @@ impl<C> StatementOracle<C> for () {
 		_: Statement,
 		_: JudgementContext,
 		_: Callback<(Self::Ticket, JudgementContext, Judgement), C>,
-	) -> Result<(), DispatchError> {
-		Err(DispatchError::Unavailable)
-	}
+	) -> Result<(), DispatchError> { unreachable!() 
+
+}
 }

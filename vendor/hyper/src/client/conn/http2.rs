@@ -303,26 +303,26 @@ where
     /// If not set, hyper will use a default.
     ///
     /// [spec]: https://httpwg.org/specs/rfc9113.html#SETTINGS_INITIAL_WINDOW_SIZE
-    pub fn initial_stream_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self {
-        if let Some(sz) = sz.into() {
-            self.h2_builder.adaptive_window = false;
-            self.h2_builder.initial_stream_window_size = sz;
-        }
-        self
-    }
+    pub fn initial_stream_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the max connection-level flow control for HTTP2
     ///
     /// Passing `None` will do nothing.
     ///
     /// If not set, hyper will use a default.
-    pub fn initial_connection_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self {
-        if let Some(sz) = sz.into() {
-            self.h2_builder.adaptive_window = false;
-            self.h2_builder.initial_conn_window_size = sz;
-        }
-        self
-    }
+    pub fn initial_connection_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the initial maximum of locally initiated (send) streams.
     ///
@@ -346,32 +346,32 @@ where
     /// Enabling this will override the limits set in
     /// `initial_stream_window_size` and
     /// `initial_connection_window_size`.
-    pub fn adaptive_window(&mut self, enabled: bool) -> &mut Self {
-        use proto::h2::SPEC_WINDOW_SIZE;
+    pub fn adaptive_window(&mut self, enabled: bool) -> &mut Self { unreachable!() 
 
-        self.h2_builder.adaptive_window = enabled;
-        if enabled {
-            self.h2_builder.initial_conn_window_size = SPEC_WINDOW_SIZE;
-            self.h2_builder.initial_stream_window_size = SPEC_WINDOW_SIZE;
-        }
-        self
-    }
+
+
+
+
+
+
+
+}
 
     /// Sets the maximum frame size to use for HTTP2.
     ///
     /// Default is currently 16KB, but can change.
-    pub fn max_frame_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self {
-        self.h2_builder.max_frame_size = sz.into();
-        self
-    }
+    pub fn max_frame_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the max size of received header frames.
     ///
     /// Default is currently 16KB, but can change.
-    pub fn max_header_list_size(&mut self, max: u32) -> &mut Self {
-        self.h2_builder.max_header_list_size = max;
-        self
-    }
+    pub fn max_header_list_size(&mut self, max: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the header table size.
     ///
@@ -419,10 +419,10 @@ where
     /// Pass `None` to disable HTTP2 keep-alive.
     ///
     /// Default is currently disabled.
-    pub fn keep_alive_interval(&mut self, interval: impl Into<Option<Duration>>) -> &mut Self {
-        self.h2_builder.keep_alive_interval = interval.into();
-        self
-    }
+    pub fn keep_alive_interval(&mut self, interval: impl Into<Option<Duration>>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets a timeout for receiving an acknowledgement of the keep-alive ping.
     ///
@@ -430,10 +430,10 @@ where
     /// be closed. Does nothing if `keep_alive_interval` is disabled.
     ///
     /// Default is 20 seconds.
-    pub fn keep_alive_timeout(&mut self, timeout: Duration) -> &mut Self {
-        self.h2_builder.keep_alive_timeout = timeout;
-        self
-    }
+    pub fn keep_alive_timeout(&mut self, timeout: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets whether HTTP2 keep-alive should apply while the connection is idle.
     ///
@@ -443,10 +443,10 @@ where
     /// disabled.
     ///
     /// Default is `false`.
-    pub fn keep_alive_while_idle(&mut self, enabled: bool) -> &mut Self {
-        self.h2_builder.keep_alive_while_idle = enabled;
-        self
-    }
+    pub fn keep_alive_while_idle(&mut self, enabled: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the maximum number of HTTP2 concurrent locally reset streams.
     ///

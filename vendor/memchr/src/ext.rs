@@ -29,13 +29,13 @@ impl<T> Pointer for *const T {
 }
 
 impl<T> Pointer for *mut T {
-    unsafe fn distance(self, origin: *mut T) -> usize {
-        (self as *const T).distance(origin as *const T)
-    }
+    unsafe fn distance(self, origin: *mut T) -> usize { unreachable!() 
 
-    fn as_usize(self) -> usize {
-        (self as *const T).as_usize()
-    }
+}
+
+    fn as_usize(self) -> usize { unreachable!() 
+
+}
 }
 
 /// A trait for adding some helper routines to raw bytes.

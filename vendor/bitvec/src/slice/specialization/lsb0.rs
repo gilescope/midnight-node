@@ -65,19 +65,19 @@ where T: BitStore
 }
 
 	/// Accelerates copies between disjoint bit-slices with batch loads.
-	pub(crate) fn sp_copy_from_bitslice(&mut self, src: &Self) {
-		assert_eq!(
-			self.len(),
-			src.len(),
-			"copying between bit-slices requires equal lengths",
-		);
+	pub(crate) fn sp_copy_from_bitslice(&mut self, src: &Self) { unreachable!() 
 
-		for (to, from) in unsafe { self.chunks_mut(WORD_BITS).remove_alias() }
-			.zip(src.chunks(WORD_BITS))
-		{
-			to.store_le::<usize>(from.load_le::<usize>());
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Accelerates possibly-overlapping copies within a single bit-slice with
 	/// batch loads.
@@ -85,25 +85,25 @@ where T: BitStore
 		&mut self,
 		src: impl RangeExt<usize>,
 		dest: usize,
-	) {
-		let source = src.normalize(None, self.len());
-		let rev = source.contains(&dest);
-		let dest = dest .. dest + source.len();
+	) { unreachable!() 
 
-		let this = self.as_accessor();
-		let from = this
-			.get_unchecked(source)
-			.chunks(WORD_BITS)
-			.map(|bits| bits as *const BitSlice<T::Access, Lsb0>);
-		let to = this.get_unchecked(dest).chunks(WORD_BITS).map(|bits| {
-			bits as *const BitSlice<T::Access, Lsb0>
-				as *mut BitSlice<T::Access, Lsb0>
-		});
-		for (from, to) in from.zip(to).bidi(rev) {
-			let value = (*from).load_le::<usize>();
-			(*to).store_le::<usize>(value);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Accelerates equality checking with batch loads.
 	pub(crate) fn sp_eq(&self, other: &Self) -> bool { unreachable!() 

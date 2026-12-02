@@ -25,10 +25,10 @@ pub struct FilePos(u32);
 
 impl FilePos {
     /// Create a new file position with the given offset.
-    pub fn new(pos: u32) -> FilePos {
-        assert!(pos != u32::MAX);
-        FilePos(pos)
-    }
+    pub fn new(pos: u32) -> FilePos { unreachable!() 
+
+
+}
 
     /// Returns the offset that this offset was created with.
     ///
@@ -44,9 +44,9 @@ impl FilePos {
 }
 
 impl Default for FilePos {
-    fn default() -> FilePos {
-        FilePos(u32::MAX)
-    }
+    fn default() -> FilePos { unreachable!() 
+
+}
 }
 
 /// Parse an `ELF_WASMTIME_ADDRMAP` section, returning the slice of code offsets

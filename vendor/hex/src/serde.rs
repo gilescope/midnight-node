@@ -39,9 +39,9 @@ pub fn serialize_upper<S, T>(data: T, serializer: S) -> Result<S::Ok, S::Error>
 where
     S: Serializer,
     T: ToHex,
-{
-    let s = data.encode_hex_upper::<String>();
-    serializer.serialize_str(&s)
+{ unreachable!() 
+
+
 }
 
 /// Serializes `data` as hex string using lowercase characters.

@@ -38,9 +38,9 @@ where
 }
 
 impl<T: Future> FusedFuture for PollImmediate<T> {
-    fn is_terminated(&self) -> bool {
-        self.future.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A [Stream](crate::stream::Stream) implementation that can be polled repeatedly until the future is done.
@@ -75,17 +75,17 @@ where
 {
     type Item = Poll<T>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
-        match this.future.as_mut().as_pin_mut() {
-            // inner is gone, so we can signal that the stream is closed.
-            None => Poll::Ready(None),
-            Some(fut) => Poll::Ready(Some(fut.poll(cx).map(|t| {
-                this.future.set(None);
-                t
-            }))),
-        }
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a future that is immediately ready with an Option of a value.

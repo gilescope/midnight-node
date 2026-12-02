@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "test-log-macros"
 version = "0.2.19"
 authors = ["Daniel Mueller <deso@posteo.net>"]
-build = false
 autolib = false
 description = """
 Supporting procedural macro crate for test-log.
@@ -35,7 +34,6 @@ unstable = []
 
 [lib]
 name = "test_log_macros"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.proc-macro2]

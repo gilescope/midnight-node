@@ -64,21 +64,21 @@ impl de::Error for Error {
     fn custom<T>(msg: T) -> Self
     where
         T: Display,
-    {
-        Error {
-            err: msg.to_string().into_boxed_str(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[cfg(not(any(feature = "std", feature = "alloc")))]
     #[cold]
     fn custom<T>(msg: T) -> Self
     where
         T: Display,
-    {
-        let _ = msg;
-        Error { err: () }
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl ser::Error for Error {
@@ -86,38 +86,38 @@ impl ser::Error for Error {
     fn custom<T>(msg: T) -> Self
     where
         T: Display,
-    {
-        de::Error::custom(msg)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Display for Error {
     #[cfg(any(feature = "std", feature = "alloc"))]
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str(&self.err)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     #[cfg(not(any(feature = "std", feature = "alloc")))]
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("Serde deserialization error")
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Debug for Error {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        let mut debug = formatter.debug_tuple("Error");
-        #[cfg(any(feature = "std", feature = "alloc"))]
-        debug.field(&self.err);
-        debug.finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
 impl error::Error for Error {
-    fn description(&self) -> &str {
-        &self.err
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -128,9 +128,9 @@ where
 {
     type Deserializer = UnitDeserializer<E>;
 
-    fn into_deserializer(self) -> UnitDeserializer<E> {
-        UnitDeserializer::new()
-    }
+    fn into_deserializer(self) -> UnitDeserializer<E> { unreachable!() 
+
+}
 }
 
 /// A deserializer holding a `()`.
@@ -142,11 +142,11 @@ impl_copy_clone!(UnitDeserializer);
 
 impl<E> UnitDeserializer<E> {
     #[allow(missing_docs)]
-    pub fn new() -> Self {
-        UnitDeserializer {
-            marker: PhantomData,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'de, E> de::Deserializer<'de> for UnitDeserializer<E>
@@ -164,16 +164,16 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_none()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, E> IntoDeserializer<'de, E> for UnitDeserializer<E>
@@ -182,15 +182,15 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<E> Debug for UnitDeserializer<E> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.debug_struct("UnitDeserializer").finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -211,9 +211,9 @@ where
 {
     type Deserializer = NeverDeserializer<E>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "unstable")]
@@ -226,9 +226,9 @@ where
     fn deserialize_any<V>(self, _visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.never
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -244,9 +244,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -397,11 +397,11 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let _ = name;
-        let _ = variants;
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'de, E> IntoDeserializer<'de, E> for U32Deserializer<E>
@@ -410,9 +410,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, E> de::EnumAccess<'de> for U32Deserializer<E>
@@ -425,18 +425,18 @@ where
     fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        seed.deserialize(self).map(private::unit_only)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<E> Debug for U32Deserializer<E> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter
-            .debug_struct("U32Deserializer")
-            .field("value", &self.value)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -491,11 +491,11 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let _ = name;
-        let _ = variants;
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -510,9 +510,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, 'a, E> de::EnumAccess<'de> for StrDeserializer<'a, E>
@@ -525,18 +525,18 @@ where
     fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        seed.deserialize(self).map(private::unit_only)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, E> Debug for StrDeserializer<'a, E> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter
-            .debug_struct("StrDeserializer")
-            .field("value", &self.value)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -581,11 +581,11 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let _ = name;
-        let _ = variants;
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -600,9 +600,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, E> de::EnumAccess<'de> for BorrowedStrDeserializer<'de, E>
@@ -615,18 +615,18 @@ where
     fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        seed.deserialize(self).map(private::unit_only)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, E> Debug for BorrowedStrDeserializer<'de, E> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter
-            .debug_struct("BorrowedStrDeserializer")
-            .field("value", &self.value)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -641,12 +641,12 @@ pub struct StringDeserializer<E> {
 
 #[cfg(any(feature = "std", feature = "alloc"))]
 impl<E> Clone for StringDeserializer<E> {
-    fn clone(&self) -> Self {
-        StringDeserializer {
-            value: self.value.clone(),
-            marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -695,11 +695,11 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let _ = name;
-        let _ = variants;
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -715,9 +715,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -731,19 +731,19 @@ where
     fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        seed.deserialize(self).map(private::unit_only)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
 impl<E> Debug for StringDeserializer<E> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter
-            .debug_struct("StringDeserializer")
-            .field("value", &self.value)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -758,12 +758,12 @@ pub struct CowStrDeserializer<'a, E> {
 
 #[cfg(any(feature = "std", feature = "alloc"))]
 impl<'a, E> Clone for CowStrDeserializer<'a, E> {
-    fn clone(&self) -> Self {
-        CowStrDeserializer {
-            value: self.value.clone(),
-            marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -815,11 +815,11 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let _ = name;
-        let _ = variants;
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -835,9 +835,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -851,19 +851,19 @@ where
     fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        seed.deserialize(self).map(private::unit_only)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
 impl<'a, E> Debug for CowStrDeserializer<'a, E> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter
-            .debug_struct("CowStrDeserializer")
-            .field("value", &self.value)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -876,12 +876,12 @@ pub struct BytesDeserializer<'a, E> {
 
 impl<'a, E> BytesDeserializer<'a, E> {
     /// Create a new deserializer from the given bytes.
-    pub fn new(value: &'a [u8]) -> Self {
-        BytesDeserializer {
-            value,
-            marker: PhantomData,
-        }
-    }
+    pub fn new(value: &'a [u8]) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl_copy_clone!(BytesDeserializer<'a>);
@@ -892,9 +892,9 @@ where
 {
     type Deserializer = BytesDeserializer<'a, E>;
 
-    fn into_deserializer(self) -> BytesDeserializer<'a, E> {
-        BytesDeserializer::new(self)
-    }
+    fn into_deserializer(self) -> BytesDeserializer<'a, E> { unreachable!() 
+
+}
 }
 
 impl<'de, 'a, E> Deserializer<'de> for BytesDeserializer<'a, E>
@@ -906,9 +906,9 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_bytes(self.value)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -923,18 +923,18 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, E> Debug for BytesDeserializer<'a, E> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter
-            .debug_struct("BytesDeserializer")
-            .field("value", &self.value)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A deserializer holding a `&[u8]` with a lifetime tied to another
@@ -946,12 +946,12 @@ pub struct BorrowedBytesDeserializer<'de, E> {
 
 impl<'de, E> BorrowedBytesDeserializer<'de, E> {
     /// Create a new borrowed deserializer from the given borrowed bytes.
-    pub fn new(value: &'de [u8]) -> Self {
-        BorrowedBytesDeserializer {
-            value,
-            marker: PhantomData,
-        }
-    }
+    pub fn new(value: &'de [u8]) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl_copy_clone!(BorrowedBytesDeserializer<'de>);
@@ -965,9 +965,9 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_borrowed_bytes(self.value)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -982,18 +982,18 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, E> Debug for BorrowedBytesDeserializer<'de, E> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter
-            .debug_struct("BorrowedBytesDeserializer")
-            .field("value", &self.value)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1011,13 +1011,13 @@ where
     I: Iterator,
 {
     /// Construct a new `SeqDeserializer<I, E>`.
-    pub fn new(iter: I) -> Self {
-        SeqDeserializer {
-            iter: iter.fuse(),
-            count: 0,
-            marker: PhantomData,
-        }
-    }
+    pub fn new(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<I, E> SeqDeserializer<I, E>
@@ -1027,19 +1027,19 @@ where
 {
     /// Check for remaining elements after passing a `SeqDeserializer` to
     /// `Visitor::visit_seq`.
-    pub fn end(self) -> Result<(), E> {
-        let remaining = self.iter.count();
-        if remaining == 0 {
-            Ok(())
-        } else {
-            // First argument is the number of elements in the data, second
-            // argument is the number of elements expected by the Deserialize.
-            Err(de::Error::invalid_length(
-                self.count + remaining,
-                &ExpectedInSeq(self.count),
-            ))
-        }
-    }
+    pub fn end(self) -> Result<(), E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, I, T, E> de::Deserializer<'de> for SeqDeserializer<I, E>
@@ -1053,11 +1053,11 @@ where
     fn deserialize_any<V>(mut self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let v = tri!(visitor.visit_seq(&mut self));
-        tri!(self.end());
-        Ok(v)
-    }
+    { unreachable!() 
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1074,9 +1074,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, I, T, E> de::SeqAccess<'de> for SeqDeserializer<I, E>
@@ -1090,44 +1090,44 @@ where
     fn next_element_seed<V>(&mut self, seed: V) -> Result<Option<V::Value>, Self::Error>
     where
         V: de::DeserializeSeed<'de>,
-    {
-        match self.iter.next() {
-            Some(value) => {
-                self.count += 1;
-                seed.deserialize(value.into_deserializer()).map(Some)
-            }
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        size_hint::from_bounds(&self.iter)
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 struct ExpectedInSeq(usize);
 
 impl Expected for ExpectedInSeq {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        if self.0 == 1 {
-            formatter.write_str("1 element in sequence")
-        } else {
-            write!(formatter, "{} elements in sequence", self.0)
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<I, E> Debug for SeqDeserializer<I, E>
 where
     I: Debug,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter
-            .debug_struct("SeqDeserializer")
-            .field("iter", &self.iter)
-            .field("count", &self.count)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1141,9 +1141,9 @@ where
 {
     type Deserializer = SeqDeserializer<<Self as IntoIterator>::IntoIter, E>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        SeqDeserializer::new(self.into_iter())
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -1155,9 +1155,9 @@ where
 {
     type Deserializer = SeqDeserializer<<Self as IntoIterator>::IntoIter, E>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        SeqDeserializer::new(self.into_iter())
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1170,9 +1170,9 @@ where
 {
     type Deserializer = SeqDeserializer<<Self as IntoIterator>::IntoIter, E>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        SeqDeserializer::new(self.into_iter())
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1185,9 +1185,9 @@ pub struct SeqAccessDeserializer<A> {
 
 impl<A> SeqAccessDeserializer<A> {
     /// Construct a new `SeqAccessDeserializer<A>`.
-    pub fn new(seq: A) -> Self {
-        SeqAccessDeserializer { seq }
-    }
+    pub fn new(seq: A) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, A> de::Deserializer<'de> for SeqAccessDeserializer<A>
@@ -1199,9 +1199,9 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_seq(self.seq)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1216,9 +1216,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1242,15 +1242,15 @@ where
     I::Item: private::Pair,
 {
     /// Construct a new `MapDeserializer<I, E>`.
-    pub fn new(iter: I) -> Self {
-        MapDeserializer {
-            iter: iter.fuse(),
-            value: None,
-            count: 0,
-            lifetime: PhantomData,
-            error: PhantomData,
-        }
-    }
+    pub fn new(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, I, E> MapDeserializer<'de, I, E>
@@ -1261,19 +1261,19 @@ where
 {
     /// Check for remaining elements after passing a `MapDeserializer` to
     /// `Visitor::visit_map`.
-    pub fn end(self) -> Result<(), E> {
-        let remaining = self.iter.count();
-        if remaining == 0 {
-            Ok(())
-        } else {
-            // First argument is the number of elements in the data, second
-            // argument is the number of elements expected by the Deserialize.
-            Err(de::Error::invalid_length(
-                self.count + remaining,
-                &ExpectedInMap(self.count),
-            ))
-        }
-    }
+    pub fn end(self) -> Result<(), E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, I, E> MapDeserializer<'de, I, E>
@@ -1281,15 +1281,15 @@ where
     I: Iterator,
     I::Item: private::Pair,
 {
-    fn next_pair(&mut self) -> Option<(First<I::Item>, Second<I::Item>)> {
-        match self.iter.next() {
-            Some(kv) => {
-                self.count += 1;
-                Some(private::Pair::split(kv))
-            }
-            None => None,
-        }
-    }
+    fn next_pair(&mut self) -> Option<(First<I::Item>, Second<I::Item>)> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, I, E> de::Deserializer<'de> for MapDeserializer<'de, I, E>
@@ -1305,28 +1305,28 @@ where
     fn deserialize_any<V>(mut self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let value = tri!(visitor.visit_map(&mut self));
-        tri!(self.end());
-        Ok(value)
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn deserialize_seq<V>(mut self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let value = tri!(visitor.visit_seq(&mut self));
-        tri!(self.end());
-        Ok(value)
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let _ = len;
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1345,9 +1345,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, I, E> de::MapAccess<'de> for MapDeserializer<'de, I, E>
@@ -1363,26 +1363,26 @@ where
     fn next_key_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        match self.next_pair() {
-            Some((key, value)) => {
-                self.value = Some(value);
-                seed.deserialize(key.into_deserializer()).map(Some)
-            }
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<T>(&mut self, seed: T) -> Result<T::Value, Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        let value = self.value.take();
-        // Panic because this indicates a bug in the program rather than an
-        // expected failure.
-        let value = value.expect("MapAccess::next_value called before next_key");
-        seed.deserialize(value.into_deserializer())
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn next_entry_seed<TK, TV>(
         &mut self,
@@ -1392,20 +1392,20 @@ where
     where
         TK: de::DeserializeSeed<'de>,
         TV: de::DeserializeSeed<'de>,
-    {
-        match self.next_pair() {
-            Some((key, value)) => {
-                let key = tri!(kseed.deserialize(key.into_deserializer()));
-                let value = tri!(vseed.deserialize(value.into_deserializer()));
-                Ok(Some((key, value)))
-            }
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        size_hint::from_bounds(&self.iter)
-    }
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<'de, I, E> de::SeqAccess<'de> for MapDeserializer<'de, I, E>
@@ -1421,19 +1421,19 @@ where
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        match self.next_pair() {
-            Some((k, v)) => {
-                let de = PairDeserializer(k, v, PhantomData);
-                seed.deserialize(de).map(Some)
-            }
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        size_hint::from_bounds(&self.iter)
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 // Cannot #[derive(Clone)] because of the bound `Second<I::Item>: Clone`.
@@ -1443,15 +1443,15 @@ where
     I::Item: private::Pair,
     Second<I::Item>: Clone,
 {
-    fn clone(&self) -> Self {
-        MapDeserializer {
-            iter: self.iter.clone(),
-            value: self.value.clone(),
-            count: self.count,
-            lifetime: self.lifetime,
-            error: self.error,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, I, E> Debug for MapDeserializer<'de, I, E>
@@ -1460,14 +1460,14 @@ where
     I::Item: private::Pair,
     Second<I::Item>: Debug,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter
-            .debug_struct("MapDeserializer")
-            .field("iter", &self.iter)
-            .field("value", &self.value)
-            .field("count", &self.count)
-            .finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Used in the `impl SeqAccess for MapDeserializer` to visit the map as a
@@ -1491,38 +1491,38 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let mut pair_visitor = PairVisitor(Some(self.0), Some(self.1), PhantomData);
-        let pair = tri!(visitor.visit_seq(&mut pair_visitor));
-        if pair_visitor.1.is_none() {
-            Ok(pair)
-        } else {
-            let remaining = pair_visitor.size_hint().unwrap();
-            // First argument is the number of elements in the data, second
-            // argument is the number of elements expected by the Deserialize.
-            Err(de::Error::invalid_length(2, &ExpectedInSeq(2 - remaining)))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        if len == 2 {
-            self.deserialize_seq(visitor)
-        } else {
-            // First argument is the number of elements in the data, second
-            // argument is the number of elements expected by the Deserialize.
-            Err(de::Error::invalid_length(2, &ExpectedInSeq(len)))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 struct PairVisitor<A, B, E>(Option<A>, Option<B>, PhantomData<E>);
@@ -1538,37 +1538,37 @@ where
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        if let Some(k) = self.0.take() {
-            seed.deserialize(k.into_deserializer()).map(Some)
-        } else if let Some(v) = self.1.take() {
-            seed.deserialize(v.into_deserializer()).map(Some)
-        } else {
-            Ok(None)
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        if self.0.is_some() {
-            Some(2)
-        } else if self.1.is_some() {
-            Some(1)
-        } else {
-            Some(0)
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 struct ExpectedInMap(usize);
 
 impl Expected for ExpectedInMap {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        if self.0 == 1 {
-            formatter.write_str("1 element in map")
-        } else {
-            write!(formatter, "{} elements in map", self.0)
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1583,9 +1583,9 @@ where
 {
     type Deserializer = MapDeserializer<'de, <Self as IntoIterator>::IntoIter, E>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        MapDeserializer::new(self.into_iter())
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1599,9 +1599,9 @@ where
 {
     type Deserializer = MapDeserializer<'de, <Self as IntoIterator>::IntoIter, E>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        MapDeserializer::new(self.into_iter())
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1614,9 +1614,9 @@ pub struct MapAccessDeserializer<A> {
 
 impl<A> MapAccessDeserializer<A> {
     /// Construct a new `MapAccessDeserializer<A>`.
-    pub fn new(map: A) -> Self {
-        MapAccessDeserializer { map }
-    }
+    pub fn new(map: A) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, A> de::Deserializer<'de> for MapAccessDeserializer<A>
@@ -1628,9 +1628,9 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_map(self.map)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -1640,9 +1640,9 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1657,9 +1657,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, A> de::EnumAccess<'de> for MapAccessDeserializer<A>
@@ -1672,12 +1672,12 @@ where
     fn variant_seed<T>(mut self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        match tri!(self.map.next_key_seed(seed)) {
-            Some(key) => Ok((key, private::map_as_enum(self.map))),
-            None => Err(de::Error::invalid_type(de::Unexpected::Map, &"enum")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1690,9 +1690,9 @@ pub struct EnumAccessDeserializer<A> {
 
 impl<A> EnumAccessDeserializer<A> {
     /// Construct a new `EnumAccessDeserializer<A>`.
-    pub fn new(access: A) -> Self {
-        EnumAccessDeserializer { access }
-    }
+    pub fn new(access: A) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, A> de::Deserializer<'de> for EnumAccessDeserializer<A>
@@ -1704,9 +1704,9 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_enum(self.access)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1721,9 +1721,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1739,14 +1739,14 @@ mod private {
         marker: PhantomData<E>,
     }
 
-    pub fn unit_only<T, E>(t: T) -> (T, UnitOnly<E>) {
-        (
-            t,
-            UnitOnly {
-                marker: PhantomData,
-            },
-        )
-    }
+    pub fn unit_only<T, E>(t: T) -> (T, UnitOnly<E>) { unreachable!() 
+
+
+
+
+
+
+}
 
     impl<'de, E> de::VariantAccess<'de> for UnitOnly<E>
     where
@@ -1754,29 +1754,29 @@ mod private {
     {
         type Error = E;
 
-        fn unit_variant(self) -> Result<(), Self::Error> {
-            Ok(())
-        }
+        fn unit_variant(self) -> Result<(), Self::Error> { unreachable!() 
+
+}
 
         fn newtype_variant_seed<T>(self, _seed: T) -> Result<T::Value, Self::Error>
         where
             T: de::DeserializeSeed<'de>,
-        {
-            Err(de::Error::invalid_type(
-                Unexpected::UnitVariant,
-                &"newtype variant",
-            ))
-        }
+        { unreachable!() 
+
+
+
+
+}
 
         fn tuple_variant<V>(self, _len: usize, _visitor: V) -> Result<V::Value, Self::Error>
         where
             V: de::Visitor<'de>,
-        {
-            Err(de::Error::invalid_type(
-                Unexpected::UnitVariant,
-                &"tuple variant",
-            ))
-        }
+        { unreachable!() 
+
+
+
+
+}
 
         fn struct_variant<V>(
             self,
@@ -1785,21 +1785,21 @@ mod private {
         ) -> Result<V::Value, Self::Error>
         where
             V: de::Visitor<'de>,
-        {
-            Err(de::Error::invalid_type(
-                Unexpected::UnitVariant,
-                &"struct variant",
-            ))
-        }
+        { unreachable!() 
+
+
+
+
+}
     }
 
     pub struct MapAsEnum<A> {
         map: A,
     }
 
-    pub fn map_as_enum<A>(map: A) -> MapAsEnum<A> {
-        MapAsEnum { map }
-    }
+    pub fn map_as_enum<A>(map: A) -> MapAsEnum<A> { unreachable!() 
+
+}
 
     impl<'de, A> VariantAccess<'de> for MapAsEnum<A>
     where
@@ -1807,23 +1807,23 @@ mod private {
     {
         type Error = A::Error;
 
-        fn unit_variant(mut self) -> Result<(), Self::Error> {
-            self.map.next_value()
-        }
+        fn unit_variant(mut self) -> Result<(), Self::Error> { unreachable!() 
+
+}
 
         fn newtype_variant_seed<T>(mut self, seed: T) -> Result<T::Value, Self::Error>
         where
             T: DeserializeSeed<'de>,
-        {
-            self.map.next_value_seed(seed)
-        }
+        { unreachable!() 
+
+}
 
         fn tuple_variant<V>(mut self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.map.next_value_seed(SeedTupleVariant { len, visitor })
-        }
+        { unreachable!() 
+
+}
 
         fn struct_variant<V>(
             mut self,
@@ -1832,9 +1832,9 @@ mod private {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.map.next_value_seed(SeedStructVariant { visitor })
-        }
+        { unreachable!() 
+
+}
     }
 
     struct SeedTupleVariant<V> {
@@ -1851,9 +1851,9 @@ mod private {
         fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            deserializer.deserialize_tuple(self.len, self.visitor)
-        }
+        { unreachable!() 
+
+}
     }
 
     struct SeedStructVariant<V> {
@@ -1869,9 +1869,9 @@ mod private {
         fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            deserializer.deserialize_map(self.visitor)
-        }
+        { unreachable!() 
+
+}
     }
 
     /// Avoid having to restate the generic types on `MapDeserializer`. The
@@ -1885,9 +1885,9 @@ mod private {
     impl<A, B> Pair for (A, B) {
         type First = A;
         type Second = B;
-        fn split(self) -> (A, B) {
-            self
-        }
+        fn split(self) -> (A, B) { unreachable!() 
+
+}
     }
 
     pub type First<T> = <T as Pair>::First;

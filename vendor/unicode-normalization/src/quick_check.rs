@@ -69,20 +69,20 @@ where
 /// `IsNormalized::Maybe` if further checks are necessary.  In this case a check
 /// like `s.chars().nfc().eq(s.chars())` should suffice.
 #[inline]
-pub fn is_nfc_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized {
-    quick_check(s, tables::qc_nfc, false)
+pub fn is_nfc_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized { unreachable!() 
+
 }
 
 /// Quickly check if a string is in NFKC.
 #[inline]
-pub fn is_nfkc_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized {
-    quick_check(s, tables::qc_nfkc, false)
+pub fn is_nfkc_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized { unreachable!() 
+
 }
 
 /// Quickly check if a string is in NFD.
 #[inline]
-pub fn is_nfd_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized {
-    quick_check(s, tables::qc_nfd, false)
+pub fn is_nfd_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized { unreachable!() 
+
 }
 
 /// Quickly check if a string is in NFKD.
@@ -93,74 +93,74 @@ pub fn is_nfkd_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized {
 
 /// Quickly check if a string is Stream-Safe NFC.
 #[inline]
-pub fn is_nfc_stream_safe_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized {
-    quick_check(s, tables::qc_nfc, true)
+pub fn is_nfc_stream_safe_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized { unreachable!() 
+
 }
 
 /// Quickly check if a string is Stream-Safe NFD.
 #[inline]
-pub fn is_nfd_stream_safe_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized {
-    quick_check(s, tables::qc_nfd, true)
+pub fn is_nfd_stream_safe_quick<I: Iterator<Item = char>>(s: I) -> IsNormalized { unreachable!() 
+
 }
 
 /// Authoritatively check if a string is in NFC.
 #[inline]
-pub fn is_nfc(s: &str) -> bool {
-    match is_nfc_quick(s.chars()) {
-        IsNormalized::Yes => true,
-        IsNormalized::No => false,
-        IsNormalized::Maybe => s.chars().eq(s.chars().nfc()),
-    }
+pub fn is_nfc(s: &str) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 /// Authoritatively check if a string is in NFKC.
 #[inline]
-pub fn is_nfkc(s: &str) -> bool {
-    match is_nfkc_quick(s.chars()) {
-        IsNormalized::Yes => true,
-        IsNormalized::No => false,
-        IsNormalized::Maybe => s.chars().eq(s.chars().nfkc()),
-    }
+pub fn is_nfkc(s: &str) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 /// Authoritatively check if a string is in NFD.
 #[inline]
-pub fn is_nfd(s: &str) -> bool {
-    match is_nfd_quick(s.chars()) {
-        IsNormalized::Yes => true,
-        IsNormalized::No => false,
-        IsNormalized::Maybe => s.chars().eq(s.chars().nfd()),
-    }
+pub fn is_nfd(s: &str) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 /// Authoritatively check if a string is in NFKD.
 #[inline]
-pub fn is_nfkd(s: &str) -> bool {
-    match is_nfkd_quick(s.chars()) {
-        IsNormalized::Yes => true,
-        IsNormalized::No => false,
-        IsNormalized::Maybe => s.chars().eq(s.chars().nfkd()),
-    }
+pub fn is_nfkd(s: &str) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 /// Authoritatively check if a string is Stream-Safe NFC.
 #[inline]
-pub fn is_nfc_stream_safe(s: &str) -> bool {
-    match is_nfc_stream_safe_quick(s.chars()) {
-        IsNormalized::Yes => true,
-        IsNormalized::No => false,
-        IsNormalized::Maybe => s.chars().eq(s.chars().stream_safe().nfc()),
-    }
+pub fn is_nfc_stream_safe(s: &str) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 /// Authoritatively check if a string is Stream-Safe NFD.
 #[inline]
-pub fn is_nfd_stream_safe(s: &str) -> bool {
-    match is_nfd_stream_safe_quick(s.chars()) {
-        IsNormalized::Yes => true,
-        IsNormalized::No => false,
-        IsNormalized::Maybe => s.chars().eq(s.chars().stream_safe().nfd()),
-    }
+pub fn is_nfd_stream_safe(s: &str) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(test)]

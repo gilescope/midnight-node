@@ -275,134 +275,134 @@ where
     C: WeierstrassCurve,
     P: FieldEmulationParams<F, C::Base>,
     N: NativeInstructions<F>,
-{
-    let m = &C::Base::modulus().to_bigint().unwrap();
-    let moduli = P::moduli();
-    let bs = P::base_powers();
-    let bs2 = P::double_base_powers();
-    let field_chip_config = base_chip.config();
+{ unreachable!() 
 
-    let a: BI = signed_repr::<C::Base>()(C::A.to_biguint().into());
-    let b: BI = signed_repr::<C::Base>()(C::B.to_biguint().into());
-    let a_plus_1 = &a + BI::one();
-    let a_plus_b = &a + &b;
 
-    let x = base_chip.normalize(layouter, x)?;
-    let y = base_chip.normalize(layouter, y)?;
-    let z = base_chip.mul(layouter, &x, &x, None)?;
 
-    let range_checks = layouter.assign_region(
-        || "assert is on curve",
-        |mut region| {
-            let mut offset = 0;
 
-            let xs = x.bigint_limbs();
-            let ys = y.bigint_limbs();
-            let zs = z.bigint_limbs();
 
-            let xzs = xs.clone().zip(zs.clone()).map(|(xs, zs)| pair_wise_prod(&xs, &zs));
-            let y2s = ys.clone().map(|ys| pair_wise_prod(&ys, &ys));
 
-            let (k_min, u_max) = on_curve_config.u_bounds.clone();
 
-            // 2 * sum_y + sum_y2 - (sum_xz + sum_z + (a + 1) * sum_x + (a + b))
-            // = (u + k_min) * m
-            let expr = ys.clone().map(|v| BI::from(2) * sum_bigints(&bs, &v) - &a_plus_b)
-                + y2s.clone().map(|v| sum_bigints(&bs2, &v))
-                - xzs.clone().map(|v| sum_bigints(&bs2, &v))
-                - zs.clone().map(|v| sum_bigints(&bs, &v))
-                - xs.clone().map(|v| &a_plus_1 * sum_bigints(&bs, &v));
-            let u = expr.map(|e| compute_u(m, &e, (&k_min, &u_max), cond.value()));
 
-            let vs_values =
-                moduli.iter().zip(on_curve_config.vs_bounds.iter()).map(|(mj, vj_bounds)| {
-                    let bs_mj = bs.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                    let bs2_mj = bs2.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                    let (lj_min, vj_max) = vj_bounds.clone();
 
-                    let a_plus_1_mj = signed_mod(&a_plus_1, mj);
-                    let a_plus_b_mj = signed_mod(&a_plus_b, mj);
 
-                    // 2 * sum_y_mj + sum_y2_mj - (sum_xz_mj + sum_z_mj + signed_mod(a+1, mj)
-                    // * sum_x_mj + signed_mod(a+b, mj)) - u * (m % mj) - (k_min * m) % mj
-                    // = (vj + lj_min) * mj
-                    let expr_mj =
-                        ys.clone().map(|v| BI::from(2) * sum_bigints(&bs_mj, &v) - &a_plus_b_mj)
-                            + y2s.clone().map(|v| sum_bigints(&bs2_mj, &v))
-                            - xzs.clone().map(|v| sum_bigints(&bs2_mj, &v))
-                            - zs.clone().map(|v| sum_bigints(&bs_mj, &v))
-                            - xs.clone().map(|v| &a_plus_1_mj * sum_bigints(&bs_mj, &v));
-                    expr_mj.zip(u.clone()).map(|(e, u)| {
-                        compute_vj(m, mj, &e, &u, &k_min, (&lj_min, &vj_max), cond.value())
-                    })
-                });
 
-            on_curve_config.q_on_curve.enable(&mut region, offset)?;
 
-            let x_limbs = x.limb_values();
-            let y_limbs = y.limb_values();
-            let z_limbs = z.limb_values();
 
-            let x_iter = x_limbs.iter().zip(field_chip_config.x_cols.iter());
-            let z_iter = z_limbs.iter().zip(field_chip_config.z_cols.iter());
-            x_iter
-                .chain(z_iter)
-                .map(|(cell, &col)| cell.copy_advice(|| "ECC.mem input", &mut region, col, offset))
-                .collect::<Result<Vec<_>, _>>()?;
 
-            offset += 1;
 
-            y_limbs
-                .iter()
-                .zip(field_chip_config.y_cols.iter())
-                .map(|(cell, &col)| cell.copy_advice(|| "ECC.mem input", &mut region, col, offset))
-                .collect::<Result<Vec<_>, _>>()?;
 
-            let u_value = u.clone().map(|u| bigint_to_fe::<F>(&u));
-            let u_cell = region.assign_advice(
-                || "ECC.mem u",
-                field_chip_config.u_col,
-                offset,
-                || u_value,
-            )?;
 
-            let vs_cells = vs_values
-                .zip(field_chip_config.v_cols.iter())
-                .map(|(vj, &vj_col)| {
-                    let vj_value = vj.map(|vj| bigint_to_fe::<F>(&vj));
-                    region.assign_advice(|| "ECC.mem vj", vj_col, offset, || vj_value)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            cond.0.copy_advice(
-                || "ECC.mem cond",
-                &mut region,
-                on_curve_config.cond_col,
-                offset,
-            )?;
 
-            // u_cell will be range-checked in [0, u_max)
-            let u_range_check = (u_cell, u_max);
 
-            // Every vj_cell will be range-checked in [0, vj_max)
-            let vs_max = on_curve_config.vs_bounds.clone().into_iter().map(|(_, vj_max)| vj_max);
-            let vs_range_checks =
-                vs_cells.into_iter().zip(vs_max.collect::<Vec<_>>()).collect::<Vec<_>>();
 
-            // We return an iterator over values that need to be range-checked
-            Ok([u_range_check]
-                .into_iter()
-                .chain(vs_range_checks.into_iter())
-                .collect::<Vec<_>>())
-        },
-    )?;
 
-    // Assert all range-checks
-    range_checks.into_iter().try_for_each(|(cell, ubound)| {
-        base_chip
-            .native_gadget
-            .assert_lower_than_fixed(layouter, &cell, ubound.magnitude())
-    })?;
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

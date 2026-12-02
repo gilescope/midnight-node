@@ -44,14 +44,14 @@ where
     /// chip.assert_zero(&mut layouter, &x)?;
     /// # });
     /// ```
-    fn assert_zero(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<(), Error> {
-        self.assert_equal_to_fixed(layouter, x, Assigned::inner_zero())
-    }
+    fn assert_zero(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Asserts that the given element is non-zero.
-    fn assert_non_zero(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<(), Error> {
-        self.assert_not_equal_to_fixed(layouter, x, Assigned::inner_zero())
-    }
+    fn assert_non_zero(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Returns `1` iff the given element equals zero (the additive identity).
     ///
@@ -67,9 +67,9 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &Assigned,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.is_equal_to_fixed(layouter, x, Assigned::inner_zero())
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

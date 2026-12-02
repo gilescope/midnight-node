@@ -60,9 +60,9 @@ impl<R> BufReader<R> {
     /// Returns a reference to the internally buffered data.
     ///
     /// Unlike `fill_buf`, this will not attempt to fill the buffer if it is empty.
-    pub fn buffer(&self) -> &[u8] {
-        &self.buffer[self.pos..self.cap]
-    }
+    pub fn buffer(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Invalidates all data in the internal buffer.
     #[inline]
@@ -78,9 +78,9 @@ impl<R: AsyncRead + AsyncSeek> BufReader<R> {
     /// the buffer will not be flushed, allowing for more efficient seeks.
     /// This method does not return the location of the underlying reader, so the caller
     /// must track this information themselves if it is required.
-    pub fn seek_relative(self: Pin<&mut Self>, offset: i64) -> SeeKRelative<'_, R> {
-        SeeKRelative { inner: self, offset, first: true }
-    }
+    pub fn seek_relative(self: Pin<&mut Self>, offset: i64) -> SeeKRelative<'_, R> { unreachable!() 
+
+}
 
     /// Attempts to seek relative to the current position. If the new position lies within the buffer,
     /// the buffer will not be flushed, allowing for more efficient seeks.
@@ -90,21 +90,21 @@ impl<R: AsyncRead + AsyncSeek> BufReader<R> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         offset: i64,
-    ) -> Poll<io::Result<()>> {
-        let pos = self.pos as u64;
-        if offset < 0 {
-            if let Some(new_pos) = pos.checked_sub((-offset) as u64) {
-                *self.project().pos = new_pos as usize;
-                return Poll::Ready(Ok(()));
-            }
-        } else if let Some(new_pos) = pos.checked_add(offset as u64) {
-            if new_pos <= self.cap as u64 {
-                *self.project().pos = new_pos as usize;
-                return Poll::Ready(Ok(()));
-            }
-        }
-        self.poll_seek(cx, SeekFrom::Current(offset)).map(|res| res.map(|_| ()))
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: AsyncRead> AsyncRead for BufReader<R> {
@@ -131,18 +131,18 @@ impl<R: AsyncRead> AsyncRead for BufReader<R> {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &mut [IoSliceMut<'_>],
-    ) -> Poll<io::Result<usize>> {
-        let total_len = bufs.iter().map(|b| b.len()).sum::<usize>();
-        if self.pos == self.cap && total_len >= self.buffer.len() {
-            let res = ready!(self.as_mut().project().inner.poll_read_vectored(cx, bufs));
-            self.discard_buffer();
-            return Poll::Ready(res);
-        }
-        let mut rem = ready!(self.as_mut().poll_fill_buf(cx))?;
-        let nread = rem.read_vectored(bufs)?;
-        self.consume(nread);
-        Poll::Ready(Ok(nread))
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: AsyncRead> AsyncBufRead for BufReader<R> {
@@ -171,12 +171,12 @@ impl<R: AsyncWrite> AsyncWrite for BufReader<R> {
 }
 
 impl<R: fmt::Debug> fmt::Debug for BufReader<R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("BufReader")
-            .field("reader", &self.inner)
-            .field("buffer", &format_args!("{}/{}", self.cap - self.pos, self.buffer.len()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R: AsyncRead + AsyncSeek> AsyncSeek for BufReader<R> {
@@ -206,31 +206,31 @@ impl<R: AsyncRead + AsyncSeek> AsyncSeek for BufReader<R> {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         pos: SeekFrom,
-    ) -> Poll<io::Result<u64>> {
-        let result: u64;
-        if let SeekFrom::Current(n) = pos {
-            let remainder = (self.cap - self.pos) as i64;
-            // it should be safe to assume that remainder fits within an i64 as the alternative
-            // means we managed to allocate 8 exbibytes and that's absurd.
-            // But it's not out of the realm of possibility for some weird underlying reader to
-            // support seeking by i64::MIN so we need to handle underflow when subtracting
-            // remainder.
-            if let Some(offset) = n.checked_sub(remainder) {
-                result =
-                    ready!(self.as_mut().project().inner.poll_seek(cx, SeekFrom::Current(offset)))?;
-            } else {
-                // seek backwards by our remainder, and then by the offset
-                ready!(self.as_mut().project().inner.poll_seek(cx, SeekFrom::Current(-remainder)))?;
-                self.as_mut().discard_buffer();
-                result = ready!(self.as_mut().project().inner.poll_seek(cx, SeekFrom::Current(n)))?;
-            }
-        } else {
-            // Seeking with Start/End doesn't care about our buffer length.
-            result = ready!(self.as_mut().project().inner.poll_seek(cx, pos))?;
-        }
-        self.discard_buffer();
-        Poll::Ready(Ok(result))
-    }
+    ) -> Poll<io::Result<u64>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Future for the [`BufReader::seek_relative`](self::BufReader::seek_relative) method.
@@ -248,17 +248,17 @@ where
 {
     type Output = io::Result<()>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let offset = self.offset;
-        if self.first {
-            self.first = false;
-            self.inner.as_mut().poll_seek_relative(cx, offset)
-        } else {
-            self.inner
-                .as_mut()
-                .as_mut()
-                .poll_seek(cx, SeekFrom::Current(offset))
-                .map(|res| res.map(|_| ()))
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

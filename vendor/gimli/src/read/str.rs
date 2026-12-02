@@ -31,9 +31,9 @@ where
     /// # let read_debug_str_section_somehow = || &buf;
     /// let debug_str = DebugStr::new(read_debug_str_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(debug_str_section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(debug_str_section, endian))
-    }
+    pub fn new(debug_str_section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugStr<R> {
@@ -75,9 +75,9 @@ impl<R> Section<R> for DebugStr<R> {
         SectionId::DebugStr
     }
 
-    fn reader(&self) -> &R {
-        &self.debug_str_section
-    }
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugStr<R> {
@@ -236,9 +236,9 @@ impl<R> Section<R> for DebugLineStr<R> {
         SectionId::DebugLineStr
     }
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugLineStr<R> {

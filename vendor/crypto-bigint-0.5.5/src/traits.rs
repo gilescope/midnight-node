@@ -68,9 +68,9 @@ pub trait Integer:
     /// # Returns
     ///
     /// If even, returns `Choice(1)`. Otherwise, returns `Choice(0)`.
-    fn is_even(&self) -> Choice {
-        !self.is_odd()
-    }
+    fn is_even(&self) -> Choice { unreachable!() 
+
+}
 }
 
 /// Zero values.
@@ -83,9 +83,9 @@ pub trait Zero: ConstantTimeEq + Sized {
     /// # Returns
     ///
     /// If zero, returns `Choice(1)`. Otherwise, returns `Choice(0)`.
-    fn is_zero(&self) -> Choice {
-        self.ct_eq(&Self::ZERO)
-    }
+    fn is_zero(&self) -> Choice { unreachable!() 
+
+}
 }
 
 /// Random number generation support.
@@ -195,9 +195,9 @@ pub trait Concat: ConcatMixed<Self, MixedOutput = Self::Output> {
 
     /// Concatenate the two halves, with `self` as most significant and `lo`
     /// as the least significant.
-    fn concat(&self, lo: &Self) -> Self::Output {
-        self.concat_mixed(lo)
-    }
+    fn concat(&self, lo: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Concatenate two numbers into a "wide" combined-width value, using the `lo`
@@ -219,9 +219,9 @@ pub trait Split: SplitMixed<Self::Output, Self::Output> {
 
     /// Split this number in half, returning its high and low components
     /// respectively.
-    fn split(&self) -> (Self::Output, Self::Output) {
-        self.split_mixed()
-    }
+    fn split(&self) -> (Self::Output, Self::Output) { unreachable!() 
+
+}
 }
 
 /// Split a number into parts, returning the most significant part followed by
@@ -265,9 +265,9 @@ where
     for<'a> &'a Self: core::ops::Mul<&'a Self, Output = Self>,
 {
     /// Computes the same as `self.mul(self)`, but may be more efficient.
-    fn square(&self) -> Self {
-        self * self
-    }
+    fn square(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// Constant-time exponentiation.
@@ -277,9 +277,9 @@ pub trait Pow<Exponent> {
 }
 
 impl<T: PowBoundedExp<Exponent>, Exponent: Bounded> Pow<Exponent> for T {
-    fn pow(&self, exponent: &Exponent) -> Self {
-        self.pow_bounded_exp(exponent, Exponent::BITS)
-    }
+    fn pow(&self, exponent: &Exponent) -> Self { unreachable!() 
+
+}
 }
 
 /// Constant-time exponentiation with exponent of a bounded bit size.
@@ -309,9 +309,9 @@ where
     Exponent: Bounded,
     BasesAndExponents: AsRef<[(Self, Exponent)]> + ?Sized,
 {
-    fn multi_exponentiate(bases_and_exponents: &BasesAndExponents) -> Self {
-        Self::multi_exponentiate_bounded_exp(bases_and_exponents, Exponent::BITS)
-    }
+    fn multi_exponentiate(bases_and_exponents: &BasesAndExponents) -> Self { unreachable!() 
+
+}
 }
 
 /// Performs modular multi-exponentiation using Montgomery's ladder.

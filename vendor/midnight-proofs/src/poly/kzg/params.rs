@@ -24,11 +24,11 @@ pub struct ParamsKZG<E: Engine> {
 }
 
 impl<E: Engine> Params for ParamsKZG<E> {
-    fn max_k(&self) -> u32 {
-        assert_eq!(self.g.len(), self.g_lagrange.len());
+    fn max_k(&self) -> u32 { unreachable!() 
 
-        self.g.len().ilog2()
-    }
+
+
+}
 
     fn downsize(&mut self, new_k: u32) { unreachable!() 
 
@@ -137,18 +137,18 @@ impl<E: Engine + Debug> ParamsKZG<E> {
     where
         E::G1: Curve + ProcessedSerdeObject,
         E::G2: Curve + ProcessedSerdeObject,
-    {
-        writer.write_all(&self.g.len().ilog2().to_le_bytes())?;
-        for el in self.g.iter() {
-            el.write(writer, format)?;
-        }
-        for el in self.g_lagrange.iter() {
-            el.write(writer, format)?;
-        }
-        self.g2.write(writer, format)?;
-        self.s_g2.write(writer, format)?;
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reads params from a buffer.
     pub fn read_custom<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self>

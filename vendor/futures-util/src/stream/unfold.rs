@@ -70,9 +70,9 @@ where
     T: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Unfold").field("state", &self.state).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, F, Fut, Item> FusedStream for Unfold<T, F, Fut>
@@ -80,13 +80,13 @@ where
     F: FnMut(T) -> Fut,
     Fut: Future<Output = Option<(Item, T)>>,
 {
-    fn is_terminated(&self) -> bool {
-        if let UnfoldState::Empty = self.state {
-            true
-        } else {
-            false
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, F, Fut, Item> Stream for Unfold<T, F, Fut>

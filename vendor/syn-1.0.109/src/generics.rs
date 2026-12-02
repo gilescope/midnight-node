@@ -122,9 +122,9 @@ impl Generics {
     ///   style="padding-left:0;padding-right:0;">TypeParam</code></a><code
     ///   style="padding-left:0;">&gt;</code>
     /// over the type parameters in `self.params`.
-    pub fn type_params_mut(&mut self) -> TypeParamsMut {
-        TypeParamsMut(self.params.iter_mut())
-    }
+    pub fn type_params_mut(&mut self) -> TypeParamsMut { unreachable!() 
+
+}
 
     /// Returns an
     /// <code
@@ -144,9 +144,9 @@ impl Generics {
     ///   style="padding-left:0;padding-right:0;">LifetimeDef</code></a><code
     ///   style="padding-left:0;">&gt;</code>
     /// over the lifetime parameters in `self.params`.
-    pub fn lifetimes_mut(&mut self) -> LifetimesMut {
-        LifetimesMut(self.params.iter_mut())
-    }
+    pub fn lifetimes_mut(&mut self) -> LifetimesMut { unreachable!() 
+
+}
 
     /// Returns an
     /// <code
@@ -155,9 +155,9 @@ impl Generics {
     ///   style="padding-left:0;padding-right:0;">ConstParam</code></a><code
     ///   style="padding-left:0;">&gt;</code>
     /// over the constant parameters in `self.params`.
-    pub fn const_params(&self) -> ConstParams {
-        ConstParams(self.params.iter())
-    }
+    pub fn const_params(&self) -> ConstParams { unreachable!() 
+
+}
 
     /// Returns an
     /// <code
@@ -166,17 +166,17 @@ impl Generics {
     ///   style="padding-left:0;padding-right:0;">ConstParam</code></a><code
     ///   style="padding-left:0;">&gt;</code>
     /// over the constant parameters in `self.params`.
-    pub fn const_params_mut(&mut self) -> ConstParamsMut {
-        ConstParamsMut(self.params.iter_mut())
-    }
+    pub fn const_params_mut(&mut self) -> ConstParamsMut { unreachable!() 
+
+}
 
     /// Initializes an empty `where`-clause if there is not one present already.
-    pub fn make_where_clause(&mut self) -> &mut WhereClause {
-        self.where_clause.get_or_insert_with(|| WhereClause {
-            where_token: <Token![where]>::default(),
-            predicates: Punctuated::new(),
-        })
-    }
+    pub fn make_where_clause(&mut self) -> &mut WhereClause { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct TypeParams<'a>(Iter<'a, GenericParam>);
@@ -202,17 +202,17 @@ pub struct TypeParamsMut<'a>(IterMut<'a, GenericParam>);
 impl<'a> Iterator for TypeParamsMut<'a> {
     type Item = &'a mut TypeParam;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let next = match self.0.next() {
-            Some(item) => item,
-            None => return None,
-        };
-        if let GenericParam::Type(type_param) = next {
-            Some(type_param)
-        } else {
-            self.next()
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct Lifetimes<'a>(Iter<'a, GenericParam>);
@@ -238,17 +238,17 @@ pub struct LifetimesMut<'a>(IterMut<'a, GenericParam>);
 impl<'a> Iterator for LifetimesMut<'a> {
     type Item = &'a mut LifetimeDef;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let next = match self.0.next() {
-            Some(item) => item,
-            None => return None,
-        };
-        if let GenericParam::Lifetime(lifetime) = next {
-            Some(lifetime)
-        } else {
-            self.next()
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct ConstParams<'a>(Iter<'a, GenericParam>);
@@ -256,17 +256,17 @@ pub struct ConstParams<'a>(Iter<'a, GenericParam>);
 impl<'a> Iterator for ConstParams<'a> {
     type Item = &'a ConstParam;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let next = match self.0.next() {
-            Some(item) => item,
-            None => return None,
-        };
-        if let GenericParam::Const(const_param) = next {
-            Some(const_param)
-        } else {
-            self.next()
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct ConstParamsMut<'a>(IterMut<'a, GenericParam>);
@@ -274,17 +274,17 @@ pub struct ConstParamsMut<'a>(IterMut<'a, GenericParam>);
 impl<'a> Iterator for ConstParamsMut<'a> {
     type Item = &'a mut ConstParam;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let next = match self.0.next() {
-            Some(item) => item,
-            None => return None,
-        };
-        if let GenericParam::Const(const_param) = next {
-            Some(const_param)
-        } else {
-            self.next()
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Returned by `Generics::split_for_impl`.
@@ -413,9 +413,9 @@ impl<'a> TypeGenerics<'a> {
     ///
     /// *This method is available only if Syn is built with the `"derive"` or
     /// `"full"` feature and the `"printing"` feature.*
-    pub fn as_turbofish(&self) -> Turbofish {
-        Turbofish(self.0)
-    }
+    pub fn as_turbofish(&self) -> Turbofish { unreachable!() 
+
+}
 }
 
 ast_struct! {
@@ -433,14 +433,14 @@ ast_struct! {
 }
 
 impl Default for BoundLifetimes {
-    fn default() -> Self {
-        BoundLifetimes {
-            for_token: Default::default(),
-            lt_token: Default::default(),
-            lifetimes: Punctuated::new(),
-            gt_token: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl LifetimeDef {
@@ -455,16 +455,16 @@ impl LifetimeDef {
 }
 
 impl From<Ident> for TypeParam {
-    fn from(ident: Ident) -> Self {
-        TypeParam {
-            attrs: vec![],
-            ident,
-            colon_token: None,
-            bounds: Punctuated::new(),
-            eq_token: None,
-            default: None,
-        }
-    }
+    fn from(ident: Ident) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 ast_enum_of_structs! {
@@ -1196,12 +1196,12 @@ mod printing {
     }
 
     impl<'a> ToTokens for Turbofish<'a> {
-        fn to_tokens(&self, tokens: &mut TokenStream) {
-            if !self.0.params.is_empty() {
-                <Token![::]>::default().to_tokens(tokens);
-                TypeGenerics(self.0).to_tokens(tokens);
-            }
-        }
+        fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "printing")))]

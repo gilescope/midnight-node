@@ -106,12 +106,12 @@ impl<B: BlockT> SyncingService<B> {
 }
 
 	/// Get the number of sync requests.
-	pub async fn num_sync_requests(&self) -> Result<usize, oneshot::Canceled> {
-		let (tx, rx) = oneshot::channel();
-		let _ = self.tx.unbounded_send(ToServiceCommand::NumSyncRequests(tx));
+	pub async fn num_sync_requests(&self) -> Result<usize, oneshot::Canceled> { unreachable!() 
 
-		rx.await
-	}
+
+
+
+}
 
 	/// Get peer information.
 	pub async fn peers_info(

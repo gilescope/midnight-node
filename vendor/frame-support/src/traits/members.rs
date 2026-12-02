@@ -51,29 +51,29 @@ pub trait ContainsPair<A, B> {
 #[cfg_attr(all(feature = "tuples-96", not(feature = "tuples-128")), impl_for_tuples(96))]
 #[cfg_attr(feature = "tuples-128", impl_for_tuples(128))]
 impl<A, B> ContainsPair<A, B> for Tuple {
-	fn contains(a: &A, b: &B) -> bool {
-		for_tuples!( #(
-			if Tuple::contains(a, b) { return true }
-		)* );
-		false
-	}
+	fn contains(a: &A, b: &B) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// Converter `struct` to use a `ContainsPair` implementation for a `Contains` bound.
 pub struct FromContainsPair<CP>(PhantomData<CP>);
 impl<A, B, CP: ContainsPair<A, B>> Contains<(A, B)> for FromContainsPair<CP> {
-	fn contains((ref a, ref b): &(A, B)) -> bool {
-		CP::contains(a, b)
-	}
+	fn contains((ref a, ref b): &(A, B)) -> bool { unreachable!() 
+
+}
 }
 
 /// A [`ContainsPair`] implementation that has a `Contains` implementation for each member of the
 /// pair.
 pub struct FromContains<CA, CB>(PhantomData<(CA, CB)>);
 impl<A, B, CA: Contains<A>, CB: Contains<B>> ContainsPair<A, B> for FromContains<CA, CB> {
-	fn contains(a: &A, b: &B) -> bool {
-		CA::contains(a) && CB::contains(b)
-	}
+	fn contains(a: &A, b: &B) -> bool { unreachable!() 
+
+}
 }
 
 /// A [`Contains`] implementation that contains every value.
@@ -84,51 +84,51 @@ impl<T> Contains<T> for Everything {
 	}
 }
 impl<A, B> ContainsPair<A, B> for Everything {
-	fn contains(_: &A, _: &B) -> bool {
-		true
-	}
+	fn contains(_: &A, _: &B) -> bool { unreachable!() 
+
+}
 }
 
 /// A [`Contains`] implementation that contains no value.
 pub enum Nothing {}
 impl<T> Contains<T> for Nothing {
-	fn contains(_: &T) -> bool {
-		false
-	}
+	fn contains(_: &T) -> bool { unreachable!() 
+
+}
 }
 impl<A, B> ContainsPair<A, B> for Nothing {
-	fn contains(_: &A, _: &B) -> bool {
-		false
-	}
+	fn contains(_: &A, _: &B) -> bool { unreachable!() 
+
+}
 }
 
 /// A [`Contains`] implementation that contains everything except the values in `Exclude`.
 pub struct EverythingBut<Exclude>(PhantomData<Exclude>);
 impl<T, Exclude: Contains<T>> Contains<T> for EverythingBut<Exclude> {
-	fn contains(t: &T) -> bool {
-		!Exclude::contains(t)
-	}
+	fn contains(t: &T) -> bool { unreachable!() 
+
+}
 }
 impl<A, B, Exclude: ContainsPair<A, B>> ContainsPair<A, B> for EverythingBut<Exclude> {
-	fn contains(a: &A, b: &B) -> bool {
-		!Exclude::contains(a, b)
-	}
+	fn contains(a: &A, b: &B) -> bool { unreachable!() 
+
+}
 }
 
 /// A [`Contains`] implementation that contains all members of `These` excepting any members in
 /// `Except`.
 pub struct TheseExcept<These, Except>(PhantomData<(These, Except)>);
 impl<T, These: Contains<T>, Except: Contains<T>> Contains<T> for TheseExcept<These, Except> {
-	fn contains(t: &T) -> bool {
-		These::contains(t) && !Except::contains(t)
-	}
+	fn contains(t: &T) -> bool { unreachable!() 
+
+}
 }
 impl<A, B, These: ContainsPair<A, B>, Except: ContainsPair<A, B>> ContainsPair<A, B>
 	for TheseExcept<These, Except>
 {
-	fn contains(a: &A, b: &B) -> bool {
-		These::contains(a, b) && !Except::contains(a, b)
-	}
+	fn contains(a: &A, b: &B) -> bool { unreachable!() 
+
+}
 }
 
 /// A [`Contains`] implementation which contains all members of `These` which are also members of
@@ -142,17 +142,17 @@ impl<T, These: Contains<T>, Those: Contains<T>> Contains<T> for InsideBoth<These
 impl<A, B, These: ContainsPair<A, B>, Those: ContainsPair<A, B>> ContainsPair<A, B>
 	for InsideBoth<These, Those>
 {
-	fn contains(a: &A, b: &B) -> bool {
-		These::contains(a, b) && Those::contains(a, b)
-	}
+	fn contains(a: &A, b: &B) -> bool { unreachable!() 
+
+}
 }
 
 /// An implementation of [`Contains`] which contains only equal members to `T`.
 pub struct Equals<T>(PhantomData<T>);
 impl<X: PartialEq, T: super::Get<X>> Contains<X> for Equals<T> {
-	fn contains(t: &X) -> bool {
-		t == &T::get()
-	}
+	fn contains(t: &X) -> bool { unreachable!() 
+
+}
 }
 
 /// Create a type which implements the `Contains` trait for a particular type with syntax similar
@@ -212,46 +212,46 @@ pub trait SortedMembers<T: Ord> {
 	fn sorted_members() -> Vec<T>;
 
 	/// Return `true` if this "contains" the given value `t`.
-	fn contains(t: &T) -> bool {
-		Self::sorted_members().binary_search(t).is_ok()
-	}
+	fn contains(t: &T) -> bool { unreachable!() 
+
+}
 
 	/// Get the number of items in the set.
-	fn count() -> usize {
-		Self::sorted_members().len()
-	}
+	fn count() -> usize { unreachable!() 
+
+}
 
 	/// Add an item that would satisfy `contains`. It does not make sure any other
 	/// state is correctly maintained or generated.
 	///
 	/// **Should be used for benchmarking only!!!**
 	#[cfg(feature = "runtime-benchmarks")]
-	fn add(_t: &T) {
-		unimplemented!()
-	}
+	fn add(_t: &T) { unreachable!() 
+
+}
 }
 
 /// Adapter struct for turning an `OrderedMembership` impl into a `Contains` impl.
 pub struct AsContains<OM>(PhantomData<(OM,)>);
 impl<T: Ord + Eq, OM: SortedMembers<T>> Contains<T> for AsContains<OM> {
-	fn contains(t: &T) -> bool {
-		OM::contains(t)
-	}
+	fn contains(t: &T) -> bool { unreachable!() 
+
+}
 }
 
 /// Trivial utility for implementing `Contains`/`OrderedMembership` with a `Vec`.
 pub struct IsInVec<T>(PhantomData<T>);
 impl<X: Eq, T: super::Get<Vec<X>>> Contains<X> for IsInVec<T> {
-	fn contains(t: &X) -> bool {
-		T::get().contains(t)
-	}
+	fn contains(t: &X) -> bool { unreachable!() 
+
+}
 }
 impl<X: Ord + PartialOrd, T: super::Get<Vec<X>>> SortedMembers<X> for IsInVec<T> {
-	fn sorted_members() -> Vec<X> {
-		let mut r = T::get();
-		r.sort();
-		r
-	}
+	fn sorted_members() -> Vec<X> { unreachable!() 
+
+
+
+}
 }
 
 /// A trait for querying bound for the length of an implementation of `Contains`
@@ -307,10 +307,10 @@ pub trait ChangeMembers<AccountId: Clone + Ord> {
 	/// new set is given by `new`, and need not be sorted.
 	///
 	/// This resets any previous value of prime.
-	fn change_members(incoming: &[AccountId], outgoing: &[AccountId], mut new: Vec<AccountId>) {
-		new.sort();
-		Self::change_members_sorted(incoming, outgoing, &new[..]);
-	}
+	fn change_members(incoming: &[AccountId], outgoing: &[AccountId], mut new: Vec<AccountId>) { unreachable!() 
+
+
+}
 
 	/// A number of members `_incoming` just joined the set and replaced some `_outgoing` ones. The
 	/// new set is thus given by `sorted_new` and **must be sorted**.
@@ -374,9 +374,9 @@ pub trait ChangeMembers<AccountId: Clone + Ord> {
 	fn set_prime(_prime: Option<AccountId>) {}
 
 	/// Get the current prime.
-	fn get_prime() -> Option<AccountId> {
-		None
-	}
+	fn get_prime() -> Option<AccountId> { unreachable!() 
+
+}
 }
 
 impl<T: Clone + Ord> ChangeMembers<T> for () {

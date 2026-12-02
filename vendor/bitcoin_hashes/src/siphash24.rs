@@ -19,9 +19,9 @@ crate::internal_macros::hash_type! {
 fn from_engine(e: HashEngine) -> Hash { Hash::from_u64(Hash::from_engine_to_u64(e)) }
 
 #[cfg(hashes_fuzz)]
-fn from_engine(e: HashEngine) -> Hash {
-    let state = e.midstate();
-    Hash::from_u64(state.v0 ^ state.v1 ^ state.v2 ^ state.v3)
+fn from_engine(e: HashEngine) -> Hash { unreachable!() 
+
+
 }
 
 macro_rules! compress {
@@ -115,18 +115,18 @@ impl HashEngine {
     pub fn keys(&self) -> (u64, u64) { (self.k0, self.k1) }
 
     #[inline]
-    fn c_rounds(state: &mut State) {
-        compress!(state);
-        compress!(state);
-    }
+    fn c_rounds(state: &mut State) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn d_rounds(state: &mut State) {
-        compress!(state);
-        compress!(state);
-        compress!(state);
-        compress!(state);
-    }
+    fn d_rounds(state: &mut State) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for HashEngine {
@@ -141,79 +141,79 @@ impl crate::HashEngine for HashEngine {
     const BLOCK_SIZE: usize = 8;
 
     #[inline]
-    fn input(&mut self, msg: &[u8]) {
-        let length = msg.len();
-        self.length += length;
+    fn input(&mut self, msg: &[u8]) { unreachable!() 
 
-        let mut needed = 0;
 
-        if self.ntail != 0 {
-            needed = 8 - self.ntail;
-            self.tail |= unsafe { u8to64_le(msg, 0, cmp::min(length, needed)) } << (8 * self.ntail);
-            if length < needed {
-                self.ntail += length;
-                return;
-            } else {
-                self.state.v3 ^= self.tail;
-                HashEngine::c_rounds(&mut self.state);
-                self.state.v0 ^= self.tail;
-                self.ntail = 0;
-            }
-        }
 
-        // Buffered tail is now flushed, process new input.
-        let len = length - needed;
-        let left = len & 0x7;
 
-        let mut i = needed;
-        while i < len - left {
-            let mi = unsafe { load_int_le!(msg, i, u64) };
 
-            self.state.v3 ^= mi;
-            HashEngine::c_rounds(&mut self.state);
-            self.state.v0 ^= mi;
 
-            i += 8;
-        }
 
-        self.tail = unsafe { u8to64_le(msg, i, left) };
-        self.ntail = left;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn n_bytes_hashed(&self) -> usize { self.length }
 }
 
 impl Hash {
     /// Hashes the given data with an engine with the provided keys.
-    pub fn hash_with_keys(k0: u64, k1: u64, data: &[u8]) -> Hash {
-        let mut engine = HashEngine::with_keys(k0, k1);
-        engine.input(data);
-        Hash::from_engine(engine)
-    }
+    pub fn hash_with_keys(k0: u64, k1: u64, data: &[u8]) -> Hash { unreachable!() 
+
+
+
+}
 
     /// Hashes the given data directly to u64 with an engine with the provided keys.
-    pub fn hash_to_u64_with_keys(k0: u64, k1: u64, data: &[u8]) -> u64 {
-        let mut engine = HashEngine::with_keys(k0, k1);
-        engine.input(data);
-        Hash::from_engine_to_u64(engine)
-    }
+    pub fn hash_to_u64_with_keys(k0: u64, k1: u64, data: &[u8]) -> u64 { unreachable!() 
+
+
+
+}
 
     /// Produces a hash as `u64` from the current state of a given engine.
     #[inline]
-    pub fn from_engine_to_u64(e: HashEngine) -> u64 {
-        let mut state = e.state;
+    pub fn from_engine_to_u64(e: HashEngine) -> u64 { unreachable!() 
 
-        let b: u64 = ((e.length as u64 & 0xff) << 56) | e.tail;
 
-        state.v3 ^= b;
-        HashEngine::c_rounds(&mut state);
-        state.v0 ^= b;
 
-        state.v2 ^= 0xff;
-        HashEngine::d_rounds(&mut state);
 
-        state.v0 ^ state.v1 ^ state.v2 ^ state.v3
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns the (little endian) 64-bit integer representation of the hash value.
     pub fn as_u64(&self) -> u64 { u64::from_le_bytes(self.0) }
@@ -226,24 +226,24 @@ impl Hash {
 ///
 /// Unsafe because: unchecked indexing at `start..start+len`.
 #[inline]
-unsafe fn u8to64_le(buf: &[u8], start: usize, len: usize) -> u64 {
-    debug_assert!(len < 8);
-    let mut i = 0; // current byte index (from LSB) in the output u64
-    let mut out = 0;
-    if i + 3 < len {
-        out = u64::from(load_int_le!(buf, start + i, u32));
-        i += 4;
-    }
-    if i + 1 < len {
-        out |= u64::from(load_int_le!(buf, start + i, u16)) << (i * 8);
-        i += 2
-    }
-    if i < len {
-        out |= u64::from(*buf.get_unchecked(start + i)) << (i * 8);
-        i += 1;
-    }
-    debug_assert_eq!(i, len);
-    out
+unsafe fn u8to64_le(buf: &[u8], start: usize, len: usize) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

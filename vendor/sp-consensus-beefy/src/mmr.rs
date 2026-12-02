@@ -93,11 +93,11 @@ impl MmrLeafVersion {
 	}
 
 	/// Split the version into `major` and `minor` sub-components.
-	pub fn split(&self) -> (u8, u8) {
-		let major = self.0 >> 5;
-		let minor = self.0 & 0b11111;
-		(major, minor)
-	}
+	pub fn split(&self) -> (u8, u8) { unreachable!() 
+
+
+
+}
 }
 
 /// Details of a BEEFY authority set.
@@ -166,9 +166,9 @@ mod mmr_root_provider {
 	}
 
 	impl<B, R> Clone for MmrRootProvider<B, R> {
-		fn clone(&self) -> Self {
-			Self { runtime: self.runtime.clone(), _phantom: PhantomData }
-		}
+		fn clone(&self) -> Self { unreachable!() 
+
+}
 	}
 
 	impl<B, R> MmrRootProvider<B, R>
@@ -178,16 +178,16 @@ mod mmr_root_provider {
 		R::Api: MmrApi<B, MmrRootHash, NumberFor<B>>,
 	{
 		/// Create new BEEFY Payload provider with MMR Root as payload.
-		pub fn new(runtime: Arc<R>) -> Self {
-			Self { runtime, _phantom: PhantomData }
-		}
+		pub fn new(runtime: Arc<R>) -> Self { unreachable!() 
+
+}
 
 		/// Simple wrapper that gets MMR root from header digests or from client state.
-		fn mmr_root_from_digest_or_runtime(&self, header: &B::Header) -> Option<MmrRootHash> {
-			find_mmr_root_digest::<B>(header).or_else(|| {
-				self.runtime.runtime_api().mmr_root(header.hash()).ok().and_then(|r| r.ok())
-			})
-		}
+		fn mmr_root_from_digest_or_runtime(&self, header: &B::Header) -> Option<MmrRootHash> { unreachable!() 
+
+
+
+}
 	}
 
 	impl<B: Block, R> PayloadProvider<B> for MmrRootProvider<B, R>
@@ -196,11 +196,11 @@ mod mmr_root_provider {
 		R: ProvideRuntimeApi<B>,
 		R::Api: MmrApi<B, MmrRootHash, NumberFor<B>>,
 	{
-		fn payload(&self, header: &B::Header) -> Option<Payload> {
-			self.mmr_root_from_digest_or_runtime(header).map(|mmr_root| {
-				Payload::from_single_entry(known_payloads::MMR_ROOT_ID, mmr_root.encode())
-			})
-		}
+		fn payload(&self, header: &B::Header) -> Option<Payload> { unreachable!() 
+
+
+
+}
 	}
 }
 

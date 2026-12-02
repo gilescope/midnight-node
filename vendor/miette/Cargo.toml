@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.56.0"
 name = "miette"
@@ -134,3 +134,6 @@ fancy-no-backtrace = [
     "supports-unicode",
 ]
 no-format-args-capture = []
+
+[lib]
+path = "src/lib.rs"

@@ -155,9 +155,9 @@ impl<L> ServiceBuilder<L> {
     pub fn option_layer<T>(
         self,
         layer: Option<T>,
-    ) -> ServiceBuilder<Stack<crate::util::Either<T, Identity>, L>> { unreachable!() 
-
-}
+    ) -> ServiceBuilder<Stack<crate::util::Either<T, Identity>, L>> {
+        self.layer(crate::util::option_layer(layer))
+    }
 
     /// Add a [`Layer`] built from a function that accepts a service and returns another service.
     ///

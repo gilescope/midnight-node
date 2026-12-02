@@ -668,9 +668,9 @@ impl Event<()> {
     /// event.notify_additional(1);
     /// ```
     #[inline]
-    pub fn notify_additional(&self, n: usize) -> usize {
-        self.notify(n.additional())
-    }
+    pub fn notify_additional(&self, n: usize) -> usize { unreachable!() 
+
+}
 
     /// Notifies a number of active and still unnotified listeners without emitting a `SeqCst`
     /// fence.

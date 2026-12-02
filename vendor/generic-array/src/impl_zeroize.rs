@@ -3,9 +3,9 @@ use crate::{ArrayLength, GenericArray};
 use zeroize::Zeroize;
 
 impl<T: Zeroize, N: ArrayLength<T>> Zeroize for GenericArray<T, N> {
-    fn zeroize(&mut self) {
-        self.as_mut_slice().iter_mut().zeroize()
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

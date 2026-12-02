@@ -94,30 +94,30 @@ where
 		&self.number
 	}
 
-	fn set_number(&mut self, num: Self::Number) {
-		self.number = num
-	}
+	fn set_number(&mut self, num: Self::Number) { unreachable!() 
+
+}
 	fn extrinsics_root(&self) -> &Self::Hash {
 		&self.extrinsics_root
 	}
 
-	fn set_extrinsics_root(&mut self, root: Self::Hash) {
-		self.extrinsics_root = root
-	}
+	fn set_extrinsics_root(&mut self, root: Self::Hash) { unreachable!() 
+
+}
 	fn state_root(&self) -> &Self::Hash {
 		&self.state_root
 	}
 
-	fn set_state_root(&mut self, root: Self::Hash) {
-		self.state_root = root
-	}
+	fn set_state_root(&mut self, root: Self::Hash) { unreachable!() 
+
+}
 	fn parent_hash(&self) -> &Self::Hash {
 		&self.parent_hash
 	}
 
-	fn set_parent_hash(&mut self, hash: Self::Hash) {
-		self.parent_hash = hash
-	}
+	fn set_parent_hash(&mut self, hash: Self::Hash) { unreachable!() 
+
+}
 
 	fn digest(&self) -> &Digest {
 		&self.digest
@@ -144,9 +144,9 @@ where
 {
 	/// Convenience helper for computing the hash of the header without having
 	/// to import the trait.
-	pub fn hash(&self) -> Hash::Output {
-		Hash::hash_of(self)
-	}
+	pub fn hash(&self) -> Hash::Output { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, feature = "std"))]

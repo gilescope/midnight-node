@@ -65,13 +65,13 @@ impl<TBlockNumber, TSignatureAccumulator>
 	) -> (Self, Vec<Option<TSignature>>)
 	where
 		TSignatureAggregator: FnOnce(&[Option<TSignature>]) -> TSignatureAccumulator,
-	{
-		let SignedCommitment { commitment, signatures } = signed;
-		let signed_by = signatures.iter().map(|s| s.is_some()).collect();
-		let signature_accumulator = aggregator(&signatures);
+	{ unreachable!() 
 
-		(Self { commitment, signed_by, signature_accumulator }, signatures)
-	}
+
+
+
+
+}
 }
 
 #[cfg(test)]

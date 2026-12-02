@@ -28,6 +28,7 @@
 //! | `"perfmap"` | perfmap profiling       |
 //! | other value | No profiling (warning)  |
 
+mod compiler;
 mod host;
 mod imports;
 mod instance_wrapper;
@@ -37,6 +38,7 @@ mod util;
 #[cfg(test)]
 mod tests;
 
+pub use compiler::{COMPILER_ENV, COMPILER_NAME};
 pub use runtime::{
 	create_runtime, create_runtime_from_artifact, create_runtime_from_artifact_bytes,
 	prepare_runtime_artifact, Config, DeterministicStackLimit, InstantiationStrategy, Semantics,

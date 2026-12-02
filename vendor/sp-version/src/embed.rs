@@ -37,20 +37,20 @@ pub enum Error {
 pub fn embed_runtime_version(
 	wasm: &[u8],
 	mut version: crate::RuntimeVersion,
-) -> Result<Vec<u8>, Error> {
-	let mut module: Module = deserialize_buffer(wasm).map_err(|_| Error::Deserialize)?;
+) -> Result<Vec<u8>, Error> { unreachable!() 
 
-	let apis = version
-		.apis
-		.iter()
-		.map(Encode::encode)
-		.flat_map(|v| v.into_iter())
-		.collect::<Vec<u8>>();
 
-	module.set_custom_section("runtime_apis", apis);
 
-	version.apis.to_mut().clear();
-	module.set_custom_section("runtime_version", version.encode());
 
-	serialize(module).map_err(|_| Error::Serialize)
+
+
+
+
+
+
+
+
+
+
+
 }

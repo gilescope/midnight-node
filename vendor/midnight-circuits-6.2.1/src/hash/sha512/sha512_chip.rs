@@ -153,9 +153,9 @@ impl<F: PrimeField> Chip<F> for Sha512Chip<F> {
     type Config = Sha512Config;
     type Loaded = ();
 
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
 
     fn loaded(&self) -> &Self::Loaded { unreachable!() 
 
@@ -170,12 +170,12 @@ impl<F: PrimeField> ComposableChip<F> for Sha512Chip<F> {
 
     type InstructionDeps = NativeGadget<F, P2RDecompositionChip<F>, NativeChip<F>>;
 
-    fn new(config: &Sha512Config, native_gadget: &Self::InstructionDeps) -> Self {
-        Self {
-            config: config.clone(),
-            native_gadget: native_gadget.clone(),
-        }
-    }
+    fn new(config: &Sha512Config, native_gadget: &Self::InstructionDeps) -> Self { unreachable!() 
+
+
+
+
+}
 
     fn configure(
         meta: &mut ConstraintSystem<F>,
@@ -670,25 +670,25 @@ impl<F: PrimeField> ComposableChip<F> for Sha512Chip<F> {
         }
     }
 
-    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        let SpreadTable {
-            nbits_col,
-            plain_col,
-            sprdd_col,
-        } = self.config().table;
+    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
 
-        layouter.assign_table(
-            || "spread table",
-            |mut table| {
-                for (index, triple) in gen_spread_table::<F>().enumerate() {
-                    table.assign_cell(|| "nbits", nbits_col, index, || Value::known(triple.0))?;
-                    table.assign_cell(|| "plain", plain_col, index, || Value::known(triple.1))?;
-                    table.assign_cell(|| "sprdd", sprdd_col, index, || Value::known(triple.2))?;
-                }
-                Ok(())
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField> Sha512Chip<F> {

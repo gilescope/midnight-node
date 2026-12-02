@@ -219,15 +219,15 @@ fn range_check_for_limb<F: PrimeField>(
 pub(crate) fn populate_lookup_table<F: PrimeField>(
     layouter: &mut impl Layouter<F>,
     t_range: TableColumn,
-) -> Result<(), Error> {
-    const LIMB_SIZE_IN_BITS: usize = 8;
-    layouter.assign_table(
-        || format!("range {LIMB_SIZE_IN_BITS}-bit check table"),
-        |mut table| {
-            for i in 0..1 << LIMB_SIZE_IN_BITS {
-                table.assign_cell(|| "value", t_range, i, || Value::known(F::from(i as u64)))?;
-            }
-            Ok(())
-        },
-    )
+) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }

@@ -115,9 +115,9 @@ impl DefaultVote for PrimeDefaultVote {
 		_yes_votes: MemberCount,
 		_no_votes: MemberCount,
 		_len: MemberCount,
-	) -> bool {
-		prime_vote.unwrap_or(false)
-	}
+	) -> bool { unreachable!() 
+
+}
 }
 
 /// First see if yes vote are over majority of the whole collective. If so, set the default vote
@@ -130,10 +130,10 @@ impl DefaultVote for MoreThanMajorityThenPrimeDefaultVote {
 		yes_votes: MemberCount,
 		_no_votes: MemberCount,
 		len: MemberCount,
-	) -> bool {
-		let more_than_majority = yes_votes * 2 > len;
-		more_than_majority || prime_vote.unwrap_or(false)
-	}
+	) -> bool { unreachable!() 
+
+
+}
 }
 
 /// Origin for the collective module.
@@ -152,12 +152,12 @@ pub enum RawOrigin<AccountId, I> {
 }
 
 impl<AccountId, I> GetBacking for RawOrigin<AccountId, I> {
-	fn get_backing(&self) -> Option<Backing> {
-		match self {
-			RawOrigin::Members(n, d) => Some(Backing { approvals: *n, eligible: *d }),
-			_ => None,
-		}
-	}
+	fn get_backing(&self) -> Option<Backing> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Info for keeping track of a motion being voted on.
@@ -202,9 +202,9 @@ pub mod deposit {
 		Deposit: Get<Balance>,
 		Balance: frame_support::traits::tokens::Balance,
 	{
-		fn convert(_: u32) -> Balance {
-			Deposit::get()
-		}
+		fn convert(_: u32) -> Balance { unreachable!() 
+
+}
 	}
 
 	/// Linear increasing with some offset.
@@ -216,10 +216,10 @@ pub mod deposit {
 		Offset: Get<Balance>,
 		Balance: frame_support::traits::tokens::Balance,
 	{
-		fn convert(proposal_count: u32) -> Balance {
-			let base: Balance = Slope::get().saturating_mul(proposal_count).into();
-			Offset::get().saturating_add(base)
-		}
+		fn convert(proposal_count: u32) -> Balance { unreachable!() 
+
+
+}
 	}
 
 	/// Geometrically increasing.
@@ -231,11 +231,11 @@ pub mod deposit {
 		Base: Get<Balance>,
 		Balance: frame_support::traits::tokens::Balance,
 	{
-		fn convert(proposal_count: u32) -> Balance {
-			Ratio::get()
-				.saturating_pow(proposal_count as usize)
-				.saturating_mul_int(Base::get())
-		}
+		fn convert(proposal_count: u32) -> Balance { unreachable!() 
+
+
+
+}
 	}
 
 	/// Rounds a `Deposit` result with `Precision`.
@@ -248,20 +248,20 @@ pub mod deposit {
 		Deposit: Convert<u32, Balance>,
 		Balance: frame_support::traits::tokens::Balance,
 	{
-		fn convert(proposal_count: u32) -> Balance {
-			let deposit = Deposit::convert(proposal_count);
-			if !deposit.is_zero() {
-				let factor: Balance =
-					Balance::from(10u32).saturating_pow(Precision::get() as usize);
-				if factor > deposit {
-					deposit
-				} else {
-					(deposit / factor) * factor
-				}
-			} else {
-				deposit
-			}
-		}
+		fn convert(proposal_count: u32) -> Balance { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	/// Defines `Period` for supplied `Step` implementing [`Convert`] trait.
@@ -272,10 +272,10 @@ pub mod deposit {
 		Step: Convert<u32, Balance>,
 		Balance: frame_support::traits::tokens::Balance,
 	{
-		fn convert(proposal_count: u32) -> Balance {
-			let step_num = proposal_count / Period::get();
-			Step::convert(step_num)
-		}
+		fn convert(proposal_count: u32) -> Balance { unreachable!() 
+
+
+}
 	}
 
 	/// Defines `Delay` for supplied `Step` implementing [`Convert`] trait.
@@ -286,14 +286,14 @@ pub mod deposit {
 		Deposit: Convert<u32, Balance>,
 		Balance: frame_support::traits::tokens::Balance,
 	{
-		fn convert(proposal_count: u32) -> Balance {
-			let delay = Delay::get();
-			if delay > proposal_count {
-				return Balance::zero();
-			}
-			let pos = proposal_count.saturating_sub(delay);
-			Deposit::convert(pos)
-		}
+		fn convert(proposal_count: u32) -> Balance { unreachable!() 
+
+
+
+
+
+
+}
 	}
 
 	/// Defines `Ceil` for supplied `Step` implementing [`Convert`] trait.
@@ -304,9 +304,9 @@ pub mod deposit {
 		Deposit: Convert<u32, Balance>,
 		Balance: frame_support::traits::tokens::Balance,
 	{
-		fn convert(proposal_count: u32) -> Balance {
-			Deposit::convert(proposal_count).min(Ceil::get())
-		}
+		fn convert(proposal_count: u32) -> Balance { unreachable!() 
+
+}
 	}
 }
 
@@ -903,11 +903,11 @@ fn get_result_weight(result: DispatchResultWithPostInfo) -> Option<Weight> {
 
 impl<T: Config<I>, I: 'static> Pallet<T, I> {
 	/// Check whether `who` is a member of the collective.
-	pub fn is_member(who: &T::AccountId) -> bool {
-		// Note: The dispatchables *do not* use this to check membership so make sure
-		// to update those if this is changed.
-		Members::<T, I>::get().contains(who)
-	}
+	pub fn is_member(who: &T::AccountId) -> bool { unreachable!() 
+
+
+
+}
 
 	/// Execute immediately when adding a new proposal.
 	pub fn do_propose_execute(
@@ -1350,9 +1350,9 @@ impl<T: Config<I>, I: 'static> ChangeMembers<T::AccountId> for Pallet<T, I> {
 		Prime::<T, I>::set(prime);
 	}
 
-	fn get_prime() -> Option<T::AccountId> {
-		Prime::<T, I>::get()
-	}
+	fn get_prime() -> Option<T::AccountId> { unreachable!() 
+
+}
 }
 
 impl<T: Config<I>, I: 'static> InitializeMembers<T::AccountId> for Pallet<T, I> {
@@ -1374,11 +1374,11 @@ pub fn ensure_members<OuterOrigin, AccountId, I>(
 ) -> result::Result<MemberCount, &'static str>
 where
 	OuterOrigin: Into<result::Result<RawOrigin<AccountId, I>, OuterOrigin>>,
-{
-	match o.into() {
-		Ok(RawOrigin::Members(x, _)) if x >= n => Ok(n),
-		_ => Err("bad origin: expected to be a threshold number of members"),
-	}
+{ unreachable!() 
+
+
+
+
 }
 
 pub struct EnsureMember<AccountId, I: 'static>(PhantomData<(AccountId, I)>);
@@ -1388,22 +1388,22 @@ where
 	for<'a> &'a O::PalletsOrigin: TryInto<&'a RawOrigin<AccountId, I>>,
 {
 	type Success = AccountId;
-	fn try_origin(o: O) -> Result<Self::Success, O> {
-		match o.caller().try_into() {
-			Ok(RawOrigin::Member(id)) => return Ok(id.clone()),
-			_ => (),
-		}
+	fn try_origin(o: O) -> Result<Self::Success, O> { unreachable!() 
 
-		Err(o)
-	}
+
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		let zero_account_id =
-			AccountId::decode(&mut sp_runtime::traits::TrailingZeroInput::zeroes())
-				.expect("infinite length input; no invalid inputs for type; qed");
-		Ok(O::from(RawOrigin::Member(zero_account_id)))
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<O: OriginTrait + From<RawOrigin<AccountId, I>>, I, AccountId: Decode + Clone, T>
@@ -1412,13 +1412,13 @@ where
 	for<'a> &'a O::PalletsOrigin: TryInto<&'a RawOrigin<AccountId, I>>,
 {
 	type Success = <Self as EnsureOrigin<O>>::Success;
-	fn try_origin(o: O, _: &T) -> Result<Self::Success, O> {
-		<Self as EnsureOrigin<O>>::try_origin(o)
-	}
+	fn try_origin(o: O, _: &T) -> Result<Self::Success, O> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(_: &T) -> Result<O, ()> {
-		<Self as EnsureOrigin<O>>::try_successful_origin()
-	}
+	fn try_successful_origin(_: &T) -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 pub struct EnsureMembers<AccountId, I: 'static, const N: u32>(PhantomData<(AccountId, I)>);
@@ -1428,19 +1428,19 @@ where
 	for<'a> &'a O::PalletsOrigin: TryInto<&'a RawOrigin<AccountId, I>>,
 {
 	type Success = (MemberCount, MemberCount);
-	fn try_origin(o: O) -> Result<Self::Success, O> {
-		match o.caller().try_into() {
-			Ok(RawOrigin::Members(n, m)) if *n >= N => return Ok((*n, *m)),
-			_ => (),
-		}
+	fn try_origin(o: O) -> Result<Self::Success, O> { unreachable!() 
 
-		Err(o)
-	}
+
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Ok(O::from(RawOrigin::Members(N, N)))
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 impl<O: OriginTrait + From<RawOrigin<AccountId, I>>, AccountId, I, const N: u32, T>
@@ -1449,13 +1449,13 @@ where
 	for<'a> &'a O::PalletsOrigin: TryInto<&'a RawOrigin<AccountId, I>>,
 {
 	type Success = <Self as EnsureOrigin<O>>::Success;
-	fn try_origin(o: O, _: &T) -> Result<Self::Success, O> {
-		<Self as EnsureOrigin<O>>::try_origin(o)
-	}
+	fn try_origin(o: O, _: &T) -> Result<Self::Success, O> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(_: &T) -> Result<O, ()> {
-		<Self as EnsureOrigin<O>>::try_successful_origin()
-	}
+	fn try_successful_origin(_: &T) -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 pub struct EnsureProportionMoreThan<AccountId, I: 'static, const N: u32, const D: u32>(
@@ -1467,19 +1467,19 @@ where
 	for<'a> &'a O::PalletsOrigin: TryInto<&'a RawOrigin<AccountId, I>>,
 {
 	type Success = ();
-	fn try_origin(o: O) -> Result<Self::Success, O> {
-		match o.caller().try_into() {
-			Ok(RawOrigin::Members(n, m)) if n * D > N * m => return Ok(()),
-			_ => (),
-		}
+	fn try_origin(o: O) -> Result<Self::Success, O> { unreachable!() 
 
-		Err(o)
-	}
+
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Ok(O::from(RawOrigin::Members(1u32, 0u32)))
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 impl<
@@ -1494,13 +1494,13 @@ where
 	for<'a> &'a O::PalletsOrigin: TryInto<&'a RawOrigin<AccountId, I>>,
 {
 	type Success = <Self as EnsureOrigin<O>>::Success;
-	fn try_origin(o: O, _: &T) -> Result<Self::Success, O> {
-		<Self as EnsureOrigin<O>>::try_origin(o)
-	}
+	fn try_origin(o: O, _: &T) -> Result<Self::Success, O> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(_: &T) -> Result<O, ()> {
-		<Self as EnsureOrigin<O>>::try_successful_origin()
-	}
+	fn try_successful_origin(_: &T) -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 pub struct EnsureProportionAtLeast<AccountId, I: 'static, const N: u32, const D: u32>(
@@ -1522,9 +1522,9 @@ where
 	}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Ok(O::from(RawOrigin::Members(0u32, 0u32)))
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 impl<
@@ -1539,11 +1539,11 @@ where
 	for<'a> &'a O::PalletsOrigin: TryInto<&'a RawOrigin<AccountId, I>>,
 {
 	type Success = <Self as EnsureOrigin<O>>::Success;
-	fn try_origin(o: O, _: &T) -> Result<Self::Success, O> {
-		<Self as EnsureOrigin<O>>::try_origin(o)
-	}
+	fn try_origin(o: O, _: &T) -> Result<Self::Success, O> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(_: &T) -> Result<O, ()> {
-		<Self as EnsureOrigin<O>>::try_successful_origin()
-	}
+	fn try_successful_origin(_: &T) -> Result<O, ()> { unreachable!() 
+
+}
 }

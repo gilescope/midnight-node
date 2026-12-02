@@ -134,9 +134,9 @@ impl TimeZone for FixedOffset {
     fn offset_from_local_date(&self, _local: &NaiveDate) -> MappedLocalTime<FixedOffset> { unreachable!() 
 
 }
-    fn offset_from_local_datetime(&self, _local: &NaiveDateTime) -> MappedLocalTime<FixedOffset> {
-        MappedLocalTime::Single(*self)
-    }
+    fn offset_from_local_datetime(&self, _local: &NaiveDateTime) -> MappedLocalTime<FixedOffset> { unreachable!() 
+
+}
 
     fn offset_from_utc_date(&self, _utc: &NaiveDate) -> FixedOffset { unreachable!() 
 

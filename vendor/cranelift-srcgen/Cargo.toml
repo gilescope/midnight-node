@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "cranelift-srcgen"
 version = "0.123.19"
 authors = ["The Wasmtime Project Developers"]
-build = false
 autolib = false
 description = "Helper functions for generating Rust and ISLE files"
 readme = false
@@ -29,7 +28,6 @@ resolver = "2"
 
 [lib]
 name = "cranelift_srcgen"
-path = "src/lib.rs"
 
 [dependencies]
 

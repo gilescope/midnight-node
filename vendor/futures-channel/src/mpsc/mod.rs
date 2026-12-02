@@ -192,21 +192,21 @@ pub struct Recv<'a, St: ?Sized> {
 }
 
 impl fmt::Display for SendError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.is_full() {
-            write!(f, "send failed because channel is full")
-        } else {
-            write!(f, "send failed because receiver is gone")
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl std::error::Error for SendError {}
 
 impl fmt::Display for RecvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "receive failed because channel is empty and closed")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for RecvError {}
@@ -231,14 +231,14 @@ impl SendError {
 
 impl TryRecvError {
     /// Returns `true` if the channel is empty but not closed.
-    pub fn is_empty(&self) -> bool {
-        matches!(self, TryRecvError::Empty)
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is empty and closed.
-    pub fn is_closed(&self) -> bool {
-        matches!(self, TryRecvError::Closed)
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for TrySendError<T> {
@@ -276,18 +276,18 @@ impl<T> TrySendError<T> {
     }
 
     /// Drops the message and converts into a `SendError`.
-    pub fn into_send_error(self) -> SendError {
-        self.err
-    }
+    pub fn into_send_error(self) -> SendError { unreachable!() 
+
+}
 }
 
 impl fmt::Display for TryRecvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            TryRecvError::Empty => write!(f, "receive failed because channel is empty"),
-            TryRecvError::Closed => write!(f, "receive failed because channel is closed"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl std::error::Error for TryRecvError {}
@@ -490,21 +490,21 @@ impl<T> UnboundedSenderInner<T> {
     }
 
     /// Returns whether the senders send to the same receiver.
-    fn same_receiver(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.inner, &other.inner)
-    }
+    fn same_receiver(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether the sender send to this receiver.
-    fn is_connected_to(&self, inner: &Arc<UnboundedInner<T>>) -> bool {
-        Arc::ptr_eq(&self.inner, inner)
-    }
+    fn is_connected_to(&self, inner: &Arc<UnboundedInner<T>>) -> bool { unreachable!() 
+
+}
 
     /// Returns pointer to the Arc containing sender
     ///
     /// The returned pointer is not referenced and should be only used for hashing!
-    fn ptr(&self) -> *const UnboundedInner<T> {
-        &*self.inner
-    }
+    fn ptr(&self) -> *const UnboundedInner<T> { unreachable!() 
+
+}
 
     /// Returns whether this channel is closed without needing a context.
     fn is_closed(&self) -> bool {
@@ -659,21 +659,21 @@ impl<T> BoundedSenderInner<T> {
     }
 
     /// Returns whether the senders send to the same receiver.
-    fn same_receiver(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.inner, &other.inner)
-    }
+    fn same_receiver(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether the sender send to this receiver.
-    fn is_connected_to(&self, receiver: &Arc<BoundedInner<T>>) -> bool {
-        Arc::ptr_eq(&self.inner, receiver)
-    }
+    fn is_connected_to(&self, receiver: &Arc<BoundedInner<T>>) -> bool { unreachable!() 
+
+}
 
     /// Returns pointer to the Arc containing sender
     ///
     /// The returned pointer is not referenced and should be only used for hashing!
-    fn ptr(&self) -> *const BoundedInner<T> {
-        &*self.inner
-    }
+    fn ptr(&self) -> *const BoundedInner<T> { unreachable!() 
+
+}
 
     /// Returns whether this channel is closed without needing a context.
     fn is_closed(&self) -> bool {
@@ -772,31 +772,31 @@ impl<T> Sender<T> {
     }
 
     /// Returns whether the senders send to the same receiver.
-    pub fn same_receiver(&self, other: &Self) -> bool {
-        match (&self.0, &other.0) {
-            (Some(inner), Some(other)) => inner.same_receiver(other),
-            _ => false,
-        }
-    }
+    pub fn same_receiver(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether the sender send to this receiver.
-    pub fn is_connected_to(&self, receiver: &Receiver<T>) -> bool {
-        match (&self.0, &receiver.inner) {
-            (Some(inner), Some(receiver)) => inner.is_connected_to(receiver),
-            _ => false,
-        }
-    }
+    pub fn is_connected_to(&self, receiver: &Receiver<T>) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Hashes the receiver into the provided hasher
     pub fn hash_receiver<H>(&self, hasher: &mut H)
     where
         H: std::hash::Hasher,
-    {
-        use std::hash::Hash;
+    { unreachable!() 
 
-        let ptr = self.0.as_ref().map(|inner| inner.ptr());
-        ptr.hash(hasher);
-    }
+
+
+
+}
 }
 
 impl<T> UnboundedSender<T> {
@@ -812,16 +812,16 @@ impl<T> UnboundedSender<T> {
     }
 
     /// Closes this channel from the sender side, preventing any new messages.
-    pub fn close_channel(&self) {
-        if let Some(inner) = &self.0 {
-            inner.close_channel();
-        }
-    }
+    pub fn close_channel(&self) { unreachable!() 
+
+
+
+}
 
     /// Disconnects this sender from the channel, closing it if there are no more senders left.
-    pub fn disconnect(&mut self) {
-        self.0 = None;
-    }
+    pub fn disconnect(&mut self) { unreachable!() 
+
+}
 
     // Do the send without parking current task.
     fn do_send_nb(&self, msg: T) -> Result<(), TrySendError<T>> {
@@ -853,45 +853,45 @@ impl<T> UnboundedSender<T> {
     }
 
     /// Returns whether the senders send to the same receiver.
-    pub fn same_receiver(&self, other: &Self) -> bool {
-        match (&self.0, &other.0) {
-            (Some(inner), Some(other)) => inner.same_receiver(other),
-            _ => false,
-        }
-    }
+    pub fn same_receiver(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether the sender send to this receiver.
-    pub fn is_connected_to(&self, receiver: &UnboundedReceiver<T>) -> bool {
-        match (&self.0, &receiver.inner) {
-            (Some(inner), Some(receiver)) => inner.is_connected_to(receiver),
-            _ => false,
-        }
-    }
+    pub fn is_connected_to(&self, receiver: &UnboundedReceiver<T>) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Hashes the receiver into the provided hasher
     pub fn hash_receiver<H>(&self, hasher: &mut H)
     where
         H: std::hash::Hasher,
-    {
-        use std::hash::Hash;
+    { unreachable!() 
 
-        let ptr = self.0.as_ref().map(|inner| inner.ptr());
-        ptr.hash(hasher);
-    }
+
+
+
+}
 
     /// Return the number of messages in the queue or 0 if channel is disconnected.
-    pub fn len(&self) -> usize {
-        if let Some(sender) = &self.0 {
-            decode_state(sender.inner.state.load(SeqCst)).num_messages
-        } else {
-            0
-        }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Return false is channel has no queued messages, true otherwise.
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Sender<T> {
@@ -995,9 +995,9 @@ impl<T> fmt::Debug for Sender<T> {
 }
 
 impl<T> fmt::Debug for UnboundedSender<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("UnboundedSender").field("closed", &self.is_closed()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /*
@@ -1009,9 +1009,9 @@ impl<T> fmt::Debug for UnboundedSender<T> {
 impl<T> Receiver<T> {
     /// Waits for a message from the channel.
     /// If the channel is empty and closed, returns [`RecvError`].
-    pub fn recv(&mut self) -> Recv<'_, Self> {
-        Recv::new(self)
-    }
+    pub fn recv(&mut self) -> Recv<'_, Self> { unreachable!() 
+
+}
 
     /// Closes the receiving half of a channel, without dropping it.
     ///
@@ -1040,22 +1040,22 @@ impl<T> Receiver<T> {
     /// * `Ok(None)` when channel is closed and no messages left in the queue
     /// * `Err(e)` when there are no messages available, but channel is not yet closed
     #[deprecated(note = "please use `try_recv` instead")]
-    pub fn try_next(&mut self) -> Result<Option<T>, TryRecvError> {
-        match self.next_message() {
-            Poll::Ready(msg) => Ok(msg),
-            Poll::Pending => Err(TryRecvError::Empty),
-        }
-    }
+    pub fn try_next(&mut self) -> Result<Option<T>, TryRecvError> { unreachable!() 
+
+
+
+
+}
 
     /// Tries to receive a message from the channel without blocking.
     /// If the channel is empty, or empty and closed, this method returns an error.
-    pub fn try_recv(&mut self) -> Result<T, TryRecvError> {
-        match self.next_message() {
-            Poll::Ready(Some(msg)) => Ok(msg),
-            Poll::Ready(None) => Err(TryRecvError::Closed),
-            Poll::Pending => Err(TryRecvError::Empty),
-        }
-    }
+    pub fn try_recv(&mut self) -> Result<T, TryRecvError> { unreachable!() 
+
+
+
+
+
+}
 
     fn next_message(&mut self) -> Poll<Option<T>> {
         let inner = match self.inner.as_mut() {
@@ -1157,27 +1157,27 @@ impl<T> Stream for Receiver<T> {
 
 impl<St: ?Sized + Unpin> Unpin for Recv<'_, St> {}
 impl<'a, St: ?Sized + Stream + Unpin> Recv<'a, St> {
-    fn new(stream: &'a mut St) -> Self {
-        Self { stream }
-    }
+    fn new(stream: &'a mut St) -> Self { unreachable!() 
+
+}
 }
 
 impl<St: ?Sized + FusedStream + Unpin> FusedFuture for Recv<'_, St> {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St: ?Sized + Stream + Unpin> Future for Recv<'_, St> {
     type Output = Result<St::Item, RecvError>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match Pin::new(&mut self.stream).poll_next(cx) {
-            Poll::Ready(Some(msg)) => Poll::Ready(Ok(msg)),
-            Poll::Ready(None) => Poll::Ready(Err(RecvError)),
-            Poll::Pending => Poll::Pending,
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Drop for Receiver<T> {
@@ -1211,23 +1211,23 @@ impl<T> Drop for Receiver<T> {
 }
 
 impl<T> fmt::Debug for Receiver<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let closed = if let Some(ref inner) = self.inner {
-            decode_state(inner.state.load(SeqCst)).is_closed()
-        } else {
-            false
-        };
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.debug_struct("Receiver").field("closed", &closed).finish()
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T> UnboundedReceiver<T> {
     /// Waits for a message from the channel.
     /// If the channel is empty and closed, returns [`RecvError`].
-    pub fn recv(&mut self) -> Recv<'_, Self> {
-        Recv::new(self)
-    }
+    pub fn recv(&mut self) -> Recv<'_, Self> { unreachable!() 
+
+}
 
     /// Closes the receiving half of a channel, without dropping it.
     ///
@@ -1250,22 +1250,22 @@ impl<T> UnboundedReceiver<T> {
     /// * `Ok(None)` when channel is closed and no messages left in the queue
     /// * `Err(e)` when there are no messages available, but channel is not yet closed
     #[deprecated(note = "please use `try_recv` instead")]
-    pub fn try_next(&mut self) -> Result<Option<T>, TryRecvError> {
-        match self.next_message() {
-            Poll::Ready(msg) => Ok(msg),
-            Poll::Pending => Err(TryRecvError::Empty),
-        }
-    }
+    pub fn try_next(&mut self) -> Result<Option<T>, TryRecvError> { unreachable!() 
+
+
+
+
+}
 
     /// Tries to receive a message from the channel without blocking.
     /// If the channel is empty, or empty and closed, this method returns an error.
-    pub fn try_recv(&mut self) -> Result<T, TryRecvError> {
-        match self.next_message() {
-            Poll::Ready(Some(msg)) => Ok(msg),
-            Poll::Ready(None) => Err(TryRecvError::Closed),
-            Poll::Pending => Err(TryRecvError::Empty),
-        }
-    }
+    pub fn try_recv(&mut self) -> Result<T, TryRecvError> { unreachable!() 
+
+
+
+
+
+}
 
     fn next_message(&mut self) -> Poll<Option<T>> {
         let inner = match self.inner.as_mut() {
@@ -1312,9 +1312,9 @@ impl<T> UnboundedReceiver<T> {
 }
 
 impl<T> FusedStream for UnboundedReceiver<T> {
-    fn is_terminated(&self) -> bool {
-        self.inner.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Stream for UnboundedReceiver<T> {
@@ -1380,15 +1380,15 @@ impl<T> Drop for UnboundedReceiver<T> {
 }
 
 impl<T> fmt::Debug for UnboundedReceiver<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let closed = if let Some(ref inner) = self.inner {
-            decode_state(inner.state.load(SeqCst)).is_closed()
-        } else {
-            false
-        };
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.debug_struct("Receiver").field("closed", &closed).finish()
-    }
+
+
+
+
+
+
+}
 }
 
 /*

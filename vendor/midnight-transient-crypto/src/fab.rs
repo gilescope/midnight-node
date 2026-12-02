@@ -66,15 +66,15 @@ impl TryFrom<&ValueAtom> for MerkleTreeDigest {
 }
 
 impl<T: Into<Value>> From<MerklePath<T>> for Value {
-    fn from(path: MerklePath<T>) -> Value {
-        let mut parts = Vec::new();
-        parts.push(path.leaf.into());
-        for entry in path.path.iter() {
-            parts.push(entry.sibling.into());
-            parts.push(entry.goes_left.into());
-        }
-        Value::concat(parts.iter())
-    }
+    fn from(path: MerklePath<T>) -> Value { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<MerkleTreeDigest> for Value {
@@ -102,13 +102,13 @@ impl Aligned for MerkleTreeDigest {
 }
 
 impl<T: DynAligned> DynAligned for MerklePath<T> {
-    fn dyn_alignment(&self) -> Alignment {
-        let leaf_align = self.leaf.dyn_alignment();
-        let entry_align = Alignment::concat([&MerkleTreeDigest::alignment(), &bool::alignment()]);
-        Alignment::concat(
-            once(&leaf_align).chain(std::iter::repeat_n(&entry_align, self.path.len())),
-        )
-    }
+    fn dyn_alignment(&self) -> Alignment { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<EmbeddedGroupAffine> for Value {
@@ -270,24 +270,24 @@ impl ValueExt for Value {
         debug_assert!(unconsumed_value.is_empty());
     }
 
-    fn binary_repr_unchecked<W: MemWrite<u8>>(&self, align: &Alignment, writer: &mut W) {
-        let mut unconsumed_value = &self.0[..];
-        Value::repr_traverse(
-            &mut unconsumed_value,
-            align,
-            &|mut w: &mut W, a, v| {
-                v.binary_repr_unchecked(a, &mut w);
-                w
-            },
-            &Alignment::bin_len,
-            &|w, n| {
-                w.write(&vec![0u8; n]);
-                w
-            },
-            writer,
-        );
-        debug_assert!(unconsumed_value.is_empty());
-    }
+    fn binary_repr_unchecked<W: MemWrite<u8>>(&self, align: &Alignment, writer: &mut W) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An extension or the alignment in the field-aligned binary encoding.
@@ -311,37 +311,37 @@ fn parse_field_repr_inner(
     segments: &[AlignmentSegment],
     repr: &mut &[Fr],
     val: &mut Vec<ValueAtom>,
-) -> Option<()> {
-    for segment in segments.iter() {
-        match segment {
-            AlignmentSegment::Atom(atom) => val.push(atom.parse_field_repr(repr)?),
-            AlignmentSegment::Option(options) => {
-                let variant = u16::try_from(*repr.first()?).ok()?;
-                *repr = &repr[1..];
-                val.push(variant.into());
-                let choice = options.get(variant as usize)?;
-                parse_field_repr_inner(&choice.0, repr, val)?;
-                let padding = options.iter().map(Alignment::field_len).max().unwrap_or(0)
-                    - choice.field_len();
-                if repr.len() < padding || repr[..padding].iter().any(|f| *f != Fr::from(0)) {
-                    return None;
-                }
-                *repr = &repr[padding..];
-            }
-        }
-    }
-    Some(())
+) -> Option<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl AlignmentExt for Alignment {
-    fn parse_field_repr(&self, mut repr: &[Fr]) -> Option<AlignedValue> {
-        let mut value = Vec::new();
-        parse_field_repr_inner(&self.0, &mut repr, &mut value)?;
-        Some(AlignedValue {
-            value: Value(value),
-            alignment: self.clone(),
-        })
-    }
+    fn parse_field_repr(&self, mut repr: &[Fr]) -> Option<AlignedValue> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn max_aligned_size(&self) -> usize { unreachable!() 
 
@@ -356,9 +356,9 @@ impl AlignmentExt for Alignment {
         self.0.iter().map(AlignmentSegment::field_len).sum()
     }
 
-    fn bin_len(&self) -> usize {
-        self.0.iter().map(AlignmentSegment::bin_len).sum()
-    }
+    fn bin_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl FieldRepr for Alignment {
@@ -395,13 +395,13 @@ pub trait AlignedValueExt {
 }
 
 impl AlignedValueExt for AlignedValue {
-    fn value_only_field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) {
-        self.value.field_repr_unchecked(&self.alignment, writer)
-    }
+    fn value_only_field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) { unreachable!() 
 
-    fn value_only_field_size(&self) -> usize {
-        self.alignment.field_len()
-    }
+}
+
+    fn value_only_field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Wrapper around [`AlignedValue`] whose [`FieldRepr`] implementation uses
@@ -415,24 +415,24 @@ impl From<ValueReprAlignedValue> for Value {
 }
 
 impl FieldRepr for ValueReprAlignedValue {
-    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) {
-        self.0.value_only_field_repr(writer);
-    }
+    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) { unreachable!() 
 
-    fn field_size(&self) -> usize {
-        self.0.value_only_field_size()
-    }
+}
+
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl BinaryHashRepr for ValueReprAlignedValue {
-    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
-        self.0
-            .value
-            .binary_repr_unchecked(&self.0.alignment, writer);
-    }
-    fn binary_len(&self) -> usize {
-        self.0.alignment.bin_len()
-    }
+    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) { unreachable!() 
+
+
+
+}
+    fn binary_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl DynAligned for ValueReprAlignedValue {
@@ -510,22 +510,22 @@ impl ValueAtomExt for ValueAtom {
         }
     }
 
-    fn binary_repr_unchecked<W: MemWrite<u8>>(&self, ty: &AlignmentAtom, writer: &mut W) {
-        match ty {
-            AlignmentAtom::Compress => {
-                transient_commit(&self.0[..], (self.0.len() as u64).into()).binary_repr(writer);
-            }
-            AlignmentAtom::Bytes { length } => {
-                writer.write(&self.0);
-                let missing_bytes = (*length as usize) - self.0.len();
-                let zeroes = vec![0u8; missing_bytes];
-                writer.write(&zeroes);
-            }
-            AlignmentAtom::Field => {
-                value_atom_as_field(self).binary_repr(writer);
-            }
-        }
-    }
+    fn binary_repr_unchecked<W: MemWrite<u8>>(&self, ty: &AlignmentAtom, writer: &mut W) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An extension for the `AlignmentAtom`.
@@ -539,20 +539,20 @@ pub(crate) trait AlignmentAtomExt {
 }
 
 impl AlignmentAtomExt for AlignmentAtom {
-    fn parse_field_repr(&self, repr: &mut &[Fr]) -> Option<ValueAtom> {
-        match self {
-            // Impossible to parse compress from a field!
-            AlignmentAtom::Compress => None,
-            AlignmentAtom::Field => {
-                let res = repr.first()?;
-                *repr = &repr[1..];
-                Some(ValueAtom(res.as_le_bytes()).normalize())
-            }
-            AlignmentAtom::Bytes { length } => {
-                bytes_from_field_repr(repr, *length as usize).map(ValueAtom)
-            }
-        }
-    }
+    fn parse_field_repr(&self, repr: &mut &[Fr]) -> Option<ValueAtom> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn sample_value_atom<R: Rng + ?Sized>(&self, rng: &mut R) -> ValueAtom
     where
@@ -585,12 +585,12 @@ impl AlignmentAtomExt for AlignmentAtom {
         }
     }
 
-    fn bin_len(&self) -> usize {
-        match self {
-            AlignmentAtom::Compress | AlignmentAtom::Field => FR_BYTES,
-            AlignmentAtom::Bytes { length } => *length as usize,
-        }
-    }
+    fn bin_len(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 impl FieldRepr for AlignmentAtom {
@@ -635,14 +635,14 @@ impl AlignmentSegmentExt for AlignmentSegment {
         }
     }
 
-    fn bin_len(&self) -> usize {
-        match self {
-            AlignmentSegment::Atom(atom) => atom.bin_len(),
-            AlignmentSegment::Option(options) => {
-                2 + options.iter().map(Alignment::bin_len).max().unwrap_or(0)
-            }
-        }
-    }
+    fn bin_len(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl FieldRepr for AlignmentSegment {

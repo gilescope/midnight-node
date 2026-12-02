@@ -14,10 +14,10 @@ crate::internal_macros::hash_type! {
     "Output of the SHA384 hash function."
 }
 
-fn from_engine(e: HashEngine) -> Hash {
-    let mut ret = [0; 48];
-    ret.copy_from_slice(&sha512::from_engine(e.0)[..48]);
-    Hash(ret)
+fn from_engine(e: HashEngine) -> Hash { unreachable!() 
+
+
+
 }
 
 /// Engine to compute SHA384 hash function.

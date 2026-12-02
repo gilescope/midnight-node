@@ -1,4 +1,4 @@
-use crate::Dummy;
+use crate::{Dummy, Fake};
 use rand::Rng;
 
 impl<T, U, const N: usize> Dummy<U> for [T; N]

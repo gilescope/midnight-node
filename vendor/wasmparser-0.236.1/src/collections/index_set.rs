@@ -16,39 +16,39 @@ pub struct IndexSet<T> {
 
 impl<T> Default for IndexSet<T> {
     #[inline]
-    fn default() -> Self {
-        Self {
-            inner: IndexMap::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T> IndexSet<T> {
     /// Clears the [`IndexSet`], removing all elements.
     #[inline]
-    pub fn clear(&mut self) {
-        self.inner.clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns the number of elements in the [`IndexSet`].
     #[inline]
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the [`IndexSet`] contains no elements.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator that yields the items in the [`IndexSet`].
     #[inline]
-    pub fn iter(&self) -> Iter<'_, T> {
-        Iter {
-            inner: self.inner.iter(),
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> IndexSet<T>
@@ -57,9 +57,9 @@ where
 {
     /// Reserves capacity for at least `additional` more elements to be inserted in the [`IndexSet`].
     #[inline]
-    pub fn reserve(&mut self, additional: usize) {
-        self.inner.reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Returns true if the [`IndexSet`] contains an element equal to the `value`.
     #[inline]
@@ -67,9 +67,9 @@ where
     where
         T: Borrow<Q>,
         Q: Hash + Eq + Ord,
-    {
-        self.inner.contains_key(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the element in the [`IndexSet`], if any, that is equal to the `value`.
     #[inline]
@@ -77,9 +77,9 @@ where
     where
         T: Borrow<Q>,
         Q: Hash + Eq + Ord,
-    {
-        self.inner.get_key_value(value).map(|(x, &())| x)
-    }
+    { unreachable!() 
+
+}
 
     /// Return the index of the item provided, if it exists.
     pub fn get_index_of<Q>(&self, value: &Q) -> Option<usize>
@@ -98,9 +98,9 @@ where
     /// - Returns `true` if the set did not previously contain an equal value.
     /// - Returns `false` otherwise and the entry is not updated.
     #[inline]
-    pub fn insert(&mut self, value: T) -> bool {
-        self.inner.insert(value, ()).is_none()
-    }
+    pub fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 
     /// Remove the value from the [`IndexSet`], and return `true` if it was present.
     ///
@@ -118,17 +118,17 @@ where
     where
         T: Borrow<Q>,
         Q: Hash + Eq + Ord,
-    {
-        self.inner.swap_remove(value).is_some()
-    }
+    { unreachable!() 
+
+}
 
     /// Adds a value to the [`IndexSet`], replacing the existing value, if any, that is equal to the given
     /// one. Returns the replaced value.
-    pub fn replace(&mut self, value: T) -> Option<T> {
-        let removed = self.inner.swap_remove_entry(&value);
-        self.inner.insert(value, ());
-        removed.map(|(key, _value)| key)
-    }
+    pub fn replace(&mut self, value: T) -> Option<T> { unreachable!() 
+
+
+
+}
 
     /// Returns `true` if `self` has no elements in common with `other`.
     /// This is equivalent to checking for an empty intersection.
@@ -142,9 +142,9 @@ where
 
     /// Returns `true` if the [`IndexSet`] is a subset of another,
     /// i.e., `other` contains at least all the values in `self`.
-    pub fn is_subset(&self, other: &Self) -> bool {
-        self.len() <= other.len() && self.iter().all(move |value| other.contains(value))
-    }
+    pub fn is_subset(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the [`IndexSet`] is a superset of another,
     /// i.e., `self` contains at least all the values in `other`.
@@ -161,12 +161,12 @@ where
     type Output = T;
 
     #[inline]
-    fn index(&self, index: usize) -> &T {
-        let Some((value, _)) = self.inner.get_index(index) else {
-            panic!("out of bounds index: {index}");
-        };
-        value
-    }
+    fn index(&self, index: usize) -> &T { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> FromIterator<T> for IndexSet<T>
@@ -176,11 +176,11 @@ where
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        Self {
-            inner: <IndexMap<T, ()>>::from_iter(iter.into_iter().map(|value| (value, ()))),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> IntoIterator for &'a IndexSet<T> {
@@ -188,18 +188,18 @@ impl<'a, T> IntoIterator for &'a IndexSet<T> {
     type IntoIter = Iter<'a, T>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T> Extend<T> for IndexSet<T>
 where
     T: Hash + Eq + Ord + Clone,
 {
-    fn extend<Iter: IntoIterator<Item = T>>(&mut self, iter: Iter) {
-        self.inner.extend(iter.into_iter().map(|value| (value, ())))
-    }
+    fn extend<Iter: IntoIterator<Item = T>>(&mut self, iter: Iter) { unreachable!() 
+
+}
 }
 
 /// An iterator over the items of a [`IndexSet`].
@@ -212,14 +212,14 @@ impl<'a, T> Iterator for Iter<'a, T> {
     type Item = &'a T;
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|(key, _value)| key)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for Iter<'a, T> {
@@ -236,11 +236,11 @@ impl<T> IntoIterator for IndexSet<T> {
     type IntoIter = IntoIter<T>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter {
-            inner: self.inner.into_iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over the owned items of an [`IndexSet`].
@@ -258,9 +258,9 @@ impl<T> Iterator for IntoIter<T> {
 }
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|(key, _value)| key)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T> ExactSizeIterator for IntoIter<T> {

@@ -76,9 +76,9 @@ impl<T> RcVecBuilder<T> {
         self.inner.push(element);
     }
 
-    pub(crate) fn extend(&mut self, iter: impl IntoIterator<Item = T>) {
-        self.inner.extend(iter);
-    }
+    pub(crate) fn extend(&mut self, iter: impl IntoIterator<Item = T>) { unreachable!() 
+
+}
 
     pub(crate) fn as_mut(&mut self) -> RcVecMut<T> {
         RcVecMut {

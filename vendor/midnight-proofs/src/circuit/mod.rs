@@ -57,17 +57,17 @@ pub trait Chip<F: Field>: Sized {
 pub struct RegionIndex(usize);
 
 impl From<usize> for RegionIndex {
-    fn from(idx: usize) -> RegionIndex {
-        RegionIndex(idx)
-    }
+    fn from(idx: usize) -> RegionIndex { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for RegionIndex {
     type Target = usize;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 /// Starting row of a region in a layouter
@@ -75,17 +75,17 @@ impl std::ops::Deref for RegionIndex {
 pub struct RegionStart(usize);
 
 impl From<usize> for RegionStart {
-    fn from(idx: usize) -> RegionStart {
-        RegionStart(idx)
-    }
+    fn from(idx: usize) -> RegionStart { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for RegionStart {
     type Target = usize;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 /// A pointer to a cell within a circuit.
@@ -112,38 +112,38 @@ impl<V: Eq, F: Field> AssignedCell<V, F> {
     ///
     /// Returns an error if the cell had a value which is different from the one
     /// we are trying to set.
-    pub fn update_value(&mut self, v: V) -> Result<(), Error> {
-        self.value.error_if_known_and(|other| v != *other)?;
-        self.value = Value::known(v);
-        Ok(())
-    }
+    pub fn update_value(&mut self, v: V) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<V, F: Field> PartialEq for AssignedCell<V, F> {
-    fn eq(&self, other: &Self) -> bool {
-        self.cell == other.cell
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<V, F: Field> Eq for AssignedCell<V, F> {}
 
 use std::hash::{Hash, Hasher};
 impl<V, F: Field> Hash for AssignedCell<V, F> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.cell.hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<V, F: Field> AssignedCell<V, F> {
     /// Returns the value of the [`AssignedCell`].
-    pub fn value(&self) -> Value<&V> {
-        self.value.as_ref()
-    }
+    pub fn value(&self) -> Value<&V> { unreachable!() 
+
+}
 
     /// Returns the cell.
-    pub fn cell(&self) -> Cell {
-        self.cell
-    }
+    pub fn cell(&self) -> Cell { unreachable!() 
+
+}
 }
 
 impl<V, F: Field> AssignedCell<V, F>
@@ -151,9 +151,9 @@ where
     for<'v> Rational<F>: From<&'v V>,
 {
     /// Returns the field element value of the [`AssignedCell`].
-    pub fn value_field(&self) -> Value<Rational<F>> {
-        self.value.to_field()
-    }
+    pub fn value_field(&self) -> Value<Rational<F>> { unreachable!() 
+
+}
 }
 
 impl<F: Field> AssignedCell<Rational<F>, F> {
@@ -161,13 +161,13 @@ impl<F: Field> AssignedCell<Rational<F>, F> {
     /// inversion if necessary.
     ///
     /// If the denominator is zero, the returned cell's value is zero.
-    pub fn evaluate(self) -> AssignedCell<F, F> {
-        AssignedCell {
-            value: self.value.evaluate(),
-            cell: self.cell,
-            _marker: Default::default(),
-        }
-    }
+    pub fn evaluate(self) -> AssignedCell<F, F> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<V: Clone, F: Field> AssignedCell<V, F>
@@ -179,14 +179,14 @@ where
     /// specific to the structure of `V` is lost. Can be useful when interacting
     /// with external circuits that produce `AssignedCell` types that
     /// `midnight-circuits` cannot interact with.
-    pub fn convert_to_native(&self) -> AssignedCell<F, F> {
-        AssignedCell {
-            value: self.value_field(),
-            cell: self.cell,
-            _marker: self._marker,
-        }
-        .evaluate()
-    }
+    pub fn convert_to_native(&self) -> AssignedCell<F, F> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<V: Clone, F: Field> AssignedCell<V, F>
@@ -207,13 +207,13 @@ where
     where
         A: Fn() -> AR,
         AR: Into<String>,
-    {
-        let assigned_cell =
-            region.assign_advice(annotation, column, offset, || self.value.clone())?;
-        region.constrain_equal(assigned_cell.cell(), self.cell())?;
+    { unreachable!() 
 
-        Ok(assigned_cell)
-    }
+
+
+
+
+}
 }
 
 /// A region of the circuit in which a [`Chip`] can assign cells.
@@ -234,9 +234,9 @@ pub struct Region<'r, F: Field> {
 }
 
 impl<'r, F: Field> From<&'r mut dyn layouter::RegionLayouter<F>> for Region<'r, F> {
-    fn from(region: &'r mut dyn layouter::RegionLayouter<F>) -> Self {
-        Region { region }
-    }
+    fn from(region: &'r mut dyn layouter::RegionLayouter<F>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Field> Region<'_, F> {
@@ -250,9 +250,9 @@ impl<F: Field> Region<'_, F> {
     where
         A: Fn() -> AR,
         AR: Into<String>,
-    {
-        self.region.enable_selector(&|| annotation().into(), selector, offset)
-    }
+    { unreachable!() 
+
+}
 
     /// Allows the circuit implementor to name/annotate a Column within a Region
     /// context.
@@ -284,22 +284,22 @@ impl<F: Field> Region<'_, F> {
         for<'vr> Rational<F>: From<&'vr VR>,
         A: Fn() -> AR,
         AR: Into<String>,
-    {
-        let mut value = Value::unknown();
-        let cell =
-            self.region.assign_advice(&|| annotation().into(), column, offset, &mut || {
-                let v = to();
-                let value_f = v.to_field();
-                value = v;
-                value_f
-            })?;
+    { unreachable!() 
 
-        Ok(AssignedCell {
-            value,
-            cell,
-            _marker: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assigns a constant value to the column `advice` at `offset` within this
     /// region.
@@ -319,20 +319,20 @@ impl<F: Field> Region<'_, F> {
         for<'vr> Rational<F>: From<&'vr VR>,
         A: Fn() -> AR,
         AR: Into<String>,
-    {
-        let cell = self.region.assign_advice_from_constant(
-            &|| annotation().into(),
-            column,
-            offset,
-            (&constant).into(),
-        )?;
+    { unreachable!() 
 
-        Ok(AssignedCell {
-            value: Value::known(constant),
-            cell,
-            _marker: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assign the value of the instance column's cell at absolute location
     /// `row` to the column `advice` at `offset` within this region.
@@ -396,22 +396,22 @@ impl<F: Field> Region<'_, F> {
         for<'vr> Rational<F>: From<&'vr VR>,
         A: Fn() -> AR,
         AR: Into<String>,
-    {
-        let mut value = Value::unknown();
-        let cell =
-            self.region.assign_fixed(&|| annotation().into(), column, offset, &mut || {
-                let v = to();
-                let value_f = v.to_field();
-                value = v;
-                value_f
-            })?;
+    { unreachable!() 
 
-        Ok(AssignedCell {
-            value,
-            cell,
-            _marker: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Constrains a cell to have a constant value.
     ///
@@ -420,17 +420,17 @@ impl<F: Field> Region<'_, F> {
     pub fn constrain_constant<VR>(&mut self, cell: Cell, constant: VR) -> Result<(), Error>
     where
         VR: Into<Rational<F>>,
-    {
-        self.region.constrain_constant(cell, constant.into())
-    }
+    { unreachable!() 
+
+}
 
     /// Constrains two cells to have the same value.
     ///
     /// Returns an error if either of the cells are in columns where equality
     /// has not been enabled.
-    pub fn constrain_equal(&mut self, left: Cell, right: Cell) -> Result<(), Error> {
-        self.region.constrain_equal(left, right)
-    }
+    pub fn constrain_equal(&mut self, left: Cell, right: Cell) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// A lookup table in the circuit.
@@ -440,9 +440,9 @@ pub struct Table<'r, F: Field> {
 }
 
 impl<'r, F: Field> From<&'r mut dyn TableLayouter<F>> for Table<'r, F> {
-    fn from(table: &'r mut dyn TableLayouter<F>) -> Self {
-        Table { table }
-    }
+    fn from(table: &'r mut dyn TableLayouter<F>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Field> Table<'_, F> {
@@ -464,11 +464,11 @@ impl<F: Field> Table<'_, F> {
         VR: Into<Rational<F>>,
         A: Fn() -> AR,
         AR: Into<String>,
-    {
-        self.table.assign_cell(&|| annotation().into(), column, offset, &mut || {
-            to().into_field()
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// A layout strategy within a circuit. The layouter is chip-agnostic and
@@ -554,11 +554,11 @@ pub trait Layouter<F: Field> {
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        self.get_root().push_namespace(name_fn);
+    { unreachable!() 
 
-        NamespacedLayouter(self.get_root(), PhantomData)
-    }
+
+
+}
 }
 
 /// This is a "namespaced" layouter which borrows a `Layouter` (pushing a
@@ -574,9 +574,9 @@ impl<'a, F: Field, L: Layouter<F> + 'a> Layouter<F> for NamespacedLayouter<'a, F
         A: FnMut(Region<'_, F>) -> Result<AR, Error>,
         N: Fn() -> NR,
         NR: Into<String>,
-    {
-        self.0.assign_region(name, assignment)
-    }
+    { unreachable!() 
+
+}
 
     fn assign_table<A, N, NR>(&mut self, name: N, assignment: A) -> Result<(), Error>
     where
@@ -592,17 +592,17 @@ impl<'a, F: Field, L: Layouter<F> + 'a> Layouter<F> for NamespacedLayouter<'a, F
         cell: Cell,
         column: Column<Instance>,
         row: usize,
-    ) -> Result<(), Error> {
-        self.0.constrain_instance(cell, column, row)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn get_challenge(&self, challenge: Challenge) -> Value<F> { unreachable!() 
 
 }
 
-    fn get_root(&mut self) -> &mut Self::Root {
-        self.0.get_root()
-    }
+    fn get_root(&mut self) -> &mut Self::Root { unreachable!() 
+
+}
 
     fn push_namespace<NR, N>(&mut self, _name_fn: N)
     where

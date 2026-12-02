@@ -57,10 +57,10 @@ where
 	T: TrieLayout,
 	V: AsRef<[u8]>,
 {
-	fn new() -> Self {
-		let v = Vec::with_capacity(INITIAL_DEPTH);
-		CacheAccum(v)
-	}
+	fn new() -> Self { unreachable!() 
+
+
+}
 
 	#[inline(always)]
 	fn set_cache_value(&mut self, depth: usize, value: Option<V>) {
@@ -120,28 +120,28 @@ where
 		callback: &mut impl ProcessEncodedNode<TrieHash<T>>,
 		target_depth: usize,
 		(k2, v2): &(impl AsRef<[u8]>, impl AsRef<[u8]>),
-	) {
-		let nibble_value = nibble_ops::left_nibble_at(&k2.as_ref()[..], target_depth);
-		// is it a branch value (two candidate same ix)
-		let nkey = NibbleSlice::new_offset(&k2.as_ref()[..], target_depth + 1);
-		let pr = NibbleSlice::new_offset(
-			&k2.as_ref()[..],
-			k2.as_ref().len() * nibble_ops::NIBBLE_PER_BYTE - nkey.len(),
-		);
+	) { unreachable!() 
 
-		let hashed;
-		let value = if let Some(value) = Value::new_inline(v2.as_ref(), T::MAX_INLINE_VALUE) {
-			value
-		} else {
-			hashed = callback.process_inner_hashed_value((k2.as_ref(), None), v2.as_ref());
-			Value::Node(hashed.as_ref())
-		};
-		let encoded = T::Codec::leaf_node(nkey.right_iter(), nkey.len(), value);
-		let hash = callback.process(pr.left(), encoded, false);
 
-		// insert hash in branch (first level branch only at this point)
-		self.set_node(target_depth, nibble_value as usize, Some(hash));
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn flush_branch(
 		&mut self,
@@ -149,32 +149,32 @@ where
 		ref_branch: impl AsRef<[u8]> + Ord,
 		new_depth: usize,
 		is_last: bool,
-	) {
-		while self.last_depth() > new_depth || is_last && !self.is_empty() {
-			let lix = self.last_depth();
-			let llix = max(self.last_last_depth(), new_depth);
+	) { unreachable!() 
 
-			let (offset, slice_size, is_root) = if llix == 0 && is_last && self.is_one() {
-				// branch root
-				(llix, lix - llix, true)
-			} else {
-				(llix + 1, lix - llix - 1, false)
-			};
-			let nkey = if slice_size > 0 { Some((offset, slice_size)) } else { None };
 
-			let h = if T::USE_EXTENSION {
-				self.standard_extension(&ref_branch.as_ref()[..], callback, lix, is_root, nkey)
-			} else {
-				// encode branch
-				self.no_extension(&ref_branch.as_ref()[..], callback, lix, is_root, nkey)
-			};
-			if !is_root {
-				// put hash in parent
-				let nibble: u8 = nibble_ops::left_nibble_at(&ref_branch.as_ref()[..], llix);
-				self.set_node(llix, nibble as usize, Some(h));
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[inline(always)]
 	fn standard_extension(
@@ -271,67 +271,67 @@ where
 	A: AsRef<[u8]> + Ord,
 	B: AsRef<[u8]>,
 	F: ProcessEncodedNode<TrieHash<T>>,
-{
-	let mut depth_queue = CacheAccum::<T, B>::new();
-	// compare iter ordering
-	let mut iter_input = input.into_iter();
-	if let Some(mut previous_value) = iter_input.next() {
-		// depth of last item
-		let mut last_depth = 0;
+{ unreachable!() 
 
-		let mut single = true;
-		for (k, v) in iter_input {
-			single = false;
-			let common_depth =
-				nibble_ops::biggest_depth(&previous_value.0.as_ref()[..], &k.as_ref()[..]);
-			// 0 is a reserved value : could use option
-			let depth_item = common_depth;
-			if common_depth == previous_value.0.as_ref().len() * nibble_ops::NIBBLE_PER_BYTE {
-				// the new key include the previous one : branch value case
-				// just stored value at branch depth
-				depth_queue.set_cache_value(common_depth, Some(previous_value.1));
-			} else if depth_item >= last_depth {
-				// put previous with next (common branch previous value can be flush)
-				depth_queue.flush_value(callback, depth_item, &previous_value);
-			} else if depth_item < last_depth {
-				// do not put with next, previous is last of a branch
-				depth_queue.flush_value(callback, last_depth, &previous_value);
-				let ref_branches = previous_value.0;
-				depth_queue.flush_branch(callback, ref_branches, depth_item, false);
-			}
 
-			previous_value = (k, v);
-			last_depth = depth_item;
-		}
-		// last pendings
-		if single {
-			// one single element corner case
-			let (k2, v2) = previous_value;
-			let nkey = NibbleSlice::new_offset(&k2.as_ref()[..], last_depth);
-			let pr = NibbleSlice::new_offset(
-				&k2.as_ref()[..],
-				k2.as_ref().len() * nibble_ops::NIBBLE_PER_BYTE - nkey.len(),
-			);
 
-			let hashed;
-			let value = if let Some(value) = Value::new_inline(v2.as_ref(), T::MAX_INLINE_VALUE) {
-				value
-			} else {
-				hashed = callback.process_inner_hashed_value((k2.as_ref(), None), v2.as_ref());
-				Value::Node(hashed.as_ref())
-			};
 
-			let encoded = T::Codec::leaf_node(nkey.right_iter(), nkey.len(), value);
-			callback.process(pr.left(), encoded, true);
-		} else {
-			depth_queue.flush_value(callback, last_depth, &previous_value);
-			let ref_branches = previous_value.0;
-			depth_queue.flush_branch(callback, ref_branches, 0, true);
-		}
-	} else {
-		// nothing null root corner case
-		callback.process(hash_db::EMPTY_PREFIX, T::Codec::empty_node().to_vec(), true);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Visitor trait to implement when using `trie_visit`.
@@ -363,9 +363,9 @@ pub struct TrieBuilder<'a, T: TrieLayout, DB> {
 }
 
 impl<'a, T: TrieLayout, DB> TrieBuilder<'a, T, DB> {
-	pub fn new(db: &'a mut DB) -> Self {
-		TrieBuilder { db, root: None }
-	}
+	pub fn new(db: &'a mut DB) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T, DB> ProcessEncodedNode<TrieHash<T>> for TrieBuilder<'a, T, DB>
@@ -378,24 +378,24 @@ where
 		prefix: Prefix,
 		encoded_node: Vec<u8>,
 		is_root: bool,
-	) -> ChildReference<TrieHash<T>> {
-		let len = encoded_node.len();
-		if !is_root && len < <T::Hash as Hasher>::LENGTH {
-			let mut h = <<T::Hash as Hasher>::Out as Default>::default();
-			h.as_mut()[..len].copy_from_slice(&encoded_node[..len]);
+	) -> ChildReference<TrieHash<T>> { unreachable!() 
 
-			return ChildReference::Inline(h, len)
-		}
-		let hash = self.db.insert(prefix, &encoded_node[..]);
-		if is_root {
-			self.root = Some(hash);
-		};
-		ChildReference::Hash(hash)
-	}
 
-	fn process_inner_hashed_value(&mut self, prefix: Prefix, value: &[u8]) -> TrieHash<T> {
-		self.db.insert(prefix, value)
-	}
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn process_inner_hashed_value(&mut self, prefix: Prefix, value: &[u8]) -> TrieHash<T> { unreachable!() 
+
+}
 }
 
 /// Calculate the trie root of the trie.
@@ -405,9 +405,9 @@ pub struct TrieRoot<T: TrieLayout> {
 }
 
 impl<T: TrieLayout> Default for TrieRoot<T> {
-	fn default() -> Self {
-		TrieRoot { root: None }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: TrieLayout> ProcessEncodedNode<TrieHash<T>> for TrieRoot<T> {
@@ -416,24 +416,24 @@ impl<T: TrieLayout> ProcessEncodedNode<TrieHash<T>> for TrieRoot<T> {
 		_: Prefix,
 		encoded_node: Vec<u8>,
 		is_root: bool,
-	) -> ChildReference<TrieHash<T>> {
-		let len = encoded_node.len();
-		if !is_root && len < <T::Hash as Hasher>::LENGTH {
-			let mut h = <<T::Hash as Hasher>::Out as Default>::default();
-			h.as_mut()[..len].copy_from_slice(&encoded_node[..len]);
+	) -> ChildReference<TrieHash<T>> { unreachable!() 
 
-			return ChildReference::Inline(h, len)
-		}
-		let hash = <T::Hash as Hasher>::hash(encoded_node.as_slice());
-		if is_root {
-			self.root = Some(hash);
-		};
-		ChildReference::Hash(hash)
-	}
 
-	fn process_inner_hashed_value(&mut self, _prefix: Prefix, value: &[u8]) -> TrieHash<T> {
-		<T::Hash as Hasher>::hash(value)
-	}
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn process_inner_hashed_value(&mut self, _prefix: Prefix, value: &[u8]) -> TrieHash<T> { unreachable!() 
+
+}
 }
 
 /// Get the trie root node encoding.
@@ -444,9 +444,9 @@ pub struct TrieRootUnhashed<T: TrieLayout> {
 }
 
 impl<T: TrieLayout> Default for TrieRootUnhashed<T> {
-	fn default() -> Self {
-		TrieRootUnhashed { root: None, _ph: PhantomData }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -460,9 +460,9 @@ pub struct TrieRootPrint<T: TrieLayout> {
 
 #[cfg(feature = "std")]
 impl<T: TrieLayout> Default for TrieRootPrint<T> {
-	fn default() -> Self {
-		TrieRootPrint { root: None, _ph: PhantomData }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -472,29 +472,29 @@ impl<T: TrieLayout> ProcessEncodedNode<TrieHash<T>> for TrieRootPrint<T> {
 		p: Prefix,
 		encoded_node: Vec<u8>,
 		is_root: bool,
-	) -> ChildReference<TrieHash<T>> {
-		println!("Encoded node: {:x?}", &encoded_node);
-		println!("	with prefix: {:x?}", &p);
-		let len = encoded_node.len();
-		if !is_root && len < <T::Hash as Hasher>::LENGTH {
-			let mut h = <<T::Hash as Hasher>::Out as Default>::default();
-			h.as_mut()[..len].copy_from_slice(&encoded_node[..len]);
+	) -> ChildReference<TrieHash<T>> { unreachable!() 
 
-			println!("	inline len {}", len);
-			return ChildReference::Inline(h, len)
-		}
-		let hash = <T::Hash as Hasher>::hash(encoded_node.as_slice());
-		if is_root {
-			self.root = Some(hash);
-		};
-		println!("	hashed to {:x?}", hash.as_ref());
-		ChildReference::Hash(hash)
-	}
 
-	fn process_inner_hashed_value(&mut self, _prefix: Prefix, value: &[u8]) -> TrieHash<T> {
-		println!("Hashed node: {:x?}", &value);
-		<T::Hash as Hasher>::hash(value)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn process_inner_hashed_value(&mut self, _prefix: Prefix, value: &[u8]) -> TrieHash<T> { unreachable!() 
+
+
+}
 }
 
 impl<T: TrieLayout> ProcessEncodedNode<TrieHash<T>> for TrieRootUnhashed<T> {
@@ -503,23 +503,23 @@ impl<T: TrieLayout> ProcessEncodedNode<TrieHash<T>> for TrieRootUnhashed<T> {
 		_: Prefix,
 		encoded_node: Vec<u8>,
 		is_root: bool,
-	) -> ChildReference<<T::Hash as Hasher>::Out> {
-		let len = encoded_node.len();
-		if !is_root && len < <T::Hash as Hasher>::LENGTH {
-			let mut h = <<T::Hash as Hasher>::Out as Default>::default();
-			h.as_mut()[..len].copy_from_slice(&encoded_node[..len]);
+	) -> ChildReference<<T::Hash as Hasher>::Out> { unreachable!() 
 
-			return ChildReference::Inline(h, len)
-		}
-		let hash = <T::Hash as Hasher>::hash(encoded_node.as_slice());
 
-		if is_root {
-			self.root = Some(encoded_node);
-		};
-		ChildReference::Hash(hash)
-	}
 
-	fn process_inner_hashed_value(&mut self, _prefix: Prefix, value: &[u8]) -> TrieHash<T> {
-		<T::Hash as Hasher>::hash(value)
-	}
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn process_inner_hashed_value(&mut self, _prefix: Prefix, value: &[u8]) -> TrieHash<T> { unreachable!() 
+
+}
 }

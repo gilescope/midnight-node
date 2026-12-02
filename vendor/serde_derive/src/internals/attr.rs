@@ -224,12 +224,12 @@ pub enum Identifier {
 
 impl Identifier {
     #[cfg(feature = "deserialize_in_place")]
-    pub fn is_some(self) -> bool {
-        match self {
-            Identifier::No => false,
-            Identifier::Field | Identifier::Variant => true,
-        }
-    }
+    pub fn is_some(self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl Container {

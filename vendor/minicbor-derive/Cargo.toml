@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "minicbor-derive"
 version = "0.15.3"
 authors = ["Toralf Wittner <tw@dtex.org>"]
-build = false
 description = "Derive minicbor `Decode` and `Encode` traits."
 readme = "README.md"
 keywords = [
@@ -34,7 +33,6 @@ repository = "https://github.com/twittner/minicbor"
 
 [lib]
 name = "minicbor_derive"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.proc-macro2]

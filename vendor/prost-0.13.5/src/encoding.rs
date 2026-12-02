@@ -669,9 +669,9 @@ impl sealed::BytesAdapter for Bytes {
 impl BytesAdapter for Vec<u8> {}
 
 impl sealed::BytesAdapter for Vec<u8> {
-    fn len(&self) -> usize { unreachable!() 
-
-}
+    fn len(&self) -> usize {
+        Vec::len(self)
+    }
 
     fn replace_with(&mut self, buf: impl Buf) {
         self.clear();
@@ -679,19 +679,19 @@ impl sealed::BytesAdapter for Vec<u8> {
         self.put(buf);
     }
 
-    fn append_to(&self, buf: &mut impl BufMut) { unreachable!() 
-
-}
+    fn append_to(&self, buf: &mut impl BufMut) {
+        buf.put(self.as_slice())
+    }
 }
 
 pub mod bytes {
     use super::*;
 
-    pub fn encode(tag: u32, value: &impl BytesAdapter, buf: &mut impl BufMut) { unreachable!() 
-
-
-
-}
+    pub fn encode(tag: u32, value: &impl BytesAdapter, buf: &mut impl BufMut) {
+        encode_key(tag, WireType::LengthDelimited, buf);
+        encode_varint(value.len() as u64, buf);
+        value.append_to(buf);
+    }
 
     pub fn merge(
         wire_type: WireType,
@@ -845,10 +845,10 @@ pub mod message {
     pub fn encoded_len<M>(tag: u32, msg: &M) -> usize
     where
         M: Message,
-    { unreachable!() 
-
-
-}
+    {
+        let len = msg.encoded_len();
+        key_len(tag) + encoded_len_varint(len as u64) + len
+    }
 
     #[inline]
     pub fn encoded_len_repeated<M>(tag: u32, messages: &[M]) -> usize

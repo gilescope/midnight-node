@@ -37,7 +37,7 @@ path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.darling]
-version = "0.20"
+version = "0.23"
 default-features = false
 
 [dependencies.proc-macro2]

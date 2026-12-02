@@ -397,14 +397,14 @@ impl<T: Config<I>, I: 'static> Pallet<T, I> {
 
 impl<T: Config<I>, I: 'static> Pallet<T, I> {
 	/// The current membership, stored as an ordered `Vec`.
-	pub fn members() -> BoundedVec<T::AccountId, T::MaxMembers> {
-		Members::<T, I>::get()
-	}
+	pub fn members() -> BoundedVec<T::AccountId, T::MaxMembers> { unreachable!() 
+
+}
 
 	/// The current prime member, if one exists.
-	pub fn prime() -> Option<T::AccountId> {
-		Prime::<T, I>::get()
-	}
+	pub fn prime() -> Option<T::AccountId> { unreachable!() 
+
+}
 
 	fn rejig_prime(members: &[T::AccountId]) {
 		if let Some(prime) = Prime::<T, I>::get() {
@@ -417,40 +417,40 @@ impl<T: Config<I>, I: 'static> Pallet<T, I> {
 }
 
 impl<T: Config<I>, I: 'static> Contains<T::AccountId> for Pallet<T, I> {
-	fn contains(t: &T::AccountId) -> bool {
-		Members::<T, I>::get().binary_search(t).is_ok()
-	}
+	fn contains(t: &T::AccountId) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Config> ContainsLengthBound for Pallet<T> {
-	fn min_len() -> usize {
-		0
-	}
+	fn min_len() -> usize { unreachable!() 
+
+}
 
 	/// Implementation uses a parameter type so calling is cost-free.
-	fn max_len() -> usize {
-		T::MaxMembers::get() as usize
-	}
+	fn max_len() -> usize { unreachable!() 
+
+}
 }
 
 impl<T: Config<I>, I: 'static> SortedMembers<T::AccountId> for Pallet<T, I> {
-	fn sorted_members() -> Vec<T::AccountId> {
-		Members::<T, I>::get().to_vec()
-	}
+	fn sorted_members() -> Vec<T::AccountId> { unreachable!() 
 
-	fn count() -> usize {
-		Members::<T, I>::decode_len().unwrap_or(0)
-	}
+}
+
+	fn count() -> usize { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn add(new_member: &T::AccountId) {
-		use frame_support::{assert_ok, traits::EnsureOrigin};
-		let new_member_lookup = T::Lookup::unlookup(new_member.clone());
+	fn add(new_member: &T::AccountId) { unreachable!() 
 
-		if let Ok(origin) = T::AddOrigin::try_successful_origin() {
-			assert_ok!(Pallet::<T, I>::add_member(origin, new_member_lookup,));
-		} else {
-			log::error!(target: LOG_TARGET, "Failed to add `{new_member:?}` in `SortedMembers::add`.")
-		}
-	}
+
+
+
+
+
+
+
+}
 }

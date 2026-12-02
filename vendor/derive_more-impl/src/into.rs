@@ -257,9 +257,9 @@ struct FieldAttribute {
 }
 
 impl Parse for FieldAttribute {
-    fn parse(_: ParseStream<'_>) -> syn::Result<Self> {
-        unreachable!("call `attr::ParseMultiple::parse_attr_with()` instead")
-    }
+    fn parse(_: ParseStream<'_>) -> syn::Result<Self> { unreachable!() 
+
+}
 }
 
 impl attr::ParseMultiple for FieldAttribute {

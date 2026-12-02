@@ -51,14 +51,14 @@ impl<Fut: Future> MaybeDone<Fut> {
     /// future has been completed and [`take_output`](MaybeDone::take_output)
     /// has not yet been called.
     #[inline]
-    pub fn output_mut(self: Pin<&mut Self>) -> Option<&mut Fut::Output> {
-        unsafe {
-            match self.get_unchecked_mut() {
-                Self::Done(res) => Some(res),
-                _ => None,
-            }
-        }
-    }
+    pub fn output_mut(self: Pin<&mut Self>) -> Option<&mut Fut::Output> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempt to take the output of a `MaybeDone` without driving it
     /// towards completion.
@@ -78,12 +78,12 @@ impl<Fut: Future> MaybeDone<Fut> {
 }
 
 impl<Fut: Future> FusedFuture for MaybeDone<Fut> {
-    fn is_terminated(&self) -> bool {
-        match self {
-            Self::Future(_) => false,
-            Self::Done(_) | Self::Gone => true,
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Fut: Future> Future for MaybeDone<Fut> {

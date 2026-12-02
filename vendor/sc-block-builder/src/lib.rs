@@ -89,23 +89,23 @@ where
 	pub fn fetch_parent_block_number<H: HeaderBackend<B>>(
 		self,
 		header_backend: &H,
-	) -> Result<BlockBuilderBuilderStage2<'a, B, C>, Error> {
-		let parent_number = header_backend.number(self.parent_block)?.ok_or_else(|| {
-			Error::Backend(format!(
-				"Could not fetch block number for block: {:?}",
-				self.parent_block
-			))
-		})?;
+	) -> Result<BlockBuilderBuilderStage2<'a, B, C>, Error> { unreachable!() 
 
-		Ok(BlockBuilderBuilderStage2 {
-			call_api_at: self.call_api_at,
-			proof_recorder: None,
-			inherent_digests: Default::default(),
-			parent_block: self.parent_block,
-			parent_number,
-			extra_extensions: Extensions::new(),
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Provide the block number for the parent block directly.
 	///

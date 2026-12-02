@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "content_inspector"
 version = "0.2.4"
 authors = ["David Peter <mail@david-peter.de>"]
@@ -27,3 +27,6 @@ license = "MIT/Apache-2.0"
 repository = "https://github.com/sharkdp/content_inspector"
 [dependencies.memchr]
 version = "2"
+
+[lib]
+path = "src/lib.rs"

@@ -225,26 +225,26 @@ pub fn lock_any<T: Deref<Target = File>>(
     file: T,
     offset: usize,
     len: usize,
-) -> io::Result<FileGuard<T>> {
-    let lock = match unsafe { raw_file_lock(&file, Some(Lock::Exclusive), offset, len, false) } {
-        Ok(_) => Lock::Exclusive,
-        Err(e) => {
-            if e.kind() == ErrorKind::WouldBlock {
-                unsafe {
-                    raw_file_lock(&file, Some(Lock::Shared), offset, len, true)?;
-                }
-                Lock::Shared
-            } else {
-                return Err(e);
-            }
-        }
-    };
-    Ok(FileGuard {
-        offset,
-        len,
-        file,
-        lock,
-    })
+) -> io::Result<FileGuard<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An RAII implementation of a "scoped lock" of a file. When this structure
@@ -268,13 +268,13 @@ impl<T> fmt::Debug for FileGuard<T>
 where
     T: Deref<Target = File>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "FileGuard::{:?}({}, {})",
-            self.lock, self.offset, self.len
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> FileGuard<T>
@@ -285,51 +285,51 @@ where
     ///
     /// [`Lock`]: enum.Lock.html
     #[inline]
-    pub fn lock_type(&self) -> Lock {
-        self.lock
-    }
+    pub fn lock_type(&self) -> Lock { unreachable!() 
+
+}
 
     /// Test if the currently held [`Lock`] type is [`Shared`].
     ///
     /// [`Lock`]: enum.Lock.html
     /// [`Shared`]: enum.Lock.html#variant.Shared
     #[inline]
-    pub fn is_shared(&self) -> bool {
-        self.lock == Lock::Shared
-    }
+    pub fn is_shared(&self) -> bool { unreachable!() 
+
+}
 
     /// Test if the currently held [`Lock`] type is [`Exclusive`].
     ///
     /// [`Lock`]: enum.Lock.html
     /// [`Exclusive`]: enum.Lock.html#variant.Exclusive
     #[inline]
-    pub fn is_exclusive(&self) -> bool {
-        self.lock == Lock::Exclusive
-    }
+    pub fn is_exclusive(&self) -> bool { unreachable!() 
+
+}
 
     /// Gets the byte range of the held lock.
     #[inline]
-    pub fn range(&self) -> Range<usize> {
-        self.offset..(self.offset + self.len)
-    }
+    pub fn range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     /// Gets the byte offset of the held lock.
     #[inline]
-    pub fn offset(&self) -> usize {
-        self.offset
-    }
+    pub fn offset(&self) -> usize { unreachable!() 
+
+}
 
     /// Gets the byte length of the held lock.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.len
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Tests if the byte range of the lock has a length of zero.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.len == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Safely exchanges an [`Exclusive`] [`Lock`] for a [`Shared`] one.
     ///
@@ -342,15 +342,15 @@ where
     /// [`Lock`]: enum.Lock.html
     /// [`Exclusive`]: enum.Lock.html#variant.Exclusive
     /// [`Shared`]: enum.Lock.html#variant.Shared
-    pub fn downgrade(&mut self) -> io::Result<()> {
-        if self.is_exclusive() {
-            unsafe {
-                raw_file_downgrade(&self.file, self.offset, self.len)?;
-            }
-            self.lock = Lock::Shared;
-        }
-        Ok(())
-    }
+    pub fn downgrade(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Deref for FileGuard<T>
@@ -359,9 +359,9 @@ where
 {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.file
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> DerefMut for FileGuard<T>

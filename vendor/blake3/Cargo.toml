@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 name = "blake3"
 version = "1.8.4"
@@ -21,7 +21,6 @@ authors = [
     "Jack O'Connor <oconnor663@gmail.com>",
     "Samuel Neves",
 ]
-build = "build.rs"
 autolib = false
 description = "the BLAKE3 hash function"
 documentation = "https://docs.rs/blake3"
@@ -63,7 +62,6 @@ zeroize = [
 
 [lib]
 name = "blake3"
-path = "src/lib.rs"
 
 [dependencies.arrayref]
 version = "0.3.5"

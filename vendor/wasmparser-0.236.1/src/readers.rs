@@ -38,28 +38,28 @@ pub trait FromReader<'a>: Sized {
 }
 
 impl<'a> FromReader<'a> for bool {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        match reader.read_u8()? {
-            0 => Ok(false),
-            1 => Ok(true),
-            _ => Err(BinaryReaderError::new(
-                "invalid boolean value",
-                reader.original_position() - 1,
-            )),
-        }
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> FromReader<'a> for u32 {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        reader.read_var_u32()
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'a> FromReader<'a> for &'a str {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        reader.read_string()
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'a, T, U> FromReader<'a> for (T, U)
@@ -67,9 +67,9 @@ where
     T: FromReader<'a>,
     U: FromReader<'a>,
 {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        Ok((reader.read()?, reader.read()?))
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 /// A generic structure for reading a section of a WebAssembly binary which has
@@ -98,19 +98,19 @@ impl<'a, T> SectionLimited<'a, T> {
     /// # Errors
     ///
     /// Returns an error if a 32-bit count couldn't be read from the `data`.
-    pub fn new(mut reader: BinaryReader<'a>) -> Result<Self> {
-        let count = reader.read_var_u32()?;
-        Ok(SectionLimited {
-            reader,
-            count,
-            _marker: marker::PhantomData,
-        })
-    }
+    pub fn new(mut reader: BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the count of total items within this section.
-    pub fn count(&self) -> u32 {
-        self.count
-    }
+    pub fn count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns whether the original byte offset of this section.
     pub fn original_position(&self) -> usize { unreachable!() 
@@ -119,30 +119,30 @@ impl<'a, T> SectionLimited<'a, T> {
 
     /// Returns the range, as byte offsets, of this section within the original
     /// wasm binary.
-    pub fn range(&self) -> Range<usize> {
-        self.reader.range()
-    }
+    pub fn range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     /// Returns an iterator which yields not only each item in this section but
     /// additionally the offset of each item within the section.
     pub fn into_iter_with_offsets(self) -> SectionLimitedIntoIterWithOffsets<'a, T>
     where
         T: FromReader<'a>,
-    {
-        SectionLimitedIntoIterWithOffsets {
-            iter: self.into_iter(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Clone for SectionLimited<'_, T> {
-    fn clone(&self) -> Self {
-        SectionLimited {
-            reader: self.reader.clone(),
-            count: self.count,
-            _marker: self._marker,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> fmt::Debug for SectionLimited<'_, T> {
@@ -161,13 +161,13 @@ where
     type Item = Result<T>;
     type IntoIter = SectionLimitedIntoIter<'a, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        SectionLimitedIntoIter {
-            remaining: self.count,
-            section: self,
-            end: false,
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A consuming iterator of a [`SectionLimited`].
@@ -193,25 +193,25 @@ where
 {
     type Item = Result<T>;
 
-    fn next(&mut self) -> Option<Result<T>> {
-        if self.end {
-            return None;
-        }
-        if self.remaining == 0 {
-            self.end = true;
-            if self.section.reader.eof() {
-                return None;
-            }
-            return Some(Err(BinaryReaderError::new(
-                "section size mismatch: unexpected data at the end of the section",
-                self.section.reader.original_position(),
-            )));
-        }
-        let result = self.section.reader.read();
-        self.end = result.is_err();
-        self.remaining -= 1;
-        Some(result)
-    }
+    fn next(&mut self) -> Option<Result<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
@@ -232,10 +232,10 @@ where
 {
     type Item = Result<(usize, T)>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let pos = self.iter.section.reader.original_position();
-        Some(self.iter.next()?.map(|item| (pos, item)))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 
     fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
@@ -269,12 +269,12 @@ pub struct Subsections<'a, T> {
 impl<'a, T> Subsections<'a, T> {
     /// Creates a new reader for the specified section contents starting at
     /// `offset` within the original wasm file.
-    pub fn new(reader: BinaryReader<'a>) -> Self {
-        Subsections {
-            reader,
-            _marker: marker::PhantomData,
-        }
-    }
+    pub fn new(reader: BinaryReader<'a>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether the original byte offset of this section.
     pub fn original_position(&self) -> usize { unreachable!() 
@@ -290,11 +290,11 @@ impl<'a, T> Subsections<'a, T> {
     fn read(&mut self) -> Result<T>
     where
         T: Subsection<'a>,
-    {
-        let subsection_id = self.reader.read_u7()?;
-        let reader = self.reader.read_reader()?;
-        T::from_reader(subsection_id, reader)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Clone for Subsections<'_, T> {
@@ -320,11 +320,11 @@ where
 {
     type Item = Result<T>;
 
-    fn next(&mut self) -> Option<Result<T>> {
-        if self.reader.eof() {
-            None
-        } else {
-            Some(self.read())
-        }
-    }
+    fn next(&mut self) -> Option<Result<T>> { unreachable!() 
+
+
+
+
+
+}
 }

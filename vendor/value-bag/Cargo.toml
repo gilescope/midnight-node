@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "value-bag"
 version = "1.12.0"
 authors = ["Ashley Mannix <ashleymannix@live.com.au>"]
-build = false
 exclude = [".github/*"]
 autolib = false
 description = "Anonymous structured values"
@@ -76,7 +75,6 @@ test = ["std"]
 
 [lib]
 name = "value_bag"
-path = "src/lib.rs"
 
 [dependencies.value-bag-serde1]
 version = "1.12.0"

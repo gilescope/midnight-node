@@ -79,29 +79,29 @@ where
     Wrapping<T>: Num + Neg<Output = Wrapping<T>>,
 {
     #[inline]
-    fn abs(&self) -> Self {
-        Wrapping(self.0.abs())
-    }
+    fn abs(&self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_sub(&self, other: &Self) -> Self {
-        Wrapping(self.0.abs_sub(&other.0))
-    }
+    fn abs_sub(&self, other: &Self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn signum(&self) -> Self {
-        Wrapping(self.0.signum())
-    }
+    fn signum(&self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn is_positive(&self) -> bool {
-        self.0.is_positive()
-    }
+    fn is_positive(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn is_negative(&self) -> bool {
-        self.0.is_negative()
-    }
+    fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 macro_rules! signed_float_impl {

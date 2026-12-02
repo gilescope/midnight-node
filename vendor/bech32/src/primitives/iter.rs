@@ -41,9 +41,9 @@ pub trait ByteIterExt: Sized + Iterator<Item = u8> {
     ///
     /// If the total number of bits is not a multiple of 5 we pad with 0s
     #[inline]
-    fn bytes_to_fes(mut self) -> BytesToFes<Self> {
-        BytesToFes { last_byte: self.next(), bit_offset: 0, iter: self }
-    }
+    fn bytes_to_fes(mut self) -> BytesToFes<Self> { unreachable!() 
+
+}
 }
 
 impl<I> ByteIterExt for I where I: Iterator<Item = u8> {}
@@ -61,9 +61,9 @@ pub trait Fe32IterExt: Sized + Iterator<Item = Fe32> {
 
     /// Adapts the Fe32 iterator to encode the field elements into a bech32 address.
     #[inline]
-    fn with_checksum<Ck: Checksum>(self, hrp: &Hrp) -> Encoder<'_, Self, Ck> {
-        Encoder::new(self, hrp)
-    }
+    fn with_checksum<Ck: Checksum>(self, hrp: &Hrp) -> Encoder<'_, Self, Ck> { unreachable!() 
+
+}
 }
 
 impl<I> Fe32IterExt for I where I: Iterator<Item = Fe32> {}
@@ -85,53 +85,53 @@ where
     type Item = Fe32;
 
     #[inline]
-    fn next(&mut self) -> Option<Fe32> {
-        use core::cmp::Ordering::*;
+    fn next(&mut self) -> Option<Fe32> { unreachable!() 
 
-        let bit_offset = {
-            let ret = self.bit_offset;
-            self.bit_offset = (self.bit_offset + 5) % 8;
-            ret
-        };
 
-        if let Some(last) = self.last_byte {
-            match bit_offset.cmp(&3) {
-                Less => Some(Fe32((last >> (3 - bit_offset)) & 0x1f)),
-                Equal => {
-                    self.last_byte = self.iter.next();
-                    Some(Fe32(last & 0x1f))
-                }
-                Greater => {
-                    self.last_byte = self.iter.next();
-                    let next = self.last_byte.unwrap_or(0);
-                    Some(Fe32(((last << (bit_offset - 3)) | (next >> (11 - bit_offset))) & 0x1f))
-                }
-            }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (min, max) = self.iter.size_hint();
-        let (min, max) = match self.last_byte {
-            // +1 because we set last_byte with call to `next`.
-            Some(_) => (min + 1, max.map(|max| max + 1)),
-            None => (min, max),
-        };
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        let min = bytes_len_to_fes_len(min);
-        let max = max.map(bytes_len_to_fes_len);
 
-        (min, max)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The number of fes encoded by n bytes, rounded up because we pad the fes.
-fn bytes_len_to_fes_len(bytes: usize) -> usize {
-    let bits = bytes * 8;
-    (bits + 4) / 5
+fn bytes_len_to_fes_len(bytes: usize) -> usize { unreachable!() 
+
+
 }
 
 impl<I> ExactSizeIterator for BytesToFes<I>
@@ -139,13 +139,13 @@ where
     I: Iterator<Item = u8> + ExactSizeIterator,
 {
     #[inline]
-    fn len(&self) -> usize {
-        let len = match self.last_byte {
-            Some(_) => self.iter.len() + 1,
-            None => self.iter.len(),
-        };
-        bytes_len_to_fes_len(len)
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Iterator adaptor that converts GF32 elements to bytes.
@@ -199,16 +199,16 @@ where
     }
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // If the total number of bits is not a multiple of 8, any trailing bits are dropped.
-        let fes_len_to_bytes_len = |n| n * 5 / 8;
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        let (fes_min, fes_max) = self.iter.size_hint();
-        // +1 because we set last_fe with call to `next`.
-        let min = fes_len_to_bytes_len(fes_min + 1);
-        let max = fes_max.map(|max| fes_len_to_bytes_len(max + 1));
-        (min, max)
-    }
+
+
+
+
+
+
+
+}
 }
 
 // If the total number of bits is not a multiple of 8, any trailing bits are dropped.
@@ -249,22 +249,22 @@ where
     /// Creates a new checksummed iterator which adapts a data iterator of field elements by
     /// appending a checksum.
     #[inline]
-    pub fn new(data: I) -> Checksummed<I, Ck> {
-        Checksummed {
-            iter: data,
-            checksum_remaining: Ck::CHECKSUM_LENGTH,
-            checksum_engine: checksum::Engine::new(),
-        }
-    }
+    pub fn new(data: I) -> Checksummed<I, Ck> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a new checksummed iterator which adapts a data iterator of field elements by
     /// first inputting the [`Hrp`] and then appending a checksum.
     #[inline]
-    pub fn new_hrp(hrp: Hrp, data: I) -> Checksummed<I, Ck> {
-        let mut ret = Self::new(data);
-        ret.checksum_engine.input_hrp(hrp);
-        ret
-    }
+    pub fn new_hrp(hrp: Hrp, data: I) -> Checksummed<I, Ck> { unreachable!() 
+
+
+
+}
 }
 
 impl<I, Ck> Iterator for Checksummed<I, Ck>
@@ -275,32 +275,32 @@ where
     type Item = Fe32;
 
     #[inline]
-    fn next(&mut self) -> Option<Fe32> {
-        match self.iter.next() {
-            Some(fe) => {
-                self.checksum_engine.input_fe(fe);
-                Some(fe)
-            }
-            None =>
-                if self.checksum_remaining == 0 {
-                    None
-                } else {
-                    if self.checksum_remaining == Ck::CHECKSUM_LENGTH {
-                        self.checksum_engine.input_target_residue();
-                    }
-                    self.checksum_remaining -= 1;
-                    Some(Fe32(self.checksum_engine.residue().unpack(self.checksum_remaining)))
-                },
-        }
-    }
+    fn next(&mut self) -> Option<Fe32> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let add = self.checksum_remaining;
-        let (min, max) = self.iter.size_hint();
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        (min + add, max.map(|max| max + add))
-    }
+
+
+
+}
 }
 
 #[cfg(test)]

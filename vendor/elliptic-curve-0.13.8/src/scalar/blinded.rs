@@ -31,21 +31,21 @@ where
     C: CurveArithmetic,
 {
     /// Create a new [`BlindedScalar`] from a scalar and a [`CryptoRngCore`].
-    pub fn new(scalar: Scalar<C>, rng: &mut impl CryptoRngCore) -> Self {
-        Self {
-            scalar,
-            mask: Scalar::<C>::random(rng),
-        }
-    }
+    pub fn new(scalar: Scalar<C>, rng: &mut impl CryptoRngCore) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C> AsRef<Scalar<C>> for BlindedScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn as_ref(&self) -> &Scalar<C> {
-        &self.scalar
-    }
+    fn as_ref(&self) -> &Scalar<C> { unreachable!() 
+
+}
 }
 
 impl<C> Invert for BlindedScalar<C>
@@ -54,21 +54,21 @@ where
 {
     type Output = CtOption<Scalar<C>>;
 
-    fn invert(&self) -> CtOption<Scalar<C>> {
-        // prevent side channel analysis of scalar inversion by pre-and-post-multiplying
-        // with the random masking scalar
-        (self.scalar * self.mask)
-            .invert_vartime()
-            .map(|s| s * self.mask)
-    }
+    fn invert(&self) -> CtOption<Scalar<C>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C> Drop for BlindedScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn drop(&mut self) {
-        self.scalar.zeroize();
-        self.mask.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+}
 }

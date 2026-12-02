@@ -69,68 +69,68 @@ use crate::{
 ///
 /// Errors if the input is not a supported type, or if the bytes are not the
 /// canonical encoding of a point of that type.
-pub fn from_bytes_offcircuit(val_t: &IrType, bytes: &[u8]) -> Result<IrValue, anyhow::Error> {
-    // The deprecated `FromBytes32` instruction should only work for the output
-    // types listed in `ir.rs`.
-    use IrValue::*;
+pub fn from_bytes_offcircuit(val_t: &IrType, bytes: &[u8]) -> Result<IrValue, anyhow::Error> { unreachable!() 
 
-    let decoded = match val_t {
-        IrType::Native => Ok(Native(Fr(from_le_bytes_with_reduction(bytes)))),
 
-        IrType::JubjubScalar => Ok(JubjubScalar(from_le_bytes_with_reduction(bytes))),
 
-        IrType::Secp256k1Base => Ok(Secp256k1Base(from_le_bytes_with_reduction(bytes))),
 
-        IrType::Secp256k1Scalar => Ok(Secp256k1Scalar(from_le_bytes_with_reduction(bytes))),
 
-        IrType::Secp256r1Base => Ok(Secp256r1Base(from_le_bytes_with_reduction(bytes))),
 
-        IrType::Secp256r1Scalar => Ok(Secp256r1Scalar(from_le_bytes_with_reduction(bytes))),
 
-        IrType::Curve25519Base => Ok(Curve25519Base(from_le_bytes_with_reduction(bytes))),
 
-        IrType::Curve25519Scalar => Ok(Curve25519Scalar(from_le_bytes_with_reduction(bytes))),
 
-        IrType::JubjubPoint => <&[u8; 32]>::try_from(bytes)
-            .ok()
-            .and_then(|b| Option::from(JubjubSubgroup::from_bytes(b)))
-            .map(JubjubPoint)
-            .ok_or_else(|| anyhow::anyhow!("Invalid {val_t:?} encoding")),
 
-        IrType::Secp256k1Point => <[u8; 33]>::try_from(bytes)
-            .ok()
-            .and_then(|b| Option::from(k256::K256::from_bytes(&b.into())))
-            .map(Secp256k1Point)
-            .ok_or_else(|| anyhow::anyhow!("Invalid {val_t:?} encoding")),
 
-        IrType::Secp256r1Point => <[u8; 33]>::try_from(bytes)
-            .ok()
-            .and_then(|b| Option::from(p256::P256::from_bytes(&b.into())))
-            .map(Secp256r1Point)
-            .ok_or_else(|| anyhow::anyhow!("Invalid {val_t:?} encoding")),
 
-        IrType::Curve25519Point => <&[u8; 32]>::try_from(bytes)
-            .ok()
-            .and_then(|b| Option::from(curve25519::Curve25519::from_bytes(b)))
-            .and_then(|p: curve25519::Curve25519| Curve25519Subgroup::from_edwards(p.0))
-            .map(Curve25519Point)
-            .ok_or_else(|| anyhow::anyhow!("Invalid {val_t:?} encoding")),
 
-        _ => Err(anyhow::anyhow!("Unsupported from_bytes for type {val_t:?}",)),
-    }?;
 
-    // Field elements are reduced from bytes of any length, but points must be
-    // given in canonical form.
-    if val_t.is_point() {
-        let re_encoded: Vec<u8> = to_bytes_offcircuit(&decoded)?.try_into()?;
-        if re_encoded != bytes {
-            return Err(anyhow::anyhow!(
-                "The bytes of type {val_t:?} are not in canonical form: {bytes:?}"
-            ));
-        }
-    }
 
-    Ok(decoded)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Builds (in-circuit) a value of the given type from a byte string.
@@ -169,153 +169,153 @@ pub fn from_bytes_incircuit(
     layouter: &mut impl Layouter<F>,
     val_t: &IrType,
     bytes: &[AssignedByte<F>],
-) -> Result<CircuitValue, plonk::Error> {
-    // The deprecated `FromBytes32` instruction should only work for the output
-    // types listed in `ir.rs`.
-    use CircuitValue::*;
+) -> Result<CircuitValue, plonk::Error> { unreachable!() 
 
-    // On an invalid encoding, the decoded (witnessed) point defaults to the
-    // generator instead of panicking; the circuit is then unsatisfiable.
-    let values: Value<Vec<u8>> = bytes.iter().map(|b| b.value()).collect();
 
-    match val_t {
-        IrType::Native => std_lib.assigned_from_le_bytes(layouter, bytes).map(Native),
 
-        IrType::JubjubScalar => {
-            let x = std_lib.biguint().from_le_bytes(layouter, bytes)?;
-            jubjub_scalar_from_biguint(std_lib, layouter, x).map(JubjubScalar)
-        }
 
-        IrType::Secp256k1Base => std_lib
-            .secp256k1()
-            .base_field_chip()
-            .assigned_from_le_bytes(layouter, bytes)
-            .map(Secp256k1Base),
 
-        IrType::Secp256k1Scalar => std_lib
-            .secp256k1()
-            .scalar_field_chip()
-            .assigned_from_le_bytes(layouter, bytes)
-            .map(Secp256k1Scalar),
 
-        IrType::Secp256r1Base => std_lib
-            .p256()
-            .base_field_chip()
-            .assigned_from_le_bytes(layouter, bytes)
-            .map(Secp256r1Base),
 
-        IrType::Secp256r1Scalar => std_lib
-            .p256()
-            .scalar_field_chip()
-            .assigned_from_le_bytes(layouter, bytes)
-            .map(Secp256r1Scalar),
 
-        IrType::Curve25519Base => std_lib
-            .curve25519()
-            .base_field_chip()
-            .assigned_from_le_bytes(layouter, bytes)
-            .map(Curve25519Base),
 
-        IrType::Curve25519Scalar => std_lib
-            .curve25519()
-            .scalar_field_chip()
-            .assigned_from_le_bytes(layouter, bytes)
-            .map(Curve25519Scalar),
 
-        IrType::JubjubPoint => {
-            let value = values.map(|v| {
-                <&[u8; 32]>::try_from(v.as_slice())
-                    .ok()
-                    .and_then(|b| Option::from(JubjubSubgroup::from_bytes(b)))
-                    .unwrap_or_else(JubjubSubgroup::generator)
-            });
-            let curve = std_lib.jubjub();
-            // `assign` constrains the point to the prime-order subgroup.
-            let p = curve.assign(layouter, value)?;
-            let (x, y) = (curve.x(layouter, &p)?, curve.y(layouter, &p)?);
-            let encoding = jubjub_compress_incircuit(std_lib, layouter, &x, &y)?;
-            assert_bytes_equal(std_lib, layouter, bytes, &encoding)?;
-            Ok(JubjubPoint(p))
-        }
 
-        IrType::Secp256k1Point => {
-            let value = values.map(|v| {
-                <[u8; 33]>::try_from(v.as_slice())
-                    .ok()
-                    .and_then(|b| Option::from(k256::K256::from_bytes(&b.into())))
-                    .unwrap_or_else(k256::K256::generator)
-            });
-            let curve = std_lib.secp256k1();
-            let p = curve.assign(layouter, value)?;
-            let is_id = curve.is_zero(layouter, &p)?;
-            // Replace the identity by the generator so `x`/`y` do not reject it;
-            // `sec1_compress_incircuit` zeroes the encoding when `is_id` is set.
-            let g = curve.assign_fixed(layouter, k256::K256::generator())?;
-            let q = curve.select(layouter, &is_id, &g, &p)?;
-            let (x, y) = (curve.x(layouter, &q)?, curve.y(layouter, &q)?);
-            let encoding = sec1_compress_incircuit(
-                std_lib,
-                layouter,
-                curve.base_field_chip(),
-                &is_id,
-                &x,
-                &y,
-            )?;
-            assert_bytes_equal(std_lib, layouter, bytes, &encoding)?;
-            Ok(Secp256k1Point(p))
-        }
 
-        IrType::Secp256r1Point => {
-            let value = values.map(|v| {
-                <[u8; 33]>::try_from(v.as_slice())
-                    .ok()
-                    .and_then(|b| Option::from(p256::P256::from_bytes(&b.into())))
-                    .unwrap_or_else(p256::P256::generator)
-            });
-            let curve = std_lib.p256();
-            let p = curve.assign(layouter, value)?;
-            let is_id = curve.is_zero(layouter, &p)?;
-            // Replace the identity by the generator so `x`/`y` do not reject it;
-            // `sec1_compress_incircuit` zeroes the encoding when `is_id` is set.
-            let g = curve.assign_fixed(layouter, p256::P256::generator())?;
-            let q = curve.select(layouter, &is_id, &g, &p)?;
-            let (x, y) = (curve.x(layouter, &q)?, curve.y(layouter, &q)?);
-            let encoding = sec1_compress_incircuit(
-                std_lib,
-                layouter,
-                curve.base_field_chip(),
-                &is_id,
-                &x,
-                &y,
-            )?;
-            assert_bytes_equal(std_lib, layouter, bytes, &encoding)?;
-            Ok(Secp256r1Point(p))
-        }
 
-        IrType::Curve25519Point => {
-            let bytes: &[AssignedByte<F>; 32] = bytes.try_into().map_err(|_| {
-                plonk::Error::Synthesis(format!(
-                    "from_bytes of {val_t:?} expects Bytes<32>, got Bytes<{}>",
-                    bytes.len()
-                ))
-            })?;
-            let value = values.map(|v| {
-                <&[u8; 32]>::try_from(v.as_slice())
-                    .ok()
-                    .and_then(|b| Option::from(curve25519::Curve25519::from_bytes(b)))
-                    .and_then(|p: curve25519::Curve25519| Curve25519Subgroup::from_edwards(p.0))
-                    .unwrap_or_else(Curve25519Subgroup::generator)
-            });
-            std_lib
-                .curve25519()
-                .from_canonical_compressed_bytes(layouter, bytes, value)
-                .map(Curve25519Point)
-        }
 
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported from_bytes for {val_t:?}",
-        ))),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Asserts that `a` and `b` are equal, erroring if their lengths differ.
@@ -324,26 +324,26 @@ fn assert_bytes_equal(
     layouter: &mut impl Layouter<F>,
     a: &[AssignedByte<F>],
     b: &[AssignedByte<F>],
-) -> Result<(), plonk::Error> {
-    if a.len() != b.len() {
-        return Err(plonk::Error::Synthesis(format!(
-            "expected Bytes<{}>, got Bytes<{}>",
-            b.len(),
-            a.len()
-        )));
-    }
-    a.iter()
-        .zip(b)
-        .try_for_each(|(a, b)| std_lib.assert_equal(layouter, a, b))
+) -> Result<(), plonk::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Builds a prime field element from the given bytes by interpreting them
 /// in little-endian as an integer. The integer can be bigger than field order.
-pub(crate) fn from_le_bytes_with_reduction<F: CircuitField>(bytes: &[u8]) -> F {
-    let (_, rem) = BigUint::from_bytes_le(bytes).div_rem_euclid(&F::modulus());
-    let mut rem_bytes = rem.to_bytes_le();
-    rem_bytes.resize(F::NUM_BYTES, 0);
-    F::from_bytes_le(&rem_bytes).unwrap()
+pub(crate) fn from_le_bytes_with_reduction<F: CircuitField>(bytes: &[u8]) -> F { unreachable!() 
+
+
+
+
 }
 
 #[cfg(test)]

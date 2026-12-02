@@ -51,9 +51,9 @@ use sp_runtime::{
 pub struct AuthorizeCall<T>(core::marker::PhantomData<T>);
 
 impl<T> AuthorizeCall<T> {
-	pub fn new() -> Self {
-		Self(Default::default())
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config + Send + Sync> TransactionExtension<T::RuntimeCall> for AuthorizeCall<T>

@@ -27,9 +27,9 @@ pub mod alias_method {
         _phantom: PhantomData<W>,
     }
     impl<W: Weight> WeightedIndex<W> {
-        pub fn new(_weights: Vec<W>) -> Result<Self, WeightedError> {
-            Err(WeightedError::NoItem)
-        }
+        pub fn new(_weights: Vec<W>) -> Result<Self, WeightedError> { unreachable!() 
+
+}
     }
 
     pub trait Weight {}

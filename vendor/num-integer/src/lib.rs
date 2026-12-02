@@ -89,14 +89,14 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
     /// assert_eq!((-1).div_ceil( &2), 0);
     /// assert_eq!((-1).div_ceil(&-2), 1);
     /// ~~~
-    fn div_ceil(&self, other: &Self) -> Self {
-        let (q, r) = self.div_mod_floor(other);
-        if r.is_zero() {
-            q
-        } else {
-            q + Self::one()
-        }
-    }
+    fn div_ceil(&self, other: &Self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Greatest Common Divisor (GCD).
     ///
@@ -135,9 +135,9 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
     /// assert_eq!(8.gcd_lcm(&9), (1, 72));
     /// ~~~
     #[inline]
-    fn gcd_lcm(&self, other: &Self) -> (Self, Self) {
-        (self.gcd(other), self.lcm(other))
-    }
+    fn gcd_lcm(&self, other: &Self) -> (Self, Self) { unreachable!() 
+
+}
 
     /// Greatest common divisor and Bézout coefficients.
     ///
@@ -159,53 +159,53 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
     fn extended_gcd(&self, other: &Self) -> ExtendedGcd<Self>
     where
         Self: Clone,
-    {
-        let mut s = (Self::zero(), Self::one());
-        let mut t = (Self::one(), Self::zero());
-        let mut r = (other.clone(), self.clone());
+    { unreachable!() 
 
-        while !r.0.is_zero() {
-            let q = r.1.clone() / r.0.clone();
-            let f = |mut r: (Self, Self)| {
-                mem::swap(&mut r.0, &mut r.1);
-                r.0 = r.0 - q.clone() * r.1.clone();
-                r
-            };
-            r = f(r);
-            s = f(s);
-            t = f(t);
-        }
 
-        if r.1 >= Self::zero() {
-            ExtendedGcd {
-                gcd: r.1,
-                x: s.1,
-                y: t.1,
-            }
-        } else {
-            ExtendedGcd {
-                gcd: Self::zero() - r.1,
-                x: Self::zero() - s.1,
-                y: Self::zero() - t.1,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Greatest common divisor, least common multiple, and Bézout coefficients.
     #[inline]
     fn extended_gcd_lcm(&self, other: &Self) -> (ExtendedGcd<Self>, Self)
     where
         Self: Clone + Signed,
-    {
-        (self.extended_gcd(other), self.lcm(other))
-    }
+    { unreachable!() 
+
+}
 
     /// Deprecated, use `is_multiple_of` instead.
     #[deprecated(note = "Please use is_multiple_of instead")]
     #[inline]
-    fn divides(&self, other: &Self) -> bool {
-        self.is_multiple_of(other)
-    }
+    fn divides(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if `self` is a multiple of `other`.
     ///
@@ -276,9 +276,9 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
     /// assert_eq!((-1).div_mod_floor( &2), (-1,  1));
     /// assert_eq!((-1).div_mod_floor(&-2), ( 0, -1));
     /// ~~~
-    fn div_mod_floor(&self, other: &Self) -> (Self, Self) {
-        (self.div_floor(other), self.mod_floor(other))
-    }
+    fn div_mod_floor(&self, other: &Self) -> (Self, Self) { unreachable!() 
+
+}
 
     /// Rounds up to nearest multiple of argument.
     ///
@@ -303,15 +303,15 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
     fn next_multiple_of(&self, other: &Self) -> Self
     where
         Self: Clone,
-    {
-        let m = self.mod_floor(other);
-        self.clone()
-            + if m.is_zero() {
-                Self::zero()
-            } else {
-                other.clone() - m
-            }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Rounds down to nearest multiple of argument.
     ///
@@ -336,9 +336,9 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
     fn prev_multiple_of(&self, other: &Self) -> Self
     where
         Self: Clone,
-    {
-        self.clone() - self.mod_floor(other)
-    }
+    { unreachable!() 
+
+}
 
     /// Decrements self by one.
     ///
@@ -353,9 +353,9 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
     fn dec(&mut self)
     where
         Self: Clone,
-    {
-        *self = self.clone() - Self::one()
-    }
+    { unreachable!() 
+
+}
 
     /// Increments self by one.
     ///
@@ -370,9 +370,9 @@ pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
     fn inc(&mut self)
     where
         Self: Clone,
-    {
-        *self = self.clone() + Self::one()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Greatest common divisor and Bézout coefficients
@@ -390,28 +390,28 @@ pub struct ExtendedGcd<A> {
 
 /// Simultaneous integer division and modulus
 #[inline]
-pub fn div_rem<T: Integer>(x: T, y: T) -> (T, T) {
-    x.div_rem(&y)
+pub fn div_rem<T: Integer>(x: T, y: T) -> (T, T) { unreachable!() 
+
 }
 /// Floored integer division
 #[inline]
-pub fn div_floor<T: Integer>(x: T, y: T) -> T {
-    x.div_floor(&y)
+pub fn div_floor<T: Integer>(x: T, y: T) -> T { unreachable!() 
+
 }
 /// Floored integer modulus
 #[inline]
-pub fn mod_floor<T: Integer>(x: T, y: T) -> T {
-    x.mod_floor(&y)
+pub fn mod_floor<T: Integer>(x: T, y: T) -> T { unreachable!() 
+
 }
 /// Simultaneous floored integer division and modulus
 #[inline]
-pub fn div_mod_floor<T: Integer>(x: T, y: T) -> (T, T) {
-    x.div_mod_floor(&y)
+pub fn div_mod_floor<T: Integer>(x: T, y: T) -> (T, T) { unreachable!() 
+
 }
 /// Ceiled integer division
 #[inline]
-pub fn div_ceil<T: Integer>(x: T, y: T) -> T {
-    x.div_ceil(&y)
+pub fn div_ceil<T: Integer>(x: T, y: T) -> T { unreachable!() 
+
 }
 
 /// Calculates the Greatest Common Divisor (GCD) of the number and `other`. The
@@ -1085,13 +1085,13 @@ where
     /// i64  | 66
     ///
     /// For larger n, `T` should be a bigint type.
-    pub fn new(n: T) -> IterBinomial<T> {
-        IterBinomial {
-            k: T::zero(),
-            a: T::one(),
-            n,
-        }
-    }
+    pub fn new(n: T) -> IterBinomial<T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Iterator for IterBinomial<T>
@@ -1100,31 +1100,31 @@ where
 {
     type Item = T;
 
-    fn next(&mut self) -> Option<T> {
-        if self.k > self.n {
-            return None;
-        }
-        self.a = if !self.k.is_zero() {
-            multiply_and_divide(
-                self.a.clone(),
-                self.n.clone() - self.k.clone() + T::one(),
-                self.k.clone(),
-            )
-        } else {
-            T::one()
-        };
-        self.k = self.k.clone() + T::one();
-        Some(self.a.clone())
-    }
+    fn next(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Calculate r * a / b, avoiding overflows and fractions.
 ///
 /// Assumes that b divides r * a evenly.
-fn multiply_and_divide<T: Integer + Clone>(r: T, a: T, b: T) -> T {
-    // See http://blog.plover.com/math/choose-2.html for the idea.
-    let g = gcd(r.clone(), b.clone());
-    r / g.clone() * (a / (b / g))
+fn multiply_and_divide<T: Integer + Clone>(r: T, a: T, b: T) -> T { unreachable!() 
+
+
+
 }
 
 /// Calculate the binomial coefficient.
@@ -1145,39 +1145,39 @@ fn multiply_and_divide<T: Integer + Clone>(r: T, a: T, b: T) -> T {
 /// i64  | 66
 ///
 /// For larger n, consider using a bigint type for `T`.
-pub fn binomial<T: Integer + Clone>(mut n: T, k: T) -> T {
-    // See http://blog.plover.com/math/choose.html for the idea.
-    if k > n {
-        return T::zero();
-    }
-    if k > n.clone() - k.clone() {
-        return binomial(n.clone(), n - k);
-    }
-    let mut r = T::one();
-    let mut d = T::one();
-    loop {
-        if d > k {
-            break;
-        }
-        r = multiply_and_divide(r, n.clone(), d.clone());
-        n = n - T::one();
-        d = d + T::one();
-    }
-    r
+pub fn binomial<T: Integer + Clone>(mut n: T, k: T) -> T { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Calculate the multinomial coefficient.
 pub fn multinomial<T: Integer + Clone>(k: &[T]) -> T
 where
     for<'a> T: Add<&'a T, Output = T>,
-{
-    let mut r = T::one();
-    let mut p = T::zero();
-    for i in k {
-        p = p + i;
-        r = r * binomial(p.clone(), i.clone());
-    }
-    r
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[test]

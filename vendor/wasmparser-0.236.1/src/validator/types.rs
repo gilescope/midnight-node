@@ -118,36 +118,36 @@ fn assert_core_type_id_small() {
 impl TypeIdentifier for CoreTypeId {
     type Data = SubType;
 
-    fn from_index(index: u32) -> Self {
-        CoreTypeId { index }
-    }
+    fn from_index(index: u32) -> Self { unreachable!() 
 
-    fn list(types: &TypeList) -> &SnapshotList<Self::Data> {
-        &types.core_types
-    }
+}
+
+    fn list(types: &TypeList) -> &SnapshotList<Self::Data> { unreachable!() 
+
+}
 
     fn list_mut(types: &mut TypeList) -> &mut SnapshotList<Self::Data> { unreachable!() 
 
 }
 
-    fn index(&self) -> usize {
-        usize::try_from(self.index).unwrap()
-    }
+    fn index(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl TypeData for SubType {
     type Id = CoreTypeId;
     const IS_CORE_SUB_TYPE: bool = true;
-    fn type_info(&self, _types: &TypeList) -> TypeInfo {
-        // TODO(#1036): calculate actual size for func, array, struct.
-        let size = 1 + match &self.composite_type.inner {
-            CompositeInnerType::Func(ty) => 1 + (ty.params().len() + ty.results().len()) as u32,
-            CompositeInnerType::Array(_) => 2,
-            CompositeInnerType::Struct(ty) => 1 + 2 * ty.fields.len() as u32,
-            CompositeInnerType::Cont(_) => 1,
-        };
-        TypeInfo::core(size)
-    }
+    fn type_info(&self, _types: &TypeList) -> TypeInfo { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 define_type_id!(
@@ -198,27 +198,27 @@ impl TypeInfo {
     ///
     /// Defaults to size 1 to ensure that this consumes space in the final type
     /// structure.
-    pub(crate) fn new() -> TypeInfo {
-        TypeInfo::_new(1, false)
-    }
+    pub(crate) fn new() -> TypeInfo { unreachable!() 
+
+}
 
     /// Creates a new blank set of information about a leaf "borrow" type which
     /// has size 1.
     #[cfg(feature = "component-model")]
-    pub(crate) fn borrow() -> TypeInfo {
-        TypeInfo::_new(1, true)
-    }
+    pub(crate) fn borrow() -> TypeInfo { unreachable!() 
+
+}
 
     /// Creates type information corresponding to a core type of the `size`
     /// specified, meaning no borrows are contained within.
-    pub(crate) fn core(size: u32) -> TypeInfo {
-        TypeInfo::_new(size, false)
-    }
+    pub(crate) fn core(size: u32) -> TypeInfo { unreachable!() 
 
-    fn _new(size: u32, contains_borrow: bool) -> TypeInfo {
-        assert!(size < (1 << 24));
-        TypeInfo(size | ((contains_borrow as u32) << 31))
-    }
+}
+
+    fn _new(size: u32, contains_borrow: bool) -> TypeInfo { unreachable!() 
+
+
+}
 
     /// Combines another set of type information into this one, for example if
     /// this is a record which has `other` as a field.
@@ -229,22 +229,22 @@ impl TypeInfo {
     /// Returns an error if the type size would exceed this crate's static limit
     /// of a type size.
     #[cfg(feature = "component-model")]
-    pub(crate) fn combine(&mut self, other: TypeInfo, offset: usize) -> Result<()> {
-        *self = TypeInfo::_new(
-            super::combine_type_sizes(self.size(), other.size(), offset)?,
-            self.contains_borrow() || other.contains_borrow(),
-        );
-        Ok(())
-    }
+    pub(crate) fn combine(&mut self, other: TypeInfo, offset: usize) -> Result<()> { unreachable!() 
 
-    pub(crate) fn size(&self) -> u32 {
-        self.0 & 0xffffff
-    }
+
+
+
+
+}
+
+    pub(crate) fn size(&self) -> u32 { unreachable!() 
+
+}
 
     #[cfg(feature = "component-model")]
-    pub(crate) fn contains_borrow(&self) -> bool {
-        (self.0 >> 31) != 0
-    }
+    pub(crate) fn contains_borrow(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// The entity type for imports and exports of a module.
@@ -264,22 +264,22 @@ pub enum EntityType {
 
 impl EntityType {
     #[cfg(feature = "component-model")]
-    pub(crate) fn desc(&self) -> &'static str {
-        match self {
-            Self::Func(_) => "func",
-            Self::Table(_) => "table",
-            Self::Memory(_) => "memory",
-            Self::Global(_) => "global",
-            Self::Tag(_) => "tag",
-        }
-    }
+    pub(crate) fn desc(&self) -> &'static str { unreachable!() 
 
-    pub(crate) fn info(&self, types: &TypeList) -> TypeInfo {
-        match self {
-            Self::Func(id) | Self::Tag(id) => types[*id].type_info(types),
-            Self::Table(_) | Self::Memory(_) | Self::Global(_) => TypeInfo::new(),
-        }
-    }
+
+
+
+
+
+
+}
+
+    pub(crate) fn info(&self, types: &TypeList) -> TypeInfo { unreachable!() 
+
+
+
+
+}
 }
 
 #[allow(clippy::large_enum_variant)]
@@ -316,32 +316,32 @@ pub struct TypesRef<'a> {
 }
 
 impl<'a> TypesRef<'a> {
-    pub(crate) fn from_module(id: ValidatorId, types: &'a TypeList, module: &'a Module) -> Self {
-        Self {
-            id,
-            list: types,
-            kind: TypesRefKind::Module(module),
-        }
-    }
+    pub(crate) fn from_module(id: ValidatorId, types: &'a TypeList, module: &'a Module) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "component-model")]
     pub(crate) fn from_component(
         id: ValidatorId,
         types: &'a TypeList,
         component: &'a ComponentState,
-    ) -> Self {
-        Self {
-            id,
-            list: types,
-            kind: TypesRefKind::Component(component),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the id of the validator that these types are associated with.
     #[inline]
-    pub fn id(&self) -> ValidatorId {
-        self.id
-    }
+    pub fn id(&self) -> ValidatorId { unreachable!() 
+
+}
 
     /// Gets a type based on its type id.
     ///
@@ -354,9 +354,9 @@ impl<'a> TypesRef<'a> {
 }
 
     /// Get the id of the rec group that the given type id was defined within.
-    pub fn rec_group_id_of(&self, id: CoreTypeId) -> RecGroupId {
-        self.list.rec_group_id_of(id)
-    }
+    pub fn rec_group_id_of(&self, id: CoreTypeId) -> RecGroupId { unreachable!() 
+
+}
 
     /// Get the types within a rec group.
     pub fn rec_group_elements(&self, id: RecGroupId) -> impl ExactSizeIterator<Item = CoreTypeId> {
@@ -379,25 +379,25 @@ impl<'a> TypesRef<'a> {
     /// # Panics
     ///
     /// This will panic if the `index` provided is out of bounds.
-    pub fn core_type_at_in_module(&self, index: u32) -> CoreTypeId {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.types[index as usize].into(),
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(_) => panic!("use `core_type_at_in_component` instead"),
-        }
-    }
+    pub fn core_type_at_in_module(&self, index: u32) -> CoreTypeId { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the number of core types defined so far.
     ///
     /// Note that this is only for core modules, for components you should use
     /// [`TypesRef::core_type_count_in_component`] instead.
-    pub fn core_type_count_in_module(&self) -> u32 {
-        match &self.kind {
-            TypesRefKind::Module(module) => module.types.len() as u32,
-            #[cfg(feature = "component-model")]
-            TypesRefKind::Component(_) => 0,
-        }
-    }
+    pub fn core_type_count_in_module(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the type of a table at the given table index.
     ///
@@ -618,32 +618,32 @@ where
 {
     type Output = T::Data;
 
-    fn index(&self, index: T) -> &Self::Output {
-        &self.list[index]
-    }
+    fn index(&self, index: T) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl Types {
-    pub(crate) fn from_module(id: ValidatorId, types: TypeList, module: Arc<Module>) -> Self {
-        Self {
-            id,
-            list: types,
-            kind: TypesKind::Module(module),
-        }
-    }
+    pub(crate) fn from_module(id: ValidatorId, types: TypeList, module: Arc<Module>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "component-model")]
     pub(crate) fn from_component(
         id: ValidatorId,
         types: TypeList,
         component: ComponentState,
-    ) -> Self {
-        Self {
-            id,
-            list: types,
-            kind: TypesKind::Component(component),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Return a [`TypesRef`] through which types can be inspected.
     pub fn as_ref(&self) -> TypesRef<'_> { unreachable!() 
@@ -712,41 +712,41 @@ struct Snapshot<T> {
 
 impl<T> SnapshotList<T> {
     /// Same as `<&[T]>::get`
-    pub(crate) fn get(&self, index: usize) -> Option<&T> {
-        // Check to see if this index falls on our local list
-        if index >= self.snapshots_total {
-            return self.cur.get(index - self.snapshots_total);
-        }
-        // ... and failing that we do a binary search to figure out which bucket
-        // it's in. Note the `i-1` in the `Err` case because if we don't find an
-        // exact match the type is located in the previous bucket.
-        let i = match self
-            .snapshots
-            .binary_search_by_key(&index, |snapshot| snapshot.prior_types)
-        {
-            Ok(i) => i,
-            Err(i) => i - 1,
-        };
-        let snapshot = &self.snapshots[i];
-        Some(&snapshot.items[index - snapshot.prior_types])
-    }
+    pub(crate) fn get(&self, index: usize) -> Option<&T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Same as `Vec::push`
-    pub(crate) fn push(&mut self, val: T) {
-        self.cur.push(val);
-    }
+    pub(crate) fn push(&mut self, val: T) { unreachable!() 
+
+}
 
     /// Same as `<[T]>::len`
-    pub(crate) fn len(&self) -> usize {
-        self.cur.len() + self.snapshots_total
-    }
+    pub(crate) fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Same as `Vec::truncate` but can only truncate uncommitted elements.
     #[cfg(feature = "component-model")]
-    pub(crate) fn truncate(&mut self, len: usize) {
-        assert!(len >= self.snapshots_total);
-        self.cur.truncate(len - self.snapshots_total);
-    }
+    pub(crate) fn truncate(&mut self, len: usize) { unreachable!() 
+
+
+}
 
     /// Commits previously pushed types into this snapshot vector, and returns a
     /// clone of this list.
@@ -754,41 +754,41 @@ impl<T> SnapshotList<T> {
     /// The returned `SnapshotList` can be used to access all the same types as
     /// this list itself. This list also is not changed (from an external
     /// perspective) and can continue to access all the same types.
-    pub(crate) fn commit(&mut self) -> SnapshotList<T> {
-        // If the current chunk has new elements, commit them in to an
-        // `Arc`-wrapped vector in the snapshots list. Note the `shrink_to_fit`
-        // ahead of time to hopefully keep memory usage lower than it would
-        // otherwise be.
-        let len = self.cur.len();
-        if len > 0 {
-            self.cur.shrink_to_fit();
-            self.snapshots.push(Arc::new(Snapshot {
-                prior_types: self.snapshots_total,
-                items: mem::take(&mut self.cur),
-            }));
-            self.snapshots_total += len;
-        }
-        SnapshotList {
-            snapshots: self.snapshots.clone(),
-            snapshots_total: self.snapshots_total,
-            cur: Vec::new(),
-        }
-    }
+    pub(crate) fn commit(&mut self) -> SnapshotList<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Index<usize> for SnapshotList<T> {
     type Output = T;
 
     #[inline]
-    fn index(&self, index: usize) -> &T {
-        match self.get(index) {
-            Some(x) => x,
-            None => panic!(
-                "out-of-bounds indexing into `SnapshotList`: index is {index}, but length is {}",
-                self.len()
-            ),
-        }
-    }
+    fn index(&self, index: usize) -> &T { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T, U> Index<U> for SnapshotList<T>
@@ -798,19 +798,19 @@ where
     type Output = T;
 
     #[inline]
-    fn index(&self, id: U) -> &T {
-        self.get(id.index()).unwrap()
-    }
+    fn index(&self, id: U) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> Default for SnapshotList<T> {
-    fn default() -> SnapshotList<T> {
-        SnapshotList {
-            snapshots: Vec::new(),
-            snapshots_total: 0,
-            cur: Vec::new(),
-        }
-    }
+    fn default() -> SnapshotList<T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A snapshot list of types.
@@ -858,19 +858,19 @@ impl TypeList {
     pub fn get<T>(&self, id: T) -> Option<&T::Data>
     where
         T: TypeIdentifier,
-    {
-        T::list(self).get(id.index())
-    }
+    { unreachable!() 
+
+}
 
     pub fn push<T>(&mut self, ty: T) -> T::Id
     where
         T: TypeData,
-    {
-        let index = u32::try_from(T::Id::list(self).len()).unwrap();
-        let id = T::Id::from_index(index);
-        T::Id::list_mut(self).push(ty);
-        id
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Intern the given recursion group (that has already been canonicalized)
     /// and return its associated id and whether this was a new recursion group
@@ -887,82 +887,82 @@ impl TypeList {
         &mut self,
         needs_type_canonicalization: bool,
         mut rec_group: RecGroup,
-    ) -> (bool, RecGroupId) {
-        let rec_group_id = self.rec_group_elements.len();
-        let rec_group_id = u32::try_from(rec_group_id).unwrap();
-        let rec_group_id = RecGroupId::from_index(rec_group_id);
+    ) -> (bool, RecGroupId) { unreachable!() 
 
-        if needs_type_canonicalization {
-            let canonical_rec_groups = self
-                .canonical_rec_groups
-                .as_mut()
-                .expect("cannot intern into a committed list");
-            let entry = match canonical_rec_groups.entry(rec_group) {
-                Entry::Occupied(e) => return (false, *e.get()),
-                Entry::Vacant(e) => e,
-            };
-            rec_group = entry.key().clone();
-            entry.insert(rec_group_id);
-        }
 
-        let start = self.core_types.len();
-        let start = u32::try_from(start).unwrap();
-        let start = CoreTypeId::from_index(start);
 
-        for mut ty in rec_group.into_types() {
-            debug_assert_eq!(self.core_types.len(), self.core_type_to_supertype.len());
-            debug_assert_eq!(self.core_types.len(), self.core_type_to_rec_group.len());
 
-            self.core_type_to_supertype
-                .push(ty.supertype_idx.and_then(|idx| match idx.unpack() {
-                    UnpackedIndex::RecGroup(offset) => {
-                        Some(CoreTypeId::from_index(start.index + offset))
-                    }
-                    UnpackedIndex::Id(id) => Some(id),
-                    // Only invalid wasm has this, at this point, so defer the
-                    // error to later.
-                    UnpackedIndex::Module(_) => None,
-                }));
-            ty.remap_indices(&mut |index| {
-                // Note that `UnpackedIndex::Id` is unmodified and
-                // `UnpackedIndex::Module` means that this is invalid wasm which
-                // will get an error returned later.
-                if let UnpackedIndex::RecGroup(offset) = index.unpack() {
-                    *index = UnpackedIndex::Id(CoreTypeId::from_index(start.index + offset))
-                        .pack()
-                        .unwrap();
-                }
-                Ok(())
-            })
-            .expect("cannot fail");
-            self.core_types.push(ty);
-            self.core_type_to_rec_group.push(rec_group_id);
-        }
 
-        let end = self.core_types.len();
-        let end = u32::try_from(end).unwrap();
-        let end = CoreTypeId::from_index(end);
 
-        let range = start..end;
 
-        self.rec_group_elements.push(range.clone());
 
-        return (true, rec_group_id);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Helper for interning a sub type as a rec group; see
     /// [`Self::intern_canonical_rec_group`].
-    pub fn intern_sub_type(&mut self, sub_ty: SubType, offset: usize) -> CoreTypeId {
-        let (_is_new, group_id) =
-            self.intern_canonical_rec_group(true, RecGroup::implicit(offset, sub_ty));
-        self[group_id].start
-    }
+    pub fn intern_sub_type(&mut self, sub_ty: SubType, offset: usize) -> CoreTypeId { unreachable!() 
+
+
+
+}
 
     /// Helper for interning a function type as a rec group; see
     /// [`Self::intern_sub_type`].
-    pub fn intern_func_type(&mut self, ty: FuncType, offset: usize) -> CoreTypeId {
-        self.intern_sub_type(SubType::func(ty, false), offset)
-    }
+    pub fn intern_func_type(&mut self, ty: FuncType, offset: usize) -> CoreTypeId { unreachable!() 
+
+}
 
     /// Get the `CoreTypeId` for a local index into a rec group.
     pub fn rec_group_local_id(
@@ -970,54 +970,54 @@ impl TypeList {
         rec_group: RecGroupId,
         index: u32,
         offset: usize,
-    ) -> Result<CoreTypeId> {
-        let elems = &self[rec_group];
-        let len = elems.end.index() - elems.start.index();
-        let len = u32::try_from(len).unwrap();
-        if index < len {
-            let id = u32::try_from(elems.start.index()).unwrap() + index;
-            let id = CoreTypeId::from_index(id);
-            Ok(id)
-        } else {
-            bail!(
-                offset,
-                "unknown type {index}: type index out of rec group bounds"
-            )
-        }
-    }
+    ) -> Result<CoreTypeId> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the id of the rec group that the given type id was defined within.
-    pub fn rec_group_id_of(&self, id: CoreTypeId) -> RecGroupId {
-        self.core_type_to_rec_group[id.index()]
-    }
+    pub fn rec_group_id_of(&self, id: CoreTypeId) -> RecGroupId { unreachable!() 
+
+}
 
     /// Get the super type of the given type id, if any.
-    pub fn supertype_of(&self, id: CoreTypeId) -> Option<CoreTypeId> {
-        self.core_type_to_supertype[id.index()]
-    }
+    pub fn supertype_of(&self, id: CoreTypeId) -> Option<CoreTypeId> { unreachable!() 
+
+}
 
     /// Get the subtyping depth of the given type. A type without any supertype
     /// has depth 0.
-    pub fn get_subtyping_depth(&self, id: CoreTypeId) -> u8 {
-        let depth = self
-            .core_type_to_depth
-            .as_ref()
-            .expect("cannot get subtype depth from a committed list")[&id];
-        debug_assert!(usize::from(depth) <= crate::limits::MAX_WASM_SUBTYPING_DEPTH);
-        depth
-    }
+    pub fn get_subtyping_depth(&self, id: CoreTypeId) -> u8 { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set the subtyping depth of the given type. This may only be done once
     /// per type.
-    pub fn set_subtyping_depth(&mut self, id: CoreTypeId, depth: u8) {
-        debug_assert!(usize::from(depth) <= crate::limits::MAX_WASM_SUBTYPING_DEPTH);
-        let map = self
-            .core_type_to_depth
-            .as_mut()
-            .expect("cannot set a subtype depth in a committed list");
-        debug_assert!(!map.contains_key(&id));
-        map.insert(id, depth);
-    }
+    pub fn set_subtyping_depth(&mut self, id: CoreTypeId, depth: u8) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get the `CoreTypeId` for a canonicalized `PackedIndex`.
     ///
@@ -1039,51 +1039,51 @@ impl TypeList {
         rec_group: RecGroupId,
         index: UnpackedIndex,
         offset: usize,
-    ) -> Result<CoreTypeId> {
-        match index {
-            UnpackedIndex::Module(_) => panic!("not canonicalized"),
-            UnpackedIndex::Id(id) => Ok(id),
-            UnpackedIndex::RecGroup(idx) => self.rec_group_local_id(rec_group, idx, offset),
-        }
-    }
+    ) -> Result<CoreTypeId> { unreachable!() 
+
+
+
+
+
+}
 
     /// Does `a` structurally match `b`?
-    pub fn matches(&self, a: CoreTypeId, b: CoreTypeId) -> bool {
-        let a = WithRecGroup::new(self, a);
-        let a = WithRecGroup::map(a, |a| &self[a]);
+    pub fn matches(&self, a: CoreTypeId, b: CoreTypeId) -> bool { unreachable!() 
 
-        let b = WithRecGroup::new(self, b);
-        let b = WithRecGroup::map(b, |b| &self[b]);
 
-        Matches::matches(self, a, b)
-    }
+
+
+
+
+
+}
 
     /// Is `a == b` or was `a` declared (potentially transitively) to be a
     /// subtype of `b`?
-    pub fn id_is_subtype(&self, mut a: CoreTypeId, b: CoreTypeId) -> bool {
-        loop {
-            if a == b {
-                return true;
-            }
+    pub fn id_is_subtype(&self, mut a: CoreTypeId, b: CoreTypeId) -> bool { unreachable!() 
 
-            // TODO: maintain supertype vectors and implement this check in O(1)
-            // instead of O(n) time.
-            a = match self.supertype_of(a) {
-                Some(a) => a,
-                None => return false,
-            };
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `id_is_subtype` but for `RefType`s.
     ///
     /// Both `a` and `b` must be canonicalized already.
-    pub fn reftype_is_subtype(&self, a: RefType, b: RefType) -> bool {
-        // NB: Don't need `RecGroupId`s since we are calling from outside of the
-        // rec group, and so any `PackedIndex`es we encounter have already been
-        // canonicalized to `CoreTypeId`s directly.
-        self.reftype_is_subtype_impl(a, None, b, None)
-    }
+    pub fn reftype_is_subtype(&self, a: RefType, b: RefType) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Implementation of `RefType` and `HeapType` subtyping.
     ///
@@ -1096,165 +1096,165 @@ impl TypeList {
         a_group: Option<RecGroupId>,
         b: RefType,
         b_group: Option<RecGroupId>,
-    ) -> bool {
-        if a == b && a_group == b_group {
-            return true;
-        }
+    ) -> bool { unreachable!() 
 
-        if a.is_nullable() && !b.is_nullable() {
-            return false;
-        }
 
-        let core_type_id = |group: Option<RecGroupId>, index: UnpackedIndex| -> CoreTypeId {
-            if let Some(id) = index.as_core_type_id() {
-                id
-            } else {
-                self.at_canonicalized_unpacked_index(group.unwrap(), index, usize::MAX)
-                    .expect("type references are checked during canonicalization")
-            }
-        };
 
-        let subtype = |group, index| -> &SubType {
-            let id = core_type_id(group, index);
-            &self[id]
-        };
 
-        use AbstractHeapType::*;
-        use CompositeInnerType as CT;
-        use HeapType as HT;
-        match (a.heap_type(), b.heap_type()) {
-            (a, b) if a == b => true,
 
-            (
-                HT::Abstract {
-                    shared: a_shared,
-                    ty: a_ty,
-                },
-                HT::Abstract {
-                    shared: b_shared,
-                    ty: b_ty,
-                },
-            ) => a_shared == b_shared && a_ty.is_subtype_of(b_ty),
 
-            (HT::Concrete(a), HT::Abstract { shared, ty }) => {
-                let a_ty = &subtype(a_group, a).composite_type;
-                if a_ty.shared != shared {
-                    return false;
-                }
-                match ty {
-                    Any | Eq => matches!(a_ty.inner, CT::Array(_) | CT::Struct(_)),
-                    Struct => matches!(a_ty.inner, CT::Struct(_)),
-                    Array => matches!(a_ty.inner, CT::Array(_)),
-                    Func => matches!(a_ty.inner, CT::Func(_)),
-                    Cont => matches!(a_ty.inner, CT::Cont(_)),
-                    // Nothing else matches. (Avoid full wildcard matches so
-                    // that adding/modifying variants is easier in the future.)
-                    Extern | Exn | I31 | None | NoFunc | NoExtern | NoExn | NoCont => false,
-                }
-            }
 
-            (HT::Abstract { shared, ty }, HT::Concrete(b)) => {
-                let b_ty = &subtype(b_group, b).composite_type;
-                if shared != b_ty.shared {
-                    return false;
-                }
-                match ty {
-                    None => matches!(b_ty.inner, CT::Array(_) | CT::Struct(_)),
-                    NoFunc => matches!(b_ty.inner, CT::Func(_)),
-                    NoCont => matches!(b_ty.inner, CT::Cont(_)),
-                    // Nothing else matches. (Avoid full wildcard matches so
-                    // that adding/modifying variants is easier in the future.)
-                    Cont | Func | Extern | Exn | Any | Eq | Array | I31 | Struct | NoExtern
-                    | NoExn => false,
-                }
-            }
 
-            (HT::Concrete(a), HT::Concrete(b)) => {
-                self.id_is_subtype(core_type_id(a_group, a), core_type_id(b_group, b))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Like `id_is_subtype` but for `RefType`s.
     ///
     /// Both `a` and `b` must be canonicalized already.
-    pub fn valtype_is_subtype(&self, a: ValType, b: ValType) -> bool {
-        match (a, b) {
-            (a, b) if a == b => true,
-            (ValType::Ref(a), ValType::Ref(b)) => self.reftype_is_subtype(a, b),
-            (ValType::Ref(_), _)
-            | (ValType::I32, _)
-            | (ValType::I64, _)
-            | (ValType::F32, _)
-            | (ValType::F64, _)
-            | (ValType::V128, _) => false,
-        }
-    }
+    pub fn valtype_is_subtype(&self, a: ValType, b: ValType) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Is `ty` shared?
-    pub fn valtype_is_shared(&self, ty: ValType) -> bool {
-        match ty {
-            ValType::I32 | ValType::I64 | ValType::F32 | ValType::F64 | ValType::V128 => true,
-            ValType::Ref(rt) => self.reftype_is_shared(rt),
-        }
-    }
+    pub fn valtype_is_shared(&self, ty: ValType) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Is the reference type `ty` shared?
     ///
     /// This is complicated by concrete heap types whose shared-ness must be
     /// checked by looking at the type they point to.
-    pub fn reftype_is_shared(&self, ty: RefType) -> bool {
-        match ty.heap_type() {
-            HeapType::Abstract { shared, .. } => shared,
-            HeapType::Concrete(index) => {
-                self[index.as_core_type_id().unwrap()].composite_type.shared
-            }
-        }
-    }
+    pub fn reftype_is_shared(&self, ty: RefType) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get the top type of the given heap type.
     ///
     /// Concrete types must have had their indices canonicalized to core type
     /// ids, otherwise this method will panic.
-    pub fn top_type(&self, heap_type: &HeapType) -> HeapType {
-        use AbstractHeapType::*;
-        match *heap_type {
-            HeapType::Concrete(idx) => {
-                let ty = &self[idx.as_core_type_id().unwrap()].composite_type;
-                let shared = ty.shared;
-                match ty.inner {
-                    CompositeInnerType::Func(_) => HeapType::Abstract { shared, ty: Func },
-                    CompositeInnerType::Array(_) | CompositeInnerType::Struct(_) => {
-                        HeapType::Abstract { shared, ty: Any }
-                    }
-                    CompositeInnerType::Cont(_) => HeapType::Abstract { shared, ty: Cont },
-                }
-            }
-            HeapType::Abstract { shared, ty } => {
-                let ty = match ty {
-                    Func | NoFunc => Func,
-                    Extern | NoExtern => Extern,
-                    Any | Eq | Struct | Array | I31 | None => Any,
-                    Exn | NoExn => Exn,
-                    Cont | NoCont => Cont,
-                };
-                HeapType::Abstract { shared, ty }
-            }
-        }
-    }
+    pub fn top_type(&self, heap_type: &HeapType) -> HeapType { unreachable!() 
 
-    pub fn commit(&mut self) -> TypeList {
-        TypeList {
-            core_types: self.core_types.commit(),
-            core_type_to_rec_group: self.core_type_to_rec_group.commit(),
-            core_type_to_supertype: self.core_type_to_supertype.commit(),
-            core_type_to_depth: None,
-            rec_group_elements: self.rec_group_elements.commit(),
-            canonical_rec_groups: None,
-            #[cfg(feature = "component-model")]
-            component: self.component.commit(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn commit(&mut self) -> TypeList { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Index<T> for TypeList
@@ -1263,10 +1263,10 @@ where
 {
     type Output = T::Data;
 
-    fn index(&self, id: T) -> &Self::Output {
-        let arena = T::list(self);
-        &arena[id.index()]
-    }
+    fn index(&self, id: T) -> &Self::Output { unreachable!() 
+
+
+}
 }
 
 /// Thin wrapper around `TypeList` which provides an allocator of unique ids for
@@ -1278,29 +1278,29 @@ pub(crate) struct TypeAlloc {
 }
 
 impl Default for TypeAlloc {
-    fn default() -> TypeAlloc {
-        let mut ret = TypeAlloc {
-            list: TypeList::default(),
-            #[cfg(feature = "component-model")]
-            component_alloc: ComponentTypeAlloc::default(),
-        };
-        ret.list.core_type_to_depth = Some(Default::default());
-        ret.list.canonical_rec_groups = Some(Default::default());
-        ret
-    }
+    fn default() -> TypeAlloc { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Deref for TypeAlloc {
     type Target = TypeList;
-    fn deref(&self) -> &TypeList {
-        &self.list
-    }
+    fn deref(&self) -> &TypeList { unreachable!() 
+
+}
 }
 
 impl DerefMut for TypeAlloc {
-    fn deref_mut(&mut self) -> &mut TypeList {
-        &mut self.list
-    }
+    fn deref_mut(&mut self) -> &mut TypeList { unreachable!() 
+
+}
 }
 
 impl<T> Index<T> for TypeAlloc
@@ -1310,7 +1310,7 @@ where
     type Output = T::Data;
 
     #[inline]
-    fn index(&self, id: T) -> &T::Data {
-        &self.list[id]
-    }
+    fn index(&self, id: T) -> &T::Data { unreachable!() 
+
+}
 }

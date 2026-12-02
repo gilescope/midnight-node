@@ -38,27 +38,27 @@ pub enum HexToBytesError {
 }
 
 impl fmt::Display for HexToBytesError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use HexToBytesError::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            InvalidChar(ref e) => write_err!(f, "invalid char, failed to create bytes from hex"; e),
-            OddLengthString(ref e) =>
-                write_err!(f, "odd length, failed to create bytes from hex"; e),
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for HexToBytesError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use HexToBytesError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            InvalidChar(ref e) => Some(e),
-            OddLengthString(ref e) => Some(e),
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl From<InvalidCharError> for HexToBytesError {
@@ -83,9 +83,9 @@ impl InvalidCharError {
 }
 
 impl fmt::Display for InvalidCharError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "invalid hex char {}", self.invalid)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -105,9 +105,9 @@ impl OddLengthStringError {
 }
 
 impl fmt::Display for OddLengthStringError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "odd hex string length {}", self.len)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -125,26 +125,26 @@ pub enum HexToArrayError {
 }
 
 impl fmt::Display for HexToArrayError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use HexToArrayError::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            InvalidChar(ref e) => crate::write_err!(f, "failed to parse hex digit"; e),
-            InvalidLength(ref e) => write_err!(f, "failed to parse hex"; e),
-        }
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for HexToArrayError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use HexToArrayError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            InvalidChar(ref e) => Some(e),
-            InvalidLength(ref e) => Some(e),
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl From<InvalidCharError> for HexToArrayError {
@@ -168,9 +168,9 @@ pub struct InvalidLengthError {
 }
 
 impl fmt::Display for InvalidLengthError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "invilad hex string length {} (expected {})", self.invalid, self.expected)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

@@ -154,16 +154,16 @@ impl<'de> Deserialize<'de> for Value {
 
 impl FromStr for Value {
     type Err = Error;
-    fn from_str(s: &str) -> Result<Value, Error> {
-        crate::from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Value, Error> { unreachable!() 
+
+}
 }
 
 impl FromStr for Map<String, Value> {
     type Err = Error;
-    fn from_str(s: &str) -> Result<Self, Error> {
-        crate::from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 macro_rules! deserialize_number {
@@ -267,10 +267,10 @@ impl<'de> serde::Deserializer<'de> for Map<String, Value> {
     fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        drop(self);
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -286,19 +286,19 @@ impl<'de> serde::Deserializer<'de> for Value {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            Value::Null => visitor.visit_unit(),
-            Value::Bool(v) => visitor.visit_bool(v),
-            Value::Number(n) => n.deserialize_any(visitor),
-            #[cfg(any(feature = "std", feature = "alloc"))]
-            Value::String(v) => visitor.visit_string(v),
-            #[cfg(not(any(feature = "std", feature = "alloc")))]
-            Value::String(_) => unreachable!(),
-            Value::Array(v) => visit_array(v, visitor),
-            Value::Object(v) => v.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     deserialize_number!(deserialize_i8);
     deserialize_number!(deserialize_i16);
@@ -382,16 +382,16 @@ impl<'de> serde::Deserializer<'de> for Value {
     fn deserialize_char<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_string(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_str<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_string(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_string<V>(self, visitor: V) -> Result<V::Value, Error>
     where
@@ -407,21 +407,21 @@ impl<'de> serde::Deserializer<'de> for Value {
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_byte_buf(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            #[cfg(any(feature = "std", feature = "alloc"))]
-            Value::String(v) => visitor.visit_string(v),
-            Value::Array(v) => visit_array(v, visitor),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Error>
     where
@@ -436,9 +436,9 @@ impl<'de> serde::Deserializer<'de> for Value {
     fn deserialize_unit_struct<V>(self, _name: &'static str, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_unit(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Error>
     where
@@ -465,19 +465,19 @@ impl<'de> serde::Deserializer<'de> for Value {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            Value::Object(v) => v.deserialize_any(visitor),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -498,9 +498,9 @@ impl<'de> serde::Deserializer<'de> for Value {
     fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_string(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Error>
     where
@@ -533,17 +533,17 @@ impl<'de> EnumAccess<'de> for EnumDeserializer {
 impl<'de> IntoDeserializer<'de, Error> for Value {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 impl<'de> IntoDeserializer<'de, Error> for &'de Value {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 struct VariantDeserializer {
@@ -576,25 +576,25 @@ impl<'de> VariantAccess<'de> for VariantDeserializer {
     fn tuple_variant<V>(self, _len: usize, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.value {
-            Some(Value::Array(v)) => {
-                if v.is_empty() {
-                    visitor.visit_unit()
-                } else {
-                    visit_array(v, visitor)
-                }
-            }
-            Some(other) => Err(serde::de::Error::invalid_type(
-                other.unexpected(),
-                &"tuple variant",
-            )),
-            None => Err(serde::de::Error::invalid_type(
-                Unexpected::UnitVariant,
-                &"tuple variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn struct_variant<V>(
         self,
@@ -603,19 +603,19 @@ impl<'de> VariantAccess<'de> for VariantDeserializer {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.value {
-            Some(Value::Object(v)) => v.deserialize_any(visitor),
-            Some(other) => Err(serde::de::Error::invalid_type(
-                other.unexpected(),
-                &"struct variant",
-            )),
-            None => Err(serde::de::Error::invalid_type(
-                Unexpected::UnitVariant,
-                &"struct variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct SeqDeserializer {
@@ -694,12 +694,12 @@ impl<'de> MapAccess<'de> for MapDeserializer {
         }
     }
 
-    fn size_hint(&self) -> Option<usize> {
-        match self.iter.size_hint() {
-            (lower, Some(upper)) if lower == upper => Some(upper),
-            _ => None,
-        }
-    }
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! deserialize_value_ref_number {
@@ -731,19 +731,19 @@ macro_rules! deserialize_value_ref_number {
 fn visit_array_ref<'de, V>(array: &'de [Value], visitor: V) -> Result<V::Value, Error>
 where
     V: Visitor<'de>,
-{
-    let len = array.len();
-    let mut deserializer = SeqRefDeserializer::new(array);
-    let seq = tri!(visitor.visit_seq(&mut deserializer));
-    let remaining = deserializer.iter.len();
-    if remaining == 0 {
-        Ok(seq)
-    } else {
-        Err(serde::de::Error::invalid_length(
-            len,
-            &"fewer elements in array",
-        ))
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'de> serde::Deserializer<'de> for &'de Map<String, Value> {
@@ -752,20 +752,20 @@ impl<'de> serde::Deserializer<'de> for &'de Map<String, Value> {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        let len = self.len();
-        let mut deserializer = MapRefDeserializer::new(self);
-        let map = tri!(visitor.visit_map(&mut deserializer));
-        let remaining = deserializer.iter.len();
-        if remaining == 0 {
-            Ok(map)
-        } else {
-            Err(serde::de::Error::invalid_length(
-                len,
-                &"fewer elements in map",
-            ))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -775,37 +775,37 @@ impl<'de> serde::Deserializer<'de> for &'de Map<String, Value> {
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        let mut iter = self.into_iter();
-        let (variant, value) = match iter.next() {
-            Some(v) => v,
-            None => {
-                return Err(serde::de::Error::invalid_value(
-                    Unexpected::Map,
-                    &"map with a single key",
-                ));
-            }
-        };
-        // enums are encoded in json as maps with a single key:value pair
-        if iter.next().is_some() {
-            return Err(serde::de::Error::invalid_value(
-                Unexpected::Map,
-                &"map with a single key",
-            ));
-        }
+    { unreachable!() 
 
-        visitor.visit_enum(EnumRefDeserializer {
-            variant,
-            value: Some(value),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -820,16 +820,16 @@ impl<'de> serde::Deserializer<'de> for &'de Value {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            Value::Null => visitor.visit_unit(),
-            Value::Bool(v) => visitor.visit_bool(*v),
-            Value::Number(n) => n.deserialize_any(visitor),
-            Value::String(v) => visitor.visit_borrowed_str(v),
-            Value::Array(v) => visit_array_ref(v, visitor),
-            Value::Object(v) => v.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     deserialize_value_ref_number!(deserialize_i8);
     deserialize_value_ref_number!(deserialize_i16);
@@ -847,12 +847,12 @@ impl<'de> serde::Deserializer<'de> for &'de Value {
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match *self {
-            Value::Null => visitor.visit_none(),
-            _ => visitor.visit_some(self),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -862,19 +862,19 @@ impl<'de> serde::Deserializer<'de> for &'de Value {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            Value::Object(value) => value.deserialize_enum(name, variants, visitor),
-            Value::String(variant) => visitor.visit_enum(EnumRefDeserializer {
-                variant,
-                value: None,
-            }),
-            other => Err(serde::de::Error::invalid_type(
-                other.unexpected(),
-                &"string or map",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn deserialize_newtype_struct<V>(
@@ -884,105 +884,105 @@ impl<'de> serde::Deserializer<'de> for &'de Value {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        #[cfg(feature = "raw_value")]
-        {
-            if name == crate::raw::TOKEN {
-                return visitor.visit_map(crate::raw::OwnedRawDeserializer {
-                    raw_value: Some(self.to_string()),
-                });
-            }
-        }
+    { unreachable!() 
 
-        let _ = name;
-        visitor.visit_newtype_struct(self)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match *self {
-            Value::Bool(v) => visitor.visit_bool(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_char<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_str(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_str<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            Value::String(v) => visitor.visit_borrowed_str(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_string<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_str(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            Value::String(v) => visitor.visit_borrowed_str(v),
-            Value::Array(v) => visit_array_ref(v, visitor),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_bytes(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match *self {
-            Value::Null => visitor.visit_unit(),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_unit_struct<V>(self, _name: &'static str, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_unit(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            Value::Array(v) => visit_array_ref(v, visitor),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_tuple<V>(self, _len: usize, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -992,19 +992,19 @@ impl<'de> serde::Deserializer<'de> for &'de Value {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            Value::Object(v) => v.deserialize_any(visitor),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -1014,27 +1014,27 @@ impl<'de> serde::Deserializer<'de> for &'de Value {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self {
-            Value::Array(v) => visit_array_ref(v, visitor),
-            Value::Object(v) => v.deserialize_any(visitor),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_str(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+}
 }
 
 struct EnumRefDeserializer<'de> {
@@ -1049,11 +1049,11 @@ impl<'de> EnumAccess<'de> for EnumRefDeserializer<'de> {
     fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant), Error>
     where
         V: DeserializeSeed<'de>,
-    {
-        let variant = self.variant.into_deserializer();
-        let visitor = VariantRefDeserializer { value: self.value };
-        seed.deserialize(variant).map(|v| (v, visitor))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 struct VariantRefDeserializer<'de> {
@@ -1063,48 +1063,48 @@ struct VariantRefDeserializer<'de> {
 impl<'de> VariantAccess<'de> for VariantRefDeserializer<'de> {
     type Error = Error;
 
-    fn unit_variant(self) -> Result<(), Error> {
-        match self.value {
-            Some(value) => Deserialize::deserialize(value),
-            None => Ok(()),
-        }
-    }
+    fn unit_variant(self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     fn newtype_variant_seed<T>(self, seed: T) -> Result<T::Value, Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.value {
-            Some(value) => seed.deserialize(value),
-            None => Err(serde::de::Error::invalid_type(
-                Unexpected::UnitVariant,
-                &"newtype variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn tuple_variant<V>(self, _len: usize, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.value {
-            Some(Value::Array(v)) => {
-                if v.is_empty() {
-                    visitor.visit_unit()
-                } else {
-                    visit_array_ref(v, visitor)
-                }
-            }
-            Some(other) => Err(serde::de::Error::invalid_type(
-                other.unexpected(),
-                &"tuple variant",
-            )),
-            None => Err(serde::de::Error::invalid_type(
-                Unexpected::UnitVariant,
-                &"tuple variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn struct_variant<V>(
         self,
@@ -1113,19 +1113,19 @@ impl<'de> VariantAccess<'de> for VariantRefDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.value {
-            Some(Value::Object(v)) => v.deserialize_any(visitor),
-            Some(other) => Err(serde::de::Error::invalid_type(
-                other.unexpected(),
-                &"struct variant",
-            )),
-            None => Err(serde::de::Error::invalid_type(
-                Unexpected::UnitVariant,
-                &"struct variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct SeqRefDeserializer<'de> {
@@ -1133,9 +1133,9 @@ struct SeqRefDeserializer<'de> {
 }
 
 impl<'de> SeqRefDeserializer<'de> {
-    fn new(slice: &'de [Value]) -> Self {
-        SeqRefDeserializer { iter: slice.iter() }
-    }
+    fn new(slice: &'de [Value]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de> SeqAccess<'de> for SeqRefDeserializer<'de> {
@@ -1144,19 +1144,19 @@ impl<'de> SeqAccess<'de> for SeqRefDeserializer<'de> {
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.iter.next() {
-            Some(value) => seed.deserialize(value).map(Some),
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        match self.iter.size_hint() {
-            (lower, Some(upper)) if lower == upper => Some(upper),
-            _ => None,
-        }
-    }
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 struct MapRefDeserializer<'de> {
@@ -1165,12 +1165,12 @@ struct MapRefDeserializer<'de> {
 }
 
 impl<'de> MapRefDeserializer<'de> {
-    fn new(map: &'de Map<String, Value>) -> Self {
-        MapRefDeserializer {
-            iter: map.into_iter(),
-            value: None,
-        }
-    }
+    fn new(map: &'de Map<String, Value>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'de> MapAccess<'de> for MapRefDeserializer<'de> {
@@ -1179,35 +1179,35 @@ impl<'de> MapAccess<'de> for MapRefDeserializer<'de> {
     fn next_key_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.iter.next() {
-            Some((key, value)) => {
-                self.value = Some(value);
-                let key_de = MapKeyDeserializer {
-                    key: Cow::Borrowed(&**key),
-                };
-                seed.deserialize(key_de).map(Some)
-            }
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<T>(&mut self, seed: T) -> Result<T::Value, Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.value.take() {
-            Some(value) => seed.deserialize(value),
-            None => Err(serde::de::Error::custom("value is missing")),
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        match self.iter.size_hint() {
-            (lower, Some(upper)) if lower == upper => Some(upper),
-            _ => None,
-        }
-    }
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 struct MapKeyDeserializer<'de> {
@@ -1272,27 +1272,27 @@ impl<'de> serde::Deserializer<'de> for MapKeyDeserializer<'de> {
     fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        if self.key == "true" {
-            visitor.visit_bool(true)
-        } else if self.key == "false" {
-            visitor.visit_bool(false)
-        } else {
-            Err(serde::de::Error::invalid_type(
-                Unexpected::Str(&self.key),
-                &visitor,
-            ))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        // Map keys cannot be null.
-        visitor.visit_some(self)
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline]
     fn deserialize_newtype_struct<V>(
@@ -1302,9 +1302,9 @@ impl<'de> serde::Deserializer<'de> for MapKeyDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_newtype_struct(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -1314,11 +1314,11 @@ impl<'de> serde::Deserializer<'de> for MapKeyDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        self.key
-            .into_deserializer()
-            .deserialize_enum(name, variants, visitor)
-    }
+    { unreachable!() 
+
+
+
+}
 
     forward_to_deserialize_any! {
         char str string bytes byte_buf unit unit_struct seq tuple tuple_struct
@@ -1438,9 +1438,9 @@ impl<'de> de::Deserializer<'de> for BorrowedCowStrDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1456,10 +1456,10 @@ impl<'de> de::EnumAccess<'de> for BorrowedCowStrDeserializer<'de> {
     fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        let value = tri!(seed.deserialize(self));
-        Ok((value, UnitOnly))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 struct UnitOnly;
@@ -1467,29 +1467,29 @@ struct UnitOnly;
 impl<'de> de::VariantAccess<'de> for UnitOnly {
     type Error = Error;
 
-    fn unit_variant(self) -> Result<(), Error> {
-        Ok(())
-    }
+    fn unit_variant(self) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn newtype_variant_seed<T>(self, _seed: T) -> Result<T::Value, Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        Err(de::Error::invalid_type(
-            Unexpected::UnitVariant,
-            &"newtype variant",
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn tuple_variant<V>(self, _len: usize, _visitor: V) -> Result<V::Value, Error>
     where
         V: de::Visitor<'de>,
-    {
-        Err(de::Error::invalid_type(
-            Unexpected::UnitVariant,
-            &"tuple variant",
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn struct_variant<V>(
         self,
@@ -1498,10 +1498,10 @@ impl<'de> de::VariantAccess<'de> for UnitOnly {
     ) -> Result<V::Value, Error>
     where
         V: de::Visitor<'de>,
-    {
-        Err(de::Error::invalid_type(
-            Unexpected::UnitVariant,
-            &"struct variant",
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }

@@ -51,9 +51,9 @@ pub fn copy_buf_abortable<R, W>(
 where
     R: AsyncBufRead,
     W: AsyncWrite + Unpin + ?Sized,
-{
-    let (handle, reg) = AbortHandle::new_pair();
-    (CopyBufAbortable { reader, writer, amt: 0, inner: reg.inner }, handle)
+{ unreachable!() 
+
+
 }
 
 pin_project! {
@@ -85,40 +85,40 @@ where
 {
     type Output = Result<Result<u64, Aborted>, io::Error>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let mut this = self.project();
-        loop {
-            // Check if the task has been aborted
-            if this.inner.aborted.load(Ordering::Relaxed) {
-                return Poll::Ready(Ok(Err(Aborted)));
-            }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-            // Read some bytes from the reader, and if we have reached EOF, return total bytes read
-            let buffer = ready_or_break!(this.reader.as_mut().poll_fill_buf(cx))?;
-            if buffer.is_empty() {
-                ready_or_break!(Pin::new(&mut this.writer).poll_flush(cx))?;
-                return Poll::Ready(Ok(Ok(*this.amt)));
-            }
 
-            // Pass the buffer to the writer, and update the amount written
-            let i = ready_or_break!(Pin::new(&mut this.writer).poll_write(cx, buffer))?;
-            if i == 0 {
-                return Poll::Ready(Err(io::ErrorKind::WriteZero.into()));
-            }
-            *this.amt += i as u64;
-            this.reader.as_mut().consume(i);
-        }
-        // Schedule the task to be woken up again.
-        // Never called unless Poll::Pending is returned from io objects.
-        this.inner.waker.register(cx.waker());
 
-        // Check to see if the task was aborted between the first check and
-        // registration.
-        // Checking with  `Relaxed` is sufficient because
-        // `register` introduces an `AcqRel` barrier.
-        if this.inner.aborted.load(Ordering::Relaxed) {
-            return Poll::Ready(Ok(Err(Aborted)));
-        }
-        Poll::Pending
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

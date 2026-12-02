@@ -23,12 +23,12 @@ where
     St: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ForEach")
-            .field("stream", &self.stream)
-            .field("future", &self.future)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<St, Fut, F> ForEach<St, Fut, F>
@@ -48,9 +48,9 @@ where
     F: FnMut(St::Item) -> Fut,
     Fut: Future<Output = ()>,
 {
-    fn is_terminated(&self) -> bool {
-        self.future.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, Fut, F> Future for ForEach<St, Fut, F>

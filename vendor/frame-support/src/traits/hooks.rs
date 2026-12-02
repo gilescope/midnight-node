@@ -92,9 +92,9 @@ impl_for_tuples_attr! {
 /// See [`Hooks::on_initialize`].
 pub trait OnInitialize<BlockNumber> {
 	/// See [`Hooks::on_initialize`].
-	fn on_initialize(_n: BlockNumber) -> Weight {
-		Weight::zero()
-	}
+	fn on_initialize(_n: BlockNumber) -> Weight { unreachable!() 
+
+}
 }
 
 impl_for_tuples_attr! {
@@ -118,9 +118,9 @@ impl_for_tuples_attr! {
 /// See [`Hooks::on_idle`].
 pub trait OnIdle<BlockNumber> {
 	/// See [`Hooks::on_idle`].
-	fn on_idle(_n: BlockNumber, _remaining_weight: Weight) -> Weight {
-		Weight::zero()
-	}
+	fn on_idle(_n: BlockNumber, _remaining_weight: Weight) -> Weight { unreachable!() 
+
+}
 }
 
 impl_for_tuples_attr! {
@@ -169,17 +169,17 @@ impl_for_tuples_attr! {
 /// API.
 pub trait BeforeAllRuntimeMigrations {
 	/// Something that should happen before runtime migrations are executed.
-	fn before_all_runtime_migrations() -> Weight {
-		Weight::zero()
-	}
+	fn before_all_runtime_migrations() -> Weight { unreachable!() 
+
+}
 }
 
 /// See [`Hooks::on_runtime_upgrade`].
 pub trait OnRuntimeUpgrade {
 	/// See [`Hooks::on_runtime_upgrade`].
-	fn on_runtime_upgrade() -> Weight {
-		Weight::zero()
-	}
+	fn on_runtime_upgrade() -> Weight { unreachable!() 
+
+}
 
 	/// The expected and default behavior of this method is to handle executing `pre_upgrade` ->
 	/// `on_runtime_upgrade` -> `post_upgrade` hooks for a migration.
@@ -192,37 +192,37 @@ pub trait OnRuntimeUpgrade {
 	/// single method call is helpful for scenarios like testing a tuple of migrations, where the
 	/// tuple contains order-dependent migrations.
 	#[cfg(feature = "try-runtime")]
-	fn try_on_runtime_upgrade(checks: bool) -> Result<Weight, TryRuntimeError> {
-		let maybe_state = if checks {
-			let _guard = frame_support::StorageNoopGuard::default();
-			let state = Self::pre_upgrade()?;
-			Some(state)
-		} else {
-			None
-		};
+	fn try_on_runtime_upgrade(checks: bool) -> Result<Weight, TryRuntimeError> { unreachable!() 
 
-		let weight = Self::on_runtime_upgrade();
 
-		if let Some(state) = maybe_state {
-			let _guard = frame_support::StorageNoopGuard::default();
-			// we want to panic if any checks fail right here right now.
-			Self::post_upgrade(state)?
-		}
 
-		Ok(weight)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// See [`Hooks::pre_upgrade`].
 	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> {
-		Ok(Vec::new())
-	}
+	fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> { unreachable!() 
+
+}
 
 	/// See [`Hooks::post_upgrade`].
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> {
-		Ok(())
-	}
+	fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
+
+}
 }
 
 /// This trait is intended for use within `VersionedMigration` to execute storage migrations without
@@ -232,21 +232,21 @@ pub trait UncheckedOnRuntimeUpgrade {
 	/// expected that no version checks are performed within this function.
 	///
 	/// See also [`Hooks::on_runtime_upgrade`].
-	fn on_runtime_upgrade() -> Weight {
-		Weight::zero()
-	}
+	fn on_runtime_upgrade() -> Weight { unreachable!() 
+
+}
 
 	/// See [`Hooks::pre_upgrade`].
 	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> {
-		Ok(Vec::new())
-	}
+	fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> { unreachable!() 
+
+}
 
 	/// See [`Hooks::post_upgrade`].
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> {
-		Ok(())
-	}
+	fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
+
+}
 }
 
 impl_for_tuples_attr! {
@@ -509,9 +509,9 @@ pub trait Hooks<BlockNumber> {
 	///
 	/// This hook must not alter any storage.
 	#[cfg(feature = "try-runtime")]
-	fn try_state(_n: BlockNumber) -> Result<(), TryRuntimeError> {
-		Ok(())
-	}
+	fn try_state(_n: BlockNumber) -> Result<(), TryRuntimeError> { unreachable!() 
+
+}
 
 	/// Execute some pre-checks prior to a runtime upgrade.
 	///
@@ -521,9 +521,9 @@ pub trait Hooks<BlockNumber> {
 	///
 	/// This hook is never executed on-chain but instead used by testing tools.
 	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> {
-		Ok(Vec::new())
-	}
+	fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> { unreachable!() 
+
+}
 
 	/// Execute some post-checks after a runtime upgrade.
 	///
@@ -533,9 +533,9 @@ pub trait Hooks<BlockNumber> {
 	///
 	/// This hook is never meant to be executed on-chain but is meant to be used by testing tools.
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> {
-		Ok(())
-	}
+	fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
+
+}
 
 	/// Implementing this function on a pallet allows you to perform long-running tasks that are
 	/// dispatched as separate threads, and entirely independent of the main blockchain execution.

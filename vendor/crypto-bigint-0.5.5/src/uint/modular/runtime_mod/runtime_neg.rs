@@ -11,14 +11,14 @@ impl<const LIMBS: usize> DynResidue<LIMBS> {
 
 impl<const LIMBS: usize> Neg for DynResidue<LIMBS> {
     type Output = Self;
-    fn neg(self) -> Self {
-        DynResidue::neg(&self)
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Neg for &DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
-    fn neg(self) -> DynResidue<LIMBS> {
-        DynResidue::neg(self)
-    }
+    fn neg(self) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }

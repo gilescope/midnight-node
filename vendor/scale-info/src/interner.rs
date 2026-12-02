@@ -55,29 +55,29 @@ impl<T> UntrackedSymbol<T> {
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn id(&self) -> u32 {
-        self.id
-    }
+    pub fn id(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl<T> From<u32> for UntrackedSymbol<T> {
-    fn from(id: u32) -> Self {
-        Self {
-            id,
-            marker: Default::default(),
-        }
-    }
+    fn from(id: u32) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "schema")]
 impl<T> JsonSchema for UntrackedSymbol<T> {
-    fn schema_name() -> String {
-        String::from("UntrackedSymbol")
-    }
+    fn schema_name() -> String { unreachable!() 
 
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        gen.subschema_for::<u32>()
-    }
+}
+
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
 }
 
 /// A symbol from an interner.
@@ -160,9 +160,9 @@ where
 }
 
 impl<T: Ord> Default for Interner<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Interner<T>
@@ -192,27 +192,27 @@ where
 
     /// Returns the symbol of the given element or `None` if it hasn't been
     /// interned already.
-    pub fn get(&self, sym: &T) -> Option<Symbol<T>> {
-        self.map.get(sym).map(|&id| Symbol {
-            id: id as u32,
-            marker: PhantomData,
-        })
-    }
+    pub fn get(&self, sym: &T) -> Option<Symbol<T>> { unreachable!() 
+
+
+
+
+}
 
     /// Resolves the original element given its associated symbol or
     /// returns `None` if it has not been interned yet.
-    pub fn resolve(&self, sym: Symbol<T>) -> Option<&T> {
-        let idx = sym.id as usize;
-        if idx >= self.vec.len() {
-            return None;
-        }
-        self.vec.get(idx)
-    }
+    pub fn resolve(&self, sym: Symbol<T>) -> Option<&T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the ordered sequence of interned elements.
-    pub fn elements(&self) -> &[T] {
-        &self.vec
-    }
+    pub fn elements(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

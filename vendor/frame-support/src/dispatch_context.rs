@@ -97,22 +97,22 @@ pub struct Value<'a, T> {
 
 impl<T> Value<'_, T> {
 	/// Get the value as reference.
-	pub fn get(&self) -> Option<&T> {
-		self.new_value.as_ref().or_else(|| self.value.as_ref().map(|v| *v as &T))
-	}
+	pub fn get(&self) -> Option<&T> { unreachable!() 
+
+}
 
 	/// Get the value as mutable reference.
-	pub fn get_mut(&mut self) -> Option<&mut T> {
-		self.new_value.as_mut().or_else(|| self.value.as_mut().map(|v| *v as &mut T))
-	}
+	pub fn get_mut(&mut self) -> Option<&mut T> { unreachable!() 
+
+}
 
 	/// Set to the given value.
 	///
 	/// [`Self::get`] and [`Self::get_mut`] will return `new_value` afterwards.
-	pub fn set(&mut self, new_value: T) {
-		self.value = None;
-		self.new_value = Some(new_value);
-	}
+	pub fn set(&mut self, new_value: T) { unreachable!() 
+
+
+}
 
 	/// Returns a mutable reference to the value.
 	///
@@ -121,21 +121,21 @@ impl<T> Value<'_, T> {
 	pub fn or_default(&mut self) -> &mut T
 	where
 		T: Default,
-	{
-		if let Some(v) = &mut self.value {
-			return v;
-		}
+	{ unreachable!() 
 
-		self.new_value.get_or_insert_with(|| Default::default())
-	}
+
+
+
+
+}
 
 	/// Clear the internal value.
 	///
 	/// [`Self::get`] and [`Self::get_mut`] will return `None` afterwards.
-	pub fn clear(&mut self) {
-		self.new_value = None;
-		self.value = None;
-	}
+	pub fn clear(&mut self) { unreachable!() 
+
+
+}
 }
 
 /// Runs the given `callback` in the dispatch context and gives access to some user defined value.
@@ -150,41 +150,41 @@ impl<T> Value<'_, T> {
 /// required to call [`run_in_context`] with the closure to execute in this context. So, for example
 /// in tests it could be that there isn't any dispatch context or when calling a dispatchable like a
 /// normal Rust function from some FRAME hook.
-pub fn with_context<T: 'static, R>(callback: impl FnOnce(&mut Value<T>) -> R) -> Option<R> {
-	DISPATCH_CONTEXT::with(|c| match c.entry(TypeId::of::<T>()) {
-		Entry::Occupied(mut o) => {
-			let value = o.get_mut().downcast_mut::<T>();
+pub fn with_context<T: 'static, R>(callback: impl FnOnce(&mut Value<T>) -> R) -> Option<R> { unreachable!() 
 
-			if value.is_none() {
-				log::error!(
-					"Failed to downcast value for type {} in dispatch context!",
-					core::any::type_name::<T>(),
-				);
-			}
 
-			let mut value = Value { value, new_value: None };
-			let res = callback(&mut value);
 
-			if value.value.is_none() && value.new_value.is_none() {
-				o.remove();
-			} else if let Some(new_value) = value.new_value {
-				o.insert(Box::new(new_value) as Box<_>);
-			}
 
-			res
-		},
-		Entry::Vacant(v) => {
-			let mut value = Value { value: None, new_value: None };
 
-			let res = callback(&mut value);
 
-			if let Some(new_value) = value.new_value {
-				v.insert(Box::new(new_value) as Box<_>);
-			}
 
-			res
-		},
-	})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Run the given closure `run` in a dispatch context.

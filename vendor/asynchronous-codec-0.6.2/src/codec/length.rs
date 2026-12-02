@@ -1,8 +1,8 @@
 use crate::{Decoder, Encoder};
-use bytes::{Bytes, BytesMut};
+use bytes::{Buf, BufMut, Bytes, BytesMut};
 use std::io::Error;
 
-
+const U64_LENGTH: usize = std::mem::size_of::<u64>();
 
 /// A simple `Codec` implementation sending your data by prefixing it by its length.
 ///

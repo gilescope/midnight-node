@@ -447,13 +447,13 @@ impl<'writer> Writer<'writer> {
     /// This can be used to temporarily borrow a `Writer` to pass a new `Writer`
     /// to a function that takes a `Writer` by value, allowing the original writer
     /// to still be used once that function returns.
-    pub fn by_ref(&mut self) -> Writer<'_> {
-        let is_ansi = self.is_ansi;
-        Writer {
-            writer: self as &mut dyn fmt::Write,
-            is_ansi,
-        }
-    }
+    pub fn by_ref(&mut self) -> Writer<'_> { unreachable!() 
+
+
+
+
+
+}
 
     /// Writes a string slice into this `Writer`, returning whether the write succeeded.
     ///
@@ -520,20 +520,20 @@ impl<'writer> Writer<'writer> {
     /// If this returns `false`, formatters should not emit ANSI escape codes.
     ///
     /// [ANSI escape codes]: https://en.wikipedia.org/wiki/ANSI_escape_code
-    pub fn has_ansi_escapes(&self) -> bool {
-        self.is_ansi
-    }
+    pub fn has_ansi_escapes(&self) -> bool { unreachable!() 
 
-    pub(in crate::fmt::format) fn bold(&self) -> Style {
-        #[cfg(feature = "ansi")]
-        {
-            if self.is_ansi {
-                return Style::new().bold();
-            }
-        }
+}
 
-        Style::new()
-    }
+    pub(in crate::fmt::format) fn bold(&self) -> Style { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     pub(in crate::fmt::format) fn dimmed(&self) -> Style {
         #[cfg(feature = "ansi")]
@@ -677,20 +677,20 @@ impl<F, T> Format<F, T> {
     ///   object.
     #[cfg(feature = "json")]
     #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-    pub fn json(self) -> Format<Json, T> {
-        Format {
-            format: Json::default(),
-            timer: self.timer,
-            ansi: self.ansi,
-            display_target: self.display_target,
-            display_timestamp: self.display_timestamp,
-            display_level: self.display_level,
-            display_thread_id: self.display_thread_id,
-            display_thread_name: self.display_thread_name,
-            display_filename: self.display_filename,
-            display_line_number: self.display_line_number,
-        }
-    }
+    pub fn json(self) -> Format<Json, T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Use the given [`timer`] for log message timestamps.
     ///
@@ -722,20 +722,20 @@ impl<F, T> Format<F, T> {
 }
 
     /// Do not emit timestamps with log messages.
-    pub fn without_time(self) -> Format<F, ()> {
-        Format {
-            format: self.format,
-            timer: (),
-            ansi: self.ansi,
-            display_timestamp: false,
-            display_target: self.display_target,
-            display_level: self.display_level,
-            display_thread_id: self.display_thread_id,
-            display_thread_name: self.display_thread_name,
-            display_filename: self.display_filename,
-            display_line_number: self.display_line_number,
-        }
-    }
+    pub fn without_time(self) -> Format<F, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Enable ANSI terminal colors for formatted output.
     pub fn with_ansi(self, ansi: bool) -> Format<F, T> { unreachable!() 
@@ -746,20 +746,20 @@ impl<F, T> Format<F, T> {
 }
 
     /// Sets whether or not an event's target is displayed.
-    pub fn with_target(self, display_target: bool) -> Format<F, T> {
-        Format {
-            display_target,
-            ..self
-        }
-    }
+    pub fn with_target(self, display_target: bool) -> Format<F, T> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not an event's level is displayed.
-    pub fn with_level(self, display_level: bool) -> Format<F, T> {
-        Format {
-            display_level,
-            ..self
-        }
-    }
+    pub fn with_level(self, display_level: bool) -> Format<F, T> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not the [thread ID] of the current thread is displayed
     /// when formatting events.
@@ -787,23 +787,23 @@ impl<F, T> Format<F, T> {
     /// displayed.
     ///
     /// [file]: tracing_core::Metadata::file
-    pub fn with_file(self, display_filename: bool) -> Format<F, T> {
-        Format {
-            display_filename,
-            ..self
-        }
-    }
+    pub fn with_file(self, display_filename: bool) -> Format<F, T> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not an event's [source code line number][line] is
     /// displayed.
     ///
     /// [line]: tracing_core::Metadata::line
-    pub fn with_line_number(self, display_line_number: bool) -> Format<F, T> {
-        Format {
-            display_line_number,
-            ..self
-        }
-    }
+    pub fn with_line_number(self, display_line_number: bool) -> Format<F, T> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not the source code location from which an event
     /// originated is displayed.
@@ -819,39 +819,39 @@ impl<F, T> Format<F, T> {
     fn format_timestamp(&self, writer: &mut Writer<'_>) -> fmt::Result
     where
         T: FormatTime,
-    {
-        // If timestamps are disabled, do nothing.
-        if !self.display_timestamp {
-            return Ok(());
-        }
+    { unreachable!() 
 
-        // If ANSI color codes are enabled, format the timestamp with ANSI
-        // colors.
-        #[cfg(feature = "ansi")]
-        {
-            if writer.has_ansi_escapes() {
-                let style = Style::new().dimmed();
-                write!(writer, "{}", style.prefix())?;
 
-                // If getting the timestamp failed, don't bail --- only bail on
-                // formatting errors.
-                if self.timer.format_time(writer).is_err() {
-                    writer.write_str("<unknown time>")?;
-                }
 
-                write!(writer, "{} ", style.suffix())?;
-                return Ok(());
-            }
-        }
 
-        // Otherwise, just format the timestamp without ANSI formatting.
-        // If getting the timestamp failed, don't bail --- only bail on
-        // formatting errors.
-        if self.timer.format_time(writer).is_err() {
-            writer.write_str("<unknown time>")?;
-        }
-        writer.write_char(' ')
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "json")]
@@ -906,121 +906,121 @@ where
         ctx: &FmtContext<'_, S, N>,
         mut writer: Writer<'_>,
         event: &Event<'_>,
-    ) -> fmt::Result {
-        #[cfg(feature = "tracing-log")]
-        let normalized_meta = event.normalized_metadata();
-        #[cfg(feature = "tracing-log")]
-        let meta = normalized_meta.as_ref().unwrap_or_else(|| event.metadata());
-        #[cfg(not(feature = "tracing-log"))]
-        let meta = event.metadata();
+    ) -> fmt::Result { unreachable!() 
 
-        // if the `Format` struct *also* has an ANSI color configuration,
-        // override the writer...the API for configuring ANSI color codes on the
-        // `Format` struct is deprecated, but we still need to honor those
-        // configurations.
-        if let Some(ansi) = self.ansi {
-            writer = writer.with_ansi(ansi);
-        }
 
-        self.format_timestamp(&mut writer)?;
 
-        if self.display_level {
-            let fmt_level = {
-                #[cfg(feature = "ansi")]
-                {
-                    FmtLevel::new(meta.level(), writer.has_ansi_escapes())
-                }
-                #[cfg(not(feature = "ansi"))]
-                {
-                    FmtLevel::new(meta.level())
-                }
-            };
-            write!(writer, "{} ", fmt_level)?;
-        }
 
-        if self.display_thread_name {
-            let current_thread = std::thread::current();
-            match current_thread.name() {
-                Some(name) => {
-                    write!(writer, "{} ", FmtThreadName::new(name))?;
-                }
-                // fall-back to thread id when name is absent and ids are not enabled
-                None if !self.display_thread_id => {
-                    write!(writer, "{:0>2?} ", current_thread.id())?;
-                }
-                _ => {}
-            }
-        }
 
-        if self.display_thread_id {
-            write!(writer, "{:0>2?} ", std::thread::current().id())?;
-        }
 
-        let dimmed = writer.dimmed();
 
-        if let Some(scope) = ctx.event_scope() {
-            let bold = writer.bold();
 
-            let mut seen = false;
 
-            for span in scope.from_root() {
-                write!(writer, "{}", bold.paint(span.metadata().name()))?;
-                seen = true;
 
-                let ext = span.extensions();
-                if let Some(fields) = &ext.get::<FormattedFields<N>>() {
-                    if !fields.is_empty() {
-                        write!(writer, "{}{}{}", bold.paint("{"), fields, bold.paint("}"))?;
-                    }
-                }
-                write!(writer, "{}", dimmed.paint(":"))?;
-            }
 
-            if seen {
-                writer.write_char(' ')?;
-            }
-        };
 
-        if self.display_target {
-            write!(
-                writer,
-                "{}{} ",
-                dimmed.paint(meta.target()),
-                dimmed.paint(":")
-            )?;
-        }
 
-        let line_number = if self.display_line_number {
-            meta.line()
-        } else {
-            None
-        };
 
-        if self.display_filename {
-            if let Some(filename) = meta.file() {
-                write!(
-                    writer,
-                    "{}{}{}",
-                    dimmed.paint(filename),
-                    dimmed.paint(":"),
-                    if line_number.is_some() { "" } else { " " }
-                )?;
-            }
-        }
 
-        if let Some(line_number) = line_number {
-            write!(
-                writer,
-                "{}{}:{} ",
-                dimmed.prefix(),
-                line_number,
-                dimmed.suffix()
-            )?;
-        }
 
-        ctx.format_fields(writer.by_ref(), event)?;
-        writeln!(writer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S, N, T> FormatEvent<S, N> for Format<Compact, T>
@@ -1422,42 +1422,42 @@ struct FmtThreadName<'a> {
 }
 
 impl<'a> FmtThreadName<'a> {
-    pub(crate) fn new(name: &'a str) -> Self {
-        Self { name }
-    }
+    pub(crate) fn new(name: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for FmtThreadName<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use std::sync::atomic::{
-            AtomicUsize,
-            Ordering::{AcqRel, Acquire, Relaxed},
-        };
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        // Track the longest thread name length we've seen so far in an atomic,
-        // so that it can be updated by any thread.
-        static MAX_LEN: AtomicUsize = AtomicUsize::new(0);
-        let len = self.name.len();
-        // Snapshot the current max thread name length.
-        let mut max_len = MAX_LEN.load(Relaxed);
 
-        while len > max_len {
-            // Try to set a new max length, if it is still the value we took a
-            // snapshot of.
-            match MAX_LEN.compare_exchange(max_len, len, AcqRel, Acquire) {
-                // We successfully set the new max value
-                Ok(_) => break,
-                // Another thread set a new max value since we last observed
-                // it! It's possible that the new length is actually longer than
-                // ours, so we'll loop again and check whether our length is
-                // still the longest. If not, we'll just use the newer value.
-                Err(actual) => max_len = actual,
-            }
-        }
 
-        // pad thread name using `max_len`
-        write!(f, "{:>width$}", self.name, width = max_len)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct FmtLevel<'a> {
@@ -1468,9 +1468,9 @@ struct FmtLevel<'a> {
 
 impl<'a> FmtLevel<'a> {
     #[cfg(feature = "ansi")]
-    pub(crate) fn new(level: &'a Level, ansi: bool) -> Self {
-        Self { level, ansi }
-    }
+    pub(crate) fn new(level: &'a Level, ansi: bool) -> Self { unreachable!() 
+
+}
 
     #[cfg(not(feature = "ansi"))]
     pub(crate) fn new(level: &'a Level) -> Self { unreachable!() 
@@ -1499,25 +1499,25 @@ impl<'a> fmt::Display for FmtLevel<'a> {
 
 #[cfg(feature = "ansi")]
 impl fmt::Display for FmtLevel<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.ansi {
-            match *self.level {
-                Level::TRACE => write!(f, "{}", Color::Purple.paint(TRACE_STR)),
-                Level::DEBUG => write!(f, "{}", Color::Blue.paint(DEBUG_STR)),
-                Level::INFO => write!(f, "{}", Color::Green.paint(INFO_STR)),
-                Level::WARN => write!(f, "{}", Color::Yellow.paint(WARN_STR)),
-                Level::ERROR => write!(f, "{}", Color::Red.paint(ERROR_STR)),
-            }
-        } else {
-            match *self.level {
-                Level::TRACE => f.pad(TRACE_STR),
-                Level::DEBUG => f.pad(DEBUG_STR),
-                Level::INFO => f.pad(INFO_STR),
-                Level::WARN => f.pad(WARN_STR),
-                Level::ERROR => f.pad(ERROR_STR),
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // === impl FieldFn ===
@@ -1673,12 +1673,12 @@ pub(super) struct FmtSpanConfig {
 }
 
 impl FmtSpanConfig {
-    pub(super) fn without_time(self) -> Self {
-        Self {
-            kind: self.kind,
-            fmt_timing: false,
-        }
-    }
+    pub(super) fn without_time(self) -> Self { unreachable!() 
+
+
+
+
+}
     pub(super) fn with_kind(self, kind: FmtSpan) -> Self {
         Self {
             kind,

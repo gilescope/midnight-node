@@ -45,124 +45,124 @@ impl Searcher {
         prefilter: PrefilterConfig,
         ranker: R,
         needle: &[u8],
-    ) -> Searcher {
-        let rabinkarp = rabinkarp::Finder::new(needle);
-        if needle.len() <= 1 {
-            return if needle.is_empty() {
-                trace!("building empty substring searcher");
-                Searcher {
-                    call: searcher_kind_empty,
-                    kind: SearcherKind { empty: () },
-                    rabinkarp,
-                }
-            } else {
-                trace!("building one-byte substring searcher");
-                debug_assert_eq!(1, needle.len());
-                Searcher {
-                    call: searcher_kind_one_byte,
-                    kind: SearcherKind { one_byte: needle[0] },
-                    rabinkarp,
-                }
-            };
-        }
-        let pair = match Pair::with_ranker(needle, &ranker) {
-            Some(pair) => pair,
-            None => return Searcher::twoway(needle, rabinkarp, None),
-        };
-        debug_assert_ne!(
-            pair.index1(),
-            pair.index2(),
-            "pair offsets should not be equivalent"
-        );
-        #[cfg(all(target_arch = "x86_64", target_feature = "sse2"))]
-        {
-            if let Some(pp) = avx2::Finder::with_pair(needle, pair) {
-                if do_packed_search(needle) {
-                    trace!("building x86_64 AVX2 substring searcher");
-                    let kind = SearcherKind { avx2: pp };
-                    Searcher { call: searcher_kind_avx2, kind, rabinkarp }
-                } else if prefilter.is_none() {
-                    Searcher::twoway(needle, rabinkarp, None)
-                } else {
-                    let prestrat = Prefilter::avx2(pp, needle);
-                    Searcher::twoway(needle, rabinkarp, Some(prestrat))
-                }
-            } else if let Some(pp) = sse2::Finder::with_pair(needle, pair) {
-                if do_packed_search(needle) {
-                    trace!("building x86_64 SSE2 substring searcher");
-                    let kind = SearcherKind { sse2: pp };
-                    Searcher { call: searcher_kind_sse2, kind, rabinkarp }
-                } else if prefilter.is_none() {
-                    Searcher::twoway(needle, rabinkarp, None)
-                } else {
-                    let prestrat = Prefilter::sse2(pp, needle);
-                    Searcher::twoway(needle, rabinkarp, Some(prestrat))
-                }
-            } else if prefilter.is_none() {
-                Searcher::twoway(needle, rabinkarp, None)
-            } else {
-                // We're pretty unlikely to get to this point, but it is
-                // possible to be running on x86_64 without SSE2. Namely, it's
-                // really up to the OS whether it wants to support vector
-                // registers or not.
-                let prestrat = Prefilter::fallback(ranker, pair, needle);
-                Searcher::twoway(needle, rabinkarp, prestrat)
-            }
-        }
-        #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-        {
-            if let Some(pp) = simd128::Finder::with_pair(needle, pair) {
-                if do_packed_search(needle) {
-                    trace!("building wasm32 simd128 substring searcher");
-                    let kind = SearcherKind { simd128: pp };
-                    Searcher { call: searcher_kind_simd128, kind, rabinkarp }
-                } else if prefilter.is_none() {
-                    Searcher::twoway(needle, rabinkarp, None)
-                } else {
-                    let prestrat = Prefilter::simd128(pp, needle);
-                    Searcher::twoway(needle, rabinkarp, Some(prestrat))
-                }
-            } else if prefilter.is_none() {
-                Searcher::twoway(needle, rabinkarp, None)
-            } else {
-                let prestrat = Prefilter::fallback(ranker, pair, needle);
-                Searcher::twoway(needle, rabinkarp, prestrat)
-            }
-        }
-        #[cfg(target_arch = "aarch64")]
-        {
-            if let Some(pp) = neon::Finder::with_pair(needle, pair) {
-                if do_packed_search(needle) {
-                    trace!("building aarch64 neon substring searcher");
-                    let kind = SearcherKind { neon: pp };
-                    Searcher { call: searcher_kind_neon, kind, rabinkarp }
-                } else if prefilter.is_none() {
-                    Searcher::twoway(needle, rabinkarp, None)
-                } else {
-                    let prestrat = Prefilter::neon(pp, needle);
-                    Searcher::twoway(needle, rabinkarp, Some(prestrat))
-                }
-            } else if prefilter.is_none() {
-                Searcher::twoway(needle, rabinkarp, None)
-            } else {
-                let prestrat = Prefilter::fallback(ranker, pair, needle);
-                Searcher::twoway(needle, rabinkarp, prestrat)
-            }
-        }
-        #[cfg(not(any(
-            all(target_arch = "x86_64", target_feature = "sse2"),
-            all(target_arch = "wasm32", target_feature = "simd128"),
-            target_arch = "aarch64"
-        )))]
-        {
-            if prefilter.is_none() {
-                Searcher::twoway(needle, rabinkarp, None)
-            } else {
-                let prestrat = Prefilter::fallback(ranker, pair, needle);
-                Searcher::twoway(needle, rabinkarp, prestrat)
-            }
-        }
-    }
+    ) -> Searcher { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new searcher that always uses the Two-Way algorithm. This is
     /// typically used when vector algorithms are unavailable or inappropriate.
@@ -175,30 +175,30 @@ impl Searcher {
         needle: &[u8],
         rabinkarp: rabinkarp::Finder,
         prestrat: Option<Prefilter>,
-    ) -> Searcher {
-        let finder = twoway::Finder::new(needle);
-        match prestrat {
-            None => {
-                trace!("building scalar two-way substring searcher");
-                let kind = SearcherKind { two_way: finder };
-                Searcher { call: searcher_kind_two_way, kind, rabinkarp }
-            }
-            Some(prestrat) => {
-                trace!(
-                    "building scalar two-way \
-                     substring searcher with a prefilter"
-                );
-                let two_way_with_prefilter =
-                    TwoWayWithPrefilter { finder, prestrat };
-                let kind = SearcherKind { two_way_with_prefilter };
-                Searcher {
-                    call: searcher_kind_two_way_with_prefilter,
-                    kind,
-                    rabinkarp,
-                }
-            }
-        }
-    }
+    ) -> Searcher { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Searches the given haystack for the given needle. The needle given
     /// should be the same as the needle that this finder was initialized
@@ -225,13 +225,13 @@ impl Searcher {
 }
 
 impl core::fmt::Debug for Searcher {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Searcher")
-            .field("call", &"<searcher function>")
-            .field("kind", &"<searcher kind union>")
-            .field("rabinkarp", &self.rabinkarp)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A union indicating one of several possible substring search implementations
@@ -288,8 +288,8 @@ unsafe fn searcher_kind_empty(
     _prestate: &mut PrefilterState,
     _haystack: &[u8],
     _needle: &[u8],
-) -> Option<usize> {
-    Some(0)
+) -> Option<usize> { unreachable!() 
+
 }
 
 /// Reads from the `one_byte` field of `SearcherKind` to handle the case of
@@ -303,9 +303,9 @@ unsafe fn searcher_kind_one_byte(
     _prestate: &mut PrefilterState,
     haystack: &[u8],
     _needle: &[u8],
-) -> Option<usize> {
-    let needle = searcher.kind.one_byte;
-    crate::memchr(needle, haystack)
+) -> Option<usize> { unreachable!() 
+
+
 }
 
 /// Reads from the `two_way` field of `SearcherKind` to handle the case of
@@ -320,12 +320,12 @@ unsafe fn searcher_kind_two_way(
     _prestate: &mut PrefilterState,
     haystack: &[u8],
     needle: &[u8],
-) -> Option<usize> {
-    if rabinkarp::is_fast(haystack, needle) {
-        searcher.rabinkarp.find(haystack, needle)
-    } else {
-        searcher.kind.two_way.find(haystack, needle)
-    }
+) -> Option<usize> { unreachable!() 
+
+
+
+
+
 }
 
 /// Reads from the `two_way_with_prefilter` field of `SearcherKind` to handle
@@ -341,15 +341,15 @@ unsafe fn searcher_kind_two_way_with_prefilter(
     prestate: &mut PrefilterState,
     haystack: &[u8],
     needle: &[u8],
-) -> Option<usize> {
-    if rabinkarp::is_fast(haystack, needle) {
-        searcher.rabinkarp.find(haystack, needle)
-    } else {
-        let TwoWayWithPrefilter { ref finder, ref prestrat } =
-            searcher.kind.two_way_with_prefilter;
-        let pre = Pre { prestate, prestrat };
-        finder.find_with_prefilter(Some(pre), haystack, needle)
-    }
+) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Reads from the `sse2` field of `SearcherKind` to execute the x86_64 SSE2
@@ -467,24 +467,24 @@ impl SearcherRev {
     /// reverse. That is, it reports the last (instead of the first) occurrence
     /// of a needle in a haystack.
     #[inline]
-    pub(crate) fn new(needle: &[u8]) -> SearcherRev {
-        let kind = if needle.len() <= 1 {
-            if needle.is_empty() {
-                trace!("building empty reverse substring searcher");
-                SearcherRevKind::Empty
-            } else {
-                trace!("building one-byte reverse substring searcher");
-                debug_assert_eq!(1, needle.len());
-                SearcherRevKind::OneByte { needle: needle[0] }
-            }
-        } else {
-            trace!("building scalar two-way reverse substring searcher");
-            let finder = twoway::FinderRev::new(needle);
-            SearcherRevKind::TwoWay { finder }
-        };
-        let rabinkarp = rabinkarp::FinderRev::new(needle);
-        SearcherRev { kind, rabinkarp }
-    }
+    pub(crate) fn new(needle: &[u8]) -> SearcherRev { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Searches the given haystack for the last occurrence of the given
     /// needle. The needle given should be the same as the needle that this
@@ -494,24 +494,24 @@ impl SearcherRev {
         &self,
         haystack: &[u8],
         needle: &[u8],
-    ) -> Option<usize> {
-        if haystack.len() < needle.len() {
-            return None;
-        }
-        match self.kind {
-            SearcherRevKind::Empty => Some(haystack.len()),
-            SearcherRevKind::OneByte { needle } => {
-                crate::memrchr(needle, haystack)
-            }
-            SearcherRevKind::TwoWay { ref finder } => {
-                if rabinkarp::is_fast(haystack, needle) {
-                    self.rabinkarp.rfind(haystack, needle)
-                } else {
-                    finder.rfind(haystack, needle)
-                }
-            }
-        }
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Prefilter controls whether heuristics are used to accelerate searching.
@@ -551,16 +551,16 @@ pub enum PrefilterConfig {
 }
 
 impl Default for PrefilterConfig {
-    fn default() -> PrefilterConfig {
-        PrefilterConfig::Auto
-    }
+    fn default() -> PrefilterConfig { unreachable!() 
+
+}
 }
 
 impl PrefilterConfig {
     /// Returns true when this prefilter is set to the `None` variant.
-    fn is_none(&self) -> bool {
-        matches!(*self, PrefilterConfig::None)
-    }
+    fn is_none(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// The implementation of a prefilter.
@@ -616,29 +616,29 @@ impl Prefilter {
         ranker: R,
         pair: Pair,
         needle: &[u8],
-    ) -> Option<Prefilter> {
-        /// The maximum frequency rank permitted for the fallback prefilter.
-        /// If the rarest byte in the needle has a frequency rank above this
-        /// value, then no prefilter is used if the fallback prefilter would
-        /// otherwise be selected.
-        const MAX_FALLBACK_RANK: u8 = 250;
+    ) -> Option<Prefilter> { unreachable!() 
 
-        trace!("building fallback prefilter");
-        let rarest_offset = pair.index1();
-        let rarest_byte = needle[usize::from(rarest_offset)];
-        let rarest_rank = ranker.rank(rarest_byte);
-        if rarest_rank > MAX_FALLBACK_RANK {
-            None
-        } else {
-            let finder = crate::arch::all::packedpair::Finder::with_pair(
-                needle,
-                pair.clone(),
-            )?;
-            let call = prefilter_kind_fallback;
-            let kind = PrefilterKind { fallback: finder };
-            Some(Prefilter { call, kind, rarest_byte, rarest_offset })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a prefilter using a x86_64 SSE2 vector algorithm.
     #[cfg(all(target_arch = "x86_64", target_feature = "sse2"))]
@@ -714,37 +714,37 @@ impl Prefilter {
     /// as quickly as possible before running a (likely) slower confirmation
     /// step.
     #[inline]
-    fn find(&self, haystack: &[u8]) -> Option<usize> {
-        // SAFETY: By construction, we've ensured that the function in
-        // `self.call` is properly paired with the union used in `self.kind`.
-        unsafe { (self.call)(self, haystack) }
-    }
+    fn find(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+}
 
     /// A "simple" prefilter that just looks for the occurrence of the rarest
     /// byte from the needle. This is generally only used for very small
     /// haystacks.
     #[inline]
-    fn find_simple(&self, haystack: &[u8]) -> Option<usize> {
-        // We don't use crate::memchr here because the haystack should be small
-        // enough that memchr won't be able to use vector routines anyway. So
-        // we just skip straight to the fallback implementation which is likely
-        // faster. (A byte-at-a-time loop is only used when the haystack is
-        // smaller than `size_of::<usize>()`.)
-        crate::arch::all::memchr::One::new(self.rarest_byte)
-            .find(haystack)
-            .map(|i| i.saturating_sub(usize::from(self.rarest_offset)))
-    }
+    fn find_simple(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for Prefilter {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Prefilter")
-            .field("call", &"<prefilter function>")
-            .field("kind", &"<prefilter kind union>")
-            .field("rarest_byte", &self.rarest_byte)
-            .field("rarest_offset", &self.rarest_offset)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A union indicating one of several possible prefilters that are in active
@@ -785,8 +785,8 @@ type PrefilterKindFn =
 unsafe fn prefilter_kind_fallback(
     strat: &Prefilter,
     haystack: &[u8],
-) -> Option<usize> {
-    strat.kind.fallback.find_prefilter(haystack)
+) -> Option<usize> { unreachable!() 
+
 }
 
 /// Reads from the `sse2` field of `PrefilterKind` to execute the x86_64 SSE2
@@ -902,57 +902,57 @@ impl PrefilterState {
 
     /// Create a fresh prefilter state.
     #[inline]
-    pub(crate) fn new() -> PrefilterState {
-        PrefilterState { skips: 1, skipped: 0 }
-    }
+    pub(crate) fn new() -> PrefilterState { unreachable!() 
+
+}
 
     /// Update this state with the number of bytes skipped on the last
     /// invocation of the prefilter.
     #[inline]
-    fn update(&mut self, skipped: usize) {
-        self.skips = self.skips.saturating_add(1);
-        // We need to do this dance since it's technically possible for
-        // `skipped` to overflow a `u32`. (And we use a `u32` to reduce the
-        // size of a prefilter state.)
-        self.skipped = match u32::try_from(skipped) {
-            Err(_) => core::u32::MAX,
-            Ok(skipped) => self.skipped.saturating_add(skipped),
-        };
-    }
+    fn update(&mut self, skipped: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return true if and only if this state indicates that a prefilter is
     /// still effective.
     #[inline]
-    fn is_effective(&mut self) -> bool {
-        if self.is_inert() {
-            return false;
-        }
-        if self.skips() < PrefilterState::MIN_SKIPS {
-            return true;
-        }
-        if self.skipped >= PrefilterState::MIN_SKIP_BYTES * self.skips() {
-            return true;
-        }
+    fn is_effective(&mut self) -> bool { unreachable!() 
 
-        // We're inert.
-        self.skips = 0;
-        false
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the prefilter this state represents should no longer
     /// be used.
     #[inline]
-    fn is_inert(&self) -> bool {
-        self.skips == 0
-    }
+    fn is_inert(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the total number of times the prefilter has been used.
     #[inline]
-    fn skips(&self) -> u32 {
-        // Remember, `0` is a sentinel value indicating inertness, so we
-        // always need to subtract `1` to get our actual number of skips.
-        self.skips.saturating_sub(1)
-    }
+    fn skips(&self) -> u32 { unreachable!() 
+
+
+
+}
 }
 
 /// A combination of prefilter effectiveness state and the prefilter itself.
@@ -967,17 +967,17 @@ pub(crate) struct Pre<'a> {
 impl<'a> Pre<'a> {
     /// Call this prefilter on the given haystack with the given needle.
     #[inline]
-    pub(crate) fn find(&mut self, haystack: &[u8]) -> Option<usize> {
-        let result = self.prestrat.find(haystack);
-        self.prestate.update(result.unwrap_or(haystack.len()));
-        result
-    }
+    pub(crate) fn find(&mut self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+}
 
     /// Return true if and only if this prefilter should be used.
     #[inline]
-    pub(crate) fn is_effective(&mut self) -> bool {
-        self.prestate.is_effective()
-    }
+    pub(crate) fn is_effective(&mut self) -> bool { unreachable!() 
+
+}
 }
 
 /// Returns true if the needle has the right characteristics for a vector
@@ -993,38 +993,38 @@ impl<'a> Pre<'a> {
 /// positions are generated for large needles. Thus, we only permit vector
 /// algorithms to own substring search when the needle is of a certain length.
 #[inline]
-fn do_packed_search(needle: &[u8]) -> bool {
-    /// The minimum length of a needle required for this algorithm. The minimum
-    /// is 2 since a length of 1 should just use memchr and a length of 0 isn't
-    /// a case handled by this searcher.
-    const MIN_LEN: usize = 2;
+fn do_packed_search(needle: &[u8]) -> bool { unreachable!() 
 
-    /// The maximum length of a needle required for this algorithm.
-    ///
-    /// In reality, there is no hard max here. The code below can handle any
-    /// length needle. (Perhaps that suggests there are missing optimizations.)
-    /// Instead, this is a heuristic and a bound guaranteeing our linear time
-    /// complexity.
-    ///
-    /// It is a heuristic because when a candidate match is found, memcmp is
-    /// run. For very large needles with lots of false positives, memcmp can
-    /// make the code run quite slow.
-    ///
-    /// It is a bound because the worst case behavior with memcmp is
-    /// multiplicative in the size of the needle and haystack, and we want
-    /// to keep that additive. This bound ensures we still meet that bound
-    /// theoretically, since it's just a constant. We aren't acting in bad
-    /// faith here, memcmp on tiny needles is so fast that even in pathological
-    /// cases (see pathological vector benchmarks), this is still just as fast
-    /// or faster in practice.
-    ///
-    /// This specific number was chosen by tweaking a bit and running
-    /// benchmarks. The rare-medium-needle, for example, gets about 5% faster
-    /// by using this algorithm instead of a prefilter-accelerated Two-Way.
-    /// There's also a theoretical desire to keep this number reasonably
-    /// low, to mitigate the impact of pathological cases. I did try 64, and
-    /// some benchmarks got a little better, and others (particularly the
-    /// pathological ones), got a lot worse. So... 32 it is?
-    const MAX_LEN: usize = 32;
-    MIN_LEN <= needle.len() && needle.len() <= MAX_LEN
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

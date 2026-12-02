@@ -58,9 +58,9 @@ where
     St::Ok: TryStream + Unpin,
     <St::Ok as TryStream>::Error: From<St::Error>,
 {
-    fn new(stream: St) -> Self {
-        Self { stream }
-    }
+    fn new(stream: St) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(stream, St, ());
 }
@@ -71,14 +71,14 @@ pub struct Single<T>(Option<T>);
 
 impl<T> Single<T> {
     /// Constructs new `Single` with the given value.
-    fn new(val: T) -> Self {
-        Self(Some(val))
-    }
+    fn new(val: T) -> Self { unreachable!() 
+
+}
 
     /// Attempts to take inner item immediately. Will always succeed if the stream isn't terminated.
-    fn next_immediate(&mut self) -> Option<T> {
-        self.0.take()
-    }
+    fn next_immediate(&mut self) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T> Unpin for Single<T> {}
@@ -86,13 +86,13 @@ impl<T> Unpin for Single<T> {}
 impl<T> Stream for Single<T> {
     type Item = T;
 
-    fn poll_next(mut self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        Poll::Ready(self.0.take())
-    }
+    fn poll_next(mut self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.as_ref().map_or((0, Some(0)), |_| (1, Some(1)))
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// Immediately propagates errors occurred in the base stream.
@@ -108,14 +108,14 @@ where
     St::Ok: TryStream + Unpin,
     <St::Ok as TryStream>::Error: From<St::Error>,
 {
-    fn next_step(item: BaseStreamItem<St>) -> FlowStep<BaseStreamItem<St>, InnerStreamItem<St>> {
-        match item {
-            // A new successful inner stream received
-            st @ Either::Left(_) => FlowStep::Continue(st),
-            // An error encountered
-            Either::Right(mut err) => FlowStep::Return(err.next_immediate().unwrap()),
-        }
-    }
+    fn next_step(item: BaseStreamItem<St>) -> FlowStep<BaseStreamItem<St>, InnerStreamItem<St>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 type SingleStreamResult<St> = Single<Result<<St as TryStream>::Ok, <St as TryStream>::Error>>;
@@ -130,25 +130,25 @@ where
     // This will allow using `Either`'s `Stream` implementation as both branches are actually streams of `Result`'s.
     type Item = Either<IntoStream<St::Ok>, SingleStreamResult<St::Ok>>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let item = ready!(self.project().stream.try_poll_next(cx));
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        let out = match item {
-            Some(res) => match res {
-                // Emit successful inner stream as is
-                Ok(stream) => Either::Left(stream.into_stream()),
-                // Wrap an error into a stream containing a single item
-                err @ Err(_) => {
-                    let res = err.map(|_: St::Ok| unreachable!()).map_err(Into::into);
 
-                    Either::Right(Single::new(res))
-                }
-            },
-            None => return Poll::Ready(None),
-        };
 
-        Poll::Ready(Some(out))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<St> FusedStream for NestedTryStreamIntoEitherTryStream<St>
@@ -157,9 +157,9 @@ where
     St::Ok: TryStream + Unpin,
     <St::Ok as TryStream>::Error: From<St::Error>,
 {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

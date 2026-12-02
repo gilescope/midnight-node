@@ -803,14 +803,14 @@ impl<T, A: Allocator> RawTable<T, A> {
     /// and the former `Tag` for that bucket.
     #[cfg_attr(feature = "inline-more", inline)]
     #[expect(clippy::needless_pass_by_value)]
-    pub(crate) unsafe fn remove_tagged(&mut self, item: Bucket<T>) -> (T, usize, Tag) { unreachable!() 
-
-
-
-
-
-
-}
+    pub(crate) unsafe fn remove_tagged(&mut self, item: Bucket<T>) -> (T, usize, Tag) {
+        unsafe {
+            let index = self.bucket_index(&item);
+            let tag = *self.table.ctrl(index);
+            self.table.erase(index);
+            (item.read(), index, tag)
+        }
+    }
 
     /// Finds and removes an element from the table, returning it.
     #[cfg_attr(feature = "inline-more", inline)]
@@ -824,26 +824,26 @@ impl<T, A: Allocator> RawTable<T, A> {
 
     /// Marks all table buckets as empty without dropping their contents.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub(crate) fn clear_no_drop(&mut self) { unreachable!() 
-
-}
+    pub(crate) fn clear_no_drop(&mut self) {
+        self.table.clear_no_drop();
+    }
 
     /// Removes all elements from the table without freeing the backing memory.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub(crate) fn clear(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
+    pub(crate) fn clear(&mut self) {
+        if self.is_empty() {
+            // Special case empty table to avoid surprising O(capacity) time.
+            return;
+        }
+        // Ensure that the table is reset even if one of the drops panic
+        let mut self_ = guard(self, |self_| self_.clear_no_drop());
+        unsafe {
+            // SAFETY: ScopeGuard sets to zero the `items` field of the table
+            // even in case of panic during the dropping of the elements so
+            // that there will be no double drop of the elements.
+            self_.table.drop_elements::<T>();
+        }
+    }
 
     /// Shrinks the table to fit `max(self.len(), min_size)` elements.
     #[cfg_attr(feature = "inline-more", inline)]
@@ -1021,30 +1021,30 @@ impl<T, A: Allocator> RawTable<T, A> {
     ///
     /// This does not check if the given element already exists in the table.
     #[cfg_attr(feature = "inline-more", inline)]
-    pub(crate) fn insert(&mut self, hash: u64, value: T, hasher: impl Fn(&T) -> u64) -> Bucket<T> { unreachable!() 
+    pub(crate) fn insert(&mut self, hash: u64, value: T, hasher: impl Fn(&T) -> u64) -> Bucket<T> {
+        unsafe {
+            // SAFETY:
+            // 1. The [`RawTableInner`] must already have properly initialized control bytes since
+            //    we will never expose `RawTable::new_uninitialized` in a public API.
+            //
+            // 2. We reserve additional space (if necessary) right after calling this function.
+            let mut index = self.table.find_insert_index(hash);
 
+            // We can avoid growing the table once we have reached our load factor if we are replacing
+            // a tombstone. This works since the number of EMPTY slots does not change in this case.
+            //
+            // SAFETY: The function is guaranteed to return an index in the range `0..=self.num_buckets()`.
+            let old_ctrl = *self.table.ctrl(index);
+            if unlikely(self.table.growth_left == 0 && old_ctrl.special_is_empty()) {
+                self.reserve(1, hasher);
+                // SAFETY: We know for sure that `RawTableInner` has control bytes
+                // initialized and that there is extra space in the table.
+                index = self.table.find_insert_index(hash);
+            }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+            self.insert_at_index(hash, index, value)
+        }
+    }
 
     /// Inserts a new element into the table, and returns a mutable reference to it.
     ///
@@ -1055,9 +1055,9 @@ impl<T, A: Allocator> RawTable<T, A> {
         hash: u64,
         value: T,
         hasher: impl Fn(&T) -> u64,
-    ) -> &mut T { unreachable!() 
-
-}
+    ) -> &mut T {
+        unsafe { self.insert(hash, value, hasher).as_mut() }
+    }
 
     /// Inserts a new element into the table, without growing the table.
     ///
@@ -1321,9 +1321,9 @@ impl<T, A: Allocator> RawTable<T, A> {
     /// This number is a lower bound; the table might be able to hold
     /// more, but is guaranteed to be able to hold at least this many.
     #[inline]
-    pub(crate) fn capacity(&self) -> usize { unreachable!() 
-
-}
+    pub(crate) fn capacity(&self) -> usize {
+        self.table.items + self.table.growth_left
+    }
 
     /// Returns the number of elements in the table.
     #[inline]
@@ -3323,71 +3323,71 @@ impl<T: Clone, A: Allocator + Clone> Clone for RawTable<T, A> {
 
 }
 
-    fn clone_from(&mut self, source: &Self) { unreachable!() 
+    fn clone_from(&mut self, source: &Self) {
+        if source.table.is_empty_singleton() {
+            let mut old_inner = mem::replace(&mut self.table, RawTableInner::NEW);
+            unsafe {
+                // SAFETY:
+                // 1. We call the function only once;
+                // 2. We know for sure that `alloc` and `table_layout` matches the [`Allocator`]
+                //    and [`TableLayout`] that were used to allocate this table.
+                // 3. If any elements' drop function panics, then there will only be a memory leak,
+                //    because we have replaced the inner table with a new one.
+                old_inner.drop_inner_table::<T, _>(&self.alloc, Self::TABLE_LAYOUT);
+            }
+        } else {
+            unsafe {
+                // Make sure that if any panics occurs, we clear the table and
+                // leave it in an empty state.
+                let mut self_ = guard(self, |self_| {
+                    self_.clear_no_drop();
+                });
 
+                // First, drop all our elements without clearing the control
+                // bytes. If this panics then the scope guard will clear the
+                // table, leaking any elements that were not dropped yet.
+                //
+                // This leak is unavoidable: we can't try dropping more elements
+                // since this could lead to another panic and abort the process.
+                //
+                // SAFETY: If something gets wrong we clear our table right after
+                // dropping the elements, so there is no double drop, since `items`
+                // will be equal to zero.
+                self_.table.drop_elements::<T>();
 
+                // If necessary, resize our table to match the source.
+                if self_.num_buckets() != source.num_buckets() {
+                    let new_inner = {
+                        let result = RawTableInner::new_uninitialized(
+                            &self_.alloc,
+                            Self::TABLE_LAYOUT,
+                            source.num_buckets(),
+                            Fallibility::Infallible,
+                        );
+                        result.unwrap_unchecked()
+                    };
+                    // Replace the old inner with new uninitialized one. It's ok, since if something gets
+                    // wrong `ScopeGuard` will initialize all control bytes and leave empty table.
+                    let mut old_inner = mem::replace(&mut self_.table, new_inner);
+                    if !old_inner.is_empty_singleton() {
+                        // SAFETY:
+                        // 1. We have checked that our table is allocated.
+                        // 2. We know for sure that `alloc` and `table_layout` matches
+                        // the [`Allocator`] and [`TableLayout`] that were used to allocate this table.
+                        old_inner.free_buckets(&self_.alloc, Self::TABLE_LAYOUT);
+                    }
+                }
 
+                // Cloning elements may fail (the clone function may panic), but the `ScopeGuard`
+                // inside the `clone_from_impl` function will take care of that, dropping all
+                // cloned elements if necessary. Our `ScopeGuard` will clear the table.
+                self_.clone_from_spec(source);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+                // Disarm the scope guard if cloning was successful.
+                ScopeGuard::into_inner(self_);
+            }
+        }
+    }
 }
 
 /// Specialization of `clone_from` for `Copy` types
@@ -3430,47 +3430,47 @@ impl<T: Clone, A: Allocator + Clone> RawTable<T, A> {
     /// - Any existing elements have been dropped.
     /// - The control bytes are not initialized yet.
     #[cfg_attr(feature = "inline-more", inline)]
-    unsafe fn clone_from_impl(&mut self, source: &Self) { unreachable!() 
+    unsafe fn clone_from_impl(&mut self, source: &Self) {
+        // Copy the control bytes unchanged. We do this in a single pass
+        unsafe {
+            source
+                .table
+                .ctrl(0)
+                .copy_to_nonoverlapping(self.table.ctrl(0), self.table.num_ctrl_bytes());
+        }
 
+        // The cloning of elements may panic, in which case we need
+        // to make sure we drop only the elements that have been
+        // cloned so far.
+        let mut guard = guard((0, &mut *self), |(index, self_)| {
+            if T::NEEDS_DROP {
+                for i in 0..*index {
+                    unsafe {
+                        if self_.is_bucket_full(i) {
+                            self_.bucket(i).drop();
+                        }
+                    }
+                }
+            }
+        });
 
+        unsafe {
+            for from in source.iter() {
+                let index = source.bucket_index(&from);
+                let to = guard.1.bucket(index);
+                to.write(from.as_ref().clone());
 
+                // Update the index in case we need to unwind.
+                guard.0 = index + 1;
+            }
+        }
 
+        // Successfully cloned all items, no need to clean up.
+        mem::forget(guard);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        self.table.items = source.table.items;
+        self.table.growth_left = source.table.growth_left;
+    }
 }
 
 impl<T, A: Allocator + Default> Default for RawTable<T, A> {

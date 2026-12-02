@@ -454,12 +454,12 @@ impl PgType {
         })
     }
 
-    pub(crate) fn oid(&self) -> Oid {
-        match self.try_oid() {
-            Some(oid) => oid,
-            None => unreachable!("(bug) use of unresolved type declaration [oid]"),
-        }
-    }
+    pub(crate) fn oid(&self) -> Oid { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn try_oid(&self) -> Option<Oid> {
         Some(match self {

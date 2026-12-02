@@ -1,6 +1,6 @@
 use crate::faker::lorem::raw::*;
 use crate::locales::Data;
-use crate::Dummy;
+use crate::{Dummy, Fake};
 use rand::seq::SliceRandom;
 use rand::Rng;
 

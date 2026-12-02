@@ -61,9 +61,9 @@ impl Ord for IdentUnraw {
 }
 
 impl PartialOrd for IdentUnraw {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(Self::cmp(self, other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Parse for IdentUnraw {
@@ -73,9 +73,9 @@ impl Parse for IdentUnraw {
 }
 
 impl ToTokens for IdentUnraw {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        self.0.unraw().to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]

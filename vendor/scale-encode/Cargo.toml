@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.81.0"
 name = "scale-encode"
 version = "0.10.1"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 include = [
     "Cargo.toml",
     "src/**/*.rs",
@@ -51,7 +50,6 @@ primitive-types = ["dep:primitive-types"]
 
 [lib]
 name = "scale_encode"
-path = "src/lib.rs"
 
 [dependencies.codec]
 version = "3.0.0"

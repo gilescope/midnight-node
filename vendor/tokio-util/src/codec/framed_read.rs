@@ -50,20 +50,20 @@ impl<T, D> FramedRead<T, D> {
 
     /// Creates a new `FramedRead` with the given `decoder` and a buffer of `capacity`
     /// initial size.
-    pub fn with_capacity(inner: T, decoder: D, capacity: usize) -> FramedRead<T, D> {
-        FramedRead {
-            inner: FramedImpl {
-                inner,
-                codec: decoder,
-                state: ReadFrame {
-                    eof: false,
-                    is_readable: false,
-                    buffer: BytesMut::with_capacity(capacity),
-                    has_errored: false,
-                },
-            },
-        }
-    }
+    pub fn with_capacity(inner: T, decoder: D, capacity: usize) -> FramedRead<T, D> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the underlying I/O stream wrapped by
     /// `FramedRead`.

@@ -20,42 +20,42 @@ pub struct Replacements<I> {
 }
 
 #[inline]
-pub fn new_cjk_compat_variants<I: Iterator<Item = char>>(iter: I) -> Replacements<I> {
-    Replacements { iter, buffer: None }
+pub fn new_cjk_compat_variants<I: Iterator<Item = char>>(iter: I) -> Replacements<I> { unreachable!() 
+
 }
 
 impl<I: Iterator<Item = char>> Iterator for Replacements<I> {
     type Item = char;
 
     #[inline]
-    fn next(&mut self) -> Option<char> {
-        if let Some(c) = self.buffer.take() {
-            return Some(c);
-        }
+    fn next(&mut self) -> Option<char> { unreachable!() 
 
-        match self.iter.next() {
-            Some(ch) => {
-                // At this time, the longest replacement sequence has length 2.
-                let mut buffer = ArrayVec::<[char; 2]>::new();
-                super::char::decompose_cjk_compat_variants(ch, |d| buffer.push(d));
-                self.buffer = buffer.get(1).copied();
-                Some(buffer[0])
-            }
-            None => None,
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (lower, _) = self.iter.size_hint();
-        (lower, None)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<I: Iterator<Item = char> + Clone> fmt::Display for Replacements<I> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        for c in self.clone() {
-            f.write_char(c)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }

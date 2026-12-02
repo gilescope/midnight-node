@@ -162,10 +162,10 @@ impl ser::Serialize for Tag {
 }
 
 impl fmt::Debug for Tag {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            t if t.is_default() => write!(f, "Tag::Default"),
-            _ => write!(f, "Tag({:?}, {})", self.profile_tag(), self.metadata_id())
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }

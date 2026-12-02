@@ -147,17 +147,17 @@ pub struct TaskExecutor(futures::executor::ThreadPool);
 #[cfg(feature = "std")]
 impl TaskExecutor {
 	/// Create a new instance of `Self`.
-	pub fn new() -> Self {
-		let mut builder = futures::executor::ThreadPoolBuilder::new();
-		Self(builder.pool_size(8).create().expect("Failed to create thread pool"))
-	}
+	pub fn new() -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl Default for TaskExecutor {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -167,17 +167,17 @@ impl crate::traits::SpawnNamed for TaskExecutor {
 		_name: &'static str,
 		_group: Option<&'static str>,
 		future: futures::future::BoxFuture<'static, ()>,
-	) {
-		self.0.spawn_ok(future);
-	}
+	) { unreachable!() 
+
+}
 	fn spawn(
 		&self,
 		_name: &'static str,
 		_group: Option<&'static str>,
 		future: futures::future::BoxFuture<'static, ()>,
-	) {
-		self.0.spawn_ok(future);
-	}
+	) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -187,15 +187,15 @@ impl crate::traits::SpawnEssentialNamed for TaskExecutor {
 		_: &'static str,
 		_: Option<&'static str>,
 		future: futures::future::BoxFuture<'static, ()>,
-	) {
-		self.0.spawn_ok(future);
-	}
+	) { unreachable!() 
+
+}
 	fn spawn_essential(
 		&self,
 		_: &'static str,
 		_: Option<&'static str>,
 		future: futures::future::BoxFuture<'static, ()>,
-	) {
-		self.0.spawn_ok(future);
-	}
+	) { unreachable!() 
+
+}
 }

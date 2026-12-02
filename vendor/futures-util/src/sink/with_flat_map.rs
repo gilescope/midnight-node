@@ -27,13 +27,13 @@ where
     St: fmt::Debug,
     Item: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("WithFlatMap")
-            .field("sink", &self.sink)
-            .field("stream", &self.stream)
-            .field("buffer", &self.buffer)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Si, Item, U, St, F> WithFlatMap<Si, Item, U, St, F>
@@ -42,34 +42,34 @@ where
     F: FnMut(U) -> St,
     St: Stream<Item = Result<Item, Si::Error>>,
 {
-    pub(super) fn new(sink: Si, f: F) -> Self {
-        Self { sink, f, stream: None, buffer: None, _marker: PhantomData }
-    }
+    pub(super) fn new(sink: Si, f: F) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(sink, Si, ());
 
-    fn try_empty_stream(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Si::Error>> {
-        let mut this = self.project();
+    fn try_empty_stream(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Si::Error>> { unreachable!() 
 
-        if this.buffer.is_some() {
-            ready!(this.sink.as_mut().poll_ready(cx))?;
-            let item = this.buffer.take().unwrap();
-            this.sink.as_mut().start_send(item)?;
-        }
-        if let Some(mut some_stream) = this.stream.as_mut().as_pin_mut() {
-            while let Some(item) = ready!(some_stream.as_mut().poll_next(cx)?) {
-                match this.sink.as_mut().poll_ready(cx)? {
-                    Poll::Ready(()) => this.sink.as_mut().start_send(item)?,
-                    Poll::Pending => {
-                        *this.buffer = Some(item);
-                        return Poll::Pending;
-                    }
-                };
-            }
-        }
-        this.stream.set(None);
-        Poll::Ready(Ok(()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Forwarding impl of Stream from the underlying sink
@@ -90,9 +90,9 @@ where
     F: FnMut(U) -> St,
     St: Stream<Item = Result<Item, S::Error>>,
 {
-    fn is_terminated(&self) -> bool {
-        self.sink.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Si, Item, U, St, F> Sink<U> for WithFlatMap<Si, Item, U, St, F>
@@ -103,25 +103,25 @@ where
 {
     type Error = Si::Error;
 
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.try_empty_stream(cx)
-    }
+    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, item: U) -> Result<(), Self::Error> {
-        let mut this = self.project();
+}
 
-        assert!(this.stream.is_none());
-        this.stream.set(Some((this.f)(item)));
-        Ok(())
-    }
+    fn start_send(self: Pin<&mut Self>, item: U) -> Result<(), Self::Error> { unreachable!() 
 
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        ready!(self.as_mut().try_empty_stream(cx)?);
-        self.project().sink.poll_flush(cx)
-    }
 
-    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        ready!(self.as_mut().try_empty_stream(cx)?);
-        self.project().sink.poll_close(cx)
-    }
+
+
+
+}
+
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+}
+
+    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+}
 }

@@ -81,9 +81,9 @@ impl<I, S> core::ops::Deref for Stateful<I, S> {
 }
 
 impl<I: core::fmt::Display, S> core::fmt::Display for Stateful<I, S> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.input.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I, S> SliceLen for Stateful<I, S>
@@ -162,9 +162,9 @@ impl<I: Stream, S: core::fmt::Debug> Stream for Stateful<I, S> {
         self.input.reset(&checkpoint.inner);
     }
 
-    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.input.trace(f)
-    }
+    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I, S> Location for Stateful<I, S>
@@ -213,14 +213,14 @@ where
     type PartialState = I::PartialState;
 
     #[inline]
-    fn complete(&mut self) -> Self::PartialState {
-        self.input.complete()
-    }
+    fn complete(&mut self) -> Self::PartialState { unreachable!() 
+
+}
 
     #[inline]
-    fn restore_partial(&mut self, state: Self::PartialState) {
-        self.input.restore_partial(state);
-    }
+    fn restore_partial(&mut self, state: Self::PartialState) { unreachable!() 
+
+}
 
     #[inline(always)]
     fn is_partial_supported() -> bool {

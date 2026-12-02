@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "console_error_panic_hook"
 version = "0.1.7"
 authors = ["Nick Fitzgerald <fitzgen@gmail.com>"]
@@ -29,3 +29,6 @@ version = "1.0.0"
 version = "0.2.37"
 [badges.travis-ci]
 repository = "rustwasm/console_error_panic_hook"
+
+[lib]
+path = "src/lib.rs"

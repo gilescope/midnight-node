@@ -85,9 +85,9 @@ impl<'a, DB: Database> Acquire<'a> for &'_ Pool<DB> {
 
     type Connection = PoolConnection<DB>;
 
-    fn acquire(self) -> BoxFuture<'static, Result<Self::Connection, Error>> {
-        Box::pin(self.acquire())
-    }
+    fn acquire(self) -> BoxFuture<'static, Result<Self::Connection, Error>> { unreachable!() 
+
+}
 
     fn begin(self) -> BoxFuture<'static, Result<Transaction<'a, DB>, Error>> { unreachable!() 
 

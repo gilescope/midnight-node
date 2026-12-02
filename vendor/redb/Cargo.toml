@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.89"
 name = "redb"
 version = "3.1.3"
 authors = ["Christopher Berner <me@cberner.com>"]
-build = "build.rs"
 exclude = ["fuzz/"]
 autolib = false
 description = "Rust Embedded DataBase"
@@ -34,7 +33,6 @@ logging = ["dep:log"]
 
 [lib]
 name = "redb"
-path = "src/lib.rs"
 
 [dependencies.chrono_v0_4]
 version = "0.4.41"

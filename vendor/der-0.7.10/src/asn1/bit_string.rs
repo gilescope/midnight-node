@@ -32,57 +32,57 @@ impl<'a> BitStringRef<'a> {
     ///
     /// Accepts an optional number of "unused bits" (0-7) which are omitted
     /// from the final octet. This number is 0 if the value is octet-aligned.
-    pub fn new(unused_bits: u8, bytes: &'a [u8]) -> Result<Self> {
-        if (unused_bits > Self::MAX_UNUSED_BITS) || (unused_bits != 0 && bytes.is_empty()) {
-            return Err(Self::TAG.value_error());
-        }
+    pub fn new(unused_bits: u8, bytes: &'a [u8]) -> Result<Self> { unreachable!() 
 
-        let inner = BytesRef::new(bytes).map_err(|_| Self::TAG.length_error())?;
 
-        let bit_length = usize::try_from(inner.len())?
-            .checked_mul(8)
-            .and_then(|n| n.checked_sub(usize::from(unused_bits)))
-            .ok_or(ErrorKind::Overflow)?;
 
-        Ok(Self {
-            unused_bits,
-            bit_length,
-            inner,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new ASN.1 `BIT STRING` from the given bytes.
     ///
     /// The "unused bits" are set to 0.
-    pub fn from_bytes(bytes: &'a [u8]) -> Result<Self> {
-        Self::new(0, bytes)
-    }
+    pub fn from_bytes(bytes: &'a [u8]) -> Result<Self> { unreachable!() 
+
+}
 
     /// Get the number of unused bits in this byte slice.
-    pub fn unused_bits(&self) -> u8 {
-        self.unused_bits
-    }
+    pub fn unused_bits(&self) -> u8 { unreachable!() 
+
+}
 
     /// Is the number of unused bits a value other than 0?
-    pub fn has_unused_bits(&self) -> bool {
-        self.unused_bits != 0
-    }
+    pub fn has_unused_bits(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the length of this `BIT STRING` in bits.
-    pub fn bit_len(&self) -> usize {
-        self.bit_length
-    }
+    pub fn bit_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the number of bytes/octets needed to represent this `BIT STRING`
     /// when serialized in an octet-aligned manner.
-    pub fn byte_len(&self) -> Length {
-        self.inner.len()
-    }
+    pub fn byte_len(&self) -> Length { unreachable!() 
+
+}
 
     /// Is the inner byte slice empty?
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Borrow the inner byte slice.
     ///
@@ -91,98 +91,98 @@ impl<'a> BitStringRef<'a> {
     ///
     /// Use [`BitString::raw_bytes`] to obtain access to the raw value
     /// regardless of the presence of unused bits.
-    pub fn as_bytes(&self) -> Option<&'a [u8]> {
-        if self.has_unused_bits() {
-            None
-        } else {
-            Some(self.raw_bytes())
-        }
-    }
+    pub fn as_bytes(&self) -> Option<&'a [u8]> { unreachable!() 
+
+
+
+
+
+}
 
     /// Borrow the raw bytes of this `BIT STRING`.
     ///
     /// Note that the byte string may contain extra unused bits in the final
     /// octet. If the number of unused bits is expected to be 0, the
     /// [`BitStringRef::as_bytes`] function can be used instead.
-    pub fn raw_bytes(&self) -> &'a [u8] {
-        self.inner.as_slice()
-    }
+    pub fn raw_bytes(&self) -> &'a [u8] { unreachable!() 
+
+}
 
     /// Iterator over the bits of this `BIT STRING`.
-    pub fn bits(self) -> BitStringIter<'a> {
-        BitStringIter {
-            bit_string: self,
-            position: 0,
-        }
-    }
+    pub fn bits(self) -> BitStringIter<'a> { unreachable!() 
+
+
+
+
+}
 }
 
 impl_any_conversions!(BitStringRef<'a>, 'a);
 
 impl<'a> DecodeValue<'a> for BitStringRef<'a> {
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        let header = Header {
-            tag: header.tag,
-            length: (header.length - Length::ONE)?,
-        };
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
 
-        let unused_bits = reader.read_byte()?;
-        let inner = BytesRef::decode_value(reader, header)?;
-        Self::new(unused_bits, inner.as_slice())
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl EncodeValue for BitStringRef<'_> {
-    fn value_len(&self) -> Result<Length> {
-        self.byte_len() + Length::ONE
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        writer.write_byte(self.unused_bits)?;
-        writer.write(self.raw_bytes())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 impl ValueOrd for BitStringRef<'_> {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> {
-        match self.unused_bits.cmp(&other.unused_bits) {
-            Ordering::Equal => self.inner.der_cmp(&other.inner),
-            ordering => Ok(ordering),
-        }
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> From<&BitStringRef<'a>> for BitStringRef<'a> {
-    fn from(value: &BitStringRef<'a>) -> BitStringRef<'a> {
-        *value
-    }
+    fn from(value: &BitStringRef<'a>) -> BitStringRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for BitStringRef<'a> {
     type Error = Error;
 
-    fn try_from(bytes: &'a [u8]) -> Result<BitStringRef<'a>> {
-        BitStringRef::from_bytes(bytes)
-    }
+    fn try_from(bytes: &'a [u8]) -> Result<BitStringRef<'a>> { unreachable!() 
+
+}
 }
 
 /// Hack for simplifying the custom derive use case.
 impl<'a> TryFrom<&&'a [u8]> for BitStringRef<'a> {
     type Error = Error;
 
-    fn try_from(bytes: &&'a [u8]) -> Result<BitStringRef<'a>> {
-        BitStringRef::from_bytes(bytes)
-    }
+    fn try_from(bytes: &&'a [u8]) -> Result<BitStringRef<'a>> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<BitStringRef<'a>> for &'a [u8] {
     type Error = Error;
 
-    fn try_from(bit_string: BitStringRef<'a>) -> Result<&'a [u8]> {
-        bit_string
-            .as_bytes()
-            .ok_or_else(|| Tag::BitString.value_error())
-    }
+    fn try_from(bit_string: BitStringRef<'a>) -> Result<&'a [u8]> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> FixedTag for BitStringRef<'a> {
@@ -193,17 +193,17 @@ impl<'a> FixedTag for BitStringRef<'a> {
 // Use the constructor to create a valid value.
 #[cfg(feature = "arbitrary")]
 impl<'a> arbitrary::Arbitrary<'a> for BitStringRef<'a> {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        Self::new(
-            u.int_in_range(0..=Self::MAX_UNUSED_BITS)?,
-            BytesRef::arbitrary(u)?.as_slice(),
-        )
-        .map_err(|_| arbitrary::Error::IncorrectFormat)
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-    fn size_hint(depth: usize) -> (usize, Option<usize>) {
-        arbitrary::size_hint::and(u8::size_hint(depth), BytesRef::size_hint(depth))
-    }
+
+
+
+
+}
+
+    fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -239,46 +239,46 @@ mod allocating {
         ///
         /// Accepts an optional number of "unused bits" (0-7) which are omitted
         /// from the final octet. This number is 0 if the value is octet-aligned.
-        pub fn new(unused_bits: u8, bytes: impl Into<Vec<u8>>) -> Result<Self> {
-            let inner = bytes.into();
+        pub fn new(unused_bits: u8, bytes: impl Into<Vec<u8>>) -> Result<Self> { unreachable!() 
 
-            // Ensure parameters parse successfully as a `BitStringRef`.
-            let bit_length = BitStringRef::new(unused_bits, &inner)?.bit_length;
 
-            Ok(BitString {
-                unused_bits,
-                bit_length,
-                inner,
-            })
-        }
+
+
+
+
+
+
+
+
+}
 
         /// Create a new ASN.1 `BIT STRING` from the given bytes.
         ///
         /// The "unused bits" are set to 0.
-        pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
-            Self::new(0, bytes)
-        }
+        pub fn from_bytes(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 
         /// Get the number of unused bits in the octet serialization of this
         /// `BIT STRING`.
-        pub fn unused_bits(&self) -> u8 {
-            self.unused_bits
-        }
+        pub fn unused_bits(&self) -> u8 { unreachable!() 
+
+}
 
         /// Is the number of unused bits a value other than 0?
-        pub fn has_unused_bits(&self) -> bool {
-            self.unused_bits != 0
-        }
+        pub fn has_unused_bits(&self) -> bool { unreachable!() 
+
+}
 
         /// Get the length of this `BIT STRING` in bits.
-        pub fn bit_len(&self) -> usize {
-            self.bit_length
-        }
+        pub fn bit_len(&self) -> usize { unreachable!() 
+
+}
 
         /// Is the inner byte slice empty?
-        pub fn is_empty(&self) -> bool {
-            self.inner.is_empty()
-        }
+        pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
         /// Borrow the inner byte slice.
         ///
@@ -287,45 +287,45 @@ mod allocating {
         ///
         /// Use [`BitString::raw_bytes`] to obtain access to the raw value
         /// regardless of the presence of unused bits.
-        pub fn as_bytes(&self) -> Option<&[u8]> {
-            if self.has_unused_bits() {
-                None
-            } else {
-                Some(self.raw_bytes())
-            }
-        }
+        pub fn as_bytes(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+
+}
 
         /// Borrow the raw bytes of this `BIT STRING`.
-        pub fn raw_bytes(&self) -> &[u8] {
-            self.inner.as_slice()
-        }
+        pub fn raw_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
         /// Iterator over the bits of this `BIT STRING`.
-        pub fn bits(&self) -> BitStringIter<'_> {
-            BitStringRef::from(self).bits()
-        }
+        pub fn bits(&self) -> BitStringIter<'_> { unreachable!() 
+
+}
     }
 
     impl_any_conversions!(BitString);
 
     impl<'a> DecodeValue<'a> for BitString {
-        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-            let inner_len = (header.length - Length::ONE)?;
-            let unused_bits = reader.read_byte()?;
-            let inner = reader.read_vec(inner_len)?;
-            Self::new(unused_bits, inner)
-        }
+        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+
+
+
+}
     }
 
     impl EncodeValue for BitString {
-        fn value_len(&self) -> Result<Length> {
-            Length::ONE + Length::try_from(self.inner.len())?
-        }
+        fn value_len(&self) -> Result<Length> { unreachable!() 
 
-        fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-            writer.write_byte(self.unused_bits)?;
-            writer.write(&self.inner)
-        }
+}
+
+        fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+}
     }
 
     impl FixedTag for BitString {
@@ -333,55 +333,55 @@ mod allocating {
     }
 
     impl<'a> From<&'a BitString> for BitStringRef<'a> {
-        fn from(bit_string: &'a BitString) -> BitStringRef<'a> {
-            // Ensured to parse successfully in constructor
-            BitStringRef::new(bit_string.unused_bits, &bit_string.inner)
-                .expect("invalid BIT STRING")
-        }
+        fn from(bit_string: &'a BitString) -> BitStringRef<'a> { unreachable!() 
+
+
+
+}
     }
 
     impl ValueOrd for BitString {
-        fn value_cmp(&self, other: &Self) -> Result<Ordering> {
-            match self.unused_bits.cmp(&other.unused_bits) {
-                Ordering::Equal => self.inner.der_cmp(&other.inner),
-                ordering => Ok(ordering),
-            }
-        }
+        fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+
+
+
+}
     }
 
     // Implement by hand because the derive would create invalid values.
     // Use the constructor to create a valid value.
     #[cfg(feature = "arbitrary")]
     impl<'a> arbitrary::Arbitrary<'a> for BitString {
-        fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-            Self::new(
-                u.int_in_range(0..=Self::MAX_UNUSED_BITS)?,
-                BytesRef::arbitrary(u)?.as_slice(),
-            )
-            .map_err(|_| arbitrary::Error::IncorrectFormat)
-        }
+        fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-        fn size_hint(depth: usize) -> (usize, Option<usize>) {
-            arbitrary::size_hint::and(u8::size_hint(depth), BytesRef::size_hint(depth))
-        }
+
+
+
+
+}
+
+        fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
     }
 
     impl<'a> RefToOwned<'a> for BitStringRef<'a> {
         type Owned = BitString;
-        fn ref_to_owned(&self) -> Self::Owned {
-            BitString {
-                unused_bits: self.unused_bits,
-                bit_length: self.bit_length,
-                inner: Vec::from(self.inner.as_slice()),
-            }
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl OwnedToRef for BitString {
         type Borrowed<'a> = BitStringRef<'a>;
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            self.into()
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+}
     }
 }
 
@@ -398,22 +398,22 @@ impl<'a> Iterator for BitStringIter<'a> {
     type Item = bool;
 
     #[allow(clippy::integer_arithmetic)]
-    fn next(&mut self) -> Option<bool> {
-        if self.position >= self.bit_string.bit_len() {
-            return None;
-        }
+    fn next(&mut self) -> Option<bool> { unreachable!() 
 
-        let byte = self.bit_string.raw_bytes().get(self.position / 8)?;
-        let bit = 1u8 << (7 - (self.position % 8));
-        self.position = self.position.checked_add(1)?;
-        Some(byte & bit != 0)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> ExactSizeIterator for BitStringIter<'a> {
-    fn len(&self) -> usize {
-        self.bit_string.bit_len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a> FusedIterator for BitStringIter<'a> {}
@@ -429,9 +429,9 @@ where
     T: flagset::Flags,
     T::Type: Ord,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> {
-        Ok(self.bits().cmp(&other.bits()))
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "flagset")]
@@ -442,22 +442,22 @@ where
     T::Type: From<bool>,
     T::Type: core::ops::Shl<usize, Output = T::Type>,
 {
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        let position = reader.position();
-        let bits = BitStringRef::decode_value(reader, header)?;
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
 
-        let mut flags = T::none().bits();
 
-        if bits.bit_len() > core::mem::size_of_val(&flags) * 8 {
-            return Err(Error::new(ErrorKind::Overlength, position));
-        }
 
-        for (i, bit) in bits.bits().enumerate() {
-            flags |= T::Type::from(bit) << i;
-        }
 
-        Ok(Self::new_truncated(flags))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "flagset")]
@@ -487,17 +487,17 @@ where
     T::Type: core::ops::Shl<usize, Output = T::Type>,
     u128: From<T::Type>,
 {
-    fn value_len(&self) -> Result<Length> {
-        let (lead, buff) = encode_flagset(self);
-        let buff = &buff[..buff.len() - lead / 8];
-        BitStringRef::new((lead % 8) as u8, buff)?.value_len()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        let (lead, buff) = encode_flagset(self);
-        let buff = &buff[..buff.len() - lead / 8];
-        BitStringRef::new((lead % 8) as u8, buff)?.encode_value(writer)
-    }
+
+
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -50,23 +50,23 @@ impl<T> RemoteHandle<T> {
     ///
     /// This method can be used if you want to drop the handle, but let the
     /// execution continue.
-    pub fn forget(self) {
-        self.keep_running.store(true, Ordering::SeqCst);
-    }
+    pub fn forget(self) { unreachable!() 
+
+}
 }
 
 impl<T: 'static> Future for RemoteHandle<T> {
     type Output = T;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> {
-        match ready!(self.rx.poll_unpin(cx)) {
-            Ok(Ok(output)) => Poll::Ready(output),
-            // the remote future panicked.
-            Ok(Err(e)) => panic::resume_unwind(e),
-            // The oneshot sender was dropped.
-            Err(e) => panic::resume_unwind(Box::new(e)),
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 type SendMsg<Fut> = Result<<Fut as Future>::Output, Box<dyn Any + Send + 'static>>;
@@ -85,43 +85,43 @@ pin_project! {
 }
 
 impl<Fut: Future + fmt::Debug> fmt::Debug for Remote<Fut> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Remote").field(&self.future).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Fut: Future> Future for Remote<Fut> {
     type Output = ();
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
-        let this = self.project();
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-        if this.tx.as_mut().unwrap().poll_canceled(cx).is_ready()
-            && !this.keep_running.load(Ordering::SeqCst)
-        {
-            // Cancelled, bail out
-            return Poll::Ready(());
-        }
 
-        let output = ready!(this.future.poll(cx));
 
-        // if the receiving end has gone away then that's ok, we just ignore the
-        // send error here.
-        drop(this.tx.take().unwrap().send(output));
-        Poll::Ready(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-pub(super) fn remote_handle<Fut: Future>(future: Fut) -> (Remote<Fut>, RemoteHandle<Fut::Output>) {
-    let (tx, rx) = oneshot::channel();
-    let keep_running = Arc::new(AtomicBool::new(false));
+pub(super) fn remote_handle<Fut: Future>(future: Fut) -> (Remote<Fut>, RemoteHandle<Fut::Output>) { unreachable!() 
 
-    // Unwind Safety: See the docs for RemoteHandle.
-    let wrapped = Remote {
-        future: AssertUnwindSafe(future).catch_unwind(),
-        tx: Some(tx),
-        keep_running: keep_running.clone(),
-    };
 
-    (wrapped, RemoteHandle { rx, keep_running })
+
+
+
+
+
+
+
+
+
 }

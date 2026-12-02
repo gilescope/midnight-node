@@ -342,38 +342,38 @@ impl<T: Config> Pallet<T> {
 
 	/// Set the timestamp to something in particular. Only used for tests.
 	#[cfg(any(feature = "runtime-benchmarks", feature = "std"))]
-	pub fn set_timestamp(now: T::Moment) {
-		Now::<T>::put(now);
-		DidUpdate::<T>::put(true);
-		<T::OnTimestampSet as OnTimestampSet<_>>::on_timestamp_set(now);
-	}
+	pub fn set_timestamp(now: T::Moment) { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Config> Time for Pallet<T> {
 	/// A type that represents a unit of time.
 	type Moment = T::Moment;
 
-	fn now() -> Self::Moment {
-		Now::<T>::get()
-	}
+	fn now() -> Self::Moment { unreachable!() 
+
+}
 }
 
 /// Before the timestamp inherent is applied, it returns the time of previous block.
 ///
 /// On genesis the time returned is not valid.
 impl<T: Config> UnixTime for Pallet<T> {
-	fn now() -> core::time::Duration {
-		// now is duration since unix epoch in millisecond as documented in
-		// `sp_timestamp::InherentDataProvider`.
-		let now = Now::<T>::get();
+	fn now() -> core::time::Duration { unreachable!() 
 
-		if now == T::Moment::zero() {
-			log::error!(
-				target: "runtime::timestamp",
-				"`pallet_timestamp::UnixTime::now` is called at genesis, invalid value returned: 0",
-			);
-		}
 
-		core::time::Duration::from_millis(now.saturated_into::<u64>())
-	}
+
+
+
+
+
+
+
+
+
+
+}
 }

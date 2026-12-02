@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.72"
 name = "handlebars"
@@ -48,7 +48,6 @@ rustdoc-args = [
 
 [lib]
 name = "handlebars"
-path = "src/lib.rs"
 
 [dependencies.heck]
 version = "0.5"

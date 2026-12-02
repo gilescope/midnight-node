@@ -144,14 +144,14 @@ pub struct TryGetError {
 }
 
 impl core::fmt::Display for TryGetError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> Result<(), core::fmt::Error> {
-        write!(
-            f,
-            "Not enough bytes remaining in buffer to read value (requested {} but only {} available)",
-            self.requested,
-            self.available
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -159,9 +159,9 @@ impl std::error::Error for TryGetError {}
 
 #[cfg(feature = "std")]
 impl From<TryGetError> for std::io::Error {
-    fn from(error: TryGetError) -> Self {
-        std::io::Error::new(std::io::ErrorKind::Other, error)
-    }
+    fn from(error: TryGetError) -> Self { unreachable!() 
+
+}
 }
 
 /// Panic with a nice error message.

@@ -30,9 +30,9 @@ impl Builder {
     ///
     /// **Note**: when [`EnvFilter`]s are constructed from untrusted inputs,
     /// disabling regular expressions is strongly encouraged.
-    pub fn with_regex(self, regex: bool) -> Self {
-        Self { regex, ..self }
-    }
+    pub fn with_regex(self, regex: bool) -> Self { unreachable!() 
+
+}
 
     /// Sets a default [filtering directive] that will be added to the filter if
     /// the parsed string or environment variable contains no filter directives.
@@ -108,12 +108,12 @@ impl Builder {
     /// [`from_env_lossy`]: Self::from_env_lossy
     /// [`parse`]: Self::parse
     /// [`from_env`]: Self::from_env
-    pub fn with_default_directive(self, default_directive: Directive) -> Self {
-        Self {
-            default_directive: Some(default_directive),
-            ..self
-        }
-    }
+    pub fn with_default_directive(self, default_directive: Directive) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the name of the environment variable used by the [`from_env`],
     /// [`from_env_lossy`], and [`try_from_env`] methods.
@@ -133,42 +133,42 @@ impl Builder {
 
     /// Returns a new [`EnvFilter`] from the directives in the given string,
     /// *ignoring* any that are invalid.
-    pub fn parse_lossy<S: AsRef<str>>(&self, dirs: S) -> EnvFilter {
-        let directives = dirs
-            .as_ref()
-            .split(',')
-            .filter(|s| !s.is_empty())
-            .filter_map(|s| match Directive::parse(s, self.regex) {
-                Ok(d) => Some(d),
-                Err(err) => {
-                    eprintln!("ignoring `{}`: {}", s, err);
-                    None
-                }
-            });
-        self.from_directives(directives)
-    }
+    pub fn parse_lossy<S: AsRef<str>>(&self, dirs: S) -> EnvFilter { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new [`EnvFilter`] from the directives in the given string,
     /// or an error if any are invalid.
-    pub fn parse<S: AsRef<str>>(&self, dirs: S) -> Result<EnvFilter, directive::ParseError> {
-        let dirs = dirs.as_ref();
-        if dirs.is_empty() {
-            return Ok(self.from_directives(std::iter::empty()));
-        }
-        let directives = dirs
-            .split(',')
-            .filter(|s| !s.is_empty())
-            .map(|s| Directive::parse(s, self.regex))
-            .collect::<Result<Vec<_>, _>>()?;
-        Ok(self.from_directives(directives))
-    }
+    pub fn parse<S: AsRef<str>>(&self, dirs: S) -> Result<EnvFilter, directive::ParseError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new [`EnvFilter`] from the directives in the configured
     /// environment variable, ignoring any directives that are invalid.
-    pub fn from_env_lossy(&self) -> EnvFilter {
-        let var = env::var(self.env_var_name()).unwrap_or_default();
-        self.parse_lossy(var)
-    }
+    pub fn from_env_lossy(&self) -> EnvFilter { unreachable!() 
+
+
+}
 
     /// Returns a new [`EnvFilter`] from the directives in the configured
     /// environment variable. If the environment variable is unset, no directive is added.
@@ -182,10 +182,10 @@ impl Builder {
     /// Returns a new [`EnvFilter`] from the directives in the configured
     /// environment variable, or an error if the environment variable is not set
     /// or contains invalid directives.
-    pub fn try_from_env(&self) -> Result<EnvFilter, FromEnvError> {
-        let var = env::var(self.env_var_name())?;
-        self.parse(var).map_err(Into::into)
-    }
+    pub fn try_from_env(&self) -> Result<EnvFilter, FromEnvError> { unreachable!() 
+
+
+}
 
     // TODO(eliza): consider making this a public API?
     // Clippy doesn't love this naming, because it suggests that `from_` methods
@@ -310,9 +310,9 @@ impl Builder {
         filter
     }
 
-    fn env_var_name(&self) -> &str {
-        self.env.as_deref().unwrap_or(EnvFilter::DEFAULT_ENV)
-    }
+    fn env_var_name(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Default for Builder {

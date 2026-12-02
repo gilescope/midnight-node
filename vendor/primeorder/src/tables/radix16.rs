@@ -28,40 +28,40 @@ impl<Digits: ArraySize> Radix16Decomposition<Digits> {
     /// decomposition can be negative, so we need an additional byte to store it.
     ///
     /// Assumes `x < 2^(4*(digits-1))`.
-    pub fn new<Scalar: PrimeFieldExt>(scalar: &Scalar) -> Self {
-        // TODO(tarcieri): `debug_assert!` that `scalar < 2^(4*(digits-1))`
-        let mut ret = Self::default();
+    pub fn new<Scalar: PrimeFieldExt>(scalar: &Scalar) -> Self { unreachable!() 
 
-        // Step 1: change radix.
-        // Convert from big endian radix-256 (bytes) to radix-16 (nibbles).
-        let repr = scalar.to_be_repr();
-        let bytes = repr.as_ref();
 
-        #[allow(clippy::cast_possible_wrap, reason = "TODO")]
-        for i in 0..(Digits::USIZE - 1) / 2 {
-            let b = bytes[bytes.len() - 1 - i];
-            ret.digits[2 * i] = (b & 0xf) as i8;
-            ret.digits[2 * i + 1] = ((b >> 4) & 0xf) as i8;
-        }
 
-        // Step 2: recenter coefficients from [0, 16) to [-8, 8)
-        for i in 0..(Digits::USIZE - 1) {
-            let carry = (ret.digits[i] + 8) >> 4;
-            ret.digits[i] -= carry << 4;
-            ret.digits[i + 1] += carry;
-        }
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Digits: ArraySize> Index<usize> for Radix16Decomposition<Digits> {
     type Output = i8;
 
     #[inline]
-    fn index(&self, index: usize) -> &i8 {
-        &self.digits[index]
-    }
+    fn index(&self, index: usize) -> &i8 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

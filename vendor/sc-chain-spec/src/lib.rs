@@ -427,7 +427,7 @@ pub trait ChainSpec: BuildStorage + Send + Sync {
 }
 
 impl std::fmt::Debug for dyn ChainSpec {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		write!(f, "ChainSpec(name = {:?}, id = {:?})", self.name(), self.id())
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }

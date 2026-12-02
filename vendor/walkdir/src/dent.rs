@@ -97,9 +97,9 @@ impl DirEntry {
     /// [`path`]: struct.DirEntry.html#method.path
     /// [`follow_links`]: struct.WalkDir.html#method.follow_links
     /// [`std::fs::read_link(entry.path())`]: https://doc.rust-lang.org/stable/std/fs/fn.read_link.html
-    pub fn path_is_symlink(&self) -> bool {
-        self.ty.is_symlink() || self.follow_link
-    }
+    pub fn path_is_symlink(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the metadata for the file that this entry points to.
     ///
@@ -123,9 +123,9 @@ impl DirEntry {
     /// [`follow_links`]: struct.WalkDir.html#method.follow_links
     /// [`std::fs::metadata`]: https://doc.rust-lang.org/std/fs/fn.metadata.html
     /// [`std::fs::symlink_metadata`]: https://doc.rust-lang.org/stable/std/fs/fn.symlink_metadata.html
-    pub fn metadata(&self) -> Result<fs::Metadata> {
-        self.metadata_internal()
-    }
+    pub fn metadata(&self) -> Result<fs::Metadata> { unreachable!() 
+
+}
 
     #[cfg(windows)]
     fn metadata_internal(&self) -> Result<fs::Metadata> {
@@ -329,9 +329,9 @@ impl Clone for DirEntry {
 }
 
 impl fmt::Debug for DirEntry {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "DirEntry({:?})", self.path)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Unix-specific extension methods for `walkdir::DirEntry`

@@ -75,9 +75,9 @@ ast_enum! {
 }
 
 impl Default for PathArguments {
-    fn default() -> Self {
-        PathArguments::None
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl PathArguments {
@@ -396,9 +396,9 @@ pub mod parsing {
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for PathSegment {
-        fn parse(input: ParseStream) -> Result<Self> {
-            Self::parse_helper(input, false)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+}
     }
 
     impl PathSegment {
@@ -429,13 +429,13 @@ pub mod parsing {
 
     #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
     impl Parse for Binding {
-        fn parse(input: ParseStream) -> Result<Self> {
-            Ok(Binding {
-                ident: input.parse()?,
-                eq_token: input.parse()?,
-                ty: input.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
     }
 
     #[cfg(feature = "full")]

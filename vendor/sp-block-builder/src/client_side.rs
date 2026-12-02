@@ -42,13 +42,13 @@ pub async fn check_inherents<Block: BlockT, Client: sp_api::ProvideRuntimeApi<Bl
 ) -> Result<(), CheckInherentsError>
 where
 	Client::Api: BlockBuilder<Block>,
-{
-	let inherent_data = inherent_data_providers
-		.create_inherent_data()
-		.await
-		.map_err(CheckInherentsError::CreateInherentData)?;
+{ unreachable!() 
 
-	check_inherents_with_data(client, at_hash, block, inherent_data_providers, inherent_data).await
+
+
+
+
+
 }
 
 /// Check that the inherents are valid.

@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.56"
 name = "serde_test"
@@ -22,7 +22,6 @@ authors = [
     "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
     "David Tolnay <dtolnay@gmail.com>",
 ]
-build = false
 description = "Token De/Serializer for testing De/Serialize implementations"
 documentation = "https://docs.rs/serde_test"
 readme = "README.md"
@@ -42,7 +41,6 @@ targets = ["x86_64-unknown-linux-gnu"]
 
 [lib]
 name = "serde_test"
-path = "src/lib.rs"
 doc-scrape-examples = false
 
 [dependencies.serde]

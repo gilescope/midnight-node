@@ -43,14 +43,14 @@ impl One {
     /// If either SSE2 or AVX2 is unavailable in the current environment, then
     /// `None` is returned.
     #[inline]
-    pub fn new(needle: u8) -> Option<One> {
-        if One::is_available() {
-            // SAFETY: we check that sse2 and avx2 are available above.
-            unsafe { Some(One::new_unchecked(needle)) }
-        } else {
-            None
-        }
-    }
+    pub fn new(needle: u8) -> Option<One> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a new finder specific to AVX2 vectors and routines without
     /// checking that either SSE2 or AVX2 is available.
@@ -114,15 +114,15 @@ impl One {
     /// The occurrence is reported as an offset into `haystack`. Its maximum
     /// value is `haystack.len() - 1`.
     #[inline]
-    pub fn find(&self, haystack: &[u8]) -> Option<usize> {
-        // SAFETY: `find_raw` guarantees that if a pointer is returned, it
-        // falls within the bounds of the start and end pointers.
-        unsafe {
-            generic::search_slice_with_raw(haystack, |s, e| {
-                self.find_raw(s, e)
-            })
-        }
-    }
+    pub fn find(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the last occurrence of one of the needle bytes in the given
     /// haystack. If no such occurrence exists, then `None` is returned.
@@ -130,27 +130,27 @@ impl One {
     /// The occurrence is reported as an offset into `haystack`. Its maximum
     /// value is `haystack.len() - 1`.
     #[inline]
-    pub fn rfind(&self, haystack: &[u8]) -> Option<usize> {
-        // SAFETY: `find_raw` guarantees that if a pointer is returned, it
-        // falls within the bounds of the start and end pointers.
-        unsafe {
-            generic::search_slice_with_raw(haystack, |s, e| {
-                self.rfind_raw(s, e)
-            })
-        }
-    }
+    pub fn rfind(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Counts all occurrences of this byte in the given haystack.
     #[inline]
-    pub fn count(&self, haystack: &[u8]) -> usize {
-        // SAFETY: All of our pointers are derived directly from a borrowed
-        // slice, which is guaranteed to be valid.
-        unsafe {
-            let start = haystack.as_ptr();
-            let end = start.add(haystack.len());
-            self.count_raw(start, end)
-        }
-    }
+    pub fn count(&self, haystack: &[u8]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Like `find`, but accepts and returns raw pointers.
     ///
@@ -447,9 +447,9 @@ impl One {
     /// The iterator returned implements `DoubleEndedIterator`. This means it
     /// can also be used to find occurrences in reverse order.
     #[inline]
-    pub fn iter<'a, 'h>(&'a self, haystack: &'h [u8]) -> OneIter<'a, 'h> {
-        OneIter { searcher: self, it: generic::Iter::new(haystack) }
-    }
+    pub fn iter<'a, 'h>(&'a self, haystack: &'h [u8]) -> OneIter<'a, 'h> { unreachable!() 
+
+}
 }
 
 /// An iterator over all occurrences of a single byte in a haystack.
@@ -473,36 +473,36 @@ impl<'a, 'h> Iterator for OneIter<'a, 'h> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        // SAFETY: We rely on the generic iterator to provide valid start
-        // and end pointers, but we guarantee that any pointer returned by
-        // 'find_raw' falls within the bounds of the start and end pointer.
-        unsafe { self.it.next(|s, e| self.searcher.find_raw(s, e)) }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn count(self) -> usize {
-        self.it.count(|s, e| {
-            // SAFETY: We rely on our generic iterator to return valid start
-            // and end pointers.
-            unsafe { self.searcher.count_raw(s, e) }
-        })
-    }
+    fn count(self) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.it.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, 'h> DoubleEndedIterator for OneIter<'a, 'h> {
     #[inline]
-    fn next_back(&mut self) -> Option<usize> {
-        // SAFETY: We rely on the generic iterator to provide valid start
-        // and end pointers, but we guarantee that any pointer returned by
-        // 'rfind_raw' falls within the bounds of the start and end pointer.
-        unsafe { self.it.next_back(|s, e| self.searcher.rfind_raw(s, e)) }
-    }
+    fn next_back(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, 'h> core::iter::FusedIterator for OneIter<'a, 'h> {}
@@ -530,14 +530,14 @@ impl Two {
     /// If either SSE2 or AVX2 is unavailable in the current environment, then
     /// `None` is returned.
     #[inline]
-    pub fn new(needle1: u8, needle2: u8) -> Option<Two> {
-        if Two::is_available() {
-            // SAFETY: we check that sse2 and avx2 are available above.
-            unsafe { Some(Two::new_unchecked(needle1, needle2)) }
-        } else {
-            None
-        }
-    }
+    pub fn new(needle1: u8, needle2: u8) -> Option<Two> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a new finder specific to AVX2 vectors and routines without
     /// checking that either SSE2 or AVX2 is available.
@@ -601,15 +601,15 @@ impl Two {
     /// The occurrence is reported as an offset into `haystack`. Its maximum
     /// value is `haystack.len() - 1`.
     #[inline]
-    pub fn find(&self, haystack: &[u8]) -> Option<usize> {
-        // SAFETY: `find_raw` guarantees that if a pointer is returned, it
-        // falls within the bounds of the start and end pointers.
-        unsafe {
-            generic::search_slice_with_raw(haystack, |s, e| {
-                self.find_raw(s, e)
-            })
-        }
-    }
+    pub fn find(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the last occurrence of one of the needle bytes in the given
     /// haystack. If no such occurrence exists, then `None` is returned.
@@ -617,15 +617,15 @@ impl Two {
     /// The occurrence is reported as an offset into `haystack`. Its maximum
     /// value is `haystack.len() - 1`.
     #[inline]
-    pub fn rfind(&self, haystack: &[u8]) -> Option<usize> {
-        // SAFETY: `find_raw` guarantees that if a pointer is returned, it
-        // falls within the bounds of the start and end pointers.
-        unsafe {
-            generic::search_slice_with_raw(haystack, |s, e| {
-                self.rfind_raw(s, e)
-            })
-        }
-    }
+    pub fn rfind(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Like `find`, but accepts and returns raw pointers.
     ///
@@ -721,33 +721,33 @@ impl Two {
         &self,
         start: *const u8,
         end: *const u8,
-    ) -> Option<*const u8> {
-        if start >= end {
-            return None;
-        }
-        let len = end.distance(start);
-        if len < __m256i::BYTES {
-            return if len < __m128i::BYTES {
-                // SAFETY: We require the caller to pass valid start/end
-                // pointers.
-                generic::rev_byte_by_byte(start, end, |b| {
-                    b == self.sse2.needle1() || b == self.sse2.needle2()
-                })
-            } else {
-                // SAFETY: We require the caller to pass valid start/end
-                // pointers.
-                self.rfind_raw_sse2(start, end)
-            };
-        }
-        // SAFETY: Building a `Two` means it's safe to call both 'sse2' and
-        // 'avx2' routines. Also, we've checked that our haystack is big
-        // enough to run on the vector routine. Pointer validity is caller's
-        // responsibility.
-        //
-        // See note in forward routine above for why we don't just call
-        // `self.avx2.rfind_raw` directly here.
-        self.rfind_raw_avx2(start, end)
-    }
+    ) -> Option<*const u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Execute a search using SSE2 vectors and routines.
     ///
@@ -835,9 +835,9 @@ impl Two {
     /// The iterator returned implements `DoubleEndedIterator`. This means it
     /// can also be used to find occurrences in reverse order.
     #[inline]
-    pub fn iter<'a, 'h>(&'a self, haystack: &'h [u8]) -> TwoIter<'a, 'h> {
-        TwoIter { searcher: self, it: generic::Iter::new(haystack) }
-    }
+    pub fn iter<'a, 'h>(&'a self, haystack: &'h [u8]) -> TwoIter<'a, 'h> { unreachable!() 
+
+}
 }
 
 /// An iterator over all occurrences of two possible bytes in a haystack.
@@ -861,27 +861,27 @@ impl<'a, 'h> Iterator for TwoIter<'a, 'h> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        // SAFETY: We rely on the generic iterator to provide valid start
-        // and end pointers, but we guarantee that any pointer returned by
-        // 'find_raw' falls within the bounds of the start and end pointer.
-        unsafe { self.it.next(|s, e| self.searcher.find_raw(s, e)) }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.it.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, 'h> DoubleEndedIterator for TwoIter<'a, 'h> {
     #[inline]
-    fn next_back(&mut self) -> Option<usize> {
-        // SAFETY: We rely on the generic iterator to provide valid start
-        // and end pointers, but we guarantee that any pointer returned by
-        // 'rfind_raw' falls within the bounds of the start and end pointer.
-        unsafe { self.it.next_back(|s, e| self.searcher.rfind_raw(s, e)) }
-    }
+    fn next_back(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, 'h> core::iter::FusedIterator for TwoIter<'a, 'h> {}
@@ -909,14 +909,14 @@ impl Three {
     /// If either SSE2 or AVX2 is unavailable in the current environment, then
     /// `None` is returned.
     #[inline]
-    pub fn new(needle1: u8, needle2: u8, needle3: u8) -> Option<Three> {
-        if Three::is_available() {
-            // SAFETY: we check that sse2 and avx2 are available above.
-            unsafe { Some(Three::new_unchecked(needle1, needle2, needle3)) }
-        } else {
-            None
-        }
-    }
+    pub fn new(needle1: u8, needle2: u8, needle3: u8) -> Option<Three> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a new finder specific to AVX2 vectors and routines without
     /// checking that either SSE2 or AVX2 is available.
@@ -984,15 +984,15 @@ impl Three {
     /// The occurrence is reported as an offset into `haystack`. Its maximum
     /// value is `haystack.len() - 1`.
     #[inline]
-    pub fn find(&self, haystack: &[u8]) -> Option<usize> {
-        // SAFETY: `find_raw` guarantees that if a pointer is returned, it
-        // falls within the bounds of the start and end pointers.
-        unsafe {
-            generic::search_slice_with_raw(haystack, |s, e| {
-                self.find_raw(s, e)
-            })
-        }
-    }
+    pub fn find(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the last occurrence of one of the needle bytes in the given
     /// haystack. If no such occurrence exists, then `None` is returned.
@@ -1000,15 +1000,15 @@ impl Three {
     /// The occurrence is reported as an offset into `haystack`. Its maximum
     /// value is `haystack.len() - 1`.
     #[inline]
-    pub fn rfind(&self, haystack: &[u8]) -> Option<usize> {
-        // SAFETY: `find_raw` guarantees that if a pointer is returned, it
-        // falls within the bounds of the start and end pointers.
-        unsafe {
-            generic::search_slice_with_raw(haystack, |s, e| {
-                self.rfind_raw(s, e)
-            })
-        }
-    }
+    pub fn rfind(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Like `find`, but accepts and returns raw pointers.
     ///
@@ -1106,35 +1106,35 @@ impl Three {
         &self,
         start: *const u8,
         end: *const u8,
-    ) -> Option<*const u8> {
-        if start >= end {
-            return None;
-        }
-        let len = end.distance(start);
-        if len < __m256i::BYTES {
-            return if len < __m128i::BYTES {
-                // SAFETY: We require the caller to pass valid start/end
-                // pointers.
-                generic::rev_byte_by_byte(start, end, |b| {
-                    b == self.sse2.needle1()
-                        || b == self.sse2.needle2()
-                        || b == self.sse2.needle3()
-                })
-            } else {
-                // SAFETY: We require the caller to pass valid start/end
-                // pointers.
-                self.rfind_raw_sse2(start, end)
-            };
-        }
-        // SAFETY: Building a `Three` means it's safe to call both 'sse2' and
-        // 'avx2' routines. Also, we've checked that our haystack is big
-        // enough to run on the vector routine. Pointer validity is caller's
-        // responsibility.
-        //
-        // See note in forward routine above for why we don't just call
-        // `self.avx2.rfind_raw` directly here.
-        self.rfind_raw_avx2(start, end)
-    }
+    ) -> Option<*const u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Execute a search using SSE2 vectors and routines.
     ///
@@ -1222,9 +1222,9 @@ impl Three {
     /// The iterator returned implements `DoubleEndedIterator`. This means it
     /// can also be used to find occurrences in reverse order.
     #[inline]
-    pub fn iter<'a, 'h>(&'a self, haystack: &'h [u8]) -> ThreeIter<'a, 'h> {
-        ThreeIter { searcher: self, it: generic::Iter::new(haystack) }
-    }
+    pub fn iter<'a, 'h>(&'a self, haystack: &'h [u8]) -> ThreeIter<'a, 'h> { unreachable!() 
+
+}
 }
 
 /// An iterator over all occurrences of three possible bytes in a haystack.
@@ -1248,27 +1248,27 @@ impl<'a, 'h> Iterator for ThreeIter<'a, 'h> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        // SAFETY: We rely on the generic iterator to provide valid start
-        // and end pointers, but we guarantee that any pointer returned by
-        // 'find_raw' falls within the bounds of the start and end pointer.
-        unsafe { self.it.next(|s, e| self.searcher.find_raw(s, e)) }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.it.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, 'h> DoubleEndedIterator for ThreeIter<'a, 'h> {
     #[inline]
-    fn next_back(&mut self) -> Option<usize> {
-        // SAFETY: We rely on the generic iterator to provide valid start
-        // and end pointers, but we guarantee that any pointer returned by
-        // 'rfind_raw' falls within the bounds of the start and end pointer.
-        unsafe { self.it.next_back(|s, e| self.searcher.rfind_raw(s, e)) }
-    }
+    fn next_back(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, 'h> core::iter::FusedIterator for ThreeIter<'a, 'h> {}

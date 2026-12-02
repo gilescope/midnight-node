@@ -1,4 +1,4 @@
-use alloc::string::String;
+use alloc::string::{String, ToString};
 use core::fmt;
 use core::num::TryFromIntError;
 
@@ -47,12 +47,12 @@ pub use alloc::format as __format;
 
 impl From<wasmparser::BinaryReaderError> for WasmError {
     /// Convert from a `BinaryReaderError` to a `WasmError`.
-    fn from(e: wasmparser::BinaryReaderError) -> Self {
-        Self::InvalidWebAssembly {
-            message: e.message().into(),
-            offset: e.offset(),
-        }
-    }
+    fn from(e: wasmparser::BinaryReaderError) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<TryFromIntError> for WasmError {
@@ -69,25 +69,25 @@ impl From<TryFromIntError> for WasmError {
 pub type WasmResult<T> = Result<T, WasmError>;
 
 impl fmt::Display for WasmError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            WasmError::InvalidWebAssembly { message, offset } => {
-                write!(
-                    f,
-                    "Invalid input WebAssembly code at offset {offset}: {message}"
-                )
-            }
-            WasmError::Unsupported(s) => {
-                write!(f, "Unsupported feature: {s}")
-            }
-            WasmError::ImplLimitExceeded => {
-                write!(f, "Implementation limit exceeded")
-            }
-            WasmError::User(s) => {
-                write!(f, "User error: {s}")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::error::Error for WasmError {}

@@ -82,9 +82,9 @@ impl<'a> core::ops::Deref for Shlex<'a> {
 }
 
 impl<'a> core::ops::DerefMut for Shlex<'a> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 /// Convenience function that consumes the whole string at once.  Returns None if the input was
@@ -117,11 +117,11 @@ pub enum QuoteError {
 }
 
 impl core::fmt::Display for QuoteError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            QuoteError::Nul => f.write_str("cannot shell-quote string containing nul byte"),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -139,51 +139,51 @@ pub struct Quoter {
 impl Quoter {
     /// Create a new [`Quoter`] with default settings.
     #[inline]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Set whether to allow [nul bytes](quoting_warning#nul-bytes).  By default they are not
     /// allowed and will result in an error of [`QuoteError::Nul`].
     #[inline]
-    pub fn allow_nul(mut self, allow: bool) -> Self {
-        self.inner = self.inner.allow_nul(allow);
-        self
-    }
+    pub fn allow_nul(mut self, allow: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Convenience function that consumes an iterable of words and turns it into a single string,
     /// quoting words when necessary. Consecutive words will be separated by a single space.
-    pub fn join<'a, I: IntoIterator<Item = &'a str>>(&self, words: I) -> Result<String, QuoteError> {
-        // Safety: given valid UTF-8, bytes::join() will always return valid UTF-8.
-        self.inner.join(words.into_iter().map(|s| s.as_bytes()))
-            .map(|bytes| unsafe { String::from_utf8_unchecked(bytes) })
-    }
+    pub fn join<'a, I: IntoIterator<Item = &'a str>>(&self, words: I) -> Result<String, QuoteError> { unreachable!() 
+
+
+
+}
 
     /// Given a single word, return a string suitable to encode it as a shell argument.
-    pub fn quote<'a>(&self, in_str: &'a str) -> Result<Cow<'a, str>, QuoteError> {
-        Ok(match self.inner.quote(in_str.as_bytes())? {
-            Cow::Borrowed(out) => {
-                // Safety: given valid UTF-8, bytes::quote() will always return valid UTF-8.
-                unsafe { core::str::from_utf8_unchecked(out) }.into()
-            }
-            Cow::Owned(out) => {
-                // Safety: given valid UTF-8, bytes::quote() will always return valid UTF-8.
-                unsafe { String::from_utf8_unchecked(out) }.into()
-            }
-        })
-    }
+    pub fn quote<'a>(&self, in_str: &'a str) -> Result<Cow<'a, str>, QuoteError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<bytes::Quoter> for Quoter {
-    fn from(inner: bytes::Quoter) -> Quoter {
-        Quoter { inner }
-    }
+    fn from(inner: bytes::Quoter) -> Quoter { unreachable!() 
+
+}
 }
 
 impl From<Quoter> for bytes::Quoter {
-    fn from(quoter: Quoter) -> bytes::Quoter {
-        quoter.inner
-    }
+    fn from(quoter: Quoter) -> bytes::Quoter { unreachable!() 
+
+}
 }
 
 /// Convenience function that consumes an iterable of words and turns it into a single string,
@@ -198,8 +198,8 @@ impl From<Quoter> for bytes::Quoter {
 ///
 /// The bytes equivalent is [bytes::join].
 #[deprecated(since = "1.3.0", note = "replace with `try_join(words)?` to avoid nul byte danger")]
-pub fn join<'a, I: IntoIterator<Item = &'a str>>(words: I) -> String {
-    Quoter::new().allow_nul(true).join(words).unwrap()
+pub fn join<'a, I: IntoIterator<Item = &'a str>>(words: I) -> String { unreachable!() 
+
 }
 
 /// Convenience function that consumes an iterable of words and turns it into a single string,
@@ -210,8 +210,8 @@ pub fn join<'a, I: IntoIterator<Item = &'a str>>(words: I) -> String {
 /// Equivalent to [`Quoter::new().join(words)`](Quoter).
 ///
 /// The bytes equivalent is [bytes::try_join].
-pub fn try_join<'a, I: IntoIterator<Item = &'a str>>(words: I) -> Result<String, QuoteError> {
-    Quoter::new().join(words)
+pub fn try_join<'a, I: IntoIterator<Item = &'a str>>(words: I) -> Result<String, QuoteError> { unreachable!() 
+
 }
 
 /// Given a single word, return a string suitable to encode it as a shell argument.
@@ -225,8 +225,8 @@ pub fn try_join<'a, I: IntoIterator<Item = &'a str>>(words: I) -> Result<String,
 ///
 /// The bytes equivalent is [bytes::quote].
 #[deprecated(since = "1.3.0", note = "replace with `try_quote(str)?` to avoid nul byte danger")]
-pub fn quote(in_str: &str) -> Cow<str> {
-    Quoter::new().allow_nul(true).quote(in_str).unwrap()
+pub fn quote(in_str: &str) -> Cow<str> { unreachable!() 
+
 }
 
 /// Given a single word, return a string suitable to encode it as a shell argument.
@@ -238,8 +238,8 @@ pub fn quote(in_str: &str) -> Cow<str> {
 /// (That configuration never returns `Err`, so this function does not panic.)
 ///
 /// The bytes equivalent is [bytes::try_quote].
-pub fn try_quote(in_str: &str) -> Result<Cow<str>, QuoteError> {
-    Quoter::new().quote(in_str)
+pub fn try_quote(in_str: &str) -> Result<Cow<str>, QuoteError> { unreachable!() 
+
 }
 
 #[cfg(test)]

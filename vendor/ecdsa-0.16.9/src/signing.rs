@@ -84,28 +84,28 @@ where
     SignatureSize<C>: ArrayLength<u8>,
 {
     /// Generate a cryptographically random [`SigningKey`].
-    pub fn random(rng: &mut impl CryptoRngCore) -> Self {
-        NonZeroScalar::<C>::random(rng).into()
-    }
+    pub fn random(rng: &mut impl CryptoRngCore) -> Self { unreachable!() 
+
+}
 
     /// Initialize signing key from a raw scalar serialized as a byte array.
-    pub fn from_bytes(bytes: &FieldBytes<C>) -> Result<Self> {
-        SecretKey::<C>::from_bytes(bytes)
-            .map(Into::into)
-            .map_err(|_| Error::new())
-    }
+    pub fn from_bytes(bytes: &FieldBytes<C>) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Initialize signing key from a raw scalar serialized as a byte slice.
-    pub fn from_slice(bytes: &[u8]) -> Result<Self> {
-        SecretKey::<C>::from_slice(bytes)
-            .map(Into::into)
-            .map_err(|_| Error::new())
-    }
+    pub fn from_slice(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Serialize this [`SigningKey`] as bytes
-    pub fn to_bytes(&self) -> FieldBytes<C> {
-        self.secret_scalar.to_repr()
-    }
+    pub fn to_bytes(&self) -> FieldBytes<C> { unreachable!() 
+
+}
 
     /// Borrow the secret [`NonZeroScalar`] value for this key.
     ///
@@ -114,15 +114,15 @@ where
     /// This value is key material.
     ///
     /// Please treat it with the care it deserves!
-    pub fn as_nonzero_scalar(&self) -> &NonZeroScalar<C> {
-        &self.secret_scalar
-    }
+    pub fn as_nonzero_scalar(&self) -> &NonZeroScalar<C> { unreachable!() 
+
+}
 
     /// Get the [`VerifyingKey`] which corresponds to this [`SigningKey`].
     #[cfg(feature = "verifying")]
-    pub fn verifying_key(&self) -> &VerifyingKey<C> {
-        &self.verifying_key
-    }
+    pub fn verifying_key(&self) -> &VerifyingKey<C> { unreachable!() 
+
+}
 }
 
 //
@@ -140,9 +140,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn try_sign_digest(&self, msg_digest: D) -> Result<Signature<C>> {
-        self.sign_prehash(&msg_digest.finalize_fixed())
-    }
+    fn try_sign_digest(&self, msg_digest: D) -> Result<Signature<C>> { unreachable!() 
+
+}
 }
 
 /// Sign message prehash using a deterministic ephemeral scalar (`k`)
@@ -155,13 +155,13 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn sign_prehash(&self, prehash: &[u8]) -> Result<Signature<C>> {
-        let z = bits2field::<C>(prehash)?;
-        Ok(self
-            .secret_scalar
-            .try_sign_prehashed_rfc6979::<C::Digest>(&z, &[])?
-            .0)
-    }
+    fn sign_prehash(&self, prehash: &[u8]) -> Result<Signature<C>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Sign message using a deterministic ephemeral scalar (`k`)
@@ -174,9 +174,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn try_sign(&self, msg: &[u8]) -> Result<Signature<C>> {
-        self.try_sign_digest(C::Digest::new_with_prefix(msg))
-    }
+    fn try_sign(&self, msg: &[u8]) -> Result<Signature<C>> { unreachable!() 
+
+}
 }
 
 impl<C, D> RandomizedDigestSigner<D, Signature<C>> for SigningKey<C>
@@ -190,9 +190,9 @@ where
         &self,
         rng: &mut impl CryptoRngCore,
         msg_digest: D,
-    ) -> Result<Signature<C>> {
-        self.sign_prehash_with_rng(rng, &msg_digest.finalize_fixed())
-    }
+    ) -> Result<Signature<C>> { unreachable!() 
+
+}
 }
 
 impl<C> RandomizedPrehashSigner<Signature<C>> for SigningKey<C>
@@ -205,15 +205,15 @@ where
         &self,
         rng: &mut impl CryptoRngCore,
         prehash: &[u8],
-    ) -> Result<Signature<C>> {
-        let z = bits2field::<C>(prehash)?;
-        let mut ad = FieldBytes::<C>::default();
-        rng.fill_bytes(&mut ad);
-        Ok(self
-            .secret_scalar
-            .try_sign_prehashed_rfc6979::<C::Digest>(&z, &ad)?
-            .0)
-    }
+    ) -> Result<Signature<C>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<C> RandomizedSigner<Signature<C>> for SigningKey<C>
@@ -223,9 +223,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn try_sign_with_rng(&self, rng: &mut impl CryptoRngCore, msg: &[u8]) -> Result<Signature<C>> {
-        self.try_sign_digest_with_rng(rng, C::Digest::new_with_prefix(msg))
-    }
+    fn try_sign_with_rng(&self, rng: &mut impl CryptoRngCore, msg: &[u8]) -> Result<Signature<C>> { unreachable!() 
+
+}
 }
 
 impl<C, D> DigestSigner<D, SignatureWithOid<C>> for SigningKey<C>
@@ -235,11 +235,11 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn try_sign_digest(&self, msg_digest: D) -> Result<SignatureWithOid<C>> {
-        let signature: Signature<C> = self.try_sign_digest(msg_digest)?;
-        let oid = ecdsa_oid_for_digest(D::OID).ok_or_else(Error::new)?;
-        SignatureWithOid::new(signature, oid)
-    }
+    fn try_sign_digest(&self, msg_digest: D) -> Result<SignatureWithOid<C>> { unreachable!() 
+
+
+
+}
 }
 
 impl<C> Signer<SignatureWithOid<C>> for SigningKey<C>
@@ -249,9 +249,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn try_sign(&self, msg: &[u8]) -> Result<SignatureWithOid<C>> {
-        self.try_sign_digest(C::Digest::new_with_prefix(msg))
-    }
+    fn try_sign(&self, msg: &[u8]) -> Result<SignatureWithOid<C>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "der")]
@@ -263,9 +263,9 @@ where
     der::MaxSize<C>: ArrayLength<u8>,
     <FieldBytesSize<C> as Add>::Output: Add<der::MaxOverhead> + ArrayLength<u8>,
 {
-    fn sign_prehash(&self, prehash: &[u8]) -> Result<der::Signature<C>> {
-        PrehashSigner::<Signature<C>>::sign_prehash(self, prehash).map(Into::into)
-    }
+    fn sign_prehash(&self, prehash: &[u8]) -> Result<der::Signature<C>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "der")]
@@ -277,9 +277,9 @@ where
     der::MaxSize<C>: ArrayLength<u8>,
     <FieldBytesSize<C> as Add>::Output: Add<der::MaxOverhead> + ArrayLength<u8>,
 {
-    fn try_sign(&self, msg: &[u8]) -> Result<der::Signature<C>> {
-        Signer::<Signature<C>>::try_sign(self, msg).map(Into::into)
-    }
+    fn try_sign(&self, msg: &[u8]) -> Result<der::Signature<C>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "der")]
@@ -296,10 +296,10 @@ where
         &self,
         rng: &mut impl CryptoRngCore,
         msg_digest: D,
-    ) -> Result<der::Signature<C>> {
-        RandomizedDigestSigner::<D, Signature<C>>::try_sign_digest_with_rng(self, rng, msg_digest)
-            .map(Into::into)
-    }
+    ) -> Result<der::Signature<C>> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "der")]
@@ -315,10 +315,10 @@ where
         &self,
         rng: &mut impl CryptoRngCore,
         prehash: &[u8],
-    ) -> Result<der::Signature<C>> {
-        RandomizedPrehashSigner::<Signature<C>>::sign_prehash_with_rng(self, rng, prehash)
-            .map(Into::into)
-    }
+    ) -> Result<der::Signature<C>> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "der")]
@@ -334,9 +334,9 @@ where
         &self,
         rng: &mut impl CryptoRngCore,
         msg: &[u8],
-    ) -> Result<der::Signature<C>> {
-        RandomizedSigner::<Signature<C>>::try_sign_with_rng(self, rng, msg).map(Into::into)
-    }
+    ) -> Result<der::Signature<C>> { unreachable!() 
+
+}
 }
 
 //
@@ -350,9 +350,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn as_ref(&self) -> &VerifyingKey<C> {
-        &self.verifying_key
-    }
+    fn as_ref(&self) -> &VerifyingKey<C> { unreachable!() 
+
+}
 }
 
 impl<C> ConstantTimeEq for SigningKey<C>
@@ -361,9 +361,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.secret_scalar.ct_eq(&other.secret_scalar)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> Debug for SigningKey<C>
@@ -372,9 +372,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SigningKey").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> Drop for SigningKey<C>
@@ -383,9 +383,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn drop(&mut self) {
-        self.secret_scalar.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// Constant-time comparison
@@ -402,9 +402,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn eq(&self, other: &SigningKey<C>) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &SigningKey<C>) -> bool { unreachable!() 
+
+}
 }
 
 impl<C> From<NonZeroScalar<C>> for SigningKey<C>
@@ -413,16 +413,16 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn from(secret_scalar: NonZeroScalar<C>) -> Self {
-        #[cfg(feature = "verifying")]
-        let public_key = PublicKey::from_secret_scalar(&secret_scalar);
+    fn from(secret_scalar: NonZeroScalar<C>) -> Self { unreachable!() 
 
-        Self {
-            secret_scalar,
-            #[cfg(feature = "verifying")]
-            verifying_key: public_key.into(),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<C> From<SecretKey<C>> for SigningKey<C>
@@ -431,9 +431,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn from(secret_key: SecretKey<C>) -> Self {
-        Self::from(&secret_key)
-    }
+    fn from(secret_key: SecretKey<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<&SecretKey<C>> for SigningKey<C>
@@ -442,9 +442,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn from(secret_key: &SecretKey<C>) -> Self {
-        secret_key.to_nonzero_scalar().into()
-    }
+    fn from(secret_key: &SecretKey<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<SigningKey<C>> for SecretKey<C>
@@ -453,9 +453,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn from(key: SigningKey<C>) -> Self {
-        key.secret_scalar.into()
-    }
+    fn from(key: SigningKey<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<&SigningKey<C>> for SecretKey<C>
@@ -464,9 +464,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn from(secret_key: &SigningKey<C>) -> Self {
-        secret_key.secret_scalar.into()
-    }
+    fn from(secret_key: &SigningKey<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> TryFrom<&[u8]> for SigningKey<C>
@@ -477,9 +477,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(bytes: &[u8]) -> Result<Self> {
-        Self::from_slice(bytes)
-    }
+    fn try_from(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<C> ZeroizeOnDrop for SigningKey<C>
@@ -497,9 +497,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn from(signing_key: SigningKey<C>) -> VerifyingKey<C> {
-        signing_key.verifying_key
-    }
+    fn from(signing_key: SigningKey<C>) -> VerifyingKey<C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "verifying")]
@@ -509,9 +509,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn from(signing_key: &SigningKey<C>) -> VerifyingKey<C> {
-        signing_key.verifying_key
-    }
+    fn from(signing_key: &SigningKey<C>) -> VerifyingKey<C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "verifying")]
@@ -562,9 +562,9 @@ where
 {
     type Error = pkcs8::Error;
 
-    fn try_from(private_key_info: pkcs8::PrivateKeyInfo<'_>) -> pkcs8::Result<Self> {
-        SecretKey::try_from(private_key_info).map(Into::into)
-    }
+    fn try_from(private_key_info: pkcs8::PrivateKeyInfo<'_>) -> pkcs8::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]
@@ -576,9 +576,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn to_pkcs8_der(&self) -> pkcs8::Result<SecretDocument> {
-        SecretKey::from(self.secret_scalar).to_pkcs8_der()
-    }
+    fn to_pkcs8_der(&self) -> pkcs8::Result<SecretDocument> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]
@@ -592,7 +592,7 @@ where
 {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self> {
-        Self::from_pkcs8_pem(s).map_err(|_| Error::new())
-    }
+    fn from_str(s: &str) -> Result<Self> { unreachable!() 
+
+}
 }

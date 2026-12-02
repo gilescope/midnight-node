@@ -22,14 +22,14 @@ pub(crate) fn divide_scalar_bytes_by_cofactor(scalar: &mut [u8; 32]) {
     }
 }
 
-pub(crate) fn multiply_scalar_bytes_by_cofactor(scalar: &mut [u8; 32]) {
-    let mut high = 0u8;
-    for i in scalar.iter_mut() {
-        let r = *i & 0b11100000; // carry bits
-        *i <<= 3; // multiply by 8
-        *i += high;
-        high = r >> 5;
-    }
+pub(crate) fn multiply_scalar_bytes_by_cofactor(scalar: &mut [u8; 32]) { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.88"
 name = "testcontainers"
@@ -23,7 +23,6 @@ authors = [
     "Artem Medvedev <i@ddtkey.com>",
     "Mervyn McCreight",
 ]
-build = false
 autolib = false
 description = "A library for integration-testing against docker containers from within Rust."
 readme = "README.md"
@@ -72,7 +71,6 @@ watchdog = [
 
 [lib]
 name = "testcontainers"
-path = "src/lib.rs"
 
 [dependencies.astral-tokio-tar]
 version = "0.6.1"

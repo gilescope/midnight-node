@@ -130,13 +130,13 @@ pub struct GenericArrayImplEven<T, U> {
 }
 
 impl<T: Clone, U: Clone> Clone for GenericArrayImplEven<T, U> {
-    fn clone(&self) -> GenericArrayImplEven<T, U> {
-        GenericArrayImplEven {
-            parent1: self.parent1.clone(),
-            parent2: self.parent2.clone(),
-            _marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> GenericArrayImplEven<T, U> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Copy, U: Copy> Copy for GenericArrayImplEven<T, U> {}
@@ -152,13 +152,13 @@ pub struct GenericArrayImplOdd<T, U> {
 }
 
 impl<T: Clone, U: Clone> Clone for GenericArrayImplOdd<T, U> {
-    fn clone(&self) -> GenericArrayImplOdd<T, U> {
-        GenericArrayImplOdd {
-            parent1: self.parent1.clone(),
-            parent2: self.parent2.clone(),
-            data: self.data.clone(),
-        }
-    }
+    fn clone(&self) -> GenericArrayImplOdd<T, U> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Copy, U: Copy> Copy for GenericArrayImplOdd<T, U> {}
@@ -274,12 +274,12 @@ pub struct ArrayConsumer<T, N: ArrayLength<T>> {
 impl<T, N: ArrayLength<T>> ArrayConsumer<T, N> {
     #[doc(hidden)]
     #[inline]
-    pub unsafe fn new(array: GenericArray<T, N>) -> ArrayConsumer<T, N> {
-        ArrayConsumer {
-            array: ManuallyDrop::new(array),
-            position: 0,
-        }
-    }
+    pub unsafe fn new(array: GenericArray<T, N>) -> ArrayConsumer<T, N> { unreachable!() 
+
+
+
+
+}
 
     /// Creates an iterator and mutable reference to the internal position
     /// to keep track of consumed elements.
@@ -287,21 +287,21 @@ impl<T, N: ArrayLength<T>> ArrayConsumer<T, N> {
     /// Increment the position as you iterate to mark off consumed elements
     #[doc(hidden)]
     #[inline]
-    pub unsafe fn iter_position(&mut self) -> (slice::Iter<T>, &mut usize) {
-        (self.array.iter(), &mut self.position)
-    }
+    pub unsafe fn iter_position(&mut self) -> (slice::Iter<T>, &mut usize) { unreachable!() 
+
+}
 }
 
 impl<T, N: ArrayLength<T>> Drop for ArrayConsumer<T, N> {
-    fn drop(&mut self) {
-        if mem::needs_drop::<T>() {
-            for value in &mut self.array[self.position..N::USIZE] {
-                unsafe {
-                    ptr::drop_in_place(value);
-                }
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: 'a, N> IntoIterator for &'a GenericArray<T, N>
@@ -323,9 +323,9 @@ where
     type IntoIter = slice::IterMut<'a, T>;
     type Item = &'a mut T;
 
-    fn into_iter(self: &'a mut GenericArray<T, N>) -> Self::IntoIter {
-        self.as_mut_slice().iter_mut()
-    }
+    fn into_iter(self: &'a mut GenericArray<T, N>) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T, N> FromIterator<T> for GenericArray<T, N>
@@ -410,25 +410,25 @@ where
         Self: MappedGenericSequence<T, U>,
         Self::Length: ArrayLength<B> + ArrayLength<U>,
         F: FnMut(B, Self::Item) -> U,
-    {
-        unsafe {
-            let mut left = ArrayConsumer::new(lhs);
-            let mut right = ArrayConsumer::new(self);
+    { unreachable!() 
 
-            let (left_array_iter, left_position) = left.iter_position();
-            let (right_array_iter, right_position) = right.iter_position();
 
-            FromIterator::from_iter(left_array_iter.zip(right_array_iter).map(|(l, r)| {
-                let left_value = ptr::read(l);
-                let right_value = ptr::read(r);
 
-                *left_position += 1;
-                *right_position += 1;
 
-                f(left_value, right_value)
-            }))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc(hidden)]
     fn inverted_zip2<B, Lhs, U, F>(self, lhs: Lhs, mut f: F) -> MappedSequence<Lhs, B, U>
@@ -437,25 +437,25 @@ where
         Self: MappedGenericSequence<T, U>,
         Self::Length: ArrayLength<B> + ArrayLength<U>,
         F: FnMut(Lhs::Item, Self::Item) -> U,
-    {
-        unsafe {
-            let mut right = ArrayConsumer::new(self);
+    { unreachable!() 
 
-            let (right_array_iter, right_position) = right.iter_position();
 
-            FromIterator::from_iter(
-                lhs.into_iter()
-                    .zip(right_array_iter)
-                    .map(|(left_value, r)| {
-                        let right_value = ptr::read(r);
 
-                        *right_position += 1;
 
-                        f(left_value, right_value)
-                    }),
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T, U, N> MappedGenericSequence<T, U> for GenericArray<T, N>
@@ -476,21 +476,21 @@ where
         Self::Length: ArrayLength<U>,
         Self: MappedGenericSequence<T, U>,
         F: FnMut(T) -> U,
-    {
-        unsafe {
-            let mut source = ArrayConsumer::new(self);
+    { unreachable!() 
 
-            let (array_iter, position) = source.iter_position();
 
-            FromIterator::from_iter(array_iter.map(|src| {
-                let value = ptr::read(src);
 
-                *position += 1;
 
-                f(value)
-            }))
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn zip<B, Rhs, U, F>(self, rhs: Rhs, f: F) -> MappedSequence<Self, T, U>
@@ -500,28 +500,28 @@ where
         Self::Length: ArrayLength<B> + ArrayLength<U>,
         Rhs: GenericSequence<B, Length = Self::Length>,
         F: FnMut(T, Rhs::Item) -> U,
-    {
-        rhs.inverted_zip(self, f)
-    }
+    { unreachable!() 
+
+}
 
     fn fold<U, F>(self, init: U, mut f: F) -> U
     where
         F: FnMut(U, T) -> U,
-    {
-        unsafe {
-            let mut source = ArrayConsumer::new(self);
+    { unreachable!() 
 
-            let (array_iter, position) = source.iter_position();
 
-            array_iter.fold(init, |acc, src| {
-                let value = ptr::read(src);
 
-                *position += 1;
 
-                f(acc, value)
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, N> GenericArray<T, N>
@@ -536,9 +536,9 @@ where
 
     /// Extracts a mutable slice containing the entire array.
     #[inline]
-    pub fn as_mut_slice(&mut self) -> &mut [T] {
-        self.deref_mut()
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [T] { unreachable!() 
+
+}
 
     /// Converts slice to a generic array reference with inferred length;
     ///
@@ -546,9 +546,9 @@ where
     ///
     /// Panics if the slice is not equal to the length of the array.
     #[inline]
-    pub fn from_slice(slice: &[T]) -> &GenericArray<T, N> {
-        slice.into()
-    }
+    pub fn from_slice(slice: &[T]) -> &GenericArray<T, N> { unreachable!() 
+
+}
 
     /// Converts mutable slice to a mutable generic array reference
     ///
@@ -556,9 +556,9 @@ where
     ///
     /// Panics if the slice is not equal to the length of the array.
     #[inline]
-    pub fn from_mut_slice(slice: &mut [T]) -> &mut GenericArray<T, N> {
-        slice.into()
-    }
+    pub fn from_mut_slice(slice: &mut [T]) -> &mut GenericArray<T, N> { unreachable!() 
+
+}
 }
 
 impl<'a, T, N: ArrayLength<T>> From<&'a [T]> for &'a GenericArray<T, N> {
@@ -568,11 +568,11 @@ impl<'a, T, N: ArrayLength<T>> From<&'a [T]> for &'a GenericArray<T, N> {
     ///
     /// Panics if the slice is not equal to the length of the array.
     #[inline]
-    fn from(slice: &[T]) -> &GenericArray<T, N> {
-        assert_eq!(slice.len(), N::USIZE);
+    fn from(slice: &[T]) -> &GenericArray<T, N> { unreachable!() 
 
-        unsafe { &*(slice.as_ptr() as *const GenericArray<T, N>) }
-    }
+
+
+}
 }
 
 impl<'a, T, N: ArrayLength<T>> From<&'a mut [T]> for &'a mut GenericArray<T, N> {
@@ -582,11 +582,11 @@ impl<'a, T, N: ArrayLength<T>> From<&'a mut [T]> for &'a mut GenericArray<T, N> 
     ///
     /// Panics if the slice is not equal to the length of the array.
     #[inline]
-    fn from(slice: &mut [T]) -> &mut GenericArray<T, N> {
-        assert_eq!(slice.len(), N::USIZE);
+    fn from(slice: &mut [T]) -> &mut GenericArray<T, N> { unreachable!() 
 
-        unsafe { &mut *(slice.as_mut_ptr() as *mut GenericArray<T, N>) }
-    }
+
+
+}
 }
 
 impl<T: Clone, N> GenericArray<T, N>

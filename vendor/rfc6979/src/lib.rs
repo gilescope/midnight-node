@@ -70,32 +70,32 @@ where
     /// - `h`: raw hash/digest of input message
     /// - `data`: additional associated data, e.g. CSRNG output used as added entropy
     /// - `q`: field modulus
-    pub fn new(x: &[u8], h: &[u8], data: &[u8], q: &'a U) -> Self {
-        // Process `h` through `bits2octets`
-        let mut h_scratch = q.to_be_bytes();
-        let h_ref = &mut h_scratch.as_mut()[..x.len()];
-        bits2octets(h, q, h_ref);
+    pub fn new(x: &[u8], h: &[u8], data: &[u8], q: &'a U) -> Self { unreachable!() 
 
-        let drbg = HmacDrbg::<D>::new(x, h_ref, data);
-        Self { drbg, q }
-    }
+
+
+
+
+
+
+}
 
     /// Generate a candidate `k` value.
     ///
     /// This may be called repeatedly in the event a particular `k` is unsuitable, e.g. the
     /// resulting `r` value is zero.
-    pub fn fill_next_k(&mut self, k: &mut [u8]) {
-        debug_assert_eq!(self.q.bits().div_ceil(8).try_into(), Ok(k.len()));
+    pub fn fill_next_k(&mut self, k: &mut [u8]) { unreachable!() 
 
-        loop {
-            self.drbg.fill_bytes(k);
-            let candidate_k = bits2int(k, self.q);
-            if ((!candidate_k.is_zero()) & candidate_k.ct_lt(self.q)).to_bool() {
-                int2octets(&candidate_k, self.q, k);
-                return;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, D, U> fmt::Debug for KGenerator<'a, D, U>
@@ -146,29 +146,29 @@ where
 fn bits2int<U>(mut b: &[u8], q: &U) -> U
 where
     U: Unsigned + Encoding,
-{
-    debug_assert!(!b.is_empty());
+{ unreachable!() 
 
-    let qlen = q.bits();
-    let mut blen = u32::try_from(b.len())
-        .ok()
-        .and_then(|len| len.checked_mul(8))
-        .expect("overflow");
 
-    let bits_diff = blen.saturating_sub(qlen);
 
-    // Ensure `b` is within one octet of the length of `q`. This helps ensure we don't exceed the
-    // capacity of `U`. This effectively emulates the right shift described in the RFC by truncating
-    // the least significant bytes.
-    let bytes_to_discard = (bits_diff >> 3) as usize;
-    if bytes_to_discard > 0 {
-        b = &b[..b.len() - bytes_to_discard];
-        blen -= (bytes_to_discard as u32) * 8;
-    }
 
-    let mut int = U::from_be_slice_truncated(b, blen);
-    int.shr_assign(blen.saturating_sub(qlen));
-    int
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// `int2octets` transform as defined in [RFC6979 §2.3.3]: "Integer to Octet String"
@@ -190,22 +190,22 @@ where
 ///
 /// [RFC6979 §2.3.3]: https://datatracker.ietf.org/doc/html/rfc6979#section-2.3.3
 #[allow(clippy::as_conversions)]
-fn int2octets<'a, U: Unsigned>(x: &U, q: &U, out: &'a mut [u8]) -> &'a [u8] {
-    debug_assert!(x < q);
-    let qlen = q.bits();
-    let rlen = qlen.div_ceil(8) as usize; // NOTE: rlen in RFC is bits; we use bytes
+fn int2octets<'a, U: Unsigned>(x: &U, q: &U, out: &'a mut [u8]) -> &'a [u8] { unreachable!() 
 
-    debug_assert!(out.len() >= rlen);
-    let out = &mut out[..rlen];
 
-    let xlimbs: &[Limb] = x.as_ref();
-    for (limb, chunk) in xlimbs.iter().zip(out.rchunks_mut(Limb::BYTES)) {
-        let bytes = limb.to_be_bytes();
-        let offset = Limb::BYTES.saturating_sub(chunk.len());
-        chunk.copy_from_slice(&bytes[offset..]);
-    }
 
-    out
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// `bits2octets` transform as defined in [RFC6979 §2.3.4]: "Bit String to Octet String"
@@ -236,15 +236,15 @@ fn int2octets<'a, U: Unsigned>(x: &U, q: &U, out: &'a mut [u8]) -> &'a [u8] {
 fn bits2octets<'a, U>(b: &[u8], q: &U, out: &'a mut [u8]) -> &'a [u8]
 where
     U: Unsigned + Encoding,
-{
-    let z1 = bits2int(b, q);
-    let mut z2 = z1.wrapping_sub(q);
+{ unreachable!() 
 
-    // Perform modular reduction via conditional subtraction, since we know `z1` is the same bit
-    // length as `q` and therefore only one such subtraction is required.
-    // (see description of this approach in the rustdoc)
-    z2.ct_assign(&z1, z1.ct_lt(q));
-    int2octets(&z2, q, out)
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

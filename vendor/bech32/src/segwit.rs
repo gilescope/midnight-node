@@ -79,9 +79,9 @@ pub use {
 /// ```
 #[cfg(feature = "alloc")]
 #[inline]
-pub fn decode(s: &str) -> Result<(Hrp, Fe32, Vec<u8>), DecodeError> {
-    let segwit = SegwitHrpstring::new(s)?;
-    Ok((segwit.hrp(), segwit.witness_version(), segwit.byte_iter().collect::<Vec<u8>>()))
+pub fn decode(s: &str) -> Result<(Hrp, Fe32, Vec<u8>), DecodeError> { unreachable!() 
+
+
 }
 
 /// Encodes a segwit address.
@@ -105,15 +105,15 @@ pub fn encode(
     hrp: Hrp,
     witness_version: Fe32,
     witness_program: &[u8],
-) -> Result<String, EncodeError> {
-    segwit::validate_witness_version(witness_version)?;
-    segwit::validate_witness_program_length(witness_program.len(), witness_version)?;
+) -> Result<String, EncodeError> { unreachable!() 
 
-    let _ = encoded_length(hrp, witness_version, witness_program)?;
 
-    let mut buf = String::new();
-    encode_to_fmt_unchecked(&mut buf, hrp, witness_version, witness_program)?;
-    Ok(buf)
+
+
+
+
+
+
 }
 
 /// Encodes a segwit version 0 address.
@@ -122,8 +122,8 @@ pub fn encode(
 /// checks the total encoded string length.
 #[cfg(feature = "alloc")]
 #[inline]
-pub fn encode_v0(hrp: Hrp, witness_program: &[u8]) -> Result<String, EncodeError> {
-    encode(hrp, VERSION_0, witness_program)
+pub fn encode_v0(hrp: Hrp, witness_program: &[u8]) -> Result<String, EncodeError> { unreachable!() 
+
 }
 
 /// Encodes a segwit version 1 address.
@@ -132,8 +132,8 @@ pub fn encode_v0(hrp: Hrp, witness_program: &[u8]) -> Result<String, EncodeError
 /// checks the total encoded string length.
 #[cfg(feature = "alloc")]
 #[inline]
-pub fn encode_v1(hrp: Hrp, witness_program: &[u8]) -> Result<String, EncodeError> {
-    encode(hrp, VERSION_1, witness_program)
+pub fn encode_v1(hrp: Hrp, witness_program: &[u8]) -> Result<String, EncodeError> { unreachable!() 
+
 }
 
 /// Encodes a segwit address to a writer ([`fmt::Write`]) using lowercase characters.
@@ -146,8 +146,8 @@ pub fn encode_to_fmt_unchecked<W: fmt::Write>(
     hrp: Hrp,
     witness_version: Fe32,
     witness_program: &[u8],
-) -> fmt::Result {
-    encode_lower_to_fmt_unchecked(fmt, hrp, witness_version, witness_program)
+) -> fmt::Result { unreachable!() 
+
 }
 
 /// Encodes a segwit address to a writer ([`fmt::Write`]) using lowercase characters.
@@ -159,32 +159,32 @@ pub fn encode_lower_to_fmt_unchecked<W: fmt::Write>(
     hrp: Hrp,
     witness_version: Fe32,
     witness_program: &[u8],
-) -> fmt::Result {
-    let mut buf = [0u8; MAX_STRING_LENGTH];
-    let mut pos = 0;
+) -> fmt::Result { unreachable!() 
 
-    let iter = witness_program.iter().copied().bytes_to_fes();
-    match witness_version {
-        VERSION_0 => {
-            let bytes = iter.with_checksum::<Bech32>(&hrp).with_witness_version(VERSION_0).bytes();
-            buf.iter_mut().zip(bytes).for_each(|(dst, src)| {
-                *dst = src;
-                pos += 1;
-            });
-        }
-        version => {
-            let bytes = iter.with_checksum::<Bech32m>(&hrp).with_witness_version(version).bytes();
-            buf.iter_mut().zip(bytes).for_each(|(dst, src)| {
-                *dst = src;
-                pos += 1;
-            });
-        }
-    }
 
-    let s = core::str::from_utf8(&buf[..pos]).expect("we only write ASCII");
-    fmt.write_str(s)?;
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encodes a segwit address to a writer ([`fmt::Write`]) using uppercase characters.
@@ -199,32 +199,32 @@ pub fn encode_upper_to_fmt_unchecked<W: fmt::Write>(
     hrp: Hrp,
     witness_version: Fe32,
     witness_program: &[u8],
-) -> fmt::Result {
-    let mut buf = [0u8; MAX_STRING_LENGTH];
-    let mut pos = 0;
+) -> fmt::Result { unreachable!() 
 
-    let iter = witness_program.iter().copied().bytes_to_fes();
-    match witness_version {
-        VERSION_0 => {
-            let bytes = iter.with_checksum::<Bech32>(&hrp).with_witness_version(VERSION_0).bytes();
-            buf.iter_mut().zip(bytes).for_each(|(dst, src)| {
-                *dst = src.to_ascii_uppercase();
-                pos += 1;
-            });
-        }
-        version => {
-            let bytes = iter.with_checksum::<Bech32m>(&hrp).with_witness_version(version).bytes();
-            buf.iter_mut().zip(bytes).for_each(|(dst, src)| {
-                *dst = src.to_ascii_uppercase();
-                pos += 1;
-            });
-        }
-    }
 
-    let s = core::str::from_utf8(&buf[..pos]).expect("we only write ASCII");
-    fmt.write_str(s)?;
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encodes a segwit address to a writer ([`io::Write`]) using lowercase characters.
@@ -240,8 +240,8 @@ pub fn encode_to_writer_unchecked<W: std::io::Write>(
     hrp: Hrp,
     witness_version: Fe32,
     witness_program: &[u8],
-) -> std::io::Result<()> {
-    encode_lower_to_writer_unchecked(w, hrp, witness_version, witness_program)
+) -> std::io::Result<()> { unreachable!() 
+
 }
 
 /// Encodes a segwit address to a writer ([`io::Write`]) using lowercase characters.
@@ -257,31 +257,31 @@ pub fn encode_lower_to_writer_unchecked<W: std::io::Write>(
     hrp: Hrp,
     witness_version: Fe32,
     witness_program: &[u8],
-) -> std::io::Result<()> {
-    let mut buf = [0u8; MAX_STRING_LENGTH];
-    let mut pos = 0;
+) -> std::io::Result<()> { unreachable!() 
 
-    let iter = witness_program.iter().copied().bytes_to_fes();
-    match witness_version {
-        VERSION_0 => {
-            let bytes = iter.with_checksum::<Bech32>(&hrp).with_witness_version(VERSION_0).bytes();
-            buf.iter_mut().zip(bytes).for_each(|(dst, src)| {
-                *dst = src;
-                pos += 1;
-            });
-        }
-        version => {
-            let bytes = iter.with_checksum::<Bech32m>(&hrp).with_witness_version(version).bytes();
-            buf.iter_mut().zip(bytes).for_each(|(dst, src)| {
-                *dst = src;
-                pos += 1;
-            });
-        }
-    }
 
-    w.write_all(&buf[..pos])?;
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encodes a segwit address to a [`io::Write`] writer using uppercase characters.
@@ -299,31 +299,31 @@ pub fn encode_upper_to_writer_unchecked<W: std::io::Write>(
     hrp: Hrp,
     witness_version: Fe32,
     witness_program: &[u8],
-) -> std::io::Result<()> {
-    let mut buf = [0u8; MAX_STRING_LENGTH];
-    let mut pos = 0;
+) -> std::io::Result<()> { unreachable!() 
 
-    let iter = witness_program.iter().copied().bytes_to_fes();
-    match witness_version {
-        VERSION_0 => {
-            let bytes = iter.with_checksum::<Bech32>(&hrp).with_witness_version(VERSION_0).bytes();
-            buf.iter_mut().zip(bytes).for_each(|(dst, src)| {
-                *dst = src.to_ascii_uppercase();
-                pos += 1;
-            });
-        }
-        version => {
-            let bytes = iter.with_checksum::<Bech32m>(&hrp).with_witness_version(version).bytes();
-            buf.iter_mut().zip(bytes).for_each(|(dst, src)| {
-                *dst = src.to_ascii_uppercase();
-                pos += 1;
-            });
-        }
-    }
 
-    w.write_all(&buf[..pos])?;
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns the length of the address after encoding HRP, witness version and program.
@@ -336,15 +336,15 @@ pub fn encoded_length(
     hrp: Hrp,
     _witness_version: Fe32, // Emphasize that this is only for segwit.
     witness_program: &[u8],
-) -> Result<usize, SegwitCodeLengthError> {
-    // Ck is only for length and since they are both the same we can use either here.
-    let len = crate::encoded_length::<Bech32>(hrp, witness_program).map(|len| len + 1)?; // +1 for witness version.
+) -> Result<usize, SegwitCodeLengthError> { unreachable!() 
 
-    if len > MAX_STRING_LENGTH {
-        Err(SegwitCodeLengthError(len))
-    } else {
-        Ok(len)
-    }
+
+
+
+
+
+
+
 }
 
 /// An error while decoding a segwit address.
@@ -355,9 +355,9 @@ pub struct DecodeError(pub SegwitHrpstringError);
 
 #[cfg(feature = "alloc")]
 impl fmt::Display for DecodeError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write_err!(f, "decoding segwit address failed"; self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -388,31 +388,31 @@ pub enum EncodeError {
 
 #[cfg(feature = "alloc")]
 impl fmt::Display for EncodeError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use EncodeError::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            WitnessVersion(ref e) => write_err!(f, "witness version"; e),
-            WitnessLength(ref e) => write_err!(f, "witness length"; e),
-            TooLong(ref e) => write_err!(f, "encode error"; e),
-            Fmt(ref e) => write_err!(f, "writing to formatter failed"; e),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 #[cfg(feature = "alloc")]
 impl std::error::Error for EncodeError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use EncodeError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            WitnessVersion(ref e) => Some(e),
-            WitnessLength(ref e) => Some(e),
-            TooLong(ref e) => Some(e),
-            Fmt(ref e) => Some(e),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]

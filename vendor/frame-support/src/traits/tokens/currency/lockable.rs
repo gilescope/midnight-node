@@ -164,7 +164,7 @@ impl<AccountId, C: Currency<AccountId>> VestedTransfer<AccountId> for NoVestedTr
 		_locked: <Self::Currency as Currency<AccountId>>::Balance,
 		_per_block: <Self::Currency as Currency<AccountId>>::Balance,
 		_starting_block: Self::Moment,
-	) -> DispatchResult {
-		Err(sp_runtime::DispatchError::Unavailable.into())
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 }

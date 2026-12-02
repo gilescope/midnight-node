@@ -24,10 +24,10 @@ where
     T::BlockSize: IsLess<U256>,
     Le<T::BlockSize, U256>: NonZero,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        T::write_alg_name(f)?;
-        f.write_str(" { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+}
 }
 
 impl<T> XofReader for XofReaderCoreWrapper<T>
@@ -37,14 +37,14 @@ where
     Le<T::BlockSize, U256>: NonZero,
 {
     #[inline]
-    fn read(&mut self, buffer: &mut [u8]) {
-        let Self { core, buffer: buf } = self;
-        buf.set_data(buffer, |blocks| {
-            for block in blocks {
-                *block = core.read_block();
-            }
-        });
-    }
+    fn read(&mut self, buffer: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -56,8 +56,8 @@ where
     Le<T::BlockSize, U256>: NonZero,
 {
     #[inline]
-    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-        XofReader::read(self, buf);
-        Ok(buf.len())
-    }
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> { unreachable!() 
+
+
+}
 }

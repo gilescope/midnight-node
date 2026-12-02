@@ -13,7 +13,7 @@ impl Limb {
 impl BitOr for Limb {
     type Output = Limb;
 
-    fn bitor(self, rhs: Self) -> Self::Output {
-        self.bitor(rhs)
-    }
+    fn bitor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }

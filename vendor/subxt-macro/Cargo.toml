@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt-macro"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 publish = true
 autolib = false
 description = "Generate types and helpers for interacting with Substrate runtimes."
@@ -43,7 +42,6 @@ web = ["subxt-codegen/web"]
 
 [lib]
 name = "subxt_macro"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.codec]
@@ -52,7 +50,7 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.darling]
-version = "0.20.10"
+version = "0.23"
 
 [dependencies.proc-macro-error2]
 version = "2.0.0"

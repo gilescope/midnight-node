@@ -78,9 +78,9 @@ pub trait Field:
     fn random(rng: impl RngCore) -> Self;
 
     /// Returns true iff this element is zero.
-    fn is_zero(&self) -> Choice {
-        self.ct_eq(&Self::ZERO)
-    }
+    fn is_zero(&self) -> Choice { unreachable!() 
+
+}
 
     /// Returns true iff this element is zero.
     ///
@@ -98,9 +98,9 @@ pub trait Field:
 
     /// Cubes this element.
     #[must_use]
-    fn cube(&self) -> Self {
-        self.square() * self
-    }
+    fn cube(&self) -> Self { unreachable!() 
+
+}
 
     /// Doubles this element.
     #[must_use]
@@ -133,18 +133,18 @@ pub trait Field:
     /// Equivalent to `Self::sqrt_ratio(self, one())`.
     ///
     /// The provided method is implemented in terms of [`Self::sqrt_ratio`].
-    fn sqrt_alt(&self) -> (Choice, Self) {
-        Self::sqrt_ratio(self, &Self::ONE)
-    }
+    fn sqrt_alt(&self) -> (Choice, Self) { unreachable!() 
+
+}
 
     /// Returns the square root of the field element, if it is
     /// quadratic residue.
     ///
     /// The provided method is implemented in terms of [`Self::sqrt_ratio`].
-    fn sqrt(&self) -> CtOption<Self> {
-        let (is_square, res) = Self::sqrt_ratio(self, &Self::ONE);
-        CtOption::new(res, is_square)
-    }
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     /// Exponentiates `self` by `exp`, where `exp` is a little-endian order integer
     /// exponent.
@@ -203,43 +203,43 @@ pub trait PrimeField: Field + From<u64> {
     /// # Security
     ///
     /// This method provides **no** constant-time guarantees.
-    fn from_str_vartime(s: &str) -> Option<Self> {
-        if s.is_empty() {
-            return None;
-        }
+    fn from_str_vartime(s: &str) -> Option<Self> { unreachable!() 
 
-        if s == "0" {
-            return Some(Self::ZERO);
-        }
 
-        let mut res = Self::ZERO;
 
-        let ten = Self::from(10);
 
-        let mut first_digit = true;
 
-        for c in s.chars() {
-            match c.to_digit(10) {
-                Some(c) => {
-                    if first_digit {
-                        if c == 0 {
-                            return None;
-                        }
 
-                        first_digit = false;
-                    }
 
-                    res.mul_assign(&ten);
-                    res.add_assign(&Self::from(u64::from(c)));
-                }
-                None => {
-                    return None;
-                }
-            }
-        }
 
-        Some(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Obtains a field element congruent to the integer `v`.
     ///
@@ -280,9 +280,9 @@ pub trait PrimeField: Field + From<u64> {
     ///
     /// This method provides **no** constant-time guarantees. Implementors of the
     /// `PrimeField` trait **may** optimise this method using non-constant-time logic.
-    fn from_repr_vartime(repr: Self::Repr) -> Option<Self> {
-        Self::from_repr(repr).into()
-    }
+    fn from_repr_vartime(repr: Self::Repr) -> Option<Self> { unreachable!() 
+
+}
 
     /// Converts an element of the prime field into the standard byte representation for
     /// this field.

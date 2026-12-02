@@ -22,15 +22,15 @@ pub enum ScalarKind {
 }
 
 impl ScalarKind {
-    pub fn description(&self) -> &'static str {
-        match self {
-            Self::String => "string",
-            Self::Boolean(_) => "boolean",
-            Self::DateTime => "date-time",
-            Self::Float => "float",
-            Self::Integer(radix) => radix.description(),
-        }
-    }
+    pub fn description(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn invalid_description(&self) -> &'static str {
         match self {
@@ -53,14 +53,14 @@ pub enum IntegerRadix {
 }
 
 impl IntegerRadix {
-    pub fn description(&self) -> &'static str {
-        match self {
-            Self::Dec => "integer",
-            Self::Hex => "hexadecimal",
-            Self::Oct => "octal",
-            Self::Bin => "binary",
-        }
-    }
+    pub fn description(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+}
 
     pub fn value(&self) -> u32 {
         match self {

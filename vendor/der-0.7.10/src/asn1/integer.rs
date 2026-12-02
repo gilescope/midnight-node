@@ -9,30 +9,30 @@ use crate::{EncodeValue, Result, SliceWriter};
 
 /// Is the highest bit of the first byte in the slice set to `1`? (if present)
 #[inline]
-fn is_highest_bit_set(bytes: &[u8]) -> bool {
-    bytes
-        .first()
-        .map(|byte| byte & 0b10000000 != 0)
-        .unwrap_or(false)
+fn is_highest_bit_set(bytes: &[u8]) -> bool { unreachable!() 
+
+
+
+
 }
 
 /// Compare two integer values
 fn value_cmp<T>(a: T, b: T) -> Result<Ordering>
 where
     T: Copy + EncodeValue + Sized,
-{
-    const MAX_INT_SIZE: usize = 16;
-    debug_assert!(mem::size_of::<T>() <= MAX_INT_SIZE);
+{ unreachable!() 
 
-    let mut buf1 = [0u8; MAX_INT_SIZE];
-    let mut encoder1 = SliceWriter::new(&mut buf1);
-    a.encode_value(&mut encoder1)?;
 
-    let mut buf2 = [0u8; MAX_INT_SIZE];
-    let mut encoder2 = SliceWriter::new(&mut buf2);
-    b.encode_value(&mut encoder2)?;
 
-    Ok(encoder1.finish()?.cmp(encoder2.finish()?))
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

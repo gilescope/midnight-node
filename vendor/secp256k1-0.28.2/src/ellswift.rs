@@ -80,24 +80,24 @@ pub struct ElligatorSwift(ffi::ElligatorSwift);
 
 impl ElligatorSwift {
     /// Create a new `ElligatorSwift` object from a 64-byte array.
-    pub fn new(secret_key: SecretKey, rand: [u8; 32]) -> ElligatorSwift {
-        let mut ell_out = [0u8; constants::ELLSWIFT_ENCODING_SIZE];
-        unsafe {
-            let ret = ffi::secp256k1_ellswift_create(
-                ffi::secp256k1_context_no_precomp,
-                ell_out.as_mut_c_ptr(),
-                secret_key.as_c_ptr(),
-                rand.as_ptr(),
-            );
-            debug_assert_eq!(ret, 1);
-        }
-        ElligatorSwift(ffi::ElligatorSwift::from_array(ell_out))
-    }
+    pub fn new(secret_key: SecretKey, rand: [u8; 32]) -> ElligatorSwift { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates an `ElligatorSwift` object from a 64-byte array.
-    pub fn from_array(ellswift: [u8; 64]) -> ElligatorSwift {
-        ElligatorSwift(ffi::ElligatorSwift::from_array(ellswift))
-    }
+    pub fn from_array(ellswift: [u8; 64]) -> ElligatorSwift { unreachable!() 
+
+}
 
     /// Returns the 64-byte array representation of this `ElligatorSwift` object.
     pub fn to_array(&self) -> [u8; 64] { self.0.to_array() }
@@ -118,20 +118,20 @@ impl ElligatorSwift {
         secp: &Secp256k1<C>,
         sk: SecretKey,
         aux_rand: Option<[u8; 32]>,
-    ) -> ElligatorSwift {
-        let mut es_out = [0u8; constants::ELLSWIFT_ENCODING_SIZE];
-        let aux_rand_ptr = aux_rand.as_c_ptr();
-        unsafe {
-            let ret = ffi::secp256k1_ellswift_create(
-                secp.ctx().as_ptr(),
-                es_out.as_mut_c_ptr(),
-                sk.as_c_ptr(),
-                aux_rand_ptr,
-            );
-            debug_assert_eq!(ret, 1);
-        }
-        ElligatorSwift(ffi::ElligatorSwift::from_array(es_out))
-    }
+    ) -> ElligatorSwift { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the `ElligatorSwift` encoding for a valid public key
     /// # Example
@@ -178,23 +178,23 @@ impl ElligatorSwift {
         secret_key: SecretKey,
         party: ElligatorSwiftParty,
         data: Option<&[u8]>,
-    ) -> ElligatorSwiftSharedSecret {
-        let mut shared_secret = [0u8; 32];
-        unsafe {
-            let ret = ffi::secp256k1_ellswift_xdh(
-                ffi::secp256k1_context_no_precomp,
-                shared_secret.as_mut_c_ptr(),
-                ellswift_a.as_c_ptr(),
-                ellswift_b.as_c_ptr(),
-                secret_key.as_c_ptr(),
-                party.to_ffi_int(),
-                ffi::secp256k1_ellswift_xdh_hash_function_bip324,
-                data.as_c_ptr() as *mut c_void,
-            );
-            debug_assert_eq!(ret, 1);
-        }
-        ElligatorSwiftSharedSecret(shared_secret)
-    }
+    ) -> ElligatorSwiftSharedSecret { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes a shared secret, just like `shared_secret`, but with a custom hash function
     /// for computing the shared secret. For compatibility with other libraries, you should
@@ -210,54 +210,54 @@ impl ElligatorSwift {
     ) -> ElligatorSwiftSharedSecret
     where
         F: FnMut([u8; 32], [u8; 64], [u8; 64]) -> ElligatorSwiftSharedSecret,
-    {
-        let mut shared_secret = [0u8; 32];
-        let hashfp = hash_callback::<F>;
-        unsafe {
-            let ret = ffi::secp256k1_ellswift_xdh(
-                ffi::secp256k1_context_no_precomp,
-                shared_secret.as_mut_c_ptr(),
-                ellswift_a.0.as_c_ptr(),
-                ellswift_b.0.as_c_ptr(),
-                secret_key.as_c_ptr(),
-                party.to_ffi_int(),
-                Some(hashfp),
-                &mut hash_function as *mut F as *mut c_void,
-            );
-            debug_assert_eq!(ret, 1);
-        }
-        ElligatorSwiftSharedSecret(shared_secret)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Encodes a public key into an `ElligatorSwift` encoding
-    fn encode(pk: PublicKey) -> ElligatorSwift {
-        let mut ell_out = [0u8; constants::ELLSWIFT_ENCODING_SIZE];
-        unsafe {
-            let ret = ffi::secp256k1_ellswift_encode(
-                ffi::secp256k1_context_no_precomp,
-                ell_out.as_mut_c_ptr(),
-                pk.as_c_ptr(),
-                [0u8; 32].as_ptr(),
-            );
-            debug_assert_eq!(ret, 1);
-        }
-        ElligatorSwift(ffi::ElligatorSwift::from_array(ell_out))
-    }
+    fn encode(pk: PublicKey) -> ElligatorSwift { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decodes an `ElligatorSwift` encoding into a [`PublicKey`].
-    pub(crate) fn decode(ell: ElligatorSwift) -> PublicKey {
-        unsafe {
-            let mut pk = ffi::PublicKey::new();
+    pub(crate) fn decode(ell: ElligatorSwift) -> PublicKey { unreachable!() 
 
-            let ret = ffi::secp256k1_ellswift_decode(
-                ffi::secp256k1_context_no_precomp,
-                pk.as_mut_c_ptr(),
-                ell.as_c_ptr(),
-            );
-            debug_assert_eq!(ret, 1);
-            PublicKey::from(pk)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The result of `ElligatorSwift::shared_secret`, which is a shared secret
@@ -293,34 +293,34 @@ pub enum ElligatorSwiftParty {
 }
 
 impl ElligatorSwiftParty {
-    fn to_ffi_int(self) -> c_int {
-        match self {
-            ElligatorSwiftParty::A => 0,
-            ElligatorSwiftParty::B => 1,
-        }
-    }
+    fn to_ffi_int(self) -> c_int { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromStr for ElligatorSwift {
-    fn from_str(hex: &str) -> Result<Self, Self::Err> {
-        let mut ser = [0u8; 64];
-        let parsed = from_hex(hex, &mut ser);
-        match parsed {
-            Ok(64) => Ok(ElligatorSwift::from_array(ser)),
-            _ => Err(Error::InvalidEllSwift),
-        }
-    }
+    fn from_str(hex: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
     type Err = Error;
 }
 
 impl fmt::LowerHex for ElligatorSwift {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let ser = self.to_array();
-        for ch in ser.iter() {
-            write!(f, "{:02x}", ch)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Display for ElligatorSwift {

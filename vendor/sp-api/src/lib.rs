@@ -708,9 +708,9 @@ pub trait CallApiAt<Block: BlockT> {
 impl<Block: BlockT, T: CallApiAt<Block>> CallApiAt<Block> for std::sync::Arc<T> {
 	type StateBackend = T::StateBackend;
 
-	fn call_api_at(&self, params: CallApiAtParams<Block>) -> Result<Vec<u8>, ApiError> {
-		(**self).call_api_at(params)
-	}
+	fn call_api_at(&self, params: CallApiAtParams<Block>) -> Result<Vec<u8>, ApiError> { unreachable!() 
+
+}
 
 	fn runtime_version_at(
 		&self,
@@ -720,17 +720,17 @@ impl<Block: BlockT, T: CallApiAt<Block>> CallApiAt<Block> for std::sync::Arc<T> 
 		(**self).runtime_version_at(at_hash, call_context)
 	}
 
-	fn state_at(&self, at: <Block as BlockT>::Hash) -> Result<Self::StateBackend, ApiError> {
-		(**self).state_at(at)
-	}
+	fn state_at(&self, at: <Block as BlockT>::Hash) -> Result<Self::StateBackend, ApiError> { unreachable!() 
+
+}
 
 	fn initialize_extensions(
 		&self,
 		at: <Block as BlockT>::Hash,
 		extensions: &mut Extensions,
-	) -> Result<(), ApiError> {
-		(**self).initialize_extensions(at, extensions)
-	}
+	) -> Result<(), ApiError> { unreachable!() 
+
+}
 }
 
 /// Auxiliary wrapper that holds an api instance and binds it to the given lifetime.

@@ -299,15 +299,15 @@ pub enum IntraModuleInlining {
 impl FromStr for IntraModuleInlining {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "y" | "yes" | "true" => Ok(Self::Yes),
-            "n" | "no" | "false" => Ok(Self::No),
-            "gc" => Ok(Self::WhenUsingGc),
-            _ => bail!(
-                "invalid intra-module inlining option string: `{s}`, \
-                 only yes,no,gc accepted"
-            ),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

@@ -34,9 +34,9 @@ where
 	F: Invoke<elements::FunctionType>,
 {
 	/// New builder with callback function specified
-	pub fn with_callback(callback: F) -> Self {
-		SignatureBuilder { callback, signature: elements::FunctionType::default() }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+}
 
 	/// Add argument to signature builder
 	pub fn with_param(mut self, value_type: elements::ValueType) -> Self { unreachable!() 
@@ -48,10 +48,10 @@ where
 	pub fn with_params<I>(mut self, value_types: I) -> Self
 	where
 		I: IntoIterator<Item = elements::ValueType>,
-	{
-		self.signature.params_mut().extend(value_types);
-		self
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Start build new argument
 	pub fn param(self) -> ValueTypeBuilder<Self> { unreachable!() 
@@ -73,10 +73,10 @@ where
 	pub fn with_results<I>(mut self, value_types: I) -> Self
 	where
 		I: IntoIterator<Item = elements::ValueType>,
-	{
-		self.signature.results_mut().extend(value_types);
-		self
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Start building new result
 	pub fn result(self) -> ValueTypeBuilder<Self> { unreachable!() 
@@ -89,9 +89,9 @@ where
 }
 
 	/// Finish current builder
-	pub fn build(self) -> F::Result {
-		self.callback.invoke(self.signature)
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+}
 
 	/// Finish current builder returning intermediate `Signature` struct
 	pub fn build_sig(self) -> Signature { unreachable!() 
@@ -251,12 +251,12 @@ pub struct FuncBodyBuilder<F = Identity> {
 
 impl<F> FuncBodyBuilder<F> {
 	/// New body (code) builder given the chain callback
-	pub fn with_callback(callback: F) -> Self {
-		FuncBodyBuilder {
-			callback,
-			body: elements::FuncBody::new(Vec::new(), elements::Instructions::empty()),
-		}
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> FuncBodyBuilder<F>
@@ -279,15 +279,15 @@ where
 }
 
 	/// Set code of the function
-	pub fn with_instructions(mut self, instructions: elements::Instructions) -> Self {
-		*self.body.code_mut() = instructions;
-		self
-	}
+	pub fn with_instructions(mut self, instructions: elements::Instructions) -> Self { unreachable!() 
+
+
+}
 
 	/// Finish current builder spawning resulting struct
-	pub fn build(self) -> F::Result {
-		self.callback.invoke(self.body)
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+}
 }
 
 /// Function definition (extended structure to specify function entirely, incl. signature, mainness and code)
@@ -301,13 +301,13 @@ pub struct FunctionDefinition {
 }
 
 impl Default for FunctionDefinition {
-	fn default() -> Self {
-		FunctionDefinition {
-			is_main: false,
-			signature: Signature::TypeReference(0),
-			code: elements::FuncBody::empty(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Function definition builder
@@ -334,9 +334,9 @@ where
 	F: Invoke<FunctionDefinition>,
 {
 	/// New function builder with chained callback
-	pub fn with_callback(callback: F) -> Self {
-		FunctionBuilder { callback, func: Default::default() }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+}
 
 	/// Set that this function is main entry point
 	pub fn main(mut self) -> Self { unreachable!() 
@@ -345,31 +345,31 @@ where
 }
 
 	/// Start signature builder of the function
-	pub fn signature(self) -> SignatureBuilder<Self> {
-		SignatureBuilder::with_callback(self)
-	}
+	pub fn signature(self) -> SignatureBuilder<Self> { unreachable!() 
+
+}
 
 	/// Override current signature entirely with new one from known struct
-	pub fn with_signature(mut self, signature: Signature) -> Self {
-		self.func.signature = signature;
-		self
-	}
+	pub fn with_signature(mut self, signature: Signature) -> Self { unreachable!() 
+
+
+}
 
 	/// Start code (body) builder
-	pub fn body(self) -> FuncBodyBuilder<Self> {
-		FuncBodyBuilder::with_callback(self)
-	}
+	pub fn body(self) -> FuncBodyBuilder<Self> { unreachable!() 
+
+}
 
 	/// Set body (code) for this function
-	pub fn with_body(mut self, body: elements::FuncBody) -> Self {
-		self.func.code = body;
-		self
-	}
+	pub fn with_body(mut self, body: elements::FuncBody) -> Self { unreachable!() 
+
+
+}
 
 	/// Finalize current builder spawning resulting struct in the callback
-	pub fn build(self) -> F::Result {
-		self.callback.invoke(self.func)
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<elements::FunctionType> for FunctionBuilder<F>
@@ -378,9 +378,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, signature: elements::FunctionType) -> Self {
-		self.with_signature(Signature::Inline(signature))
-	}
+	fn invoke(self, signature: elements::FunctionType) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<u32> for FunctionBuilder<F>
@@ -400,9 +400,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, body: elements::FuncBody) -> Self::Result {
-		self.with_body(body)
-	}
+	fn invoke(self, body: elements::FuncBody) -> Self::Result { unreachable!() 
+
+}
 }
 
 /// New builder of signature list

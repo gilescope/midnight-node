@@ -73,12 +73,12 @@ where
     V: SparseMapValue<K>,
 {
     /// Create a new empty mapping.
-    pub fn new() -> Self {
-        Self {
-            sparse: SecondaryMap::new(),
-            dense: Vec::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of elements in the map.
     pub fn len(&self) -> usize { unreachable!() 
@@ -91,9 +91,9 @@ where
 }
 
     /// Remove all elements from the mapping.
-    pub fn clear(&mut self) {
-        self.dense.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns a reference to the value corresponding to the key.
     pub fn get(&self, key: K) -> Option<&V> { unreachable!() 
@@ -111,16 +111,16 @@ where
     ///
     /// Note that the returned value must not be mutated in a way that would change its key. This
     /// would invalidate the sparse set data structure.
-    pub fn get_mut(&mut self, key: K) -> Option<&mut V> {
-        if let Some(idx) = self.sparse.get(key).cloned() {
-            if let Some(entry) = self.dense.get_mut(idx as usize) {
-                if entry.key() == key {
-                    return Some(entry);
-                }
-            }
-        }
-        None
-    }
+    pub fn get_mut(&mut self, key: K) -> Option<&mut V> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the index into `dense` of the value corresponding to `key`.
     fn index(&self, key: K) -> Option<usize> { unreachable!() 
@@ -147,21 +147,21 @@ where
     /// If the map did have this key present, the value is updated, and the old value is returned.
     ///
     /// It is not necessary to provide a key since the value knows its own key already.
-    pub fn insert(&mut self, value: V) -> Option<V> {
-        let key = value.key();
+    pub fn insert(&mut self, value: V) -> Option<V> { unreachable!() 
 
-        // Replace the existing entry for `key` if there is one.
-        if let Some(entry) = self.get_mut(key) {
-            return Some(mem::replace(entry, value));
-        }
 
-        // There was no previous entry for `key`. Add it to the end of `dense`.
-        let idx = self.dense.len();
-        debug_assert!(idx <= u32::MAX as usize, "SparseMap overflow");
-        self.dense.push(value);
-        self.sparse[key] = idx as u32;
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove a value from the map and return it.
     pub fn remove(&mut self, key: K) -> Option<V> { unreachable!() 
@@ -199,9 +199,9 @@ where
 }
 
     /// Get the values as a slice.
-    pub fn as_slice(&self) -> &[V] {
-        self.dense.as_slice()
-    }
+    pub fn as_slice(&self) -> &[V] { unreachable!() 
+
+}
 }
 
 impl<K, V> Default for SparseMap<K, V>
@@ -245,9 +245,9 @@ impl<T> SparseMapValue<T> for T
 where
     T: EntityRef,
 {
-    fn key(&self) -> Self {
-        *self
-    }
+    fn key(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// A sparse set of entity references.

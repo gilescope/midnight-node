@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.85.0"
 name = "uuid"
@@ -23,7 +23,6 @@ authors = [
     "Dylan DPC<dylan.dpc@gmail.com>",
     "Hunar Roop Kahlon<hunar.roop@gmail.com>",
 ]
-build = false
 include = [
     "src",
     "README.md",
@@ -140,7 +139,6 @@ v8 = []
 
 [lib]
 name = "uuid"
-path = "src/lib.rs"
 
 [dependencies.arbitrary]
 version = "1.1.3"

@@ -99,6 +99,11 @@ pub fn encoded_len(bytes: &[u8]) -> usize {
     bytes.len() * 2
 }
 
+fn decode_inner<'a>(
+    src: &[u8],
+    dst: &'a mut [u8],
+    decode_nibble: impl Fn(u8) -> u16,
+) -> Result<&'a [u8]> { unreachable!() 
 
 
 
@@ -114,9 +119,4 @@ pub fn encoded_len(bytes: &[u8]) -> usize {
 
 
 
-
-
-
-
-
-
+}

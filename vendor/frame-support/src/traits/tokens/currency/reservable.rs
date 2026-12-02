@@ -83,29 +83,29 @@ pub trait ReservableCurrency<AccountId>: Currency<AccountId> {
 
 #[cfg(feature = "std")]
 impl<AccountId> ReservableCurrency<AccountId> for () {
-	fn can_reserve(_: &AccountId, _: Self::Balance) -> bool {
-		true
-	}
-	fn slash_reserved(_: &AccountId, _: Self::Balance) -> (Self::NegativeImbalance, Self::Balance) {
-		((), 0)
-	}
-	fn reserved_balance(_: &AccountId) -> Self::Balance {
-		0
-	}
-	fn reserve(_: &AccountId, _: Self::Balance) -> DispatchResult {
-		Ok(())
-	}
-	fn unreserve(_: &AccountId, _: Self::Balance) -> Self::Balance {
-		0
-	}
+	fn can_reserve(_: &AccountId, _: Self::Balance) -> bool { unreachable!() 
+
+}
+	fn slash_reserved(_: &AccountId, _: Self::Balance) -> (Self::NegativeImbalance, Self::Balance) { unreachable!() 
+
+}
+	fn reserved_balance(_: &AccountId) -> Self::Balance { unreachable!() 
+
+}
+	fn reserve(_: &AccountId, _: Self::Balance) -> DispatchResult { unreachable!() 
+
+}
+	fn unreserve(_: &AccountId, _: Self::Balance) -> Self::Balance { unreachable!() 
+
+}
 	fn repatriate_reserved(
 		_: &AccountId,
 		_: &AccountId,
 		_: Self::Balance,
 		_: BalanceStatus,
-	) -> Result<Self::Balance, DispatchError> {
-		Ok(0)
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+}
 }
 
 pub trait NamedReservableCurrency<AccountId>: ReservableCurrency<AccountId> {
@@ -185,29 +185,29 @@ pub trait NamedReservableCurrency<AccountId>: ReservableCurrency<AccountId> {
 		id: &Self::ReserveIdentifier,
 		who: &AccountId,
 		value: Self::Balance,
-	) -> DispatchResult {
-		let current = Self::reserved_balance_named(id, who);
-		if current > value {
-			// we always have enough balance to unreserve here
-			Self::unreserve_named(id, who, current - value);
-			Ok(())
-		} else if value > current {
-			// we checked value > current
-			Self::reserve_named(id, who, value - current)
-		} else {
-			// current == value
-			Ok(())
-		}
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Unreserve all the named reserved balances, returning unreserved amount.
 	///
 	/// Is a no-op if the value to be unreserved is zero.
-	fn unreserve_all_named(id: &Self::ReserveIdentifier, who: &AccountId) -> Self::Balance {
-		let value = Self::reserved_balance_named(id, who);
-		Self::unreserve_named(id, who, value);
-		value
-	}
+	fn unreserve_all_named(id: &Self::ReserveIdentifier, who: &AccountId) -> Self::Balance { unreachable!() 
+
+
+
+}
 
 	/// Slash all the reserved balance, returning the negative imbalance created.
 	///
@@ -215,10 +215,10 @@ pub trait NamedReservableCurrency<AccountId>: ReservableCurrency<AccountId> {
 	fn slash_all_reserved_named(
 		id: &Self::ReserveIdentifier,
 		who: &AccountId,
-	) -> Self::NegativeImbalance {
-		let value = Self::reserved_balance_named(id, who);
-		Self::slash_reserved_named(id, who, value).0
-	}
+	) -> Self::NegativeImbalance { unreachable!() 
+
+
+}
 
 	/// Move all the named reserved balance of one account into the balance of another, according to
 	/// `status`. If `status` is `Reserved`, the balance will be reserved with given `id`.
@@ -231,10 +231,10 @@ pub trait NamedReservableCurrency<AccountId>: ReservableCurrency<AccountId> {
 		slashed: &AccountId,
 		beneficiary: &AccountId,
 		status: BalanceStatus,
-	) -> DispatchResult {
-		let value = Self::reserved_balance_named(id, slashed);
-		Self::repatriate_reserved_named(id, slashed, beneficiary, value, status).map(|_| ())
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+}
 }
 
 /// Adapter to allow a [`NamedReservableCurrency`] to be passed as regular [`ReservableCurrency`]
@@ -254,90 +254,90 @@ impl<
 	type PositiveImbalance = <NamedReservable as Currency<AccountId>>::PositiveImbalance;
 	type NegativeImbalance = <NamedReservable as Currency<AccountId>>::NegativeImbalance;
 
-	fn total_balance(who: &AccountId) -> Self::Balance {
-		NamedReservable::total_balance(who)
-	}
-	fn can_slash(who: &AccountId, value: Self::Balance) -> bool {
-		NamedReservable::can_slash(who, value)
-	}
-	fn total_issuance() -> Self::Balance {
-		NamedReservable::total_issuance()
-	}
-	fn minimum_balance() -> Self::Balance {
-		NamedReservable::minimum_balance()
-	}
-	fn burn(amount: Self::Balance) -> Self::PositiveImbalance {
-		NamedReservable::burn(amount)
-	}
-	fn issue(amount: Self::Balance) -> Self::NegativeImbalance {
-		NamedReservable::issue(amount)
-	}
-	fn pair(amount: Self::Balance) -> (Self::PositiveImbalance, Self::NegativeImbalance) {
-		NamedReservable::pair(amount)
-	}
-	fn free_balance(who: &AccountId) -> Self::Balance {
-		NamedReservable::free_balance(who)
-	}
+	fn total_balance(who: &AccountId) -> Self::Balance { unreachable!() 
+
+}
+	fn can_slash(who: &AccountId, value: Self::Balance) -> bool { unreachable!() 
+
+}
+	fn total_issuance() -> Self::Balance { unreachable!() 
+
+}
+	fn minimum_balance() -> Self::Balance { unreachable!() 
+
+}
+	fn burn(amount: Self::Balance) -> Self::PositiveImbalance { unreachable!() 
+
+}
+	fn issue(amount: Self::Balance) -> Self::NegativeImbalance { unreachable!() 
+
+}
+	fn pair(amount: Self::Balance) -> (Self::PositiveImbalance, Self::NegativeImbalance) { unreachable!() 
+
+}
+	fn free_balance(who: &AccountId) -> Self::Balance { unreachable!() 
+
+}
 	fn ensure_can_withdraw(
 		who: &AccountId,
 		amount: Self::Balance,
 		reasons: WithdrawReasons,
 		new_balance: Self::Balance,
-	) -> DispatchResult {
-		NamedReservable::ensure_can_withdraw(who, amount, reasons, new_balance)
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 
 	fn transfer(
 		source: &AccountId,
 		dest: &AccountId,
 		value: Self::Balance,
 		existence_requirement: ExistenceRequirement,
-	) -> DispatchResult {
-		NamedReservable::transfer(source, dest, value, existence_requirement)
-	}
-	fn slash(who: &AccountId, value: Self::Balance) -> (Self::NegativeImbalance, Self::Balance) {
-		NamedReservable::slash(who, value)
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
+	fn slash(who: &AccountId, value: Self::Balance) -> (Self::NegativeImbalance, Self::Balance) { unreachable!() 
+
+}
 	fn deposit_into_existing(
 		who: &AccountId,
 		value: Self::Balance,
-	) -> Result<Self::PositiveImbalance, DispatchError> {
-		NamedReservable::deposit_into_existing(who, value)
-	}
+	) -> Result<Self::PositiveImbalance, DispatchError> { unreachable!() 
+
+}
 	fn resolve_into_existing(
 		who: &AccountId,
 		value: Self::NegativeImbalance,
-	) -> Result<(), Self::NegativeImbalance> {
-		NamedReservable::resolve_into_existing(who, value)
-	}
-	fn deposit_creating(who: &AccountId, value: Self::Balance) -> Self::PositiveImbalance {
-		NamedReservable::deposit_creating(who, value)
-	}
-	fn resolve_creating(who: &AccountId, value: Self::NegativeImbalance) {
-		NamedReservable::resolve_creating(who, value)
-	}
+	) -> Result<(), Self::NegativeImbalance> { unreachable!() 
+
+}
+	fn deposit_creating(who: &AccountId, value: Self::Balance) -> Self::PositiveImbalance { unreachable!() 
+
+}
+	fn resolve_creating(who: &AccountId, value: Self::NegativeImbalance) { unreachable!() 
+
+}
 	fn withdraw(
 		who: &AccountId,
 		value: Self::Balance,
 		reasons: WithdrawReasons,
 		liveness: ExistenceRequirement,
-	) -> Result<Self::NegativeImbalance, DispatchError> {
-		NamedReservable::withdraw(who, value, reasons, liveness)
-	}
+	) -> Result<Self::NegativeImbalance, DispatchError> { unreachable!() 
+
+}
 	fn settle(
 		who: &AccountId,
 		value: Self::PositiveImbalance,
 		reasons: WithdrawReasons,
 		liveness: ExistenceRequirement,
-	) -> Result<(), Self::PositiveImbalance> {
-		NamedReservable::settle(who, value, reasons, liveness)
-	}
+	) -> Result<(), Self::PositiveImbalance> { unreachable!() 
+
+}
 	fn make_free_balance_be(
 		who: &AccountId,
 		balance: Self::Balance,
-	) -> SignedImbalance<Self::Balance, Self::PositiveImbalance> {
-		NamedReservable::make_free_balance_be(who, balance)
-	}
+	) -> SignedImbalance<Self::Balance, Self::PositiveImbalance> { unreachable!() 
+
+}
 }
 impl<
 		NamedReservable: NamedReservableCurrency<AccountId>,
@@ -345,35 +345,35 @@ impl<
 		AccountId,
 	> ReservableCurrency<AccountId> for ReservableWithName<NamedReservable, Id, AccountId>
 {
-	fn can_reserve(who: &AccountId, value: Self::Balance) -> bool {
-		NamedReservable::can_reserve(who, value)
-	}
+	fn can_reserve(who: &AccountId, value: Self::Balance) -> bool { unreachable!() 
+
+}
 
 	fn slash_reserved(
 		who: &AccountId,
 		value: Self::Balance,
-	) -> (Self::NegativeImbalance, Self::Balance) {
-		NamedReservable::slash_reserved_named(&Id::get(), who, value)
-	}
+	) -> (Self::NegativeImbalance, Self::Balance) { unreachable!() 
 
-	fn reserved_balance(who: &AccountId) -> Self::Balance {
-		NamedReservable::reserved_balance_named(&Id::get(), who)
-	}
+}
 
-	fn reserve(who: &AccountId, value: Self::Balance) -> DispatchResult {
-		NamedReservable::reserve_named(&Id::get(), who, value)
-	}
+	fn reserved_balance(who: &AccountId) -> Self::Balance { unreachable!() 
 
-	fn unreserve(who: &AccountId, value: Self::Balance) -> Self::Balance {
-		NamedReservable::unreserve_named(&Id::get(), who, value)
-	}
+}
+
+	fn reserve(who: &AccountId, value: Self::Balance) -> DispatchResult { unreachable!() 
+
+}
+
+	fn unreserve(who: &AccountId, value: Self::Balance) -> Self::Balance { unreachable!() 
+
+}
 
 	fn repatriate_reserved(
 		slashed: &AccountId,
 		beneficiary: &AccountId,
 		value: Self::Balance,
 		status: BalanceStatus,
-	) -> Result<Self::Balance, DispatchError> {
-		NamedReservable::repatriate_reserved_named(&Id::get(), slashed, beneficiary, value, status)
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+}
 }

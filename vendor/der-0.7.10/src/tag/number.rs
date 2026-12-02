@@ -135,67 +135,67 @@ impl TagNumber {
     }
 
     /// Create an `APPLICATION` tag with this tag number.
-    pub fn application(self, constructed: bool) -> Tag {
-        Tag::Application {
-            constructed,
-            number: self,
-        }
-    }
+    pub fn application(self, constructed: bool) -> Tag { unreachable!() 
+
+
+
+
+}
 
     /// Create a `CONTEXT-SPECIFIC` tag with this tag number.
-    pub fn context_specific(self, constructed: bool) -> Tag {
-        Tag::ContextSpecific {
-            constructed,
-            number: self,
-        }
-    }
+    pub fn context_specific(self, constructed: bool) -> Tag { unreachable!() 
+
+
+
+
+}
 
     /// Create a `PRIVATE` tag with this tag number.
-    pub fn private(self, constructed: bool) -> Tag {
-        Tag::Private {
-            constructed,
-            number: self,
-        }
-    }
+    pub fn private(self, constructed: bool) -> Tag { unreachable!() 
+
+
+
+
+}
 
     /// Get the inner value.
-    pub fn value(self) -> u8 {
-        self.0
-    }
+    pub fn value(self) -> u8 { unreachable!() 
+
+}
 }
 
 impl TryFrom<u8> for TagNumber {
     type Error = Error;
 
-    fn try_from(byte: u8) -> Result<Self> {
-        match byte {
-            0..=Self::MAX => Ok(Self(byte)),
-            _ => Err(ErrorKind::TagNumberInvalid.into()),
-        }
-    }
+    fn try_from(byte: u8) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<TagNumber> for u8 {
-    fn from(tag_number: TagNumber) -> u8 {
-        tag_number.0
-    }
+    fn from(tag_number: TagNumber) -> u8 { unreachable!() 
+
+}
 }
 
 impl fmt::Display for TagNumber {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Implement by hand because the derive would create invalid values.
 // Use the constructor to create a valid value.
 #[cfg(feature = "arbitrary")]
 impl<'a> arbitrary::Arbitrary<'a> for TagNumber {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        Ok(Self::new(u.int_in_range(0..=Self::MAX)?))
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-    fn size_hint(depth: usize) -> (usize, Option<usize>) {
-        u8::size_hint(depth)
-    }
+}
+
+    fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }

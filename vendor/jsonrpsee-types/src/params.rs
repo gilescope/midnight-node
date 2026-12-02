@@ -293,19 +293,19 @@ impl<'a> From<String> for SubscriptionId<'a> {
 impl<'a> TryFrom<JsonValue> for SubscriptionId<'a> {
 	type Error = ();
 
-	fn try_from(json: JsonValue) -> Result<SubscriptionId<'a>, ()> {
-		match json {
-			JsonValue::String(s) => Ok(SubscriptionId::Str(s.into())),
-			JsonValue::Number(n) => {
-				if let Some(n) = n.as_u64() {
-					Ok(SubscriptionId::Num(n))
-				} else {
-					Err(())
-				}
-			}
-			_ => Err(()),
-		}
-	}
+	fn try_from(json: JsonValue) -> Result<SubscriptionId<'a>, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> SubscriptionId<'a> {
@@ -387,23 +387,23 @@ impl<'a> Id<'a> {
 	}
 
 	/// Extract the underlying number from the ID.
-	pub fn try_parse_inner_as_number(&self) -> Result<u64, InvalidRequestId> {
-		match self {
-			Id::Null => Err(InvalidRequestId::Invalid("null".to_string())),
-			Id::Number(num) => Ok(*num),
-			Id::Str(s) => s.parse().map_err(|_| InvalidRequestId::Invalid(s.as_ref().to_owned())),
-		}
-	}
+	pub fn try_parse_inner_as_number(&self) -> Result<u64, InvalidRequestId> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> std::fmt::Display for Id<'a> {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		match self {
-			Id::Null => f.write_str("null"),
-			Id::Number(n) => f.write_str(&n.to_string()),
-			Id::Str(s) => f.write_str(s),
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 fn invalid_params(e: impl ToString) -> ErrorObjectOwned {

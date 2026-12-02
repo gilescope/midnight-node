@@ -64,7 +64,7 @@ default-features = true
 package = "parity-scale-codec"
 
 [dependencies.console]
-version = "0.15.8"
+version = "0.16"
 
 [dependencies.filetime]
 version = "0.2.16"
@@ -121,7 +121,7 @@ optional = true
 default-features = true
 
 [dependencies.strum]
-version = "0.26.3"
+version = "0.28"
 features = ["derive"]
 default-features = true
 
@@ -129,7 +129,7 @@ default-features = true
 version = "3.8.1"
 
 [dependencies.toml]
-version = "0.8.12"
+version = "0.9"
 
 [dependencies.walkdir]
 version = "2.5.0"

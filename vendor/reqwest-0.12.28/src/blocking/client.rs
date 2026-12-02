@@ -92,12 +92,12 @@ impl ClientBuilder {
     /// Constructs a new `ClientBuilder`.
     ///
     /// This is the same as `Client::builder()`.
-    pub fn new() -> Self {
-        ClientBuilder {
-            inner: async_impl::ClientBuilder::new(),
-            timeout: Timeout::default(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl ClientBuilder {
@@ -112,9 +112,9 @@ impl ClientBuilder {
     ///
     /// This method panics if called from within an async runtime. See docs on
     /// [`reqwest::blocking`][crate::blocking] for details.
-    pub fn build(self) -> crate::Result<Client> {
-        ClientHandle::new(self).map(|handle| Client { inner: handle })
-    }
+    pub fn build(self) -> crate::Result<Client> { unreachable!() 
+
+}
 
     // Higher-level options
 
@@ -1215,9 +1215,9 @@ impl Client {
     ///
     /// This method also panics if called from within an async runtime. See docs
     /// on [`reqwest::blocking`][crate::blocking] for details.
-    pub fn new() -> Client {
-        ClientBuilder::new().build().expect("Client::new()")
-    }
+    pub fn new() -> Client { unreachable!() 
+
+}
 
     /// Creates a `ClientBuilder` to configure a `Client`.
     ///
@@ -1240,9 +1240,9 @@ impl Client {
     /// # Errors
     ///
     /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn post<U: IntoUrl>(&self, url: U) -> RequestBuilder {
-        self.request(Method::POST, url)
-    }
+    pub fn post<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
+
+}
 
     /// Convenience method to make a `PUT` request to a URL.
     ///
@@ -1288,10 +1288,10 @@ impl Client {
     /// # Errors
     ///
     /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn request<U: IntoUrl>(&self, method: Method, url: U) -> RequestBuilder {
-        let req = url.into_url().map(move |url| Request::new(method, url));
-        RequestBuilder::new(self.clone(), req)
-    }
+    pub fn request<U: IntoUrl>(&self, method: Method, url: U) -> RequestBuilder { unreachable!() 
+
+
+}
 
     /// Executes a `Request`.
     ///
@@ -1305,9 +1305,9 @@ impl Client {
     ///
     /// This method fails if there was an error while sending request,
     /// or redirect limit was exhausted.
-    pub fn execute(&self, request: Request) -> crate::Result<Response> {
-        self.inner.execute_request(request)
-    }
+    pub fn execute(&self, request: Request) -> crate::Result<Response> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Client {
@@ -1341,167 +1341,167 @@ struct InnerClientHandle {
 }
 
 impl Drop for InnerClientHandle {
-    fn drop(&mut self) {
-        let id = self
-            .thread
-            .as_ref()
-            .map(|h| h.thread().id())
-            .expect("thread not dropped yet");
+    fn drop(&mut self) { unreachable!() 
 
-        trace!("closing runtime thread ({id:?})");
-        self.tx.take();
-        trace!("signaled close for runtime thread ({id:?})");
-        self.thread.take().map(|h| h.join());
-        trace!("closed runtime thread ({id:?})");
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ClientHandle {
-    fn new(builder: ClientBuilder) -> crate::Result<ClientHandle> {
-        let timeout = builder.timeout;
-        let builder = builder.inner;
-        let (tx, rx) = mpsc::unbounded_channel::<(async_impl::Request, OneshotResponse)>();
-        let (spawn_tx, spawn_rx) = oneshot::channel::<crate::Result<()>>();
-        let handle = thread::Builder::new()
-            .name("reqwest-internal-sync-runtime".into())
-            .spawn(move || {
-                use tokio::runtime;
-                let rt = match runtime::Builder::new_current_thread()
-                    .enable_all()
-                    .build()
-                    .map_err(crate::error::builder)
-                {
-                    Err(e) => {
-                        if let Err(e) = spawn_tx.send(Err(e)) {
-                            error!("Failed to communicate runtime creation failure: {e:?}");
-                        }
-                        return;
-                    }
-                    Ok(v) => v,
-                };
+    fn new(builder: ClientBuilder) -> crate::Result<ClientHandle> { unreachable!() 
 
-                let f = async move {
-                    let client = match builder.build() {
-                        Err(e) => {
-                            if let Err(e) = spawn_tx.send(Err(e)) {
-                                error!("Failed to communicate client creation failure: {e:?}");
-                            }
-                            return;
-                        }
-                        Ok(v) => v,
-                    };
-                    if let Err(e) = spawn_tx.send(Ok(())) {
-                        error!("Failed to communicate successful startup: {e:?}");
-                        return;
-                    }
 
-                    let mut rx = rx;
 
-                    while let Some((req, req_tx)) = rx.recv().await {
-                        let req_fut = client.execute(req);
-                        tokio::spawn(forward(req_fut, req_tx));
-                    }
 
-                    trace!("({:?}) Receiver is shutdown", thread::current().id());
-                };
 
-                trace!("({:?}) start runtime::block_on", thread::current().id());
-                rt.block_on(f);
-                trace!("({:?}) end runtime::block_on", thread::current().id());
-                drop(rt);
-                trace!("({:?}) finished", thread::current().id());
-            })
-            .map_err(crate::error::builder)?;
 
-        // Wait for the runtime thread to start up...
-        match wait::timeout(spawn_rx, None) {
-            Ok(Ok(())) => (),
-            Ok(Err(err)) => return Err(err),
-            Err(_canceled) => event_loop_panicked(),
-        }
 
-        let inner_handle = Arc::new(InnerClientHandle {
-            tx: Some(tx),
-            thread: Some(handle),
-        });
 
-        Ok(ClientHandle {
-            timeout,
-            inner: inner_handle,
-        })
-    }
 
-    fn execute_request(&self, req: Request) -> crate::Result<Response> {
-        let (tx, rx) = oneshot::channel();
-        let (req, body) = req.into_async();
-        let url = req.url().clone();
-        let timeout = req.timeout().copied().or(self.timeout.0);
 
-        self.inner
-            .tx
-            .as_ref()
-            .expect("core thread exited early")
-            .send((req, tx))
-            .expect("core thread panicked");
 
-        let result: Result<crate::Result<async_impl::Response>, wait::Waited<crate::Error>> =
-            if let Some(body) = body {
-                let f = async move {
-                    body.send().await?;
-                    rx.await.map_err(|_canceled| event_loop_panicked())
-                };
-                wait::timeout(f, timeout)
-            } else {
-                let f = async move { rx.await.map_err(|_canceled| event_loop_panicked()) };
-                wait::timeout(f, timeout)
-            };
 
-        match result {
-            Ok(Err(err)) => Err(err.with_url(url)),
-            Ok(Ok(res)) => Ok(Response::new(
-                res,
-                timeout,
-                KeepCoreThreadAlive(Some(self.inner.clone())),
-            )),
-            Err(wait::Waited::TimedOut(e)) => Err(crate::error::request(e).with_url(url)),
-            Err(wait::Waited::Inner(err)) => Err(err.with_url(url)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn execute_request(&self, req: Request) -> crate::Result<Response> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 async fn forward<F>(fut: F, mut tx: OneshotResponse)
 where
     F: Future<Output = crate::Result<async_impl::Response>>,
-{
-    futures_util::pin_mut!(fut);
+{ unreachable!() 
 
-    // "select" on the sender being canceled, and the future completing
-    let res = std::future::poll_fn(|cx| {
-        match fut.as_mut().poll(cx) {
-            Poll::Ready(val) => Poll::Ready(Some(val)),
-            Poll::Pending => {
-                // check if the callback is canceled
-                ready!(tx.poll_closed(cx));
-                Poll::Ready(None)
-            }
-        }
-    })
-    .await;
 
-    if let Some(res) = res {
-        let _ = tx.send(res);
-    }
-    // else request is canceled
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Clone, Copy)]
 struct Timeout(Option<Duration>);
 
 impl Default for Timeout {
-    fn default() -> Timeout {
-        // default mentioned in ClientBuilder::timeout() doc comment
-        Timeout(Some(Duration::from_secs(30)))
-    }
+    fn default() -> Timeout { unreachable!() 
+
+
+}
 }
 
 pub(crate) struct KeepCoreThreadAlive(#[allow(dead_code)] Option<Arc<InnerClientHandle>>);
@@ -1514,11 +1514,11 @@ impl KeepCoreThreadAlive {
 
 #[cold]
 #[inline(never)]
-fn event_loop_panicked() -> ! {
-    // The only possible reason there would be a Canceled error
-    // is if the thread running the event loop panicked. We could return
-    // an Err here, like a BrokenPipe, but the Client is not
-    // recoverable. Additionally, the panic in the other thread
-    // is not normal, and should likely be propagated.
-    panic!("event loop thread panicked");
+fn event_loop_panicked() -> ! { unreachable!() 
+
+
+
+
+
+
 }

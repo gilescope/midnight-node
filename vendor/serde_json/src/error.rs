@@ -29,9 +29,9 @@ impl Error {
     ///
     /// Characters in the first line of the input (before the first newline
     /// character) are in line 1.
-    pub fn line(&self) -> usize {
-        self.err.line
-    }
+    pub fn line(&self) -> usize { unreachable!() 
+
+}
 
     /// One-based column number at which the error was detected.
     ///
@@ -41,9 +41,9 @@ impl Error {
     /// Note that errors may occur in column 0, for example if a read from an
     /// I/O stream fails immediately following a previously read newline
     /// character.
-    pub fn column(&self) -> usize {
-        self.err.column
-    }
+    pub fn column(&self) -> usize { unreachable!() 
+
+}
 
     /// Categorizes the cause of this error.
     ///
@@ -89,27 +89,27 @@ impl Error {
 
     /// Returns true if this error was caused by input that was not
     /// syntactically valid JSON.
-    pub fn is_syntax(&self) -> bool {
-        self.classify() == Category::Syntax
-    }
+    pub fn is_syntax(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this error was caused by input data that was
     /// semantically incorrect.
     ///
     /// For example, JSON containing a number is semantically incorrect when the
     /// type being deserialized into holds a String.
-    pub fn is_data(&self) -> bool {
-        self.classify() == Category::Data
-    }
+    pub fn is_data(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this error was caused by prematurely reaching the end of
     /// the input data.
     ///
     /// Callers that process streaming input may be interested in retrying the
     /// deserialization once more data is available.
-    pub fn is_eof(&self) -> bool {
-        self.classify() == Category::Eof
-    }
+    pub fn is_eof(&self) -> bool { unreachable!() 
+
+}
 
     /// The kind reported by the underlying standard library I/O error, if this
     /// error was caused by a failure to read or write bytes on an I/O stream.
@@ -152,13 +152,13 @@ impl Error {
     /// }
     /// ```
     #[cfg(feature = "std")]
-    pub fn io_error_kind(&self) -> Option<ErrorKind> {
-        if let ErrorCode::Io(io_error) = &self.err.code {
-            Some(io_error.kind())
-        } else {
-            None
-        }
-    }
+    pub fn io_error_kind(&self) -> Option<ErrorKind> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Categorizes the cause of a `serde_json::Error`.
@@ -214,17 +214,17 @@ impl From<Error> for io::Error {
     ///     }
     /// }
     /// ```
-    fn from(j: Error) -> Self {
-        if let ErrorCode::Io(err) = j.err.code {
-            err
-        } else {
-            match j.classify() {
-                Category::Io => unreachable!(),
-                Category::Syntax | Category::Data => io::Error::new(ErrorKind::InvalidData, j),
-                Category::Eof => io::Error::new(ErrorKind::UnexpectedEof, j),
-            }
-        }
-    }
+    fn from(j: Error) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct ErrorImpl {

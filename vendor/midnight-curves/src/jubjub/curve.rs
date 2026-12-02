@@ -135,15 +135,15 @@ impl fmt::Display for JubjubExtended {
 }
 
 impl ConstantTimeEq for JubjubExtended {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        // (u/z, v/z) = (u'/z', v'/z') is implied by
-        //      (uz'z = u'z'z) and
-        //      (vz'z = v'z'z)
-        // as z and z' are always nonzero.
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
 
-        (self.u * other.z).ct_eq(&(other.u * self.z))
-            & (self.v * other.z).ct_eq(&(other.v * self.z))
-    }
+
+
+
+
+
+
+}
 }
 
 impl ConditionallySelectable for JubjubExtended {
@@ -159,9 +159,9 @@ impl ConditionallySelectable for JubjubExtended {
 }
 
 impl PartialEq for JubjubExtended {
-    fn eq(&self, other: &Self) -> bool {
-        bool::from(self.ct_eq(other))
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Sum<T> for JubjubExtended
@@ -1199,9 +1199,9 @@ impl Neg for &JubjubSubgroup {
     type Output = JubjubSubgroup;
 
     #[inline]
-    fn neg(self) -> JubjubSubgroup {
-        JubjubSubgroup(-self.0)
-    }
+    fn neg(self) -> JubjubSubgroup { unreachable!() 
+
+}
 }
 
 impl<'b> Add<&'b JubjubSubgroup> for &JubjubExtended {
@@ -1338,9 +1338,9 @@ impl CofactorGroup for JubjubExtended {
         JubjubSubgroup(self.mul_by_cofactor())
     }
 
-    fn into_subgroup(self) -> CtOption<Self::Subgroup> {
-        CtOption::new(JubjubSubgroup(self), self.is_torsion_free())
-    }
+    fn into_subgroup(self) -> CtOption<Self::Subgroup> { unreachable!() 
+
+}
 
     fn is_torsion_free(&self) -> Choice { unreachable!() 
 

@@ -211,9 +211,9 @@ pub trait UniqueSaturatedInto<T: Sized>: Sized {
 }
 
 impl<T: Sized, S: TryFrom<T> + Bounded + Sized> UniqueSaturatedFrom<T> for S {
-	fn unique_saturated_from(t: T) -> Self {
-		S::try_from(t).unwrap_or_else(|_| Bounded::max_value())
-	}
+	fn unique_saturated_from(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Bounded + Sized, S: TryInto<T> + Sized> UniqueSaturatedInto<T> for S {
@@ -249,20 +249,20 @@ pub trait Saturating {
 	fn saturating_less_one(mut self) -> Self
 	where
 		Self: One,
-	{
-		self.saturating_dec();
-		self
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Increment self by one, saturating at the numeric bounds instead of overflowing.
 	#[must_use]
 	fn saturating_plus_one(mut self) -> Self
 	where
 		Self: One,
-	{
-		self.saturating_inc();
-		self
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Increment self by one, saturating.
 	fn saturating_inc(&mut self)
@@ -298,11 +298,11 @@ pub trait Saturating {
 	fn saturating_reduce(&mut self, amount: Self)
 	where
 		Self: One,
-	{
-		let mut o = Self::one();
-		core::mem::swap(&mut o, self);
-		*self = o.saturating_sub(amount);
-	}
+	{ unreachable!() 
+
+
+
+}
 }
 
 impl<T: Clone + Zero + One + PartialOrd + CheckedMul + Bounded + num_traits::Saturating> Saturating
@@ -326,16 +326,16 @@ impl<T: Clone + Zero + One + PartialOrd + CheckedMul + Bounded + num_traits::Sat
 		})
 	}
 
-	fn saturating_pow(self, exp: usize) -> Self {
-		let neg = self < T::zero() && !exp.is_multiple_of(2);
-		checked_pow(self, exp).unwrap_or_else(|| {
-			if neg {
-				Bounded::min_value()
-			} else {
-				Bounded::max_value()
-			}
-		})
-	}
+	fn saturating_pow(self, exp: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Convenience type to work around the highly unergonomic syntax needed
@@ -351,9 +351,9 @@ pub trait SaturatedConversion {
 	fn saturated_from<T>(t: T) -> Self
 	where
 		Self: UniqueSaturatedFrom<T>,
-	{
-		<Self as UniqueSaturatedFrom<T>>::unique_saturated_from(t)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Consume self to return an equivalent value of `T`.
 	///
@@ -440,10 +440,10 @@ mod ensure {
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// assert_eq!(underflow(), Err(ArithmeticError::Underflow));
 		/// ```
-		fn ensure_add(mut self, v: Self) -> Result<Self, ArithmeticError> {
-			self.ensure_add_assign(v)?;
-			Ok(self)
-		}
+		fn ensure_add(mut self, v: Self) -> Result<Self, ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	/// Performs subtraction that returns [`ArithmeticError`] instead of wrapping around on
@@ -482,10 +482,10 @@ mod ensure {
 		/// assert_eq!(underflow(), Err(ArithmeticError::Underflow));
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// ```
-		fn ensure_sub(mut self, v: Self) -> Result<Self, ArithmeticError> {
-			self.ensure_sub_assign(v)?;
-			Ok(self)
-		}
+		fn ensure_sub(mut self, v: Self) -> Result<Self, ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	/// Performs multiplication that returns [`ArithmeticError`] instead of wrapping around on
@@ -524,10 +524,10 @@ mod ensure {
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// assert_eq!(underflow(), Err(ArithmeticError::Underflow));
 		/// ```
-		fn ensure_mul(mut self, v: Self) -> Result<Self, ArithmeticError> {
-			self.ensure_mul_assign(v)?;
-			Ok(self)
-		}
+		fn ensure_mul(mut self, v: Self) -> Result<Self, ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	/// Performs division that returns [`ArithmeticError`] instead of wrapping around on overflow.
@@ -565,10 +565,10 @@ mod ensure {
 		/// assert_eq!(extrinsic_zero(), Err(ArithmeticError::DivisionByZero));
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// ```
-		fn ensure_div(mut self, v: Self) -> Result<Self, ArithmeticError> {
-			self.ensure_div_assign(v)?;
-			Ok(self)
-		}
+		fn ensure_div(mut self, v: Self) -> Result<Self, ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	/// Raises a value to the power of exp, returning `ArithmeticError` if an overflow occurred.
@@ -588,9 +588,9 @@ mod ensure {
 	pub fn ensure_pow<T: One + CheckedMul + Clone>(
 		base: T,
 		exp: usize,
-	) -> Result<T, ArithmeticError> {
-		checked_pow(base, exp).ok_or(ArithmeticError::Overflow)
-	}
+	) -> Result<T, ArithmeticError> { unreachable!() 
+
+}
 
 	impl<T: EnsureAddAssign> EnsureAdd for T {}
 	impl<T: EnsureSubAssign> EnsureSub for T {}
@@ -638,10 +638,10 @@ mod ensure {
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// assert_eq!(underflow(), Err(ArithmeticError::Underflow));
 		/// ```
-		fn ensure_add_assign(&mut self, v: Self) -> Result<(), ArithmeticError> {
-			*self = self.checked_add(&v).ok_or_else(|| error::equivalent(&v))?;
-			Ok(())
-		}
+		fn ensure_add_assign(&mut self, v: Self) -> Result<(), ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	/// Performs self subtraction that returns [`ArithmeticError`] instead of wrapping around on
@@ -681,10 +681,10 @@ mod ensure {
 		/// assert_eq!(underflow(), Err(ArithmeticError::Underflow));
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// ```
-		fn ensure_sub_assign(&mut self, v: Self) -> Result<(), ArithmeticError> {
-			*self = self.checked_sub(&v).ok_or_else(|| error::inverse(&v))?;
-			Ok(())
-		}
+		fn ensure_sub_assign(&mut self, v: Self) -> Result<(), ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	/// Performs self multiplication that returns [`ArithmeticError`] instead of wrapping around on
@@ -724,10 +724,10 @@ mod ensure {
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// assert_eq!(underflow(), Err(ArithmeticError::Underflow));
 		/// ```
-		fn ensure_mul_assign(&mut self, v: Self) -> Result<(), ArithmeticError> {
-			*self = self.checked_mul(&v).ok_or_else(|| error::multiplication(self, &v))?;
-			Ok(())
-		}
+		fn ensure_mul_assign(&mut self, v: Self) -> Result<(), ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	/// Performs self division that returns [`ArithmeticError`] instead of wrapping around on
@@ -767,10 +767,10 @@ mod ensure {
 		/// assert_eq!(extrinsic_zero(), Err(ArithmeticError::DivisionByZero));
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// ```
-		fn ensure_div_assign(&mut self, v: Self) -> Result<(), ArithmeticError> {
-			*self = self.checked_div(&v).ok_or_else(|| error::division(self, &v))?;
-			Ok(())
-		}
+		fn ensure_div_assign(&mut self, v: Self) -> Result<(), ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	impl<T: CheckedAdd + PartialOrd + Zero> EnsureAddAssign for T {}
@@ -819,10 +819,10 @@ mod ensure {
 		fn ensure_from_rational<N: FixedPointOperand, D: FixedPointOperand>(
 			n: N,
 			d: D,
-		) -> Result<Self, ArithmeticError> {
-			<Self as FixedPointNumber>::checked_from_rational(n, d)
-				.ok_or_else(|| error::division(&n, &d))
-		}
+		) -> Result<Self, ArithmeticError> { unreachable!() 
+
+
+}
 
 		/// Ensure multiplication for integer type `N`. Equal to `self * n`.
 		///
@@ -847,9 +847,9 @@ mod ensure {
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// assert_eq!(underflow(), Err(ArithmeticError::Underflow));
 		/// ```
-		fn ensure_mul_int<N: FixedPointOperand>(self, n: N) -> Result<N, ArithmeticError> {
-			self.checked_mul_int(n).ok_or_else(|| error::multiplication(&self, &n))
-		}
+		fn ensure_mul_int<N: FixedPointOperand>(self, n: N) -> Result<N, ArithmeticError> { unreachable!() 
+
+}
 
 		/// Ensure division for integer type `N`. Equal to `self / d`.
 		///
@@ -874,9 +874,9 @@ mod ensure {
 		/// assert_eq!(extrinsic_zero(), Err(ArithmeticError::DivisionByZero));
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// ```
-		fn ensure_div_int<D: FixedPointOperand>(self, d: D) -> Result<D, ArithmeticError> {
-			self.checked_div_int(d).ok_or_else(|| error::division(&self, &d))
-		}
+		fn ensure_div_int<D: FixedPointOperand>(self, d: D) -> Result<D, ArithmeticError> { unreachable!() 
+
+}
 	}
 
 	impl<T: FixedPointNumber> EnsureFixedPointNumber for T {}
@@ -903,10 +903,10 @@ mod ensure {
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// assert_eq!(underflow(), Err(ArithmeticError::Underflow));
 		/// ```
-		fn ensure_from(other: T) -> Result<Self, ArithmeticError> {
-			let err = error::equivalent(&other);
-			Self::try_from(other).map_err(|_| err)
-		}
+		fn ensure_from(other: T) -> Result<Self, ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	/// Similar to [`TryInto`] but returning an [`ArithmeticError`] error.
@@ -931,10 +931,10 @@ mod ensure {
 		/// assert_eq!(overflow(), Err(ArithmeticError::Overflow));
 		/// assert_eq!(underflow(), Err(ArithmeticError::Underflow));
 		/// ```
-		fn ensure_into(self) -> Result<T, ArithmeticError> {
-			let err = error::equivalent(&self);
-			self.try_into().map_err(|_| err)
-		}
+		fn ensure_into(self) -> Result<T, ArithmeticError> { unreachable!() 
+
+
+}
 	}
 
 	impl<T: TryFrom<S> + PartialOrd + Zero, S: PartialOrd + Zero> EnsureFrom<S> for T {}
@@ -950,61 +950,61 @@ mod ensure {
 		}
 
 		impl<T: PartialOrd + Zero> From<&T> for Signum {
-			fn from(value: &T) -> Self {
-				if value < &Zero::zero() {
-					Signum::Negative
-				} else {
-					Signum::Positive
-				}
-			}
+			fn from(value: &T) -> Self { unreachable!() 
+
+
+
+
+
+}
 		}
 
 		impl core::ops::Mul for Signum {
 			type Output = Self;
 
-			fn mul(self, rhs: Self) -> Self {
-				if self != rhs {
-					Signum::Negative
-				} else {
-					Signum::Positive
-				}
-			}
+			fn mul(self, rhs: Self) -> Self { unreachable!() 
+
+
+
+
+
+}
 		}
 
-		pub fn equivalent<R: PartialOrd + Zero>(r: &R) -> ArithmeticError {
-			match Signum::from(r) {
-				Signum::Negative => ArithmeticError::Underflow,
-				Signum::Positive => ArithmeticError::Overflow,
-			}
-		}
+		pub fn equivalent<R: PartialOrd + Zero>(r: &R) -> ArithmeticError { unreachable!() 
 
-		pub fn inverse<R: PartialOrd + Zero>(r: &R) -> ArithmeticError {
-			match Signum::from(r) {
-				Signum::Negative => ArithmeticError::Overflow,
-				Signum::Positive => ArithmeticError::Underflow,
-			}
-		}
+
+
+
+}
+
+		pub fn inverse<R: PartialOrd + Zero>(r: &R) -> ArithmeticError { unreachable!() 
+
+
+
+
+}
 
 		pub fn multiplication<L: PartialOrd + Zero, R: PartialOrd + Zero>(
 			l: &L,
 			r: &R,
-		) -> ArithmeticError {
-			match Signum::from(l) * Signum::from(r) {
-				Signum::Negative => ArithmeticError::Underflow,
-				Signum::Positive => ArithmeticError::Overflow,
-			}
-		}
+		) -> ArithmeticError { unreachable!() 
+
+
+
+
+}
 
 		pub fn division<N: PartialOrd + Zero, D: PartialOrd + Zero>(
 			n: &N,
 			d: &D,
-		) -> ArithmeticError {
-			if d.is_zero() {
-				ArithmeticError::DivisionByZero
-			} else {
-				multiplication(n, d)
-			}
-		}
+		) -> ArithmeticError { unreachable!() 
+
+
+
+
+
+}
 	}
 }
 

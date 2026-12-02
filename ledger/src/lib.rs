@@ -30,6 +30,9 @@ pub mod json;
 mod utils;
 
 #[cfg(feature = "std")]
+mod bounded_cache;
+
+#[cfg(feature = "std")]
 pub mod ephemeral;
 
 pub mod host_api;

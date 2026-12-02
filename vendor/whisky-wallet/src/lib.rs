@@ -1,5 +1,1 @@
-mod wallet;
-pub use wallet::*;
-mod encryption;
-pub use encryption::*;
-pub mod wallet_constants;
+//! Stub: no build midnight-node ships reads this crate.

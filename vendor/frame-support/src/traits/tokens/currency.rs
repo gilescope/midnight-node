@@ -62,9 +62,9 @@ pub trait Currency<AccountId> {
 
 	/// The total amount of issuance in the system excluding those which are controlled by the
 	/// system.
-	fn active_issuance() -> Self::Balance {
-		Self::total_issuance()
-	}
+	fn active_issuance() -> Self::Balance { unreachable!() 
+
+}
 
 	/// Reduce the active issuance by some amount.
 	fn deactivate(_: Self::Balance) {}
@@ -95,9 +95,9 @@ pub trait Currency<AccountId> {
 	///
 	/// This is just the same as burning and issuing the same amount and has no effect on the
 	/// total issuance.
-	fn pair(amount: Self::Balance) -> (Self::PositiveImbalance, Self::NegativeImbalance) {
-		(Self::burn(amount), Self::issue(amount))
-	}
+	fn pair(amount: Self::Balance) -> (Self::PositiveImbalance, Self::NegativeImbalance) { unreachable!() 
+
+}
 
 	/// The 'free' balance of a given account.
 	///
@@ -155,13 +155,13 @@ pub trait Currency<AccountId> {
 	fn resolve_into_existing(
 		who: &AccountId,
 		value: Self::NegativeImbalance,
-	) -> Result<(), Self::NegativeImbalance> {
-		let v = value.peek();
-		match Self::deposit_into_existing(who, v) {
-			Ok(opposite) => Ok(drop(value.offset(opposite))),
-			_ => Err(value),
-		}
-	}
+	) -> Result<(), Self::NegativeImbalance> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Adds up to `value` to the free balance of `who`. If `who` doesn't exist, it is created.
 	///
@@ -170,10 +170,10 @@ pub trait Currency<AccountId> {
 
 	/// Similar to deposit_creating, only accepts a `NegativeImbalance` and returns nothing on
 	/// success.
-	fn resolve_creating(who: &AccountId, value: Self::NegativeImbalance) {
-		let v = value.peek();
-		drop(value.offset(Self::deposit_creating(who, v)));
-	}
+	fn resolve_creating(who: &AccountId, value: Self::NegativeImbalance) { unreachable!() 
+
+
+}
 
 	/// Removes some free balance from `who` account for `reason` if possible. If `liveness` is
 	/// `KeepAlive`, then no less than `ExistentialDeposit` must be left remaining.
@@ -196,13 +196,13 @@ pub trait Currency<AccountId> {
 		value: Self::PositiveImbalance,
 		reasons: WithdrawReasons,
 		liveness: ExistenceRequirement,
-	) -> Result<(), Self::PositiveImbalance> {
-		let v = value.peek();
-		match Self::withdraw(who, v, reasons, liveness) {
-			Ok(opposite) => Ok(drop(value.offset(opposite))),
-			_ => Err(value),
-		}
-	}
+	) -> Result<(), Self::PositiveImbalance> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Ensure an account's free balance equals some value; this will create the account
 	/// if needed.
@@ -219,18 +219,18 @@ pub trait Currency<AccountId> {
 /// of `total_issuance`.
 pub struct TotalIssuanceOf<C: Currency<A>, A>(core::marker::PhantomData<(C, A)>);
 impl<C: Currency<A>, A> Get<C::Balance> for TotalIssuanceOf<C, A> {
-	fn get() -> C::Balance {
-		C::total_issuance()
-	}
+	fn get() -> C::Balance { unreachable!() 
+
+}
 }
 
 /// A non-const `Get` implementation parameterised by a `Currency` impl which provides the result
 /// of `active_issuance`.
 pub struct ActiveIssuanceOf<C: Currency<A>, A>(core::marker::PhantomData<(C, A)>);
 impl<C: Currency<A>, A> Get<C::Balance> for ActiveIssuanceOf<C, A> {
-	fn get() -> C::Balance {
-		C::active_issuance()
-	}
+	fn get() -> C::Balance { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -238,85 +238,85 @@ impl<AccountId> Currency<AccountId> for () {
 	type Balance = u32;
 	type PositiveImbalance = ();
 	type NegativeImbalance = ();
-	fn total_balance(_: &AccountId) -> Self::Balance {
-		0
-	}
-	fn can_slash(_: &AccountId, _: Self::Balance) -> bool {
-		true
-	}
-	fn total_issuance() -> Self::Balance {
-		0
-	}
-	fn minimum_balance() -> Self::Balance {
-		0
-	}
-	fn burn(_: Self::Balance) -> Self::PositiveImbalance {
-		()
-	}
-	fn issue(_: Self::Balance) -> Self::NegativeImbalance {
-		()
-	}
-	fn pair(_: Self::Balance) -> (Self::PositiveImbalance, Self::NegativeImbalance) {
-		((), ())
-	}
-	fn free_balance(_: &AccountId) -> Self::Balance {
-		0
-	}
+	fn total_balance(_: &AccountId) -> Self::Balance { unreachable!() 
+
+}
+	fn can_slash(_: &AccountId, _: Self::Balance) -> bool { unreachable!() 
+
+}
+	fn total_issuance() -> Self::Balance { unreachable!() 
+
+}
+	fn minimum_balance() -> Self::Balance { unreachable!() 
+
+}
+	fn burn(_: Self::Balance) -> Self::PositiveImbalance { unreachable!() 
+
+}
+	fn issue(_: Self::Balance) -> Self::NegativeImbalance { unreachable!() 
+
+}
+	fn pair(_: Self::Balance) -> (Self::PositiveImbalance, Self::NegativeImbalance) { unreachable!() 
+
+}
+	fn free_balance(_: &AccountId) -> Self::Balance { unreachable!() 
+
+}
 	fn ensure_can_withdraw(
 		_: &AccountId,
 		_: Self::Balance,
 		_: WithdrawReasons,
 		_: Self::Balance,
-	) -> DispatchResult {
-		Ok(())
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 	fn transfer(
 		_: &AccountId,
 		_: &AccountId,
 		_: Self::Balance,
 		_: ExistenceRequirement,
-	) -> DispatchResult {
-		Ok(())
-	}
-	fn slash(_: &AccountId, _: Self::Balance) -> (Self::NegativeImbalance, Self::Balance) {
-		((), 0)
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
+	fn slash(_: &AccountId, _: Self::Balance) -> (Self::NegativeImbalance, Self::Balance) { unreachable!() 
+
+}
 	fn deposit_into_existing(
 		_: &AccountId,
 		_: Self::Balance,
-	) -> Result<Self::PositiveImbalance, DispatchError> {
-		Ok(())
-	}
+	) -> Result<Self::PositiveImbalance, DispatchError> { unreachable!() 
+
+}
 	fn resolve_into_existing(
 		_: &AccountId,
 		_: Self::NegativeImbalance,
-	) -> Result<(), Self::NegativeImbalance> {
-		Ok(())
-	}
-	fn deposit_creating(_: &AccountId, _: Self::Balance) -> Self::PositiveImbalance {
-		()
-	}
+	) -> Result<(), Self::NegativeImbalance> { unreachable!() 
+
+}
+	fn deposit_creating(_: &AccountId, _: Self::Balance) -> Self::PositiveImbalance { unreachable!() 
+
+}
 	fn resolve_creating(_: &AccountId, _: Self::NegativeImbalance) {}
 	fn withdraw(
 		_: &AccountId,
 		_: Self::Balance,
 		_: WithdrawReasons,
 		_: ExistenceRequirement,
-	) -> Result<Self::NegativeImbalance, DispatchError> {
-		Ok(())
-	}
+	) -> Result<Self::NegativeImbalance, DispatchError> { unreachable!() 
+
+}
 	fn settle(
 		_: &AccountId,
 		_: Self::PositiveImbalance,
 		_: WithdrawReasons,
 		_: ExistenceRequirement,
-	) -> Result<(), Self::PositiveImbalance> {
-		Ok(())
-	}
+	) -> Result<(), Self::PositiveImbalance> { unreachable!() 
+
+}
 	fn make_free_balance_be(
 		_: &AccountId,
 		_: Self::Balance,
-	) -> SignedImbalance<Self::Balance, Self::PositiveImbalance> {
-		SignedImbalance::Positive(())
-	}
+	) -> SignedImbalance<Self::Balance, Self::PositiveImbalance> { unreachable!() 
+
+}
 }

@@ -48,10 +48,10 @@ where
     F: midnight_circuits::CircuitField,
     V: Clone,
     for<'v> Rational<F>: From<&'v V>,
-{
-    (bytes.iter())
-        .map(|b| native_gadget.convert_unsafe(layouter, &b.clone().convert_to_native()))
-        .collect()
+{ unreachable!() 
+
+
+
 }
 
 /// Converts a slice of assigned cell to a slice of Midnight `AssignedByte<F>`.
@@ -68,29 +68,29 @@ where
     F: midnight_circuits::CircuitField,
     V: Clone,
     for<'v> Rational<F>: From<&'v V>,
-{
-    let bytes_as_native: &[AssignedNative<F>] =
-        &bytes.iter().map(|b| b.convert_to_native()).collect::<Vec<_>>();
+{ unreachable!() 
 
-    // Instead of using `native_gadget.convert` on each individual cell, we extract
-    // their value, reassign them in a batched way using `assign_many` (more
-    // efficient), and assert equality with the original vector.
-    let extracted_bytes = bytes_as_native
-        .iter()
-        .map(|b| {
-            b.value().map(|b| {
-                <NG<F> as ConversionInstructions<_, _, AssignedByte<F>>>::convert_value(
-                    native_gadget,
-                    b,
-                )
-                .expect("there is visibly a soundness issue in the range checks of an external implementation (found a byte overflowing 2^8).")
-            })
-        })
-        .collect::<Vec<_>>();
-    let reassigned_bytes: Vec<AssignedByte<F>> =
-        native_gadget.assign_many(layouter, &extracted_bytes)?;
-    for (x, y) in reassigned_bytes.iter().zip(bytes_as_native.iter()) {
-        native_gadget.assert_equal(layouter, &AssignedNative::<F>::from(x), y)?;
-    }
-    Ok(reassigned_bytes)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

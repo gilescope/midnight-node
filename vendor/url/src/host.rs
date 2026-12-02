@@ -65,13 +65,13 @@ pub enum Host<S = String> {
 
 impl Host<&str> {
     /// Return a copy of `self` that owns an allocated `String` but does not borrow an `&Url`.
-    pub fn to_owned(&self) -> Host<String> {
-        match *self {
-            Host::Domain(domain) => Host::Domain(domain.to_owned()),
-            Host::Ipv4(address) => Host::Ipv4(address),
-            Host::Ipv6(address) => Host::Ipv6(address),
-        }
-    }
+    pub fn to_owned(&self) -> Host<String> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Host<String> {

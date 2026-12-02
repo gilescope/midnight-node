@@ -355,16 +355,16 @@ where
         FxHashMap<StdLibParser, (Regex, Automaton)>,
     );
 
-    fn new(config: &ScannerConfig, deps: &Self::InstructionDeps) -> Self {
-        Self {
-            config: config.clone(),
-            vector_gadget: VectorGadget::new(deps),
-            native_gadget: deps.clone(),
-            automaton_cache: Rc::new(RefCell::new(FxHashMap::default())),
-            max_state: Rc::new(RefCell::new(1)),
-            sequence_cache: Rc::new(RefCell::new(FxHashMap::default())),
-        }
-    }
+    fn new(config: &ScannerConfig, deps: &Self::InstructionDeps) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn configure(
         meta: &mut ConstraintSystem<F>,
@@ -505,10 +505,10 @@ where
 
     /// Loads the automaton transition table and finalises all deferred
     /// substring checks. Must be called at the end of circuit synthesis.
-    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        self.load_automata_table(layouter)?;
-        self.finalise_substring_checks(layouter)
-    }
+    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

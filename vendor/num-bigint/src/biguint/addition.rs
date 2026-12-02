@@ -194,10 +194,10 @@ impl Add<u128> for BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn add(mut self, other: u128) -> BigUint {
-        self += other;
-        self
-    }
+    fn add(mut self, other: u128) -> BigUint { unreachable!() 
+
+
+}
 }
 
 impl AddAssign<u128> for BigUint {
@@ -248,9 +248,9 @@ impl AddAssign<u128> for BigUint {
 
 impl CheckedAdd for BigUint {
     #[inline]
-    fn checked_add(&self, v: &BigUint) -> Option<BigUint> {
-        Some(self.add(v))
-    }
+    fn checked_add(&self, v: &BigUint) -> Option<BigUint> { unreachable!() 
+
+}
 }
 
 impl_sum_iter_type!(BigUint);

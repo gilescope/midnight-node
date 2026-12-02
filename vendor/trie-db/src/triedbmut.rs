@@ -185,26 +185,26 @@ impl<L: TrieLayout> Value<L> {
 		db: &dyn HashDB<L::Hash, DBValue>,
 		recorder: &Option<core::cell::RefCell<&mut dyn TrieRecorder<TrieHash<L>>>>,
 		full_key: &[u8],
-	) -> Result<Option<DBValue>, TrieHash<L>, CError<L>> {
-		Ok(Some(match self {
-			Value::Inline(value) => value.to_vec(),
-			Value::NewNode(_, value) => value.to_vec(),
-			Value::Node(hash) =>
-				if let Some(value) = db.get(hash, prefix) {
-					recorder.as_ref().map(|r| {
-						r.borrow_mut().record(TrieAccess::Value {
-							hash: *hash,
-							value: value.as_slice().into(),
-							full_key,
-						})
-					});
+	) -> Result<Option<DBValue>, TrieHash<L>, CError<L>> { unreachable!() 
 
-					value
-				} else {
-					return Err(Box::new(TrieError::IncompleteDatabase(hash.clone())))
-				},
-		}))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Node types in the Trie.
@@ -245,14 +245,14 @@ impl<'a> Debug for ToHex<'a> {
 
 #[cfg(feature = "std")]
 impl<L: TrieLayout> Debug for Value<L> {
-	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-		match self {
-			Self::Inline(value) => write!(fmt, "Some({:?})", ToHex(value)),
-			Self::Node(hash) => write!(fmt, "Hash({:?})", ToHex(hash.as_ref())),
-			Self::NewNode(Some(hash), _) => write!(fmt, "Hash({:?})", ToHex(hash.as_ref())),
-			Self::NewNode(_hash, value) => write!(fmt, "Some({:?})", ToHex(value)),
-		}
-	}
+	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -260,18 +260,18 @@ impl<L: TrieLayout> Debug for Node<L>
 where
 	L::Hash: Debug,
 {
-	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-		match *self {
-			Self::Empty => write!(fmt, "Empty"),
-			Self::Leaf((ref a, ref b), ref c) =>
-				write!(fmt, "Leaf({:?}, {:?})", (a, ToHex(&*b)), c),
-			Self::Extension((ref a, ref b), ref c) =>
-				write!(fmt, "Extension({:?}, {:?})", (a, ToHex(&*b)), c),
-			Self::Branch(ref a, ref b) => write!(fmt, "Branch({:?}, {:?}", a, b),
-			Self::NibbledBranch((ref a, ref b), ref c, ref d) =>
-				write!(fmt, "NibbledBranch({:?}, {:?}, {:?})", (a, ToHex(&*b)), c, d),
-		}
-	}
+	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<L: TrieLayout> Node<L> {
@@ -627,12 +627,12 @@ impl<L: TrieLayout> NodeStorage<L> {
 impl<'a, L: TrieLayout> Index<&'a StorageHandle> for NodeStorage<L> {
 	type Output = Node<L>;
 
-	fn index(&self, handle: &'a StorageHandle) -> &Node<L> {
-		match self.nodes[handle.0] {
-			Stored::New(ref node) => node,
-			Stored::Cached(ref node, _) => node,
-		}
-	}
+	fn index(&self, handle: &'a StorageHandle) -> &Node<L> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A builder for creating a [`TrieDBMut`].
@@ -665,10 +665,10 @@ impl<'db, L: TrieLayout> TrieDBMutBuilder<'db, L> {
 	}
 
 	/// Use the given `cache` for the db.
-	pub fn with_cache(mut self, cache: &'db mut dyn TrieCache<L::Codec>) -> Self {
-		self.cache = Some(cache);
-		self
-	}
+	pub fn with_cache(mut self, cache: &'db mut dyn TrieCache<L::Codec>) -> Self { unreachable!() 
+
+
+}
 
 	/// Use the given optional `cache` for the db.
 	pub fn with_optional_cache<'cache: 'db>(
@@ -681,10 +681,10 @@ impl<'db, L: TrieLayout> TrieDBMutBuilder<'db, L> {
 	}
 
 	/// Use the given `recorder` to record trie accesses.
-	pub fn with_recorder(mut self, recorder: &'db mut dyn TrieRecorder<TrieHash<L>>) -> Self {
-		self.recorder = Some(recorder);
-		self
-	}
+	pub fn with_recorder(mut self, recorder: &'db mut dyn TrieRecorder<TrieHash<L>>) -> Self { unreachable!() 
+
+
+}
 
 	/// Use the given optional `recorder` to record trie accesses.
 	pub fn with_optional_recorder<'recorder: 'db>(
@@ -705,10 +705,10 @@ impl<'db, L: TrieLayout> TrieDBMutBuilder<'db, L> {
 	/// This is useful when you want fine-grained control over when changes are committed, or when
 	/// you want to avoid the performance cost of committing if you're just doing temporary
 	/// operations.
-	pub fn disable_commit_on_drop(mut self) -> Self {
-		self.commit_on_drop = false;
-		self
-	}
+	pub fn disable_commit_on_drop(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// Build the [`TrieDBMut`].
 	///
@@ -780,14 +780,14 @@ where
 	L: TrieLayout,
 {
 	/// Get the backing database.
-	pub fn db(&self) -> &dyn HashDB<L::Hash, DBValue> {
-		self.db
-	}
+	pub fn db(&self) -> &dyn HashDB<L::Hash, DBValue> { unreachable!() 
+
+}
 
 	/// Get the backing database mutably.
-	pub fn db_mut(&mut self) -> &mut dyn HashDB<L::Hash, DBValue> {
-		self.db
-	}
+	pub fn db_mut(&mut self) -> &mut dyn HashDB<L::Hash, DBValue> { unreachable!() 
+
+}
 
 	// Cache a node by hash.
 	fn cache(
@@ -869,96 +869,96 @@ where
 		full_key: &[u8],
 		mut partial: NibbleSlice,
 		handle: &NodeHandle<TrieHash<L>>,
-	) -> Result<Option<DBValue>, TrieHash<L>, CError<L>> {
-		let mut handle = handle;
-		// prefix only use for value node access, so this is always correct.
-		let prefix = (full_key, None);
-		loop {
-			let (mid, child) = match handle {
-				NodeHandle::Hash(hash) => {
-					let mut recorder = self.recorder.as_ref().map(|r| r.borrow_mut());
+	) -> Result<Option<DBValue>, TrieHash<L>, CError<L>> { unreachable!() 
 
-					return Lookup::<L, _> {
-						db: &self.db,
-						query: |v: &[u8]| v.to_vec(),
-						hash: *hash,
-						cache: None,
-						recorder: recorder
-							.as_mut()
-							.map(|r| &mut ***r as &mut dyn TrieRecorder<TrieHash<L>>),
-					}
-					.look_up(full_key, partial)
-				},
-				NodeHandle::InMemory(handle) => match &self.storage[handle] {
-					Node::Empty => return Ok(None),
-					Node::Leaf(slice, value) =>
-						if NibbleSlice::from_stored(slice) == partial {
-							return Ok(value.in_memory_fetched_value(
-								prefix,
-								self.db,
-								&self.recorder,
-								full_key,
-							)?)
-						} else {
-							return Ok(None)
-						},
-					Node::Extension(slice, child) => {
-						let slice = NibbleSlice::from_stored(slice);
-						if partial.starts_with(&slice) {
-							(slice.len(), child)
-						} else {
-							return Ok(None)
-						}
-					},
-					Node::Branch(children, value) =>
-						if partial.is_empty() {
-							return Ok(if let Some(v) = value.as_ref() {
-								v.in_memory_fetched_value(
-									prefix,
-									self.db,
-									&self.recorder,
-									full_key,
-								)?
-							} else {
-								None
-							})
-						} else {
-							let idx = partial.at(0);
-							match children[idx as usize].as_ref() {
-								Some(child) => (1, child),
-								None => return Ok(None),
-							}
-						},
-					Node::NibbledBranch(slice, children, value) => {
-						let slice = NibbleSlice::from_stored(slice);
-						if slice == partial {
-							return Ok(if let Some(v) = value.as_ref() {
-								v.in_memory_fetched_value(
-									prefix,
-									self.db,
-									&self.recorder,
-									full_key,
-								)?
-							} else {
-								None
-							})
-						} else if partial.starts_with(&slice) {
-							let idx = partial.at(slice.len());
-							match children[idx as usize].as_ref() {
-								Some(child) => (1 + slice.len(), child),
-								None => return Ok(None),
-							}
-						} else {
-							return Ok(None)
-						}
-					},
-				},
-			};
 
-			partial = partial.mid(mid);
-			handle = child;
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Insert a key-value pair into the trie, creating new nodes if necessary.
 	fn insert_at(
@@ -2046,27 +2046,27 @@ impl<'a, L> TrieMut<L> for TrieDBMut<'a, L>
 where
 	L: TrieLayout,
 {
-	fn root(&mut self) -> &TrieHash<L> {
-		self.commit();
-		self.root
-	}
+	fn root(&mut self) -> &TrieHash<L> { unreachable!() 
 
-	fn is_empty(&self) -> bool {
-		match self.root_handle {
-			NodeHandle::Hash(h) => h == L::Codec::hashed_null_node(),
-			NodeHandle::InMemory(ref h) => match self.storage[h] {
-				Node::Empty => true,
-				_ => false,
-			},
-		}
-	}
+
+}
+
+	fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn get<'x, 'key>(&'x self, key: &'key [u8]) -> Result<Option<DBValue>, TrieHash<L>, CError<L>>
 	where
 		'x: 'key,
-	{
-		self.lookup(key, NibbleSlice::new(key), &self.root_handle)
-	}
+	{ unreachable!() 
+
+}
 
 	fn insert(
 		&mut self,

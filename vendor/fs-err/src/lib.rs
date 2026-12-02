@@ -94,36 +94,36 @@ pub use path::PathExt;
 /// Read the entire contents of a file into a bytes vector.
 ///
 /// Wrapper for [`fs::read`](https://doc.rust-lang.org/stable/std/fs/fn.read.html).
-pub fn read<P: AsRef<Path>>(path: P) -> io::Result<Vec<u8>> {
-    let path = path.as_ref();
-    let mut file = file::open(path).map_err(|err_gen| err_gen(path.to_path_buf()))?;
-    let mut bytes = Vec::with_capacity(initial_buffer_size(&file));
-    file.read_to_end(&mut bytes)
-        .map_err(|err| Error::build(err, ErrorKind::Read, path))?;
-    Ok(bytes)
+pub fn read<P: AsRef<Path>>(path: P) -> io::Result<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Read the entire contents of a file into a string.
 ///
 /// Wrapper for [`fs::read_to_string`](https://doc.rust-lang.org/stable/std/fs/fn.read_to_string.html).
-pub fn read_to_string<P: AsRef<Path>>(path: P) -> io::Result<String> {
-    let path = path.as_ref();
-    let mut file = file::open(path).map_err(|err_gen| err_gen(path.to_path_buf()))?;
-    let mut string = String::with_capacity(initial_buffer_size(&file));
-    file.read_to_string(&mut string)
-        .map_err(|err| Error::build(err, ErrorKind::Read, path))?;
-    Ok(string)
+pub fn read_to_string<P: AsRef<Path>>(path: P) -> io::Result<String> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Write a slice as the entire contents of a file.
 ///
 /// Wrapper for [`fs::write`](https://doc.rust-lang.org/stable/std/fs/fn.write.html).
-pub fn write<P: AsRef<Path>, C: AsRef<[u8]>>(path: P, contents: C) -> io::Result<()> {
-    let path = path.as_ref();
-    file::create(path)
-        .map_err(|err_gen| err_gen(path.to_path_buf()))?
-        .write_all(contents.as_ref())
-        .map_err(|err| Error::build(err, ErrorKind::Write, path))
+pub fn write<P: AsRef<Path>, C: AsRef<[u8]>>(path: P, contents: C) -> io::Result<()> { unreachable!() 
+
+
+
+
+
 }
 
 /// Copies the contents of one file to another. This function will also copy the
@@ -134,11 +134,11 @@ pub fn copy<P, Q>(from: P, to: Q) -> io::Result<u64>
 where
     P: AsRef<Path>,
     Q: AsRef<Path>,
-{
-    let from = from.as_ref();
-    let to = to.as_ref();
-    fs::copy(from, to)
-        .map_err(|source| SourceDestError::build(source, SourceDestErrorKind::Copy, from, to))
+{ unreachable!() 
+
+
+
+
 }
 
 /// Creates a new, empty directory at the provided path.
@@ -147,9 +147,9 @@ where
 pub fn create_dir<P>(path: P) -> io::Result<()>
 where
     P: AsRef<Path>,
-{
-    let path = path.as_ref();
-    fs::create_dir(path).map_err(|source| Error::build(source, ErrorKind::CreateDir, path))
+{ unreachable!() 
+
+
 }
 
 /// Recursively create a directory and all of its parent components if they are missing.
@@ -158,9 +158,9 @@ where
 pub fn create_dir_all<P>(path: P) -> io::Result<()>
 where
     P: AsRef<Path>,
-{
-    let path = path.as_ref();
-    fs::create_dir_all(path).map_err(|source| Error::build(source, ErrorKind::CreateDir, path))
+{ unreachable!() 
+
+
 }
 
 /// Removes an empty directory.
@@ -169,9 +169,9 @@ where
 pub fn remove_dir<P>(path: P) -> io::Result<()>
 where
     P: AsRef<Path>,
-{
-    let path = path.as_ref();
-    fs::remove_dir(path).map_err(|source| Error::build(source, ErrorKind::RemoveDir, path))
+{ unreachable!() 
+
+
 }
 
 /// Removes a directory at this path, after removing all its contents. Use carefully!
@@ -180,9 +180,9 @@ where
 pub fn remove_dir_all<P>(path: P) -> io::Result<()>
 where
     P: AsRef<Path>,
-{
-    let path = path.as_ref();
-    fs::remove_dir_all(path).map_err(|source| Error::build(source, ErrorKind::RemoveDir, path))
+{ unreachable!() 
+
+
 }
 
 /// Removes a file from the filesystem.
@@ -191,87 +191,87 @@ where
 pub fn remove_file<P>(path: P) -> io::Result<()>
 where
     P: AsRef<Path>,
-{
-    let path = path.as_ref();
-    fs::remove_file(path).map_err(|source| Error::build(source, ErrorKind::RemoveFile, path))
+{ unreachable!() 
+
+
 }
 
 /// Given a path, query the file system to get information about a file, directory, etc.
 ///
 /// Wrapper for [`fs::metadata`](https://doc.rust-lang.org/stable/std/fs/fn.metadata.html).
-pub fn metadata<P: AsRef<Path>>(path: P) -> io::Result<fs::Metadata> {
-    let path = path.as_ref();
-    fs::metadata(path).map_err(|source| Error::build(source, ErrorKind::Metadata, path))
+pub fn metadata<P: AsRef<Path>>(path: P) -> io::Result<fs::Metadata> { unreachable!() 
+
+
 }
 
 /// Returns the canonical, absolute form of a path with all intermediate components
 /// normalized and symbolic links resolved.
 ///
 /// Wrapper for [`fs::canonicalize`](https://doc.rust-lang.org/stable/std/fs/fn.canonicalize.html).
-pub fn canonicalize<P: AsRef<Path>>(path: P) -> io::Result<PathBuf> {
-    let path = path.as_ref();
-    fs::canonicalize(path).map_err(|source| Error::build(source, ErrorKind::Canonicalize, path))
+pub fn canonicalize<P: AsRef<Path>>(path: P) -> io::Result<PathBuf> { unreachable!() 
+
+
 }
 
 /// Creates a new hard link on the filesystem.
 ///
 /// Wrapper for [`fs::hard_link`](https://doc.rust-lang.org/stable/std/fs/fn.hard_link.html).
-pub fn hard_link<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Result<()> {
-    let src = src.as_ref();
-    let dst = dst.as_ref();
-    fs::hard_link(src, dst)
-        .map_err(|source| SourceDestError::build(source, SourceDestErrorKind::HardLink, src, dst))
+pub fn hard_link<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Result<()> { unreachable!() 
+
+
+
+
 }
 
 /// Reads a symbolic link, returning the file that the link points to.
 ///
 /// Wrapper for [`fs::read_link`](https://doc.rust-lang.org/stable/std/fs/fn.read_link.html).
-pub fn read_link<P: AsRef<Path>>(path: P) -> io::Result<PathBuf> {
-    let path = path.as_ref();
-    fs::read_link(path).map_err(|source| Error::build(source, ErrorKind::ReadLink, path))
+pub fn read_link<P: AsRef<Path>>(path: P) -> io::Result<PathBuf> { unreachable!() 
+
+
 }
 
 /// Rename a file or directory to a new name, replacing the original file if to already exists.
 ///
 /// Wrapper for [`fs::rename`](https://doc.rust-lang.org/stable/std/fs/fn.rename.html).
-pub fn rename<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<()> {
-    let from = from.as_ref();
-    let to = to.as_ref();
-    fs::rename(from, to)
-        .map_err(|source| SourceDestError::build(source, SourceDestErrorKind::Rename, from, to))
+pub fn rename<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<()> { unreachable!() 
+
+
+
+
 }
 
 /// Wrapper for [`fs::soft_link`](https://doc.rust-lang.org/stable/std/fs/fn.soft_link.html).
 #[deprecated = "replaced with std::os::unix::fs::symlink and \
 std::os::windows::fs::{symlink_file, symlink_dir}"]
-pub fn soft_link<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Result<()> {
-    let src = src.as_ref();
-    let dst = dst.as_ref();
-    #[allow(deprecated)]
-    fs::soft_link(src, dst)
-        .map_err(|source| SourceDestError::build(source, SourceDestErrorKind::SoftLink, src, dst))
+pub fn soft_link<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Result<()> { unreachable!() 
+
+
+
+
+
 }
 
 /// Query the metadata about a file without following symlinks.
 ///
 /// Wrapper for [`fs::symlink_metadata`](https://doc.rust-lang.org/stable/std/fs/fn.symlink_metadata.html).
-pub fn symlink_metadata<P: AsRef<Path>>(path: P) -> io::Result<fs::Metadata> {
-    let path = path.as_ref();
-    fs::symlink_metadata(path)
-        .map_err(|source| Error::build(source, ErrorKind::SymlinkMetadata, path))
+pub fn symlink_metadata<P: AsRef<Path>>(path: P) -> io::Result<fs::Metadata> { unreachable!() 
+
+
+
 }
 
 /// Changes the permissions found on a file or a directory.
 ///
 /// Wrapper for [`fs::set_permissions`](https://doc.rust-lang.org/stable/std/fs/fn.set_permissions.html).
-pub fn set_permissions<P: AsRef<Path>>(path: P, perm: fs::Permissions) -> io::Result<()> {
-    let path = path.as_ref();
-    fs::set_permissions(path, perm)
-        .map_err(|source| Error::build(source, ErrorKind::SetPermissions, path))
+pub fn set_permissions<P: AsRef<Path>>(path: P, perm: fs::Permissions) -> io::Result<()> { unreachable!() 
+
+
+
 }
 
-fn initial_buffer_size(file: &std::fs::File) -> usize {
-    file.metadata().map(|m| m.len() as usize + 1).unwrap_or(0)
+fn initial_buffer_size(file: &std::fs::File) -> usize { unreachable!() 
+
 }
 
 pub(crate) use private::Sealed;

@@ -58,7 +58,7 @@ package = "parity-scale-codec"
 version = "0.3.31"
 
 [dependencies.itertools]
-version = "0.11"
+version = "0.14"
 
 [dependencies.log]
 version = "0.4.22"

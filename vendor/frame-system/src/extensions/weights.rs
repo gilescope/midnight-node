@@ -67,166 +67,166 @@ pub struct SubstrateWeight<T>(PhantomData<T>);
 impl<T: crate::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `System::BlockHash` (r:1 w:0)
 	/// Proof: `System::BlockHash` (`max_values`: None, `max_size`: Some(44), added: 2519, mode: `MaxEncodedLen`)
-	fn check_genesis() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `30`
-		//  Estimated: `3509`
-		// Minimum execution time: 3_388_000 picoseconds.
-		Weight::from_parts(3_577_000, 3509)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-	}
+	fn check_genesis() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `System::BlockHash` (r:1 w:0)
 	/// Proof: `System::BlockHash` (`max_values`: None, `max_size`: Some(44), added: 2519, mode: `MaxEncodedLen`)
-	fn check_mortality_mortal_transaction() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `68`
-		//  Estimated: `3509`
-		// Minimum execution time: 6_442_000 picoseconds.
-		Weight::from_parts(6_703_000, 3509)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-	}
+	fn check_mortality_mortal_transaction() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `System::BlockHash` (r:1 w:0)
 	/// Proof: `System::BlockHash` (`max_values`: None, `max_size`: Some(44), added: 2519, mode: `MaxEncodedLen`)
-	fn check_mortality_immortal_transaction() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `68`
-		//  Estimated: `3509`
-		// Minimum execution time: 6_357_000 picoseconds.
-		Weight::from_parts(6_605_000, 3509)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-	}
-	fn check_non_zero_sender() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 457_000 picoseconds.
-		Weight::from_parts(570_000, 0)
-	}
+	fn check_mortality_immortal_transaction() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
+	fn check_non_zero_sender() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `System::Account` (r:1 w:1)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
-	fn check_nonce() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `101`
-		//  Estimated: `3593`
-		// Minimum execution time: 6_936_000 picoseconds.
-		Weight::from_parts(7_261_000, 3593)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
-	fn check_spec_version() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 336_000 picoseconds.
-		Weight::from_parts(430_000, 0)
-	}
-	fn check_tx_version() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 348_000 picoseconds.
-		Weight::from_parts(455_000, 0)
-	}
-	fn check_weight() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_887_000 picoseconds.
-		Weight::from_parts(3_006_000, 0)
-	}
+	fn check_nonce() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn check_spec_version() -> Weight { unreachable!() 
+
+
+
+
+
+}
+	fn check_tx_version() -> Weight { unreachable!() 
+
+
+
+
+
+}
+	fn check_weight() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `System::AllExtrinsicsLen` (r:1 w:1)
 	/// Proof: `System::AllExtrinsicsLen` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
-	fn weight_reclaim() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `24`
-		//  Estimated: `1489`
-		// Minimum execution time: 4_375_000 picoseconds.
-		Weight::from_parts(4_747_000, 1489)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn weight_reclaim() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // For backwards compatibility and tests.
 impl WeightInfo for () {
 	/// Storage: `System::BlockHash` (r:1 w:0)
 	/// Proof: `System::BlockHash` (`max_values`: None, `max_size`: Some(44), added: 2519, mode: `MaxEncodedLen`)
-	fn check_genesis() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `30`
-		//  Estimated: `3509`
-		// Minimum execution time: 3_388_000 picoseconds.
-		Weight::from_parts(3_577_000, 3509)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-	}
+	fn check_genesis() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `System::BlockHash` (r:1 w:0)
 	/// Proof: `System::BlockHash` (`max_values`: None, `max_size`: Some(44), added: 2519, mode: `MaxEncodedLen`)
-	fn check_mortality_mortal_transaction() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `68`
-		//  Estimated: `3509`
-		// Minimum execution time: 6_442_000 picoseconds.
-		Weight::from_parts(6_703_000, 3509)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-	}
+	fn check_mortality_mortal_transaction() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `System::BlockHash` (r:1 w:0)
 	/// Proof: `System::BlockHash` (`max_values`: None, `max_size`: Some(44), added: 2519, mode: `MaxEncodedLen`)
-	fn check_mortality_immortal_transaction() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `68`
-		//  Estimated: `3509`
-		// Minimum execution time: 6_357_000 picoseconds.
-		Weight::from_parts(6_605_000, 3509)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-	}
-	fn check_non_zero_sender() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 457_000 picoseconds.
-		Weight::from_parts(570_000, 0)
-	}
+	fn check_mortality_immortal_transaction() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
+	fn check_non_zero_sender() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `System::Account` (r:1 w:1)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
-	fn check_nonce() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `101`
-		//  Estimated: `3593`
-		// Minimum execution time: 6_936_000 picoseconds.
-		Weight::from_parts(7_261_000, 3593)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
-	fn check_spec_version() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 336_000 picoseconds.
-		Weight::from_parts(430_000, 0)
-	}
-	fn check_tx_version() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 348_000 picoseconds.
-		Weight::from_parts(455_000, 0)
-	}
-	fn check_weight() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_887_000 picoseconds.
-		Weight::from_parts(3_006_000, 0)
-	}
+	fn check_nonce() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn check_spec_version() -> Weight { unreachable!() 
+
+
+
+
+
+}
+	fn check_tx_version() -> Weight { unreachable!() 
+
+
+
+
+
+}
+	fn check_weight() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `System::AllExtrinsicsLen` (r:1 w:1)
 	/// Proof: `System::AllExtrinsicsLen` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
-	fn weight_reclaim() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `24`
-		//  Estimated: `1489`
-		// Minimum execution time: 4_375_000 picoseconds.
-		Weight::from_parts(4_747_000, 1489)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn weight_reclaim() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 }

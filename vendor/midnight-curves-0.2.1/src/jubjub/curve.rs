@@ -1324,9 +1324,9 @@ impl Group for JubjubSubgroup {
         JubjubExtended::generator().clear_cofactor()
     }
 
-    fn is_identity(&self) -> Choice {
-        self.0.is_identity()
-    }
+    fn is_identity(&self) -> Choice { unreachable!() 
+
+}
 
     fn double(&self) -> Self { unreachable!() 
 
@@ -1342,9 +1342,9 @@ impl CofactorGroup for JubjubExtended {
         JubjubSubgroup(self.mul_by_cofactor())
     }
 
-    fn into_subgroup(self) -> CtOption<Self::Subgroup> {
-        CtOption::new(JubjubSubgroup(self), self.is_torsion_free())
-    }
+    fn into_subgroup(self) -> CtOption<Self::Subgroup> { unreachable!() 
+
+}
 
     fn is_torsion_free(&self) -> Choice { unreachable!() 
 

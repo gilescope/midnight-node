@@ -27,14 +27,14 @@ struct ChunkIndex {
 }
 
 impl ChunkIndex {
-    
-
-
-
-
-
-
-
+    #[inline(always)]
+    fn new(size: usize) -> Self {
+        Self {
+            size,
+            index: 0,
+            key: 0,
+        }
+    }
 }
 
 impl<A> KeyFunction<A> for ChunkIndex {
@@ -274,13 +274,13 @@ impl<K, I, F> GroupInner<K, I, F>
 where
     I: Iterator,
 {
-    
+    /// Called when a group is dropped
+    fn drop_group(&mut self, client: usize) { unreachable!() 
 
 
 
 
-
-
+}
 }
 
 #[deprecated(note = "Use `ChunkBy` instead", since = "0.13.0")]
@@ -311,6 +311,12 @@ where
     index: Cell<usize>,
 }
 
+/// Create a new
+pub fn new<K, J, F>(iter: J, f: F) -> ChunkBy<K, J::IntoIter, F>
+where
+    J: IntoIterator,
+    F: FnMut(&J::Item) -> K,
+{ unreachable!() 
 
 
 
@@ -326,31 +332,25 @@ where
 
 
 
-
-
-
-
-
-
-
+}
 
 impl<K, I, F> ChunkBy<K, I, F>
 where
     I: Iterator,
 {
-    
+    /// `client`: Index of group that requests next element
+    fn step(&self, client: usize) -> Option<I::Item>
+    where
+        F: FnMut(&I::Item) -> K,
+        K: PartialEq,
+    { unreachable!() 
 
+}
 
+    /// `client`: Index of group
+    fn drop_group(&self, client: usize) { unreachable!() 
 
-
-
-
-
-
-    
-
-
-
+}
 }
 
 impl<'a, K, I, F> IntoIterator for &'a ChunkBy<K, I, F>
@@ -457,6 +457,11 @@ where
 
 ///// IntoChunks /////
 
+/// Create a new
+pub fn new_chunks<J>(iter: J, size: usize) -> IntoChunks<J::IntoIter>
+where
+    J: IntoIterator,
+{ unreachable!() 
 
 
 
@@ -472,12 +477,7 @@ where
 
 
 
-
-
-
-
-
-
+}
 
 /// `ChunkLazy` is the storage for a lazy chunking operation.
 ///
@@ -515,15 +515,15 @@ impl<I> IntoChunks<I>
 where
     I: Iterator,
 {
-    
+    /// `client`: Index of chunk that requests next element
+    fn step(&self, client: usize) -> Option<I::Item> { unreachable!() 
 
+}
 
+    /// `client`: Index of chunk
+    fn drop_group(&self, client: usize) { unreachable!() 
 
-
-    
-
-
-
+}
 }
 
 impl<'a, I> IntoIterator for &'a IntoChunks<I>

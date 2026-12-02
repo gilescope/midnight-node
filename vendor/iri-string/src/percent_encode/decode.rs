@@ -74,7 +74,16 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
 
 }
 
-    
+    /// Decodes the bytes as much as possible.
+    ///
+    /// If the string contains a decodable percent-encoded triplet, returns
+    /// a tuple of:
+    ///
+    /// 1. the length of the prefix that contains no percent-encoded triplets,
+    /// 1. the first decoded byte, and
+    /// 1. the suffix after the decoded percent-encoded triplet.
+    #[must_use]
+    fn try_non_allocating_decode(&self) -> Option<(usize, u8, &'a [u8])> { unreachable!() 
 
 
 
@@ -99,16 +108,7 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
 
 
 
-
-
-
-
-
-
-
-
-
-
+}
 
     /// Returns the decoded bytes as a slice if no memory allocation is needed.
     ///

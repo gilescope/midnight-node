@@ -10,13 +10,13 @@ impl<F> ValueTypeBuilder<F>
 where
 	F: Invoke<elements::ValueType>,
 {
-	pub fn with_callback(callback: F) -> Self {
-		ValueTypeBuilder { callback }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
 
-	pub fn i32(self) -> F::Result {
-		self.callback.invoke(elements::ValueType::I32)
-	}
+}
+
+	pub fn i32(self) -> F::Result { unreachable!() 
+
+}
 
 	pub fn i64(self) -> F::Result { unreachable!() 
 

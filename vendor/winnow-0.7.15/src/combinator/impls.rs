@@ -54,12 +54,12 @@ where
     G: FnMut(O) -> O2,
 {
     #[inline]
-    fn parse_next(&mut self, i: &mut I) -> Result<O2, E> {
-        match self.parser.parse_next(i) {
-            Err(e) => Err(e),
-            Ok(o) => Ok((self.map)(o)),
-        }
-    }
+    fn parse_next(&mut self, i: &mut I) -> Result<O2, E> { unreachable!() 
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::try_map`]
@@ -89,16 +89,16 @@ where
     E: ParserError<I>,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<O2, E> {
-        let start = input.checkpoint();
-        let o = self.parser.parse_next(input)?;
-        let res = (self.map)(o).map_err(|err| {
-            input.reset(&start);
-            E::from_external_error(input, err)
-        });
-        trace_result("verify", &res);
-        res
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<O2, E> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::verify_map`]
@@ -125,16 +125,16 @@ where
     E: ParserError<I>,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<O2, E> {
-        let start = input.checkpoint();
-        let o = self.parser.parse_next(input)?;
-        let res = (self.map)(o).ok_or_else(|| {
-            input.reset(&start);
-            ParserError::from_input(input)
-        });
-        trace_result("verify", &res);
-        res
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<O2, E> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::and_then`]
@@ -196,16 +196,16 @@ where
     E: ParserError<I>,
 {
     #[inline]
-    fn parse_next(&mut self, i: &mut I) -> Result<O2, E> {
-        let start = i.checkpoint();
-        let o = self.p.parse_next(i)?;
-        let res = o.parse_slice().ok_or_else(|| {
-            i.reset(&start);
-            ParserError::from_input(i)
-        });
-        trace_result("verify", &res);
-        res
-    }
+    fn parse_next(&mut self, i: &mut I) -> Result<O2, E> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::flat_map`]
@@ -252,18 +252,18 @@ where
     E: ParserError<I>,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<O, E> {
-        trace("complete_err", |input: &mut I| {
-            match (self.p).parse_next(input) {
-                Err(err) => match err.needed() {
-                    Some(_) => Err(ParserError::from_input(input)),
-                    None => Err(err),
-                },
-                rest => rest,
-            }
-        })
-        .parse_next(input)
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<O, E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::verify`]
@@ -294,16 +294,16 @@ where
     E: ParserError<I>,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<O, E> {
-        let start = input.checkpoint();
-        let o = self.parser.parse_next(input)?;
-        let res = (self.filter)(o.borrow()).then_some(o).ok_or_else(|| {
-            input.reset(&start);
-            ParserError::from_input(input)
-        });
-        trace_result("verify", &res);
-        res
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<O, E> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::value`]
@@ -325,9 +325,9 @@ where
     O2: Clone,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<O2, E> {
-        (self.parser).parse_next(input).map(|_| self.val.clone())
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<O2, E> { unreachable!() 
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::default_value`]
@@ -349,9 +349,9 @@ where
     O2: core::default::Default,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<O2, E> {
-        (self.parser).parse_next(input).map(|_| O2::default())
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<O2, E> { unreachable!() 
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::void`]
@@ -393,18 +393,18 @@ where
     I: Stream,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<<I as Stream>::Slice, E> {
-        let checkpoint = input.checkpoint();
-        match (self.parser).parse_next(input) {
-            Ok(_) => {
-                let offset = input.offset_from(&checkpoint);
-                input.reset(&checkpoint);
-                let taken = input.next_slice(offset);
-                Ok(taken)
-            }
-            Err(e) => Err(e),
-        }
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<<I as Stream>::Slice, E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::with_taken`]
@@ -425,18 +425,18 @@ where
     I: Stream,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<(O, <I as Stream>::Slice), E> {
-        let checkpoint = input.checkpoint();
-        match (self.parser).parse_next(input) {
-            Ok(result) => {
-                let offset = input.offset_from(&checkpoint);
-                input.reset(&checkpoint);
-                let taken = input.next_slice(offset);
-                Ok((result, taken))
-            }
-            Err(e) => Err(e),
-        }
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<(O, <I as Stream>::Slice), E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::span`]
@@ -457,13 +457,13 @@ where
     I: Stream + Location,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<Range<usize>, E> {
-        let start = input.current_token_start();
-        self.parser.parse_next(input).map(move |_| {
-            let end = input.previous_token_end();
-            start..end
-        })
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<Range<usize>, E> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::with_span`]
@@ -484,13 +484,13 @@ where
     I: Stream + Location,
 {
     #[inline]
-    fn parse_next(&mut self, input: &mut I) -> Result<(O, Range<usize>), E> {
-        let start = input.current_token_start();
-        self.parser.parse_next(input).map(move |output| {
-            let end = input.previous_token_end();
-            (output, (start..end))
-        })
-    }
+    fn parse_next(&mut self, input: &mut I) -> Result<(O, Range<usize>), E> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::output_into`]
@@ -512,9 +512,9 @@ where
     O: Into<O2>,
 {
     #[inline]
-    fn parse_next(&mut self, i: &mut I) -> Result<O2, E> {
-        self.parser.parse_next(i).map(|o| o.into())
-    }
+    fn parse_next(&mut self, i: &mut I) -> Result<O2, E> { unreachable!() 
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::err_into`]
@@ -536,9 +536,9 @@ where
     E: Into<E2>,
 {
     #[inline]
-    fn parse_next(&mut self, i: &mut I) -> Result<O, E2> {
-        self.parser.parse_next(i).map_err(|err| err.into())
-    }
+    fn parse_next(&mut self, i: &mut I) -> Result<O, E2> { unreachable!() 
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::context`]
@@ -566,16 +566,16 @@ where
     C: Clone + core::fmt::Debug,
 {
     #[inline]
-    fn parse_next(&mut self, i: &mut I) -> Result<O, E> {
-        let context = self.context.clone();
-        trace(DisplayDebug(self.context.clone()), move |i: &mut I| {
-            let start = i.checkpoint();
-            (self.parser)
-                .parse_next(i)
-                .map_err(|err| err.add_context(i, &start, context.clone()))
-        })
-        .parse_next(i)
-    }
+    fn parse_next(&mut self, i: &mut I) -> Result<O, E> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::context`]
@@ -609,16 +609,16 @@ where
     FI: Iterator<Item = C>,
 {
     #[inline]
-    fn parse_next(&mut self, i: &mut I) -> Result<O, E> {
-        let context = self.context.clone();
-        let start = i.checkpoint();
-        (self.parser).parse_next(i).map_err(|mut err| {
-            for context in context() {
-                err = err.add_context(i, &start, context);
-            }
-            err
-        })
-    }
+    fn parse_next(&mut self, i: &mut I) -> Result<O, E> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::map_err`]
@@ -641,12 +641,12 @@ where
     G: FnMut(E) -> E2,
 {
     #[inline]
-    fn parse_next(&mut self, i: &mut I) -> Result<O, E2> {
-        match self.parser.parse_next(i) {
-            Err(e) => Err((self.map)(e)),
-            Ok(o) => Ok(o),
-        }
-    }
+    fn parse_next(&mut self, i: &mut I) -> Result<O, E2> { unreachable!() 
+
+
+
+
+}
 }
 
 /// [`Parser`] implementation for [`Parser::retry_after`]
@@ -696,33 +696,33 @@ where
     I: Stream,
     I: Recover<E>,
     E: ParserError<I> + FromRecoverableError<I, E>,
-{
-    loop {
-        let token_start = i.checkpoint();
-        let mut err = match parser.parse_next(i) {
-            Ok(o) => {
-                return Ok(o);
-            }
-            Err(e) if e.is_incomplete() => return Err(e),
-            Err(err) => err,
-        };
-        let err_start = i.checkpoint();
-        let err_start_eof_offset = i.eof_offset();
-        if recover.parse_next(i).is_ok() {
-            let i_eof_offset = i.eof_offset();
-            if err_start_eof_offset == i_eof_offset {
-                // Didn't advance so bubble the error up
-            } else if let Err(err_) = i.record_err(&token_start, &err_start, err) {
-                err = err_;
-            } else {
-                continue;
-            }
-        }
+{ unreachable!() 
 
-        i.reset(&err_start);
-        err = E::from_recoverable_error(&token_start, &err_start, i, err);
-        return Err(err);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// [`Parser`] implementation for [`Parser::resume_after`]
@@ -776,25 +776,25 @@ where
     I: Stream,
     I: Recover<E>,
     E: ParserError<I> + FromRecoverableError<I, E>,
-{
-    let token_start = i.checkpoint();
-    let mut err = match parser.parse_next(i) {
-        Ok(o) => {
-            return Ok(Some(o));
-        }
-        Err(e) if e.is_incomplete() => return Err(e),
-        Err(err) => err,
-    };
-    let err_start = i.checkpoint();
-    if recover.parse_next(i).is_ok() {
-        if let Err(err_) = i.record_err(&token_start, &err_start, err) {
-            err = err_;
-        } else {
-            return Ok(None);
-        }
-    }
+{ unreachable!() 
 
-    i.reset(&err_start);
-    err = FromRecoverableError::from_recoverable_error(&token_start, &err_start, i, err);
-    Err(err)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

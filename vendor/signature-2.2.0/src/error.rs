@@ -53,9 +53,9 @@ impl Error {
 
 impl Debug for Error {
     #[cfg(not(feature = "std"))]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("signature::Error {}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[cfg(feature = "std")]
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -88,22 +88,22 @@ impl Display for Error {
 
 #[cfg(feature = "std")]
 impl From<Box<dyn std::error::Error + Send + Sync + 'static>> for Error {
-    fn from(source: Box<dyn std::error::Error + Send + Sync + 'static>) -> Error {
-        Self::from_source(source)
-    }
+    fn from(source: Box<dyn std::error::Error + Send + Sync + 'static>) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand_core")]
 impl From<rand_core::Error> for Error {
     #[cfg(not(feature = "std"))]
-    fn from(_source: rand_core::Error) -> Error {
-        Error::new()
-    }
+    fn from(_source: rand_core::Error) -> Error { unreachable!() 
+
+}
 
     #[cfg(feature = "std")]
-    fn from(source: rand_core::Error) -> Error {
-        Error::from_source(source)
-    }
+    fn from(source: rand_core::Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

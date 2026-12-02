@@ -26,34 +26,34 @@ pub struct Drain<T> {
 /// drain.send(5).await?;
 /// # Ok::<(), futures::never::Never>(()) }).unwrap();
 /// ```
-pub fn drain<T>() -> Drain<T> {
-    assert_sink::<T, Never, _>(Drain { marker: PhantomData })
+pub fn drain<T>() -> Drain<T> { unreachable!() 
+
 }
 
 impl<T> Unpin for Drain<T> {}
 
 impl<T> Clone for Drain<T> {
-    fn clone(&self) -> Self {
-        drain()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Sink<T> for Drain<T> {
     type Error = Never;
 
-    fn poll_ready(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, _item: T) -> Result<(), Self::Error> {
-        Ok(())
-    }
+}
 
-    fn poll_flush(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn start_send(self: Pin<&mut Self>, _item: T) -> Result<(), Self::Error> { unreachable!() 
 
-    fn poll_close(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+}
+
+    fn poll_flush(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
+
+    fn poll_close(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 }

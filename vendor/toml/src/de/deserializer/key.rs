@@ -195,14 +195,14 @@ pub(crate) struct UnitOnly<E> {
     marker: core::marker::PhantomData<E>,
 }
 
+fn unit_only<T, E>(t: T) -> (T, UnitOnly<E>) { unreachable!() 
 
 
 
 
 
 
-
-
+}
 
 impl<'de, E> serde_core::de::VariantAccess<'de> for UnitOnly<E>
 where

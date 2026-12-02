@@ -1,1 +1,1 @@
-pub mod introspection_response;
+//! Stub: no build midnight-node ships reads this crate.

@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "cquisitor-lib"
 version = "0.1.0-beta.25"
 authors = ["Evgenii Lisitskii <evgeniilisitskii@gmail.com>"]
-build = false
 include = [
     "src/**/*",
     "tsconfig.json",
@@ -40,7 +39,6 @@ crate-type = [
     "cdylib",
     "rlib",
 ]
-path = "src/lib.rs"
 
 [dependencies]
 anyhow = "1.0.95"

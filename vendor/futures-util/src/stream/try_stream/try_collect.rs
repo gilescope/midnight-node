@@ -28,9 +28,9 @@ where
     St: TryStream + FusedStream,
     C: Default + Extend<St::Ok>,
 {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, C> Future for TryCollect<St, C>

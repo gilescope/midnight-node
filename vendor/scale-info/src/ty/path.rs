@@ -55,11 +55,11 @@ impl<T> Default for Path<T>
 where
     T: Form,
 {
-    fn default() -> Self {
-        Path {
-            segments: Vec::new(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl IntoPortable for Path {
@@ -73,9 +73,9 @@ impl IntoPortable for Path {
 }
 
 impl Display for Path<PortableForm> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), FmtError> {
-        write!(f, "{}", self.segments.join("::"))
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), FmtError> { unreachable!() 
+
+}
 }
 
 impl Path<MetaForm> {
@@ -163,35 +163,35 @@ where
     pub fn from_segments_unchecked<I>(segments: I) -> Path<T>
     where
         I: IntoIterator<Item = T::String>,
-    {
-        Self {
-            segments: segments.into_iter().collect(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Returns the segments of the Path
     #[deprecated(
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn segments(&self) -> &[T::String] {
-        &self.segments
-    }
+    pub fn segments(&self) -> &[T::String] { unreachable!() 
+
+}
 
     /// Returns `true` if the path is empty
-    pub fn is_empty(&self) -> bool {
-        self.segments.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the ident segment of the Path
-    pub fn ident(&self) -> Option<T::String> {
-        self.segments.iter().last().cloned()
-    }
+    pub fn ident(&self) -> Option<T::String> { unreachable!() 
+
+}
 
     /// Get the namespace segments of the Path
-    pub fn namespace(&self) -> &[T::String] {
-        self.segments.split_last().map(|(_, ns)| ns).unwrap_or(&[])
-    }
+    pub fn namespace(&self) -> &[T::String] { unreachable!() 
+
+}
 }
 
 /// An error that may be encountered upon constructing namespaces.

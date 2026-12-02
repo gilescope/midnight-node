@@ -82,9 +82,9 @@ impl Argument {
     }
 
     /// Returns columns that participate on the permutation argument.
-    pub fn get_columns(&self) -> Vec<Column<Any>> {
-        self.columns.clone()
-    }
+    pub fn get_columns(&self) -> Vec<Column<Any>> { unreachable!() 
+
+}
 }
 
 /// The verifying key for a single permutation argument.
@@ -147,15 +147,15 @@ impl<F: WithSmallOrderMulGroup<3> + SerdeObject> ProvingKey<F> {
         format: SerdeFormat,
         domain: &EvaluationDomain<F>,
         p: &Argument,
-    ) -> io::Result<Self> {
-        let permutations = read_polynomial_vec(reader, format)?;
-        let (polys, cosets) = compute_polys_and_cosets::<F>(domain, p, &permutations);
-        Ok(ProvingKey {
-            permutations,
-            polys,
-            cosets,
-        })
-    }
+    ) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Writes proving key for a single permutation argument to buffer using
     /// `Polynomial::write`.

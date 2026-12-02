@@ -70,15 +70,15 @@ impl OffchainOverlayedChanges {
 	}
 
 	/// Obtain a associated value to the given key in storage with prefix.
-	pub fn get(&mut self, prefix: &[u8], key: &[u8]) -> Option<OffchainOverlayedChange> {
-		let key = (prefix.to_vec(), key.to_vec());
-		self.0.get(&key).map(|entry| entry.value_ref()).cloned()
-	}
+	pub fn get(&mut self, prefix: &[u8], key: &[u8]) -> Option<OffchainOverlayedChange> { unreachable!() 
+
+
+}
 
 	/// Reference to inner change set.
-	pub fn overlay(&self) -> &OverlayedMap<(Vec<u8>, Vec<u8>), OffchainOverlayedChange> {
-		&self.0
-	}
+	pub fn overlay(&self) -> &OverlayedMap<(Vec<u8>, Vec<u8>), OffchainOverlayedChange> { unreachable!() 
+
+}
 
 	/// Mutable reference to inner change set.
 	pub fn overlay_mut(

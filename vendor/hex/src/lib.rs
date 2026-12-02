@@ -139,9 +139,9 @@ impl<T: AsRef<[u8]>> ToHex for T {
         encode_to_iter(HEX_CHARS_LOWER, self.as_ref())
     }
 
-    fn encode_hex_upper<U: iter::FromIterator<char>>(&self) -> U {
-        encode_to_iter(HEX_CHARS_UPPER, self.as_ref())
-    }
+    fn encode_hex_upper<U: iter::FromIterator<char>>(&self) -> U { unreachable!() 
+
+}
 }
 
 /// Types that can be decoded from a hex string.
@@ -272,8 +272,8 @@ pub fn encode<T: AsRef<[u8]>>(data: T) -> String {
 /// ```
 #[must_use]
 #[cfg(feature = "alloc")]
-pub fn encode_upper<T: AsRef<[u8]>>(data: T) -> String {
-    data.encode_hex_upper()
+pub fn encode_upper<T: AsRef<[u8]>>(data: T) -> String { unreachable!() 
+
 }
 
 /// Decodes a hex string into raw bytes.
@@ -340,11 +340,11 @@ fn generate_iter(len: usize) -> impl Iterator<Item = (usize, usize)> {
 // the inverse of `val`.
 #[inline]
 #[must_use]
-fn byte2hex(byte: u8, table: &[u8; 16]) -> (u8, u8) {
-    let high = table[((byte & 0xf0) >> 4) as usize];
-    let low = table[(byte & 0x0f) as usize];
+fn byte2hex(byte: u8, table: &[u8; 16]) -> (u8, u8) { unreachable!() 
 
-    (high, low)
+
+
+
 }
 
 /// Encodes some bytes into a mutable slice of bytes.
@@ -364,22 +364,22 @@ fn byte2hex(byte: u8, table: &[u8; 16]) -> (u8, u8) {
 /// # Ok(())
 /// # }
 /// ```
-pub fn encode_to_slice<T: AsRef<[u8]>>(input: T, output: &mut [u8]) -> Result<(), FromHexError> {
-    if input.as_ref().len() * 2 != output.len() {
-        return Err(FromHexError::InvalidStringLength);
-    }
+pub fn encode_to_slice<T: AsRef<[u8]>>(input: T, output: &mut [u8]) -> Result<(), FromHexError> { unreachable!() 
 
-    for (byte, (i, j)) in input
-        .as_ref()
-        .iter()
-        .zip(generate_iter(input.as_ref().len() * 2))
-    {
-        let (high, low) = byte2hex(*byte, HEX_CHARS_LOWER);
-        output[i] = high;
-        output[j] = low;
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

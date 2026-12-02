@@ -149,30 +149,30 @@ where
     I: Compare<&'static str>,
     I: FindSlice<(char, char)>,
     <I as Stream>::Token: AsChar + Clone,
-{
-    let res = match take_until(0.., ('\r', '\n'))
-        .parse_next(input)
-        .map_err(|e: E| e)
-    {
-        Ok(slice) => slice,
-        Err(err) if err.is_backtrack() => input.finish(),
-        Err(err) => {
-            return Err(err);
-        }
-    };
-    if matches!(input.compare("\r"), CompareResult::Ok(_)) {
-        let comp = input.compare("\r\n");
-        match comp {
-            CompareResult::Ok(_) => {}
-            CompareResult::Incomplete if PARTIAL && input.is_partial() => {
-                return Err(ParserError::incomplete(input, Needed::Unknown));
-            }
-            CompareResult::Incomplete | CompareResult::Error => {
-                return Err(ParserError::from_input(input));
-            }
-        }
-    }
-    Ok(res)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes an end of line (both `"\n"` and `"\r\n"`).
@@ -1086,19 +1086,19 @@ where
     <Input as Stream>::Token: AsChar + Clone,
     Output: Uint,
     Error: ParserError<Input>,
-{
-    trace("dec_uint", move |input: &mut Input| {
-        alt(((one_of('1'..='9'), digit0).void(), one_of('0').void()))
-            .take()
-            .verify_map(|s: <Input as Stream>::Slice| {
-                let s = s.as_bstr();
-                // SAFETY: Only 7-bit ASCII characters are parsed
-                let s = unsafe { core::str::from_utf8_unchecked(s) };
-                Output::try_from_dec_uint(s)
-            })
-            .parse_next(input)
-    })
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Metadata for parsing unsigned integers, see [`dec_uint`]
@@ -1108,39 +1108,39 @@ pub trait Uint: Sized {
 }
 
 impl Uint for u8 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Uint for u16 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Uint for u32 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Uint for u64 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Uint for u128 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Uint for usize {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// Decode a decimal signed integer (e.g. [`i32`])
@@ -1171,24 +1171,24 @@ where
     <Input as Stream>::Token: AsChar + Clone,
     Output: Int,
     Error: ParserError<Input>,
-{
-    trace("dec_int", move |input: &mut Input| {
-        let sign = opt(dispatch! {any.map(AsChar::as_char);
-            '+' => empty.value(true),
-            '-' => empty.value(false),
-            _ => fail,
-        });
-        alt(((sign, one_of('1'..='9'), digit0).void(), one_of('0').void()))
-            .take()
-            .verify_map(|s: <Input as Stream>::Slice| {
-                let s = s.as_bstr();
-                // SAFETY: Only 7-bit ASCII characters are parsed
-                let s = unsafe { core::str::from_utf8_unchecked(s) };
-                Output::try_from_dec_int(s)
-            })
-            .parse_next(input)
-    })
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Metadata for parsing signed integers, see [`dec_int`]
@@ -1198,39 +1198,39 @@ pub trait Int: Sized {
 }
 
 impl Int for i8 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Int for i16 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Int for i32 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Int for i64 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Int for i128 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl Int for isize {
-    fn try_from_dec_int(slice: &str) -> Option<Self> {
-        slice.parse().ok()
-    }
+    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// Decode a variable-width hexadecimal integer (e.g. [`u32`])
@@ -1289,55 +1289,55 @@ where
     <Input as Stream>::Slice: AsBStr,
     Output: HexUint,
     Error: ParserError<Input>,
-{
-    trace("hex_uint", move |input: &mut Input| {
-        let invalid_offset = input
-            .offset_for(|c| !c.is_hex_digit())
-            .unwrap_or_else(|| input.eof_offset());
-        let max_nibbles = Output::max_nibbles(sealed::SealedMarker);
-        let max_offset = input.offset_at(max_nibbles);
-        let offset = match max_offset {
-            Ok(max_offset) => {
-                if max_offset < invalid_offset {
-                    // Overflow
-                    return Err(ParserError::from_input(input));
-                } else {
-                    invalid_offset
-                }
-            }
-            Err(_) => {
-                if <Input as StreamIsPartial>::is_partial_supported()
-                    && input.is_partial()
-                    && invalid_offset == input.eof_offset()
-                {
-                    // Only the next byte is guaranteed required
-                    return Err(ParserError::incomplete(input, Needed::new(1)));
-                } else {
-                    invalid_offset
-                }
-            }
-        };
-        if offset == 0 {
-            // Must be at least one digit
-            return Err(ParserError::from_input(input));
-        }
-        let parsed = input.next_slice(offset);
+{ unreachable!() 
 
-        let mut res = Output::default();
-        for &c in parsed.as_bstr() {
-            let nibble = match c {
-                b'0'..=b'9' => c - b'0',
-                b'a'..=b'f' => c - b'a' + 10,
-                b'A'..=b'F' => c - b'A' + 10,
-                _ => unreachable!(),
-            };
-            let nibble = Output::from(nibble);
-            res = (res << Output::from(4)) + nibble;
-        }
 
-        Ok(res)
-    })
-    .parse_next(input)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Metadata for parsing hex numbers, see [`hex_uint`]
@@ -1464,14 +1464,14 @@ where
     <I as Stream>::Token: AsChar + Clone,
     <I as Stream>::IterOffsets: Clone,
     I: AsBStr,
-{
-    dispatch! {opt(peek(any).map(AsChar::as_char));
-        Some('N') | Some('n') => Caseless("nan").void(),
-        Some('+') | Some('-') => (any, take_unsigned_float_or_exceptions).void(),
-        _ => take_unsigned_float_or_exceptions,
-    }
-    .take()
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[allow(clippy::trait_duplication_in_bounds)] // HACK: clippy 1.64.0 bug
@@ -1484,13 +1484,13 @@ where
     <I as Stream>::Token: AsChar + Clone,
     <I as Stream>::IterOffsets: Clone,
     I: AsBStr,
-{
-    dispatch! {opt(peek(any).map(AsChar::as_char));
-        Some('I') | Some('i') => (Caseless("inf"), opt(Caseless("inity"))).void(),
-        Some('.') => ('.', digit1, take_exp).void(),
-        _ => (digit1, opt(('.', opt(digit1))), take_exp).void(),
-    }
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 #[allow(clippy::trait_duplication_in_bounds)] // HACK: clippy 1.64.0 bug
@@ -1502,12 +1502,12 @@ where
     <I as Stream>::Token: AsChar + Clone,
     <I as Stream>::IterOffsets: Clone,
     I: AsBStr,
-{
-    dispatch! {opt(peek(any).map(AsChar::as_char));
-        Some('E') | Some('e') => (one_of(['e', 'E']), opt(one_of(['+', '-'])), digit1).void(),
-        _ => empty,
-    }
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Recognize the input slice with escaped characters.
@@ -1621,40 +1621,40 @@ where
     ControlChar: Parser<I, O3, ()>,
     G: Parser<I, O2, Error>,
     Error: ParserError<I>,
-{
-    let start = input.checkpoint();
+{ unreachable!() 
 
-    while input.eof_offset() > 0 {
-        let current_len = input.eof_offset();
 
-        match opt(normal.by_ref()).parse_next(input)? {
-            Some(_) => {
-                // infinite loop check: the parser must always consume
-                if input.eof_offset() == current_len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`take_escaped` parsers must always consume",
-                    ));
-                }
-            }
-            None => {
-                if control_char.by_ref().parse_next(input).is_ok() {
-                    let _ = escapable.parse_next(input)?;
-                } else {
-                    let offset = input.offset_from(&start);
-                    input.reset(&start);
-                    return Ok(input.next_slice(offset));
-                }
-            }
-        }
-    }
 
-    if PARTIAL && input.is_partial() {
-        Err(ParserError::incomplete(input, Needed::Unknown))
-    } else {
-        input.reset(&start);
-        Ok(input.finish())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parse escaped characters, unescaping them
@@ -1802,40 +1802,40 @@ where
     ControlChar: Parser<I, ControlCharOutput, ()>,
     G: Parser<I, EscapeOutput, Error>,
     Error: ParserError<I>,
-{
-    let mut res =
-        <Output as crate::stream::Accumulate<NormalOutput>>::initial(Some(input.eof_offset()));
+{ unreachable!() 
 
-    while input.eof_offset() > 0 {
-        let current_len = input.eof_offset();
 
-        match opt(normal.by_ref()).parse_next(input)? {
-            Some(o) => {
-                res.accumulate(o);
-                // infinite loop check: the parser must always consume
-                if input.eof_offset() == current_len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`escaped` parsers must always consume",
-                    ));
-                }
-            }
-            None => {
-                if control_char.by_ref().parse_next(input).is_ok() {
-                    let o = transform.parse_next(input)?;
-                    res.accumulate(o);
-                } else {
-                    return Ok(res);
-                }
-            }
-        }
-    }
 
-    if PARTIAL && input.is_partial() {
-        Err(ParserError::incomplete(input, Needed::Unknown))
-    } else {
-        Ok(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 mod sealed {

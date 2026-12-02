@@ -179,9 +179,9 @@ impl Handle {
     /// #     try_main().unwrap();
     /// # }
     /// ```
-    pub fn from_file(file: File) -> io::Result<Handle> {
-        imp::Handle::from_file(file).map(Handle)
-    }
+    pub fn from_file(file: File) -> io::Result<Handle> { unreachable!() 
+
+}
 
     /// Construct a handle from stdin.
     ///
@@ -245,9 +245,9 @@ impl Handle {
     /// > type result
     /// stdout == stderr
     /// ```
-    pub fn stdin() -> io::Result<Handle> {
-        imp::Handle::stdin().map(Handle)
-    }
+    pub fn stdin() -> io::Result<Handle> { unreachable!() 
+
+}
 
     /// Construct a handle from stdout.
     ///
@@ -261,9 +261,9 @@ impl Handle {
     /// See the example for [`stdin()`].
     ///
     /// [`stdin()`]: #method.stdin
-    pub fn stdout() -> io::Result<Handle> {
-        imp::Handle::stdout().map(Handle)
-    }
+    pub fn stdout() -> io::Result<Handle> { unreachable!() 
+
+}
 
     /// Construct a handle from stderr.
     ///
@@ -277,9 +277,9 @@ impl Handle {
     /// See the example for [`stdin()`].
     ///
     /// [`stdin()`]: #method.stdin
-    pub fn stderr() -> io::Result<Handle> {
-        imp::Handle::stderr().map(Handle)
-    }
+    pub fn stderr() -> io::Result<Handle> { unreachable!() 
+
+}
 
     /// Return a reference to the underlying file.
     ///
@@ -317,9 +317,9 @@ impl Handle {
     /// #    try_main().unwrap();
     /// # }
     /// ```
-    pub fn as_file(&self) -> &File {
-        self.0.as_file()
-    }
+    pub fn as_file(&self) -> &File { unreachable!() 
+
+}
 
     /// Return a mutable reference to the underlying file.
     ///
@@ -327,9 +327,9 @@ impl Handle {
     /// See the example for [`as_file()`].
     ///
     /// [`as_file()`]: #method.as_file
-    pub fn as_file_mut(&mut self) -> &mut File {
-        self.0.as_file_mut()
-    }
+    pub fn as_file_mut(&mut self) -> &mut File { unreachable!() 
+
+}
 
     /// Return the underlying device number of this handle.
     ///
@@ -371,8 +371,8 @@ pub fn is_same_file<P, Q>(path1: P, path2: Q) -> io::Result<bool>
 where
     P: AsRef<Path>,
     Q: AsRef<Path>,
-{
-    Ok(Handle::from_path(path1)? == Handle::from_path(path2)?)
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

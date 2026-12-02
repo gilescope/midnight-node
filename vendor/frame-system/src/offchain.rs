@@ -85,9 +85,9 @@ where
 	T: CreateTransactionBase<LocalCall>,
 {
 	/// A convenience method to submit an extrinsic onchain.
-	pub fn submit_transaction(xt: T::Extrinsic) -> Result<(), ()> {
-		sp_io::offchain::submit_transaction(xt.encode())
-	}
+	pub fn submit_transaction(xt: T::Extrinsic) -> Result<(), ()> { unreachable!() 
+
+}
 }
 
 /// Provides an implementation for signing transaction payloads.
@@ -109,61 +109,61 @@ pub struct Signer<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>, X = Fo
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>, X> Default for Signer<T, C, X> {
-	fn default() -> Self {
-		Self { accounts: Default::default(), _phantom: Default::default() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>, X> Signer<T, C, X> {
 	/// Use all available keys for signing.
-	pub fn all_accounts() -> Signer<T, C, ForAll> {
-		Default::default()
-	}
+	pub fn all_accounts() -> Signer<T, C, ForAll> { unreachable!() 
+
+}
 
 	/// Use any of the available keys for signing.
-	pub fn any_account() -> Signer<T, C, ForAny> {
-		Default::default()
-	}
+	pub fn any_account() -> Signer<T, C, ForAny> { unreachable!() 
+
+}
 
 	/// Use provided `accounts` for signing.
 	///
 	/// Note that not all keys will be necessarily used. The provided
 	/// vector of accounts will be intersected with the supported keys
 	/// in the keystore and the resulting list will be used for signing.
-	pub fn with_filter(mut self, accounts: Vec<T::Public>) -> Self {
-		self.accounts = Some(accounts);
-		self
-	}
+	pub fn with_filter(mut self, accounts: Vec<T::Public>) -> Self { unreachable!() 
+
+
+}
 
 	/// Check if there are any keys that could be used for signing.
-	pub fn can_sign(&self) -> bool {
-		self.accounts_from_keys().count() > 0
-	}
+	pub fn can_sign(&self) -> bool { unreachable!() 
+
+}
 
 	/// Return a vector of the intersection between
 	/// all available accounts and the provided accounts
 	/// in `with_filter`. If no accounts are provided,
 	/// use all accounts by default.
-	pub fn accounts_from_keys<'a>(&'a self) -> Box<dyn Iterator<Item = Account<T>> + 'a> {
-		let keystore_accounts = Self::keystore_accounts();
-		match self.accounts {
-			None => Box::new(keystore_accounts),
-			Some(ref keys) => {
-				let keystore_lookup: BTreeSet<<T as SigningTypes>::Public> =
-					keystore_accounts.map(|account| account.public).collect();
+	pub fn accounts_from_keys<'a>(&'a self) -> Box<dyn Iterator<Item = Account<T>> + 'a> { unreachable!() 
 
-				Box::new(
-					keys.iter()
-						.enumerate()
-						.map(|(index, key)| {
-							let account_id = key.clone().into_account();
-							Account::new(index, account_id, key.clone())
-						})
-						.filter(move |account| keystore_lookup.contains(&account.public)),
-				)
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Return all available accounts in keystore.
 	pub fn keystore_accounts() -> impl Iterator<Item = Account<T>> {
@@ -180,29 +180,29 @@ impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> Signer<T, C, ForAll
 	fn for_all<F, R>(&self, f: F) -> Vec<(Account<T>, R)>
 	where
 		F: Fn(&Account<T>) -> Option<R>,
-	{
-		let accounts = self.accounts_from_keys();
-		accounts
-			.into_iter()
-			.filter_map(|account| f(&account).map(|res| (account, res)))
-			.collect()
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> Signer<T, C, ForAny> {
 	fn for_any<F, R>(&self, f: F) -> Option<(Account<T>, R)>
 	where
 		F: Fn(&Account<T>) -> Option<R>,
-	{
-		let accounts = self.accounts_from_keys();
-		for account in accounts.into_iter() {
-			let res = f(&account);
-			if let Some(res) = res {
-				return Some((account, res));
-			}
-		}
-		None
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> SignMessage<T>
@@ -210,17 +210,17 @@ impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> SignMessage<T>
 {
 	type SignatureData = Vec<(Account<T>, T::Signature)>;
 
-	fn sign_message(&self, message: &[u8]) -> Self::SignatureData {
-		self.for_all(|account| C::sign(message, account.public.clone()))
-	}
+	fn sign_message(&self, message: &[u8]) -> Self::SignatureData { unreachable!() 
+
+}
 
 	fn sign<TPayload, F>(&self, f: F) -> Self::SignatureData
 	where
 		F: Fn(&Account<T>) -> TPayload,
 		TPayload: SignedPayload<T>,
-	{
-		self.for_all(|account| f(account).sign::<C>())
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> SignMessage<T>
@@ -228,17 +228,17 @@ impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> SignMessage<T>
 {
 	type SignatureData = Option<(Account<T>, T::Signature)>;
 
-	fn sign_message(&self, message: &[u8]) -> Self::SignatureData {
-		self.for_any(|account| C::sign(message, account.public.clone()))
-	}
+	fn sign_message(&self, message: &[u8]) -> Self::SignatureData { unreachable!() 
+
+}
 
 	fn sign<TPayload, F>(&self, f: F) -> Self::SignatureData
 	where
 		F: Fn(&Account<T>) -> TPayload,
 		TPayload: SignedPayload<T>,
-	{
-		self.for_any(|account| f(account).sign::<C>())
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl<
@@ -249,12 +249,12 @@ impl<
 {
 	type Result = Option<(Account<T>, Result<(), ()>)>;
 
-	fn send_signed_transaction(&self, f: impl Fn(&Account<T>) -> LocalCall) -> Self::Result {
-		self.for_any(|account| {
-			let call = f(account);
-			self.send_single_signed_transaction(account, call)
-		})
-	}
+	fn send_signed_transaction(&self, f: impl Fn(&Account<T>) -> LocalCall) -> Self::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<
@@ -265,12 +265,12 @@ impl<
 {
 	type Result = Vec<(Account<T>, Result<(), ()>)>;
 
-	fn send_signed_transaction(&self, f: impl Fn(&Account<T>) -> LocalCall) -> Self::Result {
-		self.for_all(|account| {
-			let call = f(account);
-			self.send_single_signed_transaction(account, call)
-		})
-	}
+	fn send_signed_transaction(&self, f: impl Fn(&Account<T>) -> LocalCall) -> Self::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: SigningTypes + CreateBare<LocalCall>, C: AppCrypto<T::Public, T::Signature>, LocalCall>
@@ -286,14 +286,14 @@ impl<T: SigningTypes + CreateBare<LocalCall>, C: AppCrypto<T::Public, T::Signatu
 	where
 		F: Fn(&Account<T>) -> TPayload,
 		TPayload: SignedPayload<T>,
-	{
-		self.for_any(|account| {
-			let payload = f(account);
-			let signature = payload.sign::<C>()?;
-			let call = f2(payload, signature);
-			self.submit_unsigned_transaction(call)
-		})
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: SigningTypes + CreateBare<LocalCall>, C: AppCrypto<T::Public, T::Signature>, LocalCall>
@@ -309,14 +309,14 @@ impl<T: SigningTypes + CreateBare<LocalCall>, C: AppCrypto<T::Public, T::Signatu
 	where
 		F: Fn(&Account<T>) -> TPayload,
 		TPayload: SignedPayload<T>,
-	{
-		self.for_all(|account| {
-			let payload = f(account);
-			let signature = payload.sign::<C>()?;
-			let call = f2(payload, signature);
-			self.submit_unsigned_transaction(call)
-		})
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Details of an account for which a private key is contained in the keystore.
@@ -332,9 +332,9 @@ pub struct Account<T: SigningTypes> {
 
 impl<T: SigningTypes> Account<T> {
 	/// Create a new Account instance
-	pub fn new(index: usize, id: T::AccountId, public: T::Public) -> Self {
-		Self { index, id, public }
-	}
+	pub fn new(index: usize, id: T::AccountId, public: T::Public) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: SigningTypes> Clone for Account<T>
@@ -342,9 +342,9 @@ where
 	T::AccountId: Clone,
 	T::Public: Clone,
 {
-	fn clone(&self) -> Self {
-		Self { index: self.index, id: self.id.clone(), public: self.public.clone() }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// A type binding runtime-level `Public/Signature` pair with crypto wrapped by `RuntimeAppPublic`.
@@ -389,33 +389,33 @@ pub trait AppCrypto<Public, Signature> {
 		+ Into<Signature>;
 
 	/// Sign payload with the private key to maps to the provided public key.
-	fn sign(payload: &[u8], public: Public) -> Option<Signature> {
-		let p: Self::GenericPublic = public.try_into().ok()?;
-		let x = Into::<Self::RuntimeAppPublic>::into(p);
-		x.sign(&payload)
-			.map(|x| {
-				let sig: Self::GenericSignature = x.into();
-				sig
-			})
-			.map(Into::into)
-	}
+	fn sign(payload: &[u8], public: Public) -> Option<Signature> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Verify signature against the provided public key.
-	fn verify(payload: &[u8], public: Public, signature: Signature) -> bool {
-		let p: Self::GenericPublic = match public.try_into() {
-			Ok(a) => a,
-			_ => return false,
-		};
-		let x = Into::<Self::RuntimeAppPublic>::into(p);
-		let signature: Self::GenericSignature = match signature.try_into() {
-			Ok(a) => a,
-			_ => return false,
-		};
-		let signature =
-			Into::<<Self::RuntimeAppPublic as RuntimeAppPublic>::Signature>::into(signature);
+	fn verify(payload: &[u8], public: Public, signature: Signature) -> bool { unreachable!() 
 
-		x.verify(&payload, &signature)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A wrapper around the types which are used for signing.
@@ -502,9 +502,9 @@ pub trait CreateBare<LocalCall>: CreateTransactionBase<LocalCall> {
 
 	/// Create an inherent.
 	#[deprecated(note = "Use `create_bare` instead")]
-	fn create_inherent(call: Self::RuntimeCall) -> Self::Extrinsic {
-		Self::create_bare(call)
-	}
+	fn create_inherent(call: Self::RuntimeCall) -> Self::Extrinsic { unreachable!() 
+
+}
 }
 
 /// A message signer.
@@ -548,9 +548,9 @@ pub trait CreateAuthorizedTransaction<LocalCall>: CreateTransaction<LocalCall> {
 	/// Create a new transaction for an authorized call.
 	///
 	/// For more information about authorized call see [`frame_support::pallet_prelude::authorize`].
-	fn create_authorized_transaction(call: Self::RuntimeCall) -> Self::Extrinsic {
-		Self::create_transaction(call, Self::create_extension())
-	}
+	fn create_authorized_transaction(call: Self::RuntimeCall) -> Self::Extrinsic { unreachable!() 
+
+}
 }
 
 /// Submit a signed transaction to the transaction pool.
@@ -578,32 +578,32 @@ pub trait SendSignedTransaction<
 		&self,
 		account: &Account<T>,
 		call: LocalCall,
-	) -> Option<Result<(), ()>> {
-		let mut account_data = crate::Account::<T>::get(&account.id);
-		log::debug!(
-			target: "runtime::offchain",
-			"Creating signed transaction from account: {:?} (nonce: {:?})",
-			account.id,
-			account_data.nonce,
-		);
-		let transaction = T::create_signed_transaction::<C>(
-			call.into(),
-			account.public.clone(),
-			account.id.clone(),
-			account_data.nonce,
-		)?;
+	) -> Option<Result<(), ()>> { unreachable!() 
 
-		let res = SubmitTransaction::<T, LocalCall>::submit_transaction(transaction);
 
-		if res.is_ok() {
-			// increment the nonce. This is fine, since the code should always
-			// be running in off-chain context, so we NEVER persists data.
-			account_data.nonce += One::one();
-			crate::Account::<T>::insert(&account.id, account_data);
-		}
 
-		Some(res)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Submit an unsigned transaction onchain with a signed payload
@@ -629,10 +629,10 @@ pub trait SendUnsignedTransaction<T: SigningTypes + CreateBare<LocalCall>, Local
 		TPayload: SignedPayload<T>;
 
 	/// Submits an unsigned call to the transaction pool.
-	fn submit_unsigned_transaction(&self, call: LocalCall) -> Option<Result<(), ()>> {
-		let xt = T::create_bare(call.into());
-		Some(SubmitTransaction::<T, LocalCall>::submit_transaction(xt))
-	}
+	fn submit_unsigned_transaction(&self, call: LocalCall) -> Option<Result<(), ()>> { unreachable!() 
+
+
+}
 }
 
 /// Utility trait to be implemented on payloads that can be signed.
@@ -644,16 +644,16 @@ pub trait SignedPayload<T: SigningTypes>: Encode {
 	/// Sign the payload using the implementor's provided public key.
 	///
 	/// Returns `Some(signature)` if public key is supported.
-	fn sign<C: AppCrypto<T::Public, T::Signature>>(&self) -> Option<T::Signature> {
-		self.using_encoded(|payload| C::sign(payload, self.public()))
-	}
+	fn sign<C: AppCrypto<T::Public, T::Signature>>(&self) -> Option<T::Signature> { unreachable!() 
+
+}
 
 	/// Verify signature against payload.
 	///
 	/// Returns a bool indicating whether the signature is valid or not.
-	fn verify<C: AppCrypto<T::Public, T::Signature>>(&self, signature: T::Signature) -> bool {
-		self.using_encoded(|payload| C::verify(payload, self.public(), signature))
-	}
+	fn verify<C: AppCrypto<T::Public, T::Signature>>(&self, signature: T::Signature) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

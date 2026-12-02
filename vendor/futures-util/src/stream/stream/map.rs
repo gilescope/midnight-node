@@ -23,9 +23,9 @@ impl<St, F> fmt::Debug for Map<St, F>
 where
     St: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Map").field("stream", &self.stream).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<St, F> Map<St, F> {
@@ -41,9 +41,9 @@ where
     St: FusedStream,
     F: FnMut1<St::Item>,
 {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, F> Stream for Map<St, F>

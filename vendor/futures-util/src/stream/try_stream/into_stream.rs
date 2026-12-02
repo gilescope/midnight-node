@@ -25,9 +25,9 @@ impl<St> IntoStream<St> {
 }
 
 impl<St: TryStream + FusedStream> FusedStream for IntoStream<St> {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St: TryStream> Stream for IntoStream<St> {

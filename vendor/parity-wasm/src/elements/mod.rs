@@ -175,49 +175,49 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		match *self {
-			Error::UnexpectedEof => write!(f, "Unexpected end of input"),
-			Error::InvalidMagic => write!(f, "Invalid magic number at start of file"),
-			Error::UnsupportedVersion(v) => write!(f, "Unsupported wasm version {}", v),
-			Error::InconsistentLength { expected, actual } => {
-				write!(f, "Expected length {}, found {}", expected, actual)
-			},
-			Error::Other(msg) => write!(f, "{}", msg),
-			Error::HeapOther(ref msg) => write!(f, "{}", msg),
-			Error::UnknownValueType(ty) => write!(f, "Invalid or unknown value type {}", ty),
-			Error::UnknownBlockType(ty) => write!(f, "Invalid or unknown block type {}", ty),
-			Error::UnknownTableElementType(ty) => write!(f, "Unknown table element type {}", ty),
-			Error::NonUtf8String => write!(f, "Non-UTF-8 string"),
-			Error::UnknownExternalKind(kind) => write!(f, "Unknown external kind {}", kind),
-			Error::UnknownInternalKind(kind) => write!(f, "Unknown internal kind {}", kind),
-			Error::UnknownOpcode(opcode) => write!(f, "Unknown opcode {}", opcode),
-			#[cfg(feature = "simd")]
-			Error::UnknownSimdOpcode(opcode) => write!(f, "Unknown SIMD opcode {}", opcode),
-			Error::InvalidVarUint1(val) => write!(f, "Not an unsigned 1-bit integer: {}", val),
-			Error::InvalidVarInt7(val) => write!(f, "Not a signed 7-bit integer: {}", val),
-			Error::InvalidVarInt32 => write!(f, "Not a signed 32-bit integer"),
-			Error::InvalidVarUint32 => write!(f, "Not an unsigned 32-bit integer"),
-			Error::InvalidVarInt64 => write!(f, "Not a signed 64-bit integer"),
-			Error::InvalidVarUint64 => write!(f, "Not an unsigned 64-bit integer"),
-			Error::InconsistentMetadata => write!(f, "Inconsistent metadata"),
-			Error::InvalidSectionId(ref id) => write!(f, "Invalid section id: {}", id),
-			Error::SectionsOutOfOrder => write!(f, "Sections out of order"),
-			Error::DuplicatedSections(ref id) => write!(f, "Duplicated sections ({})", id),
-			Error::InvalidMemoryReference(ref mem_ref) =>
-				write!(f, "Invalid memory reference ({})", mem_ref),
-			Error::InvalidTableReference(ref table_ref) =>
-				write!(f, "Invalid table reference ({})", table_ref),
-			Error::InvalidLimitsFlags(ref flags) => write!(f, "Invalid limits flags ({})", flags),
-			Error::UnknownFunctionForm(ref form) => write!(f, "Unknown function form ({})", form),
-			Error::InconsistentCode =>
-				write!(f, "Number of function body entries and signatures does not match"),
-			Error::InvalidSegmentFlags(n) => write!(f, "Invalid segment flags: {}", n),
-			Error::TooManyLocals => write!(f, "Too many locals"),
-			Error::DuplicatedNameSubsections(n) => write!(f, "Duplicated name subsections: {}", n),
-			Error::UnknownNameSubsectionType(n) => write!(f, "Unknown subsection type: {}", n),
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

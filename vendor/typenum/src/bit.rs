@@ -22,9 +22,9 @@ pub struct B0;
 impl B0 {
     /// Instantiates a singleton representing this bit.
     #[inline]
-    pub fn new() -> B0 {
-        B0
-    }
+    pub fn new() -> B0 { unreachable!() 
+
+}
 }
 
 /// The type-level bit 1.
@@ -35,9 +35,9 @@ pub struct B1;
 impl B1 {
     /// Instantiates a singleton representing this bit.
     #[inline]
-    pub fn new() -> B1 {
-        B1
-    }
+    pub fn new() -> B1 { unreachable!() 
+
+}
 }
 
 impl Bit for B0 {
@@ -45,17 +45,17 @@ impl Bit for B0 {
     const BOOL: bool = false;
 
     #[inline]
-    fn new() -> Self {
-        Self
-    }
+    fn new() -> Self { unreachable!() 
+
+}
     #[inline]
     fn to_u8() -> u8 {
         0
     }
     #[inline]
-    fn to_bool() -> bool {
-        false
-    }
+    fn to_bool() -> bool { unreachable!() 
+
+}
 }
 
 impl Bit for B1 {
@@ -63,17 +63,17 @@ impl Bit for B1 {
     const BOOL: bool = true;
 
     #[inline]
-    fn new() -> Self {
-        Self
-    }
+    fn new() -> Self { unreachable!() 
+
+}
     #[inline]
     fn to_u8() -> u8 {
         1
     }
     #[inline]
-    fn to_bool() -> bool {
-        true
-    }
+    fn to_bool() -> bool { unreachable!() 
+
+}
 }
 
 impl Zero for B0 {}
@@ -84,104 +84,104 @@ impl PowerOfTwo for B1 {}
 impl Not for B0 {
     type Output = B1;
     #[inline]
-    fn not(self) -> Self::Output {
-        B1
-    }
+    fn not(self) -> Self::Output { unreachable!() 
+
+}
 }
 /// Not of 1 (!1 = 0)
 impl Not for B1 {
     type Output = B0;
     #[inline]
-    fn not(self) -> Self::Output {
-        B0
-    }
+    fn not(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// And with 0 ( 0 & B = 0)
 impl<Rhs: Bit> BitAnd<Rhs> for B0 {
     type Output = B0;
     #[inline]
-    fn bitand(self, _: Rhs) -> Self::Output {
-        B0
-    }
+    fn bitand(self, _: Rhs) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// And with 1 ( 1 & 0 = 0)
 impl BitAnd<B0> for B1 {
     type Output = B0;
     #[inline]
-    fn bitand(self, _: B0) -> Self::Output {
-        B0
-    }
+    fn bitand(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// And with 1 ( 1 & 1 = 1)
 impl BitAnd<B1> for B1 {
     type Output = B1;
     #[inline]
-    fn bitand(self, _: B1) -> Self::Output {
-        B1
-    }
+    fn bitand(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Or with 0 ( 0 | 0 = 0)
 impl BitOr<B0> for B0 {
     type Output = B0;
     #[inline]
-    fn bitor(self, _: B0) -> Self::Output {
-        B0
-    }
+    fn bitor(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Or with 0 ( 0 | 1 = 1)
 impl BitOr<B1> for B0 {
     type Output = B1;
     #[inline]
-    fn bitor(self, _: B1) -> Self::Output {
-        B1
-    }
+    fn bitor(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Or with 1 ( 1 | B = 1)
 impl<Rhs: Bit> BitOr<Rhs> for B1 {
     type Output = B1;
     #[inline]
-    fn bitor(self, _: Rhs) -> Self::Output {
-        B1
-    }
+    fn bitor(self, _: Rhs) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Xor between 0 and 0 ( 0 ^ 0 = 0)
 impl BitXor<B0> for B0 {
     type Output = B0;
     #[inline]
-    fn bitxor(self, _: B0) -> Self::Output {
-        B0
-    }
+    fn bitxor(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 /// Xor between 1 and 0 ( 1 ^ 0 = 1)
 impl BitXor<B0> for B1 {
     type Output = B1;
     #[inline]
-    fn bitxor(self, _: B0) -> Self::Output {
-        B1
-    }
+    fn bitxor(self, _: B0) -> Self::Output { unreachable!() 
+
+}
 }
 /// Xor between 0 and 1 ( 0 ^ 1 = 1)
 impl BitXor<B1> for B0 {
     type Output = B1;
     #[inline]
-    fn bitxor(self, _: B1) -> Self::Output {
-        B1
-    }
+    fn bitxor(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 /// Xor between 1 and 1 ( 1 ^ 1 = 0)
 impl BitXor<B1> for B1 {
     type Output = B0;
     #[inline]
-    fn bitxor(self, _: B1) -> Self::Output {
-        B0
-    }
+    fn bitxor(self, _: B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -235,96 +235,96 @@ impl Cmp<B0> for B0 {
     type Output = Equal;
 
     #[inline]
-    fn compare<P: InternalMarker>(&self, _: &B0) -> Self::Output {
-        Equal
-    }
+    fn compare<P: InternalMarker>(&self, _: &B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Cmp<B1> for B0 {
     type Output = Less;
 
     #[inline]
-    fn compare<P: InternalMarker>(&self, _: &B1) -> Self::Output {
-        Less
-    }
+    fn compare<P: InternalMarker>(&self, _: &B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Cmp<B0> for B1 {
     type Output = Greater;
 
     #[inline]
-    fn compare<P: InternalMarker>(&self, _: &B0) -> Self::Output {
-        Greater
-    }
+    fn compare<P: InternalMarker>(&self, _: &B0) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Cmp<B1> for B1 {
     type Output = Equal;
 
     #[inline]
-    fn compare<P: InternalMarker>(&self, _: &B1) -> Self::Output {
-        Equal
-    }
+    fn compare<P: InternalMarker>(&self, _: &B1) -> Self::Output { unreachable!() 
+
+}
 }
 
 use crate::Min;
 impl Min<B0> for B0 {
     type Output = B0;
     #[inline]
-    fn min(self, _: B0) -> B0 {
-        self
-    }
+    fn min(self, _: B0) -> B0 { unreachable!() 
+
+}
 }
 impl Min<B1> for B0 {
     type Output = B0;
     #[inline]
-    fn min(self, _: B1) -> B0 {
-        self
-    }
+    fn min(self, _: B1) -> B0 { unreachable!() 
+
+}
 }
 impl Min<B0> for B1 {
     type Output = B0;
     #[inline]
-    fn min(self, rhs: B0) -> B0 {
-        rhs
-    }
+    fn min(self, rhs: B0) -> B0 { unreachable!() 
+
+}
 }
 impl Min<B1> for B1 {
     type Output = B1;
     #[inline]
-    fn min(self, _: B1) -> B1 {
-        self
-    }
+    fn min(self, _: B1) -> B1 { unreachable!() 
+
+}
 }
 
 use crate::Max;
 impl Max<B0> for B0 {
     type Output = B0;
     #[inline]
-    fn max(self, _: B0) -> B0 {
-        self
-    }
+    fn max(self, _: B0) -> B0 { unreachable!() 
+
+}
 }
 impl Max<B1> for B0 {
     type Output = B1;
     #[inline]
-    fn max(self, rhs: B1) -> B1 {
-        rhs
-    }
+    fn max(self, rhs: B1) -> B1 { unreachable!() 
+
+}
 }
 impl Max<B0> for B1 {
     type Output = B1;
     #[inline]
-    fn max(self, _: B0) -> B1 {
-        self
-    }
+    fn max(self, _: B0) -> B1 { unreachable!() 
+
+}
 }
 impl Max<B1> for B1 {
     type Output = B1;
     #[inline]
-    fn max(self, _: B1) -> B1 {
-        self
-    }
+    fn max(self, _: B1) -> B1 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

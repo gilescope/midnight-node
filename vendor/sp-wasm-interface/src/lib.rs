@@ -63,28 +63,28 @@ pub enum ValueType {
 }
 
 impl From<ValueType> for u8 {
-	fn from(val: ValueType) -> u8 {
-		match val {
-			ValueType::I32 => 0,
-			ValueType::I64 => 1,
-			ValueType::F32 => 2,
-			ValueType::F64 => 3,
-		}
-	}
+	fn from(val: ValueType) -> u8 { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<u8> for ValueType {
 	type Error = ();
 
-	fn try_from(val: u8) -> core::result::Result<ValueType, ()> {
-		match val {
-			0 => Ok(Self::I32),
-			1 => Ok(Self::I64),
-			2 => Ok(Self::F32),
-			3 => Ok(Self::F64),
-			_ => Err(()),
-		}
-	}
+	fn try_from(val: u8) -> core::result::Result<ValueType, ()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Values supported by Substrate on the boundary between host/Wasm.
@@ -106,22 +106,22 @@ pub enum Value {
 
 impl Value {
 	/// Returns the type of this value.
-	pub fn value_type(&self) -> ValueType {
-		match self {
-			Value::I32(_) => ValueType::I32,
-			Value::I64(_) => ValueType::I64,
-			Value::F32(_) => ValueType::F32,
-			Value::F64(_) => ValueType::F64,
-		}
-	}
+	pub fn value_type(&self) -> ValueType { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Return `Self` as `i32`.
-	pub fn as_i32(&self) -> Option<i32> {
-		match self {
-			Self::I32(val) => Some(*val),
-			_ => None,
-		}
-	}
+	pub fn as_i32(&self) -> Option<i32> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Provides `Sealed` trait to prevent implementing trait `PointerType` and `WasmTy` outside of this
@@ -160,9 +160,9 @@ pub struct Pointer<T> {
 
 impl<T> Copy for Pointer<T> {}
 impl<T> Clone for Pointer<T> {
-	fn clone(&self) -> Self {
-		Pointer { ptr: self.ptr, _marker: PhantomData }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: PointerType> Pointer<T> {
@@ -177,28 +177,28 @@ impl<T: PointerType> Pointer<T> {
 	/// pointer.
 	///
 	/// Returns an `Option` to respect that the pointer could probably overflow.
-	pub fn offset(self, offset: u32) -> Option<Self> {
-		offset
-			.checked_mul(T::SIZE)
-			.and_then(|o| self.ptr.checked_add(o))
-			.map(|ptr| Self { ptr, _marker: Default::default() })
-	}
+	pub fn offset(self, offset: u32) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 
 	/// Create a null pointer.
-	pub fn null() -> Self {
-		Self::new(0)
-	}
+	pub fn null() -> Self { unreachable!() 
+
+}
 
 	/// Cast this pointer of type `T` to a pointer of type `R`.
-	pub fn cast<R: PointerType>(self) -> Pointer<R> {
-		Pointer::new(self.ptr)
-	}
+	pub fn cast<R: PointerType>(self) -> Pointer<R> { unreachable!() 
+
+}
 }
 
 impl<T: PointerType> From<u32> for Pointer<T> {
-	fn from(ptr: u32) -> Self {
-		Pointer::new(ptr)
-	}
+	fn from(ptr: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: PointerType> From<Pointer<T>> for u32 {
@@ -208,9 +208,9 @@ impl<T: PointerType> From<Pointer<T>> for u32 {
 }
 
 impl<T: PointerType> From<Pointer<T>> for u64 {
-	fn from(ptr: Pointer<T>) -> Self {
-		u64::from(ptr.ptr)
-	}
+	fn from(ptr: Pointer<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: PointerType> From<Pointer<T>> for usize {
@@ -221,18 +221,18 @@ impl<T: PointerType> From<Pointer<T>> for usize {
 
 impl<T: PointerType> IntoValue for Pointer<T> {
 	const VALUE_TYPE: ValueType = ValueType::I32;
-	fn into_value(self) -> Value {
-		Value::I32(self.ptr as _)
-	}
+	fn into_value(self) -> Value { unreachable!() 
+
+}
 }
 
 impl<T: PointerType> TryFromValue for Pointer<T> {
-	fn try_from_value(val: Value) -> Option<Self> {
-		match val {
-			Value::I32(val) => Some(Self::new(val as _)),
-			_ => None,
-		}
-	}
+	fn try_from_value(val: Value) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 /// The word size used in wasm. Normally known as `usize` in Rust.
@@ -252,14 +252,14 @@ impl Signature {
 	pub fn new<T: Into<Cow<'static, [ValueType]>>>(
 		args: T,
 		return_value: Option<ValueType>,
-	) -> Self {
-		Self { args: args.into(), return_value }
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Create a new instance of `Signature` with the given `args` and without any return value.
-	pub fn new_with_args<T: Into<Cow<'static, [ValueType]>>>(args: T) -> Self {
-		Self { args: args.into(), return_value: None }
-	}
+	pub fn new_with_args<T: Into<Cow<'static, [ValueType]>>>(args: T) -> Self { unreachable!() 
+
+}
 }
 
 /// A trait that requires `RefUnwindSafe` when `feature = std`.
@@ -289,9 +289,9 @@ pub trait Function: MaybeRefUnwindSafe + Send + Sync {
 }
 
 impl PartialEq for dyn Function {
-	fn eq(&self, other: &Self) -> bool {
-		other.name() == self.name() && other.signature() == self.signature()
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// Context used by `Function` to interact with the allocator and the memory of the wasm instance.
@@ -412,15 +412,15 @@ where
 	Base: HostFunctions,
 	Overlay: HostFunctions,
 {
-	fn host_functions() -> Vec<&'static dyn Function> {
-		let mut base = Base::host_functions();
-		let overlay = Overlay::host_functions();
-		base.retain(|host_fn| {
-			!overlay.iter().any(|ext_host_fn| host_fn.name() == ext_host_fn.name())
-		});
-		base.extend(overlay);
-		base
-	}
+	fn host_functions() -> Vec<&'static dyn Function> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	if_wasmtime_is_enabled! {
 		fn register_static<T>(registry: &mut T) -> core::result::Result<(), T::Error>
@@ -589,9 +589,9 @@ pub enum ReturnValue {
 }
 
 impl From<Value> for ReturnValue {
-	fn from(v: Value) -> ReturnValue {
-		ReturnValue::Value(v)
-	}
+	fn from(v: Value) -> ReturnValue { unreachable!() 
+
+}
 }
 
 impl ReturnValue {

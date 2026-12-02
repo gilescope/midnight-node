@@ -57,9 +57,9 @@ pub trait DynAssociatedOid {
 }
 
 impl<T: AssociatedOid> DynAssociatedOid for T {
-    fn oid(&self) -> ObjectIdentifier {
-        T::OID
-    }
+    fn oid(&self) -> ObjectIdentifier { unreachable!() 
+
+}
 }
 
 /// Object identifier (OID).
@@ -126,70 +126,70 @@ impl ObjectIdentifier {
     }
 
     /// Parse an OID from a slice of [`Arc`] values (i.e. integers).
-    pub fn from_arcs(arcs: impl IntoIterator<Item = Arc>) -> Result<Self> {
-        let mut encoder = Encoder::new();
+    pub fn from_arcs(arcs: impl IntoIterator<Item = Arc>) -> Result<Self> { unreachable!() 
 
-        for arc in arcs {
-            encoder = encoder.arc(arc)?;
-        }
 
-        encoder.finish()
-    }
+
+
+
+
+
+}
 
     /// Parse an OID from from its BER/DER encoding.
-    pub fn from_bytes(ber_bytes: &[u8]) -> Result<Self> {
-        let len = ber_bytes.len();
+    pub fn from_bytes(ber_bytes: &[u8]) -> Result<Self> { unreachable!() 
 
-        match len {
-            0 => return Err(Error::Empty),
-            3..=Self::MAX_SIZE => (),
-            _ => return Err(Error::NotEnoughArcs),
-        }
-        let mut bytes = [0u8; Self::MAX_SIZE];
-        bytes[..len].copy_from_slice(ber_bytes);
 
-        let oid = Self {
-            bytes,
-            length: len as u8,
-        };
 
-        // Ensure arcs are well-formed
-        let mut arcs = oid.arcs();
-        while arcs.try_next()?.is_some() {}
 
-        Ok(oid)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the BER/DER serialization of this OID as bytes.
     ///
     /// Note that this encoding omits the tag/length, and only contains the
     /// value portion of the encoded OID.
-    pub fn as_bytes(&self) -> &[u8] {
-        &self.bytes[..self.length as usize]
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Return the arc with the given index, if it exists.
-    pub fn arc(&self, index: usize) -> Option<Arc> {
-        self.arcs().nth(index)
-    }
+    pub fn arc(&self, index: usize) -> Option<Arc> { unreachable!() 
+
+}
 
     /// Iterate over the arcs (a.k.a. nodes) of an [`ObjectIdentifier`].
     ///
     /// Returns [`Arcs`], an iterator over [`Arc`] values.
-    pub fn arcs(&self) -> Arcs<'_> {
-        Arcs::new(self)
-    }
+    pub fn arcs(&self) -> Arcs<'_> { unreachable!() 
+
+}
 
     /// Get the length of this [`ObjectIdentifier`] in arcs.
-    pub fn len(&self) -> usize {
-        self.arcs().count()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the parent OID of this one (if applicable).
-    pub fn parent(&self) -> Option<Self> {
-        let num_arcs = self.len().checked_sub(1)?;
-        Self::from_arcs(self.arcs().take(num_arcs)).ok()
-    }
+    pub fn parent(&self) -> Option<Self> { unreachable!() 
+
+
+}
 
     /// Push an additional arc onto this OID, returning the child OID.
     pub const fn push_arc(self, arc: Arc) -> Result<Self> {
@@ -202,79 +202,79 @@ impl ObjectIdentifier {
 }
 
 impl AsRef<[u8]> for ObjectIdentifier {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl FromStr for ObjectIdentifier {
     type Err = Error;
 
-    fn from_str(string: &str) -> Result<Self> {
-        Self::new(string)
-    }
+    fn from_str(string: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for ObjectIdentifier {
     type Error = Error;
 
-    fn try_from(ber_bytes: &[u8]) -> Result<Self> {
-        Self::from_bytes(ber_bytes)
-    }
+    fn try_from(ber_bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl From<&ObjectIdentifier> for ObjectIdentifier {
-    fn from(oid: &ObjectIdentifier) -> ObjectIdentifier {
-        *oid
-    }
+    fn from(oid: &ObjectIdentifier) -> ObjectIdentifier { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ObjectIdentifier {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "ObjectIdentifier({})", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for ObjectIdentifier {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let len = self.arcs().count();
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for (i, arc) in self.arcs().enumerate() {
-            write!(f, "{}", arc)?;
 
-            if let Some(j) = i.checked_add(1) {
-                if j < len {
-                    write!(f, ".")?;
-                }
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Implement by hand because the derive would create invalid values.
 // Use the constructor to create a valid oid with at least 3 arcs.
 #[cfg(feature = "arbitrary")]
 impl<'a> arbitrary::Arbitrary<'a> for ObjectIdentifier {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        let first = u.int_in_range(0..=arcs::ARC_MAX_FIRST)?;
-        let second = u.int_in_range(0..=arcs::ARC_MAX_SECOND)?;
-        let third = u.arbitrary()?;
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-        let mut oid = Self::from_arcs([first, second, third])
-            .map_err(|_| arbitrary::Error::IncorrectFormat)?;
 
-        for arc in u.arbitrary_iter()? {
-            oid = oid
-                .push_arc(arc?)
-                .map_err(|_| arbitrary::Error::IncorrectFormat)?;
-        }
 
-        Ok(oid)
-    }
 
-    fn size_hint(depth: usize) -> (usize, Option<usize>) {
-        (Arc::size_hint(depth).0.saturating_mul(3), None)
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }

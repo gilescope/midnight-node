@@ -9,7 +9,7 @@ use bytes::{Buf, BufMut};
 
 use crate::encoding::varint::{encode_varint, encoded_len_varint};
 use crate::encoding::wire_type::WireType;
-use crate::encoding::{decode_key, DecodeContext};
+use crate::encoding::{decode_key, message, DecodeContext};
 use crate::DecodeError;
 use crate::EncodeError;
 
@@ -63,12 +63,12 @@ pub trait Message: Debug + Send + Sync {
     fn encode_to_vec(&self) -> Vec<u8>
     where
         Self: Sized,
-    { unreachable!() 
+    {
+        let mut buf = Vec::with_capacity(self.encoded_len());
 
-
-
-
-}
+        self.encode_raw(&mut buf);
+        buf
+    }
 
     /// Encodes the message with a length-delimiter to a buffer.
     ///

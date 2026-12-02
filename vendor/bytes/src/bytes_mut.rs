@@ -833,18 +833,18 @@ impl BytesMut {
     // regardless with Rust 1.78.0 so probably not worth it
     #[inline]
     #[must_use = "consider BytesMut::reserve if you need an infallible reservation"]
-    pub fn try_reclaim(&mut self, additional: usize) -> bool {
-        let len = self.len();
-        let rem = self.capacity() - len;
+    pub fn try_reclaim(&mut self, additional: usize) -> bool { unreachable!() 
 
-        if additional <= rem {
-            // The handle can already store at least `additional` more bytes, so
-            // there is no further work needed to be done.
-            return true;
-        }
 
-        self.reserve_inner(additional, false)
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Appends given bytes to this `BytesMut`.
     ///
@@ -1147,9 +1147,9 @@ impl Buf for BytesMut {
     }
 
     #[inline]
-    fn chunk(&self) -> &[u8] {
-        self.as_slice()
-    }
+    fn chunk(&self) -> &[u8] { unreachable!() 
+
+}
 
     #[inline]
     fn advance(&mut self, cnt: usize) {
@@ -1166,9 +1166,9 @@ impl Buf for BytesMut {
         }
     }
 
-    fn copy_to_bytes(&mut self, len: usize) -> Bytes {
-        self.split_to(len).freeze()
-    }
+    fn copy_to_bytes(&mut self, len: usize) -> Bytes { unreachable!() 
+
+}
 }
 
 unsafe impl BufMut for BytesMut {
@@ -1285,33 +1285,33 @@ impl<'a> From<&'a [u8]> for BytesMut {
 }
 
 impl<'a> From<&'a str> for BytesMut {
-    fn from(src: &'a str) -> BytesMut {
-        BytesMut::from(src.as_bytes())
-    }
+    fn from(src: &'a str) -> BytesMut { unreachable!() 
+
+}
 }
 
 impl From<BytesMut> for Bytes {
-    fn from(src: BytesMut) -> Bytes {
-        src.freeze()
-    }
+    fn from(src: BytesMut) -> Bytes { unreachable!() 
+
+}
 }
 
 impl PartialEq for BytesMut {
-    fn eq(&self, other: &BytesMut) -> bool {
-        self.as_slice() == other.as_slice()
-    }
+    fn eq(&self, other: &BytesMut) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd for BytesMut {
-    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for BytesMut {
-    fn cmp(&self, other: &BytesMut) -> cmp::Ordering {
-        self.as_slice().cmp(other.as_slice())
-    }
+    fn cmp(&self, other: &BytesMut) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl Eq for BytesMut {}
@@ -1327,22 +1327,22 @@ impl hash::Hash for BytesMut {
     fn hash<H>(&self, state: &mut H)
     where
         H: hash::Hasher,
-    {
-        let s: &[u8] = self.as_ref();
-        s.hash(state);
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl Borrow<[u8]> for BytesMut {
-    fn borrow(&self) -> &[u8] {
-        self.as_ref()
-    }
+    fn borrow(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl BorrowMut<[u8]> for BytesMut {
-    fn borrow_mut(&mut self) -> &mut [u8] {
-        self.as_mut()
-    }
+    fn borrow_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl fmt::Write for BytesMut {
@@ -1357,9 +1357,9 @@ impl fmt::Write for BytesMut {
     }
 
     #[inline]
-    fn write_fmt(&mut self, args: fmt::Arguments<'_>) -> fmt::Result {
-        fmt::write(self, args)
-    }
+    fn write_fmt(&mut self, args: fmt::Arguments<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Clone for BytesMut {
@@ -1372,68 +1372,68 @@ impl IntoIterator for BytesMut {
     type Item = u8;
     type IntoIter = IntoIter<BytesMut>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter::new(self)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a BytesMut {
     type Item = &'a u8;
     type IntoIter = core::slice::Iter<'a, u8>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.as_ref().iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl Extend<u8> for BytesMut {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = u8>,
-    {
-        let iter = iter.into_iter();
+    { unreachable!() 
 
-        let (lower, _) = iter.size_hint();
-        self.reserve(lower);
 
-        // TODO: optimize
-        // 1. If self.kind() == KIND_VEC, use Vec::extend
-        for b in iter {
-            self.put_u8(b);
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Extend<&'a u8> for BytesMut {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = &'a u8>,
-    {
-        self.extend(iter.into_iter().copied())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Extend<Bytes> for BytesMut {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = Bytes>,
-    {
-        for bytes in iter {
-            self.extend_from_slice(&bytes)
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl FromIterator<u8> for BytesMut {
-    fn from_iter<T: IntoIterator<Item = u8>>(into_iter: T) -> Self {
-        BytesMut::from_vec(Vec::from_iter(into_iter))
-    }
+    fn from_iter<T: IntoIterator<Item = u8>>(into_iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> FromIterator<&'a u8> for BytesMut {
-    fn from_iter<T: IntoIterator<Item = &'a u8>>(into_iter: T) -> Self {
-        BytesMut::from_iter(into_iter.into_iter().copied())
-    }
+    fn from_iter<T: IntoIterator<Item = &'a u8>>(into_iter: T) -> Self { unreachable!() 
+
+}
 }
 
 /*
@@ -1579,188 +1579,188 @@ unsafe impl Sync for BytesMut {}
  */
 
 impl PartialEq<[u8]> for BytesMut {
-    fn eq(&self, other: &[u8]) -> bool {
-        &**self == other
-    }
+    fn eq(&self, other: &[u8]) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<[u8]> for BytesMut {
-    fn partial_cmp(&self, other: &[u8]) -> Option<cmp::Ordering> {
-        (**self).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &[u8]) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<BytesMut> for [u8] {
-    fn eq(&self, other: &BytesMut) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &BytesMut) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<BytesMut> for [u8] {
-    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self, other)
-    }
+    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for BytesMut {
-    fn eq(&self, other: &str) -> bool {
-        &**self == other.as_bytes()
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<str> for BytesMut {
-    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> {
-        (**self).partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<BytesMut> for str {
-    fn eq(&self, other: &BytesMut) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &BytesMut) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<BytesMut> for str {
-    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self.as_bytes(), other)
-    }
+    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<Vec<u8>> for BytesMut {
-    fn eq(&self, other: &Vec<u8>) -> bool {
-        *self == other[..]
-    }
+    fn eq(&self, other: &Vec<u8>) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Vec<u8>> for BytesMut {
-    fn partial_cmp(&self, other: &Vec<u8>) -> Option<cmp::Ordering> {
-        (**self).partial_cmp(&other[..])
-    }
+    fn partial_cmp(&self, other: &Vec<u8>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<BytesMut> for Vec<u8> {
-    fn eq(&self, other: &BytesMut) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &BytesMut) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<BytesMut> for Vec<u8> {
-    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> {
-        other.partial_cmp(self)
-    }
+    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for BytesMut {
-    fn eq(&self, other: &String) -> bool {
-        *self == other[..]
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<String> for BytesMut {
-    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> {
-        (**self).partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<BytesMut> for String {
-    fn eq(&self, other: &BytesMut) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &BytesMut) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<BytesMut> for String {
-    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self.as_bytes(), other)
-    }
+    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> PartialEq<&'a T> for BytesMut
 where
     BytesMut: PartialEq<T>,
 {
-    fn eq(&self, other: &&'a T) -> bool {
-        *self == **other
-    }
+    fn eq(&self, other: &&'a T) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> PartialOrd<&'a T> for BytesMut
 where
     BytesMut: PartialOrd<T>,
 {
-    fn partial_cmp(&self, other: &&'a T) -> Option<cmp::Ordering> {
-        self.partial_cmp(*other)
-    }
+    fn partial_cmp(&self, other: &&'a T) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<BytesMut> for &[u8] {
-    fn eq(&self, other: &BytesMut) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &BytesMut) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<BytesMut> for &[u8] {
-    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> {
-        <[u8] as PartialOrd<[u8]>>::partial_cmp(self, other)
-    }
+    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<BytesMut> for &str {
-    fn eq(&self, other: &BytesMut) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &BytesMut) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<BytesMut> for &str {
-    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> {
-        other.partial_cmp(self)
-    }
+    fn partial_cmp(&self, other: &BytesMut) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<BytesMut> for Bytes {
-    fn eq(&self, other: &BytesMut) -> bool {
-        other[..] == self[..]
-    }
+    fn eq(&self, other: &BytesMut) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Bytes> for BytesMut {
-    fn eq(&self, other: &Bytes) -> bool {
-        other[..] == self[..]
-    }
+    fn eq(&self, other: &Bytes) -> bool { unreachable!() 
+
+}
 }
 
 impl From<BytesMut> for Vec<u8> {
-    fn from(bytes: BytesMut) -> Self {
-        let kind = bytes.kind();
-        let bytes = ManuallyDrop::new(bytes);
+    fn from(bytes: BytesMut) -> Self { unreachable!() 
 
-        let mut vec = if kind == KIND_VEC {
-            unsafe {
-                let off = bytes.get_vec_pos();
-                rebuild_vec(bytes.ptr.as_ptr(), bytes.len, bytes.cap, off)
-            }
-        } else {
-            let shared = bytes.data;
 
-            if unsafe { (*shared).is_unique() } {
-                let vec = core::mem::take(unsafe { &mut (*shared).vec });
 
-                unsafe { release_shared(shared) };
 
-                vec
-            } else {
-                return ManuallyDrop::into_inner(bytes).deref().to_vec();
-            }
-        };
 
-        let len = bytes.len;
 
-        unsafe {
-            ptr::copy(bytes.ptr.as_ptr(), vec.as_mut_ptr(), len);
-            vec.set_len(len);
-        }
 
-        vec
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline]

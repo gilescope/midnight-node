@@ -27,13 +27,13 @@ impl<St> fmt::Debug for BufferUnordered<St>
 where
     St: Stream + fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("BufferUnordered")
-            .field("stream", &self.stream)
-            .field("in_progress_queue", &self.in_progress_queue)
-            .field("max", &self.max)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<St> BufferUnordered<St>
@@ -41,13 +41,13 @@ where
     St: Stream,
     St::Item: Future,
 {
-    pub(super) fn new(stream: St, n: usize) -> Self {
-        Self {
-            stream: super::Fuse::new(stream),
-            in_progress_queue: FuturesUnordered::new(),
-            max: n,
-        }
-    }
+    pub(super) fn new(stream: St, n: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     delegate_access_inner!(stream, St, (.));
 }
@@ -59,42 +59,42 @@ where
 {
     type Item = <St::Item as Future>::Output;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        // First up, try to spawn off as many futures as possible by filling up
-        // our queue of futures.
-        while this.in_progress_queue.len() < *this.max {
-            match this.stream.as_mut().poll_next(cx) {
-                Poll::Ready(Some(fut)) => this.in_progress_queue.push(fut),
-                Poll::Ready(None) | Poll::Pending => break,
-            }
-        }
 
-        // Attempt to pull the next value from the in_progress_queue
-        match this.in_progress_queue.poll_next_unpin(cx) {
-            x @ Poll::Pending | x @ Poll::Ready(Some(_)) => return x,
-            Poll::Ready(None) => {}
-        }
 
-        // If more values are still coming from the stream, we're not done yet
-        if this.stream.is_done() {
-            Poll::Ready(None)
-        } else {
-            Poll::Pending
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let queue_len = self.in_progress_queue.len();
-        let (lower, upper) = self.stream.size_hint();
-        let lower = lower.saturating_add(queue_len);
-        let upper = match upper {
-            Some(x) => x.checked_add(queue_len),
-            None => None,
-        };
-        (lower, upper)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<St> FusedStream for BufferUnordered<St>
@@ -102,9 +102,9 @@ where
     St: Stream,
     St::Item: Future,
 {
-    fn is_terminated(&self) -> bool {
-        self.in_progress_queue.is_terminated() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

@@ -104,15 +104,15 @@ impl From<u16> for HttpRequestId {
 }
 
 impl From<HttpRequestId> for u16 {
-	fn from(c: HttpRequestId) -> Self {
-		c.0
-	}
+	fn from(c: HttpRequestId) -> Self { unreachable!() 
+
+}
 }
 
 impl From<HttpRequestId> for u32 {
-	fn from(c: HttpRequestId) -> Self {
-		c.0 as u32
-	}
+	fn from(c: HttpRequestId) -> Self { unreachable!() 
+
+}
 }
 
 /// An error enum returned by some http methods.
@@ -133,20 +133,20 @@ pub enum HttpError {
 impl TryFrom<u32> for HttpError {
 	type Error = ();
 
-	fn try_from(error: u32) -> Result<Self, Self::Error> {
-		match error {
-			e if e == HttpError::DeadlineReached as u8 as u32 => Ok(HttpError::DeadlineReached),
-			e if e == HttpError::IoError as u8 as u32 => Ok(HttpError::IoError),
-			e if e == HttpError::Invalid as u8 as u32 => Ok(HttpError::Invalid),
-			_ => Err(()),
-		}
-	}
+	fn try_from(error: u32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<HttpError> for u32 {
-	fn from(c: HttpError) -> Self {
-		c as u8 as u32
-	}
+	fn from(c: HttpError) -> Self { unreachable!() 
+
+}
 }
 
 /// Status of the HTTP request
@@ -170,28 +170,28 @@ pub enum HttpRequestStatus {
 }
 
 impl From<HttpRequestStatus> for u32 {
-	fn from(status: HttpRequestStatus) -> Self {
-		match status {
-			HttpRequestStatus::Invalid => 0,
-			HttpRequestStatus::DeadlineReached => 10,
-			HttpRequestStatus::IoError => 20,
-			HttpRequestStatus::Finished(code) => u32::from(code),
-		}
-	}
+	fn from(status: HttpRequestStatus) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<u32> for HttpRequestStatus {
 	type Error = ();
 
-	fn try_from(status: u32) -> Result<Self, Self::Error> {
-		match status {
-			0 => Ok(HttpRequestStatus::Invalid),
-			10 => Ok(HttpRequestStatus::DeadlineReached),
-			20 => Ok(HttpRequestStatus::IoError),
-			100..=999 => u16::try_from(status).map(HttpRequestStatus::Finished).map_err(|_| ()),
-			_ => Err(()),
-		}
-	}
+	fn try_from(status: u32) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A blob to hold information about the local node's network state
@@ -257,14 +257,14 @@ impl Timestamp {
 	}
 
 	/// Increase the timestamp by given `Duration`.
-	pub fn add(&self, duration: Duration) -> Timestamp {
-		Timestamp(self.0.saturating_add(duration.0))
-	}
+	pub fn add(&self, duration: Duration) -> Timestamp { unreachable!() 
+
+}
 
 	/// Decrease the timestamp by given `Duration`
-	pub fn sub(&self, duration: Duration) -> Timestamp {
-		Timestamp(self.0.saturating_sub(duration.0))
-	}
+	pub fn sub(&self, duration: Duration) -> Timestamp { unreachable!() 
+
+}
 
 	/// Returns a saturated difference (Duration) between two Timestamps.
 	pub fn diff(&self, other: &Self) -> Duration {
@@ -678,13 +678,13 @@ pub trait DbExternalities: Send {
 }
 
 impl<T: DbExternalities + ?Sized> DbExternalities for Box<T> {
-	fn local_storage_set(&mut self, kind: StorageKind, key: &[u8], value: &[u8]) {
-		(&mut **self).local_storage_set(kind, key, value)
-	}
+	fn local_storage_set(&mut self, kind: StorageKind, key: &[u8], value: &[u8]) { unreachable!() 
 
-	fn local_storage_clear(&mut self, kind: StorageKind, key: &[u8]) {
-		(&mut **self).local_storage_clear(kind, key)
-	}
+}
+
+	fn local_storage_clear(&mut self, kind: StorageKind, key: &[u8]) { unreachable!() 
+
+}
 
 	fn local_storage_compare_and_set(
 		&mut self,
@@ -692,13 +692,13 @@ impl<T: DbExternalities + ?Sized> DbExternalities for Box<T> {
 		key: &[u8],
 		old_value: Option<&[u8]>,
 		new_value: &[u8],
-	) -> bool {
-		(&mut **self).local_storage_compare_and_set(kind, key, old_value, new_value)
-	}
+	) -> bool { unreachable!() 
 
-	fn local_storage_get(&mut self, kind: StorageKind, key: &[u8]) -> Option<Vec<u8>> {
-		(&mut **self).local_storage_get(kind, key)
-	}
+}
+
+	fn local_storage_get(&mut self, kind: StorageKind, key: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+}
 }
 
 impl<T: DbExternalities> DbExternalities for LimitedExternalities<T> {

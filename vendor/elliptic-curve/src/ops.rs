@@ -4,7 +4,7 @@ pub use bigint::{Invert, Reduce, modular::Retrieve};
 pub use core::ops::{Add, AddAssign, Mul, MulAssign, Neg, Shr, ShrAssign, Sub, SubAssign};
 
 use crate::CurveGroup;
-use ff::Field;
+use ff::{BatchInverter, Field};
 use group::Group;
 
 /// Perform a batched inversion on a slice of field elements (i.e. base field elements or scalars)

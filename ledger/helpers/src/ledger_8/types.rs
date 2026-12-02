@@ -27,6 +27,7 @@ use std::{
 	marker::PhantomData,
 	time::{SystemTime, UNIX_EPOCH},
 };
+#[cfg(feature = "keypair")]
 use subxt_signer::{SecretUri, SecretUriError, sr25519};
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
@@ -188,8 +189,10 @@ impl FromStr for WalletSeed {
 	}
 }
 
+#[cfg(feature = "keypair")]
 pub struct Keypair(pub sr25519::Keypair);
 
+#[cfg(feature = "keypair")]
 #[derive(Debug, thiserror::Error)]
 pub enum KeypairParseError {
 	#[error("Falied to decode secret as hex")]
@@ -206,12 +209,14 @@ pub enum KeypairParseError {
 	BipError(#[from] bip39::Error),
 }
 
+#[cfg(feature = "keypair")]
 impl From<sr25519::Keypair> for Keypair {
 	fn from(val: sr25519::Keypair) -> Self {
 		Keypair(val)
 	}
 }
 
+#[cfg(feature = "keypair")]
 impl FromStr for Keypair {
 	type Err = KeypairParseError;
 	fn from_str(key_str: &str) -> Result<Self, Self::Err> {

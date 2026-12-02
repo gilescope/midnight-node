@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "typed-arena"
 version = "2.0.2"
 authors = ["The typed-arena developers"]
@@ -33,7 +33,6 @@ debug = true
 
 [lib]
 name = "typed_arena"
-path = "src/lib.rs"
 
 [dev-dependencies.criterion]
 version = "0.3.4"

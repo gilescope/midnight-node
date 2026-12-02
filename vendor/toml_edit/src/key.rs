@@ -52,9 +52,9 @@ impl Key {
     ///
     /// Unlike `"".parse<Key>()`, this supports dotted keys.
     #[cfg(feature = "parse")]
-    pub fn parse(repr: &str) -> Result<Vec<Self>, crate::TomlError> {
-        Self::try_parse_path(repr)
-    }
+    pub fn parse(repr: &str) -> Result<Vec<Self>, crate::TomlError> { unreachable!() 
+
+}
 
     pub(crate) fn with_repr_unchecked(mut self, repr: Repr) -> Self {
         self.repr = Some(repr);
@@ -62,10 +62,10 @@ impl Key {
     }
 
     /// While creating the `Key`, add `Decor` to it for the line entry
-    pub fn with_leaf_decor(mut self, decor: Decor) -> Self {
-        self.leaf_decor = decor;
-        self
-    }
+    pub fn with_leaf_decor(mut self, decor: Decor) -> Self { unreachable!() 
+
+
+}
 
     /// While creating the `Key`, add `Decor` to it for between dots
     pub fn with_dotted_decor(mut self, decor: Decor) -> Self {
@@ -90,23 +90,23 @@ impl Key {
 
     /// Returns the default raw representation.
     #[cfg(feature = "display")]
-    pub fn default_repr(&self) -> Repr {
-        let output = toml_writer::TomlKeyBuilder::new(&self.key)
-            .as_default()
-            .to_toml_key();
-        Repr::new_unchecked(output)
-    }
+    pub fn default_repr(&self) -> Repr { unreachable!() 
+
+
+
+
+}
 
     /// Returns a raw representation.
     #[cfg(feature = "display")]
-    pub fn display_repr(&self) -> Cow<'_, str> {
-        self.as_repr()
-            .and_then(|r| r.as_raw().as_str())
-            .map(Cow::Borrowed)
-            .unwrap_or_else(|| {
-                Cow::Owned(self.default_repr().as_raw().as_str().unwrap().to_owned())
-            })
-    }
+    pub fn display_repr(&self) -> Cow<'_, str> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the surrounding whitespace for the line entry
     pub fn leaf_decor_mut(&mut self) -> &mut Decor {
@@ -119,14 +119,14 @@ impl Key {
     }
 
     /// Returns the surrounding whitespace for the line entry
-    pub fn leaf_decor(&self) -> &Decor {
-        &self.leaf_decor
-    }
+    pub fn leaf_decor(&self) -> &Decor { unreachable!() 
+
+}
 
     /// Returns the surrounding whitespace for between dots
-    pub fn dotted_decor(&self) -> &Decor {
-        &self.dotted_decor
-    }
+    pub fn dotted_decor(&self) -> &Decor { unreachable!() 
+
+}
 
     /// The location within the original document
     ///
@@ -151,32 +151,32 @@ impl Key {
     }
 
     #[cfg(feature = "parse")]
-    fn try_parse_simple(s: &str) -> Result<Self, crate::TomlError> {
-        let source = toml_parser::Source::new(s);
-        let mut sink = crate::error::TomlSink::<Option<_>>::new(source);
-        let mut key = crate::parser::parse_key(source, &mut sink);
-        if let Some(err) = sink.into_inner() {
-            Err(err)
-        } else {
-            key.despan(s);
-            Ok(key)
-        }
-    }
+    fn try_parse_simple(s: &str) -> Result<Self, crate::TomlError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "parse")]
-    fn try_parse_path(s: &str) -> Result<Vec<Self>, crate::TomlError> {
-        let source = toml_parser::Source::new(s);
-        let mut sink = crate::error::TomlSink::<Option<_>>::new(source);
-        let mut keys = crate::parser::parse_key_path(source, &mut sink);
-        if let Some(err) = sink.into_inner() {
-            Err(err)
-        } else {
-            for key in &mut keys {
-                key.despan(s);
-            }
-            Ok(keys)
-        }
-    }
+    fn try_parse_path(s: &str) -> Result<Vec<Self>, crate::TomlError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Clone for Key {
@@ -194,9 +194,9 @@ impl Clone for Key {
 impl std::ops::Deref for Key {
     type Target = str;
 
-    fn deref(&self) -> &Self::Target {
-        self.get()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl std::borrow::Borrow<str> for Key {
@@ -219,9 +219,9 @@ impl Ord for Key {
 }
 
 impl PartialOrd for Key {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Eq for Key {}
@@ -235,30 +235,30 @@ impl PartialEq for Key {
 
 impl PartialEq<str> for Key {
     #[inline]
-    fn eq(&self, other: &str) -> bool {
-        PartialEq::eq(self.get(), other)
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<&str> for Key {
     #[inline]
-    fn eq(&self, other: &&str) -> bool {
-        PartialEq::eq(self.get(), *other)
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for Key {
     #[inline]
-    fn eq(&self, other: &String) -> bool {
-        PartialEq::eq(self.get(), other.as_str())
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "display")]
 impl std::fmt::Display for Key {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        crate::encode::encode_key(self, f, None)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parse")]
@@ -268,9 +268,9 @@ impl FromStr for Key {
     /// Tries to parse a key from a &str,
     /// if fails, tries as basic quoted key (surrounds with "")
     /// and then literal quoted key (surrounds with '')
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_parse_simple(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl<'b> From<&'b str> for Key {
@@ -280,22 +280,22 @@ impl<'b> From<&'b str> for Key {
 }
 
 impl<'b> From<&'b String> for Key {
-    fn from(s: &'b String) -> Self {
-        Self::new(s)
-    }
+    fn from(s: &'b String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Key {
-    fn from(s: String) -> Self {
-        Self::new(s)
-    }
+    fn from(s: String) -> Self { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
 impl From<Key> for String {
-    fn from(key: Key) -> Self {
-        key.key
-    }
+    fn from(key: Key) -> Self { unreachable!() 
+
+}
 }
 
 /// A mutable reference to a [`Key`]'s formatting
@@ -306,26 +306,26 @@ pub struct KeyMut<'k> {
 
 impl KeyMut<'_> {
     /// Returns the parsed key value.
-    pub fn get(&self) -> &str {
-        self.key.get()
-    }
+    pub fn get(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the raw representation, if available.
-    pub fn as_repr(&self) -> Option<&Repr> {
-        self.key.as_repr()
-    }
+    pub fn as_repr(&self) -> Option<&Repr> { unreachable!() 
+
+}
 
     /// Returns the default raw representation.
     #[cfg(feature = "display")]
-    pub fn default_repr(&self) -> Repr {
-        self.key.default_repr()
-    }
+    pub fn default_repr(&self) -> Repr { unreachable!() 
+
+}
 
     /// Returns a raw representation.
     #[cfg(feature = "display")]
-    pub fn display_repr(&self) -> Cow<'_, str> {
-        self.key.display_repr()
-    }
+    pub fn display_repr(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 
     /// Returns the surrounding whitespace for the line entry
     pub fn leaf_decor_mut(&mut self) -> &mut Decor {
@@ -338,55 +338,55 @@ impl KeyMut<'_> {
     }
 
     /// Returns the surrounding whitespace for the line entry
-    pub fn leaf_decor(&self) -> &Decor {
-        self.key.leaf_decor()
-    }
+    pub fn leaf_decor(&self) -> &Decor { unreachable!() 
+
+}
 
     /// Returns the surrounding whitespace for between dots
-    pub fn dotted_decor(&self) -> &Decor {
-        self.key.dotted_decor()
-    }
+    pub fn dotted_decor(&self) -> &Decor { unreachable!() 
+
+}
 
     /// Auto formats the key.
-    pub fn fmt(&mut self) {
-        self.key.fmt();
-    }
+    pub fn fmt(&mut self) { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for KeyMut<'_> {
     type Target = str;
 
-    fn deref(&self) -> &Self::Target {
-        self.get()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for KeyMut<'_> {
     #[inline]
-    fn eq(&self, other: &str) -> bool {
-        PartialEq::eq(self.get(), other)
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl<'s> PartialEq<&'s str> for KeyMut<'s> {
     #[inline]
-    fn eq(&self, other: &&str) -> bool {
-        PartialEq::eq(self.get(), *other)
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for KeyMut<'_> {
     #[inline]
-    fn eq(&self, other: &String) -> bool {
-        PartialEq::eq(self.get(), other.as_str())
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "display")]
 impl std::fmt::Display for KeyMut<'_> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        std::fmt::Display::fmt(&self.key, f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[test]

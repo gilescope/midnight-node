@@ -71,23 +71,23 @@ pub trait Task: Sized + FullCodec + TypeInfo + Clone + Debug + PartialEq + Eq {
 impl Task for () {
 	type Enumeration = IntoIter<Self>;
 
-	fn iter() -> Self::Enumeration {
-		vec![].into_iter()
-	}
+	fn iter() -> Self::Enumeration { unreachable!() 
 
-	fn is_valid(&self) -> bool {
-		true
-	}
+}
 
-	fn run(&self) -> Result<(), DispatchError> {
-		Ok(())
-	}
+	fn is_valid(&self) -> bool { unreachable!() 
 
-	fn weight(&self) -> Weight {
-		Weight::default()
-	}
+}
 
-	fn task_index(&self) -> u32 {
-		0
-	}
+	fn run(&self) -> Result<(), DispatchError> { unreachable!() 
+
+}
+
+	fn weight(&self) -> Weight { unreachable!() 
+
+}
+
+	fn task_index(&self) -> u32 { unreachable!() 
+
+}
 }

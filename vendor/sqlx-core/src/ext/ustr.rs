@@ -69,9 +69,9 @@ impl From<&'static str> for UStr {
 }
 
 impl<'a> From<&'a UStr> for UStr {
-    fn from(value: &'a UStr) -> Self {
-        value.clone()
-    }
+    fn from(value: &'a UStr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for UStr {

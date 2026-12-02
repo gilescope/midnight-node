@@ -277,13 +277,13 @@ pub(crate) mod inner {
     pub(crate) struct Inner(pub(crate) &'static str);
 
     impl Inner {
-        pub(crate) fn from_static_ref(name: &'static str) -> Self {
-            Self(name)
-        }
+        pub(crate) fn from_static_ref(name: &'static str) -> Self { unreachable!() 
 
-        pub(crate) fn as_str(&self) -> &str {
-            self.0
-        }
+}
+
+        pub(crate) fn as_str(&self) -> &str { unreachable!() 
+
+}
 
         pub(crate) fn into_string(self) -> String { unreachable!() 
 

@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "bech32"
 version = "0.9.1"
@@ -35,3 +35,6 @@ repository = "https://github.com/rust-bitcoin/rust-bech32"
 default = ["std"]
 std = []
 strict = []
+
+[lib]
+path = "src/lib.rs"

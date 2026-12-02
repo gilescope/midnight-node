@@ -152,15 +152,15 @@ pub enum RegionColumn {
 }
 
 impl From<Column<Any>> for RegionColumn {
-    fn from(column: Column<Any>) -> RegionColumn {
-        RegionColumn::Column(column)
-    }
+    fn from(column: Column<Any>) -> RegionColumn { unreachable!() 
+
+}
 }
 
 impl From<Selector> for RegionColumn {
-    fn from(selector: Selector) -> RegionColumn {
-        RegionColumn::Selector(selector)
-    }
+    fn from(selector: Selector) -> RegionColumn { unreachable!() 
+
+}
 }
 
 impl Ord for RegionColumn {
@@ -182,13 +182,13 @@ impl PartialOrd for RegionColumn {
 
 impl RegionShape {
     /// Create a new `RegionShape` for a region at `region_index`.
-    pub fn new(region_index: RegionIndex) -> Self {
-        RegionShape {
-            region_index,
-            columns: HashSet::default(),
-            row_count: 0,
-        }
-    }
+    pub fn new(region_index: RegionIndex) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the `region_index` of a `RegionShape`.
     pub fn region_index(&self) -> RegionIndex { unreachable!() 
@@ -212,12 +212,12 @@ impl<F: Field> RegionLayouter<F> for RegionShape {
         _: &'v (dyn Fn() -> String + 'v),
         selector: &Selector,
         offset: usize,
-    ) -> Result<(), Error> {
-        // Track the selector's fixed column as part of the region's shape.
-        self.columns.insert((*selector).into());
-        self.row_count = cmp::max(self.row_count, offset + 1);
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     fn assign_advice<'v>(
         &'v mut self,
@@ -225,16 +225,16 @@ impl<F: Field> RegionLayouter<F> for RegionShape {
         column: Column<Advice>,
         offset: usize,
         _to: &'v mut (dyn FnMut() -> Value<Rational<F>> + 'v),
-    ) -> Result<Cell, Error> {
-        self.columns.insert(Column::<Any>::from(column).into());
-        self.row_count = cmp::max(self.row_count, offset + 1);
+    ) -> Result<Cell, Error> { unreachable!() 
 
-        Ok(Cell {
-            region_index: self.region_index,
-            row_offset: offset,
-            column: column.into(),
-        })
-    }
+
+
+
+
+
+
+
+}
 
     fn assign_advice_from_constant<'v>(
         &'v mut self,
@@ -242,10 +242,10 @@ impl<F: Field> RegionLayouter<F> for RegionShape {
         column: Column<Advice>,
         offset: usize,
         constant: Rational<F>,
-    ) -> Result<Cell, Error> {
-        // The rest is identical to witnessing an advice cell.
-        self.assign_advice(annotation, column, offset, &mut || Value::known(constant))
-    }
+    ) -> Result<Cell, Error> { unreachable!() 
+
+
+}
 
     fn assign_advice_from_instance<'v>(
         &mut self,
@@ -254,27 +254,27 @@ impl<F: Field> RegionLayouter<F> for RegionShape {
         _: usize,
         advice: Column<Advice>,
         offset: usize,
-    ) -> Result<(Cell, Value<F>), Error> {
-        self.columns.insert(Column::<Any>::from(advice).into());
-        self.row_count = cmp::max(self.row_count, offset + 1);
+    ) -> Result<(Cell, Value<F>), Error> { unreachable!() 
 
-        Ok((
-            Cell {
-                region_index: self.region_index,
-                row_offset: offset,
-                column: advice.into(),
-            },
-            Value::unknown(),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn instance_value(
         &mut self,
         _instance: Column<Instance>,
         _row: usize,
-    ) -> Result<Value<F>, Error> {
-        Ok(Value::unknown())
-    }
+    ) -> Result<Value<F>, Error> { unreachable!() 
+
+}
 
     fn assign_fixed<'v>(
         &'v mut self,
@@ -282,32 +282,32 @@ impl<F: Field> RegionLayouter<F> for RegionShape {
         column: Column<Fixed>,
         offset: usize,
         _to: &'v mut (dyn FnMut() -> Value<Rational<F>> + 'v),
-    ) -> Result<Cell, Error> {
-        self.columns.insert(Column::<Any>::from(column).into());
-        self.row_count = cmp::max(self.row_count, offset + 1);
+    ) -> Result<Cell, Error> { unreachable!() 
 
-        Ok(Cell {
-            region_index: self.region_index,
-            row_offset: offset,
-            column: column.into(),
-        })
-    }
+
+
+
+
+
+
+
+}
 
     fn name_column<'v>(
         &'v mut self,
         _annotation: &'v (dyn Fn() -> String + 'v),
         _column: Column<Any>,
-    ) {
-        // Do nothing
-    }
+    ) { unreachable!() 
 
-    fn constrain_constant(&mut self, _cell: Cell, _constant: Rational<F>) -> Result<(), Error> {
-        // Global constants don't affect the region shape.
-        Ok(())
-    }
+}
 
-    fn constrain_equal(&mut self, _left: Cell, _right: Cell) -> Result<(), Error> {
-        // Equality constraints don't affect the region shape.
-        Ok(())
-    }
+    fn constrain_constant(&mut self, _cell: Cell, _constant: Rational<F>) -> Result<(), Error> { unreachable!() 
+
+
+}
+
+    fn constrain_equal(&mut self, _left: Cell, _right: Cell) -> Result<(), Error> { unreachable!() 
+
+
+}
 }

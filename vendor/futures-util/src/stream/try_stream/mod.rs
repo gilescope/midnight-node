@@ -199,9 +199,9 @@ pub trait TryStreamExt: TryStream {
     where
         Self: Sized,
         Self::Error: Into<E>,
-    {
-        assert_stream::<Result<Self::Ok, E>, _>(ErrInto::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps the current stream in a new stream which maps the success value
     /// using the provided closure.
@@ -296,9 +296,9 @@ pub trait TryStreamExt: TryStream {
         F: FnMut(Self::Ok) -> Fut,
         Fut: TryFuture<Error = Self::Error>,
         Self: Sized,
-    {
-        assert_stream::<Result<Fut::Ok, Fut::Error>, _>(AndThen::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Chain on a computation for when an error happens, passing the
     /// erroneous result to the provided closure `f`.
@@ -322,9 +322,9 @@ pub trait TryStreamExt: TryStream {
         F: FnMut(Self::Error) -> Fut,
         Fut: TryFuture<Ok = Self::Ok>,
         Self: Sized,
-    {
-        assert_stream::<Result<Self::Ok, Fut::Error>, _>(OrElse::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Do something with the success value of this stream, afterwards passing
     /// it on.
@@ -336,9 +336,9 @@ pub trait TryStreamExt: TryStream {
     where
         F: FnMut(&Self::Ok),
         Self: Sized,
-    {
-        assert_stream::<Result<Self::Ok, Self::Error>, _>(InspectOk::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Do something with the error value of this stream, afterwards passing it on.
     ///
@@ -349,9 +349,9 @@ pub trait TryStreamExt: TryStream {
     where
         F: FnMut(&Self::Error),
         Self: Sized,
-    {
-        assert_stream::<Result<Self::Ok, Self::Error>, _>(InspectErr::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps a [`TryStream`] into a type that implements
     /// [`Stream`](futures_core::stream::Stream)
@@ -377,9 +377,9 @@ pub trait TryStreamExt: TryStream {
     fn into_stream(self) -> IntoStream<Self>
     where
         Self: Sized,
-    {
-        assert_stream::<Result<Self::Ok, Self::Error>, _>(IntoStream::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a future that attempts to resolve the next item in the stream.
     /// If an error is encountered before the next item, the error is returned
@@ -476,9 +476,9 @@ pub trait TryStreamExt: TryStream {
         F: FnMut(&Self::Ok) -> Fut,
         Fut: TryFuture<Ok = bool, Error = Self::Error>,
         Self: Sized,
-    {
-        assert_stream::<Result<Self::Ok, Self::Error>, _>(TrySkipWhile::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Take elements on this stream while the provided asynchronous predicate
     /// resolves to `true`.
@@ -506,9 +506,9 @@ pub trait TryStreamExt: TryStream {
         F: FnMut(&Self::Ok) -> Fut,
         Fut: TryFuture<Ok = bool, Error = Self::Error>,
         Self: Sized,
-    {
-        assert_stream::<Result<Self::Ok, Self::Error>, _>(TryTakeWhile::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Attempts to run this stream to completion, executing the provided asynchronous
     /// closure for each element on the stream concurrently as elements become
@@ -562,13 +562,13 @@ pub trait TryStreamExt: TryStream {
         F: FnMut(Self::Ok) -> Fut,
         Fut: Future<Output = Result<(), Self::Error>>,
         Self: Sized,
-    {
-        assert_future::<Result<(), Self::Error>, _>(TryForEachConcurrent::new(
-            self,
-            limit.into(),
-            f,
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempt to transform a stream into a collection,
     /// returning a future representing the result of that computation.
@@ -648,11 +648,11 @@ pub trait TryStreamExt: TryStream {
     fn try_chunks(self, capacity: usize) -> TryChunks<Self>
     where
         Self: Sized,
-    {
-        assert_stream::<Result<Vec<Self::Ok>, TryChunksError<Self::Ok, Self::Error>>, _>(
-            TryChunks::new(self, capacity),
-        )
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// An adaptor for chunking up successful, ready items of the stream inside a vector.
     ///
@@ -697,11 +697,11 @@ pub trait TryStreamExt: TryStream {
     fn try_ready_chunks(self, capacity: usize) -> TryReadyChunks<Self>
     where
         Self: Sized,
-    {
-        assert_stream::<Result<Vec<Self::Ok>, TryReadyChunksError<Self::Ok, Self::Error>>, _>(
-            TryReadyChunks::new(self, capacity),
-        )
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Attempt to filter the values produced by this stream according to the
     /// provided asynchronous closure.
@@ -837,11 +837,11 @@ pub trait TryStreamExt: TryStream {
         Self::Ok: TryStream + Unpin,
         <Self::Ok as TryStream>::Error: From<Self::Error>,
         Self: Sized,
-    {
-        assert_stream::<Result<<Self::Ok as TryStream>::Ok, <Self::Ok as TryStream>::Error>, _>(
-            TryFlattenUnordered::new(self, limit),
-        )
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Flattens a stream of streams into just one continuous stream.
     ///
@@ -929,9 +929,9 @@ pub trait TryStreamExt: TryStream {
         F: FnMut(T, Self::Ok) -> Fut,
         Fut: TryFuture<Ok = T, Error = Self::Error>,
         Self: Sized,
-    {
-        assert_future::<Result<T, Self::Error>, _>(TryFold::new(self, f, init))
-    }
+    { unreachable!() 
+
+}
 
     /// Attempt to concatenate all items of a stream into a single
     /// extendable destination, returning a future representing the end result.
@@ -971,9 +971,9 @@ pub trait TryStreamExt: TryStream {
     where
         Self: Sized,
         Self::Ok: Extend<<<Self as TryStream>::Ok as IntoIterator>::Item> + IntoIterator + Default,
-    {
-        assert_future::<Result<Self::Ok, Self::Error>, _>(TryConcat::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Attempt to execute several futures from a stream concurrently (unordered).
     ///
@@ -1038,11 +1038,11 @@ pub trait TryStreamExt: TryStream {
     where
         Self::Ok: TryFuture<Error = Self::Error>,
         Self: Sized,
-    {
-        assert_stream::<Result<<Self::Ok as TryFuture>::Ok, Self::Error>, _>(
-            TryBufferUnordered::new(self, n),
-        )
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Attempt to execute several futures from a stream concurrently.
     ///
@@ -1114,11 +1114,11 @@ pub trait TryStreamExt: TryStream {
     where
         Self::Ok: TryFuture<Error = Self::Error>,
         Self: Sized,
-    {
-        assert_stream::<Result<<Self::Ok as TryFuture>::Ok, Self::Error>, _>(TryBuffered::new(
-            self, n,
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     // TODO: false positive warning from rustdoc. Verify once #43466 settles
     //
@@ -1159,9 +1159,9 @@ pub trait TryStreamExt: TryStream {
     fn compat(self) -> Compat<Self>
     where
         Self: Sized + Unpin,
-    {
-        Compat::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Adapter that converts this stream into an [`AsyncBufRead`](crate::io::AsyncBufRead).
     ///
@@ -1190,9 +1190,9 @@ pub trait TryStreamExt: TryStream {
     where
         Self: Sized + TryStreamExt<Error = std::io::Error>,
         Self::Ok: AsRef<[u8]>,
-    {
-        crate::io::assert_read(IntoAsyncRead::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Attempt to execute a predicate over an asynchronous stream and evaluate if all items
     /// satisfy the predicate. Exits early if an `Err` is encountered or if an `Ok` item is found
@@ -1219,9 +1219,9 @@ pub trait TryStreamExt: TryStream {
         Self: Sized,
         F: FnMut(Self::Ok) -> Fut,
         Fut: Future<Output = bool>,
-    {
-        assert_future::<Result<bool, Self::Error>, _>(TryAll::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Attempt to execute a predicate over an asynchronous stream and evaluate if any items
     /// satisfy the predicate. Exits early if an `Err` is encountered or if an `Ok` item is found
@@ -1248,7 +1248,7 @@ pub trait TryStreamExt: TryStream {
         Self: Sized,
         F: FnMut(Self::Ok) -> Fut,
         Fut: Future<Output = bool>,
-    {
-        assert_future::<Result<bool, Self::Error>, _>(TryAny::new(self, f))
-    }
+    { unreachable!() 
+
+}
 }

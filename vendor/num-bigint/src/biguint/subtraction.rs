@@ -248,10 +248,10 @@ impl Sub<u128> for BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn sub(mut self, other: u128) -> BigUint {
-        self -= other;
-        self
-    }
+    fn sub(mut self, other: u128) -> BigUint { unreachable!() 
+
+
+}
 }
 
 impl SubAssign<u128> for BigUint {
@@ -302,11 +302,11 @@ impl Sub<BigUint> for u128 {
 
 impl CheckedSub for BigUint {
     #[inline]
-    fn checked_sub(&self, v: &BigUint) -> Option<BigUint> {
-        match self.cmp(v) {
-            Less => None,
-            Equal => Some(Self::ZERO),
-            Greater => Some(self.sub(v)),
-        }
-    }
+    fn checked_sub(&self, v: &BigUint) -> Option<BigUint> { unreachable!() 
+
+
+
+
+
+}
 }

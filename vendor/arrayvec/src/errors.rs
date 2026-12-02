@@ -19,14 +19,14 @@ impl<T> CapacityError<T> {
     }
 
     /// Extract the overflowing element
-    pub fn element(self) -> T {
-        self.element
-    }
+    pub fn element(self) -> T { unreachable!() 
+
+}
 
     /// Convert into a `CapacityError` that does not carry an element.
-    pub fn simplify(self) -> CapacityError {
-        CapacityError { element: () }
-    }
+    pub fn simplify(self) -> CapacityError { unreachable!() 
+
+}
 }
 
 const CAPERROR: &'static str = "insufficient capacity";
@@ -36,14 +36,14 @@ const CAPERROR: &'static str = "insufficient capacity";
 impl<T: Any> Error for CapacityError<T> {}
 
 impl<T> fmt::Display for CapacityError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", CAPERROR)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for CapacityError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}: {}", "CapacityError", CAPERROR)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 

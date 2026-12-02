@@ -52,24 +52,24 @@ fn c_result<F: FnOnce() -> libc::c_int>(f: F) -> io::Result<()> { unreachable!()
 
 }
 
-pub(crate) fn terminal_size(out: &Term) -> Option<(u16, u16)> {
-    if !is_a_terminal(out) {
-        return None;
-    }
-    let winsize = unsafe {
-        let mut winsize: libc::winsize = mem::zeroed();
+pub(crate) fn terminal_size(out: &Term) -> Option<(u16, u16)> { unreachable!() 
 
-        // FIXME: ".into()" used as a temporary fix for a libc bug
-        // https://github.com/rust-lang/libc/pull/704
-        #[allow(clippy::useless_conversion)]
-        libc::ioctl(out.as_raw_fd(), libc::TIOCGWINSZ.into(), &mut winsize);
-        winsize
-    };
-    if winsize.ws_row > 0 && winsize.ws_col > 0 {
-        Some((winsize.ws_row, winsize.ws_col))
-    } else {
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 enum Input<T> {

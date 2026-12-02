@@ -75,9 +75,9 @@ pub struct Buffer {
 
 impl Default for Buffer {
     #[inline]
-    fn default() -> Buffer {
-        Buffer::new()
-    }
+    fn default() -> Buffer { unreachable!() 
+
+}
 }
 
 impl Copy for Buffer {}
@@ -85,9 +85,9 @@ impl Copy for Buffer {}
 #[allow(clippy::non_canonical_clone_impl)]
 impl Clone for Buffer {
     #[inline]
-    fn clone(&self) -> Self {
-        Buffer::new()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl Buffer {

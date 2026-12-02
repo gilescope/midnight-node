@@ -205,14 +205,14 @@ pub mod bls_crypto {
 			store.bls381_sign(BEEFY_KEY_TYPE, &public, msg)
 		}
 
-		fn verify(&self, signature: &<Self as RuntimeAppPublic>::Signature, msg: &[u8]) -> bool {
-			// `w3f-bls` library uses IETF hashing standard and as such does not expose
-			// a choice of hash-to-field function.
-			// We are directly calling into the library to avoid introducing new host call.
-			// and because BeefyAuthorityId::verify is being called in the runtime so we don't have
+		fn verify(&self, signature: &<Self as RuntimeAppPublic>::Signature, msg: &[u8]) -> bool { unreachable!() 
 
-			BlsPair::verify(signature.as_inner_ref(), msg, self.as_inner_ref())
-		}
+
+
+
+
+
+}
 	}
 	impl AuthorityIdBound for AuthorityId {
 		type BoundedSignature = Signature;
@@ -266,20 +266,20 @@ pub mod ecdsa_bls_crypto {
 			store.ecdsa_bls381_sign_with_keccak256(BEEFY_KEY_TYPE, &public, &msg)
 		}
 
-		fn verify(&self, signature: &<Self as RuntimeAppPublic>::Signature, msg: &[u8]) -> bool {
-			// We can not simply call
-			// `EcdsaBlsPair::verify(signature.as_inner_ref(), msg, self.as_inner_ref())`
-			// because that invokes ECDSA default verification which performs Blake2b hash
-			// which we don't want. This is because ECDSA signatures are meant to be verified
-			// on Ethereum network where Keccak hasher is significantly cheaper than Blake2b.
-			// See Figure 3 of [OnSc21](https://www.scitepress.org/Papers/2021/106066/106066.pdf)
-			// for comparison.
-			EcdsaBlsPair::verify_with_hasher::<Keccak256>(
-				signature.as_inner_ref(),
-				msg,
-				self.as_inner_ref(),
-			)
-		}
+		fn verify(&self, signature: &<Self as RuntimeAppPublic>::Signature, msg: &[u8]) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	impl AuthorityIdBound for AuthorityId {
@@ -419,13 +419,13 @@ impl<Header: HeaderT, Id: RuntimeAppPublic> ForkVotingProof<Header, Id, OpaqueVa
 	/// Try to decode the `AncestryProof`.
 	pub fn try_into<AncestryProof: Decode>(
 		self,
-	) -> Option<ForkVotingProof<Header, Id, AncestryProof>> {
-		Some(ForkVotingProof::<Header, Id, AncestryProof> {
-			vote: self.vote,
-			ancestry_proof: self.ancestry_proof.decode()?,
-			header: self.header,
-		})
-	}
+	) -> Option<ForkVotingProof<Header, Id, AncestryProof>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Proof showing that an authority voted for a future block.

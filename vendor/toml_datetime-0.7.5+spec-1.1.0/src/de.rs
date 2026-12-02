@@ -6,8 +6,8 @@ use serde_core::de::value::BorrowedStrDeserializer;
 use serde_core::de::IntoDeserializer;
 
 /// Check if deserializing a [`Datetime`][crate::Datetime]
-pub fn is_datetime(name: &'static str) -> bool {
-    crate::datetime::is_datetime(name)
+pub fn is_datetime(name: &'static str) -> bool { unreachable!() 
+
 }
 
 /// Deserializer / format support for emitting [`Datetime`][crate::Datetime]
@@ -109,9 +109,9 @@ impl<'de> serde_core::de::DeserializeSeed<'de> for DatetimeOrTable<'_, 'de> {
 impl<'de> serde_core::de::Visitor<'de> for DatetimeOrTable<'_, 'de> {
     type Value = ();
 
-    fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
-
-}
+    fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        formatter.write_str("a string key")
+    }
 
     fn visit_str<E>(self, s: &str) -> Result<Self::Value, E>
     where

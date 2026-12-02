@@ -467,162 +467,162 @@ pub enum Error {
 
 impl fmt::Display for Error {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> ::core::result::Result<(), fmt::Error> {
-        write!(f, "{}", self.description())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> ::core::result::Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl Error {
     /// A short description of the error.
-    pub fn description(&self) -> &str {
-        match *self {
-            Error::Io => "An I/O error occurred while reading.",
-            Error::PcRelativePointerButSectionBaseIsUndefined => {
-                "Found a PC relative pointer, but the section base is undefined."
-            }
-            Error::TextRelativePointerButTextBaseIsUndefined => {
-                "Found a `.text` relative pointer, but the `.text` base is undefined."
-            }
-            Error::DataRelativePointerButDataBaseIsUndefined => {
-                "Found a data relative pointer, but the data base is undefined."
-            }
-            Error::FuncRelativePointerInBadContext => {
-                "Found a function relative pointer in a context that does not have a function base."
-            }
-            Error::CannotParseOmitPointerEncoding => {
-                "Cannot parse a pointer with a `DW_EH_PE_omit` encoding."
-            }
-            Error::BadUnsignedLeb128 => "An error parsing an unsigned LEB128 value",
-            Error::BadSignedLeb128 => "An error parsing a signed LEB128 value",
-            Error::AbbreviationTagZero => {
-                "An abbreviation declared that its tag is zero,
-                 but zero is reserved for null records"
-            }
-            Error::AttributeFormZero => {
-                "An attribute specification declared that its form is zero,
-                 but zero is reserved for null records"
-            }
-            Error::BadHasChildren => {
-                "The abbreviation's has-children byte was not one of
-                 `DW_CHILDREN_{yes,no}`"
-            }
-            Error::BadLength => "The specified length is impossible",
-            Error::UnknownForm(_) => "Found an unknown `DW_FORM_*` type",
-            Error::ExpectedZero => "Expected a zero, found something else",
-            Error::DuplicateAbbreviationCode => {
-                "Found an abbreviation code that has already been used"
-            }
-            Error::DuplicateArange => "Found a duplicate arange",
-            Error::UnknownReservedLength => "Found an unknown reserved length value",
-            Error::UnknownVersion(_) => "Found an unknown DWARF version",
-            Error::UnknownAbbreviation(_) => "Found a record with an unknown abbreviation code",
-            Error::UnexpectedEof(_) => "Hit the end of input before it was expected",
-            Error::UnexpectedNull => "Read a null entry before it was expected.",
-            Error::UnknownStandardOpcode(_) => "Found an unknown standard opcode",
-            Error::UnknownExtendedOpcode(_) => "Found an unknown extended opcode",
-            Error::UnknownLocListsEntry(_) => "Found an unknown location lists entry",
-            Error::UnknownRangeListsEntry(_) => "Found an unknown range lists entry",
-            Error::UnsupportedAddressSize(_) => "The specified address size is not supported",
-            Error::UnsupportedOffsetSize(_) => "The specified offset size is not supported",
-            Error::UnsupportedFieldSize(_) => "The specified field size is not supported",
-            Error::MinimumInstructionLengthZero => {
-                "The minimum instruction length must not be zero."
-            }
-            Error::MaximumOperationsPerInstructionZero => {
-                "The maximum operations per instruction must not be zero."
-            }
-            Error::LineRangeZero => "The line range must not be zero.",
-            Error::OpcodeBaseZero => "The opcode base must not be zero.",
-            Error::BadUtf8 => "Found an invalid UTF-8 string.",
-            Error::NotCieId => "Expected to find the CIE ID, but found something else.",
-            Error::NotCiePointer => "Expected to find a CIE pointer, but found the CIE ID instead.",
-            Error::NotFdePointer => {
-                "Expected to find an FDE pointer, but found a CIE pointer instead."
-            }
-            Error::BadBranchTarget(_) => "Invalid branch target in DWARF expression",
-            Error::InvalidPushObjectAddress => {
-                "DW_OP_push_object_address used but no object address given"
-            }
-            Error::NotEnoughStackItems => "Not enough items on stack when evaluating expression",
-            Error::TooManyIterations => "Too many iterations to evaluate DWARF expression",
-            Error::InvalidExpression(_) => "Invalid opcode in DWARF expression",
-            Error::UnsupportedEvaluation => "Unsupported operation when evaluating expression",
-            Error::InvalidPiece => {
-                "DWARF expression has piece followed by non-piece expression at end"
-            }
-            Error::InvalidExpressionTerminator(_) => "Expected DW_OP_piece or DW_OP_bit_piece",
-            Error::DivisionByZero => "Division or modulus by zero when evaluating expression",
-            Error::TypeMismatch => "Type mismatch when evaluating expression",
-            Error::IntegralTypeRequired => "Integral type expected when evaluating expression",
-            Error::UnsupportedTypeOperation => {
-                "An expression operation used types that are not supported"
-            }
-            Error::InvalidShiftExpression => {
-                "The shift value in an expression must be a non-negative integer."
-            }
-            Error::InvalidDerefSize(_) => {
-                "The size of a deref expression must not be larger than the size of an address."
-            }
-            Error::UnknownCallFrameInstruction(_) => "An unknown DW_CFA_* instruction",
-            Error::InvalidAddressRange => {
-                "The end of an address range must not be before the beginning."
-            }
-            Error::AddressOverflow => "An address calculation overflowed.",
-            Error::CfiInstructionInInvalidContext => {
-                "Encountered a call frame instruction in a context in which it is not valid."
-            }
-            Error::PopWithEmptyStack => {
-                "When evaluating call frame instructions, found a `DW_CFA_restore_state` stack pop \
-                 instruction, but the stack was empty, and had nothing to pop."
-            }
-            Error::NoUnwindInfoForAddress => "Do not have unwind info for the given address.",
-            Error::UnsupportedOffset => {
-                "An offset value was larger than the maximum supported value."
-            }
-            Error::UnknownPointerEncoding(_) => {
-                "The given pointer encoding is either unknown or invalid."
-            }
-            Error::NoEntryAtGivenOffset => "Did not find an entry at the given offset.",
-            Error::OffsetOutOfBounds => "The given offset is out of bounds.",
-            Error::UnknownAugmentation => "Found an unknown CFI augmentation.",
-            Error::UnsupportedPointerEncoding => {
-                "We do not support the given pointer encoding yet."
-            }
-            Error::UnsupportedRegister(_) => "Registers larger than `u16` are not supported.",
-            Error::TooManyRegisterRules => {
-                "The CFI program defined more register rules than we have storage for."
-            }
-            Error::StackFull => {
-                "Attempted to push onto the CFI stack, but it was already at full capacity."
-            }
-            Error::VariableLengthSearchTable => {
-                "The `.eh_frame_hdr` binary search table claims to be variable-length encoded, \
-                 which makes binary search impossible."
-            }
-            Error::UnsupportedUnitType => "The `DW_UT_*` value for this unit is not supported yet",
-            Error::UnsupportedAddressIndex => "Ranges involving AddressIndex are not supported yet",
-            Error::UnsupportedSegmentSize => "Nonzero segment size not supported yet",
-            Error::MissingUnitDie => {
-                "A compilation unit or type unit is missing its top level DIE."
-            }
-            Error::UnsupportedAttributeForm => "A DIE attribute used an unsupported form.",
-            Error::MissingFileEntryFormatPath => "Missing DW_LNCT_path in file entry format.",
-            Error::ExpectedStringAttributeValue => {
-                "Expected an attribute value to be a string form."
-            }
-            Error::InvalidImplicitConst => "DW_FORM_implicit_const used in an invalid context.",
-            Error::InvalidIndexSectionCount => "Invalid section count in `.dwp` index.",
-            Error::InvalidIndexSlotCount => "Invalid slot count in `.dwp` index.",
-            Error::InvalidIndexRow => "Invalid hash row in `.dwp` index.",
-            Error::UnknownIndexSection(_) => "Unknown section type in `.dwp` index.",
-            Error::UnknownIndexSectionV2(_) => "Unknown section type in version 2 `.dwp` index.",
-            Error::InvalidMacinfoType(_) => "Invalid macinfo type in `.debug_macinfo`.",
-            Error::InvalidMacroType(_) => "Invalid macro type in `.debug_macro`.",
-            Error::UnsupportedOpcodeOperandsTable => {
-                "The optional `opcode_operands_table` in `.debug_macro` is currently not supported."
-            }
-        }
-    }
+    pub fn description(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -708,14 +708,14 @@ pub trait Section<R>: From<R> {
 }
 
 impl Register {
-    pub(crate) fn from_u64(x: u64) -> Result<Register> {
-        let y = x as u16;
-        if u64::from(y) == x {
-            Ok(Register(y))
-        } else {
-            Err(Error::UnsupportedRegister(x))
-        }
-    }
+    pub(crate) fn from_u64(x: u64) -> Result<Register> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

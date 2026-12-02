@@ -1,4 +1,4 @@
-use crate::DecodeError;
+use crate::{proto, DecodeError};
 use libp2p_identity::SigningError;
 use libp2p_identity::{Keypair, PublicKey};
 use quick_protobuf::{BytesReader, Writer};
@@ -108,6 +108,7 @@ impl SignedEnvelope {
 }
 }
 
+fn signature_payload(domain_separation: String, payload_type: &[u8], payload: &[u8]) -> Vec<u8> { unreachable!() 
 
 
 
@@ -136,8 +137,7 @@ impl SignedEnvelope {
 
 
 
-
-
+}
 
 /// Errors that occur whilst decoding a [`SignedEnvelope`] from its byte representation.
 #[derive(thiserror::Error, Debug)]

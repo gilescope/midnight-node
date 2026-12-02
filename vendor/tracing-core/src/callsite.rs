@@ -586,33 +586,33 @@ mod dispatchers {
             Self(())
         }
 
-        pub(super) fn rebuilder(&self) -> Rebuilder<'_> {
-            Rebuilder(None)
-        }
+        pub(super) fn rebuilder(&self) -> Rebuilder<'_> { unreachable!() 
+
+}
 
         pub(super) fn register_dispatch<'dispatch>(
             &self,
             dispatch: &'dispatch dispatcher::Dispatch,
-        ) -> Rebuilder<'dispatch> {
-            // nop; on no_std, there can only ever be one dispatcher
-            Rebuilder(Some(dispatch))
-        }
+        ) -> Rebuilder<'dispatch> { unreachable!() 
+
+
+}
     }
 
     impl Rebuilder<'_> {
         #[inline]
-        pub(super) fn for_each(&self, mut f: impl FnMut(&dispatcher::Dispatch)) {
-            if let Some(dispatch) = self.0 {
-                // we are rebuilding the interest cache because a new dispatcher
-                // is about to be set. on `no_std`, this should only happen
-                // once, because the new dispatcher will be the global default.
-                f(dispatch)
-            } else {
-                // otherwise, we are rebuilding the cache because the subscriber
-                // configuration changed, so use the global default.
-                // on no_std, there can only ever be one dispatcher
-                dispatcher::get_default(f)
-            }
-        }
+        pub(super) fn for_each(&self, mut f: impl FnMut(&dispatcher::Dispatch)) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }

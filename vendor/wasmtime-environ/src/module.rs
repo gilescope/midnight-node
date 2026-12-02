@@ -95,12 +95,12 @@ impl Default for MemoryInitialization {
 impl MemoryInitialization {
     /// Returns whether this initialization is of the form
     /// `MemoryInitialization::Segmented`.
-    pub fn is_segmented(&self) -> bool {
-        match self {
-            MemoryInitialization::Segmented(_) => true,
-            _ => false,
-        }
-    }
+    pub fn is_segmented(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Performs the memory initialization steps for this set of initializers.
     ///
@@ -408,9 +408,9 @@ impl Module {
 
     /// Test whether the given function index is for an imported function.
     #[inline]
-    pub fn is_imported_function(&self, index: FuncIndex) -> bool {
-        index.index() < self.num_imported_funcs
-    }
+    pub fn is_imported_function(&self, index: FuncIndex) -> bool { unreachable!() 
+
+}
 
     /// Convert a `DefinedTableIndex` into a `TableIndex`.
     #[inline]
@@ -459,24 +459,24 @@ impl Module {
     /// Convert a `DefinedMemoryIndex` into an `OwnedMemoryIndex`. Returns None
     /// if the index is an imported memory.
     #[inline]
-    pub fn owned_memory_index(&self, memory: DefinedMemoryIndex) -> OwnedMemoryIndex {
-        assert!(
-            memory.index() < self.memories.len(),
-            "non-shared memory must have an owned index"
-        );
+    pub fn owned_memory_index(&self, memory: DefinedMemoryIndex) -> OwnedMemoryIndex { unreachable!() 
 
-        // Once we know that the memory index is not greater than the number of
-        // plans, we can iterate through the plans up to the memory index and
-        // count how many are not shared (i.e., owned).
-        let owned_memory_index = self
-            .memories
-            .iter()
-            .skip(self.num_imported_memories)
-            .take(memory.index())
-            .filter(|(_, mp)| !mp.shared)
-            .count();
-        OwnedMemoryIndex::new(owned_memory_index)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Test whether the given memory index is for an imported memory.
     #[inline]
@@ -561,21 +561,21 @@ impl Module {
     }
 
     /// Appends a new tag to this module with the given type information.
-    pub fn push_tag(&mut self, signature: impl Into<EngineOrModuleTypeIndex>) -> TagIndex {
-        let signature = signature.into();
-        self.tags.push(Tag { signature })
-    }
+    pub fn push_tag(&mut self, signature: impl Into<EngineOrModuleTypeIndex>) -> TagIndex { unreachable!() 
+
+
+}
 
     /// Appends a new function to this module with the given type information,
     /// used for functions that either don't escape or aren't certain whether
     /// they escape yet.
-    pub fn push_function(&mut self, signature: impl Into<EngineOrModuleTypeIndex>) -> FuncIndex {
-        let signature = signature.into();
-        self.functions.push(FunctionType {
-            signature,
-            func_ref: FuncRefIndex::reserved_value(),
-        })
-    }
+    pub fn push_function(&mut self, signature: impl Into<EngineOrModuleTypeIndex>) -> FuncIndex { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns an iterator over all of the defined function indices in this
     /// module.
@@ -741,9 +741,9 @@ impl FunctionType {
     /// Returns whether this function's type is one that "escapes" the current
     /// module, meaning that the function is exported, used in `ref.func`, used
     /// in a table, etc.
-    pub fn is_escaping(&self) -> bool {
-        !self.func_ref.is_reserved_value()
-    }
+    pub fn is_escaping(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Index into the funcref table within a VMContext for a function.

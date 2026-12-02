@@ -41,9 +41,9 @@ where
     /// # let read_debug_abbrev_section_somehow = || &buf;
     /// let debug_abbrev = DebugAbbrev::new(read_debug_abbrev_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(debug_abbrev_section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(debug_abbrev_section, endian))
-    }
+    pub fn new(debug_abbrev_section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugAbbrev<R> {

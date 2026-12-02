@@ -30,35 +30,35 @@ pub mod util {
     }
 
     #[inline]
-    fn is_alphabetic(c: char) -> bool {
-        if super::UNICODE_VERSION_U8 == char::UNICODE_VERSION {
-            c.is_alphabetic()
-        } else {
-            match c {
-                'a' ..= 'z' | 'A' ..= 'Z' => true,
-                c if c > '\x7f' => super::derived_property::Alphabetic(c),
-                _ => false,
-            }
-        }
-    }
+    fn is_alphabetic(c: char) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_numeric(c: char) -> bool {
-        if super::UNICODE_VERSION_U8 == char::UNICODE_VERSION {
-            c.is_numeric()
-        } else {
-            match c {
-                '0' ..= '9' => true,
-                c if c > '\x7f' => super::general_category::N(c),
-                _ => false,
-            }
-        }
-    }
+    fn is_numeric(c: char) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn is_alphanumeric(c: char) -> bool {
-        is_alphabetic(c) || is_numeric(c)
-    }
+    pub fn is_alphanumeric(c: char) -> bool { unreachable!() 
+
+}
 }
 
 pub mod general_category {
@@ -112,9 +112,9 @@ pub mod general_category {
     ];
 
     #[inline]
-    pub fn N(c: char) -> bool {
-        super::util::bsearch_range_table(c, N_table)
-    }
+    pub fn N(c: char) -> bool { unreachable!() 
+
+}
 
 }
 
@@ -357,9 +357,9 @@ pub mod derived_property {
     ];
 
     #[inline]
-    pub fn Alphabetic(c: char) -> bool {
-        super::util::bsearch_range_table(c, Alphabetic_table)
-    }
+    pub fn Alphabetic(c: char) -> bool { unreachable!() 
+
+}
 
     const InCB_Extend_table: &[(char, char)] = &[
         ('\u{300}', '\u{36f}'), ('\u{483}', '\u{489}'), ('\u{591}', '\u{5bd}'), ('\u{5bf}',
@@ -1359,47 +1359,47 @@ pub mod word {
         WC_ZWJ,
     }
 
-    fn bsearch_range_value_table(c: char, r: &[(char, char, WordCat)], default_lower: u32, default_upper: u32) -> (u32, u32, WordCat) {
-        use core::cmp::Ordering::{Equal, Less, Greater};
-        match r.binary_search_by(|&(lo, hi, _)| {
-            if lo <= c && c <= hi { Equal }
-            else if hi < c { Less }
-            else { Greater }
-        }) {
-            Ok(idx) => {
-                let (lower, upper, cat) = r[idx];
-                (lower as u32, upper as u32, cat)
-            }
-            Err(idx) => {
-                (
-                    if idx > 0 { r[idx-1].1 as u32 + 1 } else { default_lower },
-                    r.get(idx).map(|c|c.0 as u32 - 1).unwrap_or(default_upper),
-                    WC_Any,
-                )
-            }
-        }
-    }
+    fn bsearch_range_value_table(c: char, r: &[(char, char, WordCat)], default_lower: u32, default_upper: u32) -> (u32, u32, WordCat) { unreachable!() 
 
-    pub fn word_category(c: char) -> (u32, u32, WordCat) {
-        // Perform a quick O(1) lookup in a precomputed table to determine
-        // the slice of the range table to search in.
-        let lookup_interval = 0x80;
-        let idx = (c as u32 / lookup_interval) as usize;
-        let range = word_cat_lookup.get(idx..(idx + 2)).map_or(
-          // If the `idx` is outside of the precomputed table - use the slice
-          // starting from the last covered index in the precomputed table and
-          // ending with the length of the range table.
-          1097..1100,
-          |r| (r[0] as usize)..((r[1] + 1) as usize)
-        );
 
-        // Compute pessimistic default lower and upper bounds on the category.
-        // If character doesn't map to any range and there is no adjacent range
-        // in the table slice - these bounds has to apply.
-        let lower = idx as u32 * lookup_interval;
-        let upper = lower + lookup_interval - 1;
-        bsearch_range_value_table(c, &word_cat_table[range], lower, upper)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn word_category(c: char) -> (u32, u32, WordCat) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     const word_cat_lookup: &[u16] = &[
         0, 14, 23, 23, 23, 23, 25, 31, 37, 37, 39, 44, 56, 67, 79, 83, 93, 104, 111, 121, 143, 162,
@@ -1960,47 +1960,47 @@ pub mod emoji {
         EC_Extended_Pictographic,
     }
 
-    fn bsearch_range_value_table(c: char, r: &[(char, char, EmojiCat)], default_lower: u32, default_upper: u32) -> (u32, u32, EmojiCat) {
-        use core::cmp::Ordering::{Equal, Less, Greater};
-        match r.binary_search_by(|&(lo, hi, _)| {
-            if lo <= c && c <= hi { Equal }
-            else if hi < c { Less }
-            else { Greater }
-        }) {
-            Ok(idx) => {
-                let (lower, upper, cat) = r[idx];
-                (lower as u32, upper as u32, cat)
-            }
-            Err(idx) => {
-                (
-                    if idx > 0 { r[idx-1].1 as u32 + 1 } else { default_lower },
-                    r.get(idx).map(|c|c.0 as u32 - 1).unwrap_or(default_upper),
-                    EC_Any,
-                )
-            }
-        }
-    }
+    fn bsearch_range_value_table(c: char, r: &[(char, char, EmojiCat)], default_lower: u32, default_upper: u32) -> (u32, u32, EmojiCat) { unreachable!() 
 
-    pub fn emoji_category(c: char) -> (u32, u32, EmojiCat) {
-        // Perform a quick O(1) lookup in a precomputed table to determine
-        // the slice of the range table to search in.
-        let lookup_interval = 0x80;
-        let idx = (c as u32 / lookup_interval) as usize;
-        let range = emoji_cat_lookup.get(idx..(idx + 2)).map_or(
-          // If the `idx` is outside of the precomputed table - use the slice
-          // starting from the last covered index in the precomputed table and
-          // ending with the length of the range table.
-          155..156,
-          |r| (r[0] as usize)..((r[1] + 1) as usize)
-        );
 
-        // Compute pessimistic default lower and upper bounds on the category.
-        // If character doesn't map to any range and there is no adjacent range
-        // in the table slice - these bounds has to apply.
-        let lower = idx as u32 * lookup_interval;
-        let upper = lower + lookup_interval - 1;
-        bsearch_range_value_table(c, &emoji_cat_table[range], lower, upper)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn emoji_category(c: char) -> (u32, u32, EmojiCat) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     const emoji_cat_lookup: &[u8] = &[
         0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
@@ -2178,47 +2178,47 @@ pub mod sentence {
         SC_Upper,
     }
 
-    fn bsearch_range_value_table(c: char, r: &[(char, char, SentenceCat)], default_lower: u32, default_upper: u32) -> (u32, u32, SentenceCat) {
-        use core::cmp::Ordering::{Equal, Less, Greater};
-        match r.binary_search_by(|&(lo, hi, _)| {
-            if lo <= c && c <= hi { Equal }
-            else if hi < c { Less }
-            else { Greater }
-        }) {
-            Ok(idx) => {
-                let (lower, upper, cat) = r[idx];
-                (lower as u32, upper as u32, cat)
-            }
-            Err(idx) => {
-                (
-                    if idx > 0 { r[idx-1].1 as u32 + 1 } else { default_lower },
-                    r.get(idx).map(|c|c.0 as u32 - 1).unwrap_or(default_upper),
-                    SC_Any,
-                )
-            }
-        }
-    }
+    fn bsearch_range_value_table(c: char, r: &[(char, char, SentenceCat)], default_lower: u32, default_upper: u32) -> (u32, u32, SentenceCat) { unreachable!() 
 
-    pub fn sentence_category(c: char) -> (u32, u32, SentenceCat) {
-        // Perform a quick O(1) lookup in a precomputed table to determine
-        // the slice of the range table to search in.
-        let lookup_interval = 0x80;
-        let idx = (c as u32 / lookup_interval) as usize;
-        let range = sentence_cat_lookup.get(idx..(idx + 2)).map_or(
-          // If the `idx` is outside of the precomputed table - use the slice
-          // starting from the last covered index in the precomputed table and
-          // ending with the length of the range table.
-          2484..2495,
-          |r| (r[0] as usize)..((r[1] + 1) as usize)
-        );
 
-        // Compute pessimistic default lower and upper bounds on the category.
-        // If character doesn't map to any range and there is no adjacent range
-        // in the table slice - these bounds has to apply.
-        let lower = idx as u32 * lookup_interval;
-        let upper = lower + lookup_interval - 1;
-        bsearch_range_value_table(c, &sentence_cat_table[range], lower, upper)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn sentence_category(c: char) -> (u32, u32, SentenceCat) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     const sentence_cat_lookup: &[u16] = &[
         0, 19, 31, 154, 247, 314, 323, 334, 376, 410, 529, 580, 589, 600, 613, 619, 630, 644, 651,

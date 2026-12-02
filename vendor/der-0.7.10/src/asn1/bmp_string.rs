@@ -18,55 +18,55 @@ pub struct BmpString {
 
 impl BmpString {
     /// Create a new [`BmpString`] from its UCS-2 encoding.
-    pub fn from_ucs2(bytes: impl Into<Box<[u8]>>) -> Result<Self> {
-        let bytes = bytes.into();
+    pub fn from_ucs2(bytes: impl Into<Box<[u8]>>) -> Result<Self> { unreachable!() 
 
-        if bytes.len() % 2 != 0 {
-            return Err(Tag::BmpString.length_error());
-        }
 
-        let ret = Self {
-            bytes: bytes.try_into()?,
-        };
 
-        for maybe_char in char::decode_utf16(ret.codepoints()) {
-            match maybe_char {
-                // All surrogates paired and character is in the Basic Multilingual Plane
-                Ok(c) if (c as u64) < u64::from(u16::MAX) => (),
-                // Unpaired surrogates or characters outside Basic Multilingual Plane
-                _ => return Err(Tag::BmpString.value_error()),
-            }
-        }
 
-        Ok(ret)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new [`BmpString`] from a UTF-8 string.
-    pub fn from_utf8(utf8: &str) -> Result<Self> {
-        let capacity = utf8
-            .len()
-            .checked_mul(2)
-            .ok_or_else(|| Tag::BmpString.length_error())?;
+    pub fn from_utf8(utf8: &str) -> Result<Self> { unreachable!() 
 
-        let mut bytes = Vec::with_capacity(capacity);
 
-        for code_point in utf8.encode_utf16() {
-            bytes.extend(code_point.to_be_bytes());
-        }
 
-        Self::from_ucs2(bytes)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Borrow the encoded UCS-2 as bytes.
-    pub fn as_bytes(&self) -> &[u8] {
-        self.bytes.as_ref()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Obtain the inner bytes.
     #[inline]
-    pub fn into_bytes(self) -> Box<[u8]> {
-        self.bytes.into()
-    }
+    pub fn into_bytes(self) -> Box<[u8]> { unreachable!() 
+
+}
 
     /// Get an iterator over characters in the string.
     pub fn chars(&self) -> impl Iterator<Item = char> + '_ {
@@ -84,25 +84,25 @@ impl BmpString {
 }
 
 impl AsRef<[u8]> for BmpString {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<'a> DecodeValue<'a> for BmpString {
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        Self::from_ucs2(reader.read_vec(header.length)?)
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl EncodeValue for BmpString {
-    fn value_len(&self) -> Result<Length> {
-        Ok(self.bytes.len())
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        writer.write(self.as_bytes())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl FixedTag for BmpString {
@@ -112,24 +112,24 @@ impl FixedTag for BmpString {
 impl FromStr for BmpString {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self> {
-        Self::from_utf8(s)
-    }
+    fn from_str(s: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for BmpString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "BmpString(\"{}\")", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for BmpString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for c in self.chars() {
-            write!(f, "{}", c)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

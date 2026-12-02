@@ -35,9 +35,9 @@ impl<St: Stream> Peekable<St> {
 
     /// Produces a future which retrieves a reference to the next item
     /// in the stream, or `None` if the underlying stream terminates.
-    pub fn peek(self: Pin<&mut Self>) -> Peek<'_, St> {
-        Peek { inner: Some(self) }
-    }
+    pub fn peek(self: Pin<&mut Self>) -> Peek<'_, St> { unreachable!() 
+
+}
 
     /// Peek retrieves a reference to the next item in the stream.
     ///
@@ -85,27 +85,27 @@ impl<St: Stream> Peekable<St> {
     /// assert_eq!(stream.collect::<Vec<_>>().await, vec![5, 3]);
     /// # });
     /// ```
-    pub fn peek_mut(self: Pin<&mut Self>) -> PeekMut<'_, St> {
-        PeekMut { inner: Some(self) }
-    }
+    pub fn peek_mut(self: Pin<&mut Self>) -> PeekMut<'_, St> { unreachable!() 
+
+}
 
     /// Peek retrieves a mutable reference to the next item in the stream.
     pub fn poll_peek_mut(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<&mut St::Item>> {
-        let mut this = self.project();
+    ) -> Poll<Option<&mut St::Item>> { unreachable!() 
 
-        Poll::Ready(loop {
-            if this.peeked.is_some() {
-                break this.peeked.as_mut();
-            } else if let Some(item) = ready!(this.stream.as_mut().poll_next(cx)) {
-                *this.peeked = Some(item);
-            } else {
-                break None;
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a future which will consume and return the next value of this
     /// stream if a condition is true.
@@ -155,9 +155,9 @@ impl<St: Stream> Peekable<St> {
     pub fn next_if<F>(self: Pin<&mut Self>, func: F) -> NextIf<'_, St, F>
     where
         F: FnOnce(&St::Item) -> bool,
-    {
-        NextIf { inner: Some((self, func)) }
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a future which will consume and return the next item if it is
     /// equal to `expected`.
@@ -187,17 +187,17 @@ impl<St: Stream> Peekable<St> {
     where
         T: ?Sized,
         St::Item: PartialEq<T>,
-    {
-        NextIfEq {
-            inner: NextIf { inner: Some((self, NextIfEqFn { expected, _next: PhantomData })) },
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<St: Stream> FusedStream for Peekable<St> {
-    fn is_terminated(&self) -> bool {
-        self.peeked.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<S: Stream> Stream for Peekable<S> {
@@ -211,16 +211,16 @@ impl<S: Stream> Stream for Peekable<S> {
         this.stream.poll_next(cx)
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let peek_len = usize::from(self.peeked.is_some());
-        let (lower, upper) = self.stream.size_hint();
-        let lower = lower.saturating_add(peek_len);
-        let upper = match upper {
-            Some(x) => x.checked_add(peek_len),
-            None => None,
-        };
-        (lower, upper)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream
@@ -247,15 +247,15 @@ where
     St: Stream + fmt::Debug,
     St::Item: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Peek").field("inner", &self.inner).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<St: Stream> FusedFuture for Peek<'_, St> {
-    fn is_terminated(&self) -> bool {
-        self.inner.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, St> Future for Peek<'a, St>
@@ -264,16 +264,16 @@ where
 {
     type Output = Option<&'a St::Item>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let inner = self.project().inner;
-        if let Some(peekable) = inner {
-            ready!(peekable.as_mut().poll_peek(cx));
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-            inner.take().unwrap().poll_peek(cx)
-        } else {
-            panic!("Peek polled after completion")
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -289,15 +289,15 @@ where
     St: Stream + fmt::Debug,
     St::Item: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("PeekMut").field("inner", &self.inner).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<St: Stream> FusedFuture for PeekMut<'_, St> {
-    fn is_terminated(&self) -> bool {
-        self.inner.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, St> Future for PeekMut<'a, St>
@@ -306,16 +306,16 @@ where
 {
     type Output = Option<&'a mut St::Item>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let inner = self.project().inner;
-        if let Some(peekable) = inner {
-            ready!(peekable.as_mut().poll_peek_mut(cx));
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-            inner.take().unwrap().poll_peek_mut(cx)
-        } else {
-            panic!("PeekMut polled after completion")
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -331,9 +331,9 @@ where
     St: Stream + fmt::Debug,
     St::Item: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("NextIf").field("inner", &self.inner.as_ref().map(|(s, _f)| s)).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[allow(single_use_lifetimes)] // https://github.com/rust-lang/rust/issues/55058
@@ -342,9 +342,9 @@ where
     St: Stream,
     F: for<'a> FnOnce1<&'a St::Item, Output = bool>,
 {
-    fn is_terminated(&self) -> bool {
-        self.inner.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[allow(single_use_lifetimes)] // https://github.com/rust-lang/rust/issues/55058
@@ -355,26 +355,26 @@ where
 {
     type Output = Option<St::Item>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let inner = self.project().inner;
-        if let Some((peekable, _)) = inner {
-            let res = ready!(peekable.as_mut().poll_next(cx));
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-            let (peekable, func) = inner.take().unwrap();
-            match res {
-                Some(ref matched) if func.call_once(matched) => Poll::Ready(res),
-                other => {
-                    let peekable = peekable.project();
-                    // Since we called `self.next()`, we consumed `self.peeked`.
-                    assert!(peekable.peeked.is_none());
-                    *peekable.peeked = other;
-                    Poll::Ready(None)
-                }
-            }
-        } else {
-            panic!("NextIf polled after completion")
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -392,11 +392,11 @@ where
     St::Item: fmt::Debug,
     T: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("NextIfEq")
-            .field("inner", &self.inner.inner.as_ref().map(|(s, _f)| s))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<St, T> FusedFuture for NextIfEq<'_, St, T>
@@ -405,9 +405,9 @@ where
     T: ?Sized,
     St::Item: PartialEq<T>,
 {
-    fn is_terminated(&self) -> bool {
-        self.inner.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, T> Future for NextIfEq<'_, St, T>
@@ -418,9 +418,9 @@ where
 {
     type Output = Option<St::Item>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.project().inner.poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 struct NextIfEqFn<'a, T: ?Sized, Item> {
@@ -435,7 +435,7 @@ where
 {
     type Output = bool;
 
-    fn call_once(self, next: &Item) -> Self::Output {
-        next == self.expected
-    }
+    fn call_once(self, next: &Item) -> Self::Output { unreachable!() 
+
+}
 }

@@ -57,14 +57,14 @@ impl<'a> ErrorObject<'a> {
 	}
 
 	/// Return the message
-	pub fn message(&self) -> &str {
-		self.message.borrow()
-	}
+	pub fn message(&self) -> &str { unreachable!() 
+
+}
 
 	/// Return the data associated with this error, if any
-	pub fn data(&self) -> Option<&RawValue> {
-		self.data.as_ref().map(|d| d.borrow())
-	}
+	pub fn data(&self) -> Option<&RawValue> { unreachable!() 
+
+}
 
 	/// Create a new `ErrorObjectOwned` with optional data.
 	pub fn owned<S: Serialize>(code: i32, message: impl Into<String>, data: Option<S>) -> ErrorObject<'static> {

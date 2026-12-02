@@ -58,14 +58,14 @@ pub(crate) struct SubscriptionLagged(Arc<RwLock<bool>>);
 
 impl SubscriptionLagged {
 	/// Create a new [`SubscriptionLagged`].
-	pub(crate) fn new() -> Self {
-		Self(Arc::new(RwLock::new(false)))
-	}
+	pub(crate) fn new() -> Self { unreachable!() 
+
+}
 
 	/// A message has been missed.
-	pub(crate) fn set_lagged(&self) {
-		*self.0.write().expect("RwLock not poised; qed") = true;
-	}
+	pub(crate) fn set_lagged(&self) { unreachable!() 
+
+}
 
 	/// Check whether the subscription has missed a message.
 	pub(crate) fn has_lagged(&self) -> bool { unreachable!() 
@@ -283,14 +283,14 @@ impl<Notif> std::marker::Unpin for Subscription<Notif> {}
 
 impl<Notif> Subscription<Notif> {
 	/// Create a new subscription.
-	fn new(to_back: mpsc::Sender<FrontToBack>, rx: SubscriptionReceiver, kind: SubscriptionKind) -> Self {
-		Self { to_back, rx, kind: Some(kind), marker: PhantomData, is_closed: false }
-	}
+	fn new(to_back: mpsc::Sender<FrontToBack>, rx: SubscriptionReceiver, kind: SubscriptionKind) -> Self { unreachable!() 
+
+}
 
 	/// Return the subscription type and, if applicable, ID.
-	pub fn kind(&self) -> &SubscriptionKind {
-		self.kind.as_ref().expect("only None after unsubscribe; qed")
-	}
+	pub fn kind(&self) -> &SubscriptionKind { unreachable!() 
+
+}
 
 	/// Unsubscribe and consume the subscription.
 	pub async fn unsubscribe(mut self) -> Result<(), Error> { unreachable!() 
@@ -423,33 +423,33 @@ where
 	Notif: DeserializeOwned,
 {
 	type Item = Result<Notif, serde_json::Error>;
-	fn poll_next(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> task::Poll<Option<Self::Item>> {
-		let res = match futures_util::ready!(self.rx.poll_next_unpin(cx)) {
-			Some(v) => Some(serde_json::from_value::<Notif>(v).map_err(Into::into)),
-			None => {
-				self.is_closed = true;
-				None
-			}
-		};
+	fn poll_next(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> task::Poll<Option<Self::Item>> { unreachable!() 
 
-		Poll::Ready(res)
-	}
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Notif> Drop for Subscription<Notif> {
-	fn drop(&mut self) {
-		// We can't actually guarantee that this goes through. If the background task is busy, then
-		// the channel's buffer will be full.
-		// However, when a notification arrives, the background task will realize that the channel
-		// to the `Callback` has been closed.
+	fn drop(&mut self) { unreachable!() 
 
-		let msg = match self.kind.take() {
-			Some(SubscriptionKind::Method(notif)) => FrontToBack::UnregisterNotification(notif),
-			Some(SubscriptionKind::Subscription(sub_id)) => FrontToBack::SubscriptionClosed(sub_id),
-			None => return,
-		};
-		let _ = self.to_back.try_send(msg);
-	}
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -463,14 +463,14 @@ pub struct RequestIdManager {
 
 impl RequestIdManager {
 	/// Create a new `RequestIdGuard` with the provided concurrency limit.
-	pub fn new(id_kind: IdKind) -> Self {
-		Self { current_id: CurrentId::new(), id_kind }
-	}
+	pub fn new(id_kind: IdKind) -> Self { unreachable!() 
+
+}
 
 	/// Attempts to get the next request ID.
-	pub fn next_request_id(&self) -> Id<'static> {
-		self.id_kind.into_id(self.current_id.next())
-	}
+	pub fn next_request_id(&self) -> Id<'static> { unreachable!() 
+
+}
 
 	/// Get a handle to the `IdKind`.
 	pub fn as_id_kind(&self) -> IdKind { unreachable!() 
@@ -489,28 +489,28 @@ pub enum IdKind {
 
 impl IdKind {
 	/// Generate an `Id` from number.
-	pub fn into_id(self, id: u64) -> Id<'static> {
-		match self {
-			IdKind::Number => Id::Number(id),
-			IdKind::String => Id::Str(format!("{id}").into()),
-		}
-	}
+	pub fn into_id(self, id: u64) -> Id<'static> { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug)]
 struct CurrentId(AtomicUsize);
 
 impl CurrentId {
-	fn new() -> Self {
-		CurrentId(AtomicUsize::new(0))
-	}
+	fn new() -> Self { unreachable!() 
 
-	fn next(&self) -> u64 {
-		self.0
-			.fetch_add(1, Ordering::Relaxed)
-			.try_into()
-			.expect("usize -> u64 infallible, there are no CPUs > 64 bits; qed")
-	}
+}
+
+	fn next(&self) -> u64 { unreachable!() 
+
+
+
+
+}
 }
 
 /// Generate a range of IDs to be used in a batch request.
@@ -617,16 +617,16 @@ pub(crate) struct SubscriptionSender {
 }
 
 impl SubscriptionSender {
-	fn send(&self, msg: JsonValue) -> Result<(), TrySubscriptionSendError> {
-		match self.inner.try_send(msg) {
-			Ok(_) => Ok(()),
-			Err(TrySendError::Closed(_)) => Err(TrySubscriptionSendError::Closed),
-			Err(TrySendError::Full(m)) => {
-				self.lagged.set_lagged();
-				Err(TrySubscriptionSendError::TooSlow(m))
-			}
-		}
-	}
+	fn send(&self, msg: JsonValue) -> Result<(), TrySubscriptionSendError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -638,15 +638,15 @@ pub(crate) struct SubscriptionReceiver {
 impl Stream for SubscriptionReceiver {
 	type Item = JsonValue;
 
-	fn poll_next(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> task::Poll<Option<Self::Item>> {
-		self.inner.poll_recv(cx)
-	}
+	fn poll_next(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> task::Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
-fn subscription_channel(max_buf_size: usize) -> (SubscriptionSender, SubscriptionReceiver) {
-	let (tx, rx) = mpsc::channel(max_buf_size);
-	let lagged_tx = SubscriptionLagged::new();
-	let lagged_rx = lagged_tx.clone();
+fn subscription_channel(max_buf_size: usize) -> (SubscriptionSender, SubscriptionReceiver) { unreachable!() 
 
-	(SubscriptionSender { inner: tx, lagged: lagged_tx }, SubscriptionReceiver { inner: rx, lagged: lagged_rx })
+
+
+
+
 }

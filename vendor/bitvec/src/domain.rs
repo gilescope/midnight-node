@@ -375,22 +375,22 @@ where
 	///
 	/// A `Domain` description of the raw memory governed by `bits`.
 	pub(crate) fn new(bits: Reference<'a, M, BitSlice<T, O>>) -> Self
-	where BitSpan<M, T, O>: From<Reference<'a, M, BitSlice<T, O>>> {
-		let bitspan = bits.conv::<BitSpan<M, T, O>>();
-		let (head, elts, tail) =
-			(bitspan.head(), bitspan.elements(), bitspan.tail());
-		let base = bitspan.address();
-		let (min, max) = (BitIdx::<T::Mem>::MIN, BitEnd::<T::Mem>::MAX);
-		let ctor = match (head, elts, tail) {
-			(_, 0, _) => Self::empty,
-			(h, _, t) if h == min && t == max => Self::spanning,
-			(_, _, t) if t == max => Self::partial_head,
-			(h, ..) if h == min => Self::partial_tail,
-			(_, 1, _) => Self::minor,
-			_ => Self::major,
-		};
-		ctor(base, elts, head, tail)
-	}
+	where BitSpan<M, T, O>: From<Reference<'a, M, BitSlice<T, O>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Produces the canonical empty `Domain`.
 	#[inline]
@@ -399,9 +399,9 @@ where
 		_: usize,
 		_: BitIdx<T::Mem>,
 		_: BitEnd<T::Mem>,
-	) -> Self {
-		Default::default()
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Produces a `Domain::Region` that contains both `head` and `tail` partial
 	/// elements as well as a `body` slice (which may be empty).
@@ -411,21 +411,21 @@ where
 		elts: usize,
 		head: BitIdx<T::Mem>,
 		tail: BitEnd<T::Mem>,
-	) -> Self {
-		let h_elem = addr;
-		let t_elem = unsafe { addr.add(elts - 1) };
-		let body = unsafe {
-			Address::<M, [T::Unalias]>::from_raw_parts(
-				addr.add(1).cast::<T::Unalias>(),
-				elts - 2,
-			)
-		};
-		Self::Region {
-			head: Some(PartialElement::new(h_elem, head, None)),
-			body,
-			tail: Some(PartialElement::new(t_elem, None, tail)),
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Produces a `Domain::Enclave`.
 	#[inline]
@@ -434,10 +434,10 @@ where
 		_: usize,
 		head: BitIdx<T::Mem>,
 		tail: BitEnd<T::Mem>,
-	) -> Self {
-		let elem = addr;
-		Self::Enclave(PartialElement::new(elem, head, tail))
-	}
+	) -> Self { unreachable!() 
+
+
+}
 
 	/// Produces a `Domain::Region` with a partial `head` and a `body`, but no
 	/// `tail`.
@@ -447,20 +447,20 @@ where
 		elts: usize,
 		head: BitIdx<T::Mem>,
 		_: BitEnd<T::Mem>,
-	) -> Self {
-		let elem = addr;
-		let body = unsafe {
-			Address::<M, [T::Unalias]>::from_raw_parts(
-				addr.add(1).cast::<T::Unalias>(),
-				elts - 1,
-			)
-		};
-		Self::Region {
-			head: Some(PartialElement::new(elem, head, None)),
-			body,
-			tail: None,
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Produces a `Domain::Region` with a partial `tail` and a `body`, but no
 	/// `head`.
@@ -470,20 +470,20 @@ where
 		elts: usize,
 		_: BitIdx<T::Mem>,
 		tail: BitEnd<T::Mem>,
-	) -> Self {
-		let elem = unsafe { addr.add(elts - 1) };
-		let body = unsafe {
-			Address::<M, [T::Unalias]>::from_raw_parts(
-				addr.cast::<T::Unalias>(),
-				elts - 1,
-			)
-		};
-		Self::Region {
-			head: None,
-			body,
-			tail: Some(PartialElement::new(elem, None, tail)),
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Produces a `Domain::Region` with neither `head` nor `tail`, but only a
 	/// `body`.
@@ -493,18 +493,18 @@ where
 		elts: usize,
 		_: BitIdx<T::Mem>,
 		_: BitEnd<T::Mem>,
-	) -> Self {
-		Self::Region {
-			head: None,
-			body: unsafe {
-				<Address<M, [T::Unalias]> as SliceReferential>::from_raw_parts(
-					addr.cast::<T::Unalias>(),
-					elts,
-				)
-			},
-			tail: None,
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, M, T, O> Default for Domain<'a, M, T, O>
@@ -517,13 +517,13 @@ where
 	Reference<'a, M, [T::Unalias]>: Default,
 {
 	#[inline]
-	fn default() -> Self {
-		Self::Region {
-			head: None,
-			body: Reference::<M, [T::Unalias]>::default(),
-			tail: None,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, M, T, O> Debug for Domain<'a, M, T, O>
@@ -731,20 +731,20 @@ where
 		elem: Address<M, T>,
 		head: impl Into<Option<BitIdx<T::Mem>>>,
 		tail: impl Into<Option<BitEnd<T::Mem>>>,
-	) -> Self {
-		let (head, tail) = (
-			head.into().unwrap_or(BitIdx::MIN),
-			tail.into().unwrap_or(BitEnd::MAX),
-		);
-		Self {
-			elem,
-			mask: O::mask(head, tail),
-			head,
-			tail,
-			_ord: PhantomData,
-			_ref: PhantomData,
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Fetches the value stored through `self` and masks away extra bits.
 	///
@@ -753,26 +753,26 @@ where
 	/// A bit-map containing any bits set to `1` in the governed bits. All other
 	/// bits are cleared to `0`.
 	#[inline]
-	pub fn load_value(&self) -> T::Mem {
-		self.elem
-			.pipe(|addr| unsafe { &*addr.to_const() })
-			.load_value()
-			& self.mask.into_inner()
-	}
+	pub fn load_value(&self) -> T::Mem { unreachable!() 
+
+
+
+
+}
 
 	/// Gets the starting index of the live bits in the element.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn head(&self) -> BitIdx<T::Mem> {
-		self.head
-	}
+	pub fn head(&self) -> BitIdx<T::Mem> { unreachable!() 
+
+}
 
 	/// Gets the ending index of the live bits in the element.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn tail(&self) -> BitEnd<T::Mem> {
-		self.tail
-	}
+	pub fn tail(&self) -> BitEnd<T::Mem> { unreachable!() 
+
+}
 
 	/// Gets the semantic head and tail indices that constrain which bits of the
 	/// referent element may be accessed.
@@ -824,12 +824,12 @@ where
 	///
 	/// The previous value of the governed bits.
 	#[inline]
-	pub fn store_value(&mut self, value: T::Mem) -> T::Mem {
-		let this = self.access();
-		let prev = this.clear_bits(self.mask);
-		this.set_bits(self.mask & value);
-		prev & self.mask.into_inner()
-	}
+	pub fn store_value(&mut self, value: T::Mem) -> T::Mem { unreachable!() 
+
+
+
+
+}
 
 	/// Inverts the value of each bit governed by the partial-element.
 	///
@@ -867,9 +867,9 @@ where
 	/// Produces a reference capable of tolerating other handles viewing the
 	/// same *memory element*.
 	#[inline]
-	fn access(&self) -> &T::Access {
-		unsafe { &*self.elem.to_const().cast::<T::Access>() }
-	}
+	fn access(&self) -> &T::Access { unreachable!() 
+
+}
 }
 
 impl<'a, M, T, O> PartialElement<'a, M, T, O>

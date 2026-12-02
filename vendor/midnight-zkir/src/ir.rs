@@ -77,9 +77,9 @@ impl Zkir for IrSource {
     fn check(
         &self,
         preimage: &ProofPreimage,
-    ) -> std::result::Result<Vec<Option<usize>>, transient_crypto::proofs::ProvingError> {
-        Ok(self.preprocess(preimage)?.pi_skips)
-    }
+    ) -> std::result::Result<Vec<Option<usize>>, transient_crypto::proofs::ProvingError> { unreachable!() 
+
+}
 
     async fn prove(
         &self,
@@ -87,22 +87,22 @@ impl Zkir for IrSource {
         params: &impl ParamsProverProvider,
         pk: ProverKey<Self>,
         preimage: &ProofPreimage,
-    ) -> Result<(Proof, Vec<Fr>, Vec<Option<usize>>), ProvingError> {
-        use midnight_zk_stdlib::prove;
+    ) -> Result<(Proof, Vec<Fr>, Vec<Option<usize>>), ProvingError> { unreachable!() 
 
-        let params_k = params.get_params(pk.init()?.k()).await?;
-        let preproc = self.preprocess(preimage)?;
-        let pis = preproc.pis.clone();
-        let pi_skips = preproc.pi_skips.clone();
 
-        let pk = pk
-            .init()
-            .map_err(|_| anyhow::anyhow!("Could not init pk"))?;
 
-        let proof = prove::<_, TranscriptHash>(params_k.as_ref(), &pk, self, &pis, preproc, rng)?;
 
-        Ok((Proof(proof), pis.into_iter().map(Fr).collect(), pi_skips))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn k(&self) -> u8 { unreachable!() 
 
@@ -132,22 +132,22 @@ impl Zkir for IrSource {
 
 }
 
-    fn load_ir_from_tagged(reader: impl Read + std::io::Seek) -> std::io::Result<Self> {
-        serialize::tagged_deserialize(reader)
-    }
+    fn load_ir_from_tagged(reader: impl Read + std::io::Seek) -> std::io::Result<Self> { unreachable!() 
+
+}
 
     fn load_prover_key_from_tagged(
         reader: impl Read + std::io::Seek,
-    ) -> std::io::Result<ProverKey<Self>> {
-        serialize::tagged_deserialize(reader)
-    }
+    ) -> std::io::Result<ProverKey<Self>> { unreachable!() 
 
-    fn read_raw_pk(reader: impl Read) -> std::io::Result<Self::ProverKey> {
-        midnight_zk_stdlib::MidnightPK::<Self>::read(
-            &mut { reader },
-            midnight_proofs::utils::SerdeFormat::RawBytesUnchecked,
-        )
-    }
+}
+
+    fn read_raw_pk(reader: impl Read) -> std::io::Result<Self::ProverKey> { unreachable!() 
+
+
+
+
+}
 
     fn write_raw_pk(writer: impl std::io::Write, pk: &Self::ProverKey) -> std::io::Result<()> { unreachable!() 
 
@@ -286,61 +286,61 @@ impl Serializable for Operand {
 }
 
 impl Deserializable for Operand {
-    fn deserialize(source: &mut impl Read, _max_depth: u32) -> Result<Self, io::Error> {
-        // Read the variant tag
-        let variant_tag = <u8 as Deserializable>::deserialize(source, _max_depth)?;
+    fn deserialize(source: &mut impl Read, _max_depth: u32) -> Result<Self, io::Error> { unreachable!() 
 
-        match variant_tag {
-            0 => {
-                // Variable variant
-                let id = <Identifier as Deserializable>::deserialize(source, _max_depth)?;
-                Ok(Operand::Variable(id))
-            }
-            1 => {
-                // Immediate variant
-                let s: String = Deserializable::deserialize(source, _max_depth)?;
 
-                // Parse the hex string
-                let mut repr = s.as_bytes();
-                let negate = if !repr.is_empty() && repr[0] == b'-' {
-                    repr = &repr[1..];
-                    true
-                } else {
-                    false
-                };
 
-                if !repr.starts_with(b"0x") && !repr.starts_with(b"0X") {
-                    return Err(io::Error::new(
-                        io::ErrorKind::InvalidData,
-                        format!("Expected hex immediate to start with '0x', got: {}", s),
-                    ));
-                }
 
-                let hex_str = &repr[2..];
-                if hex_str.is_empty() {
-                    return Err(io::Error::new(
-                        io::ErrorKind::InvalidData,
-                        "Invalid operand format: hex immediate must have at least one digit after '0x'",
-                    ));
-                }
 
-                let bytes = const_hex::decode(hex_str)
-                    .map_err(|e| {
-                        std::io::Error::new(std::io::ErrorKind::InvalidData, e.to_string())
-                    })?
-                    .into_iter()
-                    .collect::<Vec<_>>();
-                let field = Fr::from_le_bytes(&bytes).ok_or_else(|| {
-                    io::Error::new(io::ErrorKind::InvalidData, "Out of range for field element")
-                })?;
-                Ok(Operand::Immediate(if negate { -field } else { field }))
-            }
-            _ => Err(io::Error::new(
-                io::ErrorKind::InvalidData,
-                format!("Invalid Operand variant tag: {}", variant_tag),
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Tagged for Operand {

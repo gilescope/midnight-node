@@ -136,15 +136,15 @@ impl ConnectorBuilder<WantsTlsConfig> {
     pub fn with_provider_and_native_roots(
         self,
         provider: impl Into<Arc<CryptoProvider>>,
-    ) -> std::io::Result<ConnectorBuilder<WantsSchemes>> {
-        Ok(self.with_tls_config(
-            ClientConfig::builder_with_provider(provider.into())
-                .with_safe_default_protocol_versions()
-                .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?
-                .with_native_roots()?
-                .with_no_client_auth(),
-        ))
-    }
+    ) -> std::io::Result<ConnectorBuilder<WantsSchemes>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Shorthand for using rustls' default crypto provider and its
     /// safe defaults.
@@ -167,14 +167,14 @@ impl ConnectorBuilder<WantsTlsConfig> {
     pub fn with_provider_and_webpki_roots(
         self,
         provider: impl Into<Arc<CryptoProvider>>,
-    ) -> Result<ConnectorBuilder<WantsSchemes>, rustls::Error> { unreachable!() 
-
-
-
-
-
-
-}
+    ) -> Result<ConnectorBuilder<WantsSchemes>, rustls::Error> {
+        Ok(self.with_tls_config(
+            ClientConfig::builder_with_provider(provider.into())
+                .with_safe_default_protocol_versions()?
+                .with_webpki_roots()
+                .with_no_client_auth(),
+        ))
+    }
 }
 
 impl Default for ConnectorBuilder<WantsTlsConfig> {
@@ -270,18 +270,18 @@ impl ConnectorBuilder<WantsProtocols1> {
     /// For now, this could enable both HTTP 1 and 2, depending on active features.
     /// In the future, other supported versions will be enabled as well.
     #[cfg(feature = "http2")]
-    pub fn enable_all_versions(mut self) -> ConnectorBuilder<WantsProtocols3> {
-        #[cfg(feature = "http1")]
-        let alpn_protocols = vec![b"h2".to_vec(), b"http/1.1".to_vec()];
-        #[cfg(not(feature = "http1"))]
-        let alpn_protocols = vec![b"h2".to_vec()];
+    pub fn enable_all_versions(mut self) -> ConnectorBuilder<WantsProtocols3> { unreachable!() 
 
-        self.0.tls_config.alpn_protocols = alpn_protocols;
-        ConnectorBuilder(WantsProtocols3 {
-            inner: self.0,
-            enable_http1: cfg!(feature = "http1"),
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Override server name for the TLS stack
     ///
@@ -386,12 +386,12 @@ impl ConnectorBuilder<WantsProtocols3> {
     }
 
     /// This wraps an arbitrary low-level connector into an [`HttpsConnector`]
-    pub fn wrap_connector<H>(self, conn: H) -> HttpsConnector<H> {
-        // If HTTP1 is disabled, we can set http2_only
-        // on the Client (a higher-level object that uses the connector)
-        // client.http2_only(!self.0.enable_http1);
-        self.0.inner.wrap_connector(conn)
-    }
+    pub fn wrap_connector<H>(self, conn: H) -> HttpsConnector<H> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

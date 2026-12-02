@@ -162,9 +162,9 @@ pub struct FunctionType {
 }
 
 impl Default for FunctionType {
-	fn default() -> Self {
-		FunctionType { form: 0x60, params: Vec::new(), results: Vec::new() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl FunctionType {
@@ -177,21 +177,21 @@ impl FunctionType {
 
 }
 	/// Parameters in the function signature.
-	pub fn params(&self) -> &[ValueType] {
-		&self.params
-	}
+	pub fn params(&self) -> &[ValueType] { unreachable!() 
+
+}
 	/// Mutable parameters in the function signature.
-	pub fn params_mut(&mut self) -> &mut Vec<ValueType> {
-		&mut self.params
-	}
+	pub fn params_mut(&mut self) -> &mut Vec<ValueType> { unreachable!() 
+
+}
 	/// Results in the function signature, if any.
-	pub fn results(&self) -> &[ValueType] {
-		&self.results
-	}
+	pub fn results(&self) -> &[ValueType] { unreachable!() 
+
+}
 	/// Mutable type in the function signature, if any.
-	pub fn results_mut(&mut self) -> &mut Vec<ValueType> {
-		&mut self.results
-	}
+	pub fn results_mut(&mut self) -> &mut Vec<ValueType> { unreachable!() 
+
+}
 }
 
 impl Deserialize for FunctionType {

@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.57.0"
 name = "num-conv"
 version = "0.2.1"
 authors = ["Jacob Pratt <jacob@jhpratt.dev>"]
-build = false
 include = [
     "src/**/*",
     "LICENSE-*",
@@ -53,5 +52,4 @@ rustdoc-args = ["--generate-link-to-definition"]
 
 [lib]
 name = "num_conv"
-path = "src/lib.rs"
 

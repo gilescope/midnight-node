@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "rusty-fork"
 version = "0.3.1"
 authors = ["Jason Lingle"]
-build = false
 exclude = [
     "/gen-readme.sh",
     "/readme-*.md",
@@ -45,7 +44,6 @@ timeout = ["wait-timeout"]
 
 [lib]
 name = "rusty_fork"
-path = "src/lib.rs"
 
 [dependencies.fnv]
 version = "1.0"

@@ -461,10 +461,10 @@ impl<T: AsyncRead + AsyncWrite + Unpin> Receiver<T> {
 
 impl<T: AsyncRead + AsyncWrite + Unpin> Sender<T> {
 	/// Send a text value over the websocket connection.
-	pub async fn send_text(&mut self, data: impl AsRef<str>) -> Result<(), Error> {
-		let mut header = Header::new(OpCode::Text);
-		self.send_frame(&mut header, &mut Storage::Shared(data.as_ref().as_bytes())).await
-	}
+	pub async fn send_text(&mut self, data: impl AsRef<str>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
 	/// Send a text value over the websocket connection.
 	///

@@ -62,30 +62,30 @@ impl DBOp {
 
 impl DBTransaction {
 	/// Create new transaction.
-	pub fn new() -> DBTransaction {
-		DBTransaction::with_capacity(256)
-	}
+	pub fn new() -> DBTransaction { unreachable!() 
+
+}
 
 	/// Create new transaction with capacity.
-	pub fn with_capacity(cap: usize) -> DBTransaction {
-		DBTransaction { ops: Vec::with_capacity(cap) }
-	}
+	pub fn with_capacity(cap: usize) -> DBTransaction { unreachable!() 
+
+}
 
 	/// Insert a key-value pair in the transaction. Any existing value will be overwritten upon write.
-	pub fn put(&mut self, col: u32, key: &[u8], value: &[u8]) {
-		self.ops
-			.push(DBOp::Insert { col, key: DBKey::from_slice(key), value: value.to_vec() })
-	}
+	pub fn put(&mut self, col: u32, key: &[u8], value: &[u8]) { unreachable!() 
+
+
+}
 
 	/// Insert a key-value pair in the transaction. Any existing value will be overwritten upon write.
-	pub fn put_vec(&mut self, col: u32, key: &[u8], value: Vec<u8>) {
-		self.ops.push(DBOp::Insert { col, key: DBKey::from_slice(key), value });
-	}
+	pub fn put_vec(&mut self, col: u32, key: &[u8], value: Vec<u8>) { unreachable!() 
+
+}
 
 	/// Delete value by key.
-	pub fn delete(&mut self, col: u32, key: &[u8]) {
-		self.ops.push(DBOp::Delete { col, key: DBKey::from_slice(key) });
-	}
+	pub fn delete(&mut self, col: u32, key: &[u8]) { unreachable!() 
+
+}
 
 	/// Delete all values with the given key prefix.
 	/// Using an empty prefix here will remove all keys
@@ -106,9 +106,9 @@ impl DBTransaction {
 /// implementation.
 pub trait KeyValueDB: Sync + Send {
 	/// Helper to create a new transaction.
-	fn transaction(&self) -> DBTransaction {
-		DBTransaction::new()
-	}
+	fn transaction(&self) -> DBTransaction { unreachable!() 
+
+}
 
 	/// Get a value by key.
 	fn get(&self, col: u32, key: &[u8]) -> io::Result<Option<DBValue>>;
@@ -136,36 +136,36 @@ pub trait KeyValueDB: Sync + Send {
 	/// default, empty statistics is returned. Also, not all kvdb implementations
 	/// can return every statistic or configured to do so (some statistics gathering
 	/// may impede the performance and might be off by default).
-	fn io_stats(&self, _kind: IoStatsKind) -> IoStats {
-		IoStats::empty()
-	}
+	fn io_stats(&self, _kind: IoStatsKind) -> IoStats { unreachable!() 
+
+}
 
 	/// Check for the existence of a value by key.
-	fn has_key(&self, col: u32, key: &[u8]) -> io::Result<bool> {
-		self.get(col, key).map(|opt| opt.is_some())
-	}
+	fn has_key(&self, col: u32, key: &[u8]) -> io::Result<bool> { unreachable!() 
+
+}
 
 	/// Check for the existence of a value by prefix.
-	fn has_prefix(&self, col: u32, prefix: &[u8]) -> io::Result<bool> {
-		self.get_by_prefix(col, prefix).map(|opt| opt.is_some())
-	}
+	fn has_prefix(&self, col: u32, prefix: &[u8]) -> io::Result<bool> { unreachable!() 
+
+}
 }
 
 /// For a given start prefix (inclusive), returns the correct end prefix (non-inclusive).
 /// This assumes the key bytes are ordered in lexicographical order.
 /// Since key length is not limited, for some case we return `None` because there is
 /// no bounded limit (every keys in the serie `[]`, `[255]`, `[255, 255]` ...).
-pub fn end_prefix(prefix: &[u8]) -> Option<Vec<u8>> {
-	let mut end_range = prefix.to_vec();
-	while let Some(0xff) = end_range.last() {
-		end_range.pop();
-	}
-	if let Some(byte) = end_range.last_mut() {
-		*byte += 1;
-		Some(end_range)
-	} else {
-		None
-	}
+pub fn end_prefix(prefix: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

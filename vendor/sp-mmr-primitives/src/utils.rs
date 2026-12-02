@@ -101,9 +101,9 @@ impl NodesUtils {
 	}
 
 	/// Translate a `LeafIndex` to its _leaf_ `NodeIndex`.
-	pub fn leaf_index_to_leaf_node_index(leaf_index: NodeIndex) -> LeafIndex {
-		helper::leaf_index_to_pos(leaf_index)
-	}
+	pub fn leaf_index_to_leaf_node_index(leaf_index: NodeIndex) -> LeafIndex { unreachable!() 
+
+}
 
 	/// Starting from any node position get position of rightmost leaf; this is the leaf
 	/// responsible for the addition of node `pos`.

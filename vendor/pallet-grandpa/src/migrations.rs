@@ -37,32 +37,32 @@ mod v5;
 /// done later on).
 pub struct CleanupSetIdSessionMap<T>(core::marker::PhantomData<T>);
 impl<T: Config> OnRuntimeUpgrade for CleanupSetIdSessionMap<T> {
-	fn on_runtime_upgrade() -> Weight {
-		// NOTE: since this migration will loop over all stale entries in the
-		// map we need to set some cutoff value, otherwise the migration might
-		// take too long to run. for scenarios where there are that many entries
-		// to cleanup a multiblock migration will be needed instead.
-		if CurrentSetId::<T>::get() > 25_000 {
-			log::warn!(
-				target: LOG_TARGET,
-				"CleanupSetIdSessionMap migration was aborted since there are too many entries to cleanup."
-			);
+	fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-			return T::DbWeight::get().reads(1);
-		}
 
-		cleanup_set_id_sesion_map::<T>()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn cleanup_set_id_sesion_map<T: Config>() -> Weight {
-	let until_set_id = CurrentSetId::<T>::get().saturating_sub(T::MaxSetIdSessionEntries::get());
+fn cleanup_set_id_sesion_map<T: Config>() -> Weight { unreachable!() 
 
-	for set_id in 0..=until_set_id {
-		SetIdSession::<T>::remove(set_id);
-	}
 
-	T::DbWeight::get()
-		.reads(1)
-		.saturating_add(T::DbWeight::get().writes(until_set_id + 1))
+
+
+
+
+
+
+
 }

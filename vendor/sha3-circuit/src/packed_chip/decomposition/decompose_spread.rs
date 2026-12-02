@@ -22,21 +22,21 @@ impl<F: PrimeField> PackedChip<F> {
         region: &mut Region<'_, F>,
         offset: usize,
         constants: &[F; NUM_LIMBS],
-    ) -> Result<[AssignedCell<F, F>; NUM_LIMBS], Error> {
-        constants
-            .iter()
-            .zip(self.config().decomposition_subconfig.dc_fixed_cols.iter())
-            .map(|(&coefficient, &col)| {
-                region.assign_fixed(
-                    || format!("assign lc coefficient at col {:?}", col),
-                    col,
-                    offset,
-                    || Value::known(coefficient),
-                )
-            })
-            .collect::<Result<Vec<_>, Error>>()
-            .map(|c| c.try_into().unwrap())
-    }
+    ) -> Result<[AssignedCell<F, F>; NUM_LIMBS], Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assigns constants *without enabling the lookup constraint*.
     /// The constraint is enabled during the spread rangecheck.
@@ -46,12 +46,12 @@ impl<F: PrimeField> PackedChip<F> {
         region: &mut Region<'_, F>,
         offset: usize,
         constants: &[F; NUM_LIMBS],
-    ) -> Result<[AssignedCell<F, F>; NUM_LIMBS], Error> {
-        // enable the linear combination constraint
-        self.config().decomposition_subconfig.q_dc.enable(region, offset)?;
-        // assign the constants
-        self.assign_dc_constants_helper(region, offset, constants)
-    }
+    ) -> Result<[AssignedCell<F, F>; NUM_LIMBS], Error> { unreachable!() 
+
+
+
+
+}
 
     /// Helper function that assigns *without constraining* an
     /// [`AssignedDecomposedSpread`] when given as input a u64 lane. The
@@ -68,82 +68,82 @@ impl<F: PrimeField> PackedChip<F> {
         offset: usize,
         value: &Value<u64>,
         rot: usize,
-    ) -> Result<AssignedDecomposedSpread<F>, Error> {
-        // get the needed values
-        // computes the limbs of the spread form of the value determined by the rotation
-        let decomposed = value.map(|v| DecomposedSpread::new(v, rot));
+    ) -> Result<AssignedDecomposedSpread<F>, Error> { unreachable!() 
 
-        let tags = limb_size_tags(rot).map(|t| F::from(t as u64));
 
-        // assign the tags for the rangecheck
-        tags.iter()
-            .enumerate()
-            .map(|(i, &tag)| {
-                region.assign_fixed(
-                    || format!("assign tag {} for rangecheck", NUM_FULL_LIMBS + i),
-                    self.config().decomposition_subconfig.tag_cols[i],
-                    offset,
-                    || Value::known(tag),
-                )
-            })
-            .collect::<Result<Vec<_>, _>>()?;
 
-        // assign the full-size limbs
-        let assigned_limbs = (0..NUM_FULL_LIMBS)
-            .map(|i| {
-                let limb = decomposed.clone().map(|d| d.full_limbs[i].clone());
-                region.assign_advice(
-                    || format!("assign spread limb {}", i),
-                    self.config().decomposition_subconfig.dc_advice_cols[i],
-                    offset,
-                    || limb.clone(),
-                )
-            })
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        // convert to an array. should never panic since we always get 4 elements
-        let _assigned_full_limbs: [AssignedSpreadBits<F>; NUM_FULL_LIMBS] =
-            assigned_limbs.try_into().unwrap();
 
-        // assign the lo limb
-        let _assigned_lo_limb = region.assign_advice(
-            || "assign lo limb",
-            self.config().decomposition_subconfig.dc_advice_cols[NUM_LIMBS - 3],
-            offset,
-            || decomposed.clone().map(|d| d.lo_limb),
-        )?;
 
-        // similarly assign the small limbs
-        let _assigned_small_limb_1 = region.assign_advice(
-            || "assign small limb 1",
-            self.config().decomposition_subconfig.dc_advice_cols[NUM_LIMBS - 2],
-            offset,
-            || decomposed.clone().map(|d| d.small_limb_1),
-        )?;
-        let _assigned_small_limb_2 = region.assign_advice(
-            || "assign small limb 2",
-            self.config().decomposition_subconfig.dc_advice_cols[NUM_LIMBS - 1],
-            offset,
-            || decomposed.clone().map(|d| d.small_limb_2),
-        )?;
 
-        // assign the result
-        let assigned_result = region.assign_advice(
-            || "assign decomosition result",
-            self.config().decomposition_subconfig.dc_result_col,
-            offset,
-            || decomposed.clone().map(|d| d.result),
-        )?;
 
-        Ok(AssignedDecomposedSpread {
-            _rot: rot,
-            assigned_result,
-            _assigned_full_limbs,
-            _assigned_lo_limb,
-            _assigned_small_limb_1,
-            _assigned_small_limb_2,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assigns limbs of a lane (u64) to be decomposed in spread form.
     /// The decomposition structure (limb sizes) is defined by the rotation.
@@ -162,12 +162,12 @@ impl<F: PrimeField> PackedChip<F> {
         offset: usize,
         value: &Value<u64>,
         rot: usize,
-    ) -> Result<AssignedDecomposedSpread<F>, Error> {
-        // enable spread lookup selector
-        self.config().decomposition_subconfig.q_assign_spread.enable(region, offset)?;
+    ) -> Result<AssignedDecomposedSpread<F>, Error> { unreachable!() 
 
-        self.assign_spread_limbs_helper(region, offset, value, rot)
-    }
+
+
+
+}
 
     /// Assigns a lane (u64) to be decomposed in spread form.
     /// The decomposition structure (limb sizes) is defined by the rotation.
@@ -181,15 +181,15 @@ impl<F: PrimeField> PackedChip<F> {
         offset: usize,
         value: &Value<u64>,
         rot: usize,
-    ) -> Result<AssignedDecomposedSpread<F>, Error> {
-        // assign lc coefficients
-        let constants = get_spread_limb_coefficients(rot, false);
-        self.assign_dc_constants(region, offset, &constants)?;
+    ) -> Result<AssignedDecomposedSpread<F>, Error> { unreachable!() 
 
-        // assign the spread limbs. The constraint selector for the lookup and
-        // the lc is enabled here
-        self.assign_spread_limbs(region, offset, value, rot)
-    }
+
+
+
+
+
+
+}
 
     /// Assigns the rotation of a decomposed lane (u64) on the next row.
     /// | tag_1 | tag_2 | res | limb_1 | ... | limb_6 | c_1  | ... | c_6  |
@@ -205,21 +205,21 @@ impl<F: PrimeField> PackedChip<F> {
         offset: usize,
         value: &Value<u64>,
         rot: usize,
-    ) -> Result<AssignedSpreadBits<F>, Error> {
-        // convert to spread
-        let value_spread = value.map(|v| SpreadBits::try_from_u64(v, 64).unwrap());
+    ) -> Result<AssignedSpreadBits<F>, Error> { unreachable!() 
 
-        // enable the linear combination constraint
-        self.config().decomposition_subconfig.q_rotate_next.enable(region, offset)?;
-        // assign the constants
-        let constants = get_spread_limb_coefficients(rot, true);
-        self.assign_dc_constants_helper(region, offset + 1, &constants)?;
 
-        region.assign_advice(
-            || "assign decomosition result on next row",
-            self.config().decomposition_subconfig.dc_result_col,
-            offset + 1,
-            || value_spread.clone().map(|v| v.rotate_right(rot)),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

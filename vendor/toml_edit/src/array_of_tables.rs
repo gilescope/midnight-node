@@ -49,14 +49,14 @@ impl ArrayOfTables {
 
 impl ArrayOfTables {
     /// Returns an iterator over tables.
-    pub fn iter(&self) -> ArrayOfTablesIter<'_> {
-        Box::new(self.values.iter().filter_map(Item::as_table))
-    }
+    pub fn iter(&self) -> ArrayOfTablesIter<'_> { unreachable!() 
+
+}
 
     /// Returns an iterator over tables.
-    pub fn iter_mut(&mut self) -> ArrayOfTablesIterMut<'_> {
-        Box::new(self.values.iter_mut().filter_map(Item::as_table_mut))
-    }
+    pub fn iter_mut(&mut self) -> ArrayOfTablesIterMut<'_> { unreachable!() 
+
+}
 
     /// Returns the length of the underlying Vec.
     /// To get the actual number of items use `a.iter().count()`.
@@ -70,14 +70,14 @@ impl ArrayOfTables {
     }
 
     /// Removes all the tables.
-    pub fn clear(&mut self) {
-        self.values.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns an optional reference to the table.
-    pub fn get(&self, index: usize) -> Option<&Table> {
-        self.values.get(index).and_then(Item::as_table)
-    }
+    pub fn get(&self, index: usize) -> Option<&Table> { unreachable!() 
+
+}
 
     /// Returns an optional mutable reference to the table.
     pub fn get_mut(&mut self, index: usize) -> Option<&mut Table> {
@@ -95,9 +95,9 @@ impl ArrayOfTables {
     /// # Panics
     ///
     /// Panics if `index > len`.
-    pub fn insert(&mut self, index: usize, table: Table) {
-        self.values.insert(index, Item::Table(table));
-    }
+    pub fn insert(&mut self, index: usize, table: Table) { unreachable!() 
+
+}
 
     /// Replaces a table at the given index within the array, returning the old table.
     ///
@@ -115,20 +115,20 @@ impl ArrayOfTables {
     ///
     /// arr.replace(0, Table::from_iter([("name", value("banana"))]));
     /// ```
-    pub fn replace(&mut self, index: usize, table: Table) -> Table {
-        match std::mem::replace(&mut self.values[index], Item::Table(table)) {
-            Item::Table(old) => old,
-            x => panic!("non-table item {x:?} in an array of tables"),
-        }
-    }
+    pub fn replace(&mut self, index: usize, table: Table) -> Table { unreachable!() 
+
+
+
+
+}
 
     /// Removes a table with the given index.
-    pub fn remove(&mut self, index: usize) -> Table {
-        self.values
-            .remove(index)
-            .into_table()
-            .expect("cannot have any other item in an array-of-tables")
-    }
+    pub fn remove(&mut self, index: usize) -> Table { unreachable!() 
+
+
+
+
+}
 
     /// Retains only the elements specified by the `keep` predicate.
     ///
@@ -139,10 +139,10 @@ impl ArrayOfTables {
     pub fn retain<F>(&mut self, mut keep: F)
     where
         F: FnMut(&Table) -> bool,
-    {
-        self.values
-            .retain(|item| item.as_table().map(&mut keep).unwrap_or(false));
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// An iterator type over [`ArrayOfTables`]'s [`Table`]s
@@ -153,53 +153,53 @@ pub type ArrayOfTablesIterMut<'a> = Box<dyn Iterator<Item = &'a mut Table> + 'a>
 pub type ArrayOfTablesIntoIter = Box<dyn Iterator<Item = Table>>;
 
 impl Extend<Table> for ArrayOfTables {
-    fn extend<T: IntoIterator<Item = Table>>(&mut self, iter: T) {
-        for value in iter {
-            self.push(value);
-        }
-    }
+    fn extend<T: IntoIterator<Item = Table>>(&mut self, iter: T) { unreachable!() 
+
+
+
+}
 }
 
 impl FromIterator<Table> for ArrayOfTables {
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = Table>,
-    {
-        let v = iter.into_iter().map(Item::Table);
-        Self {
-            values: v.collect(),
-            span: None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl IntoIterator for ArrayOfTables {
     type Item = Table;
     type IntoIter = ArrayOfTablesIntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        Box::new(
-            self.values
-                .into_iter()
-                .filter(|v| v.is_table())
-                .map(|v| v.into_table().unwrap()),
-        )
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'s> IntoIterator for &'s ArrayOfTables {
     type Item = &'s Table;
     type IntoIter = ArrayOfTablesIter<'s>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "display")]
 impl std::fmt::Display for ArrayOfTables {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        // HACK: Without the header, we don't really have a proper way of printing this
-        self.clone().into_array().fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+}
 }

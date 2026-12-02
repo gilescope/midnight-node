@@ -153,9 +153,9 @@ impl TryFromHex for Vec<u8> {
 	fn try_from_hex<H>(hex: H) -> Result<Self>
 	where
 		H: AsRef<[u8]>,
-	{
-		hex2bytes(hex)
-	}
+	{ unreachable!() 
+
+}
 }
 
 /// Convert the given type to hex.
@@ -287,9 +287,9 @@ impl_array_hex! {
 	[u8; 512],
 }
 impl Hex for &[u8] {
-	fn hex(self, prefix: &str) -> String {
-		bytes2hex(prefix, self)
-	}
+	fn hex(self, prefix: &str) -> String { unreachable!() 
+
+}
 }
 
 /// The main error of array-bytes.
@@ -324,8 +324,8 @@ pub enum Error {
 pub fn slice2array<T, const N: usize>(slice: &[T]) -> Result<[T; N]>
 where
 	T: Copy,
-{
-	slice.try_into().map_err(|_| Error::MismatchedLength { expect: N })
+{ unreachable!() 
+
 }
 
 /// Just like [`slice2array`] but without the checking.
@@ -337,8 +337,8 @@ where
 pub fn slice2array_unchecked<T, const N: usize>(slice: &[T]) -> [T; N]
 where
 	T: Copy,
-{
-	slice2array(slice).unwrap()
+{ unreachable!() 
+
 }
 
 /// `&[T]` to `&[T; N]`.
@@ -350,8 +350,8 @@ where
 pub fn slice2array_ref<T, const N: usize>(slice: &[T]) -> Result<&[T; N]>
 where
 	T: Copy,
-{
-	slice.try_into().map_err(|_| Error::MismatchedLength { expect: N })
+{ unreachable!() 
+
 }
 
 /// Just like [`slice2array_ref`] but without the checking.
@@ -363,8 +363,8 @@ where
 pub fn slice2array_ref_unchecked<T, const N: usize>(slice: &[T]) -> &[T; N]
 where
 	T: Copy,
-{
-	slice2array_ref(slice).unwrap()
+{ unreachable!() 
+
 }
 
 /// Prefixes the given element to the given array/slice/vector to make it a fixed-size array of
@@ -388,20 +388,20 @@ pub fn prefix_with<A, T, const N: usize>(any: A, element: T) -> [T; N]
 where
 	A: AsRef<[T]>,
 	T: Copy,
-{
-	let a = any.as_ref();
+{ unreachable!() 
 
-	match a.len().cmp(&N) {
-		Ordering::Equal => slice2array_unchecked(a),
-		Ordering::Greater => slice2array_unchecked(&a[..N]),
-		Ordering::Less => {
-			let mut padded = [element; N];
 
-			padded[N - a.len()..].copy_from_slice(a);
 
-			padded
-		},
-	}
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Suffixes the given element to the given array/slice/vector to make it a fixed-size array of
@@ -425,20 +425,20 @@ pub fn suffix_with<A, T, const N: usize>(any: A, element: T) -> [T; N]
 where
 	A: AsRef<[T]>,
 	T: Copy,
-{
-	let a = any.as_ref();
+{ unreachable!() 
 
-	match a.len().cmp(&N) {
-		Ordering::Equal => slice2array_unchecked(a),
-		Ordering::Greater => slice2array_unchecked(&a[..N]),
-		Ordering::Less => {
-			let mut padded = [element; N];
 
-			padded[..a.len()].copy_from_slice(a);
 
-			padded
-		},
-	}
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Convert `&[T]` to a type directly.
@@ -462,8 +462,8 @@ pub fn slice_n_into<T, V, const N: usize>(slice: &[T]) -> Result<V>
 where
 	T: Copy,
 	V: From<[T; N]>,
-{
-	Ok(slice2array(slice)?.into())
+{ unreachable!() 
+
 }
 
 /// Just like [`slice_n_into`] but without the checking.
@@ -487,8 +487,8 @@ pub fn slice_n_into_unchecked<T, V, const N: usize>(slice: &[T]) -> V
 where
 	T: Copy,
 	V: From<[T; N]>,
-{
-	slice2array_unchecked(slice).into()
+{ unreachable!() 
+
 }
 
 /// [`Vec<T>`] to `[T; N]`.
@@ -497,8 +497,8 @@ where
 /// ```
 /// assert_eq!(array_bytes::vec2array::<_, 8>(vec![0; 8]), Ok([0; 8]));
 /// ```
-pub fn vec2array<T, const N: usize>(vec: Vec<T>) -> Result<[T; N]> {
-	vec.try_into().map_err(|_| Error::MismatchedLength { expect: N })
+pub fn vec2array<T, const N: usize>(vec: Vec<T>) -> Result<[T; N]> { unreachable!() 
+
 }
 
 /// Just like [`vec2array`] but without the checking.
@@ -507,8 +507,8 @@ pub fn vec2array<T, const N: usize>(vec: Vec<T>) -> Result<[T; N]> {
 /// ```
 /// assert_eq!(array_bytes::vec2array_unchecked::<_, 8>(vec![0; 8]), [0; 8]);
 /// ```
-pub fn vec2array_unchecked<T, const N: usize>(vec: Vec<T>) -> [T; N] {
-	vec2array(vec).unwrap()
+pub fn vec2array_unchecked<T, const N: usize>(vec: Vec<T>) -> [T; N] { unreachable!() 
+
 }
 
 /// Convert [`Vec<T>`] to a type directly.
@@ -532,8 +532,8 @@ pub fn vec2array_unchecked<T, const N: usize>(vec: Vec<T>) -> [T; N] {
 pub fn vec_n_into<T, V, const N: usize>(vec: Vec<T>) -> Result<V>
 where
 	V: From<[T; N]>,
-{
-	Ok(vec2array(vec)?.into())
+{ unreachable!() 
+
 }
 
 /// Just like [`vec_n_into`] but without the checking.
@@ -556,8 +556,8 @@ where
 pub fn vec_n_into_unchecked<T, V, const N: usize>(vec: Vec<T>) -> V
 where
 	V: From<[T; N]>,
-{
-	vec2array_unchecked(vec).into()
+{ unreachable!() 
+
 }
 
 /// Convert hex bytes to hex string.
@@ -571,17 +571,17 @@ where
 /// 	Ok("0x4c6f7665204a616e6520466f7265766572"),
 /// );
 /// ```
-pub fn hex_bytes2hex_str(bytes: &[u8]) -> Result<&str> {
-	for (i, byte) in bytes.iter().enumerate().skip(if bytes.starts_with(b"0x") { 2 } else { 0 }) {
-		if !is_hex_ascii(byte) {
-			Err(Error::InvalidCharacter { character: *byte as _, index: i })?;
-		}
-	}
+pub fn hex_bytes2hex_str(bytes: &[u8]) -> Result<&str> { unreachable!() 
 
-	Ok(
-		// Validated in previous step, never fails here; qed.
-		unsafe { str::from_utf8_unchecked(bytes) },
-	)
+
+
+
+
+
+
+
+
+
 }
 
 /// Just like [`hex_bytes2hex_str`] but without the checking.
@@ -598,8 +598,8 @@ pub fn hex_bytes2hex_str(bytes: &[u8]) -> Result<&str> {
 /// 	);
 /// }
 /// ```
-pub unsafe fn hex_bytes2hex_str_unchecked(bytes: &[u8]) -> &str {
-	str::from_utf8_unchecked(bytes)
+pub unsafe fn hex_bytes2hex_str_unchecked(bytes: &[u8]) -> &str { unreachable!() 
+
 }
 
 /// `AsRef<[u8]>` to [`String`].
@@ -639,8 +639,8 @@ where
 pub fn hex2array<H, const N: usize>(hex: H) -> Result<[u8; N]>
 where
 	H: AsRef<[u8]>,
-{
-	vec2array(hex2bytes(hex.as_ref())?)
+{ unreachable!() 
+
 }
 
 /// Just like [`hex2array`] but without the checking.
@@ -655,8 +655,8 @@ where
 pub fn hex2array_unchecked<H, const N: usize>(hex: H) -> [u8; N]
 where
 	H: AsRef<[u8]>,
-{
-	hex2bytes_unchecked(hex).try_into().unwrap()
+{ unreachable!() 
+
 }
 
 /// `AsRef<[u8]>` to [`Vec<u8>`].
@@ -703,10 +703,10 @@ where
 pub fn hex2bytes_unchecked<H>(hex: H) -> Vec<u8>
 where
 	H: AsRef<[u8]>,
-{
-	let hex = strip_0x(hex.as_ref());
+{ unreachable!() 
 
-	(0..hex.len()).step_by(2).map(|i| hex2byte_unchecked(&hex[i], &hex[i + 1])).collect()
+
+
 }
 
 /// `AsRef<[u8]>` to `&[u8]`.
@@ -731,24 +731,24 @@ where
 pub fn hex2slice<H>(hex: H, slice: &mut [u8]) -> Result<&[u8]>
 where
 	H: AsRef<[u8]>,
-{
-	let hex = strip_0x(hex.as_ref());
+{ unreachable!() 
 
-	if hex.len() % 2 != 0 {
-		Err(Error::InvalidLength)?;
-	}
 
-	let expected_len = hex.len() >> 1;
 
-	if expected_len != slice.len() {
-		Err(Error::MismatchedLength { expect: expected_len })?;
-	}
 
-	for (byte, i) in slice.iter_mut().zip((0..hex.len()).step_by(2)) {
-		*byte = hex2byte((&hex[i], i), (&hex[i + 1], i + 1))?;
-	}
 
-	Ok(slice)
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Just like [`hex2slice`] but without checking.
@@ -766,15 +766,15 @@ where
 pub fn hex2slice_unchecked<H>(hex: H, slice: &mut [u8]) -> &[u8]
 where
 	H: AsRef<[u8]>,
-{
-	let hex = strip_0x(hex.as_ref());
+{ unreachable!() 
 
-	slice
-		.iter_mut()
-		.zip((0..hex.len()).step_by(2))
-		.for_each(|(byte, i)| *byte = hex2byte_unchecked(&hex[i], &hex[i + 1]));
 
-	slice
+
+
+
+
+
+
 }
 
 /// Try to convert `AsRef<[u8]>` to `T` directly, where `T: From<Vec<u8>>`.
@@ -798,8 +798,8 @@ pub fn hex_into<H, T>(hex: H) -> Result<T>
 where
 	H: AsRef<[u8]>,
 	T: From<Vec<u8>>,
-{
-	Ok(hex2bytes(hex.as_ref())?.into())
+{ unreachable!() 
+
 }
 
 /// Just like [`hex_into`] but without the checking.
@@ -823,8 +823,8 @@ pub fn hex_into_unchecked<H, T>(hex: H) -> T
 where
 	H: AsRef<[u8]>,
 	T: From<Vec<u8>>,
-{
-	hex2bytes_unchecked(hex).into()
+{ unreachable!() 
+
 }
 
 /// Try to convert `AsRef<[u8]>` to `T` directly, where `T: From<[u8; N]>`.
@@ -848,8 +848,8 @@ pub fn hex_n_into<H, T, const N: usize>(hex: H) -> Result<T>
 where
 	H: AsRef<[u8]>,
 	T: From<[u8; N]>,
-{
-	Ok(hex2array(hex)?.into())
+{ unreachable!() 
+
 }
 
 /// Just like [`hex_n_into`] but without the checking.
@@ -873,8 +873,8 @@ pub fn hex_n_into_unchecked<H, T, const N: usize>(hex: H) -> T
 where
 	H: AsRef<[u8]>,
 	T: From<[u8; N]>,
-{
-	hex2array_unchecked(hex).into()
+{ unreachable!() 
+
 }
 
 /// Deserialize hex to `T`, where `T: From<Vec<u8>>`.
@@ -910,8 +910,8 @@ pub fn hex_deserialize_into<'de, D, T>(hex: D) -> CoreResult<T, D::Error>
 where
 	D: Deserializer<'de>,
 	T: From<Vec<u8>>,
-{
-	Ok(hex2bytes_unchecked(<&str>::deserialize(hex)?).into())
+{ unreachable!() 
+
 }
 
 /// Deserialize hex to `T`, where `T: From<[u8; N]>`.
@@ -947,8 +947,8 @@ pub fn hex_deserialize_n_into<'de, D, T, const N: usize>(hex: D) -> CoreResult<T
 where
 	D: Deserializer<'de>,
 	T: From<[u8; N]>,
-{
-	Ok(hex2array_unchecked(<&str>::deserialize(hex)?).into())
+{ unreachable!() 
+
 }
 
 /// Deserialize hex to any Rust primitive num types.
@@ -987,10 +987,10 @@ pub fn de_hex2num<'de, D, T>(hex: D) -> CoreResult<T, D::Error>
 where
 	D: Deserializer<'de>,
 	T: TryFromHex,
-{
-	let hex = <&str>::deserialize(hex)?;
+{ unreachable!() 
 
-	T::try_from_hex(hex).map_err(|_| D::Error::custom(alloc::format!("Invalid hex str `{}`", hex)))
+
+
 }
 
 /// Deserialize hex to [`Vec<u8>`].
@@ -1019,10 +1019,10 @@ where
 pub fn de_hex2bytes<'de, D>(hex: D) -> CoreResult<Vec<u8>, D::Error>
 where
 	D: Deserializer<'de>,
-{
-	let hex = <&str>::deserialize(hex)?;
+{ unreachable!() 
 
-	hex2bytes(hex).map_err(|_| D::Error::custom(alloc::format!("Invalid hex str `{}`", hex)))
+
+
 }
 
 fn strip_0x(hex: &[u8]) -> &[u8] {
@@ -1033,11 +1033,11 @@ fn strip_0x(hex: &[u8]) -> &[u8] {
 	}
 }
 
-fn is_hex_ascii(byte: &u8) -> bool {
-	// Convert to lowercase.
-	let byte = byte | 0b10_0000;
+fn is_hex_ascii(byte: &u8) -> bool { unreachable!() 
 
-	matches!(byte, b'0'..=b'9' | b'a'..=b'f')
+
+
+
 }
 
 fn hex_ascii2digit(hex_ascii: &u8) -> Option<u8> {
@@ -1060,6 +1060,6 @@ fn hex2byte(hex_ascii_1: (&u8, usize), hex_ascii_2: (&u8, usize)) -> Result<u8> 
 	Ok(byte)
 }
 
-fn hex2byte_unchecked(hex_ascii_1: &u8, hex_ascii_2: &u8) -> u8 {
-	hex_ascii2digit(hex_ascii_1).unwrap() << 4 | hex_ascii2digit(hex_ascii_2).unwrap()
+fn hex2byte_unchecked(hex_ascii_1: &u8, hex_ascii_2: &u8) -> u8 { unreachable!() 
+
 }

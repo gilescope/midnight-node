@@ -80,41 +80,41 @@ pub struct Imbalance<
 impl<B: Balance, OnDrop: HandleImbalanceDrop<B>, OppositeOnDrop: HandleImbalanceDrop<B>> Drop
 	for Imbalance<B, OnDrop, OppositeOnDrop>
 {
-	fn drop(&mut self) {
-		if !self.amount.is_zero() {
-			OnDrop::handle(self.amount)
-		}
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 impl<B: Balance, OnDrop: HandleImbalanceDrop<B>, OppositeOnDrop: HandleImbalanceDrop<B>> TryDrop
 	for Imbalance<B, OnDrop, OppositeOnDrop>
 {
 	/// Drop an instance cleanly. Only works if its value represents "no-operation".
-	fn try_drop(self) -> Result<(), Self> {
-		self.drop_zero()
-	}
+	fn try_drop(self) -> Result<(), Self> { unreachable!() 
+
+}
 }
 
 impl<B: Balance, OnDrop: HandleImbalanceDrop<B>, OppositeOnDrop: HandleImbalanceDrop<B>> Default
 	for Imbalance<B, OnDrop, OppositeOnDrop>
 {
-	fn default() -> Self {
-		Self::zero()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<B: Balance, OnDrop: HandleImbalanceDrop<B>, OppositeOnDrop: HandleImbalanceDrop<B>>
 	Imbalance<B, OnDrop, OppositeOnDrop>
 {
-	pub(crate) fn new(amount: B) -> Self {
-		Self { amount, _phantom: PhantomData }
-	}
+	pub(crate) fn new(amount: B) -> Self { unreachable!() 
+
+}
 
 	/// Forget the imbalance without invoking the on-drop handler.
-	pub(crate) fn forget(imbalance: Self) {
-		core::mem::forget(imbalance);
-	}
+	pub(crate) fn forget(imbalance: Self) { unreachable!() 
+
+}
 }
 
 impl<B: Balance, OnDrop: HandleImbalanceDrop<B>, OppositeOnDrop: HandleImbalanceDrop<B>>
@@ -122,67 +122,67 @@ impl<B: Balance, OnDrop: HandleImbalanceDrop<B>, OppositeOnDrop: HandleImbalance
 {
 	type Opposite = Imbalance<B, OppositeOnDrop, OnDrop>;
 
-	fn zero() -> Self {
-		Self { amount: Zero::zero(), _phantom: PhantomData }
-	}
+	fn zero() -> Self { unreachable!() 
 
-	fn drop_zero(self) -> Result<(), Self> {
-		if self.amount.is_zero() {
-			core::mem::forget(self);
-			Ok(())
-		} else {
-			Err(self)
-		}
-	}
+}
 
-	fn split(self, amount: B) -> (Self, Self) {
-		let first = self.amount.min(amount);
-		let second = self.amount - first;
-		core::mem::forget(self);
-		(Imbalance::new(first), Imbalance::new(second))
-	}
+	fn drop_zero(self) -> Result<(), Self> { unreachable!() 
 
-	fn extract(&mut self, amount: B) -> Self {
-		let new = self.amount.min(amount);
-		self.amount = self.amount - new;
-		Imbalance::new(new)
-	}
 
-	fn merge(mut self, other: Self) -> Self {
-		self.amount = self.amount.saturating_add(other.amount);
-		core::mem::forget(other);
-		self
-	}
-	fn subsume(&mut self, other: Self) {
-		self.amount = self.amount.saturating_add(other.amount);
-		core::mem::forget(other);
-	}
+
+
+
+
+}
+
+	fn split(self, amount: B) -> (Self, Self) { unreachable!() 
+
+
+
+
+}
+
+	fn extract(&mut self, amount: B) -> Self { unreachable!() 
+
+
+
+}
+
+	fn merge(mut self, other: Self) -> Self { unreachable!() 
+
+
+
+}
+	fn subsume(&mut self, other: Self) { unreachable!() 
+
+
+}
 	fn offset(
 		self,
 		other: Imbalance<B, OppositeOnDrop, OnDrop>,
-	) -> SameOrOther<Self, Imbalance<B, OppositeOnDrop, OnDrop>> {
-		let (a, b) = (self.amount, other.amount);
-		core::mem::forget((self, other));
+	) -> SameOrOther<Self, Imbalance<B, OppositeOnDrop, OnDrop>> { unreachable!() 
 
-		if a == b {
-			SameOrOther::None
-		} else if a > b {
-			SameOrOther::Same(Imbalance::new(a - b))
-		} else {
-			SameOrOther::Other(Imbalance::<B, OppositeOnDrop, OnDrop>::new(b - a))
-		}
-	}
-	fn peek(&self) -> B {
-		self.amount
-	}
+
+
+
+
+
+
+
+
+
+}
+	fn peek(&self) -> B { unreachable!() 
+
+}
 }
 
 impl<B: Balance, OnDrop: HandleImbalanceDrop<B>, OppositeOnDrop: HandleImbalanceDrop<B>> TryMerge
 	for Imbalance<B, OnDrop, OppositeOnDrop>
 {
-	fn try_merge(self, other: Self) -> Result<Self, (Self, Self)> {
-		Ok(self.merge(other))
-	}
+	fn try_merge(self, other: Self) -> Result<Self, (Self, Self)> { unreachable!() 
+
+}
 }
 
 impl<
@@ -191,15 +191,15 @@ impl<
 		OppositeOnDrop: HandleImbalanceDrop<B> + 'static,
 	> UnsafeConstructorDestructor<u128> for Imbalance<B, OnDrop, OppositeOnDrop>
 {
-	fn unsafe_clone(&self) -> Box<dyn ImbalanceAccounting<u128>> {
-		let clone = Self { amount: self.amount, _phantom: PhantomData::default() };
-		Box::new(clone)
-	}
-	fn forget_imbalance(&mut self) -> u128 {
-		let amount = self.amount.saturated_into();
-		self.amount = 0u128.saturated_into();
-		amount
-	}
+	fn unsafe_clone(&self) -> Box<dyn ImbalanceAccounting<u128>> { unreachable!() 
+
+
+}
+	fn forget_imbalance(&mut self) -> u128 { unreachable!() 
+
+
+
+}
 }
 
 impl<
@@ -208,10 +208,10 @@ impl<
 		OppositeOnDrop: HandleImbalanceDrop<B> + 'static,
 	> UnsafeManualAccounting<u128> for Imbalance<B, OnDrop, OppositeOnDrop>
 {
-	fn saturating_subsume(&mut self, mut other: Box<dyn ImbalanceAccounting<u128>>) {
-		let amount = other.forget_imbalance();
-		self.amount = self.amount.saturating_add(amount.saturated_into());
-	}
+	fn saturating_subsume(&mut self, mut other: Box<dyn ImbalanceAccounting<u128>>) { unreachable!() 
+
+
+}
 }
 
 impl<
@@ -220,12 +220,12 @@ impl<
 		OppositeOnDrop: HandleImbalanceDrop<B> + 'static,
 	> ImbalanceAccounting<u128> for Imbalance<B, OnDrop, OppositeOnDrop>
 {
-	fn amount(&self) -> u128 {
-		self.peek().saturated_into()
-	}
-	fn saturating_take(&mut self, amount: u128) -> Box<dyn ImbalanceAccounting<u128>> {
-		Box::new(self.extract(amount.saturated_into()))
-	}
+	fn amount(&self) -> u128 { unreachable!() 
+
+}
+	fn saturating_take(&mut self, amount: u128) -> Box<dyn ImbalanceAccounting<u128>> { unreachable!() 
+
+}
 }
 
 /// Converts a `fungibles` `imbalance` instance to an instance of a `fungible` imbalance type.
@@ -243,10 +243,10 @@ pub(crate) fn from_fungibles<
 	OppositeOut: HandleImbalanceDrop<B>,
 >(
 	imbalance: fungibles::Imbalance<A, B, OnDropIn, OppositeIn>,
-) -> Imbalance<B, OnDropOut, OppositeOut> {
-	let new = Imbalance::new(imbalance.peek());
-	fungibles::Imbalance::forget(imbalance);
-	new
+) -> Imbalance<B, OnDropOut, OppositeOut> { unreachable!() 
+
+
+
 }
 
 /// Imbalance implying that the total_issuance value is less than the sum of all account balances.

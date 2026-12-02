@@ -179,9 +179,9 @@ impl<T> IndexMap<T> {
 }
 
 impl<T: Clone> Clone for IndexMap<T> {
-	fn clone(&self) -> IndexMap<T> {
-		IndexMap { len: self.len, entries: self.entries.clone() }
-	}
+	fn clone(&self) -> IndexMap<T> { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq> PartialEq<IndexMap<T>> for IndexMap<T> {

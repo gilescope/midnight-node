@@ -72,12 +72,12 @@ impl FieldElement10x26 {
     ///
     /// Returns None if the byte array does not contain a big-endian integer in the range
     /// [0, p).
-    pub fn from_bytes(bytes: &FieldBytes) -> CtOption<Self> {
-        let res = Self::from_bytes_unchecked(bytes.as_ref());
-        let overflow = res.get_overflow();
+    pub fn from_bytes(bytes: &FieldBytes) -> CtOption<Self> { unreachable!() 
 
-        CtOption::new(res, !overflow)
-    }
+
+
+
+}
 
     pub const fn from_u64(val: u64) -> Self {
         let w0 = (val as u32) & 0x3FFFFFF;
@@ -88,200 +88,200 @@ impl FieldElement10x26 {
     }
 
     /// Returns the SEC1 encoding of this field element.
-    pub fn to_bytes(self) -> FieldBytes {
-        let mut r = FieldBytes::default();
-        r[0] = (self.0[9] >> 14) as u8;
-        r[1] = (self.0[9] >> 6) as u8;
-        r[2] = ((self.0[9] as u8 & 0x3Fu8) << 2) | ((self.0[8] >> 24) as u8 & 0x3);
-        r[3] = (self.0[8] >> 16) as u8;
-        r[4] = (self.0[8] >> 8) as u8;
-        r[5] = self.0[8] as u8;
-        r[6] = (self.0[7] >> 18) as u8;
-        r[7] = (self.0[7] >> 10) as u8;
-        r[8] = (self.0[7] >> 2) as u8;
-        r[9] = ((self.0[7] as u8 & 0x3u8) << 6) | ((self.0[6] >> 20) as u8 & 0x3fu8);
-        r[10] = (self.0[6] >> 12) as u8;
-        r[11] = (self.0[6] >> 4) as u8;
-        r[12] = ((self.0[6] as u8 & 0xfu8) << 4) | ((self.0[5] >> 22) as u8 & 0xfu8);
-        r[13] = (self.0[5] >> 14) as u8;
-        r[14] = (self.0[5] >> 6) as u8;
-        r[15] = ((self.0[5] as u8 & 0x3fu8) << 2) | ((self.0[4] >> 24) as u8 & 0x3u8);
-        r[16] = (self.0[4] >> 16) as u8;
-        r[17] = (self.0[4] >> 8) as u8;
-        r[18] = self.0[4] as u8;
-        r[19] = (self.0[3] >> 18) as u8;
-        r[20] = (self.0[3] >> 10) as u8;
-        r[21] = (self.0[3] >> 2) as u8;
-        r[22] = ((self.0[3] as u8 & 0x3u8) << 6) | ((self.0[2] >> 20) as u8 & 0x3fu8);
-        r[23] = (self.0[2] >> 12) as u8;
-        r[24] = (self.0[2] >> 4) as u8;
-        r[25] = ((self.0[2] as u8 & 0xfu8) << 4) | ((self.0[1] >> 22) as u8 & 0xfu8);
-        r[26] = (self.0[1] >> 14) as u8;
-        r[27] = (self.0[1] >> 6) as u8;
-        r[28] = ((self.0[1] as u8 & 0x3fu8) << 2) | ((self.0[0] >> 24) as u8 & 0x3u8);
-        r[29] = (self.0[0] >> 16) as u8;
-        r[30] = (self.0[0] >> 8) as u8;
-        r[31] = self.0[0] as u8;
-        r
-    }
+    pub fn to_bytes(self) -> FieldBytes { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Adds `x * (2^256 - modulus)`.
-    fn add_modulus_correction(&self, x: u32) -> Self {
-        // add (2^256 - modulus) * x to the first limb
-        let t0 = self.0[0] + x * 0x3D1u32;
+    fn add_modulus_correction(&self, x: u32) -> Self { unreachable!() 
 
-        // Propagate excess bits up the limbs
-        let t1 = self.0[1] + (x << 6); // add `x` times the high bit of correction (2^32)
-        let t1 = t1 + (t0 >> 26);
-        let t0 = t0 & 0x3FFFFFFu32;
 
-        let t2 = self.0[2] + (t1 >> 26);
-        let t1 = t1 & 0x3FFFFFFu32;
 
-        let t3 = self.0[3] + (t2 >> 26);
-        let t2 = t2 & 0x3FFFFFFu32;
 
-        let t4 = self.0[4] + (t3 >> 26);
-        let t3 = t3 & 0x3FFFFFFu32;
 
-        let t5 = self.0[5] + (t4 >> 26);
-        let t4 = t4 & 0x3FFFFFFu32;
 
-        let t6 = self.0[6] + (t5 >> 26);
-        let t5 = t5 & 0x3FFFFFFu32;
 
-        let t7 = self.0[7] + (t6 >> 26);
-        let t6 = t6 & 0x3FFFFFFu32;
 
-        let t8 = self.0[8] + (t7 >> 26);
-        let t7 = t7 & 0x3FFFFFFu32;
 
-        let t9 = self.0[9] + (t8 >> 26);
-        let t8 = t8 & 0x3FFFFFFu32;
 
-        Self([t0, t1, t2, t3, t4, t5, t6, t7, t8, t9])
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Subtracts the overflow in the last limb and return it with the new field element.
     /// Equivalent to subtracting a multiple of 2^256.
-    fn subtract_modulus_approximation(&self) -> (Self, u32) {
-        let x = self.0[9] >> 22;
-        let t9 = self.0[9] & 0x03FFFFFu32; // equivalent to self -= 2^256 * x
-        (
-            Self([
-                self.0[0], self.0[1], self.0[2], self.0[3], self.0[4], self.0[5], self.0[6],
-                self.0[7], self.0[8], t9,
-            ]),
-            x,
-        )
-    }
+    fn subtract_modulus_approximation(&self) -> (Self, u32) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks if the field element is greater or equal to the modulus.
-    fn get_overflow(&self) -> Choice {
-        let m = self.0[2] & self.0[3] & self.0[4] & self.0[5] & self.0[6] & self.0[7] & self.0[8];
-        let x = (self.0[9] >> 22 != 0)
-            | ((self.0[9] == 0x3FFFFFu32)
-                & (m == 0x3FFFFFFu32)
-                & ((self.0[1] + 0x40u32 + ((self.0[0] + 0x3D1u32) >> 26)) > 0x3FFFFFFu32));
-        Choice::from(x as u8)
-    }
+    fn get_overflow(&self) -> Choice { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Brings the field element's magnitude to 1, but does not necessarily normalize it.
-    pub fn normalize_weak(&self) -> Self {
-        // Reduce t9 at the start so there will be at most a single carry from the first pass
-        let (t, x) = self.subtract_modulus_approximation();
+    pub fn normalize_weak(&self) -> Self { unreachable!() 
 
-        // The first pass ensures the magnitude is 1, ...
-        let res = t.add_modulus_correction(x);
 
-        // ... except for a possible carry at bit 22 of t9 (i.e. bit 256 of the field element)
-        debug_assert!(res.0[9] >> 23 == 0);
 
-        res
-    }
+
+
+
+
+
+
+
+}
 
     /// Fully normalizes the field element.
     /// That is, first nine limbs are at most 26 bit large, the last limb is at most 22 bit large,
     /// and the value is less than the modulus.
-    pub fn normalize(&self) -> Self {
-        let res = self.normalize_weak();
+    pub fn normalize(&self) -> Self { unreachable!() 
 
-        // At most a single final reduction is needed;
-        // check if the value is >= the field characteristic
-        let overflow = res.get_overflow();
 
-        // Apply the final reduction (for constant-time behaviour, we do it always)
-        let res_corrected = res.add_modulus_correction(1u32);
-        // Mask off the possible multiple of 2^256 from the final reduction
-        let (res_corrected, x) = res_corrected.subtract_modulus_approximation();
 
-        // If the last limb didn't carry to bit 23 already,
-        // then it should have after any final reduction
-        debug_assert!(x == (overflow.unwrap_u8() as u32));
 
-        Self::conditional_select(&res, &res_corrected, overflow)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks if the field element becomes zero if normalized.
-    pub fn normalizes_to_zero(&self) -> Choice {
-        let res = self.normalize_weak();
+    pub fn normalizes_to_zero(&self) -> Choice { unreachable!() 
 
-        let t0 = res.0[0];
-        let t1 = res.0[1];
-        let t2 = res.0[2];
-        let t3 = res.0[3];
-        let t4 = res.0[4];
-        let t5 = res.0[5];
-        let t6 = res.0[6];
-        let t7 = res.0[7];
-        let t8 = res.0[8];
-        let t9 = res.0[9];
 
-        // z0 tracks a possible raw value of 0, z1 tracks a possible raw value of the modulus
-        let z0 = t0 | t1 | t2 | t3 | t4 | t5 | t6 | t7 | t8 | t9;
-        let z1 = (t0 ^ 0x3D0u32)
-            & (t1 ^ 0x40u32)
-            & t2
-            & t3
-            & t4
-            & t5
-            & t6
-            & t7
-            & t8
-            & (t9 ^ 0x3C00000u32);
 
-        Choice::from(((z0 == 0) | (z1 == 0x3FFFFFFu32)) as u8)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Determine if this `FieldElement10x26` is zero.
     ///
     /// # Returns
     ///
     /// If zero, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_zero(&self) -> Choice {
-        Choice::from(
-            ((self.0[0]
-                | self.0[1]
-                | self.0[2]
-                | self.0[3]
-                | self.0[4]
-                | self.0[5]
-                | self.0[6]
-                | self.0[7]
-                | self.0[8]
-                | self.0[9])
-                == 0) as u8,
-        )
-    }
+    pub fn is_zero(&self) -> Choice { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Determine if this `FieldElement10x26` is odd in the SEC1 sense: `self mod 2 == 1`.
     ///
     /// # Returns
     ///
     /// If odd, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_odd(&self) -> Choice {
-        (self.0[0] as u8 & 1).into()
-    }
+    pub fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     // The maximum number `m` for which `0x3FFFFFF * 2 * (m + 1) < 2^32`
     #[cfg(debug_assertions)]
@@ -655,22 +655,22 @@ impl FieldElement10x26 {
     /// Returns self * rhs mod p
     /// Brings the magnitude to 1 (but doesn't normalize the result).
     /// The magnitudes of arguments should be <= 8.
-    pub fn mul(&self, rhs: &Self) -> Self {
-        self.mul_inner(rhs)
-    }
+    pub fn mul(&self, rhs: &Self) -> Self { unreachable!() 
+
+}
 
     /// Returns self * self
     /// Brings the magnitude to 1 (but doesn't normalize the result).
     /// The magnitudes of arguments should be <= 8.
-    pub fn square(&self) -> Self {
-        self.mul_inner(self)
-    }
+    pub fn square(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for FieldElement10x26 {
-    fn default() -> Self {
-        Self::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for FieldElement10x26 {
@@ -692,24 +692,24 @@ impl ConditionallySelectable for FieldElement10x26 {
 }
 
 impl ConstantTimeEq for FieldElement10x26 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0[0].ct_eq(&other.0[0])
-            & self.0[1].ct_eq(&other.0[1])
-            & self.0[2].ct_eq(&other.0[2])
-            & self.0[3].ct_eq(&other.0[3])
-            & self.0[4].ct_eq(&other.0[4])
-            & self.0[5].ct_eq(&other.0[5])
-            & self.0[6].ct_eq(&other.0[6])
-            & self.0[7].ct_eq(&other.0[7])
-            & self.0[8].ct_eq(&other.0[8])
-            & self.0[9].ct_eq(&other.0[9])
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Zeroize for FieldElement10x26 {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -24,14 +24,14 @@ impl<L, R> Either<L, R> {
     /// This function is part of the generated code from `pin-project-lite`,
     /// for a more in depth explanation and the rest of the generated code refer
     /// to the [`proj`] module.
-    pub(crate) fn project(self: Pin<&mut Self>) -> EitherProj<L, R> {
-        unsafe {
-            match self.get_unchecked_mut() {
-                Self::Left(left) => EitherProj::Left(Pin::new_unchecked(left)),
-                Self::Right(right) => EitherProj::Right(Pin::new_unchecked(right)),
-            }
-        }
-    }
+    pub(crate) fn project(self: Pin<&mut Self>) -> EitherProj<L, R> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<L> Either<L, L> {
@@ -59,30 +59,30 @@ where
     fn poll_frame(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> {
-        match self.project() {
-            EitherProj::Left(left) => left
-                .poll_frame(cx)
-                .map(|poll| poll.map(|opt| opt.map_err(Into::into))),
-            EitherProj::Right(right) => right
-                .poll_frame(cx)
-                .map(|poll| poll.map(|opt| opt.map_err(Into::into))),
-        }
-    }
+    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> { unreachable!() 
 
-    fn is_end_stream(&self) -> bool {
-        match self {
-            Either::Left(left) => left.is_end_stream(),
-            Either::Right(right) => right.is_end_stream(),
-        }
-    }
 
-    fn size_hint(&self) -> SizeHint {
-        match self {
-            Either::Left(left) => left.size_hint(),
-            Either::Right(right) => right.size_hint(),
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn is_end_stream(&self) -> bool { unreachable!() 
+
+
+
+
+}
+
+    fn size_hint(&self) -> SizeHint { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) mod proj {

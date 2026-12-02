@@ -37,30 +37,30 @@ struct Notifier {
 pub struct WeakShared<Fut: Future>(Weak<Inner<Fut>>);
 
 impl<Fut: Future> Clone for WeakShared<Fut> {
-    fn clone(&self) -> Self {
-        Self(self.0.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<Fut: Future> fmt::Debug for Shared<Fut> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Shared")
-            .field("inner", &self.inner)
-            .field("waker_key", &self.waker_key)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Fut: Future> fmt::Debug for Inner<Fut> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Inner").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Fut: Future> fmt::Debug for WeakShared<Fut> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("WeakShared").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 enum FutureOrOutput<Fut: Future> {
@@ -111,26 +111,26 @@ where
     /// it has already been computed by a clone or [`None`] if it hasn't been
     /// computed yet or this [`Shared`] already returned its output from
     /// [`poll`](Future::poll).
-    pub fn peek(&self) -> Option<&Fut::Output> {
-        if let Some(inner) = self.inner.as_ref() {
-            match inner.notifier.state.load(SeqCst) {
-                COMPLETE => unsafe { return Some(inner.output()) },
-                POISONED => panic!("inner future panicked during poll"),
-                _ => {}
-            }
-        }
-        None
-    }
+    pub fn peek(&self) -> Option<&Fut::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new [`WeakShared`] for this [`Shared`].
     ///
     /// Returns [`None`] if it has already been polled to completion.
-    pub fn downgrade(&self) -> Option<WeakShared<Fut>> {
-        if let Some(inner) = self.inner.as_ref() {
-            return Some(WeakShared(Arc::downgrade(inner)));
-        }
-        None
-    }
+    pub fn downgrade(&self) -> Option<WeakShared<Fut>> { unreachable!() 
+
+
+
+
+}
 
     /// Gets the number of strong pointers to this allocation.
     ///
@@ -142,9 +142,9 @@ where
     /// can change the strong count at any time, including potentially between calling this method
     /// and acting on the result.
     #[allow(clippy::unnecessary_safety_doc)]
-    pub fn strong_count(&self) -> Option<usize> {
-        self.inner.as_ref().map(|arc| Arc::strong_count(arc))
-    }
+    pub fn strong_count(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Gets the number of weak pointers to this allocation.
     ///
@@ -156,38 +156,38 @@ where
     /// can change the weak count at any time, including potentially between calling this method
     /// and acting on the result.
     #[allow(clippy::unnecessary_safety_doc)]
-    pub fn weak_count(&self) -> Option<usize> {
-        self.inner.as_ref().map(|arc| Arc::weak_count(arc))
-    }
+    pub fn weak_count(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Hashes the internal state of this `Shared` in a way that's compatible with `ptr_eq`.
-    pub fn ptr_hash<H: Hasher>(&self, state: &mut H) {
-        match self.inner.as_ref() {
-            Some(arc) => {
-                state.write_u8(1);
-                ptr::hash(Arc::as_ptr(arc), state);
-            }
-            None => {
-                state.write_u8(0);
-            }
-        }
-    }
+    pub fn ptr_hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the two `Shared`s point to the same future (in a vein similar to
     /// `Arc::ptr_eq`).
     ///
     /// Returns `false` if either `Shared` has terminated.
-    pub fn ptr_eq(&self, rhs: &Self) -> bool {
-        let lhs = match self.inner.as_ref() {
-            Some(lhs) => lhs,
-            None => return false,
-        };
-        let rhs = match rhs.inner.as_ref() {
-            Some(rhs) => rhs,
-            None => return false,
-        };
-        Arc::ptr_eq(lhs, rhs)
-    }
+    pub fn ptr_eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Fut> Inner<Fut>
@@ -424,7 +424,7 @@ impl<Fut: Future> WeakShared<Fut> {
     ///
     /// Returns [`None`] if all clones of the [`Shared`] have been dropped or polled
     /// to completion.
-    pub fn upgrade(&self) -> Option<Shared<Fut>> {
-        Some(Shared { inner: Some(self.0.upgrade()?), waker_key: NULL_WAKER_KEY })
-    }
+    pub fn upgrade(&self) -> Option<Shared<Fut>> { unreachable!() 
+
+}
 }

@@ -318,8 +318,8 @@ pub struct SubscriberBuilder<
 /// [`try_init`]: SubscriberBuilder::try_init()
 /// [`finish`]: SubscriberBuilder::finish()
 #[cfg_attr(docsrs, doc(cfg(all(feature = "fmt", feature = "std"))))]
-pub fn fmt() -> SubscriberBuilder {
-    SubscriberBuilder::default()
+pub fn fmt() -> SubscriberBuilder { unreachable!() 
+
 }
 
 /// Returns a new [formatting layer] that can be [composed] with other layers to
@@ -497,12 +497,12 @@ where
     /// Returns an Error if the initialization was unsuccessful, likely
     /// because a global subscriber was already installed by another
     /// call to `try_init`.
-    pub fn try_init(self) -> Result<(), Box<dyn Error + Send + Sync + 'static>> {
-        use crate::util::SubscriberInitExt;
-        self.finish().try_init()?;
+    pub fn try_init(self) -> Result<(), Box<dyn Error + Send + Sync + 'static>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+}
 
     /// Install this Subscriber as the global default.
     ///
@@ -512,10 +512,10 @@ where
     /// # Panics
     /// Panics if the initialization was unsuccessful, likely because a
     /// global subscriber was already installed by another call to `try_init`.
-    pub fn init(self) {
-        self.try_init()
-            .expect("Unable to install global subscriber")
-    }
+    pub fn init(self) { unreachable!() 
+
+
+}
 }
 
 impl<N, E, F, W> From<SubscriberBuilder<N, E, F, W>> for tracing_core::Dispatch
@@ -557,12 +557,12 @@ where
 }
 
     /// Do not emit timestamps with log messages.
-    pub fn without_time(self) -> SubscriberBuilder<N, format::Format<L, ()>, F, W> {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.without_time(),
-        }
-    }
+    pub fn without_time(self) -> SubscriberBuilder<N, format::Format<L, ()>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Configures how synthesized events are emitted at points in the [span
     /// lifecycle][lifecycle].
@@ -659,12 +659,12 @@ where
     pub fn with_target(
         self,
         display_target: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> {
-        SubscriberBuilder {
-            inner: self.inner.with_target(display_target),
-            ..self
-        }
-    }
+    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not an event's [source code file path][file] is
     /// displayed.
@@ -673,12 +673,12 @@ where
     pub fn with_file(
         self,
         display_filename: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> {
-        SubscriberBuilder {
-            inner: self.inner.with_file(display_filename),
-            ..self
-        }
-    }
+    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not an event's [source code line number][line] is
     /// displayed.
@@ -687,23 +687,23 @@ where
     pub fn with_line_number(
         self,
         display_line_number: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> {
-        SubscriberBuilder {
-            inner: self.inner.with_line_number(display_line_number),
-            ..self
-        }
-    }
+    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not an event's level is displayed.
     pub fn with_level(
         self,
         display_level: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> {
-        SubscriberBuilder {
-            inner: self.inner.with_level(display_level),
-            ..self
-        }
-    }
+    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not the [name] of the current thread is displayed
     /// when formatting events.
@@ -768,12 +768,12 @@ where
     ) -> SubscriberBuilder<format::JsonFields, format::Format<format::Json, T>, F, W>
     where
         N: for<'writer> FormatFields<'writer> + 'static,
-    {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.json(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "json")]
@@ -1069,12 +1069,12 @@ impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
     /// [capturing]:
     /// https://doc.rust-lang.org/book/ch11-02-running-tests.html#showing-function-output
     /// [`TestWriter`]: writer::TestWriter
-    pub fn with_test_writer(self) -> SubscriberBuilder<N, E, F, TestWriter> {
-        SubscriberBuilder {
-            filter: self.filter,
-            inner: self.inner.with_writer(TestWriter::default()),
-        }
-    }
+    pub fn with_test_writer(self) -> SubscriberBuilder<N, E, F, TestWriter> { unreachable!() 
+
+
+
+
+}
 
     /// Updates the event formatter by applying a function to the existing event formatter.
     ///

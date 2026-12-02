@@ -4,7 +4,7 @@ use serde::Deserialize;
 pub(crate) mod deserializer;
 pub mod flavors;
 
-use crate::error::Result;
+use crate::error::{Error, Result};
 use deserializer::Deserializer;
 
 /// Deserialize a message of type `T` from a byte slice. The unused portion (if any)

@@ -1,4 +1,1 @@
-pub mod client;
-pub use client::maestro::Maestro;
-pub mod models;
-pub mod utils;
+//! Stub: no build midnight-node ships reads this crate.

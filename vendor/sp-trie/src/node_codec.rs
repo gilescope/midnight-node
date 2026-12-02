@@ -54,9 +54,9 @@ impl<'a> ByteSliceInput<'a> {
 }
 
 impl<'a> Input for ByteSliceInput<'a> {
-	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> {
-		Ok(Some(self.data.len().saturating_sub(self.offset)))
-	}
+	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> { unreachable!() 
+
+}
 
 	fn read(&mut self, into: &mut [u8]) -> Result<(), codec::Error> {
 		let range = self.take(into.len())?;
@@ -180,9 +180,9 @@ where
 		}
 	}
 
-	fn is_empty_node(data: &[u8]) -> bool {
-		data == <Self as NodeCodecT>::empty_node()
-	}
+	fn is_empty_node(data: &[u8]) -> bool { unreachable!() 
+
+}
 
 	fn empty_node() -> &'static [u8] {
 		&[trie_constants::EMPTY_TRIE]

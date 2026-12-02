@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "cranelift-frontend"
 version = "0.123.19"
 authors = ["The Cranelift Project Developers"]
-build = false
 autolib = false
 description = "Cranelift IR builder helper"
 documentation = "https://docs.rs/cranelift-frontend"
@@ -39,7 +38,6 @@ std = ["cranelift-codegen/std"]
 
 [lib]
 name = "cranelift_frontend"
-path = "src/lib.rs"
 
 [dependencies.cranelift-codegen]
 version = "0.123.19"

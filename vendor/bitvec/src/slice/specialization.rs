@@ -39,9 +39,9 @@ where
 	/// within a single bit-slice, as the accessor is always tolerant of
 	/// aliasing.
 	#[inline]
-	fn as_accessor(&mut self) -> &BitSlice<T::Access, O> {
-		unsafe { &*(self as *const Self as *const BitSlice<T::Access, O>) }
-	}
+	fn as_accessor(&mut self) -> &BitSlice<T::Access, O> { unreachable!() 
+
+}
 
 	/// Attempts to change a bit-slice reference to caller-supplied type
 	/// parameters.
@@ -54,14 +54,14 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		if dvl::match_types::<T, O, T2, O2>() {
-			Some(unsafe { &*(self as *const Self as *const BitSlice<T2, O2>) })
-		}
-		else {
-			None
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 
 	/// See [`.coerce()`].
 	///
@@ -70,12 +70,12 @@ where
 	where
 		T2: BitStore,
 		O2: BitOrder,
-	{
-		if dvl::match_types::<T, O, T2, O2>() {
-			Some(unsafe { &mut *(self as *mut Self as *mut BitSlice<T2, O2>) })
-		}
-		else {
-			None
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 }

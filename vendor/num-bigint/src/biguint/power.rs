@@ -10,54 +10,54 @@ impl Pow<&BigUint> for BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn pow(self, exp: &BigUint) -> BigUint {
-        if self.is_one() || exp.is_zero() {
-            BigUint::one()
-        } else if self.is_zero() {
-            Self::ZERO
-        } else if let Some(exp) = exp.to_u64() {
-            self.pow(exp)
-        } else if let Some(exp) = exp.to_u128() {
-            self.pow(exp)
-        } else {
-            // At this point, `self >= 2` and `exp >= 2¹²⁸`. The smallest possible result given
-            // `2.pow(2¹²⁸)` would require far more memory than 64-bit targets can address!
-            panic!("memory overflow")
-        }
-    }
+    fn pow(self, exp: &BigUint) -> BigUint { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Pow<BigUint> for BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn pow(self, exp: BigUint) -> BigUint {
-        Pow::pow(self, &exp)
-    }
+    fn pow(self, exp: BigUint) -> BigUint { unreachable!() 
+
+}
 }
 
 impl Pow<&BigUint> for &BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn pow(self, exp: &BigUint) -> BigUint {
-        if self.is_one() || exp.is_zero() {
-            BigUint::one()
-        } else if self.is_zero() {
-            BigUint::ZERO
-        } else {
-            self.clone().pow(exp)
-        }
-    }
+    fn pow(self, exp: &BigUint) -> BigUint { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Pow<BigUint> for &BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn pow(self, exp: BigUint) -> BigUint {
-        Pow::pow(self, &exp)
-    }
+    fn pow(self, exp: BigUint) -> BigUint { unreachable!() 
+
+}
 }
 
 macro_rules! pow_impl {

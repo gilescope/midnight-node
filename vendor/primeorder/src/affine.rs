@@ -13,7 +13,7 @@ use elliptic_curve::{
     ops::{Double, Mul, MulVartime, Neg},
     point::{AffineCoordinates, DecompactPoint, DecompressPoint, NonIdentity},
     rand_core::{TryCryptoRng, TryRng},
-    sec1::{CompressedPoint, FromSec1Point, Sec1Point, ToCompactSec1Point, ToSec1Point},
+    sec1::{self, CompressedPoint, FromSec1Point, Sec1Point, ToCompactSec1Point, ToSec1Point},
     subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption},
     zeroize::DefaultIsZeroes,
 };

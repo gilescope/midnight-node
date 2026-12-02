@@ -4,30 +4,30 @@ use crate::{ArrayLength, ByteArray};
 use subtle::{Choice, ConditionallySelectable, ConstantTimeEq};
 
 /// Constant-time equals.
-pub(crate) fn ct_eq<N: ArrayLength<u8>>(a: &ByteArray<N>, b: &ByteArray<N>) -> Choice {
-    let mut ret = Choice::from(1);
+pub(crate) fn ct_eq<N: ArrayLength<u8>>(a: &ByteArray<N>, b: &ByteArray<N>) -> Choice { unreachable!() 
 
-    for (a, b) in a.iter().zip(b.iter()) {
-        ret.conditional_assign(&Choice::from(0), !a.ct_eq(b));
-    }
 
-    ret
+
+
+
+
+
 }
 
 /// Constant-time less than.
 ///
 /// Inputs are interpreted as big endian integers.
-pub(crate) fn ct_lt<N: ArrayLength<u8>>(a: &ByteArray<N>, b: &ByteArray<N>) -> Choice {
-    let mut borrow = 0;
+pub(crate) fn ct_lt<N: ArrayLength<u8>>(a: &ByteArray<N>, b: &ByteArray<N>) -> Choice { unreachable!() 
 
-    // Perform subtraction with borrow a byte-at-a-time, interpreting a
-    // no-borrow condition as the less-than case
-    for (&a, &b) in a.iter().zip(b.iter()).rev() {
-        let c = (b as u16).wrapping_add(borrow >> (u8::BITS - 1));
-        borrow = (a as u16).wrapping_sub(c) >> u8::BITS as u8;
-    }
 
-    !borrow.ct_eq(&0)
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

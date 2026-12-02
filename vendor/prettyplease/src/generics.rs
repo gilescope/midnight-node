@@ -155,86 +155,86 @@ impl Printer {
     }
 
     #[cfg(feature = "verbatim")]
-    fn type_param_bound_verbatim(&mut self, tokens: &TokenStream) {
-        use syn::parse::{Parse, ParseStream, Result};
-        use syn::{
-            bracketed, parenthesized, token, ParenthesizedGenericArguments, Path, PathArguments,
-            Token,
-        };
+    fn type_param_bound_verbatim(&mut self, tokens: &TokenStream) { unreachable!() 
 
-        enum TypeParamBoundVerbatim {
-            Ellipsis,
-            Const(TraitBound, TraitBoundConst),
-        }
 
-        impl Parse for TypeParamBoundVerbatim {
-            fn parse(input: ParseStream) -> Result<Self> {
-                if input.peek(Token![...]) {
-                    input.parse::<Token![...]>()?;
-                    return Ok(TypeParamBoundVerbatim::Ellipsis);
-                }
 
-                let content;
-                let content = if input.peek(token::Paren) {
-                    parenthesized!(content in input);
-                    &content
-                } else {
-                    input
-                };
 
-                let lifetimes: Option<BoundLifetimes> = content.parse()?;
 
-                let constness = if content.peek(token::Bracket) {
-                    let conditionally_const;
-                    bracketed!(conditionally_const in content);
-                    conditionally_const.parse::<Token![const]>()?;
-                    TraitBoundConst::Conditional
-                } else if content.peek(Token![const]) {
-                    content.parse::<Token![const]>()?;
-                    TraitBoundConst::Unconditional
-                } else {
-                    TraitBoundConst::None
-                };
 
-                let modifier: TraitBoundModifier = content.parse()?;
 
-                let mut path: Path = content.parse()?;
-                if path.segments.last().unwrap().arguments.is_empty()
-                    && (content.peek(token::Paren)
-                        || content.peek(Token![::]) && content.peek3(token::Paren))
-                {
-                    content.parse::<Option<Token![::]>>()?;
-                    let args: ParenthesizedGenericArguments = content.parse()?;
-                    let parenthesized = PathArguments::Parenthesized(args);
-                    path.segments.last_mut().unwrap().arguments = parenthesized;
-                }
 
-                Ok(TypeParamBoundVerbatim::Const(
-                    TraitBound {
-                        paren_token: None,
-                        modifier,
-                        lifetimes,
-                        path,
-                    },
-                    constness,
-                ))
-            }
-        }
 
-        let bound: TypeParamBoundVerbatim = match syn::parse2(tokens.clone()) {
-            Ok(bound) => bound,
-            Err(_) => unimplemented!("TypeParamBound::Verbatim `{}`", tokens),
-        };
 
-        match bound {
-            TypeParamBoundVerbatim::Ellipsis => {
-                self.word("...");
-            }
-            TypeParamBoundVerbatim::Const(trait_bound, constness) => {
-                self.trait_bound(&trait_bound, constness);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn const_param(&mut self, const_param: &ConstParam) {
         self.outer_attrs(&const_param.attrs);

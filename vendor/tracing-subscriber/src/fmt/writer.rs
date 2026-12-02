@@ -202,10 +202,10 @@ pub trait MakeWriter<'a> {
     /// [make_writer]: MakeWriter::make_writer
     /// [`WARN`]: tracing_core::Level::WARN
     /// [`ERROR`]: tracing_core::Level::ERROR
-    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer {
-        let _ = meta;
-        self.make_writer()
-    }
+    fn make_writer_for(&'a self, meta: &Metadata<'_>) -> Self::Writer { unreachable!() 
+
+
+}
 }
 
 /// Extension trait adding combinators for working with types implementing
@@ -679,9 +679,9 @@ where
 {
     type Writer = W;
 
-    fn make_writer(&'a self) -> Self::Writer {
-        (self)()
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+}
 }
 
 impl<'a, W> MakeWriter<'a> for Arc<W>
@@ -711,11 +711,11 @@ impl TestWriter {
 }
 
 impl io::Write for TestWriter {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        let out_str = String::from_utf8_lossy(buf);
-        print!("{}", out_str);
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 
     fn flush(&mut self) -> io::Result<()> { unreachable!() 
 
@@ -725,9 +725,9 @@ impl io::Write for TestWriter {
 impl<'a> MakeWriter<'a> for TestWriter {
     type Writer = Self;
 
-    fn make_writer(&'a self) -> Self::Writer {
-        Self::default()
-    }
+    fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+}
 }
 
 // === impl BoxMakeWriter ===
@@ -1172,22 +1172,22 @@ where
 
 #[cfg(any(feature = "json", feature = "time"))]
 impl<'a> WriteAdaptor<'a> {
-    pub(in crate::fmt) fn new(fmt_write: &'a mut dyn fmt::Write) -> Self {
-        Self { fmt_write }
-    }
+    pub(in crate::fmt) fn new(fmt_write: &'a mut dyn fmt::Write) -> Self { unreachable!() 
+
+}
 }
 #[cfg(any(feature = "json", feature = "time"))]
 impl io::Write for WriteAdaptor<'_> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        let s =
-            std::str::from_utf8(buf).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-        self.fmt_write
-            .write_str(s)
-            .map_err(|e| io::Error::new(io::ErrorKind::Other, e))?;
 
-        Ok(s.as_bytes().len())
-    }
+
+
+
+
+
+
+}
 
     fn flush(&mut self) -> io::Result<()> { unreachable!() 
 

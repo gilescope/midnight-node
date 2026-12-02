@@ -20,51 +20,51 @@ pub struct SliceWriter<'a> {
 
 impl<'a> SliceWriter<'a> {
     /// Create a new encoder with the given byte slice as a backing buffer.
-    pub fn new(bytes: &'a mut [u8]) -> Self {
-        Self {
-            bytes,
-            failed: false,
-            position: Length::ZERO,
-        }
-    }
+    pub fn new(bytes: &'a mut [u8]) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Encode a value which impls the [`Encode`] trait.
-    pub fn encode<T: Encode>(&mut self, encodable: &T) -> Result<()> {
-        if self.is_failed() {
-            self.error(ErrorKind::Failed)?
-        }
+    pub fn encode<T: Encode>(&mut self, encodable: &T) -> Result<()> { unreachable!() 
 
-        encodable.encode(self).map_err(|e| {
-            self.failed = true;
-            e.nested(self.position)
-        })
-    }
+
+
+
+
+
+
+
+}
 
     /// Return an error with the given [`ErrorKind`], annotating it with
     /// context about where the error occurred.
-    pub fn error<T>(&mut self, kind: ErrorKind) -> Result<T> {
-        self.failed = true;
-        Err(kind.at(self.position))
-    }
+    pub fn error<T>(&mut self, kind: ErrorKind) -> Result<T> { unreachable!() 
+
+
+}
 
     /// Did the decoding operation fail due to an error?
-    pub fn is_failed(&self) -> bool {
-        self.failed
-    }
+    pub fn is_failed(&self) -> bool { unreachable!() 
+
+}
 
     /// Finish encoding to the buffer, returning a slice containing the data
     /// written to the buffer.
-    pub fn finish(self) -> Result<&'a [u8]> {
-        let position = self.position;
+    pub fn finish(self) -> Result<&'a [u8]> { unreachable!() 
 
-        if self.is_failed() {
-            return Err(ErrorKind::Failed.at(position));
-        }
 
-        self.bytes
-            .get(..usize::try_from(position)?)
-            .ok_or_else(|| ErrorKind::Overlength.at(position))
-    }
+
+
+
+
+
+
+
+}
 
     /// Encode a `CONTEXT-SPECIFIC` field with the provided tag number and mode.
     pub fn context_specific<T>(
@@ -75,14 +75,14 @@ impl<'a> SliceWriter<'a> {
     ) -> Result<()>
     where
         T: EncodeValue + Tagged,
-    {
-        ContextSpecificRef {
-            tag_number,
-            tag_mode,
-            value,
-        }
-        .encode(self)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Encode an ASN.1 `SEQUENCE` of the given length.
     ///
@@ -91,46 +91,46 @@ impl<'a> SliceWriter<'a> {
     pub fn sequence<F>(&mut self, length: Length, f: F) -> Result<()>
     where
         F: FnOnce(&mut SliceWriter<'_>) -> Result<()>,
-    {
-        Header::new(Tag::Sequence, length).and_then(|header| header.encode(self))?;
+    { unreachable!() 
 
-        let mut nested_encoder = SliceWriter::new(self.reserve(length)?);
-        f(&mut nested_encoder)?;
 
-        if nested_encoder.finish()?.len() == usize::try_from(length)? {
-            Ok(())
-        } else {
-            self.error(ErrorKind::Length { tag: Tag::Sequence })
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Reserve a portion of the internal buffer, updating the internal cursor
     /// position and returning a mutable slice.
-    fn reserve(&mut self, len: impl TryInto<Length>) -> Result<&mut [u8]> {
-        if self.is_failed() {
-            return Err(ErrorKind::Failed.at(self.position));
-        }
+    fn reserve(&mut self, len: impl TryInto<Length>) -> Result<&mut [u8]> { unreachable!() 
 
-        let len = len
-            .try_into()
-            .or_else(|_| self.error(ErrorKind::Overflow))?;
 
-        let end = (self.position + len).or_else(|e| self.error(e.kind()))?;
-        let slice = self
-            .bytes
-            .get_mut(self.position.try_into()?..end.try_into()?)
-            .ok_or_else(|| ErrorKind::Overlength.at(end))?;
 
-        self.position = end;
-        Ok(slice)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Writer for SliceWriter<'a> {
-    fn write(&mut self, slice: &[u8]) -> Result<()> {
-        self.reserve(slice.len())?.copy_from_slice(slice);
-        Ok(())
-    }
+    fn write(&mut self, slice: &[u8]) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

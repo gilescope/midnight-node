@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60"
 name = "async-channel"
 version = "2.5.0"
 authors = ["Stjepan Glavina <stjepang@gmail.com>"]
-build = false
 exclude = ["/.*"]
 autolib = false
 description = "Async multi-producer multi-consumer channel"
@@ -53,7 +52,6 @@ std = [
 
 [lib]
 name = "async_channel"
-path = "src/lib.rs"
 
 [dependencies.concurrent-queue]
 version = "2.5"

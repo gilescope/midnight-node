@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "serde-wasm-bindgen"
 version = "0.6.5"
@@ -76,3 +76,6 @@ version = "1.0.39"
 
 [dev-dependencies.wasm-bindgen-test]
 version = "0.3.24"
+
+[lib]
+path = "src/lib.rs"

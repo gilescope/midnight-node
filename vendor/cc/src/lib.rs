@@ -290,9 +290,9 @@ pub mod windows_registry {
     ///
     /// Note that this function always returns `None` for non-MSVC targets (if a
     /// full target name was specified).
-    pub fn find(arch_or_target: &str, tool: &str) -> Option<std::process::Command> {
-        ::find_msvc_tools::find(arch_or_target, tool)
-    }
+    pub fn find(arch_or_target: &str, tool: &str) -> Option<std::process::Command> { unreachable!() 
+
+}
 
     /// A version of Visual Studio
     #[derive(Debug, PartialEq, Eq, Copy, Clone)]
@@ -317,25 +317,25 @@ pub mod windows_registry {
     ///
     /// This is used by the cmake crate to figure out the correct
     /// generator.
-    pub fn find_vs_version() -> Result<VsVers, String> {
-        ::find_msvc_tools::find_vs_version().map(|vers| match vers {
-            #[allow(deprecated)]
-            ::find_msvc_tools::VsVers::Vs12 => VsVers::Vs12,
-            ::find_msvc_tools::VsVers::Vs14 => VsVers::Vs14,
-            ::find_msvc_tools::VsVers::Vs15 => VsVers::Vs15,
-            ::find_msvc_tools::VsVers::Vs16 => VsVers::Vs16,
-            ::find_msvc_tools::VsVers::Vs17 => VsVers::Vs17,
-            ::find_msvc_tools::VsVers::Vs18 => VsVers::Vs18,
-            _ => unreachable!("unknown VS version"),
-        })
-    }
+    pub fn find_vs_version() -> Result<VsVers, String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Similar to the `find` function above, this function will attempt the same
     /// operation (finding a MSVC tool in a local install) but instead returns a
     /// [`Tool`](crate::Tool) which may be introspected.
-    pub fn find_tool(arch_or_target: &str, tool: &str) -> Option<crate::Tool> {
-        ::find_msvc_tools::find_tool(arch_or_target, tool).map(crate::Tool::from_find_msvc_tools)
-    }
+    pub fn find_tool(arch_or_target: &str, tool: &str) -> Option<crate::Tool> { unreachable!() 
+
+}
 }
 
 mod command_helpers;
@@ -594,12 +594,12 @@ impl Build {
     where
         P: IntoIterator,
         P::Item: AsRef<Path>,
-    {
-        for dir in dirs {
-            self.include(dir);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Specify a `-D` variable with an optional value.
     ///
@@ -629,12 +629,12 @@ impl Build {
     where
         P: IntoIterator,
         P::Item: AsRef<Path>,
-    {
-        for obj in objs {
-            self.object(obj);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Add an arbitrary flag to the invocation of the compiler
     ///
@@ -665,12 +665,12 @@ impl Build {
     where
         Iter: IntoIterator,
         Iter::Item: AsRef<OsStr>,
-    {
-        for flag in flags {
-            self.flag(flag);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Removes a compiler flag that was added by [`Build::flag`].
     ///
@@ -684,10 +684,10 @@ impl Build {
     ///     .flag("unwanted_flag")
     ///     .remove_flag("unwanted_flag");
     /// ```
-    pub fn remove_flag(&mut self, flag: &str) -> &mut Build {
-        self.flags.retain(|other_flag| &**other_flag != flag);
-        self
-    }
+    pub fn remove_flag(&mut self, flag: &str) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Add a flag to the invocation of the ar
     ///
@@ -700,10 +700,10 @@ impl Build {
     ///     .ar_flag("/NODEFAULTLIB:libc.dll")
     ///     .compile("foo");
     /// ```
-    pub fn ar_flag(&mut self, flag: impl AsRef<OsStr>) -> &mut Build {
-        self.ar_flags.push(flag.as_ref().into());
-        self
-    }
+    pub fn ar_flag(&mut self, flag: impl AsRef<OsStr>) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Add a flag that will only be used with assembly files.
     ///
@@ -719,10 +719,10 @@ impl Build {
     ///     .file("src/bar.c")  // The asm flag will not be applied here
     ///     .compile("foo");
     /// ```
-    pub fn asm_flag(&mut self, flag: impl AsRef<OsStr>) -> &mut Build {
-        self.asm_flags.push(flag.as_ref().into());
-        self
-    }
+    pub fn asm_flag(&mut self, flag: impl AsRef<OsStr>) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Add an arbitrary flag to the invocation of the compiler if it supports it
     ///
@@ -763,20 +763,20 @@ impl Build {
     ///     .compile("foo");
     /// ```
     ///
-    pub fn try_flags_from_environment(&mut self, environ_key: &str) -> Result<&mut Build, Error> {
-        let flags = self.envflags(environ_key)?.ok_or_else(|| {
-            Error::new(
-                ErrorKind::EnvVarNotFound,
-                format!("could not find environment variable {environ_key}"),
-            )
-        })?;
-        self.flags.extend(
-            flags
-                .into_iter()
-                .map(|flag| Arc::from(OsString::from(flag).as_os_str())),
-        );
-        Ok(self)
-    }
+    pub fn try_flags_from_environment(&mut self, environ_key: &str) -> Result<&mut Build, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the `-shared` flag.
     ///
@@ -793,10 +793,10 @@ impl Build {
     ///     .compile("libfoo.so");
     /// ```
     #[deprecated = "cc only creates static libraries, setting this does nothing"]
-    pub fn shared_flag(&mut self, shared_flag: bool) -> &mut Build {
-        self.shared_flag = Some(shared_flag);
-        self
-    }
+    pub fn shared_flag(&mut self, shared_flag: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Set the `-static` flag.
     ///
@@ -813,10 +813,10 @@ impl Build {
     ///     .compile("foo");
     /// ```
     #[deprecated = "cc only creates static libraries, setting this does nothing"]
-    pub fn static_flag(&mut self, static_flag: bool) -> &mut Build {
-        self.static_flag = Some(static_flag);
-        self
-    }
+    pub fn static_flag(&mut self, static_flag: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Disables the generation of default compiler flags. The default compiler
     /// flags may cause conflicts in some cross compiling scenarios.
@@ -824,10 +824,10 @@ impl Build {
     /// Setting the `CRATE_CC_NO_DEFAULTS` environment variable has the same
     /// effect as setting this to `true`. The presence of the environment
     /// variable and the value of `no_default_flags` will be OR'd together.
-    pub fn no_default_flags(&mut self, no_default_flags: bool) -> &mut Build {
-        self.no_default_flags = no_default_flags;
-        self
-    }
+    pub fn no_default_flags(&mut self, no_default_flags: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Add a file which will be compiled
     pub fn file<P: AsRef<Path>>(&mut self, p: P) -> &mut Build {
@@ -892,12 +892,12 @@ impl Build {
     /// the original it accepts `{none|shared|static}`, with default being
     /// `static`. The method has to be invoked after `.cuda(true)`, or not
     /// at all, if the default is right for the project.
-    pub fn cudart(&mut self, cudart: &str) -> &mut Build {
-        if self.cuda {
-            self.cudart = Some(cudart.into());
-        }
-        self
-    }
+    pub fn cudart(&mut self, cudart: &str) -> &mut Build { unreachable!() 
+
+
+
+
+}
 
     /// Set CUDA host compiler.
     ///
@@ -906,10 +906,10 @@ impl Build {
     /// chosen C++ compiler. This is not always desired, because NVCC might
     /// not support that compiler. In this case, you can remove the `-ccbin`
     /// flag so that NVCC will choose the host compiler by itself.
-    pub fn ccbin(&mut self, ccbin: bool) -> &mut Build {
-        self.ccbin = ccbin;
-        self
-    }
+    pub fn ccbin(&mut self, ccbin: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Specify the C or C++ language standard version.
     ///
@@ -1060,10 +1060,10 @@ impl Build {
     ///     .cpp_link_stdlib_static(true)
     ///     .compile("foo");
     /// ```
-    pub fn cpp_link_stdlib_static(&mut self, is_static: bool) -> &mut Build {
-        self.cpp_link_stdlib_static = is_static;
-        self
-    }
+    pub fn cpp_link_stdlib_static(&mut self, is_static: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Force the C++ compiler to use the specified standard library.
     ///
@@ -1101,12 +1101,12 @@ impl Build {
     pub fn cpp_set_stdlib<'a, V: Into<Option<&'a str>>>(
         &mut self,
         cpp_set_stdlib: V,
-    ) -> &mut Build {
-        let cpp_set_stdlib = cpp_set_stdlib.into().map(Arc::from);
-        self.cpp_set_stdlib.clone_from(&cpp_set_stdlib);
-        self.cpp_link_stdlib = Some(cpp_set_stdlib);
-        self
-    }
+    ) -> &mut Build { unreachable!() 
+
+
+
+
+}
 
     /// Configures the `rustc` target this configuration will be compiling
     /// for.
@@ -1163,10 +1163,10 @@ impl Build {
     ///
     /// This option is automatically scraped from the `OPT_LEVEL` environment
     /// variable by build scripts, so it's not required to call this function.
-    pub fn opt_level_str(&mut self, opt_level: &str) -> &mut Build {
-        self.opt_level = Some(opt_level.into());
-        self
-    }
+    pub fn opt_level_str(&mut self, opt_level: &str) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Configures whether the compiler will emit debug information when
     /// generating object files.
@@ -1189,10 +1189,10 @@ impl Build {
     /// variable by build scripts, so it's not required to call this function.
     ///
     /// [1]: https://doc.rust-lang.org/cargo/reference/profiles.html#debug
-    pub fn debug_str(&mut self, debug: &str) -> &mut Build {
-        self.debug = Some(debug.into());
-        self
-    }
+    pub fn debug_str(&mut self, debug: &str) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Configures whether the compiler will emit instructions to store
     /// frame pointers during codegen.
@@ -1200,20 +1200,20 @@ impl Build {
     /// This option is automatically enabled when debug information is emitted.
     /// Otherwise the target platform compiler's default will be used.
     /// You can use this option to force a specific setting.
-    pub fn force_frame_pointer(&mut self, force: bool) -> &mut Build {
-        self.force_frame_pointer = Some(force);
-        self
-    }
+    pub fn force_frame_pointer(&mut self, force: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Configures the output directory where all object files and static
     /// libraries will be located.
     ///
     /// This option is automatically scraped from the `OUT_DIR` environment
     /// variable by build scripts, so it's not required to call this function.
-    pub fn out_dir<P: AsRef<Path>>(&mut self, out_dir: P) -> &mut Build {
-        self.out_dir = Some(out_dir.as_ref().into());
-        self
-    }
+    pub fn out_dir<P: AsRef<Path>>(&mut self, out_dir: P) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Configures the compiler to be used to produce output.
     ///
@@ -1230,20 +1230,20 @@ impl Build {
     /// This option is automatically determined from the target platform or a
     /// number of environment variables, so it's not required to call this
     /// function.
-    pub fn archiver<P: AsRef<Path>>(&mut self, archiver: P) -> &mut Build {
-        self.archiver = Some(archiver.as_ref().into());
-        self
-    }
+    pub fn archiver<P: AsRef<Path>>(&mut self, archiver: P) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Configures the tool used to index archives.
     ///
     /// This option is automatically determined from the target platform or a
     /// number of environment variables, so it's not required to call this
     /// function.
-    pub fn ranlib<P: AsRef<Path>>(&mut self, ranlib: P) -> &mut Build {
-        self.ranlib = Some(ranlib.as_ref().into());
-        self
-    }
+    pub fn ranlib<P: AsRef<Path>>(&mut self, ranlib: P) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Define whether metadata should be emitted for cargo allowing it to
     /// automatically link the binary. Defaults to `true`.
@@ -1266,54 +1266,54 @@ impl Build {
     ///
     /// If disabled, compiler messages will not be printed.
     /// Issues unrelated to the compilation will always produce cargo warnings regardless of this setting.
-    pub fn cargo_warnings(&mut self, cargo_warnings: bool) -> &mut Build {
-        self.cargo_output.warnings = cargo_warnings;
-        self
-    }
+    pub fn cargo_warnings(&mut self, cargo_warnings: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Define whether debug information should be emitted for cargo. Defaults to whether
     /// or not the environment variable `CC_ENABLE_DEBUG_OUTPUT` is set.
     ///
     /// If enabled, the compiler will emit debug information when generating object files,
     /// such as the command invoked and the exit status.
-    pub fn cargo_debug(&mut self, cargo_debug: bool) -> &mut Build {
-        self.cargo_output.debug = cargo_debug;
-        self
-    }
+    pub fn cargo_debug(&mut self, cargo_debug: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Define whether compiler output (to stdout) should be emitted. Defaults to `true`
     /// (forward compiler stdout to this process' stdout)
     ///
     /// Some compilers emit errors to stdout, so if you *really* need stdout to be clean
     /// you should also set this to `false`.
-    pub fn cargo_output(&mut self, cargo_output: bool) -> &mut Build {
-        self.cargo_output.output = if cargo_output {
-            OutputKind::Forward
-        } else {
-            OutputKind::Discard
-        };
-        self
-    }
+    pub fn cargo_output(&mut self, cargo_output: bool) -> &mut Build { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Adds a native library modifier that will be added to the
     /// `rustc-link-lib=static:MODIFIERS=LIBRARY_NAME` metadata line
     /// emitted for cargo if `cargo_metadata` is enabled.
     /// See <https://doc.rust-lang.org/rustc/command-line-arguments.html#-l-link-the-generated-crate-to-a-native-library>
     /// for the list of modifiers accepted by rustc.
-    pub fn link_lib_modifier(&mut self, link_lib_modifier: impl AsRef<OsStr>) -> &mut Build {
-        self.link_lib_modifiers
-            .push(link_lib_modifier.as_ref().into());
-        self
-    }
+    pub fn link_lib_modifier(&mut self, link_lib_modifier: impl AsRef<OsStr>) -> &mut Build { unreachable!() 
+
+
+
+}
 
     /// Configures whether the compiler will emit position independent code.
     ///
     /// This option defaults to `false` for `windows-gnu` and bare metal targets and
     /// to `true` for all other targets.
-    pub fn pic(&mut self, pic: bool) -> &mut Build {
-        self.pic = Some(pic);
-        self
-    }
+    pub fn pic(&mut self, pic: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Configures whether the Procedure Linkage Table is used for indirect
     /// calls into shared libraries.
@@ -1325,10 +1325,10 @@ impl Build {
     /// Note that skipping the PLT requires a recent version of GCC/Clang.
     ///
     /// This only applies to ELF targets. It has no effect on other platforms.
-    pub fn use_plt(&mut self, use_plt: bool) -> &mut Build {
-        self.use_plt = Some(use_plt);
-        self
-    }
+    pub fn use_plt(&mut self, use_plt: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Define whether metadata should be emitted for cargo to only trigger
     /// rebuild when detected environment changes, by default build script is
@@ -1365,10 +1365,10 @@ impl Build {
     /// `cmake`.
     ///
     /// This option defaults to `false`.
-    pub fn shell_escaped_flags(&mut self, shell_escaped_flags: bool) -> &mut Build {
-        self.shell_escaped_flags = Some(shell_escaped_flags);
-        self
-    }
+    pub fn shell_escaped_flags(&mut self, shell_escaped_flags: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Configure whether cc should automatically inherit compatible flags passed to rustc
     /// from `CARGO_ENCODED_RUSTFLAGS`.
@@ -1382,10 +1382,10 @@ impl Build {
     /// Prefer to use clang-cl over msvc.
     ///
     /// This option defaults to `false`.
-    pub fn prefer_clang_cl_over_msvc(&mut self, prefer_clang_cl_over_msvc: bool) -> &mut Build {
-        self.prefer_clang_cl_over_msvc = prefer_clang_cl_over_msvc;
-        self
-    }
+    pub fn prefer_clang_cl_over_msvc(&mut self, prefer_clang_cl_over_msvc: bool) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Set an environment variable for compiler invocations and other child processes.
     ///
@@ -1401,10 +1401,10 @@ impl Build {
     where
         K: AsRef<OsStr>,
         V: AsRef<OsStr>,
-    {
-        self.env.push((key.as_ref().into(), val.as_ref().into()));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     // retained for backwards compatibility only
     #[doc(hidden)]
@@ -1413,9 +1413,9 @@ impl Build {
     where
         K: AsRef<OsStr>,
         V: AsRef<OsStr>,
-    {
-        self.env(key, val)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Invoke or fetch the compiler or archiver.
@@ -1775,25 +1775,25 @@ impl Build {
     ///
     /// This will return a list of compiled object files, in the same order
     /// as they were passed in as `file`/`files` methods.
-    pub fn compile_intermediates(&self) -> Vec<PathBuf> {
-        match self.try_compile_intermediates() {
-            Ok(v) => v,
-            Err(e) => fail(&e.message),
-        }
-    }
+    pub fn compile_intermediates(&self) -> Vec<PathBuf> { unreachable!() 
+
+
+
+
+}
 
     /// Run the compiler, generating intermediate files, but without linking
     /// them into an archive file.
     ///
     /// This will return a result instead of panicking; see `compile_intermediates()` for the complete description.
-    pub fn try_compile_intermediates(&self) -> Result<Vec<PathBuf>, Error> {
-        let dst = self.get_out_dir()?;
-        let objects = objects_from_files(&self.files, &dst)?;
+    pub fn try_compile_intermediates(&self) -> Result<Vec<PathBuf>, Error> { unreachable!() 
 
-        self.compile_objects(&objects)?;
 
-        Ok(objects.into_iter().map(|v| v.dst).collect())
-    }
+
+
+
+
+}
 
     fn compile_objects(&self, objs: &[Object]) -> Result<(), Error> {
         if self.is_disabled() {
@@ -1875,35 +1875,35 @@ impl Build {
 
     /// This will return a result instead of panicking; see [`Self::expand()`] for
     /// the complete description.
-    pub fn try_expand(&self) -> Result<Vec<u8>, Error> {
-        let compiler = self.try_get_compiler()?;
-        let mut cmd = compiler.to_command();
-        cmd.arg("-E");
+    pub fn try_expand(&self) -> Result<Vec<u8>, Error> { unreachable!() 
 
-        assert!(
-            self.files.len() <= 1,
-            "Expand may only be called for a single file"
-        );
 
-        let is_asm = self
-            .files
-            .iter()
-            .map(std::ops::Deref::deref)
-            .find_map(AsmFileExt::from_path)
-            .is_some();
 
-        if compiler.family == (ToolFamily::Msvc { clang_cl: true }) && !is_asm {
-            // #513: For `clang-cl`, separate flags/options from the input file.
-            // When cross-compiling macOS -> Windows, this avoids interpreting
-            // common `/Users/...` paths as the `/U` flag and triggering
-            // `-Wslash-u-filename` warning.
-            cmd.arg("--");
-        }
 
-        cmd.args(self.files.iter().map(std::ops::Deref::deref));
 
-        run_output(&mut cmd, &self.cargo_output)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Run the compiler, returning the macro-expanded version of the input files.
     ///
@@ -1917,12 +1917,12 @@ impl Build {
     /// ```no_run
     /// let out = cc::Build::new().file("src/foo.c").expand();
     /// ```
-    pub fn expand(&self) -> Vec<u8> {
-        match self.try_expand() {
-            Err(e) => fail(&e.message),
-            Ok(v) => v,
-        }
-    }
+    pub fn expand(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 
     /// Get the compiler that's in use for this configuration.
     ///
@@ -3337,12 +3337,12 @@ impl Build {
     /// # Panics
     ///
     /// Panics if an error occurred while determining the architecture.
-    pub fn get_archiver(&self) -> Command {
-        match self.try_get_archiver() {
-            Ok(tool) => tool,
-            Err(e) => fail(&e.message),
-        }
-    }
+    pub fn get_archiver(&self) -> Command { unreachable!() 
+
+
+
+
+}
 
     /// Get the archiver that's in use for this configuration.
     ///
@@ -3389,32 +3389,32 @@ impl Build {
     /// # Panics
     ///
     /// Panics if an error occurred while determining the architecture.
-    pub fn get_ranlib(&self) -> Command {
-        match self.try_get_ranlib() {
-            Ok(tool) => tool,
-            Err(e) => fail(&e.message),
-        }
-    }
+    pub fn get_ranlib(&self) -> Command { unreachable!() 
+
+
+
+
+}
 
     /// Get the ranlib that's in use for this configuration.
     ///
     /// This will return a result instead of panicking;
     /// see [`Self::get_ranlib`] for the complete description.
-    pub fn try_get_ranlib(&self) -> Result<Command, Error> {
-        let mut cmd = self.get_base_ranlib()?;
-        if let Some(flags) = self.envflags("RANLIBFLAGS")? {
-            cmd.args(flags);
-        }
-        Ok(cmd)
-    }
+    pub fn try_get_ranlib(&self) -> Result<Command, Error> { unreachable!() 
 
-    fn get_base_ranlib(&self) -> Result<Command, Error> {
-        if let Some(ref r) = self.ranlib {
-            return Ok(self.cmd(&**r));
-        }
 
-        Ok(self.get_base_archiver_variant("RANLIB", "ranlib")?.0)
-    }
+
+
+
+}
+
+    fn get_base_ranlib(&self) -> Result<Command, Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn get_base_archiver_variant(
         &self,
@@ -3998,16 +3998,16 @@ impl Build {
         self.get_env_boolean("CC_FORCE_DISABLE")
     }
 
-    fn fix_env_for_apple_os(&self, cmd: &mut Command) -> Result<(), Error> {
-        let target = self.get_target()?;
-        if cfg!(target_os = "macos") && target.os == "macos" {
-            // Additionally, `IPHONEOS_DEPLOYMENT_TARGET` must not be set when using the Xcode linker at
-            // "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
-            // although this is apparently ignored when using the linker at "/usr/bin/ld".
-            cmd.env_remove("IPHONEOS_DEPLOYMENT_TARGET");
-        }
-        Ok(())
-    }
+    fn fix_env_for_apple_os(&self, cmd: &mut Command) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn apple_sdk_root_inner(&self, sdk: &str) -> Result<Cow<'_, OsStr>, Error> {
         // Code copied from rustc's compiler/rustc_codegen_ssa/src/back/link.rs.
@@ -4329,9 +4329,9 @@ impl Build {
 }
 
 impl Default for Build {
-    fn default() -> Build {
-        Build::new()
-    }
+    fn default() -> Build { unreachable!() 
+
+}
 }
 
 fn fail(s: &str) -> ! {

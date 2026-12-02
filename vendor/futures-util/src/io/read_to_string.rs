@@ -21,10 +21,10 @@ pub struct ReadToString<'a, R: ?Sized> {
 impl<R: ?Sized + Unpin> Unpin for ReadToString<'_, R> {}
 
 impl<'a, R: AsyncRead + ?Sized + Unpin> ReadToString<'a, R> {
-    pub(super) fn new(reader: &'a mut R, buf: &'a mut String) -> Self {
-        let start_len = buf.len();
-        Self { reader, bytes: mem::take(buf).into_bytes(), buf, start_len }
-    }
+    pub(super) fn new(reader: &'a mut R, buf: &'a mut String) -> Self { unreachable!() 
+
+
+}
 }
 
 fn read_to_string_internal<R: AsyncRead + ?Sized>(
@@ -33,18 +33,18 @@ fn read_to_string_internal<R: AsyncRead + ?Sized>(
     buf: &mut String,
     bytes: &mut Vec<u8>,
     start_len: usize,
-) -> Poll<io::Result<usize>> {
-    let ret = ready!(read_to_end_internal(reader, cx, bytes, start_len));
-    if str::from_utf8(bytes).is_err() {
-        Poll::Ready(ret.and_then(|_| {
-            Err(io::Error::new(io::ErrorKind::InvalidData, "stream did not contain valid UTF-8"))
-        }))
-    } else {
-        debug_assert!(buf.is_empty());
-        // Safety: `bytes` is a valid UTF-8 because `str::from_utf8` returned `Ok`.
-        mem::swap(unsafe { buf.as_mut_vec() }, bytes);
-        Poll::Ready(ret)
-    }
+) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<A> Future for ReadToString<'_, A>
@@ -53,8 +53,8 @@ where
 {
     type Output = io::Result<usize>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let Self { reader, buf, bytes, start_len } = &mut *self;
-        read_to_string_internal(Pin::new(reader), cx, buf, bytes, *start_len)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }

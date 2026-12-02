@@ -85,9 +85,9 @@ impl<P: Atomic> GenericGauge<P> {
 
     /// Return the gauge value.
     #[inline]
-    pub fn get(&self) -> P::T {
-        self.v.get()
-    }
+    pub fn get(&self) -> P::T { unreachable!() 
+
+}
 }
 
 impl<P: Atomic> Collector for GenericGauge<P> {

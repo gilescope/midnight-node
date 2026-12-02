@@ -14,19 +14,19 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Error::InvalidEncoding => f.write_str("invalid Base16 encoding"),
-            Error::InvalidLength => f.write_str("invalid Base16 length"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {}
 
 impl From<Error> for core::fmt::Error {
-    fn from(_: Error) -> core::fmt::Error {
-        core::fmt::Error::default()
-    }
+    fn from(_: Error) -> core::fmt::Error { unreachable!() 
+
+}
 }

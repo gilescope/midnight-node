@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "scale-bits"
 version = "0.7.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 include = [
     "Cargo.toml",
     "src/**/*.rs",
@@ -41,7 +40,6 @@ repository = "https://github.com/paritytech/scale-bits"
 
 [lib]
 name = "scale_bits"
-path = "src/lib.rs"
 
 [dependencies.codec]
 version = "3.2.0"

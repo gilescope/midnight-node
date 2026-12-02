@@ -22,6 +22,20 @@ pub(crate) fn set_fragment(s: &mut String, fragment: Option<&str>) { unreachable
 
 }
 
+/// Removes the fragment part from the string.
+#[cfg(feature = "alloc")]
+#[inline]
+pub(crate) fn remove_fragment(s: &mut String) { unreachable!() 
+
+
+
+}
+
+/// Splits the string into the prefix and the fragment part.
+///
+/// A leading `#` character is truncated if the fragment part exists.
+#[cfg(feature = "alloc")]
+pub(crate) fn split_fragment_owned(mut s: String) -> (String, Option<String>) { unreachable!() 
 
 
 
@@ -38,18 +52,4 @@ pub(crate) fn set_fragment(s: &mut String, fragment: Option<&str>) { unreachable
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}

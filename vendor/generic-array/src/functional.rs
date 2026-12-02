@@ -67,9 +67,9 @@ pub unsafe trait FunctionalSequence<T>: GenericSequence<T> {
         Self::Length: ArrayLength<B> + ArrayLength<U>,
         Rhs: GenericSequence<B, Length = Self::Length>,
         F: FnMut(Self::Item, Rhs::Item) -> U,
-    {
-        rhs.inverted_zip2(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Folds (or reduces) a sequence of data into a single value.
     ///
@@ -77,9 +77,9 @@ pub unsafe trait FunctionalSequence<T>: GenericSequence<T> {
     fn fold<U, F>(self, init: U, f: F) -> U
     where
         F: FnMut(U, Self::Item) -> U,
-    {
-        self.into_iter().fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 unsafe impl<'a, T, S: GenericSequence<T>> FunctionalSequence<T> for &'a S

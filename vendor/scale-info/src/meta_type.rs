@@ -47,30 +47,30 @@ impl PartialEq for MetaType {
 impl Eq for MetaType {}
 
 impl PartialOrd for MetaType {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for MetaType {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.type_id.cmp(&other.type_id)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Hash for MetaType {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.type_id.hash(state)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Debug for MetaType {
-    fn fmt(&self, f: &mut Formatter) -> Result<(), FmtError> {
-        self.type_id.fmt(f)
-    }
+    fn fmt(&self, f: &mut Formatter) -> Result<(), FmtError> { unreachable!() 
+
+}
 }
 
 impl MetaType {
@@ -103,12 +103,12 @@ impl MetaType {
 
 #[cfg(feature = "schema")]
 impl schemars::JsonSchema for MetaType {
-    fn schema_name() -> String {
-        "MetaType".into()
-    }
+    fn schema_name() -> String { unreachable!() 
 
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        // since MetaType does not really get serialized, we don't care about its actual schema
-        gen.subschema_for::<u64>()
-    }
+}
+
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+
+}
 }

@@ -900,22 +900,22 @@ impl Parsed {
     ///     range.
     ///   - if the value would be outside the range of a [`NaiveDateTime`] or [`FixedOffset`].
     ///   - if the date does not exist.
-    pub fn to_datetime(&self) -> ParseResult<DateTime<FixedOffset>> {
-        // If there is no explicit offset, consider a timestamp value as indication of a UTC value.
-        let offset = match (self.offset, self.timestamp) {
-            (Some(off), _) => off,
-            (None, Some(_)) => 0, // UNIX timestamp may assume 0 offset
-            (None, None) => return Err(NOT_ENOUGH),
-        };
-        let datetime = self.to_naive_datetime_with_offset(offset)?;
-        let offset = FixedOffset::east_opt(offset).ok_or(OUT_OF_RANGE)?;
+    pub fn to_datetime(&self) -> ParseResult<DateTime<FixedOffset>> { unreachable!() 
 
-        match offset.from_local_datetime(&datetime) {
-            MappedLocalTime::None => Err(IMPOSSIBLE),
-            MappedLocalTime::Single(t) => Ok(t),
-            MappedLocalTime::Ambiguous(..) => Err(NOT_ENOUGH),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a parsed timezone-aware date and time out of given fields,
     /// with an additional [`TimeZone`] used to interpret and validate the local date.

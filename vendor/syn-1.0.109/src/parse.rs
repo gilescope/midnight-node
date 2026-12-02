@@ -279,15 +279,15 @@ impl<'a> Drop for ParseBuffer<'a> {
 }
 
 impl<'a> Display for ParseBuffer<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Display::fmt(&self.cursor().token_stream(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> Debug for ParseBuffer<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Debug::fmt(&self.cursor().token_stream(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Cursor state associated with speculative parsing.
@@ -360,9 +360,9 @@ impl<'c, 'a> Deref for StepCursor<'c, 'a> {
 impl<'c, 'a> Copy for StepCursor<'c, 'a> {}
 
 impl<'c, 'a> Clone for StepCursor<'c, 'a> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'c, 'a> StepCursor<'c, 'a> {
@@ -1099,38 +1099,38 @@ impl Parse for TokenTree {
 
 #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
 impl Parse for Group {
-    fn parse(input: ParseStream) -> Result<Self> {
-        input.step(|cursor| {
-            for delim in &[Delimiter::Parenthesis, Delimiter::Brace, Delimiter::Bracket] {
-                if let Some((inside, span, rest)) = cursor.group(*delim) {
-                    let mut group = Group::new(*delim, inside.token_stream());
-                    group.set_span(span);
-                    return Ok((group, rest));
-                }
-            }
-            Err(cursor.error("expected group token"))
-        })
-    }
+    fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
 impl Parse for Punct {
-    fn parse(input: ParseStream) -> Result<Self> {
-        input.step(|cursor| match cursor.punct() {
-            Some((punct, rest)) => Ok((punct, rest)),
-            None => Err(cursor.error("expected punctuation token")),
-        })
-    }
+    fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg_attr(doc_cfg, doc(cfg(feature = "parsing")))]
 impl Parse for Literal {
-    fn parse(input: ParseStream) -> Result<Self> {
-        input.step(|cursor| match cursor.literal() {
-            Some((literal, rest)) => Ok((literal, rest)),
-            None => Err(cursor.error("expected literal token")),
-        })
-    }
+    fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Parser that can parse Rust tokens into a particular syntax tree node.
@@ -1180,17 +1180,17 @@ pub trait Parser: Sized {
     // Not public API.
     #[doc(hidden)]
     #[cfg(any(feature = "full", feature = "derive"))]
-    fn __parse_scoped(self, scope: Span, tokens: TokenStream) -> Result<Self::Output> {
-        let _ = scope;
-        self.parse2(tokens)
-    }
+    fn __parse_scoped(self, scope: Span, tokens: TokenStream) -> Result<Self::Output> { unreachable!() 
+
+
+}
 
     // Not public API.
     #[doc(hidden)]
     #[cfg(any(feature = "full", feature = "derive"))]
-    fn __parse_stream(self, input: ParseStream) -> Result<Self::Output> {
-        input.parse().and_then(|tokens| self.parse2(tokens))
-    }
+    fn __parse_stream(self, input: ParseStream) -> Result<Self::Output> { unreachable!() 
+
+}
 }
 
 fn tokens_to_parse_buffer(tokens: &TokenBuffer) -> ParseBuffer {
@@ -1219,19 +1219,19 @@ where
     }
 
     #[cfg(any(feature = "full", feature = "derive"))]
-    fn __parse_scoped(self, scope: Span, tokens: TokenStream) -> Result<Self::Output> {
-        let buf = TokenBuffer::new2(tokens);
-        let cursor = buf.begin();
-        let unexpected = Rc::new(Cell::new(Unexpected::None));
-        let state = new_parse_buffer(scope, cursor, unexpected);
-        let node = self(&state)?;
-        state.check_unexpected()?;
-        if let Some(unexpected_span) = span_of_unexpected_ignoring_nones(state.cursor()) {
-            Err(Error::new(unexpected_span, "unexpected token"))
-        } else {
-            Ok(node)
-        }
-    }
+    fn __parse_scoped(self, scope: Span, tokens: TokenStream) -> Result<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(any(feature = "full", feature = "derive"))]
     fn __parse_stream(self, input: ParseStream) -> Result<Self::Output> {
@@ -1240,8 +1240,8 @@ where
 }
 
 #[cfg(any(feature = "full", feature = "derive"))]
-pub(crate) fn parse_scoped<F: Parser>(f: F, scope: Span, tokens: TokenStream) -> Result<F::Output> {
-    f.__parse_scoped(scope, tokens)
+pub(crate) fn parse_scoped<F: Parser>(f: F, scope: Span, tokens: TokenStream) -> Result<F::Output> { unreachable!() 
+
 }
 
 #[cfg(any(feature = "full", feature = "derive"))]
@@ -1282,17 +1282,17 @@ pub(crate) fn parse_stream<F: Parser>(f: F, input: ParseStream) -> Result<F::Out
 pub struct Nothing;
 
 impl Parse for Nothing {
-    fn parse(_input: ParseStream) -> Result<Self> {
-        Ok(Nothing)
-    }
+    fn parse(_input: ParseStream) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "extra-traits")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl Debug for Nothing {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("Nothing")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "extra-traits")]
@@ -1302,9 +1302,9 @@ impl Eq for Nothing {}
 #[cfg(feature = "extra-traits")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for Nothing {
-    fn eq(&self, _other: &Self) -> bool {
-        true
-    }
+    fn eq(&self, _other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "extra-traits")]

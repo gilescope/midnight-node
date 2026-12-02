@@ -166,7 +166,11 @@ impl Lines {
         Ok(Some(self.row_location(&sequence.rows[idx])))
     }
 
-    
+    pub(crate) fn find_location_range(
+        &self,
+        probe_low: u64,
+        probe_high: u64,
+    ) -> Result<LineLocationRangeIter<'_>, Error> { unreachable!() 
 
 
 
@@ -199,11 +203,7 @@ impl Lines {
 
 
 
-
-
-
-
-
+}
 }
 
 pub(crate) struct LineLocationRangeIter<'ctx> {

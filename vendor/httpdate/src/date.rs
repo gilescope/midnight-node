@@ -1,7 +1,7 @@
 use std::cmp;
 use std::fmt::{self, Display, Formatter};
 use std::str::FromStr;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use crate::Error;
 
@@ -30,7 +30,7 @@ pub struct HttpDate {
 }
 
 impl HttpDate {
-    
+    fn is_valid(&self) -> bool { unreachable!() 
 
 
 
@@ -41,7 +41,7 @@ impl HttpDate {
 
 
 
-
+}
 }
 
 impl From<SystemTime> for HttpDate {
@@ -240,13 +240,16 @@ impl PartialOrd for HttpDate {
 }
 }
 
+fn toint_1(x: u8) -> Result<u8, Error> { unreachable!() 
 
 
 
 
 
 
+}
 
+fn toint_2(s: &[u8]) -> Result<u8, Error> { unreachable!() 
 
 
 
@@ -255,7 +258,10 @@ impl PartialOrd for HttpDate {
 
 
 
+}
 
+#[allow(clippy::many_single_char_names)]
+fn toint_4(s: &[u8]) -> Result<u16, Error> { unreachable!() 
 
 
 
@@ -266,7 +272,9 @@ impl PartialOrd for HttpDate {
 
 
 
+}
 
+fn parse_imf_fixdate(s: &[u8]) -> Result<HttpDate, Error> { unreachable!() 
 
 
 
@@ -303,7 +311,9 @@ impl PartialOrd for HttpDate {
 
 
 
+}
 
+fn parse_rfc850_date(s: &[u8]) -> Result<HttpDate, Error> { unreachable!() 
 
 
 
@@ -355,7 +365,9 @@ impl PartialOrd for HttpDate {
 
 
 
+}
 
+fn parse_asctime(s: &[u8]) -> Result<HttpDate, Error> { unreachable!() 
 
 
 
@@ -401,20 +413,8 @@ impl PartialOrd for HttpDate {
 
 
 
+}
 
+fn is_leap_year(y: u16) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}

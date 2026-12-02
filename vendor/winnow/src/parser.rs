@@ -67,23 +67,23 @@ pub trait Parser<I, O, E> {
         I: StreamIsPartial,
         E: ParserError<I>,
         <E as ParserError<I>>::Inner: ParserError<I>,
-    {
-        debug_assert!(
-            !I::is_partial_supported(),
-            "partial streams need to handle `ErrMode::Incomplete`"
-        );
+    { unreachable!() 
 
-        let start = input.checkpoint();
-        let (o, _) = (self.by_ref(), crate::combinator::eof)
-            .parse_next(&mut input)
-            .map_err(|e| {
-                let e = e.into_inner().unwrap_or_else(|_err| {
-                    panic!("complete parsers should not report `ErrMode::Incomplete(_)`")
-                });
-                ParseError::new(input, start, e)
-            })?;
-        Ok(o)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Repeat this parse until all of `input` is consumed, generating `O` from it
     ///
@@ -121,20 +121,20 @@ pub trait Parser<I, O, E> {
         I: StreamIsPartial,
         E: ParserError<I>,
         <E as ParserError<I>>::Inner: ParserError<I>,
-    {
-        debug_assert!(
-            !I::is_partial_supported(),
-            "partial streams need to handle `ErrMode::Incomplete`"
-        );
+    { unreachable!() 
 
-        let start = input.checkpoint();
-        impls::ParseIter {
-            parser: self,
-            input: Some(input),
-            start: Some(start),
-            marker: Default::default(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Take tokens from the [`Stream`], turning it into the output
     ///
@@ -1246,38 +1246,38 @@ where
     E: ParserError<Recoverable<I, R>>,
     E: core::fmt::Debug,
 {
-    fn recoverable_parse(&mut self, input: I) -> (I, Option<O>, Vec<R>) {
-        debug_assert!(
-            !I::is_partial_supported(),
-            "partial streams need to handle `ErrMode::Incomplete`"
-        );
+    fn recoverable_parse(&mut self, input: I) -> (I, Option<O>, Vec<R>) { unreachable!() 
 
-        let start = input.checkpoint();
-        let mut input = Recoverable::new(input);
-        let start_token = input.checkpoint();
-        let result = (
-            self.by_ref(),
-            crate::combinator::eof.resume_after(crate::token::rest.void()),
-        )
-            .parse_next(&mut input);
 
-        let (o, err) = match result {
-            Ok((o, _)) => (Some(o), None),
-            Err(err) => {
-                let err_start = input.checkpoint();
-                let err = R::from_recoverable_error(&start_token, &err_start, &input, err);
-                (None, Some(err))
-            }
-        };
 
-        let (mut input, mut errs) = input.into_parts();
-        input.reset(&start);
-        if let Some(err) = err {
-            errs.push(err);
-        }
 
-        (input, o, errs)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(test, feature = "ascii", feature = "binary"))]

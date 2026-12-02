@@ -35,44 +35,44 @@ use crate::{
 ///
 /// Errors if the input is not a supported type, or if it is the identity of a
 /// Weierstrass curve (which has no affine coordinates).
-pub fn into_coordinates_offcircuit(point: &IrValue) -> Result<(IrValue, IrValue), anyhow::Error> {
-    use IrValue::*;
-    match point {
-        JubjubPoint(p) => {
-            let p_ext: JubjubExtended = (*p).into();
-            let (x, y) = p_ext.coordinates().unwrap();
-            Ok((Native(Fr(x)), Native(Fr(y))))
-        }
-        Secp256k1Point(p) => {
-            if bool::from(p.is_identity()) {
-                return Err(anyhow::anyhow!(
-                    "Cannot extract coordinates of the Secp256k1 identity"
-                ));
-            }
-            let (x, y) = p.coordinates().unwrap();
-            Ok((Secp256k1Base(x), Secp256k1Base(y)))
-        }
-        Secp256r1Point(p) => {
-            if bool::from(p.is_identity()) {
-                return Err(anyhow::anyhow!(
-                    "Cannot extract coordinates of the Secp256r1 identity"
-                ));
-            }
-            let (x, y) = p.coordinates().unwrap();
-            Ok((Secp256r1Base(x), Secp256r1Base(y)))
-        }
-        Curve25519Point(p) => {
-            // Edwards points always have affine coordinates, including the
-            // identity, which is (0, 1).
-            let p_ext: curve25519::Curve25519 = (*p).into();
-            let (x, y) = p_ext.coordinates().unwrap();
-            Ok((Curve25519Base(x), Curve25519Base(y)))
-        }
-        _ => Err(anyhow::anyhow!(
-            "Unsupported coordinate extraction of {:?}",
-            point.get_type(),
-        )),
-    }
+pub fn into_coordinates_offcircuit(point: &IrValue) -> Result<(IrValue, IrValue), anyhow::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Extracts in-circuit the affine `(x, y)` coordinates of an elliptic curve
@@ -93,44 +93,44 @@ pub fn into_coordinates_incircuit(
     std_lib: &ZkStdLib,
     layouter: &mut impl Layouter<F>,
     point: &CircuitValue,
-) -> Result<(CircuitValue, CircuitValue), plonk::Error> {
-    use CircuitValue::*;
-    match point {
-        JubjubPoint(p) => {
-            let jubjub = std_lib.jubjub();
-            Ok((
-                Native(jubjub.x(layouter, p)?),
-                Native(jubjub.y(layouter, p)?),
-            ))
-        }
-        Secp256k1Point(p) => {
-            let curve = std_lib.secp256k1();
-            Ok((
-                Secp256k1Base(curve.x(layouter, p)?),
-                Secp256k1Base(curve.y(layouter, p)?),
-            ))
-        }
-        Secp256r1Point(p) => {
-            let curve = std_lib.p256();
-            Ok((
-                Secp256r1Base(curve.x(layouter, p)?),
-                Secp256r1Base(curve.y(layouter, p)?),
-            ))
-        }
-        Curve25519Point(p) => {
-            // Edwards points always have affine coordinates, including the
-            // identity, so no non-zero assertion is needed.
-            let curve = std_lib.curve25519();
-            Ok((
-                Curve25519Base(curve.x(layouter, p)?),
-                Curve25519Base(curve.y(layouter, p)?),
-            ))
-        }
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported coordinate extraction of {:?}",
-            point.get_type(),
-        ))),
-    }
+) -> Result<(CircuitValue, CircuitValue), plonk::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

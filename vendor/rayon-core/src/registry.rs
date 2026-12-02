@@ -178,8 +178,8 @@ pub(super) fn init_global_registry<S>(
 ) -> Result<&'static Arc<Registry>, ThreadPoolBuildError>
 where
     S: ThreadSpawn,
-{
-    set_global_registry(|| Registry::new(builder))
+{ unreachable!() 
+
 }
 
 /// Starts the worker threads (if that has not already happened)
@@ -387,11 +387,11 @@ impl Registry {
     /// meant to be used for benchmarking purposes, primarily, so that
     /// you can get more consistent numbers by having everything
     /// "ready to go".
-    pub(super) fn wait_until_primed(&self) {
-        for info in &self.thread_infos {
-            info.primed.wait();
-        }
-    }
+    pub(super) fn wait_until_primed(&self) { unreachable!() 
+
+
+
+}
 
     /// Waits for the worker threads to stop. This is used for testing
     /// -- so we can check that termination actually works.

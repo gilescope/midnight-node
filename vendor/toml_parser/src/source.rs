@@ -44,10 +44,10 @@ impl<'i> Source<'i> {
     ///
     /// Failing any of those, the returned string slice may reference invalid memory or violate the invariants communicated by `str` type.
     #[cfg(feature = "unsafe")]
-    pub unsafe fn get_unchecked(&self, span: impl SourceIndex) -> Raw<'i> {
-        // SAFETY: Same safety guarantees are required
-        unsafe { span.get_unchecked(self) }
-    }
+    pub unsafe fn get_unchecked(&self, span: impl SourceIndex) -> Raw<'i> { unreachable!() 
+
+
+}
 
     /// Return a subslice of the input
     fn get_raw_str(&self, span: Span) -> Option<&'i str> {
@@ -69,11 +69,11 @@ impl<'i> Source<'i> {
     ///
     /// Failing any of those, the returned string slice may reference invalid memory or violate the invariants communicated by `str` type.
     #[cfg(feature = "unsafe")]
-    unsafe fn get_raw_str_unchecked(&self, span: Span) -> &'i str {
-        let index = span.start()..span.end();
-        // SAFETY: Same safety guarantees are required
-        unsafe { self.input.get_unchecked(index) }
-    }
+    unsafe fn get_raw_str_unchecked(&self, span: Span) -> &'i str { unreachable!() 
+
+
+
+}
 }
 
 /// A slice of [`Source`]
@@ -190,9 +190,9 @@ impl<'i> Raw<'i> {
         self.raw.len()
     }
 
-    pub fn is_empty(&self) -> bool {
-        self.raw.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Location within the [`Source`]
@@ -207,13 +207,13 @@ impl Span {
         Self { start, end }
     }
 
-    pub fn is_empty(&self) -> bool {
-        self.end <= self.start
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
 
-    pub fn len(&self) -> usize {
-        self.end - self.start
-    }
+}
+
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     pub fn start(&self) -> usize {
         self.start
@@ -239,31 +239,31 @@ impl Span {
 }
 
 impl core::fmt::Debug for Span {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        (self.start..self.end).fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<usize> for Span {
     type Output = Self;
 
-    fn add(self, offset: usize) -> Self::Output {
-        Self::Output {
-            start: self.start + offset,
-            end: self.end + offset,
-        }
-    }
+    fn add(self, offset: usize) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::ops::Add<Span> for usize {
     type Output = Span;
 
-    fn add(self, span: Span) -> Self::Output {
-        Self::Output {
-            start: span.start + self,
-            end: span.end + self,
-        }
-    }
+    fn add(self, span: Span) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::ops::AddAssign<usize> for Span {
@@ -301,10 +301,10 @@ impl SourceIndex for Span {
     }
 
     #[cfg(feature = "unsafe")]
-    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> {
-        // SAFETY: Same safety guarantees are required
-        unsafe { (&self).get_unchecked(source) }
-    }
+    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> { unreachable!() 
+
+
+}
 }
 
 impl SourceIndex for &Span {
@@ -316,41 +316,41 @@ impl SourceIndex for &Span {
     }
 
     #[cfg(feature = "unsafe")]
-    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> {
-        let encoding = None;
-        // SAFETY: Same safety guarantees are required
-        let raw = unsafe { source.get_raw_str_unchecked(*self) };
-        Raw::new_unchecked(raw, encoding, *self)
-    }
+    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> { unreachable!() 
+
+
+
+
+}
 }
 
 impl SourceIndex for crate::lexer::Token {
-    fn get<'i>(self, source: &Source<'i>) -> Option<Raw<'i>> {
-        (&self).get(source)
-    }
+    fn get<'i>(self, source: &Source<'i>) -> Option<Raw<'i>> { unreachable!() 
+
+}
 
     #[cfg(feature = "unsafe")]
-    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> {
-        // SAFETY: Same safety guarantees are required
-        unsafe { (&self).get_unchecked(source) }
-    }
+    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> { unreachable!() 
+
+
+}
 }
 
 impl SourceIndex for &crate::lexer::Token {
-    fn get<'i>(self, source: &Source<'i>) -> Option<Raw<'i>> {
-        let encoding = self.kind().encoding();
-        source
-            .get_raw_str(self.span())
-            .map(|s| Raw::new_unchecked(s, encoding, self.span()))
-    }
+    fn get<'i>(self, source: &Source<'i>) -> Option<Raw<'i>> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "unsafe")]
-    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> {
-        let encoding = self.kind().encoding();
-        // SAFETY: Same safety guarantees are required
-        let raw = unsafe { source.get_raw_str_unchecked(self.span()) };
-        Raw::new_unchecked(raw, encoding, self.span())
-    }
+    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> { unreachable!() 
+
+
+
+
+}
 }
 
 impl SourceIndex for crate::parser::Event {
@@ -359,10 +359,10 @@ impl SourceIndex for crate::parser::Event {
     }
 
     #[cfg(feature = "unsafe")]
-    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> {
-        // SAFETY: Same safety guarantees are required
-        unsafe { (&self).get_unchecked(source) }
-    }
+    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> { unreachable!() 
+
+
+}
 }
 
 impl SourceIndex for &crate::parser::Event {
@@ -374,12 +374,12 @@ impl SourceIndex for &crate::parser::Event {
     }
 
     #[cfg(feature = "unsafe")]
-    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> {
-        let encoding = self.encoding();
-        // SAFETY: Same safety guarantees are required
-        let raw = unsafe { source.get_raw_str_unchecked(self.span()) };
-        Raw::new_unchecked(raw, encoding, self.span())
-    }
+    unsafe fn get_unchecked<'i>(self, source: &Source<'i>) -> Raw<'i> { unreachable!() 
+
+
+
+
+}
 }
 
 mod sealed {

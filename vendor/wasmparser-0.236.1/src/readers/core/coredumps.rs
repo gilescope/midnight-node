@@ -24,20 +24,20 @@ pub struct CoreDumpSection<'a> {
 impl<'a> CoreDumpSection<'a> {
     /// Parses this section from the provided `reader`, derived from a custom
     /// section.
-    pub fn new(mut reader: BinaryReader<'a>) -> Result<CoreDumpSection<'a>> {
-        let pos = reader.original_position();
-        if reader.read_u8()? != 0 {
-            bail!(pos, "invalid start byte for core dump name");
-        }
-        let name = reader.read_string()?;
-        if !reader.eof() {
-            bail!(
-                reader.original_position(),
-                "trailing bytes at end of custom section"
-            );
-        }
-        Ok(CoreDumpSection { name })
-    }
+    pub fn new(mut reader: BinaryReader<'a>) -> Result<CoreDumpSection<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The data portion of a "coremodules" custom section. This contains a vec of
@@ -62,23 +62,23 @@ pub struct CoreDumpModulesSection<'a> {
 impl<'a> CoreDumpModulesSection<'a> {
     /// Parses this section from the provided `reader`, derived from a custom
     /// section.
-    pub fn new(mut reader: BinaryReader<'a>) -> Result<CoreDumpModulesSection<'a>> {
-        let pos = reader.original_position();
-        let mut modules = vec![];
-        for _ in 0..reader.read_var_u32()? {
-            if reader.read_u8()? != 0 {
-                bail!(pos, "invalid start byte for coremodule");
-            }
-            modules.push(reader.read_string()?);
-        }
-        if !reader.eof() {
-            bail!(
-                reader.original_position(),
-                "trailing bytes at end of custom section"
-            );
-        }
-        Ok(CoreDumpModulesSection { modules })
-    }
+    pub fn new(mut reader: BinaryReader<'a>) -> Result<CoreDumpModulesSection<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 /// A custom section representing the instances involved in a given coredump
 pub struct CoreDumpInstancesSection {
@@ -89,19 +89,19 @@ pub struct CoreDumpInstancesSection {
 impl CoreDumpInstancesSection {
     /// Parses this section from the provided `reader`, derived from a custom
     /// section.
-    pub fn new(mut reader: BinaryReader<'_>) -> Result<CoreDumpInstancesSection> {
-        let mut instances = vec![];
-        for _ in 0..reader.read_var_u32()? {
-            instances.push(CoreDumpInstance::from_reader(&mut reader)?);
-        }
-        if !reader.eof() {
-            bail!(
-                reader.original_position(),
-                "trailing bytes at end of custom section"
-            );
-        }
-        Ok(CoreDumpInstancesSection { instances })
-    }
+    pub fn new(mut reader: BinaryReader<'_>) -> Result<CoreDumpInstancesSection> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A single instance from a coredump instances section
@@ -121,28 +121,28 @@ pub struct CoreDumpInstance {
 }
 
 impl<'a> FromReader<'a> for CoreDumpInstance {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let pos = reader.original_position();
-        if reader.read_u8()? != 0 {
-            bail!(pos, "invalid start byte for core dump instance");
-        }
-        let module_index = reader.read_var_u32()?;
-        let mut memories = vec![];
-        for _ in 0..reader.read_var_u32()? {
-            memories.push(reader.read_var_u32()?);
-        }
-        let mut globals = vec![];
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-        for _ in 0..reader.read_var_u32()? {
-            globals.push(reader.read_var_u32()?);
-        }
 
-        Ok(CoreDumpInstance {
-            module_index,
-            memories,
-            globals,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The data portion of a custom section representing a core dump stack. The
@@ -176,27 +176,27 @@ pub struct CoreDumpStackSection<'a> {
 impl<'a> CoreDumpStackSection<'a> {
     /// Parses this section from the provided `reader`, derived from a custom
     /// section.
-    pub fn new(mut reader: BinaryReader<'a>) -> Result<CoreDumpStackSection<'a>> {
-        let pos = reader.original_position();
-        if reader.read_u8()? != 0 {
-            bail!(pos, "invalid start byte for core dump stack name");
-        }
-        let name = reader.read_string()?;
-        let mut frames = vec![];
-        for _ in 0..reader.read_var_u32()? {
-            frames.push(CoreDumpStackFrame::from_reader(&mut reader)?);
-        }
-        if !reader.eof() {
-            bail!(
-                reader.original_position(),
-                "trailing bytes at end of custom section"
-            );
-        }
-        Ok(CoreDumpStackSection {
-            name: name,
-            frames: frames,
-        })
-    }
+    pub fn new(mut reader: BinaryReader<'a>) -> Result<CoreDumpStackSection<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A single stack frame from a core dump
@@ -215,31 +215,31 @@ pub struct CoreDumpStackFrame {
 }
 
 impl<'a> FromReader<'a> for CoreDumpStackFrame {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let pos = reader.original_position();
-        if reader.read_u8()? != 0 {
-            bail!(pos, "invalid start byte for core dump stack frame");
-        }
-        let instanceidx = reader.read_var_u32()?;
-        let funcidx = reader.read_var_u32()?;
-        let codeoffset = reader.read_var_u32()?;
-        let mut locals = vec![];
-        for _ in 0..reader.read_var_u32()? {
-            locals.push(CoreDumpValue::from_reader(reader)?);
-        }
-        let mut stack = vec![];
-        for _ in 0..reader.read_var_u32()? {
-            stack.push(CoreDumpValue::from_reader(reader)?);
-        }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-        Ok(CoreDumpStackFrame {
-            instanceidx,
-            funcidx,
-            codeoffset,
-            locals,
-            stack,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Local and stack values are encoded using one byte for the type (similar to
@@ -260,15 +260,15 @@ pub enum CoreDumpValue {
 }
 
 impl<'a> FromReader<'a> for CoreDumpValue {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let pos = reader.original_position();
-        match reader.read_u8()? {
-            0x01 => Ok(CoreDumpValue::Missing),
-            0x7F => Ok(CoreDumpValue::I32(reader.read_var_i32()?)),
-            0x7E => Ok(CoreDumpValue::I64(reader.read_var_i64()?)),
-            0x7D => Ok(CoreDumpValue::F32(reader.read_f32()?)),
-            0x7C => Ok(CoreDumpValue::F64(reader.read_f64()?)),
-            _ => bail!(pos, "invalid CoreDumpValue type"),
-        }
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

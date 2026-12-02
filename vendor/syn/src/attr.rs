@@ -630,21 +630,21 @@ impl<'a> FilterAttrs<'a> for &'a [Attribute] {
 }
 
 impl From<Path> for Meta {
-    fn from(meta: Path) -> Meta {
-        Meta::Path(meta)
-    }
+    fn from(meta: Path) -> Meta { unreachable!() 
+
+}
 }
 
 impl From<MetaList> for Meta {
-    fn from(meta: MetaList) -> Meta {
-        Meta::List(meta)
-    }
+    fn from(meta: MetaList) -> Meta { unreachable!() 
+
+}
 }
 
 impl From<MetaNameValue> for Meta {
-    fn from(meta: MetaNameValue) -> Meta {
-        Meta::NameValue(meta)
-    }
+    fn from(meta: MetaNameValue) -> Meta { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parsing")]

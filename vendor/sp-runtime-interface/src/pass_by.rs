@@ -244,18 +244,18 @@ impl<'a> FromFFIValue<'a> for PassFatPointerAndReadOption<&'a [u8]> {
 	fn from_ffi_value(
 		context: &mut dyn FunctionContext,
 		arg: Self::FFIType,
-	) -> Result<Self::Owned> {
-		let (ptr, len) = unpack_ptr_and_len(arg);
-		if ptr == 0 {
-			Ok(None)
-		} else {
-			context.read_memory(Pointer::new(ptr), len).map(Some)
-		}
-	}
+	) -> Result<Self::Owned> { unreachable!() 
 
-	fn take_from_owned(owned: &'a mut Self::Owned) -> Self::Inner {
-		owned.as_deref()
-	}
+
+
+
+
+
+}
+
+	fn take_from_owned(owned: &'a mut Self::Owned) -> Self::Inner { unreachable!() 
+
+}
 }
 
 #[cfg(substrate_runtime)]
@@ -265,15 +265,15 @@ where
 {
 	type Destructor = ();
 
-	fn into_ffi_value(value: &mut Self::Inner) -> (Self::FFIType, Self::Destructor) {
-		match value {
-			Some(value) => {
-				let value = value.as_ref();
-				(pack_ptr_and_len(value.as_ptr() as u32, value.len() as u32), ())
-			},
-			None => (pack_ptr_and_len(0, 0), ()),
-		}
-	}
+	fn into_ffi_value(value: &mut Self::Inner) -> (Self::FFIType, Self::Destructor) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Pass a value into the host by a fat pointer, writing it back after the host call ends.
@@ -349,33 +349,33 @@ impl<'a> FromFFIValue<'a> for PassFatPointerAndWrite<&'a mut [u8]> {
 	fn from_ffi_value(
 		_context: &mut dyn FunctionContext,
 		arg: Self::FFIType,
-	) -> Result<Self::Owned> {
-		let (_ptr, len) = unpack_ptr_and_len(arg);
-		Ok(alloc::vec![0u8; len as usize])
-	}
+	) -> Result<Self::Owned> { unreachable!() 
 
-	fn take_from_owned(owned: &'a mut Self::Owned) -> Self::Inner {
-		&mut *owned
-	}
+
+}
+
+	fn take_from_owned(owned: &'a mut Self::Owned) -> Self::Inner { unreachable!() 
+
+}
 
 	fn write_back_into_runtime(
 		value: Self::Owned,
 		context: &mut dyn FunctionContext,
 		arg: Self::FFIType,
-	) -> Result<()> {
-		let (ptr, len) = unpack_ptr_and_len(arg);
-		assert_eq!(len as usize, value.len());
-		context.write_memory(Pointer::new(ptr), &value)
-	}
+	) -> Result<()> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(substrate_runtime)]
 impl<'a> IntoFFIValue for PassFatPointerAndWrite<&'a mut [u8]> {
 	type Destructor = ();
 
-	fn into_ffi_value(value: &mut Self::Inner) -> (Self::FFIType, Self::Destructor) {
-		(pack_ptr_and_len(value.as_ptr() as u32, value.len() as u32), ())
-	}
+	fn into_ffi_value(value: &mut Self::Inner) -> (Self::FFIType, Self::Destructor) { unreachable!() 
+
+}
 }
 
 /// Pass a pointer into the host and write to it after the host call ends.
@@ -404,23 +404,23 @@ where
 	fn from_ffi_value(
 		_context: &mut dyn FunctionContext,
 		_arg: Self::FFIType,
-	) -> Result<Self::Owned> {
-		Ok(T::default())
-	}
+	) -> Result<Self::Owned> { unreachable!() 
 
-	fn take_from_owned(owned: &'a mut Self::Owned) -> Self::Inner {
-		&mut *owned
-	}
+}
+
+	fn take_from_owned(owned: &'a mut Self::Owned) -> Self::Inner { unreachable!() 
+
+}
 
 	fn write_back_into_runtime(
 		value: Self::Owned,
 		context: &mut dyn FunctionContext,
 		arg: Self::FFIType,
-	) -> Result<()> {
-		let value = value.as_ref();
-		assert_eq!(value.len(), N);
-		context.write_memory(Pointer::new(arg), value)
-	}
+	) -> Result<()> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(substrate_runtime)]
@@ -430,11 +430,11 @@ where
 {
 	type Destructor = ();
 
-	fn into_ffi_value(value: &mut Self::Inner) -> (Self::FFIType, Self::Destructor) {
-		let value = value.as_mut();
-		assert_eq!(value.len(), N);
-		(value.as_ptr() as u32, ())
-	}
+	fn into_ffi_value(value: &mut Self::Inner) -> (Self::FFIType, Self::Destructor) { unreachable!() 
+
+
+
+}
 }
 
 /// Pass a `T` into the host using the SCALE codec.
@@ -522,10 +522,10 @@ impl<'a, T: codec::Decode> FromFFIValue<'a> for PassFatPointerAndDecodeSlice<&'a
 impl<'a, T: codec::Encode> IntoFFIValue for PassFatPointerAndDecodeSlice<&'a [T]> {
 	type Destructor = Vec<u8>;
 
-	fn into_ffi_value(value: &mut Self::Inner) -> (Self::FFIType, Self::Destructor) {
-		let data = codec::Encode::encode(value);
-		(pack_ptr_and_len(data.as_ptr() as u32, data.len() as u32), data)
-	}
+	fn into_ffi_value(value: &mut Self::Inner) -> (Self::FFIType, Self::Destructor) { unreachable!() 
+
+
+}
 }
 
 /// A trait signifying a primitive type.
@@ -674,11 +674,11 @@ where
 	fn into_ffi_value(
 		value: Self::Inner,
 		context: &mut dyn FunctionContext,
-	) -> Result<Self::FFIType> {
-		let value: U = value.into();
-		let value: <V as RIType>::Inner = value.into();
-		<V as IntoFFIValue>::into_ffi_value(value, context)
-	}
+	) -> Result<Self::FFIType> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(substrate_runtime)]
@@ -688,21 +688,21 @@ where
 	U: TryFrom<V::Inner>,
 	Self::Inner: From<U>,
 {
-	fn from_ffi_value(arg: Self::FFIType) -> Self::Inner {
-		let value = <V as FromFFIValue>::from_ffi_value(arg);
-		let value = match U::try_from(value) {
-			Ok(value) => value,
-			Err(_) => {
-				panic!(
-					"failed to convert '{}' (passed as '{}') into a intermediate type '{}' when marshalling a hostcall's return value through the FFI boundary",
-					type_name::<V::Inner>(),
-					type_name::<Self::FFIType>(),
-					type_name::<U>()
-				);
-			},
-		};
-		value.into()
-	}
+	fn from_ffi_value(arg: Self::FFIType) -> Self::Inner { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// (DEPRECATED) Return `T` as a blob of bytes into the runtime.

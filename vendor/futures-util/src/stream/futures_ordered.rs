@@ -25,9 +25,9 @@ pin_project! {
 }
 
 impl<T> PartialEq for OrderWrapper<T> {
-    fn eq(&self, other: &Self) -> bool {
-        self.index == other.index
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Eq for OrderWrapper<T> {}
@@ -125,14 +125,14 @@ impl<Fut: Future> FuturesOrdered<Fut> {
     /// This represents the total number of in-flight futures, both
     /// those currently processing and those that have completed but
     /// which are waiting for earlier futures to complete.
-    pub fn len(&self) -> usize {
-        self.in_progress_queue.len() + self.queued_outputs.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the queue contains no futures
-    pub fn is_empty(&self) -> bool {
-        self.in_progress_queue.is_empty() && self.queued_outputs.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Push a future into the queue.
     ///
@@ -141,9 +141,9 @@ impl<Fut: Future> FuturesOrdered<Fut> {
     /// future. The caller must ensure that [`FuturesOrdered::poll_next`] is
     /// called in order to receive task notifications.
     #[deprecated(note = "use `push_back` instead")]
-    pub fn push(&mut self, future: Fut) {
-        self.push_back(future);
-    }
+    pub fn push(&mut self, future: Fut) { unreachable!() 
+
+}
 
     /// Pushes a future to the back of the queue.
     ///
@@ -164,28 +164,28 @@ impl<Fut: Future> FuturesOrdered<Fut> {
     /// future. The caller must ensure that [`FuturesOrdered::poll_next`] is
     /// called in order to receive task notifications. This future will be
     /// the next future to be returned complete.
-    pub fn push_front(&mut self, future: Fut) {
-        let wrapped = OrderWrapper { data: future, index: self.next_outgoing_index - 1 };
-        self.next_outgoing_index -= 1;
-        self.in_progress_queue.push(wrapped);
-    }
+    pub fn push_front(&mut self, future: Fut) { unreachable!() 
+
+
+
+}
 
     /// Clear the whole `FuturesOrdered` queue.
     ///
     /// This function clears the pending futures and the queued outputs
     /// to make it fully empty.
-    pub fn clear(&mut self) {
-        self.in_progress_queue.clear();
-        self.queued_outputs.clear();
-        self.next_incoming_index = 0;
-        self.next_outgoing_index = 0;
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Fut: Future> Default for FuturesOrdered<Fut> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<Fut: Future> Stream for FuturesOrdered<Fut> {
@@ -217,16 +217,16 @@ impl<Fut: Future> Stream for FuturesOrdered<Fut> {
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.len();
-        (len, Some(len))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<Fut: Future> Debug for FuturesOrdered<Fut> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "FuturesOrdered {{ ... }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Fut: Future> FromIterator<Fut> for FuturesOrdered<Fut> {
@@ -243,18 +243,18 @@ impl<Fut: Future> FromIterator<Fut> for FuturesOrdered<Fut> {
 }
 
 impl<Fut: Future> FusedStream for FuturesOrdered<Fut> {
-    fn is_terminated(&self) -> bool {
-        self.in_progress_queue.is_terminated() && self.queued_outputs.is_empty()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Fut: Future> Extend<Fut> for FuturesOrdered<Fut> {
     fn extend<I>(&mut self, iter: I)
     where
         I: IntoIterator<Item = Fut>,
-    {
-        for item in iter {
-            self.push_back(item);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }

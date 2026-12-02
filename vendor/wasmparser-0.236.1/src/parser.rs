@@ -399,19 +399,19 @@ impl Parser {
     ///
     /// Reports errors and ranges relative to `offset` provided, where `offset`
     /// is some logical offset within the input stream that we're parsing.
-    pub fn new(offset: u64) -> Parser {
-        Parser {
-            state: State::Header,
-            offset,
-            max_size: u64::MAX,
-            // Assume the encoding is a module until we know otherwise
-            encoding: Encoding::Module,
-            #[cfg(feature = "features")]
-            features: WasmFeatures::all(),
-            counts: ParserCounts::default(),
-            order: (Order::default(), offset),
-        }
-    }
+    pub fn new(offset: u64) -> Parser { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tests whether `bytes` looks like a core WebAssembly module.
     ///
@@ -435,19 +435,19 @@ impl Parser {
     ///
     /// This will inspect the first 8 bytes of `bytes` and return `true` if it
     /// starts with the standard WebAssembly component header.
-    pub fn is_component(bytes: &[u8]) -> bool {
-        const HEADER: [u8; 8] = [
-            WASM_MAGIC_NUMBER[0],
-            WASM_MAGIC_NUMBER[1],
-            WASM_MAGIC_NUMBER[2],
-            WASM_MAGIC_NUMBER[3],
-            WASM_COMPONENT_VERSION.to_le_bytes()[0],
-            WASM_COMPONENT_VERSION.to_le_bytes()[1],
-            KIND_COMPONENT.to_le_bytes()[0],
-            KIND_COMPONENT.to_le_bytes()[1],
-        ];
-        bytes.starts_with(&HEADER)
-    }
+    pub fn is_component(bytes: &[u8]) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the currently active set of wasm features that this parser is
     /// using while parsing.
@@ -466,9 +466,9 @@ impl Parser {
     ///
     /// For more information see [`BinaryReader::new`].
     #[cfg(feature = "features")]
-    pub fn set_features(&mut self, features: WasmFeatures) {
-        self.features = features;
-    }
+    pub fn set_features(&mut self, features: WasmFeatures) { unreachable!() 
+
+}
 
     /// Returns the original offset that this parser is currently at.
     pub fn offset(&self) -> u64 { unreachable!() 
@@ -620,364 +620,364 @@ impl Parser {
     ///
     /// # parse(&b"\0asm\x01\0\0\0"[..]).unwrap();
     /// ```
-    pub fn parse<'a>(&mut self, data: &'a [u8], eof: bool) -> Result<Chunk<'a>> {
-        let (data, eof) = if usize_to_u64(data.len()) > self.max_size {
-            (&data[..(self.max_size as usize)], true)
-        } else {
-            (data, eof)
-        };
-        // TODO: thread through `offset: u64` to `BinaryReader`, remove
-        // the cast here.
-        let starting_offset = self.offset as usize;
-        let mut reader = BinaryReader::new(data, starting_offset);
-        #[cfg(feature = "features")]
-        {
-            reader.set_features(self.features);
-        }
-        match self.parse_reader(&mut reader, eof) {
-            Ok(payload) => {
-                // Be sure to update our offset with how far we got in the
-                // reader
-                let consumed = reader.original_position() - starting_offset;
-                self.offset += usize_to_u64(consumed);
-                self.max_size -= usize_to_u64(consumed);
-                Ok(Chunk::Parsed {
-                    consumed: consumed,
-                    payload,
-                })
-            }
-            Err(e) => {
-                // If we're at EOF then there's no way we can recover from any
-                // error, so continue to propagate it.
-                if eof {
-                    return Err(e);
-                }
+    pub fn parse<'a>(&mut self, data: &'a [u8], eof: bool) -> Result<Chunk<'a>> { unreachable!() 
 
-                // If our error doesn't look like it can be resolved with more
-                // data being pulled down, then propagate it, otherwise switch
-                // the error to "feed me please"
-                match e.inner.needed_hint {
-                    Some(hint) => Ok(Chunk::NeedMoreData(usize_to_u64(hint))),
-                    None => Err(e),
-                }
-            }
-        }
-    }
 
-    fn update_order(&mut self, order: Order, pos: usize) -> Result<()> {
-        let pos_u64 = usize_to_u64(pos);
-        if self.encoding == Encoding::Module {
-            match self.order {
-                (last_order, last_pos) if last_order >= order && last_pos < pos_u64 => {
-                    bail!(pos, "section out of order")
-                }
-                _ => (),
-            }
-        }
 
-        self.order = (order, pos_u64);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn update_order(&mut self, order: Order, pos: usize) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_reader<'a>(
         &mut self,
         reader: &mut BinaryReader<'a>,
         eof: bool,
-    ) -> Result<Payload<'a>> {
-        use Payload::*;
+    ) -> Result<Payload<'a>> { unreachable!() 
 
-        match self.state {
-            State::Header => {
-                let start = reader.original_position();
-                let header_version = reader.read_header_version()?;
-                let num = header_version as u16;
-                self.encoding = match (num, (header_version >> 16) as u16) {
-                    (WASM_MODULE_VERSION, KIND_MODULE) => Encoding::Module,
-                    (WASM_COMPONENT_VERSION, KIND_COMPONENT) => Encoding::Component,
-                    _ => bail!(start + 4, "unknown binary version: {header_version:#10x}"),
-                };
-                self.state = State::SectionStart;
-                Ok(Version {
-                    num,
-                    encoding: self.encoding,
-                    range: start..reader.original_position(),
-                })
-            }
-            State::SectionStart => {
-                // If we're at eof and there are no bytes in our buffer, then
-                // that means we reached the end of the data since it's
-                // just a bunch of sections concatenated after the header.
-                if eof && reader.bytes_remaining() == 0 {
-                    self.check_function_code_counts(reader.original_position())?;
-                    self.check_data_count(reader.original_position())?;
-                    return Ok(Payload::End(reader.original_position()));
-                }
 
-                let id_pos = reader.original_position();
-                let id = reader.read_u8()?;
-                if id & 0x80 != 0 {
-                    return Err(BinaryReaderError::new("malformed section id", id_pos));
-                }
-                let len_pos = reader.original_position();
-                let mut len = reader.read_var_u32()?;
 
-                // Test to make sure that this section actually fits within
-                // `Parser::max_size`. This doesn't matter for top-level modules
-                // but it is required for nested modules/components to correctly ensure
-                // that all sections live entirely within their section of the
-                // file.
-                let consumed = reader.original_position() - id_pos;
-                let section_overflow = self
-                    .max_size
-                    .checked_sub(usize_to_u64(consumed))
-                    .and_then(|s| s.checked_sub(len.into()))
-                    .is_none();
-                if section_overflow {
-                    return Err(BinaryReaderError::new("section too large", len_pos));
-                }
 
-                match (self.encoding, id) {
-                    // Sections for both modules and components.
-                    (_, 0) => section(reader, len, CustomSectionReader::new, CustomSection),
 
-                    // Module sections
-                    (Encoding::Module, TYPE_SECTION) => {
-                        self.update_order(Order::Type, reader.original_position())?;
-                        section(reader, len, TypeSectionReader::new, TypeSection)
-                    }
-                    (Encoding::Module, IMPORT_SECTION) => {
-                        self.update_order(Order::Import, reader.original_position())?;
-                        section(reader, len, ImportSectionReader::new, ImportSection)
-                    }
-                    (Encoding::Module, FUNCTION_SECTION) => {
-                        self.update_order(Order::Function, reader.original_position())?;
-                        let s = section(reader, len, FunctionSectionReader::new, FunctionSection)?;
-                        match &s {
-                            FunctionSection(f) => self.counts.function_entries = Some(f.count()),
-                            _ => unreachable!(),
-                        }
-                        Ok(s)
-                    }
-                    (Encoding::Module, TABLE_SECTION) => {
-                        self.update_order(Order::Table, reader.original_position())?;
-                        section(reader, len, TableSectionReader::new, TableSection)
-                    }
-                    (Encoding::Module, MEMORY_SECTION) => {
-                        self.update_order(Order::Memory, reader.original_position())?;
-                        section(reader, len, MemorySectionReader::new, MemorySection)
-                    }
-                    (Encoding::Module, GLOBAL_SECTION) => {
-                        self.update_order(Order::Global, reader.original_position())?;
-                        section(reader, len, GlobalSectionReader::new, GlobalSection)
-                    }
-                    (Encoding::Module, EXPORT_SECTION) => {
-                        self.update_order(Order::Export, reader.original_position())?;
-                        section(reader, len, ExportSectionReader::new, ExportSection)
-                    }
-                    (Encoding::Module, START_SECTION) => {
-                        self.update_order(Order::Start, reader.original_position())?;
-                        let (func, range) = single_item(reader, len, "start")?;
-                        Ok(StartSection { func, range })
-                    }
-                    (Encoding::Module, ELEMENT_SECTION) => {
-                        self.update_order(Order::Element, reader.original_position())?;
-                        section(reader, len, ElementSectionReader::new, ElementSection)
-                    }
-                    (Encoding::Module, CODE_SECTION) => {
-                        self.update_order(Order::Code, reader.original_position())?;
-                        let start = reader.original_position();
-                        let count = delimited(reader, &mut len, |r| r.read_var_u32())?;
-                        self.counts.code_entries = Some(count);
-                        self.check_function_code_counts(start)?;
-                        let range = start..reader.original_position() + len as usize;
-                        self.state = State::FunctionBody {
-                            remaining: count,
-                            len,
-                        };
-                        Ok(CodeSectionStart {
-                            count,
-                            range,
-                            size: len,
-                        })
-                    }
-                    (Encoding::Module, DATA_SECTION) => {
-                        self.update_order(Order::Data, reader.original_position())?;
-                        let s = section(reader, len, DataSectionReader::new, DataSection)?;
-                        match &s {
-                            DataSection(d) => self.counts.data_entries = Some(d.count()),
-                            _ => unreachable!(),
-                        }
-                        self.check_data_count(reader.original_position())?;
-                        Ok(s)
-                    }
-                    (Encoding::Module, DATA_COUNT_SECTION) => {
-                        self.update_order(Order::DataCount, reader.original_position())?;
-                        let (count, range) = single_item(reader, len, "data count")?;
-                        self.counts.data_count = Some(count);
-                        Ok(DataCountSection { count, range })
-                    }
-                    (Encoding::Module, TAG_SECTION) => {
-                        self.update_order(Order::Tag, reader.original_position())?;
-                        section(reader, len, TagSectionReader::new, TagSection)
-                    }
 
-                    // Component sections
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_MODULE_SECTION)
-                    | (Encoding::Component, COMPONENT_SECTION) => {
-                        if len as usize > MAX_WASM_MODULE_SIZE {
-                            bail!(
-                                len_pos,
-                                "{} section is too large",
-                                if id == 1 { "module" } else { "component " }
-                            );
-                        }
 
-                        let range = reader.original_position()
-                            ..reader.original_position() + usize::try_from(len).unwrap();
-                        self.max_size -= u64::from(len);
-                        self.offset += u64::from(len);
-                        let mut parser = Parser::new(usize_to_u64(reader.original_position()));
-                        #[cfg(feature = "features")]
-                        {
-                            parser.features = self.features;
-                        }
-                        parser.max_size = u64::from(len);
 
-                        Ok(match id {
-                            1 => ModuleSection {
-                                parser,
-                                unchecked_range: range,
-                            },
-                            4 => ComponentSection {
-                                parser,
-                                unchecked_range: range,
-                            },
-                            _ => unreachable!(),
-                        })
-                    }
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_CORE_INSTANCE_SECTION) => {
-                        section(reader, len, InstanceSectionReader::new, InstanceSection)
-                    }
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_CORE_TYPE_SECTION) => {
-                        section(reader, len, CoreTypeSectionReader::new, CoreTypeSection)
-                    }
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_INSTANCE_SECTION) => section(
-                        reader,
-                        len,
-                        ComponentInstanceSectionReader::new,
-                        ComponentInstanceSection,
-                    ),
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_ALIAS_SECTION) => {
-                        section(reader, len, SectionLimited::new, ComponentAliasSection)
-                    }
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_TYPE_SECTION) => section(
-                        reader,
-                        len,
-                        ComponentTypeSectionReader::new,
-                        ComponentTypeSection,
-                    ),
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_CANONICAL_SECTION) => section(
-                        reader,
-                        len,
-                        ComponentCanonicalSectionReader::new,
-                        ComponentCanonicalSection,
-                    ),
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_START_SECTION) => {
-                        match self.counts.component_start_sections {
-                            false => self.counts.component_start_sections = true,
-                            true => {
-                                bail!(
-                                    reader.original_position(),
-                                    "component cannot have more than one start function"
-                                )
-                            }
-                        }
-                        let (start, range) = single_item(reader, len, "component start")?;
-                        Ok(ComponentStartSection { start, range })
-                    }
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_IMPORT_SECTION) => section(
-                        reader,
-                        len,
-                        ComponentImportSectionReader::new,
-                        ComponentImportSection,
-                    ),
-                    #[cfg(feature = "component-model")]
-                    (Encoding::Component, COMPONENT_EXPORT_SECTION) => section(
-                        reader,
-                        len,
-                        ComponentExportSectionReader::new,
-                        ComponentExportSection,
-                    ),
-                    (_, id) => {
-                        let offset = reader.original_position();
-                        let contents = reader.read_bytes(len as usize)?;
-                        let range = offset..offset + len as usize;
-                        Ok(UnknownSection {
-                            id,
-                            contents,
-                            range,
-                        })
-                    }
-                }
-            }
 
-            // Once we hit 0 remaining incrementally parsed items, with 0
-            // remaining bytes in each section, we're done and can switch back
-            // to parsing sections.
-            State::FunctionBody {
-                remaining: 0,
-                len: 0,
-            } => {
-                self.state = State::SectionStart;
-                self.parse_reader(reader, eof)
-            }
 
-            // ... otherwise trailing bytes with no remaining entries in these
-            // sections indicates an error.
-            State::FunctionBody { remaining: 0, len } => {
-                debug_assert!(len > 0);
-                let offset = reader.original_position();
-                Err(BinaryReaderError::new(
-                    "trailing bytes at end of section",
-                    offset,
-                ))
-            }
 
-            // Functions are relatively easy to parse when we know there's at
-            // least one remaining and at least one byte available to read
-            // things.
-            //
-            // We use the remaining length try to read a u32 size of the
-            // function, and using that size we require the entire function be
-            // resident in memory. This means that we're reading whole chunks of
-            // functions at a time.
-            //
-            // Limiting via `Parser::max_size` (nested parsing) happens above in
-            // `fn parse`, and limiting by our section size happens via
-            // `delimited`. Actual parsing of the function body is delegated to
-            // the caller to iterate over the `FunctionBody` structure.
-            State::FunctionBody { remaining, mut len } => {
-                let body = delimited(reader, &mut len, |r| {
-                    Ok(FunctionBody::new(r.read_reader()?))
-                })?;
-                self.state = State::FunctionBody {
-                    remaining: remaining - 1,
-                    len,
-                };
-                Ok(CodeSectionEntry(body))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convenience function that can be used to parse a module or component
     /// that is entirely resident in memory.
@@ -1174,38 +1174,38 @@ impl Parser {
 
 }
 
-    fn check_function_code_counts(&self, pos: usize) -> Result<()> {
-        match (self.counts.function_entries, self.counts.code_entries) {
-            (Some(n), Some(m)) if n != m => {
-                bail!(pos, "function and code section have inconsistent lengths")
-            }
-            (Some(n), None) if n > 0 => bail!(
-                pos,
-                "function section has non-zero count but code section is absent"
-            ),
-            (None, Some(m)) if m > 0 => bail!(
-                pos,
-                "function section is absent but code section has non-zero count"
-            ),
-            _ => Ok(()),
-        }
-    }
+    fn check_function_code_counts(&self, pos: usize) -> Result<()> { unreachable!() 
 
-    fn check_data_count(&self, pos: usize) -> Result<()> {
-        match (self.counts.data_count, self.counts.data_entries) {
-            (Some(n), Some(m)) if n != m => {
-                bail!(pos, "data count and data section have inconsistent lengths")
-            }
-            (Some(n), None) if n > 0 => {
-                bail!(pos, "data count is non-zero but data section is absent")
-            }
-            _ => Ok(()),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn usize_to_u64(a: usize) -> u64 {
-    a.try_into().unwrap()
+    fn check_data_count(&self, pos: usize) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+}
+
+fn usize_to_u64(a: usize) -> u64 { unreachable!() 
+
 }
 
 /// Parses an entire section resident in memory into a `Payload`.
@@ -1217,16 +1217,16 @@ fn section<'a, T>(
     len: u32,
     ctor: fn(BinaryReader<'a>) -> Result<T>,
     variant: fn(T) -> Payload<'a>,
-) -> Result<Payload<'a>> {
-    let reader = reader.skip(|r| {
-        r.read_bytes(len as usize)?;
-        Ok(())
-    })?;
-    // clear the hint for "need this many more bytes" here because we already
-    // read all the bytes, so it's not possible to read more bytes if this
-    // fails.
-    let reader = ctor(reader).map_err(clear_hint)?;
-    Ok(variant(reader))
+) -> Result<Payload<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Reads a section that is represented by a single uleb-encoded `u32`.
@@ -1237,23 +1237,23 @@ fn single_item<'a, T>(
 ) -> Result<(T, Range<usize>)>
 where
     T: FromReader<'a>,
-{
-    let range = reader.original_position()..reader.original_position() + len as usize;
-    let mut content = reader.skip(|r| {
-        r.read_bytes(len as usize)?;
-        Ok(())
-    })?;
-    // We can't recover from "unexpected eof" here because our entire section is
-    // already resident in memory, so clear the hint for how many more bytes are
-    // expected.
-    let ret = content.read().map_err(clear_hint)?;
-    if !content.eof() {
-        bail!(
-            content.original_position(),
-            "unexpected content in the {desc} section",
-        );
-    }
-    Ok((ret, range))
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Attempts to parse using `f`.
@@ -1265,18 +1265,18 @@ fn delimited<'a, T>(
     reader: &mut BinaryReader<'a>,
     len: &mut u32,
     f: impl FnOnce(&mut BinaryReader<'a>) -> Result<T>,
-) -> Result<T> {
-    let start = reader.original_position();
-    let ret = f(reader)?;
-    *len = match (reader.original_position() - start)
-        .try_into()
-        .ok()
-        .and_then(|i| len.checked_sub(i))
-    {
-        Some(i) => i,
-        None => return Err(BinaryReaderError::new("unexpected end-of-file", start)),
-    };
-    Ok(ret)
+) -> Result<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Default for Parser {
@@ -1359,119 +1359,119 @@ impl Payload<'_> {
 }
 
 impl fmt::Debug for Payload<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use Payload::*;
-        match self {
-            Version {
-                num,
-                encoding,
-                range,
-            } => f
-                .debug_struct("Version")
-                .field("num", num)
-                .field("encoding", encoding)
-                .field("range", range)
-                .finish(),
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-            // Module sections
-            TypeSection(_) => f.debug_tuple("TypeSection").field(&"...").finish(),
-            ImportSection(_) => f.debug_tuple("ImportSection").field(&"...").finish(),
-            FunctionSection(_) => f.debug_tuple("FunctionSection").field(&"...").finish(),
-            TableSection(_) => f.debug_tuple("TableSection").field(&"...").finish(),
-            MemorySection(_) => f.debug_tuple("MemorySection").field(&"...").finish(),
-            TagSection(_) => f.debug_tuple("TagSection").field(&"...").finish(),
-            GlobalSection(_) => f.debug_tuple("GlobalSection").field(&"...").finish(),
-            ExportSection(_) => f.debug_tuple("ExportSection").field(&"...").finish(),
-            ElementSection(_) => f.debug_tuple("ElementSection").field(&"...").finish(),
-            DataSection(_) => f.debug_tuple("DataSection").field(&"...").finish(),
-            StartSection { func, range } => f
-                .debug_struct("StartSection")
-                .field("func", func)
-                .field("range", range)
-                .finish(),
-            DataCountSection { count, range } => f
-                .debug_struct("DataCountSection")
-                .field("count", count)
-                .field("range", range)
-                .finish(),
-            CodeSectionStart { count, range, size } => f
-                .debug_struct("CodeSectionStart")
-                .field("count", count)
-                .field("range", range)
-                .field("size", size)
-                .finish(),
-            CodeSectionEntry(_) => f.debug_tuple("CodeSectionEntry").field(&"...").finish(),
 
-            // Component sections
-            #[cfg(feature = "component-model")]
-            ModuleSection {
-                parser: _,
-                unchecked_range: range,
-            } => f
-                .debug_struct("ModuleSection")
-                .field("range", range)
-                .finish(),
-            #[cfg(feature = "component-model")]
-            InstanceSection(_) => f.debug_tuple("InstanceSection").field(&"...").finish(),
-            #[cfg(feature = "component-model")]
-            CoreTypeSection(_) => f.debug_tuple("CoreTypeSection").field(&"...").finish(),
-            #[cfg(feature = "component-model")]
-            ComponentSection {
-                parser: _,
-                unchecked_range: range,
-            } => f
-                .debug_struct("ComponentSection")
-                .field("range", range)
-                .finish(),
-            #[cfg(feature = "component-model")]
-            ComponentInstanceSection(_) => f
-                .debug_tuple("ComponentInstanceSection")
-                .field(&"...")
-                .finish(),
-            #[cfg(feature = "component-model")]
-            ComponentAliasSection(_) => f
-                .debug_tuple("ComponentAliasSection")
-                .field(&"...")
-                .finish(),
-            #[cfg(feature = "component-model")]
-            ComponentTypeSection(_) => f.debug_tuple("ComponentTypeSection").field(&"...").finish(),
-            #[cfg(feature = "component-model")]
-            ComponentCanonicalSection(_) => f
-                .debug_tuple("ComponentCanonicalSection")
-                .field(&"...")
-                .finish(),
-            #[cfg(feature = "component-model")]
-            ComponentStartSection { .. } => f
-                .debug_tuple("ComponentStartSection")
-                .field(&"...")
-                .finish(),
-            #[cfg(feature = "component-model")]
-            ComponentImportSection(_) => f
-                .debug_tuple("ComponentImportSection")
-                .field(&"...")
-                .finish(),
-            #[cfg(feature = "component-model")]
-            ComponentExportSection(_) => f
-                .debug_tuple("ComponentExportSection")
-                .field(&"...")
-                .finish(),
 
-            CustomSection(c) => f.debug_tuple("CustomSection").field(c).finish(),
 
-            UnknownSection { id, range, .. } => f
-                .debug_struct("UnknownSection")
-                .field("id", id)
-                .field("range", range)
-                .finish(),
 
-            End(offset) => f.debug_tuple("End").field(offset).finish(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn clear_hint(mut err: BinaryReaderError) -> BinaryReaderError {
-    err.inner.needed_hint = None;
-    err
+fn clear_hint(mut err: BinaryReaderError) -> BinaryReaderError { unreachable!() 
+
+
 }
 
 #[cfg(test)]

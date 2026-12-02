@@ -27,9 +27,9 @@ impl Serialize for [u8] {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -37,9 +37,9 @@ impl Serialize for Vec<u8> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Serialize for Bytes {
@@ -55,9 +55,9 @@ impl<const N: usize> Serialize for [u8; N] {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Serialize for ByteArray<N> {

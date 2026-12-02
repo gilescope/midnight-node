@@ -75,9 +75,9 @@ impl Error {
 
 	/// Unsupported option in attribute.
 	#[cfg(feature = "zeroize")]
-	pub fn option_trait(span: Span, attribute: &str) -> syn::Error {
-		syn::Error::new(span, format!("`{}` doesn't support this option", attribute))
-	}
+	pub fn option_trait(span: Span, attribute: &str) -> syn::Error { unreachable!() 
+
+}
 
 	/// Unsupported option in attribute.
 	pub fn option(span: Span) -> syn::Error {
@@ -101,9 +101,9 @@ impl Error {
 
 	/// Missing sub-option for an option.
 	#[cfg(feature = "zeroize")]
-	pub fn option_required(span: Span, option: &str) -> syn::Error {
-		syn::Error::new(span, format!("`{}` requires an option", option))
-	}
+	pub fn option_required(span: Span, option: &str) -> syn::Error { unreachable!() 
+
+}
 
 	/// Duplicate option in attribute.
 	pub fn option_duplicate(span: Span, option: &str) -> syn::Error {
@@ -206,9 +206,9 @@ impl Error {
 
 	/// Requires crate feature `zeroize-on-drop`.
 	#[cfg(all(feature = "zeroize", not(feature = "zeroize-on-drop")))]
-	pub fn zeroize_on_drop_feature(span: Span) -> syn::Error {
-		syn::Error::new(span, "requires crate feature `zeroize-on-drop`")
-	}
+	pub fn zeroize_on_drop_feature(span: Span) -> syn::Error { unreachable!() 
+
+}
 
 	/// Invalid delimiter in `derive_where` attribute for
 	/// [`Trait`](crate::Trait)s.
@@ -303,9 +303,9 @@ impl Error {
 
 	/// Conflicting `serde(bound ...)` when deriving `De/Serialize`.
 	#[cfg(feature = "serde")]
-	pub fn serde_bound(serde: Span) -> syn::Error {
-		syn::Error::new(serde, "Found conflicting `#[serde(bound ...)]`")
-	}
+	pub fn serde_bound(serde: Span) -> syn::Error { unreachable!() 
+
+}
 
 	/// List of available [`Trait`](crate::Trait)s.
 	fn trait_list() -> String {
@@ -334,19 +334,19 @@ impl Error {
 
 	/// Unsupported `Zeroize` option if [`Zeroize`](https://docs.rs/zeroize/latest/zeroize/trait.Zeroize.html) isn't implemented.
 	#[cfg(feature = "zeroize")]
-	pub fn zeroize(span: Span) -> syn::Error {
-		syn::Error::new(
-			span,
-			"`Zeroize` option is only supported if `Zeroize` is being implemented",
-		)
-	}
+	pub fn zeroize(span: Span) -> syn::Error { unreachable!() 
+
+
+
+
+}
 
 	/// Deprecated use of `Zeroize(drop)`.
 	#[cfg(feature = "zeroize")]
-	pub fn deprecated_zeroize_drop(span: Span) -> syn::Error {
-		syn::Error::new(
-			span,
-			"`Zeroize(drop)` is deprecated, use `ZeroizeOnDrop` instead",
-		)
-	}
+	pub fn deprecated_zeroize_drop(span: Span) -> syn::Error { unreachable!() 
+
+
+
+
+}
 }

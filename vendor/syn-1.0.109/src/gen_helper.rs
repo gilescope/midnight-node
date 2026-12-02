@@ -16,9 +16,9 @@ pub mod fold {
         fn lift<F>(self, f: F) -> Self
         where
             F: FnMut(Self::Item) -> Self::Item,
-        {
-            self.into_iter().map(f).collect()
-        }
+        { unreachable!() 
+
+}
     }
 
     impl<T, U> FoldHelper for Punctuated<T, U> {
@@ -26,48 +26,48 @@ pub mod fold {
         fn lift<F>(self, mut f: F) -> Self
         where
             F: FnMut(Self::Item) -> Self::Item,
-        {
-            self.into_pairs()
-                .map(Pair::into_tuple)
-                .map(|(t, u)| Pair::new(f(t), u))
-                .collect()
-        }
+        { unreachable!() 
+
+
+
+
+}
     }
 
-    pub fn tokens_helper<F: Fold + ?Sized, S: Spans>(folder: &mut F, spans: &S) -> S {
-        spans.fold(folder)
-    }
+    pub fn tokens_helper<F: Fold + ?Sized, S: Spans>(folder: &mut F, spans: &S) -> S { unreachable!() 
+
+}
 
     pub trait Spans {
         fn fold<F: Fold + ?Sized>(&self, folder: &mut F) -> Self;
     }
 
     impl Spans for Span {
-        fn fold<F: Fold + ?Sized>(&self, folder: &mut F) -> Self {
-            folder.fold_span(*self)
-        }
+        fn fold<F: Fold + ?Sized>(&self, folder: &mut F) -> Self { unreachable!() 
+
+}
     }
 
     impl Spans for [Span; 1] {
-        fn fold<F: Fold + ?Sized>(&self, folder: &mut F) -> Self {
-            [folder.fold_span(self[0])]
-        }
+        fn fold<F: Fold + ?Sized>(&self, folder: &mut F) -> Self { unreachable!() 
+
+}
     }
 
     impl Spans for [Span; 2] {
-        fn fold<F: Fold + ?Sized>(&self, folder: &mut F) -> Self {
-            [folder.fold_span(self[0]), folder.fold_span(self[1])]
-        }
+        fn fold<F: Fold + ?Sized>(&self, folder: &mut F) -> Self { unreachable!() 
+
+}
     }
 
     impl Spans for [Span; 3] {
-        fn fold<F: Fold + ?Sized>(&self, folder: &mut F) -> Self {
-            [
-                folder.fold_span(self[0]),
-                folder.fold_span(self[1]),
-                folder.fold_span(self[2]),
-            ]
-        }
+        fn fold<F: Fold + ?Sized>(&self, folder: &mut F) -> Self { unreachable!() 
+
+
+
+
+
+}
     }
 }
 
@@ -76,39 +76,39 @@ pub mod visit {
     use crate::visit::Visit;
     use proc_macro2::Span;
 
-    pub fn tokens_helper<'ast, V: Visit<'ast> + ?Sized, S: Spans>(visitor: &mut V, spans: &S) {
-        spans.visit(visitor);
-    }
+    pub fn tokens_helper<'ast, V: Visit<'ast> + ?Sized, S: Spans>(visitor: &mut V, spans: &S) { unreachable!() 
+
+}
 
     pub trait Spans {
         fn visit<'ast, V: Visit<'ast> + ?Sized>(&self, visitor: &mut V);
     }
 
     impl Spans for Span {
-        fn visit<'ast, V: Visit<'ast> + ?Sized>(&self, visitor: &mut V) {
-            visitor.visit_span(self);
-        }
+        fn visit<'ast, V: Visit<'ast> + ?Sized>(&self, visitor: &mut V) { unreachable!() 
+
+}
     }
 
     impl Spans for [Span; 1] {
-        fn visit<'ast, V: Visit<'ast> + ?Sized>(&self, visitor: &mut V) {
-            visitor.visit_span(&self[0]);
-        }
+        fn visit<'ast, V: Visit<'ast> + ?Sized>(&self, visitor: &mut V) { unreachable!() 
+
+}
     }
 
     impl Spans for [Span; 2] {
-        fn visit<'ast, V: Visit<'ast> + ?Sized>(&self, visitor: &mut V) {
-            visitor.visit_span(&self[0]);
-            visitor.visit_span(&self[1]);
-        }
+        fn visit<'ast, V: Visit<'ast> + ?Sized>(&self, visitor: &mut V) { unreachable!() 
+
+
+}
     }
 
     impl Spans for [Span; 3] {
-        fn visit<'ast, V: Visit<'ast> + ?Sized>(&self, visitor: &mut V) {
-            visitor.visit_span(&self[0]);
-            visitor.visit_span(&self[1]);
-            visitor.visit_span(&self[2]);
-        }
+        fn visit<'ast, V: Visit<'ast> + ?Sized>(&self, visitor: &mut V) { unreachable!() 
+
+
+
+}
     }
 }
 
@@ -117,38 +117,38 @@ pub mod visit_mut {
     use crate::visit_mut::VisitMut;
     use proc_macro2::Span;
 
-    pub fn tokens_helper<V: VisitMut + ?Sized, S: Spans>(visitor: &mut V, spans: &mut S) {
-        spans.visit_mut(visitor);
-    }
+    pub fn tokens_helper<V: VisitMut + ?Sized, S: Spans>(visitor: &mut V, spans: &mut S) { unreachable!() 
+
+}
 
     pub trait Spans {
         fn visit_mut<V: VisitMut + ?Sized>(&mut self, visitor: &mut V);
     }
 
     impl Spans for Span {
-        fn visit_mut<V: VisitMut + ?Sized>(&mut self, visitor: &mut V) {
-            visitor.visit_span_mut(self);
-        }
+        fn visit_mut<V: VisitMut + ?Sized>(&mut self, visitor: &mut V) { unreachable!() 
+
+}
     }
 
     impl Spans for [Span; 1] {
-        fn visit_mut<V: VisitMut + ?Sized>(&mut self, visitor: &mut V) {
-            visitor.visit_span_mut(&mut self[0]);
-        }
+        fn visit_mut<V: VisitMut + ?Sized>(&mut self, visitor: &mut V) { unreachable!() 
+
+}
     }
 
     impl Spans for [Span; 2] {
-        fn visit_mut<V: VisitMut + ?Sized>(&mut self, visitor: &mut V) {
-            visitor.visit_span_mut(&mut self[0]);
-            visitor.visit_span_mut(&mut self[1]);
-        }
+        fn visit_mut<V: VisitMut + ?Sized>(&mut self, visitor: &mut V) { unreachable!() 
+
+
+}
     }
 
     impl Spans for [Span; 3] {
-        fn visit_mut<V: VisitMut + ?Sized>(&mut self, visitor: &mut V) {
-            visitor.visit_span_mut(&mut self[0]);
-            visitor.visit_span_mut(&mut self[1]);
-            visitor.visit_span_mut(&mut self[2]);
-        }
+        fn visit_mut<V: VisitMut + ?Sized>(&mut self, visitor: &mut V) { unreachable!() 
+
+
+
+}
     }
 }

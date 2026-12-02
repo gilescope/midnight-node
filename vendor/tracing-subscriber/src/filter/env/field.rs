@@ -1,4 +1,4 @@
-use matchers::Pattern;
+use super::pattern::{self as matchers, Pattern};
 use std::{
     cmp::Ordering,
     error::Error,

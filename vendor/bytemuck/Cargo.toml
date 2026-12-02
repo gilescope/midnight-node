@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "bytemuck"
 version = "1.25.0"
 authors = ["Lokathor <zefria@gmail.com>"]
-build = false
 exclude = [
     "/pedantic.bat",
     "derive/",
@@ -101,7 +100,6 @@ zeroable_unwind_fn = []
 
 [lib]
 name = "bytemuck"
-path = "src/lib.rs"
 
 [dependencies.bytemuck_derive]
 version = "1.10.2"

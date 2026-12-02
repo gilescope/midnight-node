@@ -39,9 +39,9 @@ impl<Inspect: InspectStrategy, Inner: Default> CheckState<Inspect, Inner> {
 	///
 	/// If so, the operation must, in turn, proceed according to the default value of the `Inner`
 	/// strategy.
-	pub fn check(expected: Inspect::Value) -> Self {
-		Self(expected, Default::default())
-	}
+	pub fn check(expected: Inspect::Value) -> Self { unreachable!() 
+
+}
 }
 impl<Inspect: InspectStrategy, Inner> CheckState<Inspect, Inner> {
 	/// This function creates a `CheckState` strategy.
@@ -50,9 +50,9 @@ impl<Inspect: InspectStrategy, Inner> CheckState<Inspect, Inner> {
 	///
 	/// If so, the operation must, in turn, proceed according to the provided value of the `Inner`
 	/// strategy.
-	pub fn new(expected: Inspect::Value, inner: Inner) -> Self {
-		Self(expected, inner)
-	}
+	pub fn new(expected: Inspect::Value, inner: Inner) -> Self { unreachable!() 
+
+}
 }
 impl<Inspect: InspectStrategy, Inner: UpdateStrategy> UpdateStrategy
 	for CheckState<Inspect, Inner>
@@ -93,9 +93,9 @@ impl<RuntimeOrigin, Inner: Default> CheckOrigin<RuntimeOrigin, Inner> {
 	///
 	/// If so, the operation must, in turn, proceed according to the default value of the `Inner`
 	/// strategy.
-	pub fn check(origin: RuntimeOrigin) -> Self {
-		Self(origin, Default::default())
-	}
+	pub fn check(origin: RuntimeOrigin) -> Self { unreachable!() 
+
+}
 }
 impl<RuntimeOrigin, Inner> CheckOrigin<RuntimeOrigin, Inner> {
 	/// This function creates a `CheckOrigin` strategy.
@@ -103,9 +103,9 @@ impl<RuntimeOrigin, Inner> CheckOrigin<RuntimeOrigin, Inner> {
 	///
 	/// If so, the operation must, in turn, proceed according to the provided value of the `Inner`
 	/// strategy.
-	pub fn new(origin: RuntimeOrigin, inner: Inner) -> Self {
-		Self(origin, inner)
-	}
+	pub fn new(origin: RuntimeOrigin, inner: Inner) -> Self { unreachable!() 
+
+}
 }
 
 impl<RuntimeOrigin, Inner: UpdateStrategy> UpdateStrategy for CheckOrigin<RuntimeOrigin, Inner> {
@@ -159,9 +159,9 @@ impl RestoreStrategy for NoParams {
 /// be something like `Attribute(/* name: */ String)`.
 pub struct Bytes<Request = ()>(pub Request);
 impl Default for Bytes<()> {
-	fn default() -> Self {
-		Self(())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 impl<Request> InspectStrategy for Bytes<Request> {
 	type Value = Vec<u8>;
@@ -176,9 +176,9 @@ impl<Request> UpdateStrategy for Bytes<Request> {
 #[derive(Debug, PartialEq, Eq, Clone, Encode, Decode, MaxEncodedLen, TypeInfo)]
 pub struct Owner<AccountId>(PhantomData<AccountId>);
 impl<AccountId> Default for Owner<AccountId> {
-	fn default() -> Self {
-		Self(PhantomData)
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 impl<AccountId> InspectStrategy for Owner<AccountId> {
 	type Value = AccountId;
@@ -193,9 +193,9 @@ impl<AccountId: 'static> UpdateStrategy for Owner<AccountId> {
 #[derive(Debug, PartialEq, Eq, Clone, Encode, Decode, MaxEncodedLen, TypeInfo)]
 pub struct Admin<AccountId>(PhantomData<AccountId>);
 impl<AccountId> Default for Admin<AccountId> {
-	fn default() -> Self {
-		Self(PhantomData)
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 impl<AccountId> InspectStrategy for Admin<AccountId> {
 	type Value = AccountId;
@@ -218,9 +218,9 @@ impl<AccountId: 'static> UpdateStrategy for Admin<AccountId> {
 #[derive(Debug, PartialEq, Eq, Clone, Encode, Decode, MaxEncodedLen, TypeInfo)]
 pub struct Witness<WitnessData>(PhantomData<WitnessData>);
 impl<WitnessData> Default for Witness<WitnessData> {
-	fn default() -> Self {
-		Self(PhantomData)
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 impl<WitnessData> InspectStrategy for Witness<WitnessData> {
 	type Value = WitnessData;
@@ -253,9 +253,9 @@ pub type WithWitness<WitnessData, Inner = NoParams> = CheckState<Witness<Witness
 /// under the given condition?". For instance, "Can **a specific user** create an asset?".
 pub struct CanCreate<Condition = ()>(pub Condition);
 impl Default for CanCreate<()> {
-	fn default() -> Self {
-		Self(())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 impl<Condition> InspectStrategy for CanCreate<Condition> {
 	type Value = bool;
@@ -279,9 +279,9 @@ impl<Condition> UpdateStrategy for CanCreate<Condition> {
 /// **another user**?".
 pub struct CanDestroy<Condition = ()>(pub Condition);
 impl Default for CanDestroy<()> {
-	fn default() -> Self {
-		Self(())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 impl<Condition> InspectStrategy for CanDestroy<Condition> {
 	type Value = bool;
@@ -305,9 +305,9 @@ impl<Condition> UpdateStrategy for CanDestroy<Condition> {
 /// key**?".
 pub struct CanUpdate<Flavor = ()>(pub Flavor);
 impl Default for CanUpdate<()> {
-	fn default() -> Self {
-		Self(())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 impl<Flavor> InspectStrategy for CanUpdate<Flavor> {
 	type Value = bool;
@@ -323,9 +323,9 @@ pub trait AsCanUpdate: Sized + UpdateStrategy {
 	fn as_can_update(self) -> CanUpdate<Self>;
 }
 impl<T: UpdateStrategy> AsCanUpdate for T {
-	fn as_can_update(self) -> CanUpdate<Self> {
-		CanUpdate(self)
-	}
+	fn as_can_update(self) -> CanUpdate<Self> { unreachable!() 
+
+}
 }
 
 /// The `AutoId` is an ID assignment approach intended to be used in
@@ -360,14 +360,14 @@ pub struct DeriveAndReportId<Params, ReportedId> {
 	_phantom: PhantomData<ReportedId>,
 }
 impl<ReportedId> DeriveAndReportId<(), ReportedId> {
-	pub fn auto() -> AutoId<ReportedId> {
-		Self { params: (), _phantom: PhantomData }
-	}
+	pub fn auto() -> AutoId<ReportedId> { unreachable!() 
+
+}
 }
 impl<Params, ReportedId> DeriveAndReportId<Params, ReportedId> {
-	pub fn from(params: Params) -> Self {
-		Self { params, _phantom: PhantomData }
-	}
+	pub fn from(params: Params) -> Self { unreachable!() 
+
+}
 }
 impl<Params, ReportedId> IdAssignment for DeriveAndReportId<Params, ReportedId> {
 	type ReportedId = ReportedId;
@@ -396,9 +396,9 @@ pub trait WithConfigValue: Sized + InspectStrategy {
 	fn with_config_value(value: Self::Value) -> ConfigValue<Self>;
 }
 impl<T: InspectStrategy> WithConfigValue for T {
-	fn with_config_value(value: Self::Value) -> ConfigValue<Self> {
-		ConfigValue::<Self>(value)
-	}
+	fn with_config_value(value: Self::Value) -> ConfigValue<Self> { unreachable!() 
+
+}
 }
 
 /// The `WithConfig` is a [create](CreateStrategy) and [restore](RestoreStrategy) strategy.
@@ -444,14 +444,14 @@ pub struct WithConfig<ConfigValue: ConfigValueMarker, Extra = ()> {
 }
 
 impl<ConfigValue: ConfigValueMarker> WithConfig<ConfigValue> {
-	pub fn from(config: ConfigValue) -> Self {
-		Self { config, extra: () }
-	}
+	pub fn from(config: ConfigValue) -> Self { unreachable!() 
+
+}
 }
 impl<ConfigValue: ConfigValueMarker, Extra> WithConfig<ConfigValue, Extra> {
-	pub fn new(config: ConfigValue, extra: Extra) -> Self {
-		Self { config, extra }
-	}
+	pub fn new(config: ConfigValue, extra: Extra) -> Self { unreachable!() 
+
+}
 }
 impl<ConfigValue: ConfigValueMarker, Assignment: IdAssignment> CreateStrategy
 	for WithConfig<ConfigValue, Assignment>
@@ -478,9 +478,9 @@ where
 {
 	fn create(
 		id_assignment: DeriveAndReportId<Params, Strategy::Success>,
-	) -> Result<Strategy::Success, DispatchError> {
-		let strategy = DeriveCfg::convert(id_assignment.params)?;
+	) -> Result<Strategy::Success, DispatchError> { unreachable!() 
 
-		CreateOp::create(strategy)
-	}
+
+
+}
 }

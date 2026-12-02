@@ -424,17 +424,17 @@ where
 }
 
     /// Do not emit timestamps with spans and event.
-    pub fn without_time(self) -> Layer<S, N, format::Format<L, ()>, W> {
-        Layer {
-            fmt_event: self.fmt_event.without_time(),
-            fmt_fields: self.fmt_fields,
-            fmt_span: self.fmt_span.without_time(),
-            make_writer: self.make_writer,
-            is_ansi: self.is_ansi,
-            log_internal_errors: self.log_internal_errors,
-            _inner: self._inner,
-        }
-    }
+    pub fn without_time(self) -> Layer<S, N, format::Format<L, ()>, W> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Configures how synthesized events are emitted at points in the [span
     /// lifecycle][lifecycle].
@@ -485,22 +485,22 @@ where
     }
 
     /// Sets whether or not an event's target is displayed.
-    pub fn with_target(self, display_target: bool) -> Layer<S, N, format::Format<L, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.with_target(display_target),
-            ..self
-        }
-    }
+    pub fn with_target(self, display_target: bool) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
+
+
+
+
+}
     /// Sets whether or not an event's [source code file path][file] is
     /// displayed.
     ///
     /// [file]: tracing_core::Metadata::file
-    pub fn with_file(self, display_filename: bool) -> Layer<S, N, format::Format<L, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.with_file(display_filename),
-            ..self
-        }
-    }
+    pub fn with_file(self, display_filename: bool) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not an event's [source code line number][line] is
     /// displayed.
@@ -509,20 +509,20 @@ where
     pub fn with_line_number(
         self,
         display_line_number: bool,
-    ) -> Layer<S, N, format::Format<L, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.with_line_number(display_line_number),
-            ..self
-        }
-    }
+    ) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not an event's level is displayed.
-    pub fn with_level(self, display_level: bool) -> Layer<S, N, format::Format<L, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.with_level(display_level),
-            ..self
-        }
-    }
+    pub fn with_level(self, display_level: bool) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
+
+
+
+
+}
 
     /// Sets whether or not the [thread ID] of the current thread is displayed
     /// when formatting events.
@@ -598,18 +598,18 @@ where
     /// [`Layer::flatten_event`]: Layer::flatten_event()
     #[cfg(feature = "json")]
     #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-    pub fn json(self) -> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> {
-        Layer {
-            fmt_event: self.fmt_event.json(),
-            fmt_fields: format::JsonFields::new(),
-            fmt_span: self.fmt_span,
-            make_writer: self.make_writer,
-            // always disable ANSI escapes in JSON mode!
-            is_ansi: false,
-            log_internal_errors: self.log_internal_errors,
-            _inner: self._inner,
-        }
-    }
+    pub fn json(self) -> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "json")]
@@ -782,26 +782,26 @@ impl<E: ?Sized> FormattedFields<E> {
 }
 
 impl<E: ?Sized> fmt::Debug for FormattedFields<E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FormattedFields")
-            .field("fields", &self.fields)
-            .field("formatter", &format_args!("{}", std::any::type_name::<E>()))
-            .field("was_ansi", &self.was_ansi)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<E: ?Sized> fmt::Display for FormattedFields<E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(&self.fields, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<E: ?Sized> Deref for FormattedFields<E> {
     type Target = String;
-    fn deref(&self) -> &Self::Target {
-        &self.fields
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 // === impl FmtLayer ===
@@ -1100,9 +1100,9 @@ where
     pub fn span(&self, id: &Id) -> Option<SpanRef<'_, S>>
     where
         S: for<'lookup> LookupSpan<'lookup>,
-    {
-        self.ctx.span(id)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns `true` if an active span exists for the given `Id`.
     #[inline]
@@ -1204,9 +1204,9 @@ where
     pub fn event_scope(&self) -> Option<registry::Scope<'_, S>>
     where
         S: for<'lookup> registry::LookupSpan<'lookup>,
-    {
-        self.ctx.event_scope(self.event)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the [field formatter] configured by the subscriber invoking
     /// `format_event`.

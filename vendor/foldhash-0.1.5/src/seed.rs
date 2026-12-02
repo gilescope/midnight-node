@@ -9,55 +9,55 @@ const FIXED_GLOBAL_SEED: SharedSeed = SharedSeed {
     seeds: [ARBITRARY4, ARBITRARY5, ARBITRARY6, ARBITRARY7],
 };
 
-pub(crate) fn gen_per_hasher_seed() -> u64 {
-    // We initialize the per-hasher seed with the stack pointer to ensure
-    // different threads have different seeds, with as side benefit that
-    // stack address randomization gives us further non-determinism.
-    let mut per_hasher_seed = 0;
-    let stack_ptr = core::ptr::addr_of!(per_hasher_seed) as u64;
-    per_hasher_seed = stack_ptr;
+pub(crate) fn gen_per_hasher_seed() -> u64 { unreachable!() 
 
-    // If we have the standard library available we use a thread-local
-    // state to ensure RandomStates are different with high probability,
-    // even if the call stack is the same.
-    #[cfg(feature = "std")]
-    {
-        use std::cell::Cell;
-        thread_local! {
-            static PER_HASHER_NONDETERMINISM: Cell<u64> = const { Cell::new(0) };
-        }
 
-        PER_HASHER_NONDETERMINISM.with(|cell| {
-            let nondeterminism = cell.get();
-            per_hasher_seed = folded_multiply(per_hasher_seed, ARBITRARY1 ^ nondeterminism);
-            cell.set(per_hasher_seed);
-        })
-    };
 
-    // If we don't have the standard library we instead use a global
-    // atomic instead of a thread-local state.
-    //
-    // PER_HASHER_NONDETERMINISM is loaded and updated in a racy manner,
-    // but this doesn't matter in practice - it is impossible that two
-    // different threads have the same stack location, so they'll almost
-    // surely generate different seeds, and provide a different possible
-    // update for PER_HASHER_NONDETERMINISM. If we would use a proper
-    // fetch_add atomic update then there is a larger chance of
-    // problematic contention.
-    //
-    // We use usize instead of 64-bit atomics for best platform support.
-    #[cfg(not(feature = "std"))]
-    {
-        use core::sync::atomic::{AtomicUsize, Ordering};
-        static PER_HASHER_NONDETERMINISM: AtomicUsize = AtomicUsize::new(0);
 
-        let nondeterminism = PER_HASHER_NONDETERMINISM.load(Ordering::Relaxed) as u64;
-        per_hasher_seed = folded_multiply(per_hasher_seed, ARBITRARY1 ^ nondeterminism);
-        PER_HASHER_NONDETERMINISM.store(per_hasher_seed as usize, Ordering::Relaxed);
-    }
 
-    // One extra mixing step to ensure good random bits.
-    folded_multiply(per_hasher_seed, ARBITRARY2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A random seed intended to be shared by many different foldhash instances.

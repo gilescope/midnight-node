@@ -55,23 +55,23 @@ where
     ///
     /// [global default subscriber]: https://docs.rs/tracing/0.1.21/tracing/dispatcher/index.html#setting-the-default-subscriber
     /// [`log`]: https://crates.io/log
-    fn try_init(self) -> Result<(), TryInitError> {
-        dispatcher::set_global_default(self.into()).map_err(TryInitError::new)?;
+    fn try_init(self) -> Result<(), TryInitError> { unreachable!() 
 
-        // Since we are setting the global default subscriber, we can
-        // opportunistically go ahead and set its global max level hint as
-        // the max level for the `log` crate as well. This should make
-        // skipping `log` diagnostics much faster.
-        #[cfg(feature = "tracing-log")]
-        tracing_log::LogTracer::builder()
-            // Note that we must call this *after* setting the global default
-            // subscriber, so that we get its max level hint.
-            .with_max_level(tracing_core::LevelFilter::current().as_log())
-            .init()
-            .map_err(TryInitError::new)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to set `self` as the [global default subscriber] in the current
     /// scope, panicking if this fails.
@@ -107,9 +107,9 @@ pub struct TryInitError {
 
 impl TryInitError {
     #[cfg(feature = "std")]
-    fn new(e: impl Into<Box<dyn Error + Send + Sync + 'static>>) -> Self {
-        Self { inner: e.into() }
-    }
+    fn new(e: impl Into<Box<dyn Error + Send + Sync + 'static>>) -> Self { unreachable!() 
+
+}
 
     #[cfg(not(feature = "std"))]
     fn new<T>(_: T) -> Self { unreachable!() 
@@ -118,36 +118,36 @@ impl TryInitError {
 }
 
 impl fmt::Debug for TryInitError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        #[cfg(feature = "std")]
-        {
-            fmt::Debug::fmt(&self.inner, f)
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        #[cfg(not(feature = "std"))]
-        {
-            f.write_str("TryInitError(())")
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for TryInitError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        #[cfg(feature = "std")]
-        {
-            fmt::Display::fmt(&self.inner, f)
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        #[cfg(not(feature = "std"))]
-        {
-            f.write_str("failed to set global default subscriber")
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl Error for TryInitError {
-    fn source(&self) -> Option<&(dyn Error + 'static)> {
-        self.inner.source()
-    }
+    fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
+
+}
 }

@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "env_logger"
 version = "0.11.10"
-build = false
 include = [
     "build.rs",
     "src/**/*",
@@ -103,7 +102,6 @@ unstable-kv = ["kv"]
 
 [lib]
 name = "env_logger"
-path = "src/lib.rs"
 
 [dependencies.anstream]
 version = "1.0.0"

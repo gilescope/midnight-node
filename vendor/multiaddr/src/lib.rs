@@ -14,7 +14,7 @@ pub use self::errors::{Error, Result};
 pub use self::onion_addr::Onion3Addr;
 pub use self::protocol::Protocol;
 use serde::{
-    de::Error as DeserializerError,
+    de::{self, Error as DeserializerError},
     Deserialize, Deserializer, Serialize, Serializer,
 };
 use std::{

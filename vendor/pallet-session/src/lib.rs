@@ -181,10 +181,10 @@ impl<
 		Offset: Get<BlockNumber>,
 	> ShouldEndSession<BlockNumber> for PeriodicSessions<Period, Offset>
 {
-	fn should_end_session(now: BlockNumber) -> bool {
-		let offset = Offset::get();
-		now >= offset && ((now - offset) % Period::get()).is_zero()
-	}
+	fn should_end_session(now: BlockNumber) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<
@@ -193,56 +193,56 @@ impl<
 		Offset: Get<BlockNumber>,
 	> EstimateNextSessionRotation<BlockNumber> for PeriodicSessions<Period, Offset>
 {
-	fn average_session_length() -> BlockNumber {
-		Period::get()
-	}
+	fn average_session_length() -> BlockNumber { unreachable!() 
 
-	fn estimate_current_session_progress(now: BlockNumber) -> (Option<Permill>, Weight) {
-		let offset = Offset::get();
-		let period = Period::get();
+}
 
-		// NOTE: we add one since we assume that the current block has already elapsed,
-		// i.e. when evaluating the last block in the session the progress should be 100%
-		// (0% is never returned).
-		let progress = if now >= offset {
-			let current = (now - offset) % period.clone() + One::one();
-			Some(Permill::from_rational(current, period))
-		} else {
-			Some(Permill::from_rational(now + One::one(), offset))
-		};
+	fn estimate_current_session_progress(now: BlockNumber) -> (Option<Permill>, Weight) { unreachable!() 
 
-		// Weight note: `estimate_current_session_progress` has no storage reads and trivial
-		// computational overhead. There should be no risk to the chain having this weight value be
-		// zero for now. However, this value of zero was not properly calculated, and so it would be
-		// reasonable to come back here and properly calculate the weight of this function.
-		(progress, Zero::zero())
-	}
 
-	fn estimate_next_session_rotation(now: BlockNumber) -> (Option<BlockNumber>, Weight) {
-		let offset = Offset::get();
-		let period = Period::get();
 
-		let next_session = if now > offset {
-			let block_after_last_session = (now.clone() - offset) % period.clone();
-			if block_after_last_session > Zero::zero() {
-				now.saturating_add(period.saturating_sub(block_after_last_session))
-			} else {
-				// this branch happens when the session is already rotated or will rotate in this
-				// block (depending on being called before or after `session::on_initialize`). Here,
-				// we assume the latter, namely that this is called after `session::on_initialize`,
-				// and thus we add period to it as well.
-				now + period
-			}
-		} else {
-			offset
-		};
 
-		// Weight note: `estimate_next_session_rotation` has no storage reads and trivial
-		// computational overhead. There should be no risk to the chain having this weight value be
-		// zero for now. However, this value of zero was not properly calculated, and so it would be
-		// reasonable to come back here and properly calculate the weight of this function.
-		(Some(next_session), Zero::zero())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn estimate_next_session_rotation(now: BlockNumber) -> (Option<BlockNumber>, Weight) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for managing creation of new validator set.
@@ -265,9 +265,9 @@ pub trait SessionManager<ValidatorId> {
 	///
 	/// The session manager might decide to treat this in a different way. Default impl is simply
 	/// using [`new_session`](Self::new_session).
-	fn new_session_genesis(new_index: SessionIndex) -> Option<Vec<ValidatorId>> {
-		Self::new_session(new_index)
-	}
+	fn new_session_genesis(new_index: SessionIndex) -> Option<Vec<ValidatorId>> { unreachable!() 
+
+}
 	/// End the session.
 	///
 	/// Because the session pallet can queue validator set the ending session can be lower than the
@@ -280,9 +280,9 @@ pub trait SessionManager<ValidatorId> {
 }
 
 impl<A> SessionManager<A> for () {
-	fn new_session(_: SessionIndex) -> Option<Vec<A>> {
-		None
-	}
+	fn new_session(_: SessionIndex) -> Option<Vec<A>> { unreachable!() 
+
+}
 	fn start_session(_: SessionIndex) {}
 	fn end_session(_: SessionIndex) {}
 }
@@ -735,18 +735,18 @@ pub mod pallet {
 		///
 		/// Meant to be used if any pallet's benchmarking code wishes to set session keys, and wants
 		/// to make sure it will succeed without consuming funds `who` holds for other purposes.
-		pub fn ensure_can_pay_key_deposit(who: &T::AccountId) -> Result<(), DispatchError> {
-			let amount = T::KeyDeposit::get().max(T::Currency::minimum_balance());
-			T::Currency::mint_into(who, amount).map(|_inc| ())
-		}
+		pub fn ensure_can_pay_key_deposit(who: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
+
+
+}
 	}
 }
 
 impl<T: Config> Pallet<T> {
 	/// Public function to access the current set of validators.
-	pub fn validators() -> Vec<T::ValidatorId> {
-		Validators::<T>::get()
-	}
+	pub fn validators() -> Vec<T::ValidatorId> { unreachable!() 
+
+}
 
 	/// Public function to access the current session index.
 	pub fn current_index() -> SessionIndex {
@@ -754,14 +754,14 @@ impl<T: Config> Pallet<T> {
 	}
 
 	/// Public function to access the queued keys.
-	pub fn queued_keys() -> Vec<(T::ValidatorId, T::Keys)> {
-		QueuedKeys::<T>::get()
-	}
+	pub fn queued_keys() -> Vec<(T::ValidatorId, T::Keys)> { unreachable!() 
+
+}
 
 	/// Public function to access the disabled validators.
-	pub fn disabled_validators() -> Vec<u32> {
-		DisabledValidators::<T>::get().iter().map(|(i, _)| *i).collect()
-	}
+	pub fn disabled_validators() -> Vec<u32> { unreachable!() 
+
+}
 
 	/// Move on to next session. Register new validator set and session keys. Changes to the
 	/// validator set have a session of delay to take effect. This allows for equivocation
@@ -913,38 +913,38 @@ impl<T: Config> Pallet<T> {
 	///
 	/// This ensures that the reference counter in system is incremented appropriately and as such
 	/// must accept an account ID, rather than a validator ID.
-	fn do_set_keys(account: &T::AccountId, keys: T::Keys) -> DispatchResult {
-		let who = T::ValidatorIdOf::convert(account.clone())
-			.ok_or(Error::<T>::NoAssociatedValidatorId)?;
+	fn do_set_keys(account: &T::AccountId, keys: T::Keys) -> DispatchResult { unreachable!() 
 
-		// Only check consumer capacity when we will actually increment the consumer
-		// count: first-time local registration or external-to-local transition.
-		// Key rotation for an existing locally-managed validator does not need this.
-		let needs_new_consumer =
-			!NextKeys::<T>::contains_key(&who) || ExternallySetKeys::<T>::contains_key(account);
-		if needs_new_consumer {
-			ensure!(frame_system::Pallet::<T>::can_inc_consumer(account), Error::<T>::NoAccount);
-		}
 
-		let old_keys = Self::inner_set_keys(&who, keys)?;
 
-		// Place deposit and increment consumer if this is a new local registration,
-		// or if transitioning from external to local management.
-		// We also clear `ExternallySetKeys` if set.
-		let needs_local_setup =
-			old_keys.is_none() || ExternallySetKeys::<T>::take(account).is_some();
-		if needs_local_setup {
-			let deposit = T::KeyDeposit::get();
-			if !deposit.is_zero() {
-				T::Currency::hold(&HoldReason::Keys.into(), account, deposit)?;
-			}
 
-			let assertion = frame_system::Pallet::<T>::inc_consumers(account).is_ok();
-			debug_assert!(assertion, "can_inc_consumer() returned true; no change since; qed");
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Perform the set_key operation, checking for duplicates. Does not set `Changed`.
 	///
@@ -986,42 +986,42 @@ impl<T: Config> Pallet<T> {
 		Ok(old_keys)
 	}
 
-	fn do_purge_keys(account: &T::AccountId) -> DispatchResult {
-		let who = T::ValidatorIdOf::convert(account.clone())
-			// `purge_keys` may not have a controller-stash pair any more. If so then we expect the
-			// stash account to be passed in directly and convert that to a `ValidatorId` using the
-			// `TryFrom` trait if supported.
-			.or_else(|| T::ValidatorId::try_from(account.clone()).ok())
-			.ok_or(Error::<T>::NoAssociatedValidatorId)?;
+	fn do_purge_keys(account: &T::AccountId) -> DispatchResult { unreachable!() 
 
-		let old_keys = Self::take_keys(&who).ok_or(Error::<T>::NoKeys)?;
-		for id in T::Keys::key_ids() {
-			let key_data = old_keys.get_raw(*id);
-			Self::clear_key_owner(*id, key_data);
-		}
 
-		// Use release_all to handle the case where the exact amount might not be available
-		let _ = T::Currency::release_all(
-			&HoldReason::Keys.into(),
-			account,
-			frame_support::traits::tokens::Precision::BestEffort,
-		);
 
-		if ExternallySetKeys::<T>::take(account).is_none() {
-			// Consumer was incremented locally via `do_set_keys`, so decrement it.
-			frame_system::Pallet::<T>::dec_consumers(account);
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub fn load_keys(v: &T::ValidatorId) -> Option<T::Keys> {
 		NextKeys::<T>::get(v)
 	}
 
-	fn take_keys(v: &T::ValidatorId) -> Option<T::Keys> {
-		NextKeys::<T>::take(v)
-	}
+	fn take_keys(v: &T::ValidatorId) -> Option<T::Keys> { unreachable!() 
+
+}
 
 	fn put_keys(v: &T::ValidatorId, keys: &T::Keys) {
 		NextKeys::<T>::insert(v, keys);
@@ -1045,97 +1045,97 @@ impl<T: Config> Pallet<T> {
 	///
 	/// Note: If validator is already disabled, the severity will
 	/// be updated if the new one is higher.
-	pub fn disable_index_with_severity(i: u32, severity: OffenceSeverity) -> bool {
-		if i >= Validators::<T>::decode_len().defensive_unwrap_or(0) as u32 {
-			return false;
-		}
+	pub fn disable_index_with_severity(i: u32, severity: OffenceSeverity) -> bool { unreachable!() 
 
-		DisabledValidators::<T>::mutate(|disabled| {
-			match disabled.binary_search_by_key(&i, |(index, _)| *index) {
-				// Validator is already disabled, update severity if the new one is higher
-				Ok(index) => {
-					let current_severity = &mut disabled[index].1;
-					if severity > *current_severity {
-						log!(
-							trace,
-							"updating disablement severity of validator {:?} from {:?} to {:?}",
-							i,
-							*current_severity,
-							severity
-						);
-						*current_severity = severity;
-					}
-					true
-				},
-				// Validator is not disabled, add to `DisabledValidators` and disable it
-				Err(index) => {
-					log!(trace, "disabling validator {:?}", i);
-					Self::deposit_event(Event::ValidatorDisabled {
-						validator: Validators::<T>::get()[i as usize].clone(),
-					});
-					disabled.insert(index, (i, severity));
-					T::SessionHandler::on_disabled(i);
-					true
-				},
-			}
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Disable the validator of index `i` with a default severity (defaults to most severe),
 	/// returns `false` if the validator is not found.
-	pub fn disable_index(i: u32) -> bool {
-		let default_severity = OffenceSeverity::default();
-		Self::disable_index_with_severity(i, default_severity)
-	}
+	pub fn disable_index(i: u32) -> bool { unreachable!() 
+
+
+}
 
 	/// Re-enable the validator of index `i`, returns `false` if the validator was not disabled.
-	pub fn reenable_index(i: u32) -> bool {
-		if i >= Validators::<T>::decode_len().defensive_unwrap_or(0) as u32 {
-			return false;
-		}
+	pub fn reenable_index(i: u32) -> bool { unreachable!() 
 
-		DisabledValidators::<T>::mutate(|disabled| {
-			if let Ok(index) = disabled.binary_search_by_key(&i, |(index, _)| *index) {
-				log!(trace, "reenabling validator {:?}", i);
-				Self::deposit_event(Event::ValidatorReenabled {
-					validator: Validators::<T>::get()[i as usize].clone(),
-				});
-				disabled.remove(index);
-				return true;
-			}
-			false
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Convert a validator ID to an index.
 	/// (If using with the staking pallet, this would be their *stash* account.)
-	pub fn validator_id_to_index(id: &T::ValidatorId) -> Option<u32> {
-		Validators::<T>::get().iter().position(|i| i == id).map(|i| i as u32)
-	}
+	pub fn validator_id_to_index(id: &T::ValidatorId) -> Option<u32> { unreachable!() 
+
+}
 
 	/// Report an offence for the given validator and let disabling strategy decide
 	/// what changes to disabled validators should be made.
-	pub fn report_offence(validator: T::ValidatorId, severity: OffenceSeverity) {
-		let decision =
-			T::DisablingStrategy::decision(&validator, severity, &DisabledValidators::<T>::get());
-		log!(
-			debug,
-			"reporting offence for {:?} with {:?}, decision: {:?}",
-			validator,
-			severity,
-			decision
-		);
+	pub fn report_offence(validator: T::ValidatorId, severity: OffenceSeverity) { unreachable!() 
 
-		// Disable
-		if let Some(offender_idx) = decision.disable {
-			Self::disable_index_with_severity(offender_idx, severity);
-		}
 
-		// Re-enable
-		if let Some(reenable_idx) = decision.reenable {
-			Self::reenable_index(reenable_idx);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(any(test, feature = "try-runtime"))]
 	pub fn do_try_state() -> Result<(), sp_runtime::TryRuntimeError> {
@@ -1149,44 +1149,44 @@ impl<T: Config> Pallet<T> {
 }
 
 impl<T: Config> ValidatorRegistration<T::ValidatorId> for Pallet<T> {
-	fn is_registered(id: &T::ValidatorId) -> bool {
-		Self::load_keys(id).is_some()
-	}
+	fn is_registered(id: &T::ValidatorId) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Config> ValidatorSet<T::AccountId> for Pallet<T> {
 	type ValidatorId = T::ValidatorId;
 	type ValidatorIdOf = T::ValidatorIdOf;
 
-	fn session_index() -> sp_staking::SessionIndex {
-		CurrentIndex::<T>::get()
-	}
+	fn session_index() -> sp_staking::SessionIndex { unreachable!() 
 
-	fn validators() -> Vec<Self::ValidatorId> {
-		Validators::<T>::get()
-	}
+}
+
+	fn validators() -> Vec<Self::ValidatorId> { unreachable!() 
+
+}
 }
 
 impl<T: Config> EstimateNextNewSession<BlockNumberFor<T>> for Pallet<T> {
-	fn average_session_length() -> BlockNumberFor<T> {
-		T::NextSessionRotation::average_session_length()
-	}
+	fn average_session_length() -> BlockNumberFor<T> { unreachable!() 
+
+}
 
 	/// This session pallet always calls new_session and next_session at the same time, hence we
 	/// do a simple proxy and pass the function to next rotation.
-	fn estimate_next_new_session(now: BlockNumberFor<T>) -> (Option<BlockNumberFor<T>>, Weight) {
-		T::NextSessionRotation::estimate_next_session_rotation(now)
-	}
+	fn estimate_next_new_session(now: BlockNumberFor<T>) -> (Option<BlockNumberFor<T>>, Weight) { unreachable!() 
+
+}
 }
 
 impl<T: Config> frame_support::traits::DisabledValidators for Pallet<T> {
-	fn is_disabled(index: u32) -> bool {
-		DisabledValidators::<T>::get().binary_search_by_key(&index, |(i, _)| *i).is_ok()
-	}
+	fn is_disabled(index: u32) -> bool { unreachable!() 
 
-	fn disabled_validators() -> Vec<u32> {
-		Self::disabled_validators()
-	}
+}
+
+	fn disabled_validators() -> Vec<u32> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "historical")]
@@ -1195,17 +1195,17 @@ impl<T: Config + historical::Config> SessionInterface for Pallet<T> {
 	type AccountId = T::AccountId;
 	type Keys = T::Keys;
 
-	fn validators() -> Vec<Self::ValidatorId> {
-		Self::validators()
-	}
+	fn validators() -> Vec<Self::ValidatorId> { unreachable!() 
 
-	fn prune_up_to(index: SessionIndex) {
-		historical::Pallet::<T>::prune_up_to(index)
-	}
+}
 
-	fn report_offence(offender: Self::ValidatorId, severity: OffenceSeverity) {
-		Self::report_offence(offender, severity)
-	}
+	fn prune_up_to(index: SessionIndex) { unreachable!() 
+
+}
+
+	fn report_offence(offender: Self::ValidatorId, severity: OffenceSeverity) { unreachable!() 
+
+}
 
 	fn set_keys(account: &Self::AccountId, keys: Self::Keys) -> DispatchResult {
 		let who = T::ValidatorIdOf::convert(account.clone())
@@ -1224,33 +1224,33 @@ impl<T: Config + historical::Config> SessionInterface for Pallet<T> {
 		Ok(())
 	}
 
-	fn purge_keys(account: &Self::AccountId) -> DispatchResult {
-		let who = T::ValidatorIdOf::convert(account.clone())
-			.ok_or(Error::<T>::NoAssociatedValidatorId)?;
+	fn purge_keys(account: &Self::AccountId) -> DispatchResult { unreachable!() 
 
-		let old_keys = Self::take_keys(&who).ok_or(Error::<T>::NoKeys)?;
-		for id in T::Keys::key_ids() {
-			let key_data = old_keys.get_raw(*id);
-			Self::clear_key_owner(*id, key_data);
-		}
-		let _ = T::Currency::release_all(
-			&HoldReason::Keys.into(),
-			account,
-			frame_support::traits::tokens::Precision::BestEffort,
-		);
-		if ExternallySetKeys::<T>::take(account).is_none() {
-			frame_system::Pallet::<T>::dec_consumers(account);
-		}
-		Ok(())
-	}
 
-	fn set_keys_weight() -> Weight {
-		T::WeightInfo::set_keys()
-	}
 
-	fn purge_keys_weight() -> Weight {
-		T::WeightInfo::purge_keys()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn set_keys_weight() -> Weight { unreachable!() 
+
+}
+
+	fn purge_keys_weight() -> Weight { unreachable!() 
+
+}
 }
 
 /// Wraps the author-scraping logic for consensus engines that can recover
@@ -1264,10 +1264,10 @@ impl<T: Config, Inner: FindAuthor<u32>> FindAuthor<T::ValidatorId>
 	fn find_author<'a, I>(digests: I) -> Option<T::ValidatorId>
 	where
 		I: 'a + IntoIterator<Item = (ConsensusEngineId, &'a [u8])>,
-	{
-		let i = Inner::find_author(digests)?;
+	{ unreachable!() 
 
-		let validators = Validators::<T>::get();
-		validators.get(i as usize).cloned()
-	}
+
+
+
+}
 }

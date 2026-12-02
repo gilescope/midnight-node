@@ -34,41 +34,41 @@ use crate::utils::util::{bigint_to_fe, fe_to_bigint};
 pub(crate) fn decompose_in_variable_limbsizes<InF: PrimeField, OutF: PrimeField>(
     x: &InF,
     limb_sizes: &[usize],
-) -> Vec<OutF> {
-    // convert the given number to bigint for efficient bitwise operations
-    let x: BigInt = fe_to_bigint(x);
+) -> Vec<OutF> { unreachable!() 
 
-    // vector to keep the result
-    let mut limbs: Vec<OutF> = Vec::with_capacity(limb_sizes.len());
 
-    // each time we shift the mask to "extract" the correct bits. This variable
-    // holds the next shift
-    let mut shift = 0;
 
-    for limb_size in limb_sizes {
-        // compute the mask vector i.e. 111..1 (limb_size ones)
-        // NOTE: when the limb_size is 0 he mask will always be 0
-        let mask_bits: u64 = (1 << limb_size) - 1;
-        let mask = BigInt::from(mask_bits);
 
-        // right shift the number and perform an and operation to take the limb
-        let limb_int = (x.clone() >> shift) & mask;
-        let limb = bigint_to_fe(&limb_int);
-        limbs.push(limb);
 
-        // update shift to get the next limb
-        shift += limb_size;
-    }
 
-    // sanity check. Panics if the limbs are not enough to represent the number
-    #[cfg(not(test))]
-    debug_assert_eq!(
-        x.clone() >> shift,
-        0.into(),
-        "Decomposition Chip: the integer cannot be represented with the given limb_sizes"
-    );
 
-    limbs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Compute the fixed coefficients when decomposing with variable limbs
@@ -77,32 +77,32 @@ pub(crate) fn decompose_in_variable_limbsizes<InF: PrimeField, OutF: PrimeField>
 /// Given a slice limbs_sizes this corresponds to
 /// - c_i = 2^{sum_{j=1}^{i-1} limb_sizes\[i\]} if limb_sizes\[i\] > 0
 /// - 0 if limb_sizes=0
-pub(super) fn variable_limbsize_coefficients<F: PrimeField>(limb_sizes: &[usize]) -> Vec<F> {
-    // vector to keep the result
-    let mut coefficients = Vec::with_capacity(limb_sizes.len());
+pub(super) fn variable_limbsize_coefficients<F: PrimeField>(limb_sizes: &[usize]) -> Vec<F> { unreachable!() 
 
-    // each time we shift the mask to "extract" the correct bits. This variable
-    // holds the next shift
-    let mut shift = 0;
-    for limb_size in limb_sizes {
-        // by convenion we return the zero coefficient when we have a trivial limb size
-        if *limb_size == 0 {
-            coefficients.push(BigInt::from(0));
-        } else {
-            // the coefficient in this case corresponds to 2^shift
-            coefficients.push(BigInt::from(1) << shift);
-        }
-        shift += limb_size;
-    }
-    // convert to field elements and return the result
-    coefficients.iter().map(|x| bigint_to_fe(x)).collect()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Helper function to fill the limb sizes with trivial ones, i.e. zeros
-pub(super) fn process_limb_sizes(max_parallel_lookups: usize, limbs: &mut Vec<usize>) {
-    while limbs.len() % max_parallel_lookups != 0 {
-        limbs.push(0)
-    }
+pub(super) fn process_limb_sizes(max_parallel_lookups: usize, limbs: &mut Vec<usize>) { unreachable!() 
+
+
+
 }
 
 /// Dynamic Programming algorithm to compute the optimal (in number of rows)
@@ -144,44 +144,44 @@ pub(super) fn compute_optimal_limb_sizes(
     // we use an i32 type because of the operation `bound - (bit_length * parallel_lookups)`
     // which could result in a negative number (although such cases are filtered)
     bound: i32,
-) -> Vec<Vec<usize>> {
-    // solution already computed
-    #[allow(clippy::map_entry)]
-    if solutions.contains_key(&bound) {
-        solutions.get(&bound).unwrap().to_vec()
-    }
-    // trivial bound
-    else if bound == 0 {
-        solutions.insert(bound, vec![]);
-        return vec![];
-    } else {
-        let (mut opt_solution, mut opt_value) = (Vec::new(), usize::MAX);
-        // iterate over all possibile pairs
-        for parallel_lookups in 1..=max_parallel_lookups {
-            for bit_length in (1..=max_bit_length).rev() {
-                let next_bound = bound - (bit_length * parallel_lookups) as i32;
-                if next_bound >= 0 {
-                    // compute the optimal solution of the next problem
-                    let mut sol = compute_optimal_limb_sizes(
-                        solutions,
-                        max_parallel_lookups,
-                        max_bit_length,
-                        next_bound,
-                    );
-                    // add one vector for what is left
-                    sol.push(vec![bit_length; parallel_lookups]);
-                    // if the solution is shorter than the current best, update the optimial
-                    // solution and its value
-                    if sol.len() < opt_value {
-                        opt_value = sol.len();
-                        opt_solution = sol;
-                    }
-                }
-            }
-        }
-        solutions.insert(bound, opt_solution.clone());
-        opt_solution
-    }
+) -> Vec<Vec<usize>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

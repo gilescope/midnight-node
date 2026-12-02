@@ -42,91 +42,91 @@ pub struct MemoryKeystore {
 
 impl MemoryKeystore {
 	/// Creates a new instance of `Self`.
-	pub fn new() -> Self {
-		Self::default()
-	}
+	pub fn new() -> Self { unreachable!() 
 
-	fn pair<T: Pair>(&self, key_type: KeyTypeId, public: &T::Public) -> Option<T> {
-		self.keys.read().get(&key_type).and_then(|inner| {
-			inner
-				.get(public.as_slice())
-				.map(|s| T::from_string(s, None).expect("seed slice is valid"))
-		})
-	}
+}
 
-	fn public_keys<T: Pair>(&self, key_type: KeyTypeId) -> Vec<T::Public> {
-		self.keys
-			.read()
-			.get(&key_type)
-			.map(|keys| {
-				keys.iter()
-					.filter_map(|(raw_pubkey, s)| {
-						let pair = T::from_string(s, None).expect("seed slice is valid");
-						let pubkey = pair.public();
-						(pubkey.as_slice() == raw_pubkey).then_some(pubkey)
-					})
-					.collect()
-			})
-			.unwrap_or_default()
-	}
+	fn pair<T: Pair>(&self, key_type: KeyTypeId, public: &T::Public) -> Option<T> { unreachable!() 
+
+
+
+
+
+}
+
+	fn public_keys<T: Pair>(&self, key_type: KeyTypeId) -> Vec<T::Public> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn generate_new<T: Pair>(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<T::Public, Error> {
-		match seed {
-			Some(seed) => {
-				let pair = T::from_string(seed, None)
-					.map_err(|_| Error::ValidationError("Generates a pair.".to_owned()))?;
-				self.keys
-					.write()
-					.entry(key_type)
-					.or_default()
-					.insert(pair.public().to_raw_vec(), seed.into());
-				Ok(pair.public())
-			},
-			None => {
-				let (pair, phrase, _) = T::generate_with_phrase(None);
-				self.keys
-					.write()
-					.entry(key_type)
-					.or_default()
-					.insert(pair.public().to_raw_vec(), phrase);
-				Ok(pair.public())
-			},
-		}
-	}
+	) -> Result<T::Public, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn sign<T: Pair>(
 		&self,
 		key_type: KeyTypeId,
 		public: &T::Public,
 		msg: &[u8],
-	) -> Result<Option<T::Signature>, Error> {
-		let sig = self.pair::<T>(key_type, public).map(|pair| pair.sign(msg));
-		Ok(sig)
-	}
+	) -> Result<Option<T::Signature>, Error> { unreachable!() 
+
+
+}
 
 	fn vrf_sign<T: Pair + VrfSecret>(
 		&self,
 		key_type: KeyTypeId,
 		public: &T::Public,
 		data: &T::VrfSignData,
-	) -> Result<Option<T::VrfSignature>, Error> {
-		let sig = self.pair::<T>(key_type, public).map(|pair| pair.vrf_sign(data));
-		Ok(sig)
-	}
+	) -> Result<Option<T::VrfSignature>, Error> { unreachable!() 
+
+
+}
 
 	fn vrf_pre_output<T: Pair + VrfSecret>(
 		&self,
 		key_type: KeyTypeId,
 		public: &T::Public,
 		input: &T::VrfInput,
-	) -> Result<Option<T::VrfPreOutput>, Error> {
-		let pre_output = self.pair::<T>(key_type, public).map(|pair| pair.vrf_pre_output(input));
-		Ok(pre_output)
-	}
+	) -> Result<Option<T::VrfPreOutput>, Error> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn generate_proof_of_possession<T: Pair + ProofOfPossessionGenerator>(
@@ -134,119 +134,119 @@ impl MemoryKeystore {
 		key_type: KeyTypeId,
 		public: &T::Public,
 		owner: &[u8],
-	) -> Result<Option<T::ProofOfPossession>, Error> {
-		let proof_of_possession = self
-			.pair::<T>(key_type, public)
-			.map(|mut pair| pair.generate_proof_of_possession(owner));
-		Ok(proof_of_possession)
-	}
+	) -> Result<Option<T::ProofOfPossession>, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Keystore for MemoryKeystore {
-	fn sr25519_public_keys(&self, key_type: KeyTypeId) -> Vec<sr25519::Public> {
-		self.public_keys::<sr25519::Pair>(key_type)
-	}
+	fn sr25519_public_keys(&self, key_type: KeyTypeId) -> Vec<sr25519::Public> { unreachable!() 
+
+}
 
 	fn sr25519_generate_new(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<sr25519::Public, Error> {
-		self.generate_new::<sr25519::Pair>(key_type, seed)
-	}
+	) -> Result<sr25519::Public, Error> { unreachable!() 
+
+}
 
 	fn sr25519_sign(
 		&self,
 		key_type: KeyTypeId,
 		public: &sr25519::Public,
 		msg: &[u8],
-	) -> Result<Option<sr25519::Signature>, Error> {
-		self.sign::<sr25519::Pair>(key_type, public, msg)
-	}
+	) -> Result<Option<sr25519::Signature>, Error> { unreachable!() 
+
+}
 
 	fn sr25519_vrf_sign(
 		&self,
 		key_type: KeyTypeId,
 		public: &sr25519::Public,
 		data: &sr25519::vrf::VrfSignData,
-	) -> Result<Option<sr25519::vrf::VrfSignature>, Error> {
-		self.vrf_sign::<sr25519::Pair>(key_type, public, data)
-	}
+	) -> Result<Option<sr25519::vrf::VrfSignature>, Error> { unreachable!() 
+
+}
 
 	fn sr25519_vrf_pre_output(
 		&self,
 		key_type: KeyTypeId,
 		public: &sr25519::Public,
 		input: &sr25519::vrf::VrfInput,
-	) -> Result<Option<sr25519::vrf::VrfPreOutput>, Error> {
-		self.vrf_pre_output::<sr25519::Pair>(key_type, public, input)
-	}
+	) -> Result<Option<sr25519::vrf::VrfPreOutput>, Error> { unreachable!() 
 
-	fn ed25519_public_keys(&self, key_type: KeyTypeId) -> Vec<ed25519::Public> {
-		self.public_keys::<ed25519::Pair>(key_type)
-	}
+}
+
+	fn ed25519_public_keys(&self, key_type: KeyTypeId) -> Vec<ed25519::Public> { unreachable!() 
+
+}
 
 	fn ed25519_generate_new(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<ed25519::Public, Error> {
-		self.generate_new::<ed25519::Pair>(key_type, seed)
-	}
+	) -> Result<ed25519::Public, Error> { unreachable!() 
+
+}
 
 	fn ed25519_sign(
 		&self,
 		key_type: KeyTypeId,
 		public: &ed25519::Public,
 		msg: &[u8],
-	) -> Result<Option<ed25519::Signature>, Error> {
-		self.sign::<ed25519::Pair>(key_type, public, msg)
-	}
+	) -> Result<Option<ed25519::Signature>, Error> { unreachable!() 
 
-	fn ecdsa_public_keys(&self, key_type: KeyTypeId) -> Vec<ecdsa::Public> {
-		self.public_keys::<ecdsa::Pair>(key_type)
-	}
+}
+
+	fn ecdsa_public_keys(&self, key_type: KeyTypeId) -> Vec<ecdsa::Public> { unreachable!() 
+
+}
 
 	fn ecdsa_generate_new(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<ecdsa::Public, Error> {
-		self.generate_new::<ecdsa::Pair>(key_type, seed)
-	}
+	) -> Result<ecdsa::Public, Error> { unreachable!() 
+
+}
 
 	fn ecdsa_sign(
 		&self,
 		key_type: KeyTypeId,
 		public: &ecdsa::Public,
 		msg: &[u8],
-	) -> Result<Option<ecdsa::Signature>, Error> {
-		self.sign::<ecdsa::Pair>(key_type, public, msg)
-	}
+	) -> Result<Option<ecdsa::Signature>, Error> { unreachable!() 
+
+}
 
 	fn ecdsa_sign_prehashed(
 		&self,
 		key_type: KeyTypeId,
 		public: &ecdsa::Public,
 		msg: &[u8; 32],
-	) -> Result<Option<ecdsa::Signature>, Error> {
-		let sig = self.pair::<ecdsa::Pair>(key_type, public).map(|pair| pair.sign_prehashed(msg));
-		Ok(sig)
-	}
+	) -> Result<Option<ecdsa::Signature>, Error> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
-	fn bandersnatch_public_keys(&self, key_type: KeyTypeId) -> Vec<bandersnatch::Public> {
-		self.public_keys::<bandersnatch::Pair>(key_type)
-	}
+	fn bandersnatch_public_keys(&self, key_type: KeyTypeId) -> Vec<bandersnatch::Public> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_generate_new(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<bandersnatch::Public, Error> {
-		self.generate_new::<bandersnatch::Pair>(key_type, seed)
-	}
+	) -> Result<bandersnatch::Public, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_sign(
@@ -254,9 +254,9 @@ impl Keystore for MemoryKeystore {
 		key_type: KeyTypeId,
 		public: &bandersnatch::Public,
 		msg: &[u8],
-	) -> Result<Option<bandersnatch::Signature>, Error> {
-		self.sign::<bandersnatch::Pair>(key_type, public, msg)
-	}
+	) -> Result<Option<bandersnatch::Signature>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_vrf_sign(
@@ -264,9 +264,9 @@ impl Keystore for MemoryKeystore {
 		key_type: KeyTypeId,
 		public: &bandersnatch::Public,
 		data: &bandersnatch::vrf::VrfSignData,
-	) -> Result<Option<bandersnatch::vrf::VrfSignature>, Error> {
-		self.vrf_sign::<bandersnatch::Pair>(key_type, public, data)
-	}
+	) -> Result<Option<bandersnatch::vrf::VrfSignature>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_ring_vrf_sign(
@@ -275,12 +275,12 @@ impl Keystore for MemoryKeystore {
 		public: &bandersnatch::Public,
 		data: &bandersnatch::vrf::VrfSignData,
 		prover: &bandersnatch::ring_vrf::RingProver,
-	) -> Result<Option<bandersnatch::ring_vrf::RingVrfSignature>, Error> {
-		let sig = self
-			.pair::<bandersnatch::Pair>(key_type, public)
-			.map(|pair| pair.ring_vrf_sign(data, prover));
-		Ok(sig)
-	}
+	) -> Result<Option<bandersnatch::ring_vrf::RingVrfSignature>, Error> { unreachable!() 
+
+
+
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_vrf_pre_output(
@@ -288,23 +288,23 @@ impl Keystore for MemoryKeystore {
 		key_type: KeyTypeId,
 		public: &bandersnatch::Public,
 		input: &bandersnatch::vrf::VrfInput,
-	) -> Result<Option<bandersnatch::vrf::VrfPreOutput>, Error> {
-		self.vrf_pre_output::<bandersnatch::Pair>(key_type, public, input)
-	}
+	) -> Result<Option<bandersnatch::vrf::VrfPreOutput>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
-	fn bls381_public_keys(&self, key_type: KeyTypeId) -> Vec<bls381::Public> {
-		self.public_keys::<bls381::Pair>(key_type)
-	}
+	fn bls381_public_keys(&self, key_type: KeyTypeId) -> Vec<bls381::Public> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn bls381_generate_new(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<bls381::Public, Error> {
-		self.generate_new::<bls381::Pair>(key_type, seed)
-	}
+	) -> Result<bls381::Public, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn bls381_sign(
@@ -312,9 +312,9 @@ impl Keystore for MemoryKeystore {
 		key_type: KeyTypeId,
 		public: &bls381::Public,
 		msg: &[u8],
-	) -> Result<Option<bls381::Signature>, Error> {
-		self.sign::<bls381::Pair>(key_type, public, msg)
-	}
+	) -> Result<Option<bls381::Signature>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn bls381_generate_proof_of_possession(
@@ -322,40 +322,40 @@ impl Keystore for MemoryKeystore {
 		key_type: KeyTypeId,
 		public: &bls381::Public,
 		owner: &[u8],
-	) -> Result<Option<bls381::ProofOfPossession>, Error> {
-		self.generate_proof_of_possession::<bls381::Pair>(key_type, public, owner)
-	}
+	) -> Result<Option<bls381::ProofOfPossession>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
-	fn ecdsa_bls381_public_keys(&self, key_type: KeyTypeId) -> Vec<ecdsa_bls381::Public> {
-		self.public_keys::<ecdsa_bls381::Pair>(key_type)
-	}
+	fn ecdsa_bls381_public_keys(&self, key_type: KeyTypeId) -> Vec<ecdsa_bls381::Public> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn ecdsa_bls381_generate_new(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<ecdsa_bls381::Public, Error> {
-		let pubkey = self.generate_new::<ecdsa_bls381::Pair>(key_type, seed)?;
+	) -> Result<ecdsa_bls381::Public, Error> { unreachable!() 
 
-		let s: String = self
-			.keys
-			.read()
-			.get(&key_type)
-			.and_then(|inner| inner.get(pubkey.as_slice()).map(|s| s.to_string()))
-			.expect("Can Retrieve Seed");
 
-		// This is done to give the keystore access to individual keys, this is necessary to avoid
-		// redundant host functions for paired keys and re-use host functions implemented for each
-		// element of the pair.
-		self.generate_new::<ecdsa::Pair>(key_type, Some(&s))
-			.expect("seed slice is valid");
-		self.generate_new::<bls381::Pair>(key_type, Some(&s))
-			.expect("seed slice is valid");
 
-		Ok(pubkey)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn ecdsa_bls381_sign(
@@ -363,9 +363,9 @@ impl Keystore for MemoryKeystore {
 		key_type: KeyTypeId,
 		public: &ecdsa_bls381::Public,
 		msg: &[u8],
-	) -> Result<Option<ecdsa_bls381::Signature>, Error> {
-		self.sign::<ecdsa_bls381::Pair>(key_type, public, msg)
-	}
+	) -> Result<Option<ecdsa_bls381::Signature>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn ecdsa_bls381_sign_with_keccak256(
@@ -373,43 +373,43 @@ impl Keystore for MemoryKeystore {
 		key_type: KeyTypeId,
 		public: &ecdsa_bls381::Public,
 		msg: &[u8],
-	) -> Result<Option<ecdsa_bls381::Signature>, Error> {
-		let sig = self
-			.pair::<ecdsa_bls381::Pair>(key_type, public)
-			.map(|pair| pair.sign_with_hasher::<KeccakHasher>(msg));
-		Ok(sig)
-	}
+	) -> Result<Option<ecdsa_bls381::Signature>, Error> { unreachable!() 
 
-	fn insert(&self, key_type: KeyTypeId, suri: &str, public: &[u8]) -> Result<(), ()> {
-		self.keys
-			.write()
-			.entry(key_type)
-			.or_default()
-			.insert(public.to_owned(), suri.to_string());
-		Ok(())
-	}
 
-	fn keys(&self, key_type: KeyTypeId) -> Result<Vec<Vec<u8>>, Error> {
-		let keys = self
-			.keys
-			.read()
-			.get(&key_type)
-			.map(|map| map.keys().cloned().collect())
-			.unwrap_or_default();
-		Ok(keys)
-	}
 
-	fn has_keys(&self, public_keys: &[(Vec<u8>, KeyTypeId)]) -> bool {
-		public_keys
-			.iter()
-			.all(|(k, t)| self.keys.read().get(t).and_then(|s| s.get(k)).is_some())
-	}
+
+}
+
+	fn insert(&self, key_type: KeyTypeId, suri: &str, public: &[u8]) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+}
+
+	fn keys(&self, key_type: KeyTypeId) -> Result<Vec<Vec<u8>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+	fn has_keys(&self, public_keys: &[(Vec<u8>, KeyTypeId)]) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl Into<KeystorePtr> for MemoryKeystore {
-	fn into(self) -> KeystorePtr {
-		Arc::new(self)
-	}
+	fn into(self) -> KeystorePtr { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

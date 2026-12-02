@@ -3,36 +3,36 @@ use crate::{decode_inner, encoded_len, Error};
 use crate::{decoded_len, String, Vec};
 
 /// Decode a lower Base16 (hex) string into the provided destination buffer.
-pub fn decode(src: impl AsRef<[u8]>, dst: &mut [u8]) -> Result<&[u8], Error> {
-    decode_inner(src.as_ref(), dst, decode_nibble)
+pub fn decode(src: impl AsRef<[u8]>, dst: &mut [u8]) -> Result<&[u8], Error> { unreachable!() 
+
 }
 
 /// Decode a lower Base16 (hex) string into a byte vector.
 #[cfg(feature = "alloc")]
-pub fn decode_vec(input: impl AsRef<[u8]>) -> Result<Vec<u8>, Error> {
-    let mut output = vec![0u8; decoded_len(input.as_ref())?];
-    decode(input, &mut output)?;
-    Ok(output)
+pub fn decode_vec(input: impl AsRef<[u8]>) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
 }
 
 /// Encode the input byte slice as lower Base16.
 ///
 /// Writes the result into the provided destination slice, returning an
 /// ASCII-encoded lower Base16 (hex) string value.
-pub fn encode<'a>(src: &[u8], dst: &'a mut [u8]) -> Result<&'a [u8], Error> {
-    let dst = dst
-        .get_mut(..encoded_len(src))
-        .ok_or(Error::InvalidLength)?;
-    for (src, dst) in src.iter().zip(dst.chunks_exact_mut(2)) {
-        dst[0] = encode_nibble(src >> 4);
-        dst[1] = encode_nibble(src & 0x0f);
-    }
-    Ok(dst)
+pub fn encode<'a>(src: &[u8], dst: &'a mut [u8]) -> Result<&'a [u8], Error> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Encode input byte slice into a [`&str`] containing lower Base16 (hex).
-pub fn encode_str<'a>(src: &[u8], dst: &'a mut [u8]) -> Result<&'a str, Error> {
-    encode(src, dst).map(|r| unsafe { core::str::from_utf8_unchecked(r) })
+pub fn encode_str<'a>(src: &[u8], dst: &'a mut [u8]) -> Result<&'a str, Error> { unreachable!() 
+
 }
 
 /// Encode input byte slice into a [`String`] containing lower Base16 (hex).
@@ -40,13 +40,13 @@ pub fn encode_str<'a>(src: &[u8], dst: &'a mut [u8]) -> Result<&'a str, Error> {
 /// # Panics
 /// If `input` length is greater than `usize::MAX/2`.
 #[cfg(feature = "alloc")]
-pub fn encode_string(input: &[u8]) -> String {
-    let elen = encoded_len(input);
-    let mut dst = vec![0u8; elen];
-    let res = encode(input, &mut dst).expect("dst length is correct");
+pub fn encode_string(input: &[u8]) -> String { unreachable!() 
 
-    debug_assert_eq!(elen, res.len());
-    unsafe { String::from_utf8_unchecked(dst) }
+
+
+
+
+
 }
 
 /// Decode a single nibble of lower hex

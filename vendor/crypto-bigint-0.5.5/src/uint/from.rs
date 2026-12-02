@@ -101,43 +101,43 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 }
 
 impl<const LIMBS: usize> From<u8> for Uint<LIMBS> {
-    fn from(n: u8) -> Self {
-        // TODO(tarcieri): const where clause when possible
-        debug_assert!(LIMBS > 0, "limbs must be non-zero");
-        Self::from_u8(n)
-    }
+    fn from(n: u8) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<u16> for Uint<LIMBS> {
-    fn from(n: u16) -> Self {
-        // TODO(tarcieri): const where clause when possible
-        debug_assert!(LIMBS > 0, "limbs must be non-zero");
-        Self::from_u16(n)
-    }
+    fn from(n: u16) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<u32> for Uint<LIMBS> {
-    fn from(n: u32) -> Self {
-        // TODO(tarcieri): const where clause when possible
-        debug_assert!(LIMBS > 0, "limbs must be non-zero");
-        Self::from_u32(n)
-    }
+    fn from(n: u32) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<u64> for Uint<LIMBS> {
-    fn from(n: u64) -> Self {
-        // TODO(tarcieri): const where clause when possible
-        debug_assert!(LIMBS >= (64 / Limb::BITS), "not enough limbs");
-        Self::from_u64(n)
-    }
+    fn from(n: u64) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<u128> for Uint<LIMBS> {
-    fn from(n: u128) -> Self {
-        // TODO(tarcieri): const where clause when possible
-        debug_assert!(LIMBS >= (128 / Limb::BITS), "not enough limbs");
-        Self::from_u128(n)
-    }
+    fn from(n: u128) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(target_pointer_width = "32")]
@@ -155,15 +155,15 @@ impl From<U64> for u64 {
 }
 
 impl From<U128> for u128 {
-    fn from(n: U128) -> u128 {
-        let mut i = U128::LIMBS - 1;
-        let mut res = n.limbs[i].0 as u128;
-        while i > 0 {
-            i -= 1;
-            res = (res << Limb::BITS) | (n.limbs[i].0 as u128);
-        }
-        res
-    }
+    fn from(n: U128) -> u128 { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> From<[Word; LIMBS]> for Uint<LIMBS> {
@@ -173,57 +173,57 @@ impl<const LIMBS: usize> From<[Word; LIMBS]> for Uint<LIMBS> {
 }
 
 impl<const LIMBS: usize> From<Uint<LIMBS>> for [Word; LIMBS] {
-    fn from(n: Uint<LIMBS>) -> [Word; LIMBS] {
-        *n.as_ref()
-    }
+    fn from(n: Uint<LIMBS>) -> [Word; LIMBS] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<[Limb; LIMBS]> for Uint<LIMBS> {
-    fn from(limbs: [Limb; LIMBS]) -> Self {
-        Self { limbs }
-    }
+    fn from(limbs: [Limb; LIMBS]) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<Uint<LIMBS>> for [Limb; LIMBS] {
-    fn from(n: Uint<LIMBS>) -> [Limb; LIMBS] {
-        n.limbs
-    }
+    fn from(n: Uint<LIMBS>) -> [Limb; LIMBS] { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<Limb> for Uint<LIMBS> {
-    fn from(limb: Limb) -> Self {
-        limb.0.into()
-    }
+    fn from(limb: Limb) -> Self { unreachable!() 
+
+}
 }
 
 impl<const L: usize, const H: usize, const LIMBS: usize> From<(Uint<L>, Uint<H>)> for Uint<LIMBS>
 where
     Uint<H>: ConcatMixed<Uint<L>, MixedOutput = Uint<LIMBS>>,
 {
-    fn from(nums: (Uint<L>, Uint<H>)) -> Uint<LIMBS> {
-        nums.1.concat_mixed(&nums.0)
-    }
+    fn from(nums: (Uint<L>, Uint<H>)) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const L: usize, const H: usize, const LIMBS: usize> From<&(Uint<L>, Uint<H>)> for Uint<LIMBS>
 where
     Uint<H>: ConcatMixed<Uint<L>, MixedOutput = Uint<LIMBS>>,
 {
-    fn from(nums: &(Uint<L>, Uint<H>)) -> Uint<LIMBS> {
-        nums.1.concat_mixed(&nums.0)
-    }
+    fn from(nums: &(Uint<L>, Uint<H>)) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const L: usize, const H: usize, const LIMBS: usize> From<Uint<LIMBS>> for (Uint<L>, Uint<H>) {
-    fn from(num: Uint<LIMBS>) -> (Uint<L>, Uint<H>) {
-        crate::uint::split::split_mixed(&num)
-    }
+    fn from(num: Uint<LIMBS>) -> (Uint<L>, Uint<H>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize, const LIMBS2: usize> From<&Uint<LIMBS>> for Uint<LIMBS2> {
-    fn from(num: &Uint<LIMBS>) -> Uint<LIMBS2> {
-        num.resize()
-    }
+    fn from(num: &Uint<LIMBS>) -> Uint<LIMBS2> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

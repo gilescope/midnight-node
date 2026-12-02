@@ -178,9 +178,9 @@ impl<I: core::slice::SliceIndex<str, Output = str>> core::ops::Index<I> for Unca
     type Output = UncasedStr;
 
     #[inline]
-    fn index(&self, index: I) -> &Self::Output {
-        self.as_str()[index].into()
-    }
+    fn index(&self, index: I) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for UncasedStr {

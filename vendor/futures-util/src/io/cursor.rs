@@ -42,9 +42,9 @@ impl<T> Cursor<T> {
     /// # fn force_inference(_: &Cursor<Vec<u8>>) {}
     /// # force_inference(&buff);
     /// ```
-    pub fn new(inner: T) -> Self {
-        Self { inner: io::Cursor::new(inner) }
-    }
+    pub fn new(inner: T) -> Self { unreachable!() 
+
+}
 
     /// Consumes this cursor, returning the underlying value.
     ///
@@ -59,9 +59,9 @@ impl<T> Cursor<T> {
     ///
     /// let vec = buff.into_inner();
     /// ```
-    pub fn into_inner(self) -> T {
-        self.inner.into_inner()
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Gets a reference to the underlying value in this cursor.
     ///
@@ -76,9 +76,9 @@ impl<T> Cursor<T> {
     ///
     /// let reference = buff.get_ref();
     /// ```
-    pub fn get_ref(&self) -> &T {
-        self.inner.get_ref()
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the underlying value in this cursor.
     ///
@@ -96,9 +96,9 @@ impl<T> Cursor<T> {
     ///
     /// let reference = buff.get_mut();
     /// ```
-    pub fn get_mut(&mut self) -> &mut T {
-        self.inner.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Returns the current position of this cursor.
     ///
@@ -119,9 +119,9 @@ impl<T> Cursor<T> {
     /// assert_eq!(buff.position(), 1);
     /// # Ok::<(), Box<dyn std::error::Error>>(()) }).unwrap();
     /// ```
-    pub fn position(&self) -> u64 {
-        self.inner.position()
-    }
+    pub fn position(&self) -> u64 { unreachable!() 
+
+}
 
     /// Sets the position of this cursor.
     ///
@@ -140,9 +140,9 @@ impl<T> Cursor<T> {
     /// buff.set_position(4);
     /// assert_eq!(buff.position(), 4);
     /// ```
-    pub fn set_position(&mut self, pos: u64) {
-        self.inner.set_position(pos)
-    }
+    pub fn set_position(&mut self, pos: u64) { unreachable!() 
+
+}
 }
 
 impl<T> AsyncSeek for Cursor<T>
@@ -153,9 +153,9 @@ where
         mut self: Pin<&mut Self>,
         _: &mut Context<'_>,
         pos: SeekFrom,
-    ) -> Poll<io::Result<u64>> {
-        Poll::Ready(io::Seek::seek(&mut self.inner, pos))
-    }
+    ) -> Poll<io::Result<u64>> { unreachable!() 
+
+}
 }
 
 impl<T: AsRef<[u8]> + Unpin> AsyncRead for Cursor<T> {
@@ -163,30 +163,30 @@ impl<T: AsRef<[u8]> + Unpin> AsyncRead for Cursor<T> {
         mut self: Pin<&mut Self>,
         _cx: &mut Context<'_>,
         buf: &mut [u8],
-    ) -> Poll<io::Result<usize>> {
-        Poll::Ready(io::Read::read(&mut self.inner, buf))
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 
     fn poll_read_vectored(
         mut self: Pin<&mut Self>,
         _: &mut Context<'_>,
         bufs: &mut [IoSliceMut<'_>],
-    ) -> Poll<io::Result<usize>> {
-        Poll::Ready(io::Read::read_vectored(&mut self.inner, bufs))
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 }
 
 impl<T> AsyncBufRead for Cursor<T>
 where
     T: AsRef<[u8]> + Unpin,
 {
-    fn poll_fill_buf(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<&[u8]>> {
-        Poll::Ready(io::BufRead::fill_buf(&mut self.get_mut().inner))
-    }
+    fn poll_fill_buf(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
 
-    fn consume(mut self: Pin<&mut Self>, amt: usize) {
-        io::BufRead::consume(&mut self.inner, amt)
-    }
+}
+
+    fn consume(mut self: Pin<&mut Self>, amt: usize) { unreachable!() 
+
+}
 }
 
 macro_rules! delegate_async_write_to_stdio {

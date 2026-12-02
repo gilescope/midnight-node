@@ -48,32 +48,32 @@ pub struct ClearFilterGuard<F: FilterStack<T>, T>(Option<F::Stack>, PhantomData<
 impl<F: FilterStack<T>, T> FilterStackGuard<F, T> {
 	/// Create a new instance, adding a new `constraint` onto the filter `T`, and popping it when
 	/// this instance is dropped.
-	pub fn new(constraint: impl Fn(&T) -> bool + 'static) -> Self {
-		F::push(constraint);
-		Self(PhantomData)
-	}
+	pub fn new(constraint: impl Fn(&T) -> bool + 'static) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<F: FilterStack<T>, T> Drop for FilterStackGuard<F, T> {
-	fn drop(&mut self) {
-		F::pop();
-	}
+	fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl<F: FilterStack<T>, T> ClearFilterGuard<F, T> {
 	/// Create a new instance, adding a new `constraint` onto the filter `T`, and popping it when
 	/// this instance is dropped.
-	pub fn new() -> Self {
-		Self(Some(F::take()), PhantomData)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<F: FilterStack<T>, T> Drop for ClearFilterGuard<F, T> {
-	fn drop(&mut self) {
-		if let Some(taken) = self.0.take() {
-			F::restore(taken);
-		}
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 /// Simple trait for providing a filter over a reference to some type, given an instance of itself.
@@ -82,18 +82,18 @@ pub trait InstanceFilter<T>: Sized + Send + Sync {
 	fn filter(&self, _: &T) -> bool;
 
 	/// Determines whether `self` matches at least everything that `_o` does.
-	fn is_superset(&self, _o: &Self) -> bool {
-		false
-	}
+	fn is_superset(&self, _o: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> InstanceFilter<T> for () {
-	fn filter(&self, _: &T) -> bool {
-		true
-	}
-	fn is_superset(&self, _o: &Self) -> bool {
-		true
-	}
+	fn filter(&self, _: &T) -> bool { unreachable!() 
+
+}
+	fn is_superset(&self, _o: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[macro_export]

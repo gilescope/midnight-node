@@ -134,13 +134,13 @@ where
     H: HashInstructions<F, AssignedNative<F>, AssignedNative<F>>,
 {
     /// Create a map gadget
-    pub fn new(native_gadget: &N, hash_chip: &H) -> Self {
-        Self {
-            native_gadget: native_gadget.clone(),
-            hash_chip: hash_chip.clone(),
-            state: None::<State<F, H>>,
-        }
-    }
+    pub fn new(native_gadget: &N, hash_chip: &H) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a reference to the state.
     ///

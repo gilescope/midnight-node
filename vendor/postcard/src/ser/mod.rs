@@ -1,5 +1,5 @@
 use crate::error::{Error, Result};
-use crate::ser::flavors::Flavor;
+use crate::ser::flavors::{Cobs, Flavor, Slice};
 use serde::Serialize;
 
 #[cfg(feature = "heapless")]
@@ -224,8 +224,8 @@ where
 pub fn to_allocvec<T>(value: &T) -> Result<alloc::vec::Vec<u8>>
 where
     T: Serialize + ?Sized,
-{
-    serialize_with_flavor::<T, AllocVec, alloc::vec::Vec<u8>>(value, AllocVec::new())
+{ unreachable!() 
+
 }
 
 /// Serialize and COBS encode a `T` to an `alloc::vec::Vec<u8>`.
@@ -477,13 +477,13 @@ pub fn serialize_with_flavor<T, S, O>(value: &T, storage: S) -> Result<O>
 where
     T: Serialize + ?Sized,
     S: Flavor<Output = O>,
-{
-    let mut serializer = Serializer { output: storage };
-    value.serialize(&mut serializer)?;
-    serializer
-        .output
-        .finalize()
-        .map_err(|_| Error::SerializeBufferFull)
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// Compute the size of the postcard serialization of `T`.

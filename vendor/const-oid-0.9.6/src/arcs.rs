@@ -40,74 +40,74 @@ pub struct Arcs<'a> {
 
 impl<'a> Arcs<'a> {
     /// Create a new iterator over the arcs of this OID
-    pub(crate) fn new(oid: &'a ObjectIdentifier) -> Self {
-        Self { oid, cursor: None }
-    }
+    pub(crate) fn new(oid: &'a ObjectIdentifier) -> Self { unreachable!() 
+
+}
 
     /// Try to parse the next arc in this OID.
     ///
     /// This method is fallible so it can be used as a first pass to determine
     /// that the arcs in the OID are well-formed.
-    pub(crate) fn try_next(&mut self) -> Result<Option<Arc>> {
-        match self.cursor {
-            // Indicates we're on the root OID
-            None => {
-                let root = RootArcs::try_from(self.oid.as_bytes()[0])?;
-                self.cursor = Some(0);
-                Ok(Some(root.first_arc()))
-            }
-            Some(0) => {
-                let root = RootArcs::try_from(self.oid.as_bytes()[0])?;
-                self.cursor = Some(1);
-                Ok(Some(root.second_arc()))
-            }
-            Some(offset) => {
-                let mut result = 0;
-                let mut arc_bytes = 0;
+    pub(crate) fn try_next(&mut self) -> Result<Option<Arc>> { unreachable!() 
 
-                loop {
-                    let len = checked_add!(offset, arc_bytes);
 
-                    match self.oid.as_bytes().get(len).cloned() {
-                        // The arithmetic below includes advance checks
-                        // against `ARC_MAX_BYTES` and `ARC_MAX_LAST_OCTET`
-                        // which ensure the operations will not overflow.
-                        #[allow(clippy::integer_arithmetic)]
-                        Some(byte) => {
-                            arc_bytes = checked_add!(arc_bytes, 1);
 
-                            if (arc_bytes > ARC_MAX_BYTES) && (byte & ARC_MAX_LAST_OCTET != 0) {
-                                return Err(Error::ArcTooBig);
-                            }
 
-                            result = result << 7 | (byte & 0b1111111) as Arc;
 
-                            if byte & 0b10000000 == 0 {
-                                self.cursor = Some(checked_add!(offset, arc_bytes));
-                                return Ok(Some(result));
-                            }
-                        }
-                        None => {
-                            if arc_bytes == 0 {
-                                return Ok(None);
-                            } else {
-                                return Err(Error::Base128);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Iterator for Arcs<'a> {
     type Item = Arc;
 
-    fn next(&mut self) -> Option<Arc> {
-        // ObjectIdentifier constructors should ensure the OID is well-formed
-        self.try_next().expect("OID malformed")
-    }
+    fn next(&mut self) -> Option<Arc> { unreachable!() 
+
+
+}
 }
 
 /// Byte containing the first and second arcs of an OID.
@@ -154,17 +154,17 @@ impl TryFrom<u8> for RootArcs {
 
     // Ensured not to overflow by constructor invariants
     #[allow(clippy::integer_arithmetic)]
-    fn try_from(octet: u8) -> Result<Self> {
-        let first = octet as Arc / (ARC_MAX_SECOND + 1);
-        let second = octet as Arc % (ARC_MAX_SECOND + 1);
-        let result = Self::new(first, second)?;
-        debug_assert_eq!(octet, result.0);
-        Ok(result)
-    }
+    fn try_from(octet: u8) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<RootArcs> for u8 {
-    fn from(root_arcs: RootArcs) -> u8 {
-        root_arcs.0
-    }
+    fn from(root_arcs: RootArcs) -> u8 { unreachable!() 
+
+}
 }

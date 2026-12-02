@@ -253,13 +253,13 @@ impl<V> OverlayedEntry<V> {
 	}
 
 	/// Unique list of extrinsic indices which modified the value.
-	pub fn extrinsics(&self) -> BTreeSet<u32> {
-		let mut set = BTreeSet::new();
-		self.transactions
-			.iter()
-			.for_each(|t| t.extrinsics.copy_extrinsics_into(&mut set));
-		set
-	}
+	pub fn extrinsics(&self) -> BTreeSet<u32> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Mutable reference to the most recent version.
 	fn value_mut(&mut self) -> &mut V {

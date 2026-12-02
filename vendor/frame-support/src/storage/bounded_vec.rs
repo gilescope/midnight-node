@@ -27,9 +27,9 @@ pub use sp_runtime::{BoundedSlice, BoundedVec};
 impl<T, S> StorageDecodeLength for BoundedVec<T, S> {}
 
 impl<T, S: Get<u32>> StorageTryAppend<T> for BoundedVec<T, S> {
-	fn bound() -> usize {
-		S::get() as usize
-	}
+	fn bound() -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

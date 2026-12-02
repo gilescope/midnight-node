@@ -36,69 +36,69 @@ where
 }
 
 impl<R: Read> BufReader<R> {
-    pub fn new(inner: R) -> BufReader<R> {
-        BufReader::with_buf(vec![0; 32 * 1024], inner)
-    }
+    pub fn new(inner: R) -> BufReader<R> { unreachable!() 
 
-    pub fn with_buf(buf: Vec<u8>, inner: R) -> BufReader<R> {
-        BufReader {
-            inner,
-            buf: buf.into_boxed_slice(),
-            pos: 0,
-            cap: 0,
-        }
-    }
+}
+
+    pub fn with_buf(buf: Vec<u8>, inner: R) -> BufReader<R> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R> BufReader<R> {
-    
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
+
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
+
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
+
+    pub fn reset(&mut self, inner: R) -> R { unreachable!() 
 
 
 
-    
-
-
-
-    
-
-
-
-    
-
-
-
-
+}
 }
 
 impl<R: Read> Read for BufReader<R> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        // If we don't have any buffered data and we're doing a massive read
-        // (larger than our internal buffer), bypass our internal buffer
-        // entirely.
-        if self.pos == self.cap && buf.len() >= self.buf.len() {
-            return self.inner.read(buf);
-        }
-        let nread = {
-            let mut rem = self.fill_buf()?;
-            rem.read(buf)?
-        };
-        self.consume(nread);
-        Ok(nread)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: Read> BufRead for BufReader<R> {
-    fn fill_buf(&mut self) -> io::Result<&[u8]> {
-        // If we've reached the end of our internal buffer then we need to fetch
-        // some more data from the underlying reader.
-        if self.pos == self.cap {
-            self.cap = self.inner.read(&mut self.buf)?;
-            self.pos = 0;
-        }
-        Ok(&self.buf[self.pos..self.cap])
-    }
+    fn fill_buf(&mut self) -> io::Result<&[u8]> { unreachable!() 
 
-    fn consume(&mut self, amt: usize) {
-        self.pos = cmp::min(self.pos + amt, self.cap);
-    }
+
+
+
+
+
+
+}
+
+    fn consume(&mut self, amt: usize) { unreachable!() 
+
+}
 }

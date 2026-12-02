@@ -544,18 +544,18 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 	}
 
 	#[cfg(feature = "bandersnatch-experimental")]
-	fn bandersnatch_public_keys(&self, key_type: KeyTypeId) -> Vec<bandersnatch::Public> {
-		(**self).bandersnatch_public_keys(key_type)
-	}
+	fn bandersnatch_public_keys(&self, key_type: KeyTypeId) -> Vec<bandersnatch::Public> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_generate_new(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<bandersnatch::Public, Error> {
-		(**self).bandersnatch_generate_new(key_type, seed)
-	}
+	) -> Result<bandersnatch::Public, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_sign(
@@ -563,9 +563,9 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 		key_type: KeyTypeId,
 		public: &bandersnatch::Public,
 		msg: &[u8],
-	) -> Result<Option<bandersnatch::Signature>, Error> {
-		(**self).bandersnatch_sign(key_type, public, msg)
-	}
+	) -> Result<Option<bandersnatch::Signature>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_vrf_sign(
@@ -573,9 +573,9 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 		key_type: KeyTypeId,
 		public: &bandersnatch::Public,
 		input: &bandersnatch::vrf::VrfSignData,
-	) -> Result<Option<bandersnatch::vrf::VrfSignature>, Error> {
-		(**self).bandersnatch_vrf_sign(key_type, public, input)
-	}
+	) -> Result<Option<bandersnatch::vrf::VrfSignature>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_vrf_pre_output(
@@ -583,9 +583,9 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 		key_type: KeyTypeId,
 		public: &bandersnatch::Public,
 		input: &bandersnatch::vrf::VrfInput,
-	) -> Result<Option<bandersnatch::vrf::VrfPreOutput>, Error> {
-		(**self).bandersnatch_vrf_pre_output(key_type, public, input)
-	}
+	) -> Result<Option<bandersnatch::vrf::VrfPreOutput>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bandersnatch-experimental")]
 	fn bandersnatch_ring_vrf_sign(
@@ -594,37 +594,37 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 		public: &bandersnatch::Public,
 		input: &bandersnatch::vrf::VrfSignData,
 		prover: &bandersnatch::ring_vrf::RingProver,
-	) -> Result<Option<bandersnatch::ring_vrf::RingVrfSignature>, Error> {
-		(**self).bandersnatch_ring_vrf_sign(key_type, public, input, prover)
-	}
+	) -> Result<Option<bandersnatch::ring_vrf::RingVrfSignature>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
-	fn bls381_public_keys(&self, id: KeyTypeId) -> Vec<bls381::Public> {
-		(**self).bls381_public_keys(id)
-	}
+	fn bls381_public_keys(&self, id: KeyTypeId) -> Vec<bls381::Public> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
-	fn ecdsa_bls381_public_keys(&self, id: KeyTypeId) -> Vec<ecdsa_bls381::Public> {
-		(**self).ecdsa_bls381_public_keys(id)
-	}
+	fn ecdsa_bls381_public_keys(&self, id: KeyTypeId) -> Vec<ecdsa_bls381::Public> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn bls381_generate_new(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<bls381::Public, Error> {
-		(**self).bls381_generate_new(key_type, seed)
-	}
+	) -> Result<bls381::Public, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn ecdsa_bls381_generate_new(
 		&self,
 		key_type: KeyTypeId,
 		seed: Option<&str>,
-	) -> Result<ecdsa_bls381::Public, Error> {
-		(**self).ecdsa_bls381_generate_new(key_type, seed)
-	}
+	) -> Result<ecdsa_bls381::Public, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn bls381_sign(
@@ -632,9 +632,9 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 		key_type: KeyTypeId,
 		public: &bls381::Public,
 		msg: &[u8],
-	) -> Result<Option<bls381::Signature>, Error> {
-		(**self).bls381_sign(key_type, public, msg)
-	}
+	) -> Result<Option<bls381::Signature>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn bls381_generate_proof_of_possession(
@@ -642,9 +642,9 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 		key_type: KeyTypeId,
 		public: &bls381::Public,
 		owner: &[u8],
-	) -> Result<Option<bls381::ProofOfPossession>, Error> {
-		(**self).bls381_generate_proof_of_possession(key_type, public, owner)
-	}
+	) -> Result<Option<bls381::ProofOfPossession>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn ecdsa_bls381_sign(
@@ -652,9 +652,9 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 		key_type: KeyTypeId,
 		public: &ecdsa_bls381::Public,
 		msg: &[u8],
-	) -> Result<Option<ecdsa_bls381::Signature>, Error> {
-		(**self).ecdsa_bls381_sign(key_type, public, msg)
-	}
+	) -> Result<Option<ecdsa_bls381::Signature>, Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "bls-experimental")]
 	fn ecdsa_bls381_sign_with_keccak256(
@@ -662,9 +662,9 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 		key_type: KeyTypeId,
 		public: &ecdsa_bls381::Public,
 		msg: &[u8],
-	) -> Result<Option<ecdsa_bls381::Signature>, Error> {
-		(**self).ecdsa_bls381_sign_with_keccak256(key_type, public, msg)
-	}
+	) -> Result<Option<ecdsa_bls381::Signature>, Error> { unreachable!() 
+
+}
 
 	fn insert(&self, key_type: KeyTypeId, suri: &str, public: &[u8]) -> Result<(), ()> {
 		(**self).insert(key_type, suri, public)
@@ -684,9 +684,9 @@ impl<T: Keystore + ?Sized> Keystore for Arc<T> {
 		crypto_id: CryptoTypeId,
 		public: &[u8],
 		msg: &[u8],
-	) -> Result<Option<Vec<u8>>, Error> {
-		(**self).sign_with(id, crypto_id, public, msg)
-	}
+	) -> Result<Option<Vec<u8>>, Error> { unreachable!() 
+
+}
 }
 
 /// A shared pointer to a keystore implementation.
@@ -706,9 +706,9 @@ impl KeystoreExt {
 	}
 
 	/// Create a new instance of `KeystoreExt` using the given `keystore`.
-	pub fn new<T: Keystore + 'static>(keystore: T) -> Self {
-		Self(Arc::new(keystore))
-	}
+	pub fn new<T: Keystore + 'static>(keystore: T) -> Self { unreachable!() 
+
+}
 }
 
 sp_core::generate_feature_enabled_macro!(

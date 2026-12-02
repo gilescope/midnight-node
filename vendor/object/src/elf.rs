@@ -874,9 +874,9 @@ pub struct Sym32<E: Endian> {
 impl<E: Endian> Sym32<E> {
     /// Get the `st_bind` component of the `st_info` field.
     #[inline]
-    pub fn st_bind(&self) -> u8 {
-        self.st_info >> 4
-    }
+    pub fn st_bind(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get the `st_type` component of the `st_info` field.
     #[inline]
@@ -924,9 +924,9 @@ pub struct Sym64<E: Endian> {
 impl<E: Endian> Sym64<E> {
     /// Get the `st_bind` component of the `st_info` field.
     #[inline]
-    pub fn st_bind(&self) -> u8 {
-        self.st_info >> 4
-    }
+    pub fn st_bind(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get the `st_type` component of the `st_info` field.
     #[inline]
@@ -1068,9 +1068,9 @@ impl<E: Endian> Rel32<E> {
 }
 
     /// Calculate the `r_info` field given the `r_sym` and `r_type` components.
-    pub fn r_info(endian: E, r_sym: u32, r_type: u8) -> U32<E> {
-        U32::new(endian, (r_sym << 8) | u32::from(r_type))
-    }
+    pub fn r_info(endian: E, r_sym: u32, r_type: u8) -> U32<E> { unreachable!() 
+
+}
 
     /// Set the `r_info` field given the `r_sym` and `r_type` components.
     pub fn set_r_info(&mut self, endian: E, r_sym: u32, r_type: u8) { unreachable!() 
@@ -1148,9 +1148,9 @@ impl<E: Endian> Rel64<E> {
     }
 
     /// Calculate the `r_info` field given the `r_sym` and `r_type` components.
-    pub fn r_info(endian: E, r_sym: u32, r_type: u32) -> U64<E> {
-        U64::new(endian, (u64::from(r_sym) << 32) | u64::from(r_type))
-    }
+    pub fn r_info(endian: E, r_sym: u32, r_type: u32) -> U64<E> { unreachable!() 
+
+}
 
     /// Set the `r_info` field given the `r_sym` and `r_type` components.
     pub fn set_r_info(&mut self, endian: E, r_sym: u32, r_type: u32) { unreachable!() 
@@ -1206,17 +1206,17 @@ impl<E: Endian> Rela64<E> {
     }
 
     /// Calculate the `r_info` field given the `r_sym` and `r_type` components.
-    pub fn r_info(endian: E, is_mips64el: bool, r_sym: u32, r_type: u32) -> U64<E> {
-        let mut t = (u64::from(r_sym) << 32) | u64::from(r_type);
-        if is_mips64el {
-            t = (t >> 32)
-                | ((t & 0xff000000) << 8)
-                | ((t & 0x00ff0000) << 24)
-                | ((t & 0x0000ff00) << 40)
-                | ((t & 0x000000ff) << 56);
-        }
-        U64::new(endian, t)
-    }
+    pub fn r_info(endian: E, is_mips64el: bool, r_sym: u32, r_type: u32) -> U64<E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the `r_info` field given the `r_sym` and `r_type` components.
     pub fn set_r_info(&mut self, endian: E, is_mips64el: bool, r_sym: u32, r_type: u32) { unreachable!() 

@@ -16,15 +16,15 @@ pub struct RelocSectionReader<'a> {
 impl<'a> RelocSectionReader<'a> {
     /// Creates a new reader for a `reloc.*` section starting at
     /// `original_position` within the wasm file.
-    pub fn new(mut reader: BinaryReader<'a>) -> Result<Self> {
-        let range = reader.range().clone();
-        let section = reader.read_var_u32()?;
-        Ok(Self {
-            section,
-            range,
-            entries: SectionLimited::new(reader.shrink())?,
-        })
-    }
+    pub fn new(mut reader: BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Index of section to which the relocations apply.
     pub fn section_index(&self) -> u32 { unreachable!() 

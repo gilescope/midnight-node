@@ -47,17 +47,17 @@ impl<F: PrimeField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 32]> 
         &self,
         layouter: &mut impl Layouter<F>,
         inputs: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        let mut output_bytes = Vec::with_capacity(32);
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
 
-        // We convert each `AssignedPlain<32>` returned by `self.sha256` into 4 bytes.
-        for word in self.sha256(layouter, inputs)? {
-            let bytes = self.native_gadget.assigned_to_be_bytes(layouter, &word.0, Some(4))?;
-            output_bytes.extend(bytes)
-        }
 
-        Ok(output_bytes.try_into().unwrap())
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField> HashCPU<u8, [u8; 32]> for VarLenSha256Gadget<F> {

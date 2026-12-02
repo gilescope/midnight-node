@@ -74,9 +74,9 @@ pub trait Mutability: 'static + Copy + Sized + self::seal::Sealed {
 
 	/// Freeze this type, wrapping it in a `const` marker that may later be
 	/// removed to thaw it.
-	fn freeze(self) -> Frozen<Self> {
-		Frozen { inner: self }
-	}
+	fn freeze(self) -> Frozen<Self> { unreachable!() 
+
+}
 
 	/// Thaw a previously-frozen type, removing its `Frozen` marker and
 	/// restoring it to `Self`.
@@ -325,14 +325,14 @@ where
 
 	/// Applies a pointer -> pointer function within an Address -> Address.
 	#[track_caller]
-	fn with_ptr<U>(self, func: impl FnOnce(*mut T) -> *mut U) -> Address<M, U> {
-		self.inner
-			.as_ptr()
-			.pipe(func)
-			.pipe(NonNull::new)
-			.unwrap()
-			.pipe(Address::new)
-	}
+	fn with_ptr<U>(self, func: impl FnOnce(*mut T) -> *mut U) -> Address<M, U> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Port of pointer inherent methods on mutable `Address`es of sized types.
@@ -585,9 +585,9 @@ where T: 'a
 {
 	type ElementAddr = Address<Const, T>;
 
-	unsafe fn from_raw_parts(ptr: Self::ElementAddr, len: usize) -> Self::Ref {
-		slice::from_raw_parts(ptr.to_const(), len)
-	}
+	unsafe fn from_raw_parts(ptr: Self::ElementAddr, len: usize) -> Self::Ref { unreachable!() 
+
+}
 }
 
 impl<'a, M, T> SliceReferential<'a> for Address<Frozen<M>, [T]>
@@ -607,9 +607,9 @@ where T: 'a
 {
 	type ElementAddr = Address<Mut, T>;
 
-	unsafe fn from_raw_parts(ptr: Self::ElementAddr, len: usize) -> Self::Ref {
-		slice::from_raw_parts_mut(ptr.to_mut(), len)
-	}
+	unsafe fn from_raw_parts(ptr: Self::ElementAddr, len: usize) -> Self::Ref { unreachable!() 
+
+}
 }
 
 /// [`Address`] cannot be constructed over null pointers.
@@ -618,9 +618,9 @@ pub struct NullPtrError;
 
 impl Display for NullPtrError {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(fmt, "wyz::Address cannot contain a null pointer")
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

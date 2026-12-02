@@ -37,9 +37,9 @@ impl<const CAP: usize> BufEncoder<CAP> {
     /// The method panics if the buffer is full.
     #[inline]
     #[track_caller]
-    pub fn put_byte(&mut self, byte: u8, case: Case) {
-        self.buf.push_str(&case.table().byte_to_hex(byte));
-    }
+    pub fn put_byte(&mut self, byte: u8, case: Case) { unreachable!() 
+
+}
 
     /// Encodes `bytes` as hex in given `case` and appends them to the buffer.
     ///
@@ -52,9 +52,9 @@ impl<const CAP: usize> BufEncoder<CAP> {
     where
         I: IntoIterator,
         I::Item: Borrow<u8>,
-    {
-        self.put_bytes_inner(bytes.into_iter(), case)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     #[track_caller]
@@ -62,15 +62,15 @@ impl<const CAP: usize> BufEncoder<CAP> {
     where
         I: Iterator,
         I::Item: Borrow<u8>,
-    {
-        // May give the compiler better optimization opportunity
-        if let Some(max) = bytes.size_hint().1 {
-            assert!(max <= self.space_remaining());
-        }
-        for byte in bytes {
-            self.put_byte(*byte.borrow(), case);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Encodes as many `bytes` as fit into the buffer as hex and return the remainder.
     ///
@@ -79,11 +79,11 @@ impl<const CAP: usize> BufEncoder<CAP> {
     #[must_use = "this may write only part of the input buffer"]
     #[inline]
     #[track_caller]
-    pub fn put_bytes_min<'a>(&mut self, bytes: &'a [u8], case: Case) -> &'a [u8] {
-        let to_write = self.space_remaining().min(bytes.len());
-        self.put_bytes(&bytes[..to_write], case);
-        &bytes[to_write..]
-    }
+    pub fn put_bytes_min<'a>(&mut self, bytes: &'a [u8], case: Case) -> &'a [u8] { unreachable!() 
+
+
+
+}
 
     /// Returns true if no more bytes can be written into the buffer.
     #[inline]
@@ -103,18 +103,18 @@ impl<const CAP: usize> BufEncoder<CAP> {
     #[inline]
     pub fn space_remaining(&self) -> usize { self.buf.remaining_capacity() / 2 }
 
-    pub(crate) fn put_filler(&mut self, filler: char, max_count: usize) -> usize {
-        let mut buf = [0; 4];
-        let filler = filler.encode_utf8(&mut buf);
-        let max_capacity = self.buf.remaining_capacity() / filler.len();
-        let to_write = max_capacity.min(max_count);
+    pub(crate) fn put_filler(&mut self, filler: char, max_count: usize) -> usize { unreachable!() 
 
-        for _ in 0..to_write {
-            self.buf.push_str(filler);
-        }
 
-        to_write
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const CAP: usize> Default for BufEncoder<CAP> {

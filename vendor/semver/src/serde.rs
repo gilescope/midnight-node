@@ -7,27 +7,27 @@ impl Serialize for Version {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.collect_str(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Serialize for VersionReq {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.collect_str(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Serialize for Comparator {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.collect_str(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Version {
@@ -86,24 +86,24 @@ impl<'de> Deserialize<'de> for Comparator {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct ComparatorVisitor;
+    { unreachable!() 
 
-        impl<'de> Visitor<'de> for ComparatorVisitor {
-            type Value = Comparator;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("semver comparator")
-            }
 
-            fn visit_str<E>(self, string: &str) -> Result<Self::Value, E>
-            where
-                E: Error,
-            {
-                string.parse().map_err(Error::custom)
-            }
-        }
 
-        deserializer.deserialize_str(ComparatorVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

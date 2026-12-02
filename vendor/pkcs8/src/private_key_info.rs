@@ -3,9 +3,9 @@
 use crate::{Error, Result, Version};
 use core::fmt;
 use der::{
-    Decode, DecodeValue, Encode, EncodeValue, FixedTag, Header, Length, Reader, Sequence
-, Writer,
-    asn1::{AnyRef, BitStringRef, OctetStringRef},
+    Decode, DecodeValue, Encode, EncodeValue, FixedTag, Header, Length, Reader, Sequence, TagMode,
+    TagNumber, Writer,
+    asn1::{AnyRef, BitStringRef, ContextSpecific, OctetStringRef, SequenceRef},
 };
 use spki::AlgorithmIdentifier;
 
@@ -24,11 +24,11 @@ use {
     rand_core::TryCryptoRng,
 };
 
+/// Context-specific tag number for attributes.
+const ATTRIBUTES_TAG: TagNumber = TagNumber(0);
 
-
-
-
-
+/// Context-specific tag number for the public key.
+const PUBLIC_KEY_TAG: TagNumber = TagNumber(1);
 
 /// PKCS#8 `PrivateKeyInfo`.
 ///
@@ -193,7 +193,8 @@ where
     Params: der::Choice<'a> + Encode,
     PubKey: BitStringLike,
 {
-    
+    /// Get a `BIT STRING` representation of the public key, if present.
+    fn public_key_bit_string(&self) -> Option<ContextSpecific<BitStringRef<'_>>> { unreachable!() 
 
 
 
@@ -202,8 +203,7 @@ where
 
 
 
-
-
+}
 }
 
 impl<'a, Params, Key, PubKey> DecodeValue<'a> for PrivateKeyInfo<Params, Key, PubKey>
@@ -405,8 +405,8 @@ impl BitStringLike for BitStringRef<'_> {
 pub(crate) mod allocating {
     use super::*;
     use crate::{DecodePrivateKey, EncodePrivateKey};
-    
-    
+    use alloc::borrow::ToOwned;
+    use core::borrow::Borrow;
     use der::referenced::*;
 
     #[cfg(feature = "pem")]

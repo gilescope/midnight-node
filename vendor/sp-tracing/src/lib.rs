@@ -121,11 +121,11 @@ mod types;
 /// - [`test_log_capture::init_log_capture()`]: Captures logs for assertions and/or outputs logs.
 /// - [`capture_test_logs!()`]: A macro for capturing logs within test blocks.
 #[cfg(feature = "std")]
-pub fn try_init_simple() {
-	let _ = tracing_subscriber::fmt()
-		.with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
-		.with_writer(std::io::stderr)
-		.try_init();
+pub fn try_init_simple() { unreachable!() 
+
+
+
+
 }
 
 /// Init a tracing subscriber for logging in tests.
@@ -142,11 +142,11 @@ pub fn try_init_simple() {
 /// - [`test_log_capture::init_log_capture()`]: Captures logs for assertions and/or outputs logs.
 /// - [`capture_test_logs!()`]: A macro for capturing logs within test blocks.
 #[cfg(feature = "std")]
-pub fn init_for_tests() {
-	let _ = tracing_subscriber::fmt()
-		.with_max_level(tracing::Level::TRACE)
-		.with_test_writer()
-		.try_init();
+pub fn init_for_tests() { unreachable!() 
+
+
+
+
 }
 
 /// Runs given code within a tracing span, measuring it's execution time.
@@ -301,9 +301,9 @@ pub mod test_log_capture {
 		/// let log_capture = LogCapture::new();
 		/// assert!(log_capture.get_logs().is_empty());
 		/// ```
-		pub fn new() -> Self {
-			LogCapture { buffer: Arc::new(Mutex::new(Vec::new())) }
-		}
+		pub fn new() -> Self { unreachable!() 
+
+}
 
 		/// Checks if the captured logs contain a specific substring.
 		///
@@ -317,10 +317,10 @@ pub mod test_log_capture {
 		/// assert!(log_capture.contains("Hello"));
 		/// assert!(!log_capture.contains("Goodbye"));
 		/// ```
-		pub fn contains(&self, expected: &str) -> bool {
-			let logs = self.get_logs();
-			logs.contains(expected)
-		}
+		pub fn contains(&self, expected: &str) -> bool { unreachable!() 
+
+
+}
 
 		/// Retrieves the captured logs as a `String`.
 		///
@@ -333,39 +333,39 @@ pub mod test_log_capture {
 		/// writeln!(log_capture, "Log entry").unwrap();
 		/// assert_eq!(log_capture.get_logs().trim(), "Log entry");
 		/// ```
-		pub fn get_logs(&self) -> String {
-			let raw_logs = String::from_utf8(self.buffer.lock().unwrap().clone()).unwrap();
-			let ansi_escape = regex::Regex::new(r"\x1B\[[0-9;]*[mK]").unwrap(); // Regex to match ANSI codes
-			ansi_escape.replace_all(&raw_logs, "").to_string() // Remove ANSI codes
-		}
+		pub fn get_logs(&self) -> String { unreachable!() 
+
+
+
+}
 
 		/// Returns a clone of the internal buffer for use in `MakeWriter`.
-		pub fn writer(&self) -> Self {
-			LogCapture { buffer: Arc::clone(&self.buffer) }
-		}
+		pub fn writer(&self) -> Self { unreachable!() 
+
+}
 	}
 
 	impl Write for LogCapture {
 		/// Writes log data into the internal buffer.
-		fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-			let mut logs = self.buffer.lock().unwrap();
-			logs.extend_from_slice(buf);
-			Ok(buf.len())
-		}
+		fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
+
+
+
+}
 
 		/// Flushes the internal buffer (no-op in this implementation).
-		fn flush(&mut self) -> std::io::Result<()> {
-			Ok(())
-		}
+		fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 	}
 
 	impl<'a> MakeWriter<'a> for LogCapture {
 		type Writer = Self;
 
 		/// Provides a `MakeWriter` implementation for `tracing_subscriber`.
-		fn make_writer(&'a self) -> Self::Writer {
-			self.writer()
-		}
+		fn make_writer(&'a self) -> Self::Writer { unreachable!() 
+
+}
 	}
 
 	/// Initialises a log capture utility for testing, with optional log printing.

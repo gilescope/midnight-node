@@ -12,7 +12,7 @@
 //! you probably want to use `Url` method instead.
 
 use crate::parser::{default_port, Context, Input, Parser, SchemeType};
-use crate::{ParseError, Url};
+use crate::{Host, ParseError, Position, Url};
 use alloc::string::String;
 use alloc::string::ToString;
 

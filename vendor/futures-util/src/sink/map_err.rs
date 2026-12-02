@@ -59,7 +59,7 @@ impl<S: Stream, F> Stream for SinkMapErr<S, F> {
 }
 
 impl<S: FusedStream, F> FusedStream for SinkMapErr<S, F> {
-    fn is_terminated(&self) -> bool {
-        self.sink.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }

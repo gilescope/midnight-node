@@ -88,8 +88,8 @@ pub const MAX_DEGREE: usize = guts::MAX_DEGREE;
 ///
 /// [`hash_many`]: fn.hash_many.html
 /// [`MAX_DEGREE`]: constant.MAX_DEGREE.html
-pub fn degree() -> usize {
-    guts::Implementation::detect().degree()
+pub fn degree() -> usize { unreachable!() 
+
 }
 
 type JobsVec<'a, 'b> = ArrayVec<Job<'a, 'b>, { guts::MAX_DEGREE }>;
@@ -138,49 +138,49 @@ pub(crate) fn compress_many<'a, 'b, I>(
     stride: Stride,
 ) where
     I: IntoIterator<Item = Job<'a, 'b>>,
-{
-    // Fuse is important for correctness, since each of these blocks tries to
-    // advance the iterator, even if a previous block emptied it.
-    #[allow(unused_mut)]
-    let mut jobs_iter = jobs.into_iter().fuse();
-    #[allow(unused_mut)]
-    let mut jobs_vec = JobsVec::new();
+{ unreachable!() 
 
-    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    if imp.degree() >= 4 {
-        loop {
-            fill_jobs_vec(&mut jobs_iter, &mut jobs_vec, 4);
-            if jobs_vec.len() < 4 {
-                break;
-            }
-            let jobs_array = arrayref::array_mut_ref!(jobs_vec, 0, 4);
-            imp.compress4_loop(jobs_array, finalize, stride);
-            evict_finished(&mut jobs_vec, 4);
-        }
-    }
 
-    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    if imp.degree() >= 2 {
-        loop {
-            fill_jobs_vec(&mut jobs_iter, &mut jobs_vec, 2);
-            if jobs_vec.len() < 2 {
-                break;
-            }
-            let jobs_array = arrayref::array_mut_ref!(jobs_vec, 0, 2);
-            imp.compress2_loop(jobs_array, finalize, stride);
-            evict_finished(&mut jobs_vec, 2);
-        }
-    }
 
-    for job in jobs_vec.into_iter().chain(jobs_iter) {
-        let Job {
-            input,
-            words,
-            count,
-            last_node,
-        } = job;
-        imp.compress1_loop(input, words, count, last_node, finalize, stride);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Update any number of `State` objects at once.
@@ -214,53 +214,53 @@ pub fn update_many<'a, 'b, I, T>(pairs: I)
 where
     I: IntoIterator<Item = (&'a mut State, &'b T)>,
     T: 'b + AsRef<[u8]> + ?Sized,
-{
-    // Get the guts::Implementation from the first state, if any.
-    let mut peekable_pairs = pairs.into_iter().peekable();
-    let implementation = if let Some((state, _)) = peekable_pairs.peek() {
-        state.implementation
-    } else {
-        // No work items, just short circuit.
-        return;
-    };
+{ unreachable!() 
 
-    // Adapt the pairs iterator into a Jobs iterator, but skip over the Jobs
-    // where there's not actually any work to do (e.g. because there's not much
-    // input and it's all just going in the State buffer).
-    let jobs = peekable_pairs.flat_map(|(state, input_t)| {
-        let mut input = input_t.as_ref();
-        // For each pair, if the State has some input in its buffer, try to
-        // finish that buffer. If there wasn't enough input to do that --
-        // or if the input was empty to begin with -- skip this pair.
-        state.compress_buffer_if_possible(&mut input);
-        if input.is_empty() {
-            return None;
-        }
-        // Now we know the buffer is empty and there's more input. Make sure we
-        // buffer the final block, because update() doesn't finalize.
-        let mut last_block_start = input.len() - 1;
-        last_block_start -= last_block_start % BLOCKBYTES;
-        let (blocks, last_block) = input.split_at(last_block_start);
-        state.buf[..last_block.len()].copy_from_slice(last_block);
-        state.buflen = last_block.len() as u8;
-        // Finally, if the full blocks slice is non-empty, prepare that job for
-        // compression, and bump the State count.
-        if blocks.is_empty() {
-            None
-        } else {
-            let count = state.count;
-            state.count = state.count.wrapping_add(blocks.len() as Count);
-            Some(Job {
-                input: blocks,
-                words: &mut state.words,
-                count,
-                last_node: state.last_node,
-            })
-        }
-    });
 
-    // Run all the Jobs in the iterator.
-    compress_many(jobs, implementation, Finalize::No, Stride::Serial);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A job for the [`hash_many`] function. After calling [`hash_many`] on a
@@ -284,66 +284,66 @@ impl<'a> HashManyJob<'a> {
     /// Construct a new `HashManyJob` from a set of hashing parameters and an
     /// input.
     #[inline]
-    pub fn new(params: &Params, input: &'a [u8]) -> Self {
-        let mut words = params.to_words();
-        let mut count = 0;
-        let mut finished = false;
-        // If we have key bytes, compress them into the state words. If there's
-        // no additional input, this compression needs to finalize and set
-        // finished=true.
-        if params.key_length > 0 {
-            let mut finalization = Finalize::No;
-            if input.is_empty() {
-                finalization = Finalize::Yes;
-                finished = true;
-            }
-            params.implementation.compress1_loop(
-                &params.key_block,
-                &mut words,
-                0,
-                params.last_node,
-                finalization,
-                Stride::Serial,
-            );
-            count = BLOCKBYTES as Count;
-        }
-        Self {
-            words,
-            count,
-            last_node: params.last_node,
-            hash_length: params.hash_length,
-            input,
-            finished,
-            implementation: params.implementation,
-        }
-    }
+    pub fn new(params: &Params, input: &'a [u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the hash from a finished job. If you call this before calling
     /// [`hash_many`], it will panic in debug mode.
     ///
     /// [`hash_many`]: fn.hash_many.html
     #[inline]
-    pub fn to_hash(&self) -> Hash {
-        debug_assert!(self.finished, "job hasn't been run yet");
-        Hash {
-            bytes: state_words_to_bytes(&self.words),
-            len: self.hash_length,
-        }
-    }
+    pub fn to_hash(&self) -> Hash { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> fmt::Debug for HashManyJob<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        // NB: Don't print the words. Leaking them would allow length extension.
-        write!(
-            f,
-            "HashManyJob {{ count: {}, hash_length: {}, last_node: {}, input_len: {} }}",
-            self.count,
-            self.hash_length,
-            self.last_node.yes(),
-            self.input.len(),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Hash any number of complete inputs all at once.
@@ -387,35 +387,35 @@ pub fn hash_many<'a, 'b, I>(hash_many_jobs: I)
 where
     'b: 'a,
     I: IntoIterator<Item = &'a mut HashManyJob<'b>>,
-{
-    // Get the guts::Implementation from the first job, if any.
-    let mut peekable_jobs = hash_many_jobs.into_iter().peekable();
-    let implementation = if let Some(job) = peekable_jobs.peek() {
-        job.implementation
-    } else {
-        // No work items, just short circuit.
-        return;
-    };
+{ unreachable!() 
 
-    // In the jobs iterator, skip HashManyJobs that have already been run. This
-    // is less because we actually expect callers to call hash_many twice
-    // (though they're allowed to if they want), and more because
-    // HashManyJob::new might need to finalize if there are key bytes but no
-    // input. Tying the job lifetime to the Params reference is an alternative,
-    // but I've found it too constraining in practice. We could also put key
-    // bytes in every HashManyJob, but that would add unnecessary storage and
-    // zeroing for all callers.
-    let unfinished_jobs = peekable_jobs.into_iter().filter(|j| !j.finished);
-    let jobs = unfinished_jobs.map(|j| {
-        j.finished = true;
-        Job {
-            input: j.input,
-            words: &mut j.words,
-            count: j.count,
-            last_node: j.last_node,
-        }
-    });
-    compress_many(jobs, implementation, Finalize::Yes, Stride::Serial);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -28,8 +28,8 @@ use codec::{Decode, Encode};
 use super::PrefixIterator;
 
 /// Construct iterator to iterate over map items in `module` for the map called `item`.
-pub fn storage_iter<T: Decode + Sized>(module: &[u8], item: &[u8]) -> PrefixIterator<(Vec<u8>, T)> {
-	storage_iter_with_suffix(module, item, &[][..])
+pub fn storage_iter<T: Decode + Sized>(module: &[u8], item: &[u8]) -> PrefixIterator<(Vec<u8>, T)> { unreachable!() 
+
 }
 
 /// Construct iterator to iterate over map items in `module` for the map called `item`.
@@ -37,26 +37,26 @@ pub fn storage_iter_with_suffix<T: Decode + Sized>(
 	module: &[u8],
 	item: &[u8],
 	suffix: &[u8],
-) -> PrefixIterator<(Vec<u8>, T)> {
-	let mut prefix = Vec::new();
-	let storage_prefix = storage_prefix(module, item);
-	prefix.extend_from_slice(&storage_prefix);
-	prefix.extend_from_slice(suffix);
-	let previous_key = prefix.clone();
-	let closure = |raw_key_without_prefix: &[u8], mut raw_value: &[u8]| {
-		let value = T::decode(&mut raw_value)?;
-		Ok((raw_key_without_prefix.to_vec(), value))
-	};
+) -> PrefixIterator<(Vec<u8>, T)> { unreachable!() 
 
-	PrefixIterator { prefix, previous_key, drain: false, closure, phantom: Default::default() }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Construct iterator to iterate over map items in `module` for the map called `item`.
 pub fn storage_key_iter<K: Decode + Sized, T: Decode + Sized, H: ReversibleStorageHasher>(
 	module: &[u8],
 	item: &[u8],
-) -> PrefixIterator<(K, T)> {
-	storage_key_iter_with_suffix::<K, T, H>(module, item, &[][..])
+) -> PrefixIterator<(K, T)> { unreachable!() 
+
 }
 
 /// Construct iterator to iterate over map items in `module` for the map called `item`.
@@ -68,52 +68,52 @@ pub fn storage_key_iter_with_suffix<
 	module: &[u8],
 	item: &[u8],
 	suffix: &[u8],
-) -> PrefixIterator<(K, T)> {
-	let mut prefix = Vec::new();
-	let storage_prefix = storage_prefix(module, item);
+) -> PrefixIterator<(K, T)> { unreachable!() 
 
-	prefix.extend_from_slice(&storage_prefix);
-	prefix.extend_from_slice(suffix);
-	let previous_key = prefix.clone();
-	let closure = |raw_key_without_prefix: &[u8], mut raw_value: &[u8]| {
-		let mut key_material = H::reverse(raw_key_without_prefix);
-		let key = K::decode(&mut key_material)?;
-		let value = T::decode(&mut raw_value)?;
-		Ok((key, value))
-	};
-	PrefixIterator { prefix, previous_key, drain: false, closure, phantom: Default::default() }
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Get a particular value in storage by the `module`, the map's `item` name and the key `hash`.
-pub fn have_storage_value(module: &[u8], item: &[u8], hash: &[u8]) -> bool {
-	get_storage_value::<()>(module, item, hash).is_some()
+pub fn have_storage_value(module: &[u8], item: &[u8], hash: &[u8]) -> bool { unreachable!() 
+
 }
 
 /// Get a particular value in storage by the `module`, the map's `item` name and the key `hash`.
-pub fn get_storage_value<T: Decode + Sized>(module: &[u8], item: &[u8], hash: &[u8]) -> Option<T> {
-	let mut key = vec![0u8; 32 + hash.len()];
-	let storage_prefix = storage_prefix(module, item);
-	key[0..32].copy_from_slice(&storage_prefix);
-	key[32..].copy_from_slice(hash);
-	frame_support::storage::unhashed::get::<T>(&key)
+pub fn get_storage_value<T: Decode + Sized>(module: &[u8], item: &[u8], hash: &[u8]) -> Option<T> { unreachable!() 
+
+
+
+
+
 }
 
 /// Take a particular value in storage by the `module`, the map's `item` name and the key `hash`.
-pub fn take_storage_value<T: Decode + Sized>(module: &[u8], item: &[u8], hash: &[u8]) -> Option<T> {
-	let mut key = vec![0u8; 32 + hash.len()];
-	let storage_prefix = storage_prefix(module, item);
-	key[0..32].copy_from_slice(&storage_prefix);
-	key[32..].copy_from_slice(hash);
-	frame_support::storage::unhashed::take::<T>(&key)
+pub fn take_storage_value<T: Decode + Sized>(module: &[u8], item: &[u8], hash: &[u8]) -> Option<T> { unreachable!() 
+
+
+
+
+
 }
 
 /// Put a particular value into storage by the `module`, the map's `item` name and the key `hash`.
-pub fn put_storage_value<T: Encode>(module: &[u8], item: &[u8], hash: &[u8], value: T) {
-	let mut key = vec![0u8; 32 + hash.len()];
-	let storage_prefix = storage_prefix(module, item);
-	key[0..32].copy_from_slice(&storage_prefix);
-	key[32..].copy_from_slice(hash);
-	frame_support::storage::unhashed::put(&key, &value);
+pub fn put_storage_value<T: Encode>(module: &[u8], item: &[u8], hash: &[u8], value: T) { unreachable!() 
+
+
+
+
+
 }
 
 /// Attempt to remove all values under a storage prefix by the `module`, the map's `item` name and
@@ -138,12 +138,12 @@ pub fn clear_storage_prefix(
 	hash: &[u8],
 	maybe_limit: Option<u32>,
 	maybe_cursor: Option<&[u8]>,
-) -> sp_io::MultiRemovalResults {
-	let mut key = vec![0u8; 32 + hash.len()];
-	let storage_prefix = storage_prefix(module, item);
-	key[0..32].copy_from_slice(&storage_prefix);
-	key[32..].copy_from_slice(hash);
-	frame_support::storage::unhashed::clear_prefix(&key, maybe_limit, maybe_cursor)
+) -> sp_io::MultiRemovalResults { unreachable!() 
+
+
+
+
+
 }
 
 /// Take a particular item in storage by the `module`, the map's `item` name and the key `hash`.
@@ -151,8 +151,8 @@ pub fn take_storage_item<K: Encode + Sized, T: Decode + Sized, H: StorageHasher>
 	module: &[u8],
 	item: &[u8],
 	key: K,
-) -> Option<T> {
-	take_storage_value(module, item, key.using_encoded(H::hash).as_ref())
+) -> Option<T> { unreachable!() 
+
 }
 
 /// Move a storage from a pallet prefix to another pallet prefix.
@@ -179,16 +179,16 @@ pub fn move_storage_from_pallet(
 	storage_name: &[u8],
 	old_pallet_name: &[u8],
 	new_pallet_name: &[u8],
-) {
-	let new_prefix = storage_prefix(new_pallet_name, storage_name);
-	let old_prefix = storage_prefix(old_pallet_name, storage_name);
+) { unreachable!() 
 
-	move_prefix(&old_prefix, &new_prefix);
 
-	if let Some(value) = unhashed::get_raw(&old_prefix) {
-		unhashed::put_raw(&new_prefix, &value);
-		unhashed::kill(&old_prefix);
-	}
+
+
+
+
+
+
+
 }
 
 /// Move all storages from a pallet prefix to another pallet prefix.
@@ -211,8 +211,8 @@ pub fn move_storage_from_pallet(
 /// move_pallet(b"my_example", b"my_new_example_name");
 /// # })
 /// ```
-pub fn move_pallet(old_pallet_name: &[u8], new_pallet_name: &[u8]) {
-	move_prefix(&Twox128::hash(old_pallet_name), &Twox128::hash(new_pallet_name))
+pub fn move_pallet(old_pallet_name: &[u8], new_pallet_name: &[u8]) { unreachable!() 
+
 }
 
 /// Move all `(key, value)` after some prefix to the another prefix
@@ -221,23 +221,23 @@ pub fn move_pallet(old_pallet_name: &[u8], new_pallet_name: &[u8]) {
 /// and insert them at the key with the start replaced by `to_prefix`.
 ///
 /// NOTE: The value at the key `from_prefix` is not moved.
-pub fn move_prefix(from_prefix: &[u8], to_prefix: &[u8]) {
-	if from_prefix == to_prefix {
-		return;
-	}
+pub fn move_prefix(from_prefix: &[u8], to_prefix: &[u8]) { unreachable!() 
 
-	let iter = PrefixIterator::<_> {
-		prefix: from_prefix.to_vec(),
-		previous_key: from_prefix.to_vec(),
-		drain: true,
-		closure: |key, value| Ok((key.to_vec(), value.to_vec())),
-		phantom: Default::default(),
-	};
 
-	for (key, value) in iter {
-		let full_key = [to_prefix, &key].concat();
-		unhashed::put_raw(&full_key, &value);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

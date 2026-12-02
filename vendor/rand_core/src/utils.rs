@@ -93,11 +93,11 @@ pub use crate::word::Word;
 
 /// Generate a `u64` using `next_u32`, little-endian order.
 #[inline]
-pub fn next_u64_via_u32<R: TryRng + ?Sized>(rng: &mut R) -> Result<u64, R::Error> {
-    // Use LE; we explicitly generate one value before the next.
-    let x = u64::from(rng.try_next_u32()?);
-    let y = u64::from(rng.try_next_u32()?);
-    Ok((y << 32) | x)
+pub fn next_u64_via_u32<R: TryRng + ?Sized>(rng: &mut R) -> Result<u64, R::Error> { unreachable!() 
+
+
+
+
 }
 
 /// Fill `dst` with bytes using `next_word`
@@ -109,25 +109,25 @@ pub fn next_u64_via_u32<R: TryRng + ?Sized>(rng: &mut R) -> Result<u64, R::Error
 pub fn fill_bytes_via_next_word<E, W: Word>(
     dst: &mut [u8],
     mut next_word: impl FnMut() -> Result<W, E>,
-) -> Result<(), E> {
-    let mut chunks = dst.chunks_exact_mut(size_of::<W>());
-    for chunk in &mut chunks {
-        let val = next_word()?;
-        chunk.copy_from_slice(val.to_le_bytes().as_ref());
-    }
-    let rem = chunks.into_remainder();
-    if !rem.is_empty() {
-        let val = next_word()?.to_le_bytes();
-        rem.copy_from_slice(&val.as_ref()[..rem.len()]);
-    }
-    Ok(())
+) -> Result<(), E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generate a `u32` or `u64` word using `fill_bytes`
-pub fn next_word_via_fill<W: Word, R: TryRng>(rng: &mut R) -> Result<W, R::Error> {
-    let mut buf: W::Bytes = Default::default();
-    rng.try_fill_bytes(buf.as_mut())?;
-    Ok(W::from_le_bytes(buf))
+pub fn next_word_via_fill<W: Word, R: TryRng>(rng: &mut R) -> Result<W, R::Error> { unreachable!() 
+
+
+
 }
 
 /// Reads an array of words from a byte slice

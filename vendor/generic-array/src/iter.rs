@@ -33,15 +33,15 @@ where
 {
     /// Returns the remaining items of this iterator as a slice
     #[inline]
-    pub fn as_slice(&self) -> &[T] {
-        &self.array.as_slice()[self.index..self.index_back]
-    }
+    pub fn as_slice(&self) -> &[T] { unreachable!() 
+
+}
 
     /// Returns the remaining items of this iterator as a mutable slice
     #[inline]
-    pub fn as_mut_slice(&mut self) -> &mut [T] {
-        &mut self.array.as_mut_slice()[self.index..self.index_back]
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [T] { unreachable!() 
+
+}
 }
 
 impl<T, N> IntoIterator for GenericArray<T, N>
@@ -51,13 +51,13 @@ where
     type Item = T;
     type IntoIter = GenericArrayIter<T, N>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        GenericArrayIter {
-            array: ManuallyDrop::new(self),
-            index: 0,
-            index_back: N::USIZE,
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+
+}
 }
 
 // Based on work in rust-lang/rust#49000
@@ -65,11 +65,11 @@ impl<T: fmt::Debug, N> fmt::Debug for GenericArrayIter<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_tuple("GenericArrayIter")
-            .field(&self.as_slice())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T, N> Drop for GenericArrayIter<T, N>
@@ -77,16 +77,16 @@ where
     N: ArrayLength<T>,
 {
     #[inline]
-    fn drop(&mut self) {
-        if mem::needs_drop::<T>() {
-            // Drop values that are still alive.
-            for p in self.as_mut_slice() {
-                unsafe {
-                    ptr::drop_in_place(p);
-                }
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // Based on work in rust-lang/rust#49000
@@ -94,24 +94,24 @@ impl<T: Clone, N> Clone for GenericArrayIter<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn clone(&self) -> Self {
-        // This places all cloned elements at the start of the new array iterator,
-        // not at their original indices.
+    fn clone(&self) -> Self { unreachable!() 
 
-        let mut array = unsafe { ptr::read(&self.array) };
-        let mut index_back = 0;
 
-        for (dst, src) in array.as_mut_slice().into_iter().zip(self.as_slice()) {
-            unsafe { ptr::write(dst, src.clone()) };
-            index_back += 1;
-        }
 
-        GenericArrayIter {
-            array,
-            index: 0,
-            index_back,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, N> Iterator for GenericArrayIter<T, N>
@@ -121,129 +121,129 @@ where
     type Item = T;
 
     #[inline]
-    fn next(&mut self) -> Option<T> {
-        if self.index < self.index_back {
-            let p = unsafe { Some(ptr::read(self.array.get_unchecked(self.index))) };
+    fn next(&mut self) -> Option<T> { unreachable!() 
 
-            self.index += 1;
 
-            p
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+}
 
     fn fold<B, F>(mut self, init: B, mut f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        let ret = unsafe {
-            let GenericArrayIter {
-                ref array,
-                ref mut index,
-                index_back,
-            } = self;
+    { unreachable!() 
 
-            let remaining = &array[*index..index_back];
 
-            remaining.iter().fold(init, |acc, src| {
-                let value = ptr::read(src);
 
-                *index += 1;
 
-                f(acc, value)
-            })
-        };
 
-        // ensure the drop happens here after iteration
-        drop(self);
 
-        ret
-    }
 
-    #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.len();
-        (len, Some(len))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn count(self) -> usize {
-        self.len()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-    fn nth(&mut self, n: usize) -> Option<T> {
-        // First consume values prior to the nth.
-        let ndrop = cmp::min(n, self.len());
 
-        for p in &mut self.array[self.index..self.index + ndrop] {
-            self.index += 1;
-
-            unsafe {
-                ptr::drop_in_place(p);
-            }
-        }
-
-        self.next()
-    }
+}
 
     #[inline]
-    fn last(mut self) -> Option<T> {
-        // Note, everything else will correctly drop first as `self` leaves scope.
-        self.next_back()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
+
+    fn nth(&mut self, n: usize) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn last(mut self) -> Option<T> { unreachable!() 
+
+
+}
 }
 
 impl<T, N> DoubleEndedIterator for GenericArrayIter<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn next_back(&mut self) -> Option<T> {
-        if self.index < self.index_back {
-            self.index_back -= 1;
+    fn next_back(&mut self) -> Option<T> { unreachable!() 
 
-            unsafe { Some(ptr::read(self.array.get_unchecked(self.index_back))) }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+}
 
     fn rfold<B, F>(mut self, init: B, mut f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        let ret = unsafe {
-            let GenericArrayIter {
-                ref array,
-                index,
-                ref mut index_back,
-            } = self;
+    { unreachable!() 
 
-            let remaining = &array[index..*index_back];
 
-            remaining.iter().rfold(init, |acc, src| {
-                let value = ptr::read(src);
 
-                *index_back -= 1;
 
-                f(acc, value)
-            })
-        };
 
-        // ensure the drop happens here after iteration
-        drop(self);
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, N> ExactSizeIterator for GenericArrayIter<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn len(&self) -> usize {
-        self.index_back - self.index
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, N> FusedIterator for GenericArrayIter<T, N> where N: ArrayLength<T> {}

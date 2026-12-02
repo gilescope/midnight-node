@@ -52,8 +52,8 @@ fn guard() -> sp_panic_handler::AbortGuard {
 }
 
 #[cfg(not(feature = "std"))]
-fn guard() -> () {
-	()
+fn guard() -> () { unreachable!() 
+
 }
 
 /// Wraps a read-only backend, call executor, and current overlayed changes.
@@ -80,9 +80,9 @@ where
 {
 	/// Create a new `Ext`.
 	#[cfg(not(feature = "std"))]
-	pub fn new(overlay: &'a mut OverlayedChanges<H>, backend: &'a B) -> Self {
-		Ext { overlay, backend, id: 0 }
-	}
+	pub fn new(overlay: &'a mut OverlayedChanges<H>, backend: &'a B) -> Self { unreachable!() 
+
+}
 
 	/// Create a new `Ext` from overlayed changes and read-only backend
 	#[cfg(feature = "std")]
@@ -771,24 +771,24 @@ where
 	H::Out: Ord + 'static + codec::Codec,
 	B: Backend<H>,
 {
-	fn extension_by_type_id(&mut self, _type_id: TypeId) -> Option<&mut dyn Any> {
-		None
-	}
+	fn extension_by_type_id(&mut self, _type_id: TypeId) -> Option<&mut dyn Any> { unreachable!() 
+
+}
 
 	fn register_extension_with_type_id(
 		&mut self,
 		_type_id: TypeId,
 		_extension: Box<dyn Extension>,
-	) -> Result<(), sp_externalities::Error> {
-		Err(sp_externalities::Error::ExtensionsAreNotSupported)
-	}
+	) -> Result<(), sp_externalities::Error> { unreachable!() 
+
+}
 
 	fn deregister_extension_by_type_id(
 		&mut self,
 		_type_id: TypeId,
-	) -> Result<(), sp_externalities::Error> {
-		Err(sp_externalities::Error::ExtensionsAreNotSupported)
-	}
+	) -> Result<(), sp_externalities::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

@@ -63,20 +63,20 @@ impl Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Error::ArcInvalid { arc } => write!(f, "OID contains out-of-range arc: {}", arc),
-            Error::ArcTooBig => f.write_str("OID contains arc which is larger than 32-bits"),
-            Error::Base128 => f.write_str("OID contains arc with invalid base 128 encoding"),
-            Error::DigitExpected { actual } => {
-                write!(f, "expected digit, got '{}'", char::from(actual))
-            }
-            Error::Empty => f.write_str("OID value is empty"),
-            Error::Length => f.write_str("OID length invalid"),
-            Error::NotEnoughArcs => f.write_str("OID requires minimum of 3 arcs"),
-            Error::TrailingDot => f.write_str("OID ends with invalid trailing '.'"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

@@ -169,9 +169,9 @@ pub struct FunctionName<R: gimli::Reader> {
 
 impl<R: gimli::Reader> FunctionName<R> {
     /// The raw name of this function before demangling.
-    pub fn raw_name(&self) -> Result<Cow<'_, str>, Error> {
-        self.name.to_string_lossy()
-    }
+    pub fn raw_name(&self) -> Result<Cow<'_, str>, Error> { unreachable!() 
+
+}
 
     /// The name of this function after demangling (if applicable).
     pub fn demangle(&self) -> Result<Cow<'_, str>, Error> { unreachable!() 

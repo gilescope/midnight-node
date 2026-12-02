@@ -21,23 +21,23 @@ pin_project! {
 }
 
 impl<Si: Sink<Item>, Item> Buffer<Si, Item> {
-    pub(super) fn new(sink: Si, capacity: usize) -> Self {
-        Self { sink, buf: VecDeque::with_capacity(capacity), capacity }
-    }
+    pub(super) fn new(sink: Si, capacity: usize) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(sink, Si, ());
 
-    fn try_empty_buffer(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Si::Error>> {
-        let mut this = self.project();
-        ready!(this.sink.as_mut().poll_ready(cx))?;
-        while let Some(item) = this.buf.pop_front() {
-            this.sink.as_mut().start_send(item)?;
-            if !this.buf.is_empty() {
-                ready!(this.sink.as_mut().poll_ready(cx))?;
-            }
-        }
-        Poll::Ready(Ok(()))
-    }
+    fn try_empty_buffer(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Si::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Forwarding impl of Stream from the underlying sink
@@ -47,59 +47,59 @@ where
 {
     type Item = S::Item;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<S::Item>> {
-        self.project().sink.poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<S::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.sink.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<S, Item> FusedStream for Buffer<S, Item>
 where
     S: Sink<Item> + FusedStream,
 {
-    fn is_terminated(&self) -> bool {
-        self.sink.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Si: Sink<Item>, Item> Sink<Item> for Buffer<Si, Item> {
     type Error = Si::Error;
 
-    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        if self.capacity == 0 {
-            return self.project().sink.poll_ready(cx);
-        }
+    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-        let _ = self.as_mut().try_empty_buffer(cx)?;
 
-        if self.buf.len() >= self.capacity {
-            Poll::Pending
-        } else {
-            Poll::Ready(Ok(()))
-        }
-    }
 
-    fn start_send(self: Pin<&mut Self>, item: Item) -> Result<(), Self::Error> {
-        if self.capacity == 0 {
-            self.project().sink.start_send(item)
-        } else {
-            self.project().buf.push_back(item);
-            Ok(())
-        }
-    }
 
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        ready!(self.as_mut().try_empty_buffer(cx))?;
-        debug_assert!(self.buf.is_empty());
-        self.project().sink.poll_flush(cx)
-    }
 
-    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        ready!(self.as_mut().try_empty_buffer(cx))?;
-        debug_assert!(self.buf.is_empty());
-        self.project().sink.poll_close(cx)
-    }
+
+
+
+
+
+
+}
+
+    fn start_send(self: Pin<&mut Self>, item: Item) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+}
+
+    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+}
 }

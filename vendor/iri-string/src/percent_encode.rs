@@ -377,10 +377,10 @@ impl<T: fmt::Display, S: Spec> fmt::Display for PercentEncoded<T, S> {
 }
 }
 
+/// Percent-encodes the given character and writes it.
+#[inline]
+fn write_pct_encoded_char<W: fmt::Write>(writer: &mut W, c: char) -> fmt::Result { unreachable!() 
 
 
 
-
-
-
-
+}

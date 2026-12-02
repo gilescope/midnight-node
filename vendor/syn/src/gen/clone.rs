@@ -859,13 +859,13 @@ impl Clone for crate::FieldsUnnamed {
 #[cfg(feature = "full")]
 #[cfg_attr(docsrs, doc(cfg(feature = "clone-impls")))]
 impl Clone for crate::File {
-    fn clone(&self) -> Self {
-        crate::File {
-            shebang: self.shebang.clone(),
-            attrs: self.attrs.clone(),
-            items: self.items.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 #[cfg(feature = "full")]
 #[cfg_attr(docsrs, doc(cfg(feature = "clone-impls")))]
@@ -1068,9 +1068,9 @@ impl Clone for crate::ImplItemType {
 #[cfg(feature = "full")]
 #[cfg_attr(docsrs, doc(cfg(feature = "clone-impls")))]
 impl Clone for crate::ImplRestriction {
-    fn clone(&self) -> Self {
-        match *self {}
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(docsrs, doc(cfg(feature = "clone-impls")))]

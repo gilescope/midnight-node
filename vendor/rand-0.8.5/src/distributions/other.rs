@@ -73,36 +73,36 @@ pub struct Alphanumeric;
 
 impl Distribution<char> for Standard {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> char {
-        // A valid `char` is either in the interval `[0, 0xD800)` or
-        // `(0xDFFF, 0x11_0000)`. All `char`s must therefore be in
-        // `[0, 0x11_0000)` but not in the "gap" `[0xD800, 0xDFFF]` which is
-        // reserved for surrogates. This is the size of that gap.
-        const GAP_SIZE: u32 = 0xDFFF - 0xD800 + 1;
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> char { unreachable!() 
 
-        // Uniform::new(0, 0x11_0000 - GAP_SIZE) can also be used but it
-        // seemed slower.
-        let range = Uniform::new(GAP_SIZE, 0x11_0000);
 
-        let mut n = range.sample(rng);
-        if n <= 0xDFFF {
-            n -= GAP_SIZE;
-        }
-        unsafe { char::from_u32_unchecked(n) }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Note: the `String` is potentially left with excess capacity; optionally the
 /// user may call `string.shrink_to_fit()` afterwards.
 #[cfg(feature = "alloc")]
 impl DistString for Standard {
-    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, s: &mut String, len: usize) {
-        // A char is encoded with at most four bytes, thus this reservation is
-        // guaranteed to be sufficient. We do not shrink_to_fit afterwards so
-        // that repeated usage on the same `String` buffer does not reallocate.
-        s.reserve(4 * len);
-        s.extend(Distribution::<char>::sample_iter(self, rng).take(len));
-    }
+    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, s: &mut String, len: usize) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Distribution<u8> for Alphanumeric {
@@ -126,23 +126,23 @@ impl Distribution<u8> for Alphanumeric {
 
 #[cfg(feature = "alloc")]
 impl DistString for Alphanumeric {
-    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, string: &mut String, len: usize) {
-        unsafe {
-            let v = string.as_mut_vec();
-            v.extend(self.sample_iter(rng).take(len));
-        }
-    }
+    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, string: &mut String, len: usize) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Distribution<bool> for Standard {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> bool {
-        // We can compare against an arbitrary bit of an u32 to get a bool.
-        // Because the least significant bits of a lower quality RNG can have
-        // simple patterns, we compare against the most significant bit. This is
-        // easiest done using a sign test.
-        (rng.next_u32() as i32) < 0
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 macro_rules! tuple_impl {
@@ -172,9 +172,9 @@ macro_rules! tuple_impl {
 impl Distribution<()> for Standard {
     #[allow(clippy::unused_unit)]
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, _: &mut R) -> () {
-        ()
-    }
+    fn sample<R: Rng + ?Sized>(&self, _: &mut R) -> () { unreachable!() 
+
+}
 }
 tuple_impl! {A}
 tuple_impl! {A, B}
@@ -195,15 +195,15 @@ impl<T, const N: usize> Distribution<[T; N]> for Standard
 where Standard: Distribution<T>
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, _rng: &mut R) -> [T; N] {
-        let mut buff: [MaybeUninit<T>; N] = unsafe { MaybeUninit::uninit().assume_init() };
+    fn sample<R: Rng + ?Sized>(&self, _rng: &mut R) -> [T; N] { unreachable!() 
 
-        for elem in &mut buff {
-            *elem = MaybeUninit::new(_rng.gen());
-        }
 
-        unsafe { mem::transmute_copy::<_, _>(&buff) }
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(not(feature = "min_const_gen"))]
@@ -234,23 +234,23 @@ impl<T> Distribution<Option<T>> for Standard
 where Standard: Distribution<T>
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Option<T> {
-        // UFCS is needed here: https://github.com/rust-lang/rust/issues/24066
-        if rng.gen::<bool>() {
-            Some(rng.gen())
-        } else {
-            None
-        }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T> Distribution<Wrapping<T>> for Standard
 where Standard: Distribution<T>
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Wrapping<T> {
-        Wrapping(rng.gen())
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 

@@ -31,7 +31,7 @@ use crate::{
         TransportError, TransportEvent,
     },
     upgrade::{
-        self, InboundConnectionUpgrade, InboundUpgradeApply,
+        self, apply_inbound, apply_outbound, InboundConnectionUpgrade, InboundUpgradeApply,
         OutboundConnectionUpgrade, OutboundUpgradeApply, UpgradeError,
     },
     Negotiated,

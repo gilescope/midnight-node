@@ -12,33 +12,33 @@ pub struct Error {
 }
 
 impl error::Error for Error {
-    fn description(&self) -> &str {
-        "AutoCfg error"
-    }
+    fn description(&self) -> &str { unreachable!() 
 
-    fn cause(&self) -> Option<&error::Error> {
-        match self.kind {
-            ErrorKind::Io(ref e) => Some(e),
-            ErrorKind::Num(ref e) => Some(e),
-            ErrorKind::Utf8(ref e) => Some(e),
-            ErrorKind::Process(_) | ErrorKind::Other(_) => None,
-        }
-    }
+}
+
+    fn cause(&self) -> Option<&error::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        match self.kind {
-            ErrorKind::Io(ref e) => e.fmt(f),
-            ErrorKind::Num(ref e) => e.fmt(f),
-            ErrorKind::Utf8(ref e) => e.fmt(f),
-            ErrorKind::Process(ref status) => {
-                // Same message as the newer `ExitStatusError`
-                write!(f, "process exited unsuccessfully: {}", status)
-            }
-            ErrorKind::Other(s) => s.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]

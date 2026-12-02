@@ -148,14 +148,14 @@ where
 
     /// Get the wrapped [`RawStream`]
     #[inline]
-    pub fn into_inner(self) -> S {
-        match self.inner {
-            StreamInner::PassThrough(w) => w,
-            StreamInner::Strip(w) => w.into_inner(),
-            #[cfg(all(windows, feature = "wincon"))]
-            StreamInner::Wincon(w) => w.into_inner(),
-        }
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get the wrapped [`RawStream`]
     #[inline]
@@ -229,15 +229,15 @@ impl AutoStream<std::io::Stdout> {
     /// - Faster performance when writing in a loop
     /// - Avoid other threads interleaving output with the current thread
     #[inline]
-    pub fn lock(self) -> AutoStream<std::io::StdoutLock<'static>> {
-        let inner = match self.inner {
-            StreamInner::PassThrough(w) => StreamInner::PassThrough(w.lock()),
-            StreamInner::Strip(w) => StreamInner::Strip(w.lock()),
-            #[cfg(all(windows, feature = "wincon"))]
-            StreamInner::Wincon(w) => StreamInner::Wincon(w.lock()),
-        };
-        AutoStream { inner }
-    }
+    pub fn lock(self) -> AutoStream<std::io::StdoutLock<'static>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl AutoStream<std::io::Stderr> {
@@ -247,15 +247,15 @@ impl AutoStream<std::io::Stderr> {
     /// - Faster performance when writing in a loop
     /// - Avoid other threads interleaving output with the current thread
     #[inline]
-    pub fn lock(self) -> AutoStream<std::io::StderrLock<'static>> {
-        let inner = match self.inner {
-            StreamInner::PassThrough(w) => StreamInner::PassThrough(w.lock()),
-            StreamInner::Strip(w) => StreamInner::Strip(w.lock()),
-            #[cfg(all(windows, feature = "wincon"))]
-            StreamInner::Wincon(w) => StreamInner::Wincon(w.lock()),
-        };
-        AutoStream { inner }
-    }
+    pub fn lock(self) -> AutoStream<std::io::StderrLock<'static>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<S> std::io::Write for AutoStream<S>

@@ -46,9 +46,9 @@ use serde::{Deserialize, Serialize};
 pub struct TypeWithDefault<T, D: Get<T>>(T, PhantomData<D>);
 
 impl<T, D: Get<T>> TypeWithDefault<T, D> {
-	fn new(value: T) -> Self {
-		Self(value, PhantomData)
-	}
+	fn new(value: T) -> Self { unreachable!() 
+
+}
 }
 
 // Hides implementation details from the outside (for metadata type information).
@@ -57,152 +57,152 @@ impl<T, D: Get<T>> TypeWithDefault<T, D> {
 impl<T: StaticTypeInfo, D: Get<T> + 'static> TypeInfo for TypeWithDefault<T, D> {
 	type Identity = Self;
 
-	fn type_info() -> scale_info::Type {
-		T::type_info()
-	}
+	fn type_info() -> scale_info::Type { unreachable!() 
+
+}
 }
 
 impl<T: Clone, D: Get<T>> Clone for TypeWithDefault<T, D> {
-	fn clone(&self) -> Self {
-		Self(self.0.clone(), PhantomData)
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Copy, D: Get<T>> Copy for TypeWithDefault<T, D> {}
 
 impl<T: PartialEq, D: Get<T>> PartialEq for TypeWithDefault<T, D> {
-	fn eq(&self, other: &Self) -> bool {
-		self.0 == other.0
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Eq, D: Get<T>> Eq for TypeWithDefault<T, D> {}
 
 impl<T: PartialOrd, D: Get<T>> PartialOrd for TypeWithDefault<T, D> {
-	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-		self.0.partial_cmp(&other.0)
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord, D: Get<T>> Ord for TypeWithDefault<T, D> {
-	fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-		self.0.cmp(&other.0)
-	}
+	fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<T, D: Get<T>> Deref for TypeWithDefault<T, D> {
 	type Target = T;
-	fn deref(&self) -> &Self::Target {
-		&self.0
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T, D: Get<T>> Default for TypeWithDefault<T, D> {
-	fn default() -> Self {
-		Self::new(D::get())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: CheckedNeg, D: Get<T>> CheckedNeg for TypeWithDefault<T, D> {
-	fn checked_neg(&self) -> Option<Self> {
-		self.0.checked_neg().map(Self::new)
-	}
+	fn checked_neg(&self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T: CheckedRem, D: Get<T>> CheckedRem for TypeWithDefault<T, D> {
-	fn checked_rem(&self, rhs: &Self) -> Option<Self> {
-		self.0.checked_rem(&rhs.0).map(Self::new)
-	}
+	fn checked_rem(&self, rhs: &Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T: CheckedShr, D: Get<T>> CheckedShr for TypeWithDefault<T, D> {
-	fn checked_shr(&self, n: u32) -> Option<Self> {
-		self.0.checked_shr(n).map(Self::new)
-	}
+	fn checked_shr(&self, n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T: CheckedShl, D: Get<T>> CheckedShl for TypeWithDefault<T, D> {
-	fn checked_shl(&self, n: u32) -> Option<Self> {
-		self.0.checked_shl(n).map(Self::new)
-	}
+	fn checked_shl(&self, n: u32) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T: Rem<Output = T>, D: Get<T>> Rem for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn rem(self, rhs: Self) -> Self {
-		Self::new(self.0 % rhs.0)
-	}
+	fn rem(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Rem<u32, Output = T>, D: Get<T>> Rem<u32> for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn rem(self, rhs: u32) -> Self {
-		Self::new(self.0 % (rhs.into()))
-	}
+	fn rem(self, rhs: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Shr<u32, Output = T>, D: Get<T>> Shr<u32> for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn shr(self, rhs: u32) -> Self {
-		Self::new(self.0 >> rhs)
-	}
+	fn shr(self, rhs: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Shr<usize, Output = T>, D: Get<T>> Shr<usize> for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn shr(self, rhs: usize) -> Self {
-		Self::new(self.0 >> rhs)
-	}
+	fn shr(self, rhs: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Shl<u32, Output = T>, D: Get<T>> Shl<u32> for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn shl(self, rhs: u32) -> Self {
-		Self::new(self.0 << rhs)
-	}
+	fn shl(self, rhs: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Shl<usize, Output = T>, D: Get<T>> Shl<usize> for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn shl(self, rhs: usize) -> Self {
-		Self::new(self.0 << rhs)
-	}
+	fn shl(self, rhs: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: RemAssign, D: Get<T>> RemAssign for TypeWithDefault<T, D> {
-	fn rem_assign(&mut self, rhs: Self) {
-		self.0 %= rhs.0
-	}
+	fn rem_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<T: DivAssign, D: Get<T>> DivAssign for TypeWithDefault<T, D> {
-	fn div_assign(&mut self, rhs: Self) {
-		self.0 /= rhs.0
-	}
+	fn div_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<T: MulAssign, D: Get<T>> MulAssign for TypeWithDefault<T, D> {
-	fn mul_assign(&mut self, rhs: Self) {
-		self.0 *= rhs.0
-	}
+	fn mul_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<T: SubAssign, D: Get<T>> SubAssign for TypeWithDefault<T, D> {
-	fn sub_assign(&mut self, rhs: Self) {
-		self.0 -= rhs.0
-	}
+	fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<T: AddAssign, D: Get<T>> AddAssign for TypeWithDefault<T, D> {
-	fn add_assign(&mut self, rhs: Self) {
-		self.0 += rhs.0
-	}
+	fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<T: Display, D: Get<T>> Display for TypeWithDefault<T, D> {
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		write!(f, "{}", self.0)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 macro_rules! impl_from {
@@ -241,283 +241,283 @@ impl_try_from!(u64, u128);
 
 impl<T: TryFrom<usize>, D: Get<T>> TryFrom<usize> for TypeWithDefault<T, D> {
 	type Error = <T as TryFrom<usize>>::Error;
-	fn try_from(n: usize) -> Result<TypeWithDefault<T, D>, Self::Error> {
-		T::try_from(n).map(Self::new)
-	}
+	fn try_from(n: usize) -> Result<TypeWithDefault<T, D>, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<T: TryInto<u8>, D: Get<T>> TryFrom<TypeWithDefault<T, D>> for u8 {
 	type Error = <T as TryInto<u8>>::Error;
-	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> {
-		value.0.try_into()
-	}
+	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<T: TryInto<u16>, D: Get<T>> TryFrom<TypeWithDefault<T, D>> for u16 {
 	type Error = <T as TryInto<u16>>::Error;
-	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> {
-		value.0.try_into()
-	}
+	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<T: TryInto<u32>, D: Get<T>> TryFrom<TypeWithDefault<T, D>> for u32 {
 	type Error = <T as TryInto<u32>>::Error;
-	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> {
-		value.0.try_into()
-	}
+	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<T: TryInto<u64>, D: Get<T>> TryFrom<TypeWithDefault<T, D>> for u64 {
 	type Error = <T as TryInto<u64>>::Error;
-	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> {
-		value.0.try_into()
-	}
+	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<T: TryInto<u128>, D: Get<T>> TryFrom<TypeWithDefault<T, D>> for u128 {
 	type Error = <T as TryInto<u128>>::Error;
-	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> {
-		value.0.try_into()
-	}
+	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<T: TryInto<usize>, D: Get<T>> TryFrom<TypeWithDefault<T, D>> for usize {
 	type Error = <T as TryInto<usize>>::Error;
-	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> {
-		value.0.try_into()
-	}
+	fn try_from(value: TypeWithDefault<T, D>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<T: Zero + PartialEq, D: Get<T>> Zero for TypeWithDefault<T, D> {
-	fn zero() -> Self {
-		Self::new(T::zero())
-	}
+	fn zero() -> Self { unreachable!() 
 
-	fn is_zero(&self) -> bool {
-		self.0 == T::zero()
-	}
+}
+
+	fn is_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Bounded, D: Get<T>> Bounded for TypeWithDefault<T, D> {
-	fn min_value() -> Self {
-		Self::new(T::min_value())
-	}
+	fn min_value() -> Self { unreachable!() 
 
-	fn max_value() -> Self {
-		Self::new(T::max_value())
-	}
+}
+
+	fn max_value() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: PrimInt, D: Get<T>> PrimInt for TypeWithDefault<T, D> {
-	fn count_ones(self) -> u32 {
-		self.0.count_ones()
-	}
+	fn count_ones(self) -> u32 { unreachable!() 
 
-	fn leading_zeros(self) -> u32 {
-		self.0.leading_zeros()
-	}
+}
 
-	fn trailing_zeros(self) -> u32 {
-		self.0.trailing_zeros()
-	}
+	fn leading_zeros(self) -> u32 { unreachable!() 
 
-	fn rotate_left(self, n: u32) -> Self {
-		Self::new(self.0.rotate_left(n))
-	}
+}
 
-	fn rotate_right(self, n: u32) -> Self {
-		Self::new(self.0.rotate_right(n))
-	}
+	fn trailing_zeros(self) -> u32 { unreachable!() 
 
-	fn swap_bytes(self) -> Self {
-		Self::new(self.0.swap_bytes())
-	}
+}
 
-	fn from_be(x: Self) -> Self {
-		Self::new(T::from_be(x.0))
-	}
+	fn rotate_left(self, n: u32) -> Self { unreachable!() 
 
-	fn from_le(x: Self) -> Self {
-		Self::new(T::from_le(x.0))
-	}
+}
 
-	fn to_be(self) -> Self {
-		Self::new(self.0.to_be())
-	}
+	fn rotate_right(self, n: u32) -> Self { unreachable!() 
 
-	fn to_le(self) -> Self {
-		Self::new(self.0.to_le())
-	}
+}
 
-	fn count_zeros(self) -> u32 {
-		self.0.count_zeros()
-	}
+	fn swap_bytes(self) -> Self { unreachable!() 
 
-	fn signed_shl(self, n: u32) -> Self {
-		Self::new(self.0.signed_shl(n))
-	}
+}
 
-	fn signed_shr(self, n: u32) -> Self {
-		Self::new(self.0.signed_shr(n))
-	}
+	fn from_be(x: Self) -> Self { unreachable!() 
 
-	fn unsigned_shl(self, n: u32) -> Self {
-		Self::new(self.0.unsigned_shl(n))
-	}
+}
 
-	fn unsigned_shr(self, n: u32) -> Self {
-		Self::new(self.0.unsigned_shr(n))
-	}
+	fn from_le(x: Self) -> Self { unreachable!() 
 
-	fn pow(self, exp: u32) -> Self {
-		Self::new(self.0.pow(exp))
-	}
+}
+
+	fn to_be(self) -> Self { unreachable!() 
+
+}
+
+	fn to_le(self) -> Self { unreachable!() 
+
+}
+
+	fn count_zeros(self) -> u32 { unreachable!() 
+
+}
+
+	fn signed_shl(self, n: u32) -> Self { unreachable!() 
+
+}
+
+	fn signed_shr(self, n: u32) -> Self { unreachable!() 
+
+}
+
+	fn unsigned_shl(self, n: u32) -> Self { unreachable!() 
+
+}
+
+	fn unsigned_shr(self, n: u32) -> Self { unreachable!() 
+
+}
+
+	fn pow(self, exp: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Saturating, D: Get<T>> Saturating for TypeWithDefault<T, D> {
-	fn saturating_add(self, rhs: Self) -> Self {
-		Self::new(self.0.saturating_add(rhs.0))
-	}
+	fn saturating_add(self, rhs: Self) -> Self { unreachable!() 
 
-	fn saturating_sub(self, rhs: Self) -> Self {
-		Self::new(self.0.saturating_sub(rhs.0))
-	}
+}
+
+	fn saturating_sub(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Div<Output = T>, D: Get<T>> Div for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn div(self, rhs: Self) -> Self {
-		Self::new(self.0 / rhs.0)
-	}
+	fn div(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Mul<Output = T>, D: Get<T>> Mul for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn mul(self, rhs: Self) -> Self {
-		Self::new(self.0 * rhs.0)
-	}
+	fn mul(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: CheckedDiv, D: Get<T>> CheckedDiv for TypeWithDefault<T, D> {
-	fn checked_div(&self, rhs: &Self) -> Option<Self> {
-		self.0.checked_div(&rhs.0).map(Self::new)
-	}
+	fn checked_div(&self, rhs: &Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T: CheckedMul, D: Get<T>> CheckedMul for TypeWithDefault<T, D> {
-	fn checked_mul(&self, rhs: &Self) -> Option<Self> {
-		self.0.checked_mul(&rhs.0).map(Self::new)
-	}
+	fn checked_mul(&self, rhs: &Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T: Sub<Output = T>, D: Get<T>> Sub for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn sub(self, rhs: Self) -> Self {
-		Self::new(self.0 - rhs.0)
-	}
+	fn sub(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: CheckedSub, D: Get<T>> CheckedSub for TypeWithDefault<T, D> {
-	fn checked_sub(&self, rhs: &Self) -> Option<Self> {
-		self.0.checked_sub(&rhs.0).map(Self::new)
-	}
+	fn checked_sub(&self, rhs: &Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T: Add<Output = T>, D: Get<T>> Add for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn add(self, rhs: Self) -> Self {
-		Self::new(self.0 + rhs.0)
-	}
+	fn add(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: CheckedAdd, D: Get<T>> CheckedAdd for TypeWithDefault<T, D> {
-	fn checked_add(&self, rhs: &Self) -> Option<Self> {
-		self.0.checked_add(&rhs.0).map(Self::new)
-	}
+	fn checked_add(&self, rhs: &Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T: BitAnd<Output = T>, D: Get<T>> BitAnd for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn bitand(self, rhs: Self) -> Self {
-		Self::new(self.0 & rhs.0)
-	}
+	fn bitand(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: BitOr<Output = T>, D: Get<T>> BitOr for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn bitor(self, rhs: Self) -> Self {
-		Self::new(self.0 | rhs.0)
-	}
+	fn bitor(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: BitXor<Output = T>, D: Get<T>> BitXor for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn bitxor(self, rhs: Self) -> Self {
-		Self::new(self.0 ^ rhs.0)
-	}
+	fn bitxor(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: One, D: Get<T>> One for TypeWithDefault<T, D> {
-	fn one() -> Self {
-		Self::new(T::one())
-	}
+	fn one() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Not<Output = T>, D: Get<T>> Not for TypeWithDefault<T, D> {
 	type Output = Self;
-	fn not(self) -> Self {
-		Self::new(self.0.not())
-	}
+	fn not(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: NumCast, D: Get<T>> NumCast for TypeWithDefault<T, D> {
-	fn from<P: ToPrimitive>(n: P) -> Option<Self> {
-		<T as NumCast>::from(n).map_or(None, |n| Some(Self::new(n)))
-	}
+	fn from<P: ToPrimitive>(n: P) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<T: Num, D: Get<T>> Num for TypeWithDefault<T, D> {
 	type FromStrRadixErr = <T as Num>::FromStrRadixErr;
 
-	fn from_str_radix(s: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-		T::from_str_radix(s, radix).map(Self::new)
-	}
+	fn from_str_radix(s: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> { unreachable!() 
+
+}
 }
 
 impl<T: ToPrimitive, D: Get<T>> ToPrimitive for TypeWithDefault<T, D> {
-	fn to_i64(&self) -> Option<i64> {
-		self.0.to_i64()
-	}
+	fn to_i64(&self) -> Option<i64> { unreachable!() 
 
-	fn to_u64(&self) -> Option<u64> {
-		self.0.to_u64()
-	}
+}
 
-	fn to_i128(&self) -> Option<i128> {
-		self.0.to_i128()
-	}
+	fn to_u64(&self) -> Option<u64> { unreachable!() 
 
-	fn to_u128(&self) -> Option<u128> {
-		self.0.to_u128()
-	}
+}
+
+	fn to_i128(&self) -> Option<i128> { unreachable!() 
+
+}
+
+	fn to_u128(&self) -> Option<u128> { unreachable!() 
+
+}
 }
 
 impl<T, D: Get<T>> From<Compact<TypeWithDefault<T, D>>> for TypeWithDefault<T, D> {
-	fn from(c: Compact<TypeWithDefault<T, D>>) -> Self {
-		c.0
-	}
+	fn from(c: Compact<TypeWithDefault<T, D>>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: HasCompact, D: Get<T>> CompactAs for TypeWithDefault<T, D> {
 	type As = T;
 
-	fn encode_as(&self) -> &Self::As {
-		&self.0
-	}
+	fn encode_as(&self) -> &Self::As { unreachable!() 
 
-	fn decode_from(val: Self::As) -> Result<Self, codec::Error> {
-		Ok(Self::new(val))
-	}
+}
+
+	fn decode_from(val: Self::As) -> Result<Self, codec::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

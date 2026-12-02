@@ -184,12 +184,12 @@ impl<'s> UncheckedHrpstring<'s> {
     /// assert!(unchecked.data_part_ascii().iter().eq(ascii.as_bytes().iter()))
     /// ```
     #[inline]
-    pub fn remove_witness_version(&mut self) -> Option<Fe32> {
-        self.witness_version().map(|witver| {
-            self.data_part_ascii = &self.data_part_ascii[1..]; // Remove the witness version byte.
-            witver
-        })
-    }
+    pub fn remove_witness_version(&mut self) -> Option<Fe32> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the segwit witness version if there is one.
     ///
@@ -213,19 +213,19 @@ impl<'s> UncheckedHrpstring<'s> {
     /// assert_eq!(unchecked.witness_version(), Some(Fe32::Q));
     /// ```
     #[inline]
-    pub fn witness_version(&self) -> Option<Fe32> {
-        let data_part = self.data_part_ascii();
-        if data_part.is_empty() {
-            return None;
-        }
+    pub fn witness_version(&self) -> Option<Fe32> { unreachable!() 
 
-        // unwrap ok because we know we gave valid bech32 characters.
-        let witness_version = Fe32::from_char(data_part[0].into()).unwrap();
-        if witness_version.to_u8() > 16 {
-            return None;
-        }
-        Some(witness_version)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates that data has a valid checksum for the `Ck` algorithm and returns a [`CheckedHrpstring`].
     #[inline]
@@ -243,9 +243,9 @@ impl<'s> UncheckedHrpstring<'s> {
     /// against multiple algorithms consecutively. If this function returns `true` then call
     /// `remove_checksum` to get a [`CheckedHrpstring`].
     #[inline]
-    pub fn has_valid_checksum<Ck: Checksum>(&self) -> bool {
-        self.validate_checksum::<Ck>().is_ok()
-    }
+    pub fn has_valid_checksum<Ck: Checksum>(&self) -> bool { unreachable!() 
+
+}
 
     /// Validates that data has a valid checksum for the `Ck` algorithm (this may mean an empty
     /// checksum if `NoChecksum` is used).
@@ -396,12 +396,12 @@ impl<'s> CheckedHrpstring<'s> {
     /// assert!(checked.data_part_ascii_no_checksum().iter().eq(ascii.as_bytes().iter()))
     /// ```
     #[inline]
-    pub fn remove_witness_version(&mut self) -> Option<Fe32> {
-        self.witness_version().map(|witver| {
-            self.ascii = &self.ascii[1..]; // Remove the witness version byte.
-            witver
-        })
-    }
+    pub fn remove_witness_version(&mut self) -> Option<Fe32> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the segwit witness version if there is one.
     ///
@@ -424,27 +424,27 @@ impl<'s> CheckedHrpstring<'s> {
     /// assert_eq!(checked.witness_version(), Some(Fe32::Q));
     /// ```
     #[inline]
-    pub fn witness_version(&self) -> Option<Fe32> {
-        let data_part = self.data_part_ascii_no_checksum();
-        if data_part.is_empty() {
-            return None;
-        }
+    pub fn witness_version(&self) -> Option<Fe32> { unreachable!() 
 
-        // unwrap ok because we know we gave valid bech32 characters.
-        let witness_version = Fe32::from_char(data_part[0].into()).unwrap();
-        if witness_version.to_u8() > 16 {
-            return None;
-        }
-        Some(witness_version)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator that yields the data part of the parsed bech32 encoded string as [`Fe32`]s.
     ///
     /// Converts the ASCII bytes representing field elements to the respective field elements.
     #[inline]
-    pub fn fe32_iter<I: Iterator<Item = u8>>(&self) -> AsciiToFe32Iter<'_> {
-        AsciiToFe32Iter { iter: self.ascii.iter().copied() }
-    }
+    pub fn fe32_iter<I: Iterator<Item = u8>>(&self) -> AsciiToFe32Iter<'_> { unreachable!() 
+
+}
 
     /// Returns an iterator that yields the data part of the parsed bech32 encoded string.
     ///
@@ -457,24 +457,24 @@ impl<'s> CheckedHrpstring<'s> {
 
     /// Converts this type to a [`SegwitHrpstring`] after validating the witness and HRP.
     #[inline]
-    pub fn validate_segwit(mut self) -> Result<SegwitHrpstring<'s>, SegwitHrpstringError> {
-        if self.ascii.is_empty() {
-            return Err(SegwitHrpstringError::NoData);
-        }
+    pub fn validate_segwit(mut self) -> Result<SegwitHrpstring<'s>, SegwitHrpstringError> { unreachable!() 
 
-        if self.hrpstring_length > segwit::MAX_STRING_LENGTH {
-            return Err(SegwitHrpstringError::TooLong(self.hrpstring_length));
-        }
 
-        // Unwrap ok since check_characters checked the bech32-ness of this char.
-        let witness_version = Fe32::from_char(self.ascii[0].into()).unwrap();
-        self.ascii = &self.ascii[1..]; // Remove the witness version byte.
 
-        self.validate_segwit_padding()?;
-        self.validate_witness_program_length(witness_version)?;
 
-        Ok(SegwitHrpstring { hrp: self.hrp(), witness_version, ascii: self.ascii })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates the segwit padding rules.
     ///
@@ -521,9 +521,9 @@ impl<'s> CheckedHrpstring<'s> {
     pub fn validate_witness_program_length(
         &self,
         witness_version: Fe32,
-    ) -> Result<(), WitnessLengthError> {
-        segwit::validate_witness_program_length(self.byte_iter().len(), witness_version)
-    }
+    ) -> Result<(), WitnessLengthError> { unreachable!() 
+
+}
 }
 
 /// An valid length HRP string that has been parsed, had the checksum validated, had the witness
@@ -563,33 +563,33 @@ impl<'s> SegwitHrpstring<'s> {
     /// NOTE: We do not enforce any restrictions on the HRP, use [`SegwitHrpstring::has_valid_hrp`]
     /// to get strict BIP conformance (also [`Hrp::is_valid_on_mainnet`] and friends).
     #[inline]
-    pub fn new(s: &'s str) -> Result<Self, SegwitHrpstringError> {
-        let len = s.len();
-        if len > segwit::MAX_STRING_LENGTH {
-            return Err(SegwitHrpstringError::TooLong(len));
-        }
+    pub fn new(s: &'s str) -> Result<Self, SegwitHrpstringError> { unreachable!() 
 
-        let unchecked = UncheckedHrpstring::new(s)?;
 
-        let data_part = unchecked.data_part_ascii();
 
-        if data_part.is_empty() {
-            return Err(SegwitHrpstringError::NoData);
-        }
 
-        // Unwrap ok since check_characters (in `Self::new`) checked the bech32-ness of this char.
-        let witness_version = Fe32::from_char(data_part[0].into()).unwrap();
-        if witness_version.to_u8() > 16 {
-            return Err(SegwitHrpstringError::InvalidWitnessVersion(witness_version));
-        }
 
-        let checked: CheckedHrpstring<'s> = match witness_version {
-            VERSION_0 => unchecked.validate_and_remove_checksum::<Bech32>()?,
-            _ => unchecked.validate_and_remove_checksum::<Bech32m>()?,
-        };
 
-        checked.validate_segwit()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses an HRP string, treating the first data character as a witness version.
     ///
@@ -604,19 +604,19 @@ impl<'s> SegwitHrpstring<'s> {
     /// [BIP-173]: https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki
     /// [BIP-350]: https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki
     #[inline]
-    pub fn new_bech32(s: &'s str) -> Result<Self, SegwitHrpstringError> {
-        let unchecked = UncheckedHrpstring::new(s)?;
-        let data_part = unchecked.data_part_ascii();
+    pub fn new_bech32(s: &'s str) -> Result<Self, SegwitHrpstringError> { unreachable!() 
 
-        // Unwrap ok since check_characters (in `Self::new`) checked the bech32-ness of this char.
-        let witness_version = Fe32::from_char(data_part[0].into()).unwrap();
-        if witness_version.to_u8() > 16 {
-            return Err(SegwitHrpstringError::InvalidWitnessVersion(witness_version));
-        }
 
-        let checked = unchecked.validate_and_remove_checksum::<Bech32>()?;
-        checked.validate_segwit()
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the HRP is "bc" or "tb".
     ///
@@ -661,9 +661,9 @@ impl<'s> SegwitHrpstring<'s> {
     ///
     /// Use `self.witness_version()` to get the witness version.
     #[inline]
-    pub fn byte_iter(&self) -> ByteIter<'_> {
-        ByteIter { iter: AsciiToFe32Iter { iter: self.ascii.iter().copied() }.fes_to_bytes() }
-    }
+    pub fn byte_iter(&self) -> ByteIter<'_> { unreachable!() 
+
+}
 }
 
 /// Checks whether a given HRP string has data part characters in the bech32 alphabet (incl.
@@ -749,10 +749,10 @@ impl<'s> Iterator for AsciiToFe32Iter<'s> {
     #[inline]
     fn next(&mut self) -> Option<Fe32> { self.iter.next().map(Fe32::from_char_unchecked) }
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // Each ASCII character is an fe32 so iterators are the same size.
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'s> ExactSizeIterator for AsciiToFe32Iter<'s> {
@@ -801,17 +801,17 @@ impl fmt::Display for SegwitHrpstringError {
 
 #[cfg(feature = "std")]
 impl std::error::Error for SegwitHrpstringError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use SegwitHrpstringError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            Unchecked(ref e) => Some(e),
-            Padding(ref e) => Some(e),
-            WitnessLength(ref e) => Some(e),
-            Checksum(ref e) => Some(e),
-            NoData | TooLong(_) | InvalidWitnessVersion(_) => None,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<UncheckedHrpstringError> for SegwitHrpstringError {
@@ -845,26 +845,26 @@ pub enum CheckedHrpstringError {
 }
 
 impl fmt::Display for CheckedHrpstringError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use CheckedHrpstringError::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            Parse(ref e) => write_err!(f, "parse failed"; e),
-            Checksum(ref e) => write_err!(f, "invalid checksum"; e),
-        }
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for CheckedHrpstringError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use CheckedHrpstringError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            Parse(ref e) => Some(e),
-            Checksum(ref e) => Some(e),
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl From<UncheckedHrpstringError> for CheckedHrpstringError {
@@ -888,26 +888,26 @@ pub enum UncheckedHrpstringError {
 }
 
 impl fmt::Display for UncheckedHrpstringError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use UncheckedHrpstringError::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            Char(ref e) => write_err!(f, "character error"; e),
-            Hrp(ref e) => write_err!(f, "invalid human-readable part"; e),
-        }
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for UncheckedHrpstringError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use UncheckedHrpstringError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            Char(ref e) => Some(e),
-            Hrp(ref e) => Some(e),
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl From<CharError> for UncheckedHrpstringError {
@@ -935,27 +935,27 @@ pub enum CharError {
 }
 
 impl fmt::Display for CharError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use CharError::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            MissingSeparator => write!(f, "missing human-readable separator, \"{}\"", SEP),
-            NothingAfterSeparator => write!(f, "invalid data - no characters after the separator"),
-            InvalidChar(n) => write!(f, "invalid character (code={})", n),
-            MixedCase => write!(f, "mixed-case strings not allowed"),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for CharError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use CharError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            MissingSeparator | NothingAfterSeparator | InvalidChar(_) | MixedCase => None,
-        }
-    }
+
+
+
+
+}
 }
 
 /// Errors in the checksum of a bech32 encoded string.
@@ -971,27 +971,27 @@ pub enum ChecksumError {
 }
 
 impl fmt::Display for ChecksumError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use ChecksumError::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            CodeLength(ref e) => write_err!(f, "string exceeds maximum allowed length"; e),
-            InvalidResidue => write!(f, "the checksum residue is not valid for the data"),
-            InvalidLength => write!(f, "the checksummed string is not a valid length"),
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for ChecksumError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use ChecksumError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            CodeLength(ref e) => Some(e),
-            InvalidResidue | InvalidLength => None,
-        }
-    }
+
+
+
+
+
+}
 }
 
 /// Encoding HRP and data into a bech32 string exceeds the checksum code length.
@@ -1005,13 +1005,13 @@ pub struct CodeLengthError {
 }
 
 impl fmt::Display for CodeLengthError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "encoded length {} exceeds maximum (code length) {}",
-            self.encoded_length, self.code_length
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1025,14 +1025,14 @@ impl std::error::Error for CodeLengthError {
 pub struct SegwitCodeLengthError(pub usize);
 
 impl fmt::Display for SegwitCodeLengthError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "encoded length {} exceeds maximum (code length) {}",
-            self.0,
-            segwit::MAX_STRING_LENGTH
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1055,25 +1055,25 @@ pub enum PaddingError {
 }
 
 impl fmt::Display for PaddingError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use PaddingError::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            TooMuch => write!(f, "the data payload has too many bits of padding"),
-            NonZero => write!(f, "the data payload is padded with non-zero bits"),
-        }
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for PaddingError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use PaddingError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            TooMuch | NonZero => None,
-        }
-    }
+
+
+
+
+}
 }
 
 #[cfg(test)]

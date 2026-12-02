@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
+autotests = false
 autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "rustls-native-certs"
 version = "0.8.3"
-build = false
 autolib = false
-autotests = false
 description = "rustls-native-certs allows rustls to use the platform native certificate store"
 homepage = "https://github.com/rustls/rustls-native-certs"
 readme = "README.md"
@@ -32,15 +31,6 @@ repository = "https://github.com/rustls/rustls-native-certs"
 
 [lib]
 name = "rustls_native_certs"
-path = "src/lib.rs"
-
-[[test]]
-name = "compare_mozilla"
-path = "tests/compare_mozilla.rs"
-
-[[test]]
-name = "smoketests"
-path = "tests/smoketests.rs"
 
 [dependencies.pki-types]
 version = "1.10"

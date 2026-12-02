@@ -27,13 +27,13 @@ where
     P: ConditionallySelectable + ConstantTimeEq + Default,
 {
     /// Create a [`NonIdentity`] from a point.
-    pub fn new(point: P) -> CtOption<Self> {
-        CtOption::new(Self { point }, !point.ct_eq(&P::default()))
-    }
+    pub fn new(point: P) -> CtOption<Self> { unreachable!() 
 
-    pub(crate) fn new_unchecked(point: P) -> Self {
-        Self { point }
-    }
+}
+
+    pub(crate) fn new_unchecked(point: P) -> Self { unreachable!() 
+
+}
 }
 
 impl<P> NonIdentity<P>
@@ -41,16 +41,16 @@ where
     P: ConditionallySelectable + ConstantTimeEq + Default + GroupEncoding,
 {
     /// Decode a [`NonIdentity`] from its encoding.
-    pub fn from_repr(repr: &P::Repr) -> CtOption<Self> {
-        Self::from_bytes(repr)
-    }
+    pub fn from_repr(repr: &P::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl<P: Copy> NonIdentity<P> {
     /// Return wrapped point.
-    pub fn to_point(self) -> P {
-        self.point
-    }
+    pub fn to_point(self) -> P { unreachable!() 
+
+}
 }
 
 impl<P> NonIdentity<P>
@@ -58,20 +58,20 @@ where
     P: ConditionallySelectable + ConstantTimeEq + Curve + Default,
 {
     /// Generate a random `NonIdentity<ProjectivePoint>`.
-    pub fn random(mut rng: impl CryptoRng + RngCore) -> Self {
-        loop {
-            if let Some(point) = Self::new(P::random(&mut rng)).into() {
-                break point;
-            }
-        }
-    }
+    pub fn random(mut rng: impl CryptoRng + RngCore) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts this element into its affine representation.
-    pub fn to_affine(self) -> NonIdentity<P::AffineRepr> {
-        NonIdentity {
-            point: self.point.to_affine(),
-        }
-    }
+    pub fn to_affine(self) -> NonIdentity<P::AffineRepr> { unreachable!() 
+
+
+
+}
 }
 
 impl<P> NonIdentity<P>
@@ -79,45 +79,45 @@ where
     P: PrimeCurveAffine,
 {
     /// Converts this element to its curve representation.
-    pub fn to_curve(self) -> NonIdentity<P::Curve> {
-        NonIdentity {
-            point: self.point.to_curve(),
-        }
-    }
+    pub fn to_curve(self) -> NonIdentity<P::Curve> { unreachable!() 
+
+
+
+}
 }
 
 impl<P> AsRef<P> for NonIdentity<P> {
-    fn as_ref(&self) -> &P {
-        &self.point
-    }
+    fn as_ref(&self) -> &P { unreachable!() 
+
+}
 }
 
 impl<P> ConditionallySelectable for NonIdentity<P>
 where
     P: ConditionallySelectable,
 {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self {
-            point: P::conditional_select(&a.point, &b.point, choice),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<P> ConstantTimeEq for NonIdentity<P>
 where
     P: ConstantTimeEq,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.point.ct_eq(&other.point)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<P> Deref for NonIdentity<P> {
     type Target = P;
 
-    fn deref(&self) -> &Self::Target {
-        &self.point
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<P> GroupEncoding for NonIdentity<P>
@@ -126,18 +126,18 @@ where
 {
     type Repr = P::Repr;
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        let point = P::from_bytes(bytes);
-        point.and_then(|point| CtOption::new(Self { point }, !point.ct_eq(&P::default())))
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        P::from_bytes_unchecked(bytes).map(|point| Self { point })
-    }
 
-    fn to_bytes(&self) -> Self::Repr {
-        self.point.to_bytes()
-    }
+}
+
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 impl<C, P> Mul<NonZeroScalar<C>> for NonIdentity<P>
@@ -147,9 +147,9 @@ where
 {
     type Output = NonIdentity<P>;
 
-    fn mul(self, rhs: NonZeroScalar<C>) -> Self::Output {
-        &self * &rhs
-    }
+    fn mul(self, rhs: NonZeroScalar<C>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<C, P> Mul<&NonZeroScalar<C>> for &NonIdentity<P>
@@ -159,11 +159,11 @@ where
 {
     type Output = NonIdentity<P>;
 
-    fn mul(self, rhs: &NonZeroScalar<C>) -> Self::Output {
-        NonIdentity {
-            point: self.point * *rhs.as_ref(),
-        }
-    }
+    fn mul(self, rhs: &NonZeroScalar<C>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -174,9 +174,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        self.point.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -187,10 +187,10 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        Option::from(Self::new(P::deserialize(deserializer)?))
-            .ok_or_else(|| de::Error::custom("expected non-identity point"))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(test, feature = "dev"))]

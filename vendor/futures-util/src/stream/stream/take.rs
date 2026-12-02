@@ -19,9 +19,9 @@ pin_project! {
 }
 
 impl<St: Stream> Take<St> {
-    pub(super) fn new(stream: St, n: usize) -> Self {
-        Self { stream, remaining: n }
-    }
+    pub(super) fn new(stream: St, n: usize) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(stream, St, ());
 }
@@ -32,46 +32,46 @@ where
 {
     type Item = St::Item;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<St::Item>> {
-        if self.remaining == 0 {
-            Poll::Ready(None)
-        } else {
-            let this = self.project();
-            let next = ready!(this.stream.poll_next(cx));
-            if next.is_some() {
-                *this.remaining -= 1;
-            } else {
-                *this.remaining = 0;
-            }
-            Poll::Ready(next)
-        }
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<St::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.remaining == 0 {
-            return (0, Some(0));
-        }
 
-        let (lower, upper) = self.stream.size_hint();
 
-        let lower = cmp::min(lower, self.remaining);
 
-        let upper = match upper {
-            Some(x) if x < self.remaining => Some(x),
-            _ => Some(self.remaining),
-        };
 
-        (lower, upper)
-    }
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<St> FusedStream for Take<St>
 where
     St: FusedStream,
 {
-    fn is_terminated(&self) -> bool {
-        self.remaining == 0 || self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

@@ -179,9 +179,9 @@ where
     Wrapping<T>: NumOps,
 {
     type FromStrRadixErr = T::FromStrRadixErr;
-    fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-        T::from_str_radix(str, radix).map(Wrapping)
-    }
+    fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -197,22 +197,22 @@ pub struct ParseFloatError {
 }
 
 impl fmt::Display for ParseFloatError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let description = match self.kind {
-            FloatErrorKind::Empty => "cannot parse float from empty string",
-            FloatErrorKind::Invalid => "invalid float literal",
-        };
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        description.fmt(f)
-    }
+
+
+
+
+
+}
 }
 
-fn str_to_ascii_lower_eq_str(a: &str, b: &str) -> bool {
-    a.len() == b.len()
-        && a.bytes().zip(b.bytes()).all(|(a, b)| {
-            let a_to_ascii_lower = a | (((b'A' <= a && a <= b'Z') as u8) << 5);
-            a_to_ascii_lower == b
-        })
+fn str_to_ascii_lower_eq_str(a: &str, b: &str) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 // FIXME: The standard library from_str_radix on floats was deprecated, so we're stuck
@@ -399,15 +399,15 @@ float_trait_impl!(Num for f32 f64);
 ///
 /// **Panics** in debug mode if `!(min <= max)`.
 #[inline]
-pub fn clamp<T: PartialOrd>(input: T, min: T, max: T) -> T {
-    debug_assert!(min <= max, "min must be less than or equal to max");
-    if input < min {
-        min
-    } else if input > max {
-        max
-    } else {
-        input
-    }
+pub fn clamp<T: PartialOrd>(input: T, min: T, max: T) -> T { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// A value bounded by a minimum value
@@ -419,13 +419,13 @@ pub fn clamp<T: PartialOrd>(input: T, min: T, max: T) -> T {
 /// **Panics** in debug mode if `!(min == min)`. (This occurs if `min` is `NAN`.)
 #[inline]
 #[allow(clippy::eq_op)]
-pub fn clamp_min<T: PartialOrd>(input: T, min: T) -> T {
-    debug_assert!(min == min, "min must not be NAN");
-    if input < min {
-        min
-    } else {
-        input
-    }
+pub fn clamp_min<T: PartialOrd>(input: T, min: T) -> T { unreachable!() 
+
+
+
+
+
+
 }
 
 /// A value bounded by a maximum value
@@ -437,13 +437,13 @@ pub fn clamp_min<T: PartialOrd>(input: T, min: T) -> T {
 /// **Panics** in debug mode if `!(max == max)`. (This occurs if `max` is `NAN`.)
 #[inline]
 #[allow(clippy::eq_op)]
-pub fn clamp_max<T: PartialOrd>(input: T, max: T) -> T {
-    debug_assert!(max == max, "max must not be NAN");
-    if input > max {
-        max
-    } else {
-        input
-    }
+pub fn clamp_max<T: PartialOrd>(input: T, max: T) -> T { unreachable!() 
+
+
+
+
+
+
 }
 
 #[test]

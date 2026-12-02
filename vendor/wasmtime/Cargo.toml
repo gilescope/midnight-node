@@ -264,7 +264,7 @@ optional = true
 default-features = false
 
 [dependencies.hashbrown]
-version = "0.15"
+version = "0.17"
 features = ["default-hasher"]
 default-features = false
 

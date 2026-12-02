@@ -54,9 +54,9 @@ tag_enforcement_test!(Pedersen);
 pub type PedersenRandomness = EmbeddedFr;
 
 impl From<PedersenRandomness> for Pedersen {
-    fn from(rand: PedersenRandomness) -> Pedersen {
-        Pedersen(EmbeddedGroupAffine::generator() * rand)
-    }
+    fn from(rand: PedersenRandomness) -> Pedersen { unreachable!() 
+
+}
 }
 
 impl FieldRepr for Pedersen {
@@ -148,30 +148,30 @@ impl From<PureGeneratorPedersen> for Pedersen {
 impl PureGeneratorPedersen {
     /// Returns an instance of the largest representable instance of this type, for use in
     /// estimating fee computations down the line.
-    pub fn largest_representable() -> Self {
-        let m1 = EmbeddedFr::from(0) - 1.into();
-        let p = EmbeddedGroupAffine::generator();
-        PureGeneratorPedersen {
-            commitment: Pedersen(p),
-            target: p,
-            reply: m1,
-        }
-    }
+    pub fn largest_representable() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a new, Fiat-Shamir evidenced Pedersen commitment with no second bases.
     /// Takes `wit`, the preimage of the commitment, and `challenge_pre`,
     /// arbitrary data that is bound in the Fiat-Shamir.
-    pub fn new_from<R: Rng>(rng: &mut R, wit: &PedersenRandomness, challenge_pre: &[u8]) -> Self {
-        let commitment = (*wit).into();
-        let rand: EmbeddedFr = rng.r#gen();
-        let target = EmbeddedGroupAffine::generator() * rand;
-        let reply = rand + Self::challenge(&commitment, &target, challenge_pre) * *wit;
-        PureGeneratorPedersen {
-            commitment,
-            target,
-            reply,
-        }
-    }
+    pub fn new_from<R: Rng>(rng: &mut R, wit: &PedersenRandomness, challenge_pre: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn challenge(
         commitment: &Pedersen,

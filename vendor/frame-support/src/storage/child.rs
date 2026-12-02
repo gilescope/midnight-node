@@ -27,36 +27,36 @@ pub use sp_core::storage::{ChildInfo, ChildType, StateVersion};
 pub use sp_io::{KillStorageResult, MultiRemovalResults};
 
 /// Return the value of the item in storage under `key`, or `None` if there is no explicit entry.
-pub fn get<T: Decode + Sized>(child_info: &ChildInfo, key: &[u8]) -> Option<T> {
-	match child_info.child_type() {
-		ChildType::ParentKeyId => {
-			let storage_key = child_info.storage_key();
-			sp_io::default_child_storage::get(storage_key, key).and_then(|v| {
-				Decode::decode(&mut &v[..]).map(Some).unwrap_or_else(|_| {
-					// TODO #3700: error should be handleable.
-					log::error!(
-						target: "runtime::storage",
-						"Corrupted state in child trie at {:?}/{:?}",
-						storage_key,
-						key,
-					);
-					None
-				})
-			})
-		},
-	}
+pub fn get<T: Decode + Sized>(child_info: &ChildInfo, key: &[u8]) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Return the value of the item in storage under `key`, or the type's default if there is no
 /// explicit entry.
-pub fn get_or_default<T: Decode + Sized + Default>(child_info: &ChildInfo, key: &[u8]) -> T {
-	get(child_info, key).unwrap_or_default()
+pub fn get_or_default<T: Decode + Sized + Default>(child_info: &ChildInfo, key: &[u8]) -> T { unreachable!() 
+
 }
 
 /// Return the value of the item in storage under `key`, or `default_value` if there is no
 /// explicit entry.
-pub fn get_or<T: Decode + Sized>(child_info: &ChildInfo, key: &[u8], default_value: T) -> T {
-	get(child_info, key).unwrap_or(default_value)
+pub fn get_or<T: Decode + Sized>(child_info: &ChildInfo, key: &[u8], default_value: T) -> T { unreachable!() 
+
 }
 
 /// Return the value of the item in storage under `key`, or `default_value()` if there is no
@@ -65,38 +65,38 @@ pub fn get_or_else<T: Decode + Sized, F: FnOnce() -> T>(
 	child_info: &ChildInfo,
 	key: &[u8],
 	default_value: F,
-) -> T {
-	get(child_info, key).unwrap_or_else(default_value)
+) -> T { unreachable!() 
+
 }
 
 /// Put `value` in storage under `key`.
-pub fn put<T: Encode>(child_info: &ChildInfo, key: &[u8], value: &T) {
-	match child_info.child_type() {
-		ChildType::ParentKeyId => value.using_encoded(|slice| {
-			sp_io::default_child_storage::set(child_info.storage_key(), key, slice)
-		}),
-	}
+pub fn put<T: Encode>(child_info: &ChildInfo, key: &[u8], value: &T) { unreachable!() 
+
+
+
+
+
 }
 
 /// Remove `key` from storage, returning its value if it had an explicit entry or `None` otherwise.
-pub fn take<T: Decode + Sized>(child_info: &ChildInfo, key: &[u8]) -> Option<T> {
-	let r = get(child_info, key);
-	if r.is_some() {
-		kill(child_info, key);
-	}
-	r
+pub fn take<T: Decode + Sized>(child_info: &ChildInfo, key: &[u8]) -> Option<T> { unreachable!() 
+
+
+
+
+
 }
 
 /// Remove `key` from storage, returning its value, or, if there was no explicit entry in storage,
 /// the default for its type.
-pub fn take_or_default<T: Codec + Sized + Default>(child_info: &ChildInfo, key: &[u8]) -> T {
-	take(child_info, key).unwrap_or_default()
+pub fn take_or_default<T: Codec + Sized + Default>(child_info: &ChildInfo, key: &[u8]) -> T { unreachable!() 
+
 }
 
 /// Return the value of the item in storage under `key`, or `default_value` if there is no
 /// explicit entry. Ensure there is no explicit entry on return.
-pub fn take_or<T: Codec + Sized>(child_info: &ChildInfo, key: &[u8], default_value: T) -> T {
-	take(child_info, key).unwrap_or(default_value)
+pub fn take_or<T: Codec + Sized>(child_info: &ChildInfo, key: &[u8], default_value: T) -> T { unreachable!() 
+
 }
 
 /// Return the value of the item in storage under `key`, or `default_value()` if there is no
@@ -105,17 +105,17 @@ pub fn take_or_else<T: Codec + Sized, F: FnOnce() -> T>(
 	child_info: &ChildInfo,
 	key: &[u8],
 	default_value: F,
-) -> T {
-	take(child_info, key).unwrap_or_else(default_value)
+) -> T { unreachable!() 
+
 }
 
 /// Check to see if `key` has an explicit entry in storage.
-pub fn exists(child_info: &ChildInfo, key: &[u8]) -> bool {
-	match child_info.child_type() {
-		ChildType::ParentKeyId => {
-			sp_io::default_child_storage::exists(child_info.storage_key(), key)
-		},
-	}
+pub fn exists(child_info: &ChildInfo, key: &[u8]) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 /// Remove all `storage_key` key/values
@@ -138,12 +138,12 @@ pub fn exists(child_info: &ChildInfo, key: &[u8]) -> bool {
 /// Use this function to distribute the deletion of a single child trie across multiple
 /// blocks.
 #[deprecated = "Use `clear_storage` instead"]
-pub fn kill_storage(child_info: &ChildInfo, limit: Option<u32>) -> KillStorageResult {
-	match child_info.child_type() {
-		ChildType::ParentKeyId => {
-			sp_io::default_child_storage::storage_kill(child_info.storage_key(), limit)
-		},
-	}
+pub fn kill_storage(child_info: &ChildInfo, limit: Option<u32>) -> KillStorageResult { unreachable!() 
+
+
+
+
+
 }
 
 /// Partially clear the child storage of each key-value pair.
@@ -182,63 +182,63 @@ pub fn clear_storage(
 	child_info: &ChildInfo,
 	maybe_limit: Option<u32>,
 	_maybe_cursor: Option<&[u8]>,
-) -> MultiRemovalResults {
-	// TODO: Once the network has upgraded to include the new host functions, this code can be
-	// enabled.
-	// sp_io::default_child_storage::storage_kill(prefix, maybe_limit, maybe_cursor)
-	let r = match child_info.child_type() {
-		ChildType::ParentKeyId => {
-			sp_io::default_child_storage::storage_kill(child_info.storage_key(), maybe_limit)
-		},
-	};
-	use sp_io::KillStorageResult::*;
-	let (maybe_cursor, backend) = match r {
-		AllRemoved(db) => (None, db),
-		SomeRemaining(db) => (Some(child_info.storage_key().to_vec()), db),
-	};
-	MultiRemovalResults { maybe_cursor, backend, unique: backend, loops: backend }
+) -> MultiRemovalResults { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Ensure `key` has no explicit entry in storage.
-pub fn kill(child_info: &ChildInfo, key: &[u8]) {
-	match child_info.child_type() {
-		ChildType::ParentKeyId => {
-			sp_io::default_child_storage::clear(child_info.storage_key(), key);
-		},
-	}
+pub fn kill(child_info: &ChildInfo, key: &[u8]) { unreachable!() 
+
+
+
+
+
 }
 
 /// Get a Vec of bytes from storage.
-pub fn get_raw(child_info: &ChildInfo, key: &[u8]) -> Option<Vec<u8>> {
-	match child_info.child_type() {
-		ChildType::ParentKeyId => sp_io::default_child_storage::get(child_info.storage_key(), key),
-	}
+pub fn get_raw(child_info: &ChildInfo, key: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+
+
 }
 
 /// Put a raw byte slice into storage.
-pub fn put_raw(child_info: &ChildInfo, key: &[u8], value: &[u8]) {
-	match child_info.child_type() {
-		ChildType::ParentKeyId => {
-			sp_io::default_child_storage::set(child_info.storage_key(), key, value)
-		},
-	}
+pub fn put_raw(child_info: &ChildInfo, key: &[u8], value: &[u8]) { unreachable!() 
+
+
+
+
+
 }
 
 /// Calculate current child root value.
-pub fn root(child_info: &ChildInfo, version: StateVersion) -> Vec<u8> {
-	match child_info.child_type() {
-		ChildType::ParentKeyId => {
-			sp_io::default_child_storage::root(child_info.storage_key(), version)
-		},
-	}
+pub fn root(child_info: &ChildInfo, version: StateVersion) -> Vec<u8> { unreachable!() 
+
+
+
+
+
 }
 
 /// Return the length in bytes of the value without reading it. `None` if it does not exist.
-pub fn len(child_info: &ChildInfo, key: &[u8]) -> Option<u32> {
-	match child_info.child_type() {
-		ChildType::ParentKeyId => {
-			let mut buffer = [0; 0];
-			sp_io::default_child_storage::read(child_info.storage_key(), key, &mut buffer, 0)
-		},
-	}
+pub fn len(child_info: &ChildInfo, key: &[u8]) -> Option<u32> { unreachable!() 
+
+
+
+
+
+
 }

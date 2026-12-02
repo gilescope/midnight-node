@@ -161,35 +161,35 @@ impl Alphabet {
 }
 
 impl fmt::Debug for Alphabet {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if let Ok(s) = core::str::from_utf8(&self.encode) {
-            f.debug_tuple("Alphabet").field(&s).finish()
-        } else {
-            unreachable!()
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {}
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Error::DuplicateCharacter {
-                character,
-                first,
-                second,
-            } => write!(
-                f,
-                "alphabet contained a duplicate character `{}` at indexes {} and {}",
-                character, first, second,
-            ),
-            Error::NonAsciiCharacter { index } => {
-                write!(f, "alphabet contained a non-ascii character at {}", index)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Force evaluation of the associated constants to make sure they don't error

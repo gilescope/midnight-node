@@ -88,38 +88,38 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        match self {
-            Error::AlignmentMismatch {
-                dst_type,
-                dst_minimum_alignment,
-            } => {
-                write!(
-                    f,
-                    "cannot cast a &[u8] into a &[{}]: the slice's address is not divisible by the minimum alignment ({}) of {}",
-                    dst_type,
-                    dst_minimum_alignment,
-                    dst_type
-                )?;
-            }
-            Error::LengthMismatch {
-                dst_type,
-                src_slice_size,
-                dst_type_size,
-            } => {
-                write!(
-                    f,
-                    "cannot cast a &[u8] into a &[{}]: the size ({}) of the slice is not divisible by the size ({}) of {}",
-                    dst_type,
-                    src_slice_size,
-                    dst_type_size,
-                    dst_type
-                )?;
-            }
-        }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 trait TypeName {
@@ -128,62 +128,62 @@ trait TypeName {
 
 #[cfg(feature = "std")]
 impl StdError for Error {
-    fn description(&self) -> &str {
-        use self::Error::*;
+    fn description(&self) -> &str { unreachable!() 
 
-        match *self {
-            AlignmentMismatch { .. } => "Alignment Mismatch",
-            LengthMismatch { .. } => "Length Mismatch",
-        }
-    }
+
+
+
+
+
+}
 }
 
 fn check_alignment<T, U>(data: &T) -> Result<usize, Error>
 where
     U: TypeName,
     T: AsRef<[u8]> + ?Sized,
-{
-    let alignment = mem::align_of::<U>();
+{ unreachable!() 
 
-    if (data.as_ref().as_ptr() as usize) % alignment != 0 {
-        let err = Error::AlignmentMismatch {
-            dst_type: U::TYPE_NAME,
-            dst_minimum_alignment: alignment,
-        };
-        return Err(err);
-    }
-    Ok(alignment)
+
+
+
+
+
+
+
+
+
 }
 
 fn check_length<T, U>(data: &T) -> Result<usize, Error>
 where
     U: TypeName,
     T: AsRef<[u8]> + ?Sized,
-{
-    let size_out = mem::size_of::<U>();
-    if data.as_ref().len() % size_out != 0 {
-        let err = Error::LengthMismatch {
-            dst_type: U::TYPE_NAME,
-            src_slice_size: data.as_ref().len(),
-            dst_type_size: size_out,
-        };
-        return Err(err);
-    }
-    Ok(size_out)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 fn check_constraints<U>(data: &[u8]) -> Result<usize, Error>
 where
     U: TypeName,
-{
-    if data.is_empty() {
-        return Ok(0);
-    }
+{ unreachable!() 
 
-    check_alignment::<[u8], U>(data)?;
-    let size_out = check_length::<[u8], U>(data)?;
 
-    Ok(data.len() / size_out)
+
+
+
+
+
+
 }
 
 macro_rules! impl_trait(
@@ -390,9 +390,9 @@ pub trait AsSliceOf {
 
 impl<U: AsRef<[u8]> + ?Sized> AsSliceOf for U {
     #[inline]
-    fn as_slice_of<T: FromByteSlice>(&self) -> Result<&[T], Error> {
-        FromByteSlice::from_byte_slice(self)
-    }
+    fn as_slice_of<T: FromByteSlice>(&self) -> Result<&[T], Error> { unreachable!() 
+
+}
 }
 
 /// Trait for converting from a mutable byte slice to a mutable slice of a fundamental, built-in
@@ -420,9 +420,9 @@ pub trait AsMutSliceOf {
 
 impl<U: AsMut<[u8]> + ?Sized> AsMutSliceOf for U {
     #[inline]
-    fn as_mut_slice_of<T: FromByteSlice>(&mut self) -> Result<&mut [T], Error> {
-        FromByteSlice::from_mut_byte_slice(self)
-    }
+    fn as_mut_slice_of<T: FromByteSlice>(&mut self) -> Result<&mut [T], Error> { unreachable!() 
+
+}
 }
 
 /// Trait for converting from an immutable slice of a fundamental, built-in numeric type to an
@@ -521,16 +521,16 @@ impl TypeName for () {
 
 unsafe impl ToByteSlice for () {
     #[inline]
-    fn to_byte_slice<T: AsRef<[()]> + ?Sized>(_: &T) -> &[u8] {
-        &[]
-    }
+    fn to_byte_slice<T: AsRef<[()]> + ?Sized>(_: &T) -> &[u8] { unreachable!() 
+
+}
 }
 
 unsafe impl ToMutByteSlice for () {
     #[inline]
-    fn to_mut_byte_slice<T: AsMut<[()]> + ?Sized>(_: &mut T) -> &mut [u8] {
-        &mut []
-    }
+    fn to_mut_byte_slice<T: AsMut<[()]> + ?Sized>(_: &mut T) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

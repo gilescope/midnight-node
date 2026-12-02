@@ -21,17 +21,17 @@ use crate::mem;
 pub struct ErrorMessage;
 
 impl ErrorMessage {
-    pub fn get(&self) -> Option<&str> {
-        None
-    }
+    pub fn get(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
-fn format_from_bool(zlib_header: bool) -> DataFormat {
-    if zlib_header {
-        DataFormat::Zlib
-    } else {
-        DataFormat::Raw
-    }
+fn format_from_bool(zlib_header: bool) -> DataFormat { unreachable!() 
+
+
+
+
+
 }
 
 pub struct Inflate {
@@ -51,69 +51,69 @@ impl fmt::Debug for Inflate {
 }
 
 impl From<FlushDecompress> for MZFlush {
-    fn from(value: FlushDecompress) -> Self {
-        match value {
-            FlushDecompress::None => Self::None,
-            FlushDecompress::Sync => Self::Sync,
-            FlushDecompress::Finish => Self::Finish,
-        }
-    }
+    fn from(value: FlushDecompress) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl InflateBackend for Inflate {
-    fn make(zlib_header: bool, _window_bits: u8) -> Self {
-        let format = format_from_bool(zlib_header);
+    fn make(zlib_header: bool, _window_bits: u8) -> Self { unreachable!() 
 
-        Inflate {
-            inner: InflateState::new_boxed(format),
-            total_in: 0,
-            total_out: 0,
-        }
-    }
+
+
+
+
+
+
+}
 
     fn decompress(
         &mut self,
         input: &[u8],
         output: &mut [u8],
         flush: FlushDecompress,
-    ) -> Result<Status, DecompressError> {
-        let mz_flush = flush.into();
-        let res = inflate::stream::inflate(&mut self.inner, input, output, mz_flush);
-        self.total_in += res.bytes_consumed as u64;
-        self.total_out += res.bytes_written as u64;
+    ) -> Result<Status, DecompressError> { unreachable!() 
 
-        match res.status {
-            Ok(status) => match status {
-                MZStatus::Ok => Ok(Status::Ok),
-                MZStatus::StreamEnd => Ok(Status::StreamEnd),
-                MZStatus::NeedDict => {
-                    mem::decompress_need_dict(self.inner.decompressor().adler32().unwrap_or(0))
-                }
-            },
-            Err(status) => match status {
-                MZError::Buf => Ok(Status::BufError),
-                _ => mem::decompress_failed(ErrorMessage),
-            },
-        }
-    }
 
-    fn reset(&mut self, zlib_header: bool) {
-        self.inner.reset(format_from_bool(zlib_header));
-        self.total_in = 0;
-        self.total_out = 0;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn reset(&mut self, zlib_header: bool) { unreachable!() 
+
+
+
+}
 }
 
 impl Backend for Inflate {
     #[inline]
-    fn total_in(&self) -> u64 {
-        self.total_in
-    }
+    fn total_in(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn total_out(&self) -> u64 {
-        self.total_out
-    }
+    fn total_out(&self) -> u64 { unreachable!() 
+
+}
 }
 
 pub struct Deflate {
@@ -133,56 +133,56 @@ impl fmt::Debug for Deflate {
 }
 
 impl From<FlushCompress> for MZFlush {
-    fn from(value: FlushCompress) -> Self {
-        match value {
-            FlushCompress::None => Self::None,
-            FlushCompress::Partial | FlushCompress::Sync => Self::Sync,
-            FlushCompress::Full => Self::Full,
-            FlushCompress::Finish => Self::Finish,
-        }
-    }
+    fn from(value: FlushCompress) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl DeflateBackend for Deflate {
-    fn make(level: Compression, zlib_header: bool, _window_bits: u8) -> Self {
-        // Check in case the integer value changes at some point. Unlike the other zlib
-        // implementations, miniz_oxide actually has a compression level 10.
-        debug_assert!(level.level() <= 10);
+    fn make(level: Compression, zlib_header: bool, _window_bits: u8) -> Self { unreachable!() 
 
-        let mut inner: Box<CompressorOxide> = Box::default();
-        let format = format_from_bool(zlib_header);
-        inner.set_format_and_level(format, level.level().try_into().unwrap_or(1));
 
-        Deflate {
-            inner,
-            total_in: 0,
-            total_out: 0,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn compress(
         &mut self,
         input: &[u8],
         output: &mut [u8],
         flush: FlushCompress,
-    ) -> Result<Status, CompressError> {
-        let mz_flush = flush.into();
-        let res = deflate::stream::deflate(&mut self.inner, input, output, mz_flush);
-        self.total_in += res.bytes_consumed as u64;
-        self.total_out += res.bytes_written as u64;
+    ) -> Result<Status, CompressError> { unreachable!() 
 
-        match res.status {
-            Ok(status) => match status {
-                MZStatus::Ok => Ok(Status::Ok),
-                MZStatus::StreamEnd => Ok(Status::StreamEnd),
-                MZStatus::NeedDict => mem::compress_failed(ErrorMessage),
-            },
-            Err(status) => match status {
-                MZError::Buf => Ok(Status::BufError),
-                _ => mem::compress_failed(ErrorMessage),
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn reset(&mut self) { unreachable!() 
 
@@ -193,12 +193,12 @@ impl DeflateBackend for Deflate {
 
 impl Backend for Deflate {
     #[inline]
-    fn total_in(&self) -> u64 {
-        self.total_in
-    }
+    fn total_in(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn total_out(&self) -> u64 {
-        self.total_out
-    }
+    fn total_out(&self) -> u64 { unreachable!() 
+
+}
 }

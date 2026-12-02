@@ -24,32 +24,32 @@ mod impl_crc32fast {
 
     impl Crc {
         /// Create a new CRC.
-        pub fn new() -> Self {
-            Self::default()
-        }
+        pub fn new() -> Self { unreachable!() 
+
+}
 
         /// Returns the current crc32 checksum.
-        pub fn sum(&self) -> u32 {
-            self.hasher.clone().finalize()
-        }
+        pub fn sum(&self) -> u32 { unreachable!() 
+
+}
 
         /// The number of bytes that have been used to calculate the CRC.
         /// This value is only accurate if the amount is lower than 2<sup>32</sup>.
-        pub fn amount(&self) -> u32 {
-            self.amt
-        }
+        pub fn amount(&self) -> u32 { unreachable!() 
+
+}
 
         /// Update the CRC with the bytes in `data`.
-        pub fn update(&mut self, data: &[u8]) {
-            self.amt = self.amt.wrapping_add(data.len() as u32);
-            self.hasher.update(data);
-        }
+        pub fn update(&mut self, data: &[u8]) { unreachable!() 
+
+
+}
 
         /// Reset the CRC.
-        pub fn reset(&mut self) {
-            self.amt = 0;
-            self.hasher.reset();
-        }
+        pub fn reset(&mut self) { unreachable!() 
+
+
+}
 
         /// Combine the CRC with the CRC for the subsequent block of bytes.
         pub fn combine(&mut self, additional_crc: &Self) { unreachable!() 
@@ -122,19 +122,19 @@ pub struct CrcReader<R> {
 
 impl<R: Read> CrcReader<R> {
     /// Create a new `CrcReader`.
-    pub fn new(r: R) -> CrcReader<R> {
-        CrcReader {
-            inner: r,
-            crc: Crc::new(),
-        }
-    }
+    pub fn new(r: R) -> CrcReader<R> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R> CrcReader<R> {
     /// Get the Crc for this `CrcReader`.
-    pub fn crc(&self) -> &Crc {
-        &self.crc
-    }
+    pub fn crc(&self) -> &Crc { unreachable!() 
+
+}
 
     /// Get the reader that is wrapped by this `CrcReader`.
     pub fn into_inner(self) -> R { unreachable!() 
@@ -147,22 +147,22 @@ impl<R> CrcReader<R> {
 }
 
     /// Get a mutable reference to the reader that is wrapped by this `CrcReader`.
-    pub fn get_mut(&mut self) -> &mut R {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Reset the Crc in this `CrcReader`.
-    pub fn reset(&mut self) {
-        self.crc.reset();
-    }
+    pub fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 impl<R: Read> Read for CrcReader<R> {
-    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> {
-        let amt = self.inner.read(into)?;
-        self.crc.update(&into[..amt]);
-        Ok(amt)
-    }
+    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 }
 
 impl<R: BufRead> BufRead for CrcReader<R> {

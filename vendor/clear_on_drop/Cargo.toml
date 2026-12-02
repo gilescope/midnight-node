@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "clear_on_drop"
 version = "0.2.5"
 authors = ["Cesar Eduardo Barros <cesarb@cesarb.eti.br>"]
-build = "build.rs"
 description = "Helpers for clearing sensitive data on the stack and heap"
 documentation = "https://docs.rs/clear_on_drop"
 readme = "README.md"
@@ -49,3 +48,6 @@ version = "1.0"
 [features]
 nightly = ["no_cc"]
 no_cc = []
+
+[lib]
+path = "src/lib.rs"

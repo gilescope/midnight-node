@@ -114,8 +114,8 @@ const SIGMA: [[u8; 16]; 12] = [
 /// let hash = blake2b(b"foo");
 /// assert_eq!(expected, &hash.to_hex());
 /// ```
-pub fn blake2b(input: &[u8]) -> Hash {
-    Params::new().hash(input)
+pub fn blake2b(input: &[u8]) -> Hash { unreachable!() 
+
 }
 
 /// A parameter builder that exposes all the non-default BLAKE2 features.
@@ -259,12 +259,12 @@ impl Params {
     /// At most `SALTBYTES` (16). Shorter salts are padded with null bytes. An empty salt is
     /// equivalent to having no salt at all.
     #[inline]
-    pub fn salt(&mut self, salt: &[u8]) -> &mut Self {
-        assert!(salt.len() <= SALTBYTES, "Bad salt length: {}", salt.len());
-        self.salt = [0; SALTBYTES];
-        self.salt[..salt.len()].copy_from_slice(salt);
-        self
-    }
+    pub fn salt(&mut self, salt: &[u8]) -> &mut Self { unreachable!() 
+
+
+
+
+}
 
     /// At most `PERSONALBYTES` (16). Shorter personalizations are padded with null bytes. An empty
     /// personalization is equivalent to having no personalization at all.
@@ -282,46 +282,46 @@ impl Params {
 
     /// From 0 (meaning unlimited) to 255. The default is 1 (meaning sequential).
     #[inline]
-    pub fn fanout(&mut self, fanout: u8) -> &mut Self {
-        self.fanout = fanout;
-        self
-    }
+    pub fn fanout(&mut self, fanout: u8) -> &mut Self { unreachable!() 
+
+
+}
 
     /// From 0 (meaning BLAKE2X B2 hashes), through 1 (the default, meaning sequential) to 255 (meaning unlimited).
     #[inline]
-    pub fn max_depth(&mut self, depth: u8) -> &mut Self {
-        self.max_depth = depth;
-        self
-    }
+    pub fn max_depth(&mut self, depth: u8) -> &mut Self { unreachable!() 
+
+
+}
 
     /// From 0 (the default, meaning unlimited or sequential) to `2^32 - 1`.
     #[inline]
-    pub fn max_leaf_length(&mut self, length: u32) -> &mut Self {
-        self.max_leaf_length = length;
-        self
-    }
+    pub fn max_leaf_length(&mut self, length: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     /// From 0 (the default, meaning first, leftmost, leaf, or sequential) to `2^64 - 1`.
     #[inline]
-    pub fn node_offset(&mut self, offset: u64) -> &mut Self {
-        self.node_offset = offset;
-        self
-    }
+    pub fn node_offset(&mut self, offset: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// From 0 (the default, meaning leaf or sequential) to 255.
     #[inline]
-    pub fn node_depth(&mut self, depth: u8) -> &mut Self {
-        self.node_depth = depth;
-        self
-    }
+    pub fn node_depth(&mut self, depth: u8) -> &mut Self { unreachable!() 
+
+
+}
 
     /// From 0 (the default, meaning sequential) to `OUTBYTES` (64).
     #[inline]
-    pub fn inner_hash_length(&mut self, length: usize) -> &mut Self {
-        assert!(length <= OUTBYTES, "Bad inner hash length: {}", length);
-        self.inner_hash_length = length as u8;
-        self
-    }
+    pub fn inner_hash_length(&mut self, length: usize) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Indicates the rightmost node in a row. This can also be changed on the
     /// `State` object, potentially after hashing has begun. See
@@ -329,43 +329,43 @@ impl Params {
     ///
     /// [`State::set_last_node`]: struct.State.html#method.set_last_node
     #[inline]
-    pub fn last_node(&mut self, last_node: bool) -> &mut Self {
-        self.last_node = if last_node {
-            guts::LastNode::Yes
-        } else {
-            guts::LastNode::No
-        };
-        self
-    }
+    pub fn last_node(&mut self, last_node: bool) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Default for Params {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Params {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "Params {{ hash_length: {}, key_length: {}, salt: {:?}, personal: {:?}, fanout: {}, \
-             max_depth: {}, max_leaf_length: {}, node_offset: {}, node_depth: {}, \
-             inner_hash_length: {}, last_node: {} }}",
-            self.hash_length,
-            // NB: Don't print the key itself. Debug shouldn't leak secrets.
-            self.key_length,
-            &self.salt,
-            &self.personal,
-            self.fanout,
-            self.max_depth,
-            self.max_leaf_length,
-            self.node_offset,
-            self.node_depth,
-            self.inner_hash_length,
-            self.last_node.yes(),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An incremental hasher for BLAKE2b.
@@ -399,9 +399,9 @@ pub struct State {
 
 impl State {
     /// Equivalent to `State::default()` or `Params::default().to_state()`.
-    pub fn new() -> Self {
-        Self::with_params(&Params::default())
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     fn with_params(params: &Params) -> Self {
         let mut state = Self {
@@ -503,26 +503,26 @@ impl State {
     ///
     /// [`Params::last_node`]: struct.Params.html#method.last_node
     /// [the BLAKE2 spec]: https://blake2.net/blake2.pdf
-    pub fn set_last_node(&mut self, last_node: bool) -> &mut Self {
-        self.last_node = if last_node {
-            guts::LastNode::Yes
-        } else {
-            guts::LastNode::No
-        };
-        self
-    }
+    pub fn set_last_node(&mut self, last_node: bool) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the total number of bytes input so far.
     ///
     /// Note that `count` doesn't include the bytes of the key block, if any.
     /// It's exactly the total number of input bytes fed to `update`.
-    pub fn count(&self) -> Count {
-        let mut ret = self.count.wrapping_add(self.buflen as Count);
-        if self.is_keyed {
-            ret -= BLOCKBYTES as Count;
-        }
-        ret
-    }
+    pub fn count(&self) -> Count { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[inline(always)]
@@ -545,33 +545,33 @@ fn state_words_to_bytes(state_words: &[Word; 8]) -> [u8; OUTBYTES] {
 
 #[cfg(feature = "std")]
 impl std::io::Write for State {
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        self.update(buf);
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> std::io::Result<()> {
-        Ok(())
-    }
+
+}
+
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for State {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        // NB: Don't print the words. Leaking them would allow length extension.
-        write!(
-            f,
-            "State {{ count: {}, hash_length: {}, last_node: {} }}",
-            self.count(),
-            self.hash_length,
-            self.last_node.yes(),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for State {
-    fn default() -> Self {
-        Self::with_params(&Params::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 type HexString = arrayvec::ArrayString<{ 2 * OUTBYTES }>;
@@ -601,62 +601,62 @@ impl Hash {
 
     /// Convert the hash to a lowercase hexadecimal
     /// [`ArrayString`](https://docs.rs/arrayvec/0.7/arrayvec/struct.ArrayString.html).
-    pub fn to_hex(&self) -> HexString {
-        bytes_to_hex(self.as_bytes())
-    }
+    pub fn to_hex(&self) -> HexString { unreachable!() 
+
+}
 }
 
-fn bytes_to_hex(bytes: &[u8]) -> HexString {
-    let mut s = arrayvec::ArrayString::new();
-    let table = b"0123456789abcdef";
-    for &b in bytes {
-        s.push(table[(b >> 4) as usize] as char);
-        s.push(table[(b & 0xf) as usize] as char);
-    }
-    s
+fn bytes_to_hex(bytes: &[u8]) -> HexString { unreachable!() 
+
+
+
+
+
+
+
 }
 
 impl From<[u8; OUTBYTES]> for Hash {
-    fn from(bytes: [u8; OUTBYTES]) -> Self {
-        Self {
-            bytes,
-            len: OUTBYTES as u8,
-        }
-    }
+    fn from(bytes: [u8; OUTBYTES]) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<&[u8; OUTBYTES]> for Hash {
-    fn from(bytes: &[u8; OUTBYTES]) -> Self {
-        Self::from(*bytes)
-    }
+    fn from(bytes: &[u8; OUTBYTES]) -> Self { unreachable!() 
+
+}
 }
 
 /// This implementation is constant time, if the two hashes are the same length.
 impl PartialEq for Hash {
-    fn eq(&self, other: &Hash) -> bool {
-        constant_time_eq::constant_time_eq(&self.as_bytes(), &other.as_bytes())
-    }
+    fn eq(&self, other: &Hash) -> bool { unreachable!() 
+
+}
 }
 
 /// This implementation is constant time, if the slice is the same length as the hash.
 impl PartialEq<[u8]> for Hash {
-    fn eq(&self, other: &[u8]) -> bool {
-        constant_time_eq::constant_time_eq(&self.as_bytes(), other)
-    }
+    fn eq(&self, other: &[u8]) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Hash {}
 
 impl AsRef<[u8]> for Hash {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Hash {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Hash(0x{})", self.to_hex())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Paint a byte pattern that won't repeat, so that we don't accidentally miss
@@ -679,11 +679,11 @@ fn paint_test_input(buf: &mut [u8]) {
 pub mod benchmarks {
     use super::*;
 
-    pub fn force_portable(params: &mut Params) {
-        params.implementation = guts::Implementation::portable();
-    }
+    pub fn force_portable(params: &mut Params) { unreachable!() 
 
-    pub fn force_portable_blake2bp(params: &mut blake2bp::Params) {
-        blake2bp::force_portable(params);
-    }
+}
+
+    pub fn force_portable_blake2bp(params: &mut blake2bp::Params) { unreachable!() 
+
+}
 }

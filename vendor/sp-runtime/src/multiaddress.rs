@@ -44,23 +44,23 @@ where
 	AccountId: std::fmt::Debug,
 	AccountIndex: std::fmt::Debug,
 {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		use sp_core::hexdisplay::HexDisplay;
-		match self {
-			Self::Raw(inner) => write!(f, "MultiAddress::Raw({})", HexDisplay::from(inner)),
-			Self::Address32(inner) => {
-				write!(f, "MultiAddress::Address32({})", HexDisplay::from(inner))
-			},
-			Self::Address20(inner) => {
-				write!(f, "MultiAddress::Address20({})", HexDisplay::from(inner))
-			},
-			_ => write!(f, "{:?}", self),
-		}
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<AccountId, AccountIndex> From<AccountId> for MultiAddress<AccountId, AccountIndex> {
-	fn from(a: AccountId) -> Self {
-		Self::Id(a)
-	}
+	fn from(a: AccountId) -> Self { unreachable!() 
+
+}
 }

@@ -31,33 +31,33 @@ pub fn modulus<F: PrimeField>() -> BigUint {
 }
 
 /// Returns a quadratic non-residue of the given field.
-pub fn qnr<F: PrimeField>() -> F {
-    debug_assert!(bool::from(F::MULTIPLICATIVE_GENERATOR.sqrt().is_none()));
-    F::MULTIPLICATIVE_GENERATOR
+pub fn qnr<F: PrimeField>() -> F { unreachable!() 
+
+
 }
 
-pub fn big_to_fe<F: PrimeField>(e: BigUint) -> F {
-    let modulus = modulus::<F>();
-    let e = e % modulus;
-    F::from_str_vartime(&e.to_str_radix(10)[..]).unwrap()
+pub fn big_to_fe<F: PrimeField>(e: BigUint) -> F { unreachable!() 
+
+
+
 }
 
-pub fn fe_to_big<F: PrimeField>(fe: F) -> BigUint {
-    BigUint::from_bytes_le(fe.to_repr().as_ref())
-}
+pub fn fe_to_big<F: PrimeField>(fe: F) -> BigUint { unreachable!() 
 
-/// Panics if the conversion is not possible.
-pub fn fe_to_u32<F: PrimeField>(fe: F) -> u32 {
-    let u32_digits = fe_to_big(fe).to_u32_digits();
-    assert!(u32_digits.len() <= 1);
-    u32_digits.first().cloned().unwrap_or(0)
 }
 
 /// Panics if the conversion is not possible.
-pub fn fe_to_u64<F: PrimeField>(fe: F) -> u64 {
-    let u64_digits = fe_to_big(fe).to_u64_digits();
-    assert!(u64_digits.len() <= 1);
-    u64_digits.first().cloned().unwrap_or(0)
+pub fn fe_to_u32<F: PrimeField>(fe: F) -> u32 { unreachable!() 
+
+
+
+}
+
+/// Panics if the conversion is not possible.
+pub fn fe_to_u64<F: PrimeField>(fe: F) -> u64 { unreachable!() 
+
+
+
 }
 
 
@@ -68,12 +68,12 @@ pub fn fe_to_u64<F: PrimeField>(fe: F) -> u64 {
 
 
 
-pub fn u32_to_fe<F: PrimeField>(x: u32) -> F {
-    F::from(x as u64)
+pub fn u32_to_fe<F: PrimeField>(x: u32) -> F { unreachable!() 
+
 }
 
-pub fn u64_to_fe<F: PrimeField>(x: u64) -> F {
-    F::from(x)
+pub fn u64_to_fe<F: PrimeField>(x: u64) -> F { unreachable!() 
+
 }
 
 pub fn u128_to_fe<F: PrimeField>(x: u128) -> F {
@@ -121,14 +121,14 @@ pub fn fe_to_bigint<F: PrimeField>(value: &F) -> BI {
 /// # Panics
 ///
 /// If `value` does not fit in `nb_bits` bits when such argument is provided.
-pub fn fe_to_le_bits<F: PrimeField>(value: &F, nb_bits: Option<usize>) -> Vec<bool> {
-    let big = fe_to_big(*value);
-    let mut bits: Vec<bool> = (0..big.bits()).map(|i| big.bit(i)).collect();
-    if let Some(n) = nb_bits {
-        assert!(n >= bits.len());
-        bits.resize(n, false);
-    }
-    bits
+pub fn fe_to_le_bits<F: PrimeField>(value: &F, nb_bits: Option<usize>) -> Vec<bool> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 

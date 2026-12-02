@@ -23,38 +23,38 @@ impl_pretty_debug!(Signature);
 
 #[cfg(feature = "serde")]
 impl serde::Serialize for Signature {
-    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        if s.is_human_readable() {
-            s.collect_str(self)
-        } else {
-            s.serialize_bytes(&self[..])
-        }
-    }
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<'de> serde::Deserialize<'de> for Signature {
-    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        if d.is_human_readable() {
-            d.deserialize_str(super::serde_util::FromStrVisitor::new(
-                "a hex string representing 64 byte schnorr signature",
-            ))
-        } else {
-            d.deserialize_bytes(super::serde_util::BytesVisitor::new(
-                "raw 64 bytes schnorr signature",
-                Signature::from_slice,
-            ))
-        }
-    }
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::LowerHex for Signature {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        for ch in &self.0[..] {
-            write!(f, "{:02x}", ch)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for Signature {
@@ -63,13 +63,13 @@ impl fmt::Display for Signature {
 
 impl str::FromStr for Signature {
     type Err = Error;
-    fn from_str(s: &str) -> Result<Signature, Error> {
-        let mut res = [0u8; constants::SCHNORR_SIGNATURE_SIZE];
-        match from_hex(s, &mut res) {
-            Ok(constants::SCHNORR_SIGNATURE_SIZE) => Ok(Signature::from_byte_array(res)),
-            _ => Err(Error::InvalidSignature),
-        }
-    }
+    fn from_str(s: &str) -> Result<Signature, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Signature {
@@ -80,16 +80,16 @@ impl Signature {
     /// Creates a `Signature` directly from a slice.
     #[deprecated(since = "TBD", note = "Use `from_byte_array` instead.")]
     #[inline]
-    pub fn from_slice(data: &[u8]) -> Result<Signature, Error> {
-        match data.len() {
-            constants::SCHNORR_SIGNATURE_SIZE => {
-                let mut ret = [0u8; constants::SCHNORR_SIGNATURE_SIZE];
-                ret[..].copy_from_slice(data);
-                Ok(Signature(ret))
-            }
-            _ => Err(Error::InvalidSignature),
-        }
-    }
+    pub fn from_slice(data: &[u8]) -> Result<Signature, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns a signature as a byte array.
     #[deprecated(since = "0.30.0", note = "Use `to_byte_array` instead.")]
@@ -106,9 +106,9 @@ impl Signature {
     /// Verifies a schnorr signature for `msg` using `pk` and the global [`SECP256K1`] context.
     #[inline]
     #[cfg(feature = "global-context")]
-    pub fn verify(&self, msg: &[u8], pk: &XOnlyPublicKey) -> Result<(), Error> {
-        SECP256K1.verify_schnorr(self, msg, pk)
-    }
+    pub fn verify(&self, msg: &[u8], pk: &XOnlyPublicKey) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<C: Signing> Secp256k1<C> {
@@ -117,37 +117,37 @@ impl<C: Signing> Secp256k1<C> {
         msg: &[u8],
         keypair: &Keypair,
         nonce_data: *const ffi::types::c_uchar,
-    ) -> Signature {
-        unsafe {
-            let mut sig = [0u8; constants::SCHNORR_SIGNATURE_SIZE];
-            let extra = SchnorrSigExtraParams::new(None, nonce_data.cast());
-            assert_eq!(
-                1,
-                ffi::secp256k1_schnorrsig_sign_custom(
-                    self.ctx.as_ptr(),
-                    sig.as_mut_c_ptr(),
-                    msg.as_c_ptr(),
-                    msg.len(),
-                    keypair.as_c_ptr(),
-                    &extra,
-                )
-            );
+    ) -> Signature { unreachable!() 
 
-            Signature(sig)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a schnorr signature internally using the [`rand::rngs::ThreadRng`] random number
     /// generator to generate the auxiliary random data.
     #[cfg(all(feature = "rand", feature = "std"))]
-    pub fn sign_schnorr(&self, msg: &[u8], keypair: &Keypair) -> Signature {
-        self.sign_schnorr_with_rng(msg, keypair, &mut rand::thread_rng())
-    }
+    pub fn sign_schnorr(&self, msg: &[u8], keypair: &Keypair) -> Signature { unreachable!() 
+
+}
 
     /// Creates a schnorr signature without using any auxiliary random data.
-    pub fn sign_schnorr_no_aux_rand(&self, msg: &[u8], keypair: &Keypair) -> Signature {
-        self.sign_schnorr_helper(msg, keypair, ptr::null())
-    }
+    pub fn sign_schnorr_no_aux_rand(&self, msg: &[u8], keypair: &Keypair) -> Signature { unreachable!() 
+
+}
 
     /// Creates a schnorr signature using the given auxiliary random data.
     pub fn sign_schnorr_with_aux_rand(
@@ -155,9 +155,9 @@ impl<C: Signing> Secp256k1<C> {
         msg: &[u8],
         keypair: &Keypair,
         aux_rand: &[u8; 32],
-    ) -> Signature {
-        self.sign_schnorr_helper(msg, keypair, aux_rand.as_c_ptr() as *const ffi::types::c_uchar)
-    }
+    ) -> Signature { unreachable!() 
+
+}
 
     /// Creates a schnorr signature using the given random number generator to
     /// generate the auxiliary random data.
@@ -167,11 +167,11 @@ impl<C: Signing> Secp256k1<C> {
         msg: &[u8],
         keypair: &Keypair,
         rng: &mut R,
-    ) -> Signature {
-        let mut aux = [0u8; 32];
-        rng.fill_bytes(&mut aux);
-        self.sign_schnorr_helper(msg, keypair, aux.as_c_ptr() as *const ffi::types::c_uchar)
-    }
+    ) -> Signature { unreachable!() 
+
+
+
+}
 }
 
 impl<C: Verification> Secp256k1<C> {
@@ -181,23 +181,23 @@ impl<C: Verification> Secp256k1<C> {
         sig: &Signature,
         msg: &[u8],
         pubkey: &XOnlyPublicKey,
-    ) -> Result<(), Error> {
-        unsafe {
-            let ret = ffi::secp256k1_schnorrsig_verify(
-                self.ctx.as_ptr(),
-                sig.as_c_ptr(),
-                msg.as_c_ptr(),
-                msg.len(),
-                pubkey.as_c_ptr(),
-            );
+    ) -> Result<(), Error> { unreachable!() 
 
-            if ret == 1 {
-                Ok(())
-            } else {
-                Err(Error::IncorrectSignature)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

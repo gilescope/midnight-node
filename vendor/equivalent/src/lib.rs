@@ -107,7 +107,7 @@ where
     K: Borrow<Q>,
 {
     #[inline]
-    fn compare(&self, key: &K) -> Ordering {
-        Ord::cmp(self, key.borrow())
-    }
+    fn compare(&self, key: &K) -> Ordering { unreachable!() 
+
+}
 }

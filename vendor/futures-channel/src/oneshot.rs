@@ -151,39 +151,39 @@ impl<T> Inner<T> {
         }
     }
 
-    fn poll_canceled(&self, cx: &mut Context<'_>) -> Poll<()> {
-        // Fast path up first, just read the flag and see if our other half is
-        // gone. This flag is set both in our destructor and the oneshot
-        // destructor, but our destructor hasn't run yet so if it's set then the
-        // oneshot is gone.
-        if self.complete.load(SeqCst) {
-            return Poll::Ready(());
-        }
+    fn poll_canceled(&self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-        // If our other half is not gone then we need to park our current task
-        // and move it into the `tx_task` slot to get notified when it's
-        // actually gone.
-        //
-        // If `try_lock` fails, then the `Receiver` is in the process of using
-        // it, so we can deduce that it's now in the process of going away and
-        // hence we're canceled. If it succeeds then we just store our handle.
-        //
-        // Crucially we then check `complete` *again* before we return.
-        // While we were storing our handle inside `tx_task` the
-        // `Receiver` may have been dropped. The first thing it does is set the
-        // flag, and if it fails to acquire the lock it assumes that we'll see
-        // the flag later on. So... we then try to see the flag later on!
-        let handle = cx.waker().clone();
-        match self.tx_task.try_lock() {
-            Some(mut p) => *p = Some(handle),
-            None => return Poll::Ready(()),
-        }
-        if self.complete.load(SeqCst) {
-            Poll::Ready(())
-        } else {
-            Poll::Pending
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn is_canceled(&self) -> bool {
         self.complete.load(SeqCst)
@@ -226,32 +226,32 @@ impl<T> Inner<T> {
         }
     }
 
-    fn close_rx(&self) {
-        // Flag our completion and then attempt to wake up the sender if it's
-        // blocked. See comments in `drop` below for more info
-        self.complete.store(true, SeqCst);
-        if let Some(mut handle) = self.tx_task.try_lock() {
-            if let Some(task) = handle.take() {
-                drop(handle);
-                task.wake()
-            }
-        }
-    }
+    fn close_rx(&self) { unreachable!() 
 
-    fn try_recv(&self) -> Result<Option<T>, Canceled> {
-        // If we're complete, either `::close_rx` or `::drop_tx` was called.
-        // We can assume a successful send if data is present.
-        if self.complete.load(SeqCst) {
-            if let Some(mut slot) = self.data.try_lock() {
-                if let Some(data) = slot.take() {
-                    return Ok(Some(data));
-                }
-            }
-            Err(Canceled)
-        } else {
-            Ok(None)
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn try_recv(&self) -> Result<Option<T>, Canceled> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn recv(&self, cx: &mut Context<'_>) -> Poll<Result<T, Canceled>> {
         // Check to see if some data has arrived. If it hasn't then we need to
@@ -354,18 +354,18 @@ impl<T> Sender<T> {
     /// alive and may be able to receive a message if sent. The current task,
     /// however, is scheduled to receive a notification if the corresponding
     /// `Receiver` goes away.
-    pub fn poll_canceled(&mut self, cx: &mut Context<'_>) -> Poll<()> {
-        self.inner.poll_canceled(cx)
-    }
+    pub fn poll_canceled(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
+
+}
 
     /// Creates a future that resolves when this `Sender`'s corresponding
     /// [`Receiver`] half has hung up.
     ///
     /// This is a utility wrapping [`poll_canceled`](Sender::poll_canceled)
     /// to expose a [`Future`].
-    pub fn cancellation(&mut self) -> Cancellation<'_, T> {
-        Cancellation { inner: self }
-    }
+    pub fn cancellation(&mut self) -> Cancellation<'_, T> { unreachable!() 
+
+}
 
     /// Tests to see whether this `Sender`'s corresponding `Receiver`
     /// has been dropped.
@@ -379,9 +379,9 @@ impl<T> Sender<T> {
 
     /// Tests to see whether this `Sender` is connected to the given `Receiver`. That is, whether
     /// they were created by the same call to `channel`.
-    pub fn is_connected_to(&self, receiver: &Receiver<T>) -> bool {
-        Arc::ptr_eq(&self.inner, &receiver.inner)
-    }
+    pub fn is_connected_to(&self, receiver: &Receiver<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Drop for Sender<T> {
@@ -391,9 +391,9 @@ impl<T> Drop for Sender<T> {
 }
 
 impl<T> fmt::Debug for Sender<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Sender").field("complete", &self.inner.complete).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A future that resolves when the receiving end of a channel has hung up.
@@ -408,9 +408,9 @@ pub struct Cancellation<'a, T> {
 impl<T> Future for Cancellation<'_, T> {
     type Output = ();
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
-        self.inner.poll_canceled(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
+
+}
 }
 
 /// Error returned from a [`Receiver`] when the corresponding [`Sender`] is
@@ -435,9 +435,9 @@ impl<T> Receiver<T> {
     /// guaranteed to fail. After calling this method, you can use
     /// [`Receiver::poll`](core::future::Future::poll) to determine whether a
     /// message had previously been sent.
-    pub fn close(&mut self) {
-        self.inner.close_rx()
-    }
+    pub fn close(&mut self) { unreachable!() 
+
+}
 
     /// Attempts to receive a message outside of the context of a task.
     ///
@@ -447,9 +447,9 @@ impl<T> Receiver<T> {
     /// date) unless [`close`](Receiver::close) has been called first.
     ///
     /// Returns an error if the sender was dropped.
-    pub fn try_recv(&mut self) -> Result<Option<T>, Canceled> {
-        self.inner.try_recv()
-    }
+    pub fn try_recv(&mut self) -> Result<Option<T>, Canceled> { unreachable!() 
+
+}
 }
 
 impl<T> Future for Receiver<T> {
@@ -461,18 +461,18 @@ impl<T> Future for Receiver<T> {
 }
 
 impl<T> FusedFuture for Receiver<T> {
-    fn is_terminated(&self) -> bool {
-        if self.inner.complete.load(SeqCst) {
-            if let Some(slot) = self.inner.data.try_lock() {
-                if slot.is_some() {
-                    return false;
-                }
-            }
-            true
-        } else {
-            false
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Drop for Receiver<T> {
@@ -482,7 +482,7 @@ impl<T> Drop for Receiver<T> {
 }
 
 impl<T> fmt::Debug for Receiver<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Receiver").field("complete", &self.inner.complete).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

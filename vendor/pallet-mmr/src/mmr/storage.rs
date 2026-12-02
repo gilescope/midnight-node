@@ -61,13 +61,13 @@ impl OffchainStorage {
 	}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn set<T: Config<I>, I: 'static>(key: &[u8], value: &[u8]) {
-		if crate::pallet::UseLocalStorage::<T, I>::get() {
-			offchain::local_storage_set(StorageKind::PERSISTENT, key, value);
-		} else {
-			offchain_index::set(key, value);
-		}
-	}
+	fn set<T: Config<I>, I: 'static>(key: &[u8], value: &[u8]) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A storage layer for MMR.
@@ -126,9 +126,9 @@ where
 	I: 'static,
 	L: FullLeaf + Decode,
 {
-	fn append(&mut self, _: NodeIndex, _: Vec<NodeOf<T, I, L>>) -> mmr_lib::Result<()> {
-		panic!("MMR must not be altered in the off-chain context.")
-	}
+	fn append(&mut self, _: NodeIndex, _: Vec<NodeOf<T, I, L>>) -> mmr_lib::Result<()> { unreachable!() 
+
+}
 }
 
 impl<T, I, L> mmr_lib::MMRStoreReadOps<NodeOf<T, I, L>> for Storage<RuntimeStorage, T, I, L>

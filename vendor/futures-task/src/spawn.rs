@@ -21,9 +21,9 @@ pub trait Spawn {
     /// Likewise, an `Err` return means that `spawn` is likely, but
     /// not guaranteed, to yield an error.
     #[inline]
-    fn status(&self) -> Result<(), SpawnError> {
-        Ok(())
-    }
+    fn status(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
 }
 
 /// The `LocalSpawn` is similar to [`Spawn`], but allows spawning futures
@@ -46,9 +46,9 @@ pub trait LocalSpawn {
     /// Likewise, an `Err` return means that `spawn` is likely, but
     /// not guaranteed, to yield an error.
     #[inline]
-    fn status_local(&self) -> Result<(), SpawnError> {
-        Ok(())
-    }
+    fn status_local(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
 }
 
 /// An error that occurred during spawning.
@@ -73,54 +73,54 @@ impl std::error::Error for SpawnError {}
 
 impl SpawnError {
     /// Spawning failed because the executor has been shut down.
-    pub fn shutdown() -> Self {
-        Self { _priv: () }
-    }
+    pub fn shutdown() -> Self { unreachable!() 
+
+}
 
     /// Check whether spawning failed to the executor being shut down.
-    pub fn is_shutdown(&self) -> bool {
-        true
-    }
+    pub fn is_shutdown(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Sp: ?Sized + Spawn> Spawn for &Sp {
-    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> {
-        Sp::spawn_obj(self, future)
-    }
+    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-    fn status(&self) -> Result<(), SpawnError> {
-        Sp::status(self)
-    }
+}
+
+    fn status(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
 }
 
 impl<Sp: ?Sized + Spawn> Spawn for &mut Sp {
-    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> {
-        Sp::spawn_obj(self, future)
-    }
+    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-    fn status(&self) -> Result<(), SpawnError> {
-        Sp::status(self)
-    }
+}
+
+    fn status(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
 }
 
 impl<Sp: ?Sized + LocalSpawn> LocalSpawn for &Sp {
-    fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> {
-        Sp::spawn_local_obj(self, future)
-    }
+    fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-    fn status_local(&self) -> Result<(), SpawnError> {
-        Sp::status_local(self)
-    }
+}
+
+    fn status_local(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
 }
 
 impl<Sp: ?Sized + LocalSpawn> LocalSpawn for &mut Sp {
-    fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> {
-        Sp::spawn_local_obj(self, future)
-    }
+    fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-    fn status_local(&self) -> Result<(), SpawnError> {
-        Sp::status_local(self)
-    }
+}
+
+    fn status_local(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -129,43 +129,43 @@ mod if_alloc {
     use alloc::{boxed::Box, rc::Rc};
 
     impl<Sp: ?Sized + Spawn> Spawn for Box<Sp> {
-        fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> {
-            (**self).spawn_obj(future)
-        }
+        fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-        fn status(&self) -> Result<(), SpawnError> {
-            (**self).status()
-        }
+}
+
+        fn status(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
     }
 
     impl<Sp: ?Sized + LocalSpawn> LocalSpawn for Box<Sp> {
-        fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> {
-            (**self).spawn_local_obj(future)
-        }
+        fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-        fn status_local(&self) -> Result<(), SpawnError> {
-            (**self).status_local()
-        }
+}
+
+        fn status_local(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
     }
 
     impl<Sp: ?Sized + Spawn> Spawn for Rc<Sp> {
-        fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> {
-            (**self).spawn_obj(future)
-        }
+        fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-        fn status(&self) -> Result<(), SpawnError> {
-            (**self).status()
-        }
+}
+
+        fn status(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
     }
 
     impl<Sp: ?Sized + LocalSpawn> LocalSpawn for Rc<Sp> {
-        fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> {
-            (**self).spawn_local_obj(future)
-        }
+        fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-        fn status_local(&self) -> Result<(), SpawnError> {
-            (**self).status_local()
-        }
+}
+
+        fn status_local(&self) -> Result<(), SpawnError> { unreachable!() 
+
+}
     }
 
     #[cfg_attr(target_os = "none", cfg(target_has_atomic = "ptr"))]

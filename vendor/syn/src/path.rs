@@ -147,9 +147,9 @@ ast_enum! {
 }
 
 impl Default for PathArguments {
-    fn default() -> Self {
-        PathArguments::None
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl PathArguments {
@@ -720,9 +720,9 @@ pub(crate) mod printing {
     impl Copy for PathStyle {}
 
     impl Clone for PathStyle {
-        fn clone(&self) -> Self {
-            *self
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "printing")))]
@@ -949,17 +949,17 @@ pub(crate) mod printing {
     #[cfg(feature = "parsing")]
     #[cfg_attr(docsrs, doc(cfg(all(feature = "parsing", feature = "printing"))))]
     impl Spanned for QSelf {
-        fn span(&self) -> Span {
-            struct QSelfDelimiters<'a>(&'a QSelf);
+        fn span(&self) -> Span { unreachable!() 
 
-            impl<'a> ToTokens for QSelfDelimiters<'a> {
-                fn to_tokens(&self, tokens: &mut TokenStream) {
-                    self.0.lt_token.to_tokens(tokens);
-                    self.0.gt_token.to_tokens(tokens);
-                }
-            }
 
-            QSelfDelimiters(self).span()
-        }
+
+
+
+
+
+
+
+
+}
     }
 }

@@ -42,7 +42,7 @@ version = "0.16.0"
 default-features = false
 
 [dependencies.hashbrown]
-version = "0.15.3"
+version = "0.17"
 
 [dev-dependencies.criterion]
 version = "0.5.1"

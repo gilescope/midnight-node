@@ -37,33 +37,33 @@ impl<F: WithSmallOrderMulGroup<3> + Ord> Argument<F> {
         CS: PolynomialCommitmentScheme<F>,
         CS::Commitment: Hashable<T::Hash>,
         T: Transcript,
-    {
-        let compressed_expression = self
-            .constraint_expressions
-            .iter()
-            .map(|expression| {
-                domain.lagrange_from_vec(evaluate(
-                    expression,
-                    domain.n as usize,
-                    1,
-                    fixed_values,
-                    advice_values,
-                    instance_values,
-                    challenges,
-                ))
-            })
-            .fold(domain.empty_lagrange(), |acc, expression| {
-                acc * trash_challenge + &expression
-            });
+    { unreachable!() 
 
-        let trash_commitment = CS::commit_lagrange(params, &compressed_expression);
-        let trash_poly = domain.lagrange_to_coeff(compressed_expression);
 
-        // Hash permuted input commitment
-        transcript.write(&trash_commitment)?;
 
-        Ok(Committed { trash_poly })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: WithSmallOrderMulGroup<3>> Committed<F> {
@@ -71,12 +71,12 @@ impl<F: WithSmallOrderMulGroup<3>> Committed<F> {
     where
         F: Hashable<T::Hash>,
         T: Transcript,
-    {
-        let trash_eval = eval_polynomial(&self.trash_poly, x);
-        transcript.write(&trash_eval)?;
+    { unreachable!() 
 
-        Ok(Evaluated(self))
-    }
+
+
+
+}
 }
 
 impl<F: WithSmallOrderMulGroup<3>> Evaluated<F> {

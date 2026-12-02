@@ -31,9 +31,9 @@ impl Finder {
     /// could not be constructed from the needle given, then `None` is
     /// returned.
     #[inline]
-    pub fn new(needle: &[u8]) -> Option<Finder> {
-        Finder::with_pair(needle, Pair::new(needle)?)
-    }
+    pub fn new(needle: &[u8]) -> Option<Finder> { unreachable!() 
+
+}
 
     /// Create a new "packed pair" finder using the pair of bytes given.
     ///
@@ -43,16 +43,16 @@ impl Finder {
     /// If SSE2 is unavailable in the current environment, then `None` is
     /// returned.
     #[inline]
-    pub fn with_pair(needle: &[u8], pair: Pair) -> Option<Finder> {
-        if Finder::is_available() {
-            // SAFETY: we check that sse2 is available above. We are also
-            // guaranteed to have needle.len() > 1 because we have a valid
-            // Pair.
-            unsafe { Some(Finder::with_pair_impl(needle, pair)) }
-        } else {
-            None
-        }
-    }
+    pub fn with_pair(needle: &[u8], pair: Pair) -> Option<Finder> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Create a new `Finder` specific to SSE2 vectors and routines.
     ///
@@ -80,16 +80,16 @@ impl Finder {
     /// Note also that for the lifetime of a single program, if this returns
     /// true then it will always return true.
     #[inline]
-    pub fn is_available() -> bool {
-        #[cfg(not(target_feature = "sse2"))]
-        {
-            false
-        }
-        #[cfg(target_feature = "sse2")]
-        {
-            true
-        }
-    }
+    pub fn is_available() -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Execute a search using SSE2 vectors and routines.
     ///
@@ -97,10 +97,10 @@ impl Finder {
     ///
     /// When `haystack.len()` is less than [`Finder::min_haystack_len`].
     #[inline]
-    pub fn find(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> {
-        // SAFETY: Building a `Finder` means it's safe to call 'sse2' routines.
-        unsafe { self.find_impl(haystack, needle) }
-    }
+    pub fn find(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> { unreachable!() 
+
+
+}
 
     /// Run this finder on the given haystack as a prefilter.
     ///
@@ -111,10 +111,10 @@ impl Finder {
     ///
     /// When `haystack.len()` is less than [`Finder::min_haystack_len`].
     #[inline]
-    pub fn find_prefilter(&self, haystack: &[u8]) -> Option<usize> {
-        // SAFETY: Building a `Finder` means it's safe to call 'sse2' routines.
-        unsafe { self.find_prefilter_impl(haystack) }
-    }
+    pub fn find_prefilter(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+}
 
     /// Execute a search using SSE2 vectors and routines.
     ///
@@ -158,9 +158,9 @@ impl Finder {
     /// predicate before confirming whether a needle exists at a particular
     /// position.
     #[inline]
-    pub fn pair(&self) -> &Pair {
-        self.0.pair()
-    }
+    pub fn pair(&self) -> &Pair { unreachable!() 
+
+}
 
     /// Returns the minimum haystack length that this `Finder` can search.
     ///
@@ -170,9 +170,9 @@ impl Finder {
     /// strategy. In that sense, it avoids trying to handle all cases and
     /// instead only handles the cases that it can handle very well.
     #[inline]
-    pub fn min_haystack_len(&self) -> usize {
-        self.0.min_haystack_len()
-    }
+    pub fn min_haystack_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

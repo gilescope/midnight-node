@@ -57,12 +57,12 @@ pub enum DecodeSliceError {
 }
 
 impl fmt::Display for DecodeSliceError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::DecodeError(e) => write!(f, "DecodeError: {}", e),
-            Self::OutputSliceTooSmall => write!(f, "Output slice too small"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", test))]
@@ -124,8 +124,8 @@ pub fn decode_engine_slice<E: Engine, T: AsRef<[u8]>>(
     input: T,
     output: &mut [u8],
     engine: &E,
-) -> Result<usize, DecodeSliceError> {
-    engine.decode_slice(input, output)
+) -> Result<usize, DecodeSliceError> { unreachable!() 
+
 }
 
 /// Returns a conservative estimate of the decoded size of `encoded_len` base64 symbols (rounded up
@@ -146,10 +146,10 @@ pub fn decode_engine_slice<E: Engine, T: AsRef<[u8]>>(
 /// // start of the next quad of encoded symbols
 /// assert_eq!(6, decoded_len_estimate(5));
 /// ```
-pub fn decoded_len_estimate(encoded_len: usize) -> usize {
-    STANDARD
-        .internal_decoded_len_estimate(encoded_len)
-        .decoded_len_estimate()
+pub fn decoded_len_estimate(encoded_len: usize) -> usize { unreachable!() 
+
+
+
 }
 
 #[cfg(test)]

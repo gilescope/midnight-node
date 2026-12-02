@@ -38,49 +38,49 @@ impl<F: PrimeField> PackedChip<F> {
         &self,
         region: &mut Region<'_, F>,
         state: &AssignedKeccakState<F>,
-    ) -> Result<AssignedKeccakState<F>, Error> {
-        let mut new_state = state.clone();
+    ) -> Result<AssignedKeccakState<F>, Error> { unreachable!() 
 
-        // compute the spread form of the last round constant
-        let rc =
-            SpreadBits::try_from_u64(ROUND_CST[KECCAK_NUM_ROUNDS - 1], KECCAK_LANE_SIZE).unwrap();
 
-        // add the rc to the a[0][0] element
-        let a00_new_with_error = state.inner[0][0].value().map(|a00| a00.try_add(&rc).unwrap());
 
-        // bootstrap the value and enable the iota selector to add the values
-        let a00_new =
-            self.assign_bootstrap2(region, LAST_IOTA_OFFSET, &a00_new_with_error, 0, BPart::L)?;
-        self.config().lc_subconfig.q_iota.enable(region, LAST_IOTA_OFFSET)?;
 
-        new_state.inner[0][0] = a00_new;
 
-        // copy constraint/assign fixed values for the advice columns
-        state.inner[0][0].copy_advice(
-            || "copy old a00 element for last iota step",
-            region,
-            self.config().lc_subconfig.advice[0],
-            LAST_IOTA_OFFSET,
-        )?;
-        region.assign_advice_from_constant(
-            || "assigning rc[24]",
-            self.config().lc_subconfig.advice[1],
-            LAST_IOTA_OFFSET,
-            rc,
-        )?;
-        region.assign_advice_from_constant(
-            || "assigning constant 0 for iota step col 0",
-            self.config().lc_subconfig.advice[0],
-            LAST_IOTA_OFFSET + 1,
-            SpreadBits::zero(),
-        )?;
-        region.assign_advice_from_constant(
-            || "assigning constant 0 for iota step col 1",
-            self.config().lc_subconfig.advice[1],
-            LAST_IOTA_OFFSET + 1,
-            SpreadBits::zero(),
-        )?;
 
-        Ok(new_state)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

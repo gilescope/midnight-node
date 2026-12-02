@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "test-log"
 version = "0.2.18"
 authors = ["Daniel Mueller <deso@posteo.net>"]
-build = false
 include = [
     "src/lib.rs",
     "LICENSE-*",
@@ -71,7 +70,6 @@ unstable = ["test-log-macros/unstable"]
 
 [lib]
 name = "test_log"
-path = "src/lib.rs"
 
 [dependencies.env_logger]
 version = "0.11"

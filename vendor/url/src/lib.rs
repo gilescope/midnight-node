@@ -263,10 +263,10 @@ impl<'a> ParseOptions<'a> {
     ///
     /// See the notes of [`Url::join`] for more details about how this base is considered
     /// when parsing.
-    pub fn base_url(mut self, new: Option<&'a Url>) -> Self {
-        self.base_url = new;
-        self
-    }
+    pub fn base_url(mut self, new: Option<&'a Url>) -> Self { unreachable!() 
+
+
+}
 
     /// Override the character encoding of query strings.
     /// This is a legacy concept only relevant for HTML.
@@ -468,9 +468,9 @@ impl Url {
     /// [`ParseError`]: enum.ParseError.html
     /// [`make_relative`]: #method.make_relative
     #[inline]
-    pub fn join(&self, input: &str) -> Result<Self, crate::ParseError> {
-        Self::options().base_url(Some(self)).parse(input)
-    }
+    pub fn join(&self, input: &str) -> Result<Self, crate::ParseError> { unreachable!() 
+
+}
 
     /// Creates a relative URL if possible, with this URL as the base URL.
     ///
@@ -1596,23 +1596,23 @@ impl Url {
         }
     }
 
-    fn take_fragment(&mut self) -> Option<String> {
-        self.fragment_start.take().map(|start| {
-            debug_assert!(self.byte_at(start) == b'#');
-            let fragment = self.slice(start + 1..).to_owned();
-            self.serialization.truncate(start as usize);
-            fragment
-        })
-    }
+    fn take_fragment(&mut self) -> Option<String> { unreachable!() 
 
-    fn restore_already_parsed_fragment(&mut self, fragment: Option<String>) {
-        if let Some(ref fragment) = fragment {
-            assert!(self.fragment_start.is_none());
-            self.fragment_start = Some(to_u32(self.serialization.len()).unwrap());
-            self.serialization.push('#');
-            self.serialization.push_str(fragment);
-        }
-    }
+
+
+
+
+
+}
+
+    fn restore_already_parsed_fragment(&mut self, fragment: Option<String>) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Change this URL’s query string. If `query` is `None`, this URL's
     /// query string will be cleared.
@@ -1634,37 +1634,37 @@ impl Url {
     /// # }
     /// # run().unwrap();
     /// ```
-    pub fn set_query(&mut self, query: Option<&str>) {
-        let fragment = self.take_fragment();
+    pub fn set_query(&mut self, query: Option<&str>) { unreachable!() 
 
-        // Remove any previous query
-        if let Some(start) = self.query_start.take() {
-            debug_assert!(self.byte_at(start) == b'?');
-            self.serialization.truncate(start as usize);
-        }
-        // Write the new query, if any
-        if let Some(input) = query {
-            self.query_start = Some(to_u32(self.serialization.len()).unwrap());
-            self.serialization.push('?');
-            let scheme_type = SchemeType::from(self.scheme());
-            let scheme_end = self.scheme_end;
-            self.mutate(|parser| {
-                let vfn = parser.violation_fn;
-                parser.parse_query(
-                    scheme_type,
-                    scheme_end,
-                    parser::Input::new_trim_tab_and_newlines(input, vfn),
-                )
-            });
-        } else {
-            self.query_start = None;
-            if fragment.is_none() {
-                self.strip_trailing_spaces_from_opaque_path();
-            }
-        }
 
-        self.restore_already_parsed_fragment(fragment);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Manipulate this URL’s query string, viewed as a sequence of name/value pairs
     /// in `application/x-www-form-urlencoded` syntax.

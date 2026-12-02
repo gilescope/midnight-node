@@ -80,22 +80,22 @@ impl<TAG> GenericPublic<TAG> {
 	/// Create a new instance from the given full public key.
 	///
 	/// This will convert the full public key into the compressed format.
-	pub fn from_full(full: &[u8]) -> Result<Self, ()> {
-		let mut tagged_full = [0u8; 65];
-		let full = if full.len() == 64 {
-			// Tag it as uncompressed public key.
-			tagged_full[0] = 0x04;
-			tagged_full[1..].copy_from_slice(full);
-			&tagged_full
-		} else {
-			full
-		};
-		#[cfg(feature = "std")]
-		let pubkey = PublicKey::from_slice(&full);
-		#[cfg(not(feature = "std"))]
-		let pubkey = VerifyingKey::from_sec1_bytes(&full);
-		pubkey.map(|k| k.into()).map_err(|_| ())
-	}
+	pub fn from_full(full: &[u8]) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<TAG> PartialEq<[u8; 33]> for GenericPublic<TAG> {
@@ -113,17 +113,17 @@ impl<TAG> From<PublicKey> for GenericPublic<TAG> {
 
 #[cfg(not(feature = "std"))]
 impl<TAG> From<VerifyingKey> for GenericPublic<TAG> {
-	fn from(pubkey: VerifyingKey) -> Self {
-		Self::try_from(&pubkey.to_sec1_bytes()[..])
-			.expect("Valid key is serializable to [u8; 33]. qed.")
-	}
+	fn from(pubkey: VerifyingKey) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "full_crypto")]
 impl<TAG> From<GenericPair<GenericPublic<TAG>>> for GenericPublic<TAG> {
-	fn from(x: GenericPair<GenericPublic<TAG>>) -> Self {
-		x.public
-	}
+	fn from(x: GenericPair<GenericPublic<TAG>>) -> Self { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -165,11 +165,11 @@ impl<PUBLIC: From<PublicKey>> GenericSignature<PUBLIC> {
 #[cfg(not(feature = "std"))]
 impl<PUBLIC: From<VerifyingKey>> GenericSignature<PUBLIC> {
 	/// Recover the public key from this signature and a pre-hashed message.
-	pub fn recover_prehashed(&self, message: &[u8; 32]) -> Option<PUBLIC> {
-		let rid = k256::ecdsa::RecoveryId::from_byte(self.0[64])?;
-		let sig = k256::ecdsa::Signature::from_bytes((&self.0[..64]).into()).ok()?;
-		VerifyingKey::recover_from_prehash(message, &sig, rid).map(From::from).ok()
-	}
+	pub fn recover_prehashed(&self, message: &[u8; 32]) -> Option<PUBLIC> { unreachable!() 
+
+
+
+}
 }
 
 /// Proof of Possession is the same as Signature.
@@ -191,9 +191,9 @@ impl Signature {
 
 impl KeccakSignature {
 	/// Recover the public key from this signature and a message.
-	pub fn recover<M: AsRef<[u8]>>(&self, message: M) -> Option<KeccakPublic> {
-		self.recover_prehashed(&sp_crypto_hashing::keccak_256(message.as_ref()))
-	}
+	pub fn recover<M: AsRef<[u8]>>(&self, message: M) -> Option<KeccakPublic> { unreachable!() 
+
+}
 }
 
 impl Recover for Signature {
@@ -211,23 +211,23 @@ impl Recover for Signature {
 impl Recover for KeccakSignature {
 	type Public = KeccakPublic;
 
-	fn recover_prehashed(&self, message: &[u8; 32]) -> Option<Self::Public> {
-		self.recover_prehashed(message)
-	}
+	fn recover_prehashed(&self, message: &[u8; 32]) -> Option<Self::Public> { unreachable!() 
 
-	fn recover<M: AsRef<[u8]>>(&self, message: M) -> Option<Self::Public> {
-		self.recover(message)
-	}
+}
+
+	fn recover<M: AsRef<[u8]>>(&self, message: M) -> Option<Self::Public> { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "std"))]
 impl<PUBLIC> From<(k256::ecdsa::Signature, k256::ecdsa::RecoveryId)> for GenericSignature<PUBLIC> {
-	fn from(recsig: (k256::ecdsa::Signature, k256::ecdsa::RecoveryId)) -> Self {
-		let mut r = Self::default();
-		r.0[..64].copy_from_slice(&recsig.0.to_bytes());
-		r.0[64] = recsig.1.to_byte();
-		r
-	}
+	fn from(recsig: (k256::ecdsa::Signature, k256::ecdsa::RecoveryId)) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -294,9 +294,9 @@ impl TraitPair for Pair {
 	}
 
 	/// Return a vec filled with raw data.
-	fn to_raw_vec(&self) -> Vec<u8> {
-		self.to_raw_vec()
-	}
+	fn to_raw_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl TraitPair for KeccakPair {
@@ -305,36 +305,36 @@ impl TraitPair for KeccakPair {
 	type Signature = KeccakSignature;
 	type ProofOfPossession = KeccakProofOfPossession;
 
-	fn from_seed_slice(seed_slice: &[u8]) -> Result<Self, SecretStringError> {
-		Self::from_seed_slice(seed_slice)
-	}
+	fn from_seed_slice(seed_slice: &[u8]) -> Result<Self, SecretStringError> { unreachable!() 
+
+}
 
 	fn derive<Iter: Iterator<Item = DeriveJunction>>(
 		&self,
 		path: Iter,
 		_seed: Option<Seed>,
-	) -> Result<(Self, Option<Seed>), DeriveError> {
-		self.derive(path)
-	}
+	) -> Result<(Self, Option<Seed>), DeriveError> { unreachable!() 
 
-	fn public(&self) -> Self::Public {
-		self.public
-	}
+}
+
+	fn public(&self) -> Self::Public { unreachable!() 
+
+}
 
 	#[cfg(feature = "full_crypto")]
-	fn sign(&self, message: &[u8]) -> Self::Signature {
-		self.sign(message)
-	}
+	fn sign(&self, message: &[u8]) -> Self::Signature { unreachable!() 
+
+}
 
 	/// Verify a signature on a message. Returns true if the signature is good.
-	fn verify<M: AsRef<[u8]>>(sig: &Self::Signature, message: M, public: &Self::Public) -> bool {
-		Self::verify(sig, message, public)
-	}
+	fn verify<M: AsRef<[u8]>>(sig: &Self::Signature, message: M, public: &Self::Public) -> bool { unreachable!() 
+
+}
 
 	/// Return a vec filled with raw data.
-	fn to_raw_vec(&self) -> Vec<u8> {
-		self.to_raw_vec()
-	}
+	fn to_raw_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl<PUBLIC> GenericPair<PUBLIC>
@@ -358,14 +358,14 @@ where
 	/// Exactly as `from_string` except that if no matches are found then, the the first 32
 	/// characters are taken (padded with spaces as necessary) and used as the MiniSecretKey.
 	#[cfg(feature = "std")]
-	pub fn from_legacy_string(s: &str, password_override: Option<&str>) -> Self {
-		Self::from_string(s, password_override).unwrap_or_else(|_| {
-			let mut padded_seed: Seed = [b' '; 32];
-			let len = s.len().min(32);
-			padded_seed[..len].copy_from_slice(&s.as_bytes()[..len]);
-			Self::from_seed(&padded_seed)
-		})
-	}
+	pub fn from_legacy_string(s: &str, password_override: Option<&str>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Verify a signature on a pre-hashed message. Return `true` if the signature is valid
 	/// and thus matches the given `public` key.
@@ -425,9 +425,9 @@ where
 		sig.recover(message).map(|actual| actual == *public).unwrap_or_default()
 	}
 
-	fn to_raw_vec(&self) -> Vec<u8> {
-		self.seed().to_vec()
-	}
+	fn to_raw_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -441,11 +441,11 @@ impl<PUBLIC: From<PublicKey>> GenericPair<PUBLIC> {
 
 #[cfg(not(feature = "std"))]
 impl<PUBLIC: From<VerifyingKey>> GenericPair<PUBLIC> {
-	fn from_seed_slice(seed_slice: &[u8]) -> Result<Self, SecretStringError> {
-		let secret =
-			SecretKey::from_slice(seed_slice).map_err(|_| SecretStringError::InvalidSeedLength)?;
-		Ok(Self { public: VerifyingKey::from(&secret).into(), secret })
-	}
+	fn from_seed_slice(seed_slice: &[u8]) -> Result<Self, SecretStringError> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "full_crypto")]
@@ -490,9 +490,9 @@ impl KeccakPair
 where
 	<Self as TraitPair>::Signature: From<NativeSignature>,
 {
-	fn sign(&self, message: &[u8]) -> KeccakSignature {
-		self.sign_prehashed(&sp_crypto_hashing::keccak_256(message))
-	}
+	fn sign(&self, message: &[u8]) -> KeccakSignature { unreachable!() 
+
+}
 }
 
 // The `secp256k1` backend doesn't implement cleanup for their private keys.

@@ -28,8 +28,8 @@ pub struct Empty {
 /// assert!(buffer.is_empty());
 /// # Ok::<(), Box<dyn std::error::Error>>(()) }).unwrap();
 /// ```
-pub fn empty() -> Empty {
-    Empty { _priv: () }
+pub fn empty() -> Empty { unreachable!() 
+
 }
 
 impl AsyncRead for Empty {
@@ -38,22 +38,22 @@ impl AsyncRead for Empty {
         self: Pin<&mut Self>,
         _: &mut Context<'_>,
         _: &mut [u8],
-    ) -> Poll<io::Result<usize>> {
-        Poll::Ready(Ok(0))
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 }
 
 impl AsyncBufRead for Empty {
     #[inline]
-    fn poll_fill_buf(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<&[u8]>> {
-        Poll::Ready(Ok(&[]))
-    }
+    fn poll_fill_buf(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
+
+}
     #[inline]
     fn consume(self: Pin<&mut Self>, _: usize) {}
 }
 
 impl fmt::Debug for Empty {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Empty { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

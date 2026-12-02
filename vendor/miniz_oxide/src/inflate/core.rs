@@ -286,22 +286,22 @@ impl DecompressorOxide {
 
     /// Set the current state to `Start`.
     #[inline]
-    pub fn init(&mut self) {
-        // The rest of the data is reset or overwritten when used.
-        self.state = core::State::Start;
-    }
+    pub fn init(&mut self) { unreachable!() 
+
+
+}
 
     /// Returns the adler32 checksum of the currently decompressed data.
     /// Note: Will return Some(1) if decompressing zlib but ignoring adler32.
     #[inline]
     #[cfg(not(feature = "rustc-dep-of-std"))]
-    pub fn adler32(&self) -> Option<u32> {
-        if self.state != State::Start && !self.state.is_failure() && self.z_header0 != 0 {
-            Some(self.check_adler32)
-        } else {
-            None
-        }
-    }
+    pub fn adler32(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the adler32 that was read from the zlib header if it exists.
     #[inline]

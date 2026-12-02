@@ -29,18 +29,18 @@ impl<I> ExactlyOneError<I>
 where
     I: Iterator,
 {
-    
+    /// Creates a new `ExactlyOneErr` iterator.
+    pub(crate) fn new(first_two: Option<Either<[I::Item; 2], I::Item>>, inner: I) -> Self { unreachable!() 
+
+}
+
+    fn additional_len(&self) -> usize { unreachable!() 
 
 
 
 
-    
 
-
-
-
-
-
+}
 }
 
 impl<I> Iterator for ExactlyOneError<I>

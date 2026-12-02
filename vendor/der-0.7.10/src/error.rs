@@ -26,136 +26,136 @@ pub struct Error {
 
 impl Error {
     /// Create a new [`Error`].
-    pub fn new(kind: ErrorKind, position: Length) -> Error {
-        Error {
-            kind,
-            position: Some(position),
-        }
-    }
+    pub fn new(kind: ErrorKind, position: Length) -> Error { unreachable!() 
+
+
+
+
+}
 
     /// Create a new [`ErrorKind::Incomplete`] for the given length.
     ///
     /// Computes the expected len as being one greater than `actual_len`.
-    pub fn incomplete(actual_len: Length) -> Self {
-        match actual_len + Length::ONE {
-            Ok(expected_len) => ErrorKind::Incomplete {
-                expected_len,
-                actual_len,
-            }
-            .at(actual_len),
-            Err(err) => err.kind().at(actual_len),
-        }
-    }
+    pub fn incomplete(actual_len: Length) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the [`ErrorKind`] which occurred.
-    pub fn kind(self) -> ErrorKind {
-        self.kind
-    }
+    pub fn kind(self) -> ErrorKind { unreachable!() 
+
+}
 
     /// Get the position inside of the message where the error occurred.
-    pub fn position(self) -> Option<Length> {
-        self.position
-    }
+    pub fn position(self) -> Option<Length> { unreachable!() 
+
+}
 
     /// For errors occurring inside of a nested message, extend the position
     /// count by the location where the nested message occurs.
-    pub(crate) fn nested(self, nested_position: Length) -> Self {
-        // TODO(tarcieri): better handle length overflows occurring in this calculation?
-        let position = (nested_position + self.position.unwrap_or_default()).ok();
+    pub(crate) fn nested(self, nested_position: Length) -> Self { unreachable!() 
 
-        Self {
-            kind: self.kind,
-            position,
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {}
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.kind)?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if let Some(pos) = self.position {
-            write!(f, " at DER byte {}", pos)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+}
 }
 
 impl From<ErrorKind> for Error {
-    fn from(kind: ErrorKind) -> Error {
-        Error {
-            kind,
-            position: None,
-        }
-    }
+    fn from(kind: ErrorKind) -> Error { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Infallible> for Error {
-    fn from(_: Infallible) -> Error {
-        unreachable!()
-    }
+    fn from(_: Infallible) -> Error { unreachable!() 
+
+}
 }
 
 impl From<TryFromIntError> for Error {
-    fn from(_: TryFromIntError) -> Error {
-        Error {
-            kind: ErrorKind::Overflow,
-            position: None,
-        }
-    }
+    fn from(_: TryFromIntError) -> Error { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Utf8Error> for Error {
-    fn from(err: Utf8Error) -> Error {
-        Error {
-            kind: ErrorKind::Utf8(err),
-            position: None,
-        }
-    }
+    fn from(err: Utf8Error) -> Error { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<alloc::string::FromUtf8Error> for Error {
-    fn from(err: alloc::string::FromUtf8Error) -> Error {
-        ErrorKind::Utf8(err.utf8_error()).into()
-    }
+    fn from(err: alloc::string::FromUtf8Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "oid")]
 impl From<const_oid::Error> for Error {
-    fn from(_: const_oid::Error) -> Error {
-        ErrorKind::OidMalformed.into()
-    }
+    fn from(_: const_oid::Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]
 impl From<pem::Error> for Error {
-    fn from(err: pem::Error) -> Error {
-        ErrorKind::Pem(err).into()
-    }
+    fn from(err: pem::Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<std::io::Error> for Error {
-    fn from(err: std::io::Error) -> Error {
-        match err.kind() {
-            std::io::ErrorKind::NotFound => ErrorKind::FileNotFound,
-            std::io::ErrorKind::PermissionDenied => ErrorKind::PermissionDenied,
-            other => ErrorKind::Io(other),
-        }
-        .into()
-    }
+    fn from(err: std::io::Error) -> Error { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "time")]
 impl From<time::error::ComponentRange> for Error {
-    fn from(_: time::error::ComponentRange) -> Error {
-        ErrorKind::DateTime.into()
-    }
+    fn from(_: time::error::ComponentRange) -> Error { unreachable!() 
+
+}
 }
 
 /// Error type.
@@ -300,70 +300,70 @@ pub enum ErrorKind {
 impl ErrorKind {
     /// Annotate an [`ErrorKind`] with context about where it occurred,
     /// returning an error.
-    pub fn at(self, position: Length) -> Error {
-        Error::new(self, position)
-    }
+    pub fn at(self, position: Length) -> Error { unreachable!() 
+
+}
 }
 
 impl fmt::Display for ErrorKind {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            ErrorKind::DateTime => write!(f, "date/time error"),
-            ErrorKind::Failed => write!(f, "operation failed"),
-            #[cfg(feature = "std")]
-            ErrorKind::FileNotFound => write!(f, "file not found"),
-            ErrorKind::Incomplete {
-                expected_len,
-                actual_len,
-            } => write!(
-                f,
-                "ASN.1 DER message is incomplete: expected {}, actual {}",
-                expected_len, actual_len
-            ),
-            #[cfg(feature = "std")]
-            ErrorKind::Io(err) => write!(f, "I/O error: {:?}", err),
-            ErrorKind::IndefiniteLength => write!(f, "indefinite length disallowed"),
-            ErrorKind::Length { tag } => write!(f, "incorrect length for {}", tag),
-            ErrorKind::Noncanonical { tag } => {
-                write!(f, "ASN.1 {} not canonically encoded as DER", tag)
-            }
-            ErrorKind::OidMalformed => write!(f, "malformed OID"),
-            #[cfg(feature = "oid")]
-            ErrorKind::OidUnknown { oid } => {
-                write!(f, "unknown/unsupported OID: {}", oid)
-            }
-            ErrorKind::SetDuplicate => write!(f, "SET OF contains duplicate"),
-            ErrorKind::SetOrdering => write!(f, "SET OF ordering error"),
-            ErrorKind::Overflow => write!(f, "integer overflow"),
-            ErrorKind::Overlength => write!(f, "ASN.1 DER message is too long"),
-            #[cfg(feature = "pem")]
-            ErrorKind::Pem(e) => write!(f, "PEM error: {}", e),
-            #[cfg(feature = "std")]
-            ErrorKind::PermissionDenied => write!(f, "permission denied"),
-            ErrorKind::Reader => write!(f, "reader does not support the requested operation"),
-            ErrorKind::TagModeUnknown => write!(f, "unknown tag mode"),
-            ErrorKind::TagNumberInvalid => write!(f, "invalid tag number"),
-            ErrorKind::TagUnexpected { expected, actual } => {
-                write!(f, "unexpected ASN.1 DER tag: ")?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-                if let Some(tag) = expected {
-                    write!(f, "expected {}, ", tag)?;
-                }
 
-                write!(f, "got {}", actual)
-            }
-            ErrorKind::TagUnknown { byte } => {
-                write!(f, "unknown/unsupported ASN.1 DER tag: 0x{:02x}", byte)
-            }
-            ErrorKind::TrailingData { decoded, remaining } => {
-                write!(
-                    f,
-                    "trailing data at end of DER message: decoded {} bytes, {} bytes remaining",
-                    decoded, remaining
-                )
-            }
-            ErrorKind::Utf8(e) => write!(f, "{}", e),
-            ErrorKind::Value { tag } => write!(f, "malformed ASN.1 DER value for {}", tag),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

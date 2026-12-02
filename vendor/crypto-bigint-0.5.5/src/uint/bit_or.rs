@@ -29,99 +29,99 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     }
 
     /// Perform checked bitwise `OR`, returning a [`CtOption`] which `is_some` always
-    pub fn checked_or(&self, rhs: &Self) -> CtOption<Self> {
-        let result = self.bitor(rhs);
-        CtOption::new(result, Choice::from(1))
-    }
+    pub fn checked_or(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> BitOr for Uint<LIMBS> {
     type Output = Self;
 
-    fn bitor(self, rhs: Self) -> Uint<LIMBS> {
-        self.bitor(&rhs)
-    }
+    fn bitor(self, rhs: Self) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr<&Uint<LIMBS>> for Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
     #[allow(clippy::needless_borrow)]
-    fn bitor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> {
-        (&self).bitor(rhs)
-    }
+    fn bitor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr<Uint<LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn bitor(self, rhs: Uint<LIMBS>) -> Uint<LIMBS> {
-        self.bitor(&rhs)
-    }
+    fn bitor(self, rhs: Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr<&Uint<LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn bitor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> {
-        self.bitor(rhs)
-    }
+    fn bitor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOrAssign for Uint<LIMBS> {
-    fn bitor_assign(&mut self, other: Self) {
-        *self = *self | other;
-    }
+    fn bitor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOrAssign<&Uint<LIMBS>> for Uint<LIMBS> {
-    fn bitor_assign(&mut self, other: &Self) {
-        *self = *self | other;
-    }
+    fn bitor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr for Wrapping<Uint<LIMBS>> {
     type Output = Self;
 
-    fn bitor(self, rhs: Self) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitor(&rhs.0))
-    }
+    fn bitor(self, rhs: Self) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
     type Output = Wrapping<Uint<LIMBS>>;
 
-    fn bitor(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitor(&rhs.0))
-    }
+    fn bitor(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr<Wrapping<Uint<LIMBS>>> for &Wrapping<Uint<LIMBS>> {
     type Output = Wrapping<Uint<LIMBS>>;
 
-    fn bitor(self, rhs: Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitor(&rhs.0))
-    }
+    fn bitor(self, rhs: Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOr<&Wrapping<Uint<LIMBS>>> for &Wrapping<Uint<LIMBS>> {
     type Output = Wrapping<Uint<LIMBS>>;
 
-    fn bitor(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitor(&rhs.0))
-    }
+    fn bitor(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOrAssign for Wrapping<Uint<LIMBS>> {
-    fn bitor_assign(&mut self, other: Self) {
-        *self = *self | other;
-    }
+    fn bitor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitOrAssign<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
-    fn bitor_assign(&mut self, other: &Self) {
-        *self = *self | other;
-    }
+    fn bitor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

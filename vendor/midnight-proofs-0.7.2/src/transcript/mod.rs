@@ -95,12 +95,12 @@ impl<H: TranscriptHash> CircuitTranscript<H> {
 impl<H: TranscriptHash> Transcript for CircuitTranscript<H> {
     type Hash = H;
 
-    fn init() -> Self {
-        Self {
-            state: H::init(),
-            buffer: Cursor::new(vec![]),
-        }
-    }
+    fn init() -> Self { unreachable!() 
+
+
+
+
+}
 
     fn init_from_bytes(bytes: &[u8]) -> Self {
         Self {
@@ -126,15 +126,15 @@ impl<H: TranscriptHash> Transcript for CircuitTranscript<H> {
         Ok(val)
     }
 
-    fn write<T: Hashable<H>>(&mut self, input: &T) -> io::Result<()> {
-        self.common(input)?;
-        let bytes = input.to_bytes();
-        self.buffer.write_all(&bytes)
-    }
+    fn write<T: Hashable<H>>(&mut self, input: &T) -> io::Result<()> { unreachable!() 
 
-    fn finalize(self) -> Vec<u8> {
-        self.buffer.into_inner()
-    }
+
+
+}
+
+    fn finalize(self) -> Vec<u8> { unreachable!() 
+
+}
 
     fn assert_empty(&mut self) -> io::Result<()> {
         if self.buffer.get_ref().len() == self.buffer.position() as usize {

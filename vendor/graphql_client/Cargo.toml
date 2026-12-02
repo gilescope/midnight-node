@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.66.0"
 name = "graphql_client"
 version = "0.16.0"
 authors = ["Tom Houlé <tom@tomhoule.com>"]
-build = false
 autolib = false
 description = "Typed GraphQL requests and responses"
 homepage = "https://github.com/graphql-rust/graphql-client"
@@ -57,7 +56,6 @@ reqwest-rustls = [
 
 [lib]
 name = "graphql_client"
-path = "src/lib.rs"
 
 [dependencies.graphql_query_derive]
 version = "0.16.0"

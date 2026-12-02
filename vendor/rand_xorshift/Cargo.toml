@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.63"
 name = "rand_xorshift"
@@ -22,7 +22,6 @@ authors = [
     "The Rand Project Developers",
     "The Rust Project Developers",
 ]
-build = false
 autolib = false
 description = """
 Xorshift random number generator
@@ -47,7 +46,6 @@ serde = ["dep:serde"]
 
 [lib]
 name = "rand_xorshift"
-path = "src/lib.rs"
 
 [dependencies.rand_core]
 version = "0.9.0"

@@ -26,9 +26,9 @@ pub struct Ss58AddressFormat {
 impl Ss58AddressFormat {
 	/// Custom constructor
 	#[inline]
-	pub fn custom(prefix: u16) -> Self {
-		Ss58AddressFormat { prefix }
-	}
+	pub fn custom(prefix: u16) -> Self { unreachable!() 
+
+}
 
 	/// Address prefix used on the network
 	pub const fn prefix(&self) -> u16 {
@@ -41,9 +41,9 @@ impl Ss58AddressFormat {
 	}
 
 	/// All known address formats.
-	pub fn all() -> &'static [Ss58AddressFormatRegistry] {
-		&ALL_SS58_ADDRESS_FORMATS
-	}
+	pub fn all() -> &'static [Ss58AddressFormatRegistry] { unreachable!() 
+
+}
 }
 
 /// Display the name of the address format (not the description).
@@ -74,9 +74,9 @@ impl From<Ss58AddressFormatRegistry> for Ss58AddressFormat {
 
 impl From<u8> for Ss58AddressFormat {
 	#[inline]
-	fn from(x: u8) -> Ss58AddressFormat {
-		Ss58AddressFormat::from(u16::from(x))
-	}
+	fn from(x: u8) -> Ss58AddressFormat { unreachable!() 
+
+}
 }
 
 impl From<Ss58AddressFormat> for u16 {
@@ -96,9 +96,9 @@ impl From<u16> for Ss58AddressFormat {
 impl<'a> TryFrom<&'a str> for Ss58AddressFormat {
 	type Error = ParseError;
 
-	fn try_from(x: &'a str) -> Result<Ss58AddressFormat, Self::Error> {
-		Ss58AddressFormatRegistry::try_from(x).map(|a| a.into())
-	}
+	fn try_from(x: &'a str) -> Result<Ss58AddressFormat, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for Ss58AddressFormatRegistry {
@@ -124,7 +124,7 @@ impl From<Ss58AddressFormat> for String {
 impl std::str::FromStr for Ss58AddressFormatRegistry {
 	type Err = ParseError;
 
-	fn from_str(data: &str) -> Result<Self, Self::Err> {
-		TryFrom::try_from(data)
-	}
+	fn from_str(data: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }

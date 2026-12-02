@@ -156,15 +156,15 @@ pub fn eof<Input, Error>(input: &mut Input) -> Result<<Input as Stream>::Slice, 
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    trace("eof", move |input: &mut Input| {
-        if input.eof_offset() == 0 {
-            Ok(input.next_slice(0))
-        } else {
-            Err(ParserError::from_input(input))
-        }
-    })
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Succeeds if the child parser returns an error.
@@ -318,12 +318,12 @@ pub fn todo<Input, Output, Error>(input: &mut Input) -> Result<Output, Error>
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    #![allow(clippy::todo)]
-    trace("todo", move |_input: &mut Input| {
-        todo!("unimplemented parse")
-    })
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Repeats the embedded parser, lazily returning the results
@@ -357,13 +357,13 @@ where
     ParseNext: Parser<Input, Output, Error>,
     Input: Stream,
     Error: ParserError<Input>,
-{
-    ParserIterator {
-        parser,
-        input,
-        state: State::Running,
-        o: Default::default(),
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// Main structure associated to [`iterator`].
@@ -385,12 +385,12 @@ where
     E: ParserError<I>,
 {
     /// Returns the remaining input if parsing was successful, or the error if we encountered an error.
-    pub fn finish(self) -> Result<(I, ()), E> {
-        match self.state {
-            State::Running | State::Done => Ok((self.input, ())),
-            State::Cut(e) => Err(e),
-        }
-    }
+    pub fn finish(self) -> Result<(I, ()), E> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F, I, O, E> core::iter::Iterator for &mut ParserIterator<F, I, O, E>
@@ -401,29 +401,29 @@ where
 {
     type Item = O;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if matches!(self.state, State::Running) {
-            let start = self.input.checkpoint();
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            match self.parser.parse_next(&mut self.input) {
-                Ok(o) => {
-                    self.state = State::Running;
-                    Some(o)
-                }
-                Err(e) if e.is_backtrack() => {
-                    self.input.reset(&start);
-                    self.state = State::Done;
-                    None
-                }
-                Err(e) => {
-                    self.state = State::Cut(e);
-                    None
-                }
-            }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 enum State<E> {
@@ -473,8 +473,8 @@ pub fn empty<Input, Error>(_input: &mut Input) -> Result<(), Error>
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    Ok(())
+{ unreachable!() 
+
 }
 
 /// A parser which always fails.
@@ -501,6 +501,6 @@ pub fn fail<Input, Output, Error>(i: &mut Input) -> Result<Output, Error>
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    trace("fail", |i: &mut Input| Err(ParserError::from_input(i))).parse_next(i)
+{ unreachable!() 
+
 }

@@ -26,9 +26,9 @@ where
     Si: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("With").field("sink", &self.sink).field("state", &self.state).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Si, Item, U, Fut, F> With<Si, Item, U, Fut, F>
@@ -52,14 +52,14 @@ where
     F: Clone,
     Fut: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            state: self.state.clone(),
-            sink: self.sink.clone(),
-            f: self.f.clone(),
-            _phantom: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Forwarding impl of Stream from the underlying sink
@@ -80,9 +80,9 @@ where
     F: FnMut(U) -> Fut,
     Fut: Future,
 {
-    fn is_terminated(&self) -> bool {
-        self.sink.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Si, Item, U, Fut, F, E> With<Si, Item, U, Fut, F>

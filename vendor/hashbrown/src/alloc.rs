@@ -68,26 +68,26 @@ mod inner {
 
     unsafe impl Allocator for Global {
         #[inline]
-        fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, ()> {
+            match unsafe { NonNull::new(alloc(layout)) } {
+                Some(data) => {
+                    // SAFETY: this is NonNull::slice_from_raw_parts.
+                    Ok(unsafe {
+                        NonNull::new_unchecked(core::ptr::slice_from_raw_parts_mut(
+                            data.as_ptr(),
+                            layout.size(),
+                        ))
+                    })
+                }
+                None => Err(()),
+            }
+        }
         #[inline]
-        unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) { unreachable!() 
-
-
-
-}
+        unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
+            unsafe {
+                dealloc(ptr.as_ptr(), layout);
+            }
+        }
     }
 
     impl Default for Global {
@@ -97,7 +97,7 @@ mod inner {
 }
     }
 
-    pub(crate) fn do_alloc<A: Allocator>(alloc: &A, layout: Layout) -> Result<NonNull<[u8]>, ()> { unreachable!() 
-
-}
+    pub(crate) fn do_alloc<A: Allocator>(alloc: &A, layout: Layout) -> Result<NonNull<[u8]>, ()> {
+        alloc.allocate(layout)
+    }
 }

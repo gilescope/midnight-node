@@ -26,9 +26,9 @@ pub trait SafeMode {
 	type BlockNumber;
 
 	/// Whether safe mode is entered.
-	fn is_entered() -> bool {
-		Self::remaining().is_some()
-	}
+	fn is_entered() -> bool { unreachable!() 
+
+}
 
 	/// How many more blocks safe mode will stay entered.
 	///

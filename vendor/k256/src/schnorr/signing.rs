@@ -43,33 +43,33 @@ impl SigningKey {
     ///
     /// # Errors
     /// Returns [`Error`] in the event the provided bytes overflow the curve order `n`.
-    pub fn from_bytes(bytes: &FieldBytes) -> Result<Self> {
-        NonZeroScalar::from_repr(*bytes)
-            .into_option()
-            .map(Into::into)
-            .ok_or_else(Error::new)
-    }
+    pub fn from_bytes(bytes: &FieldBytes) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 
     /// Parse signing key from big endian-encoded byte slice.
     ///
     /// # Errors
     /// Returns [`Error`] if `bytes` is not 32-bytes long, or if it overflows the curve order `n`.
-    pub fn from_slice(bytes: &[u8]) -> Result<Self> {
-        let x_bytes = FieldBytes::try_from(bytes).map_err(|_| Error::new())?;
-        Self::from_bytes(&x_bytes)
-    }
+    pub fn from_slice(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+
+}
 
     /// Serialize as bytes.
     #[must_use]
-    pub fn to_bytes(&self) -> FieldBytes {
-        self.secret_key.to_bytes()
-    }
+    pub fn to_bytes(&self) -> FieldBytes { unreachable!() 
+
+}
 
     /// Get the [`VerifyingKey`] that corresponds to this signing key.
     #[must_use]
-    pub fn verifying_key(&self) -> &VerifyingKey {
-        &self.verifying_key
-    }
+    pub fn verifying_key(&self) -> &VerifyingKey { unreachable!() 
+
+}
 
     /// Borrow the secret [`NonZeroScalar`] value for this key.
     ///
@@ -94,47 +94,47 @@ impl SigningKey {
     /// # Errors
     /// Returns an error if the generated signature would be invalid (i.e. if derived `k` were `0`).
     #[doc(hidden)]
-    pub fn sign_raw(&self, msg: &[u8], aux_rand: &[u8; AUX_RAND_BYTES]) -> Result<Signature> {
-        let mut t = tagged_hash(AUX_TAG).chain_update(aux_rand).finalize();
+    pub fn sign_raw(&self, msg: &[u8], aux_rand: &[u8; AUX_RAND_BYTES]) -> Result<Signature> { unreachable!() 
 
-        for (a, b) in t.iter_mut().zip(self.secret_key.to_bytes().iter()) {
-            *a ^= b;
-        }
 
-        let rand = tagged_hash(NONCE_TAG)
-            .chain_update(t)
-            .chain_update(self.verifying_key.as_affine().x.to_bytes())
-            .chain_update(msg)
-            .finalize();
 
-        let mut k = NonZeroScalar::new(Scalar::reduce(&rand))
-            .into_option()
-            .ok_or_else(Error::new)?;
 
-        // Compute R = k*G using precomputed tables, convert to affine once, and ensure R has an
-        // even y-coordinate (BIP340 requirement).
-        let R = ProjectivePoint::mul_by_generator(&k).to_affine();
-        let odd = R.y.normalize().is_odd();
-        k.conditional_assign(&-k, odd);
-        let r = R.x.normalize();
 
-        let e = Scalar::reduce(
-            &tagged_hash(CHALLENGE_TAG)
-                .chain_update(r.to_bytes())
-                .chain_update(self.verifying_key.to_bytes())
-                .chain_update(msg)
-                .finalize(),
-        );
 
-        let s = *k + e * *self.secret_key;
-        let s = NonZeroScalar::new(s).into_option().ok_or_else(Error::new)?;
-        let sig = Signature { r, s };
 
-        #[cfg(debug_assertions)]
-        self.verifying_key.verify_prehash(msg, &sig)?;
 
-        Ok(sig)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Deprecated: Generate a cryptographically random [`SigningKey`].
     #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
@@ -145,26 +145,26 @@ impl SigningKey {
 
 impl From<NonZeroScalar> for SigningKey {
     #[inline]
-    fn from(mut secret_key: NonZeroScalar) -> SigningKey {
-        // Compute the public key point once using precomputed generator tables,
-        // then conditionally negate to ensure even y.
-        let point = ProjectivePoint::mul_by_generator(&secret_key).to_affine();
-        let odd = point.y.normalize().is_odd();
+    fn from(mut secret_key: NonZeroScalar) -> SigningKey { unreachable!() 
 
-        secret_key.conditional_assign(&-secret_key, odd);
-        let neg_point = -point;
-        let correct_point = AffinePoint::conditional_select(&point, &neg_point, odd);
 
-        let verifying_key = VerifyingKey {
-            inner: PublicKey::from_affine(correct_point)
-                .unwrap_or_else(|_| PublicKey::from_secret_scalar(&secret_key)),
-        };
 
-        SigningKey {
-            secret_key,
-            verifying_key,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<SecretKey> for SigningKey {
@@ -183,9 +183,9 @@ impl From<&SecretKey> for SigningKey {
 impl Generate for SigningKey {
     fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(
         rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> {
-        Ok(NonZeroScalar::try_generate_from_rng(rng)?.into())
-    }
+    ) -> core::result::Result<Self, R::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for SigningKey {
@@ -244,15 +244,15 @@ where
         &self,
         rng: &mut R,
         f: F,
-    ) -> Result<Signature> {
-        let mut digest = D::new();
-        f(&mut digest)?;
+    ) -> Result<Signature> { unreachable!() 
 
-        let mut aux_rand = [0u8; AUX_RAND_BYTES];
-        rng.try_fill_bytes(&mut aux_rand)
-            .map_err(|_| Error::new())?;
-        self.sign_raw(&digest.finalize(), &aux_rand)
-    }
+
+
+
+
+
+
+}
 }
 
 impl RandomizedSigner<Signature> for SigningKey {
@@ -260,9 +260,9 @@ impl RandomizedSigner<Signature> for SigningKey {
         &self,
         rng: &mut R,
         msg: &[u8],
-    ) -> Result<Signature> {
-        self.try_multipart_sign_with_rng(rng, &[msg])
-    }
+    ) -> Result<Signature> { unreachable!() 
+
+}
 }
 
 impl RandomizedMultipartSigner<Signature> for SigningKey {
@@ -270,12 +270,12 @@ impl RandomizedMultipartSigner<Signature> for SigningKey {
         &self,
         rng: &mut R,
         msg: &[&[u8]],
-    ) -> Result<Signature> {
-        self.try_sign_digest_with_rng(rng, |digest: &mut Sha256| {
-            msg.iter().for_each(|&slice| Update::update(digest, slice));
-            Ok(())
-        })
-    }
+    ) -> Result<Signature> { unreachable!() 
+
+
+
+
+}
 }
 
 impl RandomizedPrehashSigner<Signature> for SigningKey {
@@ -318,9 +318,9 @@ impl AsRef<VerifyingKey> for SigningKey {
 }
 
 impl Drop for SigningKey {
-    fn drop(&mut self) {
-        self.secret_key.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl KeypairRef for SigningKey {

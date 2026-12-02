@@ -2,9 +2,9 @@ use alloc::vec::Vec;
 use std::fmt;
 use std::iter::FusedIterator;
 
-use super::combinations::Combinations;
+use super::combinations::{combinations, Combinations};
 use crate::adaptors::checked_binomial;
-use crate::size_hint::SizeHint;
+use crate::size_hint::{self, SizeHint};
 
 /// An iterator to iterate through the powerset of the elements from an iterator.
 ///
@@ -31,27 +31,27 @@ where
     debug_fmt_fields!(Powerset, combs);
 }
 
-
-
-
-
-
-
-
-
-
-
+/// Create a new `Powerset` from a clonable iterator.
+pub fn powerset<I>(src: I) -> Powerset<I>
+where
+    I: Iterator,
+    I::Item: Clone,
+{
+    Powerset {
+        combs: combinations(src, 0),
+    }
+}
 
 impl<I: Iterator> Powerset<I> {
-    
-
-
-
-
-
-
-
-
+    /// Returns true if `k` has been incremented, false otherwise.
+    fn increment_k(&mut self) -> bool {
+        if self.combs.k() < self.combs.n() || self.combs.k() == 0 {
+            self.combs.reset(self.combs.k() + 1);
+            true
+        } else {
+            false
+        }
+    }
 }
 
 impl<I> Iterator for Powerset<I>
@@ -61,15 +61,15 @@ where
 {
     type Item = Vec<I::Item>;
 
-    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
-
-
-
-
-
-
-
-}
+    fn next(&mut self) -> Option<Self::Item> {
+        if let Some(elt) = self.combs.next() {
+            Some(elt)
+        } else if self.increment_k() {
+            self.combs.next()
+        } else {
+            None
+        }
+    }
 
     fn nth(&mut self, mut n: usize) -> Option<Self::Item> { unreachable!() 
 
@@ -85,14 +85,14 @@ where
 
 }
 
-    fn size_hint(&self) -> SizeHint { unreachable!() 
-
-
-
-
-
-
-}
+    fn size_hint(&self) -> SizeHint {
+        let k = self.combs.k();
+        // Total bounds for source iterator.
+        let (n_min, n_max) = self.combs.src().size_hint();
+        let low = remaining_for(n_min, k).unwrap_or(usize::MAX);
+        let upp = n_max.and_then(|n| remaining_for(n, k));
+        size_hint::add(self.combs.size_hint(), (low, upp))
+    }
 
     fn count(self) -> usize { unreachable!() 
 
@@ -126,6 +126,6 @@ where
 {
 }
 
-
-
-
+fn remaining_for(n: usize, k: usize) -> Option<usize> {
+    (k + 1..=n).try_fold(0usize, |sum, i| sum.checked_add(checked_binomial(n, i)?))
+}

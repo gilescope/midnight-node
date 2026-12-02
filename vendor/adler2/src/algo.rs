@@ -2,8 +2,7 @@ use crate::Adler32;
 use std::ops::{AddAssign, MulAssign, RemAssign};
 
 impl Adler32 {
-    
-
+    pub(crate) fn compute(&mut self, bytes: &[u8]) { unreachable!() 
 
 
 
@@ -107,20 +106,21 @@ impl Adler32 {
 
 
 }
+}
 
 #[derive(Copy, Clone)]
 struct U32X4([u32; 4]);
 
 impl U32X4 {
-    
+    #[inline]
+    fn from(bytes: &[u8]) -> Self { unreachable!() 
 
 
 
 
 
 
-
-
+}
 }
 
 impl AddAssign<Self> for U32X4 {

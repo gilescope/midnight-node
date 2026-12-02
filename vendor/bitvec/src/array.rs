@@ -83,9 +83,9 @@ where
 
 	/// Explicitly views the bit-array as a mutable bit-slice.
 	#[inline]
-	pub fn as_mut_bitslice(&mut self) -> &mut BitSlice<A::Store, O> {
-		self.data.view_bits_mut::<O>()
-	}
+	pub fn as_mut_bitslice(&mut self) -> &mut BitSlice<A::Store, O> { unreachable!() 
+
+}
 
 	/// Views the bit-array as a slice of its underlying memory elements.
 	#[inline]

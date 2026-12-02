@@ -150,17 +150,17 @@ fn serialize_node<H: WellBehavedHasher>(node: &OnDiskObject<H>) -> Vec<u8> {
     bytes
 }
 
-fn bytes_to_arena_key<H: WellBehavedHasher>(key_bytes: Vec<u8>) -> ArenaHash<H> {
-    if key_bytes.len() != <H as OutputSizeUser>::output_size() {
-        panic!(
-            "incorrect length for gc_root key: found {}, expected {}",
-            key_bytes.len(),
-            <H as OutputSizeUser>::output_size()
-        );
-    }
+fn bytes_to_arena_key<H: WellBehavedHasher>(key_bytes: Vec<u8>) -> ArenaHash<H> { unreachable!() 
 
-    #[allow(deprecated)]
-    ArenaHash(GenericArray::from_iter(key_bytes))
+
+
+
+
+
+
+
+
+
 }
 
 impl<H: WellBehavedHasher, const COLUMN_OFFSET: u8> ParityDb<H, OwnedDb, COLUMN_OFFSET> {
@@ -374,20 +374,20 @@ impl<
 
 }
 
-    fn get_roots(&self) -> HashMap<ArenaHash<Self::Hasher>, u32> {
-        let mut it = self
-            .db
-            .iter(COLUMN_OFFSET + GC_ROOT_COLUMN)
-            .expect("Failed to iterate over db");
+    fn get_roots(&self) -> HashMap<ArenaHash<Self::Hasher>, u32> { unreachable!() 
 
-        let mut map = HashMap::new();
-        while let Some((key, value)) = it.next().expect("Failed to get next from iterator") {
-            let k = bytes_to_arena_key(key);
-            let v = u32::from_le_bytes(value.try_into().expect("gc root count should be 4 bytes"));
-            map.insert(k, v);
-        }
-        map
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn size(&self) -> usize { unreachable!() 
 

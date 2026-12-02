@@ -58,7 +58,7 @@ extern crate core as std;
 extern crate alloc;
 
 #[cfg(feature = "use_alloc")]
-use alloc::{string::String, vec::Vec};
+use alloc::{collections::VecDeque, string::String, vec::Vec};
 
 pub use either::Either;
 
@@ -73,7 +73,7 @@ use std::fmt;
 use std::fmt::Write;
 #[cfg(feature = "use_std")]
 use std::hash::Hash;
-use std::iter::IntoIterator;
+use std::iter::{once, IntoIterator};
 #[cfg(feature = "use_alloc")]
 type VecDequeIntoIter<T> = alloc::collections::vec_deque::IntoIter<T>;
 #[cfg(feature = "use_alloc")]
@@ -614,9 +614,9 @@ pub trait Itertools: Iterator {
     where
         J: IntoIterator,
         Self: Sized,
-    {
-        zip_eq(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// A “meta iterator adaptor”. Its closure receives a reference to the
     /// iterator and may pick off as many elements as it likes, to produce the
@@ -1874,9 +1874,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Clone,
-    { unreachable!() 
-
-}
+    {
+        powerset::powerset(self)
+    }
 
     /// Return an iterator adaptor that pads the sequence to a minimum length of
     /// `min` by filling missing elements using a closure `f`.
@@ -2144,14 +2144,14 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         P: FnMut(&Self::Item) -> bool,
-    { unreachable!() 
-
-
-
-
-
-
-}
+    {
+        let first = self.next()?;
+        Some(if predicate(&first) {
+            first
+        } else {
+            self.find(|x| predicate(x)).unwrap_or(first)
+        })
+    }
     /// Returns `true` if the given item is present in this iterator.
     ///
     /// This method is short-circuiting. If the given item is present in this

@@ -78,15 +78,15 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 impl<const LIMBS: usize> Eq for Uint<LIMBS> {}
 
 impl<const LIMBS: usize> Ord for Uint<LIMBS> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        Self::cmp(self, other)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> PartialOrd for Uint<LIMBS> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> PartialEq for Uint<LIMBS> {

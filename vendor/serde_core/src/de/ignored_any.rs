@@ -113,9 +113,9 @@ pub struct IgnoredAny;
 impl<'de> Visitor<'de> for IgnoredAny {
     type Value = IgnoredAny;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("anything at all")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_bool<E>(self, x: bool) -> Result<Self::Value, E> {
@@ -171,17 +171,17 @@ impl<'de> Visitor<'de> for IgnoredAny {
     fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        IgnoredAny::deserialize(deserializer)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_newtype_struct<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        IgnoredAny::deserialize(deserializer)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_unit<E>(self) -> Result<Self::Value, E> {
@@ -214,17 +214,17 @@ impl<'de> Visitor<'de> for IgnoredAny {
     fn visit_bytes<E>(self, bytes: &[u8]) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        let _ = bytes;
-        Ok(IgnoredAny)
-    }
+    { unreachable!() 
+
+
+}
 
     fn visit_enum<A>(self, data: A) -> Result<Self::Value, A::Error>
     where
         A: EnumAccess<'de>,
-    {
-        tri!(data.variant::<IgnoredAny>()).1.newtype_variant()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for IgnoredAny {

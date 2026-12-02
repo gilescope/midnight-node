@@ -115,47 +115,47 @@ where
 	///
 	/// Provide an ancestry proof from the old base to the new. The proof
 	/// should be in reverse order from the old base's parent.
-	pub fn adjust_base(&mut self, ancestry_proof: &[H]) {
-		let new_hash = match ancestry_proof.last() {
-			None => return, // empty -- nothing to do.
-			Some(h) => h,
-		};
+	pub fn adjust_base(&mut self, ancestry_proof: &[H]) { unreachable!() 
 
-		// not a valid ancestry proof. TODO: error?
-		if ancestry_proof.len() > self.base_number.as_() {
-			return
-		}
 
-		// hack because we can't convert usize -> N, only vice-versa.
-		// hopefully LLVM can optimize.
-		//
-		// TODO: Add TryFrom to `BlockNumberOps`.
-		let new_number = {
-			let mut new_number = self.base_number;
-			for _ in 0..ancestry_proof.len() {
-				new_number = new_number - N::one();
-			}
-			new_number
-		};
 
-		let entry = {
-			let old_entry =
-				self.entries.get_mut(&self.base).expect("base hash entry always exists; qed");
 
-			old_entry.ancestors.extend(ancestry_proof.iter().cloned());
 
-			Entry {
-				number: new_number,
-				ancestors: Vec::new(),
-				descendents: vec![self.base.clone()],
-				cumulative_vote: old_entry.cumulative_vote.clone(),
-			}
-		};
 
-		self.entries.insert(new_hash.clone(), entry);
-		self.base = new_hash.clone();
-		self.base_number = new_number;
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Insert a vote with given value into the graph at given hash and number.
 	pub fn insert<C: Chain<H, N>, W>(
@@ -261,26 +261,26 @@ where
 	}
 
 	/// Find the total vote on a given block.
-	pub fn cumulative_vote<'a>(&'a self, hash: H, number: N) -> V {
-		let entries = &self.entries;
-		let get_node = |hash: &_| -> &'a _ {
-			entries
-				.get(hash)
-				.expect("node either base or referenced by other in graph; qed")
-		};
+	pub fn cumulative_vote<'a>(&'a self, hash: H, number: N) -> V { unreachable!() 
 
-		match self.find_containing_nodes(hash.clone(), number) {
-			None => get_node(&hash).cumulative_vote.clone(),
-			Some(nodes) => {
-				let mut v = Default::default();
-				for node in nodes {
-					v += &get_node(&node).cumulative_vote;
-				}
 
-				v
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Find the best GHOST descendent of the given block.
 	/// Pass a closure used to evaluate the cumulative vote value.

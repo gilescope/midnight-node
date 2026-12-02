@@ -54,23 +54,23 @@ pub struct Import<'a> {
 pub type ImportSectionReader<'a> = SectionLimited<'a, Import<'a>>;
 
 impl<'a> FromReader<'a> for Import<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        Ok(Import {
-            module: reader.read()?,
-            name: reader.read()?,
-            ty: reader.read()?,
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> FromReader<'a> for TypeRef {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        Ok(match reader.read()? {
-            ExternalKind::Func => TypeRef::Func(reader.read_var_u32()?),
-            ExternalKind::Table => TypeRef::Table(reader.read()?),
-            ExternalKind::Memory => TypeRef::Memory(reader.read()?),
-            ExternalKind::Global => TypeRef::Global(reader.read()?),
-            ExternalKind::Tag => TypeRef::Tag(reader.read()?),
-        })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }

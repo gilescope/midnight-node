@@ -71,20 +71,20 @@ impl<T: Copy> ExchangeableFunction<T> {
 	/// # Returns
 	///
 	/// Returns the original implementation wrapped in [`RestoreImplementation`].
-	pub fn replace_implementation(&'static self, new_impl: T) -> RestoreImplementation<T> {
-		if let ExchangeableFunctionState::Replaced = self.0.get().1 {
-			panic!("Trying to replace an already replaced implementation!")
-		}
+	pub fn replace_implementation(&'static self, new_impl: T) -> RestoreImplementation<T> { unreachable!() 
 
-		let old = self.0.replace((new_impl, ExchangeableFunctionState::Replaced));
 
-		RestoreImplementation(self, Some(old.0))
-	}
+
+
+
+
+
+}
 
 	/// Restore the original implementation.
-	fn restore_orig_implementation(&self, orig: T) {
-		self.0.set((orig, ExchangeableFunctionState::Original));
-	}
+	fn restore_orig_implementation(&self, orig: T) { unreachable!() 
+
+}
 
 	/// Returns the internal function pointer.
 	pub fn get(&self) -> T {
@@ -101,8 +101,8 @@ unsafe impl<T> Sync for ExchangeableFunction<T> {}
 pub struct RestoreImplementation<T: 'static + Copy>(&'static ExchangeableFunction<T>, Option<T>);
 
 impl<T: Copy> Drop for RestoreImplementation<T> {
-	fn drop(&mut self) {
-		self.0
-			.restore_orig_implementation(self.1.take().expect("Value is only taken on drop; qed"));
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+}
 }

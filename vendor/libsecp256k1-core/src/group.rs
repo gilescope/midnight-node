@@ -92,11 +92,11 @@ impl Affine {
 
     /// Set a group element equal to the point with given X and Y
     /// coordinates.
-    pub fn set_xy(&mut self, x: &Field, y: &Field) {
-        self.infinity = false;
-        self.x = *x;
-        self.y = *y;
-    }
+    pub fn set_xy(&mut self, x: &Field, y: &Field) { unreachable!() 
+
+
+
+}
 
     /// Set a group element (affine) equal to the point with the given
     /// X coordinate and a Y coordinate that is a quadratic residue
@@ -135,19 +135,19 @@ impl Affine {
     }
 
     /// Check whether a group element is valid (i.e., on the curve).
-    pub fn is_valid_var(&self) -> bool {
-        if self.is_infinity() {
-            return false;
-        }
-        let y2 = self.y.sqr();
-        let mut x3 = self.x.sqr();
-        x3 *= &self.x;
-        let mut c = Field::default();
-        c.set_int(CURVE_B);
-        x3 += &c;
-        x3.normalize_weak();
-        y2.eq_var(&x3)
-    }
+    pub fn is_valid_var(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn neg_in_place(&mut self, other: &Affine) {
         *self = *other;
@@ -163,24 +163,24 @@ impl Affine {
 
     /// Set a group element equal to another which is given in
     /// jacobian coordinates.
-    pub fn set_gej(&mut self, a: &Jacobian) {
-        self.infinity = a.infinity;
-        let mut a = *a;
-        a.z = a.z.inv();
-        let z2 = a.z.sqr();
-        let z3 = a.z * z2;
-        a.x *= z2;
-        a.y *= z3;
-        a.z.set_int(1);
-        self.x = a.x;
-        self.y = a.y;
-    }
+    pub fn set_gej(&mut self, a: &Jacobian) { unreachable!() 
 
-    pub fn from_gej(a: &Jacobian) -> Self {
-        let mut ge = Self::default();
-        ge.set_gej(a);
-        ge
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn from_gej(a: &Jacobian) -> Self { unreachable!() 
+
+
+
+}
 
     pub fn set_gej_var(&mut self, a: &Jacobian) {
         let mut a = *a;
@@ -207,11 +207,11 @@ impl Affine {
     }
 
     /// Clear a secp256k1_ge to prevent leaking sensitive information.
-    pub fn clear(&mut self) {
-        self.infinity = false;
-        self.x.clear();
-        self.y.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 pub fn set_table_gej_var(r: &mut [Affine], a: &[Jacobian], zr: &[Field]) {
@@ -283,21 +283,21 @@ impl Jacobian {
         self.z.set_int(1);
     }
 
-    pub fn from_ge(a: &Affine) -> Self {
-        let mut gej = Self::default();
-        gej.set_ge(a);
-        gej
-    }
+    pub fn from_ge(a: &Affine) -> Self { unreachable!() 
+
+
+
+}
 
     /// Compare the X coordinate of a group element (jacobian).
-    pub fn eq_x_var(&self, x: &Field) -> bool {
-        debug_assert!(!self.is_infinity());
-        let mut r = self.z.sqr();
-        r *= x;
-        let mut r2 = self.x;
-        r2.normalize_weak();
-        r.eq_var(&r2)
-    }
+    pub fn eq_x_var(&self, x: &Field) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set r equal to the inverse of a (i.e., mirrored around the X
     /// axis).
@@ -322,22 +322,22 @@ impl Jacobian {
     }
 
     /// Check whether a group element's y coordinate is a quadratic residue.
-    pub fn has_quad_y_var(&self) -> bool {
-        if self.infinity {
-            return false;
-        }
+    pub fn has_quad_y_var(&self) -> bool { unreachable!() 
 
-        let yz = self.y * self.z;
-        yz.is_quad_var()
-    }
+
+
+
+
+
+}
 
     /// Set r equal to the double of a. If rzr is not-NULL, r->z =
     /// a->z * *rzr (where infinity means an implicit z = 0). a may
     /// not be zero. Constant time.
-    pub fn double_nonzero_in_place(&mut self, a: &Jacobian, rzr: Option<&mut Field>) {
-        debug_assert!(!self.is_infinity());
-        self.double_var_in_place(a, rzr);
-    }
+    pub fn double_nonzero_in_place(&mut self, a: &Jacobian, rzr: Option<&mut Field>) { unreachable!() 
+
+
+}
 
     /// Set r equal to the double of a. If rzr is not-NULL, r->z =
     /// a->z * *rzr (where infinity means an implicit z = 0).
@@ -454,78 +454,78 @@ impl Jacobian {
 
     /// Set r equal to the sum of a and b (with b given in affine
     /// coordinates, and not infinity).
-    pub fn add_ge_in_place(&mut self, a: &Jacobian, b: &Affine) {
-        const FE1: Field = Field::new(0, 0, 0, 0, 0, 0, 0, 1);
+    pub fn add_ge_in_place(&mut self, a: &Jacobian, b: &Affine) { unreachable!() 
 
-        debug_assert!(!b.infinity);
 
-        let zz = a.z.sqr();
-        let mut u1 = a.x;
-        u1.normalize_weak();
-        let u2 = b.x * zz;
-        let mut s1 = a.y;
-        s1.normalize_weak();
-        let mut s2 = b.y * zz;
-        s2 *= a.z;
-        let mut t = u1;
-        t += u2;
-        let mut m = s1;
-        m += s2;
-        let mut rr = t.sqr();
-        let mut m_alt = u2.neg(1);
-        let tt = u1 * m_alt;
-        rr += tt;
-        let degenerate = m.normalizes_to_zero() && rr.normalizes_to_zero();
-        let mut rr_alt = s1;
-        rr_alt.mul_int(2);
-        m_alt += u1;
 
-        rr_alt.cmov(&rr, !degenerate);
-        m_alt.cmov(&m, !degenerate);
 
-        let mut n = m_alt.sqr();
-        let mut q = n * t;
 
-        n = n.sqr();
-        n.cmov(&m, degenerate);
-        t = rr_alt.sqr();
-        self.z = a.z * m_alt;
-        let infinity = {
-            let p = self.z.normalizes_to_zero();
-            let q = a.infinity;
 
-            match (p, q) {
-                (true, true) => false,
-                (true, false) => true,
-                (false, true) => false,
-                (false, false) => false,
-            }
-        };
-        self.z.mul_int(2);
-        q = q.neg(1);
-        t += q;
-        t.normalize_weak();
-        self.x = t;
-        t.mul_int(2);
-        t += q;
-        t *= rr_alt;
-        t += n;
-        self.y = t.neg(3);
-        self.y.normalize_weak();
-        self.x.mul_int(4);
-        self.y.mul_int(4);
 
-        self.x.cmov(&b.x, a.infinity);
-        self.y.cmov(&b.y, a.infinity);
-        self.z.cmov(&FE1, a.infinity);
-        self.infinity = infinity;
-    }
 
-    pub fn add_ge(&self, b: &Affine) -> Jacobian {
-        let mut ret = Jacobian::default();
-        ret.add_ge_in_place(self, b);
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn add_ge(&self, b: &Affine) -> Jacobian { unreachable!() 
+
+
+
+}
 
     /// Set r equal to the sum of a and b (with b given in affine
     /// coordinates). This is more efficient than
@@ -664,23 +664,23 @@ impl Jacobian {
 
     /// Clear a secp256k1_gej to prevent leaking sensitive
     /// information.
-    pub fn clear(&mut self) {
-        self.infinity = false;
-        self.x.clear();
-        self.y.clear();
-        self.z.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+}
 
     /// Rescale a jacobian point by b which must be
     /// non-zero. Constant-time.
-    pub fn rescale(&mut self, s: &Field) {
-        debug_assert!(!s.is_zero());
-        let zz = s.sqr();
-        self.x *= &zz;
-        self.y *= &zz;
-        self.y *= s;
-        self.z *= s;
-    }
+    pub fn rescale(&mut self, s: &Field) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<AffineStorage> for Affine {
@@ -706,8 +706,8 @@ impl AffineStorage {
 
     /// If flag is true, set *r equal to *a; otherwise leave
     /// it. Constant-time.
-    pub fn cmov(&mut self, a: &AffineStorage, flag: bool) {
-        self.x.cmov(&a.x, flag);
-        self.y.cmov(&a.y, flag);
-    }
+    pub fn cmov(&mut self, a: &AffineStorage, flag: bool) { unreachable!() 
+
+
+}
 }

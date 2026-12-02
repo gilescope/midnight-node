@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.63.0"
 name = "tracing-serde"
 version = "0.2.0"
 authors = ["Tokio Contributors <team@tokio.rs>"]
-build = false
 description = """
 A compatibility layer for serializing trace data with `serde`
 """
@@ -42,7 +41,6 @@ resolver = "2"
 
 [lib]
 name = "tracing_serde"
-path = "src/lib.rs"
 
 [dependencies.serde]
 version = "1"

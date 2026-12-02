@@ -4,7 +4,7 @@ use alloc::vec::Vec;
 use core::cmp;
 
 use crate::{
-    Context, DebugFile, Error, Function, LazyFunctions, LazyLines, LazyResult,
+    Context, DebugFile, Error, Function, Functions, LazyFunctions, LazyLines, LazyResult,
     LineLocationRangeIter, Lines, Location, LookupContinuation, LookupResult, RangeAttributes,
     SimpleLookup, SplitDwarfLoad,
 };
@@ -119,28 +119,28 @@ impl<R: gimli::Reader> ResUnit<R> {
         self.lines.borrow(self.unit_ref(sections), ilnp).map(Some)
     }
 
-    
+    pub(crate) fn parse_functions<'unit, 'ctx: 'unit>(
+        &'unit self,
+        ctx: &'ctx Context<R>,
+    ) -> LookupResult<impl LookupContinuation<Output = Result<&'unit Functions<R>, Error>, Buf = R>>
+    {
+        self.dwarf_and_unit(ctx).map(move |r| {
+            let (_file, unit) = r?;
+            self.functions.borrow(unit)
+        })
+    }
 
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
+    pub(crate) fn parse_inlined_functions<'unit, 'ctx: 'unit>(
+        &'unit self,
+        ctx: &'ctx Context<R>,
+    ) -> LookupResult<impl LookupContinuation<Output = Result<(), Error>, Buf = R> + 'unit> {
+        self.dwarf_and_unit(ctx).map(move |r| {
+            let (file, unit) = r?;
+            self.functions
+                .borrow(unit)?
+                .parse_inlined_functions(file, unit, ctx)
+        })
+    }
 
     pub(crate) fn find_location(
         &self,
@@ -153,18 +153,18 @@ impl<R: gimli::Reader> ResUnit<R> {
         lines.find_location(probe)
     }
 
-    
+    #[inline]
+    pub(crate) fn find_location_range(
+        &self,
+        probe_low: u64,
+        probe_high: u64,
+        sections: &gimli::Dwarf<R>,
+    ) -> Result<Option<LineLocationRangeIter<'_>>, Error> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
+}
 
     pub(crate) fn find_function_or_location<'unit, 'ctx: 'unit>(
         &'unit self,
@@ -378,9 +378,9 @@ impl<R: gimli::Reader> ResUnits<R> {
         })
     }
 
-    
-
-
+    pub(crate) fn iter(&self) -> impl Iterator<Item = &ResUnit<R>> {
+        self.units.iter()
+    }
 
     pub(crate) fn find_offset(
         &self,
@@ -454,7 +454,12 @@ impl<R: gimli::Reader> ResUnits<R> {
             })
     }
 
-    
+    pub(crate) fn find_location_range<'a>(
+        &'a self,
+        probe_low: u64,
+        probe_high: u64,
+        sections: &'a gimli::Dwarf<R>,
+    ) -> Result<LocationRangeIter<'a, R>, Error> { unreachable!() 
 
 
 
@@ -463,12 +468,7 @@ impl<R: gimli::Reader> ResUnits<R> {
 
 
 
-
-
-
-
-
-
+}
 }
 
 /// A DWO unit has its own DWARF sections.
@@ -546,7 +546,7 @@ pub struct LocationRangeIter<'ctx, R: gimli::Reader> {
 }
 
 impl<'ctx, R: gimli::Reader> LocationRangeIter<'ctx, R> {
-    
+    fn next_loc(&mut self) -> Result<Option<(u64, u64, Location<'ctx>)>, Error> { unreachable!() 
 
 
 
@@ -568,7 +568,7 @@ impl<'ctx, R: gimli::Reader> LocationRangeIter<'ctx, R> {
 
 
 
-
+}
 }
 
 impl<'ctx, R> Iterator for LocationRangeIter<'ctx, R>

@@ -178,12 +178,12 @@ mod def {
 
     impl<B: CloneableByteSlice + Clone, T: ?Sized> Clone for Ref<B, T> {
         #[inline]
-        fn clone(&self) -> Ref<B, T> {
-            // INVARIANTS: Since `B: CloneableByteSlice`, `self.0.clone()` has
-            // the same address and length as `self.0`. Since `self.0` upholds
-            // the field invariants, so does `self.0.clone()`.
-            Ref(self.0.clone(), PhantomData)
-        }
+        fn clone(&self) -> Ref<B, T> { unreachable!() 
+
+
+
+
+}
     }
 
     // INVARIANTS: Since `B: CopyableByteSlice`, the copied `Ref`'s `.0` has the
@@ -223,47 +223,47 @@ where
     B: SplitByteSlice,
 {
     #[must_use = "has no side effects"]
-    pub(crate) fn sized_from_prefix(bytes: B) -> Result<(Ref<B, T>, B), CastError<B, T>> {
-        if bytes.len() < mem::size_of::<T>() {
-            return Err(SizeError::new(bytes).into());
-        }
-        if let Err(err) = util::validate_aligned_to::<_, T>(bytes.deref()) {
-            return Err(err.with_src(bytes).into());
-        }
-        let (bytes, suffix) = bytes.split_at(mem::size_of::<T>()).map_err(
-            #[inline(always)]
-            |b| SizeError::new(b).into(),
-        )?;
-        // SAFETY: We just validated alignment and that `bytes` is at least as
-        // large as `T`. `bytes.split_at(mem::size_of::<T>())?` ensures that the
-        // new `bytes` is exactly the size of `T`. By safety postcondition on
-        // `SplitByteSlice::split_at` we can rely on `split_at` to produce the
-        // correct `bytes` and `suffix`.
-        let r = unsafe { Ref::new_unchecked(bytes) };
-        Ok((r, suffix))
-    }
+    pub(crate) fn sized_from_prefix(bytes: B) -> Result<(Ref<B, T>, B), CastError<B, T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[must_use = "has no side effects"]
-    pub(crate) fn sized_from_suffix(bytes: B) -> Result<(B, Ref<B, T>), CastError<B, T>> {
-        let bytes_len = bytes.len();
-        let split_at = if let Some(split_at) = bytes_len.checked_sub(mem::size_of::<T>()) {
-            split_at
-        } else {
-            return Err(SizeError::new(bytes).into());
-        };
-        let (prefix, bytes) = bytes.split_at(split_at).map_err(|b| SizeError::new(b).into())?;
-        if let Err(err) = util::validate_aligned_to::<_, T>(bytes.deref()) {
-            return Err(err.with_src(bytes).into());
-        }
-        // SAFETY: Since `split_at` is defined as `bytes_len - size_of::<T>()`,
-        // the `bytes` which results from `let (prefix, bytes) =
-        // bytes.split_at(split_at)?` has length `size_of::<T>()`. After
-        // constructing `bytes`, we validate that it has the proper alignment.
-        // By safety postcondition on `SplitByteSlice::split_at` we can rely on
-        // `split_at` to produce the correct `prefix` and `bytes`.
-        let r = unsafe { Ref::new_unchecked(bytes) };
-        Ok((prefix, r))
-    }
+    pub(crate) fn sized_from_suffix(bytes: B) -> Result<(B, Ref<B, T>), CastError<B, T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B, T> Ref<B, T>
@@ -306,16 +306,16 @@ where
     /// ```
     #[must_use = "has no side effects"]
     #[inline]
-    pub fn from_bytes(source: B) -> Result<Ref<B, T>, CastError<B, T>> {
-        static_assert_dst_is_not_zst!(T);
-        if let Err(e) =
-            Ptr::from_ref(source.deref()).try_cast_into_no_leftover::<T, BecauseImmutable>(None)
-        {
-            return Err(e.with_src(()).with_src(source));
-        }
-        // SAFETY: `try_cast_into_no_leftover` validates size and alignment.
-        Ok(unsafe { Ref::new_unchecked(source) })
-    }
+    pub fn from_bytes(source: B) -> Result<Ref<B, T>, CastError<B, T>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B, T> Ref<B, T>
@@ -360,32 +360,32 @@ where
     /// ```
     #[must_use = "has no side effects"]
     #[inline]
-    pub fn from_prefix(source: B) -> Result<(Ref<B, T>, B), CastError<B, T>> {
-        static_assert_dst_is_not_zst!(T);
-        let remainder = match Ptr::from_ref(source.deref())
-            .try_cast_into::<T, BecauseImmutable>(CastType::Prefix, None)
-        {
-            Ok((_, remainder)) => remainder,
-            Err(e) => {
-                return Err(e.with_src(()).with_src(source));
-            }
-        };
+    pub fn from_prefix(source: B) -> Result<(Ref<B, T>, B), CastError<B, T>> { unreachable!() 
 
-        // SAFETY: `remainder` is constructed as a subset of `source`, and so it
-        // cannot have a larger size than `source`. Both of their `len` methods
-        // measure bytes (`source` deref's to `[u8]`, and `remainder` is a
-        // `Ptr<[u8]>`), so `source.len() >= remainder.len()`. Thus, this cannot
-        // underflow.
-        #[allow(unstable_name_collisions)]
-        let split_at = unsafe { source.len().unchecked_sub(remainder.len()) };
-        let (bytes, suffix) = source.split_at(split_at).map_err(|b| SizeError::new(b).into())?;
-        // SAFETY: `try_cast_into` validates size and alignment, and returns a
-        // `split_at` that indicates how many bytes of `source` correspond to a
-        // valid `T`. By safety postcondition on `SplitByteSlice::split_at` we
-        // can rely on `split_at` to produce the correct `source` and `suffix`.
-        let r = unsafe { Ref::new_unchecked(bytes) };
-        Ok((r, suffix))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Constructs a `Ref` from the suffix of a byte slice.
     ///
@@ -425,27 +425,27 @@ where
     /// ```
     #[must_use = "has no side effects"]
     #[inline]
-    pub fn from_suffix(source: B) -> Result<(B, Ref<B, T>), CastError<B, T>> {
-        static_assert_dst_is_not_zst!(T);
-        let remainder = match Ptr::from_ref(source.deref())
-            .try_cast_into::<T, BecauseImmutable>(CastType::Suffix, None)
-        {
-            Ok((_, remainder)) => remainder,
-            Err(e) => {
-                let e = e.with_src(());
-                return Err(e.with_src(source));
-            }
-        };
+    pub fn from_suffix(source: B) -> Result<(B, Ref<B, T>), CastError<B, T>> { unreachable!() 
 
-        let split_at = remainder.len();
-        let (prefix, bytes) = source.split_at(split_at).map_err(|b| SizeError::new(b).into())?;
-        // SAFETY: `try_cast_into` validates size and alignment, and returns a
-        // `split_at` that indicates how many bytes of `source` correspond to a
-        // valid `T`. By safety postcondition on `SplitByteSlice::split_at` we
-        // can rely on `split_at` to produce the correct `prefix` and `bytes`.
-        let r = unsafe { Ref::new_unchecked(bytes) };
-        Ok((prefix, r))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B, T> Ref<B, T>
@@ -486,17 +486,17 @@ where
     /// let _ = Ref::<_, ZSTy>::from_bytes_with_elems(&b"UU"[..], 42); // ⚠ Compile Error!
     /// ```
     #[inline]
-    pub fn from_bytes_with_elems(source: B, count: usize) -> Result<Ref<B, T>, CastError<B, T>> {
-        static_assert_dst_is_not_zst!(T);
-        let expected_len = match T::size_for_metadata(count) {
-            Some(len) => len,
-            None => return Err(SizeError::new(source).into()),
-        };
-        if source.len() != expected_len {
-            return Err(SizeError::new(source).into());
-        }
-        Self::from_bytes(source)
-    }
+    pub fn from_bytes_with_elems(source: B, count: usize) -> Result<Ref<B, T>, CastError<B, T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B, T> Ref<B, T>
@@ -540,15 +540,15 @@ where
     pub fn from_prefix_with_elems(
         source: B,
         count: usize,
-    ) -> Result<(Ref<B, T>, B), CastError<B, T>> {
-        static_assert_dst_is_not_zst!(T);
-        let expected_len = match T::size_for_metadata(count) {
-            Some(len) => len,
-            None => return Err(SizeError::new(source).into()),
-        };
-        let (prefix, bytes) = source.split_at(expected_len).map_err(SizeError::new)?;
-        Self::from_bytes(prefix).map(move |l| (l, bytes))
-    }
+    ) -> Result<(Ref<B, T>, B), CastError<B, T>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Constructs a `Ref` from the suffix of the given bytes with DST length
     /// equal to `count` without copying.
@@ -586,22 +586,22 @@ where
     pub fn from_suffix_with_elems(
         source: B,
         count: usize,
-    ) -> Result<(B, Ref<B, T>), CastError<B, T>> {
-        static_assert_dst_is_not_zst!(T);
-        let expected_len = match T::size_for_metadata(count) {
-            Some(len) => len,
-            None => return Err(SizeError::new(source).into()),
-        };
-        let split_at = if let Some(split_at) = source.len().checked_sub(expected_len) {
-            split_at
-        } else {
-            return Err(SizeError::new(source).into());
-        };
-        // SAFETY: The preceding `source.len().checked_sub(expected_len)`
-        // guarantees that `split_at` is in-bounds.
-        let (bytes, suffix) = unsafe { source.split_at_unchecked(split_at) };
-        Self::from_bytes(suffix).map(move |l| (bytes, l))
-    }
+    ) -> Result<(B, Ref<B, T>), CastError<B, T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, B, T> Ref<B, T>
@@ -718,11 +718,11 @@ where
     /// it as `Ref::bytes(r)` instead of `r.bytes()`. This is so that there is
     /// no conflict with a method on the inner type.
     #[inline]
-    pub fn bytes(r: &Self) -> &[u8] {
-        // SAFETY: We don't call any methods on `b` other than those provided by
-        // `ByteSlice`.
-        unsafe { r.as_byte_slice().deref() }
-    }
+    pub fn bytes(r: &Self) -> &[u8] { unreachable!() 
+
+
+
+}
 }
 
 impl<B, T> Ref<B, T>
@@ -736,11 +736,11 @@ where
     /// it as `Ref::bytes_mut(r)` instead of `r.bytes_mut()`. This is so that
     /// there is no conflict with a method on the inner type.
     #[inline]
-    pub fn bytes_mut(r: &mut Self) -> &mut [u8] {
-        // SAFETY: We don't call any methods on `b` other than those provided by
-        // `ByteSliceMut`.
-        unsafe { r.as_byte_slice_mut().deref_mut() }
-    }
+    pub fn bytes_mut(r: &mut Self) -> &mut [u8] { unreachable!() 
+
+
+
+}
 }
 
 impl<B, T> Ref<B, T>
@@ -779,18 +779,18 @@ where
     /// it as `Ref::write(r, t)` instead of `r.write(t)`. This is so that there
     /// is no conflict with a method on the inner type.
     #[inline]
-    pub fn write(r: &mut Self, t: T) {
-        // SAFETY: We don't call any methods on `b` other than those provided by
-        // `ByteSliceMut`.
-        let b = unsafe { r.as_byte_slice_mut() };
+    pub fn write(r: &mut Self, t: T) { unreachable!() 
 
-        // SAFETY: By postcondition on `as_byte_slice_mut`, we know that `b` is
-        // a valid size and alignment for `T`. By safety invariant on
-        // `ByteSlice`, we know that this is preserved via `.deref()`. Writing
-        // `t` to the buffer will allow all of the bytes of `t` to be accessed
-        // as a `[u8]`, but because `T: IntoBytes`, we know that this is sound.
-        unsafe { ptr::write(b.deref_mut().as_mut_ptr().cast::<T>(), t) }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B, T> Deref for Ref<B, T>
@@ -800,37 +800,37 @@ where
 {
     type Target = T;
     #[inline]
-    fn deref(&self) -> &T {
-        // Presumably unreachable, since we've guarded each constructor of `Ref`.
-        static_assert_dst_is_not_zst!(T);
+    fn deref(&self) -> &T { unreachable!() 
 
-        // SAFETY: We don't call any methods on `b` other than those provided by
-        // `ByteSlice`.
-        let b = unsafe { self.as_byte_slice() };
-        let b = b.deref();
 
-        if let crate::layout::SizeInfo::Sized { .. } = T::LAYOUT.size_info {
-            let ptr = Ptr::from_ref(b);
-            // SAFETY: We just checked that `T: Sized`. By invariant on `r`,
-            // `b`'s size is equal to `size_of::<T>()`.
-            let ptr = unsafe { cast_for_sized::<T, _, _, _>(ptr) };
 
-            // SAFETY: None of the preceding transformations modifies the
-            // address of the pointer, and by invariant on `r`, we know that it
-            // is validly-aligned.
-            let ptr = unsafe { ptr.assume_alignment::<Aligned>() };
-            return ptr.as_ref();
-        }
 
-        // PANICS: By postcondition on `as_byte_slice`, `b`'s size and alignment
-        // are valid for `T`, and by invariant on `ByteSlice`, these are
-        // preserved through `.deref()`, so this `unwrap` will not panic.
-        let ptr = Ptr::from_ref(b)
-            .try_cast_into_no_leftover::<T, BecauseImmutable>(None)
-            .expect("zerocopy internal error: Deref::deref should be infallible");
-        let ptr = ptr.recall_validity();
-        ptr.as_ref()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B, T> DerefMut for Ref<B, T>
@@ -842,45 +842,45 @@ where
     T: FromBytes + IntoBytes + KnownLayout + Immutable + ?Sized,
 {
     #[inline]
-    fn deref_mut(&mut self) -> &mut T {
-        // Presumably unreachable, since we've guarded each constructor of `Ref`.
-        static_assert_dst_is_not_zst!(T);
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
 
-        // SAFETY: We don't call any methods on `b` other than those provided by
-        // `ByteSliceMut`.
-        let b = unsafe { self.as_byte_slice_mut() };
-        let b = b.deref_mut();
 
-        if let crate::layout::SizeInfo::Sized { .. } = T::LAYOUT.size_info {
-            let ptr = Ptr::from_mut(b);
-            // SAFETY: We just checked that `T: Sized`. By invariant on `r`,
-            // `b`'s size is equal to `size_of::<T>()`.
-            let ptr = unsafe {
-                cast_for_sized::<
-                    T,
-                    _,
-                    (BecauseRead, BecauseExclusive),
-                    (BecauseMutationCompatible, BecauseInvariantsEq),
-                >(ptr)
-            };
 
-            // SAFETY: None of the preceding transformations modifies the
-            // address of the pointer, and by invariant on `r`, we know that it
-            // is validly-aligned.
-            let ptr = unsafe { ptr.assume_alignment::<Aligned>() };
-            return ptr.as_mut();
-        }
 
-        // PANICS: By postcondition on `as_byte_slice_mut`, `b`'s size and
-        // alignment are valid for `T`, and by invariant on `ByteSlice`, these
-        // are preserved through `.deref_mut()`, so this `unwrap` will not
-        // panic.
-        let ptr = Ptr::from_mut(b)
-            .try_cast_into_no_leftover::<T, BecauseExclusive>(None)
-            .expect("zerocopy internal error: DerefMut::deref_mut should be infallible");
-        let ptr = ptr.recall_validity::<_, (_, (_, BecauseExclusive))>();
-        ptr.as_mut()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, B> Display for Ref<B, T>
@@ -889,10 +889,10 @@ where
     T: FromBytes + Display + KnownLayout + Immutable + ?Sized,
 {
     #[inline]
-    fn fmt(&self, fmt: &mut Formatter<'_>) -> fmt::Result {
-        let inner: &T = self;
-        inner.fmt(fmt)
-    }
+    fn fmt(&self, fmt: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<T, B> Debug for Ref<B, T>
@@ -901,10 +901,10 @@ where
     T: FromBytes + Debug + KnownLayout + Immutable + ?Sized,
 {
     #[inline]
-    fn fmt(&self, fmt: &mut Formatter<'_>) -> fmt::Result {
-        let inner: &T = self;
-        fmt.debug_tuple("Ref").field(&inner).finish()
-    }
+    fn fmt(&self, fmt: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<T, B> Eq for Ref<B, T>
@@ -920,9 +920,9 @@ where
     T: FromBytes + PartialEq + KnownLayout + Immutable + ?Sized,
 {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.deref().eq(other.deref())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, B> Ord for Ref<B, T>
@@ -931,11 +931,11 @@ where
     T: FromBytes + Ord + KnownLayout + Immutable + ?Sized,
 {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        let inner: &T = self;
-        let other_inner: &T = other;
-        inner.cmp(other_inner)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+}
 }
 
 impl<T, B> PartialOrd for Ref<B, T>
@@ -944,11 +944,11 @@ where
     T: FromBytes + PartialOrd + KnownLayout + Immutable + ?Sized,
 {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        let inner: &T = self;
-        let other_inner: &T = other;
-        inner.partial_cmp(other_inner)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+
+
+}
 }
 
 /// # Safety

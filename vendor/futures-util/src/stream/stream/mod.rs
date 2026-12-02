@@ -387,9 +387,9 @@ pub trait StreamExt: Stream {
     fn enumerate(self) -> Enumerate<Self>
     where
         Self: Sized,
-    {
-        assert_stream::<(usize, Self::Item), _>(Enumerate::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Filters the values produced by this stream according to the provided
     /// asynchronous predicate.
@@ -490,9 +490,9 @@ pub trait StreamExt: Stream {
         F: FnMut(Self::Item) -> Fut,
         Fut: Future,
         Self: Sized,
-    {
-        assert_stream::<Fut::Output, _>(Then::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Transforms a stream into a collection, returning a
     /// future representing the result of that computation.
@@ -561,9 +561,9 @@ pub trait StreamExt: Stream {
         FromA: Default + Extend<A>,
         FromB: Default + Extend<B>,
         Self: Sized + Stream<Item = (A, B)>,
-    {
-        assert_future::<(FromA, FromB), _>(Unzip::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Concatenate all items of a stream into a single extendable
     /// destination, returning a future representing the end result.
@@ -601,9 +601,9 @@ pub trait StreamExt: Stream {
     where
         Self: Sized,
         Self::Item: Extend<<<Self as Stream>::Item as IntoIterator>::Item> + IntoIterator + Default,
-    {
-        assert_future::<Self::Item, _>(Concat::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Drives the stream to completion, counting the number of items.
     ///
@@ -633,9 +633,9 @@ pub trait StreamExt: Stream {
     fn count(self) -> Count<Self>
     where
         Self: Sized,
-    {
-        assert_future::<usize, _>(Count::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Repeats a stream endlessly.
     ///
@@ -663,9 +663,9 @@ pub trait StreamExt: Stream {
     fn cycle(self) -> Cycle<Self>
     where
         Self: Sized + Clone,
-    {
-        assert_stream::<Self::Item, _>(Cycle::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Execute an accumulating asynchronous computation over a stream,
     /// collecting all the values into one final result.
@@ -692,9 +692,9 @@ pub trait StreamExt: Stream {
         F: FnMut(T, Self::Item) -> Fut,
         Fut: Future<Output = T>,
         Self: Sized,
-    {
-        assert_future::<T, _>(Fold::new(self, f, init))
-    }
+    { unreachable!() 
+
+}
 
     /// Execute predicate over asynchronous stream, and return `true` if any element in stream satisfied a predicate.
     ///
@@ -714,9 +714,9 @@ pub trait StreamExt: Stream {
         F: FnMut(Self::Item) -> Fut,
         Fut: Future<Output = bool>,
         Self: Sized,
-    {
-        assert_future::<bool, _>(Any::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Execute predicate over asynchronous stream, and return `true` if all element in stream satisfied a predicate.
     ///
@@ -736,9 +736,9 @@ pub trait StreamExt: Stream {
         F: FnMut(Self::Item) -> Fut,
         Fut: Future<Output = bool>,
         Self: Sized,
-    {
-        assert_future::<bool, _>(All::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Flattens a stream of streams into just one continuous stream.
     ///
@@ -775,9 +775,9 @@ pub trait StreamExt: Stream {
     where
         Self::Item: Stream,
         Self: Sized,
-    {
-        assert_stream::<<Self::Item as Stream>::Item, _>(Flatten::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Flattens a stream of streams into just one continuous stream. Polls
     /// inner streams produced by the base stream concurrently.
@@ -826,9 +826,9 @@ pub trait StreamExt: Stream {
     where
         Self::Item: Stream + Unpin,
         Self: Sized,
-    {
-        assert_stream::<<Self::Item as Stream>::Item, _>(FlattenUnordered::new(self, limit.into()))
-    }
+    { unreachable!() 
+
+}
 
     /// Maps a stream like [`StreamExt::map`] but flattens nested `Stream`s.
     ///
@@ -860,9 +860,9 @@ pub trait StreamExt: Stream {
         F: FnMut(Self::Item) -> U,
         U: Stream,
         Self: Sized,
-    {
-        assert_stream::<U::Item, _>(FlatMap::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Maps a stream like [`StreamExt::map`] but flattens nested `Stream`s
     /// and polls them concurrently, yielding items in any order, as they made
@@ -913,9 +913,9 @@ pub trait StreamExt: Stream {
         U: Stream + Unpin,
         F: FnMut(Self::Item) -> U,
         Self: Sized,
-    {
-        assert_stream::<U::Item, _>(FlatMapUnordered::new(self, limit.into(), f))
-    }
+    { unreachable!() 
+
+}
 
     /// Combinator similar to [`StreamExt::fold`] that holds internal state
     /// and produces a new stream.
@@ -946,9 +946,9 @@ pub trait StreamExt: Stream {
         F: FnMut(&mut S, Self::Item) -> Fut,
         Fut: Future<Output = Option<B>>,
         Self: Sized,
-    {
-        assert_stream::<B, _>(Scan::new(self, initial_state, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Skip elements on this stream while the provided asynchronous predicate
     /// resolves to `true`.
@@ -977,9 +977,9 @@ pub trait StreamExt: Stream {
         F: FnMut(&Self::Item) -> Fut,
         Fut: Future<Output = bool>,
         Self: Sized,
-    {
-        assert_stream::<Self::Item, _>(SkipWhile::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Take elements from this stream while the provided asynchronous predicate
     /// resolves to `true`.
@@ -1007,9 +1007,9 @@ pub trait StreamExt: Stream {
         F: FnMut(&Self::Item) -> Fut,
         Fut: Future<Output = bool>,
         Self: Sized,
-    {
-        assert_stream::<Self::Item, _>(TakeWhile::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Take elements from this stream until the provided future resolves.
     ///
@@ -1051,9 +1051,9 @@ pub trait StreamExt: Stream {
     where
         Fut: Future,
         Self: Sized,
-    {
-        assert_stream::<Self::Item, _>(TakeUntil::new(self, fut))
-    }
+    { unreachable!() 
+
+}
 
     /// Runs this stream to completion, executing the provided asynchronous
     /// closure for each element on the stream.
@@ -1153,9 +1153,9 @@ pub trait StreamExt: Stream {
         F: FnMut(Self::Item) -> Fut,
         Fut: Future<Output = ()>,
         Self: Sized,
-    {
-        assert_future::<(), _>(ForEachConcurrent::new(self, limit.into(), f))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new stream of at most `n` items of the underlying stream.
     ///
@@ -1176,9 +1176,9 @@ pub trait StreamExt: Stream {
     fn take(self, n: usize) -> Take<Self>
     where
         Self: Sized,
-    {
-        assert_stream::<Self::Item, _>(Take::new(self, n))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new stream which skips `n` items of the underlying stream.
     ///
@@ -1199,9 +1199,9 @@ pub trait StreamExt: Stream {
     fn skip(self, n: usize) -> Skip<Self>
     where
         Self: Sized,
-    {
-        assert_stream::<Self::Item, _>(Skip::new(self, n))
-    }
+    { unreachable!() 
+
+}
 
     /// Fuse a stream such that [`poll_next`](Stream::poll_next) will never
     /// again be called once it has finished. This method can be used to turn
@@ -1275,9 +1275,9 @@ pub trait StreamExt: Stream {
     /// assert_eq!(sum, 7);
     /// # });
     /// ```
-    fn by_ref(&mut self) -> &mut Self {
-        self
-    }
+    fn by_ref(&mut self) -> &mut Self { unreachable!() 
+
+}
 
     /// Catches unwinding panics while polling the stream.
     ///
@@ -1323,9 +1323,9 @@ pub trait StreamExt: Stream {
     fn catch_unwind(self) -> CatchUnwind<Self>
     where
         Self: Sized + std::panic::UnwindSafe,
-    {
-        assert_stream(CatchUnwind::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Wrap the stream in a Box, pinning it.
     ///
@@ -1349,9 +1349,9 @@ pub trait StreamExt: Stream {
     fn boxed_local<'a>(self) -> LocalBoxStream<'a, Self::Item>
     where
         Self: Sized + 'a,
-    {
-        assert_stream::<Self::Item, _>(Box::pin(self))
-    }
+    { unreachable!() 
+
+}
 
     /// An adaptor for creating a buffered list of pending futures.
     ///
@@ -1371,9 +1371,9 @@ pub trait StreamExt: Stream {
     where
         Self::Item: Future,
         Self: Sized,
-    {
-        assert_stream::<<Self::Item as Future>::Output, _>(Buffered::new(self, n))
-    }
+    { unreachable!() 
+
+}
 
     /// An adaptor for creating a buffered list of pending futures (unordered).
     ///
@@ -1416,9 +1416,9 @@ pub trait StreamExt: Stream {
     where
         Self::Item: Future,
         Self: Sized,
-    {
-        assert_stream::<<Self::Item as Future>::Output, _>(BufferUnordered::new(self, n))
-    }
+    { unreachable!() 
+
+}
 
     /// An adapter for zipping two streams together.
     ///
@@ -1446,9 +1446,9 @@ pub trait StreamExt: Stream {
     where
         St: Stream,
         Self: Sized,
-    {
-        assert_stream::<(Self::Item, St::Item), _>(Zip::new(self, other))
-    }
+    { unreachable!() 
+
+}
 
     /// Adapter for chaining two streams.
     ///
@@ -1513,9 +1513,9 @@ pub trait StreamExt: Stream {
     fn chunks(self, capacity: usize) -> Chunks<Self>
     where
         Self: Sized,
-    {
-        assert_stream::<Vec<Self::Item>, _>(Chunks::new(self, capacity))
-    }
+    { unreachable!() 
+
+}
 
     /// An adaptor for chunking up ready items of the stream inside a vector.
     ///
@@ -1538,9 +1538,9 @@ pub trait StreamExt: Stream {
     fn ready_chunks(self, capacity: usize) -> ReadyChunks<Self>
     where
         Self: Sized,
-    {
-        assert_stream::<Vec<Self::Item>, _>(ReadyChunks::new(self, capacity))
-    }
+    { unreachable!() 
+
+}
 
     /// A future that completes after the given stream has been fully processed
     /// into the sink and the sink has been flushed and closed.
@@ -1560,11 +1560,11 @@ pub trait StreamExt: Stream {
         S: Sink<Self::Ok, Error = Self::Error>,
         Self: TryStream + Sized,
         // Self: TryStream + Sized + Stream<Item = Result<<Self as TryStream>::Ok, <Self as TryStream>::Error>>,
-    {
-        // TODO: type mismatch resolving `<Self as futures_core::Stream>::Item == std::result::Result<<Self as futures_core::TryStream>::Ok, <Self as futures_core::TryStream>::Error>`
-        // assert_future::<Result<(), Self::Error>, _>(Forward::new(self, sink))
-        Forward::new(self, sink)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Splits this `Stream + Sink` object into separate `Sink` and `Stream`
     /// objects.
@@ -1582,13 +1582,13 @@ pub trait StreamExt: Stream {
     fn split<Item>(self) -> (SplitSink<Self, Item>, SplitStream<Self>)
     where
         Self: Sink<Item> + Sized,
-    {
-        let (sink, stream) = split::split(self);
-        (
-            crate::sink::assert_sink::<Item, Self::Error, _>(sink),
-            assert_stream::<Self::Item, _>(stream),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Do something with each item of this stream, afterwards passing it on.
     ///
@@ -1599,9 +1599,9 @@ pub trait StreamExt: Stream {
     where
         F: FnMut(&Self::Item),
         Self: Sized,
-    {
-        assert_stream::<Self::Item, _>(Inspect::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Wrap this stream in an `Either` stream, making it the left-hand variant
     /// of that `Either`.
@@ -1612,9 +1612,9 @@ pub trait StreamExt: Stream {
     where
         B: Stream<Item = Self::Item>,
         Self: Sized,
-    {
-        assert_stream::<Self::Item, _>(Either::Left(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Wrap this stream in an `Either` stream, making it the right-hand variant
     /// of that `Either`.
@@ -1625,9 +1625,9 @@ pub trait StreamExt: Stream {
     where
         B: Stream<Item = Self::Item>,
         Self: Sized,
-    {
-        assert_stream::<Self::Item, _>(Either::Right(self))
-    }
+    { unreachable!() 
+
+}
 
     /// A convenience method for calling [`Stream::poll_next`] on [`Unpin`]
     /// stream types.

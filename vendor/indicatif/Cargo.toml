@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "indicatif"
 version = "0.18.4"
-build = false
 exclude = ["screenshots/*"]
 autolib = false
 description = "A progress bar and cli reporting library for Rust"
@@ -61,7 +60,6 @@ wasmbind = ["dep:web-time"]
 
 [lib]
 name = "indicatif"
-path = "src/lib.rs"
 
 [dependencies.console]
 version = "0.16"

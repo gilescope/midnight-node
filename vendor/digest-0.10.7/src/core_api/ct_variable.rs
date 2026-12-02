@@ -153,9 +153,9 @@ where
     Le<T::BlockSize, U256>: NonZero,
 {
     #[inline]
-    fn reset(&mut self) {
-        *self = Default::default();
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T, OutSize, O> AlgorithmName for CtVariableCoreWrapper<T, OutSize, O>
@@ -166,11 +166,11 @@ where
     T::BlockSize: IsLess<U256>,
     Le<T::BlockSize, U256>: NonZero,
 {
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        T::write_alg_name(f)?;
-        f.write_str("_")?;
-        write!(f, "{}", OutSize::USIZE)
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "oid")]

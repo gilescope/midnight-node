@@ -355,16 +355,16 @@ impl Boundary {
     ///     ],
     /// );
     /// ```
-    pub fn defaults_from(pattern: &str) -> Vec<Boundary> {
-        let mut boundaries = Vec::new();
-        for boundary in Boundary::defaults() {
-            let parts = split(&pattern, &[boundary]);
-            if parts.len() > 1 || parts.is_empty() || parts[0] != pattern {
-                boundaries.push(boundary);
-            }
-        }
-        boundaries
-    }
+    pub fn defaults_from(pattern: &str) -> Vec<Boundary> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Split an identifier into a list of words using the list of boundaries.

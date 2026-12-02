@@ -68,9 +68,9 @@ impl AsBytesRef for &[u8] {
 }
 
 impl AsBytesRef for [u8] {
-	fn as_bytes_ref(&self) -> &[u8] {
-		self
-	}
+	fn as_bytes_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsBytesRef for alloc::vec::Vec<u8> {
@@ -101,20 +101,20 @@ impl_non_endians!(
 
 /// Format into ASCII + # + hex, suitable for storage key preimages.
 #[cfg(feature = "std")]
-pub fn ascii_format(asciish: &[u8]) -> String {
-	let mut r = String::new();
-	let mut latch = false;
-	for c in asciish {
-		match (latch, *c) {
-			(false, 32..=127) => r.push(*c as char),
-			_ => {
-				if !latch {
-					r.push('#');
-					latch = true;
-				}
-				r.push_str(&format!("{:02x}", *c));
-			},
-		}
-	}
-	r
+pub fn ascii_format(asciish: &[u8]) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

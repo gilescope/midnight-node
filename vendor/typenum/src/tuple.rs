@@ -33,9 +33,9 @@ use crate::{Len, U0};
 impl Len for () {
     type Output = U0;
 
-    fn len(&self) -> Self::Output {
-        U0::new()
-    }
+    fn len(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 macro_rules! generate_tuple_impls {

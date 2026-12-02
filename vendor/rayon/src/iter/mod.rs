@@ -855,9 +855,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         F: Fn(Self::Item) -> PI + Sync + Send,
         PI: IntoParallelIterator,
-    {
-        FlatMap::new(self, map_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Applies `map_op` to each item of this iterator to get nested serial iterators,
     /// producing a new parallel iterator that flattens these back into one.
@@ -3470,7 +3470,7 @@ pub trait ParallelDrainRange<Idx = usize> {
 /// stable clone of the standard library's `Try` trait, as yet unstable.
 mod private {
     use std::convert::Infallible;
-    use std::ops::ControlFlow::{self};
+    use std::ops::ControlFlow::{self, Break, Continue};
     use std::task::Poll;
 
     /// Clone of `std::ops::Try`.

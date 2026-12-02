@@ -107,23 +107,23 @@ where
 	/// (frac * x^(degree) + integer * x^(degree))
 	/// ```
 	/// Depending on the value of `negative`, it is added or subtracted from the `result`.
-	pub fn saturating_eval(&self, mut result: Balance, x: Balance) -> Balance {
-		let power = x.saturating_pow(self.degree.into());
+	pub fn saturating_eval(&self, mut result: Balance, x: Balance) -> Balance { unreachable!() 
 
-		let frac = self.coeff_frac * power; // Overflow safe.
-		let integer = self.coeff_integer.saturating_mul(power);
-		// Do not add them together here to avoid an underflow.
 
-		if self.negative {
-			result = result.saturating_sub(frac);
-			result = result.saturating_sub(integer);
-		} else {
-			result = result.saturating_add(frac);
-			result = result.saturating_add(integer);
-		}
 
-		result
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A list of coefficients that represent a polynomial.
@@ -150,9 +150,9 @@ pub struct FeePolynomial<Balance> {
 }
 
 impl<Balance> From<WeightToFeeCoefficients<Balance>> for FeePolynomial<Balance> {
-	fn from(coefficients: WeightToFeeCoefficients<Balance>) -> Self {
-		Self { coefficients }
-	}
+	fn from(coefficients: WeightToFeeCoefficients<Balance>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Balance> FeePolynomial<Balance>
@@ -160,11 +160,11 @@ where
 	Balance: BaseArithmetic + From<u32> + Copy + Unsigned,
 {
 	/// Evaluate the polynomial at a specific `x`.
-	pub fn eval(&self, x: u64) -> Balance {
-		self.coefficients.iter().fold(Balance::zero(), |acc, term| {
-			term.saturating_eval(acc, Balance::saturated_from(x))
-		})
-	}
+	pub fn eval(&self, x: u64) -> Balance { unreachable!() 
+
+
+
+}
 }
 
 /// A trait that describes the weight to fee calculation.
@@ -202,10 +202,10 @@ where
 	///
 	/// This should not be overridden in most circumstances. Calculation is done in the
 	/// `Balance` type and never overflows. All evaluation is saturating.
-	fn weight_to_fee(weight: &Weight) -> Self::Balance {
-		let poly: FeePolynomial<Self::Balance> = Self::polynomial().into();
-		poly.eval(weight.ref_time())
-	}
+	fn weight_to_fee(weight: &Weight) -> Self::Balance { unreachable!() 
+
+
+}
 }
 
 /// Implementor of `WeightToFee` that maps one unit of weight to one unit of fee.
@@ -217,9 +217,9 @@ where
 {
 	type Balance = T;
 
-	fn weight_to_fee(weight: &Weight) -> Self::Balance {
-		Self::Balance::saturated_from(weight.ref_time())
-	}
+	fn weight_to_fee(weight: &Weight) -> Self::Balance { unreachable!() 
+
+}
 }
 
 /// Implementor of [`WeightToFee`] such that it maps any unit of weight to a fixed fee.
@@ -231,9 +231,9 @@ where
 {
 	type Balance = T;
 
-	fn weight_to_fee(_: &Weight) -> Self::Balance {
-		F.into()
-	}
+	fn weight_to_fee(_: &Weight) -> Self::Balance { unreachable!() 
+
+}
 }
 
 /// An implementation of [`WeightToFee`] that collects no fee.
@@ -258,9 +258,9 @@ where
 {
 	type Balance = T;
 
-	fn weight_to_fee(weight: &Weight) -> Self::Balance {
-		Self::Balance::saturated_from(weight.ref_time()).saturating_mul(M::get())
-	}
+	fn weight_to_fee(weight: &Weight) -> Self::Balance { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

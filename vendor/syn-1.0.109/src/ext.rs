@@ -94,14 +94,14 @@ impl IdentExt for Ident {
         })
     }
 
-    fn unraw(&self) -> Ident {
-        let string = self.to_string();
-        if string.starts_with("r#") {
-            Ident::new(&string[2..], self.span())
-        } else {
-            self.clone()
-        }
-    }
+    fn unraw(&self) -> Ident { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Peek for private::PeekFn {
@@ -113,9 +113,9 @@ impl CustomToken for private::IdentAny {
         cursor.ident().is_some()
     }
 
-    fn display() -> &'static str {
-        "identifier"
-    }
+    fn display() -> &'static str { unreachable!() 
+
+}
 }
 
 impl lookahead::Sealed for private::PeekFn {}
@@ -132,8 +132,8 @@ mod private {
 
     impl Copy for PeekFn {}
     impl Clone for PeekFn {
-        fn clone(&self) -> Self {
-            *self
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+}
     }
 }

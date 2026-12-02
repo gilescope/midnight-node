@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "polkadot-core-primitives"
 version = "25.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 autolib = false
 description = "Core Polkadot types used by Relay Chains and parachains."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
@@ -37,7 +36,6 @@ std = [
 
 [lib]
 name = "polkadot_core_primitives"
-path = "src/lib.rs"
 
 [dependencies.codec]
 version = "3.7.5"

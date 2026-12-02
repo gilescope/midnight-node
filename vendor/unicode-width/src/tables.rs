@@ -48,10 +48,10 @@ impl WidthInfo {
     const VARIATION_SELECTOR_15: Self = Self(0b0100000000000000);
     const VARIATION_SELECTOR_16: Self = Self(0b1000000000000000);
     const JOINING_GROUP_ALEF: Self = Self(0b0011000011111111);
-    
-
-    
-
+    #[cfg(feature = "cjk")]
+    const COMBINING_LONG_SOLIDUS_OVERLAY: Self = Self(0b0011110011111111);
+    #[cfg(feature = "cjk")]
+    const SOLIDUS_OVERLAY_ALEF: Self = Self(0b0011100011111111);
     const HEBREW_LETTER_LAMED: Self = Self(0b0011100000000000);
     const ZWJ_HEBREW_LETTER_LAMED: Self = Self(0b0011110000000000);
     const BUGINESE_LETTER_YA: Self = Self(0b0011100000000001);
@@ -67,97 +67,97 @@ impl WidthInfo {
 
     /// Whether this width mode is ligature_transparent
     /// (has 5th MSB set.)
-    fn is_ligature_transparent(self) -> bool {
-        (self.0 & 0b0000_1000_0000_0000) == 0b0000_1000_0000_0000
-    }
+    fn is_ligature_transparent(self) -> bool { unreachable!() 
+
+}
 
     /// Sets 6th MSB.
-    fn set_zwj_bit(self) -> Self {
-        Self(self.0 | 0b0000_0100_0000_0000)
-    }
+    fn set_zwj_bit(self) -> Self { unreachable!() 
+
+}
 
     /// Has top bit set
-    fn is_emoji_presentation(self) -> bool {
-        (self.0 & WidthInfo::VARIATION_SELECTOR_16.0) == WidthInfo::VARIATION_SELECTOR_16.0
-    }
+    fn is_emoji_presentation(self) -> bool { unreachable!() 
 
-    fn is_zwj_emoji_presentation(self) -> bool {
-        (self.0 & 0b1011_0000_0000_0000) == 0b1001_0000_0000_0000
-    }
+}
+
+    fn is_zwj_emoji_presentation(self) -> bool { unreachable!() 
+
+}
 
     /// Set top bit
-    fn set_emoji_presentation(self) -> Self {
-        if (self.0 & LIGATURE_TRANSPARENT_MASK) == LIGATURE_TRANSPARENT_MASK
-            || (self.0 & 0b1001_0000_0000_0000) == 0b0001_0000_0000_0000
-        {
-            Self(
-                self.0
-                    | WidthInfo::VARIATION_SELECTOR_16.0
-                        & !WidthInfo::VARIATION_SELECTOR_15.0
-                        & !WidthInfo::VARIATION_SELECTOR_1_2_OR_3.0,
-            )
-        } else {
-            Self::VARIATION_SELECTOR_16
-        }
-    }
+    fn set_emoji_presentation(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Clear top bit
-    fn unset_emoji_presentation(self) -> Self {
-        if (self.0 & LIGATURE_TRANSPARENT_MASK) == LIGATURE_TRANSPARENT_MASK {
-            Self(self.0 & !WidthInfo::VARIATION_SELECTOR_16.0)
-        } else {
-            Self::DEFAULT
-        }
-    }
+    fn unset_emoji_presentation(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Has 2nd bit set
-    fn is_text_presentation(self) -> bool {
-        (self.0 & WidthInfo::VARIATION_SELECTOR_15.0) == WidthInfo::VARIATION_SELECTOR_15.0
-    }
+    fn is_text_presentation(self) -> bool { unreachable!() 
+
+}
 
     /// Set 2nd bit
-    fn set_text_presentation(self) -> Self {
-        if (self.0 & LIGATURE_TRANSPARENT_MASK) == LIGATURE_TRANSPARENT_MASK {
-            Self(
-                self.0
-                    | WidthInfo::VARIATION_SELECTOR_15.0
-                        & !WidthInfo::VARIATION_SELECTOR_16.0
-                        & !WidthInfo::VARIATION_SELECTOR_1_2_OR_3.0,
-            )
-        } else {
-            Self(WidthInfo::VARIATION_SELECTOR_15.0)
-        }
-    }
+    fn set_text_presentation(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Clear 2nd bit
-    fn unset_text_presentation(self) -> Self {
-        Self(self.0 & !WidthInfo::VARIATION_SELECTOR_15.0)
-    }
+    fn unset_text_presentation(self) -> Self { unreachable!() 
+
+}
 
     /// Has 7th bit set
-    fn is_vs1_2_3(self) -> bool {
-        (self.0 & WidthInfo::VARIATION_SELECTOR_1_2_OR_3.0)
-            == WidthInfo::VARIATION_SELECTOR_1_2_OR_3.0
-    }
+    fn is_vs1_2_3(self) -> bool { unreachable!() 
+
+
+}
 
     /// Set 7th bit
-    fn set_vs1_2_3(self) -> Self {
-        if (self.0 & LIGATURE_TRANSPARENT_MASK) == LIGATURE_TRANSPARENT_MASK {
-            Self(
-                self.0
-                    | WidthInfo::VARIATION_SELECTOR_1_2_OR_3.0
-                        & !WidthInfo::VARIATION_SELECTOR_15.0
-                        & !WidthInfo::VARIATION_SELECTOR_16.0,
-            )
-        } else {
-            Self(WidthInfo::VARIATION_SELECTOR_1_2_OR_3.0)
-        }
-    }
+    fn set_vs1_2_3(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Clear 7th bit
-    fn unset_vs1_2_3(self) -> Self {
-        Self(self.0 & !WidthInfo::VARIATION_SELECTOR_1_2_OR_3.0)
-    }
+    fn unset_vs1_2_3(self) -> Self { unreachable!() 
+
+}
 }
 
 /// The version of [Unicode](http://www.unicode.org/)
@@ -242,238 +242,249 @@ pub fn single_char_width(c: char) -> Option<usize> {
 /// Returns the [UAX #11](https://www.unicode.org/reports/tr11/) based width of `c`.
 /// Ambiguous width characters are treated as narrow.
 #[inline]
-fn width_in_str(c: char, mut next_info: WidthInfo) -> (i8, WidthInfo) {
-    if next_info.is_emoji_presentation() {
-        if starts_emoji_presentation_seq(c) {
-            let width = if next_info.is_zwj_emoji_presentation() {
-                0
-            } else {
-                2
-            };
-            return (width, WidthInfo::EMOJI_PRESENTATION);
-        } else {
-            next_info = next_info.unset_emoji_presentation();
-        }
-    }
-    if c <= '\u{A0}' {
-        match c {
-            '\n' => (1, WidthInfo::LINE_FEED),
-            '\r' if next_info == WidthInfo::LINE_FEED => (0, WidthInfo::DEFAULT),
-            _ => (1, WidthInfo::DEFAULT),
-        }
-    } else {
-        // Fast path
-        if next_info != WidthInfo::DEFAULT {
-            if c == '\u{FE0F}' {
-                return (0, next_info.set_emoji_presentation());
-            }
-            if c == '\u{FE01}' {
-                return (0, next_info.set_vs1_2_3());
-            }
-            if c == '\u{FE0E}' {
-                return (0, next_info.set_text_presentation());
-            }
-            if next_info.is_text_presentation() {
-                if starts_non_ideographic_text_presentation_seq(c) {
-                    return (1, WidthInfo::DEFAULT);
-                } else {
-                    next_info = next_info.unset_text_presentation();
-                }
-            } else if next_info.is_vs1_2_3() {
-                if matches!(c, '\u{2018}' | '\u{2019}' | '\u{201C}' | '\u{201D}') {
-                    return (2, WidthInfo::DEFAULT);
-                } else {
-                    next_info = next_info.unset_vs1_2_3();
-                }
-            }
-            if next_info.is_ligature_transparent() {
-                if c == '\u{200D}' {
-                    return (0, next_info.set_zwj_bit());
-                } else if is_ligature_transparent(c) {
-                    return (0, next_info);
-                }
-            }
+fn width_in_str(c: char, mut next_info: WidthInfo) -> (i8, WidthInfo) { unreachable!() 
 
-            match (next_info, c) {
-                // Arabic Lam-Alef ligature
-                (
-                    WidthInfo::JOINING_GROUP_ALEF,
-                    '\u{644}' | '\u{6B5}'..='\u{6B8}' | '\u{76A}' | '\u{8A6}' | '\u{8C7}',
-                ) => return (0, WidthInfo::DEFAULT),
-                (WidthInfo::JOINING_GROUP_ALEF, _) if is_transparent_zero_width(c) => {
-                    return (0, WidthInfo::JOINING_GROUP_ALEF);
-                }
 
-                // Hebrew Alef-ZWJ-Lamed ligature
-                (WidthInfo::ZWJ_HEBREW_LETTER_LAMED, '\u{05D0}') => {
-                    return (0, WidthInfo::DEFAULT);
-                }
 
-                // Khmer coeng signs
-                (WidthInfo::KHMER_COENG_ELIGIBLE_LETTER, '\u{17D2}') => {
-                    return (-1, WidthInfo::DEFAULT);
-                }
 
-                // Buginese <a, -i> ZWJ ya ligature
-                (WidthInfo::ZWJ_BUGINESE_LETTER_YA, '\u{1A17}') => {
-                    return (0, WidthInfo::BUGINESE_VOWEL_SIGN_I_ZWJ_LETTER_YA)
-                }
-                (WidthInfo::BUGINESE_VOWEL_SIGN_I_ZWJ_LETTER_YA, '\u{1A15}') => {
-                    return (0, WidthInfo::DEFAULT)
-                }
 
-                // Tifinagh bi-consonants
-                (WidthInfo::TIFINAGH_CONSONANT | WidthInfo::ZWJ_TIFINAGH_CONSONANT, '\u{2D7F}') => {
-                    return (1, WidthInfo::TIFINAGH_JOINER_CONSONANT);
-                }
-                (WidthInfo::ZWJ_TIFINAGH_CONSONANT, '\u{2D31}'..='\u{2D65}' | '\u{2D6F}') => {
-                    return (0, WidthInfo::DEFAULT);
-                }
-                (WidthInfo::TIFINAGH_JOINER_CONSONANT, '\u{2D31}'..='\u{2D65}' | '\u{2D6F}') => {
-                    return (-1, WidthInfo::DEFAULT);
-                }
 
-                // Lisu tone letter combinations
-                (WidthInfo::LISU_TONE_LETTER_MYA_NA_JEU, '\u{A4F8}'..='\u{A4FB}') => {
-                    return (0, WidthInfo::DEFAULT);
-                }
 
-                // Old Turkic ligature
-                (WidthInfo::ZWJ_OLD_TURKIC_LETTER_ORKHON_I, '\u{10C32}') => {
-                    return (0, WidthInfo::DEFAULT);
-                }
-                // Emoji modifier
-                (WidthInfo::EMOJI_MODIFIER, _) if is_emoji_modifier_base(c) => {
-                    return (0, WidthInfo::EMOJI_PRESENTATION);
-                }
 
-                // Regional indicator
-                (
-                    WidthInfo::REGIONAL_INDICATOR | WidthInfo::SEVERAL_REGIONAL_INDICATOR,
-                    '\u{1F1E6}'..='\u{1F1FF}',
-                ) => return (1, WidthInfo::SEVERAL_REGIONAL_INDICATOR),
 
-                // ZWJ emoji
-                (
-                    WidthInfo::EMOJI_PRESENTATION
-                    | WidthInfo::SEVERAL_REGIONAL_INDICATOR
-                    | WidthInfo::EVEN_REGIONAL_INDICATOR_ZWJ_PRESENTATION
-                    | WidthInfo::ODD_REGIONAL_INDICATOR_ZWJ_PRESENTATION
-                    | WidthInfo::EMOJI_MODIFIER,
-                    '\u{200D}',
-                ) => return (0, WidthInfo::ZWJ_EMOJI_PRESENTATION),
-                (WidthInfo::ZWJ_EMOJI_PRESENTATION, '\u{20E3}') => {
-                    return (0, WidthInfo::KEYCAP_ZWJ_EMOJI_PRESENTATION);
-                }
-                (WidthInfo::VS16_ZWJ_EMOJI_PRESENTATION, _) if starts_emoji_presentation_seq(c) => {
-                    return (0, WidthInfo::EMOJI_PRESENTATION)
-                }
-                (WidthInfo::VS16_KEYCAP_ZWJ_EMOJI_PRESENTATION, '0'..='9' | '#' | '*') => {
-                    return (0, WidthInfo::EMOJI_PRESENTATION)
-                }
-                (WidthInfo::ZWJ_EMOJI_PRESENTATION, '\u{1F1E6}'..='\u{1F1FF}') => {
-                    return (1, WidthInfo::REGIONAL_INDICATOR_ZWJ_PRESENTATION);
-                }
-                (
-                    WidthInfo::REGIONAL_INDICATOR_ZWJ_PRESENTATION
-                    | WidthInfo::ODD_REGIONAL_INDICATOR_ZWJ_PRESENTATION,
-                    '\u{1F1E6}'..='\u{1F1FF}',
-                ) => return (-1, WidthInfo::EVEN_REGIONAL_INDICATOR_ZWJ_PRESENTATION),
-                (
-                    WidthInfo::EVEN_REGIONAL_INDICATOR_ZWJ_PRESENTATION,
-                    '\u{1F1E6}'..='\u{1F1FF}',
-                ) => return (3, WidthInfo::ODD_REGIONAL_INDICATOR_ZWJ_PRESENTATION),
-                (WidthInfo::ZWJ_EMOJI_PRESENTATION, '\u{1F3FB}'..='\u{1F3FF}') => {
-                    return (0, WidthInfo::EMOJI_MODIFIER);
-                }
-                (WidthInfo::ZWJ_EMOJI_PRESENTATION, '\u{E007F}') => {
-                    return (0, WidthInfo::TAG_END_ZWJ_EMOJI_PRESENTATION);
-                }
-                (WidthInfo::TAG_END_ZWJ_EMOJI_PRESENTATION, '\u{E0061}'..='\u{E007A}') => {
-                    return (0, WidthInfo::TAG_A1_END_ZWJ_EMOJI_PRESENTATION);
-                }
-                (WidthInfo::TAG_A1_END_ZWJ_EMOJI_PRESENTATION, '\u{E0061}'..='\u{E007A}') => {
-                    return (0, WidthInfo::TAG_A2_END_ZWJ_EMOJI_PRESENTATION)
-                }
-                (WidthInfo::TAG_A2_END_ZWJ_EMOJI_PRESENTATION, '\u{E0061}'..='\u{E007A}') => {
-                    return (0, WidthInfo::TAG_A3_END_ZWJ_EMOJI_PRESENTATION)
-                }
-                (WidthInfo::TAG_A3_END_ZWJ_EMOJI_PRESENTATION, '\u{E0061}'..='\u{E007A}') => {
-                    return (0, WidthInfo::TAG_A4_END_ZWJ_EMOJI_PRESENTATION)
-                }
-                (WidthInfo::TAG_A4_END_ZWJ_EMOJI_PRESENTATION, '\u{E0061}'..='\u{E007A}') => {
-                    return (0, WidthInfo::TAG_A5_END_ZWJ_EMOJI_PRESENTATION)
-                }
-                (WidthInfo::TAG_A5_END_ZWJ_EMOJI_PRESENTATION, '\u{E0061}'..='\u{E007A}') => {
-                    return (0, WidthInfo::TAG_A6_END_ZWJ_EMOJI_PRESENTATION)
-                }
-                (
-                    WidthInfo::TAG_END_ZWJ_EMOJI_PRESENTATION
-                    | WidthInfo::TAG_A1_END_ZWJ_EMOJI_PRESENTATION
-                    | WidthInfo::TAG_A2_END_ZWJ_EMOJI_PRESENTATION
-                    | WidthInfo::TAG_A3_END_ZWJ_EMOJI_PRESENTATION
-                    | WidthInfo::TAG_A4_END_ZWJ_EMOJI_PRESENTATION,
-                    '\u{E0030}'..='\u{E0039}',
-                ) => return (0, WidthInfo::TAG_D1_END_ZWJ_EMOJI_PRESENTATION),
-                (WidthInfo::TAG_D1_END_ZWJ_EMOJI_PRESENTATION, '\u{E0030}'..='\u{E0039}') => {
-                    return (0, WidthInfo::TAG_D2_END_ZWJ_EMOJI_PRESENTATION);
-                }
-                (WidthInfo::TAG_D2_END_ZWJ_EMOJI_PRESENTATION, '\u{E0030}'..='\u{E0039}') => {
-                    return (0, WidthInfo::TAG_D3_END_ZWJ_EMOJI_PRESENTATION);
-                }
-                (
-                    WidthInfo::TAG_A3_END_ZWJ_EMOJI_PRESENTATION
-                    | WidthInfo::TAG_A4_END_ZWJ_EMOJI_PRESENTATION
-                    | WidthInfo::TAG_A5_END_ZWJ_EMOJI_PRESENTATION
-                    | WidthInfo::TAG_A6_END_ZWJ_EMOJI_PRESENTATION
-                    | WidthInfo::TAG_D3_END_ZWJ_EMOJI_PRESENTATION,
-                    '\u{1F3F4}',
-                ) => return (0, WidthInfo::EMOJI_PRESENTATION),
-                (WidthInfo::ZWJ_EMOJI_PRESENTATION, _)
-                    if lookup_width(c).1 == WidthInfo::EMOJI_PRESENTATION =>
-                {
-                    return (0, WidthInfo::EMOJI_PRESENTATION)
-                }
 
-                (WidthInfo::KIRAT_RAI_VOWEL_SIGN_E, '\u{16D63}') => {
-                    return (0, WidthInfo::DEFAULT);
-                }
-                (WidthInfo::KIRAT_RAI_VOWEL_SIGN_E, '\u{16D67}') => {
-                    return (0, WidthInfo::KIRAT_RAI_VOWEL_SIGN_AI);
-                }
-                (WidthInfo::KIRAT_RAI_VOWEL_SIGN_E, '\u{16D68}') => {
-                    return (1, WidthInfo::KIRAT_RAI_VOWEL_SIGN_E);
-                }
-                (WidthInfo::KIRAT_RAI_VOWEL_SIGN_E, '\u{16D69}') => {
-                    return (0, WidthInfo::DEFAULT);
-                }
-                (WidthInfo::KIRAT_RAI_VOWEL_SIGN_AI, '\u{16D63}') => {
-                    return (0, WidthInfo::DEFAULT);
-                }
 
-                // Fallback
-                _ => {}
-            }
-        }
 
-        let ret = lookup_width(c);
-        (ret.0 as i8, ret.1)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
-pub fn str_width(s: &str) -> usize {
-    s.chars()
-        .rfold(
-            (0, WidthInfo::DEFAULT),
-            |(sum, next_info), c| -> (usize, WidthInfo) {
-                let (add, info) = width_in_str(c, next_info);
-                (sum.wrapping_add_signed(isize::from(add)), info)
-            },
-        )
-        .0
+pub fn str_width(s: &str) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
+/// Returns the [UAX #11](https://www.unicode.org/reports/tr11/) based width of `c` by
+/// consulting a multi-level lookup table.
+///
+/// # Maintenance
+/// The tables themselves are autogenerated but this function is hardcoded. You should have
+/// nothing to worry about if you re-run `unicode.py` (for example, when updating Unicode.)
+/// However, if you change the *actual structure* of the lookup tables (perhaps by editing the
+/// `make_tables` function in `unicode.py`) you must ensure that this code reflects those changes.
+#[cfg(feature = "cjk")]
+#[inline]
+fn lookup_width_cjk(c: char) -> (u8, WidthInfo) { unreachable!() 
 
 
 
@@ -515,7 +526,14 @@ pub fn str_width(s: &str) -> usize {
 
 
 
+}
 
+/// Returns the [UAX #11](https://www.unicode.org/reports/tr11/) based width of `c`, or
+/// `None` if `c` is a control character.
+/// Ambiguous width characters are treated as wide.
+#[cfg(feature = "cjk")]
+#[inline]
+pub fn single_char_width_cjk(c: char) -> Option<usize> { unreachable!() 
 
 
 
@@ -531,7 +549,13 @@ pub fn str_width(s: &str) -> usize {
 
 
 
+}
 
+/// Returns the [UAX #11](https://www.unicode.org/reports/tr11/) based width of `c`.
+/// Ambiguous width characters are treated as wide.
+#[cfg(feature = "cjk")]
+#[inline]
+fn width_in_str_cjk(c: char, mut next_info: WidthInfo) -> (i8, WidthInfo) { unreachable!() 
 
 
 
@@ -755,7 +779,11 @@ pub fn str_width(s: &str) -> usize {
 
 
 
+}
 
+#[cfg(feature = "cjk")]
+#[inline]
+pub fn str_width_cjk(s: &str) -> usize { unreachable!() 
 
 
 
@@ -765,68 +793,45 @@ pub fn str_width(s: &str) -> usize {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
 
 /// Whether this character is a zero-width character with
 /// `Joining_Type=Transparent`. Used by the Alef-Lamed ligatures.
 /// See also [`is_ligature_transparent`], a near-subset of this (only ZWJ is excepted)
 /// which is transparent for non-Arabic ligatures.
-fn is_transparent_zero_width(c: char) -> bool {
-    if lookup_width(c).0 != 0 {
-        // Not zero-width
-        false
-    } else {
-        let cp: u32 = c.into();
-        NON_TRANSPARENT_ZERO_WIDTHS
-            .binary_search_by(|&(lo, hi)| {
-                let lo = u32::from_le_bytes([lo[0], lo[1], lo[2], 0]);
-                let hi = u32::from_le_bytes([hi[0], hi[1], hi[2], 0]);
-                if cp < lo {
-                    Ordering::Greater
-                } else if cp > hi {
-                    Ordering::Less
-                } else {
-                    Ordering::Equal
-                }
-            })
-            .is_err()
-    }
+fn is_transparent_zero_width(c: char) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Whether this character is a default-ignorable combining mark
 /// or ZWJ. These characters won't interrupt non-Arabic ligatures.
-fn is_ligature_transparent(c: char) -> bool {
-    matches!(c, '\u{34F}' | '\u{17B4}'..='\u{17B5}' | '\u{180B}'..='\u{180D}' | '\u{180F}' | '\u{200D}' | '\u{FE00}'..='\u{FE0F}' | '\u{E0100}'..='\u{E01EF}')
+fn is_ligature_transparent(c: char) -> bool { unreachable!() 
+
 }
 
+/// Whether this character is transparent wrt the effect of
+/// U+0338 COMBINING LONG SOLIDUS OVERLAY
+/// on its base character.
+#[cfg(feature = "cjk")]
+fn is_solidus_transparent(c: char) -> bool { unreachable!() 
 
 
 
@@ -842,38 +847,33 @@ fn is_ligature_transparent(c: char) -> bool {
 
 
 
-
-
-
-
-
-
+}
 
 /// Whether this character forms an [emoji presentation sequence]
 /// (https://www.unicode.org/reports/tr51/#def_emoji_presentation_sequence)
 /// when followed by `'\u{FEOF}'`.
 /// Emoji presentation sequences are considered to have width 2.
 #[inline]
-pub fn starts_emoji_presentation_seq(c: char) -> bool {
-    let cp: u32 = c.into();
-    // First level of lookup uses all but 10 LSB
-    let top_bits = cp >> 10;
-    let idx_of_leaf: usize = match top_bits {
-        0x0 => 0,
-        0x8 => 1,
-        0x9 => 2,
-        0xA => 3,
-        0xC => 4,
-        0x7C => 5,
-        0x7D => 6,
-        _ => return false,
-    };
-    // Extract the 3-9th (0-indexed) least significant bits of `cp`,
-    // and use them to index into `leaf_row`.
-    let idx_within_leaf = usize::try_from((cp >> 3) & 0x7F).unwrap();
-    let leaf_byte = EMOJI_PRESENTATION_LEAVES.0[idx_of_leaf][idx_within_leaf];
-    // Use the 3 LSB of `cp` to index into `leaf_byte`.
-    ((leaf_byte >> (cp & 7)) & 1) == 1
+pub fn starts_emoji_presentation_seq(c: char) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns `true` if `c` has default emoji presentation, but forms a [text presentation sequence]
@@ -881,66 +881,66 @@ pub fn starts_emoji_presentation_seq(c: char) -> bool {
 /// when followed by `'\u{FEOE}'`, and is not ideographic.
 /// Such sequences are considered to have width 1.
 #[inline]
-pub fn starts_non_ideographic_text_presentation_seq(c: char) -> bool {
-    let cp: u32 = c.into();
-    // First level of lookup uses all but 8 LSB
-    let top_bits = cp >> 8;
-    let leaf: &[(u8, u8)] = match top_bits {
-        0x23 => &TEXT_PRESENTATION_LEAF_0,
-        0x25 => &TEXT_PRESENTATION_LEAF_1,
-        0x26 => &TEXT_PRESENTATION_LEAF_2,
-        0x27 => &TEXT_PRESENTATION_LEAF_3,
-        0x2B => &TEXT_PRESENTATION_LEAF_4,
-        0x1F0 => &TEXT_PRESENTATION_LEAF_5,
-        0x1F3 => &TEXT_PRESENTATION_LEAF_6,
-        0x1F4 => &TEXT_PRESENTATION_LEAF_7,
-        0x1F5 => &TEXT_PRESENTATION_LEAF_8,
-        0x1F6 => &TEXT_PRESENTATION_LEAF_9,
-        _ => return false,
-    };
+pub fn starts_non_ideographic_text_presentation_seq(c: char) -> bool { unreachable!() 
 
-    let bottom_bits = (cp & 0xFF) as u8;
-    leaf.binary_search_by(|&(lo, hi)| {
-        if bottom_bits < lo {
-            Ordering::Greater
-        } else if bottom_bits > hi {
-            Ordering::Less
-        } else {
-            Ordering::Equal
-        }
-    })
-    .is_ok()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns `true` if `c` is an `Emoji_Modifier_Base`.
 #[inline]
-pub fn is_emoji_modifier_base(c: char) -> bool {
-    let cp: u32 = c.into();
-    // First level of lookup uses all but 8 LSB
-    let top_bits = cp >> 8;
-    let leaf: &[(u8, u8)] = match top_bits {
-        0x26 => &EMOJI_MODIFIER_LEAF_0,
-        0x27 => &EMOJI_MODIFIER_LEAF_1,
-        0x1F3 => &EMOJI_MODIFIER_LEAF_2,
-        0x1F4 => &EMOJI_MODIFIER_LEAF_3,
-        0x1F5 => &EMOJI_MODIFIER_LEAF_4,
-        0x1F6 => &EMOJI_MODIFIER_LEAF_5,
-        0x1F9 => &EMOJI_MODIFIER_LEAF_6,
-        0x1FA => &EMOJI_MODIFIER_LEAF_7,
-        _ => return false,
-    };
+pub fn is_emoji_modifier_base(c: char) -> bool { unreachable!() 
 
-    let bottom_bits = (cp & 0xFF) as u8;
-    leaf.binary_search_by(|&(lo, hi)| {
-        if bottom_bits < lo {
-            Ordering::Greater
-        } else if bottom_bits > hi {
-            Ordering::Less
-        } else {
-            Ordering::Equal
-        }
-    })
-    .is_ok()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[repr(align(32))]
@@ -970,26 +970,26 @@ static WIDTH_ROOT: Align128<[u8; 256]> = Align128([
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 ]);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/// Autogenerated. 16 sub-table(s). Consult [`lookup_width`] for layout info.)
+#[cfg(feature = "cjk")]
+static WIDTH_ROOT_CJK: Align128<[u8; 256]> = Align128([
+    0x10, 0x11, 0x02, 0x02, 0x02, 0x03, 0x04, 0x12, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x13,
+    0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x0E, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x0E,
+    0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08,
+    0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08,
+    0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08,
+    0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08,
+    0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08,
+    0x0F, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x0E,
+    0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+]);
 
 #[cfg(feature = "cjk")]
 const WIDTH_MIDDLE_LEN: usize = 20;
@@ -2181,221 +2181,221 @@ static NON_TRANSPARENT_ZERO_WIDTHS: [([u8; 3], [u8; 3]); 71] = [
     ([0xF0, 0x01, 0x0E], [0xFF, 0x0F, 0x0E]),
 ];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/// Sorted list of codepoint ranges (inclusive)
+/// that don't affect how the combining solidus applies
+/// (mostly ccc > 1).
+/// FIXME: can we get better compression?
+#[cfg(feature = "cjk")]
+static SOLIDUS_TRANSPARENT: [([u8; 3], [u8; 3]); 208] = [
+    ([0x00, 0x03, 0x00], [0x33, 0x03, 0x00]),
+    ([0x39, 0x03, 0x00], [0x6F, 0x03, 0x00]),
+    ([0x83, 0x04, 0x00], [0x87, 0x04, 0x00]),
+    ([0x91, 0x05, 0x00], [0xBD, 0x05, 0x00]),
+    ([0xBF, 0x05, 0x00], [0xBF, 0x05, 0x00]),
+    ([0xC1, 0x05, 0x00], [0xC2, 0x05, 0x00]),
+    ([0xC4, 0x05, 0x00], [0xC5, 0x05, 0x00]),
+    ([0xC7, 0x05, 0x00], [0xC7, 0x05, 0x00]),
+    ([0x10, 0x06, 0x00], [0x1A, 0x06, 0x00]),
+    ([0x4B, 0x06, 0x00], [0x5F, 0x06, 0x00]),
+    ([0x70, 0x06, 0x00], [0x70, 0x06, 0x00]),
+    ([0xD6, 0x06, 0x00], [0xDC, 0x06, 0x00]),
+    ([0xDF, 0x06, 0x00], [0xE4, 0x06, 0x00]),
+    ([0xE7, 0x06, 0x00], [0xE8, 0x06, 0x00]),
+    ([0xEA, 0x06, 0x00], [0xED, 0x06, 0x00]),
+    ([0x11, 0x07, 0x00], [0x11, 0x07, 0x00]),
+    ([0x30, 0x07, 0x00], [0x4A, 0x07, 0x00]),
+    ([0xEB, 0x07, 0x00], [0xF3, 0x07, 0x00]),
+    ([0xFD, 0x07, 0x00], [0xFD, 0x07, 0x00]),
+    ([0x16, 0x08, 0x00], [0x19, 0x08, 0x00]),
+    ([0x1B, 0x08, 0x00], [0x23, 0x08, 0x00]),
+    ([0x25, 0x08, 0x00], [0x27, 0x08, 0x00]),
+    ([0x29, 0x08, 0x00], [0x2D, 0x08, 0x00]),
+    ([0x59, 0x08, 0x00], [0x5B, 0x08, 0x00]),
+    ([0x97, 0x08, 0x00], [0x9F, 0x08, 0x00]),
+    ([0xCA, 0x08, 0x00], [0xE1, 0x08, 0x00]),
+    ([0xE3, 0x08, 0x00], [0xFF, 0x08, 0x00]),
+    ([0x3C, 0x09, 0x00], [0x3C, 0x09, 0x00]),
+    ([0x4D, 0x09, 0x00], [0x4D, 0x09, 0x00]),
+    ([0x51, 0x09, 0x00], [0x54, 0x09, 0x00]),
+    ([0xBC, 0x09, 0x00], [0xBC, 0x09, 0x00]),
+    ([0xCD, 0x09, 0x00], [0xCD, 0x09, 0x00]),
+    ([0xFE, 0x09, 0x00], [0xFE, 0x09, 0x00]),
+    ([0x3C, 0x0A, 0x00], [0x3C, 0x0A, 0x00]),
+    ([0x4D, 0x0A, 0x00], [0x4D, 0x0A, 0x00]),
+    ([0xBC, 0x0A, 0x00], [0xBC, 0x0A, 0x00]),
+    ([0xCD, 0x0A, 0x00], [0xCD, 0x0A, 0x00]),
+    ([0x3C, 0x0B, 0x00], [0x3C, 0x0B, 0x00]),
+    ([0x4D, 0x0B, 0x00], [0x4D, 0x0B, 0x00]),
+    ([0xCD, 0x0B, 0x00], [0xCD, 0x0B, 0x00]),
+    ([0x3C, 0x0C, 0x00], [0x3C, 0x0C, 0x00]),
+    ([0x4D, 0x0C, 0x00], [0x4D, 0x0C, 0x00]),
+    ([0x55, 0x0C, 0x00], [0x56, 0x0C, 0x00]),
+    ([0xBC, 0x0C, 0x00], [0xBC, 0x0C, 0x00]),
+    ([0xCD, 0x0C, 0x00], [0xCD, 0x0C, 0x00]),
+    ([0x3B, 0x0D, 0x00], [0x3C, 0x0D, 0x00]),
+    ([0x4D, 0x0D, 0x00], [0x4D, 0x0D, 0x00]),
+    ([0xCA, 0x0D, 0x00], [0xCA, 0x0D, 0x00]),
+    ([0x38, 0x0E, 0x00], [0x3A, 0x0E, 0x00]),
+    ([0x48, 0x0E, 0x00], [0x4B, 0x0E, 0x00]),
+    ([0xB8, 0x0E, 0x00], [0xBA, 0x0E, 0x00]),
+    ([0xC8, 0x0E, 0x00], [0xCB, 0x0E, 0x00]),
+    ([0x18, 0x0F, 0x00], [0x19, 0x0F, 0x00]),
+    ([0x35, 0x0F, 0x00], [0x35, 0x0F, 0x00]),
+    ([0x37, 0x0F, 0x00], [0x37, 0x0F, 0x00]),
+    ([0x39, 0x0F, 0x00], [0x39, 0x0F, 0x00]),
+    ([0x71, 0x0F, 0x00], [0x75, 0x0F, 0x00]),
+    ([0x7A, 0x0F, 0x00], [0x7D, 0x0F, 0x00]),
+    ([0x80, 0x0F, 0x00], [0x84, 0x0F, 0x00]),
+    ([0x86, 0x0F, 0x00], [0x87, 0x0F, 0x00]),
+    ([0xC6, 0x0F, 0x00], [0xC6, 0x0F, 0x00]),
+    ([0x37, 0x10, 0x00], [0x37, 0x10, 0x00]),
+    ([0x39, 0x10, 0x00], [0x3A, 0x10, 0x00]),
+    ([0x8D, 0x10, 0x00], [0x8D, 0x10, 0x00]),
+    ([0x5D, 0x13, 0x00], [0x5F, 0x13, 0x00]),
+    ([0x14, 0x17, 0x00], [0x15, 0x17, 0x00]),
+    ([0x34, 0x17, 0x00], [0x34, 0x17, 0x00]),
+    ([0xD2, 0x17, 0x00], [0xD2, 0x17, 0x00]),
+    ([0xDD, 0x17, 0x00], [0xDD, 0x17, 0x00]),
+    ([0xA9, 0x18, 0x00], [0xA9, 0x18, 0x00]),
+    ([0x39, 0x19, 0x00], [0x3B, 0x19, 0x00]),
+    ([0x17, 0x1A, 0x00], [0x18, 0x1A, 0x00]),
+    ([0x60, 0x1A, 0x00], [0x60, 0x1A, 0x00]),
+    ([0x75, 0x1A, 0x00], [0x7C, 0x1A, 0x00]),
+    ([0x7F, 0x1A, 0x00], [0x7F, 0x1A, 0x00]),
+    ([0xB0, 0x1A, 0x00], [0xBD, 0x1A, 0x00]),
+    ([0xBF, 0x1A, 0x00], [0xDD, 0x1A, 0x00]),
+    ([0xE0, 0x1A, 0x00], [0xEB, 0x1A, 0x00]),
+    ([0x34, 0x1B, 0x00], [0x34, 0x1B, 0x00]),
+    ([0x44, 0x1B, 0x00], [0x44, 0x1B, 0x00]),
+    ([0x6B, 0x1B, 0x00], [0x73, 0x1B, 0x00]),
+    ([0xAA, 0x1B, 0x00], [0xAB, 0x1B, 0x00]),
+    ([0xE6, 0x1B, 0x00], [0xE6, 0x1B, 0x00]),
+    ([0xF2, 0x1B, 0x00], [0xF3, 0x1B, 0x00]),
+    ([0x37, 0x1C, 0x00], [0x37, 0x1C, 0x00]),
+    ([0xD0, 0x1C, 0x00], [0xD2, 0x1C, 0x00]),
+    ([0xD5, 0x1C, 0x00], [0xE0, 0x1C, 0x00]),
+    ([0xED, 0x1C, 0x00], [0xED, 0x1C, 0x00]),
+    ([0xF4, 0x1C, 0x00], [0xF4, 0x1C, 0x00]),
+    ([0xF8, 0x1C, 0x00], [0xF9, 0x1C, 0x00]),
+    ([0xC0, 0x1D, 0x00], [0xFF, 0x1D, 0x00]),
+    ([0xD0, 0x20, 0x00], [0xD1, 0x20, 0x00]),
+    ([0xD4, 0x20, 0x00], [0xD7, 0x20, 0x00]),
+    ([0xDB, 0x20, 0x00], [0xDC, 0x20, 0x00]),
+    ([0xE1, 0x20, 0x00], [0xE1, 0x20, 0x00]),
+    ([0xE7, 0x20, 0x00], [0xE9, 0x20, 0x00]),
+    ([0xEC, 0x20, 0x00], [0xF0, 0x20, 0x00]),
+    ([0xEF, 0x2C, 0x00], [0xF1, 0x2C, 0x00]),
+    ([0x7F, 0x2D, 0x00], [0x7F, 0x2D, 0x00]),
+    ([0xE0, 0x2D, 0x00], [0xFF, 0x2D, 0x00]),
+    ([0x2A, 0x30, 0x00], [0x2F, 0x30, 0x00]),
+    ([0x99, 0x30, 0x00], [0x9A, 0x30, 0x00]),
+    ([0x6F, 0xA6, 0x00], [0x6F, 0xA6, 0x00]),
+    ([0x74, 0xA6, 0x00], [0x7D, 0xA6, 0x00]),
+    ([0x9E, 0xA6, 0x00], [0x9F, 0xA6, 0x00]),
+    ([0xF0, 0xA6, 0x00], [0xF1, 0xA6, 0x00]),
+    ([0x06, 0xA8, 0x00], [0x06, 0xA8, 0x00]),
+    ([0x2C, 0xA8, 0x00], [0x2C, 0xA8, 0x00]),
+    ([0xC4, 0xA8, 0x00], [0xC4, 0xA8, 0x00]),
+    ([0xE0, 0xA8, 0x00], [0xF1, 0xA8, 0x00]),
+    ([0x2B, 0xA9, 0x00], [0x2D, 0xA9, 0x00]),
+    ([0x53, 0xA9, 0x00], [0x53, 0xA9, 0x00]),
+    ([0xB3, 0xA9, 0x00], [0xB3, 0xA9, 0x00]),
+    ([0xC0, 0xA9, 0x00], [0xC0, 0xA9, 0x00]),
+    ([0xB0, 0xAA, 0x00], [0xB0, 0xAA, 0x00]),
+    ([0xB2, 0xAA, 0x00], [0xB4, 0xAA, 0x00]),
+    ([0xB7, 0xAA, 0x00], [0xB8, 0xAA, 0x00]),
+    ([0xBE, 0xAA, 0x00], [0xBF, 0xAA, 0x00]),
+    ([0xC1, 0xAA, 0x00], [0xC1, 0xAA, 0x00]),
+    ([0xF6, 0xAA, 0x00], [0xF6, 0xAA, 0x00]),
+    ([0xED, 0xAB, 0x00], [0xED, 0xAB, 0x00]),
+    ([0x1E, 0xFB, 0x00], [0x1E, 0xFB, 0x00]),
+    ([0x20, 0xFE, 0x00], [0x2F, 0xFE, 0x00]),
+    ([0x1B, 0x01, 0x01], [0x1B, 0x01, 0x01]),
+    ([0x6B, 0x01, 0x01], [0x6B, 0x01, 0x01]),
+    ([0xFD, 0x01, 0x01], [0xFD, 0x01, 0x01]),
+    ([0xE0, 0x02, 0x01], [0xE0, 0x02, 0x01]),
+    ([0xF5, 0x02, 0x01], [0xF5, 0x02, 0x01]),
+    ([0x76, 0x03, 0x01], [0x7A, 0x03, 0x01]),
+    ([0xD4, 0x09, 0x01], [0xD4, 0x09, 0x01]),
+    ([0x0D, 0x0A, 0x01], [0x0D, 0x0A, 0x01]),
+    ([0x0F, 0x0A, 0x01], [0x0F, 0x0A, 0x01]),
+    ([0x38, 0x0A, 0x01], [0x38, 0x0A, 0x01]),
+    ([0x3A, 0x0A, 0x01], [0x3A, 0x0A, 0x01]),
+    ([0x3F, 0x0A, 0x01], [0x3F, 0x0A, 0x01]),
+    ([0xE5, 0x0A, 0x01], [0xE6, 0x0A, 0x01]),
+    ([0x24, 0x0D, 0x01], [0x27, 0x0D, 0x01]),
+    ([0x69, 0x0D, 0x01], [0x6D, 0x0D, 0x01]),
+    ([0x74, 0x0E, 0x01], [0x74, 0x0E, 0x01]),
+    ([0xAB, 0x0E, 0x01], [0xAC, 0x0E, 0x01]),
+    ([0xFA, 0x0E, 0x01], [0xFB, 0x0E, 0x01]),
+    ([0xFD, 0x0E, 0x01], [0xFF, 0x0E, 0x01]),
+    ([0x46, 0x0F, 0x01], [0x50, 0x0F, 0x01]),
+    ([0x82, 0x0F, 0x01], [0x85, 0x0F, 0x01]),
+    ([0x46, 0x10, 0x01], [0x46, 0x10, 0x01]),
+    ([0x70, 0x10, 0x01], [0x70, 0x10, 0x01]),
+    ([0x7F, 0x10, 0x01], [0x7F, 0x10, 0x01]),
+    ([0xB9, 0x10, 0x01], [0xBA, 0x10, 0x01]),
+    ([0x00, 0x11, 0x01], [0x02, 0x11, 0x01]),
+    ([0x33, 0x11, 0x01], [0x34, 0x11, 0x01]),
+    ([0x73, 0x11, 0x01], [0x73, 0x11, 0x01]),
+    ([0xC0, 0x11, 0x01], [0xC0, 0x11, 0x01]),
+    ([0xCA, 0x11, 0x01], [0xCA, 0x11, 0x01]),
+    ([0x35, 0x12, 0x01], [0x36, 0x12, 0x01]),
+    ([0xE9, 0x12, 0x01], [0xEA, 0x12, 0x01]),
+    ([0x3B, 0x13, 0x01], [0x3C, 0x13, 0x01]),
+    ([0x4D, 0x13, 0x01], [0x4D, 0x13, 0x01]),
+    ([0x66, 0x13, 0x01], [0x6C, 0x13, 0x01]),
+    ([0x70, 0x13, 0x01], [0x74, 0x13, 0x01]),
+    ([0xCE, 0x13, 0x01], [0xD0, 0x13, 0x01]),
+    ([0x42, 0x14, 0x01], [0x42, 0x14, 0x01]),
+    ([0x46, 0x14, 0x01], [0x46, 0x14, 0x01]),
+    ([0x5E, 0x14, 0x01], [0x5E, 0x14, 0x01]),
+    ([0xC2, 0x14, 0x01], [0xC3, 0x14, 0x01]),
+    ([0xBF, 0x15, 0x01], [0xC0, 0x15, 0x01]),
+    ([0x3F, 0x16, 0x01], [0x3F, 0x16, 0x01]),
+    ([0xB6, 0x16, 0x01], [0xB7, 0x16, 0x01]),
+    ([0x2B, 0x17, 0x01], [0x2B, 0x17, 0x01]),
+    ([0x39, 0x18, 0x01], [0x3A, 0x18, 0x01]),
+    ([0x3D, 0x19, 0x01], [0x3E, 0x19, 0x01]),
+    ([0x43, 0x19, 0x01], [0x43, 0x19, 0x01]),
+    ([0xE0, 0x19, 0x01], [0xE0, 0x19, 0x01]),
+    ([0x34, 0x1A, 0x01], [0x34, 0x1A, 0x01]),
+    ([0x47, 0x1A, 0x01], [0x47, 0x1A, 0x01]),
+    ([0x99, 0x1A, 0x01], [0x99, 0x1A, 0x01]),
+    ([0x3F, 0x1C, 0x01], [0x3F, 0x1C, 0x01]),
+    ([0x42, 0x1D, 0x01], [0x42, 0x1D, 0x01]),
+    ([0x44, 0x1D, 0x01], [0x45, 0x1D, 0x01]),
+    ([0x97, 0x1D, 0x01], [0x97, 0x1D, 0x01]),
+    ([0x41, 0x1F, 0x01], [0x42, 0x1F, 0x01]),
+    ([0x2F, 0x61, 0x01], [0x2F, 0x61, 0x01]),
+    ([0x30, 0x6B, 0x01], [0x36, 0x6B, 0x01]),
+    ([0xF0, 0x6F, 0x01], [0xF1, 0x6F, 0x01]),
+    ([0x65, 0xD1, 0x01], [0x66, 0xD1, 0x01]),
+    ([0x6D, 0xD1, 0x01], [0x72, 0xD1, 0x01]),
+    ([0x7B, 0xD1, 0x01], [0x82, 0xD1, 0x01]),
+    ([0x85, 0xD1, 0x01], [0x8B, 0xD1, 0x01]),
+    ([0xAA, 0xD1, 0x01], [0xAD, 0xD1, 0x01]),
+    ([0x42, 0xD2, 0x01], [0x44, 0xD2, 0x01]),
+    ([0x00, 0xE0, 0x01], [0x06, 0xE0, 0x01]),
+    ([0x08, 0xE0, 0x01], [0x18, 0xE0, 0x01]),
+    ([0x1B, 0xE0, 0x01], [0x21, 0xE0, 0x01]),
+    ([0x23, 0xE0, 0x01], [0x24, 0xE0, 0x01]),
+    ([0x26, 0xE0, 0x01], [0x2A, 0xE0, 0x01]),
+    ([0x8F, 0xE0, 0x01], [0x8F, 0xE0, 0x01]),
+    ([0x30, 0xE1, 0x01], [0x36, 0xE1, 0x01]),
+    ([0xAE, 0xE2, 0x01], [0xAE, 0xE2, 0x01]),
+    ([0xEC, 0xE2, 0x01], [0xEF, 0xE2, 0x01]),
+    ([0xEC, 0xE4, 0x01], [0xEF, 0xE4, 0x01]),
+    ([0xEE, 0xE5, 0x01], [0xEF, 0xE5, 0x01]),
+    ([0xE3, 0xE6, 0x01], [0xE3, 0xE6, 0x01]),
+    ([0xE6, 0xE6, 0x01], [0xE6, 0xE6, 0x01]),
+    ([0xEE, 0xE6, 0x01], [0xEF, 0xE6, 0x01]),
+    ([0xF5, 0xE6, 0x01], [0xF5, 0xE6, 0x01]),
+    ([0xD0, 0xE8, 0x01], [0xD6, 0xE8, 0x01]),
+    ([0x44, 0xE9, 0x01], [0x4A, 0xE9, 0x01]),
+    ([0x85, 0xEC, 0x01], [0x85, 0xEC, 0x01]),
+    ([0x15, 0xED, 0x01], [0x15, 0xED, 0x01]),
+];
 
 /// Array of 1024-bit bitmaps. Index into the correct bitmap with the 10 LSB of your codepoint
 /// to get whether it can start an emoji presentation sequence.

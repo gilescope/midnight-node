@@ -43,43 +43,43 @@ impl<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>> Argument<F
     where
         CS::Commitment: Hashable<T::Hash>,
         F: Hashable<T::Hash>,
-    {
-        // Sample a random polynomial of degree n - 1
-        let n = 1usize << domain.k() as usize;
-        let mut rand_vec = vec![F::ZERO; n];
+    { unreachable!() 
 
-        let num_threads = current_num_threads();
-        let chunk_size = n / num_threads;
-        let thread_seeds = (0..)
-            .step_by(chunk_size + 1)
-            .take(n % num_threads)
-            .chain(
-                (chunk_size != 0)
-                    .then(|| ((n % num_threads) * (chunk_size + 1)..).step_by(chunk_size))
-                    .into_iter()
-                    .flatten(),
-            )
-            .take(num_threads)
-            .zip(iter::repeat_with(|| {
-                let mut seed = [0u8; 32];
-                rng.fill_bytes(&mut seed);
-                ChaCha20Rng::from_seed(seed)
-            }))
-            .collect::<HashMap<_, _>>();
 
-        parallelize(&mut rand_vec, |chunk, offset| {
-            let mut rng = thread_seeds[&offset].clone();
-            chunk.iter_mut().for_each(|v| *v = F::random(&mut rng));
-        });
 
-        let random_poly: Polynomial<F, Coeff> = domain.coeff_from_vec(rand_vec);
 
-        // Commit
-        let c = CS::commit(params, &random_poly);
-        transcript.write(&c)?;
 
-        Ok(Committed { random_poly })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: WithSmallOrderMulGroup<3>> Committed<F> {
@@ -94,61 +94,61 @@ impl<F: WithSmallOrderMulGroup<3>> Committed<F> {
     where
         CS::Commitment: Hashable<T::Hash>,
         F: Hashable<T::Hash>,
-    {
-        // Divide by t(X) = X^{params.n} - 1.
-        let h_poly = domain.divide_by_vanishing_poly(h_poly);
+    { unreachable!() 
 
-        // Obtain final h(X) polynomial
-        let mut h_poly = domain.extended_to_coeff(h_poly);
 
-        // Let n := size of evaluation domain
-        // Let d := degree of constraint system
-        // Hence, the degree of the quotient poly is: d*(n-1) - n = (d-1)*(n-1) - 1,
-        // and a domain of size (d-1)*(n-1) suffices to correctly represent it
-        h_poly.truncate((domain.n - 1) as usize * domain.get_quotient_poly_degree());
 
-        // Split h(X) up into pieces
-        let mut h_pieces = h_poly
-            .chunks_exact((domain.n - 1) as usize)
-            .map(|v| v.to_vec())
-            .collect::<Vec<_>>();
-        drop(h_poly);
 
-        blind_quotient_limbs(&mut h_pieces, rng);
 
-        let h_pieces: Vec<_> =
-            h_pieces.into_iter().map(|h_piece| domain.coeff_from_vec(h_piece)).collect();
 
-        // Compute commitments to each h(X) piece
-        let h_commitments: Vec<_> =
-            h_pieces.iter().map(|h_piece| CS::commit(params, h_piece)).collect();
 
-        // Hash each h(X) piece
-        for c in h_commitments {
-            transcript.write(&c)?;
-        }
 
-        Ok(Constructed {
-            h_pieces,
-            committed: self,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn blind_quotient_limbs<F: PrimeField>(
     quotient_limbs: &mut [Vec<F>],
     rng: &mut (impl RngCore + CryptoRng),
-) {
-    let nr_limbs = quotient_limbs.len();
-    assert!(nr_limbs >= 2);
+) { unreachable!() 
 
-    for i in 1..nr_limbs {
-        let t = F::random(&mut *rng);
-        quotient_limbs[i - 1].push(t);
-        quotient_limbs[i][0] -= t;
-    }
 
-    quotient_limbs[nr_limbs - 1].push(F::ZERO);
+
+
+
+
+
+
+
+
 }
 
 impl<F: WithSmallOrderMulGroup<3>> Constructed<F> {
@@ -160,23 +160,23 @@ impl<F: WithSmallOrderMulGroup<3>> Constructed<F> {
     ) -> Result<Evaluated<F>, Error>
     where
         F: Hashable<T::Hash>,
-    {
-        let splitting_factor: F = x.pow_vartime([domain.n - 1]);
-        let h_poly = self
-            .h_pieces
-            .into_iter()
-            .rev()
-            .reduce(|acc, eval| acc * splitting_factor + eval)
-            .expect("H pieces should not be empty");
+    { unreachable!() 
 
-        let random_eval = eval_polynomial(&self.committed.random_poly, x);
-        transcript.write(&random_eval)?;
 
-        Ok(Evaluated {
-            h_poly,
-            committed: self.committed,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField> Evaluated<F> {

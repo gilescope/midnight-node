@@ -1,6 +1,6 @@
 //! Trait definition for [`Decode`].
 
-use crate::{Error, FixedTag, Header, Reader, SliceReader};
+use crate::{Error, FixedTag, Header, Reader, SliceReader, reader::read_value};
 
 use core::marker::PhantomData;
 

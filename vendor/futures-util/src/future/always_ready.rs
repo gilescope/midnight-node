@@ -8,15 +8,15 @@ use futures_core::task::{Context, Poll};
 pub struct AlwaysReady<T, F: Fn() -> T>(F);
 
 impl<T, F: Fn() -> T> core::fmt::Debug for AlwaysReady<T, F> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_tuple("AlwaysReady").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, F: Fn() -> T + Clone> Clone for AlwaysReady<T, F> {
-    fn clone(&self) -> Self {
-        Self(self.0.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, F: Fn() -> T + Copy> Copy for AlwaysReady<T, F> {}
@@ -24,18 +24,18 @@ impl<T, F: Fn() -> T + Copy> Copy for AlwaysReady<T, F> {}
 impl<T, F: Fn() -> T> Unpin for AlwaysReady<T, F> {}
 
 impl<T, F: Fn() -> T> FusedFuture for AlwaysReady<T, F> {
-    fn is_terminated(&self) -> bool {
-        false
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, F: Fn() -> T> Future for AlwaysReady<T, F> {
     type Output = T;
 
     #[inline]
-    fn poll(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<T> {
-        Poll::Ready(self.0())
-    }
+    fn poll(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<T> { unreachable!() 
+
+}
 }
 
 /// Creates a future that is always immediately ready with a value.
@@ -57,6 +57,6 @@ impl<T, F: Fn() -> T> Future for AlwaysReady<T, F> {
 /// assert_eq!(a.await, 1);
 /// # });
 /// ```
-pub fn always_ready<T, F: Fn() -> T>(prod: F) -> AlwaysReady<T, F> {
-    assert_future::<T, _>(AlwaysReady(prod))
+pub fn always_ready<T, F: Fn() -> T>(prod: F) -> AlwaysReady<T, F> { unreachable!() 
+
 }

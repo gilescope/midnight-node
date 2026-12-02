@@ -15,11 +15,11 @@ impl<T> ToTomlKey for T
 where
     T: WriteTomlKey + ?Sized,
 {
-    fn to_toml_key(&self) -> String {
-        let mut result = String::new();
-        let _ = self.write_toml_key(&mut result);
-        result
-    }
+    fn to_toml_key(&self) -> String { unreachable!() 
+
+
+
+}
 }
 
 pub trait WriteTomlKey {
@@ -27,11 +27,11 @@ pub trait WriteTomlKey {
 }
 
 impl WriteTomlKey for str {
-    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-
-
-}
+    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
+        crate::TomlKeyBuilder::new(self)
+            .as_default()
+            .write_toml_key(writer)
+    }
 }
 
 #[cfg(feature = "alloc")]
@@ -49,7 +49,7 @@ impl WriteTomlKey for Cow<'_, str> {
 }
 
 impl<V: WriteTomlKey + ?Sized> WriteTomlKey for &V {
-    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-}
+    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
+        (*self).write_toml_key(writer)
+    }
 }

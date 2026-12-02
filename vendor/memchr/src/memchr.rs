@@ -122,14 +122,14 @@ pub fn memchr2(needle1: u8, needle2: u8, haystack: &[u8]) -> Option<usize> {
 /// assert_eq!(memrchr2(b'k', b'o', haystack), Some(17));
 /// ```
 #[inline]
-pub fn memrchr2(needle1: u8, needle2: u8, haystack: &[u8]) -> Option<usize> {
-    // SAFETY: memrchr2_raw, when a match is found, always returns a valid
-    // pointer between start and end.
-    unsafe {
-        generic::search_slice_with_raw(haystack, |start, end| {
-            memrchr2_raw(needle1, needle2, start, end)
-        })
-    }
+pub fn memrchr2(needle1: u8, needle2: u8, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Search for the first occurrence of three possible bytes in a haystack.
@@ -198,14 +198,14 @@ pub fn memrchr3(
     needle2: u8,
     needle3: u8,
     haystack: &[u8],
-) -> Option<usize> {
-    // SAFETY: memrchr3_raw, when a match is found, always returns a valid
-    // pointer between start and end.
-    unsafe {
-        generic::search_slice_with_raw(haystack, |start, end| {
-            memrchr3_raw(needle1, needle2, needle3, start, end)
-        })
-    }
+) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Returns an iterator over all occurrences of the needle in a haystack.
@@ -220,8 +220,8 @@ pub fn memchr_iter<'h>(needle: u8, haystack: &'h [u8]) -> Memchr<'h> {
 /// Returns an iterator over all occurrences of the needle in a haystack, in
 /// reverse.
 #[inline]
-pub fn memrchr_iter(needle: u8, haystack: &[u8]) -> Rev<Memchr<'_>> {
-    Memchr::new(needle, haystack).rev()
+pub fn memrchr_iter(needle: u8, haystack: &[u8]) -> Rev<Memchr<'_>> { unreachable!() 
+
 }
 
 /// Returns an iterator over all occurrences of the needles in a haystack.
@@ -233,8 +233,8 @@ pub fn memchr2_iter<'h>(
     needle1: u8,
     needle2: u8,
     haystack: &'h [u8],
-) -> Memchr2<'h> {
-    Memchr2::new(needle1, needle2, haystack)
+) -> Memchr2<'h> { unreachable!() 
+
 }
 
 /// Returns an iterator over all occurrences of the needles in a haystack, in
@@ -244,8 +244,8 @@ pub fn memrchr2_iter(
     needle1: u8,
     needle2: u8,
     haystack: &[u8],
-) -> Rev<Memchr2<'_>> {
-    Memchr2::new(needle1, needle2, haystack).rev()
+) -> Rev<Memchr2<'_>> { unreachable!() 
+
 }
 
 /// Returns an iterator over all occurrences of the needles in a haystack.
@@ -258,8 +258,8 @@ pub fn memchr3_iter<'h>(
     needle2: u8,
     needle3: u8,
     haystack: &'h [u8],
-) -> Memchr3<'h> {
-    Memchr3::new(needle1, needle2, needle3, haystack)
+) -> Memchr3<'h> { unreachable!() 
+
 }
 
 /// Returns an iterator over all occurrences of the needles in a haystack, in
@@ -270,8 +270,8 @@ pub fn memrchr3_iter(
     needle2: u8,
     needle3: u8,
     haystack: &[u8],
-) -> Rev<Memchr3<'_>> {
-    Memchr3::new(needle1, needle2, needle3, haystack).rev()
+) -> Rev<Memchr3<'_>> { unreachable!() 
+
 }
 
 /// An iterator over all occurrences of a single byte in a haystack.
@@ -309,19 +309,19 @@ impl<'h> Iterator for Memchr<'h> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        // SAFETY: All of our implementations of memchr ensure that any
-        // pointers returns will fall within the start and end bounds, and this
-        // upholds the safety contract of `self.it.next`.
-        unsafe {
-            // NOTE: I attempted to define an enum of previously created
-            // searchers and then switch on those here instead of just
-            // calling `memchr_raw` (or `One::new(..).find_raw(..)`). But
-            // that turned out to have a fair bit of extra overhead when
-            // searching very small haystacks.
-            self.it.next(|s, e| memchr_raw(self.needle1, s, e))
-        }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn count(self) -> usize {
@@ -333,19 +333,19 @@ impl<'h> Iterator for Memchr<'h> {
     }
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.it.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'h> DoubleEndedIterator for Memchr<'h> {
     #[inline]
-    fn next_back(&mut self) -> Option<usize> {
-        // SAFETY: All of our implementations of memchr ensure that any
-        // pointers returns will fall within the start and end bounds, and this
-        // upholds the safety contract of `self.it.next_back`.
-        unsafe { self.it.next_back(|s, e| memrchr_raw(self.needle1, s, e)) }
-    }
+    fn next_back(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'h> core::iter::FusedIterator for Memchr<'h> {}
@@ -374,46 +374,46 @@ impl<'h> Memchr2<'h> {
     /// The iterator returned implements `DoubleEndedIterator`. This means it
     /// can also be used to find occurrences in reverse order.
     #[inline]
-    pub fn new(needle1: u8, needle2: u8, haystack: &'h [u8]) -> Memchr2<'h> {
-        Memchr2 {
-            needle1,
-            needle2,
-            it: crate::arch::generic::memchr::Iter::new(haystack),
-        }
-    }
+    pub fn new(needle1: u8, needle2: u8, haystack: &'h [u8]) -> Memchr2<'h> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'h> Iterator for Memchr2<'h> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        // SAFETY: All of our implementations of memchr ensure that any
-        // pointers returns will fall within the start and end bounds, and this
-        // upholds the safety contract of `self.it.next`.
-        unsafe {
-            self.it.next(|s, e| memchr2_raw(self.needle1, self.needle2, s, e))
-        }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.it.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'h> DoubleEndedIterator for Memchr2<'h> {
     #[inline]
-    fn next_back(&mut self) -> Option<usize> {
-        // SAFETY: All of our implementations of memchr ensure that any
-        // pointers returns will fall within the start and end bounds, and this
-        // upholds the safety contract of `self.it.next_back`.
-        unsafe {
-            self.it.next_back(|s, e| {
-                memrchr2_raw(self.needle1, self.needle2, s, e)
-            })
-        }
-    }
+    fn next_back(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'h> core::iter::FusedIterator for Memchr2<'h> {}
@@ -448,49 +448,49 @@ impl<'h> Memchr3<'h> {
         needle2: u8,
         needle3: u8,
         haystack: &'h [u8],
-    ) -> Memchr3<'h> {
-        Memchr3 {
-            needle1,
-            needle2,
-            needle3,
-            it: crate::arch::generic::memchr::Iter::new(haystack),
-        }
-    }
+    ) -> Memchr3<'h> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'h> Iterator for Memchr3<'h> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        // SAFETY: All of our implementations of memchr ensure that any
-        // pointers returns will fall within the start and end bounds, and this
-        // upholds the safety contract of `self.it.next`.
-        unsafe {
-            self.it.next(|s, e| {
-                memchr3_raw(self.needle1, self.needle2, self.needle3, s, e)
-            })
-        }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.it.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'h> DoubleEndedIterator for Memchr3<'h> {
     #[inline]
-    fn next_back(&mut self) -> Option<usize> {
-        // SAFETY: All of our implementations of memchr ensure that any
-        // pointers returns will fall within the start and end bounds, and this
-        // upholds the safety contract of `self.it.next_back`.
-        unsafe {
-            self.it.next_back(|s, e| {
-                memrchr3_raw(self.needle1, self.needle2, self.needle3, s, e)
-            })
-        }
-    }
+    fn next_back(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'h> core::iter::FusedIterator for Memchr3<'h> {}
@@ -611,30 +611,30 @@ unsafe fn memrchr2_raw(
     needle2: u8,
     start: *const u8,
     end: *const u8,
-) -> Option<*const u8> {
-    #[cfg(target_arch = "x86_64")]
-    {
-        crate::arch::x86_64::memchr::memrchr2_raw(needle1, needle2, start, end)
-    }
-    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-    {
-        crate::arch::wasm32::memchr::memrchr2_raw(needle1, needle2, start, end)
-    }
-    #[cfg(target_arch = "aarch64")]
-    {
-        crate::arch::aarch64::memchr::memrchr2_raw(
-            needle1, needle2, start, end,
-        )
-    }
-    #[cfg(not(any(
-        target_arch = "x86_64",
-        all(target_arch = "wasm32", target_feature = "simd128"),
-        target_arch = "aarch64"
-    )))]
-    {
-        crate::arch::all::memchr::Two::new(needle1, needle2)
-            .rfind_raw(start, end)
-    }
+) -> Option<*const u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// memchr3, but using raw pointers to represent the haystack.
@@ -691,34 +691,34 @@ unsafe fn memrchr3_raw(
     needle3: u8,
     start: *const u8,
     end: *const u8,
-) -> Option<*const u8> {
-    #[cfg(target_arch = "x86_64")]
-    {
-        crate::arch::x86_64::memchr::memrchr3_raw(
-            needle1, needle2, needle3, start, end,
-        )
-    }
-    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-    {
-        crate::arch::wasm32::memchr::memrchr3_raw(
-            needle1, needle2, needle3, start, end,
-        )
-    }
-    #[cfg(target_arch = "aarch64")]
-    {
-        crate::arch::aarch64::memchr::memrchr3_raw(
-            needle1, needle2, needle3, start, end,
-        )
-    }
-    #[cfg(not(any(
-        target_arch = "x86_64",
-        all(target_arch = "wasm32", target_feature = "simd128"),
-        target_arch = "aarch64"
-    )))]
-    {
-        crate::arch::all::memchr::Three::new(needle1, needle2, needle3)
-            .rfind_raw(start, end)
-    }
+) -> Option<*const u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Count all matching bytes, but using raw pointers to represent the haystack.

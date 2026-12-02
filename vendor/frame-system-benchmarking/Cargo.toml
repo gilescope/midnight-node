@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "frame-system-benchmarking"
 version = "50.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 autolib = false
 description = "FRAME System benchmarking"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
@@ -49,7 +48,6 @@ std = [
 
 [lib]
 name = "frame_system_benchmarking"
-path = "src/lib.rs"
 
 [dependencies.codec]
 version = "3.7.5"

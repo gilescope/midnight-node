@@ -682,286 +682,286 @@ impl<T: Config> Pallet<T> {
 	/// Migrate storage format from V1 to V4.
 	///
 	/// Returns the weight consumed by this migration.
-	pub fn migrate_v1_to_v4() -> Weight {
-		use migration::v1 as old;
-		let mut weight = T::DbWeight::get().reads_writes(1, 1);
+	pub fn migrate_v1_to_v4() -> Weight { unreachable!() 
 
-		// Delete all undecodable values.
-		// `StorageMap::translate` is not enough since it just skips them and leaves the keys in.
-		let keys = old::Agenda::<T>::iter_keys().collect::<Vec<_>>();
-		for key in keys {
-			weight.saturating_accrue(T::DbWeight::get().reads(1));
-			if let Err(_) = old::Agenda::<T>::try_get(&key) {
-				weight.saturating_accrue(T::DbWeight::get().writes(1));
-				old::Agenda::<T>::remove(&key);
-				log::warn!("Deleted undecodable agenda");
-			}
-		}
 
-		Agenda::<T>::translate::<
-			Vec<Option<ScheduledV1<<T as Config>::RuntimeCall, BlockNumberFor<T>>>>,
-			_,
-		>(|_, agenda| {
-			Some(BoundedVec::truncate_from(
-				agenda
-					.into_iter()
-					.map(|schedule| {
-						weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
 
-						schedule.and_then(|schedule| {
-							if let Some(id) = schedule.maybe_id.as_ref() {
-								let name = blake2_256(id);
-								if let Some(item) = old::Lookup::<T>::take(id) {
-									Lookup::<T>::insert(name, item);
-								}
-								weight.saturating_accrue(T::DbWeight::get().reads_writes(2, 2));
-							}
 
-							let call = T::Preimages::bound(schedule.call).ok()?;
 
-							if call.lookup_needed() {
-								weight.saturating_accrue(T::DbWeight::get().reads_writes(0, 1));
-							}
 
-							Some(Scheduled {
-								maybe_id: schedule.maybe_id.map(|x| blake2_256(&x[..])),
-								priority: schedule.priority,
-								call,
-								maybe_periodic: schedule.maybe_periodic,
-								origin: system::RawOrigin::Root.into(),
-								_phantom: Default::default(),
-							})
-						})
-					})
-					.collect::<Vec<_>>(),
-			))
-		});
 
-		let _ = frame_support::storage::migration::clear_storage_prefix(
-			Self::name().as_bytes(),
-			b"StorageVersion",
-			&[],
-			None,
-			None,
-		);
 
-		StorageVersion::new(4).put::<Self>();
 
-		weight + T::DbWeight::get().writes(2)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Migrate storage format from V2 to V4.
 	///
 	/// Returns the weight consumed by this migration.
-	pub fn migrate_v2_to_v4() -> Weight {
-		use migration::v2 as old;
-		let mut weight = T::DbWeight::get().reads_writes(1, 1);
+	pub fn migrate_v2_to_v4() -> Weight { unreachable!() 
 
-		// Delete all undecodable values.
-		// `StorageMap::translate` is not enough since it just skips them and leaves the keys in.
-		let keys = old::Agenda::<T>::iter_keys().collect::<Vec<_>>();
-		for key in keys {
-			weight.saturating_accrue(T::DbWeight::get().reads(1));
-			if let Err(_) = old::Agenda::<T>::try_get(&key) {
-				weight.saturating_accrue(T::DbWeight::get().writes(1));
-				old::Agenda::<T>::remove(&key);
-				log::warn!("Deleted undecodable agenda");
-			}
-		}
 
-		Agenda::<T>::translate::<Vec<Option<ScheduledV2Of<T>>>, _>(|_, agenda| {
-			Some(BoundedVec::truncate_from(
-				agenda
-					.into_iter()
-					.map(|schedule| {
-						weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
-						schedule.and_then(|schedule| {
-							if let Some(id) = schedule.maybe_id.as_ref() {
-								let name = blake2_256(id);
-								if let Some(item) = old::Lookup::<T>::take(id) {
-									Lookup::<T>::insert(name, item);
-								}
-								weight.saturating_accrue(T::DbWeight::get().reads_writes(2, 2));
-							}
 
-							let call = T::Preimages::bound(schedule.call).ok()?;
-							if call.lookup_needed() {
-								weight.saturating_accrue(T::DbWeight::get().reads_writes(0, 1));
-							}
 
-							Some(Scheduled {
-								maybe_id: schedule.maybe_id.map(|x| blake2_256(&x[..])),
-								priority: schedule.priority,
-								call,
-								maybe_periodic: schedule.maybe_periodic,
-								origin: schedule.origin,
-								_phantom: Default::default(),
-							})
-						})
-					})
-					.collect::<Vec<_>>(),
-			))
-		});
 
-		let _ = frame_support::storage::migration::clear_storage_prefix(
-			Self::name().as_bytes(),
-			b"StorageVersion",
-			&[],
-			None,
-			None,
-		);
 
-		StorageVersion::new(4).put::<Self>();
 
-		weight + T::DbWeight::get().writes(2)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Migrate storage format from V3 to V4.
 	///
 	/// Returns the weight consumed by this migration.
 	#[allow(deprecated)]
-	pub fn migrate_v3_to_v4() -> Weight {
-		use migration::v3 as old;
-		let mut weight = T::DbWeight::get().reads_writes(2, 1);
+	pub fn migrate_v3_to_v4() -> Weight { unreachable!() 
 
-		// Delete all undecodable values.
-		// `StorageMap::translate` is not enough since it just skips them and leaves the keys in.
-		let blocks = old::Agenda::<T>::iter_keys().collect::<Vec<_>>();
-		for block in blocks {
-			weight.saturating_accrue(T::DbWeight::get().reads(1));
-			if let Err(_) = old::Agenda::<T>::try_get(&block) {
-				weight.saturating_accrue(T::DbWeight::get().writes(1));
-				old::Agenda::<T>::remove(&block);
-				log::warn!("Deleted undecodable agenda of block: {:?}", block);
-			}
-		}
 
-		Agenda::<T>::translate::<Vec<Option<ScheduledV3Of<T>>>, _>(|block, agenda| {
-			log::info!("Migrating agenda of block: {:?}", &block);
-			Some(BoundedVec::truncate_from(
-				agenda
-					.into_iter()
-					.map(|schedule| {
-						weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
-						schedule
-							.and_then(|schedule| {
-								if let Some(id) = schedule.maybe_id.as_ref() {
-									let name = blake2_256(id);
-									if let Some(item) = old::Lookup::<T>::take(id) {
-										Lookup::<T>::insert(name, item);
-										log::info!("Migrated name for id: {:?}", id);
-									} else {
-										log::error!("No name in Lookup for id: {:?}", &id);
-									}
-									weight.saturating_accrue(T::DbWeight::get().reads_writes(2, 2));
-								} else {
-									log::info!("Schedule is unnamed");
-								}
 
-								let call = match schedule.call {
-									MaybeHashed::Hash(h) => {
-										let bounded = Bounded::from_legacy_hash(h);
-										// Check that the call can be decoded in the new runtime.
-										if let Err(err) = T::Preimages::peek::<
-											<T as Config>::RuntimeCall,
-										>(&bounded)
-										{
-											log::error!(
-												"Dropping undecodable call {:?}: {:?}",
-												&h,
-												&err
-											);
-											return None;
-										}
-										weight.saturating_accrue(T::DbWeight::get().reads(1));
-										log::info!("Migrated call by hash, hash: {:?}", h);
-										bounded
-									},
-									MaybeHashed::Value(v) => {
-										let call = T::Preimages::bound(v)
-											.map_err(|e| {
-												log::error!("Could not bound Call: {:?}", e)
-											})
-											.ok()?;
-										if call.lookup_needed() {
-											weight.saturating_accrue(
-												T::DbWeight::get().reads_writes(0, 1),
-											);
-										}
-										log::info!(
-											"Migrated call by value, hash: {:?}",
-											call.hash()
-										);
-										call
-									},
-								};
 
-								Some(Scheduled {
-									maybe_id: schedule.maybe_id.map(|x| blake2_256(&x[..])),
-									priority: schedule.priority,
-									call,
-									maybe_periodic: schedule.maybe_periodic,
-									origin: schedule.origin,
-									_phantom: Default::default(),
-								})
-							})
-							.or_else(|| {
-								log::info!("Schedule in agenda for block {:?} is empty - nothing to do here.", &block);
-								None
-							})
-					})
-					.collect::<Vec<_>>(),
-			))
-		});
 
-		let _ = frame_support::storage::migration::clear_storage_prefix(
-			Self::name().as_bytes(),
-			b"StorageVersion",
-			&[],
-			None,
-			None,
-		);
 
-		StorageVersion::new(4).put::<Self>();
 
-		weight + T::DbWeight::get().writes(2)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> Pallet<T> {
 	/// Helper to migrate scheduler when the pallet origin type has changed.
-	pub fn migrate_origin<OldOrigin: Into<T::PalletsOrigin> + codec::Decode>() {
-		Agenda::<T>::translate::<
-			Vec<
-				Option<
-					Scheduled<
-						TaskName,
-						BoundedCallOf<T>,
-						BlockNumberFor<T>,
-						OldOrigin,
-						T::AccountId,
-					>,
-				>,
-			>,
-			_,
-		>(|_, agenda| {
-			Some(BoundedVec::truncate_from(
-				agenda
-					.into_iter()
-					.map(|schedule| {
-						schedule.map(|schedule| Scheduled {
-							maybe_id: schedule.maybe_id,
-							priority: schedule.priority,
-							call: schedule.call,
-							maybe_periodic: schedule.maybe_periodic,
-							origin: schedule.origin.into(),
-							_phantom: Default::default(),
-						})
-					})
-					.collect::<Vec<_>>(),
-			))
-		});
-	}
+	pub fn migrate_origin<OldOrigin: Into<T::PalletsOrigin> + codec::Decode>() { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn resolve_time(
 		when: DispatchTime<BlockNumberFor<T>>,
@@ -1103,23 +1103,23 @@ impl<T: Config> Pallet<T> {
 	fn do_reschedule(
 		(when, index): TaskAddress<BlockNumberFor<T>>,
 		new_time: DispatchTime<BlockNumberFor<T>>,
-	) -> Result<TaskAddress<BlockNumberFor<T>>, DispatchError> {
-		let new_time = Self::resolve_time(new_time)?;
+	) -> Result<TaskAddress<BlockNumberFor<T>>, DispatchError> { unreachable!() 
 
-		if new_time == when {
-			return Err(Error::<T>::RescheduleNoChange.into());
-		}
 
-		let task = Agenda::<T>::try_mutate(when, |agenda| {
-			let task = agenda.get_mut(index as usize).ok_or(Error::<T>::NotFound)?;
-			ensure!(!matches!(task, Some(Scheduled { maybe_id: Some(_), .. })), Error::<T>::Named);
-			task.take().ok_or(Error::<T>::NotFound)
-		})?;
-		Self::cleanup_agenda(when);
-		Self::deposit_event(Event::Canceled { when, index });
 
-		Self::place_task(new_time, task).map_err(|x| x.0)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn do_schedule_named(
 		id: TaskName,
@@ -1189,24 +1189,24 @@ impl<T: Config> Pallet<T> {
 	fn do_reschedule_named(
 		id: TaskName,
 		new_time: DispatchTime<BlockNumberFor<T>>,
-	) -> Result<TaskAddress<BlockNumberFor<T>>, DispatchError> {
-		let new_time = Self::resolve_time(new_time)?;
+	) -> Result<TaskAddress<BlockNumberFor<T>>, DispatchError> { unreachable!() 
 
-		let lookup = Lookup::<T>::get(id);
-		let (when, index) = lookup.ok_or(Error::<T>::NotFound)?;
 
-		if new_time == when {
-			return Err(Error::<T>::RescheduleNoChange.into());
-		}
 
-		let task = Agenda::<T>::try_mutate(when, |agenda| {
-			let task = agenda.get_mut(index as usize).ok_or(Error::<T>::NotFound)?;
-			task.take().ok_or(Error::<T>::NotFound)
-		})?;
-		Self::cleanup_agenda(when);
-		Self::deposit_event(Event::Canceled { when, index });
-		Self::place_task(new_time, task).map_err(|x| x.0)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn do_cancel_retry(
 		origin: &T::PalletsOrigin,
@@ -1550,29 +1550,29 @@ impl<T: Config> schedule::v3::Anon<BlockNumberFor<T>, <T as Config>::RuntimeCall
 		priority: schedule::Priority,
 		origin: T::PalletsOrigin,
 		call: BoundedCallOf<T>,
-	) -> Result<Self::Address, DispatchError> {
-		Self::do_schedule(when, maybe_periodic, priority, origin, call)
-	}
+	) -> Result<Self::Address, DispatchError> { unreachable!() 
 
-	fn cancel((when, index): Self::Address) -> Result<(), DispatchError> {
-		Self::do_cancel(None, (when, index)).map_err(map_err_to_v3_err::<T>)
-	}
+}
+
+	fn cancel((when, index): Self::Address) -> Result<(), DispatchError> { unreachable!() 
+
+}
 
 	fn reschedule(
 		address: Self::Address,
 		when: DispatchTime<BlockNumberFor<T>>,
-	) -> Result<Self::Address, DispatchError> {
-		Self::do_reschedule(address, when).map_err(map_err_to_v3_err::<T>)
-	}
+	) -> Result<Self::Address, DispatchError> { unreachable!() 
+
+}
 
 	fn next_dispatch_time(
 		(when, index): Self::Address,
-	) -> Result<BlockNumberFor<T>, DispatchError> {
-		Agenda::<T>::get(when)
-			.get(index as usize)
-			.ok_or(DispatchError::Unavailable)
-			.map(|_| when)
-	}
+	) -> Result<BlockNumberFor<T>, DispatchError> { unreachable!() 
+
+
+
+
+}
 }
 
 use schedule::v3::TaskName;
@@ -1590,33 +1590,33 @@ impl<T: Config> schedule::v3::Named<BlockNumberFor<T>, <T as Config>::RuntimeCal
 		priority: schedule::Priority,
 		origin: T::PalletsOrigin,
 		call: BoundedCallOf<T>,
-	) -> Result<Self::Address, DispatchError> {
-		Self::do_schedule_named(id, when, maybe_periodic, priority, origin, call)
-	}
+	) -> Result<Self::Address, DispatchError> { unreachable!() 
 
-	fn cancel_named(id: TaskName) -> Result<(), DispatchError> {
-		Self::do_cancel_named(None, id).map_err(map_err_to_v3_err::<T>)
-	}
+}
+
+	fn cancel_named(id: TaskName) -> Result<(), DispatchError> { unreachable!() 
+
+}
 
 	fn reschedule_named(
 		id: TaskName,
 		when: DispatchTime<BlockNumberFor<T>>,
-	) -> Result<Self::Address, DispatchError> {
-		Self::do_reschedule_named(id, when).map_err(map_err_to_v3_err::<T>)
-	}
+	) -> Result<Self::Address, DispatchError> { unreachable!() 
 
-	fn next_dispatch_time(id: TaskName) -> Result<BlockNumberFor<T>, DispatchError> {
-		Lookup::<T>::get(id)
-			.and_then(|(when, index)| Agenda::<T>::get(when).get(index as usize).map(|_| when))
-			.ok_or(DispatchError::Unavailable)
-	}
+}
+
+	fn next_dispatch_time(id: TaskName) -> Result<BlockNumberFor<T>, DispatchError> { unreachable!() 
+
+
+
+}
 }
 
 /// Maps a pallet error to an `schedule::v3` error.
-fn map_err_to_v3_err<T: Config>(err: DispatchError) -> DispatchError {
-	if err == DispatchError::from(Error::<T>::NotFound) {
-		DispatchError::Unavailable
-	} else {
-		err
-	}
+fn map_err_to_v3_err<T: Config>(err: DispatchError) -> DispatchError { unreachable!() 
+
+
+
+
+
 }

@@ -62,35 +62,35 @@ impl<'a> PrintableStringRef<'a> {
     pub fn new<T>(input: &'a T) -> Result<Self>
     where
         T: AsRef<[u8]> + ?Sized,
-    {
-        let input = input.as_ref();
+    { unreachable!() 
 
-        // Validate all characters are within PrintableString's allowed set
-        for &c in input.iter() {
-            match c {
-                b'A'..=b'Z'
-                | b'a'..=b'z'
-                | b'0'..=b'9'
-                | b' '
-                | b'\''
-                | b'('
-                | b')'
-                | b'+'
-                | b','
-                | b'-'
-                | b'.'
-                | b'/'
-                | b':'
-                | b'='
-                | b'?' => (),
-                _ => return Err(Self::TAG.value_error()),
-            }
-        }
 
-        StrRef::from_bytes(input)
-            .map(|inner| Self { inner })
-            .map_err(|_| Self::TAG.value_error())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl_printable_string!(PrintableStringRef<'a>, 'a);
@@ -98,20 +98,20 @@ impl_printable_string!(PrintableStringRef<'a>, 'a);
 impl<'a> Deref for PrintableStringRef<'a> {
     type Target = StrRef<'a>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 impl<'a> From<&PrintableStringRef<'a>> for PrintableStringRef<'a> {
-    fn from(value: &PrintableStringRef<'a>) -> PrintableStringRef<'a> {
-        *value
-    }
+    fn from(value: &PrintableStringRef<'a>) -> PrintableStringRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> From<PrintableStringRef<'a>> for AnyRef<'a> {
-    fn from(printable_string: PrintableStringRef<'a>) -> AnyRef<'a> {
-        AnyRef::from_tag_and_value(Tag::PrintableString, printable_string.inner.into())
-    }
+    fn from(printable_string: PrintableStringRef<'a>) -> AnyRef<'a> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -167,14 +167,14 @@ mod allocation {
         pub fn new<T>(input: &T) -> Result<Self>
         where
             T: AsRef<[u8]> + ?Sized,
-        {
-            let input = input.as_ref();
-            PrintableStringRef::new(input)?;
+        { unreachable!() 
 
-            StrOwned::from_bytes(input)
-                .map(|inner| Self { inner })
-                .map_err(|_| Self::TAG.value_error())
-        }
+
+
+
+
+
+}
     }
 
     impl_printable_string!(PrintableString);
@@ -182,56 +182,56 @@ mod allocation {
     impl Deref for PrintableString {
         type Target = StrOwned;
 
-        fn deref(&self) -> &Self::Target {
-            &self.inner
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 
     impl<'a> From<PrintableStringRef<'a>> for PrintableString {
-        fn from(value: PrintableStringRef<'a>) -> PrintableString {
-            let inner =
-                StrOwned::from_bytes(value.inner.as_bytes()).expect("Invalid PrintableString");
-            Self { inner }
-        }
+        fn from(value: PrintableStringRef<'a>) -> PrintableString { unreachable!() 
+
+
+
+}
     }
 
     impl<'a> From<&'a PrintableString> for AnyRef<'a> {
-        fn from(printable_string: &'a PrintableString) -> AnyRef<'a> {
-            AnyRef::from_tag_and_value(
-                Tag::PrintableString,
-                BytesRef::new(printable_string.inner.as_bytes()).expect("Invalid PrintableString"),
-            )
-        }
+        fn from(printable_string: &'a PrintableString) -> AnyRef<'a> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<'a> RefToOwned<'a> for PrintableStringRef<'a> {
         type Owned = PrintableString;
-        fn ref_to_owned(&self) -> Self::Owned {
-            PrintableString {
-                inner: self.inner.ref_to_owned(),
-            }
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+
+
+}
     }
 
     impl OwnedToRef for PrintableString {
         type Borrowed<'a> = PrintableStringRef<'a>;
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            PrintableStringRef {
-                inner: self.inner.owned_to_ref(),
-            }
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+
+
+}
     }
 
     impl TryFrom<String> for PrintableString {
         type Error = Error;
 
-        fn try_from(input: String) -> Result<Self> {
-            PrintableStringRef::new(&input)?;
+        fn try_from(input: String) -> Result<Self> { unreachable!() 
 
-            StrOwned::new(input)
-                .map(|inner| Self { inner })
-                .map_err(|_| Self::TAG.value_error())
-        }
+
+
+
+
+}
     }
 }
 

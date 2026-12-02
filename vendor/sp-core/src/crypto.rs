@@ -69,9 +69,9 @@ pub trait UncheckedInto<T> {
 }
 
 impl<S, T: UncheckedFrom<S>> UncheckedInto<T> for S {
-	fn unchecked_into(self) -> T {
-		T::unchecked_from(self)
-	}
+	fn unchecked_into(self) -> T { unreachable!() 
+
+}
 }
 
 /// An error with the interpretation of a secret.
@@ -126,9 +126,9 @@ pub enum DeriveJunction {
 
 impl DeriveJunction {
 	/// Consume self to return a soft derive junction with the same chain code.
-	pub fn soften(self) -> Self {
-		DeriveJunction::Soft(self.unwrap_inner())
-	}
+	pub fn soften(self) -> Self { unreachable!() 
+
+}
 
 	/// Consume self to return a hard derive junction with the same chain code.
 	pub fn harden(self) -> Self {
@@ -153,9 +153,9 @@ impl DeriveJunction {
 	/// Create a new hard (hardened) DeriveJunction from a given, encodable, value.
 	///
 	/// If you need a soft junction, use `soft()`.
-	pub fn hard<T: Encode>(index: T) -> Self {
-		Self::soft(index).harden()
-	}
+	pub fn hard<T: Encode>(index: T) -> Self { unreachable!() 
+
+}
 
 	/// Consume self to return the chain code.
 	pub fn unwrap_inner(self) -> [u8; JUNCTION_ID_LEN] {
@@ -165,21 +165,21 @@ impl DeriveJunction {
 	}
 
 	/// Get a reference to the inner junction id.
-	pub fn inner(&self) -> &[u8; JUNCTION_ID_LEN] {
-		match self {
-			DeriveJunction::Hard(ref c) | DeriveJunction::Soft(ref c) => c,
-		}
-	}
+	pub fn inner(&self) -> &[u8; JUNCTION_ID_LEN] { unreachable!() 
+
+
+
+}
 
 	/// Return `true` if the junction is soft.
-	pub fn is_soft(&self) -> bool {
-		matches!(*self, DeriveJunction::Soft(_))
-	}
+	pub fn is_soft(&self) -> bool { unreachable!() 
+
+}
 
 	/// Return `true` if the junction is hard.
-	pub fn is_hard(&self) -> bool {
-		matches!(*self, DeriveJunction::Hard(_))
-	}
+	pub fn is_hard(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: AsRef<str>> From<T> for DeriveJunction {
@@ -317,13 +317,13 @@ pub trait Ss58Codec: Sized + AsMut<[u8]> + AsRef<[u8]> + ByteArray {
 	/// Some if the string is a properly encoded SS58Check address, optionally with
 	/// a derivation path following.
 	#[cfg(feature = "std")]
-	fn from_string(s: &str) -> Result<Self, PublicError> {
-		Self::from_string_with_version(s).and_then(|(r, v)| match v {
-			v if !v.is_custom() => Ok(r),
-			v if v == default_ss58_version() => Ok(r),
-			v => Err(PublicError::UnknownSs58AddressFormat(v)),
-		})
-	}
+	fn from_string(s: &str) -> Result<Self, PublicError> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Return the ss58-check string for this key.
 	#[cfg(feature = "serde")]
@@ -357,9 +357,9 @@ pub trait Ss58Codec: Sized + AsMut<[u8]> + AsRef<[u8]> + ByteArray {
 	/// Some if the string is a properly encoded SS58Check address, optionally with
 	/// a derivation path following.
 	#[cfg(feature = "std")]
-	fn from_string_with_version(s: &str) -> Result<(Self, Ss58AddressFormat), PublicError> {
-		Self::from_ss58check_with_version(s)
-	}
+	fn from_string_with_version(s: &str) -> Result<(Self, Ss58AddressFormat), PublicError> { unreachable!() 
+
+}
 }
 
 /// Derivable key trait.
@@ -414,8 +414,8 @@ pub fn unwrap_or_default_ss58_version(network: Option<Ss58AddressFormat>) -> Ss5
 ///
 /// This SS58 version/format is also only used by the node and not by the runtime.
 #[cfg(feature = "serde")]
-pub fn set_default_ss58_version(new_default: Ss58AddressFormat) {
-	DEFAULT_VERSION.store(new_default.into(), core::sync::atomic::Ordering::Relaxed);
+pub fn set_default_ss58_version(new_default: Ss58AddressFormat) { unreachable!() 
+
 }
 
 /// Interprets the string `s` in order to generate a public key without password.
@@ -423,33 +423,33 @@ pub fn set_default_ss58_version(new_default: Ss58AddressFormat) {
 /// Function will panic when invalid string is provided.
 pub fn get_public_from_string_or_panic<TPublic: Public>(
 	s: &str,
-) -> <TPublic::Pair as Pair>::Public {
-	TPublic::Pair::from_string(&format!("//{}", s), None)
-		.expect("Function expects valid argument; qed")
-		.public()
+) -> <TPublic::Pair as Pair>::Public { unreachable!() 
+
+
+
 }
 
 #[cfg(feature = "std")]
 impl<T: Sized + AsMut<[u8]> + AsRef<[u8]> + Public + Derive> Ss58Codec for T {
-	fn from_string(s: &str) -> Result<Self, PublicError> {
-		let cap = AddressUri::parse(s)?;
-		if cap.pass.is_some() {
-			return Err(PublicError::PasswordNotAllowed);
-		}
-		let s = cap.phrase.unwrap_or(DEV_ADDRESS);
-		let addr = if let Some(stripped) = s.strip_prefix("0x") {
-			let d = array_bytes::hex2bytes(stripped).map_err(|_| PublicError::InvalidFormat)?;
-			Self::from_slice(&d).map_err(|()| PublicError::BadLength)?
-		} else {
-			Self::from_ss58check(s)?
-		};
-		if cap.paths.is_empty() {
-			Ok(addr)
-		} else {
-			addr.derive(cap.paths.iter().map(DeriveJunction::from))
-				.ok_or(PublicError::InvalidPath)
-		}
-	}
+	fn from_string(s: &str) -> Result<Self, PublicError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn from_string_with_version(s: &str) -> Result<(Self, Ss58AddressFormat), PublicError> {
 		let cap = AddressUri::parse(s)?;
@@ -526,9 +526,9 @@ impl AccountId32 {
 }
 
 impl UncheckedFrom<crate::hash::H256> for AccountId32 {
-	fn unchecked_from(h: crate::hash::H256) -> Self {
-		AccountId32(h.into())
-	}
+	fn unchecked_from(h: crate::hash::H256) -> Self { unreachable!() 
+
+}
 }
 
 impl ByteArray for AccountId32 {
@@ -545,9 +545,9 @@ impl AsRef<[u8]> for AccountId32 {
 }
 
 impl AsMut<[u8]> for AccountId32 {
-	fn as_mut(&mut self) -> &mut [u8] {
-		&mut self.0[..]
-	}
+	fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8; 32]> for AccountId32 {
@@ -557,9 +557,9 @@ impl AsRef<[u8; 32]> for AccountId32 {
 }
 
 impl AsMut<[u8; 32]> for AccountId32 {
-	fn as_mut(&mut self) -> &mut [u8; 32] {
-		&mut self.0
-	}
+	fn as_mut(&mut self) -> &mut [u8; 32] { unreachable!() 
+
+}
 }
 
 impl From<[u8; 32]> for AccountId32 {
@@ -582,9 +582,9 @@ impl<'a> TryFrom<&'a [u8]> for AccountId32 {
 }
 
 impl From<AccountId32> for [u8; 32] {
-	fn from(x: AccountId32) -> [u8; 32] {
-		x.0
-	}
+	fn from(x: AccountId32) -> [u8; 32] { unreachable!() 
+
+}
 }
 
 impl From<sr25519::Public> for AccountId32 {
@@ -594,9 +594,9 @@ impl From<sr25519::Public> for AccountId32 {
 }
 
 impl From<ed25519::Public> for AccountId32 {
-	fn from(k: ed25519::Public) -> Self {
-		k.0.into()
-	}
+	fn from(k: ed25519::Public) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -646,21 +646,21 @@ impl<'de> serde::Deserialize<'de> for AccountId32 {
 impl std::str::FromStr for AccountId32 {
 	type Err = &'static str;
 
-	fn from_str(s: &str) -> Result<Self, Self::Err> {
-		let hex_or_ss58_without_prefix = s.trim_start_matches("0x");
-		if hex_or_ss58_without_prefix.len() == 64 {
-			array_bytes::hex_n_into(hex_or_ss58_without_prefix).map_err(|_| "invalid hex address.")
-		} else {
-			Self::from_ss58check(s).map_err(|_| "invalid ss58 address.")
-		}
-	}
+	fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Creates an [`AccountId32`] from the input, which should contain at least 32 bytes.
 impl FromEntropy for AccountId32 {
-	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> {
-		Ok(AccountId32::new(FromEntropy::from_entropy(input)?))
-	}
+	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -693,42 +693,42 @@ mod dummy {
 		type ProofOfPossession = Dummy;
 
 		#[cfg(feature = "std")]
-		fn generate_with_phrase(_: Option<&str>) -> (Self, String, Self::Seed) {
-			Default::default()
-		}
+		fn generate_with_phrase(_: Option<&str>) -> (Self, String, Self::Seed) { unreachable!() 
+
+}
 
 		#[cfg(feature = "std")]
-		fn from_phrase(_: &str, _: Option<&str>) -> Result<(Self, Self::Seed), SecretStringError> {
-			Ok(Default::default())
-		}
+		fn from_phrase(_: &str, _: Option<&str>) -> Result<(Self, Self::Seed), SecretStringError> { unreachable!() 
+
+}
 
 		fn derive<Iter: Iterator<Item = DeriveJunction>>(
 			&self,
 			_: Iter,
 			_: Option<Dummy>,
-		) -> Result<(Self, Option<Dummy>), DeriveError> {
-			Ok((Self::default(), None))
-		}
+		) -> Result<(Self, Option<Dummy>), DeriveError> { unreachable!() 
 
-		fn from_seed_slice(_: &[u8]) -> Result<Self, SecretStringError> {
-			Ok(Self::default())
-		}
+}
 
-		fn sign(&self, _: &[u8]) -> Self::Signature {
-			Self::default()
-		}
+		fn from_seed_slice(_: &[u8]) -> Result<Self, SecretStringError> { unreachable!() 
 
-		fn verify<M: AsRef<[u8]>>(_: &Self::Signature, _: M, _: &Self::Public) -> bool {
-			true
-		}
+}
 
-		fn public(&self) -> Self::Public {
-			Self::default()
-		}
+		fn sign(&self, _: &[u8]) -> Self::Signature { unreachable!() 
 
-		fn to_raw_vec(&self) -> Vec<u8> {
-			Default::default()
-		}
+}
+
+		fn verify<M: AsRef<[u8]>>(_: &Self::Signature, _: M, _: &Self::Public) -> bool { unreachable!() 
+
+}
+
+		fn public(&self) -> Self::Public { unreachable!() 
+
+}
+
+		fn to_raw_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 	}
 }
 
@@ -848,11 +848,11 @@ pub trait Pair: CryptoType + Sized {
 	/// This is only for ephemeral keys really, since you won't have access to the secret key
 	/// for storage. If you want a persistent key pair, use `generate_with_phrase` instead.
 	#[cfg(feature = "std")]
-	fn generate() -> (Self, Self::Seed) {
-		let mut seed = Self::Seed::default();
-		OsRng.fill_bytes(seed.as_mut());
-		(Self::from_seed(&seed), seed)
-	}
+	fn generate() -> (Self, Self::Seed) { unreachable!() 
+
+
+
+}
 
 	/// Generate new secure (random) key pair and provide the recovery phrase.
 	///
@@ -1017,9 +1017,9 @@ where
 	}
 
 	/// Get a mutable reference to the inner from the outer.
-	fn from_mut(outer: &mut Outer) -> &mut Self {
-		outer.as_mut()
-	}
+	fn from_mut(outer: &mut Outer) -> &mut Self { unreachable!() 
+
+}
 }
 
 impl<Inner, Outer, T> UncheckedFrom<T> for Outer
@@ -1027,10 +1027,10 @@ where
 	Outer: Wraps<Inner = Inner>,
 	Inner: IsWrappedBy<Outer> + UncheckedFrom<T>,
 {
-	fn unchecked_from(t: T) -> Self {
-		let inner: Inner = t.unchecked_into();
-		inner.into()
-	}
+	fn unchecked_from(t: T) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Type which has a particular kind of crypto associated with it.
@@ -1054,15 +1054,15 @@ pub trait CryptoType {
 pub struct KeyTypeId(pub [u8; 4]);
 
 impl From<u32> for KeyTypeId {
-	fn from(x: u32) -> Self {
-		Self(x.to_le_bytes())
-	}
+	fn from(x: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<KeyTypeId> for u32 {
-	fn from(x: KeyTypeId) -> Self {
-		u32::from_le_bytes(x.0)
-	}
+	fn from(x: KeyTypeId) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; 4]> for KeyTypeId {
@@ -1165,16 +1165,16 @@ pub trait FromEntropy: Sized {
 }
 
 impl FromEntropy for bool {
-	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> {
-		Ok(input.read_byte()? % 2 == 1)
-	}
+	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> { unreachable!() 
+
+}
 }
 
 /// Create the unit type for any given input.
 impl FromEntropy for () {
-	fn from_entropy(_: &mut impl codec::Input) -> Result<Self, codec::Error> {
-		Ok(())
-	}
+	fn from_entropy(_: &mut impl codec::Input) -> Result<Self, codec::Error> { unreachable!() 
+
+}
 }
 
 macro_rules! impl_from_entropy {

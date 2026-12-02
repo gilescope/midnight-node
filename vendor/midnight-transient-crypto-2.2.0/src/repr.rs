@@ -47,9 +47,9 @@ pub trait FromFieldRepr: Sized {
 }
 
 impl BinaryHashRepr for Fr {
-    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
-        writer.write(&self.as_le_bytes())
-    }
+    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) { unreachable!() 
+
+}
     fn binary_len(&self) -> usize { unreachable!() 
 
 }
@@ -109,23 +109,23 @@ tuple_repr!(A, B, C, D, E, F, G, H, I, J, K, L);
 
 impl FromFieldRepr for [u8; 32] {
     const FIELD_SIZE: usize = 2;
-    fn from_field_repr(repr: &[Fr]) -> Option<Self> {
-        if repr.len() != 2 {
-            return None;
-        }
-        let repr0 = repr[0].0.to_bytes_le();
-        let repr1 = repr[1].0.to_bytes_le();
-        if repr0[1..].iter().any(|ch| *ch != 0) {
-            return None;
-        }
-        if repr1[31..].iter().any(|ch| *ch != 0) {
-            return None;
-        }
-        let mut res = [0u8; 32];
-        res[31..].copy_from_slice(&repr0[..1]);
-        res[0..31].copy_from_slice(&repr1[..31]);
-        Some(res)
-    }
+    fn from_field_repr(repr: &[Fr]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Converts a sequence of field elements into a corresponding byte vector.
@@ -206,9 +206,9 @@ impl<T: FieldRepr> FieldRepr for Vec<T> {
             e.field_repr(writer);
         }
     }
-    fn field_size(&self) -> usize {
-        self.iter().map(|e| e.field_size()).sum()
-    }
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 // An odd one out, the assumption is this is a dynamically-sized string.

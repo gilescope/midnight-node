@@ -40,16 +40,16 @@ pub struct CheckMortality<T: Config + Send + Sync>(pub Era, core::marker::Phanto
 
 impl<T: Config + Send + Sync> CheckMortality<T> {
 	/// utility constructor. Used only in client/factory code.
-	pub fn from(era: Era) -> Self {
-		Self(era, core::marker::PhantomData)
-	}
+	pub fn from(era: Era) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config + Send + Sync> core::fmt::Debug for CheckMortality<T> {
 	#[cfg(feature = "std")]
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		write!(f, "CheckMortality({:?})", self.0)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
 	#[cfg(not(feature = "std"))]
 	fn fmt(&self, _: &mut core::fmt::Formatter) -> core::fmt::Result {

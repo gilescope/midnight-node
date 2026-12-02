@@ -117,17 +117,17 @@ pub enum Value<'a> {
 }
 
 impl<'a> Value<'a> {
-	pub(crate) fn new_inline(value: &'a [u8], threshold: Option<u32>) -> Option<Self> {
-		if let Some(threshold) = threshold {
-			if value.len() >= threshold as usize {
-				return None
-			} else {
-				Some(Value::Inline(value))
-			}
-		} else {
-			Some(Value::Inline(value))
-		}
-	}
+	pub(crate) fn new_inline(value: &'a [u8], threshold: Option<u32>) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	pub fn to_owned_value<L: TrieLayout>(&self) -> ValueOwned<TrieHash<L>> {
 		match self {
@@ -617,25 +617,25 @@ impl NodePlan {
 
 	/// Access value plan from node plan, return `None` for
 	/// node that cannot contain a `ValuePlan`.
-	pub fn value_plan(&self) -> Option<&ValuePlan> {
-		match self {
-			NodePlan::Extension { .. } | NodePlan::Empty => None,
-			NodePlan::Leaf { value, .. } => Some(value),
-			NodePlan::Branch { value, .. } | NodePlan::NibbledBranch { value, .. } =>
-				value.as_ref(),
-		}
-	}
+	pub fn value_plan(&self) -> Option<&ValuePlan> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Mutable ccess value plan from node plan, return `None` for
 	/// node that cannot contain a `ValuePlan`.
-	pub fn value_plan_mut(&mut self) -> Option<&mut ValuePlan> {
-		match self {
-			NodePlan::Extension { .. } | NodePlan::Empty => None,
-			NodePlan::Leaf { value, .. } => Some(value),
-			NodePlan::Branch { value, .. } | NodePlan::NibbledBranch { value, .. } =>
-				value.as_mut(),
-		}
-	}
+	pub fn value_plan_mut(&mut self) -> Option<&mut ValuePlan> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An `OwnedNode` is an owned type from which a `Node` can be constructed which borrows data from
@@ -665,9 +665,9 @@ impl<D: Borrow<[u8]>> OwnedNode<D> {
 	}
 
 	/// Returns a mutable reference to the node decode plan.
-	pub fn node_plan_mut(&mut self) -> &mut NodePlan {
-		&mut self.plan
-	}
+	pub fn node_plan_mut(&mut self) -> &mut NodePlan { unreachable!() 
+
+}
 
 	/// Construct a `Node` by borrowing data from this struct.
 	pub fn node(&self) -> Node<'_> {

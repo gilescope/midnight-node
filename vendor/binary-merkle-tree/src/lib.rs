@@ -69,8 +69,8 @@ where
 	H: Hasher,
 	H::Out: Default + AsRef<[u8]>,
 	I: IntoIterator<Item = H::Out>,
-{
-	merkelize::<H, _, _>(leaves.into_iter(), &mut ()).into()
+{ unreachable!() 
+
 }
 
 fn merkelize<H, V, I>(leaves: I, visitor: &mut V) -> H::Out
@@ -149,12 +149,12 @@ impl<T> Visitor<T> for () {
 }
 
 /// Maximum number of nodes in a single-leaf proof, i.e. `ceil(log2(number_of_leaves))`.
-fn proof_capacity(number_of_leaves: u32) -> usize {
-	// `checked_ilog2` is `None` for 0, so empty and single-leaf trees map to a capacity of 0.
-	number_of_leaves
-		.saturating_sub(1)
-		.checked_ilog2()
-		.map_or(0, |log| log as usize + 1)
+fn proof_capacity(number_of_leaves: u32) -> usize { unreachable!() 
+
+
+
+
+
 }
 
 /// The struct collects a proof for single leaf.
@@ -164,31 +164,31 @@ struct ProofCollection<T> {
 }
 
 impl<T> ProofCollection<T> {
-	fn new(position: u32, number_of_leaves: u32) -> Self {
-		// Size the proof up front so collecting it does not reallocate.
-		ProofCollection { proof: Vec::with_capacity(proof_capacity(number_of_leaves)), position }
-	}
+	fn new(position: u32, number_of_leaves: u32) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: Copy> Visitor<T> for ProofCollection<T> {
-	fn move_up(&mut self) {
-		self.position /= 2;
-	}
+	fn move_up(&mut self) { unreachable!() 
 
-	fn visit(&mut self, index: u32, left: &Option<T>, right: &Option<T>) {
-		// we are at left branch - right goes to the proof.
-		if self.position == index {
-			if let Some(right) = right {
-				self.proof.push(*right);
-			}
-		}
-		// we are at right branch - left goes to the proof.
-		if self.position == index + 1 {
-			if let Some(left) = left {
-				self.proof.push(*left);
-			}
-		}
-	}
+}
+
+	fn visit(&mut self, index: u32, left: &Option<T>, right: &Option<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Construct a Merkle Proof for leaves given by indices.
@@ -208,33 +208,33 @@ where
 	I: IntoIterator<Item = T>,
 	I::IntoIter: ExactSizeIterator,
 	T: AsRef<[u8]>,
-{
-	let mut leaf = None;
-	let iter = leaves.into_iter().enumerate().map(|(idx, l)| {
-		let hash = <H as Hasher>::hash(l.as_ref());
-		if idx as u32 == leaf_index {
-			leaf = Some(l);
-		}
-		hash
-	});
+{ unreachable!() 
 
-	let number_of_leaves = iter.len() as u32;
-	let mut collect_proof = ProofCollection::new(leaf_index, number_of_leaves);
 
-	let root = merkelize::<H, _, _>(iter, &mut collect_proof);
-	let leaf = leaf.expect("Requested `leaf_index` is greater than number of leaves.");
 
-	#[cfg(feature = "debug")]
-	log::debug!(
-		"[merkle_proof] Proof: {:?}",
-		collect_proof
-			.proof
-			.iter()
-			.map(|s| array_bytes::bytes2hex("", s))
-			.collect::<Vec<_>>()
-	);
 
-	MerkleProof { root, proof: collect_proof.proof, number_of_leaves, leaf_index, leaf }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Construct a Merkle Proof for leaves given by indices.
@@ -256,33 +256,33 @@ where
 	H::Out: Default + Copy + AsRef<[u8]>,
 	I: IntoIterator<Item = H::Out>,
 	I::IntoIter: ExactSizeIterator,
-{
-	let mut leaf = None;
-	let iter = leaves.into_iter().enumerate().map(|(idx, l)| {
-		let hash = l;
-		if idx as u32 == leaf_index {
-			leaf = Some(l);
-		}
-		hash
-	});
+{ unreachable!() 
 
-	let number_of_leaves = iter.len() as u32;
-	let mut collect_proof = ProofCollection::new(leaf_index, number_of_leaves);
 
-	let root = merkelize::<H, _, _>(iter, &mut collect_proof);
-	let leaf = leaf.expect("Requested `leaf_index` is greater than number of leaves.");
 
-	#[cfg(feature = "debug")]
-	log::debug!(
-		"[merkle_proof] Proof: {:?}",
-		collect_proof
-			.proof
-			.iter()
-			.map(|s| array_bytes::bytes2hex("", s))
-			.collect::<Vec<_>>()
-	);
 
-	MerkleProof { root, proof: collect_proof.proof, number_of_leaves, leaf_index, leaf }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Leaf node for proof verification.
@@ -298,9 +298,9 @@ pub enum Leaf<'a, H> {
 }
 
 impl<'a, H, T: AsRef<[u8]>> From<&'a T> for Leaf<'a, H> {
-	fn from(v: &'a T) -> Self {
-		Leaf::Value(v.as_ref())
-	}
+	fn from(v: &'a T) -> Self { unreachable!() 
+
+}
 }
 
 /// Verify Merkle Proof correctness versus given root hash.
@@ -322,43 +322,43 @@ where
 	H::Out: PartialEq + AsRef<[u8]>,
 	P: IntoIterator<Item = H::Out>,
 	L: Into<Leaf<'a, H::Out>>,
-{
-	if leaf_index >= number_of_leaves {
-		return false;
-	}
+{ unreachable!() 
 
-	let leaf_hash = match leaf.into() {
-		Leaf::Value(content) => <H as Hasher>::hash(content),
-		Leaf::Hash(hash) => hash,
-	};
 
-	let hash_len = <H as Hasher>::LENGTH;
-	let mut combined = vec![0_u8; hash_len * 2];
-	let mut position = leaf_index;
-	let mut width = number_of_leaves;
-	let computed = proof.into_iter().fold(leaf_hash, |a, b| {
-		if position % 2 == 1 || position + 1 == width {
-			combined[..hash_len].copy_from_slice(&b.as_ref());
-			combined[hash_len..].copy_from_slice(&a.as_ref());
-		} else {
-			combined[..hash_len].copy_from_slice(&a.as_ref());
-			combined[hash_len..].copy_from_slice(&b.as_ref());
-		}
-		let hash = <H as Hasher>::hash(&combined);
-		#[cfg(feature = "debug")]
-		log::debug!(
-			"[verify_proof]: (a, b) {:?}, {:?} => {:?} ({:?}) hash",
-			array_bytes::bytes2hex("", a),
-			array_bytes::bytes2hex("", b),
-			array_bytes::bytes2hex("", hash),
-			array_bytes::bytes2hex("", &combined)
-		);
-		position /= 2;
-		width = ((width - 1) / 2) + 1;
-		hash
-	});
 
-	root == &computed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Processes a single row (layer) of a tree by taking pairs of elements,

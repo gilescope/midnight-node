@@ -140,19 +140,19 @@ impl_for_non_zero!(
 impl TypeInfo for Duration {
     type Identity = Self;
 
-    fn type_info() -> Type {
-        Type::builder().path(Path::prelude("Duration")).composite(
-            Fields::unnamed()
-                .field(|f| {
-                    // Seconds
-                    f.ty::<u64>().type_name("u64")
-                })
-                .field(|f| {
-                    // Nanoseconds
-                    f.ty::<u32>().type_name("u32")
-                }),
-        )
-    }
+    fn type_info() -> Type { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> TypeInfo for Vec<T>
@@ -172,9 +172,9 @@ where
 {
     type Identity = [T];
 
-    fn type_info() -> Type {
-        Self::Identity::type_info()
-    }
+    fn type_info() -> Type { unreachable!() 
+
+}
 }
 
 impl<T> TypeInfo for Option<T>
@@ -269,12 +269,12 @@ where
 {
     type Identity = Self;
 
-    fn type_info() -> Type {
-        Type::builder()
-            .path(Path::prelude("BinaryHeap"))
-            .type_params(type_params![T])
-            .composite(Fields::unnamed().field(|f| f.ty::<[T]>()))
-    }
+    fn type_info() -> Type { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> TypeInfo for Box<T>
@@ -294,9 +294,9 @@ where
 {
     type Identity = T;
 
-    fn type_info() -> Type {
-        Self::Identity::type_info()
-    }
+    fn type_info() -> Type { unreachable!() 
+
+}
 }
 
 impl<T> TypeInfo for Arc<T>
@@ -305,9 +305,9 @@ where
 {
     type Identity = T;
 
-    fn type_info() -> Type {
-        Self::Identity::type_info()
-    }
+    fn type_info() -> Type { unreachable!() 
+
+}
 }
 
 impl<T> TypeInfo for &T
@@ -327,9 +327,9 @@ where
 {
     type Identity = T;
 
-    fn type_info() -> Type {
-        Self::Identity::type_info()
-    }
+    fn type_info() -> Type { unreachable!() 
+
+}
 }
 
 impl<T> TypeInfo for [T]
@@ -388,16 +388,16 @@ where
     Idx: TypeInfo + 'static + PartialOrd + fmt::Debug,
 {
     type Identity = Self;
-    fn type_info() -> Type {
-        Type::builder()
-            .path(Path::prelude("Range"))
-            .type_params(type_params![Idx])
-            .composite(
-                Fields::named()
-                    .field(|f| f.name("start").ty::<Idx>().type_name("Idx"))
-                    .field(|f| f.name("end").ty::<Idx>().type_name("Idx")),
-            )
-    }
+    fn type_info() -> Type { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Idx> TypeInfo for RangeInclusive<Idx>
@@ -405,16 +405,16 @@ where
     Idx: TypeInfo + 'static + PartialOrd + fmt::Debug,
 {
     type Identity = Self;
-    fn type_info() -> Type {
-        Type::builder()
-            .path(Path::prelude("RangeInclusive"))
-            .type_params(type_params![Idx])
-            .composite(
-                Fields::named()
-                    .field(|f| f.name("start").ty::<Idx>().type_name("Idx"))
-                    .field(|f| f.name("end").ty::<Idx>().type_name("Idx")),
-            )
-    }
+    fn type_info() -> Type { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "bit-vec")]
@@ -428,28 +428,28 @@ mod bit_vec {
     {
         type Identity = Self;
 
-        fn type_info() -> Type {
-            crate::TypeDefBitSequence::new::<T, O>().into()
-        }
+        fn type_info() -> Type { unreachable!() 
+
+}
     }
 
     impl TypeInfo for bitvec::order::Lsb0 {
         type Identity = Self;
 
-        fn type_info() -> Type {
-            Type::builder()
-                .path(Path::new("Lsb0", "bitvec::order"))
-                .composite(Fields::unit())
-        }
+        fn type_info() -> Type { unreachable!() 
+
+
+
+}
     }
 
     impl TypeInfo for bitvec::order::Msb0 {
         type Identity = Self;
 
-        fn type_info() -> Type {
-            Type::builder()
-                .path(Path::new("Msb0", "bitvec::order"))
-                .composite(Fields::unit())
-        }
+        fn type_info() -> Type { unreachable!() 
+
+
+
+}
     }
 }

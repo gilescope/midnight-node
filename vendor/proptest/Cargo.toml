@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.85"
 name = "proptest"
 version = "1.11.0"
 authors = ["Jason Lingle"]
-build = false
 exclude = [
     "/gen-*.sh",
     "/readme-*.md",
@@ -92,7 +91,6 @@ unstable = ["f16"]
 
 [lib]
 name = "proptest"
-path = "src/lib.rs"
 
 [dependencies.bit-set]
 version = "0.8.0"

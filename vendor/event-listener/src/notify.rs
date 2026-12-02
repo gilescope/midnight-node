@@ -96,9 +96,9 @@ pub struct Additional<N: ?Sized>(N);
 
 impl<N> Additional<N> {
     /// Create a new `Additional` with the given notification.
-    fn new(inner: N) -> Self {
-        Self(inner)
-    }
+    fn new(inner: N) -> Self { unreachable!() 
+
+}
 }
 
 impl<N> NotificationPrivate for Additional<N>
@@ -107,21 +107,21 @@ where
 {
     type Tag = N::Tag;
 
-    fn is_additional(&self, _: Internal) -> bool {
-        true
-    }
+    fn is_additional(&self, _: Internal) -> bool { unreachable!() 
 
-    fn fence(&self, i: Internal) {
-        self.0.fence(i);
-    }
+}
 
-    fn count(&self, i: Internal) -> usize {
-        self.0.count(i)
-    }
+    fn fence(&self, i: Internal) { unreachable!() 
 
-    fn next_tag(&mut self, i: Internal) -> Self::Tag {
-        self.0.next_tag(i)
-    }
+}
+
+    fn count(&self, i: Internal) -> usize { unreachable!() 
+
+}
+
+    fn next_tag(&mut self, i: Internal) -> Self::Tag { unreachable!() 
+
+}
 }
 
 /// Don't emit a fence for this notification.
@@ -424,9 +424,9 @@ pub trait IntoNotification: __private::Sealed {
     fn additional(self) -> Additional<Self::Notify>
     where
         Self: Sized,
-    {
-        Additional::new(self.into_notification())
-    }
+    { unreachable!() 
+
+}
 
     /// Don't emit a fence for this notification.
     ///
@@ -549,9 +549,9 @@ impl<N: Notification> IntoNotification for N {
     type Tag = N::Tag;
     type Notify = N;
 
-    fn into_notification(self) -> Self::Notify {
-        self
-    }
+    fn into_notification(self) -> Self::Notify { unreachable!() 
+
+}
 }
 
 macro_rules! impl_for_numeric_types {

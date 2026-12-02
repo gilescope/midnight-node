@@ -17,7 +17,13 @@ pub struct SerializeDocumentTupleVariant<'d> {
 }
 
 impl<'d> SerializeDocumentTupleVariant<'d> {
-    
+    pub(crate) fn tuple(
+        buf: &'d mut Buffer,
+        mut table: Table,
+        variant: &'static str,
+        _len: usize,
+        style: Style,
+    ) -> Result<Self, Error> { unreachable!() 
 
 
 
@@ -30,13 +36,7 @@ impl<'d> SerializeDocumentTupleVariant<'d> {
 
 
 
-
-
-
-
-
-
-
+}
 }
 
 impl<'d> serde_core::ser::SerializeTupleVariant for SerializeDocumentTupleVariant<'d> {

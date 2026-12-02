@@ -138,13 +138,13 @@ impl PingConfig {
 pub(crate) struct ThreadSafeRequestManager(Arc<std::sync::Mutex<RequestManager>>);
 
 impl ThreadSafeRequestManager {
-	pub(crate) fn new() -> Self {
-		Self::default()
-	}
+	pub(crate) fn new() -> Self { unreachable!() 
 
-	pub(crate) fn lock(&self) -> std::sync::MutexGuard<RequestManager> {
-		self.0.lock().expect(NOT_POISONED)
-	}
+}
+
+	pub(crate) fn lock(&self) -> std::sync::MutexGuard<RequestManager> { unreachable!() 
+
+}
 }
 
 pub(crate) type SharedDisconnectReason = Arc<std::sync::RwLock<Option<Arc<Error>>>>;
@@ -160,20 +160,20 @@ struct ErrorFromBack {
 }
 
 impl ErrorFromBack {
-	fn new(conn: mpsc::Sender<FrontToBack>, disconnect_reason: SharedDisconnectReason) -> Self {
-		Self { conn, disconnect_reason }
-	}
+	fn new(conn: mpsc::Sender<FrontToBack>, disconnect_reason: SharedDisconnectReason) -> Self { unreachable!() 
 
-	async fn read_error(&self) -> Error {
-		// When the background task is closed the error is written to `disconnect_reason`.
-		self.conn.closed().await;
+}
 
-		if let Some(err) = self.disconnect_reason.read().expect(NOT_POISONED).as_ref() {
-			Error::RestartNeeded(err.clone())
-		} else {
-			Error::Custom("Error reason could not be found. This is a bug. Please open an issue.".to_string())
-		}
-	}
+	async fn read_error(&self) -> Error { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Builder for [`Client`].
@@ -189,36 +189,36 @@ pub struct ClientBuilder {
 }
 
 impl Default for ClientBuilder {
-	fn default() -> Self {
-		Self {
-			request_timeout: Duration::from_secs(60),
-			max_concurrent_requests: 256,
-			max_buffer_capacity_per_subscription: 1024,
-			id_kind: IdKind::Number,
-			max_log_length: 4096,
-			ping_config: None,
-			tcp_no_delay: true,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ClientBuilder {
 	/// Create a builder for the client.
-	pub fn new() -> ClientBuilder {
-		ClientBuilder::default()
-	}
+	pub fn new() -> ClientBuilder { unreachable!() 
+
+}
 
 	/// Set request timeout (default is 60 seconds).
-	pub fn request_timeout(mut self, timeout: Duration) -> Self {
-		self.request_timeout = timeout;
-		self
-	}
+	pub fn request_timeout(mut self, timeout: Duration) -> Self { unreachable!() 
+
+
+}
 
 	/// Set max concurrent requests (default is 256).
-	pub fn max_concurrent_requests(mut self, max: usize) -> Self {
-		self.max_concurrent_requests = max;
-		self
-	}
+	pub fn max_concurrent_requests(mut self, max: usize) -> Self { unreachable!() 
+
+
+}
 
 	/// Set max buffer capacity for each subscription; when the capacity is exceeded the subscription
 	/// will be dropped (default is 1024).
@@ -231,35 +231,35 @@ impl ClientBuilder {
 	/// # Panics
 	///
 	/// This function panics if `max` is 0.
-	pub fn max_buffer_capacity_per_subscription(mut self, max: usize) -> Self {
-		assert!(max > 0);
-		self.max_buffer_capacity_per_subscription = max;
-		self
-	}
+	pub fn max_buffer_capacity_per_subscription(mut self, max: usize) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Configure the data type of the request object ID (default is number).
-	pub fn id_format(mut self, id_kind: IdKind) -> Self {
-		self.id_kind = id_kind;
-		self
-	}
+	pub fn id_format(mut self, id_kind: IdKind) -> Self { unreachable!() 
+
+
+}
 
 	/// Set maximum length for logging calls and responses.
 	///
 	/// Logs bigger than this limit will be truncated.
-	pub fn set_max_logging_length(mut self, max: u32) -> Self {
-		self.max_log_length = max;
-		self
-	}
+	pub fn set_max_logging_length(mut self, max: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Enable WebSocket ping/pong on the client.
 	///
 	/// This only works if the transport supports WebSocket pings.
 	///
 	/// Default: pings are disabled.
-	pub fn enable_ws_ping(mut self, cfg: PingConfig) -> Self {
-		self.ping_config = Some(cfg);
-		self
-	}
+	pub fn enable_ws_ping(mut self, cfg: PingConfig) -> Self { unreachable!() 
+
+
+}
 
 	/// Disable WebSocket ping/pong on the server.
 	///
@@ -274,10 +274,10 @@ impl ClientBuilder {
 	/// On some transports this may have no effect.
 	///
 	/// Default is `true`.
-	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self {
-		self.tcp_no_delay = no_delay;
-		self
-	}
+	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self { unreachable!() 
+
+
+}
 
 	/// Build the client with given transport.
 	///
@@ -290,67 +290,67 @@ impl ClientBuilder {
 	where
 		S: TransportSenderT + Send,
 		R: TransportReceiverT + Send,
-	{
-		let (to_back, from_front) = mpsc::channel(self.max_concurrent_requests);
-		let disconnect_reason = SharedDisconnectReason::default();
-		let max_buffer_capacity_per_subscription = self.max_buffer_capacity_per_subscription;
-		let (client_dropped_tx, client_dropped_rx) = oneshot::channel();
-		let (send_receive_task_sync_tx, send_receive_task_sync_rx) = mpsc::channel(1);
-		let manager = ThreadSafeRequestManager::new();
+	{ unreachable!() 
 
-		let (ping_interval, inactivity_stream, inactivity_check) = match self.ping_config {
-			None => (IntervalStream::pending(), IntervalStream::pending(), InactivityCheck::Disabled),
-			Some(p) => {
-				// NOTE: This emits a tick immediately to sync how the `inactive_interval` works
-				// because it starts measuring when the client start-ups.
-				let ping_interval = IntervalStream::new(tokio_stream::wrappers::IntervalStream::new(
-					tokio::time::interval(p.ping_interval),
-				));
 
-				let inactive_interval = {
-					let start = tokio::time::Instant::now() + p.inactive_limit;
-					IntervalStream::new(tokio_stream::wrappers::IntervalStream::new(tokio::time::interval_at(
-						start,
-						p.inactive_limit,
-					)))
-				};
 
-				let inactivity_check = InactivityCheck::new(p.inactive_limit, p.max_failures);
 
-				(ping_interval, inactive_interval, inactivity_check)
-			}
-		};
 
-		tokio::spawn(send_task(SendTaskParams {
-			sender,
-			from_frontend: from_front,
-			close_tx: send_receive_task_sync_tx.clone(),
-			manager: manager.clone(),
-			max_buffer_capacity_per_subscription,
-			ping_interval,
-		}));
 
-		tokio::spawn(read_task(ReadTaskParams {
-			receiver,
-			close_tx: send_receive_task_sync_tx,
-			to_send_task: to_back.clone(),
-			manager,
-			max_buffer_capacity_per_subscription: self.max_buffer_capacity_per_subscription,
-			inactivity_check,
-			inactivity_stream,
-		}));
 
-		tokio::spawn(wait_for_shutdown(send_receive_task_sync_rx, client_dropped_rx, disconnect_reason.clone()));
 
-		Client {
-			to_back: to_back.clone(),
-			request_timeout: self.request_timeout,
-			error: ErrorFromBack::new(to_back, disconnect_reason),
-			id_manager: RequestIdManager::new(self.id_kind),
-			max_log_length: self.max_log_length,
-			on_exit: Some(client_dropped_tx),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Build the client with given transport.
 	#[cfg(all(feature = "async-wasm-client", target_arch = "wasm32"))]
@@ -431,9 +431,9 @@ pub struct Client {
 
 impl Client {
 	/// Create a builder for the server.
-	pub fn builder() -> ClientBuilder {
-		ClientBuilder::new()
-	}
+	pub fn builder() -> ClientBuilder { unreachable!() 
+
+}
 
 	/// Checks if the client is connected to the target.
 	pub fn is_connected(&self) -> bool { unreachable!() 
@@ -449,9 +449,9 @@ impl Client {
 	/// # Cancel-safety
 	///
 	/// This method is cancel-safe
-	pub async fn disconnect_reason(&self) -> Error {
-		self.error.read_error().await
-	}
+	pub async fn disconnect_reason(&self) -> Error { unreachable!() 
+
+}
 
 	/// Completes when the client is disconnected or the client's background task encountered an error.
 	/// If the client is already disconnected, the future produced by this method will complete immediately.
@@ -465,11 +465,11 @@ impl Client {
 }
 
 impl Drop for Client {
-	fn drop(&mut self) {
-		if let Some(e) = self.on_exit.take() {
-			let _ = e.send(());
-		}
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 #[async_trait]
@@ -697,116 +697,116 @@ fn handle_backend_messages<R: TransportReceiverT>(
 	message: Option<Result<ReceivedMessage, R::Error>>,
 	manager: &ThreadSafeRequestManager,
 	max_buffer_capacity_per_subscription: usize,
-) -> Result<Vec<FrontToBack>, Error> {
-	// Handle raw messages of form `ReceivedMessage::Bytes` (Vec<u8>) or ReceivedMessage::Data` (String).
-	fn handle_recv_message(
-		raw: &[u8],
-		manager: &ThreadSafeRequestManager,
-		max_buffer_capacity_per_subscription: usize,
-	) -> Result<Vec<FrontToBack>, Error> {
-		let first_non_whitespace = raw.iter().find(|byte| !byte.is_ascii_whitespace());
-		let mut messages = Vec::new();
+) -> Result<Vec<FrontToBack>, Error> { unreachable!() 
 
-		match first_non_whitespace {
-			Some(b'{') => {
-				// Single response to a request.
-				if let Ok(single) = serde_json::from_slice::<Response<_>>(raw) {
-					let maybe_unsub =
-						process_single_response(&mut manager.lock(), single, max_buffer_capacity_per_subscription)?;
 
-					if let Some(unsub) = maybe_unsub {
-						return Ok(vec![FrontToBack::Request(unsub)]);
-					}
-				}
-				// Subscription response.
-				else if let Ok(response) = serde_json::from_slice::<SubscriptionResponse<_>>(raw) {
-					if let Some(sub_id) = process_subscription_response(&mut manager.lock(), response) {
-						return Ok(vec![FrontToBack::SubscriptionClosed(sub_id)]);
-					}
-				}
-				// Subscription error response.
-				else if let Ok(response) = serde_json::from_slice::<SubscriptionError<_>>(raw) {
-					process_subscription_close_response(&mut manager.lock(), response);
-				}
-				// Incoming Notification
-				else if let Ok(notif) = serde_json::from_slice::<Notification>(raw) {
-					process_notification(&mut manager.lock(), notif);
-				} else {
-					return Err(unparse_error(raw));
-				}
-			}
-			Some(b'[') => {
-				// Batch response.
-				if let Ok(raw_responses) = serde_json::from_slice::<Vec<&JsonRawValue>>(raw) {
-					let mut batch = Vec::with_capacity(raw_responses.len());
 
-					let mut range = None;
-					let mut got_notif = false;
 
-					for r in raw_responses {
-						if let Ok(response) = serde_json::from_str::<Response<_>>(r.get()) {
-							let id = response.id.try_parse_inner_as_number()?;
-							let result = ResponseSuccess::try_from(response).map(|s| s.result);
-							batch.push(InnerBatchResponse { id, result });
 
-							let r = range.get_or_insert(id..id);
 
-							if id < r.start {
-								r.start = id;
-							}
 
-							if id > r.end {
-								r.end = id;
-							}
-						} else if let Ok(response) = serde_json::from_str::<SubscriptionResponse<_>>(r.get()) {
-							got_notif = true;
-							if let Some(sub_id) = process_subscription_response(&mut manager.lock(), response) {
-								messages.push(FrontToBack::SubscriptionClosed(sub_id));
-							}
-						} else if let Ok(response) = serde_json::from_slice::<SubscriptionError<_>>(raw) {
-							got_notif = true;
-							process_subscription_close_response(&mut manager.lock(), response);
-						} else if let Ok(notif) = serde_json::from_str::<Notification>(r.get()) {
-							got_notif = true;
-							process_notification(&mut manager.lock(), notif);
-						} else {
-							return Err(unparse_error(raw));
-						};
-					}
 
-					if let Some(mut range) = range {
-						// the range is exclusive so need to add one.
-						range.end += 1;
-						process_batch_response(&mut manager.lock(), batch, range)?;
-					} else if !got_notif {
-						return Err(EmptyBatchRequest.into());
-					}
-				} else {
-					return Err(unparse_error(raw));
-				}
-			}
-			_ => {
-				return Err(unparse_error(raw));
-			}
-		};
 
-		Ok(messages)
-	}
 
-	match message {
-		Some(Ok(ReceivedMessage::Pong)) => {
-			tracing::debug!(target: LOG_TARGET, "Received pong");
-			Ok(vec![])
-		}
-		Some(Ok(ReceivedMessage::Bytes(raw))) => {
-			handle_recv_message(raw.as_ref(), manager, max_buffer_capacity_per_subscription)
-		}
-		Some(Ok(ReceivedMessage::Text(raw))) => {
-			handle_recv_message(raw.as_ref(), manager, max_buffer_capacity_per_subscription)
-		}
-		Some(Err(e)) => Err(Error::Transport(e.into())),
-		None => Err(Error::Custom("TransportReceiver dropped".into())),
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Handle frontend messages.
@@ -815,99 +815,99 @@ async fn handle_frontend_messages<S: TransportSenderT>(
 	manager: &ThreadSafeRequestManager,
 	sender: &mut S,
 	max_buffer_capacity_per_subscription: usize,
-) -> Result<(), S::Error> {
-	match message {
-		FrontToBack::Batch(batch) => {
-			if let Err(send_back) = manager.lock().insert_pending_batch(batch.ids.clone(), batch.send_back) {
-				tracing::debug!(target: LOG_TARGET, "Batch request already pending: {:?}", batch.ids);
-				let _ = send_back.send(Err(InvalidRequestId::Occupied(format!("{:?}", batch.ids)).into()));
-				return Ok(());
-			}
+) -> Result<(), S::Error> { unreachable!() 
 
-			sender.send(batch.raw).await?;
-		}
-		// User called `notification` on the front-end
-		FrontToBack::Notification(notif) => {
-			sender.send(notif).await?;
-		}
-		// User called `request` on the front-end
-		FrontToBack::Request(request) => {
-			if let Err(send_back) = manager.lock().insert_pending_call(request.id.clone(), request.send_back) {
-				tracing::debug!(target: LOG_TARGET, "Denied duplicate method call");
 
-				if let Some(s) = send_back {
-					let _ = s.send(Err(InvalidRequestId::Occupied(request.id.to_string()).into()));
-				}
-				return Ok(());
-			}
 
-			sender.send(request.raw).await?;
-		}
-		// User called `subscribe` on the front-end.
-		FrontToBack::Subscribe(sub) => {
-			if let Err(send_back) = manager.lock().insert_pending_subscription(
-				sub.subscribe_id.clone(),
-				sub.unsubscribe_id.clone(),
-				sub.send_back,
-				sub.unsubscribe_method,
-			) {
-				tracing::debug!(target: LOG_TARGET, "Denied duplicate subscription");
 
-				let _ = send_back.send(Err(InvalidRequestId::Occupied(format!(
-					"sub_id={}:req_id={}",
-					sub.subscribe_id, sub.unsubscribe_id
-				))
-				.into()));
-				return Ok(());
-			}
 
-			sender.send(sub.raw).await?;
-		}
-		// User dropped a subscription.
-		FrontToBack::SubscriptionClosed(sub_id) => {
-			tracing::trace!(target: LOG_TARGET, "Closing subscription: {:?}", sub_id);
-			// NOTE: The subscription may have been closed earlier if
-			// the channel was full or disconnected.
 
-			let maybe_unsub = {
-				let m = &mut *manager.lock();
 
-				m.get_request_id_by_subscription_id(&sub_id)
-					.and_then(|req_id| build_unsubscribe_message(m, req_id, sub_id))
-			};
 
-			if let Some(unsub) = maybe_unsub {
-				stop_subscription::<S>(sender, unsub).await?;
-			}
-		}
-		// User called `register_notification` on the front-end.
-		FrontToBack::RegisterNotification(reg) => {
-			let (subscribe_tx, subscribe_rx) = subscription_channel(max_buffer_capacity_per_subscription);
 
-			if manager.lock().insert_notification_handler(&reg.method, subscribe_tx).is_ok() {
-				let _ = reg.send_back.send(Ok((subscribe_rx, reg.method)));
-			} else {
-				let _ = reg.send_back.send(Err(RegisterMethodError::AlreadyRegistered(reg.method).into()));
-			}
-		}
-		// User dropped the NotificationHandler for this method
-		FrontToBack::UnregisterNotification(method) => {
-			let _ = manager.lock().remove_notification_handler(&method);
-		}
-	};
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn unparse_error(raw: &[u8]) -> Error {
-	let json = serde_json::from_slice::<serde_json::Value>(raw);
+fn unparse_error(raw: &[u8]) -> Error { unreachable!() 
 
-	let json_str = match json {
-		Ok(json) => serde_json::to_string(&json).expect("valid JSON; qed"),
-		Err(e) => e.to_string(),
-	};
 
-	Error::Custom(format!("Unparseable message: {json_str}"))
+
+
+
+
+
+
 }
 
 struct SendTaskParams<T: TransportSenderT, S> {
@@ -923,46 +923,46 @@ async fn send_task<T, S>(params: SendTaskParams<T, S>)
 where
 	T: TransportSenderT,
 	S: Stream + Unpin,
-{
-	let SendTaskParams {
-		mut sender,
-		mut from_frontend,
-		close_tx,
-		manager,
-		max_buffer_capacity_per_subscription,
-		mut ping_interval,
-	} = params;
+{ unreachable!() 
 
-	// This is safe because `tokio::time::Interval`, `tokio::mpsc::Sender` and `tokio::mpsc::Receiver`
-	// are cancel-safe.
-	let res = loop {
-		tokio::select! {
-			biased;
-			_ = close_tx.closed() => break Ok(()),
-			maybe_msg = from_frontend.recv() => {
-				let Some(msg) = maybe_msg else {
-					break Ok(());
-				};
 
-				if let Err(e) =
-					handle_frontend_messages(msg, &manager, &mut sender, max_buffer_capacity_per_subscription).await
-				{
-					tracing::debug!(target: LOG_TARGET, "ws send failed: {e}");
-					break Err(Error::Transport(e.into()));
-				}
-			}
-			_ = ping_interval.next() => {
-				if let Err(err) = sender.send_ping().await {
-					tracing::debug!(target: LOG_TARGET, "Send ws ping failed: {err}");
-					break Err(Error::Transport(err.into()));
-				}
-			}
-		}
-	};
 
-	from_frontend.close();
-	let _ = sender.close().await;
-	let _ = close_tx.send(res).await;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 struct ReadTaskParams<R: TransportReceiverT, S> {
@@ -979,78 +979,78 @@ async fn read_task<R, S>(params: ReadTaskParams<R, S>)
 where
 	R: TransportReceiverT,
 	S: Stream + Unpin,
-{
-	let ReadTaskParams {
-		receiver,
-		close_tx,
-		to_send_task,
-		manager,
-		max_buffer_capacity_per_subscription,
-		mut inactivity_check,
-		mut inactivity_stream,
-	} = params;
+{ unreachable!() 
 
-	let backend_event = futures_util::stream::unfold(receiver, |mut receiver| async {
-		let res = receiver.receive().await;
-		Some((res, receiver))
-	});
 
-	// These "unsubscription" occurs if a subscription gets dropped by frontend before ack:ed or that if
-	// a subscription couldn't keep with the server.
-	//
-	// Thus, these needs to be sent to the server inorder to tell the server to not bother
-	// with those messages anymore.
-	let pending_unsubscribes = MaybePendingFutures::new();
 
-	tokio::pin!(backend_event, pending_unsubscribes);
 
-	// This is safe because futures::Stream and tokio::mpsc::Sender are cancel-safe.
-	let res = loop {
-		tokio::select! {
-			// Closed.
-			biased;
-			_ = close_tx.closed() => break Ok(()),
-			// Unsubscribe completed.
-			_ = pending_unsubscribes.next() => (),
-			// New message received.
-			maybe_msg = backend_event.next() => {
-				inactivity_check.mark_as_active();
-				let Some(msg) = maybe_msg else { break Ok(()) };
 
-				match handle_backend_messages::<R>(Some(msg), &manager, max_buffer_capacity_per_subscription) {
-					Ok(messages) => {
-						for msg in messages {
-							pending_unsubscribes.push(to_send_task.send(msg));
-						}
-					}
-					Err(e) => {
-						tracing::debug!(target: LOG_TARGET, "Failed to read message: {e}");
-						break Err(e);
-					}
-				}
-			}
-			_ = inactivity_stream.next() => {
-				if inactivity_check.is_inactive() {
-					break Err(Error::Transport("WebSocket ping/pong inactive".into()));
-				}
-			}
-		}
-	};
 
-	let _ = close_tx.send(res).await;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 async fn wait_for_shutdown(
 	mut close_rx: mpsc::Receiver<Result<(), Error>>,
 	client_dropped: oneshot::Receiver<()>,
 	err_to_front: SharedDisconnectReason,
-) {
-	let rx_item = close_rx.recv();
+) { unreachable!() 
 
-	tokio::pin!(rx_item);
 
-	// Send an error to the frontend if the send or receive task completed with an error.
-	if let Either::Left((Some(Err(err)), _)) = future::select(rx_item, client_dropped).await {
-		*err_to_front.write().expect(NOT_POISONED) = Some(Arc::new(err));
-	}
+
+
+
+
+
+
 }

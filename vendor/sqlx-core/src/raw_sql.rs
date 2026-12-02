@@ -114,26 +114,26 @@ pub struct RawSql<'q>(&'q str);
 ///
 /// See [MySQL manual, section 13.3.3: Statements That Cause an Implicit Commit](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html) for details.
 /// See also: [MariaDB manual: SQL statements That Cause an Implicit Commit](https://mariadb.com/kb/en/sql-statements-that-cause-an-implicit-commit/).
-pub fn raw_sql(sql: &str) -> RawSql<'_> {
-    RawSql(sql)
+pub fn raw_sql(sql: &str) -> RawSql<'_> { unreachable!() 
+
 }
 
 impl<'q, DB: Database> Execute<'q, DB> for RawSql<'q> {
-    fn sql(&self) -> &'q str {
-        self.0
-    }
+    fn sql(&self) -> &'q str { unreachable!() 
 
-    fn statement(&self) -> Option<&<DB as Database>::Statement<'q>> {
-        None
-    }
+}
 
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> {
-        Ok(None)
-    }
+    fn statement(&self) -> Option<&<DB as Database>::Statement<'q>> { unreachable!() 
 
-    fn persistent(&self) -> bool {
-        false
-    }
+}
+
+    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
+
+}
+
+    fn persistent(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'q> RawSql<'q> {
@@ -146,9 +146,9 @@ impl<'q> RawSql<'q> {
     where
         'q: 'e,
         E: Executor<'e>,
-    {
-        executor.execute(self).await
-    }
+    { unreachable!() 
+
+}
 
     /// Execute the SQL string. Returns a stream which gives the number of rows affected for each statement in the string.
     #[inline]

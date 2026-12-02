@@ -49,17 +49,17 @@ pub const VERIFICATION_KEY_LENGTH: usize = 32;
 pub struct VerificationKeyBytes(pub(crate) [u8; VERIFICATION_KEY_LENGTH]);
 
 impl core::fmt::Debug for VerificationKeyBytes {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-        fmt.debug_tuple("VerificationKeyBytes")
-            .field(&self.0)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl AsRef<[u8]> for VerificationKeyBytes {
-    fn as_ref(&self) -> &[u8] {
-        &self.0[..]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for VerificationKeyBytes {
@@ -82,18 +82,18 @@ impl From<[u8; 32]> for VerificationKeyBytes {
 }
 
 impl From<VerificationKeyBytes> for [u8; 32] {
-    fn from(refined: VerificationKeyBytes) -> [u8; 32] {
-        refined.0
-    }
+    fn from(refined: VerificationKeyBytes) -> [u8; 32] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl<'a> TryFrom<SubjectPublicKeyInfoRef<'a>> for VerificationKeyBytes {
     type Error = Error;
 
-    fn try_from(spki: SubjectPublicKeyInfoRef) -> Result<VerificationKeyBytes, Error> {
-        Ok(VerificationKeyBytes::try_from(spki.subject_public_key.as_bytes().unwrap()).unwrap())
-    }
+    fn try_from(spki: SubjectPublicKeyInfoRef) -> Result<VerificationKeyBytes, Error> { unreachable!() 
+
+}
 }
 
 /// A valid Ed25519 verification key.
@@ -124,27 +124,27 @@ pub struct VerificationKey {
 }
 
 impl From<VerificationKey> for VerificationKeyBytes {
-    fn from(vk: VerificationKey) -> VerificationKeyBytes {
-        vk.A_bytes
-    }
+    fn from(vk: VerificationKey) -> VerificationKeyBytes { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for VerificationKey {
-    fn as_ref(&self) -> &[u8] {
-        &self.A_bytes.0[..]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl Default for VerificationKey {
-    fn default() -> VerificationKey {
-        let identity: EdwardsPoint = Default::default();
-        let identity_bytes = identity.compress().to_bytes();
+    fn default() -> VerificationKey { unreachable!() 
 
-        VerificationKey {
-            A_bytes: VerificationKeyBytes::from(identity_bytes),
-            minus_A: -identity,
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl DefaultIsZeroes for VerificationKey {}
@@ -181,35 +181,35 @@ impl TryFrom<&[u8]> for VerificationKey {
 
 impl TryFrom<[u8; 32]> for VerificationKey {
     type Error = Error;
-    fn try_from(bytes: [u8; 32]) -> Result<Self, Self::Error> {
-        VerificationKeyBytes::from(bytes).try_into()
-    }
+    fn try_from(bytes: [u8; 32]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl EncodePublicKey for VerificationKey {
     /// Serialize [`VerificationKey`] to an ASN.1 DER-encoded document.
-    fn to_public_key_der(&self) -> pkcs8::spki::Result<Document> {
-        let alg_info = AlgorithmIdentifierRef {
-            oid: ObjectIdentifier::new_unwrap("1.3.101.112"), // RFC 8410
-            parameters: None,
-        };
-        SubjectPublicKeyInfoRef {
-            algorithm: alg_info,
-            subject_public_key: BitStringRef::from_bytes(&self.A_bytes.0[..])?,
-        }
-        .try_into()
-    }
+    fn to_public_key_der(&self) -> pkcs8::spki::Result<Document> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl DecodePublicKey for VerificationKey {
     /// Deserialize [`VerificationKey`] from ASN.1 DER bytes (32 bytes).
-    fn from_public_key_der(bytes: &[u8]) -> Result<Self, pkcs8::spki::Error> {
-        let spki = SubjectPublicKeyInfoRef::try_from(bytes).unwrap();
-        let pk_bytes = spki.subject_public_key.as_bytes().unwrap();
-        Ok(Self::try_from(pk_bytes).unwrap())
-    }
+    fn from_public_key_der(bytes: &[u8]) -> Result<Self, pkcs8::spki::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl Verifier<Signature> for VerificationKey {
@@ -218,10 +218,10 @@ impl Verifier<Signature> for VerificationKey {
         &self,
         message: &[u8],
         signature: &Signature,
-    ) -> Result<(), ed25519::signature::Error> {
-        self.verify(signature, message)
-            .map_err(|_| ed25519::signature::Error::new())
-    }
+    ) -> Result<(), ed25519::signature::Error> { unreachable!() 
+
+
+}
 }
 
 impl VerificationKey {

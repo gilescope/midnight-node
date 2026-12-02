@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "graphql-parser"
 version = "0.4.1"
 authors = ["Paul Colomiets <paul@colomiets.name>"]
-build = false
 autolib = false
 description = """
     A parser, AST and serializer for graphql query language and scheme
@@ -39,7 +38,6 @@ license = "MIT/Apache-2.0"
 
 [lib]
 name = "graphql_parser"
-path = "src/lib.rs"
 
 [dependencies.combine]
 version = "4.6.6"

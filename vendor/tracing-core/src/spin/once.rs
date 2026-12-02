@@ -13,14 +13,14 @@ pub struct Once<T> {
 }
 
 impl<T: fmt::Debug> fmt::Debug for Once<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.r#try() {
-            Some(s) => write!(f, "Once {{ data: ")
-                .and_then(|()| s.fmt(f))
-                .and_then(|()| write!(f, "}}")),
-            None => write!(f, "Once {{ <uninitialized> }}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Same unsafe impls as `std::sync::RwLock`, because this also allows for
@@ -49,12 +49,12 @@ impl<T> Once<T> {
         Self::INIT
     }
 
-    fn force_get<'a>(&'a self) -> &'a T {
-        match unsafe { &*self.data.get() }.as_ref() {
-            None => unsafe { unreachable() },
-            Some(p) => p,
-        }
-    }
+    fn force_get<'a>(&'a self) -> &'a T { unreachable!() 
+
+
+
+
+}
 
     /// Performs an initialization routine once and only once. The given closure
     /// will be executed if this is the first time `call_once` has been called,
@@ -70,78 +70,78 @@ impl<T> Once<T> {
     pub fn call_once<'a, F>(&'a self, builder: F) -> &'a T
     where
         F: FnOnce() -> T,
-    {
-        let mut status = self.state.load(Ordering::SeqCst);
+    { unreachable!() 
 
-        if status == INCOMPLETE {
-            status = match self.state.compare_exchange(
-                INCOMPLETE,
-                RUNNING,
-                Ordering::SeqCst,
-                Ordering::SeqCst,
-            ) {
-                Ok(status) => {
-                    debug_assert_eq!(
-                        status, INCOMPLETE,
-                        "if compare_exchange succeeded, previous status must be incomplete",
-                    );
-                    // We init
-                    // We use a guard (Finish) to catch panics caused by builder
-                    let mut finish = Finish {
-                        state: &self.state,
-                        panicked: true,
-                    };
-                    unsafe { *self.data.get() = Some(builder()) };
-                    finish.panicked = false;
 
-                    self.state.store(COMPLETE, Ordering::SeqCst);
 
-                    // This next line is strictly an optimization
-                    return self.force_get();
-                }
-                Err(status) => status,
-            }
-        }
 
-        loop {
-            match status {
-                INCOMPLETE => unreachable!(),
-                RUNNING => {
-                    // We spin
-                    spin_loop();
-                    status = self.state.load(Ordering::SeqCst)
-                }
-                PANICKED => panic!("Once has panicked"),
-                COMPLETE => return self.force_get(),
-                _ => unsafe { unreachable() },
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a pointer iff the `Once` was previously initialized
-    pub fn r#try<'a>(&'a self) -> Option<&'a T> {
-        match self.state.load(Ordering::SeqCst) {
-            COMPLETE => Some(self.force_get()),
-            _ => None,
-        }
-    }
+    pub fn r#try<'a>(&'a self) -> Option<&'a T> { unreachable!() 
+
+
+
+
+}
 
     /// Like try, but will spin if the `Once` is in the process of being
     /// initialized
-    pub fn wait<'a>(&'a self) -> Option<&'a T> {
-        loop {
-            match self.state.load(Ordering::SeqCst) {
-                INCOMPLETE => return None,
+    pub fn wait<'a>(&'a self) -> Option<&'a T> { unreachable!() 
 
-                RUNNING => {
-                    spin_loop() // We spin
-                }
-                COMPLETE => return Some(self.force_get()),
-                PANICKED => panic!("Once has panicked"),
-                _ => unsafe { unreachable() },
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct Finish<'a> {
@@ -150,9 +150,9 @@ struct Finish<'a> {
 }
 
 impl<'a> Drop for Finish<'a> {
-    fn drop(&mut self) {
-        if self.panicked {
-            self.state.store(PANICKED, Ordering::SeqCst);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }

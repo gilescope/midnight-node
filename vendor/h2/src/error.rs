@@ -86,24 +86,24 @@ impl Error {
     }
 
     /// Returns true if the error is from a `GOAWAY`.
-    pub fn is_go_away(&self) -> bool {
-        matches!(self.kind, Kind::GoAway(..))
-    }
+    pub fn is_go_away(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if the error is from a `RST_STREAM`.
-    pub fn is_reset(&self) -> bool {
-        matches!(self.kind, Kind::Reset(..))
-    }
+    pub fn is_reset(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if the error was received in a frame from the remote.
     ///
     /// Such as from a received `RST_STREAM` or `GOAWAY` frame.
-    pub fn is_remote(&self) -> bool {
-        matches!(
-            self.kind,
-            Kind::GoAway(_, _, Initiator::Remote) | Kind::Reset(_, _, Initiator::Remote)
-        )
-    }
+    pub fn is_remote(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the error was created by `h2`.
     ///

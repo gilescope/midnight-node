@@ -959,9 +959,9 @@ impl<'data, T: Send> ParallelIterator for IterMut<'data, T> {
         bridge(self, consumer)
     }
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Send> IndexedParallelIterator for IterMut<'_, T> {

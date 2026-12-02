@@ -41,19 +41,19 @@ impl<S: SliceLen> SliceLen for Caseless<S> {
 
 impl<'b> Compare<Caseless<&'b [u8]>> for &[u8] {
     #[inline]
-    fn compare(&self, t: Caseless<&'b [u8]>) -> CompareResult {
-        if t.0
-            .iter()
-            .zip(*self)
-            .any(|(a, b)| !a.eq_ignore_ascii_case(b))
-        {
-            CompareResult::Error
-        } else if self.len() < t.slice_len() {
-            CompareResult::Incomplete
-        } else {
-            CompareResult::Ok(t.slice_len())
-        }
-    }
+    fn compare(&self, t: Caseless<&'b [u8]>) -> CompareResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const LEN: usize> Compare<Caseless<[u8; LEN]>> for &[u8] {
@@ -79,13 +79,13 @@ impl<'b> Compare<Caseless<&'b str>> for &[u8] {
 
 impl Compare<Caseless<u8>> for &[u8] {
     #[inline]
-    fn compare(&self, t: Caseless<u8>) -> CompareResult {
-        match self.first() {
-            Some(c) if t.0.eq_ignore_ascii_case(c) => CompareResult::Ok(t.slice_len()),
-            Some(_) => CompareResult::Error,
-            None => CompareResult::Incomplete,
-        }
-    }
+    fn compare(&self, t: Caseless<u8>) -> CompareResult { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Compare<Caseless<char>> for &[u8] {

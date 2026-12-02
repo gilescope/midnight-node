@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt-utils-accountid32"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 publish = true
 autolib = false
 description = "Subxt's AccountId32 representation"
@@ -32,7 +31,6 @@ resolver = "2"
 
 [lib]
 name = "subxt_utils_accountid32"
-path = "src/lib.rs"
 
 [dependencies.base58]
 version = "0.2.0"

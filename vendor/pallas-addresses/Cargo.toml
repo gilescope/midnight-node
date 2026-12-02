@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "pallas-addresses"
 version = "0.33.0"
 authors = ["Santiago Carmuega <santiago@carmuega.me>"]
-build = false
 autolib = false
 description = "Ergonomic library to work with different Cardano addresses"
 homepage = "https://github.com/txpipe/pallas"
@@ -29,7 +28,6 @@ repository = "https://github.com/txpipe/pallas"
 
 [lib]
 name = "pallas_addresses"
-path = "src/lib.rs"
 
 [dependencies.base58]
 version = "0.2.0"

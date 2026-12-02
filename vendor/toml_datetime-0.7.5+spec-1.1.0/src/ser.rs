@@ -1,8 +1,8 @@
 //! Serialization support for [`Datetime`][crate::Datetime]
 
 /// Check if serializing a [`Datetime`][crate::Datetime]
-pub fn is_datetime(name: &'static str) -> bool { unreachable!() 
-
+pub fn is_datetime(name: &'static str) -> bool {
+    crate::datetime::is_datetime(name)
 }
 
 /// See [`DatetimeSerializer`]
@@ -46,9 +46,9 @@ pub struct DatetimeSerializer {
 
 impl DatetimeSerializer {
     /// Create a serializer to emit [`Datetime`][crate::Datetime]
-    pub fn new() -> Self { unreachable!() 
-
-}
+    pub fn new() -> Self {
+        Self { value: None }
+    }
 
     /// See [`serde_core::ser::SerializeStruct::serialize_field`]
     pub fn serialize_field<T>(
@@ -58,18 +58,18 @@ impl DatetimeSerializer {
     ) -> Result<(), SerializerError>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    { unreachable!() 
+    {
+        if key == crate::datetime::FIELD {
+            self.value = Some(value.serialize(DatetimeFieldSerializer::default())?);
+        }
 
-
-
-
-
-}
+        Ok(())
+    }
 
     /// See [`serde_core::ser::SerializeStruct::end`]
-    pub fn end(self) -> Result<crate::Datetime, SerializerError> { unreachable!() 
-
-}
+    pub fn end(self) -> Result<crate::Datetime, SerializerError> {
+        self.value.ok_or(SerializerError::InvalidProtocol)
+    }
 }
 
 #[derive(Default)]
@@ -134,10 +134,10 @@ impl serde_core::ser::Serializer for DatetimeFieldSerializer {
 
 }
 
-    fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-
-}
+    fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> {
+        v.parse::<crate::Datetime>()
+            .map_err(SerializerError::InvalidFormat)
+    }
 
     fn serialize_bytes(self, _value: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
 

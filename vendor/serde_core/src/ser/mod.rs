@@ -528,10 +528,10 @@ pub trait Serializer: Sized {
     /// ```
     ///
     /// The default behavior unconditionally returns an error.
-    fn serialize_i128(self, v: i128) -> Result<Self::Ok, Self::Error> {
-        let _ = v;
-        Err(Error::custom("i128 is not supported"))
-    }
+    fn serialize_i128(self, v: i128) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
 
     /// Serialize a `u8` value.
     ///
@@ -1373,9 +1373,9 @@ pub trait Serializer: Sized {
     fn collect_str<T>(self, value: &T) -> Result<Self::Ok, Self::Error>
     where
         T: ?Sized + Display,
-    {
-        self.serialize_str(&value.to_string())
-    }
+    { unreachable!() 
+
+}
 
     /// Serialize a string produced by an implementation of `Display`.
     ///
@@ -1990,10 +1990,10 @@ pub trait SerializeStructVariant {
     ///
     /// The default implementation does nothing.
     #[inline]
-    fn skip_field(&mut self, key: &'static str) -> Result<(), Self::Error> {
-        let _ = key;
-        Ok(())
-    }
+    fn skip_field(&mut self, key: &'static str) -> Result<(), Self::Error> { unreachable!() 
+
+
+}
 
     /// Finish serializing a struct variant.
     fn end(self) -> Result<Self::Ok, Self::Error>;

@@ -41,35 +41,35 @@ pub struct AccessedNodesTracker<H: Hash> {
 
 impl<H: Hash> AccessedNodesTracker<H> {
 	/// Create a new instance of `RedundantNodesChecker`, starting from a `RawStorageProof`.
-	pub fn new(proof_nodes_count: usize) -> Self {
-		Self { proof_nodes_count, recorder: BTreeSet::new() }
-	}
+	pub fn new(proof_nodes_count: usize) -> Self { unreachable!() 
+
+}
 
 	/// Ensure that all the nodes in the proof have been accessed.
-	pub fn ensure_no_unused_nodes(self) -> Result<(), Error> {
-		if self.proof_nodes_count != self.recorder.len() {
-			return Err(Error::UnusedNodes);
-		}
+	pub fn ensure_no_unused_nodes(self) -> Result<(), Error> { unreachable!() 
 
-		Ok(())
-	}
+
+
+
+
+}
 }
 
 impl<H: Hash + Ord> TrieRecorder<H> for AccessedNodesTracker<H> {
-	fn record(&mut self, access: TrieAccess<H>) {
-		match access {
-			TrieAccess::NodeOwned { hash, .. } |
-			TrieAccess::EncodedNode { hash, .. } |
-			TrieAccess::Value { hash, .. } => {
-				self.recorder.insert(hash);
-			},
-			_ => {},
-		}
-	}
+	fn record(&mut self, access: TrieAccess<H>) { unreachable!() 
 
-	fn trie_nodes_recorded_for_key(&self, _key: &[u8]) -> RecordedForKey {
-		RecordedForKey::None
-	}
+
+
+
+
+
+
+
+}
+
+	fn trie_nodes_recorded_for_key(&self, _key: &[u8]) -> RecordedForKey { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -35,11 +35,11 @@ impl<
 		const PART2: u32,
 	> OnUnbalanced<I> for SplitTwoWays<Balance, I, Target1, Target2, PART1, PART2>
 {
-	fn on_nonzero_unbalanced(amount: I) {
-		let total: u32 = PART1 + PART2;
-		let amount1 = amount.peek().saturating_mul(PART1.into()) / total.into();
-		let (imb1, imb2) = amount.split(amount1);
-		Target1::on_unbalanced(imb1);
-		Target2::on_unbalanced(imb2);
-	}
+	fn on_nonzero_unbalanced(amount: I) { unreachable!() 
+
+
+
+
+
+}
 }

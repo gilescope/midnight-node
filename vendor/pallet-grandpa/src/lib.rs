@@ -429,24 +429,24 @@ pub enum StoredState<N> {
 
 impl<T: Config> Pallet<T> {
 	/// State of the current authority set.
-	pub fn state() -> StoredState<BlockNumberFor<T>> {
-		State::<T>::get()
-	}
+	pub fn state() -> StoredState<BlockNumberFor<T>> { unreachable!() 
+
+}
 
 	/// Pending change: (signaled at, scheduled change).
-	pub fn pending_change() -> Option<StoredPendingChange<BlockNumberFor<T>, T::MaxAuthorities>> {
-		PendingChange::<T>::get()
-	}
+	pub fn pending_change() -> Option<StoredPendingChange<BlockNumberFor<T>, T::MaxAuthorities>> { unreachable!() 
+
+}
 
 	/// next block number where we can force a change.
-	pub fn next_forced() -> Option<BlockNumberFor<T>> {
-		NextForced::<T>::get()
-	}
+	pub fn next_forced() -> Option<BlockNumberFor<T>> { unreachable!() 
+
+}
 
 	/// `true` if we are currently stalled.
-	pub fn stalled() -> Option<(BlockNumberFor<T>, BlockNumberFor<T>)> {
-		Stalled::<T>::get()
-	}
+	pub fn stalled() -> Option<(BlockNumberFor<T>, BlockNumberFor<T>)> { unreachable!() 
+
+}
 
 	/// The number of changes (both in terms of keys and underlying economic responsibilities)
 	/// in the "set" of Grandpa validators from genesis.
@@ -462,9 +462,9 @@ impl<T: Config> Pallet<T> {
 	/// together sessions and GRANDPA set ids, i.e. we need to validate that a validator
 	/// was the owner of a given key on a given session, and what the active set ID was
 	/// during that session.
-	pub fn session_for_set(set_id: SetId) -> Option<SessionIndex> {
-		SetIdSession::<T>::get(set_id)
-	}
+	pub fn session_for_set(set_id: SetId) -> Option<SessionIndex> { unreachable!() 
+
+}
 
 	/// Get the current set of authorities, along with their respective weights.
 	pub fn grandpa_authorities() -> AuthorityList {
@@ -473,28 +473,28 @@ impl<T: Config> Pallet<T> {
 
 	/// Schedule GRANDPA to pause starting in the given number of blocks.
 	/// Cannot be done when already paused.
-	pub fn schedule_pause(in_blocks: BlockNumberFor<T>) -> DispatchResult {
-		if let StoredState::Live = State::<T>::get() {
-			let scheduled_at = frame_system::Pallet::<T>::block_number();
-			State::<T>::put(StoredState::PendingPause { delay: in_blocks, scheduled_at });
+	pub fn schedule_pause(in_blocks: BlockNumberFor<T>) -> DispatchResult { unreachable!() 
 
-			Ok(())
-		} else {
-			Err(Error::<T>::PauseFailed.into())
-		}
-	}
+
+
+
+
+
+
+
+}
 
 	/// Schedule a resume of GRANDPA after pausing.
-	pub fn schedule_resume(in_blocks: BlockNumberFor<T>) -> DispatchResult {
-		if let StoredState::Paused = State::<T>::get() {
-			let scheduled_at = frame_system::Pallet::<T>::block_number();
-			State::<T>::put(StoredState::PendingResume { delay: in_blocks, scheduled_at });
+	pub fn schedule_resume(in_blocks: BlockNumberFor<T>) -> DispatchResult { unreachable!() 
 
-			Ok(())
-		} else {
-			Err(Error::<T>::ResumeFailed.into())
-		}
-	}
+
+
+
+
+
+
+
+}
 
 	/// Schedule a change in the authorities.
 	///
@@ -580,9 +580,9 @@ impl<T: Config> Pallet<T> {
 	pub fn submit_unsigned_equivocation_report(
 		equivocation_proof: EquivocationProof<T::Hash, BlockNumberFor<T>>,
 		key_owner_proof: T::KeyOwnerProof,
-	) -> Option<()> {
-		T::EquivocationReportSystem::publish_evidence((equivocation_proof, key_owner_proof)).ok()
-	}
+	) -> Option<()> { unreachable!() 
+
+}
 
 	fn on_stalled(further_wait: BlockNumberFor<T>, median: BlockNumberFor<T>) {
 		// when we record old authority sets we could try to figure out _who_
@@ -648,7 +648,7 @@ where
 		SetIdSession::<T>::insert(current_set_id, &session_index);
 	}
 
-	fn on_disabled(i: u32) {
-		Self::deposit_log(ConsensusLog::OnDisabled(i as u64))
-	}
+	fn on_disabled(i: u32) { unreachable!() 
+
+}
 }

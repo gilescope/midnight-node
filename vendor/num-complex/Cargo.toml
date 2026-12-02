@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60"
 name = "num-complex"
@@ -88,3 +88,6 @@ rand = ["dep:rand"]
 rkyv = ["dep:rkyv"]
 serde = ["dep:serde"]
 std = ["num-traits/std"]
+
+[lib]
+path = "src/lib.rs"

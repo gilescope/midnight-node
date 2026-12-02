@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "cranelift-control"
 version = "0.123.19"
 authors = ["The Cranelift Project Developers"]
-build = false
 autolib = false
 description = "White-box fuzz testing framework"
 readme = "README.md"
@@ -38,7 +37,6 @@ fuzz = ["dep:arbitrary"]
 
 [lib]
 name = "cranelift_control"
-path = "src/lib.rs"
 
 [dependencies.arbitrary]
 version = "1.4.0"

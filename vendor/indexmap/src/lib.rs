@@ -181,9 +181,9 @@ impl<K, V> Bucket<K, V> {
     fn value_mut(&mut self) -> &mut V {
         &mut self.value
     }
-    fn key(self) -> K {
-        self.key
-    }
+    fn key(self) -> K { unreachable!() 
+
+}
     fn value(self) -> V {
         self.value
     }
@@ -217,40 +217,40 @@ enum TryReserveErrorKind {
 
 // These are not `From` so we don't expose them in our public API.
 impl TryReserveError {
-    fn from_alloc(error: alloc::collections::TryReserveError) -> Self {
-        Self {
-            kind: TryReserveErrorKind::Std(error),
-        }
-    }
+    fn from_alloc(error: alloc::collections::TryReserveError) -> Self { unreachable!() 
 
-    fn from_hashbrown(error: hashbrown::TryReserveError) -> Self {
-        Self {
-            kind: match error {
-                hashbrown::TryReserveError::CapacityOverflow => {
-                    TryReserveErrorKind::CapacityOverflow
-                }
-                hashbrown::TryReserveError::AllocError { layout } => {
-                    TryReserveErrorKind::AllocError { layout }
-                }
-            },
-        }
-    }
+
+
+}
+
+    fn from_hashbrown(error: hashbrown::TryReserveError) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Display for TryReserveError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let reason = match &self.kind {
-            TryReserveErrorKind::Std(e) => return core::fmt::Display::fmt(e, f),
-            TryReserveErrorKind::CapacityOverflow => {
-                " because the computed capacity exceeded the collection's maximum"
-            }
-            TryReserveErrorKind::AllocError { .. } => {
-                " because the memory allocator returned an error"
-            }
-        };
-        f.write_str("memory allocation failed")?;
-        f.write_str(reason)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::error::Error for TryReserveError {}
@@ -271,14 +271,14 @@ pub enum GetDisjointMutError {
 }
 
 impl core::fmt::Display for GetDisjointMutError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let msg = match self {
-            GetDisjointMutError::IndexOutOfBounds => "an index is out of bounds",
-            GetDisjointMutError::OverlappingIndices => "there were overlapping indices",
-        };
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-        core::fmt::Display::fmt(msg, f)
-    }
+
+
+
+
+
+}
 }
 
 impl core::error::Error for GetDisjointMutError {}

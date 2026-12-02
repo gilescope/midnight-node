@@ -85,9 +85,9 @@ where
 pub fn to_string_pretty<T>(value: &T) -> Result<String, Error>
 where
     T: serde_core::ser::Serialize + ?Sized,
-{ unreachable!() 
-
-
-
-
+{
+    let mut output = Buffer::new();
+    let serializer = Serializer::pretty(&mut output);
+    value.serialize(serializer)?;
+    Ok(output.to_string())
 }

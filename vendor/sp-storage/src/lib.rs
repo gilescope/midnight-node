@@ -58,46 +58,46 @@ pub struct TrackedStorageKey {
 
 impl TrackedStorageKey {
 	/// Create a default `TrackedStorageKey` for main storage.
-	pub fn new(key: Vec<u8>) -> Self {
-		Self { key, reads: 0, writes: 0, whitelisted: false, child_trie_key: None }
-	}
+	pub fn new(key: Vec<u8>) -> Self { unreachable!() 
+
+}
 
 	/// Create a `TrackedStorageKey` for a child trie.
-	pub fn new_child(child_trie_key: Vec<u8>, key: Vec<u8>) -> Self {
-		Self { key, reads: 0, writes: 0, whitelisted: false, child_trie_key: Some(child_trie_key) }
-	}
+	pub fn new_child(child_trie_key: Vec<u8>, key: Vec<u8>) -> Self { unreachable!() 
+
+}
 	/// Check if this key has been "read", i.e. it exists in the memory overlay.
 	///
 	/// Can be true if the key has been read, has been written to, or has been
 	/// whitelisted.
-	pub fn has_been_read(&self) -> bool {
-		self.whitelisted || self.reads > 0u32 || self.has_been_written()
-	}
+	pub fn has_been_read(&self) -> bool { unreachable!() 
+
+}
 	/// Check if this key has been "written", i.e. a new value will be committed to the database.
 	///
 	/// Can be true if the key has been written to, or has been whitelisted.
-	pub fn has_been_written(&self) -> bool {
-		self.whitelisted || self.writes > 0u32
-	}
+	pub fn has_been_written(&self) -> bool { unreachable!() 
+
+}
 	/// Add a storage read to this key.
-	pub fn add_read(&mut self) {
-		self.reads += 1;
-	}
+	pub fn add_read(&mut self) { unreachable!() 
+
+}
 	/// Add a storage write to this key.
-	pub fn add_write(&mut self) {
-		self.writes += 1;
-	}
+	pub fn add_write(&mut self) { unreachable!() 
+
+}
 	/// Whitelist this key.
-	pub fn whitelist(&mut self) {
-		self.whitelisted = true;
-	}
+	pub fn whitelist(&mut self) { unreachable!() 
+
+}
 }
 
 // Easily convert a key to a `TrackedStorageKey` that has been whitelisted.
 impl From<Vec<u8>> for TrackedStorageKey {
-	fn from(key: Vec<u8>) -> Self {
-		Self { key, reads: 0, writes: 0, whitelisted: true, child_trie_key: None }
-	}
+	fn from(key: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 /// Storage key of a child trie, it contains the prefix to the key.
@@ -118,9 +118,9 @@ impl Deref for PrefixedStorageKey {
 }
 
 impl DerefMut for PrefixedStorageKey {
-	fn deref_mut(&mut self) -> &mut Vec<u8> {
-		&mut self.0
-	}
+	fn deref_mut(&mut self) -> &mut Vec<u8> { unreachable!() 
+
+}
 }
 
 impl PrefixedStorageKey {
@@ -233,9 +233,9 @@ pub mod well_known_keys {
 	///
 	/// This is convenience function which basically checks if the given `key` starts
 	/// with `DEFAULT_CHILD_STORAGE_KEY_PREFIX` and doesn't do anything apart from that.
-	pub fn is_default_child_storage_key(key: &[u8]) -> bool {
-		key.starts_with(DEFAULT_CHILD_STORAGE_KEY_PREFIX)
-	}
+	pub fn is_default_child_storage_key(key: &[u8]) -> bool { unreachable!() 
+
+}
 
 	/// Whether a key is a child storage key.
 	///
@@ -350,12 +350,12 @@ pub enum ChildType {
 
 impl ChildType {
 	/// Try to get a child type from its `u32` representation.
-	pub fn new(repr: u32) -> Option<ChildType> {
-		Some(match repr {
-			r if r == ChildType::ParentKeyId as u32 => ChildType::ParentKeyId,
-			_ => return None,
-		})
-	}
+	pub fn new(repr: u32) -> Option<ChildType> { unreachable!() 
+
+
+
+
+}
 
 	/// Transform a prefixed key into a tuple of the child type
 	/// and the unprefixed representation of the key.
@@ -438,12 +438,12 @@ pub enum StateVersion {
 }
 
 impl Display for StateVersion {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		match self {
-			StateVersion::V0 => f.write_str("0"),
-			StateVersion::V1 => f.write_str("1"),
-		}
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<StateVersion> for u8 {
@@ -469,12 +469,12 @@ impl StateVersion {
 	/// to this threshold will use a separate trie node.
 	/// Otherwise, value will be inlined in branch or leaf
 	/// node.
-	pub fn state_value_threshold(&self) -> Option<u32> {
-		match self {
-			StateVersion::V0 => None,
-			StateVersion::V1 => Some(TRIE_VALUE_NODE_THRESHOLD),
-		}
-	}
+	pub fn state_value_threshold(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

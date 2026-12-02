@@ -11,16 +11,16 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Residue<MOD, LIMBS> {
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Neg for Residue<MOD, LIMBS> {
     type Output = Self;
-    fn neg(self) -> Self {
-        Residue::neg(&self)
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Neg for &Residue<MOD, LIMBS> {
     type Output = Residue<MOD, LIMBS>;
-    fn neg(self) -> Residue<MOD, LIMBS> {
-        Residue::neg(self)
-    }
+    fn neg(self) -> Residue<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -136,11 +136,11 @@ impl Scalar {
 }
 
     /// Returns the multiplicative inverse of self, if self is non-zero.
-    pub fn invert(&self) -> CtOption<Self> {
-        let inv = self.retrieve().invert_odd_mod(&ORDER);
+    pub fn invert(&self) -> CtOption<Self> { unreachable!() 
 
-        CtOption::from(inv).map(Self::from_uint_unchecked)
-    }
+
+
+}
 
     /// Returns the multiplicative inverse of self in variable-time, if self is non-zero.
     pub fn invert_vartime(&self) -> CtOption<Self> {
@@ -196,26 +196,26 @@ impl Field for Scalar {
     const ZERO: Self = Self::ZERO;
     const ONE: Self = Self::ONE;
 
-    fn try_random<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        // Uses rejection sampling as the default random generation method,
-        // which produces a uniformly random distribution of scalars.
-        //
-        // This method is not constant time, but should be secure so long as
-        // rejected RNG outputs are unrelated to future ones (which is a
-        // necessary property of a `CryptoRng`).
-        //
-        // With an unbiased RNG, the probability of failing to complete after 4
-        // iterations is vanishingly small.
-        let mut bytes = FieldBytes::default();
+    fn try_random<R: TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
 
-        // TODO: pre-generate several scalars to bring the probability of non-constant-timeness down?
-        loop {
-            rng.try_fill_bytes(&mut bytes)?;
-            if let Some(scalar) = Scalar::from_repr(bytes).into() {
-                return Ok(scalar);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn square(&self) -> Self { unreachable!() 
 
@@ -225,9 +225,9 @@ impl Field for Scalar {
 
 }
 
-    fn invert(&self) -> CtOption<Self> {
-        Scalar::invert(self)
-    }
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Tonelli-Shank's algorithm for q mod 16 = 1
     /// <https://eprint.iacr.org/2012/685.pdf> (page 12, algorithm 5)
@@ -277,9 +277,9 @@ impl Field for Scalar {
 }
 
 impl Generate for Scalar {
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        Self::try_random(rng)
-    }
+    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
+
+}
 }
 
 impl PrimeField for Scalar {
@@ -376,15 +376,15 @@ impl From<&ScalarValue<Secp256k1>> for Scalar {
 }
 
 impl From<Scalar> for ScalarValue<Secp256k1> {
-    fn from(scalar: Scalar) -> ScalarValue<Secp256k1> {
-        ScalarValue::from(&scalar)
-    }
+    fn from(scalar: Scalar) -> ScalarValue<Secp256k1> { unreachable!() 
+
+}
 }
 
 impl From<&Scalar> for ScalarValue<Secp256k1> {
-    fn from(scalar: &Scalar) -> ScalarValue<Secp256k1> {
-        ScalarValue::new(scalar.0).unwrap()
-    }
+    fn from(scalar: &Scalar) -> ScalarValue<Secp256k1> { unreachable!() 
+
+}
 }
 
 /// The constant-time alternative is available at [`NonZeroScalar::new()`].
@@ -407,9 +407,9 @@ impl FromUintUnchecked for Scalar {
 impl Invert for Scalar {
     type Output = CtOption<Self>;
 
-    fn invert(&self) -> CtOption<Self> {
-        Scalar::invert(self)
-    }
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn invert_vartime(&self) -> CtOption<Self> {
         Scalar::invert_vartime(self)
@@ -594,9 +594,9 @@ impl Mul<&Scalar> for &Scalar {
 impl Mul<&Scalar> for Scalar {
     type Output = Scalar;
 
-    fn mul(self, other: &Scalar) -> Scalar {
-        Scalar::mul(&self, other)
-    }
+    fn mul(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 elliptic_curve::scalar_mul_impls!(Secp256k1, Scalar);
@@ -704,9 +704,9 @@ impl<'a> Product<&'a Scalar> for Scalar {
 }
 
 impl From<Scalar> for FieldBytes {
-    fn from(scalar: Scalar) -> Self {
-        scalar.to_bytes()
-    }
+    fn from(scalar: Scalar) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&Scalar> for FieldBytes {

@@ -92,14 +92,14 @@ where
 {
     /// Create a partial input
     #[inline]
-    pub fn new(input: I) -> Self {
-        debug_assert!(
-            !I::is_partial_supported(),
-            "`Partial` can only wrap complete sources"
-        );
-        let partial = true;
-        Self { input, partial }
-    }
+    pub fn new(input: I) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Extract the original [`Stream`]
     #[inline(always)]
@@ -113,9 +113,9 @@ where
     I: Default + StreamIsPartial,
 {
     #[inline]
-    fn default() -> Self {
-        Self::new(I::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<I> core::ops::Deref for Partial<I> {
@@ -128,9 +128,9 @@ impl<I> core::ops::Deref for Partial<I> {
 }
 
 impl<I: core::fmt::Display> core::fmt::Display for Partial<I> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.input.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I> SliceLen for Partial<I>
@@ -260,14 +260,14 @@ where
     type PartialState = bool;
 
     #[inline]
-    fn complete(&mut self) -> Self::PartialState {
-        core::mem::replace(&mut self.partial, false)
-    }
+    fn complete(&mut self) -> Self::PartialState { unreachable!() 
+
+}
 
     #[inline]
-    fn restore_partial(&mut self, state: Self::PartialState) {
-        self.partial = state;
-    }
+    fn restore_partial(&mut self, state: Self::PartialState) { unreachable!() 
+
+}
 
     #[inline(always)]
     fn is_partial_supported() -> bool {

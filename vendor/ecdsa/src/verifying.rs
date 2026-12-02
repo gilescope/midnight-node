@@ -366,9 +366,9 @@ impl<C> From<PublicKey<C>> for VerifyingKey<C>
 where
     C: EcdsaCurve + CurveArithmetic,
 {
-    fn from(public_key: PublicKey<C>) -> VerifyingKey<C> {
-        VerifyingKey { inner: public_key }
-    }
+    fn from(public_key: PublicKey<C>) -> VerifyingKey<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&PublicKey<C>> for VerifyingKey<C>

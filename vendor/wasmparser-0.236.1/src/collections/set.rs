@@ -56,19 +56,19 @@ pub struct Set<T> {
 
 impl<T> Default for Set<T> {
     #[inline]
-    fn default() -> Self {
-        Self {
-            inner: detail::SetImpl::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Set<T> {
     /// Clears the [`Set`], removing all elements.
     #[inline]
-    pub fn clear(&mut self) {
-        self.inner.clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -110,18 +110,18 @@ where
 {
     /// Reserves capacity for at least `additional` more elements to be inserted in the [`Set`].
     #[inline]
-    pub fn reserve(&mut self, additional: usize) {
-        #[cfg(all(
-            feature = "hash-collections",
-            not(feature = "prefer-btree-collections")
-        ))]
-        self.inner.reserve(additional);
-        #[cfg(any(
-            not(feature = "hash-collections"),
-            feature = "prefer-btree-collections"
-        ))]
-        let _ = additional;
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the [`Set`] contains an element equal to the `value`.
     #[inline]
@@ -129,9 +129,9 @@ where
     where
         T: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.contains(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the element in the [`Set`], if any, that is equal to the `value`.
     #[inline]
@@ -139,9 +139,9 @@ where
     where
         T: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.get(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Adds `value` to the [`Set`].
     ///
@@ -150,9 +150,9 @@ where
     /// - Returns `true` if the set did not previously contain an equal value.
     /// - Returns `false` otherwise and the entry is not updated.
     #[inline]
-    pub fn insert(&mut self, value: T) -> bool {
-        self.inner.insert(value)
-    }
+    pub fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 
     /// If the set contains an element equal to the value, removes it from the [`Set`] and drops it.
     ///

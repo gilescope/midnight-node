@@ -3,12 +3,12 @@ use zeroize::Zeroize;
 
 use crate::strobe::Strobe128;
 
-fn encode_u64(x: u64) -> [u8; 8] {
-    use byteorder::{ByteOrder, LittleEndian};
+fn encode_u64(x: u64) -> [u8; 8] { unreachable!() 
 
-    let mut buf = [0; 8];
-    LittleEndian::write_u64(&mut buf, x);
-    buf
+
+
+
+
 }
 
 fn encode_usize_as_u32(x: usize) -> [u8; 4] {
@@ -137,9 +137,9 @@ impl Transcript {
     /// This is intended to avoid any possible confusion between the
     /// transcript-level messages and protocol-level commitments.
     #[deprecated(since = "1.1.0", note = "renamed to append_message for clarity.")]
-    pub fn commit_bytes(&mut self, label: &'static [u8], message: &[u8]) {
-        self.append_message(label, message);
-    }
+    pub fn commit_bytes(&mut self, label: &'static [u8], message: &[u8]) { unreachable!() 
+
+}
 
     /// Convenience method for appending a `u64` to the transcript.
     ///
@@ -152,9 +152,9 @@ impl Transcript {
     ///
     /// Calls `append_message` with the 8-byte little-endian encoding
     /// of `x`.
-    pub fn append_u64(&mut self, label: &'static [u8], x: u64) {
-        self.append_message(label, &encode_u64(x));
-    }
+    pub fn append_u64(&mut self, label: &'static [u8], x: u64) { unreachable!() 
+
+}
 
     /// Deprecated.  This function was renamed to
     /// [`append_u64`](Transcript::append_u64).
@@ -162,9 +162,9 @@ impl Transcript {
     /// This is intended to avoid any possible confusion between the
     /// transcript-level messages and protocol-level commitments.
     #[deprecated(since = "1.1.0", note = "renamed to append_u64 for clarity.")]
-    pub fn commit_u64(&mut self, label: &'static [u8], x: u64) {
-        self.append_u64(label, x);
-    }
+    pub fn commit_u64(&mut self, label: &'static [u8], x: u64) { unreachable!() 
+
+}
 
     /// Fill the supplied buffer with the verifier's challenge bytes.
     ///
@@ -312,9 +312,9 @@ impl TranscriptRngBuilder {
         self,
         label: &'static [u8],
         witness: &[u8],
-    ) -> TranscriptRngBuilder {
-        self.rekey_with_witness_bytes(label, witness)
-    }
+    ) -> TranscriptRngBuilder { unreachable!() 
+
+}
 
     /// Use the supplied external `rng` to rekey the transcript, so
     /// that the finalized [`TranscriptRng`] is a PRF bound to
@@ -353,13 +353,13 @@ pub struct TranscriptRng {
 }
 
 impl rand_core::RngCore for TranscriptRng {
-    fn next_u32(&mut self) -> u32 {
-        rand_core::impls::next_u32_via_fill(self)
-    }
+    fn next_u32(&mut self) -> u32 { unreachable!() 
 
-    fn next_u64(&mut self) -> u64 {
-        rand_core::impls::next_u64_via_fill(self)
-    }
+}
+
+    fn next_u64(&mut self) -> u64 { unreachable!() 
+
+}
 
     fn fill_bytes(&mut self, dest: &mut [u8]) {
         let dest_len = encode_usize_as_u32(dest.len());
@@ -367,10 +367,10 @@ impl rand_core::RngCore for TranscriptRng {
         self.strobe.prf(dest, false);
     }
 
-    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), rand_core::Error> {
-        self.fill_bytes(dest);
-        Ok(())
-    }
+    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), rand_core::Error> { unreachable!() 
+
+
+}
 }
 
 impl rand_core::CryptoRng for TranscriptRng {}

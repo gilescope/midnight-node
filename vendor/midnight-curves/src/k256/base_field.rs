@@ -101,18 +101,18 @@ impl Fp {
 
 impl PartialEq for Fp {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.0.normalize().ct_eq(&other.0.normalize()).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Fp {}
 
 impl ConstantTimeEq for Fp {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0.normalize().ct_eq(&other.0.normalize())
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for Fp {
@@ -129,24 +129,24 @@ impl ConditionallySelectable for Fp {
 impl Add for Fp {
     type Output = Self;
     #[inline]
-    fn add(self, rhs: Self) -> Self {
-        Self((self.0 + rhs.0).normalize())
-    }
+    fn add(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl Add<&Fp> for Fp {
     type Output = Self;
     #[inline]
-    fn add(self, rhs: &Fp) -> Self {
-        Self((self.0 + rhs.0).normalize())
-    }
+    fn add(self, rhs: &Fp) -> Self { unreachable!() 
+
+}
 }
 
 impl AddAssign for Fp {
     #[inline]
-    fn add_assign(&mut self, rhs: Self) {
-        self.0 = (self.0 + rhs.0).normalize();
-    }
+    fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&Fp> for Fp {
@@ -159,9 +159,9 @@ impl AddAssign<&Fp> for Fp {
 impl Sub for Fp {
     type Output = Self;
     #[inline]
-    fn sub(self, rhs: Self) -> Self {
-        Self((self.0 - rhs.0).normalize())
-    }
+    fn sub(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl Sub<&Fp> for Fp {
@@ -189,9 +189,9 @@ impl SubAssign<&Fp> for Fp {
 impl Mul for Fp {
     type Output = Self;
     #[inline]
-    fn mul(self, rhs: Self) -> Self {
-        Self((self.0 * rhs.0).normalize())
-    }
+    fn mul(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl Mul<&Fp> for Fp {
@@ -227,9 +227,9 @@ impl Neg for Fp {
 impl Neg for &Fp {
     type Output = Fp;
     #[inline]
-    fn neg(self) -> Fp {
-        Fp((-self.0).normalize())
-    }
+    fn neg(self) -> Fp { unreachable!() 
+
+}
 }
 
 // ============================================================================
@@ -276,13 +276,13 @@ impl Field for Fp {
 
 }
 
-    fn double(&self) -> Self {
-        Self(self.0.double().normalize())
-    }
+    fn double(&self) -> Self { unreachable!() 
 
-    fn invert(&self) -> CtOption<Self> {
-        self.0.invert().map(Self)
-    }
+}
+
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn sqrt(&self) -> CtOption<Self> { unreachable!() 
 
@@ -312,9 +312,9 @@ impl PrimeField for Fp {
     const ROOT_OF_UNITY_INV: Self = Self(<k256::FieldElement as PrimeField>::ROOT_OF_UNITY_INV);
     const DELTA: Self = Self(<k256::FieldElement as PrimeField>::DELTA);
 
-    fn from_repr(repr: Self::Repr) -> CtOption<Self> {
-        k256::FieldElement::from_repr(repr).map(Self)
-    }
+    fn from_repr(repr: Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn to_repr(&self) -> Self::Repr {
         // to_repr normalizes internally, so this is safe.
@@ -347,9 +347,9 @@ impl From<Fp> for k256::FieldElement {
 
 impl From<u64> for Fp {
     #[inline]
-    fn from(val: u64) -> Self {
-        Self(k256::FieldElement::from(val))
-    }
+    fn from(val: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl Fp {
@@ -363,15 +363,15 @@ impl Fp {
 impl Fp {
     /// Create a field element from bytes (big-endian).
     #[inline]
-    pub fn from_bytes(bytes: &k256::FieldBytes) -> CtOption<Self> {
-        k256::FieldElement::from_bytes(bytes).map(Self)
-    }
+    pub fn from_bytes(bytes: &k256::FieldBytes) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Serialize to bytes (big-endian). Normalizes internally.
     #[inline]
-    pub fn to_bytes(&self) -> k256::FieldBytes {
-        self.0.to_bytes()
-    }
+    pub fn to_bytes(&self) -> k256::FieldBytes { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

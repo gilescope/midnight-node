@@ -54,9 +54,9 @@ impl<R: BufRead> DeflateEncoder<R> {
 }
 }
 
+pub fn reset_encoder_data<R>(zlib: &mut DeflateEncoder<R>) { unreachable!() 
 
-
-
+}
 
 impl<R> DeflateEncoder<R> {
     /// Resets the state of this encoder entirely, swapping out the input
@@ -165,19 +165,19 @@ pub struct DeflateDecoder<R> {
     data: Decompress,
 }
 
-pub fn reset_decoder_data<R>(zlib: &mut DeflateDecoder<R>) {
-    zlib.data.reset(false);
+pub fn reset_decoder_data<R>(zlib: &mut DeflateDecoder<R>) { unreachable!() 
+
 }
 
 impl<R: BufRead> DeflateDecoder<R> {
     /// Creates a new decoder which will decompress data read from the given
     /// stream.
-    pub fn new(r: R) -> DeflateDecoder<R> {
-        DeflateDecoder {
-            obj: r,
-            data: Decompress::new(false),
-        }
-    }
+    pub fn new(r: R) -> DeflateDecoder<R> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R> DeflateDecoder<R> {
@@ -197,9 +197,9 @@ impl<R> DeflateDecoder<R> {
     ///
     /// This will reset the internal state of this decoder. It will continue
     /// reading from the same stream.
-    pub fn reset_data(&mut self) {
-        reset_decoder_data(self);
-    }
+    pub fn reset_data(&mut self) { unreachable!() 
+
+}
 
     /// Acquires a reference to the underlying stream
     pub fn get_ref(&self) -> &R { unreachable!() 
@@ -210,9 +210,9 @@ impl<R> DeflateDecoder<R> {
     ///
     /// Note that mutation of the stream may result in surprising results if
     /// this decoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut R {
-        &mut self.obj
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Consumes this decoder, returning the underlying reader.
     pub fn into_inner(self) -> R { unreachable!() 
@@ -234,9 +234,9 @@ impl<R> DeflateDecoder<R> {
 }
 
 impl<R: BufRead> Read for DeflateDecoder<R> {
-    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> {
-        zio::read(&mut self.obj, &mut self.data, into)
-    }
+    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl<W: BufRead + Write> Write for DeflateDecoder<W> {

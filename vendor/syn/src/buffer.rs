@@ -65,9 +65,9 @@ impl TokenBuffer {
     /// `proc_macro::TokenStream`.
     #[cfg(feature = "proc-macro")]
     #[cfg_attr(docsrs, doc(cfg(feature = "proc-macro")))]
-    pub fn new(stream: proc_macro::TokenStream) -> Self {
-        Self::new2(stream.into())
-    }
+    pub fn new(stream: proc_macro::TokenStream) -> Self { unreachable!() 
+
+}
 
     /// Creates a `TokenBuffer` containing all the tokens from the input
     /// `proc_macro2::TokenStream`.
@@ -275,15 +275,15 @@ impl<'a> Cursor<'a> {
         None
     }
 
-    pub(crate) fn any_group_token(self) -> Option<(Group, Cursor<'a>)> {
-        if let Entry::Group(group, end_offset) = self.entry() {
-            let end_of_group = unsafe { self.ptr.add(*end_offset) };
-            let after_group = unsafe { Cursor::create(end_of_group, self.scope) };
-            return Some((group.clone(), after_group));
-        }
+    pub(crate) fn any_group_token(self) -> Option<(Group, Cursor<'a>)> { unreachable!() 
 
-        None
-    }
+
+
+
+
+
+
+}
 
     /// Copies all remaining tokens visible from this cursor into a
     /// `TokenStream`.
@@ -385,9 +385,9 @@ impl<'a> Cursor<'a> {
 impl<'a> Copy for Cursor<'a> {}
 
 impl<'a> Clone for Cursor<'a> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Eq for Cursor<'a> {}

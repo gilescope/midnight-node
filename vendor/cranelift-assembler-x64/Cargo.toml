@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "cranelift-assembler-x64"
 version = "0.123.19"
-build = "build.rs"
 autolib = false
 description = "A Cranelift-specific x64 assembler"
 readme = "README.md"
@@ -33,7 +32,6 @@ fuzz = [
 
 [lib]
 name = "cranelift_assembler_x64"
-path = "src/lib.rs"
 
 [dependencies.arbitrary]
 version = "1.4.0"

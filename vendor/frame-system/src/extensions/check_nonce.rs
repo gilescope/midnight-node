@@ -61,9 +61,9 @@ pub struct ValidNonceInfo {
 
 impl<T: Config> CheckNonce<T> {
 	/// utility constructor. Used only in client/factory code.
-	pub fn from(nonce: T::Nonce) -> Self {
-		Self(nonce)
-	}
+	pub fn from(nonce: T::Nonce) -> Self { unreachable!() 
+
+}
 
 	/// In transaction extension, validate nonce for account, on success returns provides and
 	/// requires.
@@ -107,9 +107,9 @@ impl<T: Config> CheckNonce<T> {
 
 impl<T: Config> core::fmt::Debug for CheckNonce<T> {
 	#[cfg(feature = "std")]
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		write!(f, "CheckNonce({})", self.0)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
 	#[cfg(not(feature = "std"))]
 	fn fmt(&self, _: &mut core::fmt::Formatter) -> core::fmt::Result {

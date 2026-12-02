@@ -52,17 +52,17 @@ use std::path::{Path, PathBuf};
 /// assert_eq!(prefix, Path::new("/foo/bar").to_path_buf());
 /// # }
 /// ```
-pub fn common_path_all<'a>(paths: impl IntoIterator<Item = &'a Path>) -> Option<PathBuf> {
-    let mut path_iter = paths.into_iter();
-    let mut result = path_iter.next()?.to_path_buf();
-    for path in path_iter {
-        if let Some(r) = common_path(&result, &path) {
-            result = r;
-        } else {
-            return None;
-        }
-    }
-    Some(result.to_path_buf())
+pub fn common_path_all<'a>(paths: impl IntoIterator<Item = &'a Path>) -> Option<PathBuf> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Find the common prefix, if any, between 2 paths

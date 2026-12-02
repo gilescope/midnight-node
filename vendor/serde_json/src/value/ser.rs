@@ -75,14 +75,14 @@ impl serde::Serializer for Serializer {
     }
 
     #[inline]
-    fn serialize_i8(self, value: i8) -> Result<Value> {
-        self.serialize_i64(value as i64)
-    }
+    fn serialize_i8(self, value: i8) -> Result<Value> { unreachable!() 
+
+}
 
     #[inline]
-    fn serialize_i16(self, value: i16) -> Result<Value> {
-        self.serialize_i64(value as i64)
-    }
+    fn serialize_i16(self, value: i16) -> Result<Value> { unreachable!() 
+
+}
 
     #[inline]
     fn serialize_i32(self, value: i32) -> Result<Value> {
@@ -93,23 +93,23 @@ impl serde::Serializer for Serializer {
         Ok(Value::Number(value.into()))
     }
 
-    fn serialize_i128(self, value: i128) -> Result<Value> {
-        #[cfg(feature = "arbitrary_precision")]
-        {
-            Ok(Value::Number(value.into()))
-        }
+    fn serialize_i128(self, value: i128) -> Result<Value> { unreachable!() 
 
-        #[cfg(not(feature = "arbitrary_precision"))]
-        {
-            if let Ok(value) = u64::try_from(value) {
-                Ok(Value::Number(value.into()))
-            } else if let Ok(value) = i64::try_from(value) {
-                Ok(Value::Number(value.into()))
-            } else {
-                Err(Error::syntax(ErrorCode::NumberOutOfRange, 0, 0))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn serialize_u8(self, value: u8) -> Result<Value> {
@@ -148,9 +148,9 @@ impl serde::Serializer for Serializer {
     }
 
     #[inline]
-    fn serialize_f32(self, float: f32) -> Result<Value> {
-        Ok(Value::from(float))
-    }
+    fn serialize_f32(self, float: f32) -> Result<Value> { unreachable!() 
+
+}
 
     #[inline]
     fn serialize_f64(self, float: f64) -> Result<Value> {
@@ -158,11 +158,11 @@ impl serde::Serializer for Serializer {
     }
 
     #[inline]
-    fn serialize_char(self, value: char) -> Result<Value> {
-        let mut s = String::new();
-        s.push(value);
-        Ok(Value::String(s))
-    }
+    fn serialize_char(self, value: char) -> Result<Value> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn serialize_str(self, value: &str) -> Result<Value> {
@@ -244,9 +244,9 @@ impl serde::Serializer for Serializer {
         self,
         _name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        self.serialize_seq(Some(len))
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -294,9 +294,9 @@ impl serde::Serializer for Serializer {
     fn collect_str<T>(self, value: &T) -> Result<Value>
     where
         T: ?Sized + Display,
-    {
-        Ok(Value::String(value.to_string()))
-    }
+    { unreachable!() 
+
+}
 }
 
 pub struct SerializeVec {
@@ -364,13 +364,13 @@ impl serde::ser::SerializeTupleStruct for SerializeVec {
     fn serialize_field<T>(&mut self, value: &T) -> Result<()>
     where
         T: ?Sized + Serialize,
-    {
-        serde::ser::SerializeSeq::serialize_element(self, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Value> {
-        serde::ser::SerializeSeq::end(self)
-    }
+}
+
+    fn end(self) -> Result<Value> { unreachable!() 
+
+}
 }
 
 impl serde::ser::SerializeTupleVariant for SerializeTupleVariant {
@@ -447,12 +447,12 @@ impl serde::ser::SerializeMap for SerializeMap {
 
 struct MapKeySerializer;
 
-fn key_must_be_a_string() -> Error {
-    Error::syntax(ErrorCode::KeyMustBeAString, 0, 0)
+fn key_must_be_a_string() -> Error { unreachable!() 
+
 }
 
-fn float_key_must_be_finite() -> Error {
-    Error::syntax(ErrorCode::FloatKeyMustBeFinite, 0, 0)
+fn float_key_must_be_finite() -> Error { unreachable!() 
+
 }
 
 impl serde::Serializer for MapKeySerializer {
@@ -473,103 +473,103 @@ impl serde::Serializer for MapKeySerializer {
         _name: &'static str,
         _variant_index: u32,
         variant: &'static str,
-    ) -> Result<String> {
-        Ok(variant.to_owned())
-    }
+    ) -> Result<String> { unreachable!() 
+
+}
 
     #[inline]
     fn serialize_newtype_struct<T>(self, _name: &'static str, value: &T) -> Result<String>
     where
         T: ?Sized + Serialize,
-    {
-        value.serialize(self)
-    }
+    { unreachable!() 
 
-    fn serialize_bool(self, value: bool) -> Result<String> {
-        Ok(if value { "true" } else { "false" }.to_owned())
-    }
+}
 
-    fn serialize_i8(self, value: i8) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+    fn serialize_bool(self, value: bool) -> Result<String> { unreachable!() 
 
-    fn serialize_i16(self, value: i16) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+}
 
-    fn serialize_i32(self, value: i32) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+    fn serialize_i8(self, value: i8) -> Result<String> { unreachable!() 
 
-    fn serialize_i64(self, value: i64) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+}
 
-    fn serialize_i128(self, value: i128) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+    fn serialize_i16(self, value: i16) -> Result<String> { unreachable!() 
 
-    fn serialize_u8(self, value: u8) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+}
 
-    fn serialize_u16(self, value: u16) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+    fn serialize_i32(self, value: i32) -> Result<String> { unreachable!() 
 
-    fn serialize_u32(self, value: u32) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+}
 
-    fn serialize_u64(self, value: u64) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+    fn serialize_i64(self, value: i64) -> Result<String> { unreachable!() 
 
-    fn serialize_u128(self, value: u128) -> Result<String> {
-        Ok(itoa::Buffer::new().format(value).to_owned())
-    }
+}
 
-    fn serialize_f32(self, value: f32) -> Result<String> {
-        if value.is_finite() {
-            Ok(zmij::Buffer::new().format_finite(value).to_owned())
-        } else {
-            Err(float_key_must_be_finite())
-        }
-    }
+    fn serialize_i128(self, value: i128) -> Result<String> { unreachable!() 
 
-    fn serialize_f64(self, value: f64) -> Result<String> {
-        if value.is_finite() {
-            Ok(zmij::Buffer::new().format_finite(value).to_owned())
-        } else {
-            Err(float_key_must_be_finite())
-        }
-    }
+}
+
+    fn serialize_u8(self, value: u8) -> Result<String> { unreachable!() 
+
+}
+
+    fn serialize_u16(self, value: u16) -> Result<String> { unreachable!() 
+
+}
+
+    fn serialize_u32(self, value: u32) -> Result<String> { unreachable!() 
+
+}
+
+    fn serialize_u64(self, value: u64) -> Result<String> { unreachable!() 
+
+}
+
+    fn serialize_u128(self, value: u128) -> Result<String> { unreachable!() 
+
+}
+
+    fn serialize_f32(self, value: f32) -> Result<String> { unreachable!() 
+
+
+
+
+
+}
+
+    fn serialize_f64(self, value: f64) -> Result<String> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn serialize_char(self, value: char) -> Result<String> {
-        Ok({
-            let mut s = String::new();
-            s.push(value);
-            s
-        })
-    }
+    fn serialize_char(self, value: char) -> Result<String> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn serialize_str(self, value: &str) -> Result<String> {
         Ok(value.to_owned())
     }
 
-    fn serialize_bytes(self, _value: &[u8]) -> Result<String> {
-        Err(key_must_be_a_string())
-    }
+    fn serialize_bytes(self, _value: &[u8]) -> Result<String> { unreachable!() 
 
-    fn serialize_unit(self) -> Result<String> {
-        Err(key_must_be_a_string())
-    }
+}
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<String> {
-        Err(key_must_be_a_string())
-    }
+    fn serialize_unit(self) -> Result<String> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<String> { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -580,36 +580,36 @@ impl serde::Serializer for MapKeySerializer {
     ) -> Result<String>
     where
         T: ?Sized + Serialize,
-    {
-        Err(key_must_be_a_string())
-    }
+    { unreachable!() 
 
-    fn serialize_none(self) -> Result<String> {
-        Err(key_must_be_a_string())
-    }
+}
+
+    fn serialize_none(self) -> Result<String> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, _value: &T) -> Result<String>
     where
         T: ?Sized + Serialize,
-    {
-        Err(key_must_be_a_string())
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> {
-        Err(key_must_be_a_string())
-    }
+}
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple> {
-        Err(key_must_be_a_string())
-    }
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        Err(key_must_be_a_string())
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -617,17 +617,17 @@ impl serde::Serializer for MapKeySerializer {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        Err(key_must_be_a_string())
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> {
-        Err(key_must_be_a_string())
-    }
+}
 
-    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> {
-        Err(key_must_be_a_string())
-    }
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> { unreachable!() 
+
+}
+
+    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -635,16 +635,16 @@ impl serde::Serializer for MapKeySerializer {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant> {
-        Err(key_must_be_a_string())
-    }
+    ) -> Result<Self::SerializeStructVariant> { unreachable!() 
+
+}
 
     fn collect_str<T>(self, value: &T) -> Result<String>
     where
         T: ?Sized + Display,
-    {
-        Ok(value.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl serde::ser::SerializeStruct for SerializeMap {
@@ -739,9 +739,9 @@ impl serde::ser::Serializer for NumberValueEmitter {
         Err(invalid_number())
     }
 
-    fn serialize_i8(self, _v: i8) -> Result<Value> {
-        Err(invalid_number())
-    }
+    fn serialize_i8(self, _v: i8) -> Result<Value> { unreachable!() 
+
+}
 
     fn serialize_i16(self, _v: i16) -> Result<Value> {
         Err(invalid_number())
@@ -755,9 +755,9 @@ impl serde::ser::Serializer for NumberValueEmitter {
         Err(invalid_number())
     }
 
-    fn serialize_u8(self, _v: u8) -> Result<Value> {
-        Err(invalid_number())
-    }
+    fn serialize_u8(self, _v: u8) -> Result<Value> { unreachable!() 
+
+}
 
     fn serialize_u16(self, _v: u16) -> Result<Value> {
         Err(invalid_number())
@@ -771,26 +771,26 @@ impl serde::ser::Serializer for NumberValueEmitter {
         Err(invalid_number())
     }
 
-    fn serialize_f32(self, _v: f32) -> Result<Value> {
-        Err(invalid_number())
-    }
+    fn serialize_f32(self, _v: f32) -> Result<Value> { unreachable!() 
 
-    fn serialize_f64(self, _v: f64) -> Result<Value> {
-        Err(invalid_number())
-    }
+}
 
-    fn serialize_char(self, _v: char) -> Result<Value> {
-        Err(invalid_number())
-    }
+    fn serialize_f64(self, _v: f64) -> Result<Value> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<Value> { unreachable!() 
+
+}
 
     fn serialize_str(self, value: &str) -> Result<Value> {
         let n = tri!(value.to_owned().parse());
         Ok(Value::Number(n))
     }
 
-    fn serialize_bytes(self, _value: &[u8]) -> Result<Value> {
-        Err(invalid_number())
-    }
+    fn serialize_bytes(self, _value: &[u8]) -> Result<Value> { unreachable!() 
+
+}
 
     fn serialize_none(self) -> Result<Value> {
         Err(invalid_number())
@@ -852,9 +852,9 @@ impl serde::ser::Serializer for NumberValueEmitter {
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        Err(invalid_number())
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -910,9 +910,9 @@ impl serde::ser::Serializer for RawValueEmitter {
         Err(invalid_raw_value())
     }
 
-    fn serialize_i8(self, _v: i8) -> Result<Value> {
-        Err(invalid_raw_value())
-    }
+    fn serialize_i8(self, _v: i8) -> Result<Value> { unreachable!() 
+
+}
 
     fn serialize_i16(self, _v: i16) -> Result<Value> {
         Err(invalid_raw_value())
@@ -926,9 +926,9 @@ impl serde::ser::Serializer for RawValueEmitter {
         Err(invalid_raw_value())
     }
 
-    fn serialize_u8(self, _v: u8) -> Result<Value> {
-        Err(invalid_raw_value())
-    }
+    fn serialize_u8(self, _v: u8) -> Result<Value> { unreachable!() 
+
+}
 
     fn serialize_u16(self, _v: u16) -> Result<Value> {
         Err(invalid_raw_value())
@@ -942,25 +942,25 @@ impl serde::ser::Serializer for RawValueEmitter {
         Err(invalid_raw_value())
     }
 
-    fn serialize_f32(self, _v: f32) -> Result<Value> {
-        Err(invalid_raw_value())
-    }
+    fn serialize_f32(self, _v: f32) -> Result<Value> { unreachable!() 
 
-    fn serialize_f64(self, _v: f64) -> Result<Value> {
-        Err(invalid_raw_value())
-    }
+}
 
-    fn serialize_char(self, _v: char) -> Result<Value> {
-        Err(invalid_raw_value())
-    }
+    fn serialize_f64(self, _v: f64) -> Result<Value> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<Value> { unreachable!() 
+
+}
 
     fn serialize_str(self, value: &str) -> Result<Value> {
         crate::from_str(value)
     }
 
-    fn serialize_bytes(self, _value: &[u8]) -> Result<Value> {
-        Err(invalid_raw_value())
-    }
+    fn serialize_bytes(self, _value: &[u8]) -> Result<Value> { unreachable!() 
+
+}
 
     fn serialize_none(self) -> Result<Value> {
         Err(invalid_raw_value())
@@ -1022,9 +1022,9 @@ impl serde::ser::Serializer for RawValueEmitter {
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        Err(invalid_raw_value())
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -1057,7 +1057,7 @@ impl serde::ser::Serializer for RawValueEmitter {
     fn collect_str<T>(self, value: &T) -> Result<Self::Ok>
     where
         T: ?Sized + Display,
-    {
-        self.serialize_str(&value.to_string())
-    }
+    { unreachable!() 
+
+}
 }

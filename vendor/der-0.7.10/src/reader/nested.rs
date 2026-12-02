@@ -16,81 +16,81 @@ pub struct NestedReader<'i, R> {
 
 impl<'i, 'r, R: Reader<'r>> NestedReader<'i, R> {
     /// Create a new nested reader which can read the given [`Length`].
-    pub(crate) fn new(inner: &'i mut R, len: Length) -> Result<Self> {
-        if len <= inner.remaining_len() {
-            Ok(Self {
-                inner,
-                input_len: len,
-                position: Length::ZERO,
-            })
-        } else {
-            Err(ErrorKind::Incomplete {
-                expected_len: (inner.offset() + len)?,
-                actual_len: (inner.offset() + inner.remaining_len())?,
-            }
-            .at(inner.offset()))
-        }
-    }
+    pub(crate) fn new(inner: &'i mut R, len: Length) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Move the position cursor the given length, returning an error if there
     /// isn't enough remaining data in the nested input.
-    fn advance_position(&mut self, len: Length) -> Result<()> {
-        let new_position = (self.position + len)?;
+    fn advance_position(&mut self, len: Length) -> Result<()> { unreachable!() 
 
-        if new_position <= self.input_len {
-            self.position = new_position;
-            Ok(())
-        } else {
-            Err(ErrorKind::Incomplete {
-                expected_len: (self.inner.offset() + len)?,
-                actual_len: (self.inner.offset() + self.remaining_len())?,
-            }
-            .at(self.inner.offset()))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'i, 'r, R: Reader<'r>> Reader<'r> for NestedReader<'i, R> {
-    fn input_len(&self) -> Length {
-        self.input_len
-    }
+    fn input_len(&self) -> Length { unreachable!() 
 
-    fn peek_byte(&self) -> Option<u8> {
-        if self.is_finished() {
-            None
-        } else {
-            self.inner.peek_byte()
-        }
-    }
+}
 
-    fn peek_header(&self) -> Result<Header> {
-        if self.is_finished() {
-            Err(Error::incomplete(self.offset()))
-        } else {
-            // TODO(tarcieri): handle peeking past nested length
-            self.inner.peek_header()
-        }
-    }
+    fn peek_byte(&self) -> Option<u8> { unreachable!() 
 
-    fn position(&self) -> Length {
-        self.position
-    }
 
-    fn read_slice(&mut self, len: Length) -> Result<&'r [u8]> {
-        self.advance_position(len)?;
-        self.inner.read_slice(len)
-    }
 
-    fn error(&mut self, kind: ErrorKind) -> Error {
-        self.inner.error(kind)
-    }
 
-    fn offset(&self) -> Length {
-        self.inner.offset()
-    }
 
-    fn read_into<'o>(&mut self, out: &'o mut [u8]) -> Result<&'o [u8]> {
-        self.advance_position(Length::try_from(out.len())?)?;
-        self.inner.read_into(out)
-    }
+}
+
+    fn peek_header(&self) -> Result<Header> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn position(&self) -> Length { unreachable!() 
+
+}
+
+    fn read_slice(&mut self, len: Length) -> Result<&'r [u8]> { unreachable!() 
+
+
+}
+
+    fn error(&mut self, kind: ErrorKind) -> Error { unreachable!() 
+
+}
+
+    fn offset(&self) -> Length { unreachable!() 
+
+}
+
+    fn read_into<'o>(&mut self, out: &'o mut [u8]) -> Result<&'o [u8]> { unreachable!() 
+
+
+}
 }

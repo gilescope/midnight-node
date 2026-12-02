@@ -360,9 +360,9 @@ impl<Z> Zeroize for num::Wrapping<Z>
 where
     Z: Zeroize,
 {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 /// Impl [`Zeroize`] on arrays of types that impl [`Zeroize`].
@@ -393,40 +393,40 @@ impl<Z> Zeroize for Option<Z>
 where
     Z: Zeroize,
 {
-    fn zeroize(&mut self) {
-        if let Some(value) = self {
-            value.zeroize();
+    fn zeroize(&mut self) { unreachable!() 
 
-            // Ensures self is None and that the value was dropped. Without the take, the drop
-            // of the (zeroized) value isn't called, which might lead to a leak or other
-            // unexpected behavior. For example, if this were Option<Vec<T>>, the above call to
-            // zeroize would not free the allocated memory, but the the `take` call will.
-            self.take();
-        }
 
-        // Ensure that if the `Option` were previously `Some` but a value was copied/moved out
-        // that the remaining space in the `Option` is zeroized.
-        //
-        // Safety:
-        //
-        // The memory pointed to by `self` is valid for `size_of::<Self>()` bytes.
-        // It is also properly aligned, because `u8` has an alignment of `1`.
-        unsafe {
-            volatile_set((self as *mut Self).cast::<u8>(), 0, size_of::<Self>());
-        }
 
-        // Ensures self is overwritten with the `None` bit pattern. volatile_write can't be
-        // used because Option<Z> is not copy.
-        //
-        // Safety:
-        //
-        // self is safe to replace with `None`, which the take() call above should have
-        // already done semantically. Any value which needed to be dropped will have been
-        // done so by take().
-        unsafe { ptr::write_volatile(self, None) }
 
-        atomic_fence();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Z> ZeroizeOnDrop for Option<Z> where Z: ZeroizeOnDrop {}
@@ -498,11 +498,11 @@ where
 }
 
 impl Zeroize for str {
-    fn zeroize(&mut self) {
-        // Safety:
-        // A zeroized byte slice is a valid UTF-8 string.
-        unsafe { self.as_bytes_mut().zeroize() }
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 /// [`PhantomData`] is always zero sized so provide a [`Zeroize`] implementation.
@@ -570,9 +570,9 @@ where
 {
     /// Unlike `Vec`, `Box<[Z]>` cannot reallocate, so we can be sure that we are not leaving
     /// values on the heap.
-    fn zeroize(&mut self) {
-        self.iter_mut().zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -580,9 +580,9 @@ impl<Z> ZeroizeOnDrop for Box<[Z]> where Z: ZeroizeOnDrop {}
 
 #[cfg(feature = "alloc")]
 impl Zeroize for Box<str> {
-    fn zeroize(&mut self) {
-        self.as_mut().zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -594,27 +594,27 @@ impl Zeroize for String {
 
 #[cfg(feature = "std")]
 impl Zeroize for CString {
-    fn zeroize(&mut self) {
-        use core::mem;
+    fn zeroize(&mut self) { unreachable!() 
 
-        // mem::take uses replace internally to swap the pointer
-        // Unfortunately this results in an allocation for a Box::new(&[0]) as CString must
-        // contain a trailing zero byte
-        let this = mem::take(self);
 
-        // - CString::into_bytes_with_nul calls ::into_vec which takes ownership of the heap pointer
-        // as a Vec<u8>
-        // - Calling .zeroize() on the resulting vector clears out the bytes
-        // From: https://github.com/RustCrypto/utils/pull/759#issuecomment-1087976570
-        let mut buf = this.into_bytes_with_nul();
-        buf.zeroize();
 
-        // expect() should never fail, because zeroize() truncates the Vec
-        let zeroed = CString::new(buf).expect("buf not truncated");
 
-        // Replace self by the zeroed CString to maintain the original ptr of the buffer
-        let _ = mem::replace(self, zeroed);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `Zeroizing` is a a wrapper for any `Z: Zeroize` type which implements a
@@ -705,9 +705,9 @@ impl<Z> Zeroize for Zeroizing<Z>
 where
     Z: Zeroize,
 {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 impl<Z> ZeroizeOnDrop for Zeroizing<Z> where Z: Zeroize {}
@@ -868,8 +868,8 @@ pub mod __internal {
     }
 
     impl<T: Zeroize + ?Sized> AssertZeroize for T {
-        fn zeroize_or_on_drop(&mut self) {
-            self.zeroize()
-        }
+        fn zeroize_or_on_drop(&mut self) { unreachable!() 
+
+}
     }
 }

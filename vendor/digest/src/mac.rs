@@ -83,9 +83,9 @@ pub trait Mac: OutputSizeUser + Sized {
 
 impl<T: Update + FixedOutput + MacMarker> Mac for T {
     #[inline]
-    fn update(&mut self, data: &[u8]) {
-        Update::update(self, data);
-    }
+    fn update(&mut self, data: &[u8]) { unreachable!() 
+
+}
 
     #[inline]
     fn chain_update(mut self, data: impl AsRef<[u8]>) -> Self { unreachable!() 
@@ -94,9 +94,9 @@ impl<T: Update + FixedOutput + MacMarker> Mac for T {
 }
 
     #[inline]
-    fn finalize(self) -> CtOutput<Self> {
-        CtOutput::new(self.finalize_fixed())
-    }
+    fn finalize(self) -> CtOutput<Self> { unreachable!() 
+
+}
 
     #[inline(always)]
     fn finalize_reset(&mut self) -> CtOutput<Self>
@@ -240,13 +240,13 @@ impl<T: OutputSizeUser> fmt::Debug for CtOutput<T> {
 
 impl<T: OutputSizeUser> Drop for CtOutput<T> {
     #[inline]
-    fn drop(&mut self) {
-        #[cfg(feature = "zeroize")]
-        {
-            use zeroize::Zeroize;
-            self.bytes.zeroize();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]

@@ -141,14 +141,14 @@ impl<F: CircuitField> ComposableChip<F> for NativeChip<F> {
 
     type InstructionDeps = ();
     /// Creates a new NativeChip given the corresponding configuration.
-    fn new(config: &NativeConfig, _sub_chips: &()) -> Self {
-        Self {
-            config: config.clone(),
-            cached_fixed: Default::default(),
-            instance_offset: Rc::new(RefCell::new(0)),
-            committed_instance_offset: Rc::new(RefCell::new(0)),
-        }
-    }
+    fn new(config: &NativeConfig, _sub_chips: &()) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a NativeConfig given a constraint system and a set of
     /// available advice columns and fixed columns.
@@ -267,45 +267,45 @@ impl<F: CircuitField> NativeChip<F> {
         mul_coeffs: (F, F),
         constant: F,
         offset: usize,
-    ) -> Result<(), Error> {
-        self.config.q_arith.enable(region, offset)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        for (i, coeff) in coeffs.iter().enumerate() {
-            region.assign_fixed(
-                || "arith coeff",
-                self.config.coeff_cols[i],
-                offset,
-                || Value::known(*coeff),
-            )?;
-        }
 
-        region.assign_fixed(
-            || "arith q_next",
-            self.config.q_next_col,
-            offset,
-            || Value::known(q_next_coeff),
-        )?;
-        region.assign_fixed(
-            || "arith mul_ab",
-            self.config.mul_ab_col,
-            offset,
-            || Value::known(mul_coeffs.0),
-        )?;
-        region.assign_fixed(
-            || "arith mul_ac",
-            self.config.mul_ac_col,
-            offset,
-            || Value::known(mul_coeffs.1),
-        )?;
-        region.assign_fixed(
-            || "arith const",
-            self.config.constant_col,
-            offset,
-            || Value::known(constant),
-        )?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Copies the given assigned value in the current row and the given column.
     fn copy_in_row(
@@ -314,16 +314,16 @@ impl<F: CircuitField> NativeChip<F> {
         x: &AssignedNative<F>,
         column: &Column<Advice>,
         offset: usize,
-    ) -> Result<(), Error> {
-        let y = region.assign_advice(
-            || "arith copy_in_row",
-            *column,
-            offset,
-            || x.value().copied(),
-        )?;
-        region.constrain_equal(x.cell(), y.cell())?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Computes `a*x + b*y + c*z + k + m1*x*y + m2*x*z`.
     fn add_and_double_mul(
@@ -334,30 +334,30 @@ impl<F: CircuitField> NativeChip<F> {
         (c, z): (F, &AssignedNative<F>),
         k: F,
         (m1, m2): (F, F),
-    ) -> Result<AssignedNative<F>, Error> {
-        let res_value = x
-            .value()
-            .zip(y.value())
-            .zip(z.value())
-            .map(|((x, y), z)| a * x + b * y + c * z + k + m1 * x * y + m2 * x * z);
-        layouter.assign_region(
-            || "add and double mul",
-            |mut region| {
-                self.copy_in_row(&mut region, x, &self.config.value_cols[0], 0)?;
-                self.copy_in_row(&mut region, y, &self.config.value_cols[1], 0)?;
-                self.copy_in_row(&mut region, z, &self.config.value_cols[2], 0)?;
-                let res =
-                    region.assign_advice(|| "res", self.config.value_cols[4], 0, || res_value)?;
-                let mut coeffs = [F::ZERO; NB_ARITH_COLS];
-                coeffs[0] = a; // coeff of x
-                coeffs[1] = b; // coeff of y
-                coeffs[2] = c; // coeff of z
-                coeffs[4] = -F::ONE; // coeff of res
-                self.custom(&mut region, &coeffs, F::ZERO, (m1, m2), k, 0)?;
-                Ok(res)
-            },
-        )
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assigns the given value into a variable `x`, and returns `(x, r)`, where
     /// `r` is such that `(x - shift) * r = 1`.
@@ -369,21 +369,21 @@ impl<F: CircuitField> NativeChip<F> {
         layouter: &mut impl Layouter<F>,
         value: Value<F>,
         shift: F,
-    ) -> Result<(AssignedNative<F>, AssignedNative<F>), Error> {
-        layouter.assign_region(
-            || "assign with shifted inverse",
-            |mut region| {
-                // x * r - shift * r - 1 = 0
-                let r_value = value.map(|x| (x - shift).invert().unwrap_or(F::ZERO));
-                let x = region.assign_advice(|| "x", self.config.value_cols[0], 0, || value)?;
-                let r = region.assign_advice(|| "r", self.config.value_cols[1], 0, || r_value)?;
-                let mut coeffs = [F::ZERO; NB_ARITH_COLS];
-                coeffs[1] = -shift; // coeff of r
-                self.custom(&mut region, &coeffs, F::ZERO, (F::ONE, F::ZERO), -F::ONE, 0)?;
-                Ok((x, r))
-            },
-        )
-    }
+    ) -> Result<(AssignedNative<F>, AssignedNative<F>), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assigns values to verify a linear combination of the given terms.
     ///
@@ -420,101 +420,101 @@ impl<F: CircuitField> NativeChip<F> {
         result: &Value<F>,
         cols_used: usize,
         offset: &mut usize,
-    ) -> Result<(Vec<AssignedNative<F>>, AssignedNative<F>), Error> {
-        // cols_used should be less than NB_ARITH_COLS
-        assert!(cols_used < NB_ARITH_COLS);
+    ) -> Result<(Vec<AssignedNative<F>>, AssignedNative<F>), Error> { unreachable!() 
 
-        // If |terms| <= cols_used, we assert the relation in one row.
-        // Otherwise we consume up to `cols_used` terms to reduce to a linear
-        // combination of smaller size.
-        let chunk_len = min(terms.len(), cols_used);
 
-        // Initialize the coefficients vector
-        let mut coeffs = [F::ZERO; NB_ARITH_COLS];
 
-        // assign the lc result in the first advice column
-        let assigned_result = region.assign_advice(
-            || "assign linear combination term",
-            self.config.value_cols[0],
-            *offset,
-            || *result,
-        )?;
-        coeffs[0] = -F::ONE;
 
-        // assign the first `chunk_len` terms values in the current row
-        let mut assigned_limbs = terms[0..chunk_len]
-            .iter()
-            .enumerate()
-            .map(|(i, term)| {
-                coeffs[i + 1] = term.0;
-                region.assign_advice(
-                    || "assign linear combination term",
-                    self.config.value_cols[i + 1],
-                    *offset,
-                    || term.1,
-                )
-            })
-            .collect::<Result<Vec<_>, _>>()?;
 
-        // If everything fits in this row, we add the constraint in the current row and
-        // finish.
-        if terms.len() <= cols_used {
-            self.custom(
-                region,
-                &coeffs,
-                F::ZERO,
-                (F::ZERO, F::ZERO),
-                constant,
-                *offset,
-            )?;
-            Ok((assigned_limbs, assigned_result))
-        }
-        // Otherwise, we recurse on the remaining terms with the new result.
-        else {
-            // compute the next result: `result - \sum c_j a_j` for j in the chunk
-            let chunk_result =
-                terms[..chunk_len].iter().fold(Value::known(constant), |acc, (coeff, x)| {
-                    acc.zip(*x).map(|(acc, val)| acc + *coeff * val)
-                });
-            let next_result = *result - chunk_result;
 
-            // the cells will be after the next recursive call of the following form
-            // offset:      (-1, result)       | (c_1, a_1) | (c_2, a_2) | ... | (c_j, a_j)
-            // offset+1:    (-1, new_result)   |    ...     |    ...     | ... |    ...
-            //
-            // We need to verify the constraint `result - sum c_j a_j = new_result`,
-            // equivalently `new_result - result + sum c_j a_j = 0`.
-            //
-            // We add the terms in the current row (i.e. `sum c_j a_j - result`)
-            // and use the selector q_next_coeff to also add the first advice cell of the
-            // next column
-            self.custom(
-                region,
-                &coeffs,
-                F::ONE,
-                (F::ZERO, F::ZERO),
-                constant,
-                *offset,
-            )?;
-            *offset += 1;
-            let (new_assigned_limbs, _) = self.assign_linear_combination_aux(
-                region,
-                &terms[chunk_len..],
-                F::ZERO,
-                &next_result,
-                cols_used,
-                offset,
-            )?;
-            assigned_limbs.extend_from_slice(&new_assigned_limbs);
-            Ok((assigned_limbs, assigned_result))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The total number of public inputs (as raw scalars) that have been
     /// constrained so far by this chip.
-    pub fn nb_public_inputs(&self) -> usize {
-        *self.instance_offset.borrow()
-    }
+    pub fn nb_public_inputs(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> NativeChip<F> {
@@ -526,27 +526,27 @@ impl<F: CircuitField> NativeChip<F> {
         variables: &[AssignedNative<F>; NB_PARALLEL_ADD_COLS],
         constants: &[F; NB_PARALLEL_ADD_COLS],
         offset: &mut usize,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        self.config.q_par_add.enable(region, *offset)?;
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-        (variables.iter())
-            .zip(self.config.value_cols)
-            .try_for_each(|(x, col)| self.copy_in_row(region, x, &col, *offset))?;
 
-        constants.iter().zip(self.config.coeff_cols).try_for_each(|(c, col)| {
-            region.assign_fixed(|| "add_consts", col, *offset, || Value::known(*c))?;
-            Ok::<(), Error>(())
-        })?;
 
-        *offset += 1;
 
-        let res_values = variables.iter().zip(constants).map(|(x, c)| x.value().map(|x| *x + *c));
 
-        res_values
-            .zip(self.config.value_cols)
-            .map(|(val, col)| region.assign_advice(|| "add_consts", col, *offset, || val))
-            .collect::<Result<Vec<_>, Error>>()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> AssignmentInstructions<F, AssignedNative<F>> for NativeChip<F>
@@ -557,67 +557,67 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        layouter.assign_region(
-            || "Assign native value",
-            |mut region| {
-                region.assign_advice(|| "assign element", self.config.value_cols[0], 0, || value)
-            },
-        )
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: F,
-    ) -> Result<AssignedNative<F>, Error> {
-        let constant_big = constant.to_biguint();
-        if let Some(assigned) = self.cached_fixed.borrow().get(&constant_big) {
-            return Ok(assigned.clone());
-        };
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        let x = layouter.assign_region(
-            || "Assign fixed",
-            |mut region| {
-                let mut x = region.assign_fixed(
-                    || "fixed",
-                    self.config.fixed_values_col,
-                    0,
-                    || Value::known(constant),
-                )?;
-                // This is hacky but necessary because we are treating a fixed cell as an
-                // assigned one. Fixed cells do not get properly filled until the end.
-                x.update_value(constant)?;
-                Ok(x)
-            },
-        )?;
 
-        // Save the assigned constant in the cache.
-        self.cached_fixed.borrow_mut().insert(constant_big.clone(), x.clone());
 
-        Ok(x)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // This is more efficient than the blanket implementation.
     fn assign_many(
         &self,
         layouter: &mut impl Layouter<F>,
         values: &[Value<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        layouter.assign_region(
-            || "assign_many (native)",
-            |mut region| {
-                let mut assigned = vec![];
-                for (i, chunk_values) in values.chunks(NB_ARITH_COLS).enumerate() {
-                    for (value, col) in chunk_values.iter().zip(self.config.value_cols.iter()) {
-                        let cell = region.assign_advice(|| "assign", *col, i, || *value)?;
-                        assigned.push(cell);
-                    }
-                }
-                Ok(assigned)
-            },
-        )
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> PublicInputInstructions<F, AssignedNative<F>> for NativeChip<F>
@@ -628,20 +628,20 @@ where
         &self,
         _layouter: &mut impl Layouter<F>,
         assigned: &AssignedNative<F>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        Ok(vec![assigned.clone()])
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+}
 
     fn constrain_as_public_input(
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &AssignedNative<F>,
-    ) -> Result<(), Error> {
-        let mut offset = self.instance_offset.borrow_mut();
-        layouter.constrain_instance(assigned.cell(), self.config.instance_col, *offset)?;
-        *offset += 1;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> CommittedInstanceInstructions<F, AssignedNative<F>> for NativeChip<F>
@@ -672,31 +672,31 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<bool>,
-    ) -> Result<AssignedBit<F>, Error> {
-        layouter.assign_region(
-            || "Assign big",
-            |mut region| {
-                // Enforce x * x - x = 0
-                let b_value = value.map(|b| if b { F::ONE } else { F::ZERO });
-                let b = region.assign_advice(|| "b", self.config.value_cols[0], 0, || b_value)?;
-                self.copy_in_row(&mut region, &b, &self.config.value_cols[1], 0)?;
-                let mut coeffs = [F::ZERO; NB_ARITH_COLS];
-                coeffs[0] = -F::ONE; // coeff of x
-                self.custom(&mut region, &coeffs, F::ZERO, (F::ONE, F::ZERO), F::ZERO, 0)?;
-                Ok(AssignedBit(b))
-            },
-        )
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         bit: bool,
-    ) -> Result<AssignedBit<F>, Error> {
-        let constant = if bit { F::ONE } else { F::ZERO };
-        let x = self.assign_fixed(layouter, constant)?;
-        Ok(AssignedBit(x))
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<F> PublicInputInstructions<F, AssignedBit<F>> for NativeChip<F>
@@ -707,9 +707,9 @@ where
         &self,
         _layouter: &mut impl Layouter<F>,
         assigned: &AssignedBit<F>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        Ok(vec![assigned.clone().into()])
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+}
 
     fn constrain_as_public_input(
         &self,
@@ -730,12 +730,12 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
-    ) -> Result<(), Error> {
-        layouter.assign_region(
-            || "Assert equal",
-            |mut region| region.constrain_equal(x.cell(), y.cell()),
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     fn assert_not_equal(
         &self,
@@ -765,22 +765,22 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         constant: F,
-    ) -> Result<(), Error> {
-        let c = self.assign_fixed(layouter, constant)?;
-        self.assert_equal(layouter, x, &c)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         constant: F,
-    ) -> Result<(), Error> {
-        // We show that (x != constant) by exhibiting an inverse of (x - constant),
-        // which we discard.
-        let (y, _) = self.assign_with_shifted_inverse(layouter, x.value().copied(), constant)?;
-        self.assert_equal(layouter, x, &y)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> AssertionInstructions<F, AssignedBit<F>> for NativeChip<F>
@@ -792,9 +792,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
         y: &AssignedBit<F>,
-    ) -> Result<(), Error> {
-        self.assert_equal(layouter, &x.0, &y.0)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_not_equal(
         &self,
@@ -811,10 +811,10 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
         b: bool,
-    ) -> Result<(), Error> {
-        let constant = if b { F::ONE } else { F::ZERO };
-        self.assert_equal_to_fixed(layouter, &x.0, constant)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
@@ -837,61 +837,61 @@ where
         layouter: &mut impl Layouter<F>,
         terms: &[(F, AssignedNative<F>)],
         constant: F,
-    ) -> Result<AssignedNative<F>, Error> {
-        let zero: AssignedNative<F> = self.assign_fixed(layouter, F::ZERO)?;
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        let terms: Vec<_> = terms
-            .iter()
-            .filter(|(c, x)| !F::is_zero_vartime(c) && *x != zero)
-            .cloned()
-            .collect();
 
-        if terms.is_empty() {
-            return self.assign_fixed(layouter, constant);
-        }
 
-        // If only one term remains after filtering, we may early return.
-        if let [(coeff, var)] = terms.as_slice() {
-            if *coeff == F::ONE && F::is_zero_vartime(&constant) {
-                return Ok(var.clone());
-            }
-        }
 
-        // Maybe a  &[(F, AssignedNative<F>)] (and correspondingly to the aux function.
-        // Do we really need slices with references?
-        let term_values = terms
-            .iter()
-            .map(|(c, assigned_t)| (*c, assigned_t.value().copied()))
-            .collect::<Vec<_>>();
 
-        let result = terms.iter().fold(Value::known(constant), |acc, (coeff, x)| {
-            acc.zip(x.value()).map(|(acc, val)| acc + *coeff * val)
-        });
 
-        layouter.assign_region(
-            || "Linear combination",
-            |mut region| {
-                let mut offset = 0;
-                let (assigned_limbs, assigned_result) = self.assign_linear_combination_aux(
-                    &mut region,
-                    term_values.as_slice(),
-                    constant,
-                    &result,
-                    NB_ARITH_COLS - 1,
-                    &mut offset,
-                )?;
 
-                assert_eq!(assigned_limbs.len(), terms.len());
 
-                // assert the newly assigned values are equal to the one given as input
-                assigned_limbs.iter().zip(terms.iter()).try_for_each(|(new_av, (_, av))| {
-                    region.constrain_equal(new_av.cell(), av.cell())
-                })?;
 
-                Ok(assigned_result)
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn mul(
         &self,
@@ -899,30 +899,30 @@ where
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
         multiplying_constant: Option<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        if multiplying_constant == Some(F::ZERO) {
-            return self.assign_fixed(layouter, F::ZERO);
-        }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        let m = multiplying_constant.unwrap_or(F::ONE);
 
-        let one: AssignedNative<F> = self.assign_fixed(layouter, F::ONE)?;
-        if m == F::ONE && x.clone() == one {
-            return Ok(y.clone());
-        }
-        if m == F::ONE && y.clone() == one {
-            return Ok(x.clone());
-        }
 
-        self.add_and_mul(
-            layouter,
-            (F::ZERO, x),
-            (F::ZERO, y),
-            (F::ZERO, x),
-            F::ZERO,
-            m,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn div(
         &self,
@@ -938,24 +938,24 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        let (y, inv) = self.assign_with_shifted_inverse(layouter, x.value().copied(), F::ZERO)?;
-        self.assert_equal(layouter, x, &y)?;
-        Ok(inv)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+}
 
     fn inv0(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        let is_zero = self.is_zero(layouter, x)?;
-        let zero = self.assign_fixed(layouter, F::ZERO)?;
-        let one = self.assign_fixed(layouter, F::ONE)?;
-        let invertible = self.select(layouter, &is_zero, &one, x)?;
-        let inverse = self.inv(layouter, &invertible)?;
-        self.select(layouter, &is_zero, &zero, &inverse)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn add_and_mul(
         &self,
@@ -965,74 +965,74 @@ where
         (c, z): (F, &AssignedNative<F>),
         k: F,
         m: F,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.add_and_double_mul(layouter, (a, x), (b, y), (c, z), k, (m, F::ZERO))
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn add_constants(
         &self,
         layouter: &mut impl Layouter<F>,
         xs: &[AssignedNative<F>],
         constants: &[F],
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        assert_eq!(xs.len(), constants.len());
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-        let pairs = (xs.iter().zip(constants.iter()))
-            .filter(|&(_, &c)| c != F::ZERO)
-            .collect::<Vec<_>>();
 
-        let mut non_trivial_outputs = Vec::with_capacity(pairs.len());
 
-        let mut chunks = pairs.chunks_exact(NB_PARALLEL_ADD_COLS);
-        for chunk in chunks.by_ref() {
-            let outputs = layouter.assign_region(
-                || "add_constants",
-                |mut region| {
-                    let values = chunk.iter().map(|(x, _)| (*x).clone()).collect::<Vec<_>>();
-                    let consts = chunk.iter().map(|(_, c)| **c).collect::<Vec<_>>();
-                    self.add_constants_in_region(
-                        &mut region,
-                        &values.try_into().unwrap(),
-                        &consts.try_into().unwrap(),
-                        &mut 0,
-                    )
-                },
-            )?;
-            non_trivial_outputs.extend(outputs);
-        }
 
-        // Proecss a final chunk of length < NB_PARALLEL_ADD_COLS, "manually".
-        for (x, c) in chunks.remainder() {
-            non_trivial_outputs.push(self.add_constant(layouter, x, **c)?);
-        }
 
-        let mut outputs = Vec::with_capacity(xs.len());
-        let mut j = 0;
-        for i in 0..xs.len() {
-            if constants[i] != F::ZERO {
-                outputs.push(non_trivial_outputs[j].clone());
-                j += 1;
-            } else {
-                outputs.push(xs[i].clone())
-            }
-        }
 
-        Ok(outputs)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: CircuitField> Instantiable<F> for AssignedBit<F> {
-    fn as_public_input(element: &bool) -> Vec<F> {
-        vec![if *element { F::ONE } else { F::ZERO }]
-    }
+    fn as_public_input(element: &bool) -> Vec<F> { unreachable!() 
 
-    fn from_public_input(fields: &[F]) -> Option<bool> {
-        match fields {
-            [f] if *f == F::ZERO => Some(false),
-            [f] if *f == F::ONE => Some(true),
-            _ => None,
-        }
-    }
+}
+
+    fn from_public_input(fields: &[F]) -> Option<bool> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// This wrapper type on `AssignedNative<F>` is designed to enforce type safety
@@ -1044,23 +1044,23 @@ impl<F: CircuitField> Instantiable<F> for AssignedBit<F> {
 pub struct AssignedBit<F: CircuitField>(pub(crate) AssignedNative<F>);
 
 impl<F: CircuitField> Hash for AssignedBit<F> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.0.hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> InnerValue for AssignedBit<F> {
     type Element = bool;
 
-    fn value(&self) -> Value<bool> {
-        self.0.value().map(|b| !F::is_zero_vartime(b))
-    }
+    fn value(&self) -> Value<bool> { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> From<AssignedBit<F>> for AssignedNative<F> {
-    fn from(bit: AssignedBit<F>) -> Self {
-        bit.0
-    }
+    fn from(bit: AssignedBit<F>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> ConversionInstructions<F, AssignedNative<F>, AssignedBit<F>> for NativeChip<F>
@@ -1076,12 +1076,12 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b_value = x.value().map(|v| !F::is_zero_vartime(v));
-        let b: AssignedBit<F> = self.assign(layouter, b_value)?;
-        self.assert_equal(layouter, x, &b.0)?;
-        Ok(b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> ConversionInstructions<F, AssignedBit<F>, AssignedNative<F>> for NativeChip<F>
@@ -1096,9 +1096,9 @@ where
         &self,
         _layouter: &mut impl Layouter<F>,
         bit: &AssignedBit<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        Ok(bit.clone().0)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 }
 
 impl<F> UnsafeConversionInstructions<F, AssignedNative<F>, AssignedBit<F>> for NativeChip<F>
@@ -1117,17 +1117,17 @@ where
         &self,
         _layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        #[cfg(not(test))]
-        x.value().map(|&x| {
-            assert!(
-                x == F::ZERO || x == F::ONE,
-                "Trying to convert {:?} to an AssignedBit!",
-                x
-            );
-        });
-        Ok(AssignedBit(x.clone()))
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -1152,62 +1152,62 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        let mut acc = bits.first().unwrap().0.clone();
-        for b in bits.iter().skip(1) {
-            acc = self.mul(layouter, &acc, &b.0, None)?;
-        }
-        Ok(AssignedBit(acc))
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn or(
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        let mut acc = bits.first().unwrap().0.clone();
-        for b in bits.iter().skip(1) {
-            // compute acc := acc + b - acc * b
-            acc = self.add_and_mul(
-                layouter,
-                (F::ONE, &acc),
-                (F::ONE, &b.0),
-                (F::ZERO, &acc),
-                F::ZERO,
-                -F::ONE,
-            )?;
-        }
-        Ok(AssignedBit(acc))
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn xor(
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        let mut acc = bits.first().unwrap().0.clone();
-        for b in bits.iter().skip(1) {
-            // compute acc := acc + b - 2 * acc * b
-            acc = self.add_and_mul(
-                layouter,
-                (F::ONE, &acc),
-                (F::ONE, &b.0),
-                (F::ZERO, &acc),
-                F::ZERO,
-                -F::from(2),
-            )?;
-        }
-        Ok(AssignedBit(acc))
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn not(
         &self,
         layouter: &mut impl Layouter<F>,
         bit: &AssignedBit<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let neg_bit = self.linear_combination(layouter, &[(-F::ONE, bit.0.clone())], F::ONE)?;
-        Ok(AssignedBit(neg_bit))
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<F> EqualityInstructions<F, AssignedNative<F>> for NativeChip<F>
@@ -1219,45 +1219,45 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        // We enforce (i) (x - y) * aux = 1 - res
-        // and       (ii) (x - y) * res = 0.
-        //  * If  x = y, (i)  implies res = 1; (ii) becomes trivial.
-        //  * If x != y, (ii) implies res = 0; (i) can be relaxed with aux = (x - y)^-1.
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
 
-        let value_cols = &self.config.value_cols;
-        let res_val = x.value().zip(y.value()).map(|(x, y)| F::from((x == y) as u64));
-        let aux_val = x.value().zip(y.value()).map(|(x, y)| (*x - *y).invert().unwrap_or(F::ONE));
 
-        // (i) enforced as res + aux * x - aux * y - 1 = 0.
-        let res = layouter.assign_region(
-            || "is_equal (i)",
-            |mut region| {
-                region.assign_advice(|| "aux", value_cols[0], 0, || aux_val)?;
-                self.copy_in_row(&mut region, x, &value_cols[1], 0)?;
-                self.copy_in_row(&mut region, y, &value_cols[2], 0)?;
-                let res = region.assign_advice(|| "res", value_cols[4], 0, || res_val)?;
-                let mut coeffs = [F::ZERO; NB_ARITH_COLS];
-                coeffs[4] = F::ONE; // coeff of res
-                self.custom(&mut region, &coeffs, F::ZERO, (F::ONE, -F::ONE), -F::ONE, 0)?;
-                Ok(res)
-            },
-        )?;
 
-        // (ii) enforced as res * x - res * y = 0.
-        let must_be_zero = self.add_and_double_mul(
-            layouter,
-            (F::ZERO, &res),
-            (F::ZERO, x),
-            (F::ZERO, y),
-            F::ZERO,
-            (F::ONE, -F::ONE),
-        )?;
-        self.assert_zero(layouter, &must_be_zero)?;
 
-        // The two equations we have enforced guarantee the bit-ness of `res`.
-        Ok(AssignedBit(res))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn is_not_equal(
         &self,
@@ -1309,45 +1309,45 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         c: F,
-    ) -> Result<AssignedBit<F>, Error> {
-        // We enforce (i) (x - c) * aux = 1 - res
-        // and       (ii) (x - c) * res = 0.
-        //  * If  x = c, (i)  implies res = 1; (ii) becomes trivial.
-        //  * If x != c, (ii) implies res = 0; (i) can be relaxed with aux = (x - c)^-1.
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
 
-        let value_cols = &self.config.value_cols;
-        let res_val = x.value().map(|x| F::from((*x == c) as u64));
-        let aux_val = x.value().map(|x| (*x - c).invert().unwrap_or(F::ONE));
 
-        // (i) enforced as res - c * aux + aux * x - 1 = 0.
-        let res = layouter.assign_region(
-            || "is_equal (i)",
-            |mut region| {
-                region.assign_advice(|| "aux", value_cols[0], 0, || aux_val)?;
-                self.copy_in_row(&mut region, x, &value_cols[1], 0)?;
-                let res = region.assign_advice(|| "res", value_cols[4], 0, || res_val)?;
-                let mut coeffs = [F::ZERO; NB_ARITH_COLS];
-                coeffs[0] = -c; // coeff of aux
-                coeffs[4] = F::ONE; // coeff of res
-                self.custom(&mut region, &coeffs, F::ZERO, (F::ONE, F::ZERO), -F::ONE, 0)?;
-                Ok(res)
-            },
-        )?;
 
-        // (ii) enforced as -c * res + res * x = 0.
-        let must_be_zero = self.add_and_mul(
-            layouter,
-            (-c, &res),
-            (F::ZERO, x),
-            (F::ZERO, x),
-            F::ZERO,
-            F::ONE,
-        )?;
-        self.assert_zero(layouter, &must_be_zero)?;
 
-        // The two equations we have enforced guarantee the bit-ness of `res`.
-        Ok(AssignedBit(res))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn is_not_equal_to_fixed(
         &self,
@@ -1398,18 +1398,18 @@ where
         layouter: &mut impl Layouter<F>,
         a: &AssignedBit<F>,
         b: &AssignedBit<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        // 1 + 2ab - a - b
-        self.add_and_mul(
-            layouter,
-            (-F::ONE, &a.0),
-            (-F::ONE, &b.0),
-            (F::ZERO, &a.0),
-            F::ONE,
-            F::from(2),
-        )
-        .map(AssignedBit)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn is_not_equal(
         &self,
@@ -1460,19 +1460,19 @@ where
         cond: &AssignedBit<F>,
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        // Return bit * x + (1 - bit) * y.
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        // 0*bit + 0*x + 1*y + 0 + bit*x - bit*y
-        self.add_and_double_mul(
-            layouter,
-            (F::ZERO, &cond.0),
-            (F::ZERO, x),
-            (F::ONE, y),
-            F::ZERO,
-            (F::ONE, -F::ONE),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn cond_swap(
         &self,
@@ -1523,9 +1523,9 @@ where
         cond: &AssignedBit<F>,
         x: &AssignedBit<F>,
         y: &AssignedBit<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.select(layouter, cond, &x.0, &y.0).map(AssignedBit)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn cond_swap(
         &self,
@@ -1557,49 +1557,49 @@ where
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
         bound: BigUint,
-    ) -> Result<AssignedBit<F>, Error> {
-        let geq = self.le_bits_geq_than(layouter, bits, bound)?;
-        self.not(layouter, &geq)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     fn le_bits_geq_than(
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
         bound: BigUint,
-    ) -> Result<AssignedBit<F>, Error> {
-        // Any value is greater than or equal to zero.
-        if bound.is_zero() {
-            return self.assign_fixed(layouter, true);
-        }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
 
-        // Return false if |bits| is lower than |bound|.
-        if bits.len() < bound.bits() as usize {
-            return self.assign_fixed(layouter, false);
-        }
 
-        // base case: bits.len() = 1. We have three cases:
-        //  * bound = 0 ==>  true  (already handled)
-        //  * bound > 1 ==>  false (already handled)
-        //  * bound = 1 ==>  return bits[0] == 1
-        if bits.len() == 1 {
-            return Ok(bits[0].clone());
-        }
 
-        let msb_pos = bits.len() - 1;
 
-        let rest_is_geq = {
-            let mut rest_bound = bound.clone();
-            rest_bound.set_bit(msb_pos as u64, false);
-            self.le_bits_geq_than(layouter, &bits[0..msb_pos], rest_bound)?
-        };
 
-        if bound.bit(msb_pos as u64) {
-            self.and(layouter, &[bits[msb_pos].clone(), rest_is_geq])
-        } else {
-            self.or(layouter, &[bits[msb_pos].clone(), rest_is_geq])
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

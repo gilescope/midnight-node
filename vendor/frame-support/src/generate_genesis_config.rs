@@ -44,49 +44,49 @@ pub struct InitializedField<'a>(InitilizationType, Cow<'a, str>);
 
 impl<'a> InitializedField<'a> {
 	/// Returns a name of the field.
-	pub fn get_name(&'a self) -> &'a str {
-		&self.1
-	}
+	pub fn get_name(&'a self) -> &'a str { unreachable!() 
+
+}
 
 	/// Injects a prefix to the field name.
-	pub fn add_prefix(&mut self, prefix: &str) {
-		self.1 = format!("{prefix}.{}", self.1).into()
-	}
+	pub fn add_prefix(&mut self, prefix: &str) { unreachable!() 
+
+}
 
 	/// Creates new partial field instiance.
-	pub fn partial(s: &'a str) -> Self {
-		Self(InitilizationType::Partial, s.into())
-	}
+	pub fn partial(s: &'a str) -> Self { unreachable!() 
+
+}
 
 	/// Creates new full field instiance.
-	pub fn full(s: &'a str) -> Self {
-		Self(InitilizationType::Full, s.into())
-	}
+	pub fn full(s: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for InitializedField<'_> {
-	fn eq(&self, other: &String) -> bool {
-		#[inline]
-		/// We need to respect the `camelCase` naming for field names. This means that
-		/// `"camelCaseKey"` should be considered equal to `"camel_case_key"`. This
-		/// function implements this comparison.
-		fn compare_keys(ident_chars: core::str::Chars, camel_chars: core::str::Chars) -> bool {
-			ident_chars
-				.filter(|c| *c != '_')
-				.map(|c| c.to_ascii_uppercase())
-				.eq(camel_chars.map(|c| c.to_ascii_uppercase()))
-		}
-		*self.1 == *other || compare_keys(self.1.chars(), other.chars())
-	}
+	fn eq(&self, other: &String) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> From<(InitilizationType, &'a str)> for InitializedField<'a> {
-	fn from(value: (InitilizationType, &'a str)) -> Self {
-		match value.0 {
-			InitilizationType::Full => InitializedField::full(value.1),
-			InitilizationType::Partial => InitializedField::partial(value.1),
-		}
-	}
+	fn from(value: (InitilizationType, &'a str)) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Recursively removes keys from provided `json_value` object, retaining only specified keys.
@@ -107,21 +107,21 @@ pub fn retain_initialized_fields(
 	json_value: &mut Value,
 	keys_to_retain: &[InitializedField],
 	current_root: String,
-) {
-	if let serde_json::Value::Object(ref mut map) = json_value {
-		map.retain(|key, value| {
-			let current_key =
-				if current_root.is_empty() { key.clone() } else { format!("{current_root}.{key}") };
-			match keys_to_retain.iter().find(|key| **key == current_key) {
-				Some(InitializedField(InitilizationType::Full, _)) => true,
-				Some(InitializedField(InitilizationType::Partial, _)) => {
-					retain_initialized_fields(value, keys_to_retain, current_key.clone());
-					true
-				},
-				None => false,
-			}
-		})
-	}
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Creates a JSON patch for given `struct_type`, supporting recursive field initialization.

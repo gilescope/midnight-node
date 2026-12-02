@@ -121,7 +121,7 @@ use core::{
     cmp::Ordering,
     fmt::{self, Debug},
     hash::{Hash, Hasher},
-    mem::{self, MaybeUninit},
+    mem::{self, ManuallyDrop, MaybeUninit},
     ops::{Add, Deref, DerefMut, Index, IndexMut, Sub},
     ptr,
     slice::{self, Iter, IterMut},
@@ -200,9 +200,9 @@ where
 
     /// Returns an iterator over the array.
     #[inline]
-    pub fn iter(&self) -> Iter<'_, T> {
-        self.as_slice().iter()
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+}
 
     /// Returns an iterator that allows modifying each value.
     #[inline]
@@ -891,9 +891,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.0.as_ref().eq(other.0.as_ref())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, U, const N: usize> PartialEq<[T; N]> for Array<T, U>
@@ -1197,9 +1197,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn zeroize(&mut self) {
-        self.0.as_mut().iter_mut().zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]

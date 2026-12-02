@@ -19,13 +19,13 @@ use crate::{Bucket, IndexMap, IndexSet};
 /// The "max" is an arbitrary choice anyway, not something that needs precise adherence.
 ///
 /// This is based on the internal `serde::de::size_hint::cautious(hint)` function.
-pub(crate) fn cautious_capacity<K, V>(hint: Option<usize>) -> usize {
-    const MAX_PREALLOC_BYTES: usize = 1024 * 1024;
+pub(crate) fn cautious_capacity<K, V>(hint: Option<usize>) -> usize { unreachable!() 
 
-    Ord::min(
-        hint.unwrap_or(0),
-        MAX_PREALLOC_BYTES / size_of::<Bucket<K, V>>(),
-    )
+
+
+
+
+
 }
 
 impl<K, V, S> Serialize for IndexMap<K, V, S>
@@ -51,23 +51,23 @@ where
 {
     type Value = IndexMap<K, V, S>;
 
-    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
-        write!(formatter, "a map")
-    }
+    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
     where
         A: MapAccess<'de>,
-    {
-        let capacity = cautious_capacity::<K, V>(map.size_hint());
-        let mut values = IndexMap::with_capacity_and_hasher(capacity, S::default());
+    { unreachable!() 
 
-        while let Some((key, value)) = map.next_entry()? {
-            values.insert(key, value);
-        }
 
-        Ok(values)
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'de, K, V, S> Deserialize<'de> for IndexMap<K, V, S>
@@ -79,9 +79,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_map(IndexMapVisitor(PhantomData))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, K, V, S, E> IntoDeserializer<'de, E> for IndexMap<K, V, S>
@@ -93,9 +93,9 @@ where
 {
     type Deserializer = MapDeserializer<'de, <Self as IntoIterator>::IntoIter, E>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        MapDeserializer::new(self.into_iter())
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 impl<T, S> Serialize for IndexSet<T, S>
@@ -105,9 +105,9 @@ where
     fn serialize<Se>(&self, serializer: Se) -> Result<Se::Ok, Se::Error>
     where
         Se: Serializer,
-    {
-        serializer.collect_seq(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct IndexSetVisitor<T, S>(PhantomData<(T, S)>);
@@ -119,23 +119,23 @@ where
 {
     type Value = IndexSet<T, S>;
 
-    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
-        write!(formatter, "a set")
-    }
+    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
-    {
-        let capacity = cautious_capacity::<T, ()>(seq.size_hint());
-        let mut values = IndexSet::with_capacity_and_hasher(capacity, S::default());
+    { unreachable!() 
 
-        while let Some(value) = seq.next_element()? {
-            values.insert(value);
-        }
 
-        Ok(values)
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'de, T, S> Deserialize<'de> for IndexSet<T, S>
@@ -146,9 +146,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_seq(IndexSetVisitor(PhantomData))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, T, S, E> IntoDeserializer<'de, E> for IndexSet<T, S>
@@ -159,7 +159,7 @@ where
 {
     type Deserializer = SeqDeserializer<<Self as IntoIterator>::IntoIter, E>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        SeqDeserializer::new(self.into_iter())
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }

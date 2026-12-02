@@ -50,12 +50,12 @@ struct StorageDb<Hasher> {
 }
 
 impl<Hasher: Hash> sp_state_machine::Storage<Hasher> for StorageDb<Hasher> {
-	fn get(&self, key: &Hasher::Output, prefix: Prefix) -> Result<Option<DBValue>, String> {
-		let prefixed_key = prefixed_key::<Hasher>(key, prefix);
-		self.db
-			.get(0, &prefixed_key)
-			.map_err(|e| format!("Database backend error: {:?}", e))
-	}
+	fn get(&self, key: &Hasher::Output, prefix: Prefix) -> Result<Option<DBValue>, String> { unreachable!() 
+
+
+
+
+}
 }
 
 struct KeyTracker {
@@ -97,15 +97,15 @@ impl<Hasher: Hash> StorageIterator<Hasher> for RawIter<Hasher> {
 	type Backend = BenchmarkingState<Hasher>;
 	type Error = String;
 
-	fn next_key(&mut self, backend: &Self::Backend) -> Option<Result<StorageKey, Self::Error>> {
-		match self.inner.next_key(backend.state.borrow().as_ref()?) {
-			Some(Ok(key)) => {
-				self.key_tracker.lock().add_read_key(self.child_trie.as_deref(), &key);
-				Some(Ok(key))
-			},
-			result => result,
-		}
-	}
+	fn next_key(&mut self, backend: &Self::Backend) -> Option<Result<StorageKey, Self::Error>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn next_pair(
 		&mut self,
@@ -132,222 +132,222 @@ impl<Hasher: Hash> BenchmarkingState<Hasher> {
 		_cache_size_mb: Option<usize>,
 		record_proof: bool,
 		enable_tracking: bool,
-	) -> Result<Self, String> {
-		let state_version = sp_runtime::StateVersion::default();
-		let mut root = Default::default();
-		let mut mdb = MemoryDB::<Hasher>::default();
-		sp_trie::trie_types::TrieDBMutBuilderV1::<Hasher>::new(&mut mdb, &mut root).build();
+	) -> Result<Self, String> { unreachable!() 
 
-		let mut state = BenchmarkingState {
-			state: RefCell::new(None),
-			db: Cell::new(None),
-			root: Cell::new(root),
-			genesis: Default::default(),
-			genesis_root: Default::default(),
-			record: Default::default(),
-			key_tracker: Arc::new(Mutex::new(KeyTracker {
-				main_keys: Default::default(),
-				child_keys: Default::default(),
-				enable_tracking,
-			})),
-			whitelist: Default::default(),
-			proof_recorder: record_proof.then(Default::default),
-			proof_recorder_root: Cell::new(root),
-			// Enable the cache, but do not sync anything to the shared state.
-			shared_trie_cache: SharedTrieCache::new(CacheSize::new(0), None),
-		};
 
-		state.add_whitelist_to_tracker();
 
-		state.reopen()?;
-		let child_delta = genesis.children_default.values().map(|child_content| {
-			(
-				&child_content.child_info,
-				child_content.data.iter().map(|(k, v)| (k.as_ref(), Some(v.as_ref()))),
-			)
-		});
-		let (root, transaction): (Hasher::Output, _) =
-			state.state.borrow().as_ref().unwrap().full_storage_root(
-				genesis.top.iter().map(|(k, v)| (k.as_ref(), Some(v.as_ref()))),
-				child_delta,
-				state_version,
-			);
-		state.genesis = transaction.clone().drain();
-		state.genesis_root = root;
-		state.commit(root, transaction, Vec::new(), Vec::new())?;
-		state.record.take();
-		Ok(state)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get the proof recorder for this state
-	pub fn recorder(&self) -> Option<sp_trie::recorder::Recorder<Hasher>> {
-		self.proof_recorder.clone()
-	}
+	pub fn recorder(&self) -> Option<sp_trie::recorder::Recorder<Hasher>> { unreachable!() 
 
-	fn reopen(&self) -> Result<(), String> {
-		*self.state.borrow_mut() = None;
-		let db = match self.db.take() {
-			Some(db) => db,
-			None => Arc::new(kvdb_memorydb::create(1)),
-		};
-		self.db.set(Some(db.clone()));
-		if let Some(recorder) = &self.proof_recorder {
-			recorder.reset();
-			self.proof_recorder_root.set(self.root.get());
-		}
-		let storage_db = Arc::new(StorageDb::<Hasher> { db, _phantom: Default::default() });
-		*self.state.borrow_mut() = Some(
-			DbStateBuilder::<Hasher>::new(storage_db, self.root.get())
-				.with_optional_recorder(self.proof_recorder.clone())
-				.with_cache(self.shared_trie_cache.local_cache_trusted())
-				.build(),
-		);
-		Ok(())
-	}
+}
 
-	fn add_whitelist_to_tracker(&self) {
-		self.key_tracker.lock().add_whitelist(&self.whitelist.borrow());
-	}
+	fn reopen(&self) -> Result<(), String> { unreachable!() 
 
-	fn wipe_tracker(&self) {
-		let mut key_tracker = self.key_tracker.lock();
-		key_tracker.main_keys = LinkedHashMap::new();
-		key_tracker.child_keys = LinkedHashMap::new();
-		key_tracker.add_whitelist(&self.whitelist.borrow());
-	}
 
-	fn add_read_key(&self, childtrie: Option<&[u8]>, key: &[u8]) {
-		self.key_tracker.lock().add_read_key(childtrie, key);
-	}
 
-	fn add_write_key(&self, childtrie: Option<&[u8]>, key: &[u8]) {
-		self.key_tracker.lock().add_write_key(childtrie, key);
-	}
 
-	fn all_trackers(&self) -> Vec<TrackedStorageKey> {
-		self.key_tracker.lock().all_trackers()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn add_whitelist_to_tracker(&self) { unreachable!() 
+
+}
+
+	fn wipe_tracker(&self) { unreachable!() 
+
+
+
+
+}
+
+	fn add_read_key(&self, childtrie: Option<&[u8]>, key: &[u8]) { unreachable!() 
+
+}
+
+	fn add_write_key(&self, childtrie: Option<&[u8]>, key: &[u8]) { unreachable!() 
+
+}
+
+	fn all_trackers(&self) -> Vec<TrackedStorageKey> { unreachable!() 
+
+}
 }
 
 impl KeyTracker {
-	fn add_whitelist(&mut self, whitelist: &[TrackedStorageKey]) {
-		whitelist.iter().for_each(|key| {
-			let mut whitelisted = TrackedStorageKey::new(key.key.clone());
-			whitelisted.whitelist();
-			if let Some(child_trie_key) = &key.child_trie_key {
-				self.child_keys
-					.entry(child_trie_key.clone())
-					.or_default()
-					.insert(key.key.clone(), whitelisted);
-			} else {
-				self.main_keys.insert(key.key.clone(), whitelisted);
-			}
-		});
-	}
+	fn add_whitelist(&mut self, whitelist: &[TrackedStorageKey]) { unreachable!() 
 
-	// Childtrie is identified by its storage key (i.e. `ChildInfo::storage_key`)
-	fn add_read_key(&mut self, childtrie: Option<&[u8]>, key: &[u8]) {
-		if !self.enable_tracking {
-			return;
-		}
 
-		let child_key_tracker = &mut self.child_keys;
-		let main_key_tracker = &mut self.main_keys;
 
-		let key_tracker = if let Some(childtrie) = childtrie {
-			child_key_tracker.entry(childtrie.to_vec()).or_insert_with(LinkedHashMap::new)
-		} else {
-			main_key_tracker
-		};
 
-		let should_log = match key_tracker.get_mut(key) {
-			None => {
-				let mut has_been_read = TrackedStorageKey::new(key.to_vec());
-				has_been_read.add_read();
-				key_tracker.insert(key.to_vec(), has_been_read);
-				true
-			},
-			Some(tracker) => {
-				let should_log = !tracker.has_been_read();
-				tracker.add_read();
-				should_log
-			},
-		};
 
-		if should_log {
-			if let Some(childtrie) = childtrie {
-				log::trace!(
-					target: "benchmark",
-					"Childtrie Read: {} {}", HexDisplay::from(&childtrie), HexDisplay::from(&key)
-				);
-			} else {
-				log::trace!(target: "benchmark", "Read: {}", HexDisplay::from(&key));
-			}
-		}
-	}
 
-	// Childtrie is identified by its storage key (i.e. `ChildInfo::storage_key`)
-	fn add_write_key(&mut self, childtrie: Option<&[u8]>, key: &[u8]) {
-		if !self.enable_tracking {
-			return;
-		}
 
-		let child_key_tracker = &mut self.child_keys;
-		let main_key_tracker = &mut self.main_keys;
 
-		let key_tracker = if let Some(childtrie) = childtrie {
-			child_key_tracker.entry(childtrie.to_vec()).or_insert_with(LinkedHashMap::new)
-		} else {
-			main_key_tracker
-		};
 
-		// If we have written to the key, we also consider that we have read from it.
-		let should_log = match key_tracker.get_mut(key) {
-			None => {
-				let mut has_been_written = TrackedStorageKey::new(key.to_vec());
-				has_been_written.add_write();
-				key_tracker.insert(key.to_vec(), has_been_written);
-				true
-			},
-			Some(tracker) => {
-				let should_log = !tracker.has_been_written();
-				tracker.add_write();
-				should_log
-			},
-		};
 
-		if should_log {
-			if let Some(childtrie) = childtrie {
-				log::trace!(
-					target: "benchmark",
-					"Childtrie Write: {} {}", HexDisplay::from(&childtrie), HexDisplay::from(&key)
-				);
-			} else {
-				log::trace!(target: "benchmark", "Write: {}", HexDisplay::from(&key));
-			}
-		}
-	}
 
-	// Return all the tracked storage keys among main and child trie.
-	fn all_trackers(&self) -> Vec<TrackedStorageKey> {
-		let mut all_trackers = Vec::new();
 
-		self.main_keys.iter().for_each(|(_, tracker)| {
-			all_trackers.push(tracker.clone());
-		});
-
-		self.child_keys.iter().for_each(|(_, child_tracker)| {
-			child_tracker.iter().for_each(|(_, tracker)| {
-				all_trackers.push(tracker.clone());
-			});
-		});
-
-		all_trackers
-	}
 }
 
-fn state_err() -> String {
-	"State is not open".into()
+	// Childtrie is identified by its storage key (i.e. `ChildInfo::storage_key`)
+	fn add_read_key(&mut self, childtrie: Option<&[u8]>, key: &[u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	// Childtrie is identified by its storage key (i.e. `ChildInfo::storage_key`)
+	fn add_write_key(&mut self, childtrie: Option<&[u8]>, key: &[u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	// Return all the tracked storage keys among main and child trie.
+	fn all_trackers(&self) -> Vec<TrackedStorageKey> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+}
+
+fn state_err() -> String { unreachable!() 
+
 }
 
 impl<Hasher: Hash> StateBackend<Hasher> for BenchmarkingState<Hasher> {
@@ -355,41 +355,41 @@ impl<Hasher: Hash> StateBackend<Hasher> for BenchmarkingState<Hasher> {
 	type TrieBackendStorage = <DbState<Hasher> as StateBackend<Hasher>>::TrieBackendStorage;
 	type RawIter = RawIter<Hasher>;
 
-	fn storage(&self, key: &[u8]) -> Result<Option<Vec<u8>>, Self::Error> {
-		self.add_read_key(None, key);
-		self.state.borrow().as_ref().ok_or_else(state_err)?.storage(key)
-	}
+	fn storage(&self, key: &[u8]) -> Result<Option<Vec<u8>>, Self::Error> { unreachable!() 
 
-	fn storage_hash(&self, key: &[u8]) -> Result<Option<Hasher::Output>, Self::Error> {
-		self.add_read_key(None, key);
-		self.state.borrow().as_ref().ok_or_else(state_err)?.storage_hash(key)
-	}
+
+}
+
+	fn storage_hash(&self, key: &[u8]) -> Result<Option<Hasher::Output>, Self::Error> { unreachable!() 
+
+
+}
 
 	fn child_storage(
 		&self,
 		child_info: &ChildInfo,
 		key: &[u8],
-	) -> Result<Option<Vec<u8>>, Self::Error> {
-		self.add_read_key(Some(child_info.storage_key()), key);
-		self.state
-			.borrow()
-			.as_ref()
-			.ok_or_else(state_err)?
-			.child_storage(child_info, key)
-	}
+	) -> Result<Option<Vec<u8>>, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 
 	fn child_storage_hash(
 		&self,
 		child_info: &ChildInfo,
 		key: &[u8],
-	) -> Result<Option<Hasher::Output>, Self::Error> {
-		self.add_read_key(Some(child_info.storage_key()), key);
-		self.state
-			.borrow()
-			.as_ref()
-			.ok_or_else(state_err)?
-			.child_storage_hash(child_info, key)
-	}
+	) -> Result<Option<Hasher::Output>, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 
 	fn closest_merkle_value(
 		&self,
@@ -412,79 +412,79 @@ impl<Hasher: Hash> StateBackend<Hasher> for BenchmarkingState<Hasher> {
 
 }
 
-	fn exists_storage(&self, key: &[u8]) -> Result<bool, Self::Error> {
-		self.add_read_key(None, key);
-		self.state.borrow().as_ref().ok_or_else(state_err)?.exists_storage(key)
-	}
+	fn exists_storage(&self, key: &[u8]) -> Result<bool, Self::Error> { unreachable!() 
+
+
+}
 
 	fn exists_child_storage(
 		&self,
 		child_info: &ChildInfo,
 		key: &[u8],
-	) -> Result<bool, Self::Error> {
-		self.add_read_key(Some(child_info.storage_key()), key);
-		self.state
-			.borrow()
-			.as_ref()
-			.ok_or_else(state_err)?
-			.exists_child_storage(child_info, key)
-	}
+	) -> Result<bool, Self::Error> { unreachable!() 
 
-	fn next_storage_key(&self, key: &[u8]) -> Result<Option<Vec<u8>>, Self::Error> {
-		self.add_read_key(None, key);
-		self.state.borrow().as_ref().ok_or_else(state_err)?.next_storage_key(key)
-	}
+
+
+
+
+
+}
+
+	fn next_storage_key(&self, key: &[u8]) -> Result<Option<Vec<u8>>, Self::Error> { unreachable!() 
+
+
+}
 
 	fn next_child_storage_key(
 		&self,
 		child_info: &ChildInfo,
 		key: &[u8],
-	) -> Result<Option<Vec<u8>>, Self::Error> {
-		self.add_read_key(Some(child_info.storage_key()), key);
-		self.state
-			.borrow()
-			.as_ref()
-			.ok_or_else(state_err)?
-			.next_child_storage_key(child_info, key)
-	}
+	) -> Result<Option<Vec<u8>>, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 
 	fn storage_root<'a>(
 		&self,
 		delta: impl Iterator<Item = (&'a [u8], Option<&'a [u8]>)>,
 		state_version: StateVersion,
-	) -> (Hasher::Output, BackendTransaction<Hasher>) {
-		self.state
-			.borrow()
-			.as_ref()
-			.map_or(Default::default(), |s| s.storage_root(delta, state_version))
-	}
+	) -> (Hasher::Output, BackendTransaction<Hasher>) { unreachable!() 
+
+
+
+
+}
 
 	fn child_storage_root<'a>(
 		&self,
 		child_info: &ChildInfo,
 		delta: impl Iterator<Item = (&'a [u8], Option<&'a [u8]>)>,
 		state_version: StateVersion,
-	) -> (Hasher::Output, bool, BackendTransaction<Hasher>) {
-		self.state
-			.borrow()
-			.as_ref()
-			.map_or(Default::default(), |s| s.child_storage_root(child_info, delta, state_version))
-	}
+	) -> (Hasher::Output, bool, BackendTransaction<Hasher>) { unreachable!() 
 
-	fn raw_iter(&self, args: IterArgs) -> Result<Self::RawIter, Self::Error> {
-		let child_trie =
-			args.child_info.as_ref().map(|child_info| child_info.storage_key().to_vec());
-		self.state
-			.borrow()
-			.as_ref()
-			.map(|s| s.raw_iter(args))
-			.unwrap_or(Ok(Default::default()))
-			.map(|raw_iter| RawIter {
-				inner: raw_iter,
-				key_tracker: self.key_tracker.clone(),
-				child_trie,
-			})
-	}
+
+
+
+}
+
+	fn raw_iter(&self, args: IterArgs) -> Result<Self::RawIter, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn commit(
 		&self,
@@ -492,137 +492,137 @@ impl<Hasher: Hash> StateBackend<Hasher> for BenchmarkingState<Hasher> {
 		mut transaction: BackendTransaction<Hasher>,
 		main_storage_changes: StorageCollection,
 		child_storage_changes: ChildStorageCollection,
-	) -> Result<(), Self::Error> {
-		if let Some(db) = self.db.take() {
-			let mut db_transaction = DBTransaction::new();
-			let changes = transaction.drain();
-			let mut keys = Vec::with_capacity(changes.len());
-			for (key, (val, rc)) in changes {
-				if rc > 0 {
-					db_transaction.put(0, &key, &val);
-				} else if rc < 0 {
-					db_transaction.delete(0, &key);
-				}
-				keys.push(key);
-			}
-			let mut record = self.record.take();
-			record.extend(keys);
-			self.record.set(record);
-			db.write(db_transaction)
-				.map_err(|_| String::from("Error committing transaction"))?;
-			self.root.set(storage_root);
-			self.db.set(Some(db));
+	) -> Result<(), Self::Error> { unreachable!() 
 
-			// Track DB Writes
-			main_storage_changes.iter().for_each(|(key, _)| {
-				self.add_write_key(None, key);
-			});
-			child_storage_changes.iter().for_each(|(child_storage_key, storage_changes)| {
-				storage_changes.iter().for_each(|(key, _)| {
-					self.add_write_key(Some(child_storage_key), key);
-				})
-			});
-		} else {
-			return Err("Trying to commit to a closed db".into());
-		}
-		self.reopen()
-	}
 
-	fn wipe(&self) -> Result<(), Self::Error> {
-		// Restore to genesis
-		let record = self.record.take();
-		if let Some(db) = self.db.take() {
-			let mut db_transaction = DBTransaction::new();
-			for key in record {
-				match self.genesis.get(&key) {
-					Some((v, _)) => db_transaction.put(0, &key, v),
-					None => db_transaction.delete(0, &key),
-				}
-			}
-			db.write(db_transaction)
-				.map_err(|_| String::from("Error committing transaction"))?;
-			self.db.set(Some(db));
-		}
 
-		self.root.set(self.genesis_root);
-		self.reopen()?;
-		self.wipe_tracker();
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn wipe(&self) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get the key tracking information for the state db.
 	/// 1. `reads` - Total number of DB reads.
 	/// 2. `repeat_reads` - Total number of in-memory reads.
 	/// 3. `writes` - Total number of DB writes.
 	/// 4. `repeat_writes` - Total number of in-memory writes.
-	fn read_write_count(&self) -> (u32, u32, u32, u32) {
-		let mut reads = 0;
-		let mut repeat_reads = 0;
-		let mut writes = 0;
-		let mut repeat_writes = 0;
+	fn read_write_count(&self) -> (u32, u32, u32, u32) { unreachable!() 
 
-		self.all_trackers().iter().for_each(|tracker| {
-			if !tracker.whitelisted {
-				if tracker.reads > 0 {
-					reads += 1;
-					repeat_reads += tracker.reads - 1;
-				}
 
-				if tracker.writes > 0 {
-					writes += 1;
-					repeat_writes += tracker.writes - 1;
-				}
-			}
-		});
-		(reads, repeat_reads, writes, repeat_writes)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Reset the key tracking information for the state db.
-	fn reset_read_write_count(&self) {
-		self.wipe_tracker()
-	}
+	fn reset_read_write_count(&self) { unreachable!() 
 
-	fn get_whitelist(&self) -> Vec<TrackedStorageKey> {
-		self.whitelist.borrow().to_vec()
-	}
+}
 
-	fn set_whitelist(&self, new: Vec<TrackedStorageKey>) {
-		*self.whitelist.borrow_mut() = new;
-	}
+	fn get_whitelist(&self) -> Vec<TrackedStorageKey> { unreachable!() 
 
-	fn get_read_and_written_keys(&self) -> Vec<(Vec<u8>, u32, u32, bool)> {
-		// We only track at the level of a key-prefix and not whitelisted for now for memory size.
-		// TODO: Refactor to enable full storage key transparency, where we can remove the
-		// `prefix_key_tracker`.
-		let mut prefix_key_tracker = LinkedHashMap::<Vec<u8>, (u32, u32, bool)>::new();
-		self.all_trackers().iter().for_each(|tracker| {
-			if !tracker.whitelisted {
-				let prefix_length = tracker.key.len().min(32);
-				let prefix = tracker.key[0..prefix_length].to_vec();
-				// each read / write of a specific key is counted at most one time, since
-				// additional reads / writes happen in the memory overlay.
-				let reads = tracker.reads.min(1);
-				let writes = tracker.writes.min(1);
-				if let Some(prefix_tracker) = prefix_key_tracker.get_mut(&prefix) {
-					prefix_tracker.0 += reads;
-					prefix_tracker.1 += writes;
-				} else {
-					prefix_key_tracker.insert(prefix, (reads, writes, tracker.whitelisted));
-				}
-			}
-		});
+}
 
-		prefix_key_tracker
-			.iter()
-			.map(|(key, tracker)| -> (Vec<u8>, u32, u32, bool) {
-				(key.to_vec(), tracker.0, tracker.1, tracker.2)
-			})
-			.collect::<Vec<_>>()
-	}
+	fn set_whitelist(&self, new: Vec<TrackedStorageKey>) { unreachable!() 
 
-	fn register_overlay_stats(&self, stats: &sp_state_machine::StateMachineStats) {
-		self.state.borrow().as_ref().map(|s| s.register_overlay_stats(stats));
-	}
+}
+
+	fn get_read_and_written_keys(&self) -> Vec<(Vec<u8>, u32, u32, bool)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn register_overlay_stats(&self, stats: &sp_state_machine::StateMachineStats) { unreachable!() 
+
+}
 
 	fn usage_info(&self) -> sp_state_machine::UsageInfo { unreachable!() 
 
@@ -631,35 +631,35 @@ impl<Hasher: Hash> StateBackend<Hasher> for BenchmarkingState<Hasher> {
 
 }
 
-	fn proof_size(&self) -> Option<u32> {
-		self.proof_recorder.as_ref().map(|recorder| {
-			let proof_size = recorder.estimate_encoded_size() as u32;
+	fn proof_size(&self) -> Option<u32> { unreachable!() 
 
-			let proof = recorder.to_storage_proof();
 
-			let proof_recorder_root = self.proof_recorder_root.get();
-			if proof_recorder_root == Default::default() || proof_size == 1 {
-				// empty trie
-				log::debug!(target: "benchmark", "Some proof size: {}", &proof_size);
-				proof_size
-			} else {
-				if let Some(size) = proof.encoded_compact_size::<Hasher>(proof_recorder_root) {
-					size as u32
-				} else if proof_recorder_root == self.root.get() {
-					log::debug!(target: "benchmark", "No changes - no proof");
-					0
-				} else {
-					panic!(
-						"proof rec root {:?}, root {:?}, genesis {:?}, rec_len {:?}",
-						self.proof_recorder_root.get(),
-						self.root.get(),
-						self.genesis_root,
-						proof_size,
-					);
-				}
-			}
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Hasher: Hash> std::fmt::Debug for BenchmarkingState<Hasher> {

@@ -24,15 +24,15 @@ impl<F: Field> From<&Rational<F>> for Rational<F> {
 }
 
 impl<F: Field> From<&F> for Rational<F> {
-    fn from(numerator: &F) -> Self {
-        Rational::Trivial(*numerator)
-    }
+    fn from(numerator: &F) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Field> From<F> for Rational<F> {
-    fn from(numerator: F) -> Self {
-        Rational::Trivial(numerator)
-    }
+    fn from(numerator: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Field> From<(F, F)> for Rational<F> {
@@ -278,22 +278,22 @@ impl<F: Field> MulAssign<&Rational<F>> for Rational<F> {
 
 impl<F: Field> Rational<F> {
     /// Returns the numerator.
-    pub fn numerator(&self) -> F {
-        match self {
-            Self::Zero => F::ZERO,
-            Self::Trivial(x) => *x,
-            Self::Rational(numerator, _) => *numerator,
-        }
-    }
+    pub fn numerator(&self) -> F { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the denominator, if non-trivial.
-    pub fn denominator(&self) -> Option<F> {
-        match self {
-            Self::Zero => None,
-            Self::Trivial(_) => None,
-            Self::Rational(_, denominator) => Some(*denominator),
-        }
-    }
+    pub fn denominator(&self) -> Option<F> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true iff this element is zero.
     pub fn is_zero_vartime(&self) -> bool { unreachable!() 
@@ -350,19 +350,19 @@ impl<F: Field> Rational<F> {
     /// inversion if necessary.
     ///
     /// If the denominator is zero, this returns zero.
-    pub fn evaluate(self) -> F {
-        match self {
-            Self::Zero => F::ZERO,
-            Self::Trivial(x) => x,
-            Self::Rational(numerator, denominator) => {
-                if denominator == F::ONE {
-                    numerator
-                } else {
-                    numerator * denominator.invert().unwrap_or(F::ZERO)
-                }
-            }
-        }
-    }
+    pub fn evaluate(self) -> F { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

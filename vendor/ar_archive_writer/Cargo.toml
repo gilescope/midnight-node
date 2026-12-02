@@ -12,12 +12,11 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 name = "ar_archive_writer"
 version = "0.5.1"
-build = false
 autolib = false
 description = "A writer for object file ar archives"
 readme = "Readme.md"
@@ -30,7 +29,6 @@ repository = "https://github.com/rust-lang/ar_archive_writer"
 
 [lib]
 name = "ar_archive_writer"
-path = "src/lib.rs"
 
 [dependencies.object]
 version = "0.37.1"

@@ -26,12 +26,12 @@ pub struct Token {
 }
 
 impl core::fmt::Debug for Token {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		f.debug_struct("Token")
-			.field("name", &self.name)
-			.field("decimals", &self.decimals)
-			.finish()
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Token {
@@ -51,9 +51,9 @@ impl Token {
 	/// # fn x() {}
 	/// # x();
 	/// ```
-	pub fn amount(&self, amount: u128) -> TokenAmount {
-		TokenAmount { token: self.clone(), amount }
-	}
+	pub fn amount(&self, amount: u128) -> TokenAmount { unreachable!() 
+
+}
 }
 
 /// A given amount of token. Can be used for nicely formatted output and token-aware comparison of
@@ -82,29 +82,29 @@ pub struct TokenAmount {
 
 #[cfg(feature = "std")]
 impl std::fmt::Display for TokenAmount {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		let multiplier = u128::pow(10, self.token.decimals as u32);
-		write!(
-			f,
-			"{}.{:0>3} {}",
-			(self.amount / multiplier).to_formatted_string(&Locale::en),
-			self.amount % multiplier / (multiplier / 1000),
-			self.token.name
-		)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::fmt::Debug for TokenAmount {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		let multiplier = u128::pow(10, self.token.decimals as u32);
-		write!(
-			f,
-			"{}.{:0>3} {} ({})",
-			self.amount / multiplier,
-			self.amount % multiplier / (multiplier / 1000),
-			self.token.name,
-			self.amount.to_formatted_string(&Locale::en),
-		)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

@@ -156,15 +156,15 @@ pub fn eof<Input, Error>(input: &mut Input) -> Result<<Input as Stream>::Slice, 
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    trace("eof", move |input: &mut Input| {
-        if input.eof_offset() == 0 {
-            Ok(input.next_slice(0))
-        } else {
-            Err(ParserError::from_input(input))
-        }
-    })
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Succeeds if the child parser returns an error.
@@ -318,12 +318,12 @@ pub fn todo<Input, Output, Error>(input: &mut Input) -> Result<Output, Error>
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    #![allow(clippy::todo)]
-    trace("todo", move |_input: &mut Input| {
-        todo!("unimplemented parse")
-    })
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Succeed, consuming no input
@@ -367,8 +367,8 @@ pub fn empty<Input, Error>(_input: &mut Input) -> Result<(), Error>
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    Ok(())
+{ unreachable!() 
+
 }
 
 /// A parser which always fails.
@@ -395,6 +395,6 @@ pub fn fail<Input, Output, Error>(i: &mut Input) -> Result<Output, Error>
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    trace("fail", |i: &mut Input| Err(ParserError::from_input(i))).parse_next(i)
+{ unreachable!() 
+
 }

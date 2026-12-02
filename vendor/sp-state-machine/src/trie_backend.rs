@@ -122,25 +122,25 @@ pub struct UnimplementedCacheProvider<H> {
 
 #[cfg(not(feature = "std"))]
 impl<H: Hasher> trie_db::TrieCache<NodeCodec<H>> for UnimplementedCacheProvider<H> {
-	fn lookup_value_for_key(&mut self, _key: &[u8]) -> Option<&CachedValue<H::Out>> {
-		unimplemented!()
-	}
+	fn lookup_value_for_key(&mut self, _key: &[u8]) -> Option<&CachedValue<H::Out>> { unreachable!() 
 
-	fn cache_value_for_key(&mut self, _key: &[u8], _value: CachedValue<H::Out>) {
-		unimplemented!()
-	}
+}
+
+	fn cache_value_for_key(&mut self, _key: &[u8], _value: CachedValue<H::Out>) { unreachable!() 
+
+}
 
 	fn get_or_insert_node(
 		&mut self,
 		_hash: H::Out,
 		_fetch_node: &mut dyn FnMut() -> trie_db::Result<NodeOwned<H::Out>, H::Out, Error<H::Out>>,
-	) -> trie_db::Result<&NodeOwned<H::Out>, H::Out, Error<H::Out>> {
-		unimplemented!()
-	}
+	) -> trie_db::Result<&NodeOwned<H::Out>, H::Out, Error<H::Out>> { unreachable!() 
 
-	fn get_node(&mut self, _hash: &H::Out) -> Option<&NodeOwned<H::Out>> {
-		unimplemented!()
-	}
+}
+
+	fn get_node(&mut self, _hash: &H::Out) -> Option<&NodeOwned<H::Out>> { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "std"))]
@@ -150,17 +150,17 @@ impl<H: Hasher> TrieCacheProvider<H> for UnimplementedCacheProvider<H> {
 	where
 		H: 'a;
 
-	fn as_trie_db_cache(&self, _storage_root: <H as Hasher>::Out) -> Self::Cache<'_> {
-		unimplemented!()
-	}
+	fn as_trie_db_cache(&self, _storage_root: <H as Hasher>::Out) -> Self::Cache<'_> { unreachable!() 
 
-	fn as_trie_db_mut_cache(&self) -> Self::Cache<'_> {
-		unimplemented!()
-	}
+}
 
-	fn merge<'a>(&'a self, _other: Self::Cache<'a>, _new_root: <H as Hasher>::Out) {
-		unimplemented!()
-	}
+	fn as_trie_db_mut_cache(&self) -> Self::Cache<'_> { unreachable!() 
+
+}
+
+	fn merge<'a>(&'a self, _other: Self::Cache<'a>, _new_root: <H as Hasher>::Out) { unreachable!() 
+
+}
 }
 
 /// Recorder provider that allows construction of a [`TrieBackend`] and satisfies the requirements,
@@ -174,13 +174,13 @@ pub struct UnimplementedRecorderProvider<H> {
 
 #[cfg(not(feature = "std"))]
 impl<H: Hasher> trie_db::TrieRecorder<H::Out> for UnimplementedRecorderProvider<H> {
-	fn record<'a>(&mut self, _access: trie_db::TrieAccess<'a, H::Out>) {
-		unimplemented!()
-	}
+	fn record<'a>(&mut self, _access: trie_db::TrieAccess<'a, H::Out>) { unreachable!() 
 
-	fn trie_nodes_recorded_for_key(&self, _key: &[u8]) -> trie_db::RecordedForKey {
-		unimplemented!()
-	}
+}
+
+	fn trie_nodes_recorded_for_key(&self, _key: &[u8]) -> trie_db::RecordedForKey { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "std"))]
@@ -190,13 +190,13 @@ impl<H: Hasher> TrieRecorderProvider<H> for UnimplementedRecorderProvider<H> {
 	where
 		H: 'a;
 
-	fn drain_storage_proof(self) -> Option<StorageProof> {
-		unimplemented!()
-	}
+	fn drain_storage_proof(self) -> Option<StorageProof> { unreachable!() 
 
-	fn as_trie_recorder(&self, _storage_root: H::Out) -> Self::Recorder<'_> {
-		unimplemented!()
-	}
+}
+
+	fn as_trie_recorder(&self, _storage_root: H::Out) -> Self::Recorder<'_> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -241,9 +241,9 @@ where
 	H: Hasher,
 {
 	/// Create a new builder instance.
-	pub fn new_with_cache(storage: S, root: H::Out, cache: C) -> Self {
-		Self { storage, root, recorder: None, cache: Some(cache) }
-	}
+	pub fn new_with_cache(storage: S, root: H::Out, cache: C) -> Self { unreachable!() 
+
+}
 	/// Wrap the given [`TrieBackend`].
 	///
 	/// This can be used for example if all accesses to the trie should
@@ -261,9 +261,9 @@ where
 	}
 
 	/// Use the given optional `recorder` for the to be configured [`TrieBackend`].
-	pub fn with_optional_recorder(self, recorder: Option<R>) -> Self {
-		Self { recorder, ..self }
-	}
+	pub fn with_optional_recorder(self, recorder: Option<R>) -> Self { unreachable!() 
+
+}
 
 	/// Use the given `recorder` for the to be configured [`TrieBackend`].
 	pub fn with_recorder(self, recorder: R) -> Self {
@@ -281,14 +281,14 @@ where
 	}
 
 	/// Use the given `cache` for the to be configured [`TrieBackend`].
-	pub fn with_cache<LC>(self, cache: LC) -> TrieBackendBuilder<S, H, LC, R> {
-		TrieBackendBuilder {
-			cache: Some(cache),
-			root: self.root,
-			storage: self.storage,
-			recorder: self.recorder,
-		}
-	}
+	pub fn with_cache<LC>(self, cache: LC) -> TrieBackendBuilder<S, H, LC, R> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Build the configured [`TrieBackend`].
 	pub fn build(self) -> TrieBackend<S, H, C, R> {
@@ -334,8 +334,8 @@ fn access_cache<T, R>(cell: &CacheCell<T>, callback: impl FnOnce(&mut T) -> R) -
 }
 
 #[cfg(not(feature = "std"))]
-fn access_cache<T, R>(cell: &CacheCell<T>, callback: impl FnOnce(&mut T) -> R) -> R {
-	callback(&mut *cell.borrow_mut())
+fn access_cache<T, R>(cell: &CacheCell<T>, callback: impl FnOnce(&mut T) -> R) -> R { unreachable!() 
+
 }
 
 /// Patricia trie-based backend. Transaction type is an overlay of changes to commit.
@@ -364,29 +364,29 @@ where
 	}
 
 	/// Get backend essence reference.
-	pub fn essence(&self) -> &TrieBackendEssence<S, H, C, R> {
-		&self.essence
-	}
+	pub fn essence(&self) -> &TrieBackendEssence<S, H, C, R> { unreachable!() 
+
+}
 
 	/// Get backend storage reference.
-	pub fn backend_storage_mut(&mut self) -> &mut S {
-		self.essence.backend_storage_mut()
-	}
+	pub fn backend_storage_mut(&mut self) -> &mut S { unreachable!() 
+
+}
 
 	/// Get backend storage reference.
-	pub fn backend_storage(&self) -> &S {
-		self.essence.backend_storage()
-	}
+	pub fn backend_storage(&self) -> &S { unreachable!() 
+
+}
 
 	/// Set trie root.
-	pub fn set_root(&mut self, root: H::Out) {
-		self.essence.set_root(root)
-	}
+	pub fn set_root(&mut self, root: H::Out) { unreachable!() 
+
+}
 
 	/// Get trie root.
-	pub fn root(&self) -> &H::Out {
-		self.essence.root()
-	}
+	pub fn root(&self) -> &H::Out { unreachable!() 
+
+}
 
 	/// Consumes self and returns underlying storage.
 	pub fn into_storage(self) -> S {
@@ -404,9 +404,9 @@ where
 impl<S: TrieBackendStorage<H>, H: Hasher, C: TrieCacheProvider<H>, R: TrieRecorderProvider<H>>
 	core::fmt::Debug for TrieBackend<S, H, C, R>
 {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		write!(f, "TrieBackend")
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<
@@ -532,9 +532,9 @@ where
 
 	fn register_overlay_stats(&self, _stats: &crate::stats::StateMachineStats) {}
 
-	fn usage_info(&self) -> crate::UsageInfo {
-		crate::UsageInfo::empty()
-	}
+	fn usage_info(&self) -> crate::UsageInfo { unreachable!() 
+
+}
 
 	fn wipe(&self) -> Result<(), Self::Error> {
 		Ok(())
@@ -561,14 +561,14 @@ pub fn create_proof_check_backend<H>(
 where
 	H: Hasher,
 	H::Out: Codec,
-{
-	let db = proof.into_memory_db();
+{ unreachable!() 
 
-	if db.contains(&root, hash_db::EMPTY_PREFIX) {
-		Ok(TrieBackendBuilder::new(db, root).build())
-	} else {
-		Err(Box::new(crate::ExecutionError::InvalidProof))
-	}
+
+
+
+
+
+
 }
 
 #[cfg(test)]

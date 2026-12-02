@@ -20,9 +20,9 @@ mod sealed {
 
 impl<'a> KVs<'a> for &'a [(&'a str, Value<'a>)] {
     #[inline]
-    fn into_kvs(self) -> Option<&'a [(&'a str, Value<'a>)]> {
-        Some(self)
-    }
+    fn into_kvs(self) -> Option<&'a [(&'a str, Value<'a>)]> { unreachable!() 
+
+}
 }
 
 impl<'a> KVs<'a> for () {
@@ -47,9 +47,9 @@ impl Log for GlobalLogger {
         logger().log(record)
     }
 
-    fn flush(&self) {
-        logger().flush()
-    }
+    fn flush(&self) { unreachable!() 
+
+}
 }
 
 // Split from `log` to reduce generics and code size
@@ -119,32 +119,32 @@ mod kv_support {
     // This is so V itself can be ?Sized, while still letting us
     // erase it to some dyn Trait (because &T is sized)
 
-    pub fn capture_to_value<'a, V: kv::ToValue + ?Sized>(v: &'a &'a V) -> Value<'a> {
-        v.to_value()
-    }
+    pub fn capture_to_value<'a, V: kv::ToValue + ?Sized>(v: &'a &'a V) -> Value<'a> { unreachable!() 
 
-    pub fn capture_debug<'a, V: core::fmt::Debug + ?Sized>(v: &'a &'a V) -> Value<'a> {
-        Value::from_debug(v)
-    }
+}
 
-    pub fn capture_display<'a, V: core::fmt::Display + ?Sized>(v: &'a &'a V) -> Value<'a> {
-        Value::from_display(v)
-    }
+    pub fn capture_debug<'a, V: core::fmt::Debug + ?Sized>(v: &'a &'a V) -> Value<'a> { unreachable!() 
+
+}
+
+    pub fn capture_display<'a, V: core::fmt::Display + ?Sized>(v: &'a &'a V) -> Value<'a> { unreachable!() 
+
+}
 
     #[cfg(feature = "kv_std")]
-    pub fn capture_error<'a>(v: &'a (dyn std::error::Error + 'static)) -> Value<'a> {
-        Value::from_dyn_error(v)
-    }
+    pub fn capture_error<'a>(v: &'a (dyn std::error::Error + 'static)) -> Value<'a> { unreachable!() 
+
+}
 
     #[cfg(feature = "kv_sval")]
-    pub fn capture_sval<'a, V: sval::Value + ?Sized>(v: &'a &'a V) -> Value<'a> {
-        Value::from_sval(v)
-    }
+    pub fn capture_sval<'a, V: sval::Value + ?Sized>(v: &'a &'a V) -> Value<'a> { unreachable!() 
+
+}
 
     #[cfg(feature = "kv_serde")]
-    pub fn capture_serde<'a, V: serde_core::Serialize + ?Sized>(v: &'a &'a V) -> Value<'a> {
-        Value::from_serde(v)
-    }
+    pub fn capture_serde<'a, V: serde_core::Serialize + ?Sized>(v: &'a &'a V) -> Value<'a> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "kv")]

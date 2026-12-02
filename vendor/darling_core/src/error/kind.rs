@@ -162,26 +162,26 @@ impl ErrorUnknownValue {
         }
     }
 
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    /// Add more alternate values to the error, updating the `did_you_mean` suggestion
+    /// if a closer match to the unknown value is found.
+    pub fn add_alts<'a, T, I>(&mut self, alternates: I)
+    where
+        T: AsRef<str> + 'a,
+        I: IntoIterator<Item = &'a T>,
+    {
+        let alts = alternates.into_iter().collect::<Vec<_>>();
+        self.alts
+            .extend(alts.iter().map(|s| s.as_ref().to_string()));
+        if let Some(bna) = did_you_mean(&self.value, alts) {
+            if let Some(current) = &self.did_you_mean {
+                if bna.0 > current.0 {
+                    self.did_you_mean = Some(bna);
+                }
+            } else {
+                self.did_you_mean = Some(bna);
+            }
+        }
+    }
 
     #[cfg(feature = "diagnostics")]
     pub fn into_diagnostic(self, span: Option<::proc_macro2::Span>) -> ::proc_macro::Diagnostic { unreachable!() 

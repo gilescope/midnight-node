@@ -164,9 +164,9 @@ impl DenseBits {
     }
 
     /// coverts a number represented in bits to a field element
-    pub(super) fn to_field<F: PrimeField>(&self) -> F {
-        self.0.to_field()
-    }
+    pub(super) fn to_field<F: PrimeField>(&self) -> F { unreachable!() 
+
+}
 
     /// Creates a spread representation of a value
     pub(super) fn spread(&self) -> SpreadBits {

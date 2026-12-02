@@ -48,52 +48,52 @@ where
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 	where
 		D: Deserializer<'de>,
-	{
-		// Create a visitor to visit each element in the sequence
-		struct BTreeSetVisitor<T, S>(PhantomData<(T, S)>);
+	{ unreachable!() 
 
-		impl<'de, T, S> Visitor<'de> for BTreeSetVisitor<T, S>
-		where
-			T: Ord + Deserialize<'de>,
-			S: Get<u32> + Clone,
-		{
-			type Value = BTreeSet<T>;
 
-			fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-				formatter.write_str("a sequence")
-			}
 
-			fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-			where
-				A: SeqAccess<'de>,
-			{
-				let size = seq.size_hint().unwrap_or(0);
-				let max = match usize::try_from(S::get()) {
-					Ok(n) => n,
-					Err(_) => return Err(A::Error::custom("can't convert to usize")),
-				};
-				if size > max {
-					Err(A::Error::custom("out of bounds"))
-				} else {
-					let mut values = BTreeSet::new();
 
-					while let Some(value) = seq.next_element()? {
-						if values.len() >= max {
-							return Err(A::Error::custom("out of bounds"));
-						}
-						values.insert(value);
-					}
 
-					Ok(values)
-				}
-			}
-		}
 
-		let visitor: BTreeSetVisitor<T, S> = BTreeSetVisitor(PhantomData);
-		deserializer
-			.deserialize_seq(visitor)
-			.map(|v| BoundedBTreeSet::<T, S>::try_from(v).map_err(|_| Error::custom("out of bounds")))?
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S> BoundedBTreeSet<T, S>
@@ -112,9 +112,9 @@ where
 	S: Get<u32>,
 {
 	/// Create `Self` from `t` without any checks.
-	fn unchecked_from(t: BTreeSet<T>) -> Self {
-		Self(t, Default::default())
-	}
+	fn unchecked_from(t: BTreeSet<T>) -> Self { unreachable!() 
+
+}
 
 	/// Create a new `BoundedBTreeSet`.
 	///
@@ -127,10 +127,10 @@ where
 	///
 	/// This is useful when a mutating API of the inner type is desired, and closure-based mutation
 	/// such as provided by [`try_mutate`][Self::try_mutate] is inconvenient.
-	pub fn into_inner(self) -> BTreeSet<T> {
-		debug_assert!(self.0.len() <= Self::bound());
-		self.0
-	}
+	pub fn into_inner(self) -> BTreeSet<T> { unreachable!() 
+
+
+}
 
 	/// Consumes self and mutates self via the given `mutate` function.
 	///
@@ -139,15 +139,15 @@ where
 	///
 	/// This is essentially a *consuming* shorthand [`Self::into_inner`] -> `...` ->
 	/// [`Self::try_from`].
-	pub fn try_mutate(mut self, mut mutate: impl FnMut(&mut BTreeSet<T>)) -> Option<Self> {
-		mutate(&mut self.0);
-		(self.0.len() <= Self::bound()).then(move || self)
-	}
+	pub fn try_mutate(mut self, mut mutate: impl FnMut(&mut BTreeSet<T>)) -> Option<Self> { unreachable!() 
+
+
+}
 
 	/// Clears the set, removing all elements.
-	pub fn clear(&mut self) {
-		self.0.clear()
-	}
+	pub fn clear(&mut self) { unreachable!() 
+
+}
 
 	/// Exactly the same semantics as [`BTreeSet::insert`], but returns an `Err` (and is a noop) if
 	/// the new length of the set exceeds `S`.
@@ -181,14 +181,14 @@ where
 	where
 		T: Borrow<Q> + Ord,
 		Q: Ord + ?Sized,
-	{
-		self.0.take(value)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Returns true if this set is full.
-	pub fn is_full(&self) -> bool {
-		self.len() >= Self::bound()
-	}
+	pub fn is_full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, S> Default for BoundedBTreeSet<T, S>
@@ -196,18 +196,18 @@ where
 	T: Ord,
 	S: Get<u32>,
 {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, S> Clone for BoundedBTreeSet<T, S>
 where
 	BTreeSet<T>: Clone,
 {
-	fn clone(&self) -> Self {
-		BoundedBTreeSet(self.0.clone(), PhantomData)
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, S> core::fmt::Debug for BoundedBTreeSet<T, S>
@@ -215,18 +215,18 @@ where
 	BTreeSet<T>: core::fmt::Debug,
 	S: Get<u32>,
 {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		f.debug_tuple("BoundedBTreeSet").field(&self.0).field(&Self::bound()).finish()
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 // Custom implementation of `Hash` since deriving it would require all generic bounds to also
 // implement it.
 #[cfg(feature = "std")]
 impl<T: std::hash::Hash, S> std::hash::Hash for BoundedBTreeSet<T, S> {
-	fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-		self.0.hash(state);
-	}
+	fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T, S1, S2> PartialEq<BoundedBTreeSet<T, S1>> for BoundedBTreeSet<T, S2>
@@ -235,9 +235,9 @@ where
 	S1: Get<u32>,
 	S2: Get<u32>,
 {
-	fn eq(&self, other: &BoundedBTreeSet<T, S1>) -> bool {
-		S1::get() == S2::get() && self.0 == other.0
-	}
+	fn eq(&self, other: &BoundedBTreeSet<T, S1>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, S> Eq for BoundedBTreeSet<T, S>
@@ -252,9 +252,9 @@ where
 	BTreeSet<T>: PartialEq,
 	S: Get<u32>,
 {
-	fn eq(&self, other: &BTreeSet<T>) -> bool {
-		self.0 == *other
-	}
+	fn eq(&self, other: &BTreeSet<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, S> PartialOrd for BoundedBTreeSet<T, S>
@@ -262,9 +262,9 @@ where
 	BTreeSet<T>: PartialOrd,
 	S: Get<u32>,
 {
-	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-		self.0.partial_cmp(&other.0)
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T, S> Ord for BoundedBTreeSet<T, S>
@@ -272,27 +272,27 @@ where
 	BTreeSet<T>: Ord,
 	S: Get<u32>,
 {
-	fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-		self.0.cmp(&other.0)
-	}
+	fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<T, S> IntoIterator for BoundedBTreeSet<T, S> {
 	type Item = T;
 	type IntoIter = alloc::collections::btree_set::IntoIter<T>;
 
-	fn into_iter(self) -> Self::IntoIter {
-		self.0.into_iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T, S> IntoIterator for &'a BoundedBTreeSet<T, S> {
 	type Item = &'a T;
 	type IntoIter = alloc::collections::btree_set::Iter<'a, T>;
 
-	fn into_iter(self) -> Self::IntoIter {
-		self.0.iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T, S> Deref for BoundedBTreeSet<T, S>
@@ -310,18 +310,18 @@ impl<T, S> AsRef<BTreeSet<T>> for BoundedBTreeSet<T, S>
 where
 	T: Ord,
 {
-	fn as_ref(&self) -> &BTreeSet<T> {
-		&self.0
-	}
+	fn as_ref(&self) -> &BTreeSet<T> { unreachable!() 
+
+}
 }
 
 impl<T, S> From<BoundedBTreeSet<T, S>> for BTreeSet<T>
 where
 	T: Ord,
 {
-	fn from(set: BoundedBTreeSet<T, S>) -> Self {
-		set.0
-	}
+	fn from(set: BoundedBTreeSet<T, S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, S> TryFrom<BTreeSet<T>> for BoundedBTreeSet<T, S>
@@ -331,11 +331,11 @@ where
 {
 	type Error = ();
 
-	fn try_from(value: BTreeSet<T>) -> Result<Self, Self::Error> {
-		(value.len() <= Self::bound())
-			.then(move || BoundedBTreeSet(value, PhantomData))
-			.ok_or(())
-	}
+	fn try_from(value: BTreeSet<T>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<I, T, Bound> TryCollect<BoundedBTreeSet<T, Bound>> for I
@@ -346,13 +346,13 @@ where
 {
 	type Error = &'static str;
 
-	fn try_collect(self) -> Result<BoundedBTreeSet<T, Bound>, Self::Error> {
-		if self.len() > Bound::get() as usize {
-			Err("iterator length too big")
-		} else {
-			Ok(BoundedBTreeSet::<T, Bound>::unchecked_from(self.collect::<BTreeSet<T>>()))
-		}
-	}
+	fn try_collect(self) -> Result<BoundedBTreeSet<T, Bound>, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "scale-codec", feature = "jam-codec"))]

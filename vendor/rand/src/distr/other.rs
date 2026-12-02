@@ -103,105 +103,105 @@ pub struct Alphabetic;
 
 impl Distribution<char> for StandardUniform {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> char {
-        // A valid `char` is either in the interval `[0, 0xD800)` or
-        // `(0xDFFF, 0x11_0000)`. All `char`s must therefore be in
-        // `[0, 0x11_0000)` but not in the "gap" `[0xD800, 0xDFFF]` which is
-        // reserved for surrogates. This is the size of that gap.
-        const GAP_SIZE: u32 = 0xDFFF - 0xD800 + 1;
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> char { unreachable!() 
 
-        // Uniform::new(0, 0x11_0000 - GAP_SIZE) can also be used, but it
-        // seemed slower.
-        let range = Uniform::new(GAP_SIZE, 0x11_0000).unwrap();
 
-        let mut n = range.sample(rng);
-        if n <= 0xDFFF {
-            n -= GAP_SIZE;
-        }
-        // SAFETY: We ensure above that `n` represents a `char`.
-        unsafe { char::from_u32_unchecked(n) }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl SampleString for StandardUniform {
-    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, s: &mut String, len: usize) {
-        // A char is encoded with at most four bytes, thus this reservation is
-        // guaranteed to be sufficient. We do not shrink_to_fit afterwards so
-        // that repeated usage on the same `String` buffer does not reallocate.
-        s.reserve(4 * len);
-        s.extend(Distribution::<char>::sample_iter(self, rng).take(len));
-    }
+    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, s: &mut String, len: usize) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Distribution<u8> for Alphanumeric {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u8 {
-        const RANGE: u32 = 26 + 26 + 10;
-        const GEN_ASCII_STR_CHARSET: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ\
-                abcdefghijklmnopqrstuvwxyz\
-                0123456789";
-        // We can pick from 62 characters. This is so close to a power of 2, 64,
-        // that we can do better than `Uniform`. Use a simple bitshift and
-        // rejection sampling. We do not use a bitmask, because for small RNGs
-        // the most significant bits are usually of higher quality.
-        loop {
-            let var = rng.next_u32() >> (32 - 6);
-            if var < RANGE {
-                return GEN_ASCII_STR_CHARSET[var as usize];
-            }
-        }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Distribution<u8> for Alphabetic {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u8 {
-        const RANGE: u8 = 26 + 26;
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u8 { unreachable!() 
 
-        let offset = rng.random_range(0..RANGE) + b'A';
 
-        // Account for upper-cases
-        offset + (offset > b'Z') as u8 * (b'a' - b'Z' - 1)
-    }
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl SampleString for Alphanumeric {
-    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, string: &mut String, len: usize) {
-        // SAFETY: `self` only samples alphanumeric characters, which are valid UTF-8.
-        unsafe {
-            let v = string.as_mut_vec();
-            v.extend(
-                self.sample_iter(rng)
-                    .take(len)
-                    .inspect(|b| debug_assert!(b.is_ascii_alphanumeric())),
-            );
-        }
-    }
+    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, string: &mut String, len: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl SampleString for Alphabetic {
-    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, string: &mut String, len: usize) {
-        // SAFETY: With this distribution we guarantee that we're working with valid ASCII
-        // characters.
-        // See [#1590](https://github.com/rust-random/rand/issues/1590).
-        unsafe {
-            let v = string.as_mut_vec();
-            v.reserve_exact(len);
-            v.extend(self.sample_iter(rng).take(len));
-        }
-    }
+    fn append_string<R: Rng + ?Sized>(&self, rng: &mut R, string: &mut String, len: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Distribution<bool> for StandardUniform {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> bool {
-        // We can compare against an arbitrary bit of an u32 to get a bool.
-        // Because the least significant bits of a lower quality RNG can have
-        // simple patterns, we compare against the most significant bit. This is
-        // easiest done using a sign test.
-        (rng.next_u32() as i32) < 0
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Note that on some hardware like x86/64 mask operations like [`_mm_blendv_epi8`]
@@ -238,12 +238,12 @@ where
     Simd<T, LANES>: SimdPartialOrd<Mask = Mask<T, LANES>>,
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Mask<T, LANES> {
-        // `MaskElement` must be a signed integer, so this is equivalent
-        // to the scalar `i32 < 0` method
-        let var = rng.random::<Simd<T, LANES>>();
-        var.simd_lt(Simd::default())
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Mask<T, LANES> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Implement `Distribution<(A, B, C, ...)> for StandardUniform`, using the list of
@@ -296,9 +296,9 @@ where
     StandardUniform: Distribution<T>,
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> [T; N] {
-        array::from_fn(|_| rng.random())
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> [T; N] { unreachable!() 
+
+}
 }
 
 impl<T> Distribution<Wrapping<T>> for StandardUniform
@@ -306,9 +306,9 @@ where
     StandardUniform: Distribution<T>,
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Wrapping<T> {
-        Wrapping(rng.random())
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Wrapping<T> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

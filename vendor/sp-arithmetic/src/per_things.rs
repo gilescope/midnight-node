@@ -158,14 +158,14 @@ pub trait PerThing:
 	const ACCURACY: Self::Inner;
 
 	/// Equivalent to `Self::from_parts(0)`.
-	fn zero() -> Self {
-		Self::from_parts(Self::Inner::zero())
-	}
+	fn zero() -> Self { unreachable!() 
+
+}
 
 	/// Return `true` if this is nothing.
-	fn is_zero(&self) -> bool {
-		self.deconstruct() == Self::Inner::zero()
-	}
+	fn is_zero(&self) -> bool { unreachable!() 
+
+}
 
 	/// Equivalent to `Self::from_parts(Self::ACCURACY)`.
 	fn one() -> Self {
@@ -173,68 +173,68 @@ pub trait PerThing:
 	}
 
 	/// Return `true` if this is one.
-	fn is_one(&self) -> bool {
-		self.deconstruct() == Self::ACCURACY
-	}
+	fn is_one(&self) -> bool { unreachable!() 
+
+}
 
 	/// Return the next lower value to `self` or `self` if it is already zero.
 	#[must_use]
-	fn less_epsilon(self) -> Self {
-		if self.is_zero() {
-			return self;
-		}
-		Self::from_parts(self.deconstruct() - One::one())
-	}
+	fn less_epsilon(self) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Return the next lower value to `self` or an error with the same value if `self` is already
 	/// zero.
-	fn try_less_epsilon(self) -> Result<Self, Self> {
-		if self.is_zero() {
-			return Err(self);
-		}
-		Ok(Self::from_parts(self.deconstruct() - One::one()))
-	}
+	fn try_less_epsilon(self) -> Result<Self, Self> { unreachable!() 
+
+
+
+
+}
 
 	/// Return the next higher value to `self` or `self` if it is already one.
 	#[must_use]
-	fn plus_epsilon(self) -> Self {
-		if self.is_one() {
-			return self;
-		}
-		Self::from_parts(self.deconstruct() + One::one())
-	}
+	fn plus_epsilon(self) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Return the next higher value to `self` or an error with the same value if `self` is already
 	/// one.
-	fn try_plus_epsilon(self) -> Result<Self, Self> {
-		if self.is_one() {
-			return Err(self);
-		}
-		Ok(Self::from_parts(self.deconstruct() + One::one()))
-	}
+	fn try_plus_epsilon(self) -> Result<Self, Self> { unreachable!() 
+
+
+
+
+}
 
 	/// Build this type from a percent. Equivalent to `Self::from_parts(x * Self::ACCURACY / 100)`
 	/// but more accurate and can cope with potential type overflows.
 	#[must_use]
-	fn from_percent(x: Self::Inner) -> Self {
-		let a: Self::Inner = x.min(100.into());
-		let b: Self::Inner = 100.into();
-		Self::from_rational::<Self::Inner>(a, b)
-	}
+	fn from_percent(x: Self::Inner) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Return the product of multiplication of this value by itself.
 	#[must_use]
-	fn square(self) -> Self {
-		let p = Self::Upper::from(self.deconstruct());
-		let q = Self::Upper::from(Self::ACCURACY);
-		Self::from_rational::<Self::Upper>(p * p, q * q)
-	}
+	fn square(self) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Return the part left when `self` is saturating-subtracted from `Self::one()`.
 	#[must_use]
-	fn left_from_one(self) -> Self {
-		Self::one().saturating_sub(self)
-	}
+	fn left_from_one(self) -> Self { unreachable!() 
+
+}
 
 	/// Multiplication that always rounds down to a whole number. The standard `Mul` rounds to the
 	/// nearest whole number.
@@ -280,9 +280,9 @@ pub trait PerThing:
 	where
 		N: MultiplyArg + UniqueSaturatedInto<Self::Inner>,
 		Self::Inner: Into<N>,
-	{
-		overflow_prune_mul::<N, Self>(b, self.deconstruct(), Rounding::Up)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Saturating multiplication by the reciprocal of `self`.	The result is rounded to the
 	/// nearest whole number and saturates at the numeric bounds instead of overflowing.
@@ -298,9 +298,9 @@ pub trait PerThing:
 	where
 		N: ReciprocalArg + UniqueSaturatedInto<Self::Inner>,
 		Self::Inner: Into<N>,
-	{
-		saturating_reciprocal_mul::<N, Self>(b, self.deconstruct(), Rounding::NearestPrefUp)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Saturating multiplication by the reciprocal of `self`.	The result is rounded down to the
 	/// nearest whole number and saturates at the numeric bounds instead of overflowing.
@@ -319,9 +319,9 @@ pub trait PerThing:
 	where
 		N: ReciprocalArg + UniqueSaturatedInto<Self::Inner>,
 		Self::Inner: Into<N>,
-	{
-		saturating_reciprocal_mul::<N, Self>(b, self.deconstruct(), Rounding::Down)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Saturating multiplication by the reciprocal of `self`.	The result is rounded up to the
 	/// nearest whole number and saturates at the numeric bounds instead of overflowing.
@@ -340,9 +340,9 @@ pub trait PerThing:
 	where
 		N: ReciprocalArg + UniqueSaturatedInto<Self::Inner>,
 		Self::Inner: Into<N>,
-	{
-		saturating_reciprocal_mul::<N, Self>(b, self.deconstruct(), Rounding::Up)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Consume self and return the number of parts per thing.
 	fn deconstruct(self) -> Self::Inner;
@@ -359,9 +359,9 @@ pub trait PerThing:
 	/// Same as `Self::from_float`.
 	#[deprecated = "Use from_float instead"]
 	#[cfg(feature = "std")]
-	fn from_fraction(x: f64) -> Self {
-		Self::from_float(x)
-	}
+	fn from_fraction(x: f64) -> Self { unreachable!() 
+
+}
 
 	/// Approximate the fraction `p/q` into a per-thing fraction. This will never overflow.
 	///
@@ -455,9 +455,9 @@ pub trait PerThing:
 	where
 		N: RationalArg + TryInto<Self::Inner> + TryInto<Self::Upper>,
 		Self::Inner: Into<N>,
-	{
-		Self::from_rational(p, q)
-	}
+	{ unreachable!() 
+
+}
 }
 
 /// The rounding method to use for unsigned quantities.
@@ -526,10 +526,10 @@ where
 		+ Unsigned,
 	P: PerThing,
 	P::Inner: Into<N>,
-{
-	let maximum: N = P::ACCURACY.into();
-	let c = rational_mul_correction::<N, P>(x.clone(), P::ACCURACY, part, rounding);
-	(x / part.into()).saturating_mul(maximum).saturating_add(c)
+{ unreachable!() 
+
+
+
 }
 
 /// Overflow-prune multiplication. Accurately multiply a value by `self` without overflowing.

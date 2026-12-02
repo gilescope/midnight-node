@@ -139,9 +139,9 @@ pub trait UnicodeNormalization<I: Iterator<Item = char>> {
 
 impl<'a> UnicodeNormalization<Chars<'a>> for &'a str {
     #[inline]
-    fn nfd(self) -> Decompositions<Chars<'a>> {
-        decompose::new_canonical(self.chars())
-    }
+    fn nfd(self) -> Decompositions<Chars<'a>> { unreachable!() 
+
+}
 
     #[inline]
     fn nfkd(self) -> Decompositions<Chars<'a>> {
@@ -149,69 +149,69 @@ impl<'a> UnicodeNormalization<Chars<'a>> for &'a str {
     }
 
     #[inline]
-    fn nfc(self) -> Recompositions<Chars<'a>> {
-        recompose::new_canonical(self.chars())
-    }
+    fn nfc(self) -> Recompositions<Chars<'a>> { unreachable!() 
+
+}
 
     #[inline]
-    fn nfkc(self) -> Recompositions<Chars<'a>> {
-        recompose::new_compatible(self.chars())
-    }
+    fn nfkc(self) -> Recompositions<Chars<'a>> { unreachable!() 
+
+}
 
     #[inline]
-    fn cjk_compat_variants(self) -> Replacements<Chars<'a>> {
-        replace::new_cjk_compat_variants(self.chars())
-    }
+    fn cjk_compat_variants(self) -> Replacements<Chars<'a>> { unreachable!() 
+
+}
 
     #[inline]
-    fn stream_safe(self) -> StreamSafe<Chars<'a>> {
-        StreamSafe::new(self.chars())
-    }
+    fn stream_safe(self) -> StreamSafe<Chars<'a>> { unreachable!() 
+
+}
 }
 
 
 impl UnicodeNormalization<option::IntoIter<char>> for char {
     #[inline]
-    fn nfd(self) -> Decompositions<option::IntoIter<char>> {
-        decompose::new_canonical(Some(self).into_iter())
-    }
+    fn nfd(self) -> Decompositions<option::IntoIter<char>> { unreachable!() 
+
+}
 
     #[inline]
-    fn nfkd(self) -> Decompositions<option::IntoIter<char>> {
-        decompose::new_compatible(Some(self).into_iter())
-    }
+    fn nfkd(self) -> Decompositions<option::IntoIter<char>> { unreachable!() 
+
+}
 
     #[inline]
-    fn nfc(self) -> Recompositions<option::IntoIter<char>> {
-        recompose::new_canonical(Some(self).into_iter())
-    }
+    fn nfc(self) -> Recompositions<option::IntoIter<char>> { unreachable!() 
+
+}
 
     #[inline]
-    fn nfkc(self) -> Recompositions<option::IntoIter<char>> {
-        recompose::new_compatible(Some(self).into_iter())
-    }
+    fn nfkc(self) -> Recompositions<option::IntoIter<char>> { unreachable!() 
+
+}
 
     #[inline]
-    fn cjk_compat_variants(self) -> Replacements<option::IntoIter<char>> {
-        replace::new_cjk_compat_variants(Some(self).into_iter())
-    }
+    fn cjk_compat_variants(self) -> Replacements<option::IntoIter<char>> { unreachable!() 
+
+}
 
     #[inline]
-    fn stream_safe(self) -> StreamSafe<option::IntoIter<char>> {
-        StreamSafe::new(Some(self).into_iter())
-    }
+    fn stream_safe(self) -> StreamSafe<option::IntoIter<char>> { unreachable!() 
+
+}
 }
 
 impl<I: Iterator<Item = char>> UnicodeNormalization<I> for I {
     #[inline]
-    fn nfd(self) -> Decompositions<I> {
-        decompose::new_canonical(self)
-    }
+    fn nfd(self) -> Decompositions<I> { unreachable!() 
+
+}
 
     #[inline]
-    fn nfkd(self) -> Decompositions<I> {
-        decompose::new_compatible(self)
-    }
+    fn nfkd(self) -> Decompositions<I> { unreachable!() 
+
+}
 
     #[inline]
     fn nfc(self) -> Recompositions<I> {
@@ -224,12 +224,12 @@ impl<I: Iterator<Item = char>> UnicodeNormalization<I> for I {
     }
 
     #[inline]
-    fn cjk_compat_variants(self) -> Replacements<I> {
-        replace::new_cjk_compat_variants(self)
-    }
+    fn cjk_compat_variants(self) -> Replacements<I> { unreachable!() 
+
+}
 
     #[inline]
-    fn stream_safe(self) -> StreamSafe<I> {
-        StreamSafe::new(self)
-    }
+    fn stream_safe(self) -> StreamSafe<I> { unreachable!() 
+
+}
 }

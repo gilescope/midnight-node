@@ -36,21 +36,21 @@ impl<T: WasmModuleResources> FuncToValidate<T> {
     ///
     /// If a `FuncToValidate` was created with an invalid `ty` index then this
     /// function will panic.
-    pub fn into_validator(self, allocs: FuncValidatorAllocations) -> FuncValidator<T> {
-        let FuncToValidate {
-            resources,
-            index,
-            ty,
-            features,
-        } = self;
-        let validator =
-            OperatorValidator::new_func(ty, 0, &features, &resources, allocs.0).unwrap();
-        FuncValidator {
-            validator,
-            resources,
-            index,
-        }
-    }
+    pub fn into_validator(self, allocs: FuncValidatorAllocations) -> FuncValidator<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Validation context for a WebAssembly function.
@@ -64,39 +64,39 @@ pub struct FuncValidator<T> {
 }
 
 impl<T: WasmModuleResources> ModuleArity for FuncValidator<T> {
-    fn sub_type_at(&self, type_idx: u32) -> Option<&crate::SubType> {
-        self.resources.sub_type_at(type_idx)
-    }
+    fn sub_type_at(&self, type_idx: u32) -> Option<&crate::SubType> { unreachable!() 
 
-    fn tag_type_arity(&self, at: u32) -> Option<(u32, u32)> {
-        let ty = self.resources.tag_at(at)?;
-        Some((
-            u32::try_from(ty.params().len()).unwrap(),
-            u32::try_from(ty.results().len()).unwrap(),
-        ))
-    }
+}
 
-    fn type_index_of_function(&self, func_idx: u32) -> Option<u32> {
-        self.resources.type_index_of_function(func_idx)
-    }
+    fn tag_type_arity(&self, at: u32) -> Option<(u32, u32)> { unreachable!() 
 
-    fn func_type_of_cont_type(&self, cont_ty: &crate::ContType) -> Option<&crate::FuncType> {
-        let id = cont_ty.0.as_core_type_id()?;
-        Some(self.resources.sub_type_at_id(id).unwrap_func())
-    }
 
-    fn sub_type_of_ref_type(&self, rt: &crate::RefType) -> Option<&crate::SubType> {
-        let id = rt.type_index()?.as_core_type_id()?;
-        Some(self.resources.sub_type_at_id(id))
-    }
 
-    fn control_stack_height(&self) -> u32 {
-        u32::try_from(self.validator.control_stack_height()).unwrap()
-    }
 
-    fn label_block(&self, depth: u32) -> Option<(crate::BlockType, crate::FrameKind)> {
-        self.validator.jump(depth)
-    }
+
+}
+
+    fn type_index_of_function(&self, func_idx: u32) -> Option<u32> { unreachable!() 
+
+}
+
+    fn func_type_of_cont_type(&self, cont_ty: &crate::ContType) -> Option<&crate::FuncType> { unreachable!() 
+
+
+}
+
+    fn sub_type_of_ref_type(&self, rt: &crate::RefType) -> Option<&crate::SubType> { unreachable!() 
+
+
+}
+
+    fn control_stack_height(&self) -> u32 { unreachable!() 
+
+}
+
+    fn label_block(&self, depth: u32) -> Option<(crate::BlockType, crate::FrameKind)> { unreachable!() 
+
+}
 }
 
 /// External handle to the internal allocations used during function validation.
@@ -187,10 +187,10 @@ impl<T: WasmModuleResources> FuncValidator<T> {
     ///
     /// This should be used if the application is already reading local
     /// definitions and there's no need to re-parse the function again.
-    pub fn define_locals(&mut self, offset: usize, count: u32, ty: ValType) -> Result<()> {
-        self.validator
-            .define_locals(offset, count, ty, &self.resources)
-    }
+    pub fn define_locals(&mut self, offset: usize, count: u32, ty: ValType) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Validates the next operator in a function.
     ///
@@ -198,9 +198,9 @@ impl<T: WasmModuleResources> FuncValidator<T> {
     /// WebAssembly function. Each operator's offset in the original binary and
     /// the operator itself are passed to this function to provide more useful
     /// error messages.
-    pub fn op(&mut self, offset: usize, operator: &Operator<'_>) -> Result<()> {
-        self.visitor(offset).visit_operator(operator)
-    }
+    pub fn op(&mut self, offset: usize, operator: &Operator<'_>) -> Result<()> { unreachable!() 
+
+}
 
     /// Get the operator visitor for the next operator in the function.
     ///
@@ -240,14 +240,14 @@ impl<T: WasmModuleResources> FuncValidator<T> {
     }
 
     /// Returns the Wasm features enabled for this validator.
-    pub fn features(&self) -> &WasmFeatures {
-        &self.validator.features
-    }
+    pub fn features(&self) -> &WasmFeatures { unreachable!() 
+
+}
 
     /// Returns the underlying module resources that this validator is using.
-    pub fn resources(&self) -> &T {
-        &self.resources
-    }
+    pub fn resources(&self) -> &T { unreachable!() 
+
+}
 
     /// The index of the function within the module's function index space that
     /// is being validated.
@@ -283,9 +283,9 @@ impl<T: WasmModuleResources> FuncValidator<T> {
     /// # Note
     ///
     /// A `depth` of 0 will refer to the last operand on the stack.
-    pub fn get_operand_type(&self, depth: usize) -> Option<Option<ValType>> {
-        self.validator.peek_operand_at(depth)
-    }
+    pub fn get_operand_type(&self, depth: usize) -> Option<Option<ValType>> { unreachable!() 
+
+}
 
     /// Returns the number of frames on the control flow stack.
     ///

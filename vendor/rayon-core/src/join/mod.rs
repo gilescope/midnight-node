@@ -96,13 +96,13 @@ where
     B: FnOnce() -> RB + Send,
     RA: Send,
     RB: Send,
-{
-    #[inline]
-    fn call<R>(f: impl FnOnce() -> R) -> impl FnOnce(FnContext) -> R {
-        move |_| f()
-    }
+{ unreachable!() 
 
-    join_context(call(oper_a), call(oper_b))
+
+
+
+
+
 }
 
 /// Identical to `join`, except that the closures have a parameter

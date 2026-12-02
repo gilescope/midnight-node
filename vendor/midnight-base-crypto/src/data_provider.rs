@@ -216,137 +216,137 @@ impl MidnightDataProvider {
         fetch_mode: FetchMode,
         output_mode: OutputMode,
         expected_data: Vec<(&'static str, [u8; 32], &'static str)>,
-    ) -> io::Result<Self> {
-        Ok(Self {
-            fetch_mode,
-            base_url: BASE_URL.clone(),
-            output_mode,
-            expected_data,
-            dir: env::var_os("MIDNIGHT_PP")
-                .map(PathBuf::from)
-                .or_else(|| {
-                    env::var_os("XDG_CACHE_HOME")
-                        .map(|p| PathBuf::from(p).join("midnight").join("zk-params"))
-                })
-                .or_else(|| {
-                    env::var_os("HOME").map(|p| {
-                        PathBuf::from(p)
-                            .join(".cache")
-                            .join("midnight")
-                            .join("zk-params")
-                    })
-                })
-                .ok_or_else(|| {
-                    io::Error::new(
-                        io::ErrorKind::NotFound,
-                        "Could not determine $HOME, $XDG_CACHE_HOME, or $MIDNIGHT_PP",
-                    )
-                })?,
-        })
-    }
+    ) -> io::Result<Self> { unreachable!() 
 
-    fn expected_hash(&self, name: &str) -> io::Result<[u8; 32]> {
-        Ok(EXPECTED_DATA
-            .iter()
-            .chain(self.expected_data.iter())
-            .find(|(n, ..)| *n == name)
-            .ok_or_else(|| {
-                io::Error::new(
-                    io::ErrorKind::InvalidInput,
-                    format!(
-                        "artifact '{name}' is not a known managed artifact by the proof data cache."
-                    ),
-                )
-            })?
-            .1)
-    }
 
-    fn description(&self, name: &str) -> io::Result<&'static str> {
-        Ok(EXPECTED_DATA
-            .iter()
-            .chain(self.expected_data.iter())
-            .find(|(n, ..)| *n == name)
-            .ok_or_else(|| {
-                io::Error::new(
-                    io::ErrorKind::InvalidInput,
-                    format!(
-                        "artifact '{name}' is not a known managed artifact by the proof data cache."
-                    ),
-                )
-            })?
-            .2)
-    }
 
-    fn get_local(&self, name: &str) -> io::Result<Option<BufReader<File>>> {
-        let path = self.dir.join(name);
-        let expected_hash = self.expected_hash(name)?;
-        if !std::fs::exists(&path)? {
-            return Ok(None);
-        }
-        let mut file = BufReader::new(File::open(&path)?);
-        let mut hasher = Sha256::new();
-        let mut buf = [0u8; 1 << 20];
-        loop {
-            let read = file.read(&mut buf)?;
-            if read == 0 {
-                break;
-            }
-            hasher.update(&buf[..read]);
-        }
-        let actual_hash = <[u8; 32]>::from(hasher.finalize());
-        if actual_hash != expected_hash {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidData,
-                format!(
-                    "Hash mismatch in data stored at {}. Found hash {}, but expected {}. Please try removing this file to force a re-fetch. If that does not work, you may be subject to an attack.",
-                    path.display(),
-                    const_hex::encode(actual_hash),
-                    const_hex::encode(expected_hash)
-                ),
-            ));
-        }
-        file.seek(io::SeekFrom::Start(0))?;
-        Ok(Some(file))
-    }
 
-    async fn get_or_fetch(&self, name: &str) -> io::Result<BufReader<File>> {
-        if let Some(data) = self.get_local(name)? {
-            return Ok(data);
-        };
-        let expected_hash = self.expected_hash(name)?;
-        let path = self.dir.join(name);
-        let parent = path.parent().ok_or_else(|| {
-            io::Error::new(
-                io::ErrorKind::NotFound,
-                format!("parent of path file {name} should exist."),
-            )
-        })?;
-        std::fs::create_dir_all(parent)?;
-        let mut file = atomic_write_file::OpenOptions::new()
-            .read(true)
-            .open(&path)?;
-        self.fetch_data_to(name, expected_hash, &mut file).await?;
-        let mut rfile = file.as_file().try_clone()?;
-        file.commit()?;
-        rfile.seek(io::SeekFrom::Start(0))?;
-        Ok(BufReader::new(rfile))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn expected_hash(&self, name: &str) -> io::Result<[u8; 32]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn description(&self, name: &str) -> io::Result<&'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn get_local(&self, name: &str) -> io::Result<Option<BufReader<File>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    async fn get_or_fetch(&self, name: &str) -> io::Result<BufReader<File>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Fetches a given item.
-    pub async fn fetch(&self, name: &str) -> io::Result<()> {
-        self.get_or_fetch(name).await?;
-        Ok(())
-    }
+    pub async fn fetch(&self, name: &str) -> io::Result<()> { unreachable!() 
+
+
+}
 
     /// The name of the public parameters for the given `k` value.
-    pub fn name_k(k: u8) -> String {
-        format!("bls_midnight_2p{k}")
-    }
+    pub fn name_k(k: u8) -> String { unreachable!() 
+
+}
 
     /// Fetches the public parameters for a give `k`.
-    pub async fn fetch_k(&self, k: u8) -> io::Result<()> {
-        self.fetch(&Self::name_k(k)).await
-    }
+    pub async fn fetch_k(&self, k: u8) -> io::Result<()> { unreachable!() 
+
+}
 
     // Only arise due to feature gates.
     #[allow(irrefutable_let_patterns)]
@@ -355,144 +355,144 @@ impl MidnightDataProvider {
         name: &str,
         expected_hash: [u8; 32],
         f: &mut File,
-    ) -> io::Result<()> {
-        const RETRIES: usize = 3;
-        let desc = self.description(name)?;
-        if let OutputMode::Log = &self.output_mode {
-            info!(
-                "Missing {desc}. Attempting to download from the host {} - this is not a trusted service, the data will be verified.",
-                self.base_url
-            );
-        }
-        #[cfg(feature = "cli")]
-        if let OutputMode::Cli(pb) = &self.output_mode {
-            pb.println(format!("Missing {desc}. Attempting to download from the host {} - this is not a trusted service, the data will be verified.", self.base_url))?;
-        }
-        let url = self.base_url.join(name).map_err(|e| {
-            io::Error::new(
-                io::ErrorKind::InvalidInput,
-                format!("URL parse error: {e}",),
-            )
-        })?;
-        for i in 0..RETRIES {
-            let retry_msg = if i == RETRIES - 1 {
-                "Giving up."
-            } else {
-                "Retrying..."
-            };
-            f.seek(io::SeekFrom::Start(0))?;
-            f.set_len(0)?;
-            let mut hasher = Sha256::new();
-            let cli = reqwest::ClientBuilder::new()
-                .user_agent("Midnight Data Provider")
-                .build()
-                .map_err(|e| {
-                    std::io::Error::other(format!(
-                        "error constructing midnight data provider fetcher: {e}"
-                    ))
-                })?;
-            let res = match cli.get(url.clone()).send().await {
-                Ok(res) => res,
-                Err(e) => {
-                    #[cfg(feature = "cli")]
-                    if let OutputMode::Cli(pb) = &self.output_mode {
-                        pb.println(format!("{e}. {retry_msg}"))?;
-                    }
-                    warn!("{e}. {retry_msg}");
-                    continue;
-                }
-            };
-            let total_size = res.content_length();
-            #[cfg(feature = "cli")]
-            let pb = if let OutputMode::Cli(multi) = &self.output_mode {
-                let pb = match total_size {
-                    Some(size) => ProgressBar::new(size).with_style(
-                        ProgressStyle::with_template(
-                            "{msg} [{bar:.green.bold}] {bytes:.bold} / {total_bytes:.bold}",
-                        )
-                        .expect("Static style should parse")
-                        .progress_chars("=> "),
-                    ),
-                    None => ProgressBar::no_length().with_style(
-                        ProgressStyle::with_template("{msg} {spinner:.green.bold} {bytes:.bold}")
-                            .expect("Static style should parse"),
-                    ),
-                };
-                let pb = multi.insert(0, pb);
-                pb.set_message(format!("Fetching {desc}"));
-                Some(pb)
-            } else {
-                None
-            };
-            let mut downloaded: u64 = 0;
-            let mut t_last = Instant::now();
-            const LOG_UPDATE_FREQ: Duration = Duration::from_secs(5);
-            let mut stream = res.bytes_stream();
+    ) -> io::Result<()> { unreachable!() 
 
-            while let Some(resp) = stream.next().await {
-                let data = match resp {
-                    Ok(res) => res,
-                    Err(e) => {
-                        #[cfg(feature = "cli")]
-                        if let OutputMode::Cli(pb) = &self.output_mode {
-                            pb.println(format!("{e}. {retry_msg}"))?;
-                        }
-                        warn!("{e}. {retry_msg}");
-                        continue;
-                    }
-                };
-                f.write_all(&data)?;
-                hasher.update(&data);
-                downloaded += data.len() as u64;
-                #[cfg(feature = "cli")]
-                if let Some(pb) = &pb {
-                    pb.set_position(downloaded);
-                }
-                let t = Instant::now();
-                if matches!(self.output_mode, OutputMode::Log) && t - t_last > LOG_UPDATE_FREQ {
-                    t_last = t;
-                    match total_size {
-                        Some(size) => {
-                            info!("Fetching '{name}' - {downloaded} / {size} bytes downloaded")
-                        }
-                        None => info!("Fetching '{name}' - {downloaded} bytes downloaded"),
-                    }
-                }
-            }
-            info!("Fetching {desc} - finished.");
-            #[cfg(feature = "cli")]
-            if let Some(pb) = pb {
-                pb.finish();
-            }
-            let hash = <[u8; 32]>::from(hasher.finalize());
-            if hash == expected_hash {
-                if let OutputMode::Log = self.output_mode {
-                    info!("Fetching {desc} - verified correct.");
-                }
-                return Ok(());
-            }
-            warn!(
-                ?hash,
-                ?expected_hash,
-                "Fetching {desc} - hash mismatch. {retry_msg}"
-            );
-        }
-        Err(io::Error::new(
-            io::ErrorKind::InvalidData,
-            format!("Failed to fetch data from {url} after {RETRIES} attempts. Giving up."),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Retrieves a file from the data provider according to the fetch mode, giving a specific
     /// error message on failure.
-    pub async fn get_file(&self, name: &str, desc: &str) -> io::Result<BufReader<File>> {
-        Ok(match self.fetch_mode {
-            FetchMode::OnDemand => self.get_or_fetch(name).await?,
-            FetchMode::Synchronous => self
-                .get_local(name)?
-                .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, desc))?,
-        })
-    }
+    pub async fn get_file(&self, name: &str, desc: &str) -> io::Result<BufReader<File>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// How to behave when fetching data

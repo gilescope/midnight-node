@@ -1,5 +1,5 @@
 use super::{FixedOutput, FixedOutputReset, InvalidBufferSize, Reset, Update};
-use common::{Output, OutputSizeUser};
+use common::{Output, OutputSizeUser, typenum::Unsigned};
 
 #[cfg(feature = "alloc")]
 use alloc::boxed::Box;
@@ -89,9 +89,9 @@ impl<D: FixedOutput + Default + Update + HashMarker> Digest for D {
     }
 
     #[inline]
-    fn finalize_into(self, out: &mut Output<Self>) {
-        FixedOutput::finalize_into(self, out);
-    }
+    fn finalize_into(self, out: &mut Output<Self>) { unreachable!() 
+
+}
 
     #[inline]
     fn finalize_reset(&mut self) -> Output<Self>

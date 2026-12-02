@@ -33,23 +33,23 @@ impl<R: TryRng> TryRng for UnwrapErr<R> {
     type Error = Infallible;
 
     #[inline]
-    fn try_next_u32(&mut self) -> Result<u32, Self::Error> {
-        self.0.try_next_u32().map_err(panic_msg)
-    }
+    fn try_next_u32(&mut self) -> Result<u32, Self::Error> { unreachable!() 
 
-    #[inline]
-    fn try_next_u64(&mut self) -> Result<u64, Self::Error> {
-        self.0.try_next_u64().map_err(panic_msg)
-    }
-
-    #[inline]
-    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Self::Error> {
-        self.0.try_fill_bytes(dst).map_err(panic_msg)
-    }
 }
 
-fn panic_msg(err: impl core::error::Error) -> Infallible {
-    panic!("rand_core::UnwrapErr: failed to unwrap: {err}")
+    #[inline]
+    fn try_next_u64(&mut self) -> Result<u64, Self::Error> { unreachable!() 
+
+}
+
+    #[inline]
+    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Self::Error> { unreachable!() 
+
+}
+}
+
+fn panic_msg(err: impl core::error::Error) -> Infallible { unreachable!() 
+
 }
 
 impl<R: TryCryptoRng> TryCryptoRng for UnwrapErr<R> {}

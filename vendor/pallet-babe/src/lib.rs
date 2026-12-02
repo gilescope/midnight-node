@@ -97,14 +97,14 @@ impl EpochChangeTrigger for ExternalTrigger {
 pub struct SameAuthoritiesForever;
 
 impl EpochChangeTrigger for SameAuthoritiesForever {
-	fn trigger<T: Config>(now: BlockNumberFor<T>) {
-		if Pallet::<T>::should_epoch_change(now) {
-			let authorities = Authorities::<T>::get();
-			let next_authorities = authorities.clone();
+	fn trigger<T: Config>(now: BlockNumberFor<T>) { unreachable!() 
 
-			Pallet::<T>::enact_epoch_change(authorities, next_authorities, None);
-		}
-	}
+
+
+
+
+
+}
 }
 
 const UNDER_CONSTRUCTION_SEGMENT_LENGTH: u32 = 256;
@@ -494,76 +494,76 @@ impl<T: Config> FindAuthor<u32> for Pallet<T> {
 	fn find_author<'a, I>(digests: I) -> Option<u32>
 	where
 		I: 'a + IntoIterator<Item = (ConsensusEngineId, &'a [u8])>,
-	{
-		for (id, mut data) in digests.into_iter() {
-			if id == BABE_ENGINE_ID {
-				let pre_digest: PreDigest = PreDigest::decode(&mut data).ok()?;
-				return Some(pre_digest.authority_index());
-			}
-		}
+	{ unreachable!() 
 
-		None
-	}
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> IsMember<AuthorityId> for Pallet<T> {
-	fn is_member(authority_id: &AuthorityId) -> bool {
-		Authorities::<T>::get().iter().any(|id| &id.0 == authority_id)
-	}
+	fn is_member(authority_id: &AuthorityId) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Config> pallet_session::ShouldEndSession<BlockNumberFor<T>> for Pallet<T> {
-	fn should_end_session(now: BlockNumberFor<T>) -> bool {
-		// it might be (and it is in current implementation) that session module is calling
-		// `should_end_session` from it's own `on_initialize` handler, in which case it's
-		// possible that babe's own `on_initialize` has not run yet, so let's ensure that we
-		// have initialized the pallet and updated the current slot.
-		Self::initialize(now);
-		Self::should_epoch_change(now)
-	}
+	fn should_end_session(now: BlockNumberFor<T>) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> Pallet<T> {
 	/// Public function to access epoch_index storage.
-	pub fn epoch_index() -> u64 {
-		EpochIndex::<T>::get()
-	}
+	pub fn epoch_index() -> u64 { unreachable!() 
+
+}
 	/// Public function to access authorities storage.
 	pub fn authorities() -> WeakBoundedVec<(AuthorityId, BabeAuthorityWeight), T::MaxAuthorities> {
 		Authorities::<T>::get()
 	}
 	/// Public function to access genesis_slot storage.
-	pub fn genesis_slot() -> Slot {
-		GenesisSlot::<T>::get()
-	}
+	pub fn genesis_slot() -> Slot { unreachable!() 
+
+}
 	/// Public function to access current_slot storage.
-	pub fn current_slot() -> Slot {
-		CurrentSlot::<T>::get()
-	}
+	pub fn current_slot() -> Slot { unreachable!() 
+
+}
 	/// Public function to access randomness storage.
 	pub fn randomness() -> BabeRandomness {
 		Randomness::<T>::get()
 	}
 	/// Public function to access initialized storage.
-	pub fn initialized() -> Option<Option<PreDigest>> {
-		Initialized::<T>::get()
-	}
+	pub fn initialized() -> Option<Option<PreDigest>> { unreachable!() 
+
+}
 	/// Public function to access author_vrf_randomness storage.
-	pub fn author_vrf_randomness() -> Option<BabeRandomness> {
-		AuthorVrfRandomness::<T>::get()
-	}
+	pub fn author_vrf_randomness() -> Option<BabeRandomness> { unreachable!() 
+
+}
 	/// Public function to access lateness storage.
-	pub fn lateness() -> BlockNumberFor<T> {
-		Lateness::<T>::get()
-	}
+	pub fn lateness() -> BlockNumberFor<T> { unreachable!() 
+
+}
 	/// Public function to access epoch_config storage.
 	pub fn epoch_config() -> Option<BabeEpochConfiguration> {
 		EpochConfig::<T>::get()
 	}
 	/// Public function to access skipped_epochs storage.
-	pub fn skipped_epochs() -> BoundedVec<(u64, SessionIndex), ConstU32<100>> {
-		SkippedEpochs::<T>::get()
-	}
+	pub fn skipped_epochs() -> BoundedVec<(u64, SessionIndex), ConstU32<100>> { unreachable!() 
+
+}
 
 	/// Determine the BABE slot duration based on the Timestamp module configuration.
 	pub fn slot_duration() -> T::Moment {
@@ -574,20 +574,20 @@ impl<T: Config> Pallet<T> {
 
 	/// Determine whether an epoch change should take place at this block.
 	/// Assumes that initialization has already taken place.
-	pub fn should_epoch_change(now: BlockNumberFor<T>) -> bool {
-		// The epoch has technically ended during the passage of time
-		// between this block and the last, but we have to "end" the epoch now,
-		// since there is no earlier possible block we could have done it.
-		//
-		// The exception is for block 1: the genesis has slot 0, so we treat
-		// epoch 0 as having started at the slot of block 1. We want to use
-		// the same randomness and validator set as signalled in the genesis,
-		// so we don't rotate the epoch.
-		now != One::one() && {
-			let diff = CurrentSlot::<T>::get().saturating_sub(Self::current_epoch_start());
-			*diff >= T::EpochDuration::get()
-		}
-	}
+	pub fn should_epoch_change(now: BlockNumberFor<T>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Return the _best guess_ block number, at which the next epoch change is predicted to happen.
 	///
@@ -604,14 +604,14 @@ impl<T: Config> Pallet<T> {
 	//
 	// WEIGHT NOTE: This function is tied to the weight of `EstimateNextSessionRotation`. If you
 	// update this function, you must also update the corresponding weight.
-	pub fn next_expected_epoch_change(now: BlockNumberFor<T>) -> Option<BlockNumberFor<T>> {
-		let next_slot = Self::current_epoch_start().saturating_add(T::EpochDuration::get());
-		next_slot.checked_sub(*CurrentSlot::<T>::get()).map(|slots_remaining| {
-			// This is a best effort guess. Drifts in the slot/block ratio will cause errors here.
-			let blocks_remaining: BlockNumberFor<T> = slots_remaining.saturated_into();
-			now.saturating_add(blocks_remaining)
-		})
-	}
+	pub fn next_expected_epoch_change(now: BlockNumberFor<T>) -> Option<BlockNumberFor<T>> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// DANGEROUS: Enact an epoch change. Should be done on every block where `should_epoch_change`
 	/// has returned `true`, and the caller is the only caller of this function.
@@ -897,29 +897,29 @@ impl<T: Config> Pallet<T> {
 	/// This function is only well defined for epochs that actually existed,
 	/// e.g. if we skipped from epoch 10 to 20 then a call for epoch 15 (which
 	/// didn't exist) will return an incorrect session index.
-	pub(crate) fn session_index_for_epoch(epoch_index: u64) -> SessionIndex {
-		let skipped_epochs = SkippedEpochs::<T>::get();
-		match skipped_epochs.binary_search_by_key(&epoch_index, |(epoch_index, _)| *epoch_index) {
-			// we have an exact match so we just return the given session index
-			Ok(index) => skipped_epochs[index].1,
-			// we haven't found any skipped epoch before the given epoch,
-			// so the epoch index and session index should match
-			Err(0) => epoch_index.saturated_into::<u32>(),
-			// we have found a skipped epoch before the given epoch
-			Err(index) => {
-				// the element before the given index should give us the skipped epoch
-				// that's closest to the one we're trying to find the session index for
-				let closest_skipped_epoch = skipped_epochs[index - 1];
+	pub(crate) fn session_index_for_epoch(epoch_index: u64) -> SessionIndex { unreachable!() 
 
-				// calculate the number of skipped epochs at this point by checking the difference
-				// between the epoch and session indices. epoch index should always be greater or
-				// equal to session index, this is because epochs can be skipped whereas sessions
-				// can't (this is enforced when pushing into `SkippedEpochs`)
-				let skipped_epochs = closest_skipped_epoch.0 - closest_skipped_epoch.1 as u64;
-				epoch_index.saturating_sub(skipped_epochs).saturated_into::<u32>()
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Submits an extrinsic to report an equivocation. This method will create
 	/// an unsigned extrinsic with a call to `report_equivocation_unsigned` and
@@ -928,9 +928,9 @@ impl<T: Config> Pallet<T> {
 	pub fn submit_unsigned_equivocation_report(
 		equivocation_proof: EquivocationProof<HeaderFor<T>>,
 		key_owner_proof: T::KeyOwnerProof,
-	) -> Option<()> {
-		T::EquivocationReportSystem::publish_evidence((equivocation_proof, key_owner_proof)).ok()
-	}
+	) -> Option<()> { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "try-runtime", test))]
@@ -1010,35 +1010,35 @@ impl<T: Config> OnTimestampSet<T::Moment> for Pallet<T> {
 impl<T: Config> frame_support::traits::EstimateNextSessionRotation<BlockNumberFor<T>>
 	for Pallet<T>
 {
-	fn average_session_length() -> BlockNumberFor<T> {
-		T::EpochDuration::get().saturated_into()
-	}
+	fn average_session_length() -> BlockNumberFor<T> { unreachable!() 
 
-	fn estimate_current_session_progress(_now: BlockNumberFor<T>) -> (Option<Permill>, Weight) {
-		let elapsed = CurrentSlot::<T>::get().saturating_sub(Self::current_epoch_start()) + 1;
+}
 
-		(
-			Some(Permill::from_rational(*elapsed, T::EpochDuration::get())),
-			// Read: Current Slot, Epoch Index, Genesis Slot
-			T::DbWeight::get().reads(3),
-		)
-	}
+	fn estimate_current_session_progress(_now: BlockNumberFor<T>) -> (Option<Permill>, Weight) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn estimate_next_session_rotation(
 		now: BlockNumberFor<T>,
-	) -> (Option<BlockNumberFor<T>>, Weight) {
-		(
-			Self::next_expected_epoch_change(now),
-			// Read: Current Slot, Epoch Index, Genesis Slot
-			T::DbWeight::get().reads(3),
-		)
-	}
+	) -> (Option<BlockNumberFor<T>>, Weight) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Config> frame_support::traits::Lateness<BlockNumberFor<T>> for Pallet<T> {
-	fn lateness(&self) -> BlockNumberFor<T> {
-		Lateness::<T>::get()
-	}
+	fn lateness(&self) -> BlockNumberFor<T> { unreachable!() 
+
+}
 }
 
 impl<T: Config> sp_runtime::BoundToRuntimeAppPublic for Pallet<T> {
@@ -1086,9 +1086,9 @@ where
 		Self::enact_epoch_change(bounded_authorities, next_bounded_authorities, Some(session_index))
 	}
 
-	fn on_disabled(i: u32) {
-		Self::deposit_consensus(ConsensusLog::OnDisabled(i))
-	}
+	fn on_disabled(i: u32) { unreachable!() 
+
+}
 }
 
 // compute randomness for a new epoch. rho is the concatenation of all
@@ -1123,9 +1123,9 @@ pub mod migrations {
 
 	struct __OldNextEpochConfig<T>(core::marker::PhantomData<T>);
 	impl<T: BabePalletPrefix> frame_support::traits::StorageInstance for __OldNextEpochConfig<T> {
-		fn pallet_prefix() -> &'static str {
-			T::pallet_prefix()
-		}
+		fn pallet_prefix() -> &'static str { unreachable!() 
+
+}
 		const STORAGE_PREFIX: &'static str = "NextEpochConfig";
 	}
 
@@ -1136,25 +1136,25 @@ pub mod migrations {
 	/// to storage.
 	pub fn add_epoch_configuration<T: BabePalletPrefix>(
 		epoch_config: BabeEpochConfiguration,
-	) -> Weight {
-		let mut writes = 0;
-		let mut reads = 0;
+	) -> Weight { unreachable!() 
 
-		if let Some(pending_change) = OldNextEpochConfig::<T>::get() {
-			PendingEpochConfigChange::<T>::put(pending_change);
 
-			writes += 1;
-		}
 
-		reads += 1;
 
-		OldNextEpochConfig::<T>::kill();
 
-		EpochConfig::<T>::put(epoch_config.clone());
-		NextEpochConfig::<T>::put(epoch_config);
 
-		writes += 3;
 
-		T::DbWeight::get().reads_writes(reads, writes)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

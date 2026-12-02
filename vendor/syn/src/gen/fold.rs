@@ -117,29 +117,29 @@ pub trait Fold {
     }
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn fold_data(&mut self, i: crate::Data) -> crate::Data {
-        fold_data(self, i)
-    }
+    fn fold_data(&mut self, i: crate::Data) -> crate::Data { unreachable!() 
+
+}
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn fold_data_enum(&mut self, i: crate::DataEnum) -> crate::DataEnum {
-        fold_data_enum(self, i)
-    }
+    fn fold_data_enum(&mut self, i: crate::DataEnum) -> crate::DataEnum { unreachable!() 
+
+}
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn fold_data_struct(&mut self, i: crate::DataStruct) -> crate::DataStruct {
-        fold_data_struct(self, i)
-    }
+    fn fold_data_struct(&mut self, i: crate::DataStruct) -> crate::DataStruct { unreachable!() 
+
+}
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn fold_data_union(&mut self, i: crate::DataUnion) -> crate::DataUnion {
-        fold_data_union(self, i)
-    }
+    fn fold_data_union(&mut self, i: crate::DataUnion) -> crate::DataUnion { unreachable!() 
+
+}
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn fold_derive_input(&mut self, i: crate::DeriveInput) -> crate::DeriveInput {
-        fold_derive_input(self, i)
-    }
+    fn fold_derive_input(&mut self, i: crate::DeriveInput) -> crate::DeriveInput { unreachable!() 
+
+}
     #[cfg(any(feature = "derive", feature = "full"))]
     #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
     fn fold_expr(&mut self, i: crate::Expr) -> crate::Expr {
@@ -383,9 +383,9 @@ pub trait Fold {
     }
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "full")))]
-    fn fold_file(&mut self, i: crate::File) -> crate::File {
-        fold_file(self, i)
-    }
+    fn fold_file(&mut self, i: crate::File) -> crate::File { unreachable!() 
+
+}
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "full")))]
     fn fold_fn_arg(&mut self, i: crate::FnArg) -> crate::FnArg {
@@ -476,9 +476,9 @@ pub trait Fold {
     fn fold_impl_restriction(
         &mut self,
         i: crate::ImplRestriction,
-    ) -> crate::ImplRestriction {
-        fold_impl_restriction(self, i)
-    }
+    ) -> crate::ImplRestriction { unreachable!() 
+
+}
     #[cfg(any(feature = "derive", feature = "full"))]
     #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
     fn fold_index(&mut self, i: crate::Index) -> crate::Index {
@@ -1260,65 +1260,65 @@ where
 pub fn fold_data<F>(f: &mut F, node: crate::Data) -> crate::Data
 where
     F: Fold + ?Sized,
-{
-    match node {
-        crate::Data::Struct(_binding_0) => {
-            crate::Data::Struct(f.fold_data_struct(_binding_0))
-        }
-        crate::Data::Enum(_binding_0) => crate::Data::Enum(f.fold_data_enum(_binding_0)),
-        crate::Data::Union(_binding_0) => {
-            crate::Data::Union(f.fold_data_union(_binding_0))
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
 pub fn fold_data_enum<F>(f: &mut F, node: crate::DataEnum) -> crate::DataEnum
 where
     F: Fold + ?Sized,
-{
-    crate::DataEnum {
-        enum_token: node.enum_token,
-        brace_token: node.brace_token,
-        variants: crate::punctuated::fold(node.variants, f, F::fold_variant),
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
 pub fn fold_data_struct<F>(f: &mut F, node: crate::DataStruct) -> crate::DataStruct
 where
     F: Fold + ?Sized,
-{
-    crate::DataStruct {
-        struct_token: node.struct_token,
-        fields: f.fold_fields(node.fields),
-        semi_token: node.semi_token,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
 pub fn fold_data_union<F>(f: &mut F, node: crate::DataUnion) -> crate::DataUnion
 where
     F: Fold + ?Sized,
-{
-    crate::DataUnion {
-        union_token: node.union_token,
-        fields: f.fold_fields_named(node.fields),
-    }
+{ unreachable!() 
+
+
+
+
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
 pub fn fold_derive_input<F>(f: &mut F, node: crate::DeriveInput) -> crate::DeriveInput
 where
     F: Fold + ?Sized,
-{
-    crate::DeriveInput {
-        attrs: f.fold_attributes(node.attrs),
-        vis: f.fold_visibility(node.vis),
-        ident: f.fold_ident(node.ident),
-        generics: f.fold_generics(node.generics),
-        data: f.fold_data(node.data),
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
@@ -2059,12 +2059,12 @@ where
 pub fn fold_file<F>(f: &mut F, node: crate::File) -> crate::File
 where
     F: Fold + ?Sized,
-{
-    crate::File {
-        shebang: node.shebang,
-        attrs: f.fold_attributes(node.attrs),
-        items: fold_vec(node.items, f, F::fold_item),
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 #[cfg(feature = "full")]
 #[cfg_attr(docsrs, doc(cfg(feature = "full")))]
@@ -2349,8 +2349,8 @@ pub fn fold_impl_restriction<F>(
 ) -> crate::ImplRestriction
 where
     F: Fold + ?Sized,
-{
-    match node {}
+{ unreachable!() 
+
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
@@ -3288,8 +3288,8 @@ where
 pub fn fold_span<F>(f: &mut F, node: proc_macro2::Span) -> proc_macro2::Span
 where
     F: Fold + ?Sized,
-{
-    node
+{ unreachable!() 
+
 }
 #[cfg(feature = "full")]
 #[cfg_attr(docsrs, doc(cfg(feature = "full")))]

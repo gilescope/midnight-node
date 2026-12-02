@@ -69,28 +69,28 @@ pub fn unique<Idx>(lookup: &Idx, range: Range<usize>) -> Vec<UniqueItem<Idx>>
 where
     Idx: Index<usize> + ?Sized,
     Idx::Output: Hash + Eq,
-{
-    let mut by_item = HashMap::new();
-    for index in range {
-        match by_item.entry(&lookup[index]) {
-            Entry::Vacant(entry) => {
-                entry.insert(Some(index));
-            }
-            Entry::Occupied(mut entry) => {
-                let entry = entry.get_mut();
-                if entry.is_some() {
-                    *entry = None
-                }
-            }
-        }
-    }
-    let mut rv = by_item
-        .into_iter()
-        .filter_map(|(_, x)| x)
-        .map(|index| UniqueItem { lookup, index })
-        .collect::<Vec<_>>();
-    rv.sort_by_key(|a| a.original_index());
-    rv
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Given two lookups and ranges calculates the length of the common prefix.
@@ -104,17 +104,17 @@ where
     Old: Index<usize> + ?Sized,
     New: Index<usize> + ?Sized,
     New::Output: PartialEq<Old::Output>,
-{
-    if is_empty_range(&old_range) || is_empty_range(&new_range) {
-        return 0;
-    }
-    new_range
-        .zip(old_range)
-        .take_while(
-            #[inline(always)]
-            |x| new[x.0] == old[x.1],
-        )
-        .count()
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Given two lookups and ranges calculates the length of common suffix.
@@ -128,18 +128,18 @@ where
     Old: Index<usize> + ?Sized,
     New: Index<usize> + ?Sized,
     New::Output: PartialEq<Old::Output>,
-{
-    if is_empty_range(&old_range) || is_empty_range(&new_range) {
-        return 0;
-    }
-    new_range
-        .rev()
-        .zip(old_range.rev())
-        .take_while(
-            #[inline(always)]
-            |x| new[x.0] == old[x.1],
-        )
-        .count()
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 struct OffsetLookup<Int> {
@@ -203,92 +203,92 @@ where
         Old::Output: Eq + Hash,
         New: Index<usize> + ?Sized,
         New::Output: Eq + Hash + PartialEq<Old::Output>,
-    {
-        enum Key<'old, 'new, Old: ?Sized, New: ?Sized> {
-            Old(&'old Old),
-            New(&'new New),
-        }
+    { unreachable!() 
 
-        impl<Old, New> Hash for Key<'_, '_, Old, New>
-        where
-            Old: Hash + ?Sized,
-            New: Hash + ?Sized,
-        {
-            fn hash<H: Hasher>(&self, state: &mut H) {
-                match *self {
-                    Key::Old(val) => val.hash(state),
-                    Key::New(val) => val.hash(state),
-                }
-            }
-        }
 
-        impl<Old, New> PartialEq for Key<'_, '_, Old, New>
-        where
-            Old: Eq + ?Sized,
-            New: Eq + PartialEq<Old> + ?Sized,
-        {
-            #[inline(always)]
-            fn eq(&self, other: &Self) -> bool {
-                match (self, other) {
-                    (Key::Old(a), Key::Old(b)) => a == b,
-                    (Key::New(a), Key::New(b)) => a == b,
-                    (Key::Old(a), Key::New(b)) | (Key::New(b), Key::Old(a)) => b == a,
-                }
-            }
-        }
 
-        impl<Old, New> Eq for Key<'_, '_, Old, New>
-        where
-            Old: Eq + ?Sized,
-            New: Eq + PartialEq<Old> + ?Sized,
-        {
-        }
 
-        let mut map = HashMap::new();
-        let mut old_seq = Vec::new();
-        let mut new_seq = Vec::new();
-        let mut next_id = Int::default();
-        let step = Int::from(1);
-        let old_start = old_range.start;
-        let new_start = new_range.start;
 
-        for idx in old_range {
-            let item = Key::Old(&old[idx]);
-            let id = match map.entry(item) {
-                Entry::Occupied(o) => *o.get(),
-                Entry::Vacant(v) => {
-                    let id = next_id;
-                    next_id = next_id + step;
-                    *v.insert(id)
-                }
-            };
-            old_seq.push(id);
-        }
 
-        for idx in new_range {
-            let item = Key::New(&new[idx]);
-            let id = match map.entry(item) {
-                Entry::Occupied(o) => *o.get(),
-                Entry::Vacant(v) => {
-                    let id = next_id;
-                    next_id = next_id + step;
-                    *v.insert(id)
-                }
-            };
-            new_seq.push(id);
-        }
 
-        IdentifyDistinct {
-            old: OffsetLookup {
-                offset: old_start,
-                vec: old_seq,
-            },
-            new: OffsetLookup {
-                offset: new_start,
-                vec: new_seq,
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a lookup for the old side.
     pub fn old_lookup(&self) -> &impl Index<usize, Output = Int> {
@@ -301,14 +301,14 @@ where
     }
 
     /// Convenience method to get back the old range.
-    pub fn old_range(&self) -> Range<usize> {
-        self.old.offset..self.old.offset + self.old.vec.len()
-    }
+    pub fn old_range(&self) -> Range<usize> { unreachable!() 
+
+}
 
     /// Convenience method to get back the new range.
-    pub fn new_range(&self) -> Range<usize> {
-        self.new.offset..self.new.offset + self.new.vec.len()
-    }
+    pub fn new_range(&self) -> Range<usize> { unreachable!() 
+
+}
 }
 
 #[test]

@@ -32,9 +32,9 @@ pin_project! {
 }
 
 impl<F> Default for OptionFuture<F> {
-    fn default() -> Self {
-        Self { inner: None }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Future> Future for OptionFuture<F> {
@@ -49,12 +49,12 @@ impl<F: Future> Future for OptionFuture<F> {
 }
 
 impl<F: FusedFuture> FusedFuture for OptionFuture<F> {
-    fn is_terminated(&self) -> bool {
-        match &self.inner {
-            Some(x) => x.is_terminated(),
-            None => true,
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> From<Option<T>> for OptionFuture<T> {

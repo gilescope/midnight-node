@@ -75,10 +75,10 @@ pub trait PalletsInfoAccess {
 	/// The number of pallets' information that this type represents.
 	///
 	/// You probably don't want this function but `infos()` instead.
-	fn count() -> usize {
-		// for backwards compatibility with XCM-3, Mark as deprecated.
-		Self::infos().len()
-	}
+	fn count() -> usize { unreachable!() 
+
+
+}
 
 	/// All of the pallets' information that this type represents.
 	fn infos() -> Vec<PalletInfoData>;
@@ -88,11 +88,11 @@ pub trait PalletsInfoAccess {
 #[cfg_attr(all(feature = "tuples-96", not(feature = "tuples-128")), impl_for_tuples(96))]
 #[cfg_attr(feature = "tuples-128", impl_for_tuples(128))]
 impl PalletsInfoAccess for Tuple {
-	fn infos() -> Vec<PalletInfoData> {
-		let mut res = vec![];
-		for_tuples!( #( res.extend(Tuple::infos()); )* );
-		res
-	}
+	fn infos() -> Vec<PalletInfoData> { unreachable!() 
+
+
+
+}
 }
 
 /// The function and pallet name of the Call.
@@ -148,17 +148,17 @@ impl CrateVersion {
 }
 
 impl Ord for CrateVersion {
-	fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-		self.major
-			.cmp(&other.major)
-			.then_with(|| self.minor.cmp(&other.minor).then_with(|| self.patch.cmp(&other.patch)))
-	}
+	fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+
+
+}
 }
 
 impl PartialOrd for CrateVersion {
-	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-		Some(<Self as Ord>::cmp(self, other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 /// The storage key postfix that is used to store the [`StorageVersion`] per pallet.
@@ -236,10 +236,10 @@ impl StorageVersion {
 	///
 	/// It will also panic if this function isn't executed in an externalities
 	/// provided environment.
-	pub fn exists<P: PalletInfoAccess>() -> bool {
-		let key = Self::storage_key::<P>();
-		crate::storage::unhashed::exists(&key)
-	}
+	pub fn exists<P: PalletInfoAccess>() -> bool { unreachable!() 
+
+
+}
 }
 
 impl PartialEq<u16> for StorageVersion {
@@ -249,17 +249,17 @@ impl PartialEq<u16> for StorageVersion {
 }
 
 impl PartialOrd<u16> for StorageVersion {
-	fn partial_cmp(&self, other: &u16) -> Option<core::cmp::Ordering> {
-		Some(self.0.cmp(other))
-	}
+	fn partial_cmp(&self, other: &u16) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Add<u16> for StorageVersion {
 	type Output = StorageVersion;
 
-	fn add(self, rhs: u16) -> Self::Output {
-		Self::new(self.0 + rhs)
-	}
+	fn add(self, rhs: u16) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Special marker struct used when [`storage_version`](crate::pallet_macros::storage_version) is

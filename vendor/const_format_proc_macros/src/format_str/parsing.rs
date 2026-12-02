@@ -31,9 +31,9 @@ impl FmtArg {
 
 #[allow(dead_code)]
 impl WhichArg {
-    pub(super) fn ident(s: &str) -> Self {
-        Self::Ident(s.to_string())
-    }
+    pub(super) fn ident(s: &str) -> Self { unreachable!() 
+
+}
 }
 
 /////////////////////////////////////

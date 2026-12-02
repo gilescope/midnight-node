@@ -120,24 +120,24 @@ impl From<core::ops::RangeToInclusive<usize>> for Range {
 }
 
 impl core::fmt::Display for Range {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.start_inclusive.fmt(f)?;
-        match self.end_inclusive {
-            Some(e) if e == self.start_inclusive => {}
-            Some(e) => {
-                "..=".fmt(f)?;
-                e.fmt(f)?;
-            }
-            None => {
-                "..".fmt(f)?;
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for Range {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{self}")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }

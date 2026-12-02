@@ -64,16 +64,16 @@ pub trait ParamsProverProvider {
 pub type TranscriptHash = blake2b_simd::State;
 
 impl ParamsProverProvider for base_crypto::data_provider::MidnightDataProvider {
-    async fn get_params(&self, k: u8) -> io::Result<ParamsProver> {
-        let name = Self::name_k(k);
-        let reader = self
-            .get_file(
-                &name,
-                &format!("public parameters for k={k} not found in cache"),
-            )
-            .await?;
-        ParamsProver::read(reader)
-    }
+    async fn get_params(&self, k: u8) -> io::Result<ParamsProver> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A specific instance of the prover parameters.
@@ -81,9 +81,9 @@ impl ParamsProverProvider for base_crypto::data_provider::MidnightDataProvider {
 pub struct ParamsProver(pub Arc<ParamsKZG<Bls12>>);
 
 impl AsRef<ParamsKZG<Bls12>> for ParamsProver {
-    fn as_ref(&self) -> &ParamsKZG<Bls12> {
-        &self.0
-    }
+    fn as_ref(&self) -> &ParamsKZG<Bls12> { unreachable!() 
+
+}
 }
 
 impl ParamsProver {
@@ -246,9 +246,9 @@ pub(crate) enum InnerProverKey<T: Zkir> {
 }
 
 impl<T: Zkir + Tagged> Tagged for ProverKey<T> {
-    fn tag() -> Cow<'static, str> {
-        Cow::Owned(format!("prover-key[v7]({})", T::tag()))
-    }
+    fn tag() -> Cow<'static, str> { unreachable!() 
+
+}
     fn tag_unique_factor() -> String { unreachable!() 
 
 }
@@ -264,59 +264,59 @@ lazy_static! {
 }
 
 impl<T: Zkir> InnerProverKey<T> {
-    fn try_cache(&mut self) {
-        let hash = match self {
-            InnerProverKey::Uninitialized(data) => persistent_hash(&data[..]),
-            _ => return,
-        };
-        if let Some(pk) = PK_CACHE
-            .lock()
-            .ok()
-            .and_then(|mut c| c.get(&hash).cloned())
-            .and_then(|ptr| ptr.downcast().ok())
-        {
-            *self = InnerProverKey::Initialized(pk);
-        }
-    }
+    fn try_cache(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Zkir> ProverKey<T> {
     /// Initializes the lazy prover key
-    pub fn init(&self) -> Result<Arc<MidnightPK<T>>, ProvingError> {
-        let mut mutex = self.0.lock().expect("mutex is not poisoned");
-        mutex.try_cache();
-        let data = match &*mutex {
-            InnerProverKey::Initialized(key) => {
-                return Ok(key.clone());
-            }
-            InnerProverKey::Invalid(_) => {
-                return Err(anyhow::anyhow!("known invalid verifier key"));
-            }
-            InnerProverKey::Uninitialized(data) => data.clone(),
-        };
-        let inner_reader = &mut &data[..];
-        let mut reader = flate2::read::GzDecoder::new(inner_reader);
-        let read_inner = |reader| {
-            let pk = MidnightPK::<T>::read(reader, SerdeFormat::RawBytesUnchecked)?;
-            Ok(pk)
-        };
-        let res: Result<_, ProvingError> = read_inner(&mut reader);
-        match res {
-            Ok(pk) => {
-                let key = Arc::new(pk);
-                PK_CACHE
-                    .lock()
-                    .ok()
-                    .and_then(|mut c| c.put(persistent_hash(&data), key.clone()));
-                *mutex = InnerProverKey::Initialized(key.clone());
-                Ok(key)
-            }
-            Err(e) => {
-                *mutex = InnerProverKey::Invalid(data);
-                Err(e)
-            }
-        }
-    }
+    pub fn init(&self) -> Result<Arc<MidnightPK<T>>, ProvingError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     
 
@@ -363,12 +363,12 @@ impl<T: Zkir> Serializable for ProverKey<T> {
 }
 
 impl<T: Zkir> Deserializable for ProverKey<T> {
-    fn deserialize(reader: &mut impl Read, recursion_depth: u32) -> Result<Self, std::io::Error> {
-        let buf = <Vec<u8> as Deserializable>::deserialize(reader, recursion_depth)?;
-        let mut pk = InnerProverKey::Uninitialized(buf);
-        pk.try_cache();
-        Ok(Self(Arc::new(Mutex::new(pk))))
-    }
+    fn deserialize(reader: &mut impl Read, recursion_depth: u32) -> Result<Self, std::io::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A verifier key, used for checking proofs.
@@ -644,12 +644,12 @@ impl VerifierKey {
 pub struct KeyLocation(pub Cow<'static, str>);
 
 impl Zeroize for KeyLocation {
-    fn zeroize(&mut self) {
-        if let Cow::Owned(s) = &mut self.0 {
-            s.zeroize();
-        }
-        self.0 = Cow::Borrowed("");
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Tagged for KeyLocation {
@@ -757,32 +757,32 @@ impl ProofPreimage {
         rng: impl Rng + CryptoRng,
         params: &impl ParamsProverProvider,
         resolver: &impl Resolver,
-    ) -> Result<(Proof, Vec<Option<usize>>), ProvingError> {
-        let proof_data = resolver
-            .resolve_key(self.key_location.clone())
-            .await?
-            .ok_or(anyhow::Error::msg(format!(
-                "failed to find proving key for '{}'",
-                self.key_location.0
-            )))?;
-        let ir = Z::load_ir_from_tagged(io::Cursor::new(&proof_data.ir_source[..]))?;
-        let verifier_key = tagged_deserialize::<VerifierKey>(&mut &proof_data.verifier_key[..])?;
-        let prover_key =
-            Z::load_prover_key_from_tagged(io::Cursor::new(&proof_data.prover_key[..]))?;
-        let (proof, pis, pi_skips) = ir.prove(rng, params, prover_key, self).await?;
-        debug!("proof created; verifying to make sure");
-        let k = verifier_key.force_init()?.k();
-        if let Err(e) = verifier_key.verify(
-            &params.get_params(k).await?.as_verifier(),
-            &proof,
-            pis.iter().copied(),
-        ) {
-            error!(error = ?e, ?pis, ?ir, "self-verification failed! This may be a bug, check that your keys match!");
-            return Err(e);
-        }
-        debug!("proof ok");
-        Ok((proof, pi_skips))
-    }
+    ) -> Result<(Proof, Vec<Option<usize>>), ProvingError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialEq for VerifierKey {

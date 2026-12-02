@@ -72,10 +72,10 @@ impl<F: PrimeField> Blake2bInstructions<F> for Blake2bChip<F> {
     /// This optimization uses 2 tables:
     /// * A lookup table for range-checks of 8 bits: [0, 255]
     /// * A lookup table consisting of 3 columns that pre-computes the xor operation of 16 bits.
-    fn populate_lookup_tables(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        self.populate_lookup_table_8(layouter)?;
-        self.populate_xor_lookup_table(layouter)
-    }
+    fn populate_lookup_tables(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Here the constants that will be used throughout the algorithm are assigned in some storage
     /// cells at the begining of the trace.
@@ -322,12 +322,12 @@ impl<F: PrimeField> Blake2bInstructions<F> for Blake2bChip<F> {
 
 impl<F: PrimeField> Blake2bChip<F> {
     /// Generation of a fresh circuit from a configuration.
-    pub fn new(config: &Blake2bConfig) -> Self {
-        Self {
-            config: config.clone(),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(config: &Blake2bConfig) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Configuration of the circuit, this includes initialization of all the necessary configs.
     /// It should be called in the configuration of the user circuit before instantiating the
@@ -384,9 +384,9 @@ impl<F: PrimeField> Blake2bChip<F> {
     }
 
     /// Loading the tables used in the chip.
-    pub fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        self.populate_lookup_tables(layouter)
-    }
+    pub fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> Blake2bChip<F> {
@@ -591,14 +591,14 @@ impl<F: PrimeField> Blake2bChip<F> {
 }
 
     /// Fills the 8-bit range-check lookup table
-    fn populate_lookup_table_8(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        populate_lookup_table(layouter, self.config.t_range)
-    }
+    fn populate_lookup_table_8(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// The xor lookup table is created by the [XorConfig], since it establishes the lookups over it.
-    fn populate_xor_lookup_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        self.config.xor_config.populate_xor_lookup_table(layouter)
-    }
+    fn populate_xor_lookup_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Given an array of [AssignedNative] byte-values, it puts in the circuit a full row with those
     /// bytes in the limbs and the resulting full number in the first column. The resulting values

@@ -1308,9 +1308,9 @@ impl fmt::Debug for HeaderName {
 }
 
 impl fmt::Display for HeaderName {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self.as_str(), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl InvalidHeaderName {
@@ -1515,53 +1515,53 @@ impl<'a> HdrName<'a> {
     pub fn from_static<F, U>(hdr: &'static str, f: F) -> U
     where
         F: FnOnce(HdrName<'_>) -> U,
-    {
-        let mut buf = uninit_u8_array();
-        let hdr =
-            // Precondition: HEADER_CHARS is a valid table for parse_hdr().
-            parse_hdr(hdr.as_bytes(), &mut buf, &HEADER_CHARS).expect("static str is invalid name");
-        f(hdr)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[doc(hidden)]
 impl<'a> From<HdrName<'a>> for HeaderName {
-    fn from(src: HdrName<'a>) -> HeaderName {
-        match src.inner {
-            Repr::Standard(s) => HeaderName {
-                inner: Repr::Standard(s),
-            },
-            Repr::Custom(maybe_lower) => {
-                if maybe_lower.lower {
-                    let buf = Bytes::copy_from_slice(maybe_lower.buf);
-                    // Safety: the invariant on MaybeLower ensures buf is valid UTF-8.
-                    let byte_str = unsafe { ByteStr::from_utf8_unchecked(buf) };
+    fn from(src: HdrName<'a>) -> HeaderName { unreachable!() 
 
-                    HeaderName {
-                        inner: Repr::Custom(Custom(byte_str)),
-                    }
-                } else {
-                    use bytes::BufMut;
-                    let mut dst = BytesMut::with_capacity(maybe_lower.buf.len());
 
-                    for b in maybe_lower.buf.iter() {
-                        // HEADER_CHARS maps each byte to a valid single-byte UTF-8
-                        // codepoint.
-                        dst.put_u8(HEADER_CHARS[*b as usize]);
-                    }
 
-                    // Safety: the loop above maps each byte of maybe_lower.buf to a
-                    // valid single-byte UTF-8 codepoint before copying it into dst.
-                    // dst (and hence dst.freeze()) is thus valid UTF-8.
-                    let buf = unsafe { ByteStr::from_utf8_unchecked(dst.freeze()) };
 
-                    HeaderName {
-                        inner: Repr::Custom(Custom(buf)),
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[doc(hidden)]

@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "wasm-bindgen-futures"
 version = "0.4.67"
 authors = ["The wasm-bindgen Developers"]
-build = false
 include = [
     "/LICENSE-*",
     "/src",
@@ -49,7 +48,6 @@ std = [
 
 [lib]
 name = "wasm_bindgen_futures"
-path = "src/lib.rs"
 
 [dependencies.js-sys]
 version = "=0.3.94"

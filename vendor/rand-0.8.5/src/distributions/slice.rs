@@ -70,33 +70,33 @@ pub struct Slice<'a, T> {
 impl<'a, T> Slice<'a, T> {
     /// Create a new `Slice` instance which samples uniformly from the slice.
     /// Returns `Err` if the slice is empty.
-    pub fn new(slice: &'a [T]) -> Result<Self, EmptySlice> {
-        match slice.len() {
-            0 => Err(EmptySlice),
-            len => Ok(Self {
-                slice,
-                range: Uniform::new(0, len),
-            }),
-        }
-    }
+    pub fn new(slice: &'a [T]) -> Result<Self, EmptySlice> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> Distribution<&'a T> for Slice<'a, T> {
-    fn sample<R: crate::Rng + ?Sized>(&self, rng: &mut R) -> &'a T {
-        let idx = self.range.sample(rng);
+    fn sample<R: crate::Rng + ?Sized>(&self, rng: &mut R) -> &'a T { unreachable!() 
 
-        debug_assert!(
-            idx < self.slice.len(),
-            "Uniform::new(0, {}) somehow returned {}",
-            self.slice.len(),
-            idx
-        );
 
-        // Safety: at construction time, it was ensured that the slice was
-        // non-empty, and that the `Uniform` range produces values in range
-        // for the slice
-        unsafe { self.slice.get_unchecked(idx) }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Error type indicating that a [`Slice`] distribution was improperly
@@ -105,12 +105,12 @@ impl<'a, T> Distribution<&'a T> for Slice<'a, T> {
 pub struct EmptySlice;
 
 impl core::fmt::Display for EmptySlice {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(
-            f,
-            "Tried to create a `distributions::Slice` with an empty slice"
-        )
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

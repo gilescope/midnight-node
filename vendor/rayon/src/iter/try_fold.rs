@@ -4,7 +4,7 @@ use super::Try;
 
 use std::fmt::{self, Debug};
 use std::marker::PhantomData;
-use std::ops::ControlFlow::{self};
+use std::ops::ControlFlow::{self, Break, Continue};
 
 impl<I, U, ID, F> TryFold<I, U, ID, F> {
     pub(super) fn new(base: I, identity: ID, fold_op: F) -> Self { unreachable!() 

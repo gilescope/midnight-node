@@ -122,48 +122,48 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 
 impl<const LIMBS: usize> ConstantTimeEq for Uint<LIMBS> {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        Uint::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> ConstantTimeGreater for Uint<LIMBS> {
     #[inline]
-    fn ct_gt(&self, other: &Self) -> Choice {
-        Uint::ct_gt(self, other).into()
-    }
+    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> ConstantTimeLess for Uint<LIMBS> {
     #[inline]
-    fn ct_lt(&self, other: &Self) -> Choice {
-        Uint::ct_lt(self, other).into()
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Eq for Uint<LIMBS> {}
 
 impl<const LIMBS: usize> Ord for Uint<LIMBS> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        let c = Self::ct_cmp(self, other);
-        match c {
-            -1 => Ordering::Less,
-            0 => Ordering::Equal,
-            _ => Ordering::Greater,
-        }
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<const LIMBS: usize> PartialOrd for Uint<LIMBS> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> PartialEq for Uint<LIMBS> {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

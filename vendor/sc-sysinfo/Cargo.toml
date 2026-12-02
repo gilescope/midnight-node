@@ -35,7 +35,7 @@ name = "sc_sysinfo"
 path = "src/lib.rs"
 
 [dependencies.derive_more]
-version = "0.99.17"
+version = "2"
 default-features = true
 
 [dependencies.futures]
@@ -56,7 +56,8 @@ default-features = true
 version = "0.3.1"
 
 [dependencies.regex]
-version = "1.10.2"
+version = "0.1.9"
+package = "regex-lite"
 
 [dependencies.sc-telemetry]
 path = "../sc-telemetry"

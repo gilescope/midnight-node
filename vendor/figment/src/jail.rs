@@ -105,11 +105,11 @@ impl Jail {
     /// });
     /// ```
     #[track_caller]
-    pub fn expect_with<F: FnOnce(&mut Jail) -> Result<()>>(f: F) {
-        if let Err(e) = Jail::try_with(f) {
-            panic!("jail failed: {}", e)
-        }
-    }
+    pub fn expect_with<F: FnOnce(&mut Jail) -> Result<()>>(f: F) { unreachable!() 
+
+
+
+}
 
     /// Creates a new jail that calls `f`, passing itself to `f`. Returns the
     /// result from `f` if `f` does not panic.
@@ -128,19 +128,19 @@ impl Jail {
     /// });
     /// ```
     #[track_caller]
-    pub fn try_with<F: FnOnce(&mut Jail) -> Result<()>>(f: F) -> Result<()> {
-        let _lock = LOCK.lock();
-        let directory = TempDir::new().map_err(as_string)?;
-        let mut jail = Jail {
-            canonical_dir: directory.path().canonicalize().map_err(as_string)?,
-            _directory: directory,
-            saved_cwd: std::env::current_dir().map_err(as_string)?,
-            saved_env_vars: HashMap::new(),
-        };
+    pub fn try_with<F: FnOnce(&mut Jail) -> Result<()>>(f: F) -> Result<()> { unreachable!() 
 
-        std::env::set_current_dir(jail.directory()).map_err(as_string)?;
-        f(&mut jail)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the directory the jail has switched into. The contents of this
     /// directory will be cleared when `Jail` is dropped.
@@ -154,9 +154,9 @@ impl Jail {
     ///     Ok(())
     /// });
     /// ```
-    pub fn directory(&self) -> &Path {
-        &self.canonical_dir
-    }
+    pub fn directory(&self) -> &Path { unreachable!() 
+
+}
 
     fn safe_jailed_path(&self, path: &Path) -> Result<PathBuf> { unreachable!() 
 
@@ -344,25 +344,25 @@ impl Jail {
     ///
     /// assert!(std::env::var(VAR_NAME).is_err());
     /// ```
-    pub fn set_env<K: AsRef<str>, V: Display>(&mut self, k: K, v: V) {
-        let key = k.as_ref();
-        if !self.saved_env_vars.contains_key(OsStr::new(key)) {
-            self.saved_env_vars.insert(key.into(), std::env::var_os(key));
-        }
+    pub fn set_env<K: AsRef<str>, V: Display>(&mut self, k: K, v: V) { unreachable!() 
 
-        std::env::set_var(key, v.to_string());
-    }
+
+
+
+
+
+}
 }
 
 impl Drop for Jail {
-    fn drop(&mut self) {
-        for (key, value) in self.saved_env_vars.iter() {
-            match value {
-                Some(val) => std::env::set_var(key, val),
-                None => std::env::remove_var(key)
-            }
-        }
+    fn drop(&mut self) { unreachable!() 
 
-        let _ = std::env::set_current_dir(&self.saved_cwd);
-    }
+
+
+
+
+
+
+
+}
 }

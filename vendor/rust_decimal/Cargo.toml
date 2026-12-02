@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.67.1"
 name = "rust_decimal"
 version = "1.41.0"
 authors = ["Paul Mason <paul@form1.co.nz>"]
-build = "build.rs"
 exclude = ["tests/generated/*"]
 autolib = false
 description = "Decimal number implementation written in pure Rust suitable for financial and fixed-precision calculations."
@@ -132,7 +131,6 @@ wasm = ["dep:wasm-bindgen"]
 
 [lib]
 name = "rust_decimal"
-path = "src/lib.rs"
 
 [dependencies.arbitrary]
 version = "1.0"

@@ -113,20 +113,20 @@ impl VartimePrecomputedStraus {
     where
         I: IntoIterator,
         I::Item: core::borrow::Borrow<EdwardsPoint>,
-    {
-        use crate::traits::VartimePrecomputedMultiscalarMul;
+    { unreachable!() 
 
-        match get_selected_backend() {
-            #[cfg(curve25519_dalek_backend = "simd")]
-            BackendKind::Avx2 =>
-                VartimePrecomputedStraus::Avx2(vector::scalar_mul::precomputed_straus::spec_avx2::VartimePrecomputedStraus::new(static_points)),
-            #[cfg(all(curve25519_dalek_backend = "simd", nightly))]
-            BackendKind::Avx512 =>
-                VartimePrecomputedStraus::Avx512ifma(vector::scalar_mul::precomputed_straus::spec_avx512ifma_avx512vl::VartimePrecomputedStraus::new(static_points)),
-            BackendKind::Serial =>
-                VartimePrecomputedStraus::Scalar(serial::scalar_mul::precomputed_straus::VartimePrecomputedStraus::new(static_points))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn optional_mixed_multiscalar_mul<I, J, K>(
         &self,
@@ -140,29 +140,29 @@ impl VartimePrecomputedStraus {
         J: IntoIterator,
         J::Item: core::borrow::Borrow<Scalar>,
         K: IntoIterator<Item = Option<EdwardsPoint>>,
-    {
-        use crate::traits::VartimePrecomputedMultiscalarMul;
+    { unreachable!() 
 
-        match self {
-            #[cfg(curve25519_dalek_backend = "simd")]
-            VartimePrecomputedStraus::Avx2(inner) => inner.optional_mixed_multiscalar_mul(
-                static_scalars,
-                dynamic_scalars,
-                dynamic_points,
-            ),
-            #[cfg(all(curve25519_dalek_backend = "simd", nightly))]
-            VartimePrecomputedStraus::Avx512ifma(inner) => inner.optional_mixed_multiscalar_mul(
-                static_scalars,
-                dynamic_scalars,
-                dynamic_points,
-            ),
-            VartimePrecomputedStraus::Scalar(inner) => inner.optional_mixed_multiscalar_mul(
-                static_scalars,
-                dynamic_scalars,
-                dynamic_points,
-            ),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(missing_docs)]
@@ -173,24 +173,24 @@ where
     I::Item: core::borrow::Borrow<Scalar>,
     J: IntoIterator,
     J::Item: core::borrow::Borrow<EdwardsPoint>,
-{
-    use crate::traits::MultiscalarMul;
+{ unreachable!() 
 
-    match get_selected_backend() {
-        #[cfg(curve25519_dalek_backend = "simd")]
-        BackendKind::Avx2 => {
-            vector::scalar_mul::straus::spec_avx2::Straus::multiscalar_mul::<I, J>(scalars, points)
-        }
-        #[cfg(all(curve25519_dalek_backend = "simd", nightly))]
-        BackendKind::Avx512 => {
-            vector::scalar_mul::straus::spec_avx512ifma_avx512vl::Straus::multiscalar_mul::<I, J>(
-                scalars, points,
-            )
-        }
-        BackendKind::Serial => {
-            serial::scalar_mul::straus::Straus::multiscalar_mul::<I, J>(scalars, points)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[allow(missing_docs)]

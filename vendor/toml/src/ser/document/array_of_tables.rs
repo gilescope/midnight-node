@@ -13,18 +13,18 @@ pub(crate) struct ArrayOfTablesSerializer<'d> {
 }
 
 impl<'d> ArrayOfTablesSerializer<'d> {
-    
-
-
-
-
-
-
-
-
-
-
-
+    /// Creates a new serializer which will emit TOML into the buffer provided.
+    ///
+    /// The serializer can then be used to serialize a type after which the data
+    /// will be present in `dst`.
+    pub(crate) fn new(buf: &'d mut Buffer, parent: Table, key: String, style: Style) -> Self {
+        Self {
+            buf,
+            parent,
+            key,
+            style,
+        }
+    }
 }
 
 impl<'d> serde_core::ser::Serializer for ArrayOfTablesSerializer<'d> {
@@ -38,9 +38,9 @@ impl<'d> serde_core::ser::Serializer for ArrayOfTablesSerializer<'d> {
     type SerializeStruct = serde_core::ser::Impossible<Self::Ok, Self::Error>;
     type SerializeStructVariant = serde_core::ser::Impossible<Self::Ok, Self::Error>;
 
-    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> {
+        Err(Error::unsupported_type(Some("bool")))
+    }
 
     fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
@@ -54,9 +54,9 @@ impl<'d> serde_core::ser::Serializer for ArrayOfTablesSerializer<'d> {
 
 }
 
-    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> {
+        Err(Error::unsupported_type(Some("i64")))
+    }
 
     fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
@@ -78,17 +78,17 @@ impl<'d> serde_core::ser::Serializer for ArrayOfTablesSerializer<'d> {
 
 }
 
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> {
+        Err(Error::unsupported_type(Some("f64")))
+    }
 
     fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
 }
 
-    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> {
+        Err(Error::unsupported_type(Some("str")))
+    }
 
     fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
@@ -146,14 +146,14 @@ impl<'d> serde_core::ser::Serializer for ArrayOfTablesSerializer<'d> {
 
 }
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
-
-
-
-
-
-
-}
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
+        Ok(SerializeArrayOfTablesSerializer::seq(
+            self.buf,
+            self.parent,
+            self.key,
+            self.style,
+        ))
+    }
 
     fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
 
@@ -177,17 +177,17 @@ impl<'d> serde_core::ser::Serializer for ArrayOfTablesSerializer<'d> {
 
 }
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
-
-}
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
+        Err(Error::unsupported_type(Some("map")))
+    }
 
     fn serialize_struct(
         self,
         name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
-
-}
+    ) -> Result<Self::SerializeStruct, Self::Error> {
+        Err(Error::unsupported_type(Some(name)))
+    }
 
     fn serialize_struct_variant(
         self,
@@ -209,18 +209,18 @@ pub(crate) struct SerializeArrayOfTablesSerializer<'d> {
 }
 
 impl<'d> SerializeArrayOfTablesSerializer<'d> {
-    
+    pub(crate) fn seq(buf: &'d mut Buffer, parent: Table, key: String, style: Style) -> Self {
+        Self {
+            buf,
+            parent,
+            key,
+            style,
+        }
+    }
 
-
-
-
-
-
-
-
-    
-
-
+    fn end(self) -> Result<&'d mut Buffer, Error> {
+        Ok(self.buf)
+    }
 }
 
 impl<'d> serde_core::ser::SerializeSeq for SerializeArrayOfTablesSerializer<'d> {
@@ -230,16 +230,16 @@ impl<'d> serde_core::ser::SerializeSeq for SerializeArrayOfTablesSerializer<'d> 
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    { unreachable!() 
+    {
+        let child = self.buf.element_table(&mut self.parent, self.key.clone());
+        let value_serializer = Serializer::with_table(self.buf, child, self.style);
+        value.serialize(value_serializer)?;
+        Ok(())
+    }
 
-
-
-
-}
-
-    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn end(self) -> Result<Self::Ok, Self::Error> {
+        self.end()
+    }
 }
 
 impl<'d> serde_core::ser::SerializeTuple for SerializeArrayOfTablesSerializer<'d> {

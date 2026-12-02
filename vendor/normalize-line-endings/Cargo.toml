@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "normalize-line-endings"
 version = "0.3.0"
 authors = ["Richard Dodd <richdodj@gmail.com>"]
@@ -26,3 +26,6 @@ license = "Apache-2.0"
 repository = "https://github.com/derekdreery/normalize-line-endings"
 
 [dependencies]
+
+[lib]
+path = "src/lib.rs"

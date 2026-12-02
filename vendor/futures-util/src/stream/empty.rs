@@ -14,32 +14,32 @@ pub struct Empty<T> {
 /// Creates a stream which contains no elements.
 ///
 /// The returned stream will always return `Ready(None)` when polled.
-pub fn empty<T>() -> Empty<T> {
-    assert_stream::<T, _>(Empty { _phantom: PhantomData })
+pub fn empty<T>() -> Empty<T> { unreachable!() 
+
 }
 
 impl<T> Unpin for Empty<T> {}
 
 impl<T> FusedStream for Empty<T> {
-    fn is_terminated(&self) -> bool {
-        true
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Stream for Empty<T> {
     type Item = T;
 
-    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        Poll::Ready(None)
-    }
+    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, Some(0))
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Empty<T> {
-    fn clone(&self) -> Self {
-        empty()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }

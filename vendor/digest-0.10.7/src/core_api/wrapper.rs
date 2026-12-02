@@ -67,17 +67,17 @@ where
 {
     /// Create new wrapper from `core`.
     #[inline]
-    pub fn from_core(core: T) -> Self {
-        let buffer = Default::default();
-        Self { core, buffer }
-    }
+    pub fn from_core(core: T) -> Self { unreachable!() 
+
+
+}
 
     /// Decompose wrapper into inner parts.
     #[inline]
-    pub fn decompose(self) -> (T, Buffer<T>) {
-        let Self { core, buffer } = self;
-        (core, buffer)
-    }
+    pub fn decompose(self) -> (T, Buffer<T>) { unreachable!() 
+
+
+}
 }
 
 impl<T> KeySizeUser for CoreWrapper<T>
@@ -96,12 +96,12 @@ where
     Le<T::BlockSize, U256>: NonZero,
 {
     #[inline]
-    fn new(key: &Key<Self>) -> Self {
-        Self {
-            core: T::new(key),
-            buffer: Default::default(),
-        }
-    }
+    fn new(key: &Key<Self>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> {
@@ -119,10 +119,10 @@ where
     Le<T::BlockSize, U256>: NonZero,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        T::write_alg_name(f)?;
-        f.write_str(" { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+}
 }
 
 impl<T> Reset for CoreWrapper<T>
@@ -132,10 +132,10 @@ where
     Le<T::BlockSize, U256>: NonZero,
 {
     #[inline]
-    fn reset(&mut self) {
-        self.core.reset();
-        self.buffer.reset();
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<T> Update for CoreWrapper<T>
@@ -199,12 +199,12 @@ where
     type Reader = XofReaderCoreWrapper<T::ReaderCore>;
 
     #[inline]
-    fn finalize_xof(self) -> Self::Reader {
-        let (mut core, mut buffer) = self.decompose();
-        let core = core.finalize_xof_core(&mut buffer);
-        let buffer = Default::default();
-        Self::Reader { core, buffer }
-    }
+    fn finalize_xof(self) -> Self::Reader { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> ExtendableOutputReset for CoreWrapper<T>
@@ -216,17 +216,17 @@ where
     Le<<T::ReaderCore as BlockSizeUser>::BlockSize, U256>: NonZero,
 {
     #[inline]
-    fn finalize_xof_reset(&mut self) -> Self::Reader {
-        let Self { core, buffer } = self;
-        let reader_core = core.finalize_xof_core(buffer);
-        core.reset();
-        buffer.reset();
-        let buffer = Default::default();
-        Self::Reader {
-            core: reader_core,
-            buffer,
-        }
-    }
+    fn finalize_xof_reset(&mut self) -> Self::Reader { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "oid")]
@@ -255,9 +255,9 @@ where
     }
 
     #[inline]
-    fn flush(&mut self) -> std::io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 /// A proxy trait to a core type implemented by [`CoreWrapper`]

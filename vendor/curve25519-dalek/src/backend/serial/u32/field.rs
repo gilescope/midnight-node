@@ -54,16 +54,16 @@ use zeroize::Zeroize;
 pub struct FieldElement2625(pub(crate) [u32; 10]);
 
 impl Debug for FieldElement2625 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "FieldElement2625({:?})", &self.0[..])
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl Zeroize for FieldElement2625 {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 impl<'b> AddAssign<&'b FieldElement2625> for FieldElement2625 {
@@ -115,10 +115,10 @@ impl<'a, 'b> Sub<&'b FieldElement2625> for &'a FieldElement2625 {
 }
 
 impl<'b> MulAssign<&'b FieldElement2625> for FieldElement2625 {
-    fn mul_assign(&mut self, _rhs: &'b FieldElement2625) {
-        let result = (self as &FieldElement2625) * _rhs;
-        self.0 = result.0;
-    }
+    fn mul_assign(&mut self, _rhs: &'b FieldElement2625) { unreachable!() 
+
+
+}
 }
 
 impl<'a, 'b> Mul<&'b FieldElement2625> for &'a FieldElement2625 {
@@ -241,20 +241,20 @@ impl ConditionallySelectable for FieldElement2625 {
         a: &FieldElement2625,
         b: &FieldElement2625,
         choice: Choice,
-    ) -> FieldElement2625 {
-        FieldElement2625([
-            u32::conditional_select(&a.0[0], &b.0[0], choice),
-            u32::conditional_select(&a.0[1], &b.0[1], choice),
-            u32::conditional_select(&a.0[2], &b.0[2], choice),
-            u32::conditional_select(&a.0[3], &b.0[3], choice),
-            u32::conditional_select(&a.0[4], &b.0[4], choice),
-            u32::conditional_select(&a.0[5], &b.0[5], choice),
-            u32::conditional_select(&a.0[6], &b.0[6], choice),
-            u32::conditional_select(&a.0[7], &b.0[7], choice),
-            u32::conditional_select(&a.0[8], &b.0[8], choice),
-            u32::conditional_select(&a.0[9], &b.0[9], choice),
-        ])
-    }
+    ) -> FieldElement2625 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn conditional_assign(&mut self, other: &FieldElement2625, choice: Choice) {
         self.0[0].conditional_assign(&other.0[0], choice);
@@ -269,18 +269,18 @@ impl ConditionallySelectable for FieldElement2625 {
         self.0[9].conditional_assign(&other.0[9], choice);
     }
 
-    fn conditional_swap(a: &mut FieldElement2625, b: &mut FieldElement2625, choice: Choice) {
-        u32::conditional_swap(&mut a.0[0], &mut b.0[0], choice);
-        u32::conditional_swap(&mut a.0[1], &mut b.0[1], choice);
-        u32::conditional_swap(&mut a.0[2], &mut b.0[2], choice);
-        u32::conditional_swap(&mut a.0[3], &mut b.0[3], choice);
-        u32::conditional_swap(&mut a.0[4], &mut b.0[4], choice);
-        u32::conditional_swap(&mut a.0[5], &mut b.0[5], choice);
-        u32::conditional_swap(&mut a.0[6], &mut b.0[6], choice);
-        u32::conditional_swap(&mut a.0[7], &mut b.0[7], choice);
-        u32::conditional_swap(&mut a.0[8], &mut b.0[8], choice);
-        u32::conditional_swap(&mut a.0[9], &mut b.0[9], choice);
-    }
+    fn conditional_swap(a: &mut FieldElement2625, b: &mut FieldElement2625, choice: Choice) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FieldElement2625 {

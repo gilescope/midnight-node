@@ -58,12 +58,12 @@ pub enum ServerName<'a> {
 impl ServerName<'_> {
     /// Produce an owned `ServerName` from this (potentially borrowed) `ServerName`.
     #[cfg(feature = "alloc")]
-    pub fn to_owned(&self) -> ServerName<'static> {
-        match self {
-            Self::DnsName(d) => ServerName::DnsName(d.to_owned()),
-            Self::IpAddress(i) => ServerName::IpAddress(*i),
-        }
-    }
+    pub fn to_owned(&self) -> ServerName<'static> { unreachable!() 
+
+
+
+
+}
 
     /// Return the string representation of this `ServerName`.
     ///

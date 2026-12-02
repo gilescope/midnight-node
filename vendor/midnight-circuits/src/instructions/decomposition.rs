@@ -157,11 +157,11 @@ where
         layouter: &mut impl Layouter<F>,
         x: &Assigned,
         nb_bytes: Option<usize>,
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        let mut bytes = self.assigned_to_le_bytes(layouter, x, nb_bytes)?;
-        bytes.reverse();
-        Ok(bytes)
-    }
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns the element represented by the given vector of assigned bits,
     /// by interpreting it as a little-endian bit encoding.
@@ -182,17 +182,17 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<Assigned, Error> {
-        let mut coeff = Assigned::Element::from(1);
-        let mut terms = vec![];
-        for b in bits {
-            let b_as_element: Assigned = self.convert(layouter, b)?;
-            terms.push((coeff, b_as_element));
-            coeff = coeff + coeff; // double the coeff
-        }
-        let terms = terms.iter().map(|(c, b)| (*c, b.clone())).collect::<Vec<_>>();
-        self.linear_combination(layouter, &terms, Assigned::Element::from(0))
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Same as [assigned_from_le_bits](Self::assigned_from_le_bits) but the
     /// output bits are given in big-endian.
@@ -229,17 +229,17 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bytes: &[AssignedByte<F>],
-    ) -> Result<Assigned, Error> {
-        let mut coeff = Assigned::Element::from(1);
-        let mut terms = vec![];
-        for byte in bytes {
-            let byte_as_element: Assigned = self.convert(layouter, byte)?;
-            terms.push((coeff, byte_as_element));
-            coeff = Assigned::Element::from(256) * coeff; // scale the coeff
-        }
-        let terms = terms.iter().map(|(c, b)| (*c, b.clone())).collect::<Vec<_>>();
-        self.linear_combination(layouter, &terms, Assigned::Element::from(0))
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Same as [assigned_from_le_bytes](Self::assigned_from_le_bytes) but the
     /// output bytes are given in big-endian.
@@ -247,11 +247,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bytes: &[AssignedByte<F>],
-    ) -> Result<Assigned, Error> {
-        let mut bytes = bytes.to_vec();
-        bytes.reverse();
-        self.assigned_from_le_bytes(layouter, &bytes)
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns a vector of [AssignedNative] values representing the given
     /// element in little-endian.
@@ -281,10 +281,10 @@ where
     ) -> Result<Vec<AssignedNative<F>>, Error>;
 
     /// Sign function as described in RFC 9380. `sgn0(x) := x mod 2`.
-    fn sgn0(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<AssignedBit<F>, Error> {
-        let bits = self.assigned_to_le_bits(layouter, x, None, true)?;
-        Ok(bits[0].clone())
-    }
+    fn sgn0(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 }
 
 /// Pow2Range range-check instructions.

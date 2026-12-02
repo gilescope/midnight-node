@@ -153,13 +153,13 @@ impl<L: Clone, R: Clone> Clone for Either<L, R> {
         }
     }
 
-    fn clone_from(&mut self, source: &Self) {
-        match (self, source) {
-            (Left(dest), Left(source)) => dest.clone_from(source),
-            (Right(dest), Right(source)) => dest.clone_from(source),
-            (dest, source) => *dest = source.clone(),
-        }
-    }
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<L, R> Either<L, R> {
@@ -172,12 +172,12 @@ impl<L, R> Either<L, R> {
     /// assert_eq!(values[0].is_left(), true);
     /// assert_eq!(values[1].is_left(), false);
     /// ```
-    pub fn is_left(&self) -> bool {
-        match self {
-            Left(_) => true,
-            Right(_) => false,
-        }
-    }
+    pub fn is_left(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Return true if the value is the `Right` variant.
     ///
@@ -188,9 +188,9 @@ impl<L, R> Either<L, R> {
     /// assert_eq!(values[0].is_right(), false);
     /// assert_eq!(values[1].is_right(), true);
     /// ```
-    pub fn is_right(&self) -> bool {
-        !self.is_left()
-    }
+    pub fn is_right(&self) -> bool { unreachable!() 
+
+}
 
     /// Convert the left side of `Either<L, R>` to an `Option<L>`.
     ///
@@ -203,12 +203,12 @@ impl<L, R> Either<L, R> {
     /// let right: Either<(), _> = Right(321);
     /// assert_eq!(right.left(), None);
     /// ```
-    pub fn left(self) -> Option<L> {
-        match self {
-            Left(l) => Some(l),
-            Right(_) => None,
-        }
-    }
+    pub fn left(self) -> Option<L> { unreachable!() 
+
+
+
+
+}
 
     /// Convert the right side of `Either<L, R>` to an `Option<R>`.
     ///
@@ -239,9 +239,9 @@ impl<L, R> Either<L, R> {
     /// let right: Either<(), _> = Right("some value");
     /// assert_eq!(right.as_ref(), Right(&"some value"));
     /// ```
-    pub fn as_ref(&self) -> Either<&L, &R> {
-        map_either!(self, inner => inner)
-    }
+    pub fn as_ref(&self) -> Either<&L, &R> { unreachable!() 
+
+}
 
     /// Convert `&mut Either<L, R>` to `Either<&mut L, &mut R>`.
     ///
@@ -267,11 +267,11 @@ impl<L, R> Either<L, R> {
 
     /// Convert `Pin<&Either<L, R>>` to `Either<Pin<&L>, Pin<&R>>`,
     /// pinned projections of the inner variants.
-    pub fn as_pin_ref(self: Pin<&Self>) -> Either<Pin<&L>, Pin<&R>> {
-        // SAFETY: We can use `new_unchecked` because the `inner` parts are
-        // guaranteed to be pinned, as they come from `self` which is pinned.
-        unsafe { map_either!(Pin::get_ref(self), inner => Pin::new_unchecked(inner)) }
-    }
+    pub fn as_pin_ref(self: Pin<&Self>) -> Either<Pin<&L>, Pin<&R>> { unreachable!() 
+
+
+
+}
 
     /// Convert `Pin<&mut Either<L, R>>` to `Either<Pin<&mut L>, Pin<&mut R>>`,
     /// pinned projections of the inner variants.
@@ -295,12 +295,12 @@ impl<L, R> Either<L, R> {
     /// let right: Either<(), _> = Right("some value");
     /// assert_eq!(right.flip(), Left("some value"));
     /// ```
-    pub fn flip(self) -> Either<R, L> {
-        match self {
-            Left(l) => Right(l),
-            Right(r) => Left(r),
-        }
-    }
+    pub fn flip(self) -> Either<R, L> { unreachable!() 
+
+
+
+
+}
 
     /// Apply the function `f` on the value in the `Left` variant if it is present rewrapping the
     /// result in `Left`.
@@ -317,12 +317,12 @@ impl<L, R> Either<L, R> {
     pub fn map_left<F, M>(self, f: F) -> Either<M, R>
     where
         F: FnOnce(L) -> M,
-    {
-        match self {
-            Left(l) => Left(f(l)),
-            Right(r) => Right(r),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Apply the function `f` on the value in the `Right` variant if it is present rewrapping the
     /// result in `Right`.
@@ -339,12 +339,12 @@ impl<L, R> Either<L, R> {
     pub fn map_right<F, S>(self, f: F) -> Either<L, S>
     where
         F: FnOnce(R) -> S,
-    {
-        match self {
-            Left(l) => Left(l),
-            Right(r) => Right(f(r)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Apply the functions `f` and `g` to the `Left` and `Right` variants
     /// respectively. This is equivalent to
@@ -367,12 +367,12 @@ impl<L, R> Either<L, R> {
     where
         F: FnOnce(L) -> M,
         G: FnOnce(R) -> S,
-    {
-        match self {
-            Left(l) => Left(f(l)),
-            Right(r) => Right(g(r)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Similar to [`map_either`][Self::map_either], with an added context `ctx` accessible to
     /// both functions.
@@ -398,12 +398,12 @@ impl<L, R> Either<L, R> {
     where
         F: FnOnce(Ctx, L) -> M,
         G: FnOnce(Ctx, R) -> S,
-    {
-        match self {
-            Left(l) => Left(f(ctx, l)),
-            Right(r) => Right(g(ctx, r)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Apply one of two functions depending on contents, unifying their result. If the value is
     /// `Left(L)` then the first function `f` is applied; if it is `Right(R)` then the second
@@ -425,12 +425,12 @@ impl<L, R> Either<L, R> {
     where
         F: FnOnce(L) -> T,
         G: FnOnce(R) -> T,
-    {
-        match self {
-            Left(l) => f(l),
-            Right(r) => g(r),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Like [`either`][Self::either], but provide some context to whichever of the
     /// functions ends up being called.
@@ -455,12 +455,12 @@ impl<L, R> Either<L, R> {
     where
         F: FnOnce(Ctx, L) -> T,
         G: FnOnce(Ctx, R) -> T,
-    {
-        match self {
-            Left(l) => f(ctx, l),
-            Right(r) => g(ctx, r),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Apply the function `f` on the value in the `Left` variant if it is present.
     ///
@@ -476,12 +476,12 @@ impl<L, R> Either<L, R> {
     pub fn left_and_then<F, S>(self, f: F) -> Either<S, R>
     where
         F: FnOnce(L) -> Either<S, R>,
-    {
-        match self {
-            Left(l) => f(l),
-            Right(r) => Right(r),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Apply the function `f` on the value in the `Right` variant if it is present.
     ///
@@ -497,12 +497,12 @@ impl<L, R> Either<L, R> {
     pub fn right_and_then<F, S>(self, f: F) -> Either<L, S>
     where
         F: FnOnce(R) -> Either<L, S>,
-    {
-        match self {
-            Left(l) => Left(l),
-            Right(r) => f(r),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Convert the inner value to an iterator.
     ///
@@ -522,9 +522,9 @@ impl<L, R> Either<L, R> {
     where
         L: IntoIterator,
         R: IntoIterator<Item = L::Item>,
-    {
-        map_either!(self, inner => inner.into_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// Borrow the inner value as an iterator.
     ///
@@ -545,9 +545,9 @@ impl<L, R> Either<L, R> {
     where
         for<'a> &'a L: IntoIterator,
         for<'a> &'a R: IntoIterator<Item = <&'a L as IntoIterator>::Item>,
-    {
-        map_either!(self, inner => inner.into_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// Mutably borrow the inner value as an iterator.
     ///
@@ -576,9 +576,9 @@ impl<L, R> Either<L, R> {
     where
         for<'a> &'a mut L: IntoIterator,
         for<'a> &'a mut R: IntoIterator<Item = <&'a mut L as IntoIterator>::Item>,
-    {
-        map_either!(self, inner => inner.into_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// Converts an `Either` of `Iterator`s to be an `Iterator` of `Either`s
     ///
@@ -600,9 +600,9 @@ impl<L, R> Either<L, R> {
     where
         L: IntoIterator,
         R: IntoIterator,
-    {
-        IterEither::new(map_either!(self, inner => inner.into_iter()))
-    }
+    { unreachable!() 
+
+}
 
     /// Borrows an `Either` of `Iterator`s to be an `Iterator` of `Either`s
     ///
@@ -624,9 +624,9 @@ impl<L, R> Either<L, R> {
     where
         for<'a> &'a L: IntoIterator,
         for<'a> &'a R: IntoIterator,
-    {
-        IterEither::new(map_either!(self, inner => inner.into_iter()))
-    }
+    { unreachable!() 
+
+}
 
     /// Mutably borrows an `Either` of `Iterator`s to be an `Iterator` of `Either`s
     ///
@@ -650,9 +650,9 @@ impl<L, R> Either<L, R> {
     where
         for<'a> &'a mut L: IntoIterator,
         for<'a> &'a mut R: IntoIterator,
-    {
-        IterEither::new(map_either!(self, inner => inner.into_iter()))
-    }
+    { unreachable!() 
+
+}
 
     /// Return left value or given value
     ///
@@ -670,12 +670,12 @@ impl<L, R> Either<L, R> {
     /// let right: Either<&str, &str> = Right("right");
     /// assert_eq!(right.left_or("left"), "left");
     /// ```
-    pub fn left_or(self, other: L) -> L {
-        match self {
-            Either::Left(l) => l,
-            Either::Right(_) => other,
-        }
-    }
+    pub fn left_or(self, other: L) -> L { unreachable!() 
+
+
+
+
+}
 
     /// Return left or a default
     ///
@@ -692,12 +692,12 @@ impl<L, R> Either<L, R> {
     pub fn left_or_default(self) -> L
     where
         L: Default,
-    {
-        match self {
-            Either::Left(l) => l,
-            Either::Right(_) => L::default(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns left value or computes it from a closure
     ///
@@ -714,12 +714,12 @@ impl<L, R> Either<L, R> {
     pub fn left_or_else<F>(self, f: F) -> L
     where
         F: FnOnce(R) -> L,
-    {
-        match self {
-            Either::Left(l) => l,
-            Either::Right(r) => f(r),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Return right value or given value
     ///
@@ -737,12 +737,12 @@ impl<L, R> Either<L, R> {
     /// let left: Either<&str, &str> = Left("left");
     /// assert_eq!(left.right_or("right"), "right");
     /// ```
-    pub fn right_or(self, other: R) -> R {
-        match self {
-            Either::Left(_) => other,
-            Either::Right(r) => r,
-        }
-    }
+    pub fn right_or(self, other: R) -> R { unreachable!() 
+
+
+
+
+}
 
     /// Return right or a default
     ///
@@ -759,12 +759,12 @@ impl<L, R> Either<L, R> {
     pub fn right_or_default(self) -> R
     where
         R: Default,
-    {
-        match self {
-            Either::Left(_) => R::default(),
-            Either::Right(r) => r,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns right value or computes it from a closure
     ///
@@ -781,12 +781,12 @@ impl<L, R> Either<L, R> {
     pub fn right_or_else<F>(self, f: F) -> R
     where
         F: FnOnce(L) -> R,
-    {
-        match self {
-            Either::Left(l) => f(l),
-            Either::Right(r) => r,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns the left value
     ///
@@ -810,14 +810,14 @@ impl<L, R> Either<L, R> {
     pub fn unwrap_left(self) -> L
     where
         R: core::fmt::Debug,
-    {
-        match self {
-            Either::Left(l) => l,
-            Either::Right(r) => {
-                panic!("called `Either::unwrap_left()` on a `Right` value: {:?}", r)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the right value
     ///
@@ -841,12 +841,12 @@ impl<L, R> Either<L, R> {
     pub fn unwrap_right(self) -> R
     where
         L: core::fmt::Debug,
-    {
-        match self {
-            Either::Right(r) => r,
-            Either::Left(l) => panic!("called `Either::unwrap_right()` on a `Left` value: {:?}", l),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns the left value
     ///
@@ -870,12 +870,12 @@ impl<L, R> Either<L, R> {
     pub fn expect_left(self, msg: &str) -> L
     where
         R: core::fmt::Debug,
-    {
-        match self {
-            Either::Left(l) => l,
-            Either::Right(r) => panic!("{}: {:?}", msg, r),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns the right value
     ///
@@ -899,12 +899,12 @@ impl<L, R> Either<L, R> {
     pub fn expect_right(self, msg: &str) -> R
     where
         L: core::fmt::Debug,
-    {
-        match self {
-            Either::Right(r) => r,
-            Either::Left(l) => panic!("{}: {:?}", msg, l),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Convert the contained value into `T`
     ///
@@ -922,9 +922,9 @@ impl<L, R> Either<L, R> {
     where
         L: Into<T>,
         R: Into<T>,
-    {
-        for_both!(self, inner => inner.into())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<L, R> Either<Option<L>, Option<R>> {
@@ -940,12 +940,12 @@ impl<L, R> Either<Option<L>, Option<R>> {
     /// ```
     // TODO(MSRV): doc(alias) was stabilized in Rust 1.48
     // #[doc(alias = "transpose")]
-    pub fn factor_none(self) -> Option<Either<L, R>> {
-        match self {
-            Left(l) => l.map(Either::Left),
-            Right(r) => r.map(Either::Right),
-        }
-    }
+    pub fn factor_none(self) -> Option<Either<L, R>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<L, R, E> Either<Result<L, E>, Result<R, E>> {
@@ -963,12 +963,12 @@ impl<L, R, E> Either<Result<L, E>, Result<R, E>> {
     /// ```
     // TODO(MSRV): doc(alias) was stabilized in Rust 1.48
     // #[doc(alias = "transpose")]
-    pub fn factor_err(self) -> Result<Either<L, R>, E> {
-        match self {
-            Left(l) => l.map(Either::Left),
-            Right(r) => r.map(Either::Right),
-        }
-    }
+    pub fn factor_err(self) -> Result<Either<L, R>, E> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, L, R> Either<Result<T, L>, Result<T, R>> {
@@ -986,12 +986,12 @@ impl<T, L, R> Either<Result<T, L>, Result<T, R>> {
     /// ```
     // TODO(MSRV): doc(alias) was stabilized in Rust 1.48
     // #[doc(alias = "transpose")]
-    pub fn factor_ok(self) -> Result<T, Either<L, R>> {
-        match self {
-            Left(l) => l.map_err(Either::Left),
-            Right(r) => r.map_err(Either::Right),
-        }
-    }
+    pub fn factor_ok(self) -> Result<T, Either<L, R>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, L, R> Either<(T, L), (T, R)> {
@@ -1007,12 +1007,12 @@ impl<T, L, R> Either<(T, L), (T, R)> {
     /// let right: Either<(u32, Vec<u8>), _> = Right((123, String::new()));
     /// assert_eq!(right.factor_first().0, 123);
     /// ```
-    pub fn factor_first(self) -> (T, Either<L, R>) {
-        match self {
-            Left((t, l)) => (t, Left(l)),
-            Right((t, r)) => (t, Right(r)),
-        }
-    }
+    pub fn factor_first(self) -> (T, Either<L, R>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, L, R> Either<(L, T), (R, T)> {
@@ -1028,12 +1028,12 @@ impl<T, L, R> Either<(L, T), (R, T)> {
     /// let right: Either<(Vec<u8>, u32), _> = Right((String::new(), 123));
     /// assert_eq!(right.factor_second().1, 123);
     /// ```
-    pub fn factor_second(self) -> (Either<L, R>, T) {
-        match self {
-            Left((l, t)) => (Left(l), t),
-            Right((r, t)) => (Right(r), t),
-        }
-    }
+    pub fn factor_second(self) -> (Either<L, R>, T) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Either<T, T> {
@@ -1066,12 +1066,12 @@ impl<T> Either<T, T> {
     pub fn map<F, M>(self, f: F) -> Either<M, M>
     where
         F: FnOnce(T) -> M,
-    {
-        match self {
-            Left(l) => Left(f(l)),
-            Right(r) => Right(f(r)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<L, R> Either<&L, &R> {
@@ -1081,9 +1081,9 @@ impl<L, R> Either<&L, &R> {
     where
         L: Clone,
         R: Clone,
-    {
-        map_either!(self, inner => inner.clone())
-    }
+    { unreachable!() 
+
+}
 
     /// Maps an `Either<&L, &R>` to an `Either<L, R>` by copying the contents of
     /// either branch.
@@ -1091,9 +1091,9 @@ impl<L, R> Either<&L, &R> {
     where
         L: Copy,
         R: Copy,
-    {
-        map_either!(self, inner => *inner)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<L, R> Either<&mut L, &mut R> {
@@ -1103,9 +1103,9 @@ impl<L, R> Either<&mut L, &mut R> {
     where
         L: Clone,
         R: Clone,
-    {
-        map_either!(self, inner => inner.clone())
-    }
+    { unreachable!() 
+
+}
 
     /// Maps an `Either<&mut L, &mut R>` to an `Either<L, R>` by copying the contents of
     /// either branch.
@@ -1113,29 +1113,29 @@ impl<L, R> Either<&mut L, &mut R> {
     where
         L: Copy,
         R: Copy,
-    {
-        map_either!(self, inner => *inner)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Convert from `Result` to `Either` with `Ok => Right` and `Err => Left`.
 impl<L, R> From<Result<R, L>> for Either<L, R> {
-    fn from(r: Result<R, L>) -> Self {
-        match r {
-            Err(e) => Left(e),
-            Ok(o) => Right(o),
-        }
-    }
+    fn from(r: Result<R, L>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Convert from `Either` to `Result` with `Right => Ok` and `Left => Err`.
 impl<L, R> From<Either<L, R>> for Result<R, L> {
-    fn from(val: Either<L, R>) -> Self {
-        match val {
-            Left(l) => Err(l),
-            Right(r) => Ok(r),
-        }
-    }
+    fn from(val: Either<L, R>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// `Either<L, R>` is a future if both `L` and `R` are futures.
@@ -1149,9 +1149,9 @@ where
     fn poll(
         self: Pin<&mut Self>,
         cx: &mut core::task::Context<'_>,
-    ) -> core::task::Poll<Self::Output> {
-        for_both!(self.as_pin_mut(), inner => inner.poll(cx))
-    }
+    ) -> core::task::Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "std"))]
@@ -1249,9 +1249,9 @@ where
     L: AsRef<Target>,
     R: AsRef<Target>,
 {
-    fn as_ref(&self) -> &Target {
-        for_both!(self, inner => inner.as_ref())
-    }
+    fn as_ref(&self) -> &Target { unreachable!() 
+
+}
 }
 
 macro_rules! impl_specific_ref_and_mut {
@@ -1298,9 +1298,9 @@ where
     L: AsRef<[Target]>,
     R: AsRef<[Target]>,
 {
-    fn as_ref(&self) -> &[Target] {
-        for_both!(self, inner => inner.as_ref())
-    }
+    fn as_ref(&self) -> &[Target] { unreachable!() 
+
+}
 }
 
 impl<L, R, Target> AsMut<Target> for Either<L, R>
@@ -1308,9 +1308,9 @@ where
     L: AsMut<Target>,
     R: AsMut<Target>,
 {
-    fn as_mut(&mut self) -> &mut Target {
-        for_both!(self, inner => inner.as_mut())
-    }
+    fn as_mut(&mut self) -> &mut Target { unreachable!() 
+
+}
 }
 
 impl<L, R, Target> AsMut<[Target]> for Either<L, R>
@@ -1318,9 +1318,9 @@ where
     L: AsMut<[Target]>,
     R: AsMut<[Target]>,
 {
-    fn as_mut(&mut self) -> &mut [Target] {
-        for_both!(self, inner => inner.as_mut())
-    }
+    fn as_mut(&mut self) -> &mut [Target] { unreachable!() 
+
+}
 }
 
 impl<L, R> Deref for Either<L, R>
@@ -1330,9 +1330,9 @@ where
 {
     type Target = L::Target;
 
-    fn deref(&self) -> &Self::Target {
-        for_both!(self, inner => &**inner)
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<L, R> DerefMut for Either<L, R>
@@ -1340,9 +1340,9 @@ where
     L: DerefMut,
     R: DerefMut<Target = L::Target>,
 {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        for_both!(self, inner => &mut *inner)
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "std"))]
@@ -1384,17 +1384,17 @@ where
     L: fmt::Write,
     R: fmt::Write,
 {
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        for_both!(self, inner => inner.write_str(s))
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
 
-    fn write_char(&mut self, c: char) -> fmt::Result {
-        for_both!(self, inner => inner.write_char(c))
-    }
+}
 
-    fn write_fmt(&mut self, args: fmt::Arguments<'_>) -> fmt::Result {
-        for_both!(self, inner => inner.write_fmt(args))
-    }
+    fn write_char(&mut self, c: char) -> fmt::Result { unreachable!() 
+
+}
+
+    fn write_fmt(&mut self, args: fmt::Arguments<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[test]
@@ -1537,25 +1537,25 @@ macro_rules! check_t {
 }
 
 // This "unused" method is here to ensure that compilation doesn't fail on given types.
-fn _unsized_ref_propagation() {
-    check_t!(str);
+fn _unsized_ref_propagation() { unreachable!() 
 
-    fn check_array_ref<T: AsRef<[Item]>, Item>() {}
-    fn check_array_mut<T: AsMut<[Item]>, Item>() {}
 
-    fn propagate_array_ref<T1: AsRef<[Item]>, T2: AsRef<[Item]>, Item>() {
-        check_array_ref::<Either<T1, T2>, _>()
-    }
 
-    fn propagate_array_mut<T1: AsMut<[Item]>, T2: AsMut<[Item]>, Item>() {
-        check_array_mut::<Either<T1, T2>, _>()
-    }
+
+
+
+
+
+
+
+
+
 }
 
 // This "unused" method is here to ensure that compilation doesn't fail on given types.
 #[cfg(feature = "std")]
-fn _unsized_std_propagation() {
-    check_t!(::std::path::Path);
-    check_t!(::std::ffi::OsStr);
-    check_t!(::std::ffi::CStr);
+fn _unsized_std_propagation() { unreachable!() 
+
+
+
 }

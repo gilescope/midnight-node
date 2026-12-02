@@ -269,10 +269,10 @@ pub struct XoFTranscript<H>(H)
 where
     H: Update + ExtendableOutput + Clone;
 
-fn input_bytes<H: Update>(h: &mut H, bytes: &[u8]) {
-    let l = bytes.len() as u64;
-    h.update(&l.to_le_bytes());
-    h.update(bytes);
+fn input_bytes<H: Update>(h: &mut H, bytes: &[u8]) { unreachable!() 
+
+
+
 }
 
 impl<H> XoFTranscript<H>
@@ -304,19 +304,19 @@ impl<H> SigningTranscript for XoFTranscript<H>
 where
     H: Update + ExtendableOutput + Clone,
 {
-    fn commit_bytes(&mut self, label: &'static [u8], bytes: &[u8]) {
-        self.0.update(b"co");
-        input_bytes(&mut self.0, label);
-        input_bytes(&mut self.0, bytes);
-    }
+    fn commit_bytes(&mut self, label: &'static [u8], bytes: &[u8]) { unreachable!() 
 
-    fn challenge_bytes(&mut self, label: &'static [u8], dest: &mut [u8]) {
-        self.0.update(b"ch");
-        input_bytes(&mut self.0, label);
-        let l = dest.len() as u64;
-        self.0.update(&l.to_le_bytes());
-        self.0.clone().chain(b"xof").finalize_xof().read(dest);
-    }
+
+
+}
+
+    fn challenge_bytes(&mut self, label: &'static [u8], dest: &mut [u8]) { unreachable!() 
+
+
+
+
+
+}
 
     fn witness_bytes_rng<R>(
         &self,
@@ -326,20 +326,20 @@ where
         mut rng: R,
     ) where
         R: RngCore + CryptoRng,
-    {
-        let mut h = self.0.clone().chain(b"wb");
-        input_bytes(&mut h, label);
-        for ns in nonce_seeds {
-            input_bytes(&mut h, ns);
-        }
-        let l = dest.len() as u64;
-        h.update(&l.to_le_bytes());
+    { unreachable!() 
 
-        let mut r = [0u8; 32];
-        rng.fill_bytes(&mut r);
-        h.update(&r);
-        h.finalize_xof().read(dest);
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Schnorr signing transcript with the default `ThreadRng` replaced
@@ -395,8 +395,8 @@ pub fn attach_rng<T, R>(t: T, rng: R) -> SigningTranscriptWithRng<T, R>
 where
     T: SigningTranscript,
     R: RngCore + CryptoRng,
-{
-    SigningTranscriptWithRng { t, rng: RefCell::new(rng) }
+{ unreachable!() 
+
 }
 
 #[cfg(feature = "rand_chacha")]
@@ -407,7 +407,7 @@ use rand_chacha::ChaChaRng;
 pub fn attach_chacharng<T>(t: T, seed: [u8; 32]) -> SigningTranscriptWithRng<T, ChaChaRng>
 where
     T: SigningTranscript,
-{
-    use rand_core::SeedableRng;
-    attach_rng(t, ChaChaRng::from_seed(seed))
+{ unreachable!() 
+
+
 }

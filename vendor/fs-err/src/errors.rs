@@ -142,60 +142,60 @@ impl SourceDestError {
         kind: SourceDestErrorKind,
         from_path: impl Into<PathBuf>,
         to_path: impl Into<PathBuf>,
-    ) -> io::Error {
-        io::Error::new(
-            source.kind(),
-            Self {
-                kind,
-                source,
-                from_path: from_path.into(),
-                to_path: to_path.into(),
-            },
-        )
-    }
+    ) -> io::Error { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for SourceDestError {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        let from = self.from_path.display();
-        let to = self.to_path.display();
-        match self.kind {
-            SourceDestErrorKind::Copy => {
-                write!(formatter, "failed to copy file from {} to {}", from, to)
-            }
-            SourceDestErrorKind::HardLink => {
-                write!(formatter, "failed to hardlink file from {} to {}", from, to)
-            }
-            SourceDestErrorKind::Rename => {
-                write!(formatter, "failed to rename file from {} to {}", from, to)
-            }
-            SourceDestErrorKind::SoftLink => {
-                write!(formatter, "failed to softlink file from {} to {}", from, to)
-            }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-            #[cfg(unix)]
-            SourceDestErrorKind::Symlink => {
-                write!(formatter, "failed to symlink file from {} to {}", from, to)
-            }
 
-            #[cfg(windows)]
-            SourceDestErrorKind::SymlinkFile => {
-                write!(formatter, "failed to symlink file from {} to {}", from, to)
-            }
-            #[cfg(windows)]
-            SourceDestErrorKind::SymlinkDir => {
-                write!(formatter, "failed to symlink dir from {} to {}", from, to)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl StdError for SourceDestError {
-    fn cause(&self) -> Option<&dyn StdError> {
-        self.source()
-    }
+    fn cause(&self) -> Option<&dyn StdError> { unreachable!() 
 
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        Some(&self.source)
-    }
+}
+
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 }

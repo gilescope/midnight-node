@@ -48,46 +48,46 @@ where
 	fn generate_for<I>(items: I) -> Result<Self, DispatchError>
 	where
 		I: IntoIterator<Item = (Key, Value)>,
-	{
-		let mut db = BTreeMap::default();
-		for (key, value) in items.into_iter() {
-			db.insert(key, value);
-		}
-		let root = merkle_root::<Hashing, _>(db.iter().map(|item| item.encode()));
-		Ok(Self { db, root, _phantom: Default::default() })
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Access the underlying trie root.
-	fn root(&self) -> &Hashing::Out {
-		&self.root
-	}
+	fn root(&self) -> &Hashing::Out { unreachable!() 
+
+}
 
 	/// Query a value contained within the current trie. Returns `None` if the
 	/// nodes within the current `db` are insufficient to query the item.
-	fn query(&self, key: &Key) -> Option<Value> {
-		self.db.get(&key).cloned()
-	}
+	fn query(&self, key: &Key) -> Option<Value> { unreachable!() 
+
+}
 
 	/// Create a compact merkle proof needed to prove a single key and its value are in the trie.
 	/// Returns an error if the nodes within the current `db` are insufficient to create a proof.
-	fn create_proof(&self, key: &Key) -> Result<Vec<u8>, DispatchError> {
-		let mut encoded = Vec::with_capacity(self.db.len());
-		let mut found_index = None;
+	fn create_proof(&self, key: &Key) -> Result<Vec<u8>, DispatchError> { unreachable!() 
 
-		// Find the index of our key, and encode the (key, value) pair.
-		for (i, (k, v)) in self.db.iter().enumerate() {
-			// If we found the key we are looking for, save it.
-			if k == key {
-				found_index = Some(i);
-			}
 
-			encoded.push((k, v).encode());
-		}
 
-		let index = found_index.ok_or(TrieError::IncompleteDatabase)?;
-		let proof = merkle_proof::<Hashing, Vec<Vec<u8>>, Vec<u8>>(encoded, index as u32);
-		Ok(proof.encode())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Verify the existence of `key` and `value` in a given trie root and proof.
 	fn verify_proof(
@@ -95,9 +95,9 @@ where
 		proof: &[u8],
 		key: &Key,
 		value: &Value,
-	) -> Result<(), DispatchError> {
-		verify_proof::<Hashing, Key, Value>(root, proof, key, value)
-	}
+	) -> Result<(), DispatchError> { unreachable!() 
+
+}
 }
 
 impl<Hashing, Key, Value> ProofToHashes for BasicProvingTrie<Hashing, Key, Value>
@@ -112,12 +112,12 @@ where
 	// This base 2 merkle trie includes a `proof` field which is a `Vec<Hash>`.
 	// The length of this vector tells us the depth of the proof, and how many
 	// hashes we need to calculate.
-	fn proof_to_hashes(proof: &[u8]) -> Result<u32, DispatchError> {
-		let decoded_proof: MerkleProof<Hashing::Out, Vec<u8>> =
-			Decode::decode(&mut &proof[..]).map_err(|_| TrieError::IncompleteProof)?;
-		let depth = decoded_proof.proof.len();
-		Ok(depth as u32)
-	}
+	fn proof_to_hashes(proof: &[u8]) -> Result<u32, DispatchError> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Verify the existence of `key` and `value` in a given trie root and proof.
@@ -132,28 +132,28 @@ where
 	Hashing::Out: Decode,
 	Key: Encode + Decode,
 	Value: Encode + Decode,
-{
-	let decoded_proof: MerkleProof<Hashing::Out, Vec<u8>> =
-		Decode::decode(&mut &proof[..]).map_err(|_| TrieError::IncompleteProof)?;
-	if *root != decoded_proof.root {
-		return Err(TrieError::RootMismatch.into());
-	}
+{ unreachable!() 
 
-	if (key, value).encode() != decoded_proof.leaf {
-		return Err(TrieError::ValueMismatch.into());
-	}
 
-	if binary_merkle_tree::verify_proof::<Hashing, _, _>(
-		&decoded_proof.root,
-		decoded_proof.proof,
-		decoded_proof.number_of_leaves,
-		decoded_proof.leaf_index,
-		&decoded_proof.leaf,
-	) {
-		Ok(())
-	} else {
-		Err(TrieError::IncompleteProof.into())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

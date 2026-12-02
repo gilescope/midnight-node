@@ -112,10 +112,10 @@ impl CircuitCurve for JubjubExtended {
         }
     }
 
-    fn into_subgroup(self) -> Self::CryptographicGroup {
-        <JubjubExtended as CofactorGroup>::into_subgroup(self)
-            .expect("Point should be part of the subgroup")
-    }
+    fn into_subgroup(self) -> Self::CryptographicGroup { unreachable!() 
+
+
+}
 }
 
 impl EdwardsCurve for JubjubExtended {
@@ -150,9 +150,9 @@ impl CircuitCurve for Secp256k1 {
 
 }
 
-    fn into_subgroup(self) -> Self::CryptographicGroup {
-        self
-    }
+    fn into_subgroup(self) -> Self::CryptographicGroup { unreachable!() 
+
+}
 }
 
 impl WeierstrassCurve for Secp256k1 {
@@ -181,9 +181,9 @@ impl CircuitCurve for G1Projective {
 
 }
 
-    fn into_subgroup(self) -> Self::CryptographicGroup {
-        self
-    }
+    fn into_subgroup(self) -> Self::CryptographicGroup { unreachable!() 
+
+}
 }
 
 impl WeierstrassCurve for G1Projective {

@@ -525,9 +525,9 @@ impl<DB: Database> PoolOptions<DB> {
     /// * MySQL: [`MySqlConnectOptions`][crate::mysql::MySqlConnectOptions]
     /// * SQLite: [`SqliteConnectOptions`][crate::sqlite::SqliteConnectOptions]
     /// * MSSQL: [`MssqlConnectOptions`][crate::mssql::MssqlConnectOptions]
-    pub async fn connect(self, url: &str) -> Result<Pool<DB>, Error> {
-        self.connect_with(url.parse()?).await
-    }
+    pub async fn connect(self, url: &str) -> Result<Pool<DB>, Error> { unreachable!() 
+
+}
 
     /// Create a new pool from this `PoolOptions` and immediately open at least one connection.
     ///
@@ -583,14 +583,14 @@ impl<DB: Database> PoolOptions<DB> {
 }
 
 impl<DB: Database> Debug for PoolOptions<DB> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_struct("PoolOptions")
-            .field("max_connections", &self.max_connections)
-            .field("min_connections", &self.min_connections)
-            .field("connect_timeout", &self.acquire_timeout)
-            .field("max_lifetime", &self.max_lifetime)
-            .field("idle_timeout", &self.idle_timeout)
-            .field("test_before_acquire", &self.test_before_acquire)
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

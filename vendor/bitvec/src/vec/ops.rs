@@ -205,9 +205,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn deref_mut(&mut self) -> &mut Self::Target {
-		self.as_mut_bitslice()
-	}
+	fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<T, O> Drop for BitVec<T, O>
@@ -216,11 +216,11 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn drop(&mut self) {
-		if self.bitspan != BitSpan::<Mut, T, O>::EMPTY {
-			self.with_vec(|slot| unsafe { ManuallyDrop::drop(slot) });
-		}
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]

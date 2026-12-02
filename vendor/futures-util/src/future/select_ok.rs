@@ -33,53 +33,53 @@ pub fn select_ok<I>(iter: I) -> SelectOk<I::Item>
 where
     I: IntoIterator,
     I::Item: TryFuture + Unpin,
-{
-    let ret = SelectOk { inner: iter.into_iter().collect() };
-    assert!(!ret.inner.is_empty(), "iterator provided to select_ok was empty");
-    assert_future::<
-        Result<(<I::Item as TryFuture>::Ok, Vec<I::Item>), <I::Item as TryFuture>::Error>,
-        _,
-    >(ret)
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 impl<Fut: TryFuture + Unpin> Future for SelectOk<Fut> {
     type Output = Result<(Fut::Ok, Vec<Fut>), Fut::Error>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        // loop until we've either exhausted all errors, a success was hit, or nothing is ready
-        loop {
-            let item =
-                self.inner.iter_mut().enumerate().find_map(|(i, f)| match f.try_poll_unpin(cx) {
-                    Poll::Pending => None,
-                    Poll::Ready(e) => Some((i, e)),
-                });
-            match item {
-                Some((idx, res)) => {
-                    // always remove Ok or Err, if it's not the last Err continue looping
-                    drop(self.inner.remove(idx));
-                    match res {
-                        Ok(e) => {
-                            let rest = mem::take(&mut self.inner);
-                            return Poll::Ready(Ok((e, rest)));
-                        }
-                        Err(e) => {
-                            if self.inner.is_empty() {
-                                return Poll::Ready(Err(e));
-                            }
-                        }
-                    }
-                }
-                None => {
-                    // based on the filter above, nothing is ready, return
-                    return Poll::Pending;
-                }
-            }
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Fut: TryFuture + Unpin> FromIterator<Fut> for SelectOk<Fut> {
-    fn from_iter<T: IntoIterator<Item = Fut>>(iter: T) -> Self {
-        select_ok(iter)
-    }
+    fn from_iter<T: IntoIterator<Item = Fut>>(iter: T) -> Self { unreachable!() 
+
+}
 }

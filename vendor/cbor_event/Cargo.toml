@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "cbor_event"
 version = "2.4.0"
 authors = [
@@ -40,3 +40,6 @@ repository = "https://github.com/primetype/cbor_event"
 
 [dev-dependencies.quickcheck]
 version = "0.7"
+
+[lib]
+path = "src/lib.rs"

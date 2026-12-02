@@ -1,7 +1,7 @@
 use crate::faker::company::raw::*;
 use crate::faker::name::raw::LastName;
 use crate::locales::Data;
-use crate::Dummy;
+use crate::{Dummy, Fake};
 use rand::seq::SliceRandom;
 use rand::Rng;
 

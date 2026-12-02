@@ -61,12 +61,12 @@ impl<T, P> Punctuated<T, P> {
 
     /// Creates an empty punctuated sequence.
     #[cfg(syn_no_const_vec_new)]
-    pub fn new() -> Self {
-        Punctuated {
-            inner: Vec::new(),
-            last: None,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Determines whether this punctuated sequence is empty, meaning it
     /// contains no syntax tree nodes or punctuation.
@@ -88,9 +88,9 @@ impl<T, P> Punctuated<T, P> {
     }
 
     /// Mutably borrows the first element in this sequence.
-    pub fn first_mut(&mut self) -> Option<&mut T> {
-        self.iter_mut().next()
-    }
+    pub fn first_mut(&mut self) -> Option<&mut T> { unreachable!() 
+
+}
 
     /// Borrows the last element in this sequence.
     pub fn last(&self) -> Option<&T> {
@@ -327,9 +327,9 @@ impl<T, P> Punctuated<T, P> {
     where
         T: Parse,
         P: Token + Parse,
-    {
-        Self::parse_separated_nonempty_with(input, T::parse)
-    }
+    { unreachable!() 
+
+}
 
     /// Parses one or more occurrences of `T` using the given parse function,
     /// separated by punctuation of type `P`, not accepting trailing
@@ -350,21 +350,21 @@ impl<T, P> Punctuated<T, P> {
     ) -> Result<Self>
     where
         P: Token + Parse,
-    {
-        let mut punctuated = Punctuated::new();
+    { unreachable!() 
 
-        loop {
-            let value = parser(input)?;
-            punctuated.push_value(value);
-            if !P::peek(input.cursor()) {
-                break;
-            }
-            let punct = input.parse()?;
-            punctuated.push_punct(punct);
-        }
 
-        Ok(punctuated)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "clone-impls")]
@@ -411,49 +411,49 @@ where
     T: Hash,
     P: Hash,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        let Punctuated { inner, last } = self;
-        inner.hash(state);
-        last.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "extra-traits")]
 #[cfg_attr(doc_cfg, doc(cfg(feature = "extra-traits")))]
 impl<T: Debug, P: Debug> Debug for Punctuated<T, P> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut list = f.debug_list();
-        for (t, p) in &self.inner {
-            list.entry(t);
-            list.entry(p);
-        }
-        if let Some(last) = &self.last {
-            list.entry(last);
-        }
-        list.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, P> FromIterator<T> for Punctuated<T, P>
 where
     P: Default,
 {
-    fn from_iter<I: IntoIterator<Item = T>>(i: I) -> Self {
-        let mut ret = Punctuated::new();
-        ret.extend(i);
-        ret
-    }
+    fn from_iter<I: IntoIterator<Item = T>>(i: I) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, P> Extend<T> for Punctuated<T, P>
 where
     P: Default,
 {
-    fn extend<I: IntoIterator<Item = T>>(&mut self, i: I) {
-        for value in i {
-            self.push(value);
-        }
-    }
+    fn extend<I: IntoIterator<Item = T>>(&mut self, i: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<T, P> FromIterator<Pair<T, P>> for Punctuated<T, P> {
@@ -515,15 +515,15 @@ impl<'a, T, P> IntoIterator for &'a mut Punctuated<T, P> {
     type Item = &'a mut T;
     type IntoIter = IterMut<'a, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        Punctuated::iter_mut(self)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T, P> Default for Punctuated<T, P> {
-    fn default() -> Self {
-        Punctuated::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// An iterator over borrowed pairs of type `Pair<&T, &P>`.
@@ -546,34 +546,34 @@ impl<'a, T, P> Iterator for Pairs<'a, T, P> {
             .or_else(|| self.last.next().map(Pair::End))
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len(), Some(self.len()))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T, P> DoubleEndedIterator for Pairs<'a, T, P> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.last
-            .next()
-            .map(Pair::End)
-            .or_else(|| self.inner.next_back().map(|(t, p)| Pair::Punctuated(t, p)))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, P> ExactSizeIterator for Pairs<'a, T, P> {
-    fn len(&self) -> usize {
-        self.inner.len() + self.last.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 // No Clone bound on T or P.
 impl<'a, T, P> Clone for Pairs<'a, T, P> {
-    fn clone(&self) -> Self {
-        Pairs {
-            inner: self.inner.clone(),
-            last: self.last.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator over mutably borrowed pairs of type `Pair<&mut T, &mut P>`.
@@ -596,24 +596,24 @@ impl<'a, T, P> Iterator for PairsMut<'a, T, P> {
             .or_else(|| self.last.next().map(Pair::End))
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len(), Some(self.len()))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T, P> DoubleEndedIterator for PairsMut<'a, T, P> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.last
-            .next()
-            .map(Pair::End)
-            .or_else(|| self.inner.next_back().map(|(t, p)| Pair::Punctuated(t, p)))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, P> ExactSizeIterator for PairsMut<'a, T, P> {
-    fn len(&self) -> usize {
-        self.inner.len() + self.last.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// An iterator over owned pairs of type `Pair<T, P>`.
@@ -636,24 +636,24 @@ impl<T, P> Iterator for IntoPairs<T, P> {
             .or_else(|| self.last.next().map(Pair::End))
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len(), Some(self.len()))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T, P> DoubleEndedIterator for IntoPairs<T, P> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.last
-            .next()
-            .map(Pair::End)
-            .or_else(|| self.inner.next_back().map(|(t, p)| Pair::Punctuated(t, p)))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, P> ExactSizeIterator for IntoPairs<T, P> {
-    fn len(&self) -> usize {
-        self.inner.len() + self.last.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T, P> Clone for IntoPairs<T, P>
@@ -661,12 +661,12 @@ where
     T: Clone,
     P: Clone,
 {
-    fn clone(&self) -> Self {
-        IntoPairs {
-            inner: self.inner.clone(),
-            last: self.last.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator over owned values of type `T`.
@@ -691,9 +691,9 @@ impl<T> Iterator for IntoIter<T> {
 }
 
 impl<T> DoubleEndedIterator for IntoIter<T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.inner.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T> ExactSizeIterator for IntoIter<T> {
@@ -706,11 +706,11 @@ impl<T> Clone for IntoIter<T>
 where
     T: Clone,
 {
-    fn clone(&self) -> Self {
-        IntoIter {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over borrowed values of type `&T`.
@@ -744,19 +744,19 @@ where
 }
 
 #[cfg(any(feature = "full", feature = "derive"))]
-pub(crate) fn empty_punctuated_iter<'a, T>() -> Iter<'a, T> {
-    Iter {
-        inner: Box::new(NoDrop::new(iter::empty())),
-    }
+pub(crate) fn empty_punctuated_iter<'a, T>() -> Iter<'a, T> { unreachable!() 
+
+
+
 }
 
 // No Clone bound on T.
 impl<'a, T> Clone for Iter<'a, T> {
-    fn clone(&self) -> Self {
-        Iter {
-            inner: self.inner.clone_box(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T> Iterator for Iter<'a, T> {
@@ -859,22 +859,22 @@ where
 }
 
 #[cfg(any(feature = "full", feature = "derive"))]
-pub(crate) fn empty_punctuated_iter_mut<'a, T>() -> IterMut<'a, T> {
-    IterMut {
-        inner: Box::new(NoDrop::new(iter::empty())),
-    }
+pub(crate) fn empty_punctuated_iter_mut<'a, T>() -> IterMut<'a, T> { unreachable!() 
+
+
+
 }
 
 impl<'a, T> Iterator for IterMut<'a, T> {
     type Item = &'a mut T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len(), Some(self.len()))
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> DoubleEndedIterator for IterMut<'a, T> {
@@ -884,9 +884,9 @@ impl<'a, T> DoubleEndedIterator for IterMut<'a, T> {
 }
 
 impl<'a, T> ExactSizeIterator for IterMut<'a, T> {
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T, P> Iterator for PrivateIterMut<'a, T, P> {
@@ -935,11 +935,11 @@ pub enum Pair<T, P> {
 impl<T, P> Pair<T, P> {
     /// Extracts the syntax tree node from this punctuated pair, discarding the
     /// following punctuation.
-    pub fn into_value(self) -> T {
-        match self {
-            Pair::Punctuated(t, _) | Pair::End(t) => t,
-        }
-    }
+    pub fn into_value(self) -> T { unreachable!() 
+
+
+
+}
 
     /// Borrows the syntax tree node from this punctuated pair.
     pub fn value(&self) -> &T {
@@ -949,11 +949,11 @@ impl<T, P> Pair<T, P> {
     }
 
     /// Mutably borrows the syntax tree node from this punctuated pair.
-    pub fn value_mut(&mut self) -> &mut T {
-        match self {
-            Pair::Punctuated(t, _) | Pair::End(t) => t,
-        }
-    }
+    pub fn value_mut(&mut self) -> &mut T { unreachable!() 
+
+
+
+}
 
     /// Borrows the punctuation from this punctuated pair, unless this pair is
     /// the final one and there is no trailing punctuation.
@@ -982,21 +982,21 @@ impl<T, P> Pair<T, P> {
     ///     punct.span = span;
     /// }
     /// ```
-    pub fn punct_mut(&mut self) -> Option<&mut P> {
-        match self {
-            Pair::Punctuated(_, p) => Some(p),
-            Pair::End(_) => None,
-        }
-    }
+    pub fn punct_mut(&mut self) -> Option<&mut P> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a punctuated pair out of a syntax tree node and an optional
     /// following punctuation.
-    pub fn new(t: T, p: Option<P>) -> Self {
-        match p {
-            Some(p) => Pair::Punctuated(t, p),
-            None => Pair::End(t),
-        }
-    }
+    pub fn new(t: T, p: Option<P>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Produces this punctuated pair as a tuple of syntax tree node and
     /// optional following punctuation.
@@ -1015,12 +1015,12 @@ where
     T: Clone,
     P: Clone,
 {
-    fn clone(&self) -> Self {
-        match self {
-            Pair::Punctuated(t, p) => Pair::Punctuated(t.clone(), p.clone()),
-            Pair::End(t) => Pair::End(t.clone()),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, P> Index<usize> for Punctuated<T, P> {
@@ -1039,16 +1039,16 @@ impl<T, P> Index<usize> for Punctuated<T, P> {
 }
 
 impl<T, P> IndexMut<usize> for Punctuated<T, P> {
-    fn index_mut(&mut self, index: usize) -> &mut Self::Output {
-        if index == self.len() - 1 {
-            match &mut self.last {
-                Some(t) => t,
-                None => &mut self.inner[index].0,
-            }
-        } else {
-            &mut self.inner[index].0
-        }
-    }
+    fn index_mut(&mut self, index: usize) -> &mut Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "printing")]

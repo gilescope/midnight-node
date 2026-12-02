@@ -1,9 +1,9 @@
 //! ASN.1 `UTCTime` support.
 
 use crate::{
-    DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader, Result, Tag,
+    DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader, Result, Tag,
     ValueOrd, Writer,
-    datetime::DateTime,
+    datetime::{self, DateTime},
 };
 use core::{cmp::Ordering, time::Duration};
 

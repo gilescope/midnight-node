@@ -347,15 +347,15 @@ impl G2Affine {
 }
 
     /// Serializes this element into uncompressed form.
-    fn to_uncompressed(&self) -> [u8; UNCOMPRESSED_SIZE] {
-        let mut out = [0u8; UNCOMPRESSED_SIZE];
+    fn to_uncompressed(&self) -> [u8; UNCOMPRESSED_SIZE] { unreachable!() 
 
-        unsafe {
-            blst_p2_affine_serialize(out.as_mut_ptr(), &self.0);
-        }
 
-        out
-    }
+
+
+
+
+
+}
 
     /// Attempts to deserialize an uncompressed element.
     fn from_uncompressed(bytes: &[u8; UNCOMPRESSED_SIZE]) -> CtOption<Self> {
@@ -468,9 +468,9 @@ impl SerdeObject for G2Affine {
         }
     }
 
-    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
-        writer.write_all(&self.to_uncompressed())
-    }
+    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 /// This is an element of $\mathbb{G}_2$ represented in the projective
@@ -536,15 +536,15 @@ impl PartialEq for G2Projective {
 
 impl G2Projective {
     /// Serializes this element into compressed form.
-    fn to_compressed(&self) -> [u8; COMPRESSED_SIZE] {
-        let mut out = [0u8; COMPRESSED_SIZE];
+    fn to_compressed(&self) -> [u8; COMPRESSED_SIZE] { unreachable!() 
 
-        unsafe {
-            blst_p2_compress(out.as_mut_ptr(), &self.0);
-        }
 
-        out
-    }
+
+
+
+
+
+}
 
     /// Attempts to deserialize a compressed element.
     fn from_compressed(bytes: &[u8; COMPRESSED_SIZE]) -> CtOption<Self> {
@@ -715,9 +715,9 @@ impl PrimeGroup for G2Projective {}
 impl Curve for G2Projective {
     type AffineRepr = G2Affine;
 
-    fn to_affine(&self) -> Self::AffineRepr {
-        self.into()
-    }
+    fn to_affine(&self) -> Self::AffineRepr { unreachable!() 
+
+}
 }
 
 impl PrimeCurve for G2Projective {
@@ -735,9 +735,9 @@ impl GroupEncoding for G2Projective {
 
 }
 
-    fn to_bytes(&self) -> Self::Repr {
-        G2Compressed(self.to_compressed())
-    }
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 impl GroupEncoding for G2Affine {

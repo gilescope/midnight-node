@@ -5,7 +5,7 @@ use core::marker::PhantomData;
 
 use serde::{Deserializer, Serializer};
 
-use crate::common::LengthCheck;
+use crate::common::{self, LengthCheck, SliceVisitor, StrIntoBufVisitor};
 
 #[cfg(feature = "alloc")]
 use ::{

@@ -27,21 +27,21 @@ pub trait MigrationSource<'s>: Debug {
 }
 
 impl<'s> MigrationSource<'s> for &'s Path {
-    fn resolve(self) -> BoxFuture<'s, Result<Vec<Migration>, BoxDynError>> {
-        Box::pin(async move {
-            let canonical = self.canonicalize()?;
-            let migrations_with_paths =
-                crate::rt::spawn_blocking(move || resolve_blocking(&canonical)).await?;
+    fn resolve(self) -> BoxFuture<'s, Result<Vec<Migration>, BoxDynError>> { unreachable!() 
 
-            Ok(migrations_with_paths.into_iter().map(|(m, _p)| m).collect())
-        })
-    }
+
+
+
+
+
+
+}
 }
 
 impl MigrationSource<'static> for PathBuf {
-    fn resolve(self) -> BoxFuture<'static, Result<Vec<Migration>, BoxDynError>> {
-        Box::pin(async move { self.as_path().resolve().await })
-    }
+    fn resolve(self) -> BoxFuture<'static, Result<Vec<Migration>, BoxDynError>> { unreachable!() 
+
+}
 }
 
 #[derive(thiserror::Error, Debug)]

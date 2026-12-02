@@ -31,12 +31,12 @@ const SEED: u32 = 0;
 // existential deposit multiplier
 const ED_MULTIPLIER: u32 = 10;
 
-fn minimum_balance<T: Config<I>, I: 'static>() -> T::Balance {
-	if cfg!(feature = "insecure_zero_ed") {
-		100u32.into()
-	} else {
-		T::ExistentialDeposit::get()
-	}
+fn minimum_balance<T: Config<I>, I: 'static>() -> T::Balance { unreachable!() 
+
+
+
+
+
 }
 
 #[instance_benchmarks]

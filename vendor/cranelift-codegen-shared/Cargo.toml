@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "cranelift-codegen-shared"
 version = "0.123.19"
 authors = ["The Cranelift Project Developers"]
-build = false
 autolib = false
 description = "For code shared between cranelift-codegen-meta and cranelift-codegen"
 readme = "README.md"
@@ -29,6 +28,5 @@ resolver = "2"
 
 [lib]
 name = "cranelift_codegen_shared"
-path = "src/lib.rs"
 
 [dependencies]

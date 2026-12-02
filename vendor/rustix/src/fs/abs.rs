@@ -147,10 +147,10 @@ fn _readlink(path: &CStr, mut buffer: Vec<u8>) -> io::Result<CString> { unreacha
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/rename.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/rename.2.html
 #[inline]
-pub fn rename<P: path::Arg, Q: path::Arg>(old_path: P, new_path: Q) -> io::Result<()> {
-    old_path.into_with_c_str(|old_path| {
-        new_path.into_with_c_str(|new_path| backend::fs::syscalls::rename(old_path, new_path))
-    })
+pub fn rename<P: path::Arg, Q: path::Arg>(old_path: P, new_path: Q) -> io::Result<()> { unreachable!() 
+
+
+
 }
 
 /// `unlink(path)`—Unlinks a file.
@@ -162,8 +162,8 @@ pub fn rename<P: path::Arg, Q: path::Arg>(old_path: P, new_path: Q) -> io::Resul
 /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/unlink.html
 /// [Linux]: https://man7.org/linux/man-pages/man2/unlink.2.html
 #[inline]
-pub fn unlink<P: path::Arg>(path: P) -> io::Result<()> {
-    path.into_with_c_str(backend::fs::syscalls::unlink)
+pub fn unlink<P: path::Arg>(path: P) -> io::Result<()> { unreachable!() 
+
 }
 
 /// `rmdir(path)`—Removes a directory.

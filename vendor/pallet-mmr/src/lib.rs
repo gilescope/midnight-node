@@ -303,9 +303,9 @@ pub fn verify_ancestry_proof<H, L>(
 where
 	H: Hash,
 	L: FullLeaf,
-{
-	mmr::verify_ancestry_proof::<H, L>(root, ancestry_proof)
-		.map_err(|_| Error::Verify.log_debug(("The ancestry proof is incorrect.", root)))
+{ unreachable!() 
+
+
 }
 
 impl<T: Config<I>, I: 'static> Pallet<T, I> {
@@ -437,24 +437,24 @@ impl<T: Config<I>, I: 'static> Pallet<T, I> {
 	}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	pub fn generate_mock_ancestry_proof() -> Result<AncestryProof<HashOf<T, I>>, Error> {
-		let leaf_count = Self::block_num_to_leaf_count(<frame_system::Pallet<T>>::block_number())?;
-		let mmr: ModuleMmr<mmr::storage::OffchainStorage, T, I> = mmr::Mmr::new(leaf_count);
-		mmr.generate_mock_ancestry_proof()
-	}
+	pub fn generate_mock_ancestry_proof() -> Result<AncestryProof<HashOf<T, I>>, Error> { unreachable!() 
+
+
+
+}
 
 	pub fn is_ancestry_proof_optimal(
 		ancestry_proof: &primitives::AncestryProof<HashOf<T, I>>,
-	) -> bool {
-		mmr::is_ancestry_proof_optimal::<HashingOf<T, I>>(ancestry_proof)
-	}
+	) -> bool { unreachable!() 
+
+}
 
 	pub fn verify_ancestry_proof(
 		root: HashOf<T, I>,
 		ancestry_proof: AncestryProof<HashOf<T, I>>,
-	) -> Result<HashOf<T, I>, Error> {
-		verify_ancestry_proof::<HashingOf<T, I>, LeafOf<T, I>>(root, ancestry_proof)
-	}
+	) -> Result<HashOf<T, I>, Error> { unreachable!() 
+
+}
 
 	/// Return the on-chain MMR root hash.
 	pub fn mmr_root() -> HashOf<T, I> {
@@ -467,7 +467,7 @@ impl<T: Config<I>, I: 'static> Pallet<T, I> {
 	}
 
 	/// Returns the hash of a node in the MMR, if one exists.
-	pub fn mmr_peak(node_index: NodeIndex) -> Option<HashOf<T, I>> {
-		Nodes::<T, I>::get(node_index)
-	}
+	pub fn mmr_peak(node_index: NodeIndex) -> Option<HashOf<T, I>> { unreachable!() 
+
+}
 }

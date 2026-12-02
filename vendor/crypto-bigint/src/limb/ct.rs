@@ -27,9 +27,9 @@ impl CtAssign for Limb {
 }
 
 impl CtAssignSlice for Limb {
-    fn ct_assign_slice(dst: &mut [Self], src: &[Self], choice: Choice) {
-        Self::slice_as_mut_words(dst).ct_assign(Self::slice_as_words(src), choice);
-    }
+    fn ct_assign_slice(dst: &mut [Self], src: &[Self], choice: Choice) { unreachable!() 
+
+}
 }
 
 impl CtEq for Limb {

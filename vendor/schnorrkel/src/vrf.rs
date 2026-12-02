@@ -205,9 +205,9 @@ impl PublicKey {
     pub fn vrf_attach_hash<T>(&self, output: VRFPreOut, t: T) -> SignatureResult<VRFInOut>
     where
         T: VRFSigningTranscript,
-    {
-        output.attach_input_hash(self, t)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// VRF pre-output, possibly unverified.
@@ -235,9 +235,9 @@ impl VRFPreOut {
 
     /// Convert this VRF output to a byte array.
     #[inline]
-    pub fn to_bytes(&self) -> [u8; VRF_PREOUT_LENGTH] {
-        self.0
-    }
+    pub fn to_bytes(&self) -> [u8; VRF_PREOUT_LENGTH] { unreachable!() 
+
+}
 
     /// View this secret key as a byte array.
     #[inline]
@@ -302,10 +302,10 @@ impl SecretKey {
     /// We caution that such protocols could provide signing oracles
     /// and note that `vrf_create_from_point` cannot check for
     /// problematic inputs like `attach_input_hash` does.
-    pub fn vrf_create_from_compressed_point(&self, input: &VRFPreOut) -> SignatureResult<VRFInOut> {
-        let input = RistrettoBoth::from_compressed(CompressedRistretto(input.0))?;
-        Ok(self.vrf_create_from_point(input))
-    }
+    pub fn vrf_create_from_compressed_point(&self, input: &VRFPreOut) -> SignatureResult<VRFInOut> { unreachable!() 
+
+
+}
 }
 
 impl Keypair {
@@ -317,9 +317,9 @@ impl Keypair {
 
 impl VRFInOut {
     /// VRF output point bytes for serialization.
-    pub fn as_output_bytes(&self) -> &[u8; 32] {
-        self.output.as_compressed().as_bytes()
-    }
+    pub fn as_output_bytes(&self) -> &[u8; 32] { unreachable!() 
+
+}
 
     /// VRF output point bytes for serialization.
     pub fn to_preout(&self) -> VRFPreOut {
@@ -364,9 +364,9 @@ impl VRFInOut {
     /// If you are not the signer then you must verify the VRF before calling this method.
     ///
     /// We expect most users would prefer the less generic `VRFInOut::make_chacharng` method.
-    pub fn make_rng<R: rand_core::SeedableRng>(&self, context: &[u8]) -> R {
-        R::from_seed(self.make_bytes::<R::Seed>(context))
-    }
+    pub fn make_rng<R: rand_core::SeedableRng>(&self, context: &[u8]) -> R { unreachable!() 
+
+}
 
     /// VRF output converted into a `ChaChaRng`.
     ///
@@ -380,9 +380,9 @@ impl VRFInOut {
     /// ["Ouroboros Praos: An adaptively-secure, semi-synchronous proof-of-stake blockchain"](https://eprint.iacr.org/2017/573.pdf)
     /// by Bernardo David, Peter Gazi, Aggelos Kiayias, and Alexander Russell.
     #[cfg(feature = "rand_chacha")]
-    pub fn make_chacharng(&self, context: &[u8]) -> rand_chacha::ChaChaRng {
-        self.make_rng::<::rand_chacha::ChaChaRng>(context)
-    }
+    pub fn make_chacharng(&self, context: &[u8]) -> rand_chacha::ChaChaRng { unreachable!() 
+
+}
 
     /// VRF output converted into Merlin's Keccek based `Rng`.
     ///
@@ -417,10 +417,10 @@ impl VRFInOut {
     }
 }
 
-fn challenge_scalar_128<T: SigningTranscript>(mut t: T) -> Scalar {
-    let mut s = [0u8; 16];
-    t.challenge_bytes(b"", &mut s);
-    Scalar::from(u128::from_le_bytes(s))
+fn challenge_scalar_128<T: SigningTranscript>(mut t: T) -> Scalar { unreachable!() 
+
+
+
 }
 
 impl PublicKey {
@@ -560,37 +560,37 @@ impl VRFProofBatchable {
     /// Convert this `VRFProofBatchable` to a byte array.
     #[allow(non_snake_case)]
     #[inline]
-    pub fn to_bytes(&self) -> [u8; VRF_PROOF_BATCHABLE_LENGTH] {
-        let mut bytes = [0u8; VRF_PROOF_BATCHABLE_LENGTH];
+    pub fn to_bytes(&self) -> [u8; VRF_PROOF_BATCHABLE_LENGTH] { unreachable!() 
 
-        bytes[0..32].copy_from_slice(&self.R.as_bytes()[..]);
-        bytes[32..64].copy_from_slice(&self.Hr.as_bytes()[..]);
-        bytes[64..96].copy_from_slice(&self.s.as_bytes()[..]);
-        bytes
-    }
+
+
+
+
+
+}
 
     /// Construct a `VRFProofBatchable` from a slice of bytes.
     #[allow(non_snake_case)]
     #[inline]
-    pub fn from_bytes(bytes: &[u8]) -> SignatureResult<VRFProofBatchable> {
-        if bytes.len() != VRF_PROOF_BATCHABLE_LENGTH {
-            return Err(SignatureError::BytesLengthError {
-                name: "VRFProofBatchable",
-                description: VRFProofBatchable::DESCRIPTION,
-                length: VRF_PROOF_BATCHABLE_LENGTH,
-            });
-        }
-        let mut R: [u8; 32] = [0u8; 32];
-        let mut Hr: [u8; 32] = [0u8; 32];
-        let mut s: [u8; 32] = [0u8; 32];
+    pub fn from_bytes(bytes: &[u8]) -> SignatureResult<VRFProofBatchable> { unreachable!() 
 
-        R.copy_from_slice(&bytes[0..32]);
-        Hr.copy_from_slice(&bytes[32..64]);
-        s.copy_from_slice(&bytes[64..96]);
 
-        let s = crate::scalar_from_canonical_bytes(s).ok_or(SignatureError::ScalarFormatError)?;
-        Ok(VRFProofBatchable { R: CompressedRistretto(R), Hr: CompressedRistretto(Hr), s })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the shortened `VRFProof` for retransmitting in not batched situations
     #[allow(non_snake_case)]
@@ -628,11 +628,11 @@ impl VRFProofBatchable {
     ) -> SignatureResult<VRFProof>
     where
         T: VRFSigningTranscript,
-    {
-        let p = out.attach_input_hash(public, t)?; // Avoidable errors if decompressed earlier
-        let t0 = Transcript::new(b"VRF"); // We have context in t and another hear confuses batching
-        Ok(self.shorten_dleq(t0, public, &p, KUSAMA_VRF))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 serde_boilerplate!(VRFProofBatchable);
@@ -686,10 +686,10 @@ impl Keypair {
     pub fn vrf_sign<T>(&self, t: T) -> (VRFInOut, VRFProof, VRFProofBatchable)
     where
         T: VRFSigningTranscript,
-    {
-        self.vrf_sign_extra(t, Transcript::new(b"VRF"))
-        // We have context in t and another hear confuses batching
-    }
+    { unreachable!() 
+
+
+}
 
     /// Run VRF on one single input transcript and an extra message transcript,
     /// producing the outpus and corresponding short proof.
@@ -697,11 +697,11 @@ impl Keypair {
     where
         T: VRFSigningTranscript,
         E: SigningTranscript,
-    {
-        let p = self.vrf_create_hash(t);
-        let (proof, proof_batchable) = self.dleq_proove(extra, &p, KUSAMA_VRF);
-        (p, proof, proof_batchable)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Run VRF on one single input transcript, producing the outpus
     /// and corresponding short proof only if the result first passes
@@ -719,15 +719,15 @@ impl Keypair {
     where
         T: VRFSigningTranscript,
         F: FnMut(&VRFInOut) -> bool,
-    {
-        self.vrf_sign_extra_after_check(t, |io| {
-            if check(io) {
-                Some(Transcript::new(b"VRF"))
-            } else {
-                None
-            }
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Run VRF on one single input transcript, producing the outpus
     /// and corresponding short proof only if the result first passes
@@ -741,12 +741,12 @@ impl Keypair {
         T: VRFSigningTranscript,
         E: SigningTranscript,
         F: FnMut(&VRFInOut) -> Option<E>,
-    {
-        let p = self.vrf_create_hash(t);
-        let extra = check(&p)?;
-        let (proof, proof_batchable) = self.dleq_proove(extra, &p, KUSAMA_VRF);
-        Some((p, proof, proof_batchable))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Run VRF on several input transcripts, producing their outputs
     /// and a common short proof.
@@ -759,9 +759,9 @@ impl Keypair {
     where
         T: VRFSigningTranscript,
         I: IntoIterator<Item = T>,
-    {
-        self.vrfs_sign_extra(ts, Transcript::new(b"VRF"))
-    }
+    { unreachable!() 
+
+}
 
     /// Run VRF on several input transcripts and an extra message transcript,
     /// producing their outputs and a common short proof.
@@ -779,12 +779,12 @@ impl Keypair {
         T: VRFSigningTranscript,
         E: SigningTranscript,
         I: IntoIterator<Item = T>,
-    {
-        let ps = ts.into_iter().map(|t| self.vrf_create_hash(t)).collect::<Vec<VRFInOut>>();
-        let p = self.public.vrfs_merge(&ps, true);
-        let (proof, proof_batchable) = self.dleq_proove(extra, &p, KUSAMA_VRF);
-        (ps.into_boxed_slice(), proof, proof_batchable)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl PublicKey {
@@ -857,9 +857,9 @@ impl PublicKey {
         t: T,
         out: &VRFPreOut,
         proof: &VRFProof,
-    ) -> SignatureResult<(VRFInOut, VRFProofBatchable)> {
-        self.vrf_verify_extra(t, out, proof, Transcript::new(b"VRF"))
-    }
+    ) -> SignatureResult<(VRFInOut, VRFProofBatchable)> { unreachable!() 
+
+}
 
     /// Verify VRF proof for one single input transcript and corresponding output.
     pub fn vrf_verify_extra<T, E>(
@@ -872,11 +872,11 @@ impl PublicKey {
     where
         T: VRFSigningTranscript,
         E: SigningTranscript,
-    {
-        let p = out.attach_input_hash(self, t)?;
-        let proof_batchable = self.dleq_verify(extra, &p, proof, KUSAMA_VRF)?;
-        Ok((p, proof_batchable))
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Verify a common VRF short proof for several input transcripts and corresponding outputs.
     #[cfg(feature = "alloc")]
@@ -890,9 +890,9 @@ impl PublicKey {
         T: VRFSigningTranscript,
         I: IntoIterator<Item = T>,
         O: Borrow<VRFPreOut>,
-    {
-        self.vrfs_verify_extra(transcripts, outs, proof, Transcript::new(b"VRF"))
-    }
+    { unreachable!() 
+
+}
 
     /// Verify a common VRF short proof for several input transcripts and corresponding outputs.
     #[cfg(feature = "alloc")]
@@ -1023,21 +1023,21 @@ pub fn vrf_verify_batch<T, I>(
 where
     T: VRFSigningTranscript,
     I: IntoIterator<Item = T>,
-{
-    let mut ts = transcripts.into_iter();
-    let ps = ts
-        .by_ref()
-        .zip(publickeys)
-        .zip(outs)
-        .map(|((t, pk), out)| out.attach_input_hash(pk, t))
-        .collect::<SignatureResult<Vec<VRFInOut>>>()?;
-    assert!(ts.next().is_none(), "Too few VRF outputs for VRF inputs.");
-    assert!(ps.len() == outs.len(), "Too few VRF inputs for VRF outputs.");
-    if dleq_verify_batch(&ps[..], proofs, publickeys, KUSAMA_VRF).is_ok() {
-        Ok(ps.into_boxed_slice())
-    } else {
-        Err(SignatureError::EquationFalse)
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

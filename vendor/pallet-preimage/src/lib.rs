@@ -478,9 +478,9 @@ impl<T: Config> Pallet<T> {
 		PreimageFor::<T>::remove((hash, len))
 	}
 
-	fn have(hash: &T::Hash) -> bool {
-		Self::len(hash).is_some()
-	}
+	fn have(hash: &T::Hash) -> bool { unreachable!() 
+
+}
 
 	fn len(hash: &T::Hash) -> Option<u32> {
 		use RequestStatus::*;
@@ -503,60 +503,60 @@ impl<T: Config> Pallet<T> {
 }
 
 impl<T: Config> PreimageProvider<T::Hash> for Pallet<T> {
-	fn have_preimage(hash: &T::Hash) -> bool {
-		Self::have(hash)
-	}
+	fn have_preimage(hash: &T::Hash) -> bool { unreachable!() 
 
-	fn preimage_requested(hash: &T::Hash) -> bool {
-		Self::do_ensure_updated(hash);
-		matches!(RequestStatusFor::<T>::get(hash), Some(RequestStatus::Requested { .. }))
-	}
+}
 
-	fn get_preimage(hash: &T::Hash) -> Option<Vec<u8>> {
-		Self::fetch(hash, None).ok().map(Cow::into_owned)
-	}
+	fn preimage_requested(hash: &T::Hash) -> bool { unreachable!() 
 
-	fn request_preimage(hash: &T::Hash) {
-		Self::do_request_preimage(hash)
-	}
 
-	fn unrequest_preimage(hash: &T::Hash) {
-		let res = Self::do_unrequest_preimage(hash);
-		debug_assert!(res.is_ok(), "do_unrequest_preimage failed - counter underflow?");
-	}
+}
+
+	fn get_preimage(hash: &T::Hash) -> Option<Vec<u8>> { unreachable!() 
+
+}
+
+	fn request_preimage(hash: &T::Hash) { unreachable!() 
+
+}
+
+	fn unrequest_preimage(hash: &T::Hash) { unreachable!() 
+
+
+}
 }
 
 impl<T: Config> PreimageRecipient<T::Hash> for Pallet<T> {
 	type MaxSize = ConstU32<MAX_SIZE>; // 2**22
 
-	fn note_preimage(bytes: BoundedVec<u8, Self::MaxSize>) {
-		// We don't really care if this fails, since that's only the case if someone else has
-		// already noted it.
-		let _ = Self::note_bytes(bytes.into_inner().into(), None);
-	}
+	fn note_preimage(bytes: BoundedVec<u8, Self::MaxSize>) { unreachable!() 
 
-	fn unnote_preimage(hash: &T::Hash) {
-		// Should never fail if authorization check is skipped.
-		let res = Self::do_unrequest_preimage(hash);
-		debug_assert!(res.is_ok(), "unnote_preimage failed - request outstanding?");
-	}
+
+
+}
+
+	fn unnote_preimage(hash: &T::Hash) { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Config> QueryPreimage for Pallet<T> {
 	type H = T::Hashing;
 
-	fn len(hash: &T::Hash) -> Option<u32> {
-		Pallet::<T>::len(hash)
-	}
+	fn len(hash: &T::Hash) -> Option<u32> { unreachable!() 
+
+}
 
 	fn fetch(hash: &T::Hash, len: Option<u32>) -> FetchResult {
 		Pallet::<T>::fetch(hash, len)
 	}
 
-	fn is_requested(hash: &T::Hash) -> bool {
-		Self::do_ensure_updated(&hash);
-		matches!(RequestStatusFor::<T>::get(hash), Some(RequestStatus::Requested { .. }))
-	}
+	fn is_requested(hash: &T::Hash) -> bool { unreachable!() 
+
+
+}
 
 	fn request(hash: &T::Hash) {
 		Self::do_request_preimage(hash)
@@ -583,9 +583,9 @@ impl<T: Config> StorePreimage for Pallet<T> {
 		}
 	}
 
-	fn unnote(hash: &T::Hash) {
-		// Should never fail if authorization check is skipped.
-		let res = Self::do_unnote_preimage(hash, None);
-		debug_assert!(res.is_ok(), "unnote_preimage failed - request outstanding?");
-	}
+	fn unnote(hash: &T::Hash) { unreachable!() 
+
+
+
+}
 }

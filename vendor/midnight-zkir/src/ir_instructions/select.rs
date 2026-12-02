@@ -43,15 +43,15 @@ use crate::{
 /// # Errors
 ///
 /// Returns an error if `a` and `b` do not have the same type.
-pub fn select_offcircuit(bit: bool, a: &IrValue, b: &IrValue) -> Result<IrValue, anyhow::Error> {
-    if a.get_type() != b.get_type() {
-        return Err(anyhow::anyhow!(
-            "Unsupported cond_select: {:?} ? {:?}",
-            a.get_type(),
-            b.get_type()
-        ));
-    }
-    Ok(if bit { a.clone() } else { b.clone() })
+pub fn select_offcircuit(bit: bool, a: &IrValue, b: &IrValue) -> Result<IrValue, anyhow::Error> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Conditionally selects in-circuit between two values.
@@ -82,53 +82,53 @@ pub fn select_incircuit(
     bit: &AssignedBit<F>,
     a: &CircuitValue,
     b: &CircuitValue,
-) -> Result<CircuitValue, plonk::Error> {
-    use CircuitValue::*;
-    match (a, b) {
-        (Native(x), Native(y)) => Ok(Native(std_lib.select(layouter, bit, x, y)?)),
-        (Bool(a), Bool(b)) => Ok(Bool(std_lib.select(layouter, bit, a, b)?)),
-        (Byte(a), Byte(b)) => Ok(Byte(std_lib.select(layouter, bit, a, b)?)),
-        (JubjubPoint(p), JubjubPoint(q)) => {
-            Ok(JubjubPoint(std_lib.jubjub().select(layouter, bit, p, q)?))
-        }
-        (JubjubScalar(s), JubjubScalar(r)) => {
-            Ok(JubjubScalar(std_lib.jubjub().select(layouter, bit, s, r)?))
-        }
+) -> Result<CircuitValue, plonk::Error> { unreachable!() 
 
-        (Secp256k1Point(p), Secp256k1Point(q)) => Ok(Secp256k1Point(
-            std_lib.secp256k1().select(layouter, bit, p, q)?,
-        )),
-        (Secp256k1Base(s), Secp256k1Base(r)) => Ok(Secp256k1Base(
-            (std_lib.secp256k1().base_field_chip()).select(layouter, bit, s, r)?,
-        )),
-        (Secp256k1Scalar(s), Secp256k1Scalar(r)) => Ok(Secp256k1Scalar(
-            (std_lib.secp256k1().scalar_field_chip()).select(layouter, bit, s, r)?,
-        )),
 
-        (Secp256r1Point(p), Secp256r1Point(q)) => Ok(Secp256r1Point(std_lib.p256().select(layouter, bit, p, q)?)),
-        (Secp256r1Base(s), Secp256r1Base(r)) => Ok(Secp256r1Base(
-            (std_lib.p256().base_field_chip()).select(layouter, bit, s, r)?,
-        )),
-        (Secp256r1Scalar(s), Secp256r1Scalar(r)) => Ok(Secp256r1Scalar(
-            (std_lib.p256().scalar_field_chip()).select(layouter, bit, s, r)?,
-        )),
 
-        (Curve25519Point(p), Curve25519Point(q)) => Ok(Curve25519Point(
-            std_lib.curve25519().select(layouter, bit, p, q)?,
-        )),
-        (Curve25519Base(s), Curve25519Base(r)) => Ok(Curve25519Base(
-            (std_lib.curve25519().base_field_chip()).select(layouter, bit, s, r)?,
-        )),
-        (Curve25519Scalar(s), Curve25519Scalar(r)) => Ok(Curve25519Scalar(
-            (std_lib.curve25519().scalar_field_chip()).select(layouter, bit, s, r)?,
-        )),
 
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported cond_select: {:?} ? {:?}",
-            a.get_type(),
-            b.get_type()
-        ))),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

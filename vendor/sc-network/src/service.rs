@@ -631,15 +631,15 @@ where
 	}
 
 	/// Adds an address for a node.
-	pub fn add_known_address(&mut self, peer_id: PeerId, addr: Multiaddr) {
-		self.network_service.behaviour_mut().add_known_address(peer_id, addr);
-	}
+	pub fn add_known_address(&mut self, peer_id: PeerId, addr: Multiaddr) { unreachable!() 
+
+}
 
 	/// Return a `NetworkService` that can be shared through the code base and can be used to
 	/// manipulate the worker.
-	pub fn service(&self) -> &Arc<NetworkService<B, H>> {
-		&self.service
-	}
+	pub fn service(&self) -> &Arc<NetworkService<B, H>> { unreachable!() 
+
+}
 
 	/// Returns the local `PeerId`.
 	pub fn local_peer_id(&self) -> &PeerId { unreachable!() 

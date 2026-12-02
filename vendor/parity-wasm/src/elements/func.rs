@@ -11,9 +11,9 @@ pub struct Func(u32);
 
 impl Func {
 	/// New function signature
-	pub fn new(type_ref: u32) -> Self {
-		Func(type_ref)
-	}
+	pub fn new(type_ref: u32) -> Self { unreachable!() 
+
+}
 
 	/// Function signature type reference.
 	pub fn type_ref(&self) -> u32 {
@@ -56,9 +56,9 @@ impl Local {
 }
 
 	/// Number of locals with the shared type.
-	pub fn count(&self) -> u32 {
-		self.count
-	}
+	pub fn count(&self) -> u32 { unreachable!() 
+
+}
 
 	/// Type of the locals.
 	pub fn value_type(&self) -> ValueType { unreachable!() 
@@ -95,26 +95,26 @@ pub struct FuncBody {
 
 impl FuncBody {
 	/// New function body with given `locals` and `instructions`.
-	pub fn new(locals: Vec<Local>, instructions: Instructions) -> Self {
-		FuncBody { locals, instructions }
-	}
+	pub fn new(locals: Vec<Local>, instructions: Instructions) -> Self { unreachable!() 
+
+}
 
 	/// List of individual instructions.
-	pub fn empty() -> Self {
-		FuncBody { locals: Vec::new(), instructions: Instructions::empty() }
-	}
+	pub fn empty() -> Self { unreachable!() 
+
+}
 
 	/// Locals declared in function body.
-	pub fn locals(&self) -> &[Local] {
-		&self.locals
-	}
+	pub fn locals(&self) -> &[Local] { unreachable!() 
+
+}
 
 	/// Instruction list of the function body. Minimal instruction list
 	///
 	/// is just `&[Instruction::End]`
-	pub fn code(&self) -> &Instructions {
-		&self.instructions
-	}
+	pub fn code(&self) -> &Instructions { unreachable!() 
+
+}
 
 	/// Locals declared in function body (mutable).
 	pub fn locals_mut(&mut self) -> &mut Vec<Local> { unreachable!() 
@@ -122,9 +122,9 @@ impl FuncBody {
 }
 
 	/// Instruction list of the function body (mutable).
-	pub fn code_mut(&mut self) -> &mut Instructions {
-		&mut self.instructions
-	}
+	pub fn code_mut(&mut self) -> &mut Instructions { unreachable!() 
+
+}
 }
 
 impl Deserialize for FuncBody {

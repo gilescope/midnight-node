@@ -585,11 +585,11 @@ pub trait Deserialize<'de>: Sized {
     fn deserialize_in_place<D>(deserializer: D, place: &mut Self) -> Result<(), D::Error>
     where
         D: Deserializer<'de>,
-    {
-        // Default implementation just delegates to `deserialize` impl.
-        *place = tri!(Deserialize::deserialize(deserializer));
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// A data structure that can be deserialized without borrowing any data from
@@ -991,10 +991,10 @@ pub trait Deserializer<'de>: Sized {
     fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        let _ = visitor;
-        Err(Error::custom("i128 is not supported"))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Hint that the `Deserialize` type is expecting a `u8` value.
     fn deserialize_u8<V>(self, visitor: V) -> Result<V::Value, Self::Error>
@@ -1022,10 +1022,10 @@ pub trait Deserializer<'de>: Sized {
     fn deserialize_u128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        let _ = visitor;
-        Err(Error::custom("u128 is not supported"))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Hint that the `Deserialize` type is expecting a `f32` value.
     fn deserialize_f32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
@@ -1704,19 +1704,19 @@ pub trait Visitor<'de>: Sized {
     fn visit_enum<A>(self, data: A) -> Result<Self::Value, A::Error>
     where
         A: EnumAccess<'de>,
-    {
-        let _ = data;
-        Err(Error::invalid_type(Unexpected::Enum, &self))
-    }
+    { unreachable!() 
+
+
+}
 
     // Used when deserializing a flattened Option field. Not public API.
     #[doc(hidden)]
     fn __private_visit_untagged_option<D>(self, _: D) -> Result<Self::Value, ()>
     where
         D: Deserializer<'de>,
-    {
-        Err(())
-    }
+    { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1790,9 +1790,9 @@ where
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        (**self).next_element_seed(seed)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn next_element<T>(&mut self) -> Result<Option<T>, Self::Error>
@@ -1970,9 +1970,9 @@ where
     where
         K: DeserializeSeed<'de>,
         V: DeserializeSeed<'de>,
-    {
-        (**self).next_entry_seed(kseed, vseed)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn next_entry<K, V>(&mut self) -> Result<Option<(K, V)>, Self::Error>
@@ -2000,9 +2000,9 @@ where
     }
 
     #[inline]
-    fn size_hint(&self) -> Option<usize> {
-        (**self).size_hint()
-    }
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////

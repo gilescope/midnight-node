@@ -868,9 +868,9 @@ sp_externalities::decl_extension! {
 
 #[cfg(not(substrate_runtime))]
 impl Default for UseDalekExt {
-	fn default() -> Self {
-		Self
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Interfaces for working with crypto related types from within the runtime.
@@ -1885,43 +1885,43 @@ mod tracing_setup {
 	struct PassingTracingSubscriber;
 
 	impl tracing_core::Subscriber for PassingTracingSubscriber {
-		fn enabled(&self, metadata: &Metadata<'_>) -> bool {
-			wasm_tracing::enabled(metadata.into())
-		}
-		fn new_span(&self, attrs: &Attributes<'_>) -> Id {
-			Id::from_u64(wasm_tracing::enter_span(attrs.into()))
-		}
-		fn enter(&self, _: &Id) {
-			// Do nothing, we already entered the span previously
-		}
+		fn enabled(&self, metadata: &Metadata<'_>) -> bool { unreachable!() 
+
+}
+		fn new_span(&self, attrs: &Attributes<'_>) -> Id { unreachable!() 
+
+}
+		fn enter(&self, _: &Id) { unreachable!() 
+
+}
 		/// Not implemented! We do not support recording values later
 		/// Will panic when used.
-		fn record(&self, _: &Id, _: &Record<'_>) {
-			unimplemented! {} // this usage is not supported
-		}
+		fn record(&self, _: &Id, _: &Record<'_>) { unreachable!() 
+
+}
 		/// Not implemented! We do not support recording values later
 		/// Will panic when used.
-		fn record_follows_from(&self, _: &Id, _: &Id) {
-			unimplemented! {} // this usage is not supported
-		}
-		fn event(&self, event: &Event<'_>) {
-			wasm_tracing::event(event.into())
-		}
-		fn exit(&self, span: &Id) {
-			wasm_tracing::exit(span.into_u64())
-		}
+		fn record_follows_from(&self, _: &Id, _: &Id) { unreachable!() 
+
+}
+		fn event(&self, event: &Event<'_>) { unreachable!() 
+
+}
+		fn exit(&self, span: &Id) { unreachable!() 
+
+}
 	}
 
 	/// Initialize tracing of sp_tracing on wasm with `with-tracing` enabled.
 	/// Can be called multiple times from within the same process and will only
 	/// set the global bridging subscriber once.
-	pub fn init_tracing() {
-		if TRACING_SET.load(Ordering::Relaxed) == false {
-			set_global_default(Dispatch::new(PassingTracingSubscriber {}))
-				.expect("We only ever call this once");
-			TRACING_SET.store(true, Ordering::Relaxed);
-		}
-	}
+	pub fn init_tracing() { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(not(all(substrate_runtime, feature = "with-tracing")))]

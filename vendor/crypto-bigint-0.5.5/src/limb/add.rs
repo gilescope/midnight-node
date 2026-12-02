@@ -32,110 +32,110 @@ impl CheckedAdd for Limb {
     type Output = Self;
 
     #[inline]
-    fn checked_add(&self, rhs: Self) -> CtOption<Self> {
-        let (result, carry) = self.adc(rhs, Limb::ZERO);
-        CtOption::new(result, carry.is_zero())
-    }
+    fn checked_add(&self, rhs: Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl Add for Wrapping<Limb> {
     type Output = Self;
 
-    fn add(self, rhs: Self) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_add(rhs.0))
-    }
+    fn add(self, rhs: Self) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl Add<&Wrapping<Limb>> for Wrapping<Limb> {
     type Output = Wrapping<Limb>;
 
-    fn add(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_add(rhs.0))
-    }
+    fn add(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl Add<Wrapping<Limb>> for &Wrapping<Limb> {
     type Output = Wrapping<Limb>;
 
-    fn add(self, rhs: Wrapping<Limb>) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_add(rhs.0))
-    }
+    fn add(self, rhs: Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl Add<&Wrapping<Limb>> for &Wrapping<Limb> {
     type Output = Wrapping<Limb>;
 
-    fn add(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> {
-        Wrapping(self.0.wrapping_add(rhs.0))
-    }
+    fn add(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
+
+}
 }
 
 impl AddAssign for Wrapping<Limb> {
-    fn add_assign(&mut self, other: Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&Wrapping<Limb>> for Wrapping<Limb> {
-    fn add_assign(&mut self, other: &Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl Add for Checked<Limb> {
     type Output = Self;
 
-    fn add(self, rhs: Self) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_add(rhs))),
-        )
-    }
+    fn add(self, rhs: Self) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Add<&Checked<Limb>> for Checked<Limb> {
     type Output = Checked<Limb>;
 
-    fn add(self, rhs: &Checked<Limb>) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_add(rhs))),
-        )
-    }
+    fn add(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Add<Checked<Limb>> for &Checked<Limb> {
     type Output = Checked<Limb>;
 
-    fn add(self, rhs: Checked<Limb>) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_add(rhs))),
-        )
-    }
+    fn add(self, rhs: Checked<Limb>) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Add<&Checked<Limb>> for &Checked<Limb> {
     type Output = Checked<Limb>;
 
-    fn add(self, rhs: &Checked<Limb>) -> Checked<Limb> {
-        Checked(
-            self.0
-                .and_then(|lhs| rhs.0.and_then(|rhs| lhs.checked_add(rhs))),
-        )
-    }
+    fn add(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
+
+
+
+
+}
 }
 
 impl AddAssign for Checked<Limb> {
-    fn add_assign(&mut self, other: Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&Checked<Limb>> for Checked<Limb> {
-    fn add_assign(&mut self, other: &Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

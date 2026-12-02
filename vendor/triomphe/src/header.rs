@@ -69,26 +69,26 @@ impl<H, T> Arc<HeaderSlice<H, [T]>> {
     pub fn from_header_and_slice(header: H, items: &[T]) -> Self
     where
         T: Copy,
-    {
-        assert_ne!(mem::size_of::<T>(), 0, "Need to think about ZST");
+    { unreachable!() 
 
-        let num_items = items.len();
 
-        let inner = Arc::allocate_for_header_and_slice(num_items);
 
-        unsafe {
-            // Write the data.
-            ptr::write(&mut ((*inner.as_ptr()).data.header), header);
-            let dst = (*inner.as_ptr()).data.slice.as_mut_ptr();
-            ptr::copy_nonoverlapping(items.as_ptr(), dst, num_items);
-        }
 
-        // Safety: ptr is valid & the inner structure is fully initialized
-        Arc {
-            p: inner,
-            phantom: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates an Arc for a HeaderSlice using the given header struct and
     /// vec to generate the slice. The resulting Arc will be fat.
@@ -134,15 +134,15 @@ impl<H, T> Arc<HeaderSlice<H, [T]>> {
 impl<H> Arc<HeaderSlice<H, str>> {
     /// Creates an Arc for a HeaderSlice using the given header struct and
     /// a str slice to generate the slice. The resulting Arc will be fat.
-    pub fn from_header_and_str(header: H, string: &str) -> Self {
-        let bytes = Arc::from_header_and_slice(header, string.as_bytes());
+    pub fn from_header_and_str(header: H, string: &str) -> Self { unreachable!() 
 
-        // Safety: `ArcInner` and `HeaderSlice` are `repr(C)`, `str` has the same layout as `[u8]`,
-        //         thus it's ok to "transmute" between `Arc<HeaderSlice<H, [u8]>>` and `Arc<HeaderSlice<H, str>>`.
-        //
-        //         `bytes` are a valid string since we've just got them from a valid `str`.
-        unsafe { Arc::from_raw_inner(Arc::into_raw_inner(bytes) as _) }
-    }
+
+
+
+
+
+
+}
 }
 
 /// Header data with an inline length. Consumers that use HeaderWithLength as the

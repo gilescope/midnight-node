@@ -170,30 +170,30 @@ impl Engine {
         &self,
         input: Vec<A>,
         f: F,
-    ) -> Result<Vec<B>, E> {
-        if self.config().parallel_compilation {
-            #[cfg(feature = "parallel-compilation")]
-            {
-                use rayon::prelude::*;
-                // If we collect into Result<Vec<B>, E> directly, the returned error is not
-                // deterministic, because any error could be returned early. So we first materialize
-                // all results in order and then return the first error deterministically, or Ok(_).
-                return input
-                    .into_par_iter()
-                    .map(|a| f(a))
-                    .collect::<Vec<Result<B, E>>>()
-                    .into_iter()
-                    .collect::<Result<Vec<B>, E>>();
-            }
-        }
+    ) -> Result<Vec<B>, E> { unreachable!() 
 
-        // In case the parallel-compilation feature is disabled or the parallel_compilation config
-        // was turned off dynamically fallback to the non-parallel version.
-        input
-            .into_iter()
-            .map(|a| f(a))
-            .collect::<Result<Vec<B>, E>>()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(any(feature = "cranelift", feature = "winch"))]
     pub(crate) fn run_maybe_parallel_mut<
@@ -204,30 +204,30 @@ impl Engine {
         &self,
         input: &mut [T],
         f: F,
-    ) -> Result<(), E> {
-        if self.config().parallel_compilation {
-            #[cfg(feature = "parallel-compilation")]
-            {
-                use rayon::prelude::*;
-                // If we collect into `Result<(), E>` directly, the returned
-                // error is not deterministic, because any error could be
-                // returned early. So we first materialize all results in order
-                // and then return the first error deterministically, or
-                // `Ok(_)`.
-                return input
-                    .into_par_iter()
-                    .map(|a| f(a))
-                    .collect::<Vec<Result<(), E>>>()
-                    .into_iter()
-                    .collect::<Result<(), E>>();
-            }
-        }
+    ) -> Result<(), E> { unreachable!() 
 
-        // In case the parallel-compilation feature is disabled or the
-        // parallel_compilation config was turned off dynamically fallback to
-        // the non-parallel version.
-        input.into_iter().map(|a| f(a)).collect::<Result<(), E>>()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Take a weak reference to this engine.
     pub fn weak(&self) -> EngineWeak { unreachable!() 
@@ -294,70 +294,70 @@ impl Engine {
     /// Note that if cranelift is disabled this trivially returns `Ok` because
     /// loaded serialized modules are checked separately.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub(crate) fn check_compatible_with_native_host(&self) -> Result<()> {
-        self.inner
-            .compatible_with_native_host
-            .get_or_init(|| self._check_compatible_with_native_host())
-            .clone()
-            .map_err(anyhow::Error::msg)
-    }
+    pub(crate) fn check_compatible_with_native_host(&self) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    fn _check_compatible_with_native_host(&self) -> Result<(), String> {
-        use target_lexicon::Triple;
+    fn _check_compatible_with_native_host(&self) -> Result<(), String> { unreachable!() 
 
-        let compiler = self.compiler();
 
-        let target = compiler.triple();
-        let host = Triple::host();
-        let target_matches_host = || {
-            // If the host target and target triple match, then it's valid
-            // to run results of compilation on this host.
-            if host == *target {
-                return true;
-            }
 
-            // If there's a mismatch and the target is a compatible pulley
-            // target, then that's also ok to run.
-            if cfg!(feature = "pulley")
-                && target.is_pulley()
-                && target.pointer_width() == host.pointer_width()
-                && target.endianness() == host.endianness()
-            {
-                return true;
-            }
 
-            // ... otherwise everything else is considered not a match.
-            false
-        };
 
-        if !target_matches_host() {
-            return Err(format!(
-                "target '{target}' specified in the configuration does not match the host"
-            ));
-        }
 
-        // Also double-check all compiler settings
-        for (key, value) in compiler.flags().iter() {
-            self.check_compatible_with_shared_flag(key, value)?;
-        }
-        for (key, value) in compiler.isa_flags().iter() {
-            self.check_compatible_with_isa_flag(key, value)?;
-        }
 
-        // Double-check that this configuration isn't requesting capabilities
-        // that this build of Wasmtime doesn't support.
-        if !cfg!(has_native_signals) && self.tunables().signals_based_traps {
-            return Err("signals-based-traps disabled at compile time -- cannot be enabled".into());
-        }
-        if !cfg!(has_virtual_memory) && self.tunables().memory_init_cow {
-            return Err("virtual memory disabled at compile time -- cannot enable CoW".into());
-        }
-        if !cfg!(target_has_atomic = "64") && self.tunables().epoch_interruption {
-            return Err("epochs currently require 64-bit atomics".into());
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks to see whether the "shared flag", something enabled for
     /// individual compilers, is compatible with the native host platform.
@@ -621,9 +621,9 @@ impl Engine {
 
 #[cfg(any(feature = "cranelift", feature = "winch"))]
 impl Engine {
-    pub(crate) fn compiler(&self) -> &dyn wasmtime_environ::Compiler {
-        &*self.inner.compiler
-    }
+    pub(crate) fn compiler(&self) -> &dyn wasmtime_environ::Compiler { unreachable!() 
+
+}
 
     /// Ahead-of-time (AOT) compiles a WebAssembly module.
     ///
@@ -668,24 +668,24 @@ impl Engine {
     ///
     /// The blob of bytes is inserted into the object file specified to become part
     /// of the final compiled artifact.
-    pub(crate) fn append_compiler_info(&self, obj: &mut Object<'_>) {
-        serialization::append_compiler_info(self, obj, &serialization::Metadata::new(&self))
-    }
+    pub(crate) fn append_compiler_info(&self, obj: &mut Object<'_>) { unreachable!() 
+
+}
 
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub(crate) fn append_bti(&self, obj: &mut Object<'_>) {
-        let section = obj.add_section(
-            obj.segment_name(StandardSegment::Data).to_vec(),
-            wasmtime_environ::obj::ELF_WASM_BTI.as_bytes().to_vec(),
-            object::SectionKind::ReadOnlyData,
-        );
-        let contents = if self.compiler().is_branch_protection_enabled() {
-            1
-        } else {
-            0
-        };
-        obj.append_section_data(section, &[contents], 1);
-    }
+    pub(crate) fn append_bti(&self, obj: &mut Object<'_>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Return value from the [`Engine::detect_precompiled`] API.
@@ -733,9 +733,9 @@ impl Engine {
     }
 
     #[cfg(all(feature = "cache", any(feature = "cranelift", feature = "winch")))]
-    pub(crate) fn cache(&self) -> Option<&wasmtime_cache::Cache> {
-        self.config().cache.as_ref()
-    }
+    pub(crate) fn cache(&self) -> Option<&wasmtime_cache::Cache> { unreachable!() 
+
+}
 
     pub(crate) fn signatures(&self) -> &TypeRegistry {
         &self.inner.signatures

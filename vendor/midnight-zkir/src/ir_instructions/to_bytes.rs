@@ -56,38 +56,38 @@ use crate::{
 /// # Errors
 ///
 /// Errors if the input is not a supported type.
-pub fn to_bytes_offcircuit(value: &IrValue) -> Result<IrValue, anyhow::Error> {
-    use IrValue::*;
-    match value {
-        Native(x) => Ok(Bytes(x.0.to_bytes_le().to_vec())),
+pub fn to_bytes_offcircuit(value: &IrValue) -> Result<IrValue, anyhow::Error> { unreachable!() 
 
-        JubjubScalar(s) => Ok(Bytes(s.to_bytes_le().to_vec())),
 
-        Secp256k1Base(s) => Ok(Bytes(s.to_bytes_le().to_vec())),
 
-        Secp256k1Scalar(s) => Ok(Bytes(s.to_bytes_le().to_vec())),
 
-        Secp256r1Base(s) => Ok(Bytes(s.to_bytes_le().to_vec())),
 
-        Secp256r1Scalar(s) => Ok(Bytes(s.to_bytes_le().to_vec())),
 
-        Curve25519Base(s) => Ok(Bytes(s.to_bytes_le().to_vec())),
 
-        Curve25519Scalar(s) => Ok(Bytes(s.to_bytes_le().to_vec())),
 
-        Curve25519Point(p) => Ok(Bytes(curve25519::Curve25519::from(*p).to_bytes().to_vec())),
 
-        JubjubPoint(p) => Ok(Bytes(p.to_bytes().to_vec())),
 
-        Secp256k1Point(p) => Ok(Bytes(p.to_bytes().as_ref().to_vec())),
 
-        Secp256r1Point(p) => Ok(Bytes(p.to_bytes().to_vec())),
 
-        _ => Err(anyhow::anyhow!(
-            "Unsupported to_bytes for {:?}",
-            value.get_type(),
-        )),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts (in-circuit) the given value into its fixed-size (32-byte)
@@ -112,104 +112,104 @@ pub fn to_bytes_incircuit(
     std_lib: &ZkStdLib,
     layouter: &mut impl Layouter<F>,
     value: &CircuitValue,
-) -> Result<CircuitValue, plonk::Error> {
-    use CircuitValue::*;
-    match value {
-        Native(x) => std_lib
-            .assigned_to_le_bytes(layouter, x, Some(32))
-            .map(Bytes),
+) -> Result<CircuitValue, plonk::Error> { unreachable!() 
 
-        JubjubScalar(s) => {
-            let canonical = s.to_canonical_biguint(layouter, std_lib.biguint())?;
-            let mut bytes = std_lib.biguint().to_le_bytes(layouter, &canonical)?;
-            // The byte count follows the scalar's limb count rather than the
-            // field size, so the encoding has to be cut or padded to 32 bytes.
-            for byte in bytes.iter().skip(32) {
-                std_lib.assert_equal_to_fixed(layouter, byte, 0u8)?;
-            }
-            bytes.resize(32, std_lib.assign_fixed(layouter, 0u8)?);
 
-            Ok(Bytes(bytes))
-        }
 
-        Secp256k1Base(s) => std_lib
-            .secp256k1()
-            .base_field_chip()
-            .assigned_to_le_bytes(layouter, s, Some(32))
-            .map(Bytes),
 
-        Secp256k1Scalar(s) => std_lib
-            .secp256k1()
-            .scalar_field_chip()
-            .assigned_to_le_bytes(layouter, s, Some(32))
-            .map(Bytes),
 
-        Secp256r1Base(s) => std_lib
-            .p256()
-            .base_field_chip()
-            .assigned_to_le_bytes(layouter, s, Some(32))
-            .map(Bytes),
 
-        Secp256r1Scalar(s) => std_lib
-            .p256()
-            .scalar_field_chip()
-            .assigned_to_le_bytes(layouter, s, Some(32))
-            .map(Bytes),
 
-        Curve25519Base(s) => std_lib
-            .curve25519()
-            .base_field_chip()
-            .assigned_to_le_bytes(layouter, s, Some(32))
-            .map(Bytes),
 
-        Curve25519Scalar(s) => std_lib
-            .curve25519()
-            .scalar_field_chip()
-            .assigned_to_le_bytes(layouter, s, Some(32))
-            .map(Bytes),
 
-        Curve25519Point(p) => Ok(Bytes(
-            std_lib
-                .curve25519()
-                .to_canonical_compressed_bytes(layouter, p)?
-                .to_vec(),
-        )),
 
-        JubjubPoint(p) => {
-            let curve = std_lib.jubjub();
-            let (x, y) = (curve.x(layouter, p)?, curve.y(layouter, p)?);
-            jubjub_compress_incircuit(std_lib, layouter, &x, &y).map(Bytes)
-        }
 
-        Secp256k1Point(p) => {
-            let curve = std_lib.secp256k1();
-            let is_id = curve.is_zero(layouter, p)?;
-            // Replace the identity by the generator so `x`/`y` do not reject it;
-            // `sec1_compress_incircuit` zeroes the encoding when `is_id` is set.
-            let g = curve.assign_fixed(layouter, k256::K256::generator())?;
-            let q = curve.select(layouter, &is_id, &g, p)?;
-            let (x, y) = (curve.x(layouter, &q)?, curve.y(layouter, &q)?);
-            sec1_compress_incircuit(std_lib, layouter, curve.base_field_chip(), &is_id, &x, &y)
-                .map(Bytes)
-        }
 
-        Secp256r1Point(p) => {
-            let curve = std_lib.p256();
-            let is_id = curve.is_zero(layouter, p)?;
-            // Replace the identity by the generator so `x`/`y` do not reject it;
-            // `sec1_compress_incircuit` zeroes the encoding when `is_id` is set.
-            let g = curve.assign_fixed(layouter, p256::P256::generator())?;
-            let q = curve.select(layouter, &is_id, &g, p)?;
-            let (x, y) = (curve.x(layouter, &q)?, curve.y(layouter, &q)?);
-            sec1_compress_incircuit(std_lib, layouter, curve.base_field_chip(), &is_id, &x, &y)
-                .map(Bytes)
-        }
 
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported to_bytes for {:?}",
-            value.get_type(),
-        ))),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// In-circuit compressed encoding of a Jubjub point given by its coordinates:
@@ -220,23 +220,23 @@ pub(crate) fn jubjub_compress_incircuit(
     layouter: &mut impl Layouter<F>,
     x: &AssignedNative<F>,
     y: &AssignedNative<F>,
-) -> Result<Vec<AssignedByte<F>>, plonk::Error> {
-    // Decomposition into 32 (LE) bytes enforces canonicity.
-    let mut y_bytes = std_lib.assigned_to_le_bytes(layouter, y, Some(32))?;
-    let x_sign = std_lib.sgn0(layouter, x)?;
+) -> Result<Vec<AssignedByte<F>>, plonk::Error> { unreachable!() 
 
-    // y < 2^255, so the most significant byte of y is at most 127 and adding
-    // 128 causes no overflow.
-    let last_byte = std_lib.linear_combination(
-        layouter,
-        &[
-            (F::from(1), y_bytes[31].clone().into()),
-            (F::from(128), x_sign.into()),
-        ],
-        F::from(0),
-    )?;
-    y_bytes[31] = std_lib.convert(layouter, &last_byte)?;
-    Ok(y_bytes)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// In-circuit SEC1 compressed encoding of a Weierstrass point given by its
@@ -256,23 +256,23 @@ pub(crate) fn sec1_compress_incircuit<X, D: DecompositionInstructions<F, X>>(
 where
     X: Instantiable<F> + InnerConstants + Clone,
     X::Element: CircuitField,
-{
-    let mut x_bytes = base_field_chip.assigned_to_le_bytes(layouter, x, Some(32))?;
-    x_bytes.reverse();
-    let y_sign = base_field_chip.sgn0(layouter, y)?;
+{ unreachable!() 
 
-    let prefix = std_lib.linear_combination(
-        layouter,
-        &[(F::from(1), y_sign.into())],
-        F::from(2),
-    )?;
-    let prefix: AssignedByte<F> = std_lib.convert(layouter, &prefix)?;
 
-    let zero: AssignedByte<F> = std_lib.assign_fixed(layouter, 0u8)?;
-    std::iter::once(prefix)
-        .chain(x_bytes)
-        .map(|b| std_lib.select(layouter, is_id, &zero, &b))
-        .collect()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

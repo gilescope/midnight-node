@@ -15,9 +15,9 @@ use core::cmp::max;
 #[cfg(feature = "smallvec")]
 use smallvec::SmallVec;
 
-use super::char_data::BidiClass::{self};
+use super::char_data::BidiClass::{self, *};
 use super::level::Level;
-use super::prepare::IsolatingRunSequence;
+use super::prepare::{not_removed_by_x9, IsolatingRunSequence};
 use super::{BidiDataSource, TextSource};
 
 /// 3.3.4 Resolving Weak Types

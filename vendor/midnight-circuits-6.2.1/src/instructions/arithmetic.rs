@@ -87,16 +87,16 @@ where
         layouter: &mut impl Layouter<F>,
         x: &Assigned,
         y: &Assigned,
-    ) -> Result<Assigned, Error> {
-        self.linear_combination(
-            layouter,
-            &[
-                (Assigned::Element::from(1), x.clone()),
-                (Assigned::Element::from(1), y.clone()),
-            ],
-            Assigned::Element::from(0),
-        )
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Subtraction.
     ///
@@ -181,13 +181,13 @@ where
     /// chip.assert_equal_to_fixed(&mut layouter, &res, -F::from(42))?;
     /// # });
     /// ```
-    fn neg(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<Assigned, Error> {
-        self.linear_combination(
-            layouter,
-            &[(-Assigned::Element::from(1), x.clone())],
-            Assigned::Element::from(0),
-        )
-    }
+    fn neg(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Inversion (multiplicative inverse).
     /// The circuit will become unsatisfiable if `x = 0`.
@@ -247,16 +247,16 @@ where
         layouter: &mut impl Layouter<F>,
         x: &Assigned,
         constant: Assigned::Element,
-    ) -> Result<Assigned, Error> {
-        if constant == Assigned::Element::from(0) {
-            return Ok(x.clone());
-        }
-        self.linear_combination(
-            layouter,
-            &[(Assigned::Element::from(1), x.clone())],
-            constant,
-        )
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Pair-wise addition of a constant slice to a slice of assigned values.
     ///
@@ -308,19 +308,19 @@ where
         layouter: &mut impl Layouter<F>,
         x: &Assigned,
         constant: Assigned::Element,
-    ) -> Result<Assigned, Error> {
-        if constant == Assigned::Element::from(0) {
-            return self.assign_fixed(layouter, Assigned::Element::from(0));
-        }
-        if constant == Assigned::Element::from(1) {
-            return Ok(x.clone());
-        }
-        self.linear_combination(
-            layouter,
-            &[(constant, x.clone())],
-            Assigned::Element::from(0),
-        )
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Multiplication of an element by itself.
     fn square(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<Assigned, Error> { unreachable!() 

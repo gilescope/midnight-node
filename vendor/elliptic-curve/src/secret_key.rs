@@ -36,8 +36,8 @@ use {
 #[cfg(feature = "sec1")]
 use {
     crate::{
-        DecodeResult, FieldBytesSize,
-        sec1::{ModulusSize, ValidatePublicKey},
+        DecodeError, DecodeResult, FieldBytesSize,
+        sec1::{ModulusSize, Sec1Point, ValidatePublicKey},
     },
     sec1::der::{self, Decode, oid::AssociatedOid},
 };
@@ -102,9 +102,9 @@ where
     ///
     /// This value is key material. Please treat it with the care it deserves!
     /// </div>
-    pub fn as_scalar_value(&self) -> &ScalarValue<C> {
-        &self.inner
-    }
+    pub fn as_scalar_value(&self) -> &ScalarValue<C> { unreachable!() 
+
+}
 
     /// Get the secret [`NonZeroScalar`] value for this key.
     ///
@@ -117,9 +117,9 @@ where
     pub fn to_nonzero_scalar(&self) -> NonZeroScalar<C>
     where
         C: CurveArithmetic,
-    {
-        self.into()
-    }
+    { unreachable!() 
+
+}
 
     /// Get the [`PublicKey`] which corresponds to this secret key
     #[cfg(feature = "arithmetic")]
@@ -134,17 +134,17 @@ where
     ///
     /// # Errors
     /// Returns [`Error`] if `bytes` overflows the scalar modulus.
-    pub fn from_bytes(bytes: &FieldBytes<C>) -> Result<Self> {
-        let inner = ScalarValue::<C>::from_bytes(bytes)
-            .into_option()
-            .ok_or(Error)?;
+    pub fn from_bytes(bytes: &FieldBytes<C>) -> Result<Self> { unreachable!() 
 
-        if inner.is_zero().into() {
-            return Err(Error);
-        }
 
-        Ok(Self { inner })
-    }
+
+
+
+
+
+
+
+}
 
     /// Deserialize secret key from an encoded secret scalar passed as a byte slice.
     ///
@@ -161,25 +161,25 @@ where
     /// - if `slice` is shorter than [`Self::MIN_SIZE`].
     /// - if `slice` is not sized appropriately for the scalar modulus.
     /// - if the decoded scalar field element overflows the scalar modulus.
-    pub fn from_slice(slice: &[u8]) -> Result<Self> {
-        if let Ok(field_bytes) = <&FieldBytes<C>>::try_from(slice) {
-            Self::from_bytes(field_bytes)
-        } else if (Self::MIN_SIZE..C::FieldBytesSize::USIZE).contains(&slice.len()) {
-            let mut bytes = Zeroizing::new(FieldBytes::<C>::default());
+    pub fn from_slice(slice: &[u8]) -> Result<Self> { unreachable!() 
 
-            match C::FIELD_ENDIANNESS {
-                ByteOrder::BigEndian => {
-                    let offset = C::FieldBytesSize::USIZE - slice.len();
-                    bytes[offset..].copy_from_slice(slice);
-                }
-                ByteOrder::LittleEndian => bytes[..slice.len()].copy_from_slice(slice),
-            }
 
-            Self::from_bytes(&bytes)
-        } else {
-            Err(Error)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize the raw secret scalar using the curve's configured field endianness.
     pub fn to_bytes(&self) -> FieldBytes<C> { unreachable!() 
@@ -386,9 +386,9 @@ impl<C> Drop for SecretKey<C>
 where
     C: Curve,
 {
-    fn drop(&mut self) {
-        self.inner.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 impl<C> ZeroizeOnDrop for SecretKey<C> where C: Curve {}
 

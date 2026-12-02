@@ -44,31 +44,31 @@ use crate::{
 /// # Errors
 ///
 /// This function results in an error if the input type is not supported.
-pub fn neg_offcircuit(x: &IrValue) -> Result<IrValue, anyhow::Error> {
-    use IrValue::*;
-    match x {
-        Native(a) => Ok(Native(-*a)),
-        Bool(a) => Ok(Bool(!a)),
-        JubjubPoint(p) => Ok(JubjubPoint(-p)),
-        JubjubScalar(s) => Ok(JubjubScalar(-s)),
+pub fn neg_offcircuit(x: &IrValue) -> Result<IrValue, anyhow::Error> { unreachable!() 
 
-        Secp256k1Point(p) => Ok(Secp256k1Point(-p)),
-        Secp256k1Base(s) => Ok(Secp256k1Base(-s)),
-        Secp256k1Scalar(s) => Ok(Secp256k1Scalar(-s)),
 
-        Secp256r1Point(p) => Ok(Secp256r1Point(-p)),
-        Secp256r1Base(s) => Ok(Secp256r1Base(-*s)),
-        Secp256r1Scalar(s) => Ok(Secp256r1Scalar(-*s)),
 
-        Curve25519Point(p) => Ok(Curve25519Point(-p)),
-        Curve25519Base(s) => Ok(Curve25519Base(-*s)),
-        Curve25519Scalar(s) => Ok(Curve25519Scalar(-*s)),
 
-        _ => Err(anyhow::anyhow!(
-            "Unsupported negation of {:?}",
-            x.get_type(),
-        )),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Negates in-circuit the given input.
@@ -94,70 +94,70 @@ pub fn neg_incircuit(
     std_lib: &ZkStdLib,
     layouter: &mut impl Layouter<F>,
     x: &CircuitValue,
-) -> Result<CircuitValue, plonk::Error> {
-    use CircuitValue::*;
-    match x {
-        Native(a) => {
-            let r = std_lib.neg(layouter, a)?;
-            Ok(Native(r))
-        }
-        Bool(a) => {
-            let r = std_lib.not(layouter, a)?;
-            Ok(Bool(r))
-        }
-        JubjubPoint(p) => {
-            let r = std_lib.jubjub().negate(layouter, p)?;
-            Ok(JubjubPoint(r))
-        }
-        JubjubScalar(a) => {
-            let r = ArithInstructions::neg(std_lib.jubjub(), layouter, a)?;
-            Ok(JubjubScalar(r))
-        }
+) -> Result<CircuitValue, plonk::Error> { unreachable!() 
 
-        Secp256k1Point(p) => {
-            let r = std_lib.secp256k1().negate(layouter, p)?;
-            Ok(Secp256k1Point(r))
-        }
-        Secp256k1Base(a) => {
-            let r = (std_lib.secp256k1().base_field_chip()).neg(layouter, a)?;
-            Ok(Secp256k1Base(r))
-        }
-        Secp256k1Scalar(a) => {
-            let r = (std_lib.secp256k1().scalar_field_chip()).neg(layouter, a)?;
-            Ok(Secp256k1Scalar(r))
-        }
 
-        Secp256r1Point(p) => {
-            let r = std_lib.p256().negate(layouter, p)?;
-            Ok(Secp256r1Point(r))
-        }
-        Secp256r1Base(a) => {
-            let r = (std_lib.p256().base_field_chip()).neg(layouter, a)?;
-            Ok(Secp256r1Base(r))
-        }
-        Secp256r1Scalar(a) => {
-            let r = (std_lib.p256().scalar_field_chip()).neg(layouter, a)?;
-            Ok(Secp256r1Scalar(r))
-        }
 
-        Curve25519Point(p) => {
-            let r = std_lib.curve25519().negate(layouter, p)?;
-            Ok(Curve25519Point(r))
-        }
-        Curve25519Base(a) => {
-            let r = (std_lib.curve25519().base_field_chip()).neg(layouter, a)?;
-            Ok(Curve25519Base(r))
-        }
-        Curve25519Scalar(a) => {
-            let r = (std_lib.curve25519().scalar_field_chip()).neg(layouter, a)?;
-            Ok(Curve25519Scalar(r))
-        }
 
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported negation of {:?}",
-            x.get_type(),
-        ))),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

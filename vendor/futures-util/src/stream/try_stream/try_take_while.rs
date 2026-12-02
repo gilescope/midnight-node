@@ -32,14 +32,14 @@ where
     St::Ok: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TryTakeWhile")
-            .field("stream", &self.stream)
-            .field("pending_fut", &self.pending_fut)
-            .field("pending_item", &self.pending_item)
-            .field("done_taking", &self.done_taking)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<St, Fut, F> TryTakeWhile<St, Fut, F>
@@ -48,9 +48,9 @@ where
     F: FnMut(&St::Ok) -> Fut,
     Fut: TryFuture<Ok = bool, Error = St::Error>,
 {
-    pub(super) fn new(stream: St, f: F) -> Self {
-        Self { stream, f, pending_fut: None, pending_item: None, done_taking: false }
-    }
+    pub(super) fn new(stream: St, f: F) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(stream, St, ());
 }
@@ -63,47 +63,47 @@ where
 {
     type Item = Result<St::Ok, St::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        if *this.done_taking {
-            return Poll::Ready(None);
-        }
 
-        Poll::Ready(loop {
-            if let Some(fut) = this.pending_fut.as_mut().as_pin_mut() {
-                let res = ready!(fut.try_poll(cx));
-                this.pending_fut.set(None);
-                let take = res?;
-                let item = this.pending_item.take();
-                if take {
-                    break item.map(Ok);
-                } else {
-                    *this.done_taking = true;
-                    break None;
-                }
-            } else if let Some(item) = ready!(this.stream.as_mut().try_poll_next(cx)?) {
-                this.pending_fut.set(Some((this.f)(&item)));
-                *this.pending_item = Some(item);
-            } else {
-                break None;
-            }
-        })
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.done_taking {
-            return (0, Some(0));
-        }
 
-        let pending_len = usize::from(self.pending_item.is_some());
-        let (_, upper) = self.stream.size_hint();
-        let upper = match upper {
-            Some(x) => x.checked_add(pending_len),
-            None => None,
-        };
-        (0, upper) // can't know a lower bound, due to the predicate
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<St, Fut, F> FusedStream for TryTakeWhile<St, Fut, F>
@@ -112,9 +112,9 @@ where
     F: FnMut(&St::Ok) -> Fut,
     Fut: TryFuture<Ok = bool, Error = St::Error>,
 {
-    fn is_terminated(&self) -> bool {
-        self.done_taking || self.pending_item.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

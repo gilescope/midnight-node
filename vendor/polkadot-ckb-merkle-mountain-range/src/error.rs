@@ -18,20 +18,20 @@ pub enum Error {
 }
 
 impl core::fmt::Display for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use Error::*;
-        match self {
-            AncestorRootNotPredecessor => write!(f, "Ancestor mmr size exceeds current mmr size")?,
-            GetRootOnEmpty => write!(f, "Get root on an empty MMR")?,
-            InconsistentStore => write!(f, "Inconsistent store")?,
-            StoreError(msg) => write!(f, "Store error {}", msg)?,
-            CorruptedProof => write!(f, "Corrupted proof")?,
-            GenProofForInvalidLeaves => write!(f, "Generate proof for invalid leaves")?,
-            GenProofForInvalidNodes => write!(f, "Generate proof for invalid nodes")?,
-            MergeError(msg) => write!(f, "Merge error {}", msg)?,
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 cfg_if::cfg_if! {

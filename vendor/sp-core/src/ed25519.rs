@@ -124,28 +124,28 @@ impl TraitPair for Pair {
 	}
 
 	/// Return a vec filled with raw data.
-	fn to_raw_vec(&self) -> Vec<u8> {
-		self.seed().to_vec()
-	}
+	fn to_raw_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl Pair {
 	/// Get the seed for this key.
-	pub fn seed(&self) -> Seed {
-		self.secret.into()
-	}
+	pub fn seed(&self) -> Seed { unreachable!() 
+
+}
 
 	/// Exactly as `from_string` except that if no matches are found then, the the first 32
 	/// characters are taken (padded with spaces as necessary) and used as the MiniSecretKey.
 	#[cfg(feature = "std")]
-	pub fn from_legacy_string(s: &str, password_override: Option<&str>) -> Pair {
-		Self::from_string(s, password_override).unwrap_or_else(|_| {
-			let mut padded_seed: Seed = [b' '; 32];
-			let len = s.len().min(32);
-			padded_seed[..len].copy_from_slice(&s.as_bytes()[..len]);
-			Self::from_seed(&padded_seed)
-		})
-	}
+	pub fn from_legacy_string(s: &str, password_override: Option<&str>) -> Pair { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl CryptoType for Public {

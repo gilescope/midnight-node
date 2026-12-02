@@ -219,27 +219,27 @@ impl<
 		Fp: 'static,
 	> Consideration<A, Fp> for FreezeConsideration<A, F, R, D, Fp>
 {
-	fn new(who: &A, footprint: Fp) -> Result<Self, DispatchError> {
-		let new = D::convert(footprint);
-		F::increase_frozen(&R::get(), who, new)?;
-		Ok(Self(new, PhantomData))
-	}
-	fn update(self, who: &A, footprint: Fp) -> Result<Self, DispatchError> {
-		let new = D::convert(footprint);
-		if self.0 > new {
-			F::decrease_frozen(&R::get(), who, self.0 - new)?;
-		} else if new > self.0 {
-			F::increase_frozen(&R::get(), who, new - self.0)?;
-		}
-		Ok(Self(new, PhantomData))
-	}
-	fn drop(self, who: &A) -> Result<(), DispatchError> {
-		F::decrease_frozen(&R::get(), who, self.0).map(|_| ())
-	}
+	fn new(who: &A, footprint: Fp) -> Result<Self, DispatchError> { unreachable!() 
+
+
+
+}
+	fn update(self, who: &A, footprint: Fp) -> Result<Self, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn drop(self, who: &A) -> Result<(), DispatchError> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful(who: &A, fp: Fp) {
-		let _ = F::mint_into(who, F::minimum_balance().saturating_add(D::convert(fp)));
-	}
+	fn ensure_successful(who: &A, fp: Fp) { unreachable!() 
+
+}
 }
 impl<
 		A: 'static + Eq,
@@ -250,9 +250,9 @@ impl<
 		Fp: 'static,
 	> MaybeConsideration<A, Fp> for FreezeConsideration<A, F, R, D, Fp>
 {
-	fn is_none(&self) -> bool {
-		self.0.is_zero()
-	}
+	fn is_none(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Consideration method using a `fungible` balance frozen as the cost exacted for the footprint.
@@ -284,30 +284,30 @@ impl<
 		Fp: 'static,
 	> Consideration<A, Fp> for HoldConsideration<A, F, R, D, Fp>
 {
-	fn new(who: &A, footprint: Fp) -> Result<Self, DispatchError> {
-		let new = D::convert(footprint);
-		F::hold(&R::get(), who, new)?;
-		Ok(Self(new, PhantomData))
-	}
-	fn update(self, who: &A, footprint: Fp) -> Result<Self, DispatchError> {
-		let new = D::convert(footprint);
-		if self.0 > new {
-			F::release(&R::get(), who, self.0 - new, BestEffort)?;
-		} else if new > self.0 {
-			F::hold(&R::get(), who, new - self.0)?;
-		}
-		Ok(Self(new, PhantomData))
-	}
-	fn drop(self, who: &A) -> Result<(), DispatchError> {
-		F::release(&R::get(), who, self.0, BestEffort).map(|_| ())
-	}
-	fn burn(self, who: &A) {
-		let _ = F::burn_held(&R::get(), who, self.0, BestEffort, Force);
-	}
+	fn new(who: &A, footprint: Fp) -> Result<Self, DispatchError> { unreachable!() 
+
+
+
+}
+	fn update(self, who: &A, footprint: Fp) -> Result<Self, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn drop(self, who: &A) -> Result<(), DispatchError> { unreachable!() 
+
+}
+	fn burn(self, who: &A) { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful(who: &A, fp: Fp) {
-		let _ = F::mint_into(who, F::minimum_balance().saturating_add(D::convert(fp)));
-	}
+	fn ensure_successful(who: &A, fp: Fp) { unreachable!() 
+
+}
 }
 impl<
 		A: 'static + Eq,
@@ -318,9 +318,9 @@ impl<
 		Fp: 'static,
 	> MaybeConsideration<A, Fp> for HoldConsideration<A, F, R, D, Fp>
 {
-	fn is_none(&self) -> bool {
-		self.0.is_zero()
-	}
+	fn is_none(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Basic consideration method using a `fungible` balance frozen as the cost exacted for the
@@ -345,20 +345,20 @@ impl<
 		Fp: 'static,
 	> Consideration<A, Fp> for LoneFreezeConsideration<A, Fx, Rx, D, Fp>
 {
-	fn new(who: &A, footprint: Fp) -> Result<Self, DispatchError> {
-		ensure!(Fx::balance_frozen(&Rx::get(), who).is_zero(), DispatchError::Unavailable);
-		Fx::set_frozen(&Rx::get(), who, D::convert(footprint), Polite).map(|_| Self(PhantomData))
-	}
-	fn update(self, who: &A, footprint: Fp) -> Result<Self, DispatchError> {
-		Fx::set_frozen(&Rx::get(), who, D::convert(footprint), Polite).map(|_| Self(PhantomData))
-	}
-	fn drop(self, who: &A) -> Result<(), DispatchError> {
-		Fx::thaw(&Rx::get(), who).map(|_| ())
-	}
+	fn new(who: &A, footprint: Fp) -> Result<Self, DispatchError> { unreachable!() 
+
+
+}
+	fn update(self, who: &A, footprint: Fp) -> Result<Self, DispatchError> { unreachable!() 
+
+}
+	fn drop(self, who: &A) -> Result<(), DispatchError> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful(who: &A, fp: Fp) {
-		let _ = Fx::mint_into(who, Fx::minimum_balance().saturating_add(D::convert(fp)));
-	}
+	fn ensure_successful(who: &A, fp: Fp) { unreachable!() 
+
+}
 }
 
 /// Basic consideration method using a `fungible` balance placed on hold as the cost exacted for the
@@ -383,21 +383,21 @@ impl<
 		Fp: 'static,
 	> Consideration<A, Fp> for LoneHoldConsideration<A, F, R, D, Fp>
 {
-	fn new(who: &A, footprint: Fp) -> Result<Self, DispatchError> {
-		ensure!(F::balance_on_hold(&R::get(), who).is_zero(), DispatchError::Unavailable);
-		F::set_on_hold(&R::get(), who, D::convert(footprint)).map(|_| Self(PhantomData))
-	}
-	fn update(self, who: &A, footprint: Fp) -> Result<Self, DispatchError> {
-		F::set_on_hold(&R::get(), who, D::convert(footprint)).map(|_| Self(PhantomData))
-	}
-	fn drop(self, who: &A) -> Result<(), DispatchError> {
-		F::release_all(&R::get(), who, BestEffort).map(|_| ())
-	}
-	fn burn(self, who: &A) {
-		let _ = F::burn_all_held(&R::get(), who, BestEffort, Force);
-	}
+	fn new(who: &A, footprint: Fp) -> Result<Self, DispatchError> { unreachable!() 
+
+
+}
+	fn update(self, who: &A, footprint: Fp) -> Result<Self, DispatchError> { unreachable!() 
+
+}
+	fn drop(self, who: &A) -> Result<(), DispatchError> { unreachable!() 
+
+}
+	fn burn(self, who: &A) { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful(who: &A, fp: Fp) {
-		let _ = F::mint_into(who, F::minimum_balance().saturating_add(D::convert(fp)));
-	}
+	fn ensure_successful(who: &A, fp: Fp) { unreachable!() 
+
+}
 }

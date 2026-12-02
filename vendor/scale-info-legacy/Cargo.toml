@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "scale-info-legacy"
 version = "0.4.2"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 include = [
     "Cargo.toml",
     "src/**/*.rs",
@@ -44,10 +43,9 @@ default = []
 
 [lib]
 name = "scale_info_legacy"
-path = "src/lib.rs"
 
 [dependencies.hashbrown]
-version = "0.16.1"
+version = "0.17"
 features = ["serde"]
 
 [dependencies.scale-type-resolver]

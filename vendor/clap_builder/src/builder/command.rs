@@ -617,9 +617,9 @@ impl Command {
     /// println!("{}", m.get_flag("bar"));
     /// ```
     #[allow(clippy::test_attr_in_doctest)]
-    pub fn debug_assert(mut self) {
-        self.build();
-    }
+    pub fn debug_assert(mut self) { unreachable!() 
+
+}
 
     /// Custom error message for post-parsing validation
     ///
@@ -638,9 +638,9 @@ impl Command {
     /// let mut cmd = Command::new("myprog");
     /// let err = cmd.error(ErrorKind::InvalidValue, "Some failure case");
     /// ```
-    pub fn error(&mut self, kind: ErrorKind, message: impl fmt::Display) -> Error {
-        Error::raw(kind, message).format(self)
-    }
+    pub fn error(&mut self, kind: ErrorKind, message: impl fmt::Display) -> Error { unreachable!() 
+
+}
 
     /// Parse [`env::args_os`], [exiting][Error::exit] on failure.
     ///
@@ -660,9 +660,9 @@ impl Command {
     /// [`env::args_os`]: std::env::args_os()
     /// [`Command::try_get_matches_from_mut`]: Command::try_get_matches_from_mut()
     #[inline]
-    pub fn get_matches(self) -> ArgMatches {
-        self.get_matches_from(env::args_os())
-    }
+    pub fn get_matches(self) -> ArgMatches { unreachable!() 
+
+}
 
     /// Parse [`env::args_os`], [exiting][Error::exit] on failure.
     ///

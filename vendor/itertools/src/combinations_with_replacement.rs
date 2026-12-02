@@ -30,6 +30,12 @@ where
     debug_fmt_fields!(CombinationsWithReplacement, indices, pool, first);
 }
 
+/// Create a new `CombinationsWithReplacement` from a clonable iterator.
+pub fn combinations_with_replacement<I>(iter: I, k: usize) -> CombinationsWithReplacement<I>
+where
+    I: Iterator,
+    I::Item: Clone,
+{ unreachable!() 
 
 
 
@@ -38,20 +44,18 @@ where
 
 
 
-
-
-
-
-
-
-
+}
 
 impl<I> CombinationsWithReplacement<I>
 where
     I: Iterator,
     I::Item: Clone,
 {
-    
+    /// Increments indices representing the combination to advance to the next
+    /// (in lexicographic order by increasing sequence) combination.
+    ///
+    /// Returns true if we've run out of combinations, false otherwise.
+    fn increment_indices(&mut self) -> bool { unreachable!() 
 
 
 
@@ -75,11 +79,7 @@ where
 
 
 
-
-
-
-
-
+}
 }
 
 impl<I> Iterator for CombinationsWithReplacement<I>
@@ -145,6 +145,8 @@ where
 {
 }
 
+/// For a given size `n`, return the count of remaining combinations with replacement or None if it would overflow.
+fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> { unreachable!() 
 
 
 
@@ -183,6 +185,4 @@ where
 
 
 
-
-
-
+}

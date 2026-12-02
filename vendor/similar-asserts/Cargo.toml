@@ -44,7 +44,7 @@ name = "similar_asserts"
 path = "src/lib.rs"
 
 [dependencies.console]
-version = "0.15.0"
+version = "0.16"
 default-features = false
 
 [dependencies.serde]

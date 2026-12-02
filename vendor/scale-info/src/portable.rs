@@ -58,18 +58,18 @@ impl From<Registry> for PortableRegistry {
 
 impl PortableRegistry {
     /// Returns the type definition for the given identifier, `None` if no type found for that ID.
-    pub fn resolve(&self, id: u32) -> Option<&Type<PortableForm>> {
-        self.types.get(id as usize).map(|ty| &ty.ty)
-    }
+    pub fn resolve(&self, id: u32) -> Option<&Type<PortableForm>> { unreachable!() 
+
+}
 
     /// Returns all types with their associated identifiers.
     #[deprecated(
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn types(&self) -> &[PortableType] {
-        &self.types
-    }
+    pub fn types(&self) -> &[PortableType] { unreachable!() 
+
+}
 
     /// Retains only the portable types needed to express the provided ids.
     ///
@@ -85,132 +85,132 @@ impl PortableRegistry {
     pub fn retain<F>(&mut self, mut filter: F) -> BTreeMap<u32, u32>
     where
         F: FnMut(u32) -> bool,
-    {
-        let mut retained_mappings = BTreeMap::new();
-        let mut new_types = crate::prelude::vec![];
+    { unreachable!() 
 
-        fn placeholder_type() -> PortableType {
-            PortableType {
-                id: u32::MAX,
-                ty: Type {
-                    type_def: TypeDef::Primitive(TypeDefPrimitive::Bool),
-                    path: Path::default(),
-                    type_params: crate::prelude::vec![],
-                    docs: crate::prelude::vec![],
-                },
-            }
-        }
 
-        fn retain_type(
-            id: u32,
-            types: &mut [PortableType],
-            new_types: &mut Vec<PortableType>,
-            retained_mappings: &mut BTreeMap<u32, u32>,
-        ) -> u32 {
-            // Type already retained; just return the new ID for it:
-            if let Some(id) = retained_mappings.get(&id) {
-                return *id;
-            }
 
-            // First, save a spot for this type in our new registry. We do this straight away
-            // so that we can add the type ID to the retained mappings _before_ recursing into
-            // it below. This means that if a type contains itself, we'll bail above when we
-            // see the same type again.
-            let new_id = new_types.len() as u32;
-            new_types.push(placeholder_type());
-            retained_mappings.insert(id, new_id);
 
-            // Now, take the actual type we'll be retaining out of the old registry,
-            // swapping it with a placeholder type to avoid any allocations. Because of
-            // the above, nothing should ever try to access this placeholder type anyway.
-            let mut ty = mem::replace(&mut types[id as usize], placeholder_type());
-            ty.id = new_id;
 
-            // Now we recursively retain any type parameters in the type we're retaining.
-            // Update their IDs to point to the new locations of the retained types.
-            for param in ty.ty.type_params.iter_mut() {
-                let Some(param_ty) = &param.ty else { continue };
-                let new_id = retain_type(param_ty.id, types, new_types, retained_mappings);
-                param.ty = Some(Into::into(new_id));
-            }
 
-            // Also recurse into any types inside this type to retain them too. Update their IDs
-            // to point to the new locations of the retained types.
-            match &mut ty.ty.type_def {
-                TypeDef::Composite(composite) => {
-                    for field in composite.fields.iter_mut() {
-                        let new_id = retain_type(field.ty.id, types, new_types, retained_mappings);
-                        field.ty = new_id.into();
-                    }
-                }
-                TypeDef::Variant(variant) => {
-                    for var in variant.variants.iter_mut() {
-                        for field in var.fields.iter_mut() {
-                            let new_id =
-                                retain_type(field.ty.id, types, new_types, retained_mappings);
-                            field.ty = new_id.into();
-                        }
-                    }
-                }
-                TypeDef::Sequence(sequence) => {
-                    let new_id =
-                        retain_type(sequence.type_param.id, types, new_types, retained_mappings);
-                    sequence.type_param = new_id.into();
-                }
-                TypeDef::Array(array) => {
-                    let new_id =
-                        retain_type(array.type_param.id, types, new_types, retained_mappings);
-                    array.type_param = new_id.into();
-                }
-                TypeDef::Tuple(tuple) => {
-                    for ty in tuple.fields.iter_mut() {
-                        let new_id = retain_type(ty.id, types, new_types, retained_mappings);
-                        *ty = new_id.into();
-                    }
-                }
-                TypeDef::Primitive(_) => (),
-                TypeDef::Compact(compact) => {
-                    let new_id =
-                        retain_type(compact.type_param.id, types, new_types, retained_mappings);
-                    compact.type_param = new_id.into();
-                }
-                TypeDef::BitSequence(bit_seq) => {
-                    let bit_store_id = retain_type(
-                        bit_seq.bit_store_type.id,
-                        types,
-                        new_types,
-                        retained_mappings,
-                    );
-                    let bit_order_id = retain_type(
-                        bit_seq.bit_order_type.id,
-                        types,
-                        new_types,
-                        retained_mappings,
-                    );
 
-                    bit_seq.bit_store_type = bit_store_id.into();
-                    bit_seq.bit_order_type = bit_order_id.into();
-                }
-            }
 
-            // Now we've updated the IDs etc of this type, we put it into the new registry
-            // and override our placeholder type that was saving its space for us.
-            new_types[new_id as usize] = ty;
-            new_id
-        }
 
-        for id in 0..self.types.len() as u32 {
-            // We don't care about the type; move on:
-            if !filter(id) {
-                continue;
-            }
 
-            retain_type(id, &mut self.types, &mut new_types, &mut retained_mappings);
-        }
 
-        self.types = new_types;
-        retained_mappings
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represent a type in it's portable form.
@@ -230,27 +230,27 @@ pub struct PortableType {
 
 impl PortableType {
     /// Construct a custom `PortableType`.
-    pub fn new(id: u32, ty: Type<PortableForm>) -> Self {
-        Self { id, ty }
-    }
+    pub fn new(id: u32, ty: Type<PortableForm>) -> Self { unreachable!() 
+
+}
 
     /// Returns the index of the [`PortableType`].
     #[deprecated(
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn id(&self) -> u32 {
-        self.id
-    }
+    pub fn id(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the type of the [`PortableType`].
     #[deprecated(
         since = "2.5.0",
         note = "Prefer to access the fields directly; this getter will be removed in the next major version"
     )]
-    pub fn ty(&self) -> &Type<PortableForm> {
-        &self.ty
-    }
+    pub fn ty(&self) -> &Type<PortableForm> { unreachable!() 
+
+}
 }
 
 /// Construct a [`PortableRegistry`].
@@ -265,41 +265,41 @@ pub struct PortableRegistryBuilder {
 
 impl PortableRegistryBuilder {
     /// Create a new [`PortableRegistryBuilder`].
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Register a type, returning the assigned ID.
     ///
     /// If the type is already registered it will return the existing ID.
-    pub fn register_type(&mut self, ty: Type<PortableForm>) -> u32 {
-        self.types.intern_or_get(ty).1.into_untracked().id
-    }
+    pub fn register_type(&mut self, ty: Type<PortableForm>) -> u32 { unreachable!() 
+
+}
 
     /// Returns the type id that would be assigned to a newly registered type.
-    pub fn next_type_id(&self) -> u32 {
-        self.types.elements().len() as u32
-    }
+    pub fn next_type_id(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns a reference to the type registered at the given ID (if any).
-    pub fn get(&self, id: u32) -> Option<&Type<PortableForm>> {
-        self.types.elements().get(id as usize)
-    }
+    pub fn get(&self, id: u32) -> Option<&Type<PortableForm>> { unreachable!() 
+
+}
 
     /// Finalize and return a valid [`PortableRegistry`] instance.
-    pub fn finish(&self) -> PortableRegistry {
-        let types = self
-            .types
-            .elements()
-            .iter()
-            .enumerate()
-            .map(|(i, ty)| PortableType {
-                id: i as u32,
-                ty: ty.clone(),
-            })
-            .collect();
-        PortableRegistry { types }
-    }
+    pub fn finish(&self) -> PortableRegistry { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

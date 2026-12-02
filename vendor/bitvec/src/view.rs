@@ -57,9 +57,9 @@ where T: BitStore
 }
 
 	fn view_bits_mut<O>(&mut self) -> &mut BitSlice<T, O>
-	where O: BitOrder {
-		BitSlice::from_element_mut(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	fn try_view_bits_mut<O>(
 		&mut self,

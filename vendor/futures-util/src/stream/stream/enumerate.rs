@@ -18,38 +18,38 @@ pin_project! {
 }
 
 impl<St: Stream> Enumerate<St> {
-    pub(super) fn new(stream: St) -> Self {
-        Self { stream, count: 0 }
-    }
+    pub(super) fn new(stream: St) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(stream, St, ());
 }
 
 impl<St: Stream + FusedStream> FusedStream for Enumerate<St> {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St: Stream> Stream for Enumerate<St> {
     type Item = (usize, St::Item);
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let this = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        match ready!(this.stream.poll_next(cx)) {
-            Some(item) => {
-                let prev_count = *this.count;
-                *this.count += 1;
-                Poll::Ready(Some((prev_count, item)))
-            }
-            None => Poll::Ready(None),
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.stream.size_hint()
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

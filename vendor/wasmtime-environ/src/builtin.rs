@@ -356,80 +356,80 @@ impl BuiltinFunctionIndex {
     /// any. If `None` is returned from this function then this builtin cannot
     /// generate a trap.
     #[allow(unreachable_code, unused_macro_rules, reason = "macro-generated code")]
-    pub fn trap_sentinel(&self) -> Option<TrapSentinel> {
-        macro_rules! trap_sentinel {
-            (
-                $(
-                    $( #[$attr:meta] )*
-                    $name:ident( $( $pname:ident: $param:ident ),* ) $( -> $result:ident )?;
-                )*
-            ) => {{
-                $(
-                    $(#[$attr])*
-                    if *self == BuiltinFunctionIndex::$name() {
-                        let mut _ret = None;
-                        $(_ret = Some(trap_sentinel!(@get $name $result));)?
-                        return _ret;
-                    }
-                )*
+    pub fn trap_sentinel(&self) -> Option<TrapSentinel> { unreachable!() 
 
-                None
-            }};
 
-            // Growth-related functions return -2 as a sentinel.
-            (@get memory_grow pointer) => (TrapSentinel::NegativeTwo);
-            (@get table_grow_func_ref pointer) => (TrapSentinel::NegativeTwo);
-            (@get table_grow_gc_ref pointer) => (TrapSentinel::NegativeTwo);
-            (@get table_grow_cont_obj pointer) => (TrapSentinel::NegativeTwo);
 
-            // Atomics-related functions return a negative value indicating trap
-            // indicate a trap.
-            (@get memory_atomic_notify u64) => (TrapSentinel::Negative);
-            (@get memory_atomic_wait32 u64) => (TrapSentinel::Negative);
-            (@get memory_atomic_wait64 u64) => (TrapSentinel::Negative);
 
-            // GC returns an optional GC ref, encoded as a `u64` with a negative
-            // value indicating a trap.
-            (@get gc u64) => (TrapSentinel::Negative);
 
-            // GC allocation functions return a u32 which is zero to indicate a
-            // trap.
-            (@get gc_alloc_raw u32) => (TrapSentinel::Falsy);
-            (@get array_new_data u32) => (TrapSentinel::Falsy);
-            (@get array_new_elem u32) => (TrapSentinel::Falsy);
 
-            // The final epoch represents a trap
-            (@get new_epoch u64) => (TrapSentinel::NegativeOne);
 
-            // These libcalls can't trap
-            (@get ref_func pointer) => (return None);
-            (@get table_get_lazy_init_func_ref pointer) => (return None);
-            (@get get_interned_func_ref pointer) => (return None);
-            (@get intern_func_ref_for_gc_heap u64) => (return None);
-            (@get is_subtype u32) => (return None);
-            (@get ceil_f32 f32) => (return None);
-            (@get ceil_f64 f64) => (return None);
-            (@get floor_f32 f32) => (return None);
-            (@get floor_f64 f64) => (return None);
-            (@get trunc_f32 f32) => (return None);
-            (@get trunc_f64 f64) => (return None);
-            (@get nearest_f32 f32) => (return None);
-            (@get nearest_f64 f64) => (return None);
-            (@get i8x16_swizzle i8x16) => (return None);
-            (@get i8x16_shuffle i8x16) => (return None);
-            (@get fma_f32x4 f32x4) => (return None);
-            (@get fma_f64x2 f64x2) => (return None);
 
-            (@get cont_new pointer) => (TrapSentinel::Negative);
 
-            // Bool-returning functions use `false` as an indicator of a trap.
-            (@get $name:ident bool) => (TrapSentinel::Falsy);
 
-            (@get $name:ident $ret:ident) => (
-                compile_error!(concat!("no trap sentinel registered for ", stringify!($name)))
-            )
-        }
 
-        foreach_builtin_function!(trap_sentinel)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

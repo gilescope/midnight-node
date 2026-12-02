@@ -91,25 +91,25 @@ where R: BitRegister
 	/// incorrect. Debug builds will panic; release builds do not inspect the
 	/// value or specify a behavior.
 	#[inline]
-	pub unsafe fn new_unchecked(idx: u8) -> Self {
-		debug_assert!(
-			idx < bits_of::<R>() as u8,
-			"Bit index {} cannot exceed type width {}",
-			idx,
-			bits_of::<R>(),
-		);
-		Self {
-			idx,
-			_ty: PhantomData,
-		}
-	}
+	pub unsafe fn new_unchecked(idx: u8) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes the index wrapper, leaving the internal counter.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_inner(self) -> u8 {
-		self.idx
-	}
+	pub fn into_inner(self) -> u8 { unreachable!() 
+
+}
 
 	/// Increments an index counter, wrapping at the back edge of the register.
 	///
@@ -172,9 +172,9 @@ where R: BitRegister
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
 	pub fn select<O>(self) -> BitSel<R>
-	where O: BitOrder {
-		O::select::<R>(self)
-	}
+	where O: BitOrder { unreachable!() 
+
+}
 
 	/// Computes the bit selector for `self` as an accessor mask.
 	///
@@ -256,19 +256,19 @@ where R: BitRegister
 	/// - `.1`: The index of the destination bit within the destination element.
 	///
 	/// [`ptr::offset`]: https://doc.rust-lang.org/stable/std/primitive.pointer.html#method.offset
-	pub(crate) fn offset(self, by: isize) -> (isize, Self) {
-		/* Signed-add `self.idx` to the jump distance. This will almost
-		 * certainly not wrap (as the crate imposes restrictions well below
-		 * `isize::MAX`), but correctness never hurts. The resulting sum is a
-		 * bit distance that is then broken into an element distance and final
-		 * bit index.
-		 */
-		let far = by.wrapping_add(self.into_inner() as isize);
+	pub(crate) fn offset(self, by: isize) -> (isize, Self) { unreachable!() 
 
-		let (elts, head) = (far >> R::INDX, far as u8 & R::MASK);
 
-		(elts, unsafe { Self::new_unchecked(head) })
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	/// Computes the span information for a region beginning at `self` for `len`
 	/// bits.
@@ -292,9 +292,9 @@ where R: BitRegister
 	/// - `.1`: The tail counter of the span’s end point.
 	///
 	/// [`BitEnd::span`]: crate::index::BitEnd::span
-	pub(crate) fn span(self, len: usize) -> (usize, BitEnd<R>) {
-		unsafe { BitEnd::<R>::new_unchecked(self.into_inner()) }.span(len)
-	}
+	pub(crate) fn span(self, len: usize) -> (usize, BitEnd<R>) { unreachable!() 
+
+}
 }
 
 impl<R> Binary for BitIdx<R>
@@ -466,25 +466,25 @@ where R: BitRegister
 	/// If the `end` value is outside the valid range, then the program is
 	/// incorrect. Debug builds will panic; release builds do not inspect the
 	/// value or specify a behavior.
-	pub(crate) unsafe fn new_unchecked(end: u8) -> Self {
-		debug_assert!(
-			end <= bits_of::<R>() as u8,
-			"Bit tail {} cannot exceed type width {}",
-			end,
-			bits_of::<R>(),
-		);
-		Self {
-			end,
-			_ty: PhantomData,
-		}
-	}
+	pub(crate) unsafe fn new_unchecked(end: u8) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes the tail wrapper, leaving the internal counter.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_inner(self) -> u8 {
-		self.end
-	}
+	pub fn into_inner(self) -> u8 { unreachable!() 
+
+}
 
 	/// Iterates over all tail indices at and after an inclusive starting point.
 	///
@@ -542,28 +542,28 @@ where R: BitRegister
 	///
 	/// [`BitEnd::MAX`]: Self::MAX
 	/// [`BitIdx::MIN`]: Self::MIN
-	pub(crate) fn span(self, len: usize) -> (usize, Self) {
-		if len == 0 {
-			return (0, self);
-		}
+	pub(crate) fn span(self, len: usize) -> (usize, Self) { unreachable!() 
 
-		let head = self.end & R::MASK;
-		let bits_in_head = (bits_of::<R>() as u8 - head) as usize;
 
-		if len <= bits_in_head {
-			return (1, unsafe { Self::new_unchecked(head + len as u8) });
-		}
 
-		let bits_after_head = len - bits_in_head;
-		let elts = bits_after_head >> R::INDX;
-		let tail = bits_after_head as u8 & R::MASK;
 
-		let is_zero = (tail == 0) as u8;
-		let edges = 2 - is_zero as usize;
-		(elts + edges, unsafe {
-			Self::new_unchecked((is_zero << R::INDX) | tail)
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R> Binary for BitEnd<R>
@@ -782,22 +782,22 @@ where R: BitRegister
 	/// be used as a `BitSel` and the program is incorrect. Debug builds will
 	/// panic; release builds do not inspect the value or specify a behavior.
 	#[inline]
-	pub unsafe fn new_unchecked(sel: R) -> Self {
-		debug_assert!(
-			sel.count_ones() == 1,
-			"Selections are required to have exactly one bit set: {:0>1$b}",
-			sel,
-			bits_of::<R>() as usize,
-		);
-		Self { sel }
-	}
+	pub unsafe fn new_unchecked(sel: R) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Removes the one-hot selection wrapper, leaving the internal mask.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_inner(self) -> R {
-		self.sel
-	}
+	pub fn into_inner(self) -> R { unreachable!() 
+
+}
 
 	/// Computes a bit-mask for `self`. This is a type-cast.
 	#[inline]
@@ -885,16 +885,16 @@ where R: BitRegister
 	///
 	/// [`BitSel`]: crate::index::BitSel
 	#[inline]
-	pub fn new(mask: R) -> Self {
-		Self { mask }
-	}
+	pub fn new(mask: R) -> Self { unreachable!() 
+
+}
 
 	/// Removes the mask wrapper, leaving the internal value.
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
-	pub fn into_inner(self) -> R {
-		self.mask
-	}
+	pub fn into_inner(self) -> R { unreachable!() 
+
+}
 
 	/// Tests if a mask contains a given selector bit.
 	///
@@ -987,11 +987,11 @@ where R: BitRegister
 	type Output = Self;
 
 	#[inline]
-	fn bitand(self, rhs: R) -> Self::Output {
-		Self {
-			mask: self.mask & rhs,
-		}
-	}
+	fn bitand(self, rhs: R) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<R> BitOr<R> for BitMask<R>

@@ -71,67 +71,67 @@ pub struct EcPrivateKey<'a> {
 }
 
 impl<'a> EcPrivateKey<'a> {
-    fn context_specific_parameters(&self) -> Option<ContextSpecificRef<'_, EcParameters>> {
-        self.parameters.as_ref().map(|params| ContextSpecificRef {
-            tag_number: EC_PARAMETERS_TAG,
-            tag_mode: TagMode::Explicit,
-            value: params,
-        })
-    }
+    fn context_specific_parameters(&self) -> Option<ContextSpecificRef<'_, EcParameters>> { unreachable!() 
+
+
+
+
+
+}
 
     fn context_specific_public_key(
         &self,
-    ) -> der::Result<Option<ContextSpecific<BitStringRef<'a>>>> {
-        self.public_key
-            .map(|pk| {
-                BitStringRef::from_bytes(pk).map(|value| ContextSpecific {
-                    tag_number: PUBLIC_KEY_TAG,
-                    tag_mode: TagMode::Explicit,
-                    value,
-                })
-            })
-            .transpose()
-    }
+    ) -> der::Result<Option<ContextSpecific<BitStringRef<'a>>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> DecodeValue<'a> for EcPrivateKey<'a> {
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> der::Result<Self> {
-        reader.read_nested(header.length, |reader| {
-            if u8::decode(reader)? != VERSION {
-                return Err(der::Tag::Integer.value_error());
-            }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> der::Result<Self> { unreachable!() 
 
-            let private_key = OctetStringRef::decode(reader)?.as_bytes();
-            let parameters = reader.context_specific(EC_PARAMETERS_TAG, TagMode::Explicit)?;
-            let public_key = reader
-                .context_specific::<BitStringRef<'_>>(PUBLIC_KEY_TAG, TagMode::Explicit)?
-                .map(|bs| bs.as_bytes().ok_or_else(|| Tag::BitString.value_error()))
-                .transpose()?;
 
-            Ok(EcPrivateKey {
-                private_key,
-                parameters,
-                public_key,
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl EncodeValue for EcPrivateKey<'_> {
-    fn value_len(&self) -> der::Result<Length> {
-        VERSION.encoded_len()?
-            + OctetStringRef::new(self.private_key)?.encoded_len()?
-            + self.context_specific_parameters().encoded_len()?
-            + self.context_specific_public_key()?.encoded_len()?
-    }
+    fn value_len(&self) -> der::Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> {
-        VERSION.encode(writer)?;
-        OctetStringRef::new(self.private_key)?.encode(writer)?;
-        self.context_specific_parameters().encode(writer)?;
-        self.context_specific_public_key()?.encode(writer)?;
-        Ok(())
-    }
+
+
+
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> Sequence<'a> for EcPrivateKey<'a> {}
@@ -139,36 +139,36 @@ impl<'a> Sequence<'a> for EcPrivateKey<'a> {}
 impl<'a> TryFrom<&'a [u8]> for EcPrivateKey<'a> {
     type Error = Error;
 
-    fn try_from(bytes: &'a [u8]) -> Result<EcPrivateKey<'a>> {
-        Ok(Self::from_der(bytes)?)
-    }
+    fn try_from(bytes: &'a [u8]) -> Result<EcPrivateKey<'a>> { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Debug for EcPrivateKey<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("EcPrivateKey")
-            .field("parameters", &self.parameters)
-            .field("public_key", &self.public_key)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl TryFrom<EcPrivateKey<'_>> for SecretDocument {
     type Error = Error;
 
-    fn try_from(private_key: EcPrivateKey<'_>) -> Result<Self> {
-        SecretDocument::try_from(&private_key)
-    }
+    fn try_from(private_key: EcPrivateKey<'_>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl TryFrom<&EcPrivateKey<'_>> for SecretDocument {
     type Error = Error;
 
-    fn try_from(private_key: &EcPrivateKey<'_>) -> Result<Self> {
-        Ok(Self::encode_msg(private_key)?)
-    }
+    fn try_from(private_key: &EcPrivateKey<'_>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]

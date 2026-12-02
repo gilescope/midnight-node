@@ -400,54 +400,54 @@ impl<D: DB> StorageBackend<D> {
     }
 
     /// Get the root count for `key`, incorporating any pending in-memory updates.
-    pub(crate) fn get_root_count(&self, key: &ArenaHash<D::Hasher>) -> u32 {
-        let db_root_count = self.database.get_root_count(key);
-        let mem_root_delta = match self.peek_from_memory(key) {
-            Some(CacheValue::Read { .. }) => 0,
-            Some(CacheValue::Update { delta, .. }) => delta.root_delta,
-            Some(CacheValue::ReadAndUpdate { delta, .. }) => delta.root_delta,
-            Some(CacheValue::Create { .. }) => 0,
-            Some(CacheValue::CreateAndUpdate { delta, .. }) => delta.root_delta,
-            Some(CacheValue::CreateAndDelete { delta, .. }) => delta.root_delta,
-            None | Some(CacheValue::Dummy) => 0,
-        };
-        let root_count = db_root_count as i32 + mem_root_delta;
-        assert!(root_count >= 0, "root count must be non-negative");
-        root_count as u32
-    }
+    pub(crate) fn get_root_count(&self, key: &ArenaHash<D::Hasher>) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a copy of the current stats.
     ///
     /// Public API users are expected to access this via
     /// `Arena::with_backend(|b| b.get_stats())`.
-    pub fn get_stats(&self) -> StorageBackendStats {
-        *self.stats.borrow()
-    }
+    pub fn get_stats(&self) -> StorageBackendStats { unreachable!() 
+
+}
 
     /// Get collection of all GC roots and their root counts. Returned root
     /// counts are positive.
     ///
     /// As implemented, this function assumes no concurrent modification of the
     /// roots in the DB while the root collection is being computed.
-    pub fn get_roots(&self) -> HashMap<ArenaHash<D::Hasher>, u32> {
-        // To be a root, a key must be stored in the DB as a root, or have
-        // pending root-count updates in memory. However, we need to be careful
-        // to handle the case where a key is a root in the DB, but it also has
-        // in-memory updates that reduce its root count back to zero, making it
-        // no longer a root. So, we start with the collection of DB roots, and
-        // then extend and update that according to the pending updates in
-        // memory.
-        let mut roots_map = self.database.get_roots();
-        for (key, _) in self.write_cache.iter() {
-            let root_count = self.get_root_count(key);
-            if root_count > 0 {
-                roots_map.insert(key.clone(), root_count);
-            } else {
-                roots_map.remove(key);
-            }
-        }
-        roots_map
-    }
+    pub fn get_roots(&self) -> HashMap<ArenaHash<D::Hasher>, u32> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Cache an object with a given key into memory, assumes all children
     /// have already been `cache`d, or are already in the DB.
@@ -1181,9 +1181,9 @@ impl<D: DB> StorageBackend<D> {
     /// The elements in the cache are potentially of wildly varying sizes; use
     /// `get_write_cache_obj_bytes` if you're worried about the actual memory
     /// usage.
-    pub fn get_write_cache_len(&self) -> usize {
-        self.write_cache.len()
-    }
+    pub fn get_write_cache_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the number of bytes in the `OnDiskObject`s in the write cache.
     ///
@@ -1265,17 +1265,17 @@ impl<H: WellBehavedHasher> OnDiskObject<H> {
     ///
     /// This ignores any `delta.root_delta`, since the `OnDiskObject` is not
     /// concerned with root counts.
-    fn apply_delta(self, delta: Delta) -> Self {
-        let ref_count = self
-            .ref_count
-            .checked_add_signed(delta.ref_delta as i64)
-            .expect("ref count can't go out of u64 bounds");
-        OnDiskObject {
-            data: self.data,
-            children: self.children,
-            ref_count,
-        }
-    }
+    fn apply_delta(self, delta: Delta) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the size in bytes of this object.
     pub fn size(&self) -> usize {

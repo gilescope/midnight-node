@@ -152,9 +152,9 @@ impl<'de: 'c, 'c, I: Interpreter> Deserializer<'de> for ConfiguredValueDe<'c, I>
         self,
         _name: &'static str,
         visitor: V,
-    ) -> Result<V::Value> {
-        visitor.visit_newtype_struct(self)
-    }
+    ) -> Result<V::Value> { unreachable!() 
+
+}
 
     fn is_human_readable(&self) -> bool { unreachable!() 
 

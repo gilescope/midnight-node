@@ -1,6 +1,6 @@
 use super::plumbing::*;
 use super::*;
-use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// `SkipAny` is an iterator that skips over `n` elements from anywhere in `I`.
 /// This struct is created by the [`skip_any()`] method on [`ParallelIterator`]
@@ -101,10 +101,10 @@ struct SkipAnyFolder<'f, C> {
     count: &'f AtomicUsize,
 }
 
+fn checked_decrement(u: &AtomicUsize) -> bool { unreachable!() 
 
 
-
-
+}
 
 impl<'f, T, C> Folder<T> for SkipAnyFolder<'f, C>
 where

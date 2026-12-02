@@ -13,24 +13,24 @@ impl ser::Error for Error {
     fn custom<T>(_: T) -> Self
     where
         T: Display,
-    {
-        unimplemented!()
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 #[cfg_attr(not(no_diagnostic_namespace), diagnostic::do_not_recommend)]
 impl error::Error for Error {
-    fn description(&self) -> &str {
-        unimplemented!()
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[cfg_attr(not(no_diagnostic_namespace), diagnostic::do_not_recommend)]
 impl Display for Error {
-    fn fmt(&self, _: &mut fmt::Formatter) -> fmt::Result {
-        unimplemented!()
-    }
+    fn fmt(&self, _: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]

@@ -54,10 +54,10 @@ pub fn try_select<A, B>(future1: A, future2: B) -> TrySelect<A, B>
 where
     A: TryFuture + Unpin,
     B: TryFuture + Unpin,
-{
-    super::assert_future::<Result<EitherOk<A, B>, EitherErr<A, B>>, _>(TrySelect {
-        inner: Some((future1, future2)),
-    })
+{ unreachable!() 
+
+
+
 }
 
 impl<A: Unpin, B: Unpin> Future for TrySelect<A, B>
@@ -67,19 +67,19 @@ where
 {
     type Output = Result<EitherOk<A, B>, EitherErr<A, B>>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let (mut a, mut b) = self.inner.take().expect("cannot poll Select twice");
-        match a.try_poll_unpin(cx) {
-            Poll::Ready(Err(x)) => Poll::Ready(Err(Either::Left((x, b)))),
-            Poll::Ready(Ok(x)) => Poll::Ready(Ok(Either::Left((x, b)))),
-            Poll::Pending => match b.try_poll_unpin(cx) {
-                Poll::Ready(Err(x)) => Poll::Ready(Err(Either::Right((x, a)))),
-                Poll::Ready(Ok(x)) => Poll::Ready(Ok(Either::Right((x, a)))),
-                Poll::Pending => {
-                    self.inner = Some((a, b));
-                    Poll::Pending
-                }
-            },
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -212,9 +212,9 @@ where
     ///
     /// Calling the writer again would likely panic again, which aborts the
     /// process if it happens during unwinding.
-    pub(crate) fn panicked(&self) -> bool { unreachable!() 
-
-}
+    pub(crate) fn panicked(&self) -> bool {
+        self.panicked
+    }
 
     /// Returns the offset in the current buffer. Only useful for debugging.
     #[cfg(test)]

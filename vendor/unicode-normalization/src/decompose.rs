@@ -145,10 +145,10 @@ impl<I: Iterator<Item = char>> Iterator for Decompositions<I> {
         Some(ch)
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (lower, _) = self.iter.size_hint();
-        (lower, None)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<I: Iterator<Item = char> + Clone> fmt::Display for Decompositions<I> {

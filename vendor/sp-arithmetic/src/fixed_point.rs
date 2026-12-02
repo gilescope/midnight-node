@@ -128,9 +128,9 @@ pub trait FixedPointNumber:
 	const SIGNED: bool;
 
 	/// Precision of this fixed point implementation.
-	fn accuracy() -> Self::Inner {
-		Self::DIV
-	}
+	fn accuracy() -> Self::Inner { unreachable!() 
+
+}
 
 	/// Builds this type from an integer number.
 	fn from_inner(int: Self::Inner) -> Self;
@@ -146,31 +146,31 @@ pub trait FixedPointNumber:
 	///
 	/// Returns `Self::max` or `Self::min` if `int` exceeds accuracy.
 	#[must_use]
-	fn saturating_from_integer<N: FixedPointOperand>(int: N) -> Self {
-		let mut n: I129 = int.into();
-		n.value = n.value.saturating_mul(Self::DIV.saturated_into());
-		Self::from_inner(from_i129(n).unwrap_or_else(|| to_bound(int, 0)))
-	}
+	fn saturating_from_integer<N: FixedPointOperand>(int: N) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Creates `self` from an integer number `int`.
 	///
 	/// Returns `None` if `int` exceeds accuracy.
 	#[must_use]
-	fn checked_from_integer<N: Into<Self::Inner>>(int: N) -> Option<Self> {
-		let int: Self::Inner = int.into();
-		int.checked_mul(&Self::DIV).map(Self::from_inner)
-	}
+	fn checked_from_integer<N: Into<Self::Inner>>(int: N) -> Option<Self> { unreachable!() 
+
+
+}
 
 	/// Creates `self` from a rational number. Equal to `n / d`.
 	///
 	/// Panics if `d = 0`. Returns `Self::max` or `Self::min` if `n / d` exceeds accuracy.
 	#[must_use]
-	fn saturating_from_rational<N: FixedPointOperand, D: FixedPointOperand>(n: N, d: D) -> Self {
-		if d == D::zero() {
-			panic!("attempt to divide by zero")
-		}
-		Self::checked_from_rational(n, d).unwrap_or_else(|| to_bound(n, d))
-	}
+	fn saturating_from_rational<N: FixedPointOperand, D: FixedPointOperand>(n: N, d: D) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Creates `self` from a rational number. Equal to `n / d`.
 	///
@@ -179,192 +179,192 @@ pub trait FixedPointNumber:
 	fn checked_from_rational<N: FixedPointOperand, D: FixedPointOperand>(
 		n: N,
 		d: D,
-	) -> Option<Self> {
-		if d == D::zero() {
-			return None;
-		}
+	) -> Option<Self> { unreachable!() 
 
-		let n: I129 = n.into();
-		let d: I129 = d.into();
-		let negative = n.negative != d.negative;
 
-		multiply_by_rational_with_rounding(
-			n.value,
-			Self::DIV.unique_saturated_into(),
-			d.value,
-			Rounding::from_signed(SignedRounding::Minor, negative),
-		)
-		.and_then(|value| from_i129(I129 { value, negative }))
-		.map(Self::from_inner)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Checked multiplication for integer type `N`. Equal to `self * n`.
 	///
 	/// Returns `None` if the result does not fit in `N`.
 	#[must_use]
-	fn checked_mul_int<N: FixedPointOperand>(self, n: N) -> Option<N> {
-		let lhs: I129 = self.into_inner().into();
-		let rhs: I129 = n.into();
-		let negative = lhs.negative != rhs.negative;
+	fn checked_mul_int<N: FixedPointOperand>(self, n: N) -> Option<N> { unreachable!() 
 
-		multiply_by_rational_with_rounding(
-			lhs.value,
-			rhs.value,
-			Self::DIV.unique_saturated_into(),
-			Rounding::from_signed(SignedRounding::Minor, negative),
-		)
-		.and_then(|value| from_i129(I129 { value, negative }))
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Saturating multiplication for integer type `N`. Equal to `self * n`.
 	///
 	/// Returns `N::min` or `N::max` if the result does not fit in `N`.
 	#[must_use]
-	fn saturating_mul_int<N: FixedPointOperand>(self, n: N) -> N {
-		self.checked_mul_int(n).unwrap_or_else(|| to_bound(self.into_inner(), n))
-	}
+	fn saturating_mul_int<N: FixedPointOperand>(self, n: N) -> N { unreachable!() 
+
+}
 
 	/// Checked division for integer type `N`. Equal to `self / d`.
 	///
 	/// Returns `None` if the result does not fit in `N` or `d == 0`.
 	#[must_use]
-	fn checked_div_int<N: FixedPointOperand>(self, d: N) -> Option<N> {
-		let lhs: I129 = self.into_inner().into();
-		let rhs: I129 = d.into();
-		let negative = lhs.negative != rhs.negative;
+	fn checked_div_int<N: FixedPointOperand>(self, d: N) -> Option<N> { unreachable!() 
 
-		lhs.value
-			.checked_div(rhs.value)
-			.and_then(|n| n.checked_div(Self::DIV.unique_saturated_into()))
-			.and_then(|value| from_i129(I129 { value, negative }))
-	}
+
+
+
+
+
+
+
+}
 
 	/// Saturating division for integer type `N`. Equal to `self / d`.
 	///
 	/// Panics if `d == 0`. Returns `N::min` or `N::max` if the result does not fit in `N`.
 	#[must_use]
-	fn saturating_div_int<N: FixedPointOperand>(self, d: N) -> N {
-		if d == N::zero() {
-			panic!("attempt to divide by zero")
-		}
-		self.checked_div_int(d).unwrap_or_else(|| to_bound(self.into_inner(), d))
-	}
+	fn saturating_div_int<N: FixedPointOperand>(self, d: N) -> N { unreachable!() 
+
+
+
+
+}
 
 	/// Saturating multiplication for integer type `N`, adding the result back.
 	/// Equal to `self * n + n`.
 	///
 	/// Returns `N::min` or `N::max` if the multiplication or final result does not fit in `N`.
 	#[must_use]
-	fn saturating_mul_acc_int<N: FixedPointOperand>(self, n: N) -> N {
-		if self.is_negative() && n > N::zero() {
-			n.saturating_sub(Self::zero().saturating_sub(self).saturating_mul_int(n))
-		} else {
-			self.saturating_mul_int(n).saturating_add(n)
-		}
-	}
+	fn saturating_mul_acc_int<N: FixedPointOperand>(self, n: N) -> N { unreachable!() 
+
+
+
+
+
+}
 
 	/// Saturating absolute value.
 	///
 	/// Returns `Self::max` if `self == Self::min`.
 	#[must_use]
-	fn saturating_abs(self) -> Self {
-		let inner = self.into_inner();
-		if inner >= Self::Inner::zero() {
-			self
-		} else {
-			Self::from_inner(inner.checked_neg().unwrap_or_else(Self::Inner::max_value))
-		}
-	}
+	fn saturating_abs(self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Takes the reciprocal (inverse). Equal to `1 / self`.
 	///
 	/// Returns `None` if `self = 0`.
 	#[must_use]
-	fn reciprocal(self) -> Option<Self> {
-		Self::one().checked_div(&self)
-	}
+	fn reciprocal(self) -> Option<Self> { unreachable!() 
+
+}
 
 	/// Checks if the number is one.
-	fn is_one(&self) -> bool {
-		self.into_inner() == Self::Inner::one()
-	}
+	fn is_one(&self) -> bool { unreachable!() 
+
+}
 
 	/// Returns `true` if `self` is positive and `false` if the number is zero or negative.
-	fn is_positive(self) -> bool {
-		self.into_inner() > Self::Inner::zero()
-	}
+	fn is_positive(self) -> bool { unreachable!() 
+
+}
 
 	/// Returns `true` if `self` is negative and `false` if the number is zero or positive.
-	fn is_negative(self) -> bool {
-		self.into_inner() < Self::Inner::zero()
-	}
+	fn is_negative(self) -> bool { unreachable!() 
+
+}
 
 	/// Returns the integer part.
 	#[must_use]
-	fn trunc(self) -> Self {
-		self.into_inner()
-			.checked_div(&Self::DIV)
-			.expect("panics only if DIV is zero, DIV is not zero; qed")
-			.checked_mul(&Self::DIV)
-			.map(Self::from_inner)
-			.expect("can not overflow since fixed number is >= integer part")
-	}
+	fn trunc(self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns the fractional part.
 	///
 	/// Note: the returned fraction will be non-negative for negative numbers,
 	/// except in the case where the integer part is zero.
 	#[must_use]
-	fn frac(self) -> Self {
-		let integer = self.trunc();
-		let fractional = self.saturating_sub(integer);
-		if integer == Self::zero() {
-			fractional
-		} else {
-			fractional.saturating_abs()
-		}
-	}
+	fn frac(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Returns the smallest integer greater than or equal to a number.
 	///
 	/// Saturates to `Self::max` (truncated) if the result does not fit.
 	#[must_use]
-	fn ceil(self) -> Self {
-		if self.is_negative() {
-			self.trunc()
-		} else if self.frac() == Self::zero() {
-			self
-		} else {
-			self.saturating_add(Self::one()).trunc()
-		}
-	}
+	fn ceil(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Returns the largest integer less than or equal to a number.
 	///
 	/// Saturates to `Self::min` (truncated) if the result does not fit.
 	#[must_use]
-	fn floor(self) -> Self {
-		if self.is_negative() {
-			self.saturating_sub(Self::one()).trunc()
-		} else {
-			self.trunc()
-		}
-	}
+	fn floor(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns the number rounded to the nearest integer. Rounds half-way cases away from 0.0.
 	///
 	/// Saturates to `Self::min` or `Self::max` (truncated) if the result does not fit.
 	#[must_use]
-	fn round(self) -> Self {
-		let n = self.frac().saturating_mul(Self::saturating_from_integer(10));
-		if n < Self::saturating_from_integer(5) {
-			self.trunc()
-		} else if self.is_positive() {
-			self.saturating_add(Self::one()).trunc()
-		} else {
-			self.saturating_sub(Self::one()).trunc()
-		}
-	}
+	fn round(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Data type used as intermediate storage in some computations to avoid overflow.
@@ -374,38 +374,38 @@ struct I129 {
 }
 
 impl<N: FixedPointOperand> From<N> for I129 {
-	fn from(n: N) -> I129 {
-		if n < N::zero() {
-			let value: u128 = n
-				.checked_neg()
-				.map(|n| n.unique_saturated_into())
-				.unwrap_or_else(|| N::max_value().unique_saturated_into().saturating_add(1));
-			I129 { value, negative: true }
-		} else {
-			I129 { value: n.unique_saturated_into(), negative: false }
-		}
-	}
+	fn from(n: N) -> I129 { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Transforms an `I129` to `N` if it is possible.
-fn from_i129<N: FixedPointOperand>(n: I129) -> Option<N> {
-	let max_plus_one: u128 = N::max_value().unique_saturated_into().saturating_add(1);
-	if n.negative && N::min_value() < N::zero() && n.value == max_plus_one {
-		Some(N::min_value())
-	} else {
-		let unsigned_inner: N = n.value.try_into().ok()?;
-		let inner = if n.negative { unsigned_inner.checked_neg()? } else { unsigned_inner };
-		Some(inner)
-	}
+fn from_i129<N: FixedPointOperand>(n: I129) -> Option<N> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Returns `R::max` if the sign of `n * m` is positive, `R::min` otherwise.
-fn to_bound<N: FixedPointOperand, D: FixedPointOperand, R: Bounded>(n: N, m: D) -> R {
-	if (n < N::zero()) != (m < D::zero()) {
-		R::min_value()
-	} else {
-		R::max_value()
-	}
+fn to_bound<N: FixedPointOperand, D: FixedPointOperand, R: Bounded>(n: N, m: D) -> R { unreachable!() 
+
+
+
+
+
 }
 
 macro_rules! implement_fixed {

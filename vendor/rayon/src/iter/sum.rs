@@ -1,7 +1,7 @@
 use super::plumbing::*;
 use super::ParallelIterator;
 
-use std::iter::Sum;
+use std::iter::{self, Sum};
 use std::marker::PhantomData;
 
 pub(super) fn sum<PI, S>(pi: PI) -> S

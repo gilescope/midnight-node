@@ -86,11 +86,11 @@ impl ProjectivePoint {
 
     /// Returns `self + other`.
     #[inline]
-    fn add(&self, other: &ProjectivePoint) -> ProjectivePoint {
-        let mut ret = *self;
-        ret.add_assign(other);
-        ret
-    }
+    fn add(&self, other: &ProjectivePoint) -> ProjectivePoint { unreachable!() 
+
+
+
+}
 
     /// Assign `self + other` to `self`.
     fn add_assign(&mut self, other: &ProjectivePoint) {
@@ -502,9 +502,9 @@ impl ctutils::CtSelect for ProjectivePoint {
 }
 
 impl Default for ProjectivePoint {
-    fn default() -> Self {
-        Self::IDENTITY
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl DefaultIsZeroes for ProjectivePoint {}
@@ -592,9 +592,9 @@ impl Group for ProjectivePoint {
     }
 
     #[inline]
-    fn mul_by_generator(k: &Scalar) -> Self {
-        Self::mul_by_generator(k)
-    }
+    fn mul_by_generator(k: &Scalar) -> Self { unreachable!() 
+
+}
 }
 
 impl GroupEncoding for ProjectivePoint {
@@ -634,9 +634,9 @@ impl Add<ProjectivePoint> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn add(self, rhs: ProjectivePoint) -> ProjectivePoint {
-        ProjectivePoint::add(&self, &rhs)
-    }
+    fn add(self, rhs: ProjectivePoint) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl Add<&ProjectivePoint> for ProjectivePoint {

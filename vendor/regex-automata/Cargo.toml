@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.65"
 name = "regex-automata"
@@ -22,7 +22,6 @@ authors = [
     "The Rust Project Developers",
     "Andrew Gallant <jamslam@gmail.com>",
 ]
-build = false
 include = [
     "/CHANGELOG.md",
     "/Cargo.toml",
@@ -156,7 +155,6 @@ unicode-word-boundary = []
 
 [lib]
 name = "regex_automata"
-path = "src/lib.rs"
 bench = false
 
 [dependencies.aho-corasick]

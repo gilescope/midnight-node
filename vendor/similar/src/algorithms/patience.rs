@@ -56,31 +56,31 @@ where
     Old::Output: Hash + Eq,
     New::Output: PartialEq<Old::Output> + Hash + Eq,
     D: DiffHook,
-{
-    let old_indexes = unique(old, old_range.clone());
-    let new_indexes = unique(new, new_range.clone());
+{ unreachable!() 
 
-    let mut d = Replace::new(Patience {
-        d,
-        old,
-        old_current: old_range.start,
-        old_end: old_range.end,
-        old_indexes: &old_indexes,
-        new,
-        new_current: new_range.start,
-        new_end: new_range.end,
-        new_indexes: &new_indexes,
-        deadline,
-    });
-    myers::diff_deadline(
-        &mut d,
-        &old_indexes,
-        0..old_indexes.len(),
-        &new_indexes,
-        0..new_indexes.len(),
-        deadline,
-    )?;
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 struct Patience<'old, 'new, 'd, Old: ?Sized, New: ?Sized, D> {
@@ -104,45 +104,45 @@ where
     New::Output: PartialEq<Old::Output>,
 {
     type Error = D::Error;
-    fn equal(&mut self, old: usize, new: usize, len: usize) -> Result<(), D::Error> {
-        for (old, new) in (old..old + len).zip(new..new + len) {
-            let a0 = self.old_current;
-            let b0 = self.new_current;
-            while self.old_current < self.old_indexes[old].original_index()
-                && self.new_current < self.new_indexes[new].original_index()
-                && self.new[self.new_current] == self.old[self.old_current]
-            {
-                self.old_current += 1;
-                self.new_current += 1;
-            }
-            if self.old_current > a0 {
-                self.d.equal(a0, b0, self.old_current - a0)?;
-            }
-            let mut no_finish_d = NoFinishHook::new(&mut self.d);
-            myers::diff_deadline(
-                &mut no_finish_d,
-                self.old,
-                self.old_current..self.old_indexes[old].original_index(),
-                self.new,
-                self.new_current..self.new_indexes[new].original_index(),
-                self.deadline,
-            )?;
-            self.old_current = self.old_indexes[old].original_index();
-            self.new_current = self.new_indexes[new].original_index();
-        }
-        Ok(())
-    }
+    fn equal(&mut self, old: usize, new: usize, len: usize) -> Result<(), D::Error> { unreachable!() 
 
-    fn finish(&mut self) -> Result<(), D::Error> {
-        myers::diff_deadline(
-            self.d,
-            self.old,
-            self.old_current..self.old_end,
-            self.new,
-            self.new_current..self.new_end,
-            self.deadline,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn finish(&mut self) -> Result<(), D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

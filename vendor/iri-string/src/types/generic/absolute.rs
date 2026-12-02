@@ -7,7 +7,7 @@ use crate::components::AuthorityComponents;
 #[cfg(feature = "alloc")]
 use crate::mask_password::password_range_to_hide;
 use crate::mask_password::PasswordMasked;
-use crate::normalize::{Error, Normalized};
+use crate::normalize::{Error, NormalizationInput, Normalized, NormalizednessCheckMode};
 use crate::parser::trusted as trusted_parser;
 use crate::spec::Spec;
 use crate::types::{RiQueryStr, RiReferenceStr, RiStr};

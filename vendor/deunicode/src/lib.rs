@@ -38,7 +38,7 @@ use alloc::string::String;
 use core::iter::FusedIterator;
 use core::str::Chars;
 
-
+const MAPPING: &str = include_str!("mapping.txt");
 
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -49,9 +49,9 @@ struct Ptr {
     len: u8,
 }
 
-
-
-
+const POINTERS_BYTES: &[u8] = include_bytes!("pointers.bin");
+/// POINTERS format is described by struct Ptr
+const POINTERS: &[Ptr] = unsafe { core::slice::from_raw_parts(POINTERS_BYTES.as_ptr().cast(), POINTERS_BYTES.len() / core::mem::size_of::<Ptr>()) };
 
 /// This function takes any Unicode string and returns an ASCII transliteration
 /// of that string.

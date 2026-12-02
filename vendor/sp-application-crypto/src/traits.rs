@@ -207,21 +207,21 @@ where
 	type Signature = <T as AppCrypto>::Signature;
 	type ProofOfPossession = <T as AppCrypto>::ProofOfPossession;
 
-	fn all() -> crate::Vec<Self> {
-		<<T as AppPublic>::Generic as RuntimePublic>::all(Self::ID)
-			.into_iter()
-			.map(|p| p.into())
-			.collect()
-	}
+	fn all() -> crate::Vec<Self> { unreachable!() 
+
+
+
+
+}
 
 	fn generate_pair(seed: Option<Vec<u8>>) -> Self {
 		<<T as AppPublic>::Generic as RuntimePublic>::generate_pair(Self::ID, seed).into()
 	}
 
-	fn sign<M: AsRef<[u8]>>(&self, msg: &M) -> Option<Self::Signature> {
-		<<T as AppPublic>::Generic as RuntimePublic>::sign(self.as_ref(), Self::ID, msg)
-			.map(|s| s.into())
-	}
+	fn sign<M: AsRef<[u8]>>(&self, msg: &M) -> Option<Self::Signature> { unreachable!() 
+
+
+}
 
 	fn verify<M: AsRef<[u8]>>(&self, msg: &M, signature: &Self::Signature) -> bool {
 		<<T as AppPublic>::Generic as RuntimePublic>::verify(self.as_ref(), msg, signature.as_ref())
@@ -236,13 +236,13 @@ where
 		.map(|s| s.into())
 	}
 
-	fn verify_proof_of_possession(&self, owner: &[u8], pop: &Self::ProofOfPossession) -> bool {
-		<<T as AppPublic>::Generic as RuntimePublic>::verify_proof_of_possession(
-			self.as_ref(),
-			owner,
-			pop.as_ref(),
-		)
-	}
+	fn verify_proof_of_possession(&self, owner: &[u8], pop: &Self::ProofOfPossession) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	fn to_raw_vec(&self) -> Vec<u8> {
 		<<T as AppPublic>::Generic as RuntimePublic>::to_raw_vec(self.as_ref())

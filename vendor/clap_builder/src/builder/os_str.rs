@@ -65,9 +65,9 @@ impl From<Str> for OsStr {
 
 #[cfg(not(feature = "string"))]
 impl From<Str> for OsStr {
-    fn from(id: Str) -> Self {
-        Self::from_static_ref(std::ffi::OsStr::new(id.into_inner().0))
-    }
+    fn from(id: Str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'_ Str> for OsStr {
@@ -292,13 +292,13 @@ pub(crate) mod inner {
     pub(crate) struct Inner(&'static std::ffi::OsStr);
 
     impl Inner {
-        pub(crate) fn from_static_ref(name: &'static std::ffi::OsStr) -> Self {
-            Self(name)
-        }
+        pub(crate) fn from_static_ref(name: &'static std::ffi::OsStr) -> Self { unreachable!() 
 
-        pub(crate) fn as_os_str(&self) -> &std::ffi::OsStr {
-            self.0
-        }
+}
+
+        pub(crate) fn as_os_str(&self) -> &std::ffi::OsStr { unreachable!() 
+
+}
 
         pub(crate) fn into_os_string(self) -> std::ffi::OsString { unreachable!() 
 

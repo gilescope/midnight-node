@@ -4,21 +4,21 @@ use super::BytesRef;
 use crate::{Bytes, BytesMut};
 
 impl LowerHex for BytesRef<'_> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        for &b in self.0 {
-            write!(f, "{:02x}", b)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl UpperHex for BytesRef<'_> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        for &b in self.0 {
-            write!(f, "{:02X}", b)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result { unreachable!() 
+
+
+
+
+}
 }
 
 fmt_impl!(LowerHex, Bytes);

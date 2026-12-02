@@ -772,10 +772,10 @@ impl MmapRaw {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn flush(&self) -> Result<()> {
-        let len = self.len();
-        self.inner.flush(0, len)
-    }
+    pub fn flush(&self) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Asynchronously flushes outstanding memory map modifications to disk.
     ///

@@ -112,14 +112,14 @@ where
 		owner: &[u8],
 		proof_of_possession: &Self::ProofOfPossession,
 		allegedly_possessesd_pubkey: &Self::Public,
-	) -> bool {
-		let proof_of_possession_statement = statement_of_ownership(owner);
-		Self::verify(
-			&proof_of_possession,
-			proof_of_possession_statement,
-			allegedly_possessesd_pubkey,
-		)
-	}
+	) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T> ProofOfPossessionGenerator for T
@@ -132,8 +132,8 @@ where
 	/// it remains as an advisory for the default implementation using signature API used for
 	/// non-aggregatable schemes
 	#[cfg(feature = "full_crypto")]
-	fn generate_proof_of_possession(&mut self, owner: &[u8]) -> Self::ProofOfPossession {
-		let proof_of_possession_statement = statement_of_ownership(owner);
-		self.sign(proof_of_possession_statement.as_slice())
-	}
+	fn generate_proof_of_possession(&mut self, owner: &[u8]) -> Self::ProofOfPossession { unreachable!() 
+
+
+}
 }

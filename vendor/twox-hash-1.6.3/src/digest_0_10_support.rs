@@ -10,9 +10,9 @@ use crate::{xxh3, XxHash32, XxHash64};
 // ----------
 
 impl Update for XxHash32 {
-    fn update(&mut self, data: &[u8]) {
-        self.write(data);
-    }
+    fn update(&mut self, data: &[u8]) { unreachable!() 
+
+}
 }
 
 impl OutputSizeUser for XxHash32 {
@@ -20,10 +20,10 @@ impl OutputSizeUser for XxHash32 {
 }
 
 impl FixedOutput for XxHash32 {
-    fn finalize_into(self, out: &mut Output<Self>) {
-        let tmp: &mut [u8; 4] = out.as_mut();
-        *tmp = self.finish().to_be_bytes();
-    }
+    fn finalize_into(self, out: &mut Output<Self>) { unreachable!() 
+
+
+}
 }
 
 impl HashMarker for XxHash32 {}
@@ -41,10 +41,10 @@ impl OutputSizeUser for XxHash64 {
 }
 
 impl FixedOutput for XxHash64 {
-    fn finalize_into(self, out: &mut Output<Self>) {
-        let tmp: &mut [u8; 8] = out.as_mut();
-        *tmp = self.finish().to_be_bytes();
-    }
+    fn finalize_into(self, out: &mut Output<Self>) { unreachable!() 
+
+
+}
 }
 
 impl HashMarker for XxHash64 {}
@@ -52,9 +52,9 @@ impl HashMarker for XxHash64 {}
 // ----------
 
 impl Update for xxh3::Hash64 {
-    fn update(&mut self, data: &[u8]) {
-        self.write(data);
-    }
+    fn update(&mut self, data: &[u8]) { unreachable!() 
+
+}
 }
 
 impl OutputSizeUser for xxh3::Hash64 {
@@ -73,9 +73,9 @@ impl HashMarker for xxh3::Hash64 {}
 // ----------
 
 impl Update for xxh3::Hash128 {
-    fn update(&mut self, data: &[u8]) {
-        self.write(data);
-    }
+    fn update(&mut self, data: &[u8]) { unreachable!() 
+
+}
 }
 
 impl OutputSizeUser for xxh3::Hash128 {
@@ -83,10 +83,10 @@ impl OutputSizeUser for xxh3::Hash128 {
 }
 
 impl FixedOutput for xxh3::Hash128 {
-    fn finalize_into(self, out: &mut Output<Self>) {
-        let tmp: &mut [u8; 16] = out.as_mut();
-        *tmp = xxh3::HasherExt::finish_ext(&self).to_be_bytes();
-    }
+    fn finalize_into(self, out: &mut Output<Self>) { unreachable!() 
+
+
+}
 }
 
 impl HashMarker for xxh3::Hash128 {}

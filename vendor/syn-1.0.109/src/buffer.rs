@@ -340,9 +340,9 @@ impl<'a> Cursor<'a> {
 impl<'a> Copy for Cursor<'a> {}
 
 impl<'a> Clone for Cursor<'a> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Eq for Cursor<'a> {}
@@ -354,13 +354,13 @@ impl<'a> PartialEq for Cursor<'a> {
 }
 
 impl<'a> PartialOrd for Cursor<'a> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        if same_buffer(*self, *other) {
-            Some(self.ptr.cmp(&other.ptr))
-        } else {
-            None
-        }
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub(crate) fn same_scope(a: Cursor, b: Cursor) -> bool {

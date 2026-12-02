@@ -256,11 +256,11 @@ impl Display for Value {
     }
 }
 
-fn parse_index(s: &str) -> Option<usize> {
-    if s.starts_with('+') || (s.starts_with('0') && s.len() != 1) {
-        return None;
-    }
-    s.parse().ok()
+fn parse_index(s: &str) -> Option<usize> { unreachable!() 
+
+
+
+
 }
 
 impl Value {
@@ -324,9 +324,9 @@ impl Value {
     /// let mut array = json!([ "A", "B", "C" ]);
     /// *array.get_mut(2).unwrap() = json!("D");
     /// ```
-    pub fn get_mut<I: Index>(&mut self, index: I) -> Option<&mut Value> {
-        index.index_into_mut(self)
-    }
+    pub fn get_mut<I: Index>(&mut self, index: I) -> Option<&mut Value> { unreachable!() 
+
+}
 
     /// Returns true if the `Value` is an Object. Returns false otherwise.
     ///
@@ -345,9 +345,9 @@ impl Value {
     /// // array, not an object
     /// assert!(!obj["b"].is_object());
     /// ```
-    pub fn is_object(&self) -> bool {
-        self.as_object().is_some()
-    }
+    pub fn is_object(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is an Object, returns the associated Map. Returns None
     /// otherwise.
@@ -404,9 +404,9 @@ impl Value {
     /// // an object, not an array
     /// assert!(!obj["b"].is_array());
     /// ```
-    pub fn is_array(&self) -> bool {
-        self.as_array().is_some()
-    }
+    pub fn is_array(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is an Array, returns the associated vector. Returns None
     /// otherwise.
@@ -440,12 +440,12 @@ impl Value {
     /// v["a"].as_array_mut().unwrap().clear();
     /// assert_eq!(v, json!({ "a": [] }));
     /// ```
-    pub fn as_array_mut(&mut self) -> Option<&mut Vec<Value>> {
-        match self {
-            Value::Array(list) => Some(list),
-            _ => None,
-        }
-    }
+    pub fn as_array_mut(&mut self) -> Option<&mut Vec<Value>> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a String. Returns false otherwise.
     ///
@@ -462,9 +462,9 @@ impl Value {
     /// // The boolean `false` is not a string.
     /// assert!(!v["b"].is_string());
     /// ```
-    pub fn is_string(&self) -> bool {
-        self.as_str().is_some()
-    }
+    pub fn is_string(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a String, returns the associated str. Returns None
     /// otherwise.
@@ -508,12 +508,12 @@ impl Value {
     /// // The string `"2"` is a string, not a number.
     /// assert!(!v["b"].is_number());
     /// ```
-    pub fn is_number(&self) -> bool {
-        match *self {
-            Value::Number(_) => true,
-            _ => false,
-        }
-    }
+    pub fn is_number(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// If the `Value` is a Number, returns the associated [`Number`]. Returns
     /// None otherwise.
@@ -530,12 +530,12 @@ impl Value {
     /// // The string `"4"` is not a number.
     /// assert_eq!(v["d"].as_number(), None);
     /// ```
-    pub fn as_number(&self) -> Option<&Number> {
-        match self {
-            Value::Number(number) => Some(number),
-            _ => None,
-        }
-    }
+    pub fn as_number(&self) -> Option<&Number> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is an integer between `i64::MIN` and
     /// `i64::MAX`.
@@ -557,12 +557,12 @@ impl Value {
     /// // Numbers with a decimal point are not considered integers.
     /// assert!(!v["c"].is_i64());
     /// ```
-    pub fn is_i64(&self) -> bool {
-        match self {
-            Value::Number(n) => n.is_i64(),
-            _ => false,
-        }
-    }
+    pub fn is_i64(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is an integer between zero and `u64::MAX`.
     ///
@@ -582,12 +582,12 @@ impl Value {
     /// // Numbers with a decimal point are not considered integers.
     /// assert!(!v["c"].is_u64());
     /// ```
-    pub fn is_u64(&self) -> bool {
-        match self {
-            Value::Number(n) => n.is_u64(),
-            _ => false,
-        }
-    }
+    pub fn is_u64(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a number that can be represented by f64.
     ///
@@ -608,12 +608,12 @@ impl Value {
     /// assert!(!v["b"].is_f64());
     /// assert!(!v["c"].is_f64());
     /// ```
-    pub fn is_f64(&self) -> bool {
-        match self {
-            Value::Number(n) => n.is_f64(),
-            _ => false,
-        }
-    }
+    pub fn is_f64(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// If the `Value` is an integer, represent it as i64 if possible. Returns
     /// None otherwise.
@@ -628,12 +628,12 @@ impl Value {
     /// assert_eq!(v["b"].as_i64(), None);
     /// assert_eq!(v["c"].as_i64(), None);
     /// ```
-    pub fn as_i64(&self) -> Option<i64> {
-        match self {
-            Value::Number(n) => n.as_i64(),
-            _ => None,
-        }
-    }
+    pub fn as_i64(&self) -> Option<i64> { unreachable!() 
+
+
+
+
+}
 
     /// If the `Value` is an integer, represent it as u64 if possible. Returns
     /// None otherwise.
@@ -666,12 +666,12 @@ impl Value {
     /// assert_eq!(v["b"].as_f64(), Some(64.0));
     /// assert_eq!(v["c"].as_f64(), Some(-64.0));
     /// ```
-    pub fn as_f64(&self) -> Option<f64> {
-        match self {
-            Value::Number(n) => n.as_f64(),
-            _ => None,
-        }
-    }
+    pub fn as_f64(&self) -> Option<f64> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a Boolean. Returns false otherwise.
     ///
@@ -688,9 +688,9 @@ impl Value {
     /// // The string `"false"` is a string, not a boolean.
     /// assert!(!v["b"].is_boolean());
     /// ```
-    pub fn is_boolean(&self) -> bool {
-        self.as_bool().is_some()
-    }
+    pub fn is_boolean(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a Boolean, returns the associated bool. Returns None
     /// otherwise.
@@ -705,12 +705,12 @@ impl Value {
     /// // The string `"false"` is a string, not a boolean.
     /// assert_eq!(v["b"].as_bool(), None);
     /// ```
-    pub fn as_bool(&self) -> Option<bool> {
-        match *self {
-            Value::Bool(b) => Some(b),
-            _ => None,
-        }
-    }
+    pub fn as_bool(&self) -> Option<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a Null. Returns false otherwise.
     ///
@@ -727,9 +727,9 @@ impl Value {
     /// // The boolean `false` is not null.
     /// assert!(!v["b"].is_null());
     /// ```
-    pub fn is_null(&self) -> bool {
-        self.as_null().is_some()
-    }
+    pub fn is_null(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a Null, returns (). Returns None otherwise.
     ///
@@ -743,12 +743,12 @@ impl Value {
     /// // The boolean `false` is not null.
     /// assert_eq!(v["b"].as_null(), None);
     /// ```
-    pub fn as_null(&self) -> Option<()> {
-        match *self {
-            Value::Null => Some(()),
-            _ => None,
-        }
-    }
+    pub fn as_null(&self) -> Option<()> { unreachable!() 
+
+
+
+
+}
 
     /// Looks up a value by a JSON Pointer.
     ///
@@ -776,23 +776,23 @@ impl Value {
     /// assert_eq!(data.pointer("/x/y/1").unwrap(), &json!("zz"));
     /// assert_eq!(data.pointer("/a/b/c"), None);
     /// ```
-    pub fn pointer(&self, pointer: &str) -> Option<&Value> {
-        if pointer.is_empty() {
-            return Some(self);
-        }
-        if !pointer.starts_with('/') {
-            return None;
-        }
-        pointer
-            .split('/')
-            .skip(1)
-            .map(|x| x.replace("~1", "/").replace("~0", "~"))
-            .try_fold(self, |target, token| match target {
-                Value::Object(map) => map.get(&token),
-                Value::Array(list) => parse_index(&token).and_then(|x| list.get(x)),
-                _ => None,
-            })
-    }
+    pub fn pointer(&self, pointer: &str) -> Option<&Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Looks up a value by a JSON Pointer and returns a mutable reference to
     /// that value.
@@ -831,23 +831,23 @@ impl Value {
     ///     assert_eq!(value.pointer("/x").unwrap(), &Value::Null);
     /// }
     /// ```
-    pub fn pointer_mut(&mut self, pointer: &str) -> Option<&mut Value> {
-        if pointer.is_empty() {
-            return Some(self);
-        }
-        if !pointer.starts_with('/') {
-            return None;
-        }
-        pointer
-            .split('/')
-            .skip(1)
-            .map(|x| x.replace("~1", "/").replace("~0", "~"))
-            .try_fold(self, |target, token| match target {
-                Value::Object(map) => map.get_mut(&token),
-                Value::Array(list) => parse_index(&token).and_then(move |x| list.get_mut(x)),
-                _ => None,
-            })
-    }
+    pub fn pointer_mut(&mut self, pointer: &str) -> Option<&mut Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Takes the value out of the `Value`, leaving a `Null` in its place.
     ///
@@ -858,9 +858,9 @@ impl Value {
     /// assert_eq!(v["x"].take(), json!("y"));
     /// assert_eq!(v, json!({ "x": null }));
     /// ```
-    pub fn take(&mut self) -> Value {
-        mem::replace(self, Value::Null)
-    }
+    pub fn take(&mut self) -> Value { unreachable!() 
+
+}
 
     /// Reorders the entries of all `Value::Object` nested within this JSON
     /// value according to `str`'s usual ordering.
@@ -872,21 +872,21 @@ impl Value {
     /// destroys the original source order or insertion order of the JSON
     /// objects in favor of an alphanumerical order that matches how a BTreeMap
     /// with the same contents would be ordered.
-    pub fn sort_all_objects(&mut self) {
-        #[cfg(feature = "preserve_order")]
-        {
-            match self {
-                Value::Object(map) => {
-                    map.sort_keys();
-                    map.values_mut().for_each(Value::sort_all_objects);
-                }
-                Value::Array(list) => {
-                    list.iter_mut().for_each(Value::sort_all_objects);
-                }
-                _ => {}
-            }
-        }
-    }
+    pub fn sort_all_objects(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The default value is `Value::Null`.
@@ -925,10 +925,10 @@ impl Default for Value {
 }
 
 impl Default for &Value {
-    fn default() -> Self {
-        const DEFAULT: Value = Value::Null;
-        &DEFAULT
-    }
+    fn default() -> Self { unreachable!() 
+
+
+}
 }
 
 mod de;

@@ -39,13 +39,13 @@ pub trait RandBigInt {
     fn gen_bigint_range(&mut self, lbound: &BigInt, ubound: &BigInt) -> BigInt;
 }
 
-fn gen_bits<R: Rng + ?Sized>(rng: &mut R, data: &mut [u32], rem: u64) {
-    // `fill` is faster than many `gen::<u32>` calls
-    rng.fill(data);
-    if rem > 0 {
-        let last = data.len() - 1;
-        data[last] >>= 32 - rem;
-    }
+fn gen_bits<R: Rng + ?Sized>(rng: &mut R, data: &mut [u32], rem: u64) { unreachable!() 
+
+
+
+
+
+
 }
 
 impl<R: Rng + ?Sized> RandBigInt for R {
@@ -86,61 +86,61 @@ impl<R: Rng + ?Sized> RandBigInt for R {
         }
     );
 
-    fn gen_bigint(&mut self, bit_size: u64) -> BigInt {
-        loop {
-            // Generate a random BigUint...
-            let biguint = self.gen_biguint(bit_size);
-            // ...and then randomly assign it a Sign...
-            let sign = if biguint.is_zero() {
-                // ...except that if the BigUint is zero, we need to try
-                // again with probability 0.5. This is because otherwise,
-                // the probability of generating a zero BigInt would be
-                // double that of any other number.
-                if self.gen() {
-                    continue;
-                } else {
-                    NoSign
-                }
-            } else if self.gen() {
-                Plus
-            } else {
-                Minus
-            };
-            return BigInt::from_biguint(sign, biguint);
-        }
-    }
+    fn gen_bigint(&mut self, bit_size: u64) -> BigInt { unreachable!() 
 
-    fn gen_biguint_below(&mut self, bound: &BigUint) -> BigUint {
-        assert!(!bound.is_zero());
-        let bits = bound.bits();
-        loop {
-            let n = self.gen_biguint(bits);
-            if n < *bound {
-                return n;
-            }
-        }
-    }
 
-    fn gen_biguint_range(&mut self, lbound: &BigUint, ubound: &BigUint) -> BigUint {
-        assert!(*lbound < *ubound);
-        if lbound.is_zero() {
-            self.gen_biguint_below(ubound)
-        } else {
-            lbound + self.gen_biguint_below(&(ubound - lbound))
-        }
-    }
 
-    fn gen_bigint_range(&mut self, lbound: &BigInt, ubound: &BigInt) -> BigInt {
-        assert!(*lbound < *ubound);
-        if lbound.is_zero() {
-            BigInt::from(self.gen_biguint_below(ubound.magnitude()))
-        } else if ubound.is_zero() {
-            lbound + BigInt::from(self.gen_biguint_below(lbound.magnitude()))
-        } else {
-            let delta = ubound - lbound;
-            lbound + BigInt::from(self.gen_biguint_below(delta.magnitude()))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn gen_biguint_below(&mut self, bound: &BigUint) -> BigUint { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn gen_biguint_range(&mut self, lbound: &BigUint, ubound: &BigUint) -> BigUint { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn gen_bigint_range(&mut self, lbound: &BigInt, ubound: &BigInt) -> BigInt { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The back-end implementing rand's [`UniformSampler`] for [`BigUint`].
@@ -158,41 +158,41 @@ impl UniformSampler for UniformBigUint {
     where
         B1: SampleBorrow<Self::X> + Sized,
         B2: SampleBorrow<Self::X> + Sized,
-    {
-        let low = low_b.borrow();
-        let high = high_b.borrow();
-        assert!(low < high);
-        UniformBigUint {
-            len: high - low,
-            base: low.clone(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn new_inclusive<B1, B2>(low_b: B1, high_b: B2) -> Self
     where
         B1: SampleBorrow<Self::X> + Sized,
         B2: SampleBorrow<Self::X> + Sized,
-    {
-        let low = low_b.borrow();
-        let high = high_b.borrow();
-        assert!(low <= high);
-        Self::new(low, high + 1u32)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Self::X {
-        &self.base + rng.gen_biguint_below(&self.len)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Self::X { unreachable!() 
+
+}
 
     #[inline]
     fn sample_single<R: Rng + ?Sized, B1, B2>(low: B1, high: B2, rng: &mut R) -> Self::X
     where
         B1: SampleBorrow<Self::X> + Sized,
         B2: SampleBorrow<Self::X> + Sized,
-    {
-        rng.gen_biguint_range(low.borrow(), high.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl SampleUniform for BigUint {
@@ -214,41 +214,41 @@ impl UniformSampler for UniformBigInt {
     where
         B1: SampleBorrow<Self::X> + Sized,
         B2: SampleBorrow<Self::X> + Sized,
-    {
-        let low = low_b.borrow();
-        let high = high_b.borrow();
-        assert!(low < high);
-        UniformBigInt {
-            len: (high - low).into_parts().1,
-            base: low.clone(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn new_inclusive<B1, B2>(low_b: B1, high_b: B2) -> Self
     where
         B1: SampleBorrow<Self::X> + Sized,
         B2: SampleBorrow<Self::X> + Sized,
-    {
-        let low = low_b.borrow();
-        let high = high_b.borrow();
-        assert!(low <= high);
-        Self::new(low, high + 1u32)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Self::X {
-        &self.base + BigInt::from(rng.gen_biguint_below(&self.len))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Self::X { unreachable!() 
+
+}
 
     #[inline]
     fn sample_single<R: Rng + ?Sized, B1, B2>(low: B1, high: B2, rng: &mut R) -> Self::X
     where
         B1: SampleBorrow<Self::X> + Sized,
         B2: SampleBorrow<Self::X> + Sized,
-    {
-        rng.gen_bigint_range(low.borrow(), high.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl SampleUniform for BigInt {
@@ -265,21 +265,21 @@ pub struct RandomBits {
 
 impl RandomBits {
     #[inline]
-    pub fn new(bits: u64) -> RandomBits {
-        RandomBits { bits }
-    }
+    pub fn new(bits: u64) -> RandomBits { unreachable!() 
+
+}
 }
 
 impl Distribution<BigUint> for RandomBits {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> BigUint {
-        rng.gen_biguint(self.bits)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> BigUint { unreachable!() 
+
+}
 }
 
 impl Distribution<BigInt> for RandomBits {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> BigInt {
-        rng.gen_bigint(self.bits)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> BigInt { unreachable!() 
+
+}
 }

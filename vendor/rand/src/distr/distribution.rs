@@ -76,13 +76,13 @@ pub trait Distribution<T> {
     where
         R: Rng,
         Self: Sized,
-    {
-        Iter {
-            distr: self,
-            rng,
-            phantom: core::marker::PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Map sampled values to type `S`
     ///
@@ -101,19 +101,19 @@ pub trait Distribution<T> {
     where
         F: Fn(T) -> S,
         Self: Sized,
-    {
-        Map {
-            distr: self,
-            func,
-            phantom: core::marker::PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, D: Distribution<T> + ?Sized> Distribution<T> for &D {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> T {
-        (*self).sample(rng)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> T { unreachable!() 
+
+}
 }
 
 /// An iterator over a [`Distribution`]
@@ -146,9 +146,9 @@ where
         Some(self.distr.sample(&mut self.rng))
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (usize::MAX, None)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<D, R, T> iter::FusedIterator for Iter<D, R, T>
@@ -174,9 +174,9 @@ where
     D: Distribution<T>,
     F: Fn(T) -> S,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> S {
-        (self.func)(self.distr.sample(rng))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> S { unreachable!() 
+
+}
 }
 
 /// Sample or extend a [`String`]
@@ -197,11 +197,11 @@ pub trait SampleString {
     /// is undesirable, consider calling [`String::shrink_to_fit`] after this
     /// method.
     #[inline]
-    fn sample_string<R: Rng + ?Sized>(&self, rng: &mut R, len: usize) -> String {
-        let mut s = String::new();
-        self.append_string(rng, &mut s, len);
-        s
-    }
+    fn sample_string<R: Rng + ?Sized>(&self, rng: &mut R, len: usize) -> String { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

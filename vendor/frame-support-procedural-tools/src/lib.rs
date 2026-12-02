@@ -148,21 +148,21 @@ fn get_sdk_crate_path(def_crate: &str) -> Option<syn::Path> {
 
 // fn to remove white spaces around string types
 // (basically whitespaces around tokens)
-pub fn clean_type_string(input: &str) -> String {
-	input
-		.replace(" ::", "::")
-		.replace(":: ", "::")
-		.replace(" ,", ",")
-		.replace(" ;", ";")
-		.replace(" [", "[")
-		.replace("[ ", "[")
-		.replace(" ]", "]")
-		.replace(" (", "(")
-		.replace("( ", "(")
-		.replace(" )", ")")
-		.replace(" <", "<")
-		.replace("< ", "<")
-		.replace(" >", ">")
+pub fn clean_type_string(input: &str) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Return all doc attributes literals found.

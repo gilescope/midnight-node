@@ -153,12 +153,12 @@ impl<'c, T: Send + 'c> Folder<T> for CollectResult<'c, T> {
 /// Pretend to be unindexed for `special_collect_into_vec`,
 /// but we should never actually get used that way...
 impl<'c, T: Send + 'c> UnindexedConsumer<T> for CollectConsumer<'c, T> {
-    fn split_off_left(&self) -> Self {
-        unreachable!("CollectConsumer must be indexed!")
-    }
-    fn to_reducer(&self) -> Self::Reducer {
-        CollectReducer
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
+
+}
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 /// CollectReducer combines adjacent chunks; the result must always

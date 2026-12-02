@@ -89,15 +89,15 @@ pub trait EncodeLike<T: Encode = Self>: Sized + Encode {}
 pub struct Ref<'a, T: EncodeLike<U>, U: Encode>(&'a T, core::marker::PhantomData<U>);
 impl<T: EncodeLike<U>, U: Encode> core::ops::Deref for Ref<'_, T, U> {
 	type Target = T;
-	fn deref(&self) -> &Self::Target {
-		self.0
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a, T: EncodeLike<U>, U: Encode> From<&'a T> for Ref<'a, T, U> {
-	fn from(x: &'a T) -> Self {
-		Ref(x, Default::default())
-	}
+	fn from(x: &'a T) -> Self { unreachable!() 
+
+}
 }
 impl<T: EncodeLike<U>, U: Encode> crate::WrapperTypeEncode for Ref<'_, T, U> {}
 impl<T: EncodeLike<U>, U: Encode> EncodeLike<U> for Ref<'_, T, U> {}

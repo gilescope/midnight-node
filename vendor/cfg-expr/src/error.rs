@@ -110,28 +110,28 @@ impl fmt::Display for Reason {
 }
 
 impl Error for ParseError {
-    fn description(&self) -> &str {
-        use Reason::{
-            Empty, InvalidCharacters, InvalidHasAtomic, InvalidInteger, InvalidNot,
-            MultipleRootPredicates, UnclosedParens, UnclosedQuotes, Unexpected, UnknownBuiltin,
-            UnopenedParens, UnopenedQuotes,
-        };
+    fn description(&self) -> &str { unreachable!() 
 
-        match self.reason {
-            InvalidCharacters => "invalid character(s)",
-            UnclosedParens => "unclosed parens",
-            UnopenedParens => "unopened parens",
-            UnclosedQuotes => "unclosed quotes",
-            UnopenedQuotes => "unopened quotes",
-            Empty => "empty expression",
-            Unexpected(_) => "unexpected term",
-            InvalidNot(_) => "not() takes 1 predicate",
-            InvalidInteger => "invalid integer",
-            MultipleRootPredicates => "multiple root predicates",
-            InvalidHasAtomic => "expected integer or \"ptr\"",
-            UnknownBuiltin => "unknown built-in",
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Error parsing a `target_has_atomic` predicate.
@@ -141,9 +141,9 @@ pub struct HasAtomicParseError {
 }
 
 impl fmt::Display for HasAtomicParseError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "expected integer or \"ptr\", found {}", self.input)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for HasAtomicParseError {}

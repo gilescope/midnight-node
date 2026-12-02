@@ -330,48 +330,48 @@ fn deserialize_body(cont: &Container, params: &Parameters) -> Fragment {
 }
 
 #[cfg(feature = "deserialize_in_place")]
-fn deserialize_in_place_body(cont: &Container, params: &Parameters) -> Option<Stmts> {
-    // Only remote derives have getters, and we do not generate
-    // deserialize_in_place for remote derives.
-    assert!(!params.has_getter);
+fn deserialize_in_place_body(cont: &Container, params: &Parameters) -> Option<Stmts> { unreachable!() 
 
-    if cont.attrs.transparent()
-        || cont.attrs.type_from().is_some()
-        || cont.attrs.type_try_from().is_some()
-        || cont.attrs.identifier().is_some()
-        || cont
-            .data
-            .all_fields()
-            .all(|f| f.attrs.deserialize_with().is_some())
-    {
-        return None;
-    }
 
-    let code = match &cont.data {
-        Data::Struct(Style::Struct, fields) => {
-            struct_::deserialize_in_place(params, fields, &cont.attrs)?
-        }
-        Data::Struct(Style::Tuple, fields) | Data::Struct(Style::Newtype, fields) => {
-            tuple::deserialize_in_place(params, fields, &cont.attrs)
-        }
-        Data::Enum(_) | Data::Struct(Style::Unit, _) => {
-            return None;
-        }
-    };
 
-    let delife = params.borrowed.de_lifetime();
-    let stmts = Stmts(code);
 
-    let fn_deserialize_in_place = quote_block! {
-        fn deserialize_in_place<__D>(__deserializer: __D, __place: &mut Self) -> _serde::#private::Result<(), __D::Error>
-        where
-            __D: _serde::Deserializer<#delife>,
-        {
-            #stmts
-        }
-    };
 
-    Some(Stmts(fn_deserialize_in_place))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "deserialize_in_place"))]
@@ -557,84 +557,84 @@ fn deserialize_seq_in_place(
     fields: &[Field],
     cattrs: &attr::Container,
     expecting: &str,
-) -> Fragment {
-    let deserialized_count = fields
-        .iter()
-        .filter(|field| !field.attrs.skip_deserializing())
-        .count();
-    let expecting = if deserialized_count == 1 {
-        format!("{} with 1 element", expecting)
-    } else {
-        format!("{} with {} elements", expecting, deserialized_count)
-    };
-    let expecting = cattrs.expecting().unwrap_or(&expecting);
+) -> Fragment { unreachable!() 
 
-    let mut index_in_seq = 0usize;
-    let write_values = fields.iter().map(|field| {
-        let member = &field.member;
 
-        if field.attrs.skip_deserializing() {
-            let default = Expr(expr_is_missing(field, cattrs));
-            quote! {
-                self.place.#member = #default;
-            }
-        } else {
-            let value_if_none = expr_is_missing_seq(Some(quote!(self.place.#member = )), index_in_seq, field, cattrs, expecting);
-            let write = match field.attrs.deserialize_with() {
-                None => {
-                    quote! {
-                        if let _serde::#private::None = _serde::de::SeqAccess::next_element_seed(&mut __seq,
-                            _serde::#private::de::InPlaceSeed(&mut self.place.#member))?
-                        {
-                            #value_if_none;
-                        }
-                    }
-                }
-                Some(path) => {
-                    let (wrapper, wrapper_ty) = wrap_deserialize_field_with(params, field.ty, path);
-                    quote!({
-                        #wrapper
-                        match _serde::de::SeqAccess::next_element::<#wrapper_ty>(&mut __seq)? {
-                            _serde::#private::Some(__wrap) => {
-                                self.place.#member = __wrap.value;
-                            }
-                            _serde::#private::None => {
-                                #value_if_none;
-                            }
-                        }
-                    })
-                }
-            };
-            index_in_seq += 1;
-            write
-        }
-    });
 
-    let this_type = &params.this_type;
-    let (_, ty_generics, _) = params.generics.split_for_impl();
-    let let_default = match cattrs.default() {
-        attr::Default::Default => Some(quote!(
-            let __default: #this_type #ty_generics = _serde::#private::Default::default();
-        )),
-        // If #path returns wrong type, error will be reported here (^^^^^).
-        // We attach span of the path to the function so it will be reported
-        // on the #[serde(default = "...")]
-        //                          ^^^^^
-        attr::Default::Path(path) => Some(quote_spanned!(path.span()=>
-            let __default: #this_type #ty_generics = #path();
-        )),
-        attr::Default::None => {
-            // We don't need the default value, to prevent an unused variable warning
-            // we'll leave the line empty.
-            None
-        }
-    };
 
-    quote_block! {
-        #let_default
-        #(#write_values)*
-        _serde::#private::Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 enum StructForm<'a> {
@@ -870,44 +870,44 @@ impl<'a> ToTokens for DeImplGenerics<'a> {
 
 #[cfg(feature = "deserialize_in_place")]
 impl<'a> ToTokens for InPlaceImplGenerics<'a> {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        let place_lifetime = place_lifetime();
-        let mut generics = self.0.generics.clone();
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
 
-        // Add lifetime for `&'place mut Self, and `'a: 'place`
-        for param in &mut generics.params {
-            match param {
-                syn::GenericParam::Lifetime(param) => {
-                    param.bounds.push(place_lifetime.lifetime.clone());
-                }
-                syn::GenericParam::Type(param) => {
-                    param.bounds.push(syn::TypeParamBound::Lifetime(
-                        place_lifetime.lifetime.clone(),
-                    ));
-                }
-                syn::GenericParam::Const(_) => {}
-            }
-        }
-        generics.params = Some(syn::GenericParam::Lifetime(place_lifetime))
-            .into_iter()
-            .chain(generics.params)
-            .collect();
-        if let Some(de_lifetime) = self.0.borrowed.de_lifetime_param() {
-            generics.params = Some(syn::GenericParam::Lifetime(de_lifetime))
-                .into_iter()
-                .chain(generics.params)
-                .collect();
-        }
-        let (impl_generics, _, _) = generics.split_for_impl();
-        impl_generics.to_tokens(tokens);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "deserialize_in_place")]
 impl<'a> DeImplGenerics<'a> {
-    fn in_place(self) -> InPlaceImplGenerics<'a> {
-        InPlaceImplGenerics(self.0)
-    }
+    fn in_place(self) -> InPlaceImplGenerics<'a> { unreachable!() 
+
+}
 }
 
 struct DeTypeGenerics<'a>(&'a Parameters);
@@ -944,30 +944,30 @@ impl<'a> ToTokens for DeTypeGenerics<'a> {
 
 #[cfg(feature = "deserialize_in_place")]
 impl<'a> ToTokens for InPlaceTypeGenerics<'a> {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        let mut generics = self.0.generics.clone();
-        generics.params = Some(syn::GenericParam::Lifetime(place_lifetime()))
-            .into_iter()
-            .chain(generics.params)
-            .collect();
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
 
-        de_type_generics_to_tokens(generics, &self.0.borrowed, tokens);
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "deserialize_in_place")]
 impl<'a> DeTypeGenerics<'a> {
-    fn in_place(self) -> InPlaceTypeGenerics<'a> {
-        InPlaceTypeGenerics(self.0)
-    }
+    fn in_place(self) -> InPlaceTypeGenerics<'a> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "deserialize_in_place")]
-fn place_lifetime() -> syn::LifetimeParam {
-    syn::LifetimeParam {
-        attrs: Vec::new(),
-        lifetime: syn::Lifetime::new("'place", Span::call_site()),
-        colon_token: None,
-        bounds: Punctuated::new(),
-    }
+fn place_lifetime() -> syn::LifetimeParam { unreachable!() 
+
+
+
+
+
+
 }

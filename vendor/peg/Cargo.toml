@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.68.0"
 name = "peg"
 version = "0.8.5"
 authors = ["Kevin Mehall <km@kevinmehall.net>"]
-build = false
 autolib = false
 description = "A simple Parsing Expression Grammar (PEG) parser generator."
 readme = "README.md"
@@ -41,7 +40,6 @@ unstable = ["peg-runtime/unstable"]
 
 [lib]
 name = "peg"
-path = "src/lib.rs"
 
 [dependencies.peg-macros]
 version = "= 0.8.5"

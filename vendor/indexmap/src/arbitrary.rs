@@ -11,13 +11,13 @@ mod impl_arbitrary {
         V: Arbitrary<'a>,
         S: BuildHasher + Default,
     {
-        fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self> {
-            u.arbitrary_iter()?.collect()
-        }
+        fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self> { unreachable!() 
 
-        fn arbitrary_take_rest(u: Unstructured<'a>) -> Result<Self> {
-            u.arbitrary_take_rest_iter()?.collect()
-        }
+}
+
+        fn arbitrary_take_rest(u: Unstructured<'a>) -> Result<Self> { unreachable!() 
+
+}
     }
 
     impl<'a, T, S> Arbitrary<'a> for IndexSet<T, S>
@@ -25,13 +25,13 @@ mod impl_arbitrary {
         T: Arbitrary<'a> + Hash + Eq,
         S: BuildHasher + Default,
     {
-        fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self> {
-            u.arbitrary_iter()?.collect()
-        }
+        fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self> { unreachable!() 
 
-        fn arbitrary_take_rest(u: Unstructured<'a>) -> Result<Self> {
-            u.arbitrary_take_rest_iter()?.collect()
-        }
+}
+
+        fn arbitrary_take_rest(u: Unstructured<'a>) -> Result<Self> { unreachable!() 
+
+}
     }
 }
 
@@ -50,14 +50,14 @@ mod impl_quickcheck {
         V: Arbitrary,
         S: BuildHasher + Default + Clone + 'static,
     {
-        fn arbitrary(g: &mut Gen) -> Self {
-            Self::from_iter(Vec::arbitrary(g))
-        }
+        fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
 
-        fn shrink(&self) -> Box<dyn Iterator<Item = Self>> {
-            let vec = Vec::from_iter(self.clone());
-            Box::new(vec.shrink().map(Self::from_iter))
-        }
+}
+
+        fn shrink(&self) -> Box<dyn Iterator<Item = Self>> { unreachable!() 
+
+
+}
     }
 
     impl<T, S> Arbitrary for IndexSet<T, S>
@@ -65,13 +65,13 @@ mod impl_quickcheck {
         T: Arbitrary + Hash + Eq,
         S: BuildHasher + Default + Clone + 'static,
     {
-        fn arbitrary(g: &mut Gen) -> Self {
-            Self::from_iter(Vec::arbitrary(g))
-        }
+        fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
 
-        fn shrink(&self) -> Box<dyn Iterator<Item = Self>> {
-            let vec = Vec::from_iter(self.clone());
-            Box::new(vec.shrink().map(Self::from_iter))
-        }
+}
+
+        fn shrink(&self) -> Box<dyn Iterator<Item = Self>> { unreachable!() 
+
+
+}
     }
 }

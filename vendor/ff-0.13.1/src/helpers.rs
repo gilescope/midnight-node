@@ -92,37 +92,37 @@ pub fn sqrt_tonelli_shanks<F: PrimeField, S: AsRef<[u64]>>(f: &F, tm1d2: S) -> C
 ///
 /// [`Field::sqrt_ratio`]: crate::Field::sqrt_ratio
 /// [`Field::sqrt`]: crate::Field::sqrt
-pub fn sqrt_ratio_generic<F: PrimeField>(num: &F, div: &F) -> (Choice, F) {
-    // General implementation:
-    //
-    // a = num * inv0(div)
-    //   = {    0    if div is zero
-    //     { num/div otherwise
-    //
-    // b = G_S * a
-    //   = {      0      if div is zero
-    //     { G_S*num/div otherwise
-    //
-    // Since G_S is non-square, a and b are either both zero (and both square), or
-    // only one of them is square. We can therefore choose the square root to return
-    // based on whether a is square, but for the boolean output we need to handle the
-    // num != 0 && div == 0 case specifically.
+pub fn sqrt_ratio_generic<F: PrimeField>(num: &F, div: &F) -> (Choice, F) { unreachable!() 
 
-    let a = div.invert().unwrap_or(F::ZERO) * num;
-    let b = a * F::ROOT_OF_UNITY;
-    let sqrt_a = a.sqrt();
-    let sqrt_b = b.sqrt();
 
-    let num_is_zero = num.is_zero();
-    let div_is_zero = div.is_zero();
-    let is_square = sqrt_a.is_some();
-    let is_nonsquare = sqrt_b.is_some();
-    assert!(bool::from(
-        num_is_zero | div_is_zero | (is_square ^ is_nonsquare)
-    ));
 
-    (
-        is_square & (num_is_zero | !div_is_zero),
-        CtOption::conditional_select(&sqrt_b, &sqrt_a, is_square).unwrap(),
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

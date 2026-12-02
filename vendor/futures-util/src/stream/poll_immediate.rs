@@ -21,33 +21,33 @@ where
 {
     type Item = Poll<T>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
-        let stream = match this.stream.as_mut().as_pin_mut() {
-            // inner is gone, so we can continue to signal that the stream is closed.
-            None => return Poll::Ready(None),
-            Some(inner) => inner,
-        };
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        match stream.poll_next(cx) {
-            Poll::Ready(Some(t)) => Poll::Ready(Some(Poll::Ready(t))),
-            Poll::Ready(None) => {
-                this.stream.set(None);
-                Poll::Ready(None)
-            }
-            Poll::Pending => Poll::Ready(Some(Poll::Pending)),
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.stream.as_ref().map_or((0, Some(0)), Stream::size_hint)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<S: Stream> super::FusedStream for PollImmediate<S> {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Creates a new stream that always immediately returns [Poll::Ready](core::task::Poll::Ready) when awaiting it.
@@ -75,6 +75,6 @@ impl<S: Stream> super::FusedStream for PollImmediate<S> {
 /// assert_eq!(p.next().await, None);
 /// # });
 /// ```
-pub fn poll_immediate<S: Stream>(s: S) -> PollImmediate<S> {
-    super::assert_stream::<Poll<S::Item>, PollImmediate<S>>(PollImmediate { stream: Some(s) })
+pub fn poll_immediate<S: Stream>(s: S) -> PollImmediate<S> { unreachable!() 
+
 }

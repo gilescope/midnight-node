@@ -338,11 +338,11 @@ mod sealed {
     }
 
     impl<B> CanUpgrade for http::Response<B> {
-        fn on_upgrade(mut self) -> OnUpgrade {
-            self.extensions_mut()
-                .remove::<OnUpgrade>()
-                .unwrap_or_else(OnUpgrade::none)
-        }
+        fn on_upgrade(mut self) -> OnUpgrade { unreachable!() 
+
+
+
+}
     }
 
     impl<B> CanUpgrade for &'_ mut http::Response<B> {

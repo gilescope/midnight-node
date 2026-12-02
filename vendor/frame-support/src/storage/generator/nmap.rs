@@ -80,34 +80,34 @@ pub trait StorageNMap<K: KeyGenerator, V: FullCodec> {
 	fn storage_n_map_partial_key<KP>(key: KP) -> Vec<u8>
 	where
 		K: HasKeyPrefix<KP>,
-	{
-		let storage_prefix = storage_prefix(Self::pallet_prefix(), Self::storage_prefix());
-		let key_hashed = <K as HasKeyPrefix<KP>>::partial_key(key);
+	{ unreachable!() 
 
-		let mut final_key = Vec::with_capacity(storage_prefix.len() + key_hashed.len());
 
-		final_key.extend_from_slice(&storage_prefix);
-		final_key.extend_from_slice(key_hashed.as_ref());
 
-		final_key
-	}
+
+
+
+
+
+
+}
 
 	/// Generate the full key used in top storage.
 	fn storage_n_map_final_key<KG, KArg>(key: KArg) -> Vec<u8>
 	where
 		KG: KeyGenerator,
 		KArg: EncodeLikeTuple<KG::KArg> + TupleToEncodedIter,
-	{
-		let storage_prefix = storage_prefix(Self::pallet_prefix(), Self::storage_prefix());
-		let key_hashed = KG::final_key(key);
+	{ unreachable!() 
 
-		let mut final_key = Vec::with_capacity(storage_prefix.len() + key_hashed.len());
 
-		final_key.extend_from_slice(&storage_prefix);
-		final_key.extend_from_slice(key_hashed.as_ref());
 
-		final_key
-	}
+
+
+
+
+
+
+}
 }
 
 impl<K, V, G> storage::StorageNMap<K, V> for G
@@ -118,76 +118,76 @@ where
 {
 	type Query = G::Query;
 
-	fn hashed_key_for<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> Vec<u8> {
-		Self::storage_n_map_final_key::<K, _>(key)
-	}
+	fn hashed_key_for<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> Vec<u8> { unreachable!() 
 
-	fn contains_key<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> bool {
-		unhashed::exists(&Self::storage_n_map_final_key::<K, _>(key))
-	}
+}
 
-	fn get<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> Self::Query {
-		G::from_optional_value_to_query(unhashed::get(&Self::storage_n_map_final_key::<K, _>(key)))
-	}
+	fn contains_key<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> bool { unreachable!() 
 
-	fn try_get<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> Result<V, ()> {
-		unhashed::get(&Self::storage_n_map_final_key::<K, _>(key)).ok_or(())
-	}
+}
 
-	fn set<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg, q: Self::Query) {
-		match G::from_query_to_optional_value(q) {
-			Some(v) => Self::insert(key, v),
-			None => Self::remove(key),
-		}
-	}
+	fn get<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> Self::Query { unreachable!() 
 
-	fn take<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> Self::Query {
-		let final_key = Self::storage_n_map_final_key::<K, _>(key);
+}
 
-		let value = unhashed::take(&final_key);
-		G::from_optional_value_to_query(value)
-	}
+	fn try_get<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> Result<V, ()> { unreachable!() 
+
+}
+
+	fn set<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg, q: Self::Query) { unreachable!() 
+
+
+
+
+}
+
+	fn take<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) -> Self::Query { unreachable!() 
+
+
+
+
+}
 
 	fn swap<KOther, KArg1, KArg2>(key1: KArg1, key2: KArg2)
 	where
 		KOther: KeyGenerator,
 		KArg1: EncodeLikeTuple<K::KArg> + TupleToEncodedIter,
 		KArg2: EncodeLikeTuple<KOther::KArg> + TupleToEncodedIter,
-	{
-		let final_x_key = Self::storage_n_map_final_key::<K, _>(key1);
-		let final_y_key = Self::storage_n_map_final_key::<KOther, _>(key2);
+	{ unreachable!() 
 
-		let v1 = unhashed::get_raw(&final_x_key);
-		if let Some(val) = unhashed::get_raw(&final_y_key) {
-			unhashed::put_raw(&final_x_key, &val);
-		} else {
-			unhashed::kill(&final_x_key);
-		}
-		if let Some(val) = v1 {
-			unhashed::put_raw(&final_y_key, &val);
-		} else {
-			unhashed::kill(&final_y_key);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn insert<KArg, VArg>(key: KArg, val: VArg)
 	where
 		KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter,
 		VArg: EncodeLike<V>,
-	{
-		unhashed::put(&Self::storage_n_map_final_key::<K, _>(key), &val);
-	}
+	{ unreachable!() 
 
-	fn remove<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) {
-		unhashed::kill(&Self::storage_n_map_final_key::<K, _>(key));
-	}
+}
+
+	fn remove<KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter>(key: KArg) { unreachable!() 
+
+}
 
 	fn remove_prefix<KP>(partial_key: KP, limit: Option<u32>) -> sp_io::KillStorageResult
 	where
 		K: HasKeyPrefix<KP>,
-	{
-		unhashed::clear_prefix(&Self::storage_n_map_partial_key(partial_key), limit, None).into()
-	}
+	{ unreachable!() 
+
+}
 
 	fn clear_prefix<KP>(
 		partial_key: KP,
@@ -196,88 +196,88 @@ where
 	) -> sp_io::MultiRemovalResults
 	where
 		K: HasKeyPrefix<KP>,
-	{
-		unhashed::clear_prefix(
-			&Self::storage_n_map_partial_key(partial_key),
-			Some(limit),
-			maybe_cursor,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 
 	fn contains_prefix<KP>(partial_key: KP) -> bool
 	where
 		K: HasKeyPrefix<KP>,
-	{
-		unhashed::contains_prefixed_key(&Self::storage_n_map_partial_key(partial_key))
-	}
+	{ unreachable!() 
+
+}
 
 	fn iter_prefix_values<KP>(partial_key: KP) -> PrefixIterator<V>
 	where
 		K: HasKeyPrefix<KP>,
-	{
-		let prefix = Self::storage_n_map_partial_key(partial_key);
-		PrefixIterator {
-			prefix: prefix.clone(),
-			previous_key: prefix,
-			drain: false,
-			closure: |_raw_key, mut raw_value| V::decode(&mut raw_value),
-			phantom: Default::default(),
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	fn mutate<KArg, R, F>(key: KArg, f: F) -> R
 	where
 		KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut Self::Query) -> R,
-	{
-		Self::try_mutate(key, |v| Ok::<R, Never>(f(v)))
-			.expect("`Never` can not be constructed; qed")
-	}
+	{ unreachable!() 
+
+
+}
 
 	fn try_mutate<KArg, R, E, F>(key: KArg, f: F) -> Result<R, E>
 	where
 		KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut Self::Query) -> Result<R, E>,
-	{
-		let final_key = Self::storage_n_map_final_key::<K, _>(key);
-		let mut val = G::from_optional_value_to_query(unhashed::get(final_key.as_ref()));
+	{ unreachable!() 
 
-		let ret = f(&mut val);
-		if ret.is_ok() {
-			match G::from_query_to_optional_value(val) {
-				Some(ref val) => unhashed::put(final_key.as_ref(), val),
-				None => unhashed::kill(final_key.as_ref()),
-			}
-		}
-		ret
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn mutate_exists<KArg, R, F>(key: KArg, f: F) -> R
 	where
 		KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut Option<V>) -> R,
-	{
-		Self::try_mutate_exists(key, |v| Ok::<R, Never>(f(v)))
-			.expect("`Never` can not be constructed; qed")
-	}
+	{ unreachable!() 
+
+
+}
 
 	fn try_mutate_exists<KArg, R, E, F>(key: KArg, f: F) -> Result<R, E>
 	where
 		KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut Option<V>) -> Result<R, E>,
-	{
-		let final_key = Self::storage_n_map_final_key::<K, _>(key);
-		let mut val = unhashed::get(final_key.as_ref());
+	{ unreachable!() 
 
-		let ret = f(&mut val);
-		if ret.is_ok() {
-			match val {
-				Some(ref val) => unhashed::put(final_key.as_ref(), val),
-				None => unhashed::kill(final_key.as_ref()),
-			}
-		}
-		ret
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn append<Item, EncodeLikeItem, KArg>(key: KArg, item: EncodeLikeItem)
 	where
@@ -285,30 +285,30 @@ where
 		Item: Encode,
 		EncodeLikeItem: EncodeLike<Item>,
 		V: StorageAppend<Item>,
-	{
-		let final_key = Self::storage_n_map_final_key::<K, _>(key);
-		sp_io::storage::append(&final_key, item.encode());
-	}
+	{ unreachable!() 
+
+
+}
 
 	fn migrate_keys<KArg>(key: KArg, hash_fns: K::HArg) -> Option<V>
 	where
 		KArg: EncodeLikeTuple<K::KArg> + TupleToEncodedIter,
-	{
-		let old_key = {
-			let storage_prefix = storage_prefix(Self::pallet_prefix(), Self::storage_prefix());
-			let key_hashed = K::migrate_key(&key, hash_fns);
+	{ unreachable!() 
 
-			let mut final_key = Vec::with_capacity(storage_prefix.len() + key_hashed.len());
 
-			final_key.extend_from_slice(&storage_prefix);
-			final_key.extend_from_slice(key_hashed.as_ref());
 
-			final_key
-		};
-		unhashed::take(old_key.as_ref()).inspect(|value| {
-			unhashed::put(Self::storage_n_map_final_key::<K, _>(key).as_ref(), &value);
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K: ReversibleKeyGenerator, V: FullCodec, G: StorageNMap<K, V>>
@@ -320,19 +320,19 @@ impl<K: ReversibleKeyGenerator, V: FullCodec, G: StorageNMap<K, V>>
 	fn iter_prefix<KP>(kp: KP) -> PrefixIterator<(<K as HasKeyPrefix<KP>>::Suffix, V)>
 	where
 		K: HasReversibleKeyPrefix<KP>,
-	{
-		let prefix = G::storage_n_map_partial_key(kp);
-		PrefixIterator {
-			prefix: prefix.clone(),
-			previous_key: prefix,
-			drain: false,
-			closure: |raw_key_without_prefix, mut raw_value| {
-				let partial_key = K::decode_partial_key(raw_key_without_prefix)?;
-				Ok((partial_key, V::decode(&mut raw_value)?))
-			},
-			phantom: Default::default(),
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn iter_prefix_from<KP>(
 		kp: KP,
@@ -340,24 +340,24 @@ impl<K: ReversibleKeyGenerator, V: FullCodec, G: StorageNMap<K, V>>
 	) -> PrefixIterator<(<K as HasKeyPrefix<KP>>::Suffix, V)>
 	where
 		K: HasReversibleKeyPrefix<KP>,
-	{
-		let mut iter = Self::iter_prefix(kp);
-		iter.set_last_raw_key(starting_raw_key);
-		iter
-	}
+	{ unreachable!() 
+
+
+
+}
 
 	fn iter_key_prefix<KP>(kp: KP) -> KeyPrefixIterator<<K as HasKeyPrefix<KP>>::Suffix>
 	where
 		K: HasReversibleKeyPrefix<KP>,
-	{
-		let prefix = G::storage_n_map_partial_key(kp);
-		KeyPrefixIterator {
-			prefix: prefix.clone(),
-			previous_key: prefix,
-			drain: false,
-			closure: K::decode_partial_key,
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn iter_key_prefix_from<KP>(
 		kp: KP,
@@ -365,91 +365,91 @@ impl<K: ReversibleKeyGenerator, V: FullCodec, G: StorageNMap<K, V>>
 	) -> KeyPrefixIterator<<K as HasKeyPrefix<KP>>::Suffix>
 	where
 		K: HasReversibleKeyPrefix<KP>,
-	{
-		let mut iter = Self::iter_key_prefix(kp);
-		iter.set_last_raw_key(starting_raw_key);
-		iter
-	}
+	{ unreachable!() 
+
+
+
+}
 
 	fn drain_prefix<KP>(kp: KP) -> PrefixIterator<(<K as HasKeyPrefix<KP>>::Suffix, V)>
 	where
 		K: HasReversibleKeyPrefix<KP>,
-	{
-		let mut iter = Self::iter_prefix(kp);
-		iter.drain = true;
-		iter
-	}
+	{ unreachable!() 
 
-	fn iter() -> Self::Iterator {
-		Self::iter_from(G::prefix_hash().to_vec())
-	}
 
-	fn iter_from(starting_raw_key: Vec<u8>) -> Self::Iterator {
-		let prefix = G::prefix_hash().to_vec();
-		Self::Iterator {
-			prefix,
-			previous_key: starting_raw_key,
-			drain: false,
-			closure: |raw_key_without_prefix, mut raw_value| {
-				let (final_key, _) = K::decode_final_key(raw_key_without_prefix)?;
-				Ok((final_key, V::decode(&mut raw_value)?))
-			},
-			phantom: Default::default(),
-		}
-	}
 
-	fn iter_keys() -> Self::KeyIterator {
-		Self::iter_keys_from(G::prefix_hash().to_vec())
-	}
+}
 
-	fn iter_keys_from(starting_raw_key: Vec<u8>) -> Self::KeyIterator {
-		let prefix = G::prefix_hash().to_vec();
-		Self::KeyIterator {
-			prefix,
-			previous_key: starting_raw_key,
-			drain: false,
-			closure: |raw_key_without_prefix| {
-				let (final_key, _) = K::decode_final_key(raw_key_without_prefix)?;
-				Ok(final_key)
-			},
-		}
-	}
+	fn iter() -> Self::Iterator { unreachable!() 
 
-	fn drain() -> Self::Iterator {
-		let mut iterator = Self::iter();
-		iterator.drain = true;
-		iterator
-	}
+}
 
-	fn translate<O: Decode, F: FnMut(K::Key, O) -> Option<V>>(mut f: F) {
-		let prefix = G::prefix_hash().to_vec();
-		let mut previous_key = prefix.clone();
-		while let Some(next) =
-			sp_io::storage::next_key(&previous_key).filter(|n| n.starts_with(&prefix))
-		{
-			previous_key = next;
-			let value = match unhashed::get::<O>(&previous_key) {
-				Some(value) => value,
-				None => {
-					log::error!("Invalid translate: fail to decode old value");
-					continue;
-				},
-			};
+	fn iter_from(starting_raw_key: Vec<u8>) -> Self::Iterator { unreachable!() 
 
-			let final_key = match K::decode_final_key(&previous_key[prefix.len()..]) {
-				Ok((final_key, _)) => final_key,
-				Err(_) => {
-					log::error!("Invalid translate: fail to decode key");
-					continue;
-				},
-			};
 
-			match f(final_key, value) {
-				Some(new) => unhashed::put::<V>(&previous_key, &new),
-				None => unhashed::kill(&previous_key),
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+}
+
+	fn iter_keys() -> Self::KeyIterator { unreachable!() 
+
+}
+
+	fn iter_keys_from(starting_raw_key: Vec<u8>) -> Self::KeyIterator { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn drain() -> Self::Iterator { unreachable!() 
+
+
+
+}
+
+	fn translate<O: Decode, F: FnMut(K::Key, O) -> Option<V>>(mut f: F) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Test iterators for StorageNMap

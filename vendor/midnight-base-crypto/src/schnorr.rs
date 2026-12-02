@@ -22,7 +22,7 @@ use rand::distributions::{Distribution, Standard};
 use rand::rngs::OsRng;
 use rand::{CryptoRng, Rng};
 use serde::{Deserialize, Serialize};
-use serialize::{Deserializable, Serializable, Tagged, tag_enforcement_test};
+use serialize::{Deserializable, Serializable, Tagged, VecExt, tag_enforcement_test};
 #[cfg(feature = "proptest")]
 use serialize::{NoStrategy, simple_arbitrary};
 use signature::{RandomizedSigner, Verifier};
@@ -164,27 +164,27 @@ tag_enforcement_test!(SigningKey);
 
 impl SigningKey {
     /// Samples a new secret key from secure randomness
-    pub fn sample<R: Rng + CryptoRng>(mut rng: R) -> Self {
-        SigningKey(schnorr::SigningKey::generate_from_rng(&mut RngCompat(
-            &mut rng,
-        )))
-    }
+    pub fn sample<R: Rng + CryptoRng>(mut rng: R) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns the corresponding verifying public key
-    pub fn verifying_key(&self) -> VerifyingKey {
-        VerifyingKey(*self.0.verifying_key())
-    }
+    pub fn verifying_key(&self) -> VerifyingKey { unreachable!() 
+
+}
 
     /// Signs a message
-    pub fn sign<R: Rng + CryptoRng>(&self, rng: &mut R, msg: &[u8]) -> Signature {
-        Signature(self.0.sign_with_rng(&mut RngCompat(rng), msg))
-    }
+    pub fn sign<R: Rng + CryptoRng>(&self, rng: &mut R, msg: &[u8]) -> Signature { unreachable!() 
+
+}
 
     /// Parse signing key from big endian-encoded bytes
-    pub fn from_bytes(bytes: &[u8]) -> Result<Self, Box<dyn std::error::Error>> {
-        let signing_key = schnorr::SigningKey::from_slice(bytes)?;
-        Ok(SigningKey(signing_key))
-    }
+    pub fn from_bytes(bytes: &[u8]) -> Result<Self, Box<dyn std::error::Error>> { unreachable!() 
+
+
+}
 }
 
 impl Debug for SigningKey {
@@ -194,27 +194,27 @@ impl Debug for SigningKey {
 }
 
 impl Serializable for SigningKey {
-    fn serialize(&self, writer: &mut impl Write) -> io::Result<()> {
-        writer.write_all(&self.0.to_bytes())
-    }
+    fn serialize(&self, writer: &mut impl Write) -> io::Result<()> { unreachable!() 
 
-    fn serialized_size(&self) -> usize {
-        // Key size is 32 (k256::Secp256k1::FieldBytesSize). Accessing this
-        // would require an additional import for the trait.
-        32
-    }
+}
+
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+
+
+}
 }
 
 impl Deserializable for SigningKey {
-    fn deserialize(reader: &mut impl Read, _recursion_depth: u32) -> io::Result<Self> {
-        let mut bytes = [0u8; 32];
-        reader.read_exact(&mut bytes)?;
-        Ok(SigningKey(
-            schnorr::SigningKey::from_slice(&bytes).map_err(|_| {
-                io::Error::new(io::ErrorKind::InvalidData, "Malformed Schnorr signing key")
-            })?,
-        ))
-    }
+    fn deserialize(reader: &mut impl Read, _recursion_depth: u32) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

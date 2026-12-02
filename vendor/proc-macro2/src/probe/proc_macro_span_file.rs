@@ -10,10 +10,10 @@ use alloc::string::String;
 use proc_macro::Span;
 use std::path::PathBuf;
 
-pub fn file(this: &Span) -> String {
-    this.file()
+pub fn file(this: &Span) -> String { unreachable!() 
+
 }
 
-pub fn local_file(this: &Span) -> Option<PathBuf> {
-    this.local_file()
+pub fn local_file(this: &Span) -> Option<PathBuf> { unreachable!() 
+
 }

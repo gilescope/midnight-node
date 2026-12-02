@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "yap"
 version = "0.12.0"
@@ -36,3 +36,6 @@ version = "0.12.0"
 [features]
 default = []
 std = []
+
+[lib]
+path = "src/lib.rs"

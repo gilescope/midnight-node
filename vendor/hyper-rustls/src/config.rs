@@ -72,51 +72,40 @@ impl ConfigBuilderExt for ConfigBuilder<ClientConfig, WantsVerifier> {
 
     #[cfg(feature = "rustls-native-certs")]
     #[cfg_attr(not(feature = "logging"), allow(unused_variables))]
-    fn with_native_roots(self) -> Result<ConfigBuilder<ClientConfig, WantsClientCert>, io::Error> {
-        let mut roots = rustls::RootCertStore::empty();
-        let mut valid_count = 0;
-        let mut invalid_count = 0;
+    fn with_native_roots(self) -> Result<ConfigBuilder<ClientConfig, WantsClientCert>, io::Error> { unreachable!() 
 
-        let CertificateResult { certs, errors, .. } = rustls_native_certs::load_native_certs();
-        if !errors.is_empty() {
-            crate::log::warn!("native root CA certificate loading errors: {errors:?}");
-        }
 
-        if certs.is_empty() {
-            return Err(io::Error::new(
-                io::ErrorKind::NotFound,
-                format!("no native root CA certificates found (errors: {errors:?})"),
-            ));
-        }
 
-        for cert in certs {
-            match roots.add(cert) {
-                Ok(_) => valid_count += 1,
-                Err(err) => {
-                    crate::log::debug!("certificate parsing failed: {:?}", err);
-                    invalid_count += 1
-                }
-            }
-        }
 
-        crate::log::debug!(
-            "with_native_roots processed {} valid and {} invalid certs",
-            valid_count,
-            invalid_count
-        );
-        if roots.is_empty() {
-            crate::log::debug!("no valid native root CA certificates found");
-            Err(io::Error::new(
-                io::ErrorKind::NotFound,
-                format!("no valid native root CA certificates found ({invalid_count} invalid)"),
-            ))?
-        }
 
-        Ok(self.with_root_certificates(roots))
-    }
 
-    #[cfg(feature = "webpki-roots")]
-    fn with_webpki_roots(self) -> ConfigBuilder<ClientConfig, WantsClientCert> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -125,6 +114,17 @@ impl ConfigBuilderExt for ConfigBuilder<ClientConfig, WantsVerifier> {
 
 
 }
+
+    #[cfg(feature = "webpki-roots")]
+    fn with_webpki_roots(self) -> ConfigBuilder<ClientConfig, WantsClientCert> {
+        let mut roots = rustls::RootCertStore::empty();
+        roots.extend(
+            webpki_roots::TLS_SERVER_ROOTS
+                .iter()
+                .cloned(),
+        );
+        self.with_root_certificates(roots)
+    }
 }
 
 mod sealed {

@@ -246,9 +246,9 @@ pub trait Rng: RngCore {
     /// // distribution can be inferred.
     /// let y = rng.sample::<u16, _>(Uniform::new(10, 15).unwrap());
     /// ```
-    fn sample<T, D: Distribution<T>>(&mut self, distr: D) -> T {
-        distr.sample(self)
-    }
+    fn sample<T, D: Distribution<T>>(&mut self, distr: D) -> T { unreachable!() 
+
+}
 
     /// Create an iterator that generates values using the given distribution.
     ///

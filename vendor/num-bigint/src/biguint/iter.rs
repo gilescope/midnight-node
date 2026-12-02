@@ -269,9 +269,9 @@ cfg_digit!(
 
 impl ExactSizeIterator for U64Digits<'_> {
     #[inline]
-    fn len(&self) -> usize {
-        self.it.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl FusedIterator for U64Digits<'_> {}

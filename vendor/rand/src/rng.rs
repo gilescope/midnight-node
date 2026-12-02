@@ -119,9 +119,9 @@ pub trait RngExt: Rng {
     where
         Self: Sized,
         StandardUniform: Distribution<T>,
-    {
-        StandardUniform.sample_iter(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Generate a random value in the given range.
     ///
@@ -186,12 +186,12 @@ pub trait RngExt: Rng {
     /// [`Bernoulli`]: distr::Bernoulli
     #[inline]
     #[track_caller]
-    fn random_bool(&mut self, p: f64) -> bool {
-        match distr::Bernoulli::new(p) {
-            Ok(d) => self.sample(d),
-            Err(_) => panic!("p={:?} is outside range [0.0, 1.0]", p),
-        }
-    }
+    fn random_bool(&mut self, p: f64) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Return a bool with a probability of `numerator/denominator` of being
     /// true.
@@ -220,15 +220,15 @@ pub trait RngExt: Rng {
     /// [`Bernoulli`]: distr::Bernoulli
     #[inline]
     #[track_caller]
-    fn random_ratio(&mut self, numerator: u32, denominator: u32) -> bool {
-        match distr::Bernoulli::from_ratio(numerator, denominator) {
-            Ok(d) => self.sample(d),
-            Err(_) => panic!(
-                "p={}/{} is outside range [0.0, 1.0]",
-                numerator, denominator
-            ),
-        }
-    }
+    fn random_ratio(&mut self, numerator: u32, denominator: u32) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Sample a new value, using the given distribution.
     ///
@@ -244,9 +244,9 @@ pub trait RngExt: Rng {
     /// // distribution can be inferred.
     /// let y = rng.sample::<u16, _>(Uniform::new(10, 15).unwrap());
     /// ```
-    fn sample<T, D: Distribution<T>>(&mut self, distr: D) -> T {
-        distr.sample(self)
-    }
+    fn sample<T, D: Distribution<T>>(&mut self, distr: D) -> T { unreachable!() 
+
+}
 
     /// Create an iterator that generates values using the given distribution.
     ///
@@ -285,9 +285,9 @@ pub trait RngExt: Rng {
     where
         D: Distribution<T>,
         Self: Sized,
-    {
-        distr.sample_iter(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Fill any type implementing [`Fill`] with random data
     ///
@@ -309,9 +309,9 @@ pub trait RngExt: Rng {
     ///
     /// [`fill_bytes`]: Rng::fill_bytes
     #[track_caller]
-    fn fill<T: Fill>(&mut self, dest: &mut [T]) {
-        Fill::fill_slice(dest, self)
-    }
+    fn fill<T: Fill>(&mut self, dest: &mut [T]) { unreachable!() 
+
+}
 }
 
 impl<R: Rng + ?Sized> RngExt for R {}
@@ -332,9 +332,9 @@ pub trait Fill: Sized {
 }
 
 impl Fill for u8 {
-    fn fill_slice<R: Rng + ?Sized>(this: &mut [Self], rng: &mut R) {
-        rng.fill_bytes(this)
-    }
+    fn fill_slice<R: Rng + ?Sized>(this: &mut [Self], rng: &mut R) { unreachable!() 
+
+}
 }
 
 /// Call target for unsafe macros

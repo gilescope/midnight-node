@@ -125,9 +125,9 @@ impl CustomToken for private::IdentAny {
         cursor.ident().is_some()
     }
 
-    fn display() -> &'static str {
-        "identifier"
-    }
+    fn display() -> &'static str { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parsing")]
@@ -173,8 +173,8 @@ mod private {
 
     #[cfg(feature = "parsing")]
     impl Clone for PeekFn {
-        fn clone(&self) -> Self {
-            *self
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+}
     }
 }

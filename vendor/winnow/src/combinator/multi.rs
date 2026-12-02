@@ -46,13 +46,13 @@ where
     ParseNext: Parser<Input, Output, Error>,
     Input: Stream,
     Error: ParserError<Input>,
-{
-    ParserIterator {
-        parser,
-        input,
-        state: State::Running,
-        marker: Default::default(),
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// Main structure associated to [`iterator`].
@@ -74,12 +74,12 @@ where
     E: ParserError<I>,
 {
     /// Returns the remaining input if parsing was successful, or the error if we encountered an error.
-    pub fn finish(self) -> Result<(), E> {
-        match self.state {
-            State::Running | State::Done => Ok(()),
-            State::Cut(e) => Err(e),
-        }
-    }
+    pub fn finish(self) -> Result<(), E> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F, I, O, E> core::iter::Iterator for &mut ParserIterator<'_, F, I, O, E>
@@ -90,29 +90,29 @@ where
 {
     type Item = O;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if matches!(self.state, State::Running) {
-            let start = self.input.checkpoint();
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            match self.parser.parse_next(self.input) {
-                Ok(o) => {
-                    self.state = State::Running;
-                    Some(o)
-                }
-                Err(e) if e.is_backtrack() => {
-                    self.input.reset(&start);
-                    self.state = State::Done;
-                    None
-                }
-                Err(e) => {
-                    self.state = State::Cut(e);
-                    None
-                }
-            }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 enum State<E> {
@@ -613,33 +613,33 @@ where
     N: FnMut() -> R,
     F: FnMut(R, O) -> R,
     E: ParserError<I>,
-{
-    let mut res = init();
+{ unreachable!() 
 
-    loop {
-        let start = input.checkpoint();
-        let len = input.eof_offset();
-        match parser.parse_next(input) {
-            Ok(output) => {
-                // infinite loop check: the parser must always consume
-                if input.eof_offset() == len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`repeat` parsers must always consume",
-                    ));
-                }
 
-                res = fold(res, output);
-            }
-            Err(err) if err.is_backtrack() => {
-                input.reset(&start);
-                return Ok(res);
-            }
-            Err(err) => {
-                return Err(err);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn fold_repeat1_<I, O, E, P, N, F, R>(
@@ -654,40 +654,40 @@ where
     N: FnMut() -> R,
     F: FnMut(R, O) -> R,
     E: ParserError<I>,
-{
-    let start = input.checkpoint();
-    match parser.parse_next(input) {
-        Err(err) => Err(err.append(input, &start)),
-        Ok(output) => {
-            let init = init();
-            let mut res = fold(init, output);
+{ unreachable!() 
 
-            loop {
-                let start = input.checkpoint();
-                let len = input.eof_offset();
-                match parser.parse_next(input) {
-                    Err(err) if err.is_backtrack() => {
-                        input.reset(&start);
-                        break;
-                    }
-                    Err(err) => return Err(err),
-                    Ok(output) => {
-                        // infinite loop check: the parser must always consume
-                        if input.eof_offset() == len {
-                            return Err(ParserError::assert(
-                                input,
-                                "`repeat` parsers must always consume",
-                            ));
-                        }
 
-                        res = fold(res, output);
-                    }
-                }
-            }
 
-            Ok(res)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn fold_repeat_n_<I, O, E, P, N, F, R>(
@@ -703,31 +703,31 @@ where
     N: FnMut() -> R,
     F: FnMut(R, O) -> R,
     E: ParserError<I>,
-{
-    let mut res = init();
+{ unreachable!() 
 
-    for _ in 0..count {
-        let start = input.checkpoint();
-        let len = input.eof_offset();
-        match parse.parse_next(input) {
-            Ok(output) => {
-                // infinite loop check: the parser must always consume
-                if input.eof_offset() == len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`repeat` parsers must always consume",
-                    ));
-                }
 
-                res = fold(res, output);
-            }
-            Err(err) => {
-                return Err(err.append(input, &start));
-            }
-        }
-    }
 
-    Ok(res)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn fold_repeat_m_n_<I, O, E, P, N, F, R>(
@@ -744,44 +744,44 @@ where
     N: FnMut() -> R,
     F: FnMut(R, O) -> R,
     E: ParserError<I>,
-{
-    if min > max {
-        return Err(ParserError::assert(
-            input,
-            "range should be ascending, rather than descending",
-        ));
-    }
+{ unreachable!() 
 
-    let mut res = init();
-    for count in 0..max {
-        let start = input.checkpoint();
-        let len = input.eof_offset();
-        match parse.parse_next(input) {
-            Ok(output) => {
-                // infinite loop check: the parser must always consume
-                if input.eof_offset() == len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`repeat` parsers must always consume",
-                    ));
-                }
 
-                res = fold(res, output);
-            }
-            //FInputXMError: handle failure properly
-            Err(err) if err.is_backtrack() => {
-                if count < min {
-                    return Err(err.append(input, &start));
-                } else {
-                    input.reset(&start);
-                    break;
-                }
-            }
-            Err(err) => return Err(err),
-        }
-    }
 
-    Ok(res)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn verify_fold_m_n<I, O, E, P, N, F, R>(
@@ -798,50 +798,50 @@ where
     N: FnMut() -> R,
     F: FnMut(R, O) -> Option<R>,
     E: ParserError<I>,
-{
-    if min > max {
-        return Err(ParserError::assert(
-            input,
-            "range should be ascending, rather than descending",
-        ));
-    }
+{ unreachable!() 
 
-    let mut res = init();
-    for count in 0..max {
-        let start = input.checkpoint();
-        let len = input.eof_offset();
-        match parse.parse_next(input) {
-            Ok(output) => {
-                // infinite loop check: the parser must always consume
-                if input.eof_offset() == len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`repeat` parsers must always consume",
-                    ));
-                }
 
-                let Some(res_) = fold(res, output) else {
-                    input.reset(&start);
-                    let res = Err(ParserError::from_input(input));
-                    super::debug::trace_result("verify_fold", &res);
-                    return res;
-                };
-                res = res_;
-            }
-            //FInputXMError: handle failure properly
-            Err(err) if err.is_backtrack() => {
-                if count < min {
-                    return Err(err.append(input, &start));
-                } else {
-                    input.reset(&start);
-                    break;
-                }
-            }
-            Err(err) => return Err(err),
-        }
-    }
 
-    Ok(res)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn try_fold_m_n<I, O, E, P, N, F, R, RE>(
@@ -858,52 +858,52 @@ where
     N: FnMut() -> R,
     F: FnMut(R, O) -> Result<R, RE>,
     E: ParserError<I> + FromExternalError<I, RE>,
-{
-    if min > max {
-        return Err(ParserError::assert(
-            input,
-            "range should be ascending, rather than descending",
-        ));
-    }
+{ unreachable!() 
 
-    let mut res = init();
-    for count in 0..max {
-        let start = input.checkpoint();
-        let len = input.eof_offset();
-        match parse.parse_next(input) {
-            Ok(output) => {
-                // infinite loop check: the parser must always consume
-                if input.eof_offset() == len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`repeat` parsers must always consume",
-                    ));
-                }
 
-                match fold(res, output) {
-                    Ok(res_) => res = res_,
-                    Err(err) => {
-                        input.reset(&start);
-                        let res = Err(E::from_external_error(input, err));
-                        super::debug::trace_result("try_fold", &res);
-                        return res;
-                    }
-                }
-            }
-            //FInputXMError: handle failure properly
-            Err(err) if err.is_backtrack() => {
-                if count < min {
-                    return Err(err.append(input, &start));
-                } else {
-                    input.reset(&start);
-                    break;
-                }
-            }
-            Err(err) => return Err(err),
-        }
-    }
 
-    Ok(res)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// [`Accumulate`] the output of parser `f` into a container, like `Vec`, until the parser `g`
@@ -978,33 +978,33 @@ where
     F: Parser<I, O, E>,
     G: Parser<I, P, E>,
     E: ParserError<I>,
-{
-    let mut res = C::initial(None);
-    loop {
-        let start = i.checkpoint();
-        let len = i.eof_offset();
-        match g.parse_next(i) {
-            Ok(o) => return Ok((res, o)),
-            Err(e) if e.is_backtrack() => {
-                i.reset(&start);
-                match f.parse_next(i) {
-                    Err(e) => return Err(e.append(i, &start)),
-                    Ok(o) => {
-                        // infinite loop check: the parser must always consume
-                        if i.eof_offset() == len {
-                            return Err(ParserError::assert(
-                                i,
-                                "`repeat` parsers must always consume",
-                            ));
-                        }
+{ unreachable!() 
 
-                        res.accumulate(o);
-                    }
-                }
-            }
-            Err(e) => return Err(e),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn repeat_till_m_n_<I, O, C, P, E, F, G>(
@@ -1020,58 +1020,58 @@ where
     F: Parser<I, O, E>,
     G: Parser<I, P, E>,
     E: ParserError<I>,
-{
-    if min > max {
-        return Err(ParserError::assert(
-            i,
-            "range should be ascending, rather than descending",
-        ));
-    }
+{ unreachable!() 
 
-    let mut res = C::initial(Some(min));
 
-    let start = i.checkpoint();
-    for _ in 0..min {
-        match f.parse_next(i) {
-            Ok(o) => {
-                res.accumulate(o);
-            }
-            Err(e) => {
-                return Err(e.append(i, &start));
-            }
-        }
-    }
-    for count in min..=max {
-        let start = i.checkpoint();
-        let len = i.eof_offset();
-        match g.parse_next(i) {
-            Ok(o) => return Ok((res, o)),
-            Err(err) if err.is_backtrack() => {
-                if count == max {
-                    return Err(err);
-                }
-                i.reset(&start);
-                match f.parse_next(i) {
-                    Err(e) => {
-                        return Err(e.append(i, &start));
-                    }
-                    Ok(o) => {
-                        // infinite loop check: the parser must always consume
-                        if i.eof_offset() == len {
-                            return Err(ParserError::assert(
-                                i,
-                                "`repeat` parsers must always consume",
-                            ));
-                        }
 
-                        res.accumulate(o);
-                    }
-                }
-            }
-            Err(e) => return Err(e),
-        }
-    }
-    unreachable!()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// [`Accumulate`] the output of a parser, interleaved with `sep`
@@ -1219,52 +1219,52 @@ where
     P: Parser<I, O, E>,
     S: Parser<I, O2, E>,
     E: ParserError<I>,
-{
-    let mut acc = C::initial(None);
+{ unreachable!() 
 
-    let start = input.checkpoint();
-    match parser.parse_next(input) {
-        Err(e) if e.is_backtrack() => {
-            input.reset(&start);
-            return Ok(acc);
-        }
-        Err(e) => return Err(e),
-        Ok(o) => {
-            acc.accumulate(o);
-        }
-    }
 
-    loop {
-        let start = input.checkpoint();
-        let len = input.eof_offset();
-        match separator.parse_next(input) {
-            Err(e) if e.is_backtrack() => {
-                input.reset(&start);
-                return Ok(acc);
-            }
-            Err(e) => return Err(e),
-            Ok(_) => {
-                // infinite loop check
-                if input.eof_offset() == len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`separated` separator parser must always consume",
-                    ));
-                }
 
-                match parser.parse_next(input) {
-                    Err(e) if e.is_backtrack() => {
-                        input.reset(&start);
-                        return Ok(acc);
-                    }
-                    Err(e) => return Err(e),
-                    Ok(o) => {
-                        acc.accumulate(o);
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn separated1_<I, O, C, O2, E, P, S>(
@@ -1278,48 +1278,48 @@ where
     P: Parser<I, O, E>,
     S: Parser<I, O2, E>,
     E: ParserError<I>,
-{
-    let mut acc = C::initial(None);
+{ unreachable!() 
 
-    // Parse the first element
-    match parser.parse_next(input) {
-        Err(e) => return Err(e),
-        Ok(o) => {
-            acc.accumulate(o);
-        }
-    }
 
-    loop {
-        let start = input.checkpoint();
-        let len = input.eof_offset();
-        match separator.parse_next(input) {
-            Err(e) if e.is_backtrack() => {
-                input.reset(&start);
-                return Ok(acc);
-            }
-            Err(e) => return Err(e),
-            Ok(_) => {
-                // infinite loop check
-                if input.eof_offset() == len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`separated` separator parser must always consume",
-                    ));
-                }
 
-                match parser.parse_next(input) {
-                    Err(e) if e.is_backtrack() => {
-                        input.reset(&start);
-                        return Ok(acc);
-                    }
-                    Err(e) => return Err(e),
-                    Ok(o) => {
-                        acc.accumulate(o);
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn separated_n_<I, O, C, O2, E, P, S>(
@@ -1334,52 +1334,52 @@ where
     P: Parser<I, O, E>,
     S: Parser<I, O2, E>,
     E: ParserError<I>,
-{
-    let mut acc = C::initial(Some(count));
+{ unreachable!() 
 
-    if count == 0 {
-        return Ok(acc);
-    }
 
-    let start = input.checkpoint();
-    match parser.parse_next(input) {
-        Err(e) => {
-            return Err(e.append(input, &start));
-        }
-        Ok(o) => {
-            acc.accumulate(o);
-        }
-    }
 
-    for _ in 1..count {
-        let start = input.checkpoint();
-        let len = input.eof_offset();
-        match separator.parse_next(input) {
-            Err(e) => {
-                return Err(e.append(input, &start));
-            }
-            Ok(_) => {
-                // infinite loop check
-                if input.eof_offset() == len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`separated` separator parser must always consume",
-                    ));
-                }
 
-                match parser.parse_next(input) {
-                    Err(e) => {
-                        return Err(e.append(input, &start));
-                    }
-                    Ok(o) => {
-                        acc.accumulate(o);
-                    }
-                }
-            }
-        }
-    }
 
-    Ok(acc)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn separated_m_n_<I, O, C, O2, E, P, S>(
@@ -1395,77 +1395,77 @@ where
     P: Parser<I, O, E>,
     S: Parser<I, O2, E>,
     E: ParserError<I>,
-{
-    if min > max {
-        return Err(ParserError::assert(
-            input,
-            "range should be ascending, rather than descending",
-        ));
-    }
+{ unreachable!() 
 
-    let mut acc = C::initial(Some(min));
 
-    let start = input.checkpoint();
-    match parser.parse_next(input) {
-        Err(e) if e.is_backtrack() => {
-            if min == 0 {
-                input.reset(&start);
-                return Ok(acc);
-            } else {
-                return Err(e.append(input, &start));
-            }
-        }
-        Err(e) => return Err(e),
-        Ok(o) => {
-            acc.accumulate(o);
-        }
-    }
 
-    for index in 1..max {
-        let start = input.checkpoint();
-        let len = input.eof_offset();
-        match separator.parse_next(input) {
-            Err(e) if e.is_backtrack() => {
-                if index < min {
-                    return Err(e.append(input, &start));
-                } else {
-                    input.reset(&start);
-                    return Ok(acc);
-                }
-            }
-            Err(e) => {
-                return Err(e);
-            }
-            Ok(_) => {
-                // infinite loop check
-                if input.eof_offset() == len {
-                    return Err(ParserError::assert(
-                        input,
-                        "`separated` separator parser must always consume",
-                    ));
-                }
 
-                match parser.parse_next(input) {
-                    Err(e) if e.is_backtrack() => {
-                        if index < min {
-                            return Err(e.append(input, &start));
-                        } else {
-                            input.reset(&start);
-                            return Ok(acc);
-                        }
-                    }
-                    Err(e) => {
-                        return Err(e);
-                    }
-                    Ok(o) => {
-                        acc.accumulate(o);
-                    }
-                }
-            }
-        }
-    }
 
-    Ok(acc)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Alternates between two parsers, merging the results (left associative)

@@ -12,19 +12,19 @@ pub struct Iter<I> {
 
 impl<I> Iter<I> {
     /// Acquires a reference to the underlying iterator that this stream is pulling from.
-    pub fn get_ref(&self) -> &I {
-        &self.iter
-    }
+    pub fn get_ref(&self) -> &I { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying iterator that this stream is pulling from.
-    pub fn get_mut(&mut self) -> &mut I {
-        &mut self.iter
-    }
+    pub fn get_mut(&mut self) -> &mut I { unreachable!() 
+
+}
 
     /// Consumes this stream, returning the underlying iterator.
-    pub fn into_inner(self) -> I {
-        self.iter
-    }
+    pub fn into_inner(self) -> I { unreachable!() 
+
+}
 }
 
 impl<I> Unpin for Iter<I> {}
@@ -60,7 +60,7 @@ where
         Poll::Ready(self.iter.next())
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }

@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "countme"
 version = "3.0.1"
@@ -39,3 +39,6 @@ optional = true
 [features]
 enable = ["dashmap", "once_cell", "rustc-hash"]
 print_at_exit = ["enable"]
+
+[lib]
+path = "src/lib.rs"

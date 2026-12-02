@@ -84,9 +84,9 @@ impl AbortRegistration {
     /// The created [`AbortHandle`] is functionally the same as any other
     /// [`AbortHandle`]s that are associated with the same [`AbortRegistration`],
     /// such as the one created by [`AbortHandle::new_pair`].
-    pub fn handle(&self) -> AbortHandle {
-        AbortHandle { inner: self.inner.clone() }
-    }
+    pub fn handle(&self) -> AbortHandle { unreachable!() 
+
+}
 }
 
 /// A handle to an `Abortable` task.
@@ -121,9 +121,9 @@ pub(crate) struct AbortInner {
 pub struct Aborted;
 
 impl fmt::Display for Aborted {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "`Abortable` future has been aborted")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -177,9 +177,9 @@ where
 {
     type Item = St::Item;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.try_poll(cx, |stream, cx| stream.poll_next(cx)).map(Result::ok).map(Option::flatten)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl AbortHandle {
@@ -203,7 +203,7 @@ impl AbortHandle {
     ///   will not be stopped until `poll` returns.
     ///
     /// This operation has a Relaxed ordering.
-    pub fn is_aborted(&self) -> bool {
-        self.inner.aborted.load(Ordering::Relaxed)
-    }
+    pub fn is_aborted(&self) -> bool { unreachable!() 
+
+}
 }

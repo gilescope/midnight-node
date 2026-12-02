@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "tungstenite"
@@ -22,7 +22,6 @@ authors = [
     "Alexey Galakhov",
     "Daniel Abramov",
 ]
-build = false
 include = [
     "benches/**/*",
     "src/**/*",
@@ -80,7 +79,6 @@ url = ["dep:url"]
 
 [lib]
 name = "tungstenite"
-path = "src/lib.rs"
 
 [dependencies.bytes]
 version = "1.9.0"

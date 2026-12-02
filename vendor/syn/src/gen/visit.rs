@@ -106,29 +106,29 @@ pub trait Visit<'ast> {
     }
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn visit_data(&mut self, i: &'ast crate::Data) {
-        visit_data(self, i);
-    }
+    fn visit_data(&mut self, i: &'ast crate::Data) { unreachable!() 
+
+}
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn visit_data_enum(&mut self, i: &'ast crate::DataEnum) {
-        visit_data_enum(self, i);
-    }
+    fn visit_data_enum(&mut self, i: &'ast crate::DataEnum) { unreachable!() 
+
+}
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn visit_data_struct(&mut self, i: &'ast crate::DataStruct) {
-        visit_data_struct(self, i);
-    }
+    fn visit_data_struct(&mut self, i: &'ast crate::DataStruct) { unreachable!() 
+
+}
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn visit_data_union(&mut self, i: &'ast crate::DataUnion) {
-        visit_data_union(self, i);
-    }
+    fn visit_data_union(&mut self, i: &'ast crate::DataUnion) { unreachable!() 
+
+}
     #[cfg(feature = "derive")]
     #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
-    fn visit_derive_input(&mut self, i: &'ast crate::DeriveInput) {
-        visit_derive_input(self, i);
-    }
+    fn visit_derive_input(&mut self, i: &'ast crate::DeriveInput) { unreachable!() 
+
+}
     #[cfg(any(feature = "derive", feature = "full"))]
     #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
     fn visit_expr(&mut self, i: &'ast crate::Expr) {
@@ -444,9 +444,9 @@ pub trait Visit<'ast> {
     }
     #[cfg(feature = "full")]
     #[cfg_attr(docsrs, doc(cfg(feature = "full")))]
-    fn visit_impl_restriction(&mut self, i: &'ast crate::ImplRestriction) {
-        visit_impl_restriction(self, i);
-    }
+    fn visit_impl_restriction(&mut self, i: &'ast crate::ImplRestriction) { unreachable!() 
+
+}
     #[cfg(any(feature = "derive", feature = "full"))]
     #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
     fn visit_index(&mut self, i: &'ast crate::Index) {
@@ -1242,64 +1242,64 @@ where
 pub fn visit_data<'ast, V>(v: &mut V, node: &'ast crate::Data)
 where
     V: Visit<'ast> + ?Sized,
-{
-    match node {
-        crate::Data::Struct(_binding_0) => {
-            v.visit_data_struct(_binding_0);
-        }
-        crate::Data::Enum(_binding_0) => {
-            v.visit_data_enum(_binding_0);
-        }
-        crate::Data::Union(_binding_0) => {
-            v.visit_data_union(_binding_0);
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
 pub fn visit_data_enum<'ast, V>(v: &mut V, node: &'ast crate::DataEnum)
 where
     V: Visit<'ast> + ?Sized,
-{
-    skip!(node.enum_token);
-    skip!(node.brace_token);
-    for el in Punctuated::pairs(&node.variants) {
-        let it = el.value();
-        v.visit_variant(it);
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
 pub fn visit_data_struct<'ast, V>(v: &mut V, node: &'ast crate::DataStruct)
 where
     V: Visit<'ast> + ?Sized,
-{
-    skip!(node.struct_token);
-    v.visit_fields(&node.fields);
-    skip!(node.semi_token);
+{ unreachable!() 
+
+
+
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
 pub fn visit_data_union<'ast, V>(v: &mut V, node: &'ast crate::DataUnion)
 where
     V: Visit<'ast> + ?Sized,
-{
-    skip!(node.union_token);
-    v.visit_fields_named(&node.fields);
+{ unreachable!() 
+
+
 }
 #[cfg(feature = "derive")]
 #[cfg_attr(docsrs, doc(cfg(feature = "derive")))]
 pub fn visit_derive_input<'ast, V>(v: &mut V, node: &'ast crate::DeriveInput)
 where
     V: Visit<'ast> + ?Sized,
-{
-    for it in &node.attrs {
-        v.visit_attribute(it);
-    }
-    v.visit_visibility(&node.vis);
-    v.visit_ident(&node.ident);
-    v.visit_generics(&node.generics);
-    v.visit_data(&node.data);
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]
@@ -2360,8 +2360,8 @@ where
 pub fn visit_impl_restriction<'ast, V>(v: &mut V, node: &'ast crate::ImplRestriction)
 where
     V: Visit<'ast> + ?Sized,
-{
-    match *node {}
+{ unreachable!() 
+
 }
 #[cfg(any(feature = "derive", feature = "full"))]
 #[cfg_attr(docsrs, doc(cfg(any(feature = "derive", feature = "full"))))]

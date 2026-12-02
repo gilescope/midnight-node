@@ -39,21 +39,21 @@ impl_non_secure_erase!(SharedSecret, 0, [0u8; SHARED_SECRET_SIZE]);
 impl SharedSecret {
     /// Creates a new shared secret from a pubkey and secret key.
     #[inline]
-    pub fn new(point: &PublicKey, scalar: &SecretKey) -> SharedSecret {
-        let mut buf = [0u8; SHARED_SECRET_SIZE];
-        let res = unsafe {
-            ffi::secp256k1_ecdh(
-                ffi::secp256k1_context_no_precomp,
-                buf.as_mut_ptr(),
-                point.as_c_ptr(),
-                scalar.as_c_ptr(),
-                ffi::secp256k1_ecdh_hash_function_default,
-                ptr::null_mut(),
-            )
-        };
-        debug_assert_eq!(res, 1);
-        SharedSecret(buf)
-    }
+    pub fn new(point: &PublicKey, scalar: &SecretKey) -> SharedSecret { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the shared secret as a byte value.
     #[inline]
@@ -65,27 +65,27 @@ impl SharedSecret {
 
     /// Creates a shared secret from `bytes` slice.
     #[inline]
-    pub fn from_slice(bytes: &[u8]) -> Result<SharedSecret, Error> {
-        match bytes.len() {
-            SHARED_SECRET_SIZE => {
-                let mut ret = [0u8; SHARED_SECRET_SIZE];
-                ret[..].copy_from_slice(bytes);
-                Ok(SharedSecret(ret))
-            }
-            _ => Err(Error::InvalidSharedSecret),
-        }
-    }
+    pub fn from_slice(bytes: &[u8]) -> Result<SharedSecret, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl str::FromStr for SharedSecret {
     type Err = Error;
-    fn from_str(s: &str) -> Result<SharedSecret, Error> {
-        let mut res = [0u8; SHARED_SECRET_SIZE];
-        match crate::from_hex(s, &mut res) {
-            Ok(SHARED_SECRET_SIZE) => Ok(SharedSecret::from_bytes(res)),
-            _ => Err(Error::InvalidSharedSecret),
-        }
-    }
+    fn from_str(s: &str) -> Result<SharedSecret, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Borrow<[u8]> for SharedSecret {
@@ -125,23 +125,23 @@ impl AsRef<[u8]> for SharedSecret {
 /// assert_eq!(secret1, secret2)
 /// # }
 /// ```
-pub fn shared_secret_point(point: &PublicKey, scalar: &SecretKey) -> [u8; 64] {
-    let mut xy = [0u8; 64];
+pub fn shared_secret_point(point: &PublicKey, scalar: &SecretKey) -> [u8; 64] { unreachable!() 
 
-    let res = unsafe {
-        ffi::secp256k1_ecdh(
-            ffi::secp256k1_context_no_precomp,
-            xy.as_mut_ptr(),
-            point.as_c_ptr(),
-            scalar.as_c_ptr(),
-            Some(c_callback),
-            ptr::null_mut(),
-        )
-    };
-    // Our callback *always* returns 1.
-    // The scalar was verified to be valid (0 > scalar > group_order) via the type system.
-    debug_assert_eq!(res, 1);
-    xy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 unsafe extern "C" fn c_callback(
@@ -157,30 +157,30 @@ unsafe extern "C" fn c_callback(
 
 #[cfg(feature = "serde")]
 impl ::serde::Serialize for SharedSecret {
-    fn serialize<S: ::serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        if s.is_human_readable() {
-            let mut buf = [0u8; SHARED_SECRET_SIZE * 2];
-            s.serialize_str(crate::to_hex(&self.0, &mut buf).expect("fixed-size hex serialization"))
-        } else {
-            s.serialize_bytes(self.as_ref())
-        }
-    }
+    fn serialize<S: ::serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<'de> ::serde::Deserialize<'de> for SharedSecret {
-    fn deserialize<D: ::serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        if d.is_human_readable() {
-            d.deserialize_str(super::serde_util::FromStrVisitor::new(
-                "a hex string representing 32 byte SharedSecret",
-            ))
-        } else {
-            d.deserialize_bytes(super::serde_util::BytesVisitor::new(
-                "raw 32 bytes SharedSecret",
-                SharedSecret::from_slice,
-            ))
-        }
-    }
+    fn deserialize<D: ::serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

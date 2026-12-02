@@ -42,34 +42,34 @@ use crate::{
 /// # Errors
 ///
 /// This function results in an error if the input types are not supported.
-pub fn test_eq_offcircuit(a: &IrValue, b: &IrValue) -> Result<bool, anyhow::Error> {
-    use IrValue::*;
-    match (a, b) {
-        (Native(x), Native(y)) => Ok(x == y),
-        (Bool(a), Bool(b)) => Ok(a == b),
-        (Byte(a), Byte(b)) => Ok(a == b),
-        (Bytes(xs), Bytes(ys)) => Ok(xs == ys),
-        (JubjubPoint(p), JubjubPoint(q)) => Ok(p == q),
-        (JubjubScalar(s), JubjubScalar(r)) => Ok(s == r),
+pub fn test_eq_offcircuit(a: &IrValue, b: &IrValue) -> Result<bool, anyhow::Error> { unreachable!() 
 
-        (Secp256k1Point(p), Secp256k1Point(q)) => Ok(p == q),
-        (Secp256k1Base(s), Secp256k1Base(r)) => Ok(s == r),
-        (Secp256k1Scalar(s), Secp256k1Scalar(r)) => Ok(s == r),
 
-        (Secp256r1Point(p), Secp256r1Point(q)) => Ok(p == q),
-        (Secp256r1Base(s), Secp256r1Base(r)) => Ok(s == r),
-        (Secp256r1Scalar(s), Secp256r1Scalar(r)) => Ok(s == r),
 
-        (Curve25519Point(p), Curve25519Point(q)) => Ok(p == q),
-        (Curve25519Base(s), Curve25519Base(r)) => Ok(s == r),
-        (Curve25519Scalar(s), Curve25519Scalar(r)) => Ok(s == r),
 
-        _ => Err(anyhow::anyhow!(
-            "Unsupported test_eq: {:?} == {:?}",
-            a.get_type(),
-            b.get_type()
-        )),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Tests in-circuit whether the given inputs are equal.
@@ -98,54 +98,54 @@ pub fn test_eq_incircuit(
     layouter: &mut impl Layouter<F>,
     a: &CircuitValue,
     b: &CircuitValue,
-) -> Result<AssignedBit<F>, plonk::Error> {
-    use CircuitValue::*;
-    match (a, b) {
-        (Native(x), Native(y)) => std_lib.is_equal(layouter, x, y),
+) -> Result<AssignedBit<F>, plonk::Error> { unreachable!() 
 
-        (Bool(x), Bool(y)) => std_lib.is_equal(layouter, x, y),
 
-        (Byte(x), Byte(y)) => std_lib.is_equal(layouter, x, y),
 
-        (Bytes(xs), Bytes(ys)) if xs.len() == ys.len() => {
-            let pair_wise_eqs = (xs.iter().zip(ys.iter()))
-                .map(|(x, y)| std_lib.is_equal(layouter, x, y))
-                .collect::<Result<Vec<_>, plonk::Error>>()?;
-            std_lib.and(layouter, &pair_wise_eqs)
-        }
 
-        (JubjubPoint(p), JubjubPoint(q)) => std_lib.jubjub().is_equal(layouter, p, q),
-        (JubjubScalar(s), JubjubScalar(r)) => std_lib.jubjub().is_equal(layouter, s, r),
 
-        (Secp256k1Point(p), Secp256k1Point(q)) => std_lib.secp256k1().is_equal(layouter, p, q),
-        (Secp256k1Base(s), Secp256k1Base(r)) => {
-            (std_lib.secp256k1().base_field_chip()).is_equal(layouter, s, r)
-        }
-        (Secp256k1Scalar(s), Secp256k1Scalar(r)) => {
-            (std_lib.secp256k1().scalar_field_chip()).is_equal(layouter, s, r)
-        }
 
-        (Secp256r1Point(p), Secp256r1Point(q)) => std_lib.p256().is_equal(layouter, p, q),
-        (Secp256r1Base(s), Secp256r1Base(r)) => {
-            (std_lib.p256().base_field_chip()).is_equal(layouter, s, r)
-        }
-        (Secp256r1Scalar(s), Secp256r1Scalar(r)) => {
-            (std_lib.p256().scalar_field_chip()).is_equal(layouter, s, r)
-        }
 
-        (Curve25519Point(p), Curve25519Point(q)) => std_lib.curve25519().is_equal(layouter, p, q),
-        (Curve25519Base(s), Curve25519Base(r)) => {
-            (std_lib.curve25519().base_field_chip()).is_equal(layouter, s, r)
-        }
-        (Curve25519Scalar(s), Curve25519Scalar(r)) => {
-            (std_lib.curve25519().scalar_field_chip()).is_equal(layouter, s, r)
-        }
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported test_eq: {:?} == {:?}",
-            a.get_type(),
-            b.get_type()
-        ))),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

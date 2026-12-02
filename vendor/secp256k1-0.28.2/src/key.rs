@@ -62,10 +62,10 @@ impl_non_secure_erase!(SecretKey, 0, [1u8; constants::SECRET_KEY_SIZE]);
 impl PartialEq for SecretKey {
     /// This implementation is designed to be constant time to help prevent side channel attacks.
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        let accum = self.0.iter().zip(&other.0).fold(0, |accum, (a, b)| accum | a ^ b);
-        unsafe { core::ptr::read_volatile(&accum) == 0 }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl Eq for SecretKey {}
@@ -80,10 +80,10 @@ impl AsRef<[u8; constants::SECRET_KEY_SIZE]> for SecretKey {
     /// to side channel attacks. [`SecretKey::eq`] is implemented using a constant time algorithm,
     /// please consider using it to do comparisons of secret keys.
     #[inline]
-    fn as_ref(&self) -> &[u8; constants::SECRET_KEY_SIZE] {
-        let SecretKey(dat) = self;
-        dat
-    }
+    fn as_ref(&self) -> &[u8; constants::SECRET_KEY_SIZE] { unreachable!() 
+
+
+}
 }
 
 impl<I> ops::Index<I> for SecretKey
@@ -104,21 +104,21 @@ impl ffi::CPtr for SecretKey {
         dat.as_ptr()
     }
 
-    fn as_mut_c_ptr(&mut self) -> *mut Self::Target {
-        let &mut SecretKey(ref mut dat) = self;
-        dat.as_mut_ptr()
-    }
+    fn as_mut_c_ptr(&mut self) -> *mut Self::Target { unreachable!() 
+
+
+}
 }
 
 impl str::FromStr for SecretKey {
     type Err = Error;
-    fn from_str(s: &str) -> Result<SecretKey, Error> {
-        let mut res = [0u8; constants::SECRET_KEY_SIZE];
-        match from_hex(s, &mut res) {
-            Ok(constants::SECRET_KEY_SIZE) => SecretKey::from_slice(&res),
-            _ => Err(Error::InvalidSecretKey),
-        }
-    }
+    fn from_str(s: &str) -> Result<SecretKey, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Public key - used to verify ECDSA signatures and to do Taproot tweaks.
@@ -150,13 +150,13 @@ pub struct PublicKey(ffi::PublicKey);
 impl_fast_comparisons!(PublicKey);
 
 impl fmt::LowerHex for PublicKey {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let ser = self.serialize();
-        for ch in &ser[..] {
-            write!(f, "{:02x}", *ch)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for PublicKey {
@@ -165,15 +165,15 @@ impl fmt::Display for PublicKey {
 
 impl str::FromStr for PublicKey {
     type Err = Error;
-    fn from_str(s: &str) -> Result<PublicKey, Error> {
-        let mut res = [0u8; constants::UNCOMPRESSED_PUBLIC_KEY_SIZE];
-        match from_hex(s, &mut res) {
-            Ok(constants::PUBLIC_KEY_SIZE) =>
-                PublicKey::from_slice(&res[0..constants::PUBLIC_KEY_SIZE]),
-            Ok(constants::UNCOMPRESSED_PUBLIC_KEY_SIZE) => PublicKey::from_slice(&res),
-            _ => Err(Error::InvalidPublicKey),
-        }
-    }
+    fn from_str(s: &str) -> Result<PublicKey, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl SecretKey {
@@ -189,19 +189,19 @@ impl SecretKey {
     /// ```
     #[inline]
     #[cfg(feature = "rand")]
-    pub fn new<R: rand::Rng + ?Sized>(rng: &mut R) -> SecretKey {
-        let mut data = crate::random_32_bytes(rng);
-        unsafe {
-            while ffi::secp256k1_ec_seckey_verify(
-                ffi::secp256k1_context_no_precomp,
-                data.as_c_ptr(),
-            ) == 0
-            {
-                data = crate::random_32_bytes(rng);
-            }
-        }
-        SecretKey(data)
-    }
+    pub fn new<R: rand::Rng + ?Sized>(rng: &mut R) -> SecretKey { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a `SECRET_KEY_SIZE`-byte slice to a secret key.
     ///
@@ -244,18 +244,18 @@ impl SecretKey {
     /// # }
     /// ```
     #[inline]
-    pub fn from_keypair(keypair: &Keypair) -> Self {
-        let mut sk = [0u8; constants::SECRET_KEY_SIZE];
-        unsafe {
-            let ret = ffi::secp256k1_keypair_sec(
-                ffi::secp256k1_context_no_precomp,
-                sk.as_mut_c_ptr(),
-                keypair.as_c_ptr(),
-            );
-            debug_assert_eq!(ret, 1);
-        }
-        SecretKey(sk)
-    }
+    pub fn from_keypair(keypair: &Keypair) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Constructs a [`SecretKey`] by hashing `data` with hash algorithm `H`.
     ///
@@ -277,9 +277,9 @@ impl SecretKey {
     /// ```
     #[cfg(feature = "hashes")]
     #[inline]
-    pub fn from_hashed_data<H: ThirtyTwoByteHash + hashes::Hash>(data: &[u8]) -> Self {
-        <H as hashes::Hash>::hash(data).into()
-    }
+    pub fn from_hashed_data<H: ThirtyTwoByteHash + hashes::Hash>(data: &[u8]) -> Self { unreachable!() 
+
+}
 
     /// Returns the secret key as a byte value.
     #[inline]
@@ -288,16 +288,16 @@ impl SecretKey {
     /// Negates the secret key.
     #[inline]
     #[must_use = "you forgot to use the negated secret key"]
-    pub fn negate(mut self) -> SecretKey {
-        unsafe {
-            let res = ffi::secp256k1_ec_seckey_negate(
-                ffi::secp256k1_context_no_precomp,
-                self.as_mut_c_ptr(),
-            );
-            debug_assert_eq!(res, 1);
-        }
-        self
-    }
+    pub fn negate(mut self) -> SecretKey { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Tweaks a [`SecretKey`] by adding `tweak` modulo the curve order.
     ///
@@ -305,20 +305,20 @@ impl SecretKey {
     ///
     /// Returns an error if the resulting key would be invalid.
     #[inline]
-    pub fn add_tweak(mut self, tweak: &Scalar) -> Result<SecretKey, Error> {
-        unsafe {
-            if ffi::secp256k1_ec_seckey_tweak_add(
-                ffi::secp256k1_context_no_precomp,
-                self.as_mut_c_ptr(),
-                tweak.as_c_ptr(),
-            ) != 1
-            {
-                Err(Error::InvalidTweak)
-            } else {
-                Ok(self)
-            }
-        }
-    }
+    pub fn add_tweak(mut self, tweak: &Scalar) -> Result<SecretKey, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tweaks a [`SecretKey`] by multiplying by `tweak` modulo the curve order.
     ///
@@ -326,20 +326,20 @@ impl SecretKey {
     ///
     /// Returns an error if the resulting key would be invalid.
     #[inline]
-    pub fn mul_tweak(mut self, tweak: &Scalar) -> Result<SecretKey, Error> {
-        unsafe {
-            if ffi::secp256k1_ec_seckey_tweak_mul(
-                ffi::secp256k1_context_no_precomp,
-                self.as_mut_c_ptr(),
-                tweak.as_c_ptr(),
-            ) != 1
-            {
-                Err(Error::InvalidTweak)
-            } else {
-                Ok(self)
-            }
-        }
-    }
+    pub fn mul_tweak(mut self, tweak: &Scalar) -> Result<SecretKey, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Constructs an ECDSA signature for `msg` using the global [`SECP256K1`] context.
     #[inline]
@@ -350,67 +350,67 @@ impl SecretKey {
     ///
     /// This is equivalent to using [`Keypair::from_secret_key`].
     #[inline]
-    pub fn keypair<C: Signing>(&self, secp: &Secp256k1<C>) -> Keypair {
-        Keypair::from_secret_key(secp, self)
-    }
+    pub fn keypair<C: Signing>(&self, secp: &Secp256k1<C>) -> Keypair { unreachable!() 
+
+}
 
     /// Returns the [`PublicKey`] for this [`SecretKey`].
     ///
     /// This is equivalent to using [`PublicKey::from_secret_key`].
     #[inline]
-    pub fn public_key<C: Signing>(&self, secp: &Secp256k1<C>) -> PublicKey {
-        PublicKey::from_secret_key(secp, self)
-    }
+    pub fn public_key<C: Signing>(&self, secp: &Secp256k1<C>) -> PublicKey { unreachable!() 
+
+}
 
     /// Returns the [`XOnlyPublicKey`] (and it's [`Parity`]) for this [`SecretKey`].
     ///
     /// This is equivalent to `XOnlyPublicKey::from_keypair(self.keypair(secp))`.
     #[inline]
-    pub fn x_only_public_key<C: Signing>(&self, secp: &Secp256k1<C>) -> (XOnlyPublicKey, Parity) {
-        let kp = self.keypair(secp);
-        XOnlyPublicKey::from_keypair(&kp)
-    }
+    pub fn x_only_public_key<C: Signing>(&self, secp: &Secp256k1<C>) -> (XOnlyPublicKey, Parity) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "hashes")]
 impl<T: ThirtyTwoByteHash> From<T> for SecretKey {
     /// Converts a 32-byte hash directly to a secret key without error paths.
-    fn from(t: T) -> SecretKey {
-        SecretKey::from_slice(&t.into_32()).expect("failed to create secret key")
-    }
+    fn from(t: T) -> SecretKey { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl serde::Serialize for SecretKey {
-    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        if s.is_human_readable() {
-            let mut buf = [0u8; constants::SECRET_KEY_SIZE * 2];
-            s.serialize_str(crate::to_hex(&self.0, &mut buf).expect("fixed-size hex serialization"))
-        } else {
-            let mut tuple = s.serialize_tuple(constants::SECRET_KEY_SIZE)?;
-            for byte in self.0.iter() {
-                tuple.serialize_element(byte)?;
-            }
-            tuple.end()
-        }
-    }
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<'de> serde::Deserialize<'de> for SecretKey {
-    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        if d.is_human_readable() {
-            d.deserialize_str(super::serde_util::FromStrVisitor::new(
-                "a hex string representing 32 byte SecretKey",
-            ))
-        } else {
-            let visitor = super::serde_util::Tuple32Visitor::new(
-                "raw 32 bytes SecretKey",
-                SecretKey::from_slice,
-            );
-            d.deserialize_tuple(constants::SECRET_KEY_SIZE, visitor)
-        }
-    }
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PublicKey {
@@ -458,32 +458,32 @@ impl PublicKey {
     /// Creates a new public key from a [`SecretKey`] and the global [`SECP256K1`] context.
     #[inline]
     #[cfg(feature = "global-context")]
-    pub fn from_secret_key_global(sk: &SecretKey) -> PublicKey {
-        PublicKey::from_secret_key(SECP256K1, sk)
-    }
+    pub fn from_secret_key_global(sk: &SecretKey) -> PublicKey { unreachable!() 
+
+}
 
     /// Creates a public key directly from a slice.
     #[inline]
-    pub fn from_slice(data: &[u8]) -> Result<PublicKey, Error> {
-        if data.is_empty() {
-            return Err(Error::InvalidPublicKey);
-        }
+    pub fn from_slice(data: &[u8]) -> Result<PublicKey, Error> { unreachable!() 
 
-        unsafe {
-            let mut pk = ffi::PublicKey::new();
-            if ffi::secp256k1_ec_pubkey_parse(
-                ffi::secp256k1_context_no_precomp,
-                &mut pk,
-                data.as_c_ptr(),
-                data.len(),
-            ) == 1
-            {
-                Ok(PublicKey(pk))
-            } else {
-                Err(InvalidPublicKey)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new compressed public key using data from BIP-340 [`Keypair`].
     ///
@@ -499,32 +499,32 @@ impl PublicKey {
     /// # }
     /// ```
     #[inline]
-    pub fn from_keypair(keypair: &Keypair) -> Self {
-        unsafe {
-            let mut pk = ffi::PublicKey::new();
-            let ret = ffi::secp256k1_keypair_pub(
-                ffi::secp256k1_context_no_precomp,
-                &mut pk,
-                keypair.as_c_ptr(),
-            );
-            debug_assert_eq!(ret, 1);
-            PublicKey(pk)
-        }
-    }
+    pub fn from_keypair(keypair: &Keypair) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a [`PublicKey`] using the key material from `pk` combined with the `parity`.
-    pub fn from_x_only_public_key(pk: XOnlyPublicKey, parity: Parity) -> PublicKey {
-        let mut buf = [0u8; 33];
+    pub fn from_x_only_public_key(pk: XOnlyPublicKey, parity: Parity) -> PublicKey { unreachable!() 
 
-        // First byte of a compressed key should be `0x02 AND parity`.
-        buf[0] = match parity {
-            Parity::Even => 0x02,
-            Parity::Odd => 0x03,
-        };
-        buf[1..].clone_from_slice(&pk.serialize());
 
-        PublicKey::from_slice(&buf).expect("we know the buffer is valid")
-    }
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     /// Serializes the key as a byte-encoded pair of values. In compressed form the y-coordinate is
@@ -562,13 +562,13 @@ impl PublicKey {
     /// Negates the public key.
     #[inline]
     #[must_use = "you forgot to use the negated public key"]
-    pub fn negate<C: Verification>(mut self, secp: &Secp256k1<C>) -> PublicKey {
-        unsafe {
-            let res = ffi::secp256k1_ec_pubkey_negate(secp.ctx.as_ptr(), &mut self.0);
-            debug_assert_eq!(res, 1);
-        }
-        self
-    }
+    pub fn negate<C: Verification>(mut self, secp: &Secp256k1<C>) -> PublicKey { unreachable!() 
+
+
+
+
+
+}
 
     /// Tweaks a [`PublicKey`] by adding `tweak * G` modulo the curve order.
     ///
@@ -580,17 +580,17 @@ impl PublicKey {
         mut self,
         secp: &Secp256k1<C>,
         tweak: &Scalar,
-    ) -> Result<PublicKey, Error> {
-        unsafe {
-            if ffi::secp256k1_ec_pubkey_tweak_add(secp.ctx.as_ptr(), &mut self.0, tweak.as_c_ptr())
-                == 1
-            {
-                Ok(self)
-            } else {
-                Err(Error::InvalidTweak)
-            }
-        }
-    }
+    ) -> Result<PublicKey, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Tweaks a [`PublicKey`] by multiplying by `tweak` modulo the curve order.
     ///
@@ -602,17 +602,17 @@ impl PublicKey {
         mut self,
         secp: &Secp256k1<C>,
         other: &Scalar,
-    ) -> Result<PublicKey, Error> {
-        unsafe {
-            if ffi::secp256k1_ec_pubkey_tweak_mul(secp.ctx.as_ptr(), &mut self.0, other.as_c_ptr())
-                == 1
-            {
-                Ok(self)
-            } else {
-                Err(Error::InvalidTweak)
-            }
-        }
-    }
+    ) -> Result<PublicKey, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Adds a second key to this one, returning the sum.
     ///
@@ -633,9 +633,9 @@ impl PublicKey {
     /// let sum = pk1.combine(&pk2).expect("It's improbable to fail for 2 random public keys");
     /// # }
     /// ```
-    pub fn combine(&self, other: &PublicKey) -> Result<PublicKey, Error> {
-        PublicKey::combine_keys(&[self, other])
-    }
+    pub fn combine(&self, other: &PublicKey) -> Result<PublicKey, Error> { unreachable!() 
+
+}
 
     /// Adds the keys in the provided slice together, returning the sum.
     ///
@@ -660,51 +660,51 @@ impl PublicKey {
     /// let sum = PublicKey::combine_keys(&[&pk1, &pk2, &pk3]).expect("It's improbable to fail for 3 random public keys");
     /// # }
     /// ```
-    pub fn combine_keys(keys: &[&PublicKey]) -> Result<PublicKey, Error> {
-        use core::i32::MAX;
-        use core::mem::transmute;
+    pub fn combine_keys(keys: &[&PublicKey]) -> Result<PublicKey, Error> { unreachable!() 
 
-        if keys.is_empty() || keys.len() > MAX as usize {
-            return Err(InvalidPublicKeySum);
-        }
 
-        unsafe {
-            let mut ret = ffi::PublicKey::new();
-            let ptrs: &[*const ffi::PublicKey] =
-                transmute::<&[&PublicKey], &[*const ffi::PublicKey]>(keys);
-            if ffi::secp256k1_ec_pubkey_combine(
-                ffi::secp256k1_context_no_precomp,
-                &mut ret,
-                ptrs.as_c_ptr(),
-                keys.len(),
-            ) == 1
-            {
-                Ok(PublicKey(ret))
-            } else {
-                Err(InvalidPublicKeySum)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the [`XOnlyPublicKey`] (and it's [`Parity`]) for this [`PublicKey`].
     #[inline]
-    pub fn x_only_public_key(&self) -> (XOnlyPublicKey, Parity) {
-        let mut pk_parity = 0;
-        unsafe {
-            let mut xonly_pk = ffi::XOnlyPublicKey::new();
-            let ret = ffi::secp256k1_xonly_pubkey_from_pubkey(
-                ffi::secp256k1_context_no_precomp,
-                &mut xonly_pk,
-                &mut pk_parity,
-                self.as_c_ptr(),
-            );
-            debug_assert_eq!(ret, 1);
-            let parity =
-                Parity::from_i32(pk_parity).expect("should not panic, pk_parity is 0 or 1");
+    pub fn x_only_public_key(&self) -> (XOnlyPublicKey, Parity) { unreachable!() 
 
-            (XOnlyPublicKey(xonly_pk), parity)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks that `sig` is a valid ECDSA signature for `msg` using this public key.
     pub fn verify<C: Verification>(
@@ -712,9 +712,9 @@ impl PublicKey {
         secp: &Secp256k1<C>,
         msg: &Message,
         sig: &ecdsa::Signature,
-    ) -> Result<(), Error> {
-        secp.verify_ecdsa(msg, sig, self)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// This trait enables interaction with the FFI layer and even though it is part of the public API
@@ -739,35 +739,35 @@ impl From<ffi::PublicKey> for PublicKey {
 
 #[cfg(feature = "serde")]
 impl serde::Serialize for PublicKey {
-    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        if s.is_human_readable() {
-            s.collect_str(self)
-        } else {
-            let mut tuple = s.serialize_tuple(constants::PUBLIC_KEY_SIZE)?;
-            // Serialize in compressed form.
-            for byte in self.serialize().iter() {
-                tuple.serialize_element(&byte)?;
-            }
-            tuple.end()
-        }
-    }
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<'de> serde::Deserialize<'de> for PublicKey {
-    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<PublicKey, D::Error> {
-        if d.is_human_readable() {
-            d.deserialize_str(super::serde_util::FromStrVisitor::new(
-                "an ASCII hex string representing a public key",
-            ))
-        } else {
-            let visitor = super::serde_util::Tuple33Visitor::new(
-                "33 bytes compressed public key",
-                PublicKey::from_slice,
-            );
-            d.deserialize_tuple(constants::PUBLIC_KEY_SIZE, visitor)
-        }
-    }
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<PublicKey, D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Opaque data structure that holds a keypair consisting of a secret and a public key.
@@ -815,16 +815,16 @@ impl Keypair {
 
     /// Creates a [`Keypair`] directly from a Secp256k1 secret key.
     #[inline]
-    pub fn from_secret_key<C: Signing>(secp: &Secp256k1<C>, sk: &SecretKey) -> Keypair {
-        unsafe {
-            let mut kp = ffi::Keypair::new();
-            if ffi::secp256k1_keypair_create(secp.ctx.as_ptr(), &mut kp, sk.as_c_ptr()) == 1 {
-                Keypair(kp)
-            } else {
-                panic!("the provided secret key is invalid: it is corrupted or was not produced by Secp256k1 library")
-            }
-        }
-    }
+    pub fn from_secret_key<C: Signing>(secp: &Secp256k1<C>, sk: &SecretKey) -> Keypair { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Creates a [`Keypair`] directly from a secret key slice.
     ///
@@ -836,20 +836,20 @@ impl Keypair {
     pub fn from_seckey_slice<C: Signing>(
         secp: &Secp256k1<C>,
         data: &[u8],
-    ) -> Result<Keypair, Error> {
-        if data.is_empty() || data.len() != constants::SECRET_KEY_SIZE {
-            return Err(Error::InvalidSecretKey);
-        }
+    ) -> Result<Keypair, Error> { unreachable!() 
 
-        unsafe {
-            let mut kp = ffi::Keypair::new();
-            if ffi::secp256k1_keypair_create(secp.ctx.as_ptr(), &mut kp, data.as_c_ptr()) == 1 {
-                Ok(Keypair(kp))
-            } else {
-                Err(Error::InvalidSecretKey)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a [`Keypair`] directly from a secret key string.
     ///
@@ -857,14 +857,14 @@ impl Keypair {
     ///
     /// [`Error::InvalidSecretKey`] if corresponding public key for the provided secret key is not even.
     #[inline]
-    pub fn from_seckey_str<C: Signing>(secp: &Secp256k1<C>, s: &str) -> Result<Keypair, Error> {
-        let mut res = [0u8; constants::SECRET_KEY_SIZE];
-        match from_hex(s, &mut res) {
-            Ok(constants::SECRET_KEY_SIZE) =>
-                Keypair::from_seckey_slice(secp, &res[0..constants::SECRET_KEY_SIZE]),
-            _ => Err(Error::InvalidPublicKey),
-        }
-    }
+    pub fn from_seckey_str<C: Signing>(secp: &Secp256k1<C>, s: &str) -> Result<Keypair, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a [`Keypair`] directly from a secret key string and the global [`SECP256K1`] context.
     ///
@@ -873,9 +873,9 @@ impl Keypair {
     /// [`Error::InvalidSecretKey`] if corresponding public key for the provided secret key is not even.
     #[inline]
     #[cfg(feature = "global-context")]
-    pub fn from_seckey_str_global(s: &str) -> Result<Keypair, Error> {
-        Keypair::from_seckey_str(SECP256K1, s)
-    }
+    pub fn from_seckey_str_global(s: &str) -> Result<Keypair, Error> { unreachable!() 
+
+}
 
     /// Generates a new random secret key.
     /// # Examples
@@ -890,31 +890,31 @@ impl Keypair {
     /// ```
     #[inline]
     #[cfg(feature = "rand")]
-    pub fn new<R: rand::Rng + ?Sized, C: Signing>(secp: &Secp256k1<C>, rng: &mut R) -> Keypair {
-        let mut data = crate::random_32_bytes(rng);
-        unsafe {
-            let mut keypair = ffi::Keypair::new();
-            while ffi::secp256k1_keypair_create(secp.ctx.as_ptr(), &mut keypair, data.as_c_ptr())
-                == 0
-            {
-                data = crate::random_32_bytes(rng);
-            }
-            Keypair(keypair)
-        }
-    }
+    pub fn new<R: rand::Rng + ?Sized, C: Signing>(secp: &Secp256k1<C>, rng: &mut R) -> Keypair { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generates a new random secret key using the global [`SECP256K1`] context.
     #[inline]
     #[cfg(all(feature = "global-context", feature = "rand"))]
-    pub fn new_global<R: ::rand::Rng + ?Sized>(rng: &mut R) -> Keypair {
-        Keypair::new(SECP256K1, rng)
-    }
+    pub fn new_global<R: ::rand::Rng + ?Sized>(rng: &mut R) -> Keypair { unreachable!() 
+
+}
 
     /// Returns the secret bytes for this key pair.
     #[inline]
-    pub fn secret_bytes(&self) -> [u8; constants::SECRET_KEY_SIZE] {
-        *SecretKey::from_keypair(self).as_ref()
-    }
+    pub fn secret_bytes(&self) -> [u8; constants::SECRET_KEY_SIZE] { unreachable!() 
+
+}
 
     /// Tweaks a keypair by first converting the public key to an xonly key and tweaking it.
     ///
@@ -944,20 +944,20 @@ impl Keypair {
         mut self,
         secp: &Secp256k1<C>,
         tweak: &Scalar,
-    ) -> Result<Keypair, Error> {
-        unsafe {
-            let err = ffi::secp256k1_keypair_xonly_tweak_add(
-                secp.ctx.as_ptr(),
-                &mut self.0,
-                tweak.as_c_ptr(),
-            );
-            if err != 1 {
-                return Err(Error::InvalidTweak);
-            }
+    ) -> Result<Keypair, Error> { unreachable!() 
 
-            Ok(self)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the [`SecretKey`] for this [`Keypair`].
     ///
@@ -975,16 +975,16 @@ impl Keypair {
     ///
     /// This is equivalent to using [`XOnlyPublicKey::from_keypair`].
     #[inline]
-    pub fn x_only_public_key(&self) -> (XOnlyPublicKey, Parity) {
-        XOnlyPublicKey::from_keypair(self)
-    }
+    pub fn x_only_public_key(&self) -> (XOnlyPublicKey, Parity) { unreachable!() 
+
+}
 
     /// Constructs an schnorr signature for `msg` using the global [`SECP256K1`] context.
     #[inline]
     #[cfg(all(feature = "global-context", feature = "rand-std"))]
-    pub fn sign_schnorr(&self, msg: Message) -> schnorr::Signature {
-        SECP256K1.sign_schnorr(&msg, self)
-    }
+    pub fn sign_schnorr(&self, msg: Message) -> schnorr::Signature { unreachable!() 
+
+}
 
     /// Attempts to erase the secret within the underlying array.
     ///
@@ -1020,66 +1020,66 @@ impl str::FromStr for Keypair {
     type Err = Error;
 
     #[allow(unused_variables, unreachable_code)] // When built with no default features.
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        #[cfg(feature = "global-context")]
-        let ctx = SECP256K1;
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        #[cfg(all(not(feature = "global-context"), feature = "alloc"))]
-        let ctx = Secp256k1::signing_only();
 
-        #[cfg(not(any(feature = "global-context", feature = "alloc")))]
-        let ctx: Secp256k1<crate::SignOnlyPreallocated> = panic!("The previous implementation was panicking too, please enable the global-context feature of rust-secp256k1");
 
-        #[allow(clippy::needless_borrow)]
-        Keypair::from_seckey_str(&ctx, s)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl serde::Serialize for Keypair {
-    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        if s.is_human_readable() {
-            let mut buf = [0u8; constants::SECRET_KEY_SIZE * 2];
-            s.serialize_str(
-                crate::to_hex(&self.secret_bytes(), &mut buf)
-                    .expect("fixed-size hex serialization"),
-            )
-        } else {
-            let mut tuple = s.serialize_tuple(constants::SECRET_KEY_SIZE)?;
-            for byte in self.secret_bytes().iter() {
-                tuple.serialize_element(&byte)?;
-            }
-            tuple.end()
-        }
-    }
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 #[allow(unused_variables)] // For `data` under some feature combinations (the unconditional panic below).
 #[allow(unreachable_code)] // For `Keypair::from_seckey_slice` after unconditional panic.
 impl<'de> serde::Deserialize<'de> for Keypair {
-    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        if d.is_human_readable() {
-            d.deserialize_str(super::serde_util::FromStrVisitor::new(
-                "a hex string representing 32 byte Keypair",
-            ))
-        } else {
-            let visitor = super::serde_util::Tuple32Visitor::new("raw 32 bytes Keypair", |data| {
-                #[cfg(feature = "global-context")]
-                let ctx = SECP256K1;
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
 
-                #[cfg(all(not(feature = "global-context"), feature = "alloc"))]
-                let ctx = Secp256k1::signing_only();
 
-                #[cfg(not(any(feature = "global-context", feature = "alloc")))]
-                let ctx: Secp256k1<crate::SignOnlyPreallocated> = panic!("cannot deserialize key pair without a context (please enable either the global-context or alloc feature)");
 
-                #[allow(clippy::needless_borrow)]
-                Keypair::from_seckey_slice(&ctx, data)
-            });
-            d.deserialize_tuple(constants::SECRET_KEY_SIZE, visitor)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CPtr for Keypair {
@@ -1117,13 +1117,13 @@ pub struct XOnlyPublicKey(ffi::XOnlyPublicKey);
 impl_fast_comparisons!(XOnlyPublicKey);
 
 impl fmt::LowerHex for XOnlyPublicKey {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let ser = self.serialize();
-        for ch in &ser[..] {
-            write!(f, "{:02x}", *ch)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for XOnlyPublicKey {
@@ -1132,14 +1132,14 @@ impl fmt::Display for XOnlyPublicKey {
 
 impl str::FromStr for XOnlyPublicKey {
     type Err = Error;
-    fn from_str(s: &str) -> Result<XOnlyPublicKey, Error> {
-        let mut res = [0u8; constants::SCHNORR_PUBLIC_KEY_SIZE];
-        match from_hex(s, &mut res) {
-            Ok(constants::SCHNORR_PUBLIC_KEY_SIZE) =>
-                XOnlyPublicKey::from_slice(&res[0..constants::SCHNORR_PUBLIC_KEY_SIZE]),
-            _ => Err(Error::InvalidPublicKey),
-        }
-    }
+    fn from_str(s: &str) -> Result<XOnlyPublicKey, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl XOnlyPublicKey {
@@ -1158,23 +1158,23 @@ impl XOnlyPublicKey {
 
     /// Returns the [`XOnlyPublicKey`] (and it's [`Parity`]) for `keypair`.
     #[inline]
-    pub fn from_keypair(keypair: &Keypair) -> (XOnlyPublicKey, Parity) {
-        let mut pk_parity = 0;
-        unsafe {
-            let mut xonly_pk = ffi::XOnlyPublicKey::new();
-            let ret = ffi::secp256k1_keypair_xonly_pub(
-                ffi::secp256k1_context_no_precomp,
-                &mut xonly_pk,
-                &mut pk_parity,
-                keypair.as_c_ptr(),
-            );
-            debug_assert_eq!(ret, 1);
-            let parity =
-                Parity::from_i32(pk_parity).expect("should not panic, pk_parity is 0 or 1");
+    pub fn from_keypair(keypair: &Keypair) -> (XOnlyPublicKey, Parity) { unreachable!() 
 
-            (XOnlyPublicKey(xonly_pk), parity)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a schnorr public key directly from a slice.
     ///
@@ -1183,41 +1183,41 @@ impl XOnlyPublicKey {
     /// Returns [`Error::InvalidPublicKey`] if the length of the data slice is not 32 bytes or the
     /// slice does not represent a valid Secp256k1 point x coordinate.
     #[inline]
-    pub fn from_slice(data: &[u8]) -> Result<XOnlyPublicKey, Error> {
-        if data.is_empty() || data.len() != constants::SCHNORR_PUBLIC_KEY_SIZE {
-            return Err(Error::InvalidPublicKey);
-        }
+    pub fn from_slice(data: &[u8]) -> Result<XOnlyPublicKey, Error> { unreachable!() 
 
-        unsafe {
-            let mut pk = ffi::XOnlyPublicKey::new();
-            if ffi::secp256k1_xonly_pubkey_parse(
-                ffi::secp256k1_context_no_precomp,
-                &mut pk,
-                data.as_c_ptr(),
-            ) == 1
-            {
-                Ok(XOnlyPublicKey(pk))
-            } else {
-                Err(Error::InvalidPublicKey)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     /// Serializes the key as a byte-encoded x coordinate value (32 bytes).
-    pub fn serialize(&self) -> [u8; constants::SCHNORR_PUBLIC_KEY_SIZE] {
-        let mut ret = [0u8; constants::SCHNORR_PUBLIC_KEY_SIZE];
+    pub fn serialize(&self) -> [u8; constants::SCHNORR_PUBLIC_KEY_SIZE] { unreachable!() 
 
-        unsafe {
-            let err = ffi::secp256k1_xonly_pubkey_serialize(
-                ffi::secp256k1_context_no_precomp,
-                ret.as_mut_c_ptr(),
-                self.as_c_ptr(),
-            );
-            debug_assert_eq!(err, 1);
-        }
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tweaks an [`XOnlyPublicKey`] by adding the generator multiplied with the given tweak to it.
     ///
@@ -1249,34 +1249,34 @@ impl XOnlyPublicKey {
         mut self,
         secp: &Secp256k1<V>,
         tweak: &Scalar,
-    ) -> Result<(XOnlyPublicKey, Parity), Error> {
-        let mut pk_parity = 0;
-        unsafe {
-            let mut pubkey = ffi::PublicKey::new();
-            let mut err = ffi::secp256k1_xonly_pubkey_tweak_add(
-                secp.ctx.as_ptr(),
-                &mut pubkey,
-                self.as_c_ptr(),
-                tweak.as_c_ptr(),
-            );
-            if err != 1 {
-                return Err(Error::InvalidTweak);
-            }
+    ) -> Result<(XOnlyPublicKey, Parity), Error> { unreachable!() 
 
-            err = ffi::secp256k1_xonly_pubkey_from_pubkey(
-                secp.ctx.as_ptr(),
-                &mut self.0,
-                &mut pk_parity,
-                &pubkey,
-            );
-            if err == 0 {
-                return Err(Error::InvalidPublicKey);
-            }
 
-            let parity = Parity::from_i32(pk_parity)?;
-            Ok((self, parity))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Verifies that a tweak produced by [`XOnlyPublicKey::add_tweak`] was computed correctly.
     ///
@@ -1313,28 +1313,28 @@ impl XOnlyPublicKey {
         tweaked_key: &Self,
         tweaked_parity: Parity,
         tweak: Scalar,
-    ) -> bool {
-        let tweaked_ser = tweaked_key.serialize();
-        unsafe {
-            let err = ffi::secp256k1_xonly_pubkey_tweak_add_check(
-                secp.ctx.as_ptr(),
-                tweaked_ser.as_c_ptr(),
-                tweaked_parity.to_i32(),
-                &self.0,
-                tweak.as_c_ptr(),
-            );
+    ) -> bool { unreachable!() 
 
-            err == 1
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the [`PublicKey`] for this [`XOnlyPublicKey`].
     ///
     /// This is equivalent to using [`PublicKey::from_xonly_and_parity(self, parity)`].
     #[inline]
-    pub fn public_key(&self, parity: Parity) -> PublicKey {
-        PublicKey::from_x_only_public_key(*self, parity)
-    }
+    pub fn public_key(&self, parity: Parity) -> PublicKey { unreachable!() 
+
+}
 
     /// Checks that `sig` is a valid schnorr signature for `msg` using this public key.
     pub fn verify<C: Verification>(
@@ -1342,9 +1342,9 @@ impl XOnlyPublicKey {
         secp: &Secp256k1<C>,
         msg: &Message,
         sig: &schnorr::Signature,
-    ) -> Result<(), Error> {
-        secp.verify_schnorr(sig, msg, self)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// Represents the parity passed between FFI function calls.
@@ -1371,21 +1371,21 @@ impl Parity {
     ///
     /// The only allowed values are `0` meaning even parity and `1` meaning odd.
     /// Other values result in error being returned.
-    pub fn from_u8(parity: u8) -> Result<Parity, InvalidParityValue> {
-        Parity::from_i32(parity.into())
-    }
+    pub fn from_u8(parity: u8) -> Result<Parity, InvalidParityValue> { unreachable!() 
+
+}
 
     /// Constructs a [`Parity`] from a signed integer.
     ///
     /// The only allowed values are `0` meaning even parity and `1` meaning odd.
     /// Other values result in error being returned.
-    pub fn from_i32(parity: i32) -> Result<Parity, InvalidParityValue> {
-        match parity {
-            0 => Ok(Parity::Even),
-            1 => Ok(Parity::Odd),
-            _ => Err(InvalidParityValue(parity)),
-        }
-    }
+    pub fn from_i32(parity: i32) -> Result<Parity, InvalidParityValue> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// `Even` for `0`, `Odd` for `1`, error for anything else
@@ -1416,14 +1416,14 @@ impl From<Parity> for u8 {
 impl BitXor for Parity {
     type Output = Parity;
 
-    fn bitxor(self, rhs: Parity) -> Self::Output {
-        // This works because Parity has only two values (i.e. only 1 bit of information).
-        if self == rhs {
-            Parity::Even // 1^1==0 and 0^0==0
-        } else {
-            Parity::Odd // 1^0==1 and 0^1==1
-        }
-    }
+    fn bitxor(self, rhs: Parity) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Error returned when conversion from an integer to `Parity` fails.
@@ -1435,9 +1435,9 @@ impl BitXor for Parity {
 pub struct InvalidParityValue(i32);
 
 impl fmt::Display for InvalidParityValue {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "invalid value {} for Parity - must be 0 or 1", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1450,37 +1450,37 @@ impl From<InvalidParityValue> for Error {
 /// The parity is serialized as `u8` - `0` for even, `1` for odd.
 #[cfg(feature = "serde")]
 impl serde::Serialize for Parity {
-    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        s.serialize_u8(self.to_u8())
-    }
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 /// The parity is deserialized as `u8` - `0` for even, `1` for odd.
 #[cfg(feature = "serde")]
 impl<'de> serde::Deserialize<'de> for Parity {
-    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        struct Visitor;
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
 
-        impl<'de> serde::de::Visitor<'de> for Visitor {
-            type Value = Parity;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("8-bit integer (byte) with value 0 or 1")
-            }
 
-            fn visit_u8<E>(self, v: u8) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                use serde::de::Unexpected;
 
-                Parity::from_u8(v)
-                    .map_err(|_| E::invalid_value(Unexpected::Unsigned(v.into()), &"0 or 1"))
-            }
-        }
 
-        d.deserialize_u8(Visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CPtr for XOnlyPublicKey {
@@ -1497,53 +1497,53 @@ impl From<ffi::XOnlyPublicKey> for XOnlyPublicKey {
 }
 
 impl From<PublicKey> for XOnlyPublicKey {
-    fn from(src: PublicKey) -> XOnlyPublicKey {
-        unsafe {
-            let mut pk = ffi::XOnlyPublicKey::new();
-            assert_eq!(
-                1,
-                ffi::secp256k1_xonly_pubkey_from_pubkey(
-                    ffi::secp256k1_context_no_precomp,
-                    &mut pk,
-                    ptr::null_mut(),
-                    src.as_c_ptr(),
-                )
-            );
-            XOnlyPublicKey(pk)
-        }
-    }
+    fn from(src: PublicKey) -> XOnlyPublicKey { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl serde::Serialize for XOnlyPublicKey {
-    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        if s.is_human_readable() {
-            s.collect_str(self)
-        } else {
-            let mut tuple = s.serialize_tuple(constants::SCHNORR_PUBLIC_KEY_SIZE)?;
-            for byte in self.serialize().iter() {
-                tuple.serialize_element(&byte)?;
-            }
-            tuple.end()
-        }
-    }
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<'de> serde::Deserialize<'de> for XOnlyPublicKey {
-    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        if d.is_human_readable() {
-            d.deserialize_str(super::serde_util::FromStrVisitor::new(
-                "a hex string representing 32 byte schnorr public key",
-            ))
-        } else {
-            let visitor = super::serde_util::Tuple32Visitor::new(
-                "raw 32 bytes schnorr public key",
-                XOnlyPublicKey::from_slice,
-            );
-            d.deserialize_tuple(constants::SCHNORR_PUBLIC_KEY_SIZE, visitor)
-        }
-    }
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

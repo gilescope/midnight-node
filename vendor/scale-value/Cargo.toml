@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.81.0"
 name = "scale-value"
 version = "0.18.2"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 include = [
     "Cargo.toml",
     "src/**/*.rs",
@@ -60,7 +59,6 @@ serde = [
 
 [lib]
 name = "scale_value"
-path = "src/lib.rs"
 
 [dependencies.base58]
 version = "0.2.0"

@@ -234,13 +234,13 @@ where
 }
 
 impl<T> FramedRead2<T> {
-    
+    pub fn into_parts(self) -> (T, BytesMut) { unreachable!() 
 
+}
 
+    pub fn buffer(&self) -> &BytesMut { unreachable!() 
 
-    
-
-
+}
 }
 
 /// The parts obtained from (FramedRead::into_parts).

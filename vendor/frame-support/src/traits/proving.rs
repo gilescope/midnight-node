@@ -48,23 +48,23 @@ where
 	type Proof = binary_merkle_tree::MerkleProof<H::Out, Vec<u8>>;
 	type Hash = H::Out;
 
-	fn verify_proof(proof: Self::Proof, root: &Self::Hash) -> Result<Vec<u8>, DispatchError> {
-		if proof.root != *root {
-			return Err(TrieError::RootMismatch.into());
-		}
+	fn verify_proof(proof: Self::Proof, root: &Self::Hash) -> Result<Vec<u8>, DispatchError> { unreachable!() 
 
-		if binary_merkle_tree::verify_proof::<H, _, _>(
-			&proof.root,
-			proof.proof,
-			proof.number_of_leaves,
-			proof.leaf_index,
-			&proof.leaf,
-		) {
-			Ok(proof.leaf)
-		} else {
-			Err(TrieError::IncompleteProof.into())
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H: Hasher> ProofToHashes for BinaryMerkleTreeProver<H> {
@@ -73,10 +73,10 @@ impl<H: Hasher> ProofToHashes for BinaryMerkleTreeProver<H> {
 	// This base 2 merkle trie includes a `proof` field which is a `Vec<Hash>`.
 	// The length of this vector tells us the depth of the proof, and how many
 	// hashes we need to calculate.
-	fn proof_to_hashes(proof: &Self::Proof) -> Result<u32, DispatchError> {
-		let depth = proof.proof.len();
-		Ok(depth as u32)
-	}
+	fn proof_to_hashes(proof: &Self::Proof) -> Result<u32, DispatchError> { unreachable!() 
+
+
+}
 }
 
 /// Proof used by [`SixteenPatriciaMerkleTreeProver`] for [`VerifyExistenceProof`].
@@ -97,15 +97,15 @@ impl<H: Hasher> VerifyExistenceProof for SixteenPatriciaMerkleTreeProver<H> {
 	type Proof = SixteenPatriciaMerkleTreeExistenceProof;
 	type Hash = H::Out;
 
-	fn verify_proof(proof: Self::Proof, root: &Self::Hash) -> Result<Vec<u8>, DispatchError> {
-		sp_trie::verify_trie_proof::<sp_trie::LayoutV1<H>, _, _, _>(
-			&root,
-			&proof.proof,
-			[&(&proof.key, Some(&proof.value))],
-		)
-		.map_err(|err| TrieError::from(err).into())
-		.map(|_| proof.value)
-	}
+	fn verify_proof(proof: Self::Proof, root: &Self::Hash) -> Result<Vec<u8>, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<H: Hasher> ProofToHashes for SixteenPatriciaMerkleTreeProver<H> {
@@ -113,10 +113,10 @@ impl<H: Hasher> ProofToHashes for SixteenPatriciaMerkleTreeProver<H> {
 
 	// This base 16 trie uses a raw proof of `Vec<Vec<u8>`, where the length of the first `Vec`
 	// is the depth of the trie. We can use this to predict the number of hashes.
-	fn proof_to_hashes(proof: &Self::Proof) -> Result<u32, DispatchError> {
-		let depth = proof.proof.len();
-		Ok(depth as u32)
-	}
+	fn proof_to_hashes(proof: &Self::Proof) -> Result<u32, DispatchError> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

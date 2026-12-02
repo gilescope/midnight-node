@@ -122,12 +122,12 @@ impl IntoResettable<StyledStr> for Option<&'static str> {
 }
 
 impl IntoResettable<OsStr> for Option<&'static str> {
-    fn into_resettable(self) -> Resettable<OsStr> {
-        match self {
-            Some(s) => Resettable::Value(s.into()),
-            None => Resettable::Reset,
-        }
-    }
+    fn into_resettable(self) -> Resettable<OsStr> { unreachable!() 
+
+
+
+
+}
 }
 
 impl IntoResettable<Str> for Option<&'static str> {
@@ -152,9 +152,9 @@ impl IntoResettable<char> for char {
 }
 
 impl IntoResettable<usize> for usize {
-    fn into_resettable(self) -> Resettable<usize> {
-        Resettable::Value(self)
-    }
+    fn into_resettable(self) -> Resettable<usize> { unreachable!() 
+
+}
 }
 
 impl IntoResettable<ArgAction> for ArgAction {

@@ -30,13 +30,13 @@ where
     St::Ok: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TryFilter")
-            .field("stream", &self.stream)
-            .field("pending_fut", &self.pending_fut)
-            .field("pending_item", &self.pending_item)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<St, Fut, F> TryFilter<St, Fut, F>
@@ -56,9 +56,9 @@ where
     F: FnMut(&St::Ok) -> Fut,
     Fut: Future<Output = bool>,
 {
-    fn is_terminated(&self) -> bool {
-        self.pending_fut.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, Fut, F> Stream for TryFilter<St, Fut, F>

@@ -168,45 +168,45 @@ mod if_alloc {
     impl<T> Sink<T> for alloc::vec::Vec<T> {
         type Error = Never;
 
-        fn poll_ready(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
+        fn poll_ready(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-        fn start_send(self: Pin<&mut Self>, item: T) -> Result<(), Self::Error> {
-            // TODO: impl<T> Unpin for Vec<T> {}
-            unsafe { self.get_unchecked_mut() }.push(item);
-            Ok(())
-        }
+}
 
-        fn poll_flush(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
+        fn start_send(self: Pin<&mut Self>, item: T) -> Result<(), Self::Error> { unreachable!() 
 
-        fn poll_close(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
+
+
+}
+
+        fn poll_flush(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
+
+        fn poll_close(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
     }
 
     impl<T> Sink<T> for alloc::collections::VecDeque<T> {
         type Error = Never;
 
-        fn poll_ready(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
+        fn poll_ready(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-        fn start_send(self: Pin<&mut Self>, item: T) -> Result<(), Self::Error> {
-            // TODO: impl<T> Unpin for Vec<T> {}
-            unsafe { self.get_unchecked_mut() }.push_back(item);
-            Ok(())
-        }
+}
 
-        fn poll_flush(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
+        fn start_send(self: Pin<&mut Self>, item: T) -> Result<(), Self::Error> { unreachable!() 
 
-        fn poll_close(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
+
+
+}
+
+        fn poll_flush(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
+
+        fn poll_close(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
     }
 
     impl<S: ?Sized + Sink<Item> + Unpin, Item> Sink<Item> for alloc::boxed::Box<S> {
@@ -215,26 +215,26 @@ mod if_alloc {
         fn poll_ready(
             mut self: Pin<&mut Self>,
             cx: &mut Context<'_>,
-        ) -> Poll<Result<(), Self::Error>> {
-            Pin::new(&mut **self).poll_ready(cx)
-        }
+        ) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-        fn start_send(mut self: Pin<&mut Self>, item: Item) -> Result<(), Self::Error> {
-            Pin::new(&mut **self).start_send(item)
-        }
+}
+
+        fn start_send(mut self: Pin<&mut Self>, item: Item) -> Result<(), Self::Error> { unreachable!() 
+
+}
 
         fn poll_flush(
             mut self: Pin<&mut Self>,
             cx: &mut Context<'_>,
-        ) -> Poll<Result<(), Self::Error>> {
-            Pin::new(&mut **self).poll_flush(cx)
-        }
+        ) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
         fn poll_close(
             mut self: Pin<&mut Self>,
             cx: &mut Context<'_>,
-        ) -> Poll<Result<(), Self::Error>> {
-            Pin::new(&mut **self).poll_close(cx)
-        }
+        ) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
     }
 }

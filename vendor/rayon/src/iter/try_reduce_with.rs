@@ -2,8 +2,8 @@ use super::plumbing::*;
 use super::ParallelIterator;
 use super::Try;
 
-use std::ops::ControlFlow::{self};
-use std::sync::atomic::AtomicBool;
+use std::ops::ControlFlow::{self, Break, Continue};
+use std::sync::atomic::{AtomicBool, Ordering};
 
 pub(super) fn try_reduce_with<PI, R, T>(pi: PI, reduce_op: R) -> Option<T>
 where

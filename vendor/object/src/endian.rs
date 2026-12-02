@@ -28,9 +28,9 @@ pub trait Endian: Debug + Default + Clone + Copy + PartialEq + Eq + 'static {
 
     /// Return true for little endian byte order.
     #[inline]
-    fn is_little_endian(self) -> bool {
-        !self.is_big_endian()
-    }
+    fn is_little_endian(self) -> bool { unreachable!() 
+
+}
 
     /// Converts an unsigned 16 bit integer to native endian.
     #[inline]
@@ -214,63 +214,63 @@ pub trait Endian: Debug + Default + Clone + Copy + PartialEq + Eq + 'static {
 
     /// Converts an unaligned unsigned 16 bit integer from native endian.
     #[inline]
-    fn write_u16_bytes(self, n: u16) -> [u8; 2] {
-        if self.is_big_endian() {
-            u16::to_be_bytes(n)
-        } else {
-            u16::to_le_bytes(n)
-        }
-    }
+    fn write_u16_bytes(self, n: u16) -> [u8; 2] { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unaligned unsigned 32 bit integer from native endian.
     #[inline]
-    fn write_u32_bytes(self, n: u32) -> [u8; 4] {
-        if self.is_big_endian() {
-            u32::to_be_bytes(n)
-        } else {
-            u32::to_le_bytes(n)
-        }
-    }
+    fn write_u32_bytes(self, n: u32) -> [u8; 4] { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unaligned unsigned 64 bit integer from native endian.
     #[inline]
-    fn write_u64_bytes(self, n: u64) -> [u8; 8] {
-        if self.is_big_endian() {
-            u64::to_be_bytes(n)
-        } else {
-            u64::to_le_bytes(n)
-        }
-    }
+    fn write_u64_bytes(self, n: u64) -> [u8; 8] { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unaligned signed 16 bit integer from native endian.
     #[inline]
-    fn write_i16_bytes(self, n: i16) -> [u8; 2] {
-        if self.is_big_endian() {
-            i16::to_be_bytes(n)
-        } else {
-            i16::to_le_bytes(n)
-        }
-    }
+    fn write_i16_bytes(self, n: i16) -> [u8; 2] { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unaligned signed 32 bit integer from native endian.
     #[inline]
-    fn write_i32_bytes(self, n: i32) -> [u8; 4] {
-        if self.is_big_endian() {
-            i32::to_be_bytes(n)
-        } else {
-            i32::to_le_bytes(n)
-        }
-    }
+    fn write_i32_bytes(self, n: i32) -> [u8; 4] { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unaligned signed 64 bit integer from native endian.
     #[inline]
-    fn write_i64_bytes(self, n: i64) -> [u8; 8] {
-        if self.is_big_endian() {
-            i64::to_be_bytes(n)
-        } else {
-            i64::to_le_bytes(n)
-        }
-    }
+    fn write_i64_bytes(self, n: i64) -> [u8; 8] { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An endianness that is selectable at run-time.
@@ -626,9 +626,9 @@ impl<E: Endian> U16Bytes<E> {
     }
 
     /// Construct a new value given a native endian value.
-    pub fn new(e: E, n: u16) -> Self {
-        Self(e.write_u16_bytes(n), PhantomData)
-    }
+    pub fn new(e: E, n: u16) -> Self { unreachable!() 
+
+}
 
     /// Return the value as a native endian value.
     pub fn get(self, e: E) -> u16 {
@@ -653,9 +653,9 @@ impl<E: Endian> U32Bytes<E> {
     }
 
     /// Construct a new value given a native endian value.
-    pub fn new(e: E, n: u32) -> Self {
-        Self(e.write_u32_bytes(n), PhantomData)
-    }
+    pub fn new(e: E, n: u32) -> Self { unreachable!() 
+
+}
 
     /// Return the value as a native endian value.
     pub fn get(self, e: E) -> u32 {
@@ -680,9 +680,9 @@ impl<E: Endian> U64Bytes<E> {
     }
 
     /// Construct a new value given a native endian value.
-    pub fn new(e: E, n: u64) -> Self {
-        Self(e.write_u64_bytes(n), PhantomData)
-    }
+    pub fn new(e: E, n: u64) -> Self { unreachable!() 
+
+}
 
     /// Return the value as a native endian value.
     pub fn get(self, e: E) -> u64 {
@@ -707,9 +707,9 @@ impl<E: Endian> I16Bytes<E> {
     }
 
     /// Construct a new value given a native endian value.
-    pub fn new(e: E, n: i16) -> Self {
-        Self(e.write_i16_bytes(n), PhantomData)
-    }
+    pub fn new(e: E, n: i16) -> Self { unreachable!() 
+
+}
 
     /// Return the value as a native endian value.
     pub fn get(self, e: E) -> i16 {
@@ -734,9 +734,9 @@ impl<E: Endian> I32Bytes<E> {
     }
 
     /// Construct a new value given a native endian value.
-    pub fn new(e: E, n: i32) -> Self {
-        Self(e.write_i32_bytes(n), PhantomData)
-    }
+    pub fn new(e: E, n: i32) -> Self { unreachable!() 
+
+}
 
     /// Return the value as a native endian value.
     pub fn get(self, e: E) -> i32 {
@@ -761,9 +761,9 @@ impl<E: Endian> I64Bytes<E> {
     }
 
     /// Construct a new value given a native endian value.
-    pub fn new(e: E, n: i64) -> Self {
-        Self(e.write_i64_bytes(n), PhantomData)
-    }
+    pub fn new(e: E, n: i64) -> Self { unreachable!() 
+
+}
 
     /// Return the value as a native endian value.
     pub fn get(self, e: E) -> i64 {

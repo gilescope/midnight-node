@@ -114,13 +114,13 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Residue<MOD, LIMBS> {
     /// Returns a `CtOption` that is `None` if the provided modulus is not odd; this is a safer version of [`new`][`Residue::new`], which can panic.
     // TODO: remove this method when we can use `generic_const_exprs.` to ensure the modulus is
     // always valid.
-    pub fn new_checked(integer: &Uint<LIMBS>) -> CtOption<Self> {
-        // A valid modulus must be odd.
-        CtOption::new(
-            Self::generate_residue(integer),
-            MOD::MODULUS.ct_is_odd().into(),
-        )
-    }
+    pub fn new_checked(integer: &Uint<LIMBS>) -> CtOption<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Retrieves the integer currently encoded in this `Residue`, guaranteed to be reduced.
     pub const fn retrieve(&self) -> Uint<LIMBS> {
@@ -137,9 +137,9 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Residue<MOD, LIMBS> {
     }
 
     /// Mutably access the `Residue` value in Montgomery form.
-    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> {
-        &mut self.montgomery_form
-    }
+    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> { unreachable!() 
+
+}
 
     /// Create a `Residue` from a value in Montgomery form.
     pub const fn from_montgomery(integer: Uint<LIMBS>) -> Self {
@@ -159,39 +159,39 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Residue<MOD, LIMBS> {
     /// - if `x` is even, returns `x / 2`,
     /// - if `x` is odd, returns `(x + p) / 2`
     ///   (since the modulus `p` in Montgomery form is always odd, this divides entirely).
-    pub fn div_by_2(&self) -> Self {
-        Self {
-            montgomery_form: div_by_2(&self.montgomery_form, &MOD::MODULUS),
-            phantom: PhantomData,
-        }
-    }
+    pub fn div_by_2(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS> + Copy, const LIMBS: usize> ConditionallySelectable
     for Residue<MOD, LIMBS>
 {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Residue {
-            montgomery_form: Uint::conditional_select(
-                &a.montgomery_form,
-                &b.montgomery_form,
-                choice,
-            ),
-            phantom: PhantomData,
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> ConstantTimeEq for Residue<MOD, LIMBS> {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        ConstantTimeEq::ct_eq(&self.montgomery_form, &other.montgomery_form)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Default for Residue<MOD, LIMBS> {
-    fn default() -> Self {
-        Self::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Zero for Residue<MOD, LIMBS> {
@@ -204,16 +204,16 @@ where
     MOD: ResidueParams<LIMBS>,
 {
     #[inline]
-    fn random(rng: &mut impl CryptoRngCore) -> Self {
-        Self::new(&Uint::random_mod(rng, &NonZero::from_uint(MOD::MODULUS)))
-    }
+    fn random(rng: &mut impl CryptoRngCore) -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Retrieve for Residue<MOD, LIMBS> {
     type Output = Uint<LIMBS>;
-    fn retrieve(&self) -> Self::Output {
-        self.retrieve()
-    }
+    fn retrieve(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -225,18 +225,18 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Uint::<LIMBS>::deserialize(deserializer).and_then(|montgomery_form| {
-            if Uint::ct_lt(&montgomery_form, &MOD::MODULUS).into() {
-                Ok(Self {
-                    montgomery_form,
-                    phantom: PhantomData,
-                })
-            } else {
-                Err(D::Error::custom("montgomery form must be reduced"))
-            }
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -248,7 +248,7 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.montgomery_form.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }

@@ -37,37 +37,37 @@ pub struct StepRng {
 impl StepRng {
     /// Create a `StepRng`, yielding an arithmetic sequence starting with
     /// `initial` and incremented by `increment` each time.
-    pub fn new(initial: u64, increment: u64) -> Self {
-        StepRng {
-            v: initial,
-            a: increment,
-        }
-    }
+    pub fn new(initial: u64, increment: u64) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl RngCore for StepRng {
     #[inline]
-    fn next_u32(&mut self) -> u32 {
-        self.next_u64() as u32
-    }
+    fn next_u32(&mut self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn next_u64(&mut self) -> u64 {
-        let result = self.v;
-        self.v = self.v.wrapping_add(self.a);
-        result
-    }
+    fn next_u64(&mut self) -> u64 { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn fill_bytes(&mut self, dest: &mut [u8]) {
-        impls::fill_bytes_via_next(self, dest);
-    }
+    fn fill_bytes(&mut self, dest: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), Error> {
-        self.fill_bytes(dest);
-        Ok(())
-    }
+    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

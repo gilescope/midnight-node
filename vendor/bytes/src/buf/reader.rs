@@ -30,16 +30,16 @@ impl<B: Buf> Reader<B> {
     ///
     /// assert_eq!(b"hello world", buf.get_ref());
     /// ```
-    pub fn get_ref(&self) -> &B {
-        &self.buf
-    }
+    pub fn get_ref(&self) -> &B { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the underlying `Buf`.
     ///
     /// It is inadvisable to directly read from the underlying `Buf`.
-    pub fn get_mut(&mut self) -> &mut B {
-        &mut self.buf
-    }
+    pub fn get_mut(&mut self) -> &mut B { unreachable!() 
+
+}
 
     /// Consumes this `Reader`, returning the underlying value.
     ///
@@ -57,9 +57,9 @@ impl<B: Buf> Reader<B> {
     /// let buf = buf.into_inner();
     /// assert_eq!(0, buf.remaining());
     /// ```
-    pub fn into_inner(self) -> B {
-        self.buf
-    }
+    pub fn into_inner(self) -> B { unreachable!() 
+
+}
 }
 
 impl<B: Buf + Sized> io::Read for Reader<B> {
@@ -72,10 +72,10 @@ impl<B: Buf + Sized> io::Read for Reader<B> {
 }
 
 impl<B: Buf + Sized> io::BufRead for Reader<B> {
-    fn fill_buf(&mut self) -> io::Result<&[u8]> {
-        Ok(self.buf.chunk())
-    }
-    fn consume(&mut self, amt: usize) {
-        self.buf.advance(amt)
-    }
+    fn fill_buf(&mut self) -> io::Result<&[u8]> { unreachable!() 
+
+}
+    fn consume(&mut self, amt: usize) { unreachable!() 
+
+}
 }

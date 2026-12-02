@@ -62,19 +62,19 @@ impl Era {
 	/// If using `Era` in the context of `FRAME` runtime, make sure that `period`
 	/// does not exceed `BlockHashCount` parameter passed to `system` module, since that
 	/// prunes old blocks and renders transactions immediately invalid.
-	pub fn mortal(period: u64, current: u64) -> Self {
-		let period = period.checked_next_power_of_two().unwrap_or(1 << 16).clamp(4, 1 << 16);
-		let phase = current % period;
-		let quantize_factor = (period >> 12).max(1);
-		let quantized_phase = phase / quantize_factor * quantize_factor;
+	pub fn mortal(period: u64, current: u64) -> Self { unreachable!() 
 
-		Self::Mortal(period, quantized_phase)
-	}
+
+
+
+
+
+}
 
 	/// Create an "immortal" transaction.
-	pub fn immortal() -> Self {
-		Self::Immortal
-	}
+	pub fn immortal() -> Self { unreachable!() 
+
+}
 
 	/// `true` if this is an immortal transaction.
 	pub fn is_immortal(&self) -> bool {

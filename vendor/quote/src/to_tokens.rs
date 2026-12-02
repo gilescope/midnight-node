@@ -100,15 +100,15 @@ impl<T: ?Sized + ToTokens> ToTokens for Box<T> {
 }
 
 impl<T: ?Sized + ToTokens> ToTokens for Rc<T> {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        (**self).to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + ToTokens> ToTokens for Arc<T> {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        (**self).to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl<T: ToTokens> ToTokens for Option<T> {
@@ -132,15 +132,15 @@ impl ToTokens for String {
 }
 
 impl ToTokens for i8 {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        tokens.append(Literal::i8_suffixed(*self));
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl ToTokens for i16 {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        tokens.append(Literal::i16_suffixed(*self));
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl ToTokens for i32 {
@@ -156,15 +156,15 @@ impl ToTokens for i64 {
 }
 
 impl ToTokens for i128 {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        tokens.append(Literal::i128_suffixed(*self));
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl ToTokens for isize {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        tokens.append(Literal::isize_suffixed(*self));
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl ToTokens for u8 {
@@ -192,9 +192,9 @@ impl ToTokens for u64 {
 }
 
 impl ToTokens for u128 {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        tokens.append(Literal::u128_suffixed(*self));
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl ToTokens for usize {
@@ -229,15 +229,15 @@ impl ToTokens for bool {
 }
 
 impl ToTokens for CStr {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        tokens.append(Literal::c_string(self));
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl ToTokens for CString {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        tokens.append(Literal::c_string(self));
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl ToTokens for Group {

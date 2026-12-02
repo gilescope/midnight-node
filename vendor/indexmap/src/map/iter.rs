@@ -22,9 +22,9 @@ impl<'a, K, V, S> IntoIterator for &'a mut IndexMap<K, V, S> {
     type Item = (&'a K, &'a mut V);
     type IntoIter = IterMut<'a, K, V>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<K, V, S> IntoIterator for IndexMap<K, V, S> {
@@ -52,9 +52,9 @@ impl<'a, K, V> Iter<'a, K, V> {
     }
 
     /// Returns a slice of the remaining entries in the iterator.
-    pub fn as_slice(&self) -> &'a Slice<K, V> {
-        Slice::from_slice(self.iter.as_slice())
-    }
+    pub fn as_slice(&self) -> &'a Slice<K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> Iterator for Iter<'a, K, V> {
@@ -68,32 +68,32 @@ impl<K, V> DoubleEndedIterator for Iter<'_, K, V> {
 }
 
 impl<K, V> ExactSizeIterator for Iter<'_, K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for Iter<'_, K, V> {}
 
 // FIXME(#26925) Remove in favor of `#[derive(Clone)]`
 impl<K, V> Clone for Iter<'_, K, V> {
-    fn clone(&self) -> Self {
-        Iter {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K: fmt::Debug, V: fmt::Debug> fmt::Debug for Iter<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V> Default for Iter<'_, K, V> {
-    fn default() -> Self {
-        Self { iter: [].iter() }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A mutable iterator over the entries of an [`IndexMap`].
@@ -112,16 +112,16 @@ impl<'a, K, V> IterMut<'a, K, V> {
     }
 
     /// Returns a slice of the remaining entries in the iterator.
-    pub fn as_slice(&self) -> &Slice<K, V> {
-        Slice::from_slice(self.iter.as_slice())
-    }
+    pub fn as_slice(&self) -> &Slice<K, V> { unreachable!() 
+
+}
 
     /// Returns a mutable slice of the remaining entries in the iterator.
     ///
     /// To avoid creating `&mut` references that alias, this is forced to consume the iterator.
-    pub fn into_slice(self) -> &'a mut Slice<K, V> {
-        Slice::from_mut_slice(self.iter.into_slice())
-    }
+    pub fn into_slice(self) -> &'a mut Slice<K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> Iterator for IterMut<'a, K, V> {
@@ -135,26 +135,26 @@ impl<K, V> DoubleEndedIterator for IterMut<'_, K, V> {
 }
 
 impl<K, V> ExactSizeIterator for IterMut<'_, K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for IterMut<'_, K, V> {}
 
 impl<K: fmt::Debug, V: fmt::Debug> fmt::Debug for IterMut<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let iter = self.iter.as_slice().iter().map(Bucket::refs);
-        f.debug_list().entries(iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<K, V> Default for IterMut<'_, K, V> {
-    fn default() -> Self {
-        Self {
-            iter: [].iter_mut(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// A mutable iterator over the entries of an [`IndexMap`].
@@ -173,16 +173,16 @@ impl<'a, K, V> IterMut2<'a, K, V> {
     }
 
     /// Returns a slice of the remaining entries in the iterator.
-    pub fn as_slice(&self) -> &Slice<K, V> {
-        Slice::from_slice(self.iter.as_slice())
-    }
+    pub fn as_slice(&self) -> &Slice<K, V> { unreachable!() 
+
+}
 
     /// Returns a mutable slice of the remaining entries in the iterator.
     ///
     /// To avoid creating `&mut` references that alias, this is forced to consume the iterator.
-    pub fn into_slice(self) -> &'a mut Slice<K, V> {
-        Slice::from_mut_slice(self.iter.into_slice())
-    }
+    pub fn into_slice(self) -> &'a mut Slice<K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> Iterator for IterMut2<'a, K, V> {
@@ -196,26 +196,26 @@ impl<K, V> DoubleEndedIterator for IterMut2<'_, K, V> {
 }
 
 impl<K, V> ExactSizeIterator for IterMut2<'_, K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for IterMut2<'_, K, V> {}
 
 impl<K: fmt::Debug, V: fmt::Debug> fmt::Debug for IterMut2<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let iter = self.iter.as_slice().iter().map(Bucket::refs);
-        f.debug_list().entries(iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<K, V> Default for IterMut2<'_, K, V> {
-    fn default() -> Self {
-        Self {
-            iter: [].iter_mut(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// An owning iterator over the entries of an [`IndexMap`].
@@ -235,14 +235,14 @@ impl<K, V> IntoIter<K, V> {
     }
 
     /// Returns a slice of the remaining entries in the iterator.
-    pub fn as_slice(&self) -> &Slice<K, V> {
-        Slice::from_slice(self.iter.as_slice())
-    }
+    pub fn as_slice(&self) -> &Slice<K, V> { unreachable!() 
+
+}
 
     /// Returns a mutable slice of the remaining entries in the iterator.
-    pub fn as_mut_slice(&mut self) -> &mut Slice<K, V> {
-        Slice::from_mut_slice(self.iter.as_mut_slice())
-    }
+    pub fn as_mut_slice(&mut self) -> &mut Slice<K, V> { unreachable!() 
+
+}
 }
 
 impl<K, V> Iterator for IntoIter<K, V> {
@@ -256,26 +256,26 @@ impl<K, V> DoubleEndedIterator for IntoIter<K, V> {
 }
 
 impl<K, V> ExactSizeIterator for IntoIter<K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for IntoIter<K, V> {}
 
 impl<K: fmt::Debug, V: fmt::Debug> fmt::Debug for IntoIter<K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let iter = self.iter.as_slice().iter().map(Bucket::refs);
-        f.debug_list().entries(iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<K, V> Default for IntoIter<K, V> {
-    fn default() -> Self {
-        Self {
-            iter: Vec::new().into_iter(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// A draining iterator over the entries of an [`IndexMap`].
@@ -287,14 +287,14 @@ pub struct Drain<'a, K, V> {
 }
 
 impl<'a, K, V> Drain<'a, K, V> {
-    pub(super) fn new(iter: vec::Drain<'a, Bucket<K, V>>) -> Self {
-        Self { iter }
-    }
+    pub(super) fn new(iter: vec::Drain<'a, Bucket<K, V>>) -> Self { unreachable!() 
+
+}
 
     /// Returns a slice of the remaining entries in the iterator.
-    pub fn as_slice(&self) -> &Slice<K, V> {
-        Slice::from_slice(self.iter.as_slice())
-    }
+    pub fn as_slice(&self) -> &Slice<K, V> { unreachable!() 
+
+}
 }
 
 impl<K, V> Iterator for Drain<'_, K, V> {
@@ -308,18 +308,18 @@ impl<K, V> DoubleEndedIterator for Drain<'_, K, V> {
 }
 
 impl<K, V> ExactSizeIterator for Drain<'_, K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for Drain<'_, K, V> {}
 
 impl<K: fmt::Debug, V: fmt::Debug> fmt::Debug for Drain<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let iter = self.iter.as_slice().iter().map(Bucket::refs);
-        f.debug_list().entries(iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 /// An iterator over the keys of an [`IndexMap`].
@@ -349,32 +349,32 @@ impl<K, V> DoubleEndedIterator for Keys<'_, K, V> {
 }
 
 impl<K, V> ExactSizeIterator for Keys<'_, K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for Keys<'_, K, V> {}
 
 // FIXME(#26925) Remove in favor of `#[derive(Clone)]`
 impl<K, V> Clone for Keys<'_, K, V> {
-    fn clone(&self) -> Self {
-        Keys {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K: fmt::Debug, V> fmt::Debug for Keys<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V> Default for Keys<'_, K, V> {
-    fn default() -> Self {
-        Self { iter: [].iter() }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Access [`IndexMap`] keys at indexed positions.
@@ -439,9 +439,9 @@ impl<K, V> Index<usize> for Keys<'_, K, V> {
     /// Returns a reference to the key at the supplied `index`.
     ///
     /// ***Panics*** if `index` is out of bounds.
-    fn index(&self, index: usize) -> &K {
-        &self.iter.as_slice()[index].key
-    }
+    fn index(&self, index: usize) -> &K { unreachable!() 
+
+}
 }
 
 /// An owning iterator over the keys of an [`IndexMap`].
@@ -456,39 +456,39 @@ pub struct IntoKeys<K, V> {
 }
 
 impl<K, V> IntoKeys<K, V> {
-    pub(super) fn new(entries: Vec<Bucket<K, V>>) -> Self {
-        // The original values will be dropped here.
-        // The hash doesn't matter, but "copying" it in-place is free.
-        let entries = entries
-            .into_iter()
-            .map(|Bucket { hash, key, .. }| Bucket {
-                hash,
-                key,
-                value: MaybeUninit::uninit(),
-            })
-            .collect::<Vec<_>>();
-        Self {
-            iter: entries.into_iter(),
-        }
-    }
+    pub(super) fn new(entries: Vec<Bucket<K, V>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K: Clone, V> Clone for IntoKeys<K, V> {
-    fn clone(&self) -> Self {
-        let entries = self
-            .iter
-            .as_slice()
-            .iter()
-            .map(|Bucket { key, .. }| Bucket {
-                hash: HashValue(0),
-                key: key.clone(),
-                value: MaybeUninit::uninit(),
-            })
-            .collect::<Vec<_>>();
-        Self {
-            iter: entries.into_iter(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> Iterator for IntoKeys<K, V> {
@@ -502,26 +502,26 @@ impl<K, V> DoubleEndedIterator for IntoKeys<K, V> {
 }
 
 impl<K, V> ExactSizeIterator for IntoKeys<K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for IntoKeys<K, V> {}
 
 impl<K: fmt::Debug, V> fmt::Debug for IntoKeys<K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let iter = self.iter.as_slice().iter().map(Bucket::key_ref);
-        f.debug_list().entries(iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<K, V> Default for IntoKeys<K, V> {
-    fn default() -> Self {
-        Self {
-            iter: Vec::new().into_iter(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over the values of an [`IndexMap`].
@@ -533,11 +533,11 @@ pub struct Values<'a, K, V> {
 }
 
 impl<'a, K, V> Values<'a, K, V> {
-    pub(super) fn new(entries: &'a [Bucket<K, V>]) -> Self {
-        Self {
-            iter: entries.iter(),
-        }
-    }
+    pub(super) fn new(entries: &'a [Bucket<K, V>]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, K, V> Iterator for Values<'a, K, V> {
@@ -551,32 +551,32 @@ impl<K, V> DoubleEndedIterator for Values<'_, K, V> {
 }
 
 impl<K, V> ExactSizeIterator for Values<'_, K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for Values<'_, K, V> {}
 
 // FIXME(#26925) Remove in favor of `#[derive(Clone)]`
 impl<K, V> Clone for Values<'_, K, V> {
-    fn clone(&self) -> Self {
-        Values {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V: fmt::Debug> fmt::Debug for Values<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V> Default for Values<'_, K, V> {
-    fn default() -> Self {
-        Self { iter: [].iter() }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A mutable iterator over the values of an [`IndexMap`].
@@ -606,26 +606,26 @@ impl<K, V> DoubleEndedIterator for ValuesMut<'_, K, V> {
 }
 
 impl<K, V> ExactSizeIterator for ValuesMut<'_, K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for ValuesMut<'_, K, V> {}
 
 impl<K, V: fmt::Debug> fmt::Debug for ValuesMut<'_, K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let iter = self.iter.as_slice().iter().map(Bucket::value_ref);
-        f.debug_list().entries(iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<K, V> Default for ValuesMut<'_, K, V> {
-    fn default() -> Self {
-        Self {
-            iter: [].iter_mut(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// An owning iterator over the values of an [`IndexMap`].
@@ -658,21 +658,21 @@ impl<K, V> IntoValues<K, V> {
 }
 
 impl<K, V: Clone> Clone for IntoValues<K, V> {
-    fn clone(&self) -> Self {
-        let entries = self
-            .iter
-            .as_slice()
-            .iter()
-            .map(|Bucket { value, .. }| Bucket {
-                hash: HashValue(0),
-                key: MaybeUninit::uninit(),
-                value: value.clone(),
-            })
-            .collect::<Vec<_>>();
-        Self {
-            iter: entries.into_iter(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> Iterator for IntoValues<K, V> {
@@ -686,26 +686,26 @@ impl<K, V> DoubleEndedIterator for IntoValues<K, V> {
 }
 
 impl<K, V> ExactSizeIterator for IntoValues<K, V> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> FusedIterator for IntoValues<K, V> {}
 
 impl<K, V: fmt::Debug> fmt::Debug for IntoValues<K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let iter = self.iter.as_slice().iter().map(Bucket::value_ref);
-        f.debug_list().entries(iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<K, V> Default for IntoValues<K, V> {
-    fn default() -> Self {
-        Self {
-            iter: Vec::new().into_iter(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// A splicing iterator for `IndexMap`.
@@ -734,15 +734,15 @@ where
     pub(super) fn new<R>(map: &'a mut IndexMap<K, V, S>, range: R, replace_with: I) -> Self
     where
         R: RangeBounds<usize>,
-    {
-        let (tail, drain) = map.core.split_splice(range);
-        Self {
-            map,
-            tail,
-            drain,
-            replace_with,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<I, K, V, S> Drop for Splice<'_, I, K, V, S>
@@ -751,28 +751,28 @@ where
     K: Hash + Eq,
     S: BuildHasher,
 {
-    fn drop(&mut self) {
-        // Finish draining unconsumed items. We don't strictly *have* to do this
-        // manually, since we already split it into separate memory, but it will
-        // match the drop order of `vec::Splice` items this way.
-        let _ = self.drain.nth(usize::MAX);
+    fn drop(&mut self) { unreachable!() 
 
-        // Now insert all the new items. If a key matches an existing entry, it
-        // keeps the original position and only replaces the value, like `insert`.
-        while let Some((key, value)) = self.replace_with.next() {
-            // Since the tail is disjoint, we can try to update it first,
-            // or else insert (update or append) the primary map.
-            let hash = self.map.hash(&key);
-            if let Some(i) = self.tail.get_index_of(hash, &key) {
-                self.tail.as_entries_mut()[i].value = value;
-            } else {
-                self.map.core.insert_full(hash, key, value);
-            }
-        }
 
-        // Finally, re-append the tail
-        self.map.core.append_unchecked(&mut self.tail);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, K, V, S> Iterator for Splice<'_, I, K, V, S>
@@ -783,13 +783,13 @@ where
 {
     type Item = (K, V);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.drain.next().map(Bucket::key_value)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.drain.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<I, K, V, S> DoubleEndedIterator for Splice<'_, I, K, V, S>
@@ -798,9 +798,9 @@ where
     K: Hash + Eq,
     S: BuildHasher,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.drain.next_back().map(Bucket::key_value)
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<I, K, V, S> ExactSizeIterator for Splice<'_, I, K, V, S>
@@ -809,9 +809,9 @@ where
     K: Hash + Eq,
     S: BuildHasher,
 {
-    fn len(&self) -> usize {
-        self.drain.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<I, K, V, S> FusedIterator for Splice<'_, I, K, V, S>
@@ -829,13 +829,13 @@ where
     V: fmt::Debug,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Follow `vec::Splice` in only printing the drain and replacement
-        f.debug_struct("Splice")
-            .field("drain", &self.drain)
-            .field("replace_with", &self.replace_with)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An extracting iterator for `IndexMap`.
@@ -853,12 +853,12 @@ impl<K, V, F> ExtractIf<'_, K, V, F> {
     where
         R: RangeBounds<usize>,
         F: FnMut(&K, &mut V) -> bool,
-    {
-        ExtractIf {
-            inner: core.extract(range),
-            pred,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, V, F> Iterator for ExtractIf<'_, K, V, F>
@@ -867,18 +867,18 @@ where
 {
     type Item = (K, V);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner
-            .extract_if(|bucket| {
-                let (key, value) = bucket.ref_mut();
-                (self.pred)(key, value)
-            })
-            .map(Bucket::key_value)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, Some(self.inner.remaining()))
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K, V, F> FusedIterator for ExtractIf<'_, K, V, F> where F: FnMut(&K, &mut V) -> bool {}
@@ -888,7 +888,7 @@ where
     K: fmt::Debug,
     V: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ExtractIf").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

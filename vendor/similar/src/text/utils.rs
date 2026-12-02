@@ -4,13 +4,13 @@ use std::hash::Hash;
 use super::DiffableStrRef;
 
 // quick and dirty way to get an upper sequence ratio.
-pub fn upper_seq_ratio<T: PartialEq>(seq1: &[T], seq2: &[T]) -> f32 {
-    let n = seq1.len() + seq2.len();
-    if n == 0 {
-        1.0
-    } else {
-        2.0 * seq1.len().min(seq2.len()) as f32 / n as f32
-    }
+pub fn upper_seq_ratio<T: PartialEq>(seq1: &[T], seq2: &[T]) -> f32 { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Internal utility to calculate an upper bound for a ratio for

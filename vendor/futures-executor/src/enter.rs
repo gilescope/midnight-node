@@ -23,9 +23,9 @@ impl fmt::Debug for EnterError {
 }
 
 impl fmt::Display for EnterError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "an execution scope has already been entered")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for EnterError {}
@@ -65,9 +65,9 @@ pub fn enter() -> Result<Enter, EnterError> {
 }
 
 impl fmt::Debug for Enter {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Enter").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Drop for Enter {

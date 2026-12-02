@@ -90,12 +90,8 @@ version = ">=16, <=20"
 optional = true
 
 [dependencies.regex]
-version = "1.8.1"
-features = [
-    "std",
-    "unicode-bool",
-]
-default-features = false
+version = "0.1.9"
+package = "regex-lite"
 
 [dependencies.syn]
 version = "2"

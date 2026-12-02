@@ -584,19 +584,19 @@ pub struct EnumDeprecationInfo<T: Form = MetaForm>(pub BTreeMap<u8, VariantDepre
 
 impl<T: Form> EnumDeprecationInfo<T> {
 	/// Construct an instance in which nothing is marked for deprecation.
-	pub fn nothing_deprecated() -> Self {
-		Self(BTreeMap::new())
-	}
+	pub fn nothing_deprecated() -> Self { unreachable!() 
+
+}
 
 	/// Are any variants deprecated?
-	pub fn has_deprecated_variants(&self) -> bool {
-		!self.0.is_empty()
-	}
+	pub fn has_deprecated_variants(&self) -> bool { unreachable!() 
+
+}
 
 	/// Is a specific variant deprecated?
-	pub fn is_variant_deprecated(&self, variant_index: u8) -> bool {
-		self.0.contains_key(&variant_index)
-	}
+	pub fn is_variant_deprecated(&self, variant_index: u8) -> bool { unreachable!() 
+
+}
 }
 
 impl IntoPortable for EnumDeprecationInfo {

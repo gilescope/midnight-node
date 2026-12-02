@@ -154,14 +154,14 @@ impl ParseQuote for Attribute {
 }
 
 impl<T: Parse, P: Parse> ParseQuote for Punctuated<T, P> {
-    fn parse(input: ParseStream) -> Result<Self> {
-        Self::parse_terminated(input)
-    }
+    fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "full")]
 impl ParseQuote for Vec<Stmt> {
-    fn parse(input: ParseStream) -> Result<Self> {
-        Block::parse_within(input)
-    }
+    fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+}
 }

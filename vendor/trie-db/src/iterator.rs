@@ -525,30 +525,30 @@ impl<L: TrieLayout> TrieDBRawIterator<L> {
 	/// Fetches the previous trie item.
 	///
 	/// Must be called with the same `db` as when the iterator was created.
-	pub fn prev_item(&mut self, db: &TrieDB<L>) -> Option<TrieItem<TrieHash<L>, CError<L>>> {
-		while let Some(raw_item) = self.next_raw_item(db, false) {
-			let (key, maybe_extra_nibble, value) = match Self::extract_key_from_raw_item(raw_item) {
-				Some(Ok(k)) => k,
-				Some(Err(err)) => return Some(Err(err)),
-				None => continue,
-			};
+	pub fn prev_item(&mut self, db: &TrieDB<L>) -> Option<TrieItem<TrieHash<L>, CError<L>>> { unreachable!() 
 
-			if let Some(extra_nibble) = maybe_extra_nibble {
-				return Some(Err(Box::new(TrieError::ValueAtIncompleteKey(key, extra_nibble))));
-			}
 
-			let value = match value {
-				Value::Node(hash) => match Self::fetch_value(db, &hash, (key.as_slice(), None)) {
-					Ok(value) => value,
-					Err(err) => return Some(Err(err)),
-				},
-				Value::Inline(value) => value.to_vec(),
-			};
 
-			return Some(Ok((key, value)));
-		}
-		None
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Fetches the next key.
 	///
@@ -573,22 +573,22 @@ impl<L: TrieLayout> TrieDBRawIterator<L> {
 	/// Fetches the previous key.
 	///
 	/// Must be called with the same `db` as when the iterator was created.
-	pub fn prev_key(&mut self, db: &TrieDB<L>) -> Option<TrieKeyItem<TrieHash<L>, CError<L>>> {
-		while let Some(raw_item) = self.next_raw_item(db, false) {
-			let (key, maybe_extra_nibble, _) = match Self::extract_key_from_raw_item(raw_item) {
-				Some(Ok(k)) => k,
-				Some(Err(err)) => return Some(Err(err)),
-				None => continue,
-			};
+	pub fn prev_key(&mut self, db: &TrieDB<L>) -> Option<TrieKeyItem<TrieHash<L>, CError<L>>> { unreachable!() 
 
-			if let Some(extra_nibble) = maybe_extra_nibble {
-				return Some(Err(Box::new(TrieError::ValueAtIncompleteKey(key, extra_nibble))));
-			}
 
-			return Some(Ok(key));
-		}
-		None
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Extracts the key from the result of a raw item retrieval.
 	///
@@ -644,34 +644,34 @@ pub struct TrieDBNodeIterator<'a, 'cache, L: TrieLayout> {
 
 impl<'a, 'cache, L: TrieLayout> TrieDBNodeIterator<'a, 'cache, L> {
 	/// Create a new iterator.
-	pub fn new(db: &'a TrieDB<'a, 'cache, L>) -> Result<Self, TrieHash<L>, CError<L>> {
-		Ok(Self { raw_iter: TrieDBRawIterator::new(db)?, db })
-	}
+	pub fn new(db: &'a TrieDB<'a, 'cache, L>) -> Result<Self, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	/// Restore an iterator from a raw iterator.
-	pub fn from_raw(db: &'a TrieDB<'a, 'cache, L>, raw_iter: TrieDBRawIterator<L>) -> Self {
-		Self { db, raw_iter }
-	}
+	pub fn from_raw(db: &'a TrieDB<'a, 'cache, L>, raw_iter: TrieDBRawIterator<L>) -> Self { unreachable!() 
+
+}
 
 	/// Convert the iterator to a raw iterator.
-	pub fn into_raw(self) -> TrieDBRawIterator<L> {
-		self.raw_iter
-	}
+	pub fn into_raw(self) -> TrieDBRawIterator<L> { unreachable!() 
+
+}
 
 	/// Fetch value by hash at a current node height
 	pub fn fetch_value(
 		&self,
 		key: &[u8],
 		prefix: Prefix,
-	) -> Result<DBValue, TrieHash<L>, CError<L>> {
-		TrieDBRawIterator::fetch_value(self.db, key, prefix)
-	}
+	) -> Result<DBValue, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	/// Advance the iterator into a prefix, no value out of the prefix will be accessed
 	/// or returned after this operation.
-	pub fn prefix(&mut self, prefix: &[u8]) -> Result<(), TrieHash<L>, CError<L>> {
-		self.raw_iter.prefix(self.db, prefix, true)
-	}
+	pub fn prefix(&mut self, prefix: &[u8]) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	/// Advance the iterator into a prefix, no value out of the prefix will be accessed
 	/// or returned after this operation.
@@ -679,31 +679,31 @@ impl<'a, 'cache, L: TrieLayout> TrieDBNodeIterator<'a, 'cache, L> {
 		&mut self,
 		prefix: &[u8],
 		seek: &[u8],
-	) -> Result<(), TrieHash<L>, CError<L>> {
-		self.raw_iter.prefix_then_seek(self.db, prefix, seek)
-	}
+	) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	/// Access inner hash db.
-	pub fn db(&self) -> &dyn hash_db::HashDBRef<L::Hash, DBValue> {
-		self.db.db()
-	}
+	pub fn db(&self) -> &dyn hash_db::HashDBRef<L::Hash, DBValue> { unreachable!() 
+
+}
 }
 
 impl<'a, 'cache, L: TrieLayout> TrieIterator<L> for TrieDBNodeIterator<'a, 'cache, L> {
-	fn seek(&mut self, key: &[u8]) -> Result<(), TrieHash<L>, CError<L>> {
-		self.raw_iter.seek(self.db, key, true).map(|_| ())
-	}
+	fn seek(&mut self, key: &[u8]) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 }
 
 impl<'a, 'cache, L: TrieLayout> Iterator for TrieDBNodeIterator<'a, 'cache, L> {
 	type Item =
 		Result<(NibbleVec, Option<TrieHash<L>>, Arc<OwnedNode<DBValue>>), TrieHash<L>, CError<L>>;
 
-	fn next(&mut self) -> Option<Self::Item> {
-		self.raw_iter.next_raw_item(self.db, true).map(|result| {
-			result.map(|(nibble, hash, node)| (nibble.clone(), hash.cloned(), node.clone()))
-		})
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 /// Double ended iterator for going through all nodes in the trie in pre-order traversal order.
@@ -715,48 +715,48 @@ pub struct TrieDBNodeDoubleEndedIterator<'a, 'cache, L: TrieLayout> {
 
 impl<'a, 'cache, L: TrieLayout> TrieDBNodeDoubleEndedIterator<'a, 'cache, L> {
 	/// Create a new double ended iterator.
-	pub fn new(db: &'a TrieDB<'a, 'cache, L>) -> Result<Self, TrieHash<L>, CError<L>> {
-		Ok(Self {
-			db,
-			raw_iter: TrieDBRawIterator::new(db)?,
-			back_raw_iter: TrieDBRawIterator::new(db)?,
-		})
-	}
+	pub fn new(db: &'a TrieDB<'a, 'cache, L>) -> Result<Self, TrieHash<L>, CError<L>> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Restore an iterator from a raw iterators.
 	pub fn from_raw(
 		db: &'a TrieDB<'a, 'cache, L>,
 		raw_iter: TrieDBRawIterator<L>,
 		back_raw_iter: TrieDBRawIterator<L>,
-	) -> Self {
-		Self { db, raw_iter, back_raw_iter }
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Convert the iterator to a raw forward iterator.
-	pub fn into_raw(self) -> TrieDBRawIterator<L> {
-		self.raw_iter
-	}
+	pub fn into_raw(self) -> TrieDBRawIterator<L> { unreachable!() 
+
+}
 
 	/// Convert the iterator to a raw backward iterator.
-	pub fn into_raw_back(self) -> TrieDBRawIterator<L> {
-		self.back_raw_iter
-	}
+	pub fn into_raw_back(self) -> TrieDBRawIterator<L> { unreachable!() 
+
+}
 
 	/// Fetch value by hash at a current node height
 	pub fn fetch_value(
 		&self,
 		key: &[u8],
 		prefix: Prefix,
-	) -> Result<DBValue, TrieHash<L>, CError<L>> {
-		TrieDBRawIterator::fetch_value(self.db, key, prefix)
-	}
+	) -> Result<DBValue, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	/// Advance the iterator into a prefix, no value out of the prefix will be accessed
 	/// or returned after this operation.
-	pub fn prefix(&mut self, prefix: &[u8]) -> Result<(), TrieHash<L>, CError<L>> {
-		self.raw_iter.prefix(self.db, prefix, true)?;
-		self.back_raw_iter.prefix(self.db, prefix, false)
-	}
+	pub fn prefix(&mut self, prefix: &[u8]) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
+
+
+}
 
 	/// Advance the iterator into a prefix, no value out of the prefix will be accessed
 	/// or returned after this operation.
@@ -764,43 +764,43 @@ impl<'a, 'cache, L: TrieLayout> TrieDBNodeDoubleEndedIterator<'a, 'cache, L> {
 		&mut self,
 		prefix: &[u8],
 		seek: &[u8],
-	) -> Result<(), TrieHash<L>, CError<L>> {
-		self.raw_iter.prefix_then_seek(self.db, prefix, seek)?;
-		self.back_raw_iter.prefix_then_seek(self.db, prefix, seek)
-	}
+	) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
+
+
+}
 
 	/// Access inner hash db.
-	pub fn db(&self) -> &dyn hash_db::HashDBRef<L::Hash, DBValue> {
-		self.db.db()
-	}
+	pub fn db(&self) -> &dyn hash_db::HashDBRef<L::Hash, DBValue> { unreachable!() 
+
+}
 }
 
 impl<L: TrieLayout> TrieDoubleEndedIterator<L> for TrieDBNodeDoubleEndedIterator<'_, '_, L> {}
 
 impl<'a, 'cache, L: TrieLayout> TrieIterator<L> for TrieDBNodeDoubleEndedIterator<'a, 'cache, L> {
-	fn seek(&mut self, key: &[u8]) -> Result<(), TrieHash<L>, CError<L>> {
-		self.raw_iter.seek(self.db, key, true).map(|_| ())?;
-		self.back_raw_iter.seek(self.db, key, false).map(|_| ())
-	}
+	fn seek(&mut self, key: &[u8]) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
+
+
+}
 }
 
 impl<'a, 'cache, L: TrieLayout> Iterator for TrieDBNodeDoubleEndedIterator<'a, 'cache, L> {
 	type Item =
 		Result<(NibbleVec, Option<TrieHash<L>>, Arc<OwnedNode<DBValue>>), TrieHash<L>, CError<L>>;
 
-	fn next(&mut self) -> Option<Self::Item> {
-		self.raw_iter.next_raw_item(self.db, true).map(|result| {
-			result.map(|(nibble, hash, node)| (nibble.clone(), hash.cloned(), node.clone()))
-		})
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, 'cache, L: TrieLayout> DoubleEndedIterator
 	for TrieDBNodeDoubleEndedIterator<'a, 'cache, L>
 {
-	fn next_back(&mut self) -> Option<Self::Item> {
-		self.back_raw_iter.next_raw_item(self.db, false).map(|result| {
-			result.map(|(nibble, hash, node)| (nibble.clone(), hash.cloned(), node.clone()))
-		})
-	}
+	fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }

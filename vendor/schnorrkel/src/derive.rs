@@ -73,11 +73,11 @@ pub trait Derivation: Sized {
     where
         B: AsRef<[u8]>,
         R: RngCore + CryptoRng,
-    {
-        let mut t = merlin::Transcript::new(b"SchnorrRistrettoHDKD");
-        t.append_message(b"sign-bytes", i.as_ref());
-        self.derived_key(super::context::attach_rng(t, rng), cc)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl PublicKey {
@@ -161,9 +161,9 @@ impl MiniSecretKey {
         cc: Option<ChainCode>,
         i: B,
         mode: ExpansionMode,
-    ) -> (MiniSecretKey, ChainCode) {
-        self.expand(mode).hard_derive_mini_secret_key(cc, i)
-    }
+    ) -> (MiniSecretKey, ChainCode) { unreachable!() 
+
+}
 }
 
 impl Keypair {
@@ -184,9 +184,9 @@ impl Keypair {
         &self,
         cc: Option<ChainCode>,
         i: B,
-    ) -> (MiniSecretKey, ChainCode) {
-        self.secret.hard_derive_mini_secret_key(cc, i)
-    }
+    ) -> (MiniSecretKey, ChainCode) { unreachable!() 
+
+}
 
     /// Derive a secret key and new chain code from a key pair and chain code.
     ///
@@ -219,11 +219,11 @@ impl Derivation for Keypair {
     fn derived_key<T>(&self, t: T, cc: ChainCode) -> (Keypair, ChainCode)
     where
         T: SigningTranscript,
-    {
-        let (secret, chaincode) = self.derive_secret_key(t, cc);
-        let public = secret.to_public();
-        (Keypair { secret, public }, chaincode)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl Derivation for SecretKey {
@@ -267,17 +267,17 @@ impl<K: Derivation> ExtendedKey<K> {
     pub fn derived_key<T>(&self, t: T) -> ExtendedKey<K>
     where
         T: SigningTranscript,
-    {
-        let (key, chaincode) = self.key.derived_key(t, self.chaincode);
-        ExtendedKey { key, chaincode }
-    }
+    { unreachable!() 
+
+
+}
 
     /// Derive key with subkey identified by a byte array and
     /// a chain code in the extended key.
-    pub fn derived_key_simple<B: AsRef<[u8]>>(&self, i: B) -> ExtendedKey<K> {
-        let (key, chaincode) = self.key.derived_key_simple(self.chaincode, i);
-        ExtendedKey { key, chaincode }
-    }
+    pub fn derived_key_simple<B: AsRef<[u8]>>(&self, i: B) -> ExtendedKey<K> { unreachable!() 
+
+
+}
 }
 
 impl ExtendedKey<SecretKey> {
@@ -298,11 +298,11 @@ impl ExtendedKey<SecretKey> {
         &self,
         i: B,
         mode: ExpansionMode,
-    ) -> ExtendedKey<SecretKey> {
-        let (key, chaincode) = self.key.hard_derive_mini_secret_key(Some(self.chaincode), i);
-        let key = key.expand(mode);
-        ExtendedKey { key, chaincode }
-    }
+    ) -> ExtendedKey<SecretKey> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

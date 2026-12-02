@@ -30,7 +30,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/kyren/hashlink"
 
 [dependencies.hashbrown]
-version = "0.15"
+version = "0.17"
 features = [
     "default-hasher",
     "inline-more",

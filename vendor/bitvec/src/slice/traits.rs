@@ -354,9 +354,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn default() -> Self {
-		BitSlice::empty_mut()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// [Original](https://doc.rust-lang.org/std/primitive.slice.html#impl-Debug)

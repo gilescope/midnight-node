@@ -1,5 +1,5 @@
 use std::hash::Hash;
-use std::mem::{self};
+use std::mem::{self, size_of};
 use std::net::{SocketAddr, SocketAddrV4, SocketAddrV6};
 #[cfg(not(target_os = "wasi"))]
 use std::path::Path;

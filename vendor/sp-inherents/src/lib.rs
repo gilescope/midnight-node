@@ -267,9 +267,9 @@ impl InherentData {
 	}
 
 	/// Get the number of inherents in this instance
-	pub fn len(&self) -> usize {
-		self.data.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Get the identifiers of stored inherent data
 	pub fn identifiers(&self) -> impl Iterator<Item = &InherentIdentifier> {
@@ -344,9 +344,9 @@ impl CheckInherentsResult {
 	pub fn get_error<E: codec::Decode>(
 		&self,
 		identifier: &InherentIdentifier,
-	) -> Result<Option<E>, Error> {
-		self.errors.get_data(identifier)
-	}
+	) -> Result<Option<E>, Error> { unreachable!() 
+
+}
 
 	/// Convert into an iterator over all contained errors.
 	pub fn into_errors(self) -> IntoIter<InherentIdentifier, Vec<u8>> {
@@ -359,18 +359,18 @@ impl CheckInherentsResult {
 	}
 
 	/// Is this a fatal error?
-	pub fn fatal_error(&self) -> bool {
-		self.fatal_error
-	}
+	pub fn fatal_error(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl PartialEq for CheckInherentsResult {
-	fn eq(&self, other: &Self) -> bool {
-		self.fatal_error == other.fatal_error &&
-			self.okay == other.okay &&
-			self.errors.data == other.errors.data
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 /// Did we encounter a fatal error while checking an inherent?
@@ -391,15 +391,15 @@ pub trait IsFatalError {
 pub struct MakeFatalError<E>(E);
 
 impl<E: codec::Encode> From<E> for MakeFatalError<E> {
-	fn from(err: E) -> Self {
-		MakeFatalError(err)
-	}
+	fn from(err: E) -> Self { unreachable!() 
+
+}
 }
 
 impl<E: codec::Encode> IsFatalError for MakeFatalError<E> {
-	fn is_fatal_error(&self) -> bool {
-		true
-	}
+	fn is_fatal_error(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

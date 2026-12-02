@@ -377,112 +377,112 @@ pub struct ZkStdLib {
 
 impl ZkStdLib {
     /// Creates a new [ZkStdLib] given its config.
-    pub fn new(config: &ZkStdLibConfig, max_bit_len: usize) -> Self {
-        let native_chip = NativeChip::new(&config.native_config, &());
-        let core_decomposition_chip =
-            P2RDecompositionChip::new(&config.core_decomposition_config, &max_bit_len);
-        let native_gadget = NativeGadget::new(core_decomposition_chip.clone(), native_chip.clone());
-        let jubjub_chip = (config.jubjub_config.as_ref())
-            .map(|jubjub_config| EccChip::new(jubjub_config, &native_gadget));
-        let sha2_256_chip = (config.sha2_256_config.as_ref())
-            .map(|sha256_config| Sha256Chip::new(sha256_config, &native_gadget));
-        let varlen_sha2_256_gadget = sha2_256_chip.as_ref().map(VarLenSha256Gadget::new);
-        let sha2_512_chip = (config.sha2_512_config.as_ref())
-            .map(|sha512_config| Sha512Chip::new(sha512_config, &native_gadget));
-        let poseidon_gadget = (config.poseidon_config.as_ref())
-            .map(|poseidon_config| PoseidonChip::new(poseidon_config, &native_chip));
-        let varlen_poseidon_gadget = (poseidon_gadget.as_ref())
-            .map(|poseidon| VarLenPoseidonGadget::new(poseidon, &native_gadget));
-        let htc_gadget = (jubjub_chip.as_ref())
-            .zip(poseidon_gadget.as_ref())
-            .map(|(ecc_chip, poseidon_gadget)| HashToCurveGadget::new(poseidon_gadget, ecc_chip));
-        let biguint_gadget = BigUintGadget::new(&native_gadget);
-        let map_gadget = poseidon_gadget
-            .as_ref()
-            .map(|poseidon_gadget| MapGadget::new(&native_gadget, poseidon_gadget));
-        let secp256k1_scalar_chip = (config.secp256k1_scalar_config.as_ref())
-            .map(|scalar_config| FieldChip::new(scalar_config, &native_gadget));
-        let secp256k1_chip = (config.secp256k1_config.as_ref())
-            .zip(secp256k1_scalar_chip.as_ref())
-            .map(|(curve_config, scalar_chip)| {
-                ForeignWeierstrassEccChip::new(curve_config, &native_gadget, scalar_chip)
-            });
-        let p256_scalar_chip = (config.p256_scalar_config.as_ref())
-            .map(|scalar_config| FieldChip::new(scalar_config, &native_gadget));
-        let p256_chip = (config.p256_config.as_ref()).zip(p256_scalar_chip.as_ref()).map(
-            |(curve_config, scalar_chip)| {
-                ForeignWeierstrassEccChip::new(curve_config, &native_gadget, scalar_chip)
-            },
-        );
-        let bls12_381_chip = (config.bls12_381_config.as_ref()).map(|curve_config| {
-            ForeignWeierstrassEccChip::new(curve_config, &native_gadget, &native_gadget)
-        });
-        let curve25519_scalar_chip = (config.curve25519_scalar_config.as_ref())
-            .map(|scalar_config| FieldChip::new(scalar_config, &native_gadget));
-        let curve25519_chip = (config.curve25519_config.as_ref())
-            .zip(curve25519_scalar_chip.as_ref())
-            .map(|(curve_config, scalar_chip)| {
-                ForeignEdwardsEccChip::new(curve_config, &native_gadget, scalar_chip)
-            });
+    pub fn new(config: &ZkStdLibConfig, max_bit_len: usize) -> Self { unreachable!() 
 
-        let base64_chip = (config.base64_config.as_ref())
-            .map(|base64_config| Base64Chip::new(base64_config, &native_gadget));
 
-        let parser_gadget = ParserGadget::new(&native_gadget);
-        let scanner_chip =
-            config.scanner_config.as_ref().map(|c| ScannerChip::new(c, &native_gadget));
-        let vector_gadget = VectorGadget::new(&native_gadget);
 
-        let verifier_gadget = bls12_381_chip.as_ref().zip(poseidon_gadget.as_ref()).map(
-            |(curve_chip, sponge_chip)| {
-                VerifierGadget::<BlstrsEmulation>::new(curve_chip, &native_gadget, sponge_chip)
-            },
-        );
 
-        let keccak_sha3_chip = config
-            .keccak_sha3_config
-            .as_ref()
-            .map(|sha3_config| KeccakSha3Wrapper::new(sha3_config, &native_gadget));
-        let blake2b_chip = config
-            .blake2b_config
-            .as_ref()
-            .map(|blake2b_config| Blake2bWrapper::new(blake2b_config, &native_gadget));
 
-        Self {
-            native_gadget,
-            core_decomposition_chip,
-            jubjub_chip,
-            sha2_256_chip,
-            varlen_sha2_256_gadget,
-            sha2_512_chip,
-            poseidon_gadget,
-            varlen_poseidon_gadget,
-            map_gadget,
-            htc_gadget,
-            biguint_gadget,
-            secp256k1_chip,
-            p256_chip,
-            bls12_381_chip,
-            curve25519_chip,
-            base64_chip,
-            parser_gadget,
-            scanner_chip,
-            vector_gadget,
-            verifier_gadget,
-            keccak_sha3_chip,
-            blake2b_chip,
-            used_sha2_256: Rc::new(RefCell::new(false)),
-            used_sha2_512: Rc::new(RefCell::new(false)),
-            used_secp256k1: Rc::new(RefCell::new(false)),
-            used_p256: Rc::new(RefCell::new(false)),
-            used_bls12_381: Rc::new(RefCell::new(false)),
-            used_curve25519: Rc::new(RefCell::new(false)),
-            used_base64: Rc::new(RefCell::new(false)),
-            used_scanner: Rc::new(RefCell::new(false)),
-            used_keccak_or_sha3: Rc::new(RefCell::new(false)),
-            used_blake2b: Rc::new(RefCell::new(false)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Configure [ZkStdLib] from scratch.
     pub fn configure(
@@ -749,14 +749,14 @@ impl ZkStdLib {
 
 impl ZkStdLib {
     /// Native EccChip.
-    pub fn jubjub(&self) -> &EccChip<C> {
-        self.jubjub_chip.as_ref().expect("ZkStdLibArch must enable jubjub")
-    }
+    pub fn jubjub(&self) -> &EccChip<C> { unreachable!() 
+
+}
 
     /// Gadget for performing in-circuit big-unsigned integer operations.
-    pub fn biguint(&self) -> &BigUintGadget<F, NG> {
-        &self.biguint_gadget
-    }
+    pub fn biguint(&self) -> &BigUintGadget<F, NG> { unreachable!() 
+
+}
 
     /// Gadget for performing map and non-map checks
     pub fn map_gadget(&self) -> &MapGadget<F, NG, PoseidonChip<F>> { unreachable!() 
@@ -767,21 +767,21 @@ impl ZkStdLib {
 
     /// Chip for performing in-circuit operations over the Secp256k1 curve, its
     /// scalar field or its base field.
-    pub fn secp256k1(&self) -> &Secp256k1Chip {
-        *self.used_secp256k1.borrow_mut() = true;
-        self.secp256k1_chip
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable secp256k1"))
-    }
+    pub fn secp256k1(&self) -> &Secp256k1Chip { unreachable!() 
+
+
+
+
+}
 
     /// Chip for performing in-circuit operations over the P256 curve, its
     /// scalar field or its base field.
-    pub fn p256(&self) -> &P256Chip {
-        *self.used_p256.borrow_mut() = true;
-        self.p256_chip
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable p256"))
-    }
+    pub fn p256(&self) -> &P256Chip { unreachable!() 
+
+
+
+
+}
 
     /// Chip for performing in-circuit operations over the BLS12-381 curve, its
     /// scalar field or its base field.
@@ -793,12 +793,12 @@ impl ZkStdLib {
 }
 
     /// Chip for performing in-circuit operations over Curve25519.
-    pub fn curve25519(&self) -> &Curve25519Chip {
-        *self.used_curve25519.borrow_mut() = true;
-        self.curve25519_chip
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable curve25519"))
-    }
+    pub fn curve25519(&self) -> &Curve25519Chip { unreachable!() 
+
+
+
+
+}
 
     /// Chip for performing in-circuit base64 decoding.
     pub fn base64(&self) -> &Base64Chip<F> { unreachable!() 
@@ -892,11 +892,11 @@ impl ZkStdLib {
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
         n: u32,
-    ) -> Result<AssignedBit<F>, Error> {
-        let bounded_x = self.native_gadget.bounded_of_element(layouter, n as usize, x)?;
-        let bounded_y = self.native_gadget.bounded_of_element(layouter, n as usize, y)?;
-        self.native_gadget.lower_than(layouter, &bounded_x, &bounded_y)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+}
 
     /// Poseidon hash from a slice of native values into a native value.
     ///
@@ -912,12 +912,12 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedNative<F>],
-    ) -> Result<AssignedNative<F>, Error> {
-        self.poseidon_gadget
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable poseidon"))
-            .hash(layouter, input)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Poseidon hash over a payload whose element count can vary between
     /// proofs.
@@ -950,12 +950,12 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         inputs: &[AssignedNative<F>],
-    ) -> Result<AssignedNativePoint<C>, Error> {
-        self.htc_gadget
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable poseidon and jubjub"))
-            .hash_to_curve(layouter, inputs)
-    }
+    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
+
+
+
+
+}
 
     /// SHA2-256.
     /// Takes as input a slice of assigned bytes and returns the assigned
@@ -980,13 +980,13 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>], // F -> decompose_bytes -> hash
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        *self.used_sha2_256.borrow_mut() = true;
-        self.sha2_256_chip
-            .as_ref()
-            .expect("ZkStdLibArch must enable sha256")
-            .hash(layouter, input)
-    }
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// SHA-256 hash over a payload whose byte count can vary between proofs.
     ///
@@ -1017,13 +1017,13 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>], // F -> decompose_bytes -> hash
-    ) -> Result<[AssignedByte<F>; 64], Error> {
-        *self.used_sha2_512.borrow_mut() = true;
-        self.sha2_512_chip
-            .as_ref()
-            .expect("ZkStdLibArch must enable sha512")
-            .hash(layouter, input)
-    }
+    ) -> Result<[AssignedByte<F>; 64], Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// SHA3-256 hash (third-party implementation).
     pub fn sha3_256(
@@ -1044,14 +1044,14 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<Fq>; 32], Error> {
-        *self.used_keccak_or_sha3.borrow_mut() = true;
-        let chip = self
-            .keccak_sha3_chip
-            .as_ref()
-            .expect("ZkStdLibArch must enable keccak (or sha3)");
-        chip.keccak_256_digest(layouter, input)
-    }
+    ) -> Result<[AssignedByte<Fq>; 32], Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Blake2b hash with a 256-bit output, unkeyed (third-party
     /// implementation).
@@ -1088,25 +1088,25 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<T::Element>,
-    ) -> Result<T, Error> {
-        self.native_gadget.assign(layouter, value)
-    }
+    ) -> Result<T, Error> { unreachable!() 
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: T::Element,
-    ) -> Result<T, Error> {
-        self.native_gadget.assign_fixed(layouter, constant)
-    }
+    ) -> Result<T, Error> { unreachable!() 
+
+}
 
     fn assign_many(
         &self,
         layouter: &mut impl Layouter<F>,
         values: &[Value<T::Element>],
-    ) -> Result<Vec<T>, Error> {
-        self.native_gadget.assign_many(layouter, values)
-    }
+    ) -> Result<Vec<T>, Error> { unreachable!() 
+
+}
 }
 
 impl<T> PublicInputInstructions<F, T> for ZkStdLib
@@ -1119,17 +1119,17 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &T,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        self.native_gadget.as_public_input(layouter, assigned)
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+}
 
     fn constrain_as_public_input(
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &T,
-    ) -> Result<(), Error> {
-        self.native_gadget.constrain_as_public_input(layouter, assigned)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<T> CommittedInstanceInstructions<F, T> for ZkStdLib
@@ -1152,9 +1152,9 @@ where
     T: InnerValue,
     NG: AssertionInstructions<F, T>,
 {
-    fn assert_equal(&self, layouter: &mut impl Layouter<F>, x: &T, y: &T) -> Result<(), Error> {
-        self.native_gadget.assert_equal(layouter, x, y)
-    }
+    fn assert_equal(&self, layouter: &mut impl Layouter<F>, x: &T, y: &T) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_not_equal(&self, layouter: &mut impl Layouter<F>, x: &T, y: &T) -> Result<(), Error> { unreachable!() 
 
@@ -1165,18 +1165,18 @@ where
         layouter: &mut impl Layouter<F>,
         x: &T,
         constant: T::Element,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &T,
         constant: T::Element,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_not_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<T> EqualityInstructions<F, T> for ZkStdLib
@@ -1189,9 +1189,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &T,
         y: &T,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.is_equal(layouter, x, y)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn is_not_equal(
         &self,
@@ -1207,9 +1207,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &T,
         constant: T::Element,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.is_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn is_not_equal_to_fixed(
         &self,
@@ -1231,9 +1231,9 @@ where
 
 }
 
-    fn convert(&self, layouter: &mut impl Layouter<F>, x: &T1) -> Result<T2, Error> {
-        self.native_gadget.convert(layouter, x)
-    }
+    fn convert(&self, layouter: &mut impl Layouter<F>, x: &T1) -> Result<T2, Error> { unreachable!() 
+
+}
 }
 
 impl CanonicityInstructions<F, AssignedNative<F>> for ZkStdLib {
@@ -1263,18 +1263,18 @@ impl DecompositionInstructions<F, AssignedNative<F>> for ZkStdLib {
         x: &AssignedNative<F>,
         nb_bits: Option<usize>,
         enforce_canonical: bool,
-    ) -> Result<Vec<AssignedBit<F>>, Error> {
-        self.native_gadget.assigned_to_le_bits(layouter, x, nb_bits, enforce_canonical)
-    }
+    ) -> Result<Vec<AssignedBit<F>>, Error> { unreachable!() 
+
+}
 
     fn assigned_to_le_bytes(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         nb_bytes: Option<usize>,
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        self.native_gadget.assigned_to_le_bytes(layouter, x, nb_bytes)
-    }
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
+
+}
 
     fn assigned_to_le_chunks(
         &self,
@@ -1291,9 +1291,9 @@ impl DecompositionInstructions<F, AssignedNative<F>> for ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.sgn0(layouter, x)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 }
 
 impl ArithInstructions<F, AssignedNative<F>> for ZkStdLib {
@@ -1302,9 +1302,9 @@ impl ArithInstructions<F, AssignedNative<F>> for ZkStdLib {
         layouter: &mut impl Layouter<F>,
         terms: &[(F, AssignedNative<F>)],
         constant: F,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_gadget.linear_combination(layouter, terms, constant)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn mul(
         &self,
@@ -1312,9 +1312,9 @@ impl ArithInstructions<F, AssignedNative<F>> for ZkStdLib {
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
         multiplying_constant: Option<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_gadget.mul(layouter, x, y, multiplying_constant)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn div(
         &self,
@@ -1329,9 +1329,9 @@ impl ArithInstructions<F, AssignedNative<F>> for ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_gadget.inv(layouter, x)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn inv0(
         &self,
@@ -1355,9 +1355,9 @@ where
         cond: &AssignedBit<F>,
         x: &Assigned,
         y: &Assigned,
-    ) -> Result<Assigned, Error> {
-        self.native_gadget.select(layouter, cond, x, y)
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+}
 
     fn cond_swap(
         &self,
@@ -1391,9 +1391,9 @@ impl RangeCheckInstructions<F, AssignedNative<F>> for ZkStdLib {
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         bound: &BigUint,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_lower_than_fixed(layouter, x, bound)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl DivisionInstructions<F, AssignedNative<F>> for ZkStdLib {}
@@ -1403,33 +1403,33 @@ impl BinaryInstructions<F> for ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.and(layouter, bits)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn or(
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.or(layouter, bits)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn xor(
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.xor(layouter, bits)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn not(
         &self,
         layouter: &mut impl Layouter<F>,
         bit: &AssignedBit<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.not(layouter, bit)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 }
 
 impl BitwiseInstructions<F, AssignedNative<F>> for ZkStdLib {}
@@ -1499,9 +1499,9 @@ impl<'a, R: Relation> MidnightCircuit<'a, R> {
     /// A MidnightCircuit with unknown instance-witness for the given relation.
     /// `k` is the log2 of the circuit size (i.e. the circuit has `2^k` rows).
     /// If `k` is `None`, the optimal value is computed automatically.
-    pub fn from_relation(relation: &'a R, k: Option<u32>) -> Self {
-        MidnightCircuit::new(relation, Value::unknown(), Value::unknown(), k)
-    }
+    pub fn from_relation(relation: &'a R, k: Option<u32>) -> Self { unreachable!() 
+
+}
 
     /// Creates a new MidnightCircuit for the given relation.
     /// `k` is the log2 of the circuit size (i.e. the circuit has `2^k` rows).
@@ -1511,17 +1511,17 @@ impl<'a, R: Relation> MidnightCircuit<'a, R> {
         instance: Value<R::Instance>,
         witness: Value<R::Witness>,
         k: Option<u32>,
-    ) -> Self {
-        let k = k.unwrap_or_else(|| optimal_k(relation));
-        MidnightCircuit {
-            relation,
-            k,
-            instance,
-            witness,
-            nb_public_inputs: Rc::new(RefCell::new(None)),
-            circuit_error: Rc::new(RefCell::new(None)),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the log2 of the circuit size.
     pub fn k(&self) -> u32 { unreachable!() 
@@ -1529,9 +1529,9 @@ impl<'a, R: Relation> MidnightCircuit<'a, R> {
 }
 
     /// Takes the circuit error stashed during synthesis, if any.
-    pub fn take_error(&self) -> Option<R::Error> {
-        self.circuit_error.take()
-    }
+    pub fn take_error(&self) -> Option<R::Error> { unreachable!() 
+
+}
 }
 
 /// A verifier key of a Midnight circuit.
@@ -1595,9 +1595,9 @@ impl MidnightVK {
     }
 
     /// The size of the domain associated to this verifying key.
-    pub fn k(&self) -> u8 {
-        self.k
-    }
+    pub fn k(&self) -> u8 { unreachable!() 
+
+}
 
     /// The underlying midnight-proofs verifying key.
     pub fn vk(
@@ -1624,13 +1624,13 @@ impl<Rel: Relation> MidnightPK<Rel> {
     ///
     /// Using `RawBytesUnchecked` will have the same effect as `RawBytes`,
     /// but it is not recommended.
-    pub fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()> {
-        writer.write_all(&[self.k])?;
+    pub fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()> { unreachable!() 
 
-        Rel::write_relation(&self.relation, writer)?;
 
-        self.pk.write(writer, format)
-    }
+
+
+
+}
 
     /// Reads a proving key from a buffer.
     ///
@@ -1640,33 +1640,33 @@ impl<Rel: Relation> MidnightPK<Rel> {
     ///
     /// # WARNING
     /// Use `RawBytesUnchecked` only if you trust the party who wrote the key.
-    pub fn read<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self> {
-        let mut byte = [0u8; 1];
+    pub fn read<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self> { unreachable!() 
 
-        reader.read_exact(&mut byte)?;
-        let k = byte[0];
 
-        let relation = Rel::read_relation(reader)?;
 
-        let pk = ProvingKey::read::<R, MidnightCircuit<Rel>>(
-            reader,
-            format,
-            MidnightCircuit::new(
-                &relation,
-                Value::unknown(),
-                Value::unknown(),
-                Some(k as u32),
-            )
-            .params(),
-        )?;
 
-        Ok(MidnightPK { k, relation, pk })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The size of the domain associated to this proving key.
-    pub fn k(&self) -> u8 {
-        self.k
-    }
+    pub fn k(&self) -> u8 { unreachable!() 
+
+}
 
     /// The underlying midnight-proofs proving key.
     pub fn pk(
@@ -1800,9 +1800,9 @@ pub trait Relation: Clone {
 
     /// Produces a vector of field elements in PLONK format representing the
     /// data inside the committed instance.
-    fn format_committed_instances(_witness: &Self::Witness) -> Vec<F> {
-        vec![]
-    }
+    fn format_committed_instances(_witness: &Self::Witness) -> Vec<F> { unreachable!() 
+
+}
 
     /// Defines the circuit's logic.
     fn circuit(
@@ -1842,16 +1842,16 @@ impl<R: Relation> Circuit<F> for MidnightCircuit<'_, R> {
 
 }
 
-    fn params(&self) -> Self::Params {
-        (self.relation.used_chips(), (self.k - 1) as u8)
-    }
+    fn params(&self) -> Self::Params { unreachable!() 
+
+}
 
     fn configure_with_params(
         meta: &mut ConstraintSystem<F>,
         params: (ZkStdLibArch, u8),
-    ) -> Self::Config {
-        ZkStdLib::configure(meta, params)
-    }
+    ) -> Self::Config { unreachable!() 
+
+}
 
     fn configure(meta: &mut ConstraintSystem<F>) -> Self::Config { unreachable!() 
 
@@ -1861,72 +1861,72 @@ impl<R: Relation> Circuit<F> for MidnightCircuit<'_, R> {
         &self,
         config: Self::Config,
         mut layouter: impl Layouter<F>,
-    ) -> Result<(), Error> {
-        let max_bit_len = (self.k - 1) as usize;
-        let zk_std_lib = ZkStdLib::new(&config, max_bit_len);
+    ) -> Result<(), Error> { unreachable!() 
 
-        self.relation
-            .circuit(
-                &zk_std_lib,
-                &mut layouter.namespace(|| "Running logic circuit"),
-                self.instance.clone(),
-                self.witness.clone(),
-            )
-            .map_err(|e| {
-                let error_msg = format!("Relation::circuit error: {e:?}");
-                *self.circuit_error.borrow_mut() = Some(e);
-                Error::Synthesis(error_msg)
-            })?;
 
-        // After the circuit function has been called, we can update the expected
-        // number of raw public inputs in [Self] (via a RefCell). This number will
-        // be stored in the MidnightVK so that we can make sure it matches the number of
-        // public inputs provided during verification.
-        *self.nb_public_inputs.borrow_mut() =
-            Some(zk_std_lib.native_gadget.native_chip.nb_public_inputs());
 
-        // We load the tables at the end, once we have figured out what chips/gadgets
-        // were actually used.
-        zk_std_lib.core_decomposition_chip.load(&mut layouter)?;
 
-        if let Some(sha256_chip) = zk_std_lib.sha2_256_chip {
-            if *zk_std_lib.used_sha2_256.borrow() {
-                sha256_chip.load(&mut layouter)?;
-            }
-        }
 
-        if let Some(sha512_chip) = zk_std_lib.sha2_512_chip {
-            if *zk_std_lib.used_sha2_512.borrow() {
-                sha512_chip.load(&mut layouter)?;
-            }
-        }
 
-        if let Some(b64_chip) = zk_std_lib.base64_chip {
-            if *zk_std_lib.used_base64.borrow() {
-                b64_chip.load(&mut layouter)?;
-            }
-        }
 
-        if let Some(scanner_chip) = zk_std_lib.scanner_chip {
-            if *zk_std_lib.used_scanner.borrow() {
-                scanner_chip.load(&mut layouter)?;
-            }
-        }
 
-        if let Some(keccak_sha3_chip) = zk_std_lib.keccak_sha3_chip {
-            if *zk_std_lib.used_keccak_or_sha3.borrow() {
-                keccak_sha3_chip.load(&mut layouter)?;
-            }
-        }
 
-        if let Some(blake2b_chip) = zk_std_lib.blake2b_chip {
-            if *zk_std_lib.used_blake2b.borrow() {
-                blake2b_chip.load(&mut layouter)?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Generates a verifying key for a `MidnightCircuit<R>` circuit.
@@ -1984,24 +1984,24 @@ pub fn prove<R: Relation, H: TranscriptHash>(
 where
     G1Projective: Hashable<H>,
     F: Hashable<H> + Sampleable<H>,
-{
-    let pi = R::format_instance(instance)?;
-    let com_inst = R::format_committed_instances(&witness);
-    let circuit = MidnightCircuit::new(
-        relation,
-        Value::known(instance.clone()),
-        Value::known(witness),
-        Some(pk.k as u32),
-    );
-    BlstPLONK::<MidnightCircuit<R>>::prove::<H>(
-        params,
-        &pk.pk,
-        &circuit,
-        1,
-        &[com_inst.as_slice(), &pi],
-        rng,
-    )
-    .map_err(|e| circuit.take_error().unwrap_or_else(|| e.into()))
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Verifies the given proof of relation `R` with respect to the given instance.
@@ -2111,29 +2111,29 @@ where
 /// Cost model of the given relation for the given `k`.
 /// `k` is the log2 of the circuit size. If `None`, the optimal value is
 /// computed automatically.
-pub fn cost_model<R: Relation>(relation: &R, k: Option<u32>) -> CircuitModel {
-    let circuit = MidnightCircuit::from_relation(relation, k);
-    circuit_model::<_, COMMITMENT_BYTE_SIZE, SCALAR_BYTE_SIZE>(&circuit)
+pub fn cost_model<R: Relation>(relation: &R, k: Option<u32>) -> CircuitModel { unreachable!() 
+
+
 }
 
 /// Finds the optimal `k` (log2 of the circuit size) for the given relation.
 /// Tries different values of `k` (9..=25) and picks the smallest one where
 /// the circuit fits. The pow2range table uses `max_bit_len = k - 1`.
-pub fn optimal_k<R: Relation>(relation: &R) -> u32 {
-    let mut best_k = u32::MAX;
+pub fn optimal_k<R: Relation>(relation: &R) -> u32 { unreachable!() 
 
-    for k in 9..=25 {
-        let model = cost_model(relation, Some(k));
 
-        if model.k < best_k {
-            best_k = model.k;
-        }
 
-        // Stop when the pow2range table (2^k rows) becomes the bottleneck.
-        if model.rows < (1 << k) {
-            break;
-        }
-    }
 
-    best_k
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -34,19 +34,19 @@ impl Table {
         Default::default()
     }
 
-    pub(crate) fn with_pos(doc_position: Option<isize>) -> Self {
-        Self {
-            doc_position,
-            ..Default::default()
-        }
-    }
+    pub(crate) fn with_pos(doc_position: Option<isize>) -> Self { unreachable!() 
 
-    pub(crate) fn with_pairs(items: KeyValuePairs) -> Self {
-        Self {
-            items,
-            ..Default::default()
-        }
-    }
+
+
+
+}
+
+    pub(crate) fn with_pairs(items: KeyValuePairs) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Convert to an inline table
     pub fn into_inline_table(mut self) -> InlineTable {
@@ -179,30 +179,30 @@ impl Table {
     pub fn sort_values_by<F>(&mut self, mut compare: F)
     where
         F: FnMut(&Key, &Item, &Key, &Item) -> std::cmp::Ordering,
-    {
-        self.sort_values_by_internal(&mut compare);
-    }
+    { unreachable!() 
+
+}
 
     fn sort_values_by_internal<F>(&mut self, compare: &mut F)
     where
         F: FnMut(&Key, &Item, &Key, &Item) -> std::cmp::Ordering,
-    {
-        let modified_cmp =
-            |key1: &Key, val1: &Item, key2: &Key, val2: &Item| -> std::cmp::Ordering {
-                compare(key1, val1, key2, val2)
-            };
+    { unreachable!() 
 
-        self.items.sort_by(modified_cmp);
 
-        for value in self.items.values_mut() {
-            match value {
-                Item::Table(table) if table.is_dotted() => {
-                    table.sort_values_by_internal(compare);
-                }
-                _ => {}
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If a table has no key/value pairs and implicit, it will not be displayed.
     ///
@@ -256,19 +256,19 @@ impl Table {
     /// Returns `None` if the `Table` was created manually (i.e. not via parsing)
     /// in which case its position is set automatically.  This can be overridden with
     /// [`Table::set_position`].
-    pub fn position(&self) -> Option<isize> {
-        self.doc_position
-    }
+    pub fn position(&self) -> Option<isize> { unreachable!() 
+
+}
 
     /// Returns the surrounding whitespace
-    pub fn decor_mut(&mut self) -> &mut Decor {
-        &mut self.decor
-    }
+    pub fn decor_mut(&mut self) -> &mut Decor { unreachable!() 
+
+}
 
     /// Returns the decor associated with a given key of the table.
-    pub fn decor(&self) -> &Decor {
-        &self.decor
-    }
+    pub fn decor(&self) -> &Decor { unreachable!() 
+
+}
 
     /// Returns an accessor to a key's formatting
     pub fn key(&self, key: &str) -> Option<&'_ Key> {
@@ -324,14 +324,14 @@ impl Table {
     }
 
     /// Returns the number of non-empty items in the table.
-    pub fn len(&self) -> usize {
-        self.iter().count()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the table is empty.
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears the table, removing all key-value pairs. Keeps the allocated memory for reuse.
     pub fn clear(&mut self) {
@@ -403,31 +403,31 @@ impl Table {
     }
 
     /// Returns true if the table contains a table with the given key.
-    pub fn contains_table(&self, key: &str) -> bool {
-        if let Some(value) = self.items.get(key) {
-            value.is_table()
-        } else {
-            false
-        }
-    }
+    pub fn contains_table(&self, key: &str) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the table contains a value with the given key.
-    pub fn contains_value(&self, key: &str) -> bool {
-        if let Some(value) = self.items.get(key) {
-            value.is_value()
-        } else {
-            false
-        }
-    }
+    pub fn contains_value(&self, key: &str) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the table contains an array of tables with the given key.
-    pub fn contains_array_of_tables(&self, key: &str) -> bool {
-        if let Some(value) = self.items.get(key) {
-            value.is_array_of_tables()
-        } else {
-            false
-        }
-    }
+    pub fn contains_array_of_tables(&self, key: &str) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Inserts a key-value pair into the map.
     pub fn insert(&mut self, key: &str, item: Item) -> Option<Item> {
@@ -481,63 +481,63 @@ impl Table {
     pub fn retain<F>(&mut self, mut keep: F)
     where
         F: FnMut(&str, &mut Item) -> bool,
-    {
-        self.items.retain(|key, value| keep(key, value));
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "display")]
 impl std::fmt::Display for Table {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let children = self.get_values();
-        // print table body
-        for (key_path, value) in children {
-            crate::encode::encode_key_path_ref(&key_path, f, None, DEFAULT_KEY_DECOR)?;
-            write!(f, "=")?;
-            crate::encode::encode_value(value, f, None, DEFAULT_VALUE_DECOR)?;
-            writeln!(f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K: Into<Key>, V: Into<Item>> Extend<(K, V)> for Table {
-    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) {
-        for (key, value) in iter {
-            let key = key.into();
-            let value = value.into();
-            self.items.insert(key, value);
-        }
-    }
+    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K: Into<Key>, V: Into<Item>> FromIterator<(K, V)> for Table {
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = (K, V)>,
-    {
-        let mut table = Self::new();
-        table.extend(iter);
-        table
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl IntoIterator for Table {
     type Item = (String, Item);
     type IntoIter = IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        Box::new(self.items.into_iter().map(|(k, value)| (k.into(), value)))
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'s> IntoIterator for &'s Table {
     type Item = (&'s str, &'s Item);
     type IntoIter = Iter<'s>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 pub(crate) type KeyValuePairs = IndexMap<Key, Item>;
@@ -715,12 +715,12 @@ impl<'a> Entry<'a> {
     ///
     /// assert_eq!("hello", map.entry("hello").key());
     /// ```
-    pub fn key(&self) -> &str {
-        match self {
-            Entry::Occupied(e) => e.key(),
-            Entry::Vacant(e) => e.key(),
-        }
-    }
+    pub fn key(&self) -> &str { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default if empty, and returns
     /// a mutable reference to the value in the entry.
@@ -733,12 +733,12 @@ impl<'a> Entry<'a> {
 
     /// Ensures a value is in the entry by inserting the result of the default function if empty,
     /// and returns a mutable reference to the value in the entry.
-    pub fn or_insert_with<F: FnOnce() -> Item>(self, default: F) -> &'a mut Item {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => entry.insert(default()),
-        }
-    }
+    pub fn or_insert_with<F: FnOnce() -> Item>(self, default: F) -> &'a mut Item { unreachable!() 
+
+
+
+
+}
 }
 
 /// A view into a single occupied location in a [`Table`].
@@ -758,25 +758,25 @@ impl<'a> OccupiedEntry<'a> {
     ///
     /// assert_eq!("foo", map.entry("foo").key());
     /// ```
-    pub fn key(&self) -> &str {
-        self.entry.key().get()
-    }
+    pub fn key(&self) -> &str { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the entry key
-    pub fn key_mut(&mut self) -> KeyMut<'_> {
-        use indexmap::map::MutableEntryKey;
-        self.entry.key_mut().as_mut()
-    }
+    pub fn key_mut(&mut self) -> KeyMut<'_> { unreachable!() 
+
+
+}
 
     /// Gets a reference to the value in the entry.
-    pub fn get(&self) -> &Item {
-        self.entry.get()
-    }
+    pub fn get(&self) -> &Item { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the value in the entry.
-    pub fn get_mut(&mut self) -> &mut Item {
-        self.entry.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut Item { unreachable!() 
+
+}
 
     /// Converts the `OccupiedEntry` into a mutable reference to the value in the entry
     /// with a lifetime bound to the map itself
@@ -785,14 +785,14 @@ impl<'a> OccupiedEntry<'a> {
     }
 
     /// Sets the value of the entry, and returns the entry's old value
-    pub fn insert(&mut self, value: Item) -> Item {
-        self.entry.insert(value)
-    }
+    pub fn insert(&mut self, value: Item) -> Item { unreachable!() 
+
+}
 
     /// Takes the value out of the entry, and returns it
-    pub fn remove(self) -> Item {
-        self.entry.shift_remove()
-    }
+    pub fn remove(self) -> Item { unreachable!() 
+
+}
 }
 
 /// A view into a single empty location in a [`Table`].
@@ -812,9 +812,9 @@ impl<'a> VacantEntry<'a> {
     ///
     /// assert_eq!("foo", map.entry("foo").key());
     /// ```
-    pub fn key(&self) -> &str {
-        self.entry.key().get()
-    }
+    pub fn key(&self) -> &str { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the `VacantEntry`'s key,
     /// and returns a mutable reference to it

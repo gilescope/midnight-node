@@ -11,17 +11,17 @@ pub struct Ready<T>(Option<T>);
 impl<T> Ready<T> {
     /// Unwraps the value from this immediately ready future.
     #[inline]
-    pub fn into_inner(mut self) -> T {
-        self.0.take().unwrap()
-    }
+    pub fn into_inner(mut self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> Unpin for Ready<T> {}
 
 impl<T> FusedFuture for Ready<T> {
-    fn is_terminated(&self) -> bool {
-        self.0.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Future for Ready<T> {

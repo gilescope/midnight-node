@@ -507,16 +507,16 @@ impl DbInner {
 		}
 	}
 
-	fn btree_iter(&self, col: ColId) -> Result<BTreeIterator<'_>> {
-		match &self.columns[col as usize] {
-			Column::Hash(_column) =>
-				Err(Error::InvalidConfiguration("Not an indexed column.".to_string())),
-			Column::Tree(column) => {
-				let log = self.log.overlays();
-				BTreeIterator::new(column, col, log, &self.commit_overlay)
-			},
-		}
-	}
+	fn btree_iter(&self, col: ColId) -> Result<BTreeIterator<'_>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	// Commit simply adds the data to the queue and to the overlay and
 	// exits as early as possible.
@@ -1559,9 +1559,9 @@ impl Db {
 
 	/// Iterate over all ordered key-value pairs. Only supported for columns configured with
 	/// `btree_indexed`.
-	pub fn iter(&self, col: ColId) -> Result<BTreeIterator<'_>> {
-		self.inner.btree_iter(col)
-	}
+	pub fn iter(&self, col: ColId) -> Result<BTreeIterator<'_>> { unreachable!() 
+
+}
 
 	pub fn get_tree(
 		&self,
@@ -1997,52 +1997,52 @@ impl CommitOverlay {
 		self.btree_indexed.get(key).map(|(_, v)| v.as_ref())
 	}
 
-	pub fn btree_next(&self, last_key: &crate::btree::LastKey) -> Option<(RcKey, Option<RcValue>)> {
-		use crate::btree::LastKey;
-		match &last_key {
-			LastKey::Start => self
-				.btree_indexed
-				.range::<[u8], _>(..)
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-			LastKey::End => None,
-			LastKey::At(key) => self
-				.btree_indexed
-				.range::<[u8], _>((Bound::Excluded(key.as_slice()), Bound::Unbounded))
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-			LastKey::Seeked(key) => self
-				.btree_indexed
-				.range::<[u8], _>((Bound::Included(key.as_slice()), Bound::Unbounded))
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-		}
-	}
+	pub fn btree_next(&self, last_key: &crate::btree::LastKey) -> Option<(RcKey, Option<RcValue>)> { unreachable!() 
 
-	pub fn btree_prev(&self, last_key: &crate::btree::LastKey) -> Option<(RcKey, Option<RcValue>)> {
-		use crate::btree::LastKey;
-		match &last_key {
-			LastKey::End => self
-				.btree_indexed
-				.range::<[u8], _>(..)
-				.rev()
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-			LastKey::Start => None,
-			LastKey::At(key) => self
-				.btree_indexed
-				.range::<[u8], _>((Bound::Unbounded, Bound::Excluded(key.as_slice())))
-				.rev()
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-			LastKey::Seeked(key) => self
-				.btree_indexed
-				.range::<[u8], _>((Bound::Unbounded, Bound::Included(key.as_slice())))
-				.rev()
-				.next()
-				.map(|(k, (_, v))| (k.clone(), v.clone())),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	pub fn btree_prev(&self, last_key: &crate::btree::LastKey) -> Option<(RcKey, Option<RcValue>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Different operations allowed for a commit.

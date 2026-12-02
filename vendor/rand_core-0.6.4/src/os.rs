@@ -50,13 +50,13 @@ pub struct OsRng;
 impl CryptoRng for OsRng {}
 
 impl RngCore for OsRng {
-    fn next_u32(&mut self) -> u32 {
-        impls::next_u32_via_fill(self)
-    }
+    fn next_u32(&mut self) -> u32 { unreachable!() 
 
-    fn next_u64(&mut self) -> u64 {
-        impls::next_u64_via_fill(self)
-    }
+}
+
+    fn next_u64(&mut self) -> u64 { unreachable!() 
+
+}
 
     fn fill_bytes(&mut self, dest: &mut [u8]) {
         if let Err(e) = self.try_fill_bytes(dest) {

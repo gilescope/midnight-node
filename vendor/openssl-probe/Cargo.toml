@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60.0"
 name = "openssl-probe"
 version = "0.2.1"
 authors = ["Alex Crichton <alex@alexcrichton.com>"]
-build = false
 autolib = false
 description = """
 A library for helping to find system-wide trust anchor ("root") certificate
@@ -32,5 +31,4 @@ repository = "https://github.com/rustls/openssl-probe"
 
 [lib]
 name = "openssl_probe"
-path = "src/lib.rs"
 

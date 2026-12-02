@@ -12,24 +12,24 @@ pub struct Instructions(Vec<Instruction>);
 
 impl Instructions {
 	/// New list of instructions from vector of instructions.
-	pub fn new(elements: Vec<Instruction>) -> Self {
-		Instructions(elements)
-	}
+	pub fn new(elements: Vec<Instruction>) -> Self { unreachable!() 
+
+}
 
 	/// Empty expression with only `Instruction::End` instruction.
-	pub fn empty() -> Self {
-		Instructions(vec![Instruction::End])
-	}
+	pub fn empty() -> Self { unreachable!() 
+
+}
 
 	/// List of individual instructions.
-	pub fn elements(&self) -> &[Instruction] {
-		&self.0
-	}
+	pub fn elements(&self) -> &[Instruction] { unreachable!() 
+
+}
 
 	/// Individual instructions, mutable.
-	pub fn elements_mut(&mut self) -> &mut Vec<Instruction> {
-		&mut self.0
-	}
+	pub fn elements_mut(&mut self) -> &mut Vec<Instruction> { unreachable!() 
+
+}
 }
 
 impl Deserialize for Instructions {
@@ -66,14 +66,14 @@ impl InitExpr {
 	/// New initialization expression from instruction list.
 	///
 	/// `code` must end with the `Instruction::End` instruction!
-	pub fn new(code: Vec<Instruction>) -> Self {
-		InitExpr(code)
-	}
+	pub fn new(code: Vec<Instruction>) -> Self { unreachable!() 
+
+}
 
 	/// Empty expression with only `Instruction::End` instruction.
-	pub fn empty() -> Self {
-		InitExpr(vec![Instruction::End])
-	}
+	pub fn empty() -> Self { unreachable!() 
+
+}
 
 	/// List of instructions used in the expression.
 	pub fn code(&self) -> &[Instruction] { unreachable!() 

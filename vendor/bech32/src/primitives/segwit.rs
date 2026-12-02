@@ -23,41 +23,41 @@ pub const VERSION_0: Fe32 = Fe32::Q;
 pub const VERSION_1: Fe32 = Fe32::P;
 
 /// Returns true if given field element represents a valid segwit version.
-pub fn is_valid_witness_version(witness_version: Fe32) -> bool {
-    validate_witness_version(witness_version).is_ok()
+pub fn is_valid_witness_version(witness_version: Fe32) -> bool { unreachable!() 
+
 }
 
 /// Returns true if `length` represents a valid witness program length for `witness_version`.
-pub fn is_valid_witness_program_length(length: usize, witness_version: Fe32) -> bool {
-    validate_witness_program_length(length, witness_version).is_ok()
+pub fn is_valid_witness_program_length(length: usize, witness_version: Fe32) -> bool { unreachable!() 
+
 }
 
 /// Checks that the given field element represents a valid segwit witness version.
-pub fn validate_witness_version(witness_version: Fe32) -> Result<(), InvalidWitnessVersionError> {
-    if witness_version.to_u8() > 16 {
-        Err(InvalidWitnessVersionError(witness_version))
-    } else {
-        Ok(())
-    }
+pub fn validate_witness_version(witness_version: Fe32) -> Result<(), InvalidWitnessVersionError> { unreachable!() 
+
+
+
+
+
 }
 
 /// Validates the segwit witness program `length` rules for witness `version`.
 pub fn validate_witness_program_length(
     length: usize,
     version: Fe32,
-) -> Result<(), WitnessLengthError> {
-    use WitnessLengthError::*;
+) -> Result<(), WitnessLengthError> { unreachable!() 
 
-    if length < 2 {
-        return Err(TooShort);
-    }
-    if length > 40 {
-        return Err(TooLong);
-    }
-    if version == VERSION_0 && length != 20 && length != 32 {
-        return Err(InvalidSegwitV0);
-    }
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Field element does not represent a valid witness version.
@@ -90,24 +90,24 @@ pub enum WitnessLengthError {
 }
 
 impl fmt::Display for WitnessLengthError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use WitnessLengthError::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            TooShort => write!(f, "witness program is less than 2 bytes long"),
-            TooLong => write!(f, "witness program is more than 40 bytes long"),
-            InvalidSegwitV0 => write!(f, "the segwit v0 witness is not 20 or 32 bytes long"),
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for WitnessLengthError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use WitnessLengthError::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            TooShort | TooLong | InvalidSegwitV0 => None,
-        }
-    }
+
+
+
+
+}
 }

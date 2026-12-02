@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "pallas-crypto"
 version = "0.33.0"
@@ -21,7 +21,6 @@ authors = [
     "Nicolas Di Prima <nicolas@primetype.co.uk>",
     "Andrew Westberg <andrewwestberg@gmail.com>",
 ]
-build = false
 autolib = false
 description = "Cryptographic primitives for Cardano"
 homepage = "https://github.com/txpipe/pallas"
@@ -32,7 +31,6 @@ repository = "https://github.com/txpipe/pallas"
 
 [lib]
 name = "pallas_crypto"
-path = "src/lib.rs"
 
 [dependencies.cryptoxide]
 version = "0.4.4"

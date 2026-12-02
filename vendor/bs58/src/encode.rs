@@ -81,13 +81,13 @@ impl<A: smallvec::Array<Item = u8>> EncodeTarget for smallvec::SmallVec<A> {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let original = self.len();
-        self.resize(original + max_len, 0);
-        let len = f(&mut self[original..])?;
-        self.truncate(original + len);
-        Ok(len)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "tinyvec")]
@@ -96,13 +96,13 @@ impl<A: tinyvec::Array<Item = u8>> EncodeTarget for tinyvec::ArrayVec<A> {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let _ = max_len;
-        let original = self.len();
-        let len = f(self.grab_spare_slice_mut())?;
-        self.set_len(original + len);
-        Ok(len)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "tinyvec")]
@@ -111,13 +111,13 @@ impl EncodeTarget for tinyvec::SliceVec<'_, u8> {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let _ = max_len;
-        let original = self.len();
-        let len = f(self.grab_spare_slice_mut())?;
-        self.set_len(original + len);
-        Ok(len)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "tinyvec", feature = "alloc"))]
@@ -126,13 +126,13 @@ impl<A: tinyvec::Array<Item = u8>> EncodeTarget for tinyvec::TinyVec<A> {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let original = self.len();
-        self.resize(original + max_len, 0);
-        let len = f(&mut self[original..])?;
-        self.truncate(original + len);
-        Ok(len)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -154,10 +154,10 @@ impl EncodeTarget for [u8] {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let _ = max_len;
-        f(&mut *self)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+}
 }
 
 impl EncodeTarget for str {
@@ -165,55 +165,55 @@ impl EncodeTarget for str {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        struct Guard<'a>(&'a mut [u8]);
+    ) -> Result<usize> { unreachable!() 
 
-        impl Drop for Guard<'_> {
-            fn drop(&mut self) {
-                let mut index = 0;
-                loop {
-                    match core::str::from_utf8(&self.0[index..]) {
-                        Ok(_) => return,
-                        Err(e) => {
-                            index += e.valid_up_to();
-                            if let Some(len) = e.error_len() {
-                                for i in &mut self.0[index..index + len] {
-                                    *i = 0;
-                                }
-                                index += len;
-                            } else {
-                                for i in &mut self.0[index..] {
-                                    *i = 0;
-                                }
-                                index += self.0[index..].len();
-                            }
-                        }
-                    }
-                }
-            }
-        }
 
-        let _ = max_len;
 
-        #[allow(unsafe_code)]
-        // SAFETY: before returning the guard will be dropped and ensure the slice is valid utf-8
-        // by replacing invalid bytes with nul-bytes
-        let guard = Guard(unsafe { self.as_bytes_mut() });
-        f(&mut *guard.0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
     /// Setup encoder for the given string using the given alphabet.
     /// Preferably use [`bs58::encode`](crate::encode()) instead of this
     /// directly.
-    pub fn new(input: I, alpha: &'a Alphabet) -> EncodeBuilder<'a, I> {
-        EncodeBuilder {
-            input,
-            alpha,
-            check: Check::Disabled,
-        }
-    }
+    pub fn new(input: I, alpha: &'a Alphabet) -> EncodeBuilder<'a, I> { unreachable!() 
+
+
+
+
+
+}
 
     /// Setup encoder for the given string using default prepared alphabet.
     pub(crate) fn from_input(input: I) -> EncodeBuilder<'static, I> {
@@ -236,9 +236,9 @@ impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
     ///         .with_alphabet(bs58::Alphabet::RIPPLE)
     ///         .into_string());
     /// ```
-    pub fn with_alphabet(self, alpha: &'a Alphabet) -> EncodeBuilder<'a, I> {
-        EncodeBuilder { alpha, ..self }
-    }
+    pub fn with_alphabet(self, alpha: &'a Alphabet) -> EncodeBuilder<'a, I> { unreachable!() 
+
+}
 
     /// Include checksum calculated using the [Base58Check][] algorithm when
     /// encoding.
@@ -256,10 +256,10 @@ impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
     ///         .into_string());
     /// ```
     #[cfg(feature = "check")]
-    pub fn with_check(self) -> EncodeBuilder<'a, I> {
-        let check = Check::Enabled(None);
-        EncodeBuilder { check, ..self }
-    }
+    pub fn with_check(self) -> EncodeBuilder<'a, I> { unreachable!() 
+
+
+}
 
     /// Include checksum calculated using the [Base58Check][] algorithm and
     /// version when encoding.
@@ -277,10 +277,10 @@ impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
     ///         .into_string());
     /// ```
     #[cfg(feature = "check")]
-    pub fn with_check_version(self, expected_ver: u8) -> EncodeBuilder<'a, I> {
-        let check = Check::Enabled(Some(expected_ver));
-        EncodeBuilder { check, ..self }
-    }
+    pub fn with_check_version(self, expected_ver: u8) -> EncodeBuilder<'a, I> { unreachable!() 
+
+
+}
 
     /// Include checksum calculated using the [CB58][] algorithm and
     /// version (if specified) when encoding.
@@ -298,10 +298,10 @@ impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
     ///         .into_string());
     /// ```
     #[cfg(feature = "cb58")]
-    pub fn as_cb58(self, expected_ver: Option<u8>) -> EncodeBuilder<'a, I> {
-        let check = Check::CB58(expected_ver);
-        EncodeBuilder { check, ..self }
-    }
+    pub fn as_cb58(self, expected_ver: Option<u8>) -> EncodeBuilder<'a, I> { unreachable!() 
+
+
+}
 
     /// Encode into a new owned string.
     ///
@@ -327,11 +327,11 @@ impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
     /// assert_eq!(b"he11owor1d", &*bs58::encode(input).into_vec());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn into_vec(self) -> Vec<u8> {
-        let mut output = Vec::new();
-        self.onto(&mut output).unwrap();
-        output
-    }
+    pub fn into_vec(self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 
     /// Encode onto the given buffer.
     ///
@@ -475,23 +475,23 @@ fn encode_check_into(
     output: &mut [u8],
     alpha: &Alphabet,
     version: Option<u8>,
-) -> Result<usize> {
-    use sha2::{Digest, Sha256};
+) -> Result<usize> { unreachable!() 
 
-    let mut first_hash = Sha256::new();
-    if let Some(version) = version {
-        first_hash.update([version; 1]);
-    }
-    let first_hash = first_hash.chain_update(input).finalize();
-    let second_hash = Sha256::digest(first_hash);
 
-    let checksum = &second_hash[0..CHECKSUM_LEN];
 
-    encode_into(
-        version.iter().chain(input.iter()).chain(checksum.iter()),
-        output,
-        alpha,
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "cb58")]
@@ -500,34 +500,34 @@ fn encode_cb58_into(
     output: &mut [u8],
     alpha: &Alphabet,
     version: Option<u8>,
-) -> Result<usize> {
-    use sha2::{Digest, Sha256};
+) -> Result<usize> { unreachable!() 
 
-    let mut hash = Sha256::new();
-    if let Some(version) = version {
-        hash.update([version; 1]);
-    }
-    let hash = hash.chain_update(input).finalize();
 
-    let checksum = &hash[hash.len() - CHECKSUM_LEN..];
 
-    encode_into(
-        version.iter().chain(input.iter()).chain(checksum.iter()),
-        output,
-        alpha,
-    )
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {}
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Error::BufferTooSmall => write!(
-                f,
-                "buffer provided to encode base58 string into was too small"
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }

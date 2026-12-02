@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "structmeta"
 version = "0.3.0"
@@ -50,3 +50,6 @@ features = [
     "extra-traits",
     "full",
 ]
+
+[lib]
+path = "src/lib.rs"

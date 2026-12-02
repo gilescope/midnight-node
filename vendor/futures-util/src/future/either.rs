@@ -35,16 +35,16 @@ pub enum Either<A, B> {
 impl<A, B> Either<A, B> {
     /// Convert `Pin<&Either<A, B>>` to `Either<Pin<&A>, Pin<&B>>`,
     /// pinned projections of the inner variants.
-    pub fn as_pin_ref(self: Pin<&Self>) -> Either<Pin<&A>, Pin<&B>> {
-        // SAFETY: We can use `new_unchecked` because the `inner` parts are
-        // guaranteed to be pinned, as they come from `self` which is pinned.
-        unsafe {
-            match self.get_ref() {
-                Self::Left(inner) => Either::Left(Pin::new_unchecked(inner)),
-                Self::Right(inner) => Either::Right(Pin::new_unchecked(inner)),
-            }
-        }
-    }
+    pub fn as_pin_ref(self: Pin<&Self>) -> Either<Pin<&A>, Pin<&B>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Convert `Pin<&mut Either<A, B>>` to `Either<Pin<&mut A>, Pin<&mut B>>`,
     /// pinned projections of the inner variants.
@@ -79,21 +79,21 @@ impl<A, B, T> Either<(A, T), (B, T)> {
     /// Factor out a homogeneous type from an either of pairs.
     ///
     /// Here, the homogeneous type is the second element of the pairs.
-    pub fn factor_second(self) -> (Either<A, B>, T) {
-        match self {
-            Self::Left((a, x)) => (Either::Left(a), x),
-            Self::Right((b, x)) => (Either::Right(b), x),
-        }
-    }
+    pub fn factor_second(self) -> (Either<A, B>, T) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Either<T, T> {
     /// Extract the value of an either over two equivalent types.
-    pub fn into_inner(self) -> T {
-        match self {
-            Self::Left(x) | Self::Right(x) => x,
-        }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+}
 }
 
 impl<A, B> Future for Either<A, B>
@@ -116,12 +116,12 @@ where
     A: FusedFuture,
     B: FusedFuture<Output = A::Output>,
 {
-    fn is_terminated(&self) -> bool {
-        match self {
-            Self::Left(x) => x.is_terminated(),
-            Self::Right(x) => x.is_terminated(),
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A, B> Stream for Either<A, B>
@@ -151,12 +151,12 @@ where
     A: FusedStream,
     B: FusedStream<Item = A::Item>,
 {
-    fn is_terminated(&self) -> bool {
-        match self {
-            Self::Left(x) => x.is_terminated(),
-            Self::Right(x) => x.is_terminated(),
-        }
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "sink")]
@@ -167,33 +167,33 @@ where
 {
     type Error = A::Error;
 
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        match self.as_pin_mut() {
-            Either::Left(x) => x.poll_ready(cx),
-            Either::Right(x) => x.poll_ready(cx),
-        }
-    }
+    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, item: Item) -> Result<(), Self::Error> {
-        match self.as_pin_mut() {
-            Either::Left(x) => x.start_send(item),
-            Either::Right(x) => x.start_send(item),
-        }
-    }
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        match self.as_pin_mut() {
-            Either::Left(x) => x.poll_flush(cx),
-            Either::Right(x) => x.poll_flush(cx),
-        }
-    }
 
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        match self.as_pin_mut() {
-            Either::Left(x) => x.poll_close(cx),
-            Either::Right(x) => x.poll_close(cx),
-        }
-    }
+
+}
+
+    fn start_send(self: Pin<&mut Self>, item: Item) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+
+}
+
+    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "io")]
@@ -225,12 +225,12 @@ mod if_std {
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             bufs: &mut [IoSliceMut<'_>],
-        ) -> Poll<Result<usize>> {
-            match self.as_pin_mut() {
-                Either::Left(x) => x.poll_read_vectored(cx, bufs),
-                Either::Right(x) => x.poll_read_vectored(cx, bufs),
-            }
-        }
+        ) -> Poll<Result<usize>> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<A, B> AsyncWrite for Either<A, B>
@@ -253,12 +253,12 @@ mod if_std {
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             bufs: &[IoSlice<'_>],
-        ) -> Poll<Result<usize>> {
-            match self.as_pin_mut() {
-                Either::Left(x) => x.poll_write_vectored(cx, bufs),
-                Either::Right(x) => x.poll_write_vectored(cx, bufs),
-            }
-        }
+        ) -> Poll<Result<usize>> { unreachable!() 
+
+
+
+
+}
 
         fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<()>> {
             match self.as_pin_mut() {
@@ -284,12 +284,12 @@ mod if_std {
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             pos: SeekFrom,
-        ) -> Poll<Result<u64>> {
-            match self.as_pin_mut() {
-                Either::Left(x) => x.poll_seek(cx, pos),
-                Either::Right(x) => x.poll_seek(cx, pos),
-            }
-        }
+        ) -> Poll<Result<u64>> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<A, B> AsyncBufRead for Either<A, B>
@@ -297,18 +297,18 @@ mod if_std {
         A: AsyncBufRead,
         B: AsyncBufRead,
     {
-        fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<&[u8]>> {
-            match self.as_pin_mut() {
-                Either::Left(x) => x.poll_fill_buf(cx),
-                Either::Right(x) => x.poll_fill_buf(cx),
-            }
-        }
+        fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<&[u8]>> { unreachable!() 
 
-        fn consume(self: Pin<&mut Self>, amt: usize) {
-            match self.as_pin_mut() {
-                Either::Left(x) => x.consume(amt),
-                Either::Right(x) => x.consume(amt),
-            }
-        }
+
+
+
+}
+
+        fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
+
+
+
+
+}
     }
 }

@@ -47,19 +47,19 @@ impl<T> AsRef<[T]> for Array64<T> {
     }
 }
 impl<T> AsMut<[T]> for Array64<T> {
-    fn as_mut(&mut self) -> &mut [T] {
-        &mut self.0
-    }
+    fn as_mut(&mut self) -> &mut [T] { unreachable!() 
+
+}
 }
 impl<T> Clone for Array64<T>
 where
     T: Copy + Default,
 {
-    fn clone(&self) -> Self {
-        let mut new = Self::default();
-        new.0.copy_from_slice(&self.0);
-        new
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 impl<T> fmt::Debug for Array64<T> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 

@@ -48,9 +48,9 @@ impl<T: PartialOrd, N> PartialOrd for GenericArray<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn partial_cmp(&self, other: &GenericArray<T, N>) -> Option<Ordering> {
-        PartialOrd::partial_cmp(self.as_slice(), other.as_slice())
-    }
+    fn partial_cmp(&self, other: &GenericArray<T, N>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord, N> Ord for GenericArray<T, N>
@@ -66,9 +66,9 @@ impl<T: Debug, N> Debug for GenericArray<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        self[..].fmt(fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, N> Borrow<[T]> for GenericArray<T, N>

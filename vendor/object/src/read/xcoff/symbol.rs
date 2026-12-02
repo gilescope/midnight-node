@@ -442,9 +442,9 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
 }
 
     #[inline]
-    fn is_undefined(&self) -> bool {
-        self.symbol.is_undefined()
-    }
+    fn is_undefined(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if the symbol is a definition of a function or data object.
     #[inline]
@@ -496,12 +496,12 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
 }
 
     #[inline]
-    fn is_global(&self) -> bool {
-        match self.symbol.n_sclass() {
-            xcoff::C_EXT | xcoff::C_WEAKEXT => true,
-            _ => false,
-        }
-    }
+    fn is_global(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn is_local(&self) -> bool { unreachable!() 
@@ -570,11 +570,11 @@ pub trait Symbol: Debug + Pod {
 
     /// Return true if the symbol is undefined.
     #[inline]
-    fn is_undefined(&self) -> bool {
-        let n_sclass = self.n_sclass();
-        (n_sclass == xcoff::C_EXT || n_sclass == xcoff::C_WEAKEXT)
-            && self.n_scnum() == xcoff::N_UNDEF
-    }
+    fn is_undefined(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Return true if the symbol has file auxiliary entry.
     fn has_aux_file(&self) -> bool {

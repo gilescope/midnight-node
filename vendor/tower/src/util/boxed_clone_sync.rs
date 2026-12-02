@@ -4,7 +4,7 @@ use std::{
     fmt,
     task::{Context, Poll},
 };
-use tower_layer::LayerFn;
+use tower_layer::{layer_fn, LayerFn};
 use tower_service::Service;
 
 /// A [`Clone`] + [`Send`] + [`Sync`] boxed [`Service`].

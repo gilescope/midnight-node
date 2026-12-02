@@ -1126,17 +1126,17 @@ impl ClientBuilder {
     where
         V: TryInto<HeaderValue>,
         V::Error: Into<http::Error>,
-    {
-        match value.try_into() {
-            Ok(value) => {
-                self.config.headers.insert(USER_AGENT, value);
-            }
-            Err(e) => {
-                self.config.error = Some(crate::error::builder(e.into()));
-            }
-        };
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
     /// Sets the default headers for every request.
     ///
     /// # Example
@@ -1160,12 +1160,12 @@ impl ClientBuilder {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn default_headers(mut self, headers: HeaderMap) -> ClientBuilder {
-        for (key, value) in headers.iter() {
-            self.config.headers.insert(key, value.clone());
-        }
-        self
-    }
+    pub fn default_headers(mut self, headers: HeaderMap) -> ClientBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Enable a persistent cookie store for the client.
     ///
@@ -2479,9 +2479,9 @@ impl Client {
     ///
     /// Use `Client::builder()` if you wish to handle the failure as an `Error`
     /// instead of panicking.
-    pub fn new() -> Client {
-        ClientBuilder::new().build().expect("Client::new()")
-    }
+    pub fn new() -> Client { unreachable!() 
+
+}
 
     /// Creates a `ClientBuilder` to configure a `Client`.
     ///
@@ -2495,9 +2495,9 @@ impl Client {
     /// # Errors
     ///
     /// This method fails whenever the supplied `Url` cannot be parsed.
-    pub fn get<U: IntoUrl>(&self, url: U) -> RequestBuilder {
-        self.request(Method::GET, url)
-    }
+    pub fn get<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
+
+}
 
     /// Convenience method to make a `POST` request to a URL.
     ///

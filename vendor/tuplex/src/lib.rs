@@ -289,9 +289,9 @@ pub trait IntoTuple<Tup> {
 impl<Src,Dest> IntoTuple<Dest> for Src
     where Dest: FromTuple<Src>
 {
-    fn into_tuple( self ) -> Dest {
-        Dest::from_tuple( self )
-    }
+    fn into_tuple( self ) -> Dest { unreachable!() 
+
+}
 }
 
 /// Converts a heterogeneous tuple to a homogeneous one.
@@ -352,9 +352,9 @@ impl<T> IntoIterator for HTup0<T> {
     type Item = T;
     type IntoIter = HTupIter0<T>;
 
-    fn into_iter( self ) -> Self::IntoIter {
-        HTupIter0( PhantomData )
-    }
+    fn into_iter( self ) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T> HomoTuple<T> for () {

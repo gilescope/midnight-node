@@ -15,9 +15,9 @@ pub struct GlobalBuilder<F = Identity> {
 
 impl GlobalBuilder {
 	/// New global builder
-	pub fn new() -> Self {
-		GlobalBuilder::with_callback(Identity)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for GlobalBuilder {
@@ -28,37 +28,37 @@ impl Default for GlobalBuilder {
 
 impl<F> GlobalBuilder<F> {
 	/// New global builder with callback (in chained context)
-	pub fn with_callback(callback: F) -> Self {
-		GlobalBuilder {
-			callback,
-			value_type: elements::ValueType::I32,
-			init_expr: elements::InitExpr::empty(),
-			is_mutable: false,
-		}
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Set/override resulting global type
-	pub fn with_type(mut self, value_type: elements::ValueType) -> Self {
-		self.value_type = value_type;
-		self
-	}
+	pub fn with_type(mut self, value_type: elements::ValueType) -> Self { unreachable!() 
+
+
+}
 
 	/// Set mutabilty to true
-	pub fn mutable(mut self) -> Self {
-		self.is_mutable = true;
-		self
-	}
+	pub fn mutable(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// Set initialization expression instruction for this global (`end` instruction will be added automatically)
-	pub fn init_expr(mut self, instruction: elements::Instruction) -> Self {
-		self.init_expr = elements::InitExpr::new(vec![instruction, elements::Instruction::End]);
-		self
-	}
+	pub fn init_expr(mut self, instruction: elements::Instruction) -> Self { unreachable!() 
+
+
+}
 
 	/// Start value type builder
-	pub fn value_type(self) -> ValueTypeBuilder<Self> {
-		ValueTypeBuilder::with_callback(self)
-	}
+	pub fn value_type(self) -> ValueTypeBuilder<Self> { unreachable!() 
+
+}
 }
 
 impl<F> GlobalBuilder<F>
@@ -66,24 +66,24 @@ where
 	F: Invoke<elements::GlobalEntry>,
 {
 	/// Finalize current builder spawning resulting struct
-	pub fn build(self) -> F::Result {
-		self.callback.invoke(elements::GlobalEntry::new(
-			elements::GlobalType::new(self.value_type, self.is_mutable),
-			self.init_expr,
-		))
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> Invoke<elements::ValueType> for GlobalBuilder<F> {
 	type Result = Self;
-	fn invoke(self, the_type: elements::ValueType) -> Self {
-		self.with_type(the_type)
-	}
+	fn invoke(self, the_type: elements::ValueType) -> Self { unreachable!() 
+
+}
 }
 
 /// New builder for export entry
-pub fn global() -> GlobalBuilder {
-	GlobalBuilder::new()
+pub fn global() -> GlobalBuilder { unreachable!() 
+
 }
 
 #[cfg(test)]

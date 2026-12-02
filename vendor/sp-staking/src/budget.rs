@@ -42,9 +42,9 @@ pub trait IssuanceCurve<Balance> {
 }
 
 impl<Balance: Default> IssuanceCurve<Balance> for () {
-	fn issue(_total_issuance: Balance, _elapsed_millis: u64) -> Balance {
-		Default::default()
-	}
+	fn issue(_total_issuance: Balance, _elapsed_millis: u64) -> Balance { unreachable!() 
+
+}
 }
 
 /// A recipient of inflation budget.
@@ -70,9 +70,9 @@ pub trait BudgetRecipientList<AccountId> {
 }
 
 impl<AccountId> BudgetRecipientList<AccountId> for () {
-	fn recipients() -> Vec<(BudgetKey, AccountId)> {
-		Vec::new()
-	}
+	fn recipients() -> Vec<(BudgetKey, AccountId)> { unreachable!() 
+
+}
 }
 
 #[impl_trait_for_tuples::impl_for_tuples(1, 10)]

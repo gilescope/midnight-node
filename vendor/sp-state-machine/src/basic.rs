@@ -55,9 +55,9 @@ impl BasicExternalities {
 	}
 
 	/// Insert key/value
-	pub fn insert(&mut self, k: StorageKey, v: StorageValue) {
-		self.overlay.set_storage(k, Some(v));
-	}
+	pub fn insert(&mut self, k: StorageKey, v: StorageValue) { unreachable!() 
+
+}
 
 	/// Consume self and returns inner storages
 	#[cfg(feature = "std")]
@@ -111,14 +111,14 @@ impl BasicExternalities {
 	}
 
 	/// List of active extensions.
-	pub fn extensions(&mut self) -> &mut Extensions {
-		&mut self.extensions
-	}
+	pub fn extensions(&mut self) -> &mut Extensions { unreachable!() 
+
+}
 
 	/// Register an extension.
-	pub fn register_extension(&mut self, ext: impl Extension) {
-		self.extensions.register(ext);
-	}
+	pub fn register_extension(&mut self, ext: impl Extension) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -158,11 +158,11 @@ impl PartialEq for BasicExternalities {
 }
 
 impl FromIterator<(StorageKey, StorageValue)> for BasicExternalities {
-	fn from_iter<I: IntoIterator<Item = (StorageKey, StorageValue)>>(iter: I) -> Self {
-		let mut t = Self::default();
-		iter.into_iter().for_each(|(k, v)| t.insert(k, v));
-		t
-	}
+	fn from_iter<I: IntoIterator<Item = (StorageKey, StorageValue)>>(iter: I) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Default for BasicExternalities {
@@ -172,9 +172,9 @@ impl Default for BasicExternalities {
 }
 
 impl From<BTreeMap<StorageKey, StorageValue>> for BasicExternalities {
-	fn from(map: BTreeMap<StorageKey, StorageValue>) -> Self {
-		Self::from_iter(map.into_iter())
-	}
+	fn from(map: BTreeMap<StorageKey, StorageValue>) -> Self { unreachable!() 
+
+}
 }
 
 impl Externalities for BasicExternalities {

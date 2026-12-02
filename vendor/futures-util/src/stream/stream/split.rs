@@ -17,9 +17,9 @@ impl<S> Unpin for SplitStream<S> {}
 
 impl<S> SplitStream<S> {
     /// Returns `true` if the `SplitStream<S>` and `SplitSink<S>` originate from the same call to `StreamExt::split`.
-    pub fn is_pair_of<Item>(&self, other: &SplitSink<S, Item>) -> bool {
-        other.is_pair_of(&self)
-    }
+    pub fn is_pair_of<Item>(&self, other: &SplitSink<S, Item>) -> bool { unreachable!() 
+
+}
 }
 
 impl<S: Unpin> SplitStream<S> {
@@ -29,22 +29,22 @@ impl<S: Unpin> SplitStream<S> {
     pub fn reunite<Item>(self, other: SplitSink<S, Item>) -> Result<S, ReuniteError<S, Item>>
     where
         S: Sink<Item>,
-    {
-        other.reunite(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<S: Stream> Stream for SplitStream<S> {
     type Item = S::Item;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<S::Item>> {
-        ready!(self.0.poll_lock(cx)).as_pin_mut().poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<S::Item>> { unreachable!() 
+
+}
 }
 
 #[allow(non_snake_case)]
-fn SplitSink<S: Sink<Item>, Item>(lock: BiLock<S>) -> SplitSink<S, Item> {
-    SplitSink { lock, slot: None }
+fn SplitSink<S: Sink<Item>, Item>(lock: BiLock<S>) -> SplitSink<S, Item> { unreachable!() 
+
 }
 
 /// A `Sink` part of the split pair
@@ -62,16 +62,16 @@ impl<S: Sink<Item> + Unpin, Item> SplitSink<S, Item> {
     /// Attempts to put the two "halves" of a split `Stream + Sink` back
     /// together. Succeeds only if the `SplitStream<S>` and `SplitSink<S>` are
     /// a matching pair originating from the same call to `StreamExt::split`.
-    pub fn reunite(self, other: SplitStream<S>) -> Result<S, ReuniteError<S, Item>> {
-        self.lock.reunite(other.0).map_err(|err| ReuniteError(SplitSink(err.0), SplitStream(err.1)))
-    }
+    pub fn reunite(self, other: SplitStream<S>) -> Result<S, ReuniteError<S, Item>> { unreachable!() 
+
+}
 }
 
 impl<S, Item> SplitSink<S, Item> {
     /// Returns `true` if the `SplitStream<S>` and `SplitSink<S>` originate from the same call to `StreamExt::split`.
-    pub fn is_pair_of(&self, other: &SplitStream<S>) -> bool {
-        self.lock.is_pair_of(&other.0)
-    }
+    pub fn is_pair_of(&self, other: &SplitStream<S>) -> bool { unreachable!() 
+
+}
 }
 
 impl<S: Sink<Item>, Item> SplitSink<S, Item> {
@@ -79,62 +79,62 @@ impl<S: Sink<Item>, Item> SplitSink<S, Item> {
         mut inner: Pin<&mut S>,
         slot: &mut Option<Item>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), S::Error>> {
-        if slot.is_some() {
-            ready!(inner.as_mut().poll_ready(cx))?;
-            Poll::Ready(inner.start_send(slot.take().unwrap()))
-        } else {
-            Poll::Ready(Ok(()))
-        }
-    }
+    ) -> Poll<Result<(), S::Error>> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn poll_lock_and_flush_slot(
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), S::Error>> {
-        let this = &mut *self;
-        let mut inner = ready!(this.lock.poll_lock(cx));
-        Self::poll_flush_slot(inner.as_pin_mut(), &mut this.slot, cx)
-    }
+    ) -> Poll<Result<(), S::Error>> { unreachable!() 
+
+
+
+}
 }
 
 impl<S: Sink<Item>, Item> Sink<Item> for SplitSink<S, Item> {
     type Error = S::Error;
 
-    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), S::Error>> {
-        loop {
-            if self.slot.is_none() {
-                return Poll::Ready(Ok(()));
-            }
-            ready!(self.as_mut().poll_lock_and_flush_slot(cx))?;
-        }
-    }
+    fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), S::Error>> { unreachable!() 
 
-    fn start_send(mut self: Pin<&mut Self>, item: Item) -> Result<(), S::Error> {
-        self.slot = Some(item);
-        Ok(())
-    }
 
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), S::Error>> {
-        let this = &mut *self;
-        let mut inner = ready!(this.lock.poll_lock(cx));
-        ready!(Self::poll_flush_slot(inner.as_pin_mut(), &mut this.slot, cx))?;
-        inner.as_pin_mut().poll_flush(cx)
-    }
 
-    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), S::Error>> {
-        let this = &mut *self;
-        let mut inner = ready!(this.lock.poll_lock(cx));
-        ready!(Self::poll_flush_slot(inner.as_pin_mut(), &mut this.slot, cx))?;
-        inner.as_pin_mut().poll_close(cx)
-    }
+
+
+
 }
 
-pub(super) fn split<S: Stream + Sink<Item>, Item>(s: S) -> (SplitSink<S, Item>, SplitStream<S>) {
-    let (a, b) = BiLock::new(s);
-    let read = SplitStream(a);
-    let write = SplitSink(b);
-    (write, read)
+    fn start_send(mut self: Pin<&mut Self>, item: Item) -> Result<(), S::Error> { unreachable!() 
+
+
+}
+
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), S::Error>> { unreachable!() 
+
+
+
+
+}
+
+    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), S::Error>> { unreachable!() 
+
+
+
+
+}
+}
+
+pub(super) fn split<S: Stream + Sink<Item>, Item>(s: S) -> (SplitSink<S, Item>, SplitStream<S>) { unreachable!() 
+
+
+
+
 }
 
 /// Error indicating a `SplitSink<S>` and `SplitStream<S>` were not two halves
@@ -143,15 +143,15 @@ pub(super) fn split<S: Stream + Sink<Item>, Item>(s: S) -> (SplitSink<S, Item>, 
 pub struct ReuniteError<T, Item>(pub SplitSink<T, Item>, pub SplitStream<T>);
 
 impl<T, Item> fmt::Debug for ReuniteError<T, Item> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("ReuniteError").field(&"...").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, Item> fmt::Display for ReuniteError<T, Item> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "tried to reunite a SplitStream and SplitSink that don't form a pair")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

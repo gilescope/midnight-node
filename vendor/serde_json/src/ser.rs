@@ -55,9 +55,9 @@ where
 
     /// Unwrap the `Writer` from the `Serializer`.
     #[inline]
-    pub fn into_inner(self) -> W {
-        self.writer
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 }
 
 impl<'a, W, F> ser::Serializer for &'a mut Serializer<W, F>
@@ -84,18 +84,18 @@ where
     }
 
     #[inline]
-    fn serialize_i8(self, value: i8) -> Result<()> {
-        self.formatter
-            .write_i8(&mut self.writer, value)
-            .map_err(Error::io)
-    }
+    fn serialize_i8(self, value: i8) -> Result<()> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn serialize_i16(self, value: i16) -> Result<()> {
-        self.formatter
-            .write_i16(&mut self.writer, value)
-            .map_err(Error::io)
-    }
+    fn serialize_i16(self, value: i16) -> Result<()> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn serialize_i32(self, value: i32) -> Result<()> {
@@ -111,11 +111,11 @@ where
             .map_err(Error::io)
     }
 
-    fn serialize_i128(self, value: i128) -> Result<()> {
-        self.formatter
-            .write_i128(&mut self.writer, value)
-            .map_err(Error::io)
-    }
+    fn serialize_i128(self, value: i128) -> Result<()> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn serialize_u8(self, value: u8) -> Result<()> {
@@ -152,18 +152,18 @@ where
     }
 
     #[inline]
-    fn serialize_f32(self, value: f32) -> Result<()> {
-        match value.classify() {
-            FpCategory::Nan | FpCategory::Infinite => self
-                .formatter
-                .write_null(&mut self.writer)
-                .map_err(Error::io),
-            _ => self
-                .formatter
-                .write_f32(&mut self.writer, value)
-                .map_err(Error::io),
-        }
-    }
+    fn serialize_f32(self, value: f32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn serialize_f64(self, value: f64) -> Result<()> {
@@ -180,11 +180,11 @@ where
     }
 
     #[inline]
-    fn serialize_char(self, value: char) -> Result<()> {
-        // A char encoded as UTF-8 takes 4 bytes at most.
-        let mut buf = [0; 4];
-        self.serialize_str(value.encode_utf8(&mut buf))
-    }
+    fn serialize_char(self, value: char) -> Result<()> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn serialize_str(self, value: &str) -> Result<()> {
@@ -324,26 +324,26 @@ where
         _variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        tri!(self
-            .formatter
-            .begin_object(&mut self.writer)
-            .map_err(Error::io));
-        tri!(self
-            .formatter
-            .begin_object_key(&mut self.writer, true)
-            .map_err(Error::io));
-        tri!(self.serialize_str(variant));
-        tri!(self
-            .formatter
-            .end_object_key(&mut self.writer)
-            .map_err(Error::io));
-        tri!(self
-            .formatter
-            .begin_object_value(&mut self.writer)
-            .map_err(Error::io));
-        self.serialize_seq(Some(len))
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap> {
@@ -410,51 +410,51 @@ where
     fn collect_str<T>(self, value: &T) -> Result<()>
     where
         T: ?Sized + Display,
-    {
-        use self::fmt::Write;
+    { unreachable!() 
 
-        struct Adapter<'ser, W: 'ser, F: 'ser> {
-            writer: &'ser mut W,
-            formatter: &'ser mut F,
-            error: Option<io::Error>,
-        }
 
-        impl<'ser, W, F> Write for Adapter<'ser, W, F>
-        where
-            W: io::Write,
-            F: Formatter,
-        {
-            fn write_str(&mut self, s: &str) -> fmt::Result {
-                debug_assert!(self.error.is_none());
-                match format_escaped_str_contents(self.writer, self.formatter, s) {
-                    Ok(()) => Ok(()),
-                    Err(err) => {
-                        self.error = Some(err);
-                        Err(fmt::Error)
-                    }
-                }
-            }
-        }
 
-        tri!(self
-            .formatter
-            .begin_string(&mut self.writer)
-            .map_err(Error::io));
-        let mut adapter = Adapter {
-            writer: &mut self.writer,
-            formatter: &mut self.formatter,
-            error: None,
-        };
-        match write!(adapter, "{}", value) {
-            Ok(()) => debug_assert!(adapter.error.is_none()),
-            Err(fmt::Error) => {
-                return Err(Error::io(adapter.error.expect("there should be an error")));
-            }
-        }
-        self.formatter
-            .end_string(&mut self.writer)
-            .map_err(Error::io)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Not public API. Should be pub(crate).
@@ -582,30 +582,30 @@ where
     fn serialize_field<T>(&mut self, value: &T) -> Result<()>
     where
         T: ?Sized + Serialize,
-    {
-        ser::SerializeSeq::serialize_element(self, value)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn end(self) -> Result<()> {
-        match self {
-            Compound::Map { ser, state } => {
-                match state {
-                    State::Empty => {}
-                    _ => tri!(ser.formatter.end_array(&mut ser.writer).map_err(Error::io)),
-                }
-                tri!(ser
-                    .formatter
-                    .end_object_value(&mut ser.writer)
-                    .map_err(Error::io));
-                ser.formatter.end_object(&mut ser.writer).map_err(Error::io)
-            }
-            #[cfg(feature = "arbitrary_precision")]
-            Compound::Number { .. } => unreachable!(),
-            #[cfg(feature = "raw_value")]
-            Compound::RawValue { .. } => unreachable!(),
-        }
-    }
+    fn end(self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, W, F> ser::SerializeMap for Compound<'a, W, F>
@@ -784,12 +784,12 @@ fn invalid_raw_value() -> Error {
     Error::syntax(ErrorCode::ExpectedSomeValue, 0, 0)
 }
 
-fn key_must_be_a_string() -> Error {
-    Error::syntax(ErrorCode::KeyMustBeAString, 0, 0)
+fn key_must_be_a_string() -> Error { unreachable!() 
+
 }
 
-fn float_key_must_be_finite() -> Error {
-    Error::syntax(ErrorCode::FloatKeyMustBeFinite, 0, 0)
+fn float_key_must_be_finite() -> Error { unreachable!() 
+
 }
 
 impl<'a, W, F> ser::Serializer for MapKeySerializer<'a, W, F>
@@ -811,9 +811,9 @@ where
         _name: &'static str,
         _variant_index: u32,
         variant: &'static str,
-    ) -> Result<()> {
-        self.ser.serialize_str(variant)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
     fn serialize_newtype_struct<T>(self, _name: &'static str, value: &T) -> Result<()>
@@ -831,158 +831,158 @@ where
     type SerializeStruct = Impossible<(), Error>;
     type SerializeStructVariant = Impossible<(), Error>;
 
-    fn serialize_bool(self, value: bool) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_bool(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
+    fn serialize_bool(self, value: bool) -> Result<()> { unreachable!() 
 
-    fn serialize_i8(self, value: i8) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_i8(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
 
-    fn serialize_i16(self, value: i16) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_i16(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
 
-    fn serialize_i32(self, value: i32) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_i32(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
 
-    fn serialize_i64(self, value: i64) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_i64(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
 
-    fn serialize_i128(self, value: i128) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_i128(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
 
-    fn serialize_u8(self, value: u8) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_u8(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
 
-    fn serialize_u16(self, value: u16) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_u16(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
 
-    fn serialize_u32(self, value: u32) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_u32(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
+
+
+
+
+
+
+}
+
+    fn serialize_i8(self, value: i8) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_i16(self, value: i16) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_i32(self, value: i32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_i64(self, value: i64) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_i128(self, value: i128) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_u8(self, value: u8) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_u16(self, value: u16) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_u32(self, value: u32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn serialize_u64(self, value: u64) -> Result<()> {
         tri!(self
@@ -1001,80 +1001,80 @@ where
             .map_err(Error::io)
     }
 
-    fn serialize_u128(self, value: u128) -> Result<()> {
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_u128(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
+    fn serialize_u128(self, value: u128) -> Result<()> { unreachable!() 
 
-    fn serialize_f32(self, value: f32) -> Result<()> {
-        if !value.is_finite() {
-            return Err(float_key_must_be_finite());
-        }
 
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_f32(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
 
-    fn serialize_f64(self, value: f64) -> Result<()> {
-        if !value.is_finite() {
-            return Err(float_key_must_be_finite());
-        }
 
-        tri!(self
-            .ser
-            .formatter
-            .begin_string(&mut self.ser.writer)
-            .map_err(Error::io));
-        tri!(self
-            .ser
-            .formatter
-            .write_f64(&mut self.ser.writer, value)
-            .map_err(Error::io));
-        self.ser
-            .formatter
-            .end_string(&mut self.ser.writer)
-            .map_err(Error::io)
-    }
 
-    fn serialize_char(self, value: char) -> Result<()> {
-        self.ser.serialize_str(value.encode_utf8(&mut [0u8; 4]))
-    }
 
-    fn serialize_bytes(self, _value: &[u8]) -> Result<()> {
-        Err(key_must_be_a_string())
-    }
 
-    fn serialize_unit(self) -> Result<()> {
-        Err(key_must_be_a_string())
-    }
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<()> {
-        Err(key_must_be_a_string())
-    }
+
+
+
+
+
+
+}
+
+    fn serialize_f32(self, value: f32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_f64(self, value: f64) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_char(self, value: char) -> Result<()> { unreachable!() 
+
+}
+
+    fn serialize_bytes(self, _value: &[u8]) -> Result<()> { unreachable!() 
+
+}
+
+    fn serialize_unit(self) -> Result<()> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -1085,36 +1085,36 @@ where
     ) -> Result<()>
     where
         T: ?Sized + Serialize,
-    {
-        Err(key_must_be_a_string())
-    }
+    { unreachable!() 
 
-    fn serialize_none(self) -> Result<()> {
-        Err(key_must_be_a_string())
-    }
+}
+
+    fn serialize_none(self) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, value: &T) -> Result<()>
     where
         T: ?Sized + Serialize,
-    {
-        value.serialize(self)
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> {
-        Err(key_must_be_a_string())
-    }
+}
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple> {
-        Err(key_must_be_a_string())
-    }
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        Err(key_must_be_a_string())
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -1122,17 +1122,17 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        Err(key_must_be_a_string())
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> {
-        Err(key_must_be_a_string())
-    }
+}
 
-    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> {
-        Err(key_must_be_a_string())
-    }
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> { unreachable!() 
+
+}
+
+    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -1140,16 +1140,16 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant> {
-        Err(key_must_be_a_string())
-    }
+    ) -> Result<Self::SerializeStructVariant> { unreachable!() 
+
+}
 
     fn collect_str<T>(self, value: &T) -> Result<()>
     where
         T: ?Sized + Display,
-    {
-        self.ser.collect_str(value)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary_precision")]
@@ -1172,25 +1172,25 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for NumberStrEmitter<'a, W,
         Err(invalid_number())
     }
 
-    fn serialize_i8(self, _v: i8) -> Result<()> {
-        Err(invalid_number())
-    }
+    fn serialize_i8(self, _v: i8) -> Result<()> { unreachable!() 
 
-    fn serialize_i16(self, _v: i16) -> Result<()> {
-        Err(invalid_number())
-    }
+}
+
+    fn serialize_i16(self, _v: i16) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_i32(self, _v: i32) -> Result<()> {
         Err(invalid_number())
     }
 
-    fn serialize_i64(self, _v: i64) -> Result<()> {
-        Err(invalid_number())
-    }
+    fn serialize_i64(self, _v: i64) -> Result<()> { unreachable!() 
 
-    fn serialize_i128(self, _v: i128) -> Result<()> {
-        Err(invalid_number())
-    }
+}
+
+    fn serialize_i128(self, _v: i128) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_u8(self, _v: u8) -> Result<()> {
         Err(invalid_number())
@@ -1212,17 +1212,17 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for NumberStrEmitter<'a, W,
         Err(invalid_number())
     }
 
-    fn serialize_f32(self, _v: f32) -> Result<()> {
-        Err(invalid_number())
-    }
+    fn serialize_f32(self, _v: f32) -> Result<()> { unreachable!() 
 
-    fn serialize_f64(self, _v: f64) -> Result<()> {
-        Err(invalid_number())
-    }
+}
 
-    fn serialize_char(self, _v: char) -> Result<()> {
-        Err(invalid_number())
-    }
+    fn serialize_f64(self, _v: f64) -> Result<()> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_str(self, value: &str) -> Result<()> {
         let NumberStrEmitter(serializer) = self;
@@ -1232,9 +1232,9 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for NumberStrEmitter<'a, W,
             .map_err(Error::io)
     }
 
-    fn serialize_bytes(self, _value: &[u8]) -> Result<()> {
-        Err(invalid_number())
-    }
+    fn serialize_bytes(self, _value: &[u8]) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_none(self) -> Result<()> {
         Err(invalid_number())
@@ -1296,9 +1296,9 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for NumberStrEmitter<'a, W,
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        Err(invalid_number())
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -1306,9 +1306,9 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for NumberStrEmitter<'a, W,
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        Err(invalid_number())
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
+
+}
 
     fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> {
         Err(invalid_number())
@@ -1324,9 +1324,9 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for NumberStrEmitter<'a, W,
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant> {
-        Err(invalid_number())
-    }
+    ) -> Result<Self::SerializeStructVariant> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "raw_value")]
@@ -1349,25 +1349,25 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for RawValueStrEmitter<'a, 
         Err(ser::Error::custom("expected RawValue"))
     }
 
-    fn serialize_i8(self, _v: i8) -> Result<()> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+    fn serialize_i8(self, _v: i8) -> Result<()> { unreachable!() 
 
-    fn serialize_i16(self, _v: i16) -> Result<()> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+}
+
+    fn serialize_i16(self, _v: i16) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_i32(self, _v: i32) -> Result<()> {
         Err(ser::Error::custom("expected RawValue"))
     }
 
-    fn serialize_i64(self, _v: i64) -> Result<()> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+    fn serialize_i64(self, _v: i64) -> Result<()> { unreachable!() 
 
-    fn serialize_i128(self, _v: i128) -> Result<()> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+}
+
+    fn serialize_i128(self, _v: i128) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_u8(self, _v: u8) -> Result<()> {
         Err(ser::Error::custom("expected RawValue"))
@@ -1389,17 +1389,17 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for RawValueStrEmitter<'a, 
         Err(ser::Error::custom("expected RawValue"))
     }
 
-    fn serialize_f32(self, _v: f32) -> Result<()> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+    fn serialize_f32(self, _v: f32) -> Result<()> { unreachable!() 
 
-    fn serialize_f64(self, _v: f64) -> Result<()> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+}
 
-    fn serialize_char(self, _v: char) -> Result<()> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+    fn serialize_f64(self, _v: f64) -> Result<()> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_str(self, value: &str) -> Result<()> {
         let RawValueStrEmitter(serializer) = self;
@@ -1409,9 +1409,9 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for RawValueStrEmitter<'a, 
             .map_err(Error::io)
     }
 
-    fn serialize_bytes(self, _value: &[u8]) -> Result<()> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+    fn serialize_bytes(self, _value: &[u8]) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_none(self) -> Result<()> {
         Err(ser::Error::custom("expected RawValue"))
@@ -1428,9 +1428,9 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for RawValueStrEmitter<'a, 
         Err(ser::Error::custom("expected RawValue"))
     }
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<()> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<()> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
@@ -1473,9 +1473,9 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for RawValueStrEmitter<'a, 
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -1483,9 +1483,9 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for RawValueStrEmitter<'a, 
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
+
+}
 
     fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> {
         Err(ser::Error::custom("expected RawValue"))
@@ -1501,16 +1501,16 @@ impl<'a, W: io::Write, F: Formatter> ser::Serializer for RawValueStrEmitter<'a, 
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant> {
-        Err(ser::Error::custom("expected RawValue"))
-    }
+    ) -> Result<Self::SerializeStructVariant> { unreachable!() 
+
+}
 
     fn collect_str<T>(self, value: &T) -> Result<Self::Ok>
     where
         T: ?Sized + Display,
-    {
-        self.serialize_str(&value.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Represents a character escape code in a type-safe manner.
@@ -1567,22 +1567,22 @@ pub trait Formatter {
     fn write_i8<W>(&mut self, writer: &mut W, value: i8) -> io::Result<()>
     where
         W: ?Sized + io::Write,
-    {
-        let mut buffer = itoa::Buffer::new();
-        let s = buffer.format(value);
-        writer.write_all(s.as_bytes())
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Writes an integer value like `-123` to the specified writer.
     #[inline]
     fn write_i16<W>(&mut self, writer: &mut W, value: i16) -> io::Result<()>
     where
         W: ?Sized + io::Write,
-    {
-        let mut buffer = itoa::Buffer::new();
-        let s = buffer.format(value);
-        writer.write_all(s.as_bytes())
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Writes an integer value like `-123` to the specified writer.
     #[inline]
@@ -1611,11 +1611,11 @@ pub trait Formatter {
     fn write_i128<W>(&mut self, writer: &mut W, value: i128) -> io::Result<()>
     where
         W: ?Sized + io::Write,
-    {
-        let mut buffer = itoa::Buffer::new();
-        let s = buffer.format(value);
-        writer.write_all(s.as_bytes())
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Writes an integer value like `123` to the specified writer.
     #[inline]
@@ -1691,11 +1691,11 @@ pub trait Formatter {
     fn write_f32<W>(&mut self, writer: &mut W, value: f32) -> io::Result<()>
     where
         W: ?Sized + io::Write,
-    {
-        let mut buffer = zmij::Buffer::new();
-        let s = buffer.format_finite(value);
-        writer.write_all(s.as_bytes())
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Writes a floating point value like `-31.26e+12` to the specified writer.
     ///
@@ -1965,9 +1965,9 @@ impl<'a> PrettyFormatter<'a> {
 }
 
 impl<'a> Default for PrettyFormatter<'a> {
-    fn default() -> Self {
-        PrettyFormatter::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Formatter for PrettyFormatter<'a> {

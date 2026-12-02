@@ -281,9 +281,9 @@ impl<DB: Database> Pool<DB> {
     /// For production applications, you'll likely want to make at least few tweaks.
     ///
     /// See [`PoolOptions::new()`] for details.
-    pub async fn connect(url: &str) -> Result<Self, Error> {
-        PoolOptions::<DB>::new().connect(url).await
-    }
+    pub async fn connect(url: &str) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Create a new connection pool with a default pool configuration and
     /// the given `ConnectOptions`, and immediately establish one connection.
@@ -368,13 +368,13 @@ impl<DB: Database> Pool<DB> {
 }
 
     /// Retrieves a connection and immediately begins a new transaction.
-    pub async fn begin(&self) -> Result<Transaction<'static, DB>, Error> {
-        Transaction::begin(
-            MaybePoolConnection::PoolConnection(self.acquire().await?),
-            None,
-        )
-        .await
-    }
+    pub async fn begin(&self) -> Result<Transaction<'static, DB>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempts to retrieve a connection and immediately begins a new transaction if successful.
     pub async fn try_begin(&self) -> Result<Option<Transaction<'static, DB>>, Error> { unreachable!() 
@@ -577,14 +577,14 @@ impl<DB: Database> Clone for Pool<DB> {
 }
 
 impl<DB: Database> fmt::Debug for Pool<DB> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("Pool")
-            .field("size", &self.0.size())
-            .field("num_idle", &self.0.num_idle())
-            .field("is_closed", &self.0.is_closed())
-            .field("options", &self.0.options)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl CloseEvent {

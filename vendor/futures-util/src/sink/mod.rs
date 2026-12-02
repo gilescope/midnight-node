@@ -121,9 +121,9 @@ pub trait SinkExt<Item>: Sink<Item> {
         F: FnMut(U) -> St,
         St: Stream<Item = Result<Item, Self::Error>>,
         Self: Sized,
-    {
-        assert_sink::<U, Self::Error, _>(WithFlatMap::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /*
     fn with_map<U, F>(self, f: F) -> WithMap<Self, U, F>
@@ -175,9 +175,9 @@ pub trait SinkExt<Item>: Sink<Item> {
     fn buffer(self, capacity: usize) -> Buffer<Self, Item>
     where
         Self: Sized,
-    {
-        assert_sink::<Item, Self::Error, _>(Buffer::new(self, capacity))
-    }
+    { unreachable!() 
+
+}
 
     /// Close the sink.
     fn close(&mut self) -> Close<'_, Self, Item>
@@ -196,9 +196,9 @@ pub trait SinkExt<Item>: Sink<Item> {
         Self: Sized,
         Item: Clone,
         Si: Sink<Item, Error = Self::Error>,
-    {
-        assert_sink::<Item, Self::Error, _>(Fanout::new(self, other))
-    }
+    { unreachable!() 
+
+}
 
     /// Flush the sink, processing all pending items.
     ///
@@ -207,9 +207,9 @@ pub trait SinkExt<Item>: Sink<Item> {
     fn flush(&mut self) -> Flush<'_, Self, Item>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<(), Self::Error>, _>(Flush::new(self))
-    }
+    { unreachable!() 
+
+}
 
     /// A future that completes after the given item has been fully processed
     /// into the sink, including flushing.
@@ -233,9 +233,9 @@ pub trait SinkExt<Item>: Sink<Item> {
     fn feed(&mut self, item: Item) -> Feed<'_, Self, Item>
     where
         Self: Unpin,
-    {
-        assert_future::<Result<(), Self::Error>, _>(Feed::new(self, item))
-    }
+    { unreachable!() 
+
+}
 
     /// A future that completes after the given stream has been fully processed
     /// into the sink, including flushing.
@@ -269,9 +269,9 @@ pub trait SinkExt<Item>: Sink<Item> {
     where
         Si2: Sink<Item, Error = Self::Error>,
         Self: Sized,
-    {
-        assert_sink::<Item, Self::Error, _>(Either::Left(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Wrap this stream in an `Either` stream, making it the right-hand variant
     /// of that `Either`.
@@ -282,9 +282,9 @@ pub trait SinkExt<Item>: Sink<Item> {
     where
         Si1: Sink<Item, Error = Self::Error>,
         Self: Sized,
-    {
-        assert_sink::<Item, Self::Error, _>(Either::Right(self))
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps a [`Sink`] into a sink compatible with libraries using
     /// futures 0.1 `Sink`. Requires the `compat` feature to be enabled.
@@ -293,9 +293,9 @@ pub trait SinkExt<Item>: Sink<Item> {
     fn compat(self) -> CompatSink<Self, Item>
     where
         Self: Sized + Unpin,
-    {
-        CompatSink::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// A convenience method for calling [`Sink::poll_ready`] on [`Unpin`]
     /// sink types.

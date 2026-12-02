@@ -289,24 +289,24 @@ pub unsafe trait BufMut {
     /// This function panics if there is not enough remaining capacity in
     /// `self`.
     #[inline]
-    fn put_bytes(&mut self, val: u8, mut cnt: usize) {
-        if self.remaining_mut() < cnt {
-            panic_advance(&TryGetError {
-                requested: cnt,
-                available: self.remaining_mut(),
-            })
-        }
+    fn put_bytes(&mut self, val: u8, mut cnt: usize) { unreachable!() 
 
-        while cnt > 0 {
-            let dst = self.chunk_mut();
-            let dst_len = usize::min(dst.len(), cnt);
-            // SAFETY: The pointer is valid for `dst_len <= dst.len()` bytes.
-            unsafe { core::ptr::write_bytes(dst.as_mut_ptr(), val, dst_len) };
-            // SAFETY: We just initialized `dst_len` bytes in `self`.
-            unsafe { self.advance_mut(dst_len) };
-            cnt -= dst_len;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes an unsigned 8 bit integer to `self`.
     ///
@@ -1317,9 +1317,9 @@ pub unsafe trait BufMut {
     fn writer(self) -> Writer<Self>
     where
         Self: Sized,
-    {
-        writer::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an adapter which will chain this buffer with another.
     ///
@@ -1345,9 +1345,9 @@ pub unsafe trait BufMut {
     fn chain_mut<U: BufMut>(self, next: U) -> Chain<Self, U>
     where
         Self: Sized,
-    {
-        Chain::new(self, next)
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! deref_forward_bufmut {
@@ -1540,60 +1540,60 @@ unsafe impl BufMut for &mut [u8] {
 
 unsafe impl BufMut for &mut [core::mem::MaybeUninit<u8>] {
     #[inline]
-    fn remaining_mut(&self) -> usize {
-        self.len()
-    }
+    fn remaining_mut(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn chunk_mut(&mut self) -> &mut UninitSlice {
-        UninitSlice::uninit(self)
-    }
+    fn chunk_mut(&mut self) -> &mut UninitSlice { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn advance_mut(&mut self, cnt: usize) {
-        if self.len() < cnt {
-            panic_advance(&TryGetError {
-                requested: cnt,
-                available: self.len(),
-            });
-        }
+    unsafe fn advance_mut(&mut self, cnt: usize) { unreachable!() 
 
-        // Lifetime dance taken from `impl Write for &mut [u8]`.
-        let (_, b) = core::mem::take(self).split_at_mut(cnt);
-        *self = b;
-    }
 
-    #[inline]
-    fn put_slice(&mut self, src: &[u8]) {
-        if self.len() < src.len() {
-            panic_advance(&TryGetError {
-                requested: src.len(),
-                available: self.len(),
-            });
-        }
 
-        // SAFETY: We just checked that the pointer is valid for `src.len()` bytes.
-        unsafe {
-            ptr::copy_nonoverlapping(src.as_ptr(), self.as_mut_ptr().cast(), src.len());
-            self.advance_mut(src.len());
-        }
-    }
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn put_bytes(&mut self, val: u8, cnt: usize) {
-        if self.len() < cnt {
-            panic_advance(&TryGetError {
-                requested: cnt,
-                available: self.len(),
-            });
-        }
+    fn put_slice(&mut self, src: &[u8]) { unreachable!() 
 
-        // SAFETY: We just checked that the pointer is valid for `cnt` bytes.
-        unsafe {
-            ptr::write_bytes(self.as_mut_ptr() as *mut u8, val, cnt);
-            self.advance_mut(cnt);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn put_bytes(&mut self, val: u8, cnt: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl BufMut for Vec<u8> {
@@ -1604,36 +1604,36 @@ unsafe impl BufMut for Vec<u8> {
     }
 
     #[inline]
-    unsafe fn advance_mut(&mut self, cnt: usize) {
-        let len = self.len();
-        let remaining = self.capacity() - len;
+    unsafe fn advance_mut(&mut self, cnt: usize) { unreachable!() 
 
-        if remaining < cnt {
-            panic_advance(&TryGetError {
-                requested: cnt,
-                available: remaining,
-            });
-        }
 
-        // Addition will not overflow since the sum is at most the capacity.
-        self.set_len(len + cnt);
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn chunk_mut(&mut self) -> &mut UninitSlice {
-        if self.capacity() == self.len() {
-            self.reserve(64); // Grow the vec
-        }
+    fn chunk_mut(&mut self) -> &mut UninitSlice { unreachable!() 
 
-        let cap = self.capacity();
-        let len = self.len();
 
-        let ptr = self.as_mut_ptr();
-        // SAFETY: Since `ptr` is valid for `cap` bytes, `ptr.add(len)` must be
-        // valid for `cap - len` bytes. The subtraction will not underflow since
-        // `len <= cap`.
-        unsafe { UninitSlice::from_raw_parts_mut(ptr.add(len), cap - len) }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     // Specialize these methods so they can skip checking `remaining_mut`
     // and `advance_mut`.
@@ -1659,11 +1659,11 @@ unsafe impl BufMut for Vec<u8> {
     }
 
     #[inline]
-    fn put_bytes(&mut self, val: u8, cnt: usize) {
-        // If the addition overflows, then the `resize` will fail.
-        let new_len = self.len().saturating_add(cnt);
-        self.resize(new_len, val);
-    }
+    fn put_bytes(&mut self, val: u8, cnt: usize) { unreachable!() 
+
+
+
+}
 }
 
 // The existence of this function makes the compiler catch if the BufMut

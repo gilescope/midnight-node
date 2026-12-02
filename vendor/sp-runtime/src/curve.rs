@@ -33,8 +33,8 @@ pub struct PiecewiseLinear<'a> {
 	pub maximum: Perbill,
 }
 
-fn abs_sub<N: Ord + Sub<Output = N> + Clone>(a: N, b: N) -> N where {
-	a.clone().max(b.clone()) - a.min(b)
+fn abs_sub<N: Ord + Sub<Output = N> + Clone>(a: N, b: N) -> N where { unreachable!() 
+
 }
 
 impl<'a> PiecewiseLinear<'a> {
@@ -42,42 +42,42 @@ impl<'a> PiecewiseLinear<'a> {
 	pub fn calculate_for_fraction_times_denominator<N>(&self, n: N, d: N) -> N
 	where
 		N: AtLeast32BitUnsigned + Clone,
-	{
-		let n = n.min(d.clone());
+	{ unreachable!() 
 
-		if self.points.is_empty() {
-			return N::zero();
-		}
 
-		let next_point_index = self.points.iter().position(|p| n < p.0 * d.clone());
 
-		let (prev, next) = if let Some(next_point_index) = next_point_index {
-			if let Some(previous_point_index) = next_point_index.checked_sub(1) {
-				(self.points[previous_point_index], self.points[next_point_index])
-			} else {
-				// There is no previous points, take first point ordinate
-				return self.points.first().map(|p| p.1).unwrap_or_else(Perbill::zero) * d;
-			}
-		} else {
-			// There is no next points, take last point ordinate
-			return self.points.last().map(|p| p.1).unwrap_or_else(Perbill::zero) * d;
-		};
 
-		let delta_y = multiply_by_rational_saturating(
-			abs_sub(n.clone(), prev.0 * d.clone()),
-			abs_sub(next.1.deconstruct(), prev.1.deconstruct()),
-			// Must not saturate as prev abscissa > next abscissa
-			next.0.deconstruct().saturating_sub(prev.0.deconstruct()),
-		);
 
-		// If both subtractions are same sign then result is positive
-		if (n > prev.0 * d.clone()) == (next.1.deconstruct() > prev.1.deconstruct()) {
-			(prev.1 * d).saturating_add(delta_y)
-		// Otherwise result is negative
-		} else {
-			(prev.1 * d).saturating_sub(delta_y)
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Compute value * p / q.
@@ -86,27 +86,27 @@ impl<'a> PiecewiseLinear<'a> {
 fn multiply_by_rational_saturating<N>(value: N, p: u32, q: u32) -> N
 where
 	N: AtLeast32BitUnsigned + Clone,
-{
-	let q = q.max(1);
+{ unreachable!() 
 
-	// Mul can saturate if p > q
-	let result_divisor_part = (value.clone() / q.into()).saturating_mul(p.into());
 
-	let result_remainder_part = {
-		let rem = value % q.into();
 
-		// Fits into u32 because q is u32 and remainder < q
-		let rem_u32 = rem.saturated_into::<u32>();
 
-		// Multiplication fits into u64 as both term are u32
-		let rem_part = rem_u32 as u64 * p as u64 / q as u64;
 
-		// Can saturate if p > q
-		rem_part.saturated_into::<N>()
-	};
 
-	// Can saturate if p > q
-	result_divisor_part.saturating_add(result_remainder_part)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]

@@ -35,17 +35,17 @@ impl<F> Unpin for Lazy<F> {}
 pub fn lazy<F, R>(f: F) -> Lazy<F>
 where
     F: FnOnce(&mut Context<'_>) -> R,
-{
-    assert_future::<R, _>(Lazy { f: Some(f) })
+{ unreachable!() 
+
 }
 
 impl<F, R> FusedFuture for Lazy<F>
 where
     F: FnOnce(&mut Context<'_>) -> R,
 {
-    fn is_terminated(&self) -> bool {
-        self.f.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<F, R> Future for Lazy<F>
@@ -54,7 +54,7 @@ where
 {
     type Output = R;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<R> {
-        Poll::Ready((self.f.take().expect("Lazy polled after completion"))(cx))
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<R> { unreachable!() 
+
+}
 }

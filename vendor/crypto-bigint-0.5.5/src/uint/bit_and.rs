@@ -29,103 +29,103 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     }
 
     /// Perform checked bitwise `AND`, returning a [`CtOption`] which `is_some` always
-    pub fn checked_and(&self, rhs: &Self) -> CtOption<Self> {
-        let result = self.bitand(rhs);
-        CtOption::new(result, Choice::from(1))
-    }
+    pub fn checked_and(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd for Uint<LIMBS> {
     type Output = Self;
 
-    fn bitand(self, rhs: Self) -> Uint<LIMBS> {
-        self.bitand(&rhs)
-    }
+    fn bitand(self, rhs: Self) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd<&Uint<LIMBS>> for Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
     #[allow(clippy::needless_borrow)]
-    fn bitand(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> {
-        (&self).bitand(rhs)
-    }
+    fn bitand(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd<Uint<LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn bitand(self, rhs: Uint<LIMBS>) -> Uint<LIMBS> {
-        self.bitand(&rhs)
-    }
+    fn bitand(self, rhs: Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd<&Uint<LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn bitand(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> {
-        self.bitand(rhs)
-    }
+    fn bitand(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAndAssign for Uint<LIMBS> {
     #[allow(clippy::assign_op_pattern)]
-    fn bitand_assign(&mut self, other: Self) {
-        *self = *self & other;
-    }
+    fn bitand_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAndAssign<&Uint<LIMBS>> for Uint<LIMBS> {
     #[allow(clippy::assign_op_pattern)]
-    fn bitand_assign(&mut self, other: &Self) {
-        *self = *self & other;
-    }
+    fn bitand_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd for Wrapping<Uint<LIMBS>> {
     type Output = Self;
 
-    fn bitand(self, rhs: Self) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitand(&rhs.0))
-    }
+    fn bitand(self, rhs: Self) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
     type Output = Wrapping<Uint<LIMBS>>;
 
-    fn bitand(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitand(&rhs.0))
-    }
+    fn bitand(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd<Wrapping<Uint<LIMBS>>> for &Wrapping<Uint<LIMBS>> {
     type Output = Wrapping<Uint<LIMBS>>;
 
-    fn bitand(self, rhs: Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitand(&rhs.0))
-    }
+    fn bitand(self, rhs: Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAnd<&Wrapping<Uint<LIMBS>>> for &Wrapping<Uint<LIMBS>> {
     type Output = Wrapping<Uint<LIMBS>>;
 
-    fn bitand(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitand(&rhs.0))
-    }
+    fn bitand(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAndAssign for Wrapping<Uint<LIMBS>> {
     #[allow(clippy::assign_op_pattern)]
-    fn bitand_assign(&mut self, other: Self) {
-        *self = *self & other;
-    }
+    fn bitand_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitAndAssign<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
     #[allow(clippy::assign_op_pattern)]
-    fn bitand_assign(&mut self, other: &Self) {
-        *self = *self & other;
-    }
+    fn bitand_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

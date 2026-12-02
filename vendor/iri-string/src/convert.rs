@@ -19,10 +19,10 @@ use crate::types::{
     RiString,
 };
 
-
-
-
-
+/// Hexadecimal digits for a nibble.
+const HEXDIGITS: [u8; 16] = [
+    b'0', b'1', b'2', b'3', b'4', b'5', b'6', b'7', b'8', b'9', b'A', b'B', b'C', b'D', b'E', b'F',
+];
 
 /// A resource identifier mapped to a URI of some kind.
 ///
@@ -151,6 +151,15 @@ fn write_percent_encoded(f: &mut fmt::Formatter<'_>, mut s: &str) -> fmt::Result
 
 }
 
+/// Percent-encode the string and pass the encoded chunks to the given function.
+///
+/// `buf` is used as a temporary working buffer. It is initialized by this
+/// function, so users can pass any mutable byte slice with enough size.
+///
+/// # Precondition
+///
+/// The length of `buf` must be 3 bytes or more.
+fn percent_encode_bytes(f: &mut fmt::Formatter<'_>, s: &str, buf: &mut [u8]) -> fmt::Result { unreachable!() 
 
 
 
@@ -214,16 +223,7 @@ fn write_percent_encoded(f: &mut fmt::Formatter<'_>, mut s: &str) -> fmt::Result
 
 
 
-
-
-
-
-
-
-
-
-
-
+}
 
 /// Percent-encodes the given IRI using the given buffer.
 #[cfg(feature = "alloc")]
@@ -277,10 +277,10 @@ pub(crate) fn try_percent_encode_iri_inline(
 
 }
 
+/// Returns the number of non-ASCII characters.
+#[cfg(feature = "alloc")]
+#[inline]
+#[must_use]
+fn count_nonascii(s: &str) -> usize { unreachable!() 
 
-
-
-
-
-
-
+}

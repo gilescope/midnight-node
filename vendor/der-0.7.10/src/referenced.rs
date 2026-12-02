@@ -30,9 +30,9 @@ where
 {
     type Borrowed<'a> = Option<T::Borrowed<'a>> where T: 'a;
 
-    fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-        self.as_ref().map(|o| o.owned_to_ref())
-    }
+    fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+}
 }
 
 impl<'a, T> RefToOwned<'a> for Option<T>
@@ -41,9 +41,9 @@ where
     T::Owned: OwnedToRef,
 {
     type Owned = Option<T::Owned>;
-    fn ref_to_owned(&self) -> Self::Owned {
-        self.as_ref().map(|o| o.ref_to_owned())
-    }
+    fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -54,16 +54,16 @@ mod allocating {
     impl<'a> RefToOwned<'a> for &'a [u8] {
         type Owned = Box<[u8]>;
 
-        fn ref_to_owned(&self) -> Self::Owned {
-            Box::from(*self)
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+}
     }
 
     impl OwnedToRef for Box<[u8]> {
         type Borrowed<'a> = &'a [u8];
 
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            self.as_ref()
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+}
     }
 }

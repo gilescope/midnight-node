@@ -259,18 +259,18 @@ impl<'a> TryFrom<&'a [u8]> for Method {
     type Error = InvalidMethod;
 
     #[inline]
-    fn try_from(t: &'a [u8]) -> Result<Self, Self::Error> {
-        Method::from_bytes(t)
-    }
+    fn try_from(t: &'a [u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for Method {
     type Error = InvalidMethod;
 
     #[inline]
-    fn try_from(t: &'a str) -> Result<Self, Self::Error> {
-        TryFrom::try_from(t.as_bytes())
-    }
+    fn try_from(t: &'a str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl FromStr for Method {

@@ -41,7 +41,7 @@ impl<H> From<codec::Error> for Error<H> {
 }
 
 impl<H> From<Box<trie_db::TrieError<H, Self>>> for Error<H> {
-	fn from(x: Box<trie_db::TrieError<H, Self>>) -> Self {
-		Error::TrieError(x)
-	}
+	fn from(x: Box<trie_db::TrieError<H, Self>>) -> Self { unreachable!() 
+
+}
 }

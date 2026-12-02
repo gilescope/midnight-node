@@ -10,14 +10,14 @@ impl Encoding for Limb {
     type Repr = [u8; 8];
 
     #[inline]
-    fn from_be_bytes(bytes: Self::Repr) -> Self {
-        Limb(Word::from_be_bytes(bytes))
-    }
+    fn from_be_bytes(bytes: Self::Repr) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_le_bytes(bytes: Self::Repr) -> Self {
-        Limb(Word::from_le_bytes(bytes))
-    }
+    fn from_le_bytes(bytes: Self::Repr) -> Self { unreachable!() 
+
+}
 
     #[inline]
     fn to_be_bytes(&self) -> Self::Repr {
@@ -25,9 +25,9 @@ impl Encoding for Limb {
     }
 
     #[inline]
-    fn to_le_bytes(&self) -> Self::Repr {
-        self.0.to_le_bytes()
-    }
+    fn to_le_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

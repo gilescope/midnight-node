@@ -103,21 +103,21 @@ where
 	MaxValues: Get<Option<u32>>,
 {
 	type Query = QueryKind::Query;
-	fn pallet_prefix() -> &'static [u8] {
-		Prefix::pallet_prefix().as_bytes()
-	}
-	fn storage_prefix() -> &'static [u8] {
-		Prefix::STORAGE_PREFIX.as_bytes()
-	}
-	fn prefix_hash() -> [u8; 32] {
-		Prefix::prefix_hash()
-	}
-	fn from_optional_value_to_query(v: Option<Value>) -> Self::Query {
-		QueryKind::from_optional_value_to_query(v)
-	}
-	fn from_query_to_optional_value(v: Self::Query) -> Option<Value> {
-		QueryKind::from_query_to_optional_value(v)
-	}
+	fn pallet_prefix() -> &'static [u8] { unreachable!() 
+
+}
+	fn storage_prefix() -> &'static [u8] { unreachable!() 
+
+}
+	fn prefix_hash() -> [u8; 32] { unreachable!() 
+
+}
+	fn from_optional_value_to_query(v: Option<Value>) -> Self::Query { unreachable!() 
+
+}
+	fn from_query_to_optional_value(v: Self::Query) -> Option<Value> { unreachable!() 
+
+}
 }
 
 impl<Prefix, Key, Value, QueryKind, OnEmpty, MaxValues> crate::storage::StoragePrefixedMap<Value>
@@ -130,12 +130,12 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	fn pallet_prefix() -> &'static [u8] {
-		<Self as crate::storage::generator::StorageNMap<Key, Value>>::pallet_prefix()
-	}
-	fn storage_prefix() -> &'static [u8] {
-		<Self as crate::storage::generator::StorageNMap<Key, Value>>::storage_prefix()
-	}
+	fn pallet_prefix() -> &'static [u8] { unreachable!() 
+
+}
+	fn storage_prefix() -> &'static [u8] { unreachable!() 
+
+}
 }
 
 impl<Prefix, Key, Value, QueryKind, OnEmpty, MaxValues>
@@ -151,45 +151,45 @@ where
 	/// Get the storage key used to fetch a value corresponding to a specific key.
 	pub fn hashed_key_for<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
-	) -> Vec<u8> {
-		<Self as crate::storage::StorageNMap<Key, Value>>::hashed_key_for(key)
-	}
+	) -> Vec<u8> { unreachable!() 
+
+}
 
 	/// Does the value (explicitly) exist in storage?
-	pub fn contains_key<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(key: KArg) -> bool {
-		<Self as crate::storage::StorageNMap<Key, Value>>::contains_key(key)
-	}
+	pub fn contains_key<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(key: KArg) -> bool { unreachable!() 
+
+}
 
 	/// Load the value associated with the given key from the map.
 	pub fn get<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
-	) -> QueryKind::Query {
-		<Self as crate::storage::StorageNMap<Key, Value>>::get(key)
-	}
+	) -> QueryKind::Query { unreachable!() 
+
+}
 
 	/// Try to get the value for the given key from the map.
 	///
 	/// Returns `Ok` if it exists, `Err` if not.
 	pub fn try_get<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
-	) -> Result<Value, ()> {
-		<Self as crate::storage::StorageNMap<Key, Value>>::try_get(key)
-	}
+	) -> Result<Value, ()> { unreachable!() 
+
+}
 
 	/// Store or remove the value to be associated with `key` so that `get` returns the `query`.
 	pub fn set<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
 		query: QueryKind::Query,
-	) {
-		<Self as crate::storage::StorageNMap<Key, Value>>::set(key, query)
-	}
+	) { unreachable!() 
+
+}
 
 	/// Take a value from storage, removing it afterwards.
 	pub fn take<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(
 		key: KArg,
-	) -> QueryKind::Query {
-		<Self as crate::storage::StorageNMap<Key, Value>>::take(key)
-	}
+	) -> QueryKind::Query { unreachable!() 
+
+}
 
 	/// Swap the values of two key-pairs.
 	pub fn swap<KOther, KArg1, KArg2>(key1: KArg1, key2: KArg2)
@@ -197,23 +197,23 @@ where
 		KOther: KeyGenerator,
 		KArg1: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		KArg2: EncodeLikeTuple<KOther::KArg> + TupleToEncodedIter,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::swap::<KOther, _, _>(key1, key2)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Store a value to be associated with the given keys from the map.
 	pub fn insert<KArg, VArg>(key: KArg, val: VArg)
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		VArg: EncodeLike<Value>,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::insert(key, val)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Remove the value under the given keys.
-	pub fn remove<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(key: KArg) {
-		<Self as crate::storage::StorageNMap<Key, Value>>::remove(key)
-	}
+	pub fn remove<KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter>(key: KArg) { unreachable!() 
+
+}
 
 	/// Remove all values starting with `partial_key` in the overlay and up to `limit` in the
 	/// backend.
@@ -231,10 +231,10 @@ where
 	pub fn remove_prefix<KP>(partial_key: KP, limit: Option<u32>) -> sp_io::KillStorageResult
 	where
 		Key: HasKeyPrefix<KP>,
-	{
-		#[allow(deprecated)]
-		<Self as crate::storage::StorageNMap<Key, Value>>::remove_prefix(partial_key, limit)
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Attempt to remove items from the map matching a `partial_key` prefix.
 	///
@@ -266,48 +266,48 @@ where
 	) -> sp_io::MultiRemovalResults
 	where
 		Key: HasKeyPrefix<KP>,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::clear_prefix(
-			partial_key,
-			limit,
-			maybe_cursor,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 
 	/// Iterate over values that share the first key.
 	pub fn iter_prefix_values<KP>(partial_key: KP) -> PrefixIterator<Value>
 	where
 		Key: HasKeyPrefix<KP>,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::iter_prefix_values(partial_key)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Mutate the value under the given keys.
 	pub fn mutate<KArg, R, F>(key: KArg, f: F) -> R
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut QueryKind::Query) -> R,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::mutate(key, f)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Mutate the value under the given keys when the closure returns `Ok`.
 	pub fn try_mutate<KArg, R, E, F>(key: KArg, f: F) -> Result<R, E>
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut QueryKind::Query) -> Result<R, E>,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::try_mutate(key, f)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Mutate the value under the given keys. Deletes the item if mutated to a `None`.
 	pub fn mutate_exists<KArg, R, F>(key: KArg, f: F) -> R
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut Option<Value>) -> R,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::mutate_exists(key, f)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Mutate the item, only if an `Ok` value is returned. Deletes the item if mutated to a `None`.
 	/// `f` will always be called with an option representing if the storage item exists (`Some<V>`)
@@ -316,9 +316,9 @@ where
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
 		F: FnOnce(&mut Option<Value>) -> Result<R, E>,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::try_mutate_exists(key, f)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Append the given item to the value in the storage.
 	///
@@ -335,9 +335,9 @@ where
 		Item: Encode,
 		EncodeLikeItem: EncodeLike<Item>,
 		Value: StorageAppend<Item>,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::append(key, item)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Try and append the given item to the value in the storage.
 	///
@@ -348,9 +348,9 @@ where
 		Item: Encode,
 		EncodeLikeItem: EncodeLike<Item>,
 		Value: StorageTryAppend<Item>,
-	{
-		<Self as crate::storage::TryAppendNMap<Key, Value, Item>>::try_append(key, item)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Read the length of the storage value without decoding the entire value under the
 	/// given `key1` and `key2`.
@@ -369,9 +369,9 @@ where
 	) -> Option<usize>
 	where
 		Value: StorageDecodeLength,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::decode_len(key)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Migrate an item with the given `key` from defunct `hash_fns` to the current hashers.
 	///
@@ -379,9 +379,9 @@ where
 	pub fn migrate_keys<KArg>(key: KArg, hash_fns: Key::HArg) -> Option<Value>
 	where
 		KArg: EncodeLikeTuple<Key::KArg> + TupleToEncodedIter,
-	{
-		<Self as crate::storage::StorageNMap<Key, Value>>::migrate_keys::<_>(key, hash_fns)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Remove all values in the overlay and up to `limit` in the backend.
 	///
@@ -395,10 +395,10 @@ where
 	/// removed and the same result being returned. This happens because the keys to delete in the
 	/// overlay are not taken into account when deleting keys in the backend.
 	#[deprecated = "Use `clear` instead"]
-	pub fn remove_all(limit: Option<u32>) -> sp_io::KillStorageResult {
-		#[allow(deprecated)]
-		<Self as crate::storage::StoragePrefixedMap<Value>>::remove_all(limit).into()
-	}
+	pub fn remove_all(limit: Option<u32>) -> sp_io::KillStorageResult { unreachable!() 
+
+
+}
 
 	/// Attempt to remove all items from the map.
 	///
@@ -423,16 +423,16 @@ where
 	/// passed once (in the initial call) for any given storage map. Subsequent calls
 	/// operating on the same map should always pass `Some`, and this should be equal to the
 	/// previous call result's `maybe_cursor` field.
-	pub fn clear(limit: u32, maybe_cursor: Option<&[u8]>) -> sp_io::MultiRemovalResults {
-		<Self as crate::storage::StoragePrefixedMap<Value>>::clear(limit, maybe_cursor)
-	}
+	pub fn clear(limit: u32, maybe_cursor: Option<&[u8]>) -> sp_io::MultiRemovalResults { unreachable!() 
+
+}
 
 	/// Iter over all value of the storage.
 	///
 	/// NOTE: If a value failed to decode because storage is corrupted then it is skipped.
-	pub fn iter_values() -> crate::storage::PrefixIterator<Value> {
-		<Self as crate::storage::StoragePrefixedMap<Value>>::iter_values()
-	}
+	pub fn iter_values() -> crate::storage::PrefixIterator<Value> { unreachable!() 
+
+}
 
 	/// Translate the values of all elements by a function `f`, in the map in no particular order.
 	/// By returning `None` from `f` for an element, you'll remove it from the map.
@@ -447,9 +447,9 @@ where
 	/// # Usage
 	///
 	/// This would typically be called inside the module implementation of on_runtime_upgrade.
-	pub fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(f: F) {
-		<Self as crate::storage::StoragePrefixedMap<Value>>::translate_values(f)
-	}
+	pub fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(f: F) { unreachable!() 
+
+}
 }
 
 impl<Prefix, Key, Value, QueryKind, OnEmpty, MaxValues>
@@ -471,9 +471,9 @@ where
 	) -> crate::storage::PrefixIterator<(<Key as HasKeyPrefix<KP>>::Suffix, Value)>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::iter_prefix(kp)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Enumerate all elements in the map with prefix key `kp` after a specified `starting_raw_key`
 	/// in no particular order.
@@ -486,12 +486,12 @@ where
 	) -> crate::storage::PrefixIterator<(<Key as HasKeyPrefix<KP>>::Suffix, Value)>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::iter_prefix_from(
-			kp,
-			starting_raw_key,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	/// Enumerate all suffix keys in the map with prefix key `kp` in no particular order.
 	///
@@ -502,9 +502,9 @@ where
 	) -> crate::storage::KeyPrefixIterator<<Key as HasKeyPrefix<KP>>::Suffix>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::iter_key_prefix(kp)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Enumerate all suffix keys in the map with prefix key `kp` after a specified
 	/// `starting_raw_key` in no particular order.
@@ -517,12 +517,12 @@ where
 	) -> crate::storage::KeyPrefixIterator<<Key as HasKeyPrefix<KP>>::Suffix>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::iter_key_prefix_from(
-			kp,
-			starting_raw_key,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	/// Remove all elements from the map with prefix key `kp` and iterate through them in no
 	/// particular order.
@@ -534,57 +534,57 @@ where
 	) -> crate::storage::PrefixIterator<(<Key as HasKeyPrefix<KP>>::Suffix, Value)>
 	where
 		Key: HasReversibleKeyPrefix<KP>,
-	{
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::drain_prefix(kp)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Enumerate all elements in the map in no particular order.
 	///
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
-	pub fn iter() -> crate::storage::PrefixIterator<(Key::Key, Value)> {
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::iter()
-	}
+	pub fn iter() -> crate::storage::PrefixIterator<(Key::Key, Value)> { unreachable!() 
+
+}
 
 	/// Enumerate all elements in the map after a specified `starting_key` in no particular order.
 	///
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
 	pub fn iter_from(
 		starting_raw_key: Vec<u8>,
-	) -> crate::storage::PrefixIterator<(Key::Key, Value)> {
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::iter_from(starting_raw_key)
-	}
+	) -> crate::storage::PrefixIterator<(Key::Key, Value)> { unreachable!() 
+
+}
 
 	/// Enumerate all keys in the map in no particular order.
 	///
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
-	pub fn iter_keys() -> crate::storage::KeyPrefixIterator<Key::Key> {
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::iter_keys()
-	}
+	pub fn iter_keys() -> crate::storage::KeyPrefixIterator<Key::Key> { unreachable!() 
+
+}
 
 	/// Enumerate all keys in the map after a specified `starting_raw_key` in no particular order.
 	///
 	/// If you add or remove values to the map while doing this, you'll get undefined results.
 	pub fn iter_keys_from(
 		starting_raw_key: Vec<u8>,
-	) -> crate::storage::KeyPrefixIterator<Key::Key> {
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::iter_keys_from(starting_raw_key)
-	}
+	) -> crate::storage::KeyPrefixIterator<Key::Key> { unreachable!() 
+
+}
 
 	/// Remove all elements from the map and iterate through them in no particular order.
 	///
 	/// If you add elements to the map while doing this, you'll get undefined results.
-	pub fn drain() -> crate::storage::PrefixIterator<(Key::Key, Value)> {
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::drain()
-	}
+	pub fn drain() -> crate::storage::PrefixIterator<(Key::Key, Value)> { unreachable!() 
+
+}
 
 	/// Translate the values of all elements by a function `f`, in the map in no particular order.
 	///
 	/// By returning `None` from `f` for an element, you'll remove it from the map.
 	///
 	/// NOTE: If a value fail to decode because storage is corrupted then it is skipped.
-	pub fn translate<O: Decode, F: FnMut(Key::Key, O) -> Option<Value>>(f: F) {
-		<Self as crate::storage::IterableStorageNMap<Key, Value>>::translate(f)
-	}
+	pub fn translate<O: Decode, F: FnMut(Key::Key, O) -> Option<Value>>(f: F) { unreachable!() 
+
+}
 }
 
 impl<Prefix, Key, Value, QueryKind, OnEmpty, MaxValues> StorageEntryMetadataBuilder
@@ -601,24 +601,24 @@ where
 		deprecation_status: sp_metadata_ir::ItemDeprecationInfoIR,
 		docs: Vec<&'static str>,
 		entries: &mut Vec<StorageEntryMetadataIR>,
-	) {
-		let docs = if cfg!(feature = "no-metadata-docs") { vec![] } else { docs };
+	) { unreachable!() 
 
-		let entry = StorageEntryMetadataIR {
-			name: Prefix::STORAGE_PREFIX,
-			modifier: QueryKind::METADATA,
-			ty: StorageEntryTypeIR::Map {
-				key: scale_info::meta_type::<Key::Key>(),
-				hashers: Key::HASHER_METADATA.to_vec(),
-				value: scale_info::meta_type::<Value>(),
-			},
-			default: OnEmpty::get().encode(),
-			docs,
-			deprecation_info: deprecation_status,
-		};
 
-		entries.push(entry);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Prefix, Key, Value, QueryKind, OnEmpty, MaxValues> crate::traits::StorageInfoTrait
@@ -631,19 +631,19 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	fn storage_info() -> Vec<StorageInfo> {
-		vec![StorageInfo {
-			pallet_name: Self::pallet_prefix().to_vec(),
-			storage_name: Self::storage_prefix().to_vec(),
-			prefix: Self::final_prefix().to_vec(),
-			max_values: MaxValues::get(),
-			max_size: Some(
-				Key::key_max_encoded_len()
-					.saturating_add(Value::max_encoded_len())
-					.saturated_into(),
-			),
-		}]
-	}
+	fn storage_info() -> Vec<StorageInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// It doesn't require to implement `MaxEncodedLen` and give no information for `max_size`.
@@ -657,15 +657,15 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	fn partial_storage_info() -> Vec<StorageInfo> {
-		vec![StorageInfo {
-			pallet_name: Self::pallet_prefix().to_vec(),
-			storage_name: Self::storage_prefix().to_vec(),
-			prefix: Self::final_prefix().to_vec(),
-			max_values: MaxValues::get(),
-			max_size: None,
-		}]
-	}
+	fn partial_storage_info() -> Vec<StorageInfo> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 #[cfg(test)]
 mod test {

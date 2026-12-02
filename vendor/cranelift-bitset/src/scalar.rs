@@ -50,14 +50,14 @@ impl<T> core::fmt::Debug for ScalarBitSet<T>
 where
     T: ScalarBitSetStorage,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let mut s = f.debug_struct(core::any::type_name::<Self>());
-        for i in 0..Self::capacity() {
-            use alloc::string::ToString;
-            s.field(&i.to_string(), &self.contains(i));
-        }
-        s.finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T> Default for ScalarBitSet<T>
@@ -65,9 +65,9 @@ where
     T: ScalarBitSetStorage,
 {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> ScalarBitSet<T>
@@ -124,23 +124,23 @@ where
     /// let bitset = ScalarBitSet::<u64>::from_range(3, 69);
     /// ```
     #[inline]
-    pub fn from_range(lo: u8, hi: u8) -> Self {
-        assert!(lo <= hi);
-        assert!(hi <= Self::capacity());
+    pub fn from_range(lo: u8, hi: u8) -> Self { unreachable!() 
 
-        let one = T::from(1);
 
-        // We can't just do (one << hi) - one here as the shift may overflow
-        let hi_rng = if hi >= 1 {
-            (one << (hi - 1)) + ((one << (hi - 1)) - one)
-        } else {
-            T::from(0)
-        };
 
-        let lo_rng = (one << lo) - one;
 
-        Self(hi_rng - lo_rng)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The maximum number of bits that can be stored in this bitset.
     ///
@@ -178,9 +178,9 @@ where
     /// assert_eq!(bitset.len(), 3);
     /// ```
     #[inline]
-    pub fn len(&self) -> u8 {
-        self.0.count_ones()
-    }
+    pub fn len(&self) -> u8 { unreachable!() 
+
+}
 
     /// Is this bitset empty?
     ///
@@ -198,9 +198,9 @@ where
     /// assert!(!bitset.is_empty());
     /// ```
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.0 == T::from(0)
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Check whether this bitset contains `i`.
     ///
@@ -453,14 +453,14 @@ where
     /// assert_eq!(bitset.max(), Some(49));
     /// ```
     #[inline]
-    pub fn max(&self) -> Option<u8> {
-        if self.0 == T::from(0) {
-            None
-        } else {
-            let leading_zeroes = self.0.leading_zeros();
-            Some(Self::capacity() - leading_zeroes - 1)
-        }
-    }
+    pub fn max(&self) -> Option<u8> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Iterate over the items in this set.
     ///
@@ -498,9 +498,9 @@ where
     type IntoIter = Iter<T>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T> IntoIterator for &'a ScalarBitSet<T>

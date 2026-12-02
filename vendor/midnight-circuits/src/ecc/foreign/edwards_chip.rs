@@ -180,36 +180,36 @@ where
         config: &ForeignEdwardsEccConfig<C>,
         native_gadget: &N,
         scalar_field_chip: &S,
-    ) -> Self {
-        let base_field_chip = FieldChip::new(&config.base_field_config, native_gadget);
-        Self {
-            config: config.clone(),
-            native_gadget: native_gadget.clone(),
-            base_field_chip,
-            scalar_field_chip: scalar_field_chip.clone(),
-            tag_cnt: Rc::new(RefCell::new(1)),
-            constant_cache: Rc::new(RefCell::new(HashMap::new())),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// The emulated base field chip of this foreign Edwards ECC chip.
-    pub fn base_field_chip(&self) -> &FieldChip<F, C::Base, B, N> {
-        &self.base_field_chip
-    }
+    pub fn base_field_chip(&self) -> &FieldChip<F, C::Base, B, N> { unreachable!() 
+
+}
 
     /// Returns the constant value of `point` if it was created via
     /// `assign_fixed`, or `None` otherwise.
     pub fn as_known_constant(
         &self,
         point: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Option<C::CryptographicGroup> {
-        self.constant_cache.borrow().get(point).copied()
-    }
+    ) -> Option<C::CryptographicGroup> { unreachable!() 
+
+}
 
     /// A chip with instructions for the scalar field of this ECC chip.
-    pub fn scalar_field_chip(&self) -> &S {
-        &self.scalar_field_chip
-    }
+    pub fn scalar_field_chip(&self) -> &S { unreachable!() 
+
+}
 }
 
 impl<F, B, S, N> ForeignEdwardsEccChip<F, Curve25519, B, S, N>
@@ -239,33 +239,33 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         point: &AssignedForeignEdwardsPoint<F, Curve25519, B>,
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        // Decomposition into (LE) bytes enforces canonicity.
-        let y = self.y(layouter, point)?;
-        let mut y_bytes = self.base_field_chip().assigned_to_le_bytes(layouter, &y, None)?;
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
 
-        let x = self.x(layouter, point)?;
-        let x_bits = self.base_field_chip().assigned_to_le_bits(layouter, &x, Some(255), true)?;
 
-        // Encode the sign bit of x (= x mod 2, i.e., the least significant bit of x)
-        // into the most significant byte of y: MSB = MSB of y + LSBit of x * 128.
-        //
-        // (This is safe: y <= p - 1 = 2^255 - 19 - 1, which means MSB of y <= 127;
-        // hence, adding 128 causes _no_ overflow.)
-        let last_byte: AssignedNative<F> = self.native_gadget.linear_combination(
-            layouter,
-            &[
-                (F::ONE, y_bytes[y_bytes.len() - 1].clone().into()),
-                (F::from(128), x_bits[0].clone().into()),
-            ],
-            F::ZERO,
-        )?;
 
-        let last = y_bytes.len() - 1;
-        y_bytes[last] = self.native_gadget.convert_unsafe(layouter, &last_byte)?;
 
-        Ok(y_bytes.try_into().expect("exactly 32 bytes"))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// In-circuit decompression of little-endian canonical compressed bytes.
     ///
@@ -286,15 +286,15 @@ where
         layouter: &mut impl Layouter<F>,
         compressed_bytes: &[AssignedByte<F>; 32],
         value: Value<Curve25519Subgroup>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, Curve25519, B>, Error> {
-        let point = self.assign(layouter, value)?;
-        let canonical_bytes = self.to_canonical_compressed_bytes(layouter, &point)?;
-        compressed_bytes.iter().zip(canonical_bytes.iter()).try_for_each(
-            |(com_byte, can_byte)| self.native_gadget.assert_equal(layouter, com_byte, can_byte),
-        )?;
+    ) -> Result<AssignedForeignEdwardsPoint<F, Curve25519, B>, Error> { unreachable!() 
 
-        Ok(point)
-    }
+
+
+
+
+
+
+}
 }
 
 /// Type for foreign Edwards EC points.
@@ -317,9 +317,9 @@ where
     C: EdwardsCurve,
     B: FieldEmulationParams<F, C::Base>,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.x == other.x && self.y == other.y
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<F, C, B> Eq for AssignedForeignEdwardsPoint<F, C, B>
@@ -336,10 +336,10 @@ where
     C: EdwardsCurve,
     B: FieldEmulationParams<F, C::Base>,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.x.hash(state);
-        self.y.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl<F, C, B> Instantiable<F> for AssignedForeignEdwardsPoint<F, C, B>
@@ -348,28 +348,28 @@ where
     C: EdwardsCurve,
     B: FieldEmulationParams<F, C::Base>,
 {
-    fn as_public_input(p: &C::CryptographicGroup) -> Vec<F> {
-        let (x, y) = (*p).into().coordinates().expect("Edwards coordinates cannot fail");
-        [
-            AssignedField::<F, C::Base, B>::as_public_input(&x).as_slice(),
-            AssignedField::<F, C::Base, B>::as_public_input(&y).as_slice(),
-        ]
-        .concat()
-    }
+    fn as_public_input(p: &C::CryptographicGroup) -> Vec<F> { unreachable!() 
 
-    fn from_public_input(fields: &[F]) -> Option<C::CryptographicGroup> {
-        let nb_limbs_per_batch = (F::CAPACITY / B::LOG2_BASE) as usize;
-        if nb_limbs_per_batch == 0 {
-            return None;
-        }
-        let nb_pi_per_coord = (B::NB_LIMBS as usize).div_ceil(nb_limbs_per_batch);
-        if fields.len() != 2 * nb_pi_per_coord {
-            return None;
-        }
-        let x = AssignedField::<F, C::Base, B>::from_public_input(&fields[..nb_pi_per_coord])?;
-        let y = AssignedField::<F, C::Base, B>::from_public_input(&fields[nb_pi_per_coord..])?;
-        C::from_xy(x, y)?.try_into_subgroup()
-    }
+
+
+
+
+
+}
+
+    fn from_public_input(fields: &[F]) -> Option<C::CryptographicGroup> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, C, B> InnerValue for AssignedForeignEdwardsPoint<F, C, B>
@@ -380,9 +380,9 @@ where
 {
     type Element = C::CryptographicGroup;
 
-    fn value(&self) -> Value<Self::Element> {
-        self.point
-    }
+    fn value(&self) -> Value<Self::Element> { unreachable!() 
+
+}
 }
 
 impl<F, C, B> InnerConstants for AssignedForeignEdwardsPoint<F, C, B>
@@ -446,16 +446,16 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<C::CryptographicGroup>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        let (val_x, val_y) = value
-            .map(|v| v.into().coordinates().expect("Edwards coordinates cannot fail"))
-            .unzip();
-        let x = self.base_field_chip().assign(layouter, val_x)?;
-        let y = self.base_field_chip().assign(layouter, val_y)?;
-        let p = AssignedForeignEdwardsPoint::<F, C, B> { point: value, x, y };
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
-        Ok(p)
-    }
+
+
+
+
+
+
+
+}
 
     /// Asserts the curve equation `a*x^2 + y^2 = 1 + d*x^2*y^2` of an emulated
     /// twisted Edwards curve, given the x and y coordinates in form of
@@ -465,22 +465,22 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, C::Base, B>,
         y: &AssignedField<F, C::Base, B>,
-    ) -> Result<(), Error> {
-        let base_chip = self.base_field_chip();
+    ) -> Result<(), Error> { unreachable!() 
 
-        // Compute x^2, y^2 and a*x^2 + y^2 - 1 - d*x^2*y^2 in-circuit
-        let x_sq = base_chip.mul(layouter, x, x, None)?;
-        let y_sq = base_chip.mul(layouter, y, y, None)?;
-        let d_xy_sq = base_chip.mul(layouter, &x_sq, &y_sq, Some(C::D))?;
-        let lhs = base_chip.linear_combination(
-            layouter,
-            &[(C::A, x_sq), (C::Base::ONE, y_sq)],
-            -C::Base::ONE,
-        )?;
 
-        // Assert a*x^2 + y^2 - 1 = d*x^2*y^2
-        base_chip.assert_equal(layouter, &lhs, &d_xy_sq)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Adds an assigned point `p` to a constant point `q_val`. Cheaper than
     /// general `add` because the constant coordinates turn emulated `mul`
@@ -490,56 +490,56 @@ where
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
         q_val: C::CryptographicGroup,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        // If both operands are known constants, compute off-circuit.
-        if let Some(pv) = self.as_known_constant(p) {
-            return self.assign_fixed(layouter, pv + q_val);
-        }
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
-        let (qx, qy) = q_val.into().coordinates().expect("Edwards coordinates cannot fail");
 
-        let base_chip = self.base_field_chip();
 
-        let r_value = p.value().map(|pv| pv + q_val);
-        let r = self.assign_point_unchecked(layouter, r_value)?;
 
-        let px_qx = base_chip.mul_by_constant(layouter, &p.x, qx)?;
-        let py_qy = base_chip.mul_by_constant(layouter, &p.y, qy)?;
-        let px_qy = base_chip.mul_by_constant(layouter, &p.x, qy)?;
-        let py_qx = base_chip.mul_by_constant(layouter, &p.y, qx)?;
-        let neg_a_px_qx = base_chip.mul_by_constant(layouter, &px_qx, -C::A)?;
-        let d_px_py_qx_qy = base_chip.mul(layouter, &px_qx, &py_qy, Some(C::D))?;
 
-        // Rx * (1 + d * Px * Py * Qx * Qy) = (Px * Qy + Py * Qx)
-        addition::assert_addition_coordinate(
-            layouter,
-            &r.x,
-            &px_qy,
-            &py_qx,
-            &d_px_py_qx_qy,
-            false,
-            base_chip,
-            &self.config.addition_config,
-        )?;
 
-        // Ry * (1 - d * Px * Py * Qx * Qy) = (Py * Qy - a * Px * Qx)
-        addition::assert_addition_coordinate(
-            layouter,
-            &r.y,
-            &py_qy,
-            &neg_a_px_qx,
-            &d_px_py_qx_qy,
-            true,
-            base_chip,
-            &self.config.addition_config,
-        )?;
 
-        Ok(AssignedForeignEdwardsPoint {
-            point: r_value,
-            x: r.x,
-            y: r.y,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, C, B, S, N> AssignmentInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
@@ -556,36 +556,36 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         p_value: Value<C::CryptographicGroup>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        // Let h be the cofactor of the subgroup.
-        //
-        // Instead of witnessing P, we witness an h-root Q, and return h * Q.
-        // This guarantess that the returned point is in the desired subgroup.
-        let cofactor = C::ScalarField::from_u128(C::COFACTOR);
-        let q =
-            self.assign_point_unchecked(layouter, p_value.map(|p| p * cofactor.invert().unwrap()))?;
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
-        self.assert_on_curve(layouter, &q.x, &q.y)?;
-        self.mul_by_constant(layouter, cofactor, &q)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: C::CryptographicGroup,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        let (x, y) = constant.into().coordinates().expect("Edwards coordinates cannot fail");
-        let x = self.base_field_chip().assign_fixed(layouter, x)?;
-        let y = self.base_field_chip().assign_fixed(layouter, y)?;
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
-        let p = AssignedForeignEdwardsPoint::<F, C, B> {
-            point: Value::known(constant),
-            x,
-            y,
-        };
-        self.constant_cache.borrow_mut().insert(p.clone(), constant);
-        Ok(p)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, C, B, S, N> PublicInputInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
@@ -602,13 +602,13 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        Ok([
-            self.base_field_chip.as_public_input(layouter, &p.x)?.as_slice(),
-            self.base_field_chip.as_public_input(layouter, &p.y)?.as_slice(),
-        ]
-        .concat())
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn constrain_as_public_input(
         &self,
@@ -665,10 +665,10 @@ where
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
         q: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<(), Error> {
-        self.base_field_chip().assert_equal(layouter, &p.x, &q.x)?;
-        self.base_field_chip().assert_equal(layouter, &p.y, &q.y)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_not_equal(
         &self,
@@ -717,11 +717,11 @@ where
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
         q: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let eq_x = self.base_field_chip().is_equal(layouter, &p.x, &q.x)?;
-        let eq_y = self.base_field_chip().is_equal(layouter, &p.y, &q.y)?;
-        self.native_gadget.and(layouter, &[eq_x, eq_y])
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+}
 
     fn is_equal_to_fixed(
         &self,
@@ -793,12 +793,12 @@ where
         cond: &AssignedBit<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
         q: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        let point = p.point.zip(q.point).zip(cond.value()).map(|((p, q), b)| if b { p } else { q });
-        let x = self.base_field_chip().select(layouter, cond, &p.x, &q.x)?;
-        let y = self.base_field_chip().select(layouter, cond, &p.y, &q.y)?;
-        Ok(AssignedForeignEdwardsPoint::<F, C, B> { point, x, y })
-    }
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F, C, B, S, N> EccInstructions<F, C> for ForeignEdwardsEccChip<F, C, B, S, N>
@@ -819,274 +819,274 @@ where
         layouter: &mut impl Layouter<F>,
         p: &Self::Point,
         q: &Self::Point,
-    ) -> Result<Self::Point, Error> {
-        if p == q {
-            return self.double(layouter, p);
-        }
+    ) -> Result<Self::Point, Error> { unreachable!() 
 
-        // If one operand is constant, use the cheaper `add_constant` path.
-        if let Some(qv) = self.as_known_constant(q) {
-            return self.add_constant(layouter, p, qv);
-        }
-        if let Some(pv) = self.as_known_constant(p) {
-            return self.add_constant(layouter, q, pv);
-        }
 
-        // Complete addition law on twisted Edwards curve:
-        // (see https://eprint.iacr.org/2008/013.pdf)
-        //
-        // P + Q = R
-        // <=>
-        // (Px, Py) + (Qx, Qy) = (Rx, Ry)
-        // <=>
-        // Rx = (Px * Qy +     Py * Qx) / (1 + d * Px * Py * Qx * Qy)
-        // Ry = (Py * Qy - a * Px * Qx) / (1 - d * Px * Py * Qx * Qy)
-        // <=> (denominators are non-zero)
-        // Rx * (1 + d * Px * Py * Qx * Qy) = (Px * Qy +     Py * Qx)
-        // Ry * (1 - d * Px * Py * Qx * Qy) = (Py * Qy - a * Px * Qx)
 
-        let base_chip = self.base_field_chip();
 
-        let r_value = p.value().zip(q.value()).map(|(p, q)| p + q);
-        let r = self.assign_point_unchecked(layouter, r_value)?;
 
-        let px_qx = base_chip.mul(layouter, &p.x, &q.x, None)?;
-        let py_qy = base_chip.mul(layouter, &p.y, &q.y, None)?;
-        let px_qy = base_chip.mul(layouter, &p.x, &q.y, None)?;
-        let py_qx = base_chip.mul(layouter, &p.y, &q.x, None)?;
-        let neg_a_px_qx = base_chip.mul_by_constant(layouter, &px_qx, -C::A)?;
-        let d_px_py_qx_qy = base_chip.mul(layouter, &px_qx, &py_qy, Some(C::D))?;
 
-        // Constraint for Rx coordinate
-        // Rx * (1 + d * Px * Py * Qx * Qy) = (Px * Qy + Py * Qx)
-        addition::assert_addition_coordinate(
-            layouter,
-            &r.x,
-            &px_qy,
-            &py_qx,
-            &d_px_py_qx_qy,
-            false,
-            base_chip,
-            &self.config.addition_config,
-        )?;
 
-        // Constraint for Ry coordinate
-        // Ry * (1 - d * Px * Py * Qx * Qy) = (Py * Qy - a * Px * Qx)
-        addition::assert_addition_coordinate(
-            layouter,
-            &r.y,
-            &py_qy,
-            &neg_a_px_qx,
-            &d_px_py_qx_qy,
-            true,
-            base_chip,
-            &self.config.addition_config,
-        )?;
 
-        Ok(AssignedForeignEdwardsPoint {
-            point: r_value,
-            x: r.x,
-            y: r.y,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn double(
         &self,
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        if let Some(pv) = self.as_known_constant(p) {
-            return self.assign_fixed(layouter, pv + pv);
-        }
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
-        // Complete doubling on twisted Edwards curve.
-        // (see https://eprint.iacr.org/2008/013.pdf)
-        //
-        // P + P = R
-        // <=>
-        // (Px, Py) + (Px, Py) = (Rx, Ry)
-        // <=>
-        // Rx = (Px * Py +     Py * Px) / (1 + d * Px * Py * Px * Py)
-        // Ry = (Py * Py - a * Px * Px) / (1 - d * Px * Py * Px * Py)
-        // <=> (denominators are non-zero)
-        // Rx * (1 + d * Px^2 * Py^2) = 2 * Px * Py
-        // Ry * (1 - d * Px^2 * Py^2) = Py^2 - a * Px^2
-        //
-        // Since P is on the curve: a * Px^2 + Py^2 = 1 + d * Px^2 * Py^2,
-        // we substitute w = a * Px^2 + Py^2 - 1 for d * Px^2 * Py^2,
-        // saving one emulated multiplication.
 
-        let base_chip = self.base_field_chip();
 
-        let r_value = p.value().map(|p| p + p);
-        let r = self.assign_point_unchecked(layouter, r_value)?;
 
-        let px_sq = base_chip.mul(layouter, &p.x, &p.x, None)?;
-        let py_sq = base_chip.mul(layouter, &p.y, &p.y, None)?;
-        let px_py = base_chip.mul(layouter, &p.x, &p.y, None)?;
 
-        let neg_a_px_sq = base_chip.mul_by_constant(layouter, &px_sq, -C::A)?;
 
-        // w = d * Px^2 * Py^2 = a * Px^2 + Py^2 - 1  (on-curve relation)
-        let w = base_chip.linear_combination(
-            layouter,
-            &[(C::A, px_sq), (C::Base::ONE, py_sq.clone())],
-            -C::Base::ONE,
-        )?;
 
-        // Rx * (1 + w) = 2 * Px * Py
-        addition::assert_addition_coordinate(
-            layouter,
-            &r.x,
-            &px_py,
-            &px_py,
-            &w,
-            false,
-            base_chip,
-            &self.config.addition_config,
-        )?;
 
-        // Ry * (1 - w) = Py^2 - a * Px^2
-        addition::assert_addition_coordinate(
-            layouter,
-            &r.y,
-            &py_sq,
-            &neg_a_px_sq,
-            &w,
-            true,
-            base_chip,
-            &self.config.addition_config,
-        )?;
 
-        Ok(AssignedForeignEdwardsPoint {
-            point: r_value,
-            x: r.x,
-            y: r.y,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn negate(
         &self,
         layouter: &mut impl Layouter<F>,
         p: &Self::Point,
-    ) -> Result<Self::Point, Error> {
-        if let Some(pv) = self.as_known_constant(p) {
-            return self.assign_fixed(layouter, -pv);
-        }
+    ) -> Result<Self::Point, Error> { unreachable!() 
 
-        // The negation of `P = (x, y)` on a twisted Edwards curve is `-P = (-x, y)`
-        let neg_x = self.base_field_chip().neg(layouter, &p.x)?;
-        let neg_x = self.base_field_chip().normalize(layouter, &neg_x)?;
-        Ok(AssignedForeignEdwardsPoint::<F, C, B> {
-            point: -p.point,
-            x: neg_x,
-            y: p.y.clone(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn msm(
         &self,
         layouter: &mut impl Layouter<F>,
         scalars: &[Self::Scalar],
         bases: &[Self::Point],
-    ) -> Result<Self::Point, Error> {
-        let scalars = scalars
-            .iter()
-            .map(|s| (s.clone(), C::ScalarField::NUM_BITS as usize))
-            .collect::<Vec<_>>();
-        self.msm_by_bounded_scalars(layouter, &scalars, bases)
-    }
+    ) -> Result<Self::Point, Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn msm_by_bounded_scalars(
         &self,
         layouter: &mut impl Layouter<F>,
         scalars: &[(S::Scalar, usize)],
         bases: &[AssignedForeignEdwardsPoint<F, C, B>],
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        if scalars.len() != bases.len() {
-            panic!("Number of scalars and points should be the same.")
-        }
-        let scalar_chip = self.scalar_field_chip();
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
-        let (scalars, bases, bases_with_1bit_scalar) =
-            msm_preprocess(self, scalar_chip, layouter, scalars, bases)?;
 
-        // Decompose scalars to bits with tight bound, then chunk into windows.
-        const WS: usize = 4;
-        let scalar_windows: Vec<Vec<AssignedNative<F>>> = scalars
-            .iter()
-            .map(|(s, num_bits)| {
-                let bits = scalar_chip.assigned_to_le_bits(layouter, s, Some(*num_bits), true)?;
-                bits.chunks(WS)
-                    .map(|chunk| self.native_gadget.assigned_from_le_bits(layouter, chunk))
-                    .collect::<Result<Vec<_>, _>>()
-            })
-            .collect::<Result<Vec<_>, _>>()?;
 
-        let res = self.windowed_msm::<WS>(layouter, &scalar_windows, &bases)?;
 
-        // Add 1-bit scalar bases.
-        add_1bit_scalar_bases(layouter, self, scalar_chip, &bases_with_1bit_scalar, res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn mul_by_constant(
         &self,
         layouter: &mut impl Layouter<F>,
         scalar: C::ScalarField,
         base: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        if scalar == C::ScalarField::ZERO {
-            return self.assign_fixed(layouter, C::CryptographicGroup::identity());
-        } else if scalar == C::ScalarField::ONE {
-            return Ok(base.clone());
-        }
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
-        // If the base is a known constant, compute off-circuit.
-        if let Some(base_val) = self.as_known_constant(base) {
-            return self.assign_fixed(layouter, base_val * scalar);
-        }
 
-        let scalar_bits = scalar.to_bits_le(None);
-        let mut p = base.clone();
-        let mut res = None;
 
-        // Simple double-and-add
-        for (i, b) in scalar_bits.iter().enumerate() {
-            if *b {
-                res = match res {
-                    None => Some(p.clone()),
-                    Some(acc) => Some(self.add(layouter, &acc, &p)?),
-                }
-            }
-            // The doubling in the last iteration is not needed
-            if i + 1 < scalar_bits.len() {
-                p = self.double(layouter, &p)?;
-            }
-        }
 
-        Ok(res.unwrap_or(self.assign_fixed(layouter, C::CryptographicGroup::identity())?))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn point_from_coordinates(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, C::Base, B>,
         y: &AssignedField<F, C::Base, B>,
-    ) -> Result<Self::Point, Error> {
-        let p_value = x.value().zip(y.value()).map_with_result(|(x, y)| {
-            C::from_xy(x, y)
-                .map(|p| p.into_subgroup())
-                .ok_or(Error::Synthesis("invalid coordinates".into()))
-        })?;
+    ) -> Result<Self::Point, Error> { unreachable!() 
 
-        let p = self.assign(layouter, p_value)?;
 
-        let (px, py) = (self.x(layouter, &p)?, self.y(layouter, &p)?);
-        self.base_field_chip.assert_equal(layouter, x, &px)?;
-        self.base_field_chip.assert_equal(layouter, y, &py)?;
 
-        Ok(p)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn x_coordinate(&self, point: &Self::Point) -> Self::Coordinate { unreachable!() 
 
@@ -1100,17 +1100,17 @@ where
         &self,
         _layouter: &mut impl Layouter<F>,
         point: &Self::Point,
-    ) -> Result<Self::Coordinate, Error> {
-        Ok(point.x.clone())
-    }
+    ) -> Result<Self::Coordinate, Error> { unreachable!() 
+
+}
 
     fn y(
         &self,
         _layouter: &mut impl Layouter<F>,
         point: &Self::Point,
-    ) -> Result<Self::Coordinate, Error> {
-        Ok(point.y.clone())
-    }
+    ) -> Result<Self::Coordinate, Error> { unreachable!() 
+
+}
 
     fn base_field(&self) -> &impl DecompositionInstructions<F, Self::Coordinate> {
         self.base_field_chip()
@@ -1156,19 +1156,19 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         base: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<PrecomputedTable<F, C, B, WS>, Error> {
-        let identity = self.assign_fixed(layouter, C::CryptographicGroup::identity())?;
-        let mut table = vec![identity, base.clone()];
-        for i in 2..1 << WS {
-            let entry = if i % 2 == 0 {
-                self.double(layouter, &table[i / 2])?
-            } else {
-                self.add(layouter, &table[i - 1], base)?
-            };
-            table.push(entry);
-        }
-        Ok(PrecomputedTable { table })
-    }
+    ) -> Result<PrecomputedTable<F, C, B, WS>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Delegates to [`fill_dynamic_lookup_row`] with this chip's columns.
     #[allow(clippy::type_complexity)]
@@ -1179,21 +1179,21 @@ where
         index: &AssignedNative<F>,
         table_tag: F,
         enable_lookup: bool,
-    ) -> Result<(Vec<AssignedNative<F>>, Vec<AssignedNative<F>>), Error> {
-        fill_dynamic_lookup_row(
-            layouter,
-            &point.x.limb_values(),
-            &point.y.limb_values(),
-            index,
-            &self.config.base_field_config.x_cols,
-            &self.config.base_field_config.z_cols, // z_cols used for y (y_cols == x_cols)
-            self.config.idx_col_multi_select,
-            self.config.tag_col_multi_select,
-            self.config.q_multi_select,
-            table_tag,
-            enable_lookup,
-        )
-    }
+    ) -> Result<(Vec<AssignedNative<F>>, Vec<AssignedNative<F>>), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Loads a precomputed point table into the dynamic lookup.  Entry `i` is
     /// paired with index `i` and the given `table_tag`.
@@ -1202,13 +1202,13 @@ where
         layouter: &mut impl Layouter<F>,
         point_table: &[AssignedForeignEdwardsPoint<F, C, B>],
         table_tag: F,
-    ) -> Result<(), Error> {
-        for (i, point) in point_table.iter().enumerate() {
-            let index = self.native_gadget.assign_fixed(layouter, F::from(i as u64))?;
-            self.fill_dynamic_lookup_row(layouter, point, &index, table_tag, false)?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `point_table[selector]` using the dynamic lookup.
     ///
@@ -1220,29 +1220,29 @@ where
         selector: &AssignedNative<F>,
         point_table: &[AssignedForeignEdwardsPoint<F, C, B>],
         table_tag: F,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        let mut selector_idx = 0usize;
-        selector.value().map(|v| {
-            let digits = v.to_biguint().to_u32_digits();
-            let digit = if digits.is_empty() { 0 } else { digits[0] };
-            debug_assert!(digits.len() <= 1);
-            debug_assert!((digit as usize) < point_table.len());
-            selector_idx = digit as usize;
-        });
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
-        let selected = point_table[selector_idx].clone();
 
-        let (xs, ys) =
-            self.fill_dynamic_lookup_row(layouter, &selected, selector, table_tag, true)?;
-        let x = AssignedField::<F, C::Base, B>::from_limbs_unsafe(xs);
-        let y = AssignedField::<F, C::Base, B>::from_limbs_unsafe(ys);
 
-        Ok(AssignedForeignEdwardsPoint::<F, C, B> {
-            point: selected.point,
-            x,
-            y,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Windowed interleaved MSM over pre-chunked scalars. Each scalar is a
     /// sequence of WS-bit window values (native field elements). Shares the
@@ -1254,54 +1254,54 @@ where
         layouter: &mut impl Layouter<F>,
         scalars: &[Vec<AssignedNative<F>>],
         bases: &[AssignedForeignEdwardsPoint<F, C, B>],
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> {
-        assert_eq!(scalars.len(), bases.len());
+    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
-        if bases.is_empty() {
-            return self.assign_fixed(layouter, C::CryptographicGroup::identity());
-        }
 
-        // Number of windows per scalar.
-        let num_windows: Vec<usize> = scalars.iter().map(|s| s.len()).collect();
-        let max_num_windows = *num_windows.iter().max().unwrap();
 
-        // Precompute tables for each base and load them into the dynamic lookup.
-        let tag_cnt = *self.tag_cnt.borrow();
-        self.tag_cnt.replace(tag_cnt + bases.len() as u64);
-        debug_assert!(F::NUM_BITS > 64);
 
-        let mut tables = vec![];
-        for (i, base) in bases.iter().enumerate() {
-            let table = self.precompute::<WS>(layouter, base)?;
-            self.load_multi_select_table(layouter, &table.table, F::from(tag_cnt + i as u64))?;
-            tables.push(table);
-        }
 
-        let mut res = self.assign_fixed(layouter, C::CryptographicGroup::identity())?;
-        for w in (0..max_num_windows).rev() {
-            // Skip doubling in the most-significant window.
-            if w < max_num_windows - 1 {
-                for _ in 0..WS {
-                    res = self.double(layouter, &res)?;
-                }
-            }
-            for (i, (windows, nw)) in scalars.iter().zip(&num_windows).enumerate() {
-                // Skip scalars that have no windows in this position.
-                if w >= *nw {
-                    continue;
-                }
-                let addend = self.multi_select(
-                    layouter,
-                    &windows[w],
-                    &tables[i].table,
-                    F::from(tag_cnt + i as u64),
-                )?;
-                res = self.add(layouter, &res, &addend)?;
-            }
-        }
 
-        Ok(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]

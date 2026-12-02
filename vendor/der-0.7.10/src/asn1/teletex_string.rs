@@ -49,18 +49,18 @@ impl<'a> TeletexStringRef<'a> {
     pub fn new<T>(input: &'a T) -> Result<Self>
     where
         T: AsRef<[u8]> + ?Sized,
-    {
-        let input = input.as_ref();
+    { unreachable!() 
 
-        // FIXME: support higher part of the charset
-        if input.iter().any(|&c| c > 0x7F) {
-            return Err(Self::TAG.value_error());
-        }
 
-        StrRef::from_bytes(input)
-            .map(|inner| Self { inner })
-            .map_err(|_| Self::TAG.value_error())
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl_teletex_string!(TeletexStringRef<'a>, 'a);
@@ -68,21 +68,21 @@ impl_teletex_string!(TeletexStringRef<'a>, 'a);
 impl<'a> Deref for TeletexStringRef<'a> {
     type Target = StrRef<'a>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> From<&TeletexStringRef<'a>> for TeletexStringRef<'a> {
-    fn from(value: &TeletexStringRef<'a>) -> TeletexStringRef<'a> {
-        *value
-    }
+    fn from(value: &TeletexStringRef<'a>) -> TeletexStringRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> From<TeletexStringRef<'a>> for AnyRef<'a> {
-    fn from(teletex_string: TeletexStringRef<'a>) -> AnyRef<'a> {
-        AnyRef::from_tag_and_value(Tag::TeletexString, teletex_string.inner.into())
-    }
+    fn from(teletex_string: TeletexStringRef<'a>) -> AnyRef<'a> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -125,15 +125,15 @@ mod allocation {
         pub fn new<T>(input: &T) -> Result<Self>
         where
             T: AsRef<[u8]> + ?Sized,
-        {
-            let input = input.as_ref();
+        { unreachable!() 
 
-            TeletexStringRef::new(input)?;
 
-            StrOwned::from_bytes(input)
-                .map(|inner| Self { inner })
-                .map_err(|_| Self::TAG.value_error())
-        }
+
+
+
+
+
+}
     }
 
     impl_teletex_string!(TeletexString);
@@ -141,56 +141,56 @@ mod allocation {
     impl Deref for TeletexString {
         type Target = StrOwned;
 
-        fn deref(&self) -> &Self::Target {
-            &self.inner
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 
     impl<'a> From<TeletexStringRef<'a>> for TeletexString {
-        fn from(value: TeletexStringRef<'a>) -> TeletexString {
-            let inner =
-                StrOwned::from_bytes(value.inner.as_bytes()).expect("Invalid TeletexString");
-            Self { inner }
-        }
+        fn from(value: TeletexStringRef<'a>) -> TeletexString { unreachable!() 
+
+
+
+}
     }
 
     impl<'a> From<&'a TeletexString> for AnyRef<'a> {
-        fn from(teletex_string: &'a TeletexString) -> AnyRef<'a> {
-            AnyRef::from_tag_and_value(
-                Tag::TeletexString,
-                BytesRef::new(teletex_string.inner.as_bytes()).expect("Invalid TeletexString"),
-            )
-        }
+        fn from(teletex_string: &'a TeletexString) -> AnyRef<'a> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<'a> RefToOwned<'a> for TeletexStringRef<'a> {
         type Owned = TeletexString;
-        fn ref_to_owned(&self) -> Self::Owned {
-            TeletexString {
-                inner: self.inner.ref_to_owned(),
-            }
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+
+
+}
     }
 
     impl OwnedToRef for TeletexString {
         type Borrowed<'a> = TeletexStringRef<'a>;
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            TeletexStringRef {
-                inner: self.inner.owned_to_ref(),
-            }
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+
+
+}
     }
 
     impl TryFrom<String> for TeletexString {
         type Error = Error;
 
-        fn try_from(input: String) -> Result<Self> {
-            TeletexStringRef::new(&input)?;
+        fn try_from(input: String) -> Result<Self> { unreachable!() 
 
-            StrOwned::new(input)
-                .map(|inner| Self { inner })
-                .map_err(|_| Self::TAG.value_error())
-        }
+
+
+
+
+}
     }
 }
 

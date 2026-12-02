@@ -565,9 +565,9 @@ pub mod pallet {
 	}
 
 	impl<T: Config<I>, I: 'static> Default for GenesisConfig<T, I> {
-		fn default() -> Self {
-			Self { balances: Default::default(), dev_accounts: None }
-		}
+		fn default() -> Self { unreachable!() 
+
+}
 	}
 
 	#[pallet::genesis_build]
@@ -876,91 +876,91 @@ pub mod pallet {
 
 	impl<T: Config<I>, I: 'static> Pallet<T, I> {
 		/// Public function to get the total issuance.
-		pub fn total_issuance() -> T::Balance {
-			TotalIssuance::<T, I>::get()
-		}
+		pub fn total_issuance() -> T::Balance { unreachable!() 
+
+}
 
 		/// Public function to get the inactive issuance.
-		pub fn inactive_issuance() -> T::Balance {
-			InactiveIssuance::<T, I>::get()
-		}
+		pub fn inactive_issuance() -> T::Balance { unreachable!() 
+
+}
 
 		/// Public function to access the Locks storage.
-		pub fn locks(who: &T::AccountId) -> WeakBoundedVec<BalanceLock<T::Balance>, T::MaxLocks> {
-			Locks::<T, I>::get(who)
-		}
+		pub fn locks(who: &T::AccountId) -> WeakBoundedVec<BalanceLock<T::Balance>, T::MaxLocks> { unreachable!() 
+
+}
 
 		/// Public function to access the reserves storage.
 		pub fn reserves(
 			who: &T::AccountId,
-		) -> BoundedVec<ReserveData<T::ReserveIdentifier, T::Balance>, T::MaxReserves> {
-			Reserves::<T, I>::get(who)
-		}
+		) -> BoundedVec<ReserveData<T::ReserveIdentifier, T::Balance>, T::MaxReserves> { unreachable!() 
 
-		fn ed() -> T::Balance {
-			T::ExistentialDeposit::get()
-		}
+}
+
+		fn ed() -> T::Balance { unreachable!() 
+
+}
 		/// Ensure the account `who` is using the new logic.
 		///
 		/// Returns `true` if the account did get upgraded, `false` if it didn't need upgrading.
-		pub fn ensure_upgraded(who: &T::AccountId) -> bool {
-			let mut a = T::AccountStore::get(who);
-			if a.flags.is_new_logic() {
-				return false;
-			}
-			a.flags.set_new_logic();
-			if !a.reserved.is_zero() && a.frozen.is_zero() {
-				if system::Pallet::<T>::providers(who) == 0 {
-					// Gah!! We have no provider refs :(
-					// This shouldn't practically happen, but we need a failsafe anyway: let's give
-					// them enough for an ED.
-					log::warn!(
-						target: LOG_TARGET,
-						"account with a non-zero reserve balance has no provider refs, account_id: '{:?}'.",
-						who
-					);
-					a.free = a.free.max(Self::ed());
-					system::Pallet::<T>::inc_providers(who);
-				}
-				let _ = system::Pallet::<T>::inc_consumers_without_limit(who).defensive();
-			}
-			// Should never fail - we're only setting a bit.
-			let _ = T::AccountStore::try_mutate_exists(who, |account| -> DispatchResult {
-				*account = Some(a);
-				Ok(())
-			});
-			Self::deposit_event(Event::Upgraded { who: who.clone() });
-			return true;
-		}
+		pub fn ensure_upgraded(who: &T::AccountId) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Get the free balance of an account.
-		pub fn free_balance(who: impl core::borrow::Borrow<T::AccountId>) -> T::Balance {
-			Self::account(who.borrow()).free
-		}
+		pub fn free_balance(who: impl core::borrow::Borrow<T::AccountId>) -> T::Balance { unreachable!() 
+
+}
 
 		/// Get the balance of an account that can be used for transfers, reservations, or any other
 		/// non-locking, non-transaction-fee activity. Will be at most `free_balance`.
-		pub fn usable_balance(who: impl core::borrow::Borrow<T::AccountId>) -> T::Balance {
-			<Self as fungible::Inspect<_>>::reducible_balance(who.borrow(), Expendable, Polite)
-		}
+		pub fn usable_balance(who: impl core::borrow::Borrow<T::AccountId>) -> T::Balance { unreachable!() 
+
+}
 
 		/// Get the balance of an account that can be used for paying transaction fees (not tipping,
 		/// or any other kind of fees, though). Will be at most `free_balance`.
 		///
 		/// This requires that the account stays alive.
-		pub fn usable_balance_for_fees(who: impl core::borrow::Borrow<T::AccountId>) -> T::Balance {
-			<Self as fungible::Inspect<_>>::reducible_balance(who.borrow(), Protect, Polite)
-		}
+		pub fn usable_balance_for_fees(who: impl core::borrow::Borrow<T::AccountId>) -> T::Balance { unreachable!() 
+
+}
 
 		/// Get the reserved balance of an account.
-		pub fn reserved_balance(who: impl core::borrow::Borrow<T::AccountId>) -> T::Balance {
-			Self::account(who.borrow()).reserved
-		}
+		pub fn reserved_balance(who: impl core::borrow::Borrow<T::AccountId>) -> T::Balance { unreachable!() 
+
+}
 
 		/// Get both the free and reserved balances of an account.
-		pub(crate) fn account(who: &T::AccountId) -> AccountData<T::Balance> {
-			T::AccountStore::get(who)
-		}
+		pub(crate) fn account(who: &T::AccountId) -> AccountData<T::Balance> { unreachable!() 
+
+}
 
 		/// Mutate an account to some new value, or delete it entirely with `None`. Will enforce
 		/// `ExistentialDeposit` law, annulling the account as needed.
@@ -977,13 +977,13 @@ pub mod pallet {
 			who: &T::AccountId,
 			force_consumer_bump: bool,
 			f: impl FnOnce(&mut AccountData<T::Balance>) -> R,
-		) -> Result<R, DispatchError> {
-			let (r, maybe_dust) = Self::mutate_account(who, force_consumer_bump, f)?;
-			if let Some(dust) = maybe_dust {
-				<Self as fungible::Unbalanced<_>>::handle_raw_dust(dust);
-			}
-			Ok(r)
-		}
+		) -> Result<R, DispatchError> { unreachable!() 
+
+
+
+
+
+}
 
 		/// Mutate an account to some new value, or delete it entirely with `None`. Will enforce
 		/// `ExistentialDeposit` law, annulling the account as needed.
@@ -1000,13 +1000,13 @@ pub mod pallet {
 			who: &T::AccountId,
 			force_consumer_bump: bool,
 			f: impl FnOnce(&mut AccountData<T::Balance>, bool) -> Result<R, E>,
-		) -> Result<R, E> {
-			let (r, maybe_dust) = Self::try_mutate_account(who, force_consumer_bump, f)?;
-			if let Some(dust) = maybe_dust {
-				<Self as fungible::Unbalanced<_>>::handle_raw_dust(dust);
-			}
-			Ok(r)
-		}
+		) -> Result<R, E> { unreachable!() 
+
+
+
+
+
+}
 
 		/// Mutate an account to some new value, or delete it entirely with `None`. Will enforce
 		/// `ExistentialDeposit` law, annulling the account as needed.
@@ -1028,25 +1028,25 @@ pub mod pallet {
 			who: &T::AccountId,
 			force_consumer_bump: bool,
 			f: impl FnOnce(&mut AccountData<T::Balance>) -> R,
-		) -> Result<(R, Option<T::Balance>), DispatchError> {
-			Self::try_mutate_account(who, force_consumer_bump, |a, _| -> Result<R, DispatchError> {
-				Ok(f(a))
-			})
-		}
+		) -> Result<(R, Option<T::Balance>), DispatchError> { unreachable!() 
+
+
+
+}
 
 		/// Returns `true` when `who` has some providers or `insecure_zero_ed` feature is disabled.
 		/// Returns `false` otherwise.
 		#[cfg(not(feature = "insecure_zero_ed"))]
-		fn have_providers_or_no_zero_ed(_: &T::AccountId) -> bool {
-			true
-		}
+		fn have_providers_or_no_zero_ed(_: &T::AccountId) -> bool { unreachable!() 
+
+}
 
 		/// Returns `true` when `who` has some providers or `insecure_zero_ed` feature is disabled.
 		/// Returns `false` otherwise.
 		#[cfg(feature = "insecure_zero_ed")]
-		fn have_providers_or_no_zero_ed(who: &T::AccountId) -> bool {
-			frame_system::Pallet::<T>::providers(who) > 0
-		}
+		fn have_providers_or_no_zero_ed(who: &T::AccountId) -> bool { unreachable!() 
+
+}
 
 		/// Mutate an account to some new value, or delete it entirely with `None`. Will enforce
 		/// `ExistentialDeposit` law, annulling the account as needed. This will do nothing if the
@@ -1065,189 +1065,189 @@ pub mod pallet {
 			who: &T::AccountId,
 			force_consumer_bump: bool,
 			f: impl FnOnce(&mut AccountData<T::Balance>, bool) -> Result<R, E>,
-		) -> Result<(R, Option<T::Balance>), E> {
-			Self::ensure_upgraded(who);
-			let result = T::AccountStore::try_mutate_exists(who, |maybe_account| {
-				let is_new = maybe_account.is_none();
-				let mut account = maybe_account.take().unwrap_or_default();
-				let did_provide =
-					account.free >= Self::ed() && Self::have_providers_or_no_zero_ed(who);
-				let did_consume =
-					!is_new && (!account.reserved.is_zero() || !account.frozen.is_zero());
+		) -> Result<(R, Option<T::Balance>), E> { unreachable!() 
 
-				let result = f(&mut account, is_new)?;
 
-				let does_provide = account.free >= Self::ed();
-				let does_consume = !account.reserved.is_zero() || !account.frozen.is_zero();
 
-				if !did_provide && does_provide {
-					frame_system::Pallet::<T>::inc_providers(who);
-				}
-				if did_consume && !does_consume {
-					frame_system::Pallet::<T>::dec_consumers(who);
-				}
-				if !did_consume && does_consume {
-					if force_consumer_bump {
-						// If we are forcing a consumer bump, we do it without limit.
-						frame_system::Pallet::<T>::inc_consumers_without_limit(who)?;
-					} else {
-						frame_system::Pallet::<T>::inc_consumers(who)?;
-					}
-				}
-				if does_consume && frame_system::Pallet::<T>::consumers(who) == 0 {
-					// NOTE: This is a failsafe and should not happen for normal accounts. A normal
-					// account should have gotten a consumer ref in `!did_consume && does_consume`
-					// at some point.
-					log::error!(target: LOG_TARGET, "Defensively bumping a consumer ref.");
-					frame_system::Pallet::<T>::inc_consumers(who)?;
-				}
-				if did_provide && !does_provide {
-					// This could reap the account so must go last.
-					frame_system::Pallet::<T>::dec_providers(who).inspect_err(|_| {
-						// best-effort revert consumer change.
-						if did_consume && !does_consume {
-							let _ = frame_system::Pallet::<T>::inc_consumers(who).defensive();
-						}
-						if !did_consume && does_consume {
-							let _ = frame_system::Pallet::<T>::dec_consumers(who);
-						}
-					})?;
-				}
 
-				let maybe_endowed = if is_new { Some(account.free) } else { None };
 
-				// Handle any steps needed after mutating an account.
-				//
-				// This includes DustRemoval unbalancing, in the case than the `new` account's total
-				// balance is non-zero but below ED.
-				//
-				// Updates `maybe_account` to `Some` iff the account has sufficient balance.
-				// Evaluates `maybe_dust`, which is `Some` containing the dust to be dropped, iff
-				// some dust should be dropped.
-				//
-				// We should never be dropping if reserved is non-zero. Reserved being non-zero
-				// should imply that we have a consumer ref, so this is economically safe.
-				let ed = Self::ed();
-				let maybe_dust = if account.free < ed && account.reserved.is_zero() {
-					if account.free.is_zero() {
-						None
-					} else {
-						Some(account.free)
-					}
-				} else {
-					*maybe_account = Some(account);
-					None
-				};
-				Ok((maybe_endowed, maybe_dust, result))
-			});
-			result.map(|(maybe_endowed, maybe_dust, result)| {
-				if let Some(endowed) = maybe_endowed {
-					Self::deposit_event(Event::Endowed {
-						account: who.clone(),
-						free_balance: endowed,
-					});
-				}
-				if let Some(amount) = maybe_dust {
-					Pallet::<T, I>::deposit_event(Event::DustLost { account: who.clone(), amount });
-				}
-				(result, maybe_dust)
-			})
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Update the account entry for `who`, given the locks.
-		pub(crate) fn update_locks(who: &T::AccountId, locks: &[BalanceLock<T::Balance>]) {
-			let bounded_locks = WeakBoundedVec::<_, T::MaxLocks>::force_from(
-				locks.to_vec(),
-				Some("Balances Update Locks"),
-			);
+		pub(crate) fn update_locks(who: &T::AccountId, locks: &[BalanceLock<T::Balance>]) { unreachable!() 
 
-			if locks.len() as u32 > T::MaxLocks::get() {
-				log::warn!(
-					target: LOG_TARGET,
-					"Warning: A user has more currency locks than expected. \
-					A runtime configuration adjustment may be needed."
-				);
-			}
-			let freezes = Freezes::<T, I>::get(who);
-			let mut prev_frozen = Zero::zero();
-			let mut after_frozen = Zero::zero();
-			// We do not alter ED, so the account will not get dusted. Yet, consumer limit might be
-			// full, therefore we pass `true` into `mutate_account` to make sure this cannot fail
-			let res = Self::mutate_account(who, true, |b| {
-				prev_frozen = b.frozen;
-				b.frozen = Zero::zero();
-				for l in locks.iter() {
-					b.frozen = b.frozen.max(l.amount);
-				}
-				for l in freezes.iter() {
-					b.frozen = b.frozen.max(l.amount);
-				}
-				after_frozen = b.frozen;
-			});
-			match res {
-				Ok((_, None)) => {
-					// expected -- all good.
-				},
-				Ok((_, Some(_dust))) => {
-					Self::deposit_event(Event::Unexpected(UnexpectedKind::BalanceUpdated));
-					defensive!("caused unexpected dusting/balance update.");
-				},
-				_ => {
-					Self::deposit_event(Event::Unexpected(UnexpectedKind::FailedToMutateAccount));
-					defensive!("errored in mutate_account");
-				},
-			}
 
-			match locks.is_empty() {
-				true => Locks::<T, I>::remove(who),
-				false => Locks::<T, I>::insert(who, bounded_locks),
-			}
 
-			if prev_frozen > after_frozen {
-				let amount = prev_frozen.saturating_sub(after_frozen);
-				Self::deposit_event(Event::Unlocked { who: who.clone(), amount });
-			} else if after_frozen > prev_frozen {
-				let amount = after_frozen.saturating_sub(prev_frozen);
-				Self::deposit_event(Event::Locked { who: who.clone(), amount });
-			}
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Update the account entry for `who`, given the locks.
 		pub(crate) fn update_freezes(
 			who: &T::AccountId,
 			freezes: BoundedSlice<IdAmount<T::FreezeIdentifier, T::Balance>, T::MaxFreezes>,
-		) -> DispatchResult {
-			let mut prev_frozen = Zero::zero();
-			let mut after_frozen = Zero::zero();
-			let (_, maybe_dust) = Self::mutate_account(who, false, |b| {
-				prev_frozen = b.frozen;
-				b.frozen = Zero::zero();
-				for l in Locks::<T, I>::get(who).iter() {
-					b.frozen = b.frozen.max(l.amount);
-				}
-				for l in freezes.iter() {
-					b.frozen = b.frozen.max(l.amount);
-				}
-				after_frozen = b.frozen;
-			})?;
-			if maybe_dust.is_some() {
-				Self::deposit_event(Event::Unexpected(UnexpectedKind::BalanceUpdated));
-				defensive!("caused unexpected dusting/balance update.");
-			}
-			if freezes.is_empty() {
-				Freezes::<T, I>::remove(who);
-			} else {
-				Freezes::<T, I>::insert(who, freezes);
-			}
-			if prev_frozen > after_frozen {
-				let amount = prev_frozen.saturating_sub(after_frozen);
-				Self::deposit_event(Event::Thawed { who: who.clone(), amount });
-			} else if after_frozen > prev_frozen {
-				let amount = after_frozen.saturating_sub(prev_frozen);
-				Self::deposit_event(Event::Frozen { who: who.clone(), amount });
-			}
-			Ok(())
-		}
+		) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Move the reserved balance of one account into the balance of another, according to
 		/// `status`. This will respect freezes/locks only if `fortitude` is `Polite`.
@@ -1262,102 +1262,102 @@ pub mod pallet {
 			precision: Precision,
 			fortitude: Fortitude,
 			status: Status,
-		) -> Result<T::Balance, DispatchError> {
-			if value.is_zero() {
-				return Ok(Zero::zero());
-			}
+		) -> Result<T::Balance, DispatchError> { unreachable!() 
 
-			let max = <Self as fungible::InspectHold<_>>::reducible_total_balance_on_hold(
-				slashed, fortitude,
-			);
-			let actual = match precision {
-				Precision::BestEffort => value.min(max),
-				Precision::Exact => value,
-			};
-			ensure!(actual <= max, TokenError::FundsUnavailable);
-			if slashed == beneficiary {
-				return match status {
-					Status::Free => Ok(actual.saturating_sub(Self::unreserve(slashed, actual))),
-					Status::Reserved => Ok(actual),
-				};
-			}
 
-			let ((_, maybe_dust_1), maybe_dust_2) = Self::try_mutate_account(
-				beneficiary,
-				false,
-				|to_account, is_new| -> Result<((), Option<T::Balance>), DispatchError> {
-					ensure!(!is_new, Error::<T, I>::DeadAccount);
-					Self::try_mutate_account(slashed, false, |from_account, _| -> DispatchResult {
-						match status {
-							Status::Free => {
-								to_account.free = to_account
-									.free
-									.checked_add(&actual)
-									.ok_or(ArithmeticError::Overflow)?
-							},
-							Status::Reserved => {
-								to_account.reserved = to_account
-									.reserved
-									.checked_add(&actual)
-									.ok_or(ArithmeticError::Overflow)?
-							},
-						}
-						from_account.reserved.saturating_reduce(actual);
-						Ok(())
-					})
-				},
-			)?;
 
-			if let Some(dust) = maybe_dust_1 {
-				<Self as fungible::Unbalanced<_>>::handle_raw_dust(dust);
-			}
-			if let Some(dust) = maybe_dust_2 {
-				<Self as fungible::Unbalanced<_>>::handle_raw_dust(dust);
-			}
 
-			Self::deposit_event(Event::ReserveRepatriated {
-				from: slashed.clone(),
-				to: beneficiary.clone(),
-				amount: actual,
-				destination_status: status,
-			});
-			Ok(actual)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Generate dev account from derivation(hard) string.
-		pub fn derive_dev_account(num_accounts: u32, balance: T::Balance, derivation: &str) {
-			// Ensure that the number of accounts is not zero.
-			assert!(num_accounts > 0, "num_accounts must be greater than zero");
+		pub fn derive_dev_account(num_accounts: u32, balance: T::Balance, derivation: &str) { unreachable!() 
 
-			assert!(
-				balance >= <T as Config<I>>::ExistentialDeposit::get(),
-				"the balance of any account should always be at least the existential deposit.",
-			);
 
-			assert!(
-				derivation.contains("{}"),
-				"Invalid derivation, expected `{{}}` as part of the derivation"
-			);
 
-			for index in 0..num_accounts {
-				// Replace "{}" in the derivation string with the index.
-				let derivation_string = derivation.replace("{}", &index.to_string());
 
-				// Generate the key pair from the derivation string using sr25519.
-				let pair: SrPair = Pair::from_string(&derivation_string, None)
-					.expect(&format!("Failed to parse derivation string: {derivation_string}"));
 
-				// Convert the public key to AccountId.
-				let who = T::AccountId::decode(&mut &pair.public().encode()[..])
-					.expect(&format!("Failed to decode public key from pair: {:?}", pair.public()));
 
-				// Set the balance for the generated account.
-				Self::mutate_account_handling_dust(&who, false, |account| {
-					account.free = balance;
-				})
-				.expect(&format!("Failed to add account to keystore: {:?}", who));
-			}
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	#[cfg(any(test, feature = "try-runtime"))]

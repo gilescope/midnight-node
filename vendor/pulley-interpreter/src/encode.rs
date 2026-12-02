@@ -21,9 +21,9 @@ impl Encode for u8 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(core::iter::once(*self));
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for u16 {
@@ -32,9 +32,9 @@ impl Encode for u16 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(self.to_le_bytes());
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for u32 {
@@ -43,9 +43,9 @@ impl Encode for u32 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(self.to_le_bytes());
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for u64 {
@@ -54,9 +54,9 @@ impl Encode for u64 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(self.to_le_bytes());
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for u128 {
@@ -65,9 +65,9 @@ impl Encode for u128 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(self.to_le_bytes());
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for i8 {
@@ -76,9 +76,9 @@ impl Encode for i8 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(core::iter::once(*self as u8));
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for i16 {
@@ -87,9 +87,9 @@ impl Encode for i16 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(self.to_le_bytes());
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for i32 {
@@ -98,9 +98,9 @@ impl Encode for i32 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(self.to_le_bytes());
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for i64 {
@@ -109,9 +109,9 @@ impl Encode for i64 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(self.to_le_bytes());
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for i128 {
@@ -131,9 +131,9 @@ impl Encode for XReg {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(core::iter::once(self.to_u8()));
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for FReg {
@@ -142,9 +142,9 @@ impl Encode for FReg {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(core::iter::once(self.to_u8()));
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for VReg {
@@ -153,9 +153,9 @@ impl Encode for VReg {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        sink.extend(core::iter::once(self.to_u8()));
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for PcRelOffset {
@@ -164,9 +164,9 @@ impl Encode for PcRelOffset {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        i32::from(*self).encode(sink);
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<D: Reg, S1: Reg, S2: Reg> Encode for BinaryOperands<D, S1, S2> {
@@ -175,9 +175,9 @@ impl<D: Reg, S1: Reg, S2: Reg> Encode for BinaryOperands<D, S1, S2> {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        self.to_bits().encode(sink);
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<D: Reg, S1: Reg> Encode for BinaryOperands<D, S1, U6> {
@@ -186,9 +186,9 @@ impl<D: Reg, S1: Reg> Encode for BinaryOperands<D, S1, U6> {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        self.to_bits().encode(sink);
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R: Reg + Encode> Encode for UpperRegSet<R> {
@@ -197,9 +197,9 @@ impl<R: Reg + Encode> Encode for UpperRegSet<R> {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        self.to_bitset().0.encode(sink);
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for AddrO32 {
@@ -208,10 +208,10 @@ impl Encode for AddrO32 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        self.addr.encode(sink);
-        self.offset.encode(sink);
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl Encode for AddrZ {
@@ -220,10 +220,10 @@ impl Encode for AddrZ {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        self.addr.encode(sink);
-        self.offset.encode(sink);
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl Encode for AddrG32 {
@@ -232,9 +232,9 @@ impl Encode for AddrG32 {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        self.to_bits().encode(sink);
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Encode for AddrG32Bne {
@@ -243,9 +243,9 @@ impl Encode for AddrG32Bne {
     fn encode<E>(&self, sink: &mut E)
     where
         E: Extend<u8>,
-    {
-        self.to_bits().encode(sink);
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! impl_encoders {

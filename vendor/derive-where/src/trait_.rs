@@ -138,9 +138,9 @@ impl Trait {
 	}
 
 	/// Re-direct to [`TraitImpl::as_str()`].
-	pub fn as_str(&self) -> &'static str {
-		trait_dispatch!(self, as_str())
-	}
+	pub fn as_str(&self) -> &'static str { unreachable!() 
+
+}
 
 	/// Re-direct to [`TraitImpl::default_derive_trait()`].
 	pub fn default_derive_trait(&self) -> DeriveTrait {

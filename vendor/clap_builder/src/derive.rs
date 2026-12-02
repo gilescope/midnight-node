@@ -28,19 +28,19 @@ use std::ffi::OsString;
 /// </div>
 pub trait Parser: FromArgMatches + CommandFactory + Sized {
     /// Parse from `std::env::args_os()`, [exit][Error::exit] on error.
-    fn parse() -> Self {
-        let mut matches = <Self as CommandFactory>::command().get_matches();
-        let res = <Self as FromArgMatches>::from_arg_matches_mut(&mut matches)
-            .map_err(format_error::<Self>);
-        match res {
-            Ok(s) => s,
-            Err(e) => {
-                // Since this is more of a development-time error, we aren't doing as fancy of a quit
-                // as `get_matches`
-                e.exit()
-            }
-        }
-    }
+    fn parse() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse from `std::env::args_os()`, return Err on error.
     fn try_parse() -> Result<Self, Error> {

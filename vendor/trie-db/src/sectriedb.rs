@@ -36,51 +36,51 @@ where
 	///
 	/// Initialise to the state entailed by the genesis block.
 	/// This guarantees the trie is built correctly.
-	pub fn new(db: &'db dyn HashDBRef<L::Hash, DBValue>, root: &'db TrieHash<L>) -> Self {
-		SecTrieDB { raw: TrieDBBuilder::new(db, root).build() }
-	}
+	pub fn new(db: &'db dyn HashDBRef<L::Hash, DBValue>, root: &'db TrieHash<L>) -> Self { unreachable!() 
+
+}
 
 	/// Get a reference to the underlying raw `TrieDB` struct.
-	pub fn raw(&self) -> &TrieDB<'db, 'cache, L> {
-		&self.raw
-	}
+	pub fn raw(&self) -> &TrieDB<'db, 'cache, L> { unreachable!() 
+
+}
 
 	/// Get a mutable reference to the underlying raw `TrieDB` struct.
-	pub fn raw_mut(&mut self) -> &mut TrieDB<'db, 'cache, L> {
-		&mut self.raw
-	}
+	pub fn raw_mut(&mut self) -> &mut TrieDB<'db, 'cache, L> { unreachable!() 
+
+}
 }
 
 impl<'db, 'cache, L> Trie<L> for SecTrieDB<'db, 'cache, L>
 where
 	L: TrieLayout,
 {
-	fn root(&self) -> &TrieHash<L> {
-		self.raw.root()
-	}
+	fn root(&self) -> &TrieHash<L> { unreachable!() 
 
-	fn contains(&self, key: &[u8]) -> Result<bool, TrieHash<L>, CError<L>> {
-		self.raw.contains(L::Hash::hash(key).as_ref())
-	}
+}
 
-	fn get_hash(&self, key: &[u8]) -> Result<Option<TrieHash<L>>, TrieHash<L>, CError<L>> {
-		self.raw.get_hash(key)
-	}
+	fn contains(&self, key: &[u8]) -> Result<bool, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
+
+	fn get_hash(&self, key: &[u8]) -> Result<Option<TrieHash<L>>, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	fn get_with<Q: Query<L::Hash>>(
 		&self,
 		key: &[u8],
 		query: Q,
-	) -> Result<Option<Q::Item>, TrieHash<L>, CError<L>> {
-		self.raw.get_with(L::Hash::hash(key).as_ref(), query)
-	}
+	) -> Result<Option<Q::Item>, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	fn lookup_first_descendant(
 		&self,
 		key: &[u8],
-	) -> Result<Option<MerkleValue<TrieHash<L>>>, TrieHash<L>, CError<L>> {
-		self.raw.lookup_first_descendant(key)
-	}
+	) -> Result<Option<MerkleValue<TrieHash<L>>>, TrieHash<L>, CError<L>> { unreachable!() 
+
+}
 
 	fn iter<'a>(
 		&'a self,
@@ -88,9 +88,9 @@ where
 		Box<dyn TrieIterator<L, Item = TrieItem<TrieHash<L>, CError<L>>> + 'a>,
 		TrieHash<L>,
 		CError<L>,
-	> {
-		TrieDB::iter(&self.raw)
-	}
+	> { unreachable!() 
+
+}
 
 	fn key_iter<'a>(
 		&'a self,
@@ -98,7 +98,7 @@ where
 		Box<dyn TrieIterator<L, Item = TrieKeyItem<TrieHash<L>, CError<L>>> + 'a>,
 		TrieHash<L>,
 		CError<L>,
-	> {
-		TrieDB::key_iter(&self.raw)
-	}
+	> { unreachable!() 
+
+}
 }

@@ -116,8 +116,8 @@ mod searcher;
 pub fn find_iter<'h, 'n, N: 'n + ?Sized + AsRef<[u8]>>(
     haystack: &'h [u8],
     needle: &'n N,
-) -> FindIter<'h, 'n> {
-    FindIter::new(haystack, Finder::new(needle))
+) -> FindIter<'h, 'n> { unreachable!() 
+
 }
 
 /// Returns a reverse iterator over all non-overlapping occurrences of a
@@ -150,8 +150,8 @@ pub fn find_iter<'h, 'n, N: 'n + ?Sized + AsRef<[u8]>>(
 pub fn rfind_iter<'h, 'n, N: 'n + ?Sized + AsRef<[u8]>>(
     haystack: &'h [u8],
     needle: &'n N,
-) -> FindRevIter<'h, 'n> {
-    FindRevIter::new(haystack, FinderRev::new(needle))
+) -> FindRevIter<'h, 'n> { unreachable!() 
+
 }
 
 /// Returns the index of the first occurrence of the given needle.
@@ -182,12 +182,12 @@ pub fn rfind_iter<'h, 'n, N: 'n + ?Sized + AsRef<[u8]>>(
 /// assert_eq!(None, memmem::find(haystack, b"quux"));
 /// ```
 #[inline]
-pub fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
-    if haystack.len() < 64 {
-        rabinkarp::Finder::new(needle).find(haystack, needle)
-    } else {
-        Finder::new(needle).find(haystack)
-    }
+pub fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
 }
 
 /// Returns the index of the last occurrence of the given needle.
@@ -219,12 +219,12 @@ pub fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
 /// assert_eq!(None, memmem::rfind(haystack, b"quux"));
 /// ```
 #[inline]
-pub fn rfind(haystack: &[u8], needle: &[u8]) -> Option<usize> {
-    if haystack.len() < 64 {
-        rabinkarp::FinderRev::new(needle).rfind(haystack, needle)
-    } else {
-        FinderRev::new(needle).rfind(haystack)
-    }
+pub fn rfind(haystack: &[u8], needle: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
 }
 
 /// An iterator over non-overlapping substring matches.
@@ -260,48 +260,48 @@ impl<'h, 'n> FindIter<'h, 'n> {
     /// This is only available when the `alloc` feature is enabled.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn into_owned(self) -> FindIter<'h, 'static> {
-        FindIter {
-            haystack: self.haystack,
-            prestate: self.prestate,
-            finder: self.finder.into_owned(),
-            pos: self.pos,
-        }
-    }
+    pub fn into_owned(self) -> FindIter<'h, 'static> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'h, 'n> Iterator for FindIter<'h, 'n> {
     type Item = usize;
 
-    fn next(&mut self) -> Option<usize> {
-        let needle = self.finder.needle();
-        let haystack = self.haystack.get(self.pos..)?;
-        let idx =
-            self.finder.searcher.find(&mut self.prestate, haystack, needle)?;
+    fn next(&mut self) -> Option<usize> { unreachable!() 
 
-        let pos = self.pos + idx;
-        self.pos = pos + needle.len().max(1);
 
-        Some(pos)
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // The largest possible number of non-overlapping matches is the
-        // quotient of the haystack and the needle (or the length of the
-        // haystack, if the needle is empty)
-        match self.haystack.len().checked_sub(self.pos) {
-            None => (0, Some(0)),
-            Some(haystack_len) => match self.finder.needle().len() {
-                // Empty needles always succeed and match at every point
-                // (including the very end)
-                0 => (
-                    haystack_len.saturating_add(1),
-                    haystack_len.checked_add(1),
-                ),
-                needle_len => (0, Some(haystack_len / needle_len)),
-            },
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over non-overlapping substring matches in reverse.
@@ -338,36 +338,36 @@ impl<'h, 'n> FindRevIter<'h, 'n> {
     /// This is only available when the `std` feature is enabled.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn into_owned(self) -> FindRevIter<'h, 'static> {
-        FindRevIter {
-            haystack: self.haystack,
-            finder: self.finder.into_owned(),
-            pos: self.pos,
-        }
-    }
+    pub fn into_owned(self) -> FindRevIter<'h, 'static> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'h, 'n> Iterator for FindRevIter<'h, 'n> {
     type Item = usize;
 
-    fn next(&mut self) -> Option<usize> {
-        let pos = match self.pos {
-            None => return None,
-            Some(pos) => pos,
-        };
-        let result = self.finder.rfind(&self.haystack[..pos]);
-        match result {
-            None => None,
-            Some(i) => {
-                if pos == i {
-                    self.pos = pos.checked_sub(1);
-                } else {
-                    self.pos = Some(i);
-                }
-                Some(i)
-            }
-        }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A single substring searcher fixed to a particular needle.
@@ -392,9 +392,9 @@ pub struct Finder<'n> {
 impl<'n> Finder<'n> {
     /// Create a new finder for the given needle.
     #[inline]
-    pub fn new<B: ?Sized + AsRef<[u8]>>(needle: &'n B) -> Finder<'n> {
-        FinderBuilder::new().build_forward(needle)
-    }
+    pub fn new<B: ?Sized + AsRef<[u8]>>(needle: &'n B) -> Finder<'n> { unreachable!() 
+
+}
 
     /// Returns the index of the first occurrence of this needle in the given
     /// haystack.
@@ -421,11 +421,11 @@ impl<'n> Finder<'n> {
     /// assert_eq!(None, Finder::new("quux").find(haystack));
     /// ```
     #[inline]
-    pub fn find(&self, haystack: &[u8]) -> Option<usize> {
-        let mut prestate = PrefilterState::new();
-        let needle = self.needle.as_slice();
-        self.searcher.find(&mut prestate, haystack, needle)
-    }
+    pub fn find(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+}
 
     /// Returns an iterator over all occurrences of a substring in a haystack.
     ///
@@ -457,9 +457,9 @@ impl<'n> Finder<'n> {
     pub fn find_iter<'a, 'h>(
         &'a self,
         haystack: &'h [u8],
-    ) -> FindIter<'h, 'a> {
-        FindIter::new(haystack, self.as_ref())
-    }
+    ) -> FindIter<'h, 'a> { unreachable!() 
+
+}
 
     /// Convert this finder into its owned variant, such that it no longer
     /// borrows the needle.
@@ -470,12 +470,12 @@ impl<'n> Finder<'n> {
     /// This is only available when the `alloc` feature is enabled.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn into_owned(self) -> Finder<'static> {
-        Finder {
-            needle: self.needle.into_owned(),
-            searcher: self.searcher.clone(),
-        }
-    }
+    pub fn into_owned(self) -> Finder<'static> { unreachable!() 
+
+
+
+
+}
 
     /// Convert this finder into its borrowed variant.
     ///
@@ -488,12 +488,12 @@ impl<'n> Finder<'n> {
     /// owned, so the lifetime of the needle returned must necessarily be the
     /// shorter of the two.
     #[inline]
-    pub fn as_ref(&self) -> Finder<'_> {
-        Finder {
-            needle: CowBytes::new(self.needle()),
-            searcher: self.searcher.clone(),
-        }
-    }
+    pub fn as_ref(&self) -> Finder<'_> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the needle that this finder searches for.
     ///
@@ -502,9 +502,9 @@ impl<'n> Finder<'n> {
     /// finder's needle can be either borrowed or owned, so the lifetime of the
     /// needle returned must necessarily be the shorter of the two.
     #[inline]
-    pub fn needle(&self) -> &[u8] {
-        self.needle.as_slice()
-    }
+    pub fn needle(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// A single substring reverse searcher fixed to a particular needle.
@@ -529,9 +529,9 @@ pub struct FinderRev<'n> {
 impl<'n> FinderRev<'n> {
     /// Create a new reverse finder for the given needle.
     #[inline]
-    pub fn new<B: ?Sized + AsRef<[u8]>>(needle: &'n B) -> FinderRev<'n> {
-        FinderBuilder::new().build_reverse(needle)
-    }
+    pub fn new<B: ?Sized + AsRef<[u8]>>(needle: &'n B) -> FinderRev<'n> { unreachable!() 
+
+}
 
     /// Returns the index of the last occurrence of this needle in the given
     /// haystack.
@@ -560,9 +560,9 @@ impl<'n> FinderRev<'n> {
     /// assert_eq!(Some(4), FinderRev::new("bar").rfind(haystack));
     /// assert_eq!(None, FinderRev::new("quux").rfind(haystack));
     /// ```
-    pub fn rfind<B: AsRef<[u8]>>(&self, haystack: B) -> Option<usize> {
-        self.searcher.rfind(haystack.as_ref(), self.needle.as_slice())
-    }
+    pub fn rfind<B: AsRef<[u8]>>(&self, haystack: B) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns a reverse iterator over all occurrences of a substring in a
     /// haystack.
@@ -595,9 +595,9 @@ impl<'n> FinderRev<'n> {
     pub fn rfind_iter<'a, 'h>(
         &'a self,
         haystack: &'h [u8],
-    ) -> FindRevIter<'h, 'a> {
-        FindRevIter::new(haystack, self.as_ref())
-    }
+    ) -> FindRevIter<'h, 'a> { unreachable!() 
+
+}
 
     /// Convert this finder into its owned variant, such that it no longer
     /// borrows the needle.
@@ -608,12 +608,12 @@ impl<'n> FinderRev<'n> {
     /// This is only available when the `std` feature is enabled.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn into_owned(self) -> FinderRev<'static> {
-        FinderRev {
-            needle: self.needle.into_owned(),
-            searcher: self.searcher.clone(),
-        }
-    }
+    pub fn into_owned(self) -> FinderRev<'static> { unreachable!() 
+
+
+
+
+}
 
     /// Convert this finder into its borrowed variant.
     ///
@@ -626,12 +626,12 @@ impl<'n> FinderRev<'n> {
     /// owned, so the lifetime of the needle returned must necessarily be the
     /// shorter of the two.
     #[inline]
-    pub fn as_ref(&self) -> FinderRev<'_> {
-        FinderRev {
-            needle: CowBytes::new(self.needle()),
-            searcher: self.searcher.clone(),
-        }
-    }
+    pub fn as_ref(&self) -> FinderRev<'_> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the needle that this finder searches for.
     ///
@@ -640,9 +640,9 @@ impl<'n> FinderRev<'n> {
     /// finder's needle can be either borrowed or owned, so the lifetime of the
     /// needle returned must necessarily be the shorter of the two.
     #[inline]
-    pub fn needle(&self) -> &[u8] {
-        self.needle.as_slice()
-    }
+    pub fn needle(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// A builder for constructing non-default forward or reverse memmem finders.
@@ -657,18 +657,18 @@ pub struct FinderBuilder {
 
 impl FinderBuilder {
     /// Create a new finder builder with default settings.
-    pub fn new() -> FinderBuilder {
-        FinderBuilder::default()
-    }
+    pub fn new() -> FinderBuilder { unreachable!() 
+
+}
 
     /// Build a forward finder using the given needle from the current
     /// settings.
     pub fn build_forward<'n, B: ?Sized + AsRef<[u8]>>(
         &self,
         needle: &'n B,
-    ) -> Finder<'n> {
-        self.build_forward_with_ranker(DefaultFrequencyRank, needle)
-    }
+    ) -> Finder<'n> { unreachable!() 
+
+}
 
     /// Build an owned forward finder using the given needle from the current
     /// settings.
@@ -676,9 +676,9 @@ impl FinderBuilder {
     pub fn build_forward_owned<B: Into<alloc::boxed::Box<[u8]>>>(
         &self,
         needle: B,
-    ) -> Finder<'static> {
-        self.build_forward_with_ranker_owned(DefaultFrequencyRank, needle)
-    }
+    ) -> Finder<'static> { unreachable!() 
+
+}
 
     /// Build a forward finder using the given needle and a custom heuristic
     /// for determining the frequency of a given byte in the dataset. See
@@ -691,13 +691,13 @@ impl FinderBuilder {
         &self,
         ranker: R,
         needle: &'n B,
-    ) -> Finder<'n> {
-        let needle = needle.as_ref();
-        Finder {
-            needle: CowBytes::new(needle),
-            searcher: Searcher::new(self.prefilter, ranker, needle),
-        }
-    }
+    ) -> Finder<'n> { unreachable!() 
+
+
+
+
+
+}
 
     /// Build an owned forward finder using the given needle and a custom
     /// heuristic for determining the frequency of a given byte in the dataset.
@@ -710,24 +710,24 @@ impl FinderBuilder {
         &self,
         ranker: R,
         needle: B,
-    ) -> Finder<'static> {
-        let needle = needle.into();
-        let searcher = Searcher::new(self.prefilter, ranker, &needle);
-        Finder { needle: CowBytes::new_owned(needle), searcher }
-    }
+    ) -> Finder<'static> { unreachable!() 
+
+
+
+}
 
     /// Build a reverse finder using the given needle from the current
     /// settings.
     pub fn build_reverse<'n, B: ?Sized + AsRef<[u8]>>(
         &self,
         needle: &'n B,
-    ) -> FinderRev<'n> {
-        let needle = needle.as_ref();
-        FinderRev {
-            needle: CowBytes::new(needle),
-            searcher: SearcherRev::new(needle),
-        }
-    }
+    ) -> FinderRev<'n> { unreachable!() 
+
+
+
+
+
+}
 
     /// Build an owned reverse finder using the given needle from the current
     /// settings.
@@ -735,20 +735,20 @@ impl FinderBuilder {
     pub fn build_reverse_owned<B: Into<alloc::boxed::Box<[u8]>>>(
         &self,
         needle: B,
-    ) -> FinderRev<'static> {
-        let needle = needle.into();
-        let searcher = SearcherRev::new(&needle);
-        FinderRev { needle: CowBytes::new_owned(needle), searcher }
-    }
+    ) -> FinderRev<'static> { unreachable!() 
+
+
+
+}
 
     /// Configure the prefilter setting for the finder.
     ///
     /// See the documentation for [`Prefilter`] for more discussion on why
     /// you might want to configure this.
-    pub fn prefilter(&mut self, prefilter: Prefilter) -> &mut FinderBuilder {
-        self.prefilter = prefilter;
-        self
-    }
+    pub fn prefilter(&mut self, prefilter: Prefilter) -> &mut FinderBuilder { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

@@ -76,73 +76,73 @@ impl<F: WithSmallOrderMulGroup<3> + Ord + Hash> Argument<F> {
     where
         F: FromUniformBytes<64>,
         CS::Commitment: Hashable<T::Hash>,
-    {
-        // Closure to get values of expressions and compress them
-        let compress_expressions = |expressions: &[Expression<F>]| {
-            let compressed_expression = expressions
-                .iter()
-                .map(|expression| {
-                    pk.vk.domain.lagrange_from_vec(evaluate(
-                        expression,
-                        domain.n as usize,
-                        1,
-                        fixed_values,
-                        advice_values,
-                        instance_values,
-                        challenges,
-                    ))
-                })
-                .fold(domain.empty_lagrange(), |acc, expression| {
-                    acc * theta + &expression
-                });
-            compressed_expression
-        };
+    { unreachable!() 
 
-        // Get values of input expressions involved in the lookup and compress them
-        let compressed_input_expression = compress_expressions(&self.input_expressions);
 
-        // Get values of table expressions involved in the lookup and compress them
-        let compressed_table_expression = compress_expressions(&self.table_expressions);
 
-        // Permute compressed (InputExpression, TableExpression) pair
-        let (permuted_input_expression, permuted_table_expression) = permute_expression_pair(
-            pk,
-            domain,
-            rng,
-            &compressed_input_expression,
-            &compressed_table_expression,
-        )?;
 
-        // Closure to construct commitment to vector of values
-        let commit_values = |values: &Polynomial<F, LagrangeCoeff>| {
-            let poly = pk.vk.domain.lagrange_to_coeff(values.clone());
-            let commitment = CS::commit_lagrange(params, values);
-            (poly, commitment)
-        };
 
-        // Commit to permuted input expression
-        let (permuted_input_poly, permuted_input_commitment) =
-            commit_values(&permuted_input_expression);
 
-        // Commit to permuted table expression
-        let (permuted_table_poly, permuted_table_commitment) =
-            commit_values(&permuted_table_expression);
 
-        // Hash permuted input commitment
-        transcript.write(&permuted_input_commitment)?;
 
-        // Hash permuted table commitment
-        transcript.write(&permuted_table_commitment)?;
 
-        Ok(Permuted {
-            compressed_input_expression,
-            permuted_input_expression,
-            permuted_input_poly,
-            compressed_table_expression,
-            permuted_table_expression,
-            permuted_table_poly,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: WithSmallOrderMulGroup<3>> Permuted<F> {
@@ -164,134 +164,134 @@ impl<F: WithSmallOrderMulGroup<3>> Permuted<F> {
     where
         F: WithSmallOrderMulGroup<3> + FromUniformBytes<64>,
         CS::Commitment: Hashable<T::Hash>,
-    {
-        let blinding_factors = pk.vk.cs.blinding_factors();
-        // Goal is to compute the products of fractions
-        //
-        // Numerator: (\theta^{m-1} a_0(\omega^i) + \theta^{m-2} a_1(\omega^i) + ... +
-        // \theta a_{m-2}(\omega^i) + a_{m-1}(\omega^i) + \beta)
-        //            * (\theta^{m-1} s_0(\omega^i) + \theta^{m-2} s_1(\omega^i) + ... +
-        //              \theta s_{m-2}(\omega^i) + s_{m-1}(\omega^i) + \gamma)
-        // Denominator: (a'(\omega^i) + \beta) (s'(\omega^i) + \gamma)
-        //
-        // where a_j(X) is the jth input expression in this lookup,
-        // where a'(X) is the compression of the permuted input expressions,
-        // s_j(X) is the jth table expression in this lookup,
-        // s'(X) is the compression of the permuted table expressions,
-        // and i is the ith row of the expression.
-        let mut lookup_product = vec![F::ZERO; pk.vk.n() as usize];
-        // Denominator uses the permuted input expression and permuted table expression
-        parallelize(&mut lookup_product, |lookup_product, start| {
-            for ((lookup_product, permuted_input_value), permuted_table_value) in lookup_product
-                .iter_mut()
-                .zip(self.permuted_input_expression[start..].iter())
-                .zip(self.permuted_table_expression[start..].iter())
-            {
-                *lookup_product = (beta + permuted_input_value) * &(gamma + permuted_table_value);
-            }
-        });
+    { unreachable!() 
 
-        // Batch invert to obtain the denominators for the lookup product
-        // polynomials
-        lookup_product.iter_mut().batch_invert();
 
-        // Finish the computation of the entire fraction by computing the numerators
-        // (\theta^{m-1} a_0(\omega^i) + \theta^{m-2} a_1(\omega^i) + ... + \theta
-        // a_{m-2}(\omega^i) + a_{m-1}(\omega^i) + \beta)
-        // * (\theta^{m-1} s_0(\omega^i) + \theta^{m-2} s_1(\omega^i) + ... + \theta
-        //   s_{m-2}(\omega^i) + s_{m-1}(\omega^i) + \gamma)
-        parallelize(&mut lookup_product, |product, start| {
-            for (i, product) in product.iter_mut().enumerate() {
-                let i = i + start;
 
-                *product *= &(self.compressed_input_expression[i] + &beta);
-                *product *= &(self.compressed_table_expression[i] + &gamma);
-            }
-        });
 
-        // The product vector is a vector of products of fractions of the form
-        //
-        // Numerator: (\theta^{m-1} a_0(\omega^i) + \theta^{m-2} a_1(\omega^i) + ... +
-        // \theta a_{m-2}(\omega^i) + a_{m-1}(\omega^i) + \beta)
-        //            * (\theta^{m-1} s_0(\omega^i) + \theta^{m-2} s_1(\omega^i) + ... +
-        //              \theta s_{m-2}(\omega^i) + s_{m-1}(\omega^i) + \gamma)
-        // Denominator: (a'(\omega^i) + \beta) (s'(\omega^i) + \gamma)
-        //
-        // where there are m input expressions and m table expressions,
-        // a_j(\omega^i) is the jth input expression in this lookup,
-        // a'j(\omega^i) is the permuted input expression,
-        // s_j(\omega^i) is the jth table expression in this lookup,
-        // s'(\omega^i) is the permuted table expression,
-        // and i is the ith row of the expression.
 
-        // Compute the evaluations of the lookup product polynomial
-        // over our domain, starting with z[0] = 1
-        let z = iter::once(F::ONE)
-            .chain(lookup_product)
-            .scan(F::ONE, |state, cur| {
-                *state *= &cur;
-                Some(*state)
-            })
-            // Take all rows including the "last" row which should
-            // be a boolean (and ideally 1, else soundness is broken)
-            .take(pk.vk.n() as usize - blinding_factors)
-            // Chain random blinding factors.
-            .chain((0..blinding_factors).map(|_| F::random(&mut *rng)))
-            .collect::<Vec<_>>();
-        assert_eq!(z.len(), pk.vk.n() as usize);
-        let z = pk.vk.domain.lagrange_from_vec(z);
 
-        #[cfg(debug_assertions)]
-        // This test works only with intermediate representations in this method.
-        // It can be used for debugging purposes.
-        {
-            // While in Lagrange representation, check that product is correctly constructed
-            let u = (pk.vk.n() as usize) - (blinding_factors + 1);
 
-            // l_0(X) * (1 - z(X)) = 0
-            assert_eq!(z[0], F::ONE);
 
-            // z(\omega X) (a'(X) + \beta) (s'(X) + \gamma)
-            // - z(X) (\theta^{m-1} a_0(X) + ... + a_{m-1}(X) + \beta) (\theta^{m-1} s_0(X)
-            //   + ... + s_{m-1}(X) + \gamma)
-            for i in 0..u {
-                let mut left = z[i + 1];
-                let permuted_input_value = &self.permuted_input_expression[i];
 
-                let permuted_table_value = &self.permuted_table_expression[i];
 
-                left *= &(beta + permuted_input_value);
-                left *= &(gamma + permuted_table_value);
 
-                let mut right = z[i];
-                let mut input_term = self.compressed_input_expression[i];
-                let mut table_term = self.compressed_table_expression[i];
 
-                input_term += &(beta);
-                table_term += &(gamma);
-                right *= &(input_term * &table_term);
 
-                assert_eq!(left, right);
-            }
 
-            // l_last(X) * (z(X)^2 - z(X)) = 0
-            // Assertion will fail only when soundness is broken, in which
-            // case this z[u] value will be zero. (bad!)
-            assert_eq!(z[u], F::ONE);
-        }
 
-        let product_commitment = CS::commit_lagrange(params, &z);
-        let z = pk.vk.domain.lagrange_to_coeff(z);
 
-        // Hash product commitment
-        transcript.write(&product_commitment)?;
 
-        Ok(Committed::<F> {
-            permuted_input_poly: self.permuted_input_poly,
-            permuted_table_poly: self.permuted_table_poly,
-            product_poly: z,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: WithSmallOrderMulGroup<3>> Committed<F> {
@@ -303,30 +303,30 @@ impl<F: WithSmallOrderMulGroup<3>> Committed<F> {
     ) -> Result<Evaluated<F>, Error>
     where
         F: Hashable<T::Hash>,
-    {
-        let domain = &pk.vk.domain;
-        let x_inv = domain.rotate_omega(x, Rotation::prev());
-        let x_next = domain.rotate_omega(x, Rotation::next());
+    { unreachable!() 
 
-        let product_eval = eval_polynomial(&self.product_poly, x);
-        let product_next_eval = eval_polynomial(&self.product_poly, x_next);
-        let permuted_input_eval = eval_polynomial(&self.permuted_input_poly, x);
-        let permuted_input_inv_eval = eval_polynomial(&self.permuted_input_poly, x_inv);
-        let permuted_table_eval = eval_polynomial(&self.permuted_table_poly, x);
 
-        // Hash each advice evaluation
-        for eval in iter::empty()
-            .chain(Some(product_eval))
-            .chain(Some(product_next_eval))
-            .chain(Some(permuted_input_eval))
-            .chain(Some(permuted_input_inv_eval))
-            .chain(Some(permuted_table_eval))
-        {
-            transcript.write(&eval)?;
-        }
 
-        Ok(Evaluated { constructed: self })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: WithSmallOrderMulGroup<3>> Evaluated<F> {
@@ -385,77 +385,77 @@ fn permute_expression_pair<F, CS: PolynomialCommitmentScheme<F>>(
 ) -> Result<ExpressionPair<F>, Error>
 where
     F: WithSmallOrderMulGroup<3> + Hash + Ord + FromUniformBytes<64>,
-{
-    let blinding_factors = pk.vk.cs.blinding_factors();
-    let usable_rows = pk.vk.n() as usize - (blinding_factors + 1);
+{ unreachable!() 
 
-    let mut permuted_input_expression: Vec<F> = input_expression.to_vec();
-    permuted_input_expression.truncate(usable_rows);
 
-    // Sort input lookup expression values
-    permuted_input_expression.sort();
 
-    // A HashMap of each unique element in the table expression and its count
-    let mut leftover_table_map = HashMap::<F, u32>::with_capacity(table_expression.len());
-    table_expression.iter().take(usable_rows).for_each(|coeff| {
-        *leftover_table_map.entry(*coeff).or_insert(0) += 1;
-    });
-    let mut permuted_table_coeffs = vec![F::ZERO; usable_rows];
 
-    let mut repeated_input_rows = permuted_input_expression
-        .iter()
-        .zip(permuted_table_coeffs.iter_mut())
-        .enumerate()
-        .filter_map(|(row, (input_value, table_value))| {
-            // If this is the first occurrence of `input_value` in the input expression
-            if row == 0 || *input_value != permuted_input_expression[row - 1] {
-                *table_value = *input_value;
-                // Remove one instance of input_value from leftover_table_map
-                if let Some(count) = leftover_table_map.get_mut(input_value) {
-                    assert!(*count > 0);
-                    *count -= 1;
-                    None
-                } else {
-                    // Return error if input_value not found
-                    Some(Err(Error::ConstraintSystemFailure))
-                }
-            // If input value is repeated
-            } else {
-                Some(Ok(row))
-            }
-        })
-        .collect::<Result<Vec<_>, _>>()?;
 
-    // Populate permuted table at unfilled rows with leftover table elements
-    for (coeff, count) in leftover_table_map.iter() {
-        for _ in 0..*count {
-            permuted_table_coeffs[repeated_input_rows.pop().unwrap()] = *coeff;
-        }
-    }
-    assert!(repeated_input_rows.is_empty());
 
-    permuted_input_expression.extend((0..(blinding_factors + 1)).map(|_| F::random(&mut *rng)));
-    permuted_table_coeffs.extend((0..(blinding_factors + 1)).map(|_| F::random(&mut *rng)));
-    assert_eq!(permuted_input_expression.len(), pk.vk.n() as usize);
-    assert_eq!(permuted_table_coeffs.len(), pk.vk.n() as usize);
 
-    #[cfg(debug_assertions)]
-    {
-        let mut last = None;
-        for (a, b) in permuted_input_expression
-            .iter()
-            .zip(permuted_table_coeffs.iter())
-            .take(usable_rows)
-        {
-            if *a != *b {
-                assert_eq!(*a, last.unwrap());
-            }
-            last = Some(*a);
-        }
-    }
 
-    Ok((
-        domain.lagrange_from_vec(permuted_input_expression),
-        domain.lagrange_from_vec(permuted_table_coeffs),
-    ))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

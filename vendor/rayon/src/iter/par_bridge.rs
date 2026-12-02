@@ -4,9 +4,9 @@ use std::sync::Mutex;
 #[cfg(feature = "web_spin_lock")]
 use wasm_sync::Mutex;
 
-use std::sync::atomic::{AtomicBool, AtomicUsize};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
-use crate::iter::plumbing::{Folder, UnindexedConsumer, UnindexedProducer};
+use crate::iter::plumbing::{bridge_unindexed, Folder, UnindexedConsumer, UnindexedProducer};
 use crate::iter::ParallelIterator;
 use crate::{current_num_threads, current_thread_index};
 

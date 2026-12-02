@@ -255,132 +255,132 @@ where
     C: WeierstrassCurve,
     P: FieldEmulationParams<F, C::Base>,
     N: NativeInstructions<F>,
-{
-    let m = &C::Base::modulus().to_bigint().unwrap();
-    let moduli = P::moduli();
-    let bs = P::base_powers();
-    let bs2 = P::double_base_powers();
-    let base_chip_config = base_chip.config();
-    let a: BI = signed_repr::<C::Base>()(C::A.to_biguint().into());
-    let a_plus_1 = &a + BI::one();
+{ unreachable!() 
 
-    let px = &base_chip.normalize(layouter, p.0)?;
-    let py = &base_chip.normalize(layouter, p.1)?;
-    let lambda = &base_chip.normalize(layouter, lambda)?;
 
-    let mut range_checks = layouter.assign_region(
-        || "Tangent",
-        |mut region| {
-            let mut offset = 0;
 
-            let pxs = px.bigint_limbs();
-            let pys = py.bigint_limbs();
-            let lambdas = lambda.bigint_limbs();
 
-            let px2s = pxs.clone().map(|pxs| pair_wise_prod(&pxs, &pxs));
-            let lpys = lambdas.clone().zip(pys.clone()).map(|(ls, pys)| pair_wise_prod(&ls, &pys));
 
-            let (k_min, u_max) = tangent_config.u_bounds.clone();
 
-            //   3 * (2 * sum_px + sum_px2) + (a + 1)
-            // - 2 * (sum_py + sum_lambda + sum_lpy) = (u + k_min) * m
-            let expr = pxs.clone().map(|v| BI::from(6) * sum_bigints(&bs, &v))
-                + px2s.clone().map(|v| BI::from(3) * sum_bigints(&bs2, &v) + a_plus_1.clone())
-                - (pys.clone().map(|v| sum_bigints(&bs, &v))
-                    + lambdas.clone().map(|v| sum_bigints(&bs, &v))
-                    + lpys.clone().map(|v| sum_bigints(&bs2, &v)))
-                .map(|v| BI::from(2) * v);
-            let u = expr.map(|e| compute_u(m, &e, (&k_min, &u_max), cond.value()));
 
-            let vs_values =
-                moduli.iter().zip(tangent_config.vs_bounds.iter()).map(|(mj, vj_bounds)| {
-                    let bs_mj = bs.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                    let bs2_mj = bs2.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
 
-                    let (lj_min, vj_max) = vj_bounds.clone();
 
-                    let a_plus_1_mj = signed_mod(&a_plus_1, mj);
 
-                    //    3 * (2 * sum_px_mj + sum_px2_mj) + signed_mod(a + 1, mj)
-                    //  - 2 * (sum_py_mj + sum_lambda_mj + sum_lpy_mj)
-                    //  - u * (m % mj) - (k_min * m) % mj = (vj + lj_min) * mj
-                    let expr_mj = pxs.clone().map(|v| BI::from(6) * sum_bigints(&bs_mj, &v))
-                        + px2s
-                            .clone()
-                            .map(|v| BI::from(3) * sum_bigints(&bs2_mj, &v) + &a_plus_1_mj)
-                        - (pys.clone().map(|v| sum_bigints(&bs_mj, &v))
-                            + lambdas.clone().map(|v| sum_bigints(&bs_mj, &v))
-                            + lpys.clone().map(|v| sum_bigints(&bs2_mj, &v)))
-                        .map(|v| BI::from(2) * v);
-                    expr_mj.zip(u.clone()).map(|(e, u)| {
-                        compute_vj(m, mj, &e, &u, &k_min, (&lj_min, &vj_max), cond.value())
-                    })
-                });
 
-            tangent_config.q_tangent.enable(&mut region, offset)?;
 
-            let px_limbs = px.limb_values();
-            let py_limbs = py.limb_values();
-            let lambda_limbs = lambda.limb_values();
 
-            let px_iter = px_limbs.iter().zip(base_chip_config.x_cols.iter());
-            let py_iter = py_limbs.iter().zip(base_chip_config.z_cols.iter());
-            px_iter
-                .chain(py_iter)
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "ECC.tangent input", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            offset += 1;
 
-            lambda_limbs
-                .iter()
-                .zip(base_chip_config.x_cols.iter())
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "ECC.tangent lambda", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            let u_value = u.clone().map(|u| bigint_to_fe::<F>(&u));
-            let u_cell = region.assign_advice(
-                || "ECC.tangent u",
-                base_chip_config.u_col,
-                offset,
-                || u_value,
-            )?;
 
-            let vs_cells = vs_values
-                .zip(base_chip_config.v_cols.iter())
-                .map(|(vj, &vj_col)| {
-                    let vj_value = vj.map(|vj| bigint_to_fe::<F>(&vj));
-                    region.assign_advice(|| "ECC.tangent vj", vj_col, offset, || vj_value)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            cond.0.copy_advice(
-                || "ECC.tangent cond",
-                &mut region,
-                tangent_config.cond_col,
-                offset,
-            )?;
 
-            // u_cell will be range-checked in [0, u_max)
-            let u_range_check = (u_cell, u_max);
 
-            // Every vj_cell will be range-checked in [0, vj_max)
-            let vs_max = tangent_config.vs_bounds.clone().into_iter().map(|(_, vj_max)| vj_max);
-            let vs_range_checks =
-                vs_cells.into_iter().zip(vs_max.collect::<Vec<_>>()).collect::<Vec<_>>();
 
-            Ok([u_range_check].into_iter().chain(vs_range_checks.into_iter()))
-        },
-    )?;
 
-    // Assert all range-checks
-    range_checks.try_for_each(|(cell, ubound)| {
-        base_chip
-            .native_gadget
-            .assert_lower_than_fixed(layouter, &cell, ubound.magnitude())
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

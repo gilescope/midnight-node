@@ -46,12 +46,12 @@ pub trait MigrateDisabledValidators {
 pub struct InitOffenceSeverity<T>(core::marker::PhantomData<T>);
 impl<T: Config> MigrateDisabledValidators for InitOffenceSeverity<T> {
 	#[cfg(feature = "try-runtime")]
-	fn peek_disabled() -> Vec<(u32, OffenceSeverity)> {
-		DisabledValidators::<T>::get()
-			.iter()
-			.map(|v| (*v, OffenceSeverity::max_severity()))
-			.collect::<Vec<_>>()
-	}
+	fn peek_disabled() -> Vec<(u32, OffenceSeverity)> { unreachable!() 
+
+
+
+
+}
 
 	fn take_disabled() -> Vec<(u32, OffenceSeverity)> {
 		DisabledValidators::<T>::take()
@@ -75,23 +75,23 @@ impl<T: Config, S: MigrateDisabledValidators> UncheckedOnRuntimeUpgrade
 	}
 
 	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> {
-		let source_disabled = S::peek_disabled().iter().map(|(v, _s)| *v).collect::<Vec<_>>();
-		let existing_disabled = DisabledValidators::<T>::get();
+	fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> { unreachable!() 
 
-		ensure!(source_disabled == existing_disabled, "Disabled validators mismatch");
-		Ok(Vec::new())
-	}
+
+
+
+
+}
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> {
-		let validators_max_index = crate::Validators::<T>::get().len() as u32 - 1;
+	fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
 
-		for (v, _s) in NewDisabledValidators::<T>::get() {
-			ensure!(v <= validators_max_index, "Disabled validator index out of bounds");
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+}
 }
 
 pub type MigrateV0ToV1<T, S> = VersionedMigration<

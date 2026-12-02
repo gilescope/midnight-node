@@ -76,22 +76,22 @@ include!("../without_std.rs");
 pub struct Writer(vec::Vec<u8>);
 
 impl fmt::Write for Writer {
-	fn write_str(&mut self, s: &str) -> fmt::Result {
-		self.0.extend(s.as_bytes());
-		Ok(())
-	}
+	fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl Writer {
 	/// Access the content of this `Writer` e.g. for printout
-	pub fn inner(&self) -> &vec::Vec<u8> {
-		&self.0
-	}
+	pub fn inner(&self) -> &vec::Vec<u8> { unreachable!() 
+
+}
 
 	/// Convert into the content of this `Writer`
-	pub fn into_inner(self) -> vec::Vec<u8> {
-		self.0
-	}
+	pub fn into_inner(self) -> vec::Vec<u8> { unreachable!() 
+
+}
 }
 
 /// Prelude of common useful imports.

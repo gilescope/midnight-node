@@ -51,52 +51,52 @@ where
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 	where
 		D: Deserializer<'de>,
-	{
-		// Create a visitor to visit each element in the map
-		struct BTreeMapVisitor<K, V, S>(PhantomData<(K, V, S)>);
+	{ unreachable!() 
 
-		impl<'de, K, V, S> Visitor<'de> for BTreeMapVisitor<K, V, S>
-		where
-			K: Deserialize<'de> + Ord,
-			V: Deserialize<'de>,
-			S: Get<u32>,
-		{
-			type Value = BTreeMap<K, V>;
 
-			fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-				formatter.write_str("a map")
-			}
 
-			fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
-			where
-				A: MapAccess<'de>,
-			{
-				let size = map.size_hint().unwrap_or(0);
-				let max = S::get() as usize;
-				if size > max {
-					Err(A::Error::custom("map exceeds the size of the bounds"))
-				} else {
-					let mut values = BTreeMap::new();
 
-					while let Some(key) = map.next_key()? {
-						if values.len() >= max {
-							return Err(A::Error::custom("map exceeds the size of the bounds"));
-						}
-						let value = map.next_value()?;
-						values.insert(key, value);
-					}
 
-					Ok(values)
-				}
-			}
-		}
 
-		let visitor: BTreeMapVisitor<K, V, S> = BTreeMapVisitor(PhantomData);
-		deserializer.deserialize_map(visitor).map(|v| {
-			BoundedBTreeMap::<K, V, S>::try_from(v)
-				.map_err(|_| Error::custom("failed to create a BoundedBTreeMap from the provided map"))
-		})?
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> BoundedBTreeMap<K, V, S>
@@ -104,9 +104,9 @@ where
 	S: Get<u32>,
 {
 	/// Get the bound of the type in `usize`.
-	pub fn bound() -> usize {
-		S::get() as usize
-	}
+	pub fn bound() -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V, S> BoundedBTreeMap<K, V, S>
@@ -115,33 +115,33 @@ where
 	S: Get<u32>,
 {
 	/// Create `Self` from `t` without any checks.
-	fn unchecked_from(t: BTreeMap<K, V>) -> Self {
-		Self(t, Default::default())
-	}
+	fn unchecked_from(t: BTreeMap<K, V>) -> Self { unreachable!() 
+
+}
 
 	/// Exactly the same semantics as `BTreeMap::retain`.
 	///
 	/// The is a safe `&mut self` borrow because `retain` can only ever decrease the length of the
 	/// inner map.
-	pub fn retain<F: FnMut(&K, &mut V) -> bool>(&mut self, f: F) {
-		self.0.retain(f)
-	}
+	pub fn retain<F: FnMut(&K, &mut V) -> bool>(&mut self, f: F) { unreachable!() 
+
+}
 
 	/// Create a new `BoundedBTreeMap`.
 	///
 	/// Does not allocate.
-	pub fn new() -> Self {
-		BoundedBTreeMap(BTreeMap::new(), PhantomData)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Consume self, and return the inner `BTreeMap`.
 	///
 	/// This is useful when a mutating API of the inner type is desired, and closure-based mutation
 	/// such as provided by [`try_mutate`][Self::try_mutate] is inconvenient.
-	pub fn into_inner(self) -> BTreeMap<K, V> {
-		debug_assert!(self.0.len() <= Self::bound());
-		self.0
-	}
+	pub fn into_inner(self) -> BTreeMap<K, V> { unreachable!() 
+
+
+}
 
 	/// Consumes self and mutates self via the given `mutate` function.
 	///
@@ -150,15 +150,15 @@ where
 	///
 	/// This is essentially a *consuming* shorthand [`Self::into_inner`] -> `...` ->
 	/// [`Self::try_from`].
-	pub fn try_mutate(mut self, mut mutate: impl FnMut(&mut BTreeMap<K, V>)) -> Option<Self> {
-		mutate(&mut self.0);
-		(self.0.len() <= Self::bound()).then(move || self)
-	}
+	pub fn try_mutate(mut self, mut mutate: impl FnMut(&mut BTreeMap<K, V>)) -> Option<Self> { unreachable!() 
+
+
+}
 
 	/// Clears the map, removing all elements.
-	pub fn clear(&mut self) {
-		self.0.clear()
-	}
+	pub fn clear(&mut self) { unreachable!() 
+
+}
 
 	/// Return a mutable reference to the value corresponding to the key.
 	///
@@ -168,21 +168,21 @@ where
 	where
 		K: Borrow<Q>,
 		Q: Ord + ?Sized,
-	{
-		self.0.get_mut(key)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Exactly the same semantics as [`BTreeMap::insert`], but returns an `Err` (and is a noop) if
 	/// the new length of the map exceeds `S`.
 	///
 	/// In the `Err` case, returns the inserted pair so it can be further used without cloning.
-	pub fn try_insert(&mut self, key: K, value: V) -> Result<Option<V>, (K, V)> {
-		if self.len() < Self::bound() || self.0.contains_key(&key) {
-			Ok(self.0.insert(key, value))
-		} else {
-			Err((key, value))
-		}
-	}
+	pub fn try_insert(&mut self, key: K, value: V) -> Result<Option<V>, (K, V)> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Remove a key from the map, returning the value at the key if the key was previously in the
 	/// map.
@@ -193,9 +193,9 @@ where
 	where
 		K: Borrow<Q>,
 		Q: Ord + ?Sized,
-	{
-		self.0.remove(key)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Remove a key from the map, returning the value at the key if the key was previously in the
 	/// map.
@@ -206,32 +206,32 @@ where
 	where
 		K: Borrow<Q>,
 		Q: Ord + ?Sized,
-	{
-		self.0.remove_entry(key)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Gets a mutable iterator over the entries of the map, sorted by key.
 	///
 	/// See [`BTreeMap::iter_mut`] for more information.
-	pub fn iter_mut(&mut self) -> alloc::collections::btree_map::IterMut<K, V> {
-		self.0.iter_mut()
-	}
+	pub fn iter_mut(&mut self) -> alloc::collections::btree_map::IterMut<K, V> { unreachable!() 
+
+}
 
 	/// Consume the map, applying `f` to each of it's values and returning a new map.
 	pub fn map<T, F>(self, mut f: F) -> BoundedBTreeMap<K, T, S>
 	where
 		F: FnMut((&K, V)) -> T,
-	{
-		BoundedBTreeMap::<K, T, S>::unchecked_from(
-			self.0
-				.into_iter()
-				.map(|(k, v)| {
-					let t = f((&k, v));
-					(k, t)
-				})
-				.collect(),
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Consume the map, applying `f` to each of it's values as long as it returns successfully. If
 	/// an `Err(E)` is ever encountered, the mapping is short circuited and the error is returned;
@@ -239,19 +239,19 @@ where
 	pub fn try_map<T, E, F>(self, mut f: F) -> Result<BoundedBTreeMap<K, T, S>, E>
 	where
 		F: FnMut((&K, V)) -> Result<T, E>,
-	{
-		Ok(BoundedBTreeMap::<K, T, S>::unchecked_from(
-			self.0
-				.into_iter()
-				.map(|(k, v)| (f((&k, v)).map(|t| (k, t))))
-				.collect::<Result<BTreeMap<_, _>, _>>()?,
-		))
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns true if this map is full.
-	pub fn is_full(&self) -> bool {
-		self.len() >= Self::bound()
-	}
+	pub fn is_full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<K, V, S> Default for BoundedBTreeMap<K, V, S>
@@ -259,18 +259,18 @@ where
 	K: Ord,
 	S: Get<u32>,
 {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V, S> Clone for BoundedBTreeMap<K, V, S>
 where
 	BTreeMap<K, V>: Clone,
 {
-	fn clone(&self) -> Self {
-		BoundedBTreeMap(self.0.clone(), PhantomData)
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V, S> core::fmt::Debug for BoundedBTreeMap<K, V, S>
@@ -278,18 +278,18 @@ where
 	BTreeMap<K, V>: core::fmt::Debug,
 	S: Get<u32>,
 {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		f.debug_tuple("BoundedBTreeMap").field(&self.0).field(&Self::bound()).finish()
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 // Custom implementation of `Hash` since deriving it would require all generic bounds to also
 // implement it.
 #[cfg(feature = "std")]
 impl<K: std::hash::Hash, V: std::hash::Hash, S> std::hash::Hash for BoundedBTreeMap<K, V, S> {
-	fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-		self.0.hash(state);
-	}
+	fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<K, V, S1, S2> PartialEq<BoundedBTreeMap<K, V, S1>> for BoundedBTreeMap<K, V, S2>
@@ -298,9 +298,9 @@ where
 	S1: Get<u32>,
 	S2: Get<u32>,
 {
-	fn eq(&self, other: &BoundedBTreeMap<K, V, S1>) -> bool {
-		S1::get() == S2::get() && self.0 == other.0
-	}
+	fn eq(&self, other: &BoundedBTreeMap<K, V, S1>) -> bool { unreachable!() 
+
+}
 }
 
 impl<K, V, S> Eq for BoundedBTreeMap<K, V, S>
@@ -314,9 +314,9 @@ impl<K, V, S> PartialEq<BTreeMap<K, V>> for BoundedBTreeMap<K, V, S>
 where
 	BTreeMap<K, V>: PartialEq,
 {
-	fn eq(&self, other: &BTreeMap<K, V>) -> bool {
-		self.0 == *other
-	}
+	fn eq(&self, other: &BTreeMap<K, V>) -> bool { unreachable!() 
+
+}
 }
 
 impl<K, V, S> PartialOrd for BoundedBTreeMap<K, V, S>
@@ -324,9 +324,9 @@ where
 	BTreeMap<K, V>: PartialOrd,
 	S: Get<u32>,
 {
-	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-		self.0.partial_cmp(&other.0)
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<K, V, S> Ord for BoundedBTreeMap<K, V, S>
@@ -334,36 +334,36 @@ where
 	BTreeMap<K, V>: Ord,
 	S: Get<u32>,
 {
-	fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-		self.0.cmp(&other.0)
-	}
+	fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<K, V, S> IntoIterator for BoundedBTreeMap<K, V, S> {
 	type Item = (K, V);
 	type IntoIter = alloc::collections::btree_map::IntoIter<K, V>;
 
-	fn into_iter(self) -> Self::IntoIter {
-		self.0.into_iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a BoundedBTreeMap<K, V, S> {
 	type Item = (&'a K, &'a V);
 	type IntoIter = alloc::collections::btree_map::Iter<'a, K, V>;
 
-	fn into_iter(self) -> Self::IntoIter {
-		self.0.iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a mut BoundedBTreeMap<K, V, S> {
 	type Item = (&'a K, &'a mut V);
 	type IntoIter = alloc::collections::btree_map::IterMut<'a, K, V>;
 
-	fn into_iter(self) -> Self::IntoIter {
-		self.0.iter_mut()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<K, V, S> Deref for BoundedBTreeMap<K, V, S>
@@ -372,27 +372,27 @@ where
 {
 	type Target = BTreeMap<K, V>;
 
-	fn deref(&self) -> &Self::Target {
-		&self.0
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<K, V, S> AsRef<BTreeMap<K, V>> for BoundedBTreeMap<K, V, S>
 where
 	K: Ord,
 {
-	fn as_ref(&self) -> &BTreeMap<K, V> {
-		&self.0
-	}
+	fn as_ref(&self) -> &BTreeMap<K, V> { unreachable!() 
+
+}
 }
 
 impl<K, V, S> From<BoundedBTreeMap<K, V, S>> for BTreeMap<K, V>
 where
 	K: Ord,
 {
-	fn from(map: BoundedBTreeMap<K, V, S>) -> Self {
-		map.0
-	}
+	fn from(map: BoundedBTreeMap<K, V, S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V, S> TryFrom<BTreeMap<K, V>> for BoundedBTreeMap<K, V, S>
@@ -402,11 +402,11 @@ where
 {
 	type Error = ();
 
-	fn try_from(value: BTreeMap<K, V>) -> Result<Self, Self::Error> {
-		(value.len() <= Self::bound())
-			.then(move || BoundedBTreeMap(value, PhantomData))
-			.ok_or(())
-	}
+	fn try_from(value: BTreeMap<K, V>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<I, K, V, Bound> TryCollect<BoundedBTreeMap<K, V, Bound>> for I
@@ -417,13 +417,13 @@ where
 {
 	type Error = &'static str;
 
-	fn try_collect(self) -> Result<BoundedBTreeMap<K, V, Bound>, Self::Error> {
-		if self.len() > Bound::get() as usize {
-			Err("iterator length too big")
-		} else {
-			Ok(BoundedBTreeMap::<K, V, Bound>::unchecked_from(self.collect::<BTreeMap<K, V>>()))
-		}
-	}
+	fn try_collect(self) -> Result<BoundedBTreeMap<K, V, Bound>, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "scale-codec", feature = "jam-codec"))]

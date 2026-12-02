@@ -467,18 +467,18 @@ impl TempDir {
     /// tmp_dir.close()?;
     /// # Ok::<(), std::io::Error>(())
     /// ```
-    pub fn close(mut self) -> io::Result<()> {
-        let result = remove_dir_all(self.path()).with_err_path(|| self.path());
+    pub fn close(mut self) -> io::Result<()> { unreachable!() 
 
-        // Set self.path to empty Box to release the memory, since an empty
-        // Box does not allocate any heap memory.
-        self.path = PathBuf::new().into_boxed_path();
 
-        // Prevent the Drop impl from being called.
-        mem::forget(self);
 
-        result
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl AsRef<Path> for TempDir {

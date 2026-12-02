@@ -61,36 +61,36 @@ where
 impl<St1, St2> Select<St1, St2> {
     /// Acquires a reference to the underlying streams that this combinator is
     /// pulling from.
-    pub fn get_ref(&self) -> (&St1, &St2) {
-        self.inner.get_ref()
-    }
+    pub fn get_ref(&self) -> (&St1, &St2) { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying streams that this
     /// combinator is pulling from.
     ///
     /// Note that care must be taken to avoid tampering with the state of the
     /// stream which may otherwise confuse this combinator.
-    pub fn get_mut(&mut self) -> (&mut St1, &mut St2) {
-        self.inner.get_mut()
-    }
+    pub fn get_mut(&mut self) -> (&mut St1, &mut St2) { unreachable!() 
+
+}
 
     /// Acquires a pinned mutable reference to the underlying streams that this
     /// combinator is pulling from.
     ///
     /// Note that care must be taken to avoid tampering with the state of the
     /// stream which may otherwise confuse this combinator.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> (Pin<&mut St1>, Pin<&mut St2>) {
-        let this = self.project();
-        this.inner.get_pin_mut()
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> (Pin<&mut St1>, Pin<&mut St2>) { unreachable!() 
+
+
+}
 
     /// Consumes this combinator, returning the underlying streams.
     ///
     /// Note that this may discard intermediate state of this combinator, so
     /// care should be taken to avoid losing resources when this is called.
-    pub fn into_inner(self) -> (St1, St2) {
-        self.inner.into_inner()
-    }
+    pub fn into_inner(self) -> (St1, St2) { unreachable!() 
+
+}
 }
 
 impl<St1, St2> FusedStream for Select<St1, St2>
@@ -98,9 +98,9 @@ where
     St1: Stream,
     St2: Stream<Item = St1::Item>,
 {
-    fn is_terminated(&self) -> bool {
-        self.inner.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St1, St2> Stream for Select<St1, St2>

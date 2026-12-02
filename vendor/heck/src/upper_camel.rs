@@ -39,9 +39,9 @@ pub trait ToPascalCase: ToOwned {
 }
 
 impl<T: ?Sized + ToUpperCamelCase> ToPascalCase for T {
-    fn to_pascal_case(&self) -> Self::Owned {
-        self.to_upper_camel_case()
-    }
+    fn to_pascal_case(&self) -> Self::Owned { unreachable!() 
+
+}
 }
 
 /// This wrapper performs a upper camel case conversion in [`fmt::Display`].

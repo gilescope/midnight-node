@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "scale-typegen"
 version = "0.12.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 autolib = false
 description = "Type Generation for SCALE encoded Rust Types"
 readme = "README.md"
@@ -27,7 +26,6 @@ repository = "https://github.com/paritytech/scale-typegen"
 
 [lib]
 name = "scale_typegen"
-path = "src/lib.rs"
 
 [dependencies.proc-macro2]
 version = "1.0.89"

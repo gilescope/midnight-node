@@ -175,27 +175,27 @@ pub enum RuntimeMetadata {
 
 impl RuntimeMetadata {
 	/// Get the version number of the metadata.
-	pub fn version(&self) -> u32 {
-		match self {
-			RuntimeMetadata::V0(_) => 0,
-			RuntimeMetadata::V1(_) => 1,
-			RuntimeMetadata::V2(_) => 2,
-			RuntimeMetadata::V3(_) => 3,
-			RuntimeMetadata::V4(_) => 4,
-			RuntimeMetadata::V5(_) => 5,
-			RuntimeMetadata::V6(_) => 6,
-			RuntimeMetadata::V7(_) => 7,
-			RuntimeMetadata::V8(_) => 8,
-			RuntimeMetadata::V9(_) => 9,
-			RuntimeMetadata::V10(_) => 10,
-			RuntimeMetadata::V11(_) => 11,
-			RuntimeMetadata::V12(_) => 12,
-			RuntimeMetadata::V13(_) => 13,
-			RuntimeMetadata::V14(_) => 14,
-			RuntimeMetadata::V15(_) => 15,
-			RuntimeMetadata::V16(_) => 16,
-		}
-	}
+	pub fn version(&self) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Stores the encoded `RuntimeMetadata` as raw bytes.
@@ -217,9 +217,9 @@ impl codec::EncodeLike for RuntimeMetadataDeprecated {}
 
 #[cfg(feature = "decode")]
 impl Decode for RuntimeMetadataDeprecated {
-	fn decode<I: Input>(_input: &mut I) -> Result<Self, Error> {
-		Err("Decoding is not supported".into())
-	}
+	fn decode<I: Input>(_input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -49,12 +49,12 @@ pub trait StringBuilder<'s> {
 
 impl<'s> StringBuilder<'s> for () {
     fn clear(&mut self) {}
-    fn push_str(&mut self, _append: &'s str) -> bool {
-        true
-    }
-    fn push_char(&mut self, _append: char) -> bool {
-        true
-    }
+    fn push_str(&mut self, _append: &'s str) -> bool { unreachable!() 
+
+}
+    fn push_char(&mut self, _append: char) -> bool { unreachable!() 
+
+}
 }
 
 impl<'s> StringBuilder<'s> for &'s str {
@@ -69,9 +69,9 @@ impl<'s> StringBuilder<'s> for &'s str {
             false
         }
     }
-    fn push_char(&mut self, _append: char) -> bool {
-        false
-    }
+    fn push_char(&mut self, _append: char) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -103,15 +103,15 @@ impl<'s> StringBuilder<'s> for Cow<'s, str> {
 
 #[cfg(feature = "alloc")]
 impl<'s> StringBuilder<'s> for String {
-    fn clear(&mut self) {
-        self.clear();
-    }
-    fn push_str(&mut self, append: &'s str) -> bool {
-        self.push_str(append);
-        true
-    }
-    fn push_char(&mut self, append: char) -> bool {
-        self.push(append);
-        true
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
+    fn push_str(&mut self, append: &'s str) -> bool { unreachable!() 
+
+
+}
+    fn push_char(&mut self, append: char) -> bool { unreachable!() 
+
+
+}
 }

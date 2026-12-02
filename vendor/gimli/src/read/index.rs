@@ -19,9 +19,9 @@ where
 {
     /// Construct a new `DebugCuIndex` instance from the data in the `.debug_cu_index`
     /// section.
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(section, endian))
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> DebugCuIndex<T> {
@@ -43,9 +43,9 @@ impl<R> Section<R> for DebugCuIndex<R> {
         SectionId::DebugCuIndex
     }
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugCuIndex<R> {
@@ -75,9 +75,9 @@ where
 {
     /// Construct a new `DebugTuIndex` instance from the data in the `.debug_tu_index`
     /// section.
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(section, endian))
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> DebugTuIndex<T> {
@@ -99,9 +99,9 @@ impl<R> Section<R> for DebugTuIndex<R> {
         SectionId::DebugTuIndex
     }
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugTuIndex<R> {

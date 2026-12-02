@@ -17,9 +17,9 @@ use crate::prelude::*;
 pub(crate) struct Padding<T: Copy>(MaybeUninit<T>);
 
 impl<T: Copy> Default for Padding<T> {
-    fn default() -> Self {
-        Self(MaybeUninit::zeroed())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Copy> Padding<T> {
@@ -31,13 +31,13 @@ impl<T: Copy> Padding<T> {
 }
 
 impl<T: Copy> fmt::Debug for Padding<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Taken from `MaybeUninit`'s debug implementation
-        // NB: there is no `.pad_fmt` so we can't use a simpler `format_args!("Padding<{..}>").
-        let full_name = core::any::type_name::<Self>();
-        let prefix_len = full_name.find("Padding").unwrap();
-        f.pad(&full_name[prefix_len..])
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Do nothing when hashing to ignore the existence of padding fields.
@@ -49,9 +49,9 @@ impl<T: Copy> Hash for Padding<T> {
 /// Padding fields are all equal, regardless of what is inside them, so they do not affect anything.
 #[cfg(feature = "extra_traits")]
 impl<T: Copy> PartialEq for Padding<T> {
-    fn eq(&self, _other: &Self) -> bool {
-        true
-    }
+    fn eq(&self, _other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// Mark that `Padding` implements `Eq` so that it can be used in types that implement it.

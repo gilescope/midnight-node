@@ -176,12 +176,12 @@ pub trait WithSubscriber: Sized {
     fn with_subscriber<S>(self, subscriber: S) -> WithDispatch<Self>
     where
         S: Into<Dispatch>,
-    {
-        WithDispatch {
-            inner: self,
-            dispatcher: subscriber.into(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Attaches the current [default] [`Subscriber`] to this type, returning a
     /// [`WithDispatch`] wrapper.
@@ -225,12 +225,12 @@ pub trait WithSubscriber: Sized {
     /// [default]: dispatcher#setting-the-default-subscriber
     /// [`Future`]: std::future::Future
     #[inline]
-    fn with_current_subscriber(self) -> WithDispatch<Self> {
-        WithDispatch {
-            inner: self,
-            dispatcher: dispatcher::get_default(|default| default.clone()),
-        }
-    }
+    fn with_current_subscriber(self) -> WithDispatch<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 pin_project! {
@@ -301,13 +301,13 @@ impl<'a, T> InstrumentedProj<'a, T> {
 
 impl<'a, T> InstrumentedProjRef<'a, T> {
     /// Get a reference to the [`Span`] a pinned reference to the wrapped type.
-    fn span_and_inner_pin_ref(self) -> (&'a Span, Pin<&'a T>) {
-        // SAFETY: As long as `ManuallyDrop<T>` does not move, `T` won't move
-        //         and `inner` is valid, because `ManuallyDrop::drop` is called
-        //         only inside `Drop` of the `Instrumented`.
-        let inner = unsafe { self.inner.map_unchecked(|v| &**v) };
-        (self.span, inner)
-    }
+    fn span_and_inner_pin_ref(self) -> (&'a Span, Pin<&'a T>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 // === impl Instrumented ===
@@ -326,51 +326,51 @@ impl<T: Sized> Instrument for T {}
 
 impl<T> Instrumented<T> {
     /// Borrows the `Span` that this type is instrumented by.
-    pub fn span(&self) -> &Span {
-        &self.span
-    }
+    pub fn span(&self) -> &Span { unreachable!() 
+
+}
 
     /// Mutably borrows the `Span` that this type is instrumented by.
-    pub fn span_mut(&mut self) -> &mut Span {
-        &mut self.span
-    }
+    pub fn span_mut(&mut self) -> &mut Span { unreachable!() 
+
+}
 
     /// Borrows the wrapped type.
-    pub fn inner(&self) -> &T {
-        &self.inner
-    }
+    pub fn inner(&self) -> &T { unreachable!() 
+
+}
 
     /// Mutably borrows the wrapped type.
-    pub fn inner_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Get a pinned reference to the wrapped type.
-    pub fn inner_pin_ref(self: Pin<&Self>) -> Pin<&T> {
-        self.project_ref().span_and_inner_pin_ref().1
-    }
+    pub fn inner_pin_ref(self: Pin<&Self>) -> Pin<&T> { unreachable!() 
+
+}
 
     /// Get a pinned mutable reference to the wrapped type.
-    pub fn inner_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> {
-        self.project().span_and_inner_pin_mut().1
-    }
+    pub fn inner_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
+
+}
 
     /// Consumes the `Instrumented`, returning the wrapped type.
     ///
     /// Note that this drops the span.
-    pub fn into_inner(self) -> T {
-        // To manually destructure `Instrumented` without `Drop`, we
-        // move it into a ManuallyDrop and use pointers to its fields
-        let this = ManuallyDrop::new(self);
-        let span: *const Span = &this.span;
-        let inner: *const ManuallyDrop<T> = &this.inner;
-        // SAFETY: Those pointers are valid for reads, because `Drop` didn't
-        //         run, and properly aligned, because `Instrumented` isn't
-        //         `#[repr(packed)]`.
-        let _span = unsafe { span.read() };
-        let inner = unsafe { inner.read() };
-        ManuallyDrop::into_inner(inner)
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // === impl WithDispatch ===
@@ -380,13 +380,13 @@ impl<T> Instrumented<T> {
 impl<T: Future> Future for WithDispatch<T> {
     type Output = T::Output;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        let dispatcher = this.dispatcher;
-        let future = this.inner;
-        let _default = dispatcher::set_default(dispatcher);
-        future.poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
@@ -396,34 +396,34 @@ impl<T: Sized> WithSubscriber for T {}
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
 impl<T> WithDispatch<T> {
     /// Borrows the [`Dispatch`] that is entered when this type is polled.
-    pub fn dispatcher(&self) -> &Dispatch {
-        &self.dispatcher
-    }
+    pub fn dispatcher(&self) -> &Dispatch { unreachable!() 
+
+}
 
     /// Borrows the wrapped type.
-    pub fn inner(&self) -> &T {
-        &self.inner
-    }
+    pub fn inner(&self) -> &T { unreachable!() 
+
+}
 
     /// Mutably borrows the wrapped type.
-    pub fn inner_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Get a pinned reference to the wrapped type.
-    pub fn inner_pin_ref(self: Pin<&Self>) -> Pin<&T> {
-        self.project_ref().inner
-    }
+    pub fn inner_pin_ref(self: Pin<&Self>) -> Pin<&T> { unreachable!() 
+
+}
 
     /// Get a pinned mutable reference to the wrapped type.
-    pub fn inner_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> {
-        self.project().inner
-    }
+    pub fn inner_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
+
+}
 
     /// Consumes the `Instrumented`, returning the wrapped type.
     ///
     /// Note that this drops the span.
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }

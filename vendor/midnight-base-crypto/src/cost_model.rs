@@ -120,9 +120,9 @@ impl Mul<u64> for CostDuration {
 
 impl Mul<f64> for CostDuration {
     type Output = CostDuration;
-    fn mul(self, rhs: f64) -> Self::Output {
-        CostDuration((self.0 as f64 * rhs) as u64)
-    }
+    fn mul(self, rhs: f64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<CostDuration> for f64 {
@@ -470,9 +470,9 @@ impl RunningCost {
     }
 
     /// The longest time spent in this cost
-    pub fn max_time(&self) -> CostDuration {
-        CostDuration::max(self.read_time, self.compute_time)
-    }
+    pub fn max_time(&self) -> CostDuration { unreachable!() 
+
+}
 
     /// Checks if a `RunningCost` falls within a bound.
     pub fn within_bounds(&self, bounds: &RunningCost) -> bool {
@@ -510,36 +510,36 @@ impl From<RunningCost> for SyntheticCost {
 
 // Lossy conversion back to running cost, used in cost estimation heuristics
 impl From<SyntheticCost> for RunningCost {
-    fn from(value: SyntheticCost) -> Self {
-        RunningCost {
-            read_time: value.read_time,
-            compute_time: value.compute_time,
-            bytes_written: value.bytes_written,
-            bytes_deleted: 0,
-        }
-    }
+    fn from(value: SyntheticCost) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl std::iter::Sum for RunningCost {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        let mut res = RunningCost::ZERO;
-        for i in iter {
-            res += i;
-        }
-        res
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Mul<f64> for RunningCost {
     type Output = RunningCost;
-    fn mul(self, rhs: f64) -> Self::Output {
-        RunningCost {
-            compute_time: self.compute_time * rhs,
-            read_time: self.read_time * rhs,
-            bytes_written: (self.bytes_written as f64 * rhs).ceil() as u64,
-            bytes_deleted: (self.bytes_deleted as f64 * rhs).ceil() as u64,
-        }
-    }
+    fn mul(self, rhs: f64) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Mul<usize> for RunningCost {
@@ -609,9 +609,9 @@ impl Serialize for FixedPoint {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        serializer.serialize_f64((*self).into())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for FixedPoint {
@@ -655,9 +655,9 @@ pub mod fixed_point_custom_serde {
     pub fn serialize<S>(value: &FixedPoint, s: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        s.serialize_i128(value.0)
-    }
+    { unreachable!() 
+
+}
 
     /// deserializing `FixedPoint` structure
     pub fn deserialize<'de, D>(d: D) -> Result<FixedPoint, D::Error>
@@ -705,24 +705,24 @@ impl FixedPoint {
     }
 
     /// Raises the number to an integer power.
-    pub fn powi(self, mut exp: i32) -> Self {
-        match exp {
-            i32::MIN..=-1 => FixedPoint::ONE / self.powi(-exp),
-            0 => FixedPoint::ONE,
-            1..=i32::MAX => {
-                let mut acc = FixedPoint::ONE;
-                let mut cur = self;
-                while exp >= 1 {
-                    if exp & 0b1 != 0 {
-                        acc = acc * cur;
-                    }
-                    cur = cur * cur;
-                    exp >>= 1;
-                }
-                acc
-            }
-        }
-    }
+    pub fn powi(self, mut exp: i32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Instantiates a fixed point from a/b (rounded up to the nearest 2^-64)
     ///

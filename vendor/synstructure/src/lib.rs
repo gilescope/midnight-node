@@ -167,9 +167,9 @@ use syn::parse::{ParseStream, Parser};
 use syn::spanned::Spanned;
 use syn::visit::{self, Visit};
 use syn::{
-    token, Attribute, Data, DeriveInput, Error, Expr, Field, Fields,
-    FieldsNamed, FieldsUnnamed, GenericParam, Generics, Ident, Result,
-    TraitBound, Type, TypeMacro, WhereClause, WherePredicate,
+    braced, punctuated, token, Attribute, Data, DeriveInput, Error, Expr, Field, Fields,
+    FieldsNamed, FieldsUnnamed, GenericParam, Generics, Ident, PredicateType, Result, Token,
+    TraitBound, Type, TypeMacro, TypeParamBound, TypePath, WhereClause, WherePredicate,
 };
 
 use quote::{format_ident, quote_spanned, ToTokens};
@@ -178,7 +178,7 @@ use quote::{format_ident, quote_spanned, ToTokens};
 #[doc(hidden)]
 pub use quote::quote;
 
-use proc_macro2::{Span, TokenStream};
+use proc_macro2::{Span, TokenStream, TokenTree};
 
 // NOTE: This module has documentation hidden, as it only exports macros (which
 // always appear in the root of the crate) and helper methods / re-exports used
@@ -216,14 +216,14 @@ pub enum BindStyle {
 }
 
 impl ToTokens for BindStyle {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        match self {
-            BindStyle::Move => {}
-            BindStyle::MoveMut => quote_spanned!(Span::call_site() => mut).to_tokens(tokens),
-            BindStyle::Ref => quote_spanned!(Span::call_site() => ref).to_tokens(tokens),
-            BindStyle::RefMut => quote_spanned!(Span::call_site() => ref mut).to_tokens(tokens),
-        }
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Internal method for merging seen_generics arrays together.
@@ -350,9 +350,9 @@ impl ToTokens for BindingInfo<'_> {
 impl<'a> BindingInfo<'a> {
     /// Returns a reference to the underlying `syn` AST node which this
     /// `BindingInfo` references
-    pub fn ast(&self) -> &'a Field {
-        self.field
-    }
+    pub fn ast(&self) -> &'a Field { unreachable!() 
+
+}
 
     /// Generates the pattern fragment for this field binding.
     ///
@@ -374,10 +374,10 @@ impl<'a> BindingInfo<'a> {
     ///     }.to_string()
     /// );
     /// ```
-    pub fn pat(&self) -> TokenStream {
-        let BindingInfo { binding, style, .. } = self;
-        quote!(#style #binding)
-    }
+    pub fn pat(&self) -> TokenStream { unreachable!() 
+
+
+}
 
     /// Returns a list of the type parameters which are referenced in this
     /// field's type.
@@ -517,9 +517,9 @@ impl<'a> VariantInfo<'a> {
     }
 
     /// Returns a slice of the bindings in this Variant.
-    pub fn bindings(&self) -> &[BindingInfo<'a>] {
-        &self.bindings
-    }
+    pub fn bindings(&self) -> &[BindingInfo<'a>] { unreachable!() 
+
+}
 
     /// Returns a mut slice of the bindings in this Variant.
     pub fn bindings_mut(&mut self) -> &mut [BindingInfo<'a>] { unreachable!() 
@@ -533,9 +533,9 @@ impl<'a> VariantInfo<'a> {
     }
 
     /// True if any bindings were omitted due to a `filter` call.
-    pub fn omitted_bindings(&self) -> bool {
-        self.original_length != self.bindings.len()
-    }
+    pub fn omitted_bindings(&self) -> bool { unreachable!() 
+
+}
 
     /// Generates the match-arm pattern which could be used to match against this Variant.
     ///
@@ -557,46 +557,46 @@ impl<'a> VariantInfo<'a> {
     ///     }.to_string()
     /// );
     /// ```
-    pub fn pat(&self) -> TokenStream {
-        let mut t = TokenStream::new();
-        if let Some(prefix) = self.prefix {
-            prefix.to_tokens(&mut t);
-            quote!(::).to_tokens(&mut t);
-        }
-        self.ast.ident.to_tokens(&mut t);
-        match self.ast.fields {
-            Fields::Unit => {
-                assert!(self.bindings.is_empty());
-            }
-            Fields::Unnamed(..) => token::Paren(Span::call_site()).surround(&mut t, |t| {
-                let mut expected_index = 0;
-                for binding in &self.bindings {
-                    while expected_index < binding.index {
-                        quote!(_,).to_tokens(t);
-                        expected_index += 1;
-                    }
-                    binding.pat().to_tokens(t);
-                    quote!(,).to_tokens(t);
-                    expected_index += 1;
-                }
-                if expected_index != self.original_length {
-                    quote!(..).to_tokens(t);
-                }
-            }),
-            Fields::Named(..) => token::Brace(Span::call_site()).surround(&mut t, |t| {
-                for binding in &self.bindings {
-                    binding.field.ident.to_tokens(t);
-                    quote!(:).to_tokens(t);
-                    binding.pat().to_tokens(t);
-                    quote!(,).to_tokens(t);
-                }
-                if self.omitted_bindings() {
-                    quote!(..).to_tokens(t);
-                }
-            }),
-        }
-        t
-    }
+    pub fn pat(&self) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generates the token stream required to construct the current variant.
     ///
@@ -634,36 +634,36 @@ impl<'a> VariantInfo<'a> {
     where
         F: FnMut(&Field, usize) -> T,
         T: ToTokens,
-    {
-        let mut t = TokenStream::new();
-        if let Some(prefix) = self.prefix {
-            quote!(#prefix ::).to_tokens(&mut t);
-        }
-        self.ast.ident.to_tokens(&mut t);
+    { unreachable!() 
 
-        match &self.ast.fields {
-            Fields::Unit => (),
-            Fields::Unnamed(FieldsUnnamed { unnamed, .. }) => {
-                token::Paren::default().surround(&mut t, |t| {
-                    for (i, field) in unnamed.into_iter().enumerate() {
-                        func(field, i).to_tokens(t);
-                        quote!(,).to_tokens(t);
-                    }
-                });
-            }
-            Fields::Named(FieldsNamed { named, .. }) => {
-                token::Brace::default().surround(&mut t, |t| {
-                    for (i, field) in named.into_iter().enumerate() {
-                        field.ident.to_tokens(t);
-                        quote!(:).to_tokens(t);
-                        func(field, i).to_tokens(t);
-                        quote!(,).to_tokens(t);
-                    }
-                });
-            }
-        }
-        t
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Runs the passed-in function once for each bound field, passing in a `BindingInfo`.
     /// and generating a `match` arm which evaluates the returned tokens.
@@ -903,12 +903,12 @@ impl<'a> VariantInfo<'a> {
     pub fn bind_with<F>(&mut self, mut f: F) -> &mut Self
     where
         F: FnMut(&BindingInfo<'_>) -> BindStyle,
-    {
-        for binding in &mut self.bindings {
-            binding.style = f(binding);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Updates the binding name for each fo the passed-in fields by calling the
     /// passed-in function for each `BindingInfo`.
@@ -1010,9 +1010,9 @@ impl<'a> Structure<'a> {
     ///
     /// This method will panic if the provided AST node represents an untagged
     /// union.
-    pub fn new(ast: &'a DeriveInput) -> Self {
-        Self::try_new(ast).expect("Unable to create synstructure::Structure")
-    }
+    pub fn new(ast: &'a DeriveInput) -> Self { unreachable!() 
+
+}
 
     /// Create a new `Structure` with the variants and fields from the passed-in
     /// `DeriveInput`.
@@ -1220,18 +1220,18 @@ impl<'a> Structure<'a> {
     where
         F: FnMut(&VariantInfo<'_>) -> R,
         R: ToTokens,
-    {
-        let mut t = TokenStream::new();
-        for variant in &self.variants {
-            let pat = variant.pat();
-            let body = f(variant);
-            quote!(#pat => { #body }).to_tokens(&mut t);
-        }
-        if self.omitted_variants {
-            quote!(_ => {}).to_tokens(&mut t);
-        }
-        t
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Filter the bindings created by this `Structure` object. This has 2 effects:
     ///
@@ -1584,12 +1584,12 @@ impl<'a> Structure<'a> {
     pub fn bind_with<F>(&mut self, mut f: F) -> &mut Self
     where
         F: FnMut(&BindingInfo<'_>) -> BindStyle,
-    {
-        for variant in &mut self.variants {
-            variant.bind_with(&mut f);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Updates the binding name for each fo the passed-in fields by calling the
     /// passed-in function for each `BindingInfo`.

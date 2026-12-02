@@ -48,19 +48,19 @@ pub struct IgnoredNodes<H> {
 }
 
 impl<H: Encode> Encode for IgnoredNodes<H> {
-	fn encode(&self) -> Vec<u8> {
-		let mut encoded = Compact::<u32>(self.nodes.len() as _).encode();
-		self.nodes.iter().for_each(|n| n.encode_to(&mut encoded));
-		encoded
-	}
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 }
 
 impl<H: Decode + std::hash::Hash + Eq> Decode for IgnoredNodes<H> {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		let len = Compact::<u32>::decode(input)?;
-		let data = codec::decode_vec_with_len(input, len.0 as _)?;
-		Ok(Self { nodes: HashSet::from_iter(data.into_iter()) })
-	}
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<H> Default for IgnoredNodes<H> {
@@ -73,31 +73,31 @@ impl<H: Eq + std::hash::Hash + Clone> IgnoredNodes<H> {
 	/// Initialize from the given storage proof.
 	///
 	/// So, all recorded nodes of the proof will be the ignored nodes.
-	pub fn from_storage_proof<Hasher: trie_db::Hasher<Out = H>>(proof: &StorageProof) -> Self {
-		Self { nodes: proof.iter_nodes().map(|n| Hasher::hash(&n)).collect() }
-	}
+	pub fn from_storage_proof<Hasher: trie_db::Hasher<Out = H>>(proof: &StorageProof) -> Self { unreachable!() 
+
+}
 
 	/// Initialize from the given memory db.
 	///
 	/// All nodes that have a reference count > 0 will be used as ignored nodes.
 	pub fn from_memory_db<Hasher: trie_db::Hasher<Out = H>, KF: KeyFunction<Hasher>>(
 		mut memory_db: GenericMemoryDB<Hasher, KF>,
-	) -> Self {
-		Self {
-			nodes: memory_db
-				.drain()
-				.into_iter()
-				// We do not want to add removed nodes.
-				.filter(|(_, (_, counter))| *counter > 0)
-				.map(|(_, (data, _))| Hasher::hash(&data))
-				.collect(),
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Extend `self` with the other instance of ignored nodes.
-	pub fn extend(&mut self, other: Self) {
-		self.nodes.extend(other.nodes.into_iter());
-	}
+	pub fn extend(&mut self, other: Self) { unreachable!() 
+
+}
 
 	/// Returns `true` if the node is ignored.
 	pub fn is_ignored(&self, node: &H) -> bool {
@@ -181,19 +181,19 @@ impl<H: Hasher> Recorder<H> {
 	/// Create a new instance with the given `ingored_nodes`.
 	///
 	/// These ignored nodes are not recorded when accessed.
-	pub fn with_ignored_nodes(ignored_nodes: IgnoredNodes<H::Out>) -> Self {
-		Self {
-			inner: Arc::new(Mutex::new(RecorderInner { ignored_nodes, ..Default::default() })),
-			..Default::default()
-		}
-	}
+	pub fn with_ignored_nodes(ignored_nodes: IgnoredNodes<H::Out>) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Returns [`RecordedForKey`] per recorded key per trie.
 	///
 	/// There are multiple tries when working with e.g. child tries.
-	pub fn recorded_keys(&self) -> HashMap<H::Out, HashMap<Arc<[u8]>, RecordedForKey>> {
-		self.inner.lock().recorded_keys.clone()
-	}
+	pub fn recorded_keys(&self) -> HashMap<H::Out, HashMap<Arc<[u8]>, RecordedForKey>> { unreachable!() 
+
+}
 
 	/// Returns the recorder as [`TrieRecorder`](trie_db::TrieRecorder) compatible type.
 	///
@@ -230,10 +230,10 @@ impl<H: Hasher> Recorder<H> {
 	/// recordings.
 	///
 	/// Returns the [`StorageProof`].
-	pub fn to_storage_proof(&self) -> StorageProof {
-		let recorder = self.inner.lock();
-		StorageProof::new(recorder.accessed_nodes.values().cloned())
-	}
+	pub fn to_storage_proof(&self) -> StorageProof { unreachable!() 
+
+
+}
 
 	/// Returns the estimated encoded size of the proof.
 	///
@@ -246,10 +246,10 @@ impl<H: Hasher> Recorder<H> {
 	/// Reset the state.
 	///
 	/// This discards all recorded data.
-	pub fn reset(&self) {
-		mem::take(&mut *self.inner.lock());
-		self.encoded_size_estimation.store(0, Ordering::Relaxed);
-	}
+	pub fn reset(&self) { unreachable!() 
+
+
+}
 
 	/// Start a new transaction.
 	pub fn start_transaction(&self) {

@@ -114,9 +114,9 @@ impl Hasher for FxHasher {
     }
 
     #[inline]
-    fn write_u16(&mut self, i: u16) {
-        self.add_to_hash(i as usize);
-    }
+    fn write_u16(&mut self, i: u16) { unreachable!() 
+
+}
 
     #[inline]
     fn write_u32(&mut self, i: u32) { unreachable!() 

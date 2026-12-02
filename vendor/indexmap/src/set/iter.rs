@@ -21,9 +21,9 @@ impl<T, S> IntoIterator for IndexSet<T, S> {
     type Item = T;
     type IntoIter = IntoIter<T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter::new(self.into_entries())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// An iterator over the items of an [`IndexSet`].
@@ -42,9 +42,9 @@ impl<'a, T> Iter<'a, T> {
     }
 
     /// Returns a slice of the remaining entries in the iterator.
-    pub fn as_slice(&self) -> &'a Slice<T> {
-        Slice::from_slice(self.iter.as_slice())
-    }
+    pub fn as_slice(&self) -> &'a Slice<T> { unreachable!() 
+
+}
 }
 
 impl<'a, T> Iterator for Iter<'a, T> {
@@ -58,31 +58,31 @@ impl<T> DoubleEndedIterator for Iter<'_, T> {
 }
 
 impl<T> ExactSizeIterator for Iter<'_, T> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for Iter<'_, T> {}
 
 impl<T> Clone for Iter<'_, T> {
-    fn clone(&self) -> Self {
-        Iter {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for Iter<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Default for Iter<'_, T> {
-    fn default() -> Self {
-        Self { iter: [].iter() }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// An owning iterator over the items of an [`IndexSet`].
@@ -95,16 +95,16 @@ pub struct IntoIter<T> {
 }
 
 impl<T> IntoIter<T> {
-    pub(super) fn new(entries: Vec<Bucket<T>>) -> Self {
-        Self {
-            iter: entries.into_iter(),
-        }
-    }
+    pub(super) fn new(entries: Vec<Bucket<T>>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns a slice of the remaining entries in the iterator.
-    pub fn as_slice(&self) -> &Slice<T> {
-        Slice::from_slice(self.iter.as_slice())
-    }
+    pub fn as_slice(&self) -> &Slice<T> { unreachable!() 
+
+}
 }
 
 impl<T> Iterator for IntoIter<T> {
@@ -118,26 +118,26 @@ impl<T> DoubleEndedIterator for IntoIter<T> {
 }
 
 impl<T> ExactSizeIterator for IntoIter<T> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for IntoIter<T> {}
 
 impl<T: fmt::Debug> fmt::Debug for IntoIter<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let iter = self.iter.as_slice().iter().map(Bucket::key_ref);
-        f.debug_list().entries(iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<T> Default for IntoIter<T> {
-    fn default() -> Self {
-        Self {
-            iter: Vec::new().into_iter(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// A draining iterator over the items of an [`IndexSet`].
@@ -149,14 +149,14 @@ pub struct Drain<'a, T> {
 }
 
 impl<'a, T> Drain<'a, T> {
-    pub(super) fn new(iter: vec::Drain<'a, Bucket<T>>) -> Self {
-        Self { iter }
-    }
+    pub(super) fn new(iter: vec::Drain<'a, Bucket<T>>) -> Self { unreachable!() 
+
+}
 
     /// Returns a slice of the remaining entries in the iterator.
-    pub fn as_slice(&self) -> &Slice<T> {
-        Slice::from_slice(self.iter.as_slice())
-    }
+    pub fn as_slice(&self) -> &Slice<T> { unreachable!() 
+
+}
 }
 
 impl<T> Iterator for Drain<'_, T> {
@@ -170,18 +170,18 @@ impl<T> DoubleEndedIterator for Drain<'_, T> {
 }
 
 impl<T> ExactSizeIterator for Drain<'_, T> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> FusedIterator for Drain<'_, T> {}
 
 impl<T: fmt::Debug> fmt::Debug for Drain<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let iter = self.iter.as_slice().iter().map(Bucket::key_ref);
-        f.debug_list().entries(iter).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 /// A lazy iterator producing elements in the difference of [`IndexSet`]s.
@@ -194,12 +194,12 @@ pub struct Difference<'a, T, S> {
 }
 
 impl<'a, T, S> Difference<'a, T, S> {
-    pub(super) fn new<S1>(set: &'a IndexSet<T, S1>, other: &'a IndexSet<T, S>) -> Self {
-        Self {
-            iter: set.iter(),
-            other,
-        }
-    }
+    pub(super) fn new<S1>(set: &'a IndexSet<T, S1>, other: &'a IndexSet<T, S>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, S> Iterator for Difference<'a, T, S>
@@ -209,18 +209,18 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        while let Some(item) = self.iter.next() {
-            if !self.other.contains(item) {
-                return Some(item);
-            }
-        }
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.iter.size_hint().1)
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T, S> DoubleEndedIterator for Difference<'_, T, S>
@@ -228,14 +228,14 @@ where
     T: Eq + Hash,
     S: BuildHasher,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        while let Some(item) = self.iter.next_back() {
-            if !self.other.contains(item) {
-                return Some(item);
-            }
-        }
-        None
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, S> FusedIterator for Difference<'_, T, S>
@@ -246,12 +246,12 @@ where
 }
 
 impl<T, S> Clone for Difference<'_, T, S> {
-    fn clone(&self) -> Self {
-        Difference {
-            iter: self.iter.clone(),
-            ..*self
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, S> fmt::Debug for Difference<'_, T, S>
@@ -259,9 +259,9 @@ where
     T: fmt::Debug + Eq + Hash,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A lazy iterator producing elements in the intersection of [`IndexSet`]s.
@@ -274,12 +274,12 @@ pub struct Intersection<'a, T, S> {
 }
 
 impl<'a, T, S> Intersection<'a, T, S> {
-    pub(super) fn new<S1>(set: &'a IndexSet<T, S1>, other: &'a IndexSet<T, S>) -> Self {
-        Self {
-            iter: set.iter(),
-            other,
-        }
-    }
+    pub(super) fn new<S1>(set: &'a IndexSet<T, S1>, other: &'a IndexSet<T, S>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, S> Iterator for Intersection<'a, T, S>
@@ -289,18 +289,18 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        while let Some(item) = self.iter.next() {
-            if self.other.contains(item) {
-                return Some(item);
-            }
-        }
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.iter.size_hint().1)
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T, S> DoubleEndedIterator for Intersection<'_, T, S>
@@ -308,14 +308,14 @@ where
     T: Eq + Hash,
     S: BuildHasher,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        while let Some(item) = self.iter.next_back() {
-            if self.other.contains(item) {
-                return Some(item);
-            }
-        }
-        None
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, S> FusedIterator for Intersection<'_, T, S>
@@ -326,12 +326,12 @@ where
 }
 
 impl<T, S> Clone for Intersection<'_, T, S> {
-    fn clone(&self) -> Self {
-        Intersection {
-            iter: self.iter.clone(),
-            ..*self
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, S> fmt::Debug for Intersection<'_, T, S>
@@ -339,9 +339,9 @@ where
     T: fmt::Debug + Eq + Hash,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A lazy iterator producing elements in the symmetric difference of [`IndexSet`]s.
@@ -358,13 +358,13 @@ where
     S1: BuildHasher,
     S2: BuildHasher,
 {
-    pub(super) fn new(set1: &'a IndexSet<T, S1>, set2: &'a IndexSet<T, S2>) -> Self {
-        let diff1 = set1.difference(set2);
-        let diff2 = set2.difference(set1);
-        Self {
-            iter: diff1.chain(diff2),
-        }
-    }
+    pub(super) fn new(set1: &'a IndexSet<T, S1>, set2: &'a IndexSet<T, S2>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, T, S1, S2> Iterator for SymmetricDifference<'a, T, S1, S2>
@@ -375,20 +375,20 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(self, init: B, f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, S1, S2> DoubleEndedIterator for SymmetricDifference<'_, T, S1, S2>
@@ -397,16 +397,16 @@ where
     S1: BuildHasher,
     S2: BuildHasher,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     fn rfold<B, F>(self, init: B, f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.rfold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, S1, S2> FusedIterator for SymmetricDifference<'_, T, S1, S2>
@@ -418,11 +418,11 @@ where
 }
 
 impl<T, S1, S2> Clone for SymmetricDifference<'_, T, S1, S2> {
-    fn clone(&self) -> Self {
-        SymmetricDifference {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S1, S2> fmt::Debug for SymmetricDifference<'_, T, S1, S2>
@@ -431,9 +431,9 @@ where
     S1: BuildHasher,
     S2: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A lazy iterator producing elements in the union of [`IndexSet`]s.
@@ -452,11 +452,11 @@ where
     pub(super) fn new<S2>(set1: &'a IndexSet<T, S>, set2: &'a IndexSet<T, S2>) -> Self
     where
         S2: BuildHasher,
-    {
-        Self {
-            iter: set1.iter().chain(set2.difference(set1)),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T, S> Iterator for Union<'a, T, S>
@@ -466,20 +466,20 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(self, init: B, f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, S> DoubleEndedIterator for Union<'_, T, S>
@@ -487,16 +487,16 @@ where
     T: Eq + Hash,
     S: BuildHasher,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     fn rfold<B, F>(self, init: B, f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.rfold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, S> FusedIterator for Union<'_, T, S>
@@ -507,11 +507,11 @@ where
 }
 
 impl<T, S> Clone for Union<'_, T, S> {
-    fn clone(&self) -> Self {
-        Union {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S> fmt::Debug for Union<'_, T, S>
@@ -519,9 +519,9 @@ where
     T: fmt::Debug + Eq + Hash,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A splicing iterator for `IndexSet`.
@@ -547,11 +547,11 @@ where
     pub(super) fn new<R>(set: &'a mut IndexSet<T, S>, range: R, replace_with: I) -> Self
     where
         R: RangeBounds<usize>,
-    {
-        Self {
-            iter: set.map.splice(range, UnitValue(replace_with)),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<I, T, S> Iterator for Splice<'_, I, T, S>
@@ -562,13 +562,13 @@ where
 {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        Some(self.iter.next()?.0)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<I, T, S> DoubleEndedIterator for Splice<'_, I, T, S>
@@ -577,9 +577,9 @@ where
     T: Hash + Eq,
     S: BuildHasher,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        Some(self.iter.next_back()?.0)
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<I, T, S> ExactSizeIterator for Splice<'_, I, T, S>
@@ -588,9 +588,9 @@ where
     T: Hash + Eq,
     S: BuildHasher,
 {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<I, T, S> FusedIterator for Splice<'_, I, T, S>
@@ -606,9 +606,9 @@ struct UnitValue<I>(I);
 impl<I: Iterator> Iterator for UnitValue<I> {
     type Item = (I::Item, ());
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next().map(|x| (x, ()))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<I, T, S> fmt::Debug for Splice<'_, I, T, S>
@@ -617,15 +617,15 @@ where
     T: fmt::Debug + Hash + Eq,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&self.iter, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I: fmt::Debug> fmt::Debug for UnitValue<I> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An extracting iterator for `IndexSet`.
@@ -643,12 +643,12 @@ impl<T, F> ExtractIf<'_, T, F> {
     where
         R: RangeBounds<usize>,
         F: FnMut(&T) -> bool,
-    {
-        ExtractIf {
-            inner: core.extract(range),
-            pred,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, F> Iterator for ExtractIf<'_, T, F>
@@ -657,15 +657,15 @@ where
 {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner
-            .extract_if(|bucket| (self.pred)(bucket.key_ref()))
-            .map(Bucket::key)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, Some(self.inner.remaining()))
-    }
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T, F> FusedIterator for ExtractIf<'_, T, F> where F: FnMut(&T) -> bool {}
@@ -674,7 +674,7 @@ impl<T, F> fmt::Debug for ExtractIf<'_, T, F>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ExtractIf").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

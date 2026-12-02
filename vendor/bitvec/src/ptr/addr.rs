@@ -32,15 +32,15 @@ use wyz::{
 pub fn check_alignment<M, T>(
 	addr: Address<M, T>,
 ) -> Result<Address<M, T>, MisalignError<T>>
-where M: Mutability {
-	let ptr = addr.to_const();
-	let mask = mem::align_of::<T>() - 1;
-	if ptr as usize & mask != 0 {
-		Err(MisalignError { ptr })
-	}
-	else {
-		Ok(addr)
-	}
+where M: Mutability { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Extension methods for raw pointers.
@@ -87,17 +87,17 @@ impl<T> AddressExt for *mut T {
 	type Permission = Mut;
 	type Referent = T;
 
-	unsafe fn into_address(self) -> Address<Mut, T> {
-		if cfg!(debug_assertions) {
-			self.try_conv::<Address<_, _>>()
-				.unwrap_or_else(|err| panic!("{}", err))
-				.pipe(check_alignment)
-				.unwrap_or_else(|err| panic!("{}", err))
-		}
-		else {
-			Address::new(NonNull::new_unchecked(self))
-		}
-	}
+	unsafe fn into_address(self) -> Address<Mut, T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -139,27 +139,27 @@ impl<T> MisalignError<T> {
 #[cfg(not(tarpaulin_include))]
 impl<T> Debug for MisalignError<T> {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		fmt.debug_tuple("MisalignError")
-			.field(&self.ptr.fmt_pointer())
-			.field(&Self::ALIGN)
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
 impl<T> Display for MisalignError<T> {
 	#[inline]
-	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result {
-		write!(
-			fmt,
-			"Type {} requires {}-byte alignment: address ",
-			any::type_name::<T>(),
-			Self::ALIGN,
-		)?;
-		Pointer::fmt(&self.ptr, fmt)?;
-		write!(fmt, " must clear its least {} bits", Self::CTTZ)
-	}
+	fn fmt(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T> Send for MisalignError<T> {}

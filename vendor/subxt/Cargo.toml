@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = "build.rs"
 publish = true
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Interact with Substrate based chains on the Polkadot Network"
 homepage = "https://www.parity.io/"
 documentation = "https://docs.rs/subxt"
@@ -84,56 +83,6 @@ web = [
 
 [lib]
 name = "subxt"
-path = "src/lib.rs"
-
-[[example]]
-name = "advanced_decoding"
-path = "examples/advanced_decoding.rs"
-
-[[example]]
-name = "blocks"
-path = "examples/blocks.rs"
-
-[[example]]
-name = "config_assethub"
-path = "examples/config_assethub.rs"
-
-[[example]]
-name = "config_eth"
-path = "examples/config_eth.rs"
-
-[[example]]
-name = "dynamic"
-path = "examples/dynamic.rs"
-
-[[example]]
-name = "historic_blocks"
-path = "examples/historic_blocks.rs"
-
-[[example]]
-name = "light_client"
-path = "examples/light_client.rs"
-required-features = [
-    "light-client",
-    "jsonrpsee",
-]
-
-[[example]]
-name = "rpc_client"
-path = "examples/rpc_client.rs"
-required-features = ["reconnecting-rpc-client"]
-
-[[example]]
-name = "runtime_apis"
-path = "examples/runtime_apis.rs"
-
-[[example]]
-name = "storage_entries"
-path = "examples/storage_entries.rs"
-
-[[example]]
-name = "submit_transaction"
-path = "examples/submit_transaction.rs"
 
 [dependencies.async-trait]
 version = "0.1.83"

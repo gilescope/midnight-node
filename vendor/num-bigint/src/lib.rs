@@ -167,9 +167,9 @@ impl fmt::Display for ParseBigIntError {
 #[cfg(feature = "std")]
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
 impl std::error::Error for ParseBigIntError {
-    fn description(&self) -> &str {
-        self.__description()
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// The error type returned when a checked conversion regarding big integer fails.
@@ -183,15 +183,15 @@ impl<T> TryFromBigIntError<T> {
         TryFromBigIntError { original }
     }
 
-    fn __description(&self) -> &str {
-        "out of range conversion regarding big integer attempted"
-    }
+    fn __description(&self) -> &str { unreachable!() 
+
+}
 
     /// Extract the original value, if available. The value will be available
     /// if the type before conversion was either [`BigInt`] or [`BigUint`].
-    pub fn into_original(self) -> T {
-        self.original
-    }
+    pub fn into_original(self) -> T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -200,15 +200,15 @@ impl<T> std::error::Error for TryFromBigIntError<T>
 where
     T: fmt::Debug,
 {
-    fn description(&self) -> &str {
-        self.__description()
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for TryFromBigIntError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.__description().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 pub use crate::biguint::BigUint;

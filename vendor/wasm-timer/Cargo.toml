@@ -26,7 +26,7 @@ repository = "https://github.com/tomaka/wasm-timer"
 version = "0.3.1"
 
 [dependencies.parking_lot]
-version = "0.11"
+version = "0.12"
 
 [dependencies.pin-utils]
 version = "0.1.0"

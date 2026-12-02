@@ -207,26 +207,26 @@ pub(in crate::backend) unsafe fn try_decode_raw_fd<Num: RetNumber>(
 #[inline]
 pub(in crate::backend) unsafe fn try_decode_void<Num: RetNumber>(
     raw: RetReg<Num>,
-) -> io::Result<()> {
-    // Instead of using `check_result` here, we just check for zero, since this
-    // function is only used for system calls which have no other return value,
-    // and this produces smaller code.
-    if raw.is_nonzero() {
-        debug_assert!(raw.is_in_range(-4095..0));
+) -> io::Result<()> { unreachable!() 
 
-        // Tell the optimizer that we know the value is in the error range.
-        // This helps it avoid unnecessary integer conversions.
-        #[cfg(core_intrinsics)]
-        {
-            core::intrinsics::assume(raw.is_in_range(-4095..0));
-        }
 
-        return Err(Errno(raw.decode_error_code()));
-    }
 
-    raw.decode_void();
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Check for an error from the result of a syscall which does not return on

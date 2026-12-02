@@ -56,18 +56,18 @@ struct PoolState {
 }
 
 impl fmt::Debug for ThreadPool {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ThreadPool").field("size", &self.state.size).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ThreadPoolBuilder {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ThreadPoolBuilder")
-            .field("pool_size", &self.pool_size)
-            .field("name_prefix", &self.name_prefix)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 enum Message {
@@ -81,31 +81,31 @@ impl ThreadPool {
     /// See documentation for the methods in
     /// [`ThreadPoolBuilder`](ThreadPoolBuilder) for details on the default
     /// configuration.
-    pub fn new() -> Result<Self, io::Error> {
-        ThreadPoolBuilder::new().create()
-    }
+    pub fn new() -> Result<Self, io::Error> { unreachable!() 
+
+}
 
     /// Create a default thread pool configuration, which can then be customized.
     ///
     /// See documentation for the methods in
     /// [`ThreadPoolBuilder`](ThreadPoolBuilder) for details on the default
     /// configuration.
-    pub fn builder() -> ThreadPoolBuilder {
-        ThreadPoolBuilder::new()
-    }
+    pub fn builder() -> ThreadPoolBuilder { unreachable!() 
+
+}
 
     /// Spawns a future that will be run to completion.
     ///
     /// > **Note**: This method is similar to `Spawn::spawn_obj`, except that
     /// >           it is guaranteed to always succeed.
-    pub fn spawn_obj_ok(&self, future: FutureObj<'static, ()>) {
-        let task = Task {
-            future,
-            wake_handle: Arc::new(WakeHandle { exec: self.clone(), mutex: UnparkMutex::new() }),
-            exec: self.clone(),
-        };
-        self.state.send(Message::Run(task));
-    }
+    pub fn spawn_obj_ok(&self, future: FutureObj<'static, ()>) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Spawns a task that polls the given future with output `()` to
     /// completion.
@@ -127,71 +127,71 @@ impl ThreadPool {
     pub fn spawn_ok<Fut>(&self, future: Fut)
     where
         Fut: Future<Output = ()> + Send + 'static,
-    {
-        self.spawn_obj_ok(FutureObj::new(Box::new(future)))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Spawn for ThreadPool {
-    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> {
-        self.spawn_obj_ok(future);
-        Ok(())
-    }
+    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
+
+
+}
 }
 
 impl PoolState {
-    fn send(&self, msg: Message) {
-        self.tx.lock().unwrap().send(msg).unwrap();
-    }
+    fn send(&self, msg: Message) { unreachable!() 
+
+}
 
     fn work(
         &self,
         idx: usize,
         after_start: Option<Arc<dyn Fn(usize) + Send + Sync>>,
         before_stop: Option<Arc<dyn Fn(usize) + Send + Sync>>,
-    ) {
-        let _scope = enter().unwrap();
-        if let Some(after_start) = after_start {
-            after_start(idx);
-        }
-        loop {
-            let msg = self.rx.lock().unwrap().recv().unwrap();
-            match msg {
-                Message::Run(task) => task.run(),
-                Message::Close => break,
-            }
-        }
-        if let Some(before_stop) = before_stop {
-            before_stop(idx);
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Clone for ThreadPool {
-    fn clone(&self) -> Self {
-        self.state.cnt.fetch_add(1, Ordering::Relaxed);
-        Self { state: self.state.clone() }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Drop for ThreadPool {
-    fn drop(&mut self) {
-        if self.state.cnt.fetch_sub(1, Ordering::Relaxed) == 1 {
-            for _ in 0..self.state.size {
-                self.state.send(Message::Close);
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ThreadPoolBuilder {
     /// Create a default thread pool configuration.
     ///
     /// See the other methods on this type for details on the defaults.
-    pub fn new() -> Self {
-        let pool_size = thread::available_parallelism().map_or(1, |p| p.get());
-        Self { pool_size, stack_size: 0, name_prefix: None, after_start: None, before_stop: None }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+}
 
     /// Set size of a future ThreadPool
     ///
@@ -201,19 +201,19 @@ impl ThreadPoolBuilder {
     /// # Panics
     ///
     /// Panics if `pool_size == 0`.
-    pub fn pool_size(&mut self, size: usize) -> &mut Self {
-        assert!(size > 0);
-        self.pool_size = size;
-        self
-    }
+    pub fn pool_size(&mut self, size: usize) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Set stack size of threads in the pool, in bytes.
     ///
     /// By default, worker threads use Rust's standard stack size.
-    pub fn stack_size(&mut self, stack_size: usize) -> &mut Self {
-        self.stack_size = stack_size;
-        self
-    }
+    pub fn stack_size(&mut self, stack_size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set thread name prefix of a future ThreadPool.
     ///
@@ -221,10 +221,10 @@ impl ThreadPoolBuilder {
     /// `my-pool-`, then threads in the pool will get names like `my-pool-1` etc.
     ///
     /// By default, worker threads are assigned Rust's standard thread name.
-    pub fn name_prefix<S: Into<String>>(&mut self, name_prefix: S) -> &mut Self {
-        self.name_prefix = Some(name_prefix.into());
-        self
-    }
+    pub fn name_prefix<S: Into<String>>(&mut self, name_prefix: S) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Execute the closure `f` immediately after each worker thread is started,
     /// but before running any tasks on it.
@@ -238,10 +238,10 @@ impl ThreadPoolBuilder {
     pub fn after_start<F>(&mut self, f: F) -> &mut Self
     where
         F: Fn(usize) + Send + Sync + 'static,
-    {
-        self.after_start = Some(Arc::new(f));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Execute closure `f` just prior to shutting down each worker thread.
     ///
@@ -254,44 +254,44 @@ impl ThreadPoolBuilder {
     pub fn before_stop<F>(&mut self, f: F) -> &mut Self
     where
         F: Fn(usize) + Send + Sync + 'static,
-    {
-        self.before_stop = Some(Arc::new(f));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Create a [`ThreadPool`](ThreadPool) with the given configuration.
-    pub fn create(&mut self) -> Result<ThreadPool, io::Error> {
-        let (tx, rx) = mpsc::channel();
-        let pool = ThreadPool {
-            state: Arc::new(PoolState {
-                tx: Mutex::new(tx),
-                rx: Mutex::new(rx),
-                cnt: AtomicUsize::new(1),
-                size: self.pool_size,
-            }),
-        };
+    pub fn create(&mut self) -> Result<ThreadPool, io::Error> { unreachable!() 
 
-        for counter in 0..self.pool_size {
-            let state = pool.state.clone();
-            let after_start = self.after_start.clone();
-            let before_stop = self.before_stop.clone();
-            let mut thread_builder = thread::Builder::new();
-            if let Some(ref name_prefix) = self.name_prefix {
-                thread_builder = thread_builder.name(format!("{name_prefix}{counter}"));
-            }
-            if self.stack_size > 0 {
-                thread_builder = thread_builder.stack_size(self.stack_size);
-            }
-            thread_builder.spawn(move || state.work(counter, after_start, before_stop))?;
-        }
-        Ok(pool)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for ThreadPoolBuilder {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A task responsible for polling a future to completion.
@@ -309,48 +309,48 @@ struct WakeHandle {
 impl Task {
     /// Actually run the task (invoking `poll` on the future) on the current
     /// thread.
-    fn run(self) {
-        let Self { mut future, wake_handle, mut exec } = self;
-        let waker = waker_ref(&wake_handle);
-        let mut cx = Context::from_waker(&waker);
+    fn run(self) { unreachable!() 
 
-        // Safety: The ownership of this `Task` object is evidence that
-        // we are in the `POLLING`/`REPOLL` state for the mutex.
-        unsafe {
-            wake_handle.mutex.start_poll();
 
-            loop {
-                let res = future.poll_unpin(&mut cx);
-                match res {
-                    Poll::Pending => {}
-                    Poll::Ready(()) => return wake_handle.mutex.complete(),
-                }
-                let task = Self { future, wake_handle: wake_handle.clone(), exec };
-                match wake_handle.mutex.wait(task) {
-                    Ok(()) => return, // we've waited
-                    Err(task) => {
-                        // someone's notified us
-                        future = task.future;
-                        exec = task.exec;
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Task {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Task").field("contents", &"...").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl ArcWake for WakeHandle {
-    fn wake_by_ref(arc_self: &Arc<Self>) {
-        if let Ok(task) = arc_self.mutex.notify() {
-            arc_self.exec.state.send(Message::Run(task))
-        }
-    }
+    fn wake_by_ref(arc_self: &Arc<Self>) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

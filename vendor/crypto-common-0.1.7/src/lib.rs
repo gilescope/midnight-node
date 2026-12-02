@@ -44,9 +44,9 @@ pub trait BlockSizeUser {
     type BlockSize: ArrayLength<u8> + 'static;
 
     /// Return block size in bytes.
-    fn block_size() -> usize {
-        Self::BlockSize::USIZE
-    }
+    fn block_size() -> usize { unreachable!() 
+
+}
 }
 
 impl<T: BlockSizeUser> BlockSizeUser for &T {
@@ -82,9 +82,9 @@ pub trait KeySizeUser {
     type KeySize: ArrayLength<u8> + 'static;
 
     /// Return key size in bytes.
-    fn key_size() -> usize {
-        Self::KeySize::USIZE
-    }
+    fn key_size() -> usize { unreachable!() 
+
+}
 }
 
 /// Types which use initialization vector (nonce) for initialization.
@@ -95,9 +95,9 @@ pub trait IvSizeUser {
     type IvSize: ArrayLength<u8> + 'static;
 
     /// Return IV size in bytes.
-    fn iv_size() -> usize {
-        Self::IvSize::USIZE
-    }
+    fn iv_size() -> usize { unreachable!() 
+
+}
 }
 
 /// Types which use another type for initialization.
@@ -126,23 +126,23 @@ pub trait KeyInit: KeySizeUser + Sized {
     fn new(key: &Key<Self>) -> Self;
 
     /// Create new value from variable size key.
-    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> {
-        if key.len() != Self::KeySize::to_usize() {
-            Err(InvalidLength)
-        } else {
-            Ok(Self::new(Key::<Self>::from_slice(key)))
-        }
-    }
+    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+
+
+
+
+}
 
     /// Generate random key using the provided [`CryptoRng`].
     #[cfg(feature = "rand_core")]
     #[cfg_attr(docsrs, doc(cfg(feature = "rand_core")))]
     #[inline]
-    fn generate_key(mut rng: impl CryptoRng + RngCore) -> Key<Self> {
-        let mut key = Key::<Self>::default();
-        rng.fill_bytes(&mut key);
-        key
-    }
+    fn generate_key(mut rng: impl CryptoRng + RngCore) -> Key<Self> { unreachable!() 
+
+
+
+}
 }
 
 /// Types which can be initialized from key and initialization vector (nonce).
@@ -152,46 +152,46 @@ pub trait KeyIvInit: KeySizeUser + IvSizeUser + Sized {
 
     /// Create new value from variable length key and nonce.
     #[inline]
-    fn new_from_slices(key: &[u8], iv: &[u8]) -> Result<Self, InvalidLength> {
-        let key_len = Self::KeySize::USIZE;
-        let iv_len = Self::IvSize::USIZE;
-        if key.len() != key_len || iv.len() != iv_len {
-            Err(InvalidLength)
-        } else {
-            Ok(Self::new(
-                Key::<Self>::from_slice(key),
-                Iv::<Self>::from_slice(iv),
-            ))
-        }
-    }
+    fn new_from_slices(key: &[u8], iv: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generate random key using the provided [`CryptoRng`].
     #[cfg(feature = "rand_core")]
     #[cfg_attr(docsrs, doc(cfg(feature = "rand_core")))]
     #[inline]
-    fn generate_key(mut rng: impl CryptoRng + RngCore) -> Key<Self> {
-        let mut key = Key::<Self>::default();
-        rng.fill_bytes(&mut key);
-        key
-    }
+    fn generate_key(mut rng: impl CryptoRng + RngCore) -> Key<Self> { unreachable!() 
+
+
+
+}
 
     /// Generate random IV using the provided [`CryptoRng`].
     #[cfg(feature = "rand_core")]
     #[cfg_attr(docsrs, doc(cfg(feature = "rand_core")))]
     #[inline]
-    fn generate_iv(mut rng: impl CryptoRng + RngCore) -> Iv<Self> {
-        let mut iv = Iv::<Self>::default();
-        rng.fill_bytes(&mut iv);
-        iv
-    }
+    fn generate_iv(mut rng: impl CryptoRng + RngCore) -> Iv<Self> { unreachable!() 
+
+
+
+}
 
     /// Generate random key and nonce using the provided [`CryptoRng`].
     #[cfg(feature = "rand_core")]
     #[cfg_attr(docsrs, doc(cfg(feature = "rand_core")))]
     #[inline]
-    fn generate_key_iv(mut rng: impl CryptoRng + RngCore) -> (Key<Self>, Iv<Self>) {
-        (Self::generate_key(&mut rng), Self::generate_iv(&mut rng))
-    }
+    fn generate_key_iv(mut rng: impl CryptoRng + RngCore) -> (Key<Self>, Iv<Self>) { unreachable!() 
+
+}
 }
 
 /// Types which can be initialized from another type (usually block ciphers).
@@ -211,23 +211,23 @@ pub trait InnerIvInit: InnerUser + IvSizeUser + Sized {
     fn inner_iv_init(inner: Self::Inner, iv: &Iv<Self>) -> Self;
 
     /// Initialize value using `inner` and `iv` slice.
-    fn inner_iv_slice_init(inner: Self::Inner, iv: &[u8]) -> Result<Self, InvalidLength> {
-        if iv.len() != Self::IvSize::to_usize() {
-            Err(InvalidLength)
-        } else {
-            Ok(Self::inner_iv_init(inner, Iv::<Self>::from_slice(iv)))
-        }
-    }
+    fn inner_iv_slice_init(inner: Self::Inner, iv: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+
+
+
+
+}
 
     /// Generate random IV using the provided [`CryptoRng`].
     #[cfg(feature = "rand_core")]
     #[cfg_attr(docsrs, doc(cfg(feature = "rand_core")))]
     #[inline]
-    fn generate_iv(mut rng: impl CryptoRng + RngCore) -> Iv<Self> {
-        let mut iv = Iv::<Self>::default();
-        rng.fill_bytes(&mut iv);
-        iv
-    }
+    fn generate_iv(mut rng: impl CryptoRng + RngCore) -> Iv<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> KeySizeUser for T
@@ -244,14 +244,14 @@ where
     T::Inner: KeyInit,
 {
     #[inline]
-    fn new(key: &Key<Self>, iv: &Iv<Self>) -> Self {
-        Self::inner_iv_init(T::Inner::new(key), iv)
-    }
+    fn new(key: &Key<Self>, iv: &Iv<Self>) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn new_from_slices(key: &[u8], iv: &[u8]) -> Result<Self, InvalidLength> {
-        T::Inner::new_from_slice(key).and_then(|i| T::inner_iv_slice_init(i, iv))
-    }
+    fn new_from_slices(key: &[u8], iv: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+}
 }
 
 impl<T> KeyInit for T
@@ -260,16 +260,16 @@ where
     T::Inner: KeyInit,
 {
     #[inline]
-    fn new(key: &Key<Self>) -> Self {
-        Self::inner_init(T::Inner::new(key))
-    }
+    fn new(key: &Key<Self>) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> {
-        T::Inner::new_from_slice(key)
-            .map_err(|_| InvalidLength)
-            .map(Self::inner_init)
-    }
+    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+
+
+}
 }
 
 // Unfortunately this blanket impl is impossible without mutually

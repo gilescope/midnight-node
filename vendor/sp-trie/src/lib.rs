@@ -113,12 +113,12 @@ where
 		I: IntoIterator<Item = (A, B)>,
 		A: AsRef<[u8]> + Ord,
 		B: AsRef<[u8]>,
-	{
-		trie_root::unhashed_trie_no_extension::<H, TrieStream, _, _, _>(
-			input,
-			Self::MAX_INLINE_VALUE,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	fn encode_index(input: u32) -> Vec<u8> {
 		codec::Encode::encode(&codec::Compact(input))
@@ -155,12 +155,12 @@ where
 		I: IntoIterator<Item = (A, B)>,
 		A: AsRef<[u8]> + Ord,
 		B: AsRef<[u8]>,
-	{
-		trie_root::unhashed_trie_no_extension::<H, TrieStream, _, _, _>(
-			input,
-			Self::MAX_INLINE_VALUE,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	fn encode_index(input: u32) -> Vec<u8> {
 		codec::Encode::encode(&codec::Compact(input))
@@ -291,8 +291,8 @@ where
 	I: IntoIterator<Item = &'a K>,
 	K: 'a + AsRef<[u8]>,
 	DB: hash_db::HashDBRef<L::Hash, trie_db::DBValue>,
-{
-	generate_proof::<_, L, _, _>(db, &root, keys)
+{ unreachable!() 
+
 }
 
 /// Verify a set of key-value pairs against a trie root and a proof.
@@ -396,8 +396,8 @@ pub fn read_trie_value_with<
 	root: &TrieHash<L>,
 	key: &[u8],
 	query: Q,
-) -> Result<Option<Vec<u8>>, Box<TrieError<L>>> {
-	TrieDBBuilder::<L>::new(db, root).build().get_with(key, query)
+) -> Result<Option<Vec<u8>>, Box<TrieError<L>>> { unreachable!() 
+
 }
 
 /// Determine the empty trie root.
@@ -417,8 +417,8 @@ where
 	I: IntoIterator<Item = (A, B)>,
 	A: AsRef<[u8]> + Ord,
 	B: AsRef<[u8]>,
-{
-	L::trie_root(input)
+{ unreachable!() 
+
 }
 
 /// Determine a child trie root given a hash DB and delta values. H is the default hasher,
@@ -521,16 +521,16 @@ where
 	L: TrieConfiguration,
 	Q: Query<L::Hash, Item = DBValue>,
 	DB: hash_db::HashDBRef<L::Hash, trie_db::DBValue>,
-{
-	let mut root = TrieHash::<L>::default();
-	// root is fetched from DB, not writable by runtime, so it's always valid.
-	root.as_mut().copy_from_slice(root_slice);
+{ unreachable!() 
 
-	let db = KeySpacedDB::new(db, keyspace);
-	TrieDBBuilder::<L>::new(&db, &root)
-		.build()
-		.get_with(key, query)
-		.map(|x| x.map(|val| val.to_vec()))
+
+
+
+
+
+
+
+
 }
 
 /// `HashDB` implementation that append a encoded prefix (unique id bytes) in addition to the

@@ -1,5 +1,5 @@
 use std::{fmt, sync::Arc};
-use tower_layer::Layer;
+use tower_layer::{layer_fn, Layer};
 use tower_service::Service;
 
 use crate::util::BoxCloneSyncService;

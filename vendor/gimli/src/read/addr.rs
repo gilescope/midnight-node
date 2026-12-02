@@ -66,9 +66,9 @@ impl<R> Section<R> for DebugAddr<R> {
         SectionId::DebugAddr
     }
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugAddr<R> {

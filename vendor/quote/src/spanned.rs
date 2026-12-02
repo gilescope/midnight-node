@@ -14,9 +14,9 @@ impl Spanned for Span {
 }
 
 impl Spanned for DelimSpan {
-    fn __span(&self) -> Span {
-        self.join()
-    }
+    fn __span(&self) -> Span { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + ToTokens> Spanned for T {

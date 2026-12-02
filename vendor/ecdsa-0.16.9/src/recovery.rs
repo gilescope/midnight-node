@@ -103,9 +103,9 @@ impl RecoveryId {
             DecompressPoint<C> + FromEncodedPoint<C> + ToEncodedPoint<C> + VerifyPrimitive<C>,
         FieldBytesSize<C>: sec1::ModulusSize,
         SignatureSize<C>: ArrayLength<u8>,
-    {
-        Self::trial_recovery_from_digest(verifying_key, C::Digest::new_with_prefix(msg), signature)
-    }
+    { unreachable!() 
+
+}
 
     /// Given a public key, message digest, and signature, use trial recovery
     /// to determine if a suitable recovery ID exists, or return an error
@@ -122,9 +122,9 @@ impl RecoveryId {
             DecompressPoint<C> + FromEncodedPoint<C> + ToEncodedPoint<C> + VerifyPrimitive<C>,
         FieldBytesSize<C>: sec1::ModulusSize,
         SignatureSize<C>: ArrayLength<u8>,
-    {
-        Self::trial_recovery_from_prehash(verifying_key, &digest.finalize(), signature)
-    }
+    { unreachable!() 
+
+}
 
     /// Given a public key, message digest, and signature, use trial recovery
     /// to determine if a suitable recovery ID exists, or return an error
@@ -140,33 +140,33 @@ impl RecoveryId {
             DecompressPoint<C> + FromEncodedPoint<C> + ToEncodedPoint<C> + VerifyPrimitive<C>,
         FieldBytesSize<C>: sec1::ModulusSize,
         SignatureSize<C>: ArrayLength<u8>,
-    {
-        for id in 0..=Self::MAX {
-            let recovery_id = RecoveryId(id);
+    { unreachable!() 
 
-            if let Ok(vk) = VerifyingKey::recover_from_prehash(prehash, signature, recovery_id) {
-                if verifying_key == &vk {
-                    return Ok(recovery_id);
-                }
-            }
-        }
 
-        Err(Error::new())
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<u8> for RecoveryId {
     type Error = Error;
 
-    fn try_from(byte: u8) -> Result<Self> {
-        Self::from_byte(byte).ok_or_else(Error::new)
-    }
+    fn try_from(byte: u8) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl From<RecoveryId> for u8 {
-    fn from(id: RecoveryId) -> u8 {
-        id.0
-    }
+    fn from(id: RecoveryId) -> u8 { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "signing")]
@@ -177,28 +177,28 @@ where
     SignatureSize<C>: ArrayLength<u8>,
 {
     /// Sign the given message prehash, returning a signature and recovery ID.
-    pub fn sign_prehash_recoverable(&self, prehash: &[u8]) -> Result<(Signature<C>, RecoveryId)> {
-        let z = bits2field::<C>(prehash)?;
-        let (sig, recid) = self
-            .as_nonzero_scalar()
-            .try_sign_prehashed_rfc6979::<C::Digest>(&z, &[])?;
+    pub fn sign_prehash_recoverable(&self, prehash: &[u8]) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
 
-        Ok((sig, recid.ok_or_else(Error::new)?))
-    }
+
+
+
+
+
+}
 
     /// Sign the given message digest, returning a signature and recovery ID.
     pub fn sign_digest_recoverable<D>(&self, msg_digest: D) -> Result<(Signature<C>, RecoveryId)>
     where
         D: Digest,
-    {
-        self.sign_prehash_recoverable(&msg_digest.finalize())
-    }
+    { unreachable!() 
+
+}
 
     /// Sign the given message, hashing it with the curve's default digest
     /// function, and returning a signature and recovery ID.
-    pub fn sign_recoverable(&self, msg: &[u8]) -> Result<(Signature<C>, RecoveryId)> {
-        self.sign_digest_recoverable(C::Digest::new_with_prefix(msg))
-    }
+    pub fn sign_recoverable(&self, msg: &[u8]) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "signing")]
@@ -209,9 +209,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn try_sign_digest(&self, msg_digest: D) -> Result<(Signature<C>, RecoveryId)> {
-        self.sign_digest_recoverable(msg_digest)
-    }
+    fn try_sign_digest(&self, msg_digest: D) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "signing")]
@@ -221,9 +221,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn sign_prehash(&self, prehash: &[u8]) -> Result<(Signature<C>, RecoveryId)> {
-        self.sign_prehash_recoverable(prehash)
-    }
+    fn sign_prehash(&self, prehash: &[u8]) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "signing")]
@@ -233,9 +233,9 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    fn try_sign(&self, msg: &[u8]) -> Result<(Signature<C>, RecoveryId)> {
-        self.sign_recoverable(msg)
-    }
+    fn try_sign(&self, msg: &[u8]) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "verifying")]
@@ -258,9 +258,9 @@ where
     ) -> Result<Self>
     where
         C: DigestPrimitive,
-    {
-        Self::recover_from_digest(C::Digest::new_with_prefix(msg), signature, recovery_id)
-    }
+    { unreachable!() 
+
+}
 
     /// Recover a [`VerifyingKey`] from the given message [`Digest`],
     /// signature, and [`RecoveryId`].
@@ -271,9 +271,9 @@ where
     ) -> Result<Self>
     where
         D: Digest,
-    {
-        Self::recover_from_prehash(&msg_digest.finalize(), signature, recovery_id)
-    }
+    { unreachable!() 
+
+}
 
     /// Recover a [`VerifyingKey`] from the given `prehash` of a message, the
     /// signature over that prehashed message, and a [`RecoveryId`].
@@ -282,38 +282,38 @@ where
         prehash: &[u8],
         signature: &Signature<C>,
         recovery_id: RecoveryId,
-    ) -> Result<Self> {
-        let (r, s) = signature.split_scalars();
-        let z = <Scalar<C> as Reduce<C::Uint>>::reduce_bytes(&bits2field::<C>(prehash)?);
+    ) -> Result<Self> { unreachable!() 
 
-        let mut r_bytes = r.to_repr();
-        if recovery_id.is_x_reduced() {
-            match Option::<C::Uint>::from(
-                C::Uint::decode_field_bytes(&r_bytes).checked_add(&C::ORDER),
-            ) {
-                Some(restored) => r_bytes = restored.encode_field_bytes(),
-                // No reduction should happen here if r was reduced
-                None => return Err(Error::new()),
-            };
-        }
-        let R = AffinePoint::<C>::decompress(&r_bytes, u8::from(recovery_id.is_y_odd()).into());
 
-        if R.is_none().into() {
-            return Err(Error::new());
-        }
 
-        let R = ProjectivePoint::<C>::from(R.unwrap());
-        let r_inv = *r.invert();
-        let u1 = -(r_inv * z);
-        let u2 = r_inv * *s;
-        let pk = ProjectivePoint::<C>::lincomb(&ProjectivePoint::<C>::generator(), &u1, &R, &u2);
-        let vk = Self::from_affine(pk.into())?;
 
-        // Ensure signature verifies with the recovered key
-        vk.verify_prehash(prehash, signature)?;
 
-        Ok(vk)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

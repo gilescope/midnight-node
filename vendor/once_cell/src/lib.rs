@@ -431,48 +431,48 @@ pub mod unsync {
     impl<T: UnwindSafe> UnwindSafe for OnceCell<T> {}
 
     impl<T> Default for OnceCell<T> {
-        fn default() -> Self {
-            Self::new()
-        }
+        fn default() -> Self { unreachable!() 
+
+}
     }
 
     impl<T: fmt::Debug> fmt::Debug for OnceCell<T> {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            match self.get() {
-                Some(v) => f.debug_tuple("OnceCell").field(v).finish(),
-                None => f.write_str("OnceCell(Uninit)"),
-            }
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T: Clone> Clone for OnceCell<T> {
-        fn clone(&self) -> OnceCell<T> {
-            match self.get() {
-                Some(value) => OnceCell::with_value(value.clone()),
-                None => OnceCell::new(),
-            }
-        }
+        fn clone(&self) -> OnceCell<T> { unreachable!() 
 
-        fn clone_from(&mut self, source: &Self) {
-            match (self.get_mut(), source.get()) {
-                (Some(this), Some(source)) => this.clone_from(source),
-                _ => *self = source.clone(),
-            }
-        }
+
+
+
+}
+
+        fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T: PartialEq> PartialEq for OnceCell<T> {
-        fn eq(&self, other: &Self) -> bool {
-            self.get() == other.get()
-        }
+        fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
     }
 
     impl<T: Eq> Eq for OnceCell<T> {}
 
     impl<T> From<T> for OnceCell<T> {
-        fn from(value: T) -> Self {
-            OnceCell::with_value(value)
-        }
+        fn from(value: T) -> Self { unreachable!() 
+
+}
     }
 
     impl<T> OnceCell<T> {
@@ -490,13 +490,13 @@ pub mod unsync {
         ///
         /// Returns `None` if the cell is empty.
         #[inline]
-        pub fn get(&self) -> Option<&T> {
-            // Safe due to `inner`'s invariant of being written to at most once.
-            // Had multiple writes to `inner` been allowed, a reference to the
-            // value we return now would become dangling by a write of a
-            // different value later.
-            unsafe { &*self.inner.get() }.as_ref()
-        }
+        pub fn get(&self) -> Option<&T> { unreachable!() 
+
+
+
+
+
+}
 
         /// Gets a mutable reference to the underlying value.
         ///
@@ -515,10 +515,10 @@ pub mod unsync {
         /// assert_eq!(cell.get(), Some(&93));
         /// ```
         #[inline]
-        pub fn get_mut(&mut self) -> Option<&mut T> {
-            // Safe because we have unique access
-            unsafe { &mut *self.inner.get() }.as_mut()
-        }
+        pub fn get_mut(&mut self) -> Option<&mut T> { unreachable!() 
+
+
+}
 
         /// Sets the contents of this cell to `value`.
         ///
@@ -537,12 +537,12 @@ pub mod unsync {
         ///
         /// assert!(cell.get().is_some());
         /// ```
-        pub fn set(&self, value: T) -> Result<(), T> {
-            match self.try_insert(value) {
-                Ok(_) => Ok(()),
-                Err((_, value)) => Err(value),
-            }
-        }
+        pub fn set(&self, value: T) -> Result<(), T> { unreachable!() 
+
+
+
+
+}
 
         /// Like [`set`](Self::set), but also returns a reference to the final cell value.
         ///
@@ -558,19 +558,19 @@ pub mod unsync {
         ///
         /// assert!(cell.get().is_some());
         /// ```
-        pub fn try_insert(&self, value: T) -> Result<&T, (&T, T)> {
-            if let Some(old) = self.get() {
-                return Err((old, value));
-            }
+        pub fn try_insert(&self, value: T) -> Result<&T, (&T, T)> { unreachable!() 
 
-            let slot = unsafe { &mut *self.inner.get() };
-            // This is the only place where we set the slot, no races
-            // due to reentrancy/concurrency are possible, and we've
-            // checked that slot is currently `None`, so this write
-            // maintains the `inner`'s invariant.
-            *slot = Some(value);
-            Ok(unsafe { slot.as_ref().unwrap_unchecked() })
-        }
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Gets the contents of the cell, initializing it with `f`
         /// if the cell was empty.
@@ -596,13 +596,13 @@ pub mod unsync {
         pub fn get_or_init<F>(&self, f: F) -> &T
         where
             F: FnOnce() -> T,
-        {
-            enum Void {}
-            match self.get_or_try_init(|| Ok::<T, Void>(f())) {
-                Ok(val) => val,
-                Err(void) => match void {},
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+}
 
         /// Gets the contents of the cell, initializing it with `f` if
         /// the cell was empty. If the cell was empty and `f` failed, an
@@ -632,18 +632,18 @@ pub mod unsync {
         pub fn get_or_try_init<F, E>(&self, f: F) -> Result<&T, E>
         where
             F: FnOnce() -> Result<T, E>,
-        {
-            if let Some(val) = self.get() {
-                return Ok(val);
-            }
-            let val = f()?;
-            // Note that *some* forms of reentrant initialization might lead to
-            // UB (see `reentrant_init` test). I believe that just removing this
-            // `assert`, while keeping `set/get` would be sound, but it seems
-            // better to panic, rather than to silently use an old value.
-            assert!(self.set(val).is_ok(), "reentrant init");
-            Ok(unsafe { self.get().unwrap_unchecked() })
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Takes the value out of this `OnceCell`, moving it back to an uninitialized state.
         ///
@@ -674,9 +674,9 @@ pub mod unsync {
         /// cell.set(92).unwrap();
         /// cell = OnceCell::new();
         /// ```
-        pub fn take(&mut self) -> Option<T> {
-            mem::take(self).into_inner()
-        }
+        pub fn take(&mut self) -> Option<T> { unreachable!() 
+
+}
 
         /// Consumes the `OnceCell`, returning the wrapped value.
         ///
@@ -694,11 +694,11 @@ pub mod unsync {
         /// cell.set("hello".to_string()).unwrap();
         /// assert_eq!(cell.into_inner(), Some("hello".to_string()));
         /// ```
-        pub fn into_inner(self) -> Option<T> {
-            // Because `into_inner` takes `self` by value, the compiler statically verifies
-            // that it is not currently borrowed. So it is safe to move out `Option<T>`.
-            self.inner.into_inner()
-        }
+        pub fn into_inner(self) -> Option<T> { unreachable!() 
+
+
+
+}
     }
 
     /// A value which is initialized on the first access.
@@ -729,9 +729,9 @@ pub mod unsync {
     impl<T, F: RefUnwindSafe> RefUnwindSafe for Lazy<T, F> where OnceCell<T>: RefUnwindSafe {}
 
     impl<T: fmt::Debug, F> fmt::Debug for Lazy<T, F> {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            f.debug_struct("Lazy").field("cell", &self.cell).field("init", &"..").finish()
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl<T, F> Lazy<T, F> {
@@ -756,13 +756,13 @@ pub mod unsync {
         /// Consumes this `Lazy` returning the stored value.
         ///
         /// Returns `Ok(value)` if `Lazy` is initialized and `Err(f)` otherwise.
-        pub fn into_value(this: Lazy<T, F>) -> Result<T, F> {
-            let cell = this.cell;
-            let init = this.init;
-            cell.into_inner().ok_or_else(|| {
-                init.take().unwrap_or_else(|| panic!("Lazy instance has previously been poisoned"))
-            })
-        }
+        pub fn into_value(this: Lazy<T, F>) -> Result<T, F> { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<T, F: FnOnce() -> T> Lazy<T, F> {
@@ -780,12 +780,12 @@ pub mod unsync {
         /// assert_eq!(Lazy::force(&lazy), &92);
         /// assert_eq!(&*lazy, &92);
         /// ```
-        pub fn force(this: &Lazy<T, F>) -> &T {
-            this.cell.get_or_init(|| match this.init.take() {
-                Some(f) => f(),
-                None => panic!("Lazy instance has previously been poisoned"),
-            })
-        }
+        pub fn force(this: &Lazy<T, F>) -> &T { unreachable!() 
+
+
+
+
+}
 
         /// Forces the evaluation of this lazy value and returns a mutable reference to
         /// the result.
@@ -801,16 +801,16 @@ pub mod unsync {
         /// assert_eq!(Lazy::force_mut(&mut lazy), &92);
         /// assert_eq!(*lazy, 92);
         /// ```
-        pub fn force_mut(this: &mut Lazy<T, F>) -> &mut T {
-            if this.cell.get_mut().is_none() {
-                let value = match this.init.get_mut().take() {
-                    Some(f) => f(),
-                    None => panic!("Lazy instance has previously been poisoned"),
-                };
-                this.cell = OnceCell::with_value(value);
-            }
-            this.cell.get_mut().unwrap_or_else(|| unreachable!())
-        }
+        pub fn force_mut(this: &mut Lazy<T, F>) -> &mut T { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
         /// Gets the reference to the result of this lazy value if
         /// it was initialized, otherwise returns `None`.
@@ -825,9 +825,9 @@ pub mod unsync {
         /// assert_eq!(&*lazy, &92);
         /// assert_eq!(Lazy::get(&lazy), Some(&92));
         /// ```
-        pub fn get(this: &Lazy<T, F>) -> Option<&T> {
-            this.cell.get()
-        }
+        pub fn get(this: &Lazy<T, F>) -> Option<&T> { unreachable!() 
+
+}
 
         /// Gets the mutable reference to the result of this lazy value if
         /// it was initialized, otherwise returns `None`.
@@ -842,29 +842,29 @@ pub mod unsync {
         /// assert_eq!(*lazy, 92);
         /// assert_eq!(Lazy::get_mut(&mut lazy), Some(&mut 92));
         /// ```
-        pub fn get_mut(this: &mut Lazy<T, F>) -> Option<&mut T> {
-            this.cell.get_mut()
-        }
+        pub fn get_mut(this: &mut Lazy<T, F>) -> Option<&mut T> { unreachable!() 
+
+}
     }
 
     impl<T, F: FnOnce() -> T> Deref for Lazy<T, F> {
         type Target = T;
-        fn deref(&self) -> &T {
-            Lazy::force(self)
-        }
+        fn deref(&self) -> &T { unreachable!() 
+
+}
     }
 
     impl<T, F: FnOnce() -> T> DerefMut for Lazy<T, F> {
-        fn deref_mut(&mut self) -> &mut T {
-            Lazy::force_mut(self)
-        }
+        fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
     }
 
     impl<T: Default> Default for Lazy<T> {
         /// Creates a new lazy value using `Default` as the initializing function.
-        fn default() -> Lazy<T> {
-            Lazy::new(T::default)
-        }
+        fn default() -> Lazy<T> { unreachable!() 
+
+}
     }
 }
 
@@ -911,46 +911,46 @@ pub mod sync {
     pub struct OnceCell<T>(Imp<T>);
 
     impl<T> Default for OnceCell<T> {
-        fn default() -> OnceCell<T> {
-            OnceCell::new()
-        }
+        fn default() -> OnceCell<T> { unreachable!() 
+
+}
     }
 
     impl<T: fmt::Debug> fmt::Debug for OnceCell<T> {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            match self.get() {
-                Some(v) => f.debug_tuple("OnceCell").field(v).finish(),
-                None => f.write_str("OnceCell(Uninit)"),
-            }
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T: Clone> Clone for OnceCell<T> {
-        fn clone(&self) -> OnceCell<T> {
-            match self.get() {
-                Some(value) => Self::with_value(value.clone()),
-                None => Self::new(),
-            }
-        }
+        fn clone(&self) -> OnceCell<T> { unreachable!() 
 
-        fn clone_from(&mut self, source: &Self) {
-            match (self.get_mut(), source.get()) {
-                (Some(this), Some(source)) => this.clone_from(source),
-                _ => *self = source.clone(),
-            }
-        }
+
+
+
+}
+
+        fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T> From<T> for OnceCell<T> {
-        fn from(value: T) -> Self {
-            Self::with_value(value)
-        }
+        fn from(value: T) -> Self { unreachable!() 
+
+}
     }
 
     impl<T: PartialEq> PartialEq for OnceCell<T> {
-        fn eq(&self, other: &OnceCell<T>) -> bool {
-            self.get() == other.get()
-        }
+        fn eq(&self, other: &OnceCell<T>) -> bool { unreachable!() 
+
+}
     }
 
     impl<T: Eq> Eq for OnceCell<T> {}
@@ -1000,15 +1000,15 @@ pub mod sync {
         /// t.join().unwrap();
         /// ```
         #[cfg(feature = "std")]
-        pub fn wait(&self) -> &T {
-            if !self.0.is_initialized() {
-                self.0.wait()
-            }
-            debug_assert!(self.0.is_initialized());
-            // Safe b/c of the wait call above and the fact that we didn't
-            // relinquish our borrow.
-            unsafe { self.get_unchecked() }
-        }
+        pub fn wait(&self) -> &T { unreachable!() 
+
+
+
+
+
+
+
+}
 
         /// Gets the mutable reference to the underlying value.
         ///
@@ -1026,9 +1026,9 @@ pub mod sync {
         /// cell = OnceCell::new();
         /// ```
         #[inline]
-        pub fn get_mut(&mut self) -> Option<&mut T> {
-            self.0.get_mut()
-        }
+        pub fn get_mut(&mut self) -> Option<&mut T> { unreachable!() 
+
+}
 
         /// Get the reference to the underlying value, without checking if the
         /// cell is initialized.
@@ -1065,12 +1065,12 @@ pub mod sync {
         ///     assert_eq!(CELL.get(), Some(&92));
         /// }
         /// ```
-        pub fn set(&self, value: T) -> Result<(), T> {
-            match self.try_insert(value) {
-                Ok(_) => Ok(()),
-                Err((_, value)) => Err(value),
-            }
-        }
+        pub fn set(&self, value: T) -> Result<(), T> { unreachable!() 
+
+
+
+
+}
 
         /// Like [`set`](Self::set), but also returns a reference to the final cell value.
         ///
@@ -1087,14 +1087,14 @@ pub mod sync {
         ///
         /// assert!(cell.get().is_some());
         /// ```
-        pub fn try_insert(&self, value: T) -> Result<&T, (&T, T)> {
-            let mut value = Some(value);
-            let res = self.get_or_init(|| unsafe { value.take().unwrap_unchecked() });
-            match value {
-                None => Ok(res),
-                Some(value) => Err((res, value)),
-            }
-        }
+        pub fn try_insert(&self, value: T) -> Result<&T, (&T, T)> { unreachable!() 
+
+
+
+
+
+
+}
 
         /// Gets the contents of the cell, initializing it with `f` if the cell
         /// was empty.
@@ -1204,9 +1204,9 @@ pub mod sync {
         /// cell.set(92).unwrap();
         /// cell = OnceCell::new();
         /// ```
-        pub fn take(&mut self) -> Option<T> {
-            mem::take(self).into_inner()
-        }
+        pub fn take(&mut self) -> Option<T> { unreachable!() 
+
+}
 
         /// Consumes the `OnceCell`, returning the wrapped value. Returns
         /// `None` if the cell was empty.
@@ -1224,9 +1224,9 @@ pub mod sync {
         /// assert_eq!(cell.into_inner(), Some("hello".to_string()));
         /// ```
         #[inline]
-        pub fn into_inner(self) -> Option<T> {
-            self.0.into_inner()
-        }
+        pub fn into_inner(self) -> Option<T> { unreachable!() 
+
+}
     }
 
     /// A value which is initialized on the first access.
@@ -1268,9 +1268,9 @@ pub mod sync {
     }
 
     impl<T: fmt::Debug, F> fmt::Debug for Lazy<T, F> {
-        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            f.debug_struct("Lazy").field("cell", &self.cell).field("init", &"..").finish()
-        }
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 
     // We never create a `&F` from a `&Lazy<T, F>` so it is fine to not impl
@@ -1292,13 +1292,13 @@ pub mod sync {
         /// Consumes this `Lazy` returning the stored value.
         ///
         /// Returns `Ok(value)` if `Lazy` is initialized and `Err(f)` otherwise.
-        pub fn into_value(this: Lazy<T, F>) -> Result<T, F> {
-            let cell = this.cell;
-            let init = this.init;
-            cell.into_inner().ok_or_else(|| {
-                init.take().unwrap_or_else(|| panic!("Lazy instance has previously been poisoned"))
-            })
-        }
+        pub fn into_value(this: Lazy<T, F>) -> Result<T, F> { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<T, F: FnOnce() -> T> Lazy<T, F> {
@@ -1334,16 +1334,16 @@ pub mod sync {
         ///
         /// assert_eq!(Lazy::force_mut(&mut lazy), &mut 92);
         /// ```
-        pub fn force_mut(this: &mut Lazy<T, F>) -> &mut T {
-            if this.cell.get_mut().is_none() {
-                let value = match this.init.get_mut().take() {
-                    Some(f) => f(),
-                    None => panic!("Lazy instance has previously been poisoned"),
-                };
-                this.cell = OnceCell::with_value(value);
-            }
-            this.cell.get_mut().unwrap_or_else(|| unreachable!())
-        }
+        pub fn force_mut(this: &mut Lazy<T, F>) -> &mut T { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
         /// Gets the reference to the result of this lazy value if
         /// it was initialized, otherwise returns `None`.
@@ -1358,9 +1358,9 @@ pub mod sync {
         /// assert_eq!(&*lazy, &92);
         /// assert_eq!(Lazy::get(&lazy), Some(&92));
         /// ```
-        pub fn get(this: &Lazy<T, F>) -> Option<&T> {
-            this.cell.get()
-        }
+        pub fn get(this: &Lazy<T, F>) -> Option<&T> { unreachable!() 
+
+}
 
         /// Gets the reference to the result of this lazy value if
         /// it was initialized, otherwise returns `None`.
@@ -1375,9 +1375,9 @@ pub mod sync {
         /// assert_eq!(&*lazy, &92);
         /// assert_eq!(Lazy::get_mut(&mut lazy), Some(&mut 92));
         /// ```
-        pub fn get_mut(this: &mut Lazy<T, F>) -> Option<&mut T> {
-            this.cell.get_mut()
-        }
+        pub fn get_mut(this: &mut Lazy<T, F>) -> Option<&mut T> { unreachable!() 
+
+}
     }
 
     impl<T, F: FnOnce() -> T> Deref for Lazy<T, F> {
@@ -1388,16 +1388,16 @@ pub mod sync {
     }
 
     impl<T, F: FnOnce() -> T> DerefMut for Lazy<T, F> {
-        fn deref_mut(&mut self) -> &mut T {
-            Lazy::force_mut(self)
-        }
+        fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
     }
 
     impl<T: Default> Default for Lazy<T> {
         /// Creates a new lazy value using `Default` as the initializing function.
-        fn default() -> Lazy<T> {
-            Lazy::new(T::default)
-        }
+        fn default() -> Lazy<T> { unreachable!() 
+
+}
     }
 
     /// ```compile_fail

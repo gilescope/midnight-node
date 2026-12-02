@@ -44,13 +44,13 @@ pub trait EnsureOrigin<OuterOrigin> {
 	fn ensure_origin_or_root(o: OuterOrigin) -> Result<Option<Self::Success>, BadOrigin>
 	where
 		OuterOrigin: OriginTrait,
-	{
-		if o.caller().is_root() {
-			return Ok(None);
-		} else {
-			Self::ensure_origin(o).map(Some)
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 
 	/// Perform the origin check.
 	fn try_origin(o: OuterOrigin) -> Result<Self::Success, OuterOrigin>;
@@ -60,13 +60,13 @@ pub trait EnsureOrigin<OuterOrigin> {
 	fn try_origin_or_root(o: OuterOrigin) -> Result<Option<Self::Success>, OuterOrigin>
 	where
 		OuterOrigin: OriginTrait,
-	{
-		if o.caller().is_root() {
-			return Ok(None);
-		} else {
-			Self::try_origin(o).map(Some)
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 
 	/// Attempt to get an outer origin capable of passing `try_origin` check. May return `Err` if it
 	/// is impossible.
@@ -138,26 +138,26 @@ where
 {
 	type Success = ();
 
-	fn try_origin(o: OuterOrigin) -> Result<Self::Success, OuterOrigin> {
-		let expected_origin = Origin::get();
+	fn try_origin(o: OuterOrigin) -> Result<Self::Success, OuterOrigin> { unreachable!() 
 
-		// If this is the expected origin, it has the same privilege.
-		if o == expected_origin {
-			return Ok(());
-		}
 
-		let cmp = PrivilegeCmp::cmp_privilege(&o, &expected_origin);
 
-		match cmp {
-			Some(Ordering::Equal) | Some(Ordering::Greater) => Ok(()),
-			None | Some(Ordering::Less) => Err(o),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<OuterOrigin, ()> {
-		Ok(Origin::get())
-	}
+	fn try_successful_origin() -> Result<OuterOrigin, ()> { unreachable!() 
+
+}
 }
 
 /// Some sort of check on the origin is performed by this object.
@@ -166,9 +166,9 @@ pub trait EnsureOriginWithArg<OuterOrigin, Argument> {
 	type Success;
 
 	/// Perform the origin check.
-	fn ensure_origin(o: OuterOrigin, a: &Argument) -> Result<Self::Success, BadOrigin> {
-		Self::try_origin(o, a).map_err(|_| BadOrigin)
-	}
+	fn ensure_origin(o: OuterOrigin, a: &Argument) -> Result<Self::Success, BadOrigin> { unreachable!() 
+
+}
 
 	/// Perform the origin check, returning the origin value if unsuccessful. This allows chaining.
 	fn try_origin(o: OuterOrigin, a: &Argument) -> Result<Self::Success, OuterOrigin>;
@@ -227,9 +227,9 @@ impl<OO, Success> EnsureOrigin<OO> for NeverEnsureOrigin<Success> {
 		Err(o)
 	}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<OO, ()> {
-		Err(())
-	}
+	fn try_successful_origin() -> Result<OO, ()> { unreachable!() 
+
+}
 }
 impl_ensure_origin_with_arg_ignoring_arg! {
 	impl<{ OO, Success, A }>
@@ -245,22 +245,22 @@ impl<OuterOrigin, Argument, EO: EnsureOrigin<OuterOrigin>>
 	type Success = EO::Success;
 
 	/// Perform the origin check.
-	fn ensure_origin(o: OuterOrigin, _: &Argument) -> Result<Self::Success, BadOrigin> {
-		EO::ensure_origin(o)
-	}
+	fn ensure_origin(o: OuterOrigin, _: &Argument) -> Result<Self::Success, BadOrigin> { unreachable!() 
+
+}
 
 	/// Perform the origin check, returning the origin value if unsuccessful. This allows chaining.
-	fn try_origin(o: OuterOrigin, _: &Argument) -> Result<Self::Success, OuterOrigin> {
-		EO::try_origin(o)
-	}
+	fn try_origin(o: OuterOrigin, _: &Argument) -> Result<Self::Success, OuterOrigin> { unreachable!() 
+
+}
 
 	/// Returns an outer origin capable of passing `try_origin` check.
 	///
 	/// ** Should be used for benchmarking only!!! **
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(_: &Argument) -> Result<OuterOrigin, ()> {
-		EO::try_successful_origin()
-	}
+	fn try_successful_origin(_: &Argument) -> Result<OuterOrigin, ()> { unreachable!() 
+
+}
 }
 
 /// A derivative `EnsureOrigin` implementation. It mutates the `Success` result of an `Original`
@@ -270,25 +270,25 @@ impl<O, Original: EnsureOrigin<O>, Mutator: Morph<Original::Success>> EnsureOrig
 	for MapSuccess<Original, Mutator>
 {
 	type Success = Mutator::Outcome;
-	fn try_origin(o: O) -> Result<Mutator::Outcome, O> {
-		Ok(Mutator::morph(Original::try_origin(o)?))
-	}
+	fn try_origin(o: O) -> Result<Mutator::Outcome, O> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Original::try_successful_origin()
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 impl<O, Original: EnsureOriginWithArg<O, A>, Mutator: Morph<Original::Success>, A>
 	EnsureOriginWithArg<O, A> for MapSuccess<Original, Mutator>
 {
 	type Success = Mutator::Outcome;
-	fn try_origin(o: O, a: &A) -> Result<Mutator::Outcome, O> {
-		Ok(Mutator::morph(Original::try_origin(o, a)?))
-	}
+	fn try_origin(o: O, a: &A) -> Result<Mutator::Outcome, O> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(a: &A) -> Result<O, ()> {
-		Original::try_successful_origin(a)
-	}
+	fn try_successful_origin(a: &A) -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 /// A derivative `EnsureOrigin` implementation. It mutates the `Success` result of an `Original`
@@ -302,27 +302,27 @@ impl<O: Clone, Original: EnsureOrigin<O>, Mutator: TryMorph<Original::Success>> 
 	for TryMapSuccess<Original, Mutator>
 {
 	type Success = Mutator::Outcome;
-	fn try_origin(o: O) -> Result<Mutator::Outcome, O> {
-		let orig = o.clone();
-		Mutator::try_morph(Original::try_origin(o)?).map_err(|()| orig)
-	}
+	fn try_origin(o: O) -> Result<Mutator::Outcome, O> { unreachable!() 
+
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Original::try_successful_origin()
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 impl<O: Clone, Original: EnsureOriginWithArg<O, A>, Mutator: TryMorph<Original::Success>, A>
 	EnsureOriginWithArg<O, A> for TryMapSuccess<Original, Mutator>
 {
 	type Success = Mutator::Outcome;
-	fn try_origin(o: O, a: &A) -> Result<Mutator::Outcome, O> {
-		let orig = o.clone();
-		Mutator::try_morph(Original::try_origin(o, a)?).map_err(|()| orig)
-	}
+	fn try_origin(o: O, a: &A) -> Result<Mutator::Outcome, O> { unreachable!() 
+
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(a: &A) -> Result<O, ()> {
-		Original::try_successful_origin(a)
-	}
+	fn try_successful_origin(a: &A) -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 pub struct TryWithMorphedArg<O, A, Morph, Inner, Success>(
@@ -337,16 +337,16 @@ impl<
 	> EnsureOriginWithArg<O, A> for TryWithMorphedArg<O, A, Morph, Inner, Success>
 {
 	type Success = Success;
-	fn try_origin(o: O, a: &A) -> Result<Success, O> {
-		match Morph::try_morph(a) {
-			Ok(x) => Inner::try_origin(o, &x),
-			_ => return Err(o),
-		}
-	}
+	fn try_origin(o: O, a: &A) -> Result<Success, O> { unreachable!() 
+
+
+
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(a: &A) -> Result<O, ()> {
-		Inner::try_successful_origin(&Morph::try_morph(a).map_err(|_| ())?)
-	}
+	fn try_successful_origin(a: &A) -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 /// "OR gate" implementation of `EnsureOrigin` allowing for different `Success` types for `L`
@@ -360,15 +360,15 @@ impl<OuterOrigin, L: EnsureOrigin<OuterOrigin>, R: EnsureOrigin<OuterOrigin>>
 	EnsureOrigin<OuterOrigin> for EitherOfDiverse<L, R>
 {
 	type Success = Either<L::Success, R::Success>;
-	fn try_origin(o: OuterOrigin) -> Result<Self::Success, OuterOrigin> {
-		L::try_origin(o)
-			.map_or_else(|o| R::try_origin(o).map(Either::Right), |o| Ok(Either::Left(o)))
-	}
+	fn try_origin(o: OuterOrigin) -> Result<Self::Success, OuterOrigin> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<OuterOrigin, ()> {
-		L::try_successful_origin().or_else(|()| R::try_successful_origin())
-	}
+	fn try_successful_origin() -> Result<OuterOrigin, ()> { unreachable!() 
+
+}
 }
 impl<
 		OuterOrigin,
@@ -378,15 +378,15 @@ impl<
 	> EnsureOriginWithArg<OuterOrigin, Argument> for EitherOfDiverse<L, R>
 {
 	type Success = Either<L::Success, R::Success>;
-	fn try_origin(o: OuterOrigin, a: &Argument) -> Result<Self::Success, OuterOrigin> {
-		L::try_origin(o, a)
-			.map_or_else(|o| R::try_origin(o, a).map(Either::Right), |o| Ok(Either::Left(o)))
-	}
+	fn try_origin(o: OuterOrigin, a: &Argument) -> Result<Self::Success, OuterOrigin> { unreachable!() 
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(a: &Argument) -> Result<OuterOrigin, ()> {
-		L::try_successful_origin(a).or_else(|()| R::try_successful_origin(a))
-	}
+	fn try_successful_origin(a: &Argument) -> Result<OuterOrigin, ()> { unreachable!() 
+
+}
 }
 
 /// "OR gate" implementation of `EnsureOrigin` allowing for different `Success` types for `L`
@@ -408,14 +408,14 @@ impl<
 	> EnsureOrigin<OuterOrigin> for EitherOf<L, R>
 {
 	type Success = L::Success;
-	fn try_origin(o: OuterOrigin) -> Result<Self::Success, OuterOrigin> {
-		L::try_origin(o).or_else(|o| R::try_origin(o))
-	}
+	fn try_origin(o: OuterOrigin) -> Result<Self::Success, OuterOrigin> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<OuterOrigin, ()> {
-		L::try_successful_origin().or_else(|()| R::try_successful_origin())
-	}
+	fn try_successful_origin() -> Result<OuterOrigin, ()> { unreachable!() 
+
+}
 }
 impl<
 		OuterOrigin,
@@ -425,14 +425,14 @@ impl<
 	> EnsureOriginWithArg<OuterOrigin, Argument> for EitherOf<L, R>
 {
 	type Success = L::Success;
-	fn try_origin(o: OuterOrigin, a: &Argument) -> Result<Self::Success, OuterOrigin> {
-		L::try_origin(o, a).or_else(|o| R::try_origin(o, a))
-	}
+	fn try_origin(o: OuterOrigin, a: &Argument) -> Result<Self::Success, OuterOrigin> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin(a: &Argument) -> Result<OuterOrigin, ()> {
-		L::try_successful_origin(a).or_else(|()| R::try_successful_origin(a))
-	}
+	fn try_successful_origin(a: &Argument) -> Result<OuterOrigin, ()> { unreachable!() 
+
+}
 }
 
 /// Type that can be dispatched with an origin but without checking the origin filter.
@@ -459,19 +459,19 @@ pub trait CallerTrait<AccountId>: Parameter + Member + From<RawOrigin<AccountId>
 	fn as_system_ref(&self) -> Option<&RawOrigin<AccountId>>;
 
 	/// Extract the signer from it if a system `Signed` origin, `None` otherwise.
-	fn as_signed(&self) -> Option<&AccountId> {
-		self.as_system_ref().and_then(RawOrigin::as_signed)
-	}
+	fn as_signed(&self) -> Option<&AccountId> { unreachable!() 
+
+}
 
 	/// Returns `true` if `self` is a system `Root` origin, `None` otherwise.
-	fn is_root(&self) -> bool {
-		self.as_system_ref().map_or(false, RawOrigin::is_root)
-	}
+	fn is_root(&self) -> bool { unreachable!() 
+
+}
 
 	/// Returns `true` if `self` is a system `None` origin, `None` otherwise.
-	fn is_none(&self) -> bool {
-		self.as_system_ref().map_or(false, RawOrigin::is_none)
-	}
+	fn is_none(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Methods available on `frame_system::Config::RuntimeOrigin`.
@@ -498,9 +498,9 @@ pub trait OriginTrait: Sized {
 	fn set_caller(&mut self, caller: Self::PalletsOrigin);
 
 	/// Replace the caller with caller from the other origin
-	fn set_caller_from_signed(&mut self, caller_account: Self::AccountId) {
-		self.set_caller(Self::PalletsOrigin::from(RawOrigin::Signed(caller_account)))
-	}
+	fn set_caller_from_signed(&mut self, caller_account: Self::AccountId) { unreachable!() 
+
+}
 
 	/// Filter the call if caller is not root, if false is returned then the call must be filtered
 	/// out.
@@ -531,20 +531,20 @@ pub trait OriginTrait: Sized {
 
 	/// Extract the signer from the message if it is a `Signed` origin.
 	#[deprecated = "Use `into_signer` instead"]
-	fn as_signed(self) -> Option<Self::AccountId> {
-		self.into_signer()
-	}
+	fn as_signed(self) -> Option<Self::AccountId> { unreachable!() 
+
+}
 
 	/// Extract the signer from the message if it is a `Signed` origin.
-	fn into_signer(self) -> Option<Self::AccountId> {
-		self.into_caller().into_system().and_then(|s| {
-			if let RawOrigin::Signed(who) = s {
-				Some(who)
-			} else {
-				None
-			}
-		})
-	}
+	fn into_signer(self) -> Option<Self::AccountId> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Extract a reference to the system origin, if that's what the caller is.
 	fn as_system_ref(&self) -> Option<&RawOrigin<Self::AccountId>> {

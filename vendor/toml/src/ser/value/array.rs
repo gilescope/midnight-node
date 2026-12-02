@@ -19,27 +19,27 @@ impl<'d> SerializeValueArray<'d> {
         dst: &'d mut String,
         style: Style,
         len: Option<usize>,
-    ) -> Result<Self, Error> { unreachable!() 
+    ) -> Result<Self, Error> {
+        dst.open_array()?;
+        Ok(Self {
+            dst,
+            seen_value: false,
+            style,
+            len,
+        })
+    }
 
+    fn end(self) -> Result<&'d mut String, Error> {
+        if self.multiline_array() && self.seen_value {
+            self.dst.newline()?;
+        }
+        self.dst.close_array()?;
+        Ok(self.dst)
+    }
 
-
-
-
-
-
-}
-
-    fn end(self) -> Result<&'d mut String, Error> { unreachable!() 
-
-
-
-
-
-}
-
-    fn multiline_array(&self) -> bool { unreachable!() 
-
-}
+    fn multiline_array(&self) -> bool {
+        self.style.multiline_array && 2 <= self.len.unwrap_or(usize::MAX)
+    }
 }
 
 impl<'d> serde_core::ser::SerializeSeq for SerializeValueArray<'d> {
@@ -49,27 +49,27 @@ impl<'d> serde_core::ser::SerializeSeq for SerializeValueArray<'d> {
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    { unreachable!() 
+    {
+        if self.multiline_array() {
+            self.dst.newline()?;
+            write!(self.dst, "    ")?;
+        } else {
+            if self.seen_value {
+                self.dst.val_sep()?;
+                self.dst.space()?;
+            }
+        }
+        self.seen_value = true;
+        value.serialize(super::ValueSerializer::with_style(self.dst, self.style))?;
+        if self.multiline_array() {
+            self.dst.val_sep()?;
+        }
+        Ok(())
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-}
+    fn end(self) -> Result<Self::Ok, Self::Error> {
+        self.end()
+    }
 }
 
 impl<'d> serde_core::ser::SerializeTuple for SerializeValueArray<'d> {

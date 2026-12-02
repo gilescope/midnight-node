@@ -99,9 +99,9 @@ where
         self.1 = checkpoint.inner.1;
     }
 
-    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{self:#?}")
-    }
+    fn trace(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Iterator for [bit][crate::binary::bits] stream ([`Bits`])
@@ -116,49 +116,49 @@ where
 {
     type Item = (usize, bool);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let b = next_bit(&mut self.i)?;
-        let o = self.o;
-        self.o += 1;
-        Some((o, b))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 fn next_bit<I>(i: &mut Bits<I>) -> Option<bool>
 where
     I: Stream<Token = u8> + Clone,
-{
-    if i.eof_offset() == 0 {
-        return None;
-    }
+{ unreachable!() 
 
-    let offset = i.1;
-    let mut next_i = i.0.clone();
-    let byte = next_i.next_token()?;
-    let bit = (byte >> offset) & 0x1 == 0x1;
 
-    let next_offset = offset + 1;
-    if next_offset == 8 {
-        i.0 = next_i;
-        i.1 = 0;
-    } else {
-        i.1 = next_offset;
-    }
-    Some(bit)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn peek_bit<I>(i: &Bits<I>) -> Option<bool>
 where
     I: Stream<Token = u8> + Clone,
-{
-    if i.eof_offset() == 0 {
-        return None;
-    }
+{ unreachable!() 
 
-    let offset = i.1;
-    let mut next_i = i.0.clone();
-    let byte = next_i.next_token()?;
-    Some((byte >> offset) & 0x1 == 0x1)
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "unstable-recover")]
@@ -191,14 +191,14 @@ where
     type PartialState = I::PartialState;
 
     #[inline]
-    fn complete(&mut self) -> Self::PartialState {
-        self.0.complete()
-    }
+    fn complete(&mut self) -> Self::PartialState { unreachable!() 
+
+}
 
     #[inline]
-    fn restore_partial(&mut self, state: Self::PartialState) {
-        self.0.restore_partial(state);
-    }
+    fn restore_partial(&mut self, state: Self::PartialState) { unreachable!() 
+
+}
 
     #[inline(always)]
     fn is_partial_supported() -> bool {
@@ -235,16 +235,16 @@ impl<I: Clone> crate::error::ErrorConvert<crate::error::InputError<Bits<I>>>
     for crate::error::InputError<I>
 {
     #[inline]
-    fn convert(self) -> crate::error::InputError<Bits<I>> {
-        self.map_input(|i| Bits(i, 0))
-    }
+    fn convert(self) -> crate::error::InputError<Bits<I>> { unreachable!() 
+
+}
 }
 
 impl<I: Clone> crate::error::ErrorConvert<crate::error::InputError<I>>
     for crate::error::InputError<Bits<I>>
 {
     #[inline]
-    fn convert(self) -> crate::error::InputError<I> {
-        self.map_input(|Bits(i, _o)| i)
-    }
+    fn convert(self) -> crate::error::InputError<I> { unreachable!() 
+
+}
 }

@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85"
 name = "chacha20"
 version = "0.10.0"
 authors = ["RustCrypto Developers"]
-build = false
 autolib = false
 description = """
 The ChaCha20 stream cipher (RFC 8439) implemented in pure Rust using traits
@@ -60,7 +59,6 @@ xchacha = ["cipher"]
 
 [lib]
 name = "chacha20"
-path = "src/lib.rs"
 
 [dependencies.cfg-if]
 version = "1"

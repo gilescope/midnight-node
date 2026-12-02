@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 rust-version = "1.38"
 name = "spin"
 version = "0.9.8"
@@ -77,3 +77,5 @@ use_ticket_mutex = [
     "mutex",
     "ticket_mutex",
 ]
+
+[lib]

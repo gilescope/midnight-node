@@ -44,6 +44,13 @@ impl<T: Clone> MinMaxResult<T> {
 }
 }
 
+/// Implementation guts for `minmax` and `minmax_by_key`.
+pub fn minmax_impl<I, K, F, L>(mut it: I, mut key_for: F, mut lt: L) -> MinMaxResult<I::Item>
+where
+    I: Iterator,
+    F: FnMut(&I::Item) -> K,
+    L: FnMut(&I::Item, &I::Item, &K, &K) -> bool,
+{ unreachable!() 
 
 
 
@@ -106,11 +113,4 @@ impl<T: Clone> MinMaxResult<T> {
 
 
 
-
-
-
-
-
-
-
-
+}

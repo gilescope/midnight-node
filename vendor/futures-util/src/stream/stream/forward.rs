@@ -22,9 +22,9 @@ pin_project! {
 }
 
 impl<St, Si, Item> Forward<St, Si, Item> {
-    pub(crate) fn new(stream: St, sink: Si) -> Self {
-        Self { sink: Some(sink), stream: Fuse::new(stream), buffered_item: None }
-    }
+    pub(crate) fn new(stream: St, sink: Si) -> Self { unreachable!() 
+
+}
 }
 
 impl<St, Si, Item, E> FusedFuture for Forward<St, Si, Item>
@@ -32,9 +32,9 @@ where
     Si: Sink<Item, Error = E>,
     St: Stream<Item = Result<Item, E>>,
 {
-    fn is_terminated(&self) -> bool {
-        self.sink.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, Si, Item, E> Future for Forward<St, Si, Item>
@@ -44,32 +44,32 @@ where
 {
     type Output = Result<(), E>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let ForwardProj { mut sink, mut stream, buffered_item } = self.project();
-        let mut si = sink.as_mut().as_pin_mut().expect("polled `Forward` after completion");
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        loop {
-            // If we've got an item buffered already, we need to write it to the
-            // sink before we can do anything else
-            if buffered_item.is_some() {
-                ready!(si.as_mut().poll_ready(cx))?;
-                si.as_mut().start_send(buffered_item.take().unwrap())?;
-            }
 
-            match stream.as_mut().poll_next(cx)? {
-                Poll::Ready(Some(item)) => {
-                    *buffered_item = Some(item);
-                }
-                Poll::Ready(None) => {
-                    ready!(si.poll_close(cx))?;
-                    sink.set(None);
-                    return Poll::Ready(Ok(()));
-                }
-                Poll::Pending => {
-                    ready!(si.poll_flush(cx))?;
-                    return Poll::Pending;
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

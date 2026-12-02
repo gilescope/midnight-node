@@ -43,16 +43,16 @@ use zeroize::Zeroize;
 pub struct FieldElement51(pub(crate) [u64; 5]);
 
 impl Debug for FieldElement51 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "FieldElement51({:?})", &self.0[..])
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
 impl Zeroize for FieldElement51 {
-    fn zeroize(&mut self) {
-        self.0.zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }
 
 impl<'b> AddAssign<&'b FieldElement51> for FieldElement51 {
@@ -73,10 +73,10 @@ impl<'a, 'b> Add<&'b FieldElement51> for &'a FieldElement51 {
 }
 
 impl<'b> SubAssign<&'b FieldElement51> for FieldElement51 {
-    fn sub_assign(&mut self, _rhs: &'b FieldElement51) {
-        let result = (self as &FieldElement51) - _rhs;
-        self.0 = result.0;
-    }
+    fn sub_assign(&mut self, _rhs: &'b FieldElement51) { unreachable!() 
+
+
+}
 }
 
 impl<'a, 'b> Sub<&'b FieldElement51> for &'a FieldElement51 {
@@ -102,10 +102,10 @@ impl<'a, 'b> Sub<&'b FieldElement51> for &'a FieldElement51 {
 }
 
 impl<'b> MulAssign<&'b FieldElement51> for FieldElement51 {
-    fn mul_assign(&mut self, _rhs: &'b FieldElement51) {
-        let result = (self as &FieldElement51) * _rhs;
-        self.0 = result.0;
-    }
+    fn mul_assign(&mut self, _rhs: &'b FieldElement51) { unreachable!() 
+
+
+}
 }
 
 impl<'a, 'b> Mul<&'b FieldElement51> for &'a FieldElement51 {
@@ -237,13 +237,13 @@ impl ConditionallySelectable for FieldElement51 {
         ])
     }
 
-    fn conditional_swap(a: &mut FieldElement51, b: &mut FieldElement51, choice: Choice) {
-        u64::conditional_swap(&mut a.0[0], &mut b.0[0], choice);
-        u64::conditional_swap(&mut a.0[1], &mut b.0[1], choice);
-        u64::conditional_swap(&mut a.0[2], &mut b.0[2], choice);
-        u64::conditional_swap(&mut a.0[3], &mut b.0[3], choice);
-        u64::conditional_swap(&mut a.0[4], &mut b.0[4], choice);
-    }
+    fn conditional_swap(a: &mut FieldElement51, b: &mut FieldElement51, choice: Choice) { unreachable!() 
+
+
+
+
+
+}
 
     fn conditional_assign(&mut self, other: &FieldElement51, choice: Choice) {
         self.0[0].conditional_assign(&other.0[0], choice);

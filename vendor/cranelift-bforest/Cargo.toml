@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "cranelift-bforest"
 version = "0.123.19"
 authors = ["The Cranelift Project Developers"]
-build = false
 autolib = false
 description = "A forest of B+-trees"
 documentation = "https://docs.rs/cranelift-bforest"
@@ -37,7 +36,6 @@ resolver = "2"
 
 [lib]
 name = "cranelift_bforest"
-path = "src/lib.rs"
 
 [dependencies.cranelift-entity]
 version = "0.123.19"

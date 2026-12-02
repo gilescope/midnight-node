@@ -58,9 +58,9 @@ macro_rules! tarr {
 impl Len for ATerm {
     type Output = U0;
     #[inline]
-    fn len(&self) -> Self::Output {
-        UTerm
-    }
+    fn len(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Size of a `TypeArray`
@@ -72,9 +72,9 @@ where
 {
     type Output = Add1<Length<A>>;
     #[inline]
-    fn len(&self) -> Self::Output {
-        self.rest.len() + B1
-    }
+    fn len(&self) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -86,9 +86,9 @@ const _: () = {
     pub struct Null;
     impl<T> Add<T> for Null {
         type Output = T;
-        fn add(self, rhs: T) -> Self::Output {
-            rhs
-        }
+        fn add(self, rhs: T) -> Self::Output { unreachable!() 
+
+}
     }
 
     impl FoldAdd for ATerm {
@@ -113,9 +113,9 @@ const _: () = {
     pub struct Null;
     impl<T> Mul<T> for Null {
         type Output = T;
-        fn mul(self, rhs: T) -> Self::Output {
-            rhs
-        }
+        fn mul(self, rhs: T) -> Self::Output { unreachable!() 
+
+}
     }
 
     impl FoldMul for ATerm {
@@ -138,9 +138,9 @@ where
 impl Add<ATerm> for ATerm {
     type Output = ATerm;
     #[inline]
-    fn add(self, _: ATerm) -> Self::Output {
-        ATerm
-    }
+    fn add(self, _: ATerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Al, Vl, Ar, Vr> Add<TArr<Vr, Ar>> for TArr<Vl, Al>
@@ -150,12 +150,12 @@ where
 {
     type Output = TArr<Sum<Vl, Vr>, Sum<Al, Ar>>;
     #[inline]
-    fn add(self, rhs: TArr<Vr, Ar>) -> Self::Output {
-        TArr {
-            first: self.first + rhs.first,
-            rest: self.rest + rhs.rest,
-        }
-    }
+    fn add(self, rhs: TArr<Vr, Ar>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -165,9 +165,9 @@ where
 impl Sub<ATerm> for ATerm {
     type Output = ATerm;
     #[inline]
-    fn sub(self, _: ATerm) -> Self::Output {
-        ATerm
-    }
+    fn sub(self, _: ATerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Vl, Al, Vr, Ar> Sub<TArr<Vr, Ar>> for TArr<Vl, Al>
@@ -177,12 +177,12 @@ where
 {
     type Output = TArr<Diff<Vl, Vr>, Diff<Al, Ar>>;
     #[inline]
-    fn sub(self, rhs: TArr<Vr, Ar>) -> Self::Output {
-        TArr {
-            first: self.first - rhs.first,
-            rest: self.rest - rhs.rest,
-        }
-    }
+    fn sub(self, rhs: TArr<Vr, Ar>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -191,9 +191,9 @@ where
 impl<Rhs> Mul<Rhs> for ATerm {
     type Output = ATerm;
     #[inline]
-    fn mul(self, _: Rhs) -> Self::Output {
-        ATerm
-    }
+    fn mul(self, _: Rhs) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V, A, Rhs> Mul<Rhs> for TArr<V, A>
@@ -204,20 +204,20 @@ where
 {
     type Output = TArr<Prod<V, Rhs>, Prod<A, Rhs>>;
     #[inline]
-    fn mul(self, rhs: Rhs) -> Self::Output {
-        TArr {
-            first: self.first * rhs,
-            rest: self.rest * rhs,
-        }
-    }
+    fn mul(self, rhs: Rhs) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl Mul<ATerm> for Z0 {
     type Output = ATerm;
     #[inline]
-    fn mul(self, _: ATerm) -> Self::Output {
-        ATerm
-    }
+    fn mul(self, _: ATerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Mul<ATerm> for PInt<U>
@@ -226,9 +226,9 @@ where
 {
     type Output = ATerm;
     #[inline]
-    fn mul(self, _: ATerm) -> Self::Output {
-        ATerm
-    }
+    fn mul(self, _: ATerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Mul<ATerm> for NInt<U>
@@ -237,9 +237,9 @@ where
 {
     type Output = ATerm;
     #[inline]
-    fn mul(self, _: ATerm) -> Self::Output {
-        ATerm
-    }
+    fn mul(self, _: ATerm) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V, A> Mul<TArr<V, A>> for Z0
@@ -248,12 +248,12 @@ where
 {
     type Output = TArr<Z0, Prod<Z0, A>>;
     #[inline]
-    fn mul(self, rhs: TArr<V, A>) -> Self::Output {
-        TArr {
-            first: Z0,
-            rest: self * rhs.rest,
-        }
-    }
+    fn mul(self, rhs: TArr<V, A>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl<V, A, U> Mul<TArr<V, A>> for PInt<U>
@@ -263,12 +263,12 @@ where
 {
     type Output = TArr<Prod<PInt<U>, V>, Prod<PInt<U>, A>>;
     #[inline]
-    fn mul(self, rhs: TArr<V, A>) -> Self::Output {
-        TArr {
-            first: self * rhs.first,
-            rest: self * rhs.rest,
-        }
-    }
+    fn mul(self, rhs: TArr<V, A>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl<V, A, U> Mul<TArr<V, A>> for NInt<U>
@@ -278,12 +278,12 @@ where
 {
     type Output = TArr<Prod<NInt<U>, V>, Prod<NInt<U>, A>>;
     #[inline]
-    fn mul(self, rhs: TArr<V, A>) -> Self::Output {
-        TArr {
-            first: self * rhs.first,
-            rest: self * rhs.rest,
-        }
-    }
+    fn mul(self, rhs: TArr<V, A>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -292,9 +292,9 @@ where
 impl<Rhs> Div<Rhs> for ATerm {
     type Output = ATerm;
     #[inline]
-    fn div(self, _: Rhs) -> Self::Output {
-        ATerm
-    }
+    fn div(self, _: Rhs) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V, A, Rhs> Div<Rhs> for TArr<V, A>
@@ -305,12 +305,12 @@ where
 {
     type Output = TArr<Quot<V, Rhs>, Quot<A, Rhs>>;
     #[inline]
-    fn div(self, rhs: Rhs) -> Self::Output {
-        TArr {
-            first: self.first / rhs,
-            rest: self.rest / rhs,
-        }
-    }
+    fn div(self, rhs: Rhs) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -319,9 +319,9 @@ where
 impl<Rhs> PartialDiv<Rhs> for ATerm {
     type Output = ATerm;
     #[inline]
-    fn partial_div(self, _: Rhs) -> Self::Output {
-        ATerm
-    }
+    fn partial_div(self, _: Rhs) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V, A, Rhs> PartialDiv<Rhs> for TArr<V, A>
@@ -332,12 +332,12 @@ where
 {
     type Output = TArr<PartialQuot<V, Rhs>, PartialQuot<A, Rhs>>;
     #[inline]
-    fn partial_div(self, rhs: Rhs) -> Self::Output {
-        TArr {
-            first: self.first.partial_div(rhs),
-            rest: self.rest.partial_div(rhs),
-        }
-    }
+    fn partial_div(self, rhs: Rhs) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -347,9 +347,9 @@ use core::ops::Rem;
 impl<Rhs> Rem<Rhs> for ATerm {
     type Output = ATerm;
     #[inline]
-    fn rem(self, _: Rhs) -> Self::Output {
-        ATerm
-    }
+    fn rem(self, _: Rhs) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V, A, Rhs> Rem<Rhs> for TArr<V, A>
@@ -360,12 +360,12 @@ where
 {
     type Output = TArr<Mod<V, Rhs>, Mod<A, Rhs>>;
     #[inline]
-    fn rem(self, rhs: Rhs) -> Self::Output {
-        TArr {
-            first: self.first % rhs,
-            rest: self.rest % rhs,
-        }
-    }
+    fn rem(self, rhs: Rhs) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -375,9 +375,9 @@ use core::ops::Neg;
 impl Neg for ATerm {
     type Output = ATerm;
     #[inline]
-    fn neg(self) -> Self::Output {
-        ATerm
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<V, A> Neg for TArr<V, A>
@@ -387,10 +387,10 @@ where
 {
     type Output = TArr<Negate<V>, Negate<A>>;
     #[inline]
-    fn neg(self) -> Self::Output {
-        TArr {
-            first: -self.first,
-            rest: -self.rest,
-        }
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }

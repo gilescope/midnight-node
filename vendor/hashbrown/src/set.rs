@@ -284,11 +284,11 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// }
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
-
-
-
-}
+    pub fn iter(&self) -> Iter<'_, T> {
+        Iter {
+            iter: self.map.keys(),
+        }
+    }
 
     /// Returns the number of elements in the set.
     ///
@@ -303,9 +303,9 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// assert_eq!(v.len(), 1);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn len(&self) -> usize { unreachable!() 
-
-}
+    pub fn len(&self) -> usize {
+        self.map.len()
+    }
 
     /// Returns `true` if the set contains no elements.
     ///
@@ -320,9 +320,9 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// assert!(!v.is_empty());
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn is_empty(&self) -> bool { unreachable!() 
-
-}
+    pub fn is_empty(&self) -> bool {
+        self.map.is_empty()
+    }
 
     /// Clears the set, returning all elements in an iterator.
     ///
@@ -874,13 +874,13 @@ where
     pub fn get<Q>(&self, value: &Q) -> Option<&T>
     where
         Q: Hash + Equivalent<T> + ?Sized,
-    { unreachable!() 
-
-
-
-
-
-}
+    {
+        // Avoid `Option::map` because it bloats LLVM IR.
+        match self.map.get_key_value(value) {
+            Some((k, _)) => Some(k),
+            None => None,
+        }
+    }
 
     /// Inserts the given `value` into the set if it is not present, then
     /// returns a reference to the value in the set.
@@ -1071,9 +1071,9 @@ where
     /// assert_eq!(set.len(), 1);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn insert(&mut self, value: T) -> bool { unreachable!() 
-
-}
+    pub fn insert(&mut self, value: T) -> bool {
+        self.map.insert(value, ()).is_none()
+    }
 
     /// Insert a value the set without checking if the value already exists in the set.
     ///
@@ -1161,9 +1161,9 @@ where
     pub fn remove<Q>(&mut self, value: &Q) -> bool
     where
         Q: Hash + Equivalent<T> + ?Sized,
-    { unreachable!() 
-
-}
+    {
+        self.map.remove(value).is_some()
+    }
 
     /// Removes and returns the value in the set, if any, that is equal to the given one.
     ///
@@ -1232,9 +1232,9 @@ where
     T: fmt::Debug,
     A: Allocator,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
-
-}
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_set().entries(self.iter()).finish()
+    }
 }
 
 impl<T, S, A> From<HashMap<T, (), S, A>> for HashSet<T, S, A>
@@ -1253,11 +1253,11 @@ where
     A: Default + Allocator,
 {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self { unreachable!() 
-
-
-
-}
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
+        let mut set = Self::with_hasher_in(Default::default(), Default::default());
+        set.extend(iter);
+        set
+    }
 }
 
 // The default hasher is used to match the std implementation signature
@@ -1288,9 +1288,9 @@ where
     A: Allocator,
 {
     #[cfg_attr(feature = "inline-more", inline)]
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
-
-}
+    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
+        self.map.extend(iter.into_iter().map(|k| (k, ())));
+    }
 
     #[inline]
     #[cfg(feature = "nightly")]
@@ -1336,11 +1336,11 @@ where
 {
     /// Creates an empty `HashSet<T, S>` with the `Default` value for the hasher.
     #[cfg_attr(feature = "inline-more", inline)]
-    fn default() -> Self { unreachable!() 
-
-
-
-}
+    fn default() -> Self {
+        Self {
+            map: HashMap::default(),
+        }
+    }
 }
 
 impl<T, S, A> BitOr<&HashSet<T, S, A>> for &HashSet<T, S, A>
@@ -1768,9 +1768,9 @@ impl<'a, K> Iterator for Iter<'a, K> {
     type Item = &'a K;
 
     #[cfg_attr(feature = "inline-more", inline)]
-    fn next(&mut self) -> Option<&'a K> { unreachable!() 
-
-}
+    fn next(&mut self) -> Option<&'a K> {
+        self.iter.next()
+    }
     #[cfg_attr(feature = "inline-more", inline)]
     fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 

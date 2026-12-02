@@ -167,9 +167,9 @@ simple_arbitrary!(Fr);
 impl DefaultIsZeroes for Fr {}
 
 impl Tagged for Fr {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        std::borrow::Cow::Borrowed("fr-bls")
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
     fn tag_unique_factor() -> String { unreachable!() 
 
 }
@@ -183,9 +183,9 @@ impl std::hash::Hash for Fr {
 }
 
 impl Distribution<Fr> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Fr {
-        Fr(outer::Scalar::random(rng))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Fr { unreachable!() 
+
+}
 }
 
 /// The number of bits required to represent [Fr].
@@ -214,9 +214,9 @@ randomised_serialization_test!(EmbeddedFr);
 simple_arbitrary!(EmbeddedFr);
 
 impl Tagged for EmbeddedFr {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        std::borrow::Cow::Borrowed("embedded-fr[v1]")
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
     fn tag_unique_factor() -> String { unreachable!() 
 
 }
@@ -226,9 +226,9 @@ tag_enforcement_test!(EmbeddedFr);
 impl DefaultIsZeroes for EmbeddedFr {}
 
 impl Distribution<EmbeddedFr> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> EmbeddedFr {
-        EmbeddedFr(embedded::Scalar::random(rng))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> EmbeddedFr { unreachable!() 
+
+}
 }
 
 impl Dummy<Faker> for EmbeddedFr {
@@ -266,9 +266,9 @@ macro_rules! derive_signed {
 }
 
 impl From<bool> for Fr {
-    fn from(val: bool) -> Fr {
-        Fr(outer::Scalar::from(u64::from(val)))
-    }
+    fn from(val: bool) -> Fr { unreachable!() 
+
+}
 }
 
 derive_via!(Fr, u64, u8, u16, u32);
@@ -329,16 +329,16 @@ impl From<u128> for EmbeddedFr {
 
 impl TryFrom<EmbeddedFr> for Fr {
     type Error = ();
-    fn try_from(val: EmbeddedFr) -> Result<Fr, Self::Error> {
-        Fr::from_le_bytes(&val.as_le_bytes()).ok_or(())
-    }
+    fn try_from(val: EmbeddedFr) -> Result<Fr, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Fr> for EmbeddedFr {
     type Error = ();
-    fn try_from(val: Fr) -> Result<EmbeddedFr, Self::Error> {
-        EmbeddedFr::from_le_bytes(&val.as_le_bytes()).ok_or(())
-    }
+    fn try_from(val: Fr) -> Result<EmbeddedFr, Self::Error> { unreachable!() 
+
+}
 }
 
 impl Fr {
@@ -374,15 +374,15 @@ impl Fr {
 
 impl EmbeddedFr {
     /// Interpret a little-endiang byte-string as an [`EmbeddedFr`].
-    pub fn from_le_bytes(bytes: &[u8]) -> Option<Self> {
-        let mut repr = [0u8; FR_BYTES];
-        if bytes.len() <= repr.len() {
-            repr[..bytes.len()].copy_from_slice(bytes)
-        } else {
-            return None;
-        }
-        embedded::Scalar::from_repr(repr).map(EmbeddedFr).into()
-    }
+    pub fn from_le_bytes(bytes: &[u8]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Interpret a little-endian byte-string of at most 32 bytes as an [`EmbeddedFr`],
     /// reducing modulo the embedded scalar field order via wide reduction.
@@ -495,9 +495,9 @@ tag_enforcement_test!(EmbeddedGroupAffine);
 impl EmbeddedGroupAffine {
     /// Creates a new elliptic curve element from it's affine coordinates. It *is*
     /// checked for validity.
-    pub fn new(x: Fr, y: Fr) -> Option<Self> {
-        embedded::AffineExtended::from_xy(x.0, y.0).map(|p| EmbeddedGroupAffine(p.into_subgroup()))
-    }
+    pub fn new(x: Fr, y: Fr) -> Option<Self> { unreachable!() 
+
+}
 
     /// Retrieves the curve point's affine `x` coordinate.
     /// Or `None` if this is the identity
@@ -526,9 +526,9 @@ impl EmbeddedGroupAffine {
     }
 
     /// Returns if the curve point is the additive identity.
-    pub fn is_identity(&self) -> bool {
-        self.0.is_identity().into()
-    }
+    pub fn is_identity(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns if the curve point is the point at infinity.
     pub fn is_infinity(&self) -> bool {
@@ -603,17 +603,17 @@ macro_rules! impl_smaller_ints {
 
 impl TryFrom<Fr> for u128 {
     type Error = ();
-    fn try_from(f: Fr) -> Result<u128, ()> {
-        let repr = f.0.to_repr();
-        let limbs = repr.as_ref();
-        if limbs[16..].iter().any(|limb| limb != &0) {
-            Err(())
-        } else {
-            Ok(limbs[..16].iter().enumerate().fold(0, |acc, (i, byte)| {
-                acc + ((*byte as u128) << (8 * i as u128))
-            }))
-        }
-    }
+    fn try_from(f: Fr) -> Result<u128, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl_smaller_ints!(u8, u16, u32, u64 => u128);

@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "combine"
 version = "4.6.7"
@@ -47,7 +47,6 @@ codegen-units = 1
 
 [lib]
 name = "combine"
-path = "src/lib.rs"
 
 [dependencies.bytes]
 version = "1"

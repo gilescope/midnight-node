@@ -82,18 +82,18 @@ impl<T: Config> Pallet<T> {
 	///
 	/// This is safe to invoke in `on_initialize` implementations, as well
 	/// as afterwards.
-	pub fn author() -> Option<T::AccountId> {
-		// Check the memorized storage value.
-		if let Some(author) = <Author<T>>::get() {
-			return Some(author);
-		}
+	pub fn author() -> Option<T::AccountId> { unreachable!() 
 
-		let digest = <frame_system::Pallet<T>>::digest();
-		let pre_runtime_digests = digest.logs.iter().filter_map(|d| d.as_pre_runtime());
-		T::FindAuthor::find_author(pre_runtime_digests).inspect(|a| {
-			<Author<T>>::put(&a);
-		})
-	}
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "try-runtime", test))]

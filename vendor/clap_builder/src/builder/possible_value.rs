@@ -131,14 +131,14 @@ impl PossibleValue {
     /// # ;
     /// ```
     #[must_use]
-    pub fn alias(mut self, name: impl IntoResettable<Str>) -> Self {
-        if let Some(name) = name.into_resettable().into_option() {
-            self.aliases.push(name);
-        } else {
-            self.aliases.clear();
-        }
-        self
-    }
+    pub fn alias(mut self, name: impl IntoResettable<Str>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets multiple *hidden* aliases for this argument value.
     ///

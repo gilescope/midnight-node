@@ -30,19 +30,19 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Residue<MOD, LIMBS> {
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Invert for Residue<MOD, LIMBS> {
     type Output = CtOption<Self>;
-    fn invert(&self) -> Self::Output {
-        let (value, is_some) = self.invert();
-        CtOption::new(value, is_some.into())
-    }
+    fn invert(&self) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Invert for NonZero<Residue<MOD, LIMBS>> {
     type Output = Self;
-    fn invert(&self) -> Self::Output {
-        // Always succeeds for a non-zero argument
-        let (value, _is_some) = self.as_ref().invert();
-        NonZero::new(value).unwrap()
-    }
+    fn invert(&self) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

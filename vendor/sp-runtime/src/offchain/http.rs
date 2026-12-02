@@ -71,16 +71,16 @@ pub enum Method {
 }
 
 impl AsRef<str> for Method {
-	fn as_ref(&self) -> &str {
-		match *self {
-			Method::Get => "GET",
-			Method::Post => "POST",
-			Method::Put => "PUT",
-			Method::Patch => "PATCH",
-			Method::Delete => "DELETE",
-			Method::Other(m) => m,
-		}
-	}
+	fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 mod header {
@@ -95,25 +95,25 @@ mod header {
 
 	impl Header {
 		/// Creates new header given it's name and value.
-		pub fn new(name: &str, value: &str) -> Self {
-			Header { name: name.as_bytes().to_vec(), value: value.as_bytes().to_vec() }
-		}
+		pub fn new(name: &str, value: &str) -> Self { unreachable!() 
+
+}
 
 		/// Returns the name of this header.
-		pub fn name(&self) -> &str {
-			// Header keys are always produced from `&str` so this is safe.
-			// we don't store them as `Strings` to avoid bringing `alloc::String` to sp-std
-			// or here.
-			unsafe { str::from_utf8_unchecked(&self.name) }
-		}
+		pub fn name(&self) -> &str { unreachable!() 
+
+
+
+
+}
 
 		/// Returns the value of this header.
-		pub fn value(&self) -> &str {
-			// Header values are always produced from `&str` so this is safe.
-			// we don't store them as `Strings` to avoid bringing `alloc::String` to sp-std
-			// or here.
-			unsafe { str::from_utf8_unchecked(&self.value) }
-		}
+		pub fn value(&self) -> &str { unreachable!() 
+
+
+
+
+}
 	}
 }
 
@@ -133,68 +133,68 @@ pub struct Request<'a, T = Vec<&'static [u8]>> {
 }
 
 impl<T: Default> Default for Request<'static, T> {
-	fn default() -> Self {
-		Request {
-			method: Method::Get,
-			url: "http://localhost",
-			headers: Vec::new(),
-			body: Default::default(),
-			deadline: None,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Request<'a> {
 	/// Start a simple GET request
-	pub fn get(url: &'a str) -> Self {
-		Self::new(url)
-	}
+	pub fn get(url: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> Request<'a, T> {
 	/// Create new POST request with given body.
-	pub fn post(url: &'a str, body: T) -> Self {
-		let req: Request = Request::default();
+	pub fn post(url: &'a str, body: T) -> Self { unreachable!() 
 
-		Request { url, body, method: Method::Post, headers: req.headers, deadline: req.deadline }
-	}
+
+
+}
 }
 
 impl<'a, T: Default> Request<'a, T> {
 	/// Create a new Request builder with the given URL.
-	pub fn new(url: &'a str) -> Self {
-		Request::default().url(url)
-	}
+	pub fn new(url: &'a str) -> Self { unreachable!() 
+
+}
 
 	/// Change the method of the request
-	pub fn method(mut self, method: Method) -> Self {
-		self.method = method;
-		self
-	}
+	pub fn method(mut self, method: Method) -> Self { unreachable!() 
+
+
+}
 
 	/// Change the URL of the request.
-	pub fn url(mut self, url: &'a str) -> Self {
-		self.url = url;
-		self
-	}
+	pub fn url(mut self, url: &'a str) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the body of the request.
-	pub fn body(mut self, body: T) -> Self {
-		self.body = body;
-		self
-	}
+	pub fn body(mut self, body: T) -> Self { unreachable!() 
+
+
+}
 
 	/// Add a header.
-	pub fn add_header(mut self, name: &str, value: &str) -> Self {
-		self.headers.push(header::Header::new(name, value));
-		self
-	}
+	pub fn add_header(mut self, name: &str, value: &str) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the deadline of the request.
-	pub fn deadline(mut self, deadline: Timestamp) -> Self {
-		self.deadline = Some(deadline);
-		self
-	}
+	pub fn deadline(mut self, deadline: Timestamp) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'a, I: AsRef<[u8]>, T: IntoIterator<Item = I>> Request<'a, T> {
@@ -202,29 +202,29 @@ impl<'a, I: AsRef<[u8]>, T: IntoIterator<Item = I>> Request<'a, T> {
 	///
 	/// Err is returned in case the deadline is reached
 	/// or the request timeouts.
-	pub fn send(self) -> Result<PendingRequest, HttpError> {
-		let meta = &[];
+	pub fn send(self) -> Result<PendingRequest, HttpError> { unreachable!() 
 
-		// start an http request.
-		let id = sp_io::offchain::http_request_start(self.method.as_ref(), self.url, meta)
-			.map_err(|_| HttpError::IoError)?;
 
-		// add custom headers
-		for header in &self.headers {
-			sp_io::offchain::http_request_add_header(id, header.name(), header.value())
-				.map_err(|_| HttpError::IoError)?
-		}
 
-		// write body
-		for chunk in self.body {
-			sp_io::offchain::http_request_write_body(id, chunk.as_ref(), self.deadline)?;
-		}
 
-		// finalize the request
-		sp_io::offchain::http_request_write_body(id, &[], self.deadline)?;
 
-		Ok(PendingRequest { id })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A request error
@@ -252,34 +252,34 @@ impl PendingRequest {
 	/// Wait for the request to complete.
 	///
 	/// NOTE this waits for the request indefinitely.
-	pub fn wait(self) -> HttpResult {
-		match self.try_wait(None) {
-			Ok(res) => res,
-			Err(_) => panic!("Since `None` is passed we will never get a deadline error; qed"),
-		}
-	}
+	pub fn wait(self) -> HttpResult { unreachable!() 
+
+
+
+
+}
 
 	/// Attempts to wait for the request to finish,
 	/// but will return `Err` in case the deadline is reached.
 	pub fn try_wait(
 		self,
 		deadline: impl Into<Option<Timestamp>>,
-	) -> Result<HttpResult, PendingRequest> {
-		Self::try_wait_all(vec![self], deadline)
-			.pop()
-			.expect("One request passed, one status received; qed")
-	}
+	) -> Result<HttpResult, PendingRequest> { unreachable!() 
+
+
+
+}
 
 	/// Wait for all provided requests.
-	pub fn wait_all(requests: Vec<PendingRequest>) -> Vec<HttpResult> {
-		Self::try_wait_all(requests, None)
-			.into_iter()
-			.map(|r| match r {
-				Ok(r) => r,
-				Err(_) => panic!("Since `None` is passed we will never get a deadline error; qed"),
-			})
-			.collect()
-	}
+	pub fn wait_all(requests: Vec<PendingRequest>) -> Vec<HttpResult> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Attempt to wait for all provided requests, but up to given deadline.
 	///
@@ -288,21 +288,21 @@ impl PendingRequest {
 	pub fn try_wait_all(
 		requests: Vec<PendingRequest>,
 		deadline: impl Into<Option<Timestamp>>,
-	) -> Vec<Result<HttpResult, PendingRequest>> {
-		let ids = requests.iter().map(|r| r.id).collect::<Vec<_>>();
-		let statuses = sp_io::offchain::http_response_wait(&ids, deadline.into());
+	) -> Vec<Result<HttpResult, PendingRequest>> { unreachable!() 
 
-		statuses
-			.into_iter()
-			.zip(requests.into_iter())
-			.map(|(status, req)| match status {
-				RequestStatus::DeadlineReached => Err(req),
-				RequestStatus::IoError => Ok(Err(Error::IoError)),
-				RequestStatus::Invalid => Ok(Err(Error::Unknown)),
-				RequestStatus::Finished(code) => Ok(Ok(Response::new(req.id, code))),
-			})
-			.collect()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A HTTP response.
@@ -317,22 +317,22 @@ pub struct Response {
 }
 
 impl Response {
-	fn new(id: RequestId, code: u16) -> Self {
-		Self { id, code, headers: None }
-	}
+	fn new(id: RequestId, code: u16) -> Self { unreachable!() 
+
+}
 
 	/// Retrieve the headers for this response.
-	pub fn headers(&mut self) -> &Headers {
-		if self.headers.is_none() {
-			self.headers = Some(Headers { raw: sp_io::offchain::http_response_headers(self.id) });
-		}
-		self.headers.as_ref().expect("Headers were just set; qed")
-	}
+	pub fn headers(&mut self) -> &Headers { unreachable!() 
+
+
+
+
+}
 
 	/// Retrieve the body of this response.
-	pub fn body(&self) -> ResponseBody {
-		ResponseBody::new(self.id)
-	}
+	pub fn body(&self) -> ResponseBody { unreachable!() 
+
+}
 }
 
 /// A buffered byte iterator over response body.
@@ -355,78 +355,78 @@ pub struct ResponseBody {
 
 #[cfg(feature = "std")]
 impl std::fmt::Debug for ResponseBody {
-	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result {
-		fmt.debug_struct("ResponseBody")
-			.field("id", &self.id)
-			.field("error", &self.error)
-			.field("buffer", &self.buffer.len())
-			.field("filled_up_to", &self.filled_up_to)
-			.field("position", &self.position)
-			.field("deadline", &self.deadline)
-			.finish()
-	}
+	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ResponseBody {
-	fn new(id: RequestId) -> Self {
-		ResponseBody {
-			id,
-			error: None,
-			buffer: [0_u8; 4096],
-			filled_up_to: None,
-			position: 0,
-			deadline: None,
-		}
-	}
+	fn new(id: RequestId) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Set the deadline for reading the body.
-	pub fn deadline(&mut self, deadline: impl Into<Option<Timestamp>>) {
-		self.deadline = deadline.into();
-		self.error = None;
-	}
+	pub fn deadline(&mut self, deadline: impl Into<Option<Timestamp>>) { unreachable!() 
+
+
+}
 
 	/// Return an error that caused the iterator to return `None`.
 	///
 	/// If the error is `DeadlineReached` you can resume the iterator by setting
 	/// a new deadline.
-	pub fn error(&self) -> &Option<HttpError> {
-		&self.error
-	}
+	pub fn error(&self) -> &Option<HttpError> { unreachable!() 
+
+}
 }
 
 impl Iterator for ResponseBody {
 	type Item = u8;
 
-	fn next(&mut self) -> Option<Self::Item> {
-		if self.error.is_some() {
-			return None;
-		}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-		if self.filled_up_to.is_none() {
-			let result =
-				sp_io::offchain::http_response_read_body(self.id, &mut self.buffer, self.deadline);
-			match result {
-				Err(e) => {
-					self.error = Some(e);
-					return None;
-				},
-				Ok(0) => return None,
-				Ok(size) => {
-					self.position = 0;
-					self.filled_up_to = Some(size as usize);
-				},
-			}
-		}
 
-		if Some(self.position) == self.filled_up_to {
-			self.filled_up_to = None;
-			return self.next();
-		}
 
-		let result = self.buffer[self.position];
-		self.position += 1;
-		Some(result)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A collection of Headers in the response.
@@ -443,20 +443,20 @@ impl Headers {
 	/// comparing them with the needle byte-by-byte.
 	/// If you want to consume multiple headers it's better to iterate
 	/// and collect them on your own.
-	pub fn find(&self, name: &str) -> Option<&str> {
-		let raw = name.as_bytes();
-		for (key, val) in &self.raw {
-			if &**key == raw {
-				return str::from_utf8(val).ok();
-			}
-		}
-		None
-	}
+	pub fn find(&self, name: &str) -> Option<&str> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Convert this headers into an iterator.
-	pub fn into_iter(&self) -> HeadersIterator<'_> {
-		HeadersIterator { collection: &self.raw, index: None }
-	}
+	pub fn into_iter(&self) -> HeadersIterator<'_> { unreachable!() 
+
+}
 }
 
 /// A custom iterator traversing all the headers.
@@ -470,20 +470,20 @@ impl<'a> HeadersIterator<'a> {
 	/// Move the iterator to the next position.
 	///
 	/// Returns `true` is `current` has been set by this call.
-	pub fn next(&mut self) -> bool {
-		let index = self.index.map(|x| x + 1).unwrap_or(0);
-		self.index = Some(index);
-		index < self.collection.len()
-	}
+	pub fn next(&mut self) -> bool { unreachable!() 
+
+
+
+}
 
 	/// Returns current element (if any).
 	///
 	/// Note that you have to call `next` prior to calling this
-	pub fn current(&self) -> Option<(&str, &str)> {
-		self.collection
-			.get(self.index?)
-			.map(|val| (str::from_utf8(&val.0).unwrap_or(""), str::from_utf8(&val.1).unwrap_or("")))
-	}
+	pub fn current(&self) -> Option<(&str, &str)> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

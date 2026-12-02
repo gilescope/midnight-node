@@ -35,18 +35,18 @@ impl FromHex for Vec<u8> {
 impl<const LEN: usize> FromHex for [u8; LEN] {
     type Error = HexToArrayError;
 
-    fn from_hex(s: &str) -> Result<Self, Self::Error> {
-        if s.len() == LEN * 2 {
-            let mut ret = ArrayVec::<u8, LEN>::new();
-            // checked above
-            for byte in HexToBytesIter::new_unchecked(s) {
-                ret.push(byte?);
-            }
-            Ok(ret.into_inner().expect("inner is full"))
-        } else {
-            Err(InvalidLengthError { invalid: s.len(), expected: 2 * LEN }.into())
-        }
-    }
+    fn from_hex(s: &str) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

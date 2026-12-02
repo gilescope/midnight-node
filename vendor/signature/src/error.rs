@@ -72,9 +72,9 @@ impl Debug for Error {
 }
 
 impl Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("signature error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -85,17 +85,17 @@ impl From<Box<dyn core::error::Error + Send + Sync + 'static>> for Error {
 }
 
 impl core::error::Error for Error {
-    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
-        #[cfg(not(feature = "alloc"))]
-        {
-            None
-        }
-        #[cfg(feature = "alloc")]
-        #[allow(trivial_casts)]
-        {
-            self.source
-                .as_ref()
-                .map(|source| source.as_ref() as &(dyn core::error::Error + 'static))
-        }
-    }
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -38,9 +38,9 @@ impl<T> IntoIter<T> {
     /// assert_eq!(iter.next(), Some(b'c'));
     /// assert_eq!(iter.next(), None);
     /// ```
-    pub fn new(inner: T) -> IntoIter<T> {
-        IntoIter { inner }
-    }
+    pub fn new(inner: T) -> IntoIter<T> { unreachable!() 
+
+}
 
     /// Consumes this `IntoIter`, returning the underlying value.
     ///
@@ -57,9 +57,9 @@ impl<T> IntoIter<T> {
     /// let buf = iter.into_inner();
     /// assert_eq!(2, buf.remaining());
     /// ```
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Gets a reference to the underlying `Buf`.
     ///
@@ -77,9 +77,9 @@ impl<T> IntoIter<T> {
     ///
     /// assert_eq!(2, iter.get_ref().remaining());
     /// ```
-    pub fn get_ref(&self) -> &T {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the underlying `Buf`.
     ///
@@ -99,29 +99,29 @@ impl<T> IntoIter<T> {
     ///
     /// assert_eq!(iter.next(), Some(b'c'));
     /// ```
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T: Buf> Iterator for IntoIter<T> {
     type Item = u8;
 
-    fn next(&mut self) -> Option<u8> {
-        if !self.inner.has_remaining() {
-            return None;
-        }
+    fn next(&mut self) -> Option<u8> { unreachable!() 
 
-        let b = self.inner.chunk()[0];
-        self.inner.advance(1);
 
-        Some(b)
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let rem = self.inner.remaining();
-        (rem, Some(rem))
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<T: Buf> ExactSizeIterator for IntoIter<T> {}

@@ -25,14 +25,14 @@ impl<T: Safe> AsBytes for [T] {
     }
 
     #[inline]
-    fn as_mut_bytes(&mut self) -> &mut [u8] {
-        unsafe {
-            slice::from_raw_parts_mut(
-                self.as_mut_ptr() as *mut u8,
-                self.len() * mem::size_of::<T>(),
-            )
-        }
-    }
+    fn as_mut_bytes(&mut self) -> &mut [u8] { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 unsafe impl Safe for u8 {}

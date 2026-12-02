@@ -45,21 +45,21 @@ pub struct ExpandedSecretKey {
 }
 
 impl Debug for ExpandedSecretKey {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("ExpandedSecretKey").finish_non_exhaustive() // avoids printing secrets
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for ExpandedSecretKey {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.scalar.ct_eq(&other.scalar) & self.hash_prefix.ct_eq(&other.hash_prefix)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl PartialEq for ExpandedSecretKey {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for ExpandedSecretKey {}
@@ -105,24 +105,24 @@ impl ExpandedSecretKey {
     /// A `Result` whose okay value is an EdDSA `ExpandedSecretKey` or whose error value is an
     /// `SignatureError` describing the error that occurred, namely that the given slice's length
     /// is not 64.
-    pub fn from_slice(bytes: &[u8]) -> Result<Self, SignatureError> {
-        // Try to coerce bytes to a [u8; 64]
-        bytes.try_into().map(Self::from_bytes).map_err(|_| {
-            InternalError::BytesLength {
-                name: "ExpandedSecretKey",
-                length: 64,
-            }
-            .into()
-        })
-    }
+    pub fn from_slice(bytes: &[u8]) -> Result<Self, SignatureError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<&[u8]> for ExpandedSecretKey {
     type Error = SignatureError;
 
-    fn try_from(bytes: &[u8]) -> Result<Self, Self::Error> {
-        Self::from_slice(bytes)
-    }
+    fn try_from(bytes: &[u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Compute an ordinary Ed25519 signature over the given message. `CtxDigest` is the digest used to
@@ -141,8 +141,8 @@ pub fn raw_sign<CtxDigest>(
 ) -> Signature
 where
     CtxDigest: Digest<OutputSize = U64>,
-{
-    esk.raw_sign::<CtxDigest>(message, verifying_key)
+{ unreachable!() 
+
 }
 
 /// Compute a signature over the given prehashed message, the Ed25519ph algorithm defined in
@@ -188,8 +188,8 @@ pub fn raw_sign_prehashed<CtxDigest, MsgDigest>(
 where
     MsgDigest: Digest<OutputSize = U64>,
     CtxDigest: Digest<OutputSize = U64>,
-{
-    esk.raw_sign_prehashed::<CtxDigest, MsgDigest>(prehashed_message, verifying_key, context)
+{ unreachable!() 
+
 }
 
 /// Compute an ordinary Ed25519 signature, with the message contents provided incrementally by
@@ -215,8 +215,8 @@ pub fn raw_sign_byupdate<CtxDigest, F>(
 where
     CtxDigest: Digest<OutputSize = U64>,
     F: Fn(&mut CtxDigest) -> Result<(), SignatureError>,
-{
-    esk.raw_sign_byupdate::<CtxDigest, F>(msg_update, verifying_key)
+{ unreachable!() 
+
 }
 
 /// The ordinary non-batched Ed25519 verification check, rejecting non-canonical R
@@ -229,8 +229,8 @@ pub fn raw_verify<CtxDigest>(
 ) -> Result<(), SignatureError>
 where
     CtxDigest: Digest<OutputSize = U64>,
-{
-    vk.raw_verify::<CtxDigest>(message, signature)
+{ unreachable!() 
+
 }
 
 /// The batched Ed25519 verification check, rejecting non-canonical R values. `MsgDigest` is the
@@ -248,8 +248,8 @@ pub fn raw_verify_prehashed<CtxDigest, MsgDigest>(
 where
     MsgDigest: Digest<OutputSize = U64>,
     CtxDigest: Digest<OutputSize = U64>,
-{
-    vk.raw_verify_prehashed::<CtxDigest, MsgDigest>(prehashed_message, context, signature)
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

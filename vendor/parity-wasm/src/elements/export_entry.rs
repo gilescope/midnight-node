@@ -57,9 +57,9 @@ pub struct ExportEntry {
 
 impl ExportEntry {
 	/// New export entry.
-	pub fn new(field_str: String, internal: Internal) -> Self {
-		ExportEntry { field_str, internal }
-	}
+	pub fn new(field_str: String, internal: Internal) -> Self { unreachable!() 
+
+}
 
 	/// Public name.
 	pub fn field(&self) -> &str { unreachable!() 
@@ -72,14 +72,14 @@ impl ExportEntry {
 }
 
 	/// Internal reference of the export entry.
-	pub fn internal(&self) -> &Internal {
-		&self.internal
-	}
+	pub fn internal(&self) -> &Internal { unreachable!() 
+
+}
 
 	/// Internal reference of the export entry (mutable).
-	pub fn internal_mut(&mut self) -> &mut Internal {
-		&mut self.internal
-	}
+	pub fn internal_mut(&mut self) -> &mut Internal { unreachable!() 
+
+}
 }
 
 impl Deserialize for ExportEntry {

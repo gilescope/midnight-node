@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "secp256k1-sys"
 version = "0.8.2"
@@ -22,7 +22,6 @@ authors = [
     "Andrew Poelstra <apoelstra@wpsoftware.net>",
     "Steven Roose <steven@stevenroose.org>",
 ]
-build = "build.rs"
 links = "rustsecp256k1_v0_8_1"
 autolib = false
 description = "FFI for Pieter Wuille's `libsecp256k1` library."
@@ -56,7 +55,6 @@ std = ["alloc"]
 
 [lib]
 name = "secp256k1_sys"
-path = "src/lib.rs"
 
 [dev-dependencies.libc]
 version = "0.2"

@@ -85,17 +85,17 @@ where
 		who: &Self::Beneficiary,
 		_: Self::AssetKind,
 		amount: Self::Balance,
-	) -> Result<Self::Id, Self::Error> {
-		<F as fungible::Mutate<_>>::transfer(&A::get(), who, amount, Expendable)?;
-		Ok(())
-	}
-	fn check_payment(_: ()) -> PaymentStatus {
-		PaymentStatus::Success
-	}
+	) -> Result<Self::Id, Self::Error> { unreachable!() 
+
+
+}
+	fn check_payment(_: ()) -> PaymentStatus { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful(_: &Self::Beneficiary, _: Self::AssetKind, amount: Self::Balance) {
-		<F as fungible::Mutate<_>>::mint_into(&A::get(), amount).unwrap();
-	}
+	fn ensure_successful(_: &Self::Beneficiary, _: Self::AssetKind, amount: Self::Balance) { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
 	fn ensure_concluded(_: Self::Id) {}
 }
@@ -118,18 +118,18 @@ where
 		who: &Self::Beneficiary,
 		asset: Self::AssetKind,
 		amount: Self::Balance,
-	) -> Result<Self::Id, Self::Error> {
-		<F as fungibles::Mutate<_>>::transfer(asset, &A::get(), who, amount, Expendable)?;
-		Ok(())
-	}
-	fn check_payment(_: ()) -> PaymentStatus {
-		PaymentStatus::Success
-	}
+	) -> Result<Self::Id, Self::Error> { unreachable!() 
+
+
+}
+	fn check_payment(_: ()) -> PaymentStatus { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful(_: &Self::Beneficiary, asset: Self::AssetKind, amount: Self::Balance) {
-		<F as fungibles::Create<_>>::create(asset.clone(), A::get(), true, amount).unwrap();
-		<F as fungibles::Mutate<_>>::mint_into(asset, &A::get(), amount).unwrap();
-	}
+	fn ensure_successful(_: &Self::Beneficiary, asset: Self::AssetKind, amount: Self::Balance) { unreachable!() 
+
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
 	fn ensure_concluded(_: Self::Id) {}
 }
@@ -198,32 +198,32 @@ where
 		beneficiary: &Self::Beneficiary,
 		asset: Self::AssetKind,
 		amount: Self::Balance,
-	) -> Result<Self::Id, Self::Error> {
-		<F as fungibles::Mutate<_>>::transfer(asset, source, beneficiary, amount, Expendable)?;
-		Ok(())
-	}
-	fn check_payment(_: ()) -> PaymentStatus {
-		PaymentStatus::Success
-	}
+	) -> Result<Self::Id, Self::Error> { unreachable!() 
+
+
+}
+	fn check_payment(_: ()) -> PaymentStatus { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
 	fn ensure_successful(
 		source: &Self::Source,
 		_: &Self::Beneficiary,
 		asset: Self::AssetKind,
 		amount: Self::Balance,
-	) {
-		use sp_runtime::traits::Zero;
+	) { unreachable!() 
 
-		if F::total_issuance(asset.clone()).is_zero() {
-			let _ = <F as fungibles::Create<_>>::create(
-				asset.clone(),
-				source.clone(),
-				true,
-				1u32.into(),
-			);
-		}
-		<F as fungibles::Mutate<_>>::mint_into(asset, &source, amount).unwrap();
-	}
+
+
+
+
+
+
+
+
+
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
 	fn ensure_concluded(_: Self::Id) {}
 }

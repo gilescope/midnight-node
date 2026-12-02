@@ -335,9 +335,9 @@ pub struct PackedChip<F: PrimeField> {
 impl<F: PrimeField> Chip<F> for PackedChip<F> {
     type Config = PackedConfig;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
     fn loaded(&self) -> &Self::Loaded { unreachable!() 
 
 }
@@ -345,15 +345,15 @@ impl<F: PrimeField> Chip<F> for PackedChip<F> {
 
 impl<F: PrimeField> PackedChip<F> {
     /// Creates a chip given the config
-    pub fn new(config: &PackedConfig) -> Self {
-        // Assert field size is at least 192 bits
-        assert!(F::NUM_BITS > 192);
+    pub fn new(config: &PackedConfig) -> Self { unreachable!() 
 
-        Self {
-            config: config.clone(),
-            _marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Configures [`PackedConfig`] using fresh columns
     pub fn from_scratch(meta: &mut ConstraintSystem<F>) -> PackedConfig { unreachable!() 
@@ -523,93 +523,93 @@ impl<F: PrimeField> PackedChip<F> {
     /// values. Instead, we do the lookup while ignoring the tag. An unused
     /// tag still needs to be set for these rows to prevent one of the other
     /// (tag, cols) pairs to match.
-    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        let decomposition_config = self.config.decomposition_subconfig.clone();
-        layouter.assign_table(
-            // we assign the special triple (0,0,0) to be able to disable the lookup
-            || "spread table",
-            |mut table| {
-                let mut offset = 0;
-                table.assign_cell(
-                    || "t_tag",
-                    decomposition_config.t_tag,
-                    offset,
-                    || Value::known(F::ZERO),
-                )?;
-                table.assign_cell(
-                    || "t_dense",
-                    decomposition_config.t_dense,
-                    offset,
-                    || Value::known(F::ZERO),
-                )?;
-                table.assign_cell(
-                    || "t_spread",
-                    decomposition_config.t_spread,
-                    offset,
-                    || Value::known(F::ZERO),
-                )?;
-                offset += 1;
-                // assign all but full length limbs
-                for bit_len in 1..=MAX_BIT_LENGTH - 1 {
-                    let tag = Value::known(F::from(bit_len as u64));
-                    for dense in 0..(1u64 << bit_len) {
-                        // never panics
-                        let dense_bits: DenseBits =
-                            Bits::try_from_u64(dense, bit_len).unwrap().into();
-                        let spread_bits = dense_bits.spread();
-                        table.assign_cell(
-                            || "t_tag",
-                            decomposition_config.t_tag,
-                            offset,
-                            || tag,
-                        )?;
-                        table.assign_cell(
-                            || "t_dense",
-                            decomposition_config.t_dense,
-                            offset,
-                            || Value::known(dense_bits.to_field::<F>()),
-                        )?;
-                        table.assign_cell(
-                            || "t_spread",
-                            decomposition_config.t_spread,
-                            offset,
-                            || Value::known(spread_bits.to_field::<F>()),
-                        )?;
-                        offset += 1;
-                    }
-                }
-                // assign the remaining values
-                for dense in (1u64 << (MAX_BIT_LENGTH - 1))..(1u64 << MAX_BIT_LENGTH) {
-                    // does never panic
-                    let dense_bits: DenseBits =
-                        Bits::try_from_u64(dense, MAX_BIT_LENGTH).unwrap().into();
-                    let spread_bits = dense_bits.spread();
-                    // use a tag that is not used in previous cases
-                    // this prevents looking this part when searching for smaller bit lengths
-                    table.assign_cell(
-                        || "t_tag",
-                        decomposition_config.t_tag,
-                        offset,
-                        || Value::known(F::from(MAX_BIT_LENGTH as u64)),
-                    )?;
-                    table.assign_cell(
-                        || "t_dense",
-                        decomposition_config.t_dense,
-                        offset,
-                        || Value::known(dense_bits.to_field::<F>()),
-                    )?;
-                    table.assign_cell(
-                        || "t_spread",
-                        decomposition_config.t_spread,
-                        offset,
-                        || Value::known(spread_bits.to_field::<F>()),
-                    )?;
-                    offset += 1;
-                }
-                Ok(())
-            },
-        )
-    }
+    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Struct represenging an assigned block of absorbed bytes. It consists of
@@ -625,9 +625,9 @@ pub struct AbsorbedBlock<F: PrimeField> {
 }
 
 impl<F: PrimeField> From<AbsorbedBlock<F>> for Vec<AssignedDenseBits<F>> {
-    fn from(block: AbsorbedBlock<F>) -> Self {
-        block.dense_bytes.into()
-    }
+    fn from(block: AbsorbedBlock<F>) -> Self { unreachable!() 
+
+}
 }
 
 // implement the keccak-f instruction
@@ -669,73 +669,73 @@ impl<F: PrimeField> Keccackf1600Instructions<F> for PackedChip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         bytes: &[Value<Self::UnassignedByte>; KECCAK_ABSORB_BYTES],
-    ) -> Result<Self::AbsorbedBlock, Error> {
-        // group 8 bytes to a spread lane
-        let spread_lanes = bytes
-            .chunks(8)
-            .map(|bytes| {
-                bytes.iter().rev().fold(Value::known(0u64), |acc, v| {
-                    acc.zip(v.clone()).map(|(acc, v)| acc * 256 + v.to_lane())
-                })
-            })
-            .map(|lane| lane.map(|lane| SpreadBits::try_from_u64(lane, 64).unwrap()))
-            .collect::<Vec<_>>();
+    ) -> Result<Self::AbsorbedBlock, Error> { unreachable!() 
 
-        // convert bytes to chunks of dense bytes
-        let dense_bytes: Vec<[_; 8]> = bytes
-            .chunks(8)
-            .map(|bytes| bytes.to_vec().try_into().unwrap())
-            .collect::<Vec<_>>();
 
-        // sanity check
-        debug_assert_eq!(spread_lanes.len(), dense_bytes.len());
 
-        // Assign the dense bytes-spread lane pairs.
-        // Note that this guarantees
-        // 1. the dense bytes are indeed bytes
-        // 2. the spread lane correspond to the sread value of the combined bytes
-        let (assigned_block, assigned_zero) = layouter.assign_region(
-            || "assign message block to be absorbed",
-            |mut region| {
-                let assigned_block = spread_lanes
-                    .iter()
-                    .zip(dense_bytes.iter())
-                    .enumerate()
-                    .map(|(i, (lane, bytes))| {
-                        // assign bytes/lanes. Returns the assigned values.
-                        self.assign_bytes_and_spread(
-                            &mut region,
-                            // need 4 rows per lane
-                            4 * i,
-                            bytes,
-                            lane,
-                        )
-                    })
-                    .collect::<Result<Vec<_>, Error>>()?;
 
-                // we assign a fixed value 0 on an unused cell outside the permutation region
-                // we do this in the intermediate column, first row of bytes_to_spread_subconfig
-                let spread_zero = SpreadBits::try_from_u64(0, 64).unwrap();
-                let assigned_zero = region.assign_advice_from_constant(
-                    || "assign zero spread lane",
-                    self.config().bytes_to_spread_subconfig.intermediate,
-                    0,
-                    spread_zero,
-                )?;
-                Ok((assigned_block, assigned_zero))
-            },
-        )?;
 
-        let spread_lanes = assigned_block.iter().map(|v| v.0.clone()).collect::<Vec<_>>();
-        let dense_bytes = assigned_block.iter().flat_map(|v| v.1.clone()).collect::<Vec<_>>();
 
-        // convert to an assigned block and return
-        Ok(AbsorbedBlock {
-            dense_bytes: dense_bytes.try_into().unwrap(),
-            spread_lanes: spread_lanes.try_into().unwrap(),
-            assigned_zero,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn initialize(&self, _layouter: &mut impl Layouter<F>) -> Result<Self::State, Error> { unreachable!() 
 
@@ -747,20 +747,20 @@ impl<F: PrimeField> Keccackf1600Instructions<F> for PackedChip<F> {
         &self,
         _layouter: &mut impl Layouter<F>,
         block: &Self::AbsorbedBlock,
-    ) -> Result<Self::State, Error> {
-        let assigned_zero = &block.assigned_zero;
+    ) -> Result<Self::State, Error> { unreachable!() 
 
-        // initialize the state with zeros
-        let mut inner =
-            [[0u64; KECCAK_WIDTH]; KECCAK_WIDTH].map(|lanes| lanes.map(|_| assigned_zero.clone()));
 
-        // replace the (i,j)-th element with the  (i + 5j)-th assigned lane
-        block.spread_lanes.iter().enumerate().for_each(|(k, m)| {
-            inner[k % 5][k / 5] = m.clone();
-        });
 
-        Ok(AssignedKeccakState { inner })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn absorb(
         &self,
@@ -777,61 +777,61 @@ impl<F: PrimeField> Keccackf1600Instructions<F> for PackedChip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         state: &Self::State,
-    ) -> Result<Self::State, Error> {
-        layouter.assign_region(
-            || "keccakf permutation region",
-            |mut region| {
-                // apply the rounds
-                (0..KECCAK_NUM_ROUNDS).try_fold(state.clone(), |old_state, round| {
-                    self.keccakf_round(&mut region, round, &old_state, None)
-                })
-            },
-        )
-    }
+    ) -> Result<Self::State, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn keccakf_and_absorb(
         &self,
         layouter: &mut impl Layouter<F>,
         state: &Self::State,
         ms: Option<&Self::AbsorbedBlock>,
-    ) -> Result<Self::State, Error> {
-        layouter.assign_region(
-            || "keccakf permutation with absorb region",
-            |mut region| {
-                // apply all rounds except the last
-                let state = (0..KECCAK_NUM_ROUNDS - 1)
-                    .try_fold(state.clone(), |old_state, round| {
-                        self.keccakf_round(&mut region, round, &old_state, None)
-                    })?;
+    ) -> Result<Self::State, Error> { unreachable!() 
 
-                // apply the last round and absorb
-                let ms = ms.map(|block| &block.spread_lanes);
-                self.keccakf_round(&mut region, KECCAK_NUM_ROUNDS - 1, &state, ms)
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn squeeze(
         &self,
         layouter: &mut impl Layouter<F>,
         state: &Self::State,
-    ) -> Result<Self::Digest, Error> {
-        let result = layouter.assign_region(
-            || "keccakf squeeze region",
-            |mut region| {
-                // 4 lanes as output
-                (0..4)
-                    .map(|i| {
-                        let lane = state.inner[i][0].clone();
-                        self.convert_spread_lane_to_bytes(&mut region, 4 * i, &lane)
-                    })
-                    .collect::<Result<Vec<_>, _>>()
-            },
-        )?;
+    ) -> Result<Self::Digest, Error> { unreachable!() 
 
-        // convert to an array of AssignedDenseBits and return
-        let digest = result.iter().flat_map(|v| v.to_vec()).collect::<Vec<_>>().try_into().unwrap();
 
-        Ok(digest)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

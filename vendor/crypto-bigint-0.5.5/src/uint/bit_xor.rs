@@ -29,99 +29,99 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     }
 
     /// Perform checked bitwise `XOR`, returning a [`CtOption`] which `is_some` always
-    pub fn checked_xor(&self, rhs: &Self) -> CtOption<Self> {
-        let result = self.bitxor(rhs);
-        CtOption::new(result, Choice::from(1))
-    }
+    pub fn checked_xor(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> BitXor for Uint<LIMBS> {
     type Output = Self;
 
-    fn bitxor(self, rhs: Self) -> Uint<LIMBS> {
-        self.bitxor(&rhs)
-    }
+    fn bitxor(self, rhs: Self) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<&Uint<LIMBS>> for Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
     #[allow(clippy::needless_borrow)]
-    fn bitxor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> {
-        (&self).bitxor(rhs)
-    }
+    fn bitxor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<Uint<LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn bitxor(self, rhs: Uint<LIMBS>) -> Uint<LIMBS> {
-        self.bitxor(&rhs)
-    }
+    fn bitxor(self, rhs: Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<&Uint<LIMBS>> for &Uint<LIMBS> {
     type Output = Uint<LIMBS>;
 
-    fn bitxor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> {
-        self.bitxor(rhs)
-    }
+    fn bitxor(self, rhs: &Uint<LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXorAssign for Uint<LIMBS> {
-    fn bitxor_assign(&mut self, other: Self) {
-        *self = *self ^ other;
-    }
+    fn bitxor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXorAssign<&Uint<LIMBS>> for Uint<LIMBS> {
-    fn bitxor_assign(&mut self, other: &Self) {
-        *self = *self ^ other;
-    }
+    fn bitxor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor for Wrapping<Uint<LIMBS>> {
     type Output = Self;
 
-    fn bitxor(self, rhs: Self) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitxor(&rhs.0))
-    }
+    fn bitxor(self, rhs: Self) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
     type Output = Wrapping<Uint<LIMBS>>;
 
-    fn bitxor(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitxor(&rhs.0))
-    }
+    fn bitxor(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<Wrapping<Uint<LIMBS>>> for &Wrapping<Uint<LIMBS>> {
     type Output = Wrapping<Uint<LIMBS>>;
 
-    fn bitxor(self, rhs: Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitxor(&rhs.0))
-    }
+    fn bitxor(self, rhs: Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXor<&Wrapping<Uint<LIMBS>>> for &Wrapping<Uint<LIMBS>> {
     type Output = Wrapping<Uint<LIMBS>>;
 
-    fn bitxor(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> {
-        Wrapping(self.0.bitxor(&rhs.0))
-    }
+    fn bitxor(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXorAssign for Wrapping<Uint<LIMBS>> {
-    fn bitxor_assign(&mut self, other: Self) {
-        *self = *self ^ other;
-    }
+    fn bitxor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> BitXorAssign<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
-    fn bitxor_assign(&mut self, other: &Self) {
-        *self = *self ^ other;
-    }
+    fn bitxor_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

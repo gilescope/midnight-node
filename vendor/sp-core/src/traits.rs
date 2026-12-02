@@ -77,9 +77,9 @@ impl<'a> FetchRuntimeCode for WrappedRuntimeCode<'a> {
 pub struct NoneFetchRuntimeCode;
 
 impl FetchRuntimeCode for NoneFetchRuntimeCode {
-	fn fetch_runtime_code(&self) -> Option<Cow<'_, [u8]>> {
-		None
-	}
+	fn fetch_runtime_code(&self) -> Option<Cow<'_, [u8]>> { unreachable!() 
+
+}
 }
 
 /// The Wasm code of a Substrate runtime.
@@ -99,18 +99,18 @@ pub struct RuntimeCode<'a> {
 }
 
 impl<'a> PartialEq for RuntimeCode<'a> {
-	fn eq(&self, other: &Self) -> bool {
-		self.hash == other.hash
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> RuntimeCode<'a> {
 	/// Create an empty instance.
 	///
 	/// This is only useful for tests that don't want to execute any code.
-	pub fn empty() -> Self {
-		Self { code_fetcher: &NoneFetchRuntimeCode, hash: Vec::new(), heap_pages: None }
-	}
+	pub fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> FetchRuntimeCode for RuntimeCode<'a> {
@@ -124,9 +124,9 @@ impl<'a> FetchRuntimeCode for RuntimeCode<'a> {
 pub struct CodeNotFound;
 
 impl core::fmt::Display for CodeNotFound {
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-		write!(f, "the storage entry `:code` doesn't have any code")
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+}
 }
 
 /// A trait that allows reading version information from the binary.

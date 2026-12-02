@@ -315,72 +315,72 @@ where
     ///    filler elements.
     ///  - Dummy transitions `(s, 256, 0, 0)` are added for all final states `s`
     ///    to emulate final-state checking.
-    pub(crate) fn load_automata_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        let cache = self.automaton_cache.borrow();
-        layouter.assign_table(
-            || "automaton table",
-            |mut table| {
-                let mut offset = 0;
-                let mut add_entry =
-                    |source: F, letter: F, target: F, output: F| -> Result<(), Error> {
-                        table.assign_cell(
-                            || "t_source",
-                            self.config.t_source,
-                            offset,
-                            || Value::known(source),
-                        )?;
-                        table.assign_cell(
-                            || "t_letter",
-                            self.config.t_letter,
-                            offset,
-                            || Value::known(letter),
-                        )?;
-                        table.assign_cell(
-                            || "t_target",
-                            self.config.t_target,
-                            offset,
-                            || Value::known(target),
-                        )?;
-                        table.assign_cell(
-                            || "t_output",
-                            self.config.t_output,
-                            offset,
-                            || Value::known(output),
-                        )?;
-                        offset += 1;
-                        Ok(())
-                    };
+    pub(crate) fn load_automata_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
 
-                // Dummy transition for empty rows.
-                add_entry(F::ZERO, F::ZERO, F::ZERO, F::ZERO)?;
 
-                let filler = F::from(ALPHABET_MAX_SIZE as u64);
-                // Transitions and final-state checks for every used automaton.
-                // Self-loop transitions on the filler letter for initial/final
-                // states are already part of the NativeAutomaton (added during
-                // conversion from Automaton).
-                for automaton in cache.values() {
-                    for (source, inner) in automaton.transitions.iter() {
-                        for (letter, (target, output_extr)) in inner.iter() {
-                            assert!(
-                                *source != F::ZERO && *target != F::ZERO,
-                                "sanity check failed: the circuit requires that state 0 \
-                                 is not used, but the automaton generation failed to \
-                                 ensure it."
-                            );
-                            add_entry(*source, *letter, *target, *output_extr)?
-                        }
-                    }
-                    for state in automaton.final_states.iter() {
-                        // Dummy transition to the stuck state 0 to represent
-                        // final-state checks.
-                        add_entry(*state, filler, F::ZERO, F::ZERO)?
-                    }
-                }
-                Ok(())
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> ScannerChip<F>

@@ -137,15 +137,15 @@ impl DecompressError {
 }
 
 #[inline]
-pub(crate) fn decompress_failed<T>(msg: ErrorMessage) -> Result<T, DecompressError> {
-    Err(DecompressError(DecompressErrorInner::General { msg }))
+pub(crate) fn decompress_failed<T>(msg: ErrorMessage) -> Result<T, DecompressError> { unreachable!() 
+
 }
 
 #[inline]
-pub(crate) fn decompress_need_dict<T>(adler: u32) -> Result<T, DecompressError> {
-    Err(DecompressError(DecompressErrorInner::NeedsDictionary(
-        adler,
-    )))
+pub(crate) fn decompress_need_dict<T>(adler: u32) -> Result<T, DecompressError> { unreachable!() 
+
+
+
 }
 
 /// Error returned when a compression object is used incorrectly or otherwise
@@ -156,8 +156,8 @@ pub struct CompressError {
 }
 
 #[inline]
-pub(crate) fn compress_failed<T>(msg: ErrorMessage) -> Result<T, CompressError> {
-    Err(CompressError { msg })
+pub(crate) fn compress_failed<T>(msg: ErrorMessage) -> Result<T, CompressError> { unreachable!() 
+
 }
 
 /// Possible status results of compressing some data or successfully
@@ -195,11 +195,11 @@ impl Compress {
     /// The `level` argument here indicates what level of compression is going
     /// to be performed, and the `zlib_header` argument indicates whether the
     /// output data should have a zlib header or not.
-    pub fn new(level: Compression, zlib_header: bool) -> Compress {
-        Compress {
-            inner: Deflate::make(level, zlib_header, ffi::MZ_DEFAULT_WINDOW_BITS as u8),
-        }
-    }
+    pub fn new(level: Compression, zlib_header: bool) -> Compress { unreachable!() 
+
+
+
+}
 
     /// Creates a new object ready for compressing data that it's given.
     ///
@@ -253,15 +253,15 @@ impl Compress {
 
     /// Returns the total number of input bytes which have been processed by
     /// this compression object.
-    pub fn total_in(&self) -> u64 {
-        self.inner.total_in()
-    }
+    pub fn total_in(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the total number of output bytes which have been produced by
     /// this compression object.
-    pub fn total_out(&self) -> u64 {
-        self.inner.total_out()
-    }
+    pub fn total_out(&self) -> u64 { unreachable!() 
+
+}
 
     /// Specifies the compression dictionary to use.
     ///
@@ -365,9 +365,9 @@ impl Compress {
         input: &[u8],
         output: &mut [MaybeUninit<u8>],
         flush: FlushCompress,
-    ) -> Result<Status, CompressError> {
-        self.inner.compress_uninit(input, output, flush)
-    }
+    ) -> Result<Status, CompressError> { unreachable!() 
+
+}
 
     /// Compresses the input data into the extra space of the output, consuming
     /// only as much input as needed and writing as much output as possible.
@@ -382,17 +382,17 @@ impl Compress {
         input: &[u8],
         output: &mut Vec<u8>,
         flush: FlushCompress,
-    ) -> Result<Status, CompressError> {
-        // SAFETY: bytes_written is the number of bytes written into `out`
-        unsafe {
-            write_to_spare_capacity_of_vec(output, |out| {
-                let before = self.total_out();
-                let ret = self.compress_uninit(input, out, flush);
-                let bytes_written = self.total_out() - before;
-                (bytes_written as usize, ret)
-            })
-        }
-    }
+    ) -> Result<Status, CompressError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Decompress {
@@ -400,11 +400,11 @@ impl Decompress {
     ///
     /// The `zlib_header` argument indicates whether the input data is expected
     /// to have a zlib header or not.
-    pub fn new(zlib_header: bool) -> Decompress {
-        Decompress {
-            inner: Inflate::make(zlib_header, ffi::MZ_DEFAULT_WINDOW_BITS as u8),
-        }
-    }
+    pub fn new(zlib_header: bool) -> Decompress { unreachable!() 
+
+
+
+}
 
     /// Creates a new object ready for decompressing data that it's given.
     ///
@@ -449,15 +449,15 @@ impl Decompress {
 
     /// Returns the total number of input bytes which have been processed by
     /// this decompression object.
-    pub fn total_in(&self) -> u64 {
-        self.inner.total_in()
-    }
+    pub fn total_in(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the total number of output bytes which have been produced by
     /// this decompression object.
-    pub fn total_out(&self) -> u64 {
-        self.inner.total_out()
-    }
+    pub fn total_out(&self) -> u64 { unreachable!() 
+
+}
 
     /// Decompresses the input data into the output, consuming only as much
     /// input as needed and writing as much output as possible.
@@ -486,9 +486,9 @@ impl Decompress {
         input: &[u8],
         output: &mut [u8],
         flush: FlushDecompress,
-    ) -> Result<Status, DecompressError> {
-        self.inner.decompress(input, output, flush)
-    }
+    ) -> Result<Status, DecompressError> { unreachable!() 
+
+}
 
     /// Similar to [`Self::decompress`] but accepts uninitialized buffer
     ///
@@ -571,9 +571,9 @@ impl Decompress {
     ///
     /// The argument provided here indicates whether the reset state will
     /// attempt to decode a zlib header first or not.
-    pub fn reset(&mut self, zlib_header: bool) {
-        self.inner.reset(zlib_header);
-    }
+    pub fn reset(&mut self, zlib_header: bool) { unreachable!() 
+
+}
 }
 
 impl Error for DecompressError {}
@@ -617,18 +617,18 @@ impl CompressError {
 }
 
 impl From<CompressError> for io::Error {
-    fn from(data: CompressError) -> io::Error {
-        io::Error::new(io::ErrorKind::Other, data)
-    }
+    fn from(data: CompressError) -> io::Error { unreachable!() 
+
+}
 }
 
 impl fmt::Display for CompressError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self.msg.get() {
-            Some(msg) => write!(f, "deflate compression error: {msg}"),
-            None => write!(f, "deflate compression error"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Allows `writer` to write data into the spare capacity of the `output` vector.
@@ -646,14 +646,14 @@ impl fmt::Display for CompressError {
 unsafe fn write_to_spare_capacity_of_vec<T>(
     output: &mut Vec<u8>,
     writer: impl FnOnce(&mut [MaybeUninit<u8>]) -> (usize, T),
-) -> T {
-    let cap = output.capacity();
-    let len = output.len();
+) -> T { unreachable!() 
 
-    let (bytes_written, ret) = writer(output.spare_capacity_mut());
-    output.set_len(cap.min(len + bytes_written)); // Sanitizes `bytes_written`.
 
-    ret
+
+
+
+
+
 }
 
 #[cfg(test)]

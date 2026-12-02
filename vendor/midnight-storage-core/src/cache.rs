@@ -110,9 +110,9 @@ impl<K: Eq + Hash + Clone, V> Cache<K, V> {
     }
 
     /// Returns the number of elements in the cache.
-    pub(crate) fn len(&self) -> usize {
-        self.cache.len()
-    }
+    pub(crate) fn len(&self) -> usize { unreachable!() 
+
+}
 
     
 

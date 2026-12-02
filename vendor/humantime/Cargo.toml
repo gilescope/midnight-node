@@ -12,12 +12,11 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "humantime"
 version = "2.3.0"
-build = false
 autolib = false
 description = "A parser and formatter for std::time::{Duration, SystemTime}"
 homepage = "https://github.com/chronotope/humantime"
@@ -39,7 +38,6 @@ mu = []
 
 [lib]
 name = "humantime"
-path = "src/lib.rs"
 
 [dev-dependencies.bencher]
 version = "0.1.5"

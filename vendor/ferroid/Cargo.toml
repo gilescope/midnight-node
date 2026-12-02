@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.1"
 name = "ferroid"
 version = "2.0.0"
 authors = ["Nick Angelou <angelou.nick@gmail.com>"]
-build = false
 autolib = false
 description = "High-performance ULID and Snowflake-style IDs. Unique, monotonic, and lexicographically sortable IDs optimized for low-latency services and async workloads."
 documentation = "https://docs.rs/ferroid"
@@ -103,7 +102,6 @@ ulid = []
 [lib]
 name = "ferroid"
 crate-type = ["rlib"]
-path = "src/lib.rs"
 
 [dependencies.crossbeam-utils]
 version = "0.8"

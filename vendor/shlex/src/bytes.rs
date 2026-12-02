@@ -157,10 +157,10 @@ impl<'a> Iterator for Shlex<'a> {
 
 /// Convenience function that consumes the whole byte string at once.  Returns None if the input was
 /// erroneous.
-pub fn split(in_bytes: &[u8]) -> Option<Vec<Vec<u8>>> {
-    let mut shl = Shlex::new(in_bytes);
-    let res = shl.by_ref().collect();
-    if shl.had_error { None } else { Some(res) }
+pub fn split(in_bytes: &[u8]) -> Option<Vec<Vec<u8>>> { unreachable!() 
+
+
+
 }
 
 /// A more configurable interface to quote strings.  If you only want the default settings you can
@@ -176,26 +176,26 @@ pub struct Quoter {
 impl Quoter {
     /// Create a new [`Quoter`] with default settings.
     #[inline]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Set whether to allow [nul bytes](quoting_warning#nul-bytes).  By default they are not
     /// allowed and will result in an error of [`QuoteError::Nul`].
     #[inline]
-    pub fn allow_nul(mut self, allow: bool) -> Self {
-        self.allow_nul = allow;
-        self
-    }
+    pub fn allow_nul(mut self, allow: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Convenience function that consumes an iterable of words and turns it into a single byte string,
     /// quoting words when necessary. Consecutive words will be separated by a single space.
-    pub fn join<'a, I: IntoIterator<Item = &'a [u8]>>(&self, words: I) -> Result<Vec<u8>, QuoteError> {
-        Ok(words.into_iter()
-            .map(|word| self.quote(word))
-            .collect::<Result<Vec<Cow<[u8]>>, QuoteError>>()?
-            .join(&b' '))
-    }
+    pub fn join<'a, I: IntoIterator<Item = &'a [u8]>>(&self, words: I) -> Result<Vec<u8>, QuoteError> { unreachable!() 
+
+
+
+
+}
 
     /// Given a single word, return a byte string suitable to encode it as a shell argument.
     ///
@@ -203,31 +203,31 @@ impl Quoter {
     /// ever inserts valid ASCII characters before or after existing ASCII characters (or
     /// returns two single quotes if the input was an empty string). It will never modify a
     /// multibyte UTF-8 character.
-    pub fn quote<'a>(&self, mut in_bytes: &'a [u8]) -> Result<Cow<'a, [u8]>, QuoteError> {
-        if in_bytes.is_empty() {
-            // Empty string.  Special case that isn't meaningful as only part of a word.
-            return Ok(b"''"[..].into());
-        }
-        if !self.allow_nul && in_bytes.iter().any(|&b| b == b'\0') {
-            return Err(QuoteError::Nul);
-        }
-        let mut out: Vec<u8> = Vec::new();
-        while !in_bytes.is_empty() {
-            // Pick a quoting strategy for some prefix of the input.  Normally this will cover the
-            // entire input, but in some case we might need to divide the input into multiple chunks
-            // that are quoted differently.
-            let (cur_len, strategy) = quoting_strategy(in_bytes);
-            if cur_len == in_bytes.len() && strategy == QuotingStrategy::Unquoted && out.is_empty() {
-                // Entire string can be represented unquoted.  Reuse the allocation.
-                return Ok(in_bytes.into());
-            }
-            let (cur_chunk, rest) = in_bytes.split_at(cur_len);
-            assert!(rest.len() < in_bytes.len()); // no infinite loop
-            in_bytes = rest;
-            append_quoted_chunk(&mut out, cur_chunk, strategy);
-        }
-        Ok(out.into())
-    }
+    pub fn quote<'a>(&self, mut in_bytes: &'a [u8]) -> Result<Cow<'a, [u8]>, QuoteError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 }
 
@@ -301,48 +301,48 @@ const fn unquoted_ok(c: u8) -> bool {
 }
 
 /// Optimized version of `unquoted_ok`.
-fn unquoted_ok_fast(c: u8) -> bool {
-    const UNQUOTED_OK_MASK: u128 = {
-        // Make a mask of all bytes in 0..<0x80 that pass.
-        let mut c = 0u8;
-        let mut mask = 0u128;
-        while c < 0x80 {
-            if unquoted_ok(c) {
-                mask |= 1u128 << c;
-            }
-            c += 1;
-        }
-        mask
-    };
-    ((UNQUOTED_OK_MASK >> c) & 1) != 0
+fn unquoted_ok_fast(c: u8) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Is this ASCII byte okay to emit in single quotes?
-fn single_quoted_ok(c: u8) -> bool {
-    match c {
-        // No single quotes in single quotes.
-        b'\'' => false,
-        // To work around a Bash bug, ^ is only allowed right after an opening single quote; see
-        // quoting_warning.
-        b'^' => false,
-        // Backslashes in single quotes are literal according to POSIX, but Fish treats them as an
-        // escape character.  Ban them.  Fish doesn't aim to be POSIX-compatible, but we *can*
-        // achieve Fish compatibility using double quotes, so we might as well.
-        b'\\' => false,
-        _ => true
-    }
+fn single_quoted_ok(c: u8) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Is this ASCII byte okay to emit in double quotes?
-fn double_quoted_ok(c: u8) -> bool {
-    match c {
-        // Work around Python `shlex` bug where parsing "\`" and "\$" doesn't strip the
-        // backslash, even though POSIX requires it.
-        b'`' | b'$' => false,
-        // '!' and '^' are treated specially in interactive mode; see quoting_warning.
-        b'!' | b'^' => false,
-        _ => true
-    }
+fn double_quoted_ok(c: u8) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Given an input, return a quoting strategy that can cover some prefix of the string, along with
@@ -351,95 +351,95 @@ fn double_quoted_ok(c: u8) -> bool {
 /// Precondition: input size is nonzero.  (Empty strings are handled by the caller.)
 /// Postcondition: returned size is nonzero.
 #[cfg_attr(manual_codegen_check, inline(never))]
-fn quoting_strategy(in_bytes: &[u8]) -> (usize, QuotingStrategy) {
-    const UNQUOTED_OK: u8 = 1;
-    const SINGLE_QUOTED_OK: u8 = 2;
-    const DOUBLE_QUOTED_OK: u8 = 4;
+fn quoting_strategy(in_bytes: &[u8]) -> (usize, QuotingStrategy) { unreachable!() 
 
-    let mut prev_ok = SINGLE_QUOTED_OK | DOUBLE_QUOTED_OK | UNQUOTED_OK;
-    let mut i = 0;
 
-    if in_bytes[0] == b'^' {
-        // To work around a Bash bug, ^ is only allowed right after an opening single quote; see
-        // quoting_warning.
-        prev_ok = SINGLE_QUOTED_OK;
-        i = 1;
-    }
 
-    while i < in_bytes.len() {
-        let c = in_bytes[i];
-        let mut cur_ok = prev_ok;
 
-        if c >= 0x80 {
-            // Normally, non-ASCII characters shouldn't require quoting, but see quoting_warning.md
-            // about \xa0.  For now, just treat all non-ASCII characters as requiring quotes.  This
-            // also ensures things are safe in the off-chance that you're in a legacy 8-bit locale that
-            // has additional characters satisfying `isblank`.
-            cur_ok &= !UNQUOTED_OK;
-        } else {
-            if !unquoted_ok_fast(c) {
-                cur_ok &= !UNQUOTED_OK;
-            }
-            if !single_quoted_ok(c){
-                cur_ok &= !SINGLE_QUOTED_OK;
-            }
-            if !double_quoted_ok(c) {
-                cur_ok &= !DOUBLE_QUOTED_OK;
-            }
-        }
 
-        if cur_ok == 0 {
-            // There are no quoting strategies that would work for both the previous characters and
-            // this one.  So we have to end the chunk before this character.  The caller will call
-            // `quoting_strategy` again to handle the rest of the string.
-            break;
-        }
 
-        prev_ok = cur_ok;
-        i += 1;
-    }
 
-    // Pick the best allowed strategy.
-    let strategy = if prev_ok & UNQUOTED_OK != 0 {
-        QuotingStrategy::Unquoted
-    } else if prev_ok & SINGLE_QUOTED_OK != 0 {
-        QuotingStrategy::SingleQuoted
-    } else if prev_ok & DOUBLE_QUOTED_OK != 0 {
-        QuotingStrategy::DoubleQuoted
-    } else {
-        unreachable!()
-    };
-    debug_assert!(i > 0);
-    (i, strategy)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn append_quoted_chunk(out: &mut Vec<u8>, cur_chunk: &[u8], strategy: QuotingStrategy) {
-    match strategy {
-        QuotingStrategy::Unquoted => {
-            out.extend_from_slice(cur_chunk);
-        },
-        QuotingStrategy::SingleQuoted => {
-            out.reserve(cur_chunk.len() + 2);
-            out.push(b'\'');
-            out.extend_from_slice(cur_chunk);
-            out.push(b'\'');
-        },
-        QuotingStrategy::DoubleQuoted => {
-            out.reserve(cur_chunk.len() + 2);
-            out.push(b'"');
-            for &c in cur_chunk.into_iter() {
-                if let b'$' | b'`' | b'"' | b'\\' = c {
-                    // Add a preceding backslash.
-                    // Note: We shouldn't actually get here for $ and ` because they don't pass
-                    // `double_quoted_ok`.
-                    out.push(b'\\');
-                }
-                // Add the character itself.
-                out.push(c);
-            }
-            out.push(b'"');
-        },
-    }
+fn append_quoted_chunk(out: &mut Vec<u8>, cur_chunk: &[u8], strategy: QuotingStrategy) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Convenience function that consumes an iterable of words and turns it into a single byte string,
@@ -454,8 +454,8 @@ fn append_quoted_chunk(out: &mut Vec<u8>, cur_chunk: &[u8], strategy: QuotingStr
 ///
 /// The string equivalent is [shlex::join].
 #[deprecated(since = "1.3.0", note = "replace with `try_join(words)?` to avoid nul byte danger")]
-pub fn join<'a, I: IntoIterator<Item = &'a [u8]>>(words: I) -> Vec<u8> {
-    Quoter::new().allow_nul(true).join(words).unwrap()
+pub fn join<'a, I: IntoIterator<Item = &'a [u8]>>(words: I) -> Vec<u8> { unreachable!() 
+
 }
 
 /// Convenience function that consumes an iterable of words and turns it into a single byte string,
@@ -466,8 +466,8 @@ pub fn join<'a, I: IntoIterator<Item = &'a [u8]>>(words: I) -> Vec<u8> {
 /// Equivalent to [`Quoter::new().join(words)`](Quoter).
 ///
 /// The string equivalent is [shlex::try_join].
-pub fn try_join<'a, I: IntoIterator<Item = &'a [u8]>>(words: I) -> Result<Vec<u8>, QuoteError> {
-    Quoter::new().join(words)
+pub fn try_join<'a, I: IntoIterator<Item = &'a [u8]>>(words: I) -> Result<Vec<u8>, QuoteError> { unreachable!() 
+
 }
 
 /// Given a single word, return a string suitable to encode it as a shell argument.
@@ -481,8 +481,8 @@ pub fn try_join<'a, I: IntoIterator<Item = &'a [u8]>>(words: I) -> Result<Vec<u8
 ///
 /// The string equivalent is [shlex::quote].
 #[deprecated(since = "1.3.0", note = "replace with `try_quote(str)?` to avoid nul byte danger")]
-pub fn quote(in_bytes: &[u8]) -> Cow<[u8]> {
-    Quoter::new().allow_nul(true).quote(in_bytes).unwrap()
+pub fn quote(in_bytes: &[u8]) -> Cow<[u8]> { unreachable!() 
+
 }
 
 /// Given a single word, return a string suitable to encode it as a shell argument.
@@ -494,8 +494,8 @@ pub fn quote(in_bytes: &[u8]) -> Cow<[u8]> {
 /// (That configuration never returns `Err`, so this function does not panic.)
 ///
 /// The string equivalent is [shlex::try_quote].
-pub fn try_quote(in_bytes: &[u8]) -> Result<Cow<[u8]>, QuoteError> {
-    Quoter::new().quote(in_bytes)
+pub fn try_quote(in_bytes: &[u8]) -> Result<Cow<[u8]>, QuoteError> { unreachable!() 
+
 }
 
 #[cfg(test)]

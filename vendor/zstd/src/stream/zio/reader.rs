@@ -194,42 +194,42 @@ where
     /// fill spare capacity without initializing it first, which removes both
     /// the reallocation and the zeroing this does by hand, and its version
     /// will be the better one.
-    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> {
-        let start = buf.len();
-        let mut written = start;
-        loop {
-            let result = if written == buf.capacity() {
-                // Check for EOF before growing a full (or empty) vector.
-                let mut probe = [0; 32];
-                self.read(&mut probe).map(|n| {
-                    buf.extend_from_slice(&probe[..n]);
-                    n
-                })
-            } else {
-                // Initialize only one block of spare capacity at a time.
-                // Keep it initialized across short reads so we don't repeatedly
-                // zero the same space. Bounded slices retain streaming behavior.
-                if written == buf.len() {
-                    let chunk = (buf.capacity() - written)
-                        .min(zstd_safe::BLOCKSIZE_MAX as usize);
-                    buf.resize(written + chunk, 0);
-                }
-                self.read(&mut buf[written..])
-            };
-            match result {
-                Ok(0) => {
-                    buf.truncate(written);
-                    return Ok(written - start);
-                }
-                Ok(n) => written += n,
-                Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
-                Err(e) => {
-                    buf.truncate(written);
-                    return Err(e);
-                }
-            }
-        }
-    }
+    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
         // `Read::read` is specified to return `Ok(0)` for an empty buffer.

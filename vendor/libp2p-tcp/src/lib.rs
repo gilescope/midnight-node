@@ -200,10 +200,10 @@ impl Config {
             socket.set_only_v6(true)?;
         }
         if let Some(ttl) = self.ttl {
-            socket.set_ttl(ttl)?;
+            socket.set_ttl_v4(ttl)?;
         }
         if let Some(nodelay) = self.nodelay {
-            socket.set_nodelay(nodelay)?;
+            socket.set_tcp_nodelay(nodelay)?;
         }
         socket.set_reuse_address(true)?;
         #[cfg(all(unix, not(any(target_os = "solaris", target_os = "illumos"))))]

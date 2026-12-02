@@ -212,24 +212,24 @@ impl PgArgumentBuffer {
 
     // Extends the inner buffer by enough space to have an OID
     // Remembers where the OID goes and type name for the OID
-    pub(crate) fn patch_type_by_name(&mut self, type_name: &UStr) {
-        let offset = self.len();
+    pub(crate) fn patch_type_by_name(&mut self, type_name: &UStr) { unreachable!() 
 
-        self.extend_from_slice(&0_u32.to_be_bytes());
-        self.type_holes.push((
-            offset,
-            HoleKind::Type {
-                name: type_name.clone(),
-            },
-        ));
-    }
 
-    pub(crate) fn patch_array_type(&mut self, array: Arc<PgArrayOf>) {
-        let offset = self.len();
 
-        self.extend_from_slice(&0_u32.to_be_bytes());
-        self.type_holes.push((offset, HoleKind::Array(array)));
-    }
+
+
+
+
+
+
+}
+
+    pub(crate) fn patch_array_type(&mut self, array: Arc<PgArrayOf>) { unreachable!() 
+
+
+
+
+}
 
     fn snapshot(&self) -> PgArgumentBufferSnapshot {
         let Self {

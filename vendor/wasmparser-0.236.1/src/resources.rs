@@ -84,28 +84,28 @@ pub trait WasmModuleResources {
         t: &mut ValType,
         features: &WasmFeatures,
         offset: usize,
-    ) -> Result<(), BinaryReaderError> {
-        features
-            .check_value_type(*t)
-            .map_err(|s| BinaryReaderError::new(s, offset))?;
-        match t {
-            ValType::Ref(r) => self.check_ref_type(r, offset),
-            ValType::I32 | ValType::I64 | ValType::F32 | ValType::F64 | ValType::V128 => Ok(()),
-        }
-    }
+    ) -> Result<(), BinaryReaderError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Check and canonicalize a reference type.
     fn check_ref_type(
         &self,
         ref_type: &mut RefType,
         offset: usize,
-    ) -> Result<(), BinaryReaderError> {
-        let is_nullable = ref_type.is_nullable();
-        let mut heap_ty = ref_type.heap_type();
-        self.check_heap_type(&mut heap_ty, offset)?;
-        *ref_type = RefType::new(is_nullable, heap_ty).unwrap();
-        Ok(())
-    }
+    ) -> Result<(), BinaryReaderError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Checks that a `HeapType` is valid and then additionally place it in its
     /// canonical form.
@@ -171,9 +171,9 @@ where
     fn is_subtype(&self, a: ValType, b: ValType) -> bool { unreachable!() 
 
 }
-    fn is_shared(&self, ty: RefType) -> bool {
-        T::is_shared(self, ty)
-    }
+    fn is_shared(&self, ty: RefType) -> bool { unreachable!() 
+
+}
     fn element_count(&self) -> u32 { unreachable!() 
 
 }

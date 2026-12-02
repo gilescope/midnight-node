@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2015"
 name = "bit-vec"
 version = "0.8.0"
 authors = ["Alexis Beingessner <a.beingessner@gmail.com>"]
-build = false
 description = "A vector of bits"
 homepage = "https://github.com/contain-rs/bit-vec"
 documentation = "https://docs.rs/bit-vec/"
@@ -43,7 +42,6 @@ features = [
 
 [lib]
 name = "bit_vec"
-path = "src/lib.rs"
 
 [dependencies.borsh]
 version = "1.5"

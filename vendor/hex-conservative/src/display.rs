@@ -70,32 +70,32 @@ pub trait DisplayHex: Copy + sealed::IsRef {
     ///
     /// This may be faster than `.display_hex().to_string()` because it uses `reserve_suggestion`.
     #[cfg(feature = "alloc")]
-    fn to_hex_string(self, case: Case) -> String {
-        let mut string = String::new();
-        self.append_hex_to_string(case, &mut string);
-        string
-    }
+    fn to_hex_string(self, case: Case) -> String { unreachable!() 
+
+
+
+}
 
     /// Appends hex-encoded content to an existing `String`.
     ///
     /// This may be faster than `write!(string, "{:x}", self.as_hex())` because it uses
     /// `hex_reserve_sugggestion`.
     #[cfg(feature = "alloc")]
-    fn append_hex_to_string(self, case: Case, string: &mut String) {
-        use fmt::Write;
+    fn append_hex_to_string(self, case: Case, string: &mut String) { unreachable!() 
 
-        string.reserve(self.hex_reserve_suggestion());
-        match case {
-            Case::Lower => write!(string, "{:x}", self.as_hex()),
-            Case::Upper => write!(string, "{:X}", self.as_hex()),
-        }
-        .unwrap_or_else(|_| {
-            let name = core::any::type_name::<Self::Display>();
-            // We don't expect `std` to ever be buggy, so the bug is most likely in the `Display`
-            // impl of `Self::Display`.
-            panic!("The implementation of Display for {} returned an error when it shouldn't", name)
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Hints how much bytes to reserve when creating a `String`.
     ///
@@ -120,12 +120,12 @@ impl<'a> DisplayHex for &'a [u8] {
     fn as_hex(self) -> Self::Display { DisplayByteSlice { bytes: self } }
 
     #[inline]
-    fn hex_reserve_suggestion(self) -> usize {
-        // Since the string wouldn't fit into address space if this overflows (actually even for
-        // smaller amounts) it's better to panic right away. It should also give the optimizer
-        // better opportunities.
-        self.len().checked_mul(2).expect("the string wouldn't fit into address space")
-    }
+    fn hex_reserve_suggestion(self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -136,12 +136,12 @@ impl<'a> DisplayHex for &'a alloc::vec::Vec<u8> {
     fn as_hex(self) -> Self::Display { DisplayByteSlice { bytes: self } }
 
     #[inline]
-    fn hex_reserve_suggestion(self) -> usize {
-        // Since the string wouldn't fit into address space if this overflows (actually even for
-        // smaller amounts) it's better to panic right away. It should also give the optimizer
-        // better opportunities.
-        self.len().checked_mul(2).expect("the string wouldn't fit into address space")
-    }
+    fn hex_reserve_suggestion(self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 /// Displays byte slice as hex.
@@ -153,83 +153,83 @@ pub struct DisplayByteSlice<'a> {
 }
 
 impl<'a> DisplayByteSlice<'a> {
-    fn display(&self, f: &mut fmt::Formatter, case: Case) -> fmt::Result {
-        use fmt::Write;
-        // There are at least two optimizations left:
-        //
-        // * Reusing the buffer (encoder) which may decrease the number of virtual calls
-        // * Not recursing, avoiding another 1024B allocation and zeroing
-        //
-        // This would complicate the code so I was too lazy to do them but feel free to send a PR!
+    fn display(&self, f: &mut fmt::Formatter, case: Case) -> fmt::Result { unreachable!() 
 
-        let mut encoder = BufEncoder::<1024>::new();
 
-        let pad_right = if let Some(width) = f.width() {
-            let string_len = match f.precision() {
-                Some(max) if self.bytes.len() * 2 > (max + 1) / 2 => max,
-                Some(_) | None => self.bytes.len() * 2,
-            };
 
-            if string_len < width {
-                let (left, right) = match f.align().unwrap_or(fmt::Alignment::Left) {
-                    fmt::Alignment::Left => (0, width - string_len),
-                    fmt::Alignment::Right => (width - string_len, 0),
-                    fmt::Alignment::Center =>
-                        ((width - string_len) / 2, (width - string_len + 1) / 2),
-                };
-                // Avoid division by zero and optimize for common case.
-                if left > 0 {
-                    let c = f.fill();
-                    let chunk_len = encoder.put_filler(c, left);
-                    let padding = encoder.as_str();
-                    for _ in 0..(left / chunk_len) {
-                        f.write_str(padding)?;
-                    }
-                    f.write_str(&padding[..((left % chunk_len) * c.len_utf8())])?;
-                    encoder.clear();
-                }
-                right
-            } else {
-                0
-            }
-        } else {
-            0
-        };
 
-        match f.precision() {
-            Some(max) if self.bytes.len() > (max + 1) / 2 => {
-                write!(f, "{}", self.bytes[..(max / 2)].as_hex())?;
-                if max % 2 == 1 && self.bytes.len() > max / 2 + 1 {
-                    f.write_char(
-                        case.table().byte_to_hex(self.bytes[max / 2 + 1]).as_bytes()[1].into(),
-                    )?;
-                }
-            }
-            Some(_) | None => {
-                let mut chunks = self.bytes.chunks_exact(512);
-                for chunk in &mut chunks {
-                    encoder.put_bytes(chunk, case);
-                    f.write_str(encoder.as_str())?;
-                    encoder.clear();
-                }
-                encoder.put_bytes(chunks.remainder(), case);
-                f.write_str(encoder.as_str())?;
-            }
-        }
 
-        // Avoid division by zero and optimize for common case.
-        if pad_right > 0 {
-            encoder.clear();
-            let c = f.fill();
-            let chunk_len = encoder.put_filler(c, pad_right);
-            let padding = encoder.as_str();
-            for _ in 0..(pad_right / chunk_len) {
-                f.write_str(padding)?;
-            }
-            f.write_str(&padding[..((pad_right % chunk_len) * c.len_utf8())])?;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> fmt::Display for DisplayByteSlice<'a> {
@@ -262,16 +262,16 @@ impl<'a, const CAP: usize> DisplayArray<'a, CAP> {
     ///
     /// When the length of array is greater than capacity / 2.
     #[inline]
-    fn new(array: &'a [u8]) -> Self {
-        assert!(array.len() <= CAP / 2);
-        DisplayArray { array }
-    }
+    fn new(array: &'a [u8]) -> Self { unreachable!() 
 
-    fn display(&self, f: &mut fmt::Formatter, case: Case) -> fmt::Result {
-        let mut encoder = BufEncoder::<CAP>::new();
-        encoder.put_bytes(self.array, case);
-        f.pad_integral(true, "0x", encoder.as_str())
-    }
+
+}
+
+    fn display(&self, f: &mut fmt::Formatter, case: Case) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, const LEN: usize> fmt::Display for DisplayArray<'a, LEN> {
@@ -520,17 +520,17 @@ pub fn fmt_hex_exact_fn<I, const N: usize>(
 where
     I: IntoIterator,
     I::Item: Borrow<u8>,
-{
-    let mut encoder = BufEncoder::<N>::new();
-    encoder.put_bytes(bytes, case);
-    let encoded = encoder.as_str();
+{ unreachable!() 
 
-    if let Some(precision) = f.precision() {
-        if encoded.len() > precision {
-            return f.pad_integral(true, "0x", &encoded[..precision]);
-        }
-    }
-    f.pad_integral(true, "0x", encoded)
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

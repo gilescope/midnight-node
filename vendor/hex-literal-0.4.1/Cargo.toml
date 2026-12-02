@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.57"
 name = "hex-literal"
@@ -29,3 +29,6 @@ keywords = [
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/RustCrypto/utils"
 resolver = "1"
+
+[lib]
+path = "src/lib.rs"

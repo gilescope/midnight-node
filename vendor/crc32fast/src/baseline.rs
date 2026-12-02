@@ -18,9 +18,9 @@ impl State {
         self.state
     }
 
-    pub fn reset(&mut self) {
-        self.state = 0;
-    }
+    pub fn reset(&mut self) { unreachable!() 
+
+}
 
     pub fn combine(&mut self, other: u32, amount: u64) { unreachable!() 
 

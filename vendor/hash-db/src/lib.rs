@@ -107,21 +107,21 @@ pub trait PlainDBRef<K, V> {
 }
 
 impl<'a, K, V> PlainDBRef<K, V> for &'a dyn PlainDB<K, V> {
-	fn get(&self, key: &K) -> Option<V> {
-		PlainDB::get(*self, key)
-	}
-	fn contains(&self, key: &K) -> bool {
-		PlainDB::contains(*self, key)
-	}
+	fn get(&self, key: &K) -> Option<V> { unreachable!() 
+
+}
+	fn contains(&self, key: &K) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> PlainDBRef<K, V> for &'a mut dyn PlainDB<K, V> {
-	fn get(&self, key: &K) -> Option<V> {
-		PlainDB::get(*self, key)
-	}
-	fn contains(&self, key: &K) -> bool {
-		PlainDB::contains(*self, key)
-	}
+	fn get(&self, key: &K) -> Option<V> { unreachable!() 
+
+}
+	fn contains(&self, key: &K) -> bool { unreachable!() 
+
+}
 }
 
 /// Trait modelling datastore keyed by a hash defined by the `Hasher`.
@@ -158,21 +158,21 @@ pub trait HashDBRef<H: Hasher, T> {
 }
 
 impl<'a, H: Hasher, T> HashDBRef<H, T> for &'a dyn HashDB<H, T> {
-	fn get(&self, key: &H::Out, prefix: Prefix) -> Option<T> {
-		HashDB::get(*self, key, prefix)
-	}
-	fn contains(&self, key: &H::Out, prefix: Prefix) -> bool {
-		HashDB::contains(*self, key, prefix)
-	}
+	fn get(&self, key: &H::Out, prefix: Prefix) -> Option<T> { unreachable!() 
+
+}
+	fn contains(&self, key: &H::Out, prefix: Prefix) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, H: Hasher, T> HashDBRef<H, T> for &'a mut dyn HashDB<H, T> {
-	fn get(&self, key: &H::Out, prefix: Prefix) -> Option<T> {
-		HashDB::get(*self, key, prefix)
-	}
-	fn contains(&self, key: &H::Out, prefix: Prefix) -> bool {
-		HashDB::contains(*self, key, prefix)
-	}
+	fn get(&self, key: &H::Out, prefix: Prefix) -> Option<T> { unreachable!() 
+
+}
+	fn contains(&self, key: &H::Out, prefix: Prefix) -> bool { unreachable!() 
+
+}
 }
 
 /// Upcast trait for HashDB.
@@ -197,20 +197,20 @@ pub trait AsPlainDB<K, V> {
 // This means we need concrete impls of AsHashDB in several places, which somewhat defeats
 // the point of the trait.
 impl<'a, H: Hasher, T> AsHashDB<H, T> for &'a mut dyn HashDB<H, T> {
-	fn as_hash_db(&self) -> &dyn HashDB<H, T> {
-		&**self
-	}
-	fn as_hash_db_mut<'b>(&'b mut self) -> &'b mut (dyn HashDB<H, T> + 'b) {
-		&mut **self
-	}
+	fn as_hash_db(&self) -> &dyn HashDB<H, T> { unreachable!() 
+
+}
+	fn as_hash_db_mut<'b>(&'b mut self) -> &'b mut (dyn HashDB<H, T> + 'b) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'a, K, V> AsPlainDB<K, V> for &'a mut dyn PlainDB<K, V> {
-	fn as_plain_db(&self) -> &dyn PlainDB<K, V> {
-		&**self
-	}
-	fn as_plain_db_mut<'b>(&'b mut self) -> &'b mut (dyn PlainDB<K, V> + 'b) {
-		&mut **self
-	}
+	fn as_plain_db(&self) -> &dyn PlainDB<K, V> { unreachable!() 
+
+}
+	fn as_plain_db_mut<'b>(&'b mut self) -> &'b mut (dyn PlainDB<K, V> + 'b) { unreachable!() 
+
+}
 }

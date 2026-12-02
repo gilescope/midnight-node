@@ -56,17 +56,17 @@ impl<Block: BlockT> BlockId<Block> {
 	}
 
 	/// Check if this block ID refers to the pre-genesis state.
-	pub fn is_pre_genesis(&self) -> bool {
-		match self {
-			BlockId::Hash(hash) => hash == &Default::default(),
-			BlockId::Number(_) => false,
-		}
-	}
+	pub fn is_pre_genesis(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Create a block ID for a pre-genesis state.
-	pub fn pre_genesis() -> Self {
-		BlockId::Hash(Default::default())
-	}
+	pub fn pre_genesis() -> Self { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> Copy for BlockId<Block> {}
@@ -134,9 +134,9 @@ where
 		&self.header
 	}
 
-	fn header_mut(&mut self) -> &mut Self::Header {
-		&mut self.header
-	}
+	fn header_mut(&mut self) -> &mut Self::Header { unreachable!() 
+
+}
 
 	fn extrinsics(&self) -> impl Iterator<Item = Result<Self::Extrinsic, codec::Error>> {
 		self.extrinsics.iter().map(|xt| Self::Extrinsic::decode_unprefixed(&xt.0))

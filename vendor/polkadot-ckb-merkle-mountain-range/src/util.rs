@@ -6,31 +6,31 @@ use core::cell::RefCell;
 pub struct MemStore<T>(RefCell<BTreeMap<u64, T>>);
 
 impl<T> Default for MemStore<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> MemStore<T> {
-    fn new() -> Self {
-        MemStore(RefCell::new(Default::default()))
-    }
+    fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Clone> MMRStoreReadOps<T> for &MemStore<T> {
-    fn get_elem(&self, pos: u64) -> Result<Option<T>> {
-        Ok(self.0.borrow().get(&pos).cloned())
-    }
+    fn get_elem(&self, pos: u64) -> Result<Option<T>> { unreachable!() 
+
+}
 }
 
 impl<T> MMRStoreWriteOps<T> for &MemStore<T> {
-    fn append(&mut self, pos: u64, elems: Vec<T>) -> Result<()> {
-        let mut store = self.0.borrow_mut();
-        for (i, elem) in elems.into_iter().enumerate() {
-            store.insert(pos + i as u64, elem);
-        }
-        Ok(())
-    }
+    fn append(&mut self, pos: u64, elems: Vec<T>) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub type MemMMR<'a, T, M> = MMR<T, M, &'a MemStore<T>>;

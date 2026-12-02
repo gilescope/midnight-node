@@ -63,15 +63,15 @@ pub trait BasepointTable {
 
     /// Multiply `clamp_integer(bytes)` by this precomputed basepoint table, in constant time. For
     /// a description of clamping, see [`clamp_integer`].
-    fn mul_base_clamped(&self, bytes: [u8; 32]) -> Self::Point {
-        // Basepoint multiplication is defined for all values of `bytes` up to and including
-        // 2^255 - 1. The limit comes from the fact that scalar.as_radix_16() doesn't work for
-        // most scalars larger than 2^255.
-        let s = Scalar {
-            bytes: clamp_integer(bytes),
-        };
-        self.mul_base(&s)
-    }
+    fn mul_base_clamped(&self, bytes: [u8; 32]) -> Self::Point { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for constant-time multiscalar multiplication without precomputation.
@@ -317,16 +317,16 @@ pub trait VartimePrecomputedMultiscalarMul: Sized {
     where
         I: IntoIterator,
         I::Item: Borrow<Scalar>,
-    {
-        use core::iter;
+    { unreachable!() 
 
-        Self::vartime_mixed_multiscalar_mul(
-            self,
-            static_scalars,
-            iter::empty::<Scalar>(),
-            iter::empty::<Self::Point>(),
-        )
-    }
+
+
+
+
+
+
+
+}
 
     /// Given `static_scalars`, an iterator of public scalars
     /// \\(b_i\\), `dynamic_scalars`, an iterator of public scalars
@@ -357,15 +357,15 @@ pub trait VartimePrecomputedMultiscalarMul: Sized {
         J::Item: Borrow<Scalar>,
         K: IntoIterator,
         K::Item: Borrow<Self::Point>,
-    {
-        Self::optional_mixed_multiscalar_mul(
-            self,
-            static_scalars,
-            dynamic_scalars,
-            dynamic_points.into_iter().map(|P| Some(P.borrow().clone())),
-        )
-        .expect("should return some point")
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Given `static_scalars`, an iterator of public scalars
     /// \\(b_i\\), `dynamic_scalars`, an iterator of public scalars

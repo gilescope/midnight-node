@@ -56,6 +56,8 @@ pub(crate) fn seals_to_bitflags<'a>(seals: impl IntoIterator<Item = &'a FileSeal
     bits
 }
 
+/// Convert a bitflags value to a set of seals.
+pub(crate) fn bitflags_to_seals(bitflags: SealFlags) -> SealsHashSet { unreachable!() 
 
 
 
@@ -74,6 +76,4 @@ pub(crate) fn seals_to_bitflags<'a>(seals: impl IntoIterator<Item = &'a FileSeal
 
 
 
-
-
-
+}

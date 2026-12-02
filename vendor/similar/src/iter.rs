@@ -29,25 +29,25 @@ where
     Old: Index<usize, Output = T> + ?Sized,
     New: Index<usize, Output = T> + ?Sized,
 {
-    pub(crate) fn new(old: &'lookup Old, new: &'lookup New, op: DiffOp) -> Self {
-        let (tag, old_range, new_range) = op.as_tag_tuple();
-        let old_index = old_range.start;
-        let new_index = new_range.start;
-        let old_i = old_range.start;
-        let new_i = new_range.start;
-        ChangesIter {
-            old,
-            new,
-            old_range,
-            new_range,
-            old_index,
-            new_index,
-            old_i,
-            new_i,
-            tag,
-            _marker: PhantomData,
-        }
-    }
+    pub(crate) fn new(old: &'lookup Old, new: &'lookup New, op: DiffOp) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Old, New, T> Iterator for ChangesIter<'_, Old, New, T>
@@ -58,81 +58,81 @@ where
 {
     type Item = Change<T>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.tag {
-            DiffTag::Equal => {
-                if self.old_i < self.old_range.end {
-                    let value = self.old[self.old_i].clone();
-                    self.old_i += 1;
-                    self.old_index += 1;
-                    self.new_index += 1;
-                    Some(Change {
-                        tag: ChangeTag::Equal,
-                        old_index: Some(self.old_index - 1),
-                        new_index: Some(self.new_index - 1),
-                        value,
-                    })
-                } else {
-                    None
-                }
-            }
-            DiffTag::Delete => {
-                if self.old_i < self.old_range.end {
-                    let value = self.old[self.old_i].clone();
-                    self.old_i += 1;
-                    self.old_index += 1;
-                    Some(Change {
-                        tag: ChangeTag::Delete,
-                        old_index: Some(self.old_index - 1),
-                        new_index: None,
-                        value,
-                    })
-                } else {
-                    None
-                }
-            }
-            DiffTag::Insert => {
-                if self.new_i < self.new_range.end {
-                    let value = self.new[self.new_i].clone();
-                    self.new_i += 1;
-                    self.new_index += 1;
-                    Some(Change {
-                        tag: ChangeTag::Insert,
-                        old_index: None,
-                        new_index: Some(self.new_index - 1),
-                        value,
-                    })
-                } else {
-                    None
-                }
-            }
-            DiffTag::Replace => {
-                if self.old_i < self.old_range.end {
-                    let value = self.old[self.old_i].clone();
-                    self.old_i += 1;
-                    self.old_index += 1;
-                    Some(Change {
-                        tag: ChangeTag::Delete,
-                        old_index: Some(self.old_index - 1),
-                        new_index: None,
-                        value,
-                    })
-                } else if self.new_i < self.new_range.end {
-                    let value = self.new[self.new_i].clone();
-                    self.new_i += 1;
-                    self.new_index += 1;
-                    Some(Change {
-                        tag: ChangeTag::Insert,
-                        old_index: None,
-                        new_index: Some(self.new_index - 1),
-                        value,
-                    })
-                } else {
-                    None
-                }
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "text")]

@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "rand_core"
 version = "0.4.2"
 authors = ["The Rand Project Developers", "The Rust Project Developers"]
@@ -43,3 +43,6 @@ repository = "rust-random/rand"
 
 [badges.travis-ci]
 repository = "rust-random/rand"
+
+[lib]
+path = "src/lib.rs"

@@ -81,9 +81,9 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 2`.
     #[inline]
-    fn read_i16(self, buf: &[u8]) -> i16 {
-        self.read_u16(buf) as i16
-    }
+    fn read_i16(self, buf: &[u8]) -> i16 { unreachable!() 
+
+}
 
     /// Reads a signed 32 bit integer from `buf`.
     ///
@@ -91,9 +91,9 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 4`.
     #[inline]
-    fn read_i32(self, buf: &[u8]) -> i32 {
-        self.read_u32(buf) as i32
-    }
+    fn read_i32(self, buf: &[u8]) -> i32 { unreachable!() 
+
+}
 
     /// Reads a signed 64 bit integer from `buf`.
     ///
@@ -101,9 +101,9 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 8`.
     #[inline]
-    fn read_i64(self, buf: &[u8]) -> i64 {
-        self.read_u64(buf) as i64
-    }
+    fn read_i64(self, buf: &[u8]) -> i64 { unreachable!() 
+
+}
 
     /// Reads a 32 bit floating point number from `buf`.
     ///
@@ -131,14 +131,14 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 2`.
     #[inline]
-    fn write_u16(self, buf: &mut [u8], n: u16) {
-        let bytes = if self.is_big_endian() {
-            n.to_be_bytes()
-        } else {
-            n.to_le_bytes()
-        };
-        buf[..2].copy_from_slice(&bytes);
-    }
+    fn write_u16(self, buf: &mut [u8], n: u16) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Writes an unsigned 32 bit integer `n` to `buf`.
     ///
@@ -146,14 +146,14 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 4`.
     #[inline]
-    fn write_u32(self, buf: &mut [u8], n: u32) {
-        let bytes = if self.is_big_endian() {
-            n.to_be_bytes()
-        } else {
-            n.to_le_bytes()
-        };
-        buf[..4].copy_from_slice(&bytes);
-    }
+    fn write_u32(self, buf: &mut [u8], n: u32) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Writes an unsigned 64 bit integer `n` to `buf`.
     ///
@@ -161,14 +161,14 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 8`.
     #[inline]
-    fn write_u64(self, buf: &mut [u8], n: u64) {
-        let bytes = if self.is_big_endian() {
-            n.to_be_bytes()
-        } else {
-            n.to_le_bytes()
-        };
-        buf[..8].copy_from_slice(&bytes);
-    }
+    fn write_u64(self, buf: &mut [u8], n: u64) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Byte order that is selectable at runtime.
@@ -196,9 +196,9 @@ impl Default for RunTimeEndian {
 
 impl Endianity for RunTimeEndian {
     #[inline]
-    fn is_big_endian(self) -> bool {
-        self != RunTimeEndian::Little
-    }
+    fn is_big_endian(self) -> bool { unreachable!() 
+
+}
 }
 
 /// Little endian byte order.
@@ -207,9 +207,9 @@ pub struct LittleEndian;
 
 impl Default for LittleEndian {
     #[inline]
-    fn default() -> LittleEndian {
-        LittleEndian
-    }
+    fn default() -> LittleEndian { unreachable!() 
+
+}
 }
 
 impl Endianity for LittleEndian {

@@ -81,16 +81,16 @@ pub struct EncoderWriter<'e, E: Engine, W: io::Write> {
 }
 
 impl<'e, E: Engine, W: io::Write> fmt::Debug for EncoderWriter<'e, E, W> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "extra_input: {:?} extra_input_occupied_len:{:?} output[..5]: {:?} output_occupied_len: {:?}",
-            self.extra_input,
-            self.extra_input_occupied_len,
-            &self.output[0..5],
-            self.output_occupied_len
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'e, E: Engine, W: io::Write> EncoderWriter<'e, E, W> {
@@ -123,19 +123,19 @@ impl<'e, E: Engine, W: io::Write> EncoderWriter<'e, E, W> {
     /// # Errors
     ///
     /// The first error that is not of `ErrorKind::Interrupted` will be returned.
-    pub fn finish(&mut self) -> Result<W> {
-        // If we could consume self in finish(), we wouldn't have to worry about this case, but
-        // finish() is retryable in the face of I/O errors, so we can't consume here.
-        if self.delegate.is_none() {
-            panic!("Encoder has already had finish() called");
-        };
+    pub fn finish(&mut self) -> Result<W> { unreachable!() 
 
-        self.write_final_leftovers()?;
 
-        let writer = self.delegate.take().expect("Writer must be present");
 
-        Ok(writer)
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Write any remaining buffered data to the delegate writer.
     fn write_final_leftovers(&mut self) -> Result<()> {
@@ -238,11 +238,11 @@ impl<'e, E: Engine, W: io::Write> EncoderWriter<'e, E, W> {
     /// This method may be useful if the writer implements additional APIs beyond the `Write`
     /// trait. Note that the inner writer might be in an error state or have an incomplete
     /// base64 string written to it.
-    pub fn into_inner(mut self) -> W {
-        self.delegate
-            .take()
-            .expect("Encoder has already had finish() called")
-    }
+    pub fn into_inner(mut self) -> W { unreachable!() 
+
+
+
+}
 }
 
 impl<'e, E: Engine, W: io::Write> io::Write for EncoderWriter<'e, E, W> {
@@ -388,13 +388,13 @@ impl<'e, E: Engine, W: io::Write> io::Write for EncoderWriter<'e, E, W> {
     /// # Errors
     ///
     /// The first error that is not of [`ErrorKind::Interrupted`] will be returned.
-    fn flush(&mut self) -> Result<()> {
-        self.write_all_encoded_output()?;
-        self.delegate
-            .as_mut()
-            .expect("Writer must be present")
-            .flush()
-    }
+    fn flush(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'e, E: Engine, W: io::Write> Drop for EncoderWriter<'e, E, W> {

@@ -6,9 +6,9 @@ use core::ops::Neg;
 impl Neg for Wrapping<Limb> {
     type Output = Self;
 
-    fn neg(self) -> Self::Output {
-        Self(self.0.wrapping_neg())
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Limb {

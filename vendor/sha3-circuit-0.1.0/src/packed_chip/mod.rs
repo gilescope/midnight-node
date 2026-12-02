@@ -345,12 +345,12 @@ impl<F: PrimeField> Chip<F> for PackedChip<F> {
 
 impl<F: PrimeField> PackedChip<F> {
     /// Creates a chip given the config
-    pub fn new(config: &PackedConfig) -> Self {
-        Self {
-            config: config.clone(),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new(config: &PackedConfig) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Configures [`PackedConfig`] using fresh columns
     pub fn from_scratch(meta: &mut ConstraintSystem<F>) -> PackedConfig { unreachable!() 
@@ -520,93 +520,93 @@ impl<F: PrimeField> PackedChip<F> {
     /// values. Instead, we do the lookup while ignoring the tag. An unused
     /// tag still needs to be set for these rows to prevent one of the other
     /// (tag, cols) pairs to match.
-    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        let decomposition_config = self.config.decomposition_subconfig.clone();
-        layouter.assign_table(
-            // we assign the special triple (0,0,0) to be able to disable the lookup
-            || "spread table",
-            |mut table| {
-                let mut offset = 0;
-                table.assign_cell(
-                    || "t_tag",
-                    decomposition_config.t_tag,
-                    offset,
-                    || Value::known(F::ZERO),
-                )?;
-                table.assign_cell(
-                    || "t_dense",
-                    decomposition_config.t_dense,
-                    offset,
-                    || Value::known(F::ZERO),
-                )?;
-                table.assign_cell(
-                    || "t_spread",
-                    decomposition_config.t_spread,
-                    offset,
-                    || Value::known(F::ZERO),
-                )?;
-                offset += 1;
-                // assign all but full length limbs
-                for bit_len in 1..=MAX_BIT_LENGTH - 1 {
-                    let tag = Value::known(F::from(bit_len as u64));
-                    for dense in 0..(1u64 << bit_len) {
-                        // never panics
-                        let dense_bits: DenseBits =
-                            Bits::try_from_u64(dense, bit_len).unwrap().into();
-                        let spread_bits = dense_bits.spread();
-                        table.assign_cell(
-                            || "t_tag",
-                            decomposition_config.t_tag,
-                            offset,
-                            || tag,
-                        )?;
-                        table.assign_cell(
-                            || "t_dense",
-                            decomposition_config.t_dense,
-                            offset,
-                            || Value::known(dense_bits.to_field::<F>()),
-                        )?;
-                        table.assign_cell(
-                            || "t_spread",
-                            decomposition_config.t_spread,
-                            offset,
-                            || Value::known(spread_bits.to_field::<F>()),
-                        )?;
-                        offset += 1;
-                    }
-                }
-                // assign the remaining values
-                for dense in (1u64 << (MAX_BIT_LENGTH - 1))..(1u64 << MAX_BIT_LENGTH) {
-                    // does never panic
-                    let dense_bits: DenseBits =
-                        Bits::try_from_u64(dense, MAX_BIT_LENGTH).unwrap().into();
-                    let spread_bits = dense_bits.spread();
-                    // use a tag that is not used in previous cases
-                    // this prevents looking this part when searching for smaller bit lengths
-                    table.assign_cell(
-                        || "t_tag",
-                        decomposition_config.t_tag,
-                        offset,
-                        || Value::known(F::from(MAX_BIT_LENGTH as u64)),
-                    )?;
-                    table.assign_cell(
-                        || "t_dense",
-                        decomposition_config.t_dense,
-                        offset,
-                        || Value::known(dense_bits.to_field::<F>()),
-                    )?;
-                    table.assign_cell(
-                        || "t_spread",
-                        decomposition_config.t_spread,
-                        offset,
-                        || Value::known(spread_bits.to_field::<F>()),
-                    )?;
-                    offset += 1;
-                }
-                Ok(())
-            },
-        )
-    }
+    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Struct represenging an assigned block of absorbed bytes. It consists of

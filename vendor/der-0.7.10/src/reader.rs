@@ -46,70 +46,70 @@ pub trait Reader<'r>: Sized {
     fn context_specific<T>(&mut self, tag_number: TagNumber, tag_mode: TagMode) -> Result<Option<T>>
     where
         T: DecodeValue<'r> + FixedTag,
-    {
-        Ok(match tag_mode {
-            TagMode::Explicit => ContextSpecific::<T>::decode_explicit(self, tag_number)?,
-            TagMode::Implicit => ContextSpecific::<T>::decode_implicit(self, tag_number)?,
-        }
-        .map(|field| field.value))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Decode a value which impls the [`Decode`] trait.
-    fn decode<T: Decode<'r>>(&mut self) -> Result<T> {
-        T::decode(self).map_err(|e| e.nested(self.position()))
-    }
+    fn decode<T: Decode<'r>>(&mut self) -> Result<T> { unreachable!() 
+
+}
 
     /// Return an error with the given [`ErrorKind`], annotating it with
     /// context about where the error occurred.
-    fn error(&mut self, kind: ErrorKind) -> Error {
-        kind.at(self.position())
-    }
+    fn error(&mut self, kind: ErrorKind) -> Error { unreachable!() 
+
+}
 
     /// Finish decoding, returning the given value if there is no
     /// remaining data, or an error otherwise
-    fn finish<T>(self, value: T) -> Result<T> {
-        if !self.is_finished() {
-            Err(ErrorKind::TrailingData {
-                decoded: self.position(),
-                remaining: self.remaining_len(),
-            }
-            .at(self.position()))
-        } else {
-            Ok(value)
-        }
-    }
+    fn finish<T>(self, value: T) -> Result<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Have we read all of the input data?
-    fn is_finished(&self) -> bool {
-        self.remaining_len().is_zero()
-    }
+    fn is_finished(&self) -> bool { unreachable!() 
+
+}
 
     /// Offset within the original input stream.
     ///
     /// This is used for error reporting, and doesn't need to be overridden
     /// by any reader implementations (except for the built-in `NestedReader`,
     /// which consumes nested input messages)
-    fn offset(&self) -> Length {
-        self.position()
-    }
+    fn offset(&self) -> Length { unreachable!() 
+
+}
 
     /// Peek at the next byte in the decoder and attempt to decode it as a
     /// [`Tag`] value.
     ///
     /// Does not modify the decoder's state.
-    fn peek_tag(&self) -> Result<Tag> {
-        match self.peek_byte() {
-            Some(byte) => byte.try_into(),
-            None => Err(Error::incomplete(self.input_len())),
-        }
-    }
+    fn peek_tag(&self) -> Result<Tag> { unreachable!() 
+
+
+
+
+}
 
     /// Read a single byte.
-    fn read_byte(&mut self) -> Result<u8> {
-        let mut buf = [0];
-        self.read_into(&mut buf)?;
-        Ok(buf[0])
-    }
+    fn read_byte(&mut self) -> Result<u8> { unreachable!() 
+
+
+
+}
 
     /// Attempt to read input data, writing it into the provided buffer, and
     /// returning a slice on success.
@@ -117,51 +117,51 @@ pub trait Reader<'r>: Sized {
     /// # Returns
     /// - `Ok(slice)` if there is sufficient data
     /// - `Err(ErrorKind::Incomplete)` if there is not enough data
-    fn read_into<'o>(&mut self, buf: &'o mut [u8]) -> Result<&'o [u8]> {
-        let input = self.read_slice(buf.len().try_into()?)?;
-        buf.copy_from_slice(input);
-        Ok(buf)
-    }
+    fn read_into<'o>(&mut self, buf: &'o mut [u8]) -> Result<&'o [u8]> { unreachable!() 
+
+
+
+}
 
     /// Read nested data of the given length.
     fn read_nested<'n, T, F>(&'n mut self, len: Length, f: F) -> Result<T>
     where
         F: FnOnce(&mut NestedReader<'n, Self>) -> Result<T>,
-    {
-        let mut reader = NestedReader::new(self, len)?;
-        let ret = f(&mut reader)?;
-        reader.finish(ret)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Read a byte vector of the given length.
     #[cfg(feature = "alloc")]
-    fn read_vec(&mut self, len: Length) -> Result<Vec<u8>> {
-        let mut bytes = vec![0u8; usize::try_from(len)?];
-        self.read_into(&mut bytes)?;
-        Ok(bytes)
-    }
+    fn read_vec(&mut self, len: Length) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 
     /// Get the number of bytes still remaining in the buffer.
-    fn remaining_len(&self) -> Length {
-        debug_assert!(self.position() <= self.input_len());
-        self.input_len().saturating_sub(self.position())
-    }
+    fn remaining_len(&self) -> Length { unreachable!() 
+
+
+}
 
     /// Read an ASN.1 `SEQUENCE`, creating a nested [`Reader`] for the body and
     /// calling the provided closure with it.
     fn sequence<'n, F, T>(&'n mut self, f: F) -> Result<T>
     where
         F: FnOnce(&mut NestedReader<'n, Self>) -> Result<T>,
-    {
-        let header = Header::decode(self)?;
-        header.tag.assert_eq(Tag::Sequence)?;
-        self.read_nested(header.length, f)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Obtain a slice of bytes contain a complete TLV production suitable for parsing later.
-    fn tlv_bytes(&mut self) -> Result<&'r [u8]> {
-        let header = self.peek_header()?;
-        let header_len = header.encoded_len()?;
-        self.read_slice((header_len + header.length)?)
-    }
+    fn tlv_bytes(&mut self) -> Result<&'r [u8]> { unreachable!() 
+
+
+
+}
 }

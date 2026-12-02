@@ -284,12 +284,12 @@ impl Condvar {
         &self,
         mutex_guard: &mut MutexGuard<'_, T>,
         timeout: Instant,
-    ) -> WaitTimeoutResult {
-        self.wait_until_internal(
-            unsafe { MutexGuard::mutex(mutex_guard).raw() },
-            Some(timeout),
-        )
-    }
+    ) -> WaitTimeoutResult { unreachable!() 
+
+
+
+
+}
 
     // This is a non-generic function to reduce the monomorphization cost of
     // using `wait_until`.

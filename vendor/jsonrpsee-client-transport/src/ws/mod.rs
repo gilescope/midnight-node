@@ -101,18 +101,18 @@ pub struct WsTransportClientBuilder {
 }
 
 impl Default for WsTransportClientBuilder {
-	fn default() -> Self {
-		Self {
-			#[cfg(feature = "tls")]
-			certificate_store: CertificateStore::Native,
-			max_request_size: TEN_MB_SIZE_BYTES,
-			max_response_size: TEN_MB_SIZE_BYTES,
-			connection_timeout: Duration::from_secs(10),
-			headers: http::HeaderMap::new(),
-			max_redirections: 5,
-			tcp_no_delay: true,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl WsTransportClientBuilder {
@@ -304,9 +304,9 @@ impl WsTransportClientBuilder {
 	pub async fn build(
 		self,
 		uri: Url,
-	) -> Result<(Sender<Compat<EitherStream>>, Receiver<Compat<EitherStream>>), WsHandshakeError> {
-		self.try_connect_over_tcp(uri).await
-	}
+	) -> Result<(Sender<Compat<EitherStream>>, Receiver<Compat<EitherStream>>), WsHandshakeError> { unreachable!() 
+
+}
 
 	/// Try to establish the connection over the given data stream.
 	pub async fn build_with_stream<T>(
@@ -322,135 +322,135 @@ impl WsTransportClientBuilder {
 }
 
 	#[cfg(feature = "tls")]
-	fn tls_connector(&self, target: &Target) -> Result<Option<tokio_rustls::TlsConnector>, WsHandshakeError> {
-		// Make sure that the TLS provider is set. If not, set a default one.
-		// Otherwise, creating `tls` configuration may panic if there are multiple
-		// providers available due to `rustls` features (e.g. both `ring` and `aws-lc-rs`).
-		// Function returns an error if the provider is already installed, and we're fine with it.
-		let _ = rustls::crypto::ring::default_provider().install_default();
+	fn tls_connector(&self, target: &Target) -> Result<Option<tokio_rustls::TlsConnector>, WsHandshakeError> { unreachable!() 
 
-		let connector = match target._mode {
-			Mode::Tls => Some(build_tls_config(&self.certificate_store)?),
-			Mode::Plain => None,
-		};
-		Ok(connector)
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Try to establish the connection over TCP.
 	async fn try_connect_over_tcp(
 		&self,
 		uri: Url,
-	) -> Result<(Sender<Compat<EitherStream>>, Receiver<Compat<EitherStream>>), WsHandshakeError> {
-		let mut target: Target = uri.clone().try_into()?;
-		let mut err = None;
+	) -> Result<(Sender<Compat<EitherStream>>, Receiver<Compat<EitherStream>>), WsHandshakeError> { unreachable!() 
 
-		// Only build TLS connector if `wss` in URL.
-		#[cfg(feature = "tls")]
-		let mut connector = self.tls_connector(&target)?;
 
-		// The sockaddrs might get reused if the server replies with a relative URI.
-		let mut target_sockaddrs = uri.socket_addrs(|| None).map_err(WsHandshakeError::ResolutionFailed)?;
 
-		for _ in 0..self.max_redirections {
-			tracing::debug!(target: LOG_TARGET, "Connecting to target: {:?}", target);
 
-			let sockaddrs = std::mem::take(&mut target_sockaddrs);
 
-			for sockaddr in &sockaddrs {
-				#[cfg(feature = "tls")]
-				let tcp_stream = match connect(
-					*sockaddr,
-					self.connection_timeout,
-					&target.host,
-					connector.as_ref(),
-					self.tcp_no_delay,
-				)
-				.await
-				{
-					Ok(stream) => stream,
-					Err(e) => {
-						tracing::debug!(target: LOG_TARGET, "Failed to connect to sockaddr: {:?}", sockaddr);
-						err = Some(Err(e));
-						continue;
-					}
-				};
 
-				#[cfg(not(feature = "tls"))]
-				let tcp_stream = match connect(*sockaddr, self.connection_timeout).await {
-					Ok(stream) => stream,
-					Err(e) => {
-						tracing::debug!(target: LOG_TARGET, "Failed to connect to sockaddr: {:?}", sockaddr);
-						err = Some(Err(e));
-						continue;
-					}
-				};
 
-				match self.try_connect(&target, tcp_stream.compat()).await {
-					Ok(result) => return Ok(result),
 
-					Err(WsHandshakeError::Redirected { status_code, location }) => {
-						tracing::debug!(target: LOG_TARGET, "Redirection: status_code: {}, location: {}", status_code, location);
-						match Url::parse(&location) {
-							// redirection with absolute path => need to lookup.
-							Ok(uri) => {
-								// Absolute URI.
-								target_sockaddrs = uri.socket_addrs(|| None).map_err(|e| {
-									tracing::debug!(target: LOG_TARGET, "Redirection failed: {:?}", e);
-									e
-								})?;
 
-								target = uri.try_into().map_err(|e| {
-									tracing::debug!(target: LOG_TARGET, "Redirection failed: {:?}", e);
-									e
-								})?;
 
-								// Only build TLS connector if `wss` in redirection URL.
-								#[cfg(feature = "tls")]
-								match target._mode {
-									Mode::Tls if connector.is_none() => {
-										connector = Some(build_tls_config(&self.certificate_store)?);
-									}
-									Mode::Tls => (),
-									// Drop connector if it was configured previously.
-									Mode::Plain => {
-										connector = None;
-									}
-								};
-							}
 
-							// Relative URI such as `/foo/bar.html` or `cake.html`
-							Err(url::ParseError::RelativeUrlWithoutBase) => {
-								// Replace the entire path_and_query if `location` starts with `/` or `//`.
-								if location.starts_with('/') {
-									target.path_and_query = location;
-								} else {
-									match target.path_and_query.rfind('/') {
-										Some(offset) => target.path_and_query.replace_range(offset + 1.., &location),
-										None => {
-											let e = format!("path_and_query: {location}; this is a bug it must contain `/` please open issue");
-											err = Some(Err(WsHandshakeError::Url(e.into())));
-											continue;
-										}
-									};
-								}
-								target_sockaddrs = sockaddrs;
-								break;
-							}
 
-							Err(e) => {
-								err = Some(Err(WsHandshakeError::Url(e.to_string().into())));
-							}
-						};
-					}
 
-					Err(e) => {
-						err = Some(Err(e));
-					}
-				};
-			}
-		}
-		err.unwrap_or(Err(WsHandshakeError::NoAddressFound(target.host)))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Try to establish the handshake over the given data stream.
 	async fn try_connect<T>(
@@ -460,54 +460,54 @@ impl WsTransportClientBuilder {
 	) -> Result<(Sender<T>, Receiver<T>), WsHandshakeError>
 	where
 		T: futures_util::AsyncRead + futures_util::AsyncWrite + Unpin,
-	{
-		let mut client = WsHandshakeClient::new(
-			BufReader::new(BufWriter::new(data_stream)),
-			&target.host_header,
-			&target.path_and_query,
-		);
+	{ unreachable!() 
 
-		let headers: Vec<_> = match &target.basic_auth {
-			Some(basic_auth) if !self.headers.contains_key(http::header::AUTHORIZATION) => {
-				let it1 =
-					self.headers.iter().map(|(key, value)| Header { name: key.as_str(), value: value.as_bytes() });
-				let it2 = std::iter::once(Header {
-					name: http::header::AUTHORIZATION.as_str(),
-					value: basic_auth.as_bytes(),
-				});
 
-				it1.chain(it2).collect()
-			}
-			_ => {
-				self.headers.iter().map(|(key, value)| Header { name: key.as_str(), value: value.as_bytes() }).collect()
-			}
-		};
 
-		client.set_headers(&headers);
 
-		// Perform the initial handshake.
-		match client.handshake().await {
-			Ok(ServerResponse::Accepted { .. }) => {
-				tracing::debug!(target: LOG_TARGET, "Connection established to target: {:?}", target);
-				let mut builder = client.into_builder();
-				builder.set_max_message_size(self.max_response_size as usize);
-				let (sender, receiver) = builder.finish();
-				Ok((Sender { inner: sender, max_request_size: self.max_request_size }, Receiver { inner: receiver }))
-			}
 
-			Ok(ServerResponse::Rejected { status_code }) => {
-				tracing::debug!(target: LOG_TARGET, "Connection rejected: {:?}", status_code);
-				Err(WsHandshakeError::Rejected { status_code })
-			}
 
-			Ok(ServerResponse::Redirect { status_code, location }) => {
-				tracing::debug!(target: LOG_TARGET, "Redirection: status_code: {}, location: {}", status_code, location);
-				Err(WsHandshakeError::Redirected { status_code, location })
-			}
 
-			Err(e) => Err(e.into()),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "tls")]
@@ -517,26 +517,26 @@ async fn connect(
 	host: &str,
 	tls_connector: Option<&tokio_rustls::TlsConnector>,
 	tcp_no_delay: bool,
-) -> Result<EitherStream, WsHandshakeError> {
-	let socket = TcpStream::connect(sockaddr);
-	let timeout = tokio::time::sleep(timeout_dur);
-	tokio::select! {
-		socket = socket => {
-			let socket = socket?;
-			if let Err(err) = socket.set_nodelay(tcp_no_delay) {
-				tracing::warn!(target: LOG_TARGET, "set nodelay failed: {:?}", err);
-			}
-			match tls_connector {
-				None => Ok(EitherStream::Plain(socket)),
-				Some(connector) => {
-					let server_name: rustls_pki_types::ServerName = host.try_into().map_err(|e| WsHandshakeError::Url(format!("Invalid host: {host} {e:?}").into()))?;
-					let tls_stream = connector.connect(server_name.to_owned(), socket).await?;
-					Ok(EitherStream::Tls(tls_stream))
-				}
-			}
-		}
-		_ = timeout => Err(WsHandshakeError::Timeout(timeout_dur))
-	}
+) -> Result<EitherStream, WsHandshakeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "tls"))]
@@ -556,21 +556,21 @@ async fn connect(sockaddr: SocketAddr, timeout_dur: Duration) -> Result<EitherSt
 }
 
 impl From<io::Error> for WsHandshakeError {
-	fn from(err: io::Error) -> WsHandshakeError {
-		WsHandshakeError::Io(err)
-	}
+	fn from(err: io::Error) -> WsHandshakeError { unreachable!() 
+
+}
 }
 
 impl From<soketto::handshake::Error> for WsHandshakeError {
-	fn from(err: soketto::handshake::Error) -> WsHandshakeError {
-		WsHandshakeError::Transport(err)
-	}
+	fn from(err: soketto::handshake::Error) -> WsHandshakeError { unreachable!() 
+
+}
 }
 
 impl From<soketto::connection::Error> for WsError {
-	fn from(err: soketto::connection::Error) -> Self {
-		WsError::Connection(err)
-	}
+	fn from(err: soketto::connection::Error) -> Self { unreachable!() 
+
+}
 }
 
 /// Represents a verified remote WebSocket address.
@@ -591,64 +591,64 @@ pub(crate) struct Target {
 impl TryFrom<url::Url> for Target {
 	type Error = WsHandshakeError;
 
-	fn try_from(url: Url) -> Result<Self, Self::Error> {
-		let _mode = match url.scheme() {
-			"ws" => Mode::Plain,
-			#[cfg(feature = "tls")]
-			"wss" => Mode::Tls,
-			invalid_scheme => {
-				#[cfg(feature = "tls")]
-				let err = format!("`{invalid_scheme}` not supported, expects 'ws' or 'wss'");
-				#[cfg(not(feature = "tls"))]
-				let err = format!("`{invalid_scheme}` not supported, expects 'ws' ('wss' requires the tls feature)");
-				return Err(WsHandshakeError::Url(err.into()));
-			}
-		};
-		let host = url.host_str().map(ToOwned::to_owned).ok_or_else(|| WsHandshakeError::Url("Invalid host".into()))?;
+	fn try_from(url: Url) -> Result<Self, Self::Error> { unreachable!() 
 
-		let mut path_and_query = url.path().to_owned();
-		if let Some(query) = url.query() {
-			path_and_query.push('?');
-			path_and_query.push_str(query);
-		}
 
-		let basic_auth = if let Some(pwd) = url.password() {
-			let digest = base64::engine::general_purpose::STANDARD.encode(format!("{}:{}", url.username(), pwd));
-			let val = HeaderValue::from_str(&format!("Basic {digest}"))
-				.map_err(|_| WsHandshakeError::Url("Header value `authorization basic user:pwd` invalid".into()))?;
 
-			Some(val)
-		} else {
-			None
-		};
 
-		let host_header = if let Some(port) = url.port() { format!("{host}:{port}") } else { host.to_string() };
 
-		Ok(Self { host, host_header, _mode, path_and_query: path_and_query.to_string(), basic_auth })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // NOTE: this is slow and should be used sparingly.
 #[cfg(feature = "tls")]
-fn build_tls_config(cert_store: &CertificateStore) -> Result<tokio_rustls::TlsConnector, WsHandshakeError> {
-	let config = match cert_store {
-		#[cfg(feature = "tls-rustls-platform-verifier")]
-		CertificateStore::Native => {
-			use rustls_platform_verifier::ConfigVerifierExt;
+fn build_tls_config(cert_store: &CertificateStore) -> Result<tokio_rustls::TlsConnector, WsHandshakeError> { unreachable!() 
 
-			rustls::ClientConfig::with_platform_verifier()
-		}
-		#[cfg(not(feature = "tls-rustls-platform-verifier"))]
-		CertificateStore::Native => {
-			return Err(WsHandshakeError::CertificateStore(io::Error::new(
-				io::ErrorKind::Other,
-				"Native certificate store not supported, either call `Builder::with_custom_cert_store` or enable the `tls-rustls-platform-verifier` feature.",
-			)));
-		}
-		CertificateStore::Custom(cfg) => cfg.clone(),
-	};
 
-	Ok(std::sync::Arc::new(config).into())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

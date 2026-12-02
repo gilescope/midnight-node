@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt-codegen"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 publish = true
 autolib = false
 description = "Generate an API for interacting with a substrate node from FRAME metadata"
@@ -42,7 +41,6 @@ web = ["getrandom/js"]
 
 [lib]
 name = "subxt_codegen"
-path = "src/lib.rs"
 
 [dependencies.codec]
 version = "3.7.4"

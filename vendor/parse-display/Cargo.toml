@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "parse-display"
 version = "0.11.0"
 authors = ["frozenlib"]
-build = false
 autolib = false
 description = "Procedural macro to implement Display and FromStr using common settings."
 documentation = "https://docs.rs/parse-display/"
@@ -49,7 +48,6 @@ std = [
 
 [lib]
 name = "parse_display"
-path = "src/lib.rs"
 
 [dependencies.parse-display-derive]
 version = "=0.11.0"

@@ -289,9 +289,9 @@ pub trait ExtendFromSlice<T> {
 
 #[allow(deprecated)]
 impl<T: Clone> ExtendFromSlice<T> for Vec<T> {
-    fn extend_from_slice(&mut self, other: &[T]) {
-        Vec::extend_from_slice(self, other)
-    }
+    fn extend_from_slice(&mut self, other: &[T]) { unreachable!() 
+
+}
 }
 
 /// Error type for APIs with fallible heap allocation
@@ -314,9 +314,9 @@ impl fmt::Display for CollectionAllocErr {
 
 #[allow(deprecated)]
 impl From<LayoutErr> for CollectionAllocErr {
-    fn from(_: LayoutErr) -> Self {
-        CollectionAllocErr::CapacityOverflow
-    }
+    fn from(_: LayoutErr) -> Self { unreachable!() 
+
+}
 }
 
 fn infallible<T>(result: Result<T, CollectionAllocErr>) -> T {
@@ -359,9 +359,9 @@ impl<'a, T: 'a + Array> fmt::Debug for Drain<'a, T>
 where
     T::Item: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Drain").field(&self.iter.as_slice()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 unsafe impl<'a, T: Sync + Array> Sync for Drain<'a, T> {}
@@ -385,18 +385,18 @@ impl<'a, T: 'a + Array> Iterator for Drain<'a, T> {
 
 impl<'a, T: 'a + Array> DoubleEndedIterator for Drain<'a, T> {
     #[inline]
-    fn next_back(&mut self) -> Option<T::Item> {
-        self.iter
-            .next_back()
-            .map(|reference| unsafe { ptr::read(reference) })
-    }
+    fn next_back(&mut self) -> Option<T::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T: Array> ExactSizeIterator for Drain<'a, T> {
     #[inline]
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T: Array> FusedIterator for Drain<'a, T> {}
@@ -461,9 +461,9 @@ where
     T: Array,
     T::Item: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("DrainFilter").field(&self.vec.as_slice()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "drain_filter")]
@@ -475,35 +475,35 @@ where
     type Item = T::Item;
 
     fn next(&mut self) -> Option<T::Item>
-    {
-        unsafe {
-            while self.idx < self.old_len {
-                let i = self.idx;
-                let v = slice::from_raw_parts_mut(self.vec.as_mut_ptr(), self.old_len);
-                self.panic_flag = true;
-                let drained = (self.pred)(&mut v[i]);
-                self.panic_flag = false;
-                // Update the index *after* the predicate is called. If the index
-                // is updated prior and the predicate panics, the element at this
-                // index would be leaked.
-                self.idx += 1;
-                if drained {
-                    self.del += 1;
-                    return Some(ptr::read(&v[i]));
-                } else if self.del > 0 {
-                    let del = self.del;
-                    let src: *const Self::Item = &v[i];
-                    let dst: *mut Self::Item = &mut v[i - del];
-                    ptr::copy_nonoverlapping(src, dst, 1);
-                }
-            }
-            None
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, Some(self.old_len - self.idx))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "drain_filter")]
@@ -512,49 +512,49 @@ where
     F: FnMut(&mut T::Item) -> bool,
     T: Array,
 {
-    fn drop(&mut self) {
-        struct BackshiftOnDrop<'a, 'b, T, F>
-        where
-            F: FnMut(&mut T::Item) -> bool,
-            T: Array
-        {
-            drain: &'b mut DrainFilter<'a, T, F>,
-        }
+    fn drop(&mut self) { unreachable!() 
 
-        impl<'a, 'b, T, F> Drop for BackshiftOnDrop<'a, 'b, T, F>
-        where
-            F: FnMut(&mut T::Item) -> bool,
-            T: Array
-        {
-            fn drop(&mut self) {
-                unsafe {
-                    if self.drain.idx < self.drain.old_len && self.drain.del > 0 {
-                        // This is a pretty messed up state, and there isn't really an
-                        // obviously right thing to do. We don't want to keep trying
-                        // to execute `pred`, so we just backshift all the unprocessed
-                        // elements and tell the vec that they still exist. The backshift
-                        // is required to prevent a double-drop of the last successfully
-                        // drained item prior to a panic in the predicate.
-                        let ptr = self.drain.vec.as_mut_ptr();
-                        let src = ptr.add(self.drain.idx);
-                        let dst = src.sub(self.drain.del);
-                        let tail_len = self.drain.old_len - self.drain.idx;
-                        src.copy_to(dst, tail_len);
-                    }
-                    self.drain.vec.set_len(self.drain.old_len - self.drain.del);
-                }
-            }
-        }
 
-        let backshift = BackshiftOnDrop { drain: self };
 
-        // Attempt to consume any remaining elements if the filter predicate
-        // has not yet panicked. We'll backshift any remaining elements
-        // whether we've already panicked or if the consumption here panics.
-        if !backshift.drain.panic_flag {
-            backshift.drain.for_each(drop);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "drain_keep_rest")]
@@ -583,39 +583,39 @@ where
     /// assert_eq!(vec, SmallVec::<[char; 2]>::from_slice(&['b', 'c']));
     /// ```
     pub fn keep_rest(self)
-    {
-        // At this moment layout looks like this:
-        //
-        //  _____________________/-- old_len
-        // /                     \
-        // [kept] [yielded] [tail]
-        //        \_______/ ^-- idx
-        //                \-- del
-        //
-        // Normally `Drop` impl would drop [tail] (via .for_each(drop), ie still calling `pred`)
-        //
-        // 1. Move [tail] after [kept]
-        // 2. Update length of the original vec to `old_len - del`
-        //    a. In case of ZST, this is the only thing we want to do
-        // 3. Do *not* drop self, as everything is put in a consistent state already, there is nothing to do
-        let mut this = ManuallyDrop::new(self);
+    { unreachable!() 
 
-        unsafe {
-            // ZSTs have no identity, so we don't need to move them around.
-            let needs_move = mem::size_of::<T>() != 0;
 
-            if needs_move && this.idx < this.old_len && this.del > 0 {
-                let ptr = this.vec.as_mut_ptr();
-                let src = ptr.add(this.idx);
-                let dst = src.sub(this.del);
-                let tail_len = this.old_len - this.idx;
-                src.copy_to(dst, tail_len);
-            }
 
-            let new_len = this.old_len - this.del;
-            this.vec.set_len(new_len);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "union")]
@@ -652,9 +652,9 @@ impl<A: Array> SmallVecData<A> {
         }
     }
     #[inline]
-    unsafe fn into_inline(self) -> MaybeUninit<A> {
-        core::mem::ManuallyDrop::into_inner(self.inline)
-    }
+    unsafe fn into_inline(self) -> MaybeUninit<A> { unreachable!() 
+
+}
     #[inline]
     unsafe fn heap(&self) -> (ConstNonNull<A::Item>, usize) {
         (ConstNonNull(self.heap.0), self.heap.1)
@@ -714,12 +714,12 @@ impl<A: Array> SmallVecData<A> {
         SmallVecData::Inline(inline)
     }
     #[inline]
-    unsafe fn into_inline(self) -> MaybeUninit<A> {
-        match self {
-            SmallVecData::Inline(a) => a,
-            _ => debug_unreachable!(),
-        }
-    }
+    unsafe fn into_inline(self) -> MaybeUninit<A> { unreachable!() 
+
+
+
+
+}
     #[inline]
     unsafe fn heap(&self) -> (ConstNonNull<A::Item>, usize) {
         match self {
@@ -867,12 +867,12 @@ impl<A: Array> SmallVec<A> {
     /// assert_eq!(&*small_vec, &[1, 2, 3, 4, 5]);
     /// ```
     #[inline]
-    pub fn from_buf(buf: A) -> SmallVec<A> {
-        SmallVec {
-            capacity: A::size(),
-            data: SmallVecData::from_inline(MaybeUninit::new(buf)),
-        }
-    }
+    pub fn from_buf(buf: A) -> SmallVec<A> { unreachable!() 
+
+
+
+
+}
 
     /// Constructs a new `SmallVec` on the stack from an `A` without
     /// copying elements. Also sets the length, which must be less or
@@ -887,10 +887,10 @@ impl<A: Array> SmallVec<A> {
     /// assert_eq!(&*small_vec, &[1, 2, 3, 4, 5]);
     /// ```
     #[inline]
-    pub fn from_buf_and_len(buf: A, len: usize) -> SmallVec<A> {
-        assert!(len <= A::size());
-        unsafe { SmallVec::from_buf_and_len_unchecked(MaybeUninit::new(buf), len) }
-    }
+    pub fn from_buf_and_len(buf: A, len: usize) -> SmallVec<A> { unreachable!() 
+
+
+}
 
     /// Constructs a new `SmallVec` on the stack from an `A` without
     /// copying elements. Also sets the length. The user is responsible
@@ -908,12 +908,12 @@ impl<A: Array> SmallVec<A> {
     /// assert_eq!(&*small_vec, &[1, 2, 3, 4, 5]);
     /// ```
     #[inline]
-    pub unsafe fn from_buf_and_len_unchecked(buf: MaybeUninit<A>, len: usize) -> SmallVec<A> {
-        SmallVec {
-            capacity: len,
-            data: SmallVecData::from_inline(buf),
-        }
-    }
+    pub unsafe fn from_buf_and_len_unchecked(buf: MaybeUninit<A>, len: usize) -> SmallVec<A> { unreachable!() 
+
+
+
+
+}
 
     /// Sets the length of a vector.
     ///
@@ -1102,16 +1102,16 @@ impl<A: Array> SmallVec<A> {
     pub fn drain_filter<F>(&mut self, filter: F) -> DrainFilter<'_, A, F,>
     where
         F: FnMut(&mut A::Item) -> bool,
-    {
-        let old_len = self.len();
+    { unreachable!() 
 
-        // Guard against us getting leaked (leak amplification)
-        unsafe {
-            self.set_len(0);
-        }
 
-        DrainFilter { vec: self, idx: 0, del: 0, old_len, pred: filter, panic_flag: false }
-    }
+
+
+
+
+
+
+}
 
     /// Append an item to the vector.
     #[inline]
@@ -1322,9 +1322,9 @@ impl<A: Array> SmallVec<A> {
     /// Extracts a mutable slice of the entire vector.
     ///
     /// Equivalent to `&mut s[..]`.
-    pub fn as_mut_slice(&mut self) -> &mut [A::Item] {
-        self
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [A::Item] { unreachable!() 
+
+}
 
     /// Remove the element at position `index`, replacing it with the last element.
     ///
@@ -1332,12 +1332,12 @@ impl<A: Array> SmallVec<A> {
     ///
     /// Panics if `index` is out of bounds.
     #[inline]
-    pub fn swap_remove(&mut self, index: usize) -> A::Item {
-        let len = self.len();
-        self.swap(len - 1, index);
-        self.pop()
-            .unwrap_or_else(|| unsafe { unreachable_unchecked() })
-    }
+    pub fn swap_remove(&mut self, index: usize) -> A::Item { unreachable!() 
+
+
+
+
+}
 
     /// Remove all elements from the vector.
     #[inline]
@@ -1392,89 +1392,89 @@ impl<A: Array> SmallVec<A> {
 
     /// Insert multiple elements at position `index`, shifting all following elements toward the
     /// back.
-    pub fn insert_many<I: IntoIterator<Item = A::Item>>(&mut self, index: usize, iterable: I) {
-        let mut iter = iterable.into_iter();
-        if index == self.len() {
-            return self.extend(iter);
-        }
+    pub fn insert_many<I: IntoIterator<Item = A::Item>>(&mut self, index: usize, iterable: I) { unreachable!() 
 
-        let (lower_size_bound, _) = iter.size_hint();
-        assert!(lower_size_bound <= core::isize::MAX as usize); // Ensure offset is indexable
-        assert!(index + lower_size_bound >= index); // Protect against overflow
 
-        let mut num_added = 0;
-        let old_len = self.len();
-        assert!(index <= old_len);
 
-        unsafe {
-            // Reserve space for `lower_size_bound` elements.
-            self.reserve(lower_size_bound);
-            let start = self.as_mut_ptr();
-            let ptr = start.add(index);
 
-            // Move the trailing elements.
-            ptr::copy(ptr, ptr.add(lower_size_bound), old_len - index);
 
-            // In case the iterator panics, don't double-drop the items we just copied above.
-            self.set_len(0);
-            let mut guard = DropOnPanic {
-                start,
-                skip: index..(index + lower_size_bound),
-                len: old_len + lower_size_bound,
-            };
 
-            // The set_len above invalidates the previous pointers, so we must re-create them.
-            let start = self.as_mut_ptr();
-            let ptr = start.add(index);
 
-            while num_added < lower_size_bound {
-                let element = match iter.next() {
-                    Some(x) => x,
-                    None => break,
-                };
-                let cur = ptr.add(num_added);
-                ptr::write(cur, element);
-                guard.skip.start += 1;
-                num_added += 1;
-            }
 
-            if num_added < lower_size_bound {
-                // Iterator provided fewer elements than the hint. Move the tail backward.
-                ptr::copy(
-                    ptr.add(lower_size_bound),
-                    ptr.add(num_added),
-                    old_len - index,
-                );
-            }
-            // There are no more duplicate or uninitialized slots, so the guard is not needed.
-            self.set_len(old_len + num_added);
-            mem::forget(guard);
-        }
 
-        // Insert any remaining elements one-by-one.
-        for element in iter {
-            self.insert(index + num_added, element);
-            num_added += 1;
-        }
 
-        struct DropOnPanic<T> {
-            start: *mut T,
-            skip: Range<usize>, // Space we copied-out-of, but haven't written-to yet.
-            len: usize,
-        }
 
-        impl<T> Drop for DropOnPanic<T> {
-            fn drop(&mut self) {
-                for i in 0..self.len {
-                    if !self.skip.contains(&i) {
-                        unsafe {
-                            ptr::drop_in_place(self.start.add(i));
-                        }
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert a `SmallVec` to a `Vec`, without reallocating if the `SmallVec` has already spilled onto
     /// the heap.
@@ -1495,26 +1495,26 @@ impl<A: Array> SmallVec<A> {
     /// onto the heap.
     ///
     /// Note that this will drop any excess capacity.
-    pub fn into_boxed_slice(self) -> Box<[A::Item]> {
-        self.into_vec().into_boxed_slice()
-    }
+    pub fn into_boxed_slice(self) -> Box<[A::Item]> { unreachable!() 
+
+}
 
     /// Convert the `SmallVec` into an `A` if possible. Otherwise return `Err(Self)`.
     ///
     /// This method returns `Err(Self)` if the `SmallVec` is too short (and the `A` contains uninitialized elements),
     /// or if the `SmallVec` is too long (and all the elements were spilled to the heap).
-    pub fn into_inner(self) -> Result<A, Self> {
-        if self.spilled() || self.len() != A::size() {
-            // Note: A::size, not Self::inline_capacity
-            Err(self)
-        } else {
-            unsafe {
-                let data = ptr::read(&self.data);
-                mem::forget(self);
-                Ok(data.into_inline().assume_init())
-            }
-        }
-    }
+    pub fn into_inner(self) -> Result<A, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -1539,58 +1539,58 @@ impl<A: Array> SmallVec<A> {
     /// This method is identical in behaviour to [`retain`]; it is included only
     /// to maintain api-compatibility with `std::Vec`, where the methods are
     /// separate for historical reasons.
-    pub fn retain_mut<F: FnMut(&mut A::Item) -> bool>(&mut self, f: F) {
-        self.retain(f)
-    }
+    pub fn retain_mut<F: FnMut(&mut A::Item) -> bool>(&mut self, f: F) { unreachable!() 
+
+}
 
     /// Removes consecutive duplicate elements.
     pub fn dedup(&mut self)
     where
         A::Item: PartialEq<A::Item>,
-    {
-        self.dedup_by(|a, b| a == b);
-    }
+    { unreachable!() 
+
+}
 
     /// Removes consecutive duplicate elements using the given equality relation.
     pub fn dedup_by<F>(&mut self, mut same_bucket: F)
     where
         F: FnMut(&mut A::Item, &mut A::Item) -> bool,
-    {
-        // See the implementation of Vec::dedup_by in the
-        // standard library for an explanation of this algorithm.
-        let len = self.len();
-        if len <= 1 {
-            return;
-        }
+    { unreachable!() 
 
-        let ptr = self.as_mut_ptr();
-        let mut w: usize = 1;
 
-        unsafe {
-            for r in 1..len {
-                let p_r = ptr.add(r);
-                let p_wm1 = ptr.add(w - 1);
-                if !same_bucket(&mut *p_r, &mut *p_wm1) {
-                    if r != w {
-                        let p_w = p_wm1.add(1);
-                        mem::swap(&mut *p_r, &mut *p_w);
-                    }
-                    w += 1;
-                }
-            }
-        }
 
-        self.truncate(w);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes consecutive elements that map to the same key.
     pub fn dedup_by_key<F, K>(&mut self, mut key: F)
     where
         F: FnMut(&mut A::Item) -> K,
         K: PartialEq<K>,
-    {
-        self.dedup_by(|a, b| key(a) == key(b));
-    }
+    { unreachable!() 
+
+}
 
     /// Resizes the `SmallVec` in-place so that `len` is equal to `new_len`.
     ///
@@ -1620,19 +1620,19 @@ impl<A: Array> SmallVec<A> {
     pub fn resize_with<F>(&mut self, new_len: usize, f: F)
     where
         F: FnMut() -> A::Item,
-    {
-        let old_len = self.len();
-        if old_len < new_len {
-            let mut f = f;
-            let additional = new_len - old_len;
-            self.reserve(additional);
-            for _ in 0..additional {
-                self.push(f());
-            }
-        } else if old_len > new_len {
-            self.truncate(new_len);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a `SmallVec` directly from the raw components of another
     /// `SmallVec`.
@@ -1702,19 +1702,19 @@ impl<A: Array> SmallVec<A> {
     ///     }
     /// }
     #[inline]
-    pub unsafe fn from_raw_parts(ptr: *mut A::Item, length: usize, capacity: usize) -> SmallVec<A> {
-        // SAFETY: We require caller to provide same ptr as we alloc
-        // and we never alloc null pointer.
-        let ptr = unsafe {
-            debug_assert!(!ptr.is_null(), "Called `from_raw_parts` with null pointer.");
-            NonNull::new_unchecked(ptr)
-        };
-        assert!(capacity > Self::inline_capacity());
-        SmallVec {
-            capacity,
-            data: SmallVecData::from_heap(ptr, length),
-        }
-    }
+    pub unsafe fn from_raw_parts(ptr: *mut A::Item, length: usize, capacity: usize) -> SmallVec<A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a raw pointer to the vector's buffer.
     pub fn as_ptr(&self) -> *const A::Item {
@@ -1807,15 +1807,15 @@ where
     ///
     /// If `len` is greater than the current length, `value` is appended to the
     /// vector until its length equals `len`.
-    pub fn resize(&mut self, len: usize, value: A::Item) {
-        let old_len = self.len();
+    pub fn resize(&mut self, len: usize, value: A::Item) { unreachable!() 
 
-        if len > old_len {
-            self.extend(repeat(value).take(len - old_len));
-        } else {
-            self.truncate(len);
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Creates a `SmallVec` with `n` copies of `elem`.
     /// ```
@@ -1867,51 +1867,51 @@ impl<A: Array> ops::DerefMut for SmallVec<A> {
 
 impl<A: Array> AsRef<[A::Item]> for SmallVec<A> {
     #[inline]
-    fn as_ref(&self) -> &[A::Item] {
-        self
-    }
+    fn as_ref(&self) -> &[A::Item] { unreachable!() 
+
+}
 }
 
 impl<A: Array> AsMut<[A::Item]> for SmallVec<A> {
     #[inline]
-    fn as_mut(&mut self) -> &mut [A::Item] {
-        self
-    }
+    fn as_mut(&mut self) -> &mut [A::Item] { unreachable!() 
+
+}
 }
 
 impl<A: Array> Borrow<[A::Item]> for SmallVec<A> {
     #[inline]
-    fn borrow(&self) -> &[A::Item] {
-        self
-    }
+    fn borrow(&self) -> &[A::Item] { unreachable!() 
+
+}
 }
 
 impl<A: Array> BorrowMut<[A::Item]> for SmallVec<A> {
     #[inline]
-    fn borrow_mut(&mut self) -> &mut [A::Item] {
-        self
-    }
+    fn borrow_mut(&mut self) -> &mut [A::Item] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "write")]
 #[cfg_attr(docsrs, doc(cfg(feature = "write")))]
 impl<A: Array<Item = u8>> io::Write for SmallVec<A> {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.extend_from_slice(buf);
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> {
-        self.extend_from_slice(buf);
-        Ok(())
-    }
+    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -1920,13 +1920,13 @@ impl<A: Array> Serialize for SmallVec<A>
 where
     A::Item: Serialize,
 {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let mut state = serializer.serialize_seq(Some(self.len()))?;
-        for item in self {
-            state.serialize_element(&item)?;
-        }
-        state.end()
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -1977,13 +1977,13 @@ where
 
 #[cfg(feature = "malloc_size_of")]
 impl<A: Array> MallocShallowSizeOf for SmallVec<A> {
-    fn shallow_size_of(&self, ops: &mut MallocSizeOfOps) -> usize {
-        if self.spilled() {
-            unsafe { ops.malloc_size_of(self.as_ptr()) }
-        } else {
-            0
-        }
-    }
+    fn shallow_size_of(&self, ops: &mut MallocSizeOfOps) -> usize { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "malloc_size_of")]
@@ -1992,13 +1992,13 @@ where
     A: Array,
     A::Item: MallocSizeOf,
 {
-    fn size_of(&self, ops: &mut MallocSizeOfOps) -> usize {
-        let mut n = self.shallow_size_of(ops);
-        for elem in self.iter() {
-            n += elem.size_of(ops);
-        }
-        n
-    }
+    fn size_of(&self, ops: &mut MallocSizeOfOps) -> usize { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "specialization")]
@@ -2018,9 +2018,9 @@ where
     A::Item: Copy,
 {
     #[inline]
-    fn spec_from(slice: &'a [A::Item]) -> SmallVec<A> {
-        SmallVec::from_slice(slice)
-    }
+    fn spec_from(slice: &'a [A::Item]) -> SmallVec<A> { unreachable!() 
+
+}
 }
 
 impl<'a, A: Array> From<&'a [A::Item]> for SmallVec<A>
@@ -2035,9 +2035,9 @@ where
 
     #[cfg(feature = "specialization")]
     #[inline]
-    fn from(slice: &'a [A::Item]) -> SmallVec<A> {
-        SmallVec::spec_from(slice)
-    }
+    fn from(slice: &'a [A::Item]) -> SmallVec<A> { unreachable!() 
+
+}
 }
 
 impl<A: Array> From<Vec<A::Item>> for SmallVec<A> {
@@ -2049,9 +2049,9 @@ impl<A: Array> From<Vec<A::Item>> for SmallVec<A> {
 
 impl<A: Array> From<A> for SmallVec<A> {
     #[inline]
-    fn from(array: A) -> SmallVec<A> {
-        SmallVec::from_buf(array)
-    }
+    fn from(array: A) -> SmallVec<A> { unreachable!() 
+
+}
 }
 
 impl<A: Array, I: SliceIndex<[A::Item]>> ops::Index<I> for SmallVec<A> {
@@ -2073,9 +2073,9 @@ impl<A: Array> ExtendFromSlice<A::Item> for SmallVec<A>
 where
     A::Item: Copy,
 {
-    fn extend_from_slice(&mut self, other: &[A::Item]) {
-        SmallVec::extend_from_slice(self, other)
-    }
+    fn extend_from_slice(&mut self, other: &[A::Item]) { unreachable!() 
+
+}
 }
 
 impl<A: Array> FromIterator<A::Item> for SmallVec<A> {
@@ -2131,16 +2131,16 @@ impl<A: Array> Default for SmallVec<A> {
 
 #[cfg(feature = "may_dangle")]
 unsafe impl<#[may_dangle] A: Array> Drop for SmallVec<A> {
-    fn drop(&mut self) {
-        unsafe {
-            if self.spilled() {
-                let (ptr, &mut len) = self.data.heap_mut();
-                Vec::from_raw_parts(ptr.as_ptr(), len, self.capacity);
-            } else {
-                ptr::drop_in_place(&mut self[..]);
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(feature = "may_dangle"))]
@@ -2166,20 +2166,20 @@ where
         SmallVec::from(self.as_slice())
     }
 
-    fn clone_from(&mut self, source: &Self) {
-        // Inspired from `impl Clone for Vec`.
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
 
-        // drop anything that will not be overwritten
-        self.truncate(source.len());
 
-        // self.len <= other.len due to the truncate above, so the
-        // slices here are always in-bounds.
-        let (init, tail) = source.split_at(self.len());
 
-        // reuse the contained values' allocations/resources.
-        self.clone_from_slice(init);
-        self.extend(tail.iter().cloned());
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array, B: Array> PartialEq<SmallVec<B>> for SmallVec<A>
@@ -2199,9 +2199,9 @@ where
     A::Item: PartialOrd,
 {
     #[inline]
-    fn partial_cmp(&self, other: &SmallVec<A>) -> Option<cmp::Ordering> {
-        PartialOrd::partial_cmp(&**self, &**other)
-    }
+    fn partial_cmp(&self, other: &SmallVec<A>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<A: Array> Ord for SmallVec<A>
@@ -2209,9 +2209,9 @@ where
     A::Item: Ord,
 {
     #[inline]
-    fn cmp(&self, other: &SmallVec<A>) -> cmp::Ordering {
-        Ord::cmp(&**self, &**other)
-    }
+    fn cmp(&self, other: &SmallVec<A>) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<A: Array> Hash for SmallVec<A>
@@ -2240,18 +2240,18 @@ impl<A: Array> fmt::Debug for IntoIter<A>
 where
     A::Item: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("IntoIter").field(&self.as_slice()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<A: Array + Clone> Clone for IntoIter<A>
 where
     A::Item: Clone,
 {
-    fn clone(&self) -> IntoIter<A> {
-        SmallVec::from(self.as_slice()).into_iter()
-    }
+    fn clone(&self) -> IntoIter<A> { unreachable!() 
+
+}
 }
 
 impl<A: Array> Drop for IntoIter<A> {
@@ -2285,16 +2285,16 @@ impl<A: Array> Iterator for IntoIter<A> {
 
 impl<A: Array> DoubleEndedIterator for IntoIter<A> {
     #[inline]
-    fn next_back(&mut self) -> Option<A::Item> {
-        if self.current == self.end {
-            None
-        } else {
-            unsafe {
-                self.end -= 1;
-                Some(ptr::read(self.data.as_ptr().add(self.end)))
-            }
-        }
-    }
+    fn next_back(&mut self) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> ExactSizeIterator for IntoIter<A> {}
@@ -2302,16 +2302,16 @@ impl<A: Array> FusedIterator for IntoIter<A> {}
 
 impl<A: Array> IntoIter<A> {
     /// Returns the remaining items of this iterator as a slice.
-    pub fn as_slice(&self) -> &[A::Item] {
-        let len = self.end - self.current;
-        unsafe { core::slice::from_raw_parts(self.data.as_ptr().add(self.current), len) }
-    }
+    pub fn as_slice(&self) -> &[A::Item] { unreachable!() 
+
+
+}
 
     /// Returns the remaining items of this iterator as a mutable slice.
-    pub fn as_mut_slice(&mut self) -> &mut [A::Item] {
-        let len = self.end - self.current;
-        unsafe { core::slice::from_raw_parts_mut(self.data.as_mut_ptr().add(self.current), len) }
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [A::Item] { unreachable!() 
+
+
+}
 }
 
 impl<A: Array> IntoIterator for SmallVec<A> {
@@ -2472,9 +2472,9 @@ where
     A::Item: Copy,
 {
     #[inline]
-    fn to_smallvec(&self) -> SmallVec<A> {
-        SmallVec::from_slice(self)
-    }
+    fn to_smallvec(&self) -> SmallVec<A> { unreachable!() 
+
+}
 }
 
 // Immutable counterpart for `NonNull<T>`.
@@ -2494,9 +2494,9 @@ impl<T> ConstNonNull<T> {
 
 impl<T> Clone for ConstNonNull<T> {
     #[inline]
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Copy for ConstNonNull<T> {}
@@ -2515,35 +2515,35 @@ where
     A: Array,
     A::Item: Decode<Context>,
 {
-    fn decode<D: Decoder<Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> {
-        use core::convert::TryInto;
-        let len = u64::decode(decoder)?;
-        let len = len.try_into().map_err(|_| DecodeError::OutsideUsizeRange(len))?;
-        decoder.claim_container_read::<A::Item>(len)?;
+    fn decode<D: Decoder<Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> { unreachable!() 
 
-        let mut vec = SmallVec::with_capacity(len);
-        if unty::type_equal::<A::Item, u8>() {
-            // Initialize the smallvec's buffer.  Note that we need to do this through
-            // the raw pointer as we cannot name the type [u8; N] even though A::Item is u8.
-            let ptr = vec.as_mut_ptr();
-            // SAFETY: A::Item is u8 and the smallvec has been allocated with enough capacity
-            unsafe {
-                core::ptr::write_bytes(ptr, 0, len);
-                vec.set_len(len);
-            }
-            // Read the data into the smallvec's buffer.
-            let slice = vec.as_mut_slice();
-            // SAFETY: A::Item is u8
-            let slice = unsafe { core::mem::transmute::<&mut [A::Item], &mut [u8]>(slice) };
-            decoder.reader().read(slice)?;
-        } else {
-            for _ in 0..len {
-                decoder.unclaim_bytes_read(core::mem::size_of::<A::Item>());
-                vec.push(A::Item::decode(decoder)?);
-            }
-        }
-        Ok(vec)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "impl_bincode")]
@@ -2552,35 +2552,35 @@ where
     A: Array,
     A::Item: BorrowDecode<'de, Context>,
 {
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> {
-        use core::convert::TryInto;
-        let len = u64::decode(decoder)?;
-        let len = len.try_into().map_err(|_| DecodeError::OutsideUsizeRange(len))?;
-        decoder.claim_container_read::<A::Item>(len)?;
+    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> { unreachable!() 
 
-        let mut vec = SmallVec::with_capacity(len);
-        if unty::type_equal::<A::Item, u8>() {
-            // Initialize the smallvec's buffer.  Note that we need to do this through
-            // the raw pointer as we cannot name the type [u8; N] even though A::Item is u8.
-            let ptr = vec.as_mut_ptr();
-            // SAFETY: A::Item is u8 and the smallvec has been allocated with enough capacity
-            unsafe {
-                core::ptr::write_bytes(ptr, 0, len);
-                vec.set_len(len);
-            }
-            // Read the data into the smallvec's buffer.
-            let slice = vec.as_mut_slice();
-            // SAFETY: A::Item is u8
-            let slice = unsafe { core::mem::transmute::<&mut [A::Item], &mut [u8]>(slice) };
-            decoder.reader().read(slice)?;
-        } else {
-            for _ in 0..len {
-                decoder.unclaim_bytes_read(core::mem::size_of::<A::Item>());
-                vec.push(A::Item::borrow_decode(decoder)?);
-            }
-        }
-        Ok(vec)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "impl_bincode")]
@@ -2589,17 +2589,17 @@ where
     A: Array,
     A::Item: Encode,
 {
-    fn encode<E: Encoder>(&self, encoder: &mut E) -> Result<(), EncodeError> {
-        (self.len() as u64).encode(encoder)?;
-        if unty::type_equal::<A::Item, u8>() {
-            // Safety: A::Item is u8
-            let slice: &[u8] = unsafe { core::mem::transmute(self.as_slice()) };
-            encoder.writer().write(slice)?;
-        } else {
-            for item in self.iter() {
-                item.encode(encoder)?;
-            }
-        }
-        Ok(())
-    }
+    fn encode<E: Encoder>(&self, encoder: &mut E) -> Result<(), EncodeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

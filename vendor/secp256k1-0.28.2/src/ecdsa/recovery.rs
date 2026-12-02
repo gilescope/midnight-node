@@ -96,26 +96,26 @@ impl RecoverableSignature {
     /// Converts a recoverable signature to a non-recoverable one (this is needed
     /// for verification).
     #[inline]
-    pub fn to_standard(&self) -> Signature {
-        unsafe {
-            let mut ret = super_ffi::Signature::new();
-            let err = ffi::secp256k1_ecdsa_recoverable_signature_convert(
-                super_ffi::secp256k1_context_no_precomp,
-                &mut ret,
-                self.as_c_ptr(),
-            );
-            assert!(err == 1);
-            Signature(ret)
-        }
-    }
+    pub fn to_standard(&self) -> Signature { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Determines the public key for which this [`Signature`] is valid for `msg`. Requires a
     /// verify-capable context.
     #[inline]
     #[cfg(feature = "global-context")]
-    pub fn recover(&self, msg: &Message) -> Result<key::PublicKey, Error> {
-        crate::SECP256K1.recover_ecdsa(msg, self)
-    }
+    pub fn recover(&self, msg: &Message) -> Result<key::PublicKey, Error> { unreachable!() 
+
+}
 }
 
 impl CPtr for RecoverableSignature {
@@ -178,10 +178,10 @@ impl<C: Signing> Secp256k1<C> {
         msg: &Message,
         sk: &key::SecretKey,
         noncedata: &[u8; 32],
-    ) -> RecoverableSignature {
-        let noncedata_ptr = noncedata.as_ptr() as *const super_ffi::types::c_void;
-        self.sign_ecdsa_recoverable_with_noncedata_pointer(msg, sk, noncedata_ptr)
-    }
+    ) -> RecoverableSignature { unreachable!() 
+
+
+}
 }
 
 impl<C: Verification> Secp256k1<C> {

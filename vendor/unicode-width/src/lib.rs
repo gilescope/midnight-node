@@ -247,9 +247,9 @@ pub trait UnicodeWidthStr: private::Sealed {
 
 impl UnicodeWidthStr for str {
     #[inline]
-    fn width(&self) -> usize {
-        tables::str_width(self)
-    }
+    fn width(&self) -> usize { unreachable!() 
+
+}
 
     #[cfg(feature = "cjk")]
     #[inline]

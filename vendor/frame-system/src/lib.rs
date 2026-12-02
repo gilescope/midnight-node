@@ -198,8 +198,8 @@ const LOG_TARGET: &str = "runtime::system";
 pub fn extrinsics_root<H: Hash, E: codec::Encode>(
 	extrinsics: &[E],
 	state_version: StateVersion,
-) -> H::Output {
-	extrinsics_data_root::<H>(extrinsics.iter().map(codec::Encode::encode).collect(), state_version)
+) -> H::Output { unreachable!() 
+
 }
 
 /// Compute the trie root of a list of extrinsics.
@@ -241,21 +241,21 @@ pub trait ConsumerLimits {
 }
 
 impl<const Z: u32> ConsumerLimits for ConstU32<Z> {
-	fn max_consumers() -> RefCount {
-		Z
-	}
-	fn max_overflow() -> RefCount {
-		Z
-	}
+	fn max_consumers() -> RefCount { unreachable!() 
+
+}
+	fn max_overflow() -> RefCount { unreachable!() 
+
+}
 }
 
 impl<MaxNormal: Get<u32>, MaxOverflow: Get<u32>> ConsumerLimits for (MaxNormal, MaxOverflow) {
-	fn max_consumers() -> RefCount {
-		MaxNormal::get()
-	}
-	fn max_overflow() -> RefCount {
-		MaxOverflow::get()
-	}
+	fn max_consumers() -> RefCount { unreachable!() 
+
+}
+	fn max_overflow() -> RefCount { unreachable!() 
+
+}
 }
 
 /// Information needed when a new runtime binary is submitted and needs to be authorized before
@@ -315,9 +315,9 @@ pub mod pallet {
 		/// MockBlockU128}`.
 		pub struct TestBlockHashCount<C: Get<u32>>(core::marker::PhantomData<C>);
 		impl<I: From<u32>, C: Get<u32>> Get<I> for TestBlockHashCount<C> {
-			fn get() -> I {
-				C::get().into()
-			}
+			fn get() -> I { unreachable!() 
+
+}
 		}
 
 		/// Provides a viable default config that can be used with
@@ -1286,9 +1286,9 @@ impl<O: OriginTrait, AccountId> EnsureOrigin<O> for EnsureRoot<AccountId> {
 	}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Ok(O::root())
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 impl_ensure_origin_with_arg_ignoring_arg! {
@@ -1313,9 +1313,9 @@ impl<O: OriginTrait, AccountId, Success: TypedGet> EnsureOrigin<O>
 	}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Ok(O::root())
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 impl_ensure_origin_with_arg_ignoring_arg! {
@@ -1334,14 +1334,14 @@ impl<O: OriginTrait, Ensure: EnsureOrigin<O>, AccountId, Success: TypedGet> Ensu
 {
 	type Success = Success::Type;
 
-	fn try_origin(o: O) -> Result<Self::Success, O> {
-		Ensure::try_origin(o).map(|_| Success::get())
-	}
+	fn try_origin(o: O) -> Result<Self::Success, O> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Ensure::try_successful_origin()
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 /// Ensure the origin is any `Signed` origin.
@@ -1350,19 +1350,19 @@ impl<O: OriginTrait<AccountId = AccountId>, AccountId: Decode + Clone> EnsureOri
 	for EnsureSigned<AccountId>
 {
 	type Success = AccountId;
-	fn try_origin(o: O) -> Result<Self::Success, O> {
-		match o.as_system_ref() {
-			Some(RawOrigin::Signed(who)) => Ok(who.clone()),
-			_ => Err(o),
-		}
-	}
+	fn try_origin(o: O) -> Result<Self::Success, O> { unreachable!() 
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		let zero_account_id =
-			AccountId::decode(&mut TrailingZeroInput::zeroes()).map_err(|_| ())?;
-		Ok(O::signed(zero_account_id))
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+
+
+}
 }
 
 impl_ensure_origin_with_arg_ignoring_arg! {
@@ -1380,21 +1380,21 @@ impl<
 	> EnsureOrigin<O> for EnsureSignedBy<Who, AccountId>
 {
 	type Success = AccountId;
-	fn try_origin(o: O) -> Result<Self::Success, O> {
-		match o.as_system_ref() {
-			Some(RawOrigin::Signed(ref who)) if Who::contains(who) => Ok(who.clone()),
-			_ => Err(o),
-		}
-	}
+	fn try_origin(o: O) -> Result<Self::Success, O> { unreachable!() 
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		let first_member = match Who::sorted_members().first() {
-			Some(account) => account.clone(),
-			None => AccountId::decode(&mut TrailingZeroInput::zeroes()).map_err(|_| ())?,
-		};
-		Ok(O::signed(first_member))
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl_ensure_origin_with_arg_ignoring_arg! {
@@ -1407,17 +1407,17 @@ impl_ensure_origin_with_arg_ignoring_arg! {
 pub struct EnsureNone<AccountId>(core::marker::PhantomData<AccountId>);
 impl<O: OriginTrait<AccountId = AccountId>, AccountId> EnsureOrigin<O> for EnsureNone<AccountId> {
 	type Success = ();
-	fn try_origin(o: O) -> Result<Self::Success, O> {
-		match o.as_system_ref() {
-			Some(RawOrigin::None) => Ok(()),
-			_ => Err(o),
-		}
-	}
+	fn try_origin(o: O) -> Result<Self::Success, O> { unreachable!() 
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Ok(O::none())
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 impl_ensure_origin_with_arg_ignoring_arg! {
@@ -1430,14 +1430,14 @@ impl_ensure_origin_with_arg_ignoring_arg! {
 pub struct EnsureNever<Success>(core::marker::PhantomData<Success>);
 impl<O, Success> EnsureOrigin<O> for EnsureNever<Success> {
 	type Success = Success;
-	fn try_origin(o: O) -> Result<Self::Success, O> {
-		Err(o)
-	}
+	fn try_origin(o: O) -> Result<Self::Success, O> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<O, ()> {
-		Err(())
-	}
+	fn try_successful_origin() -> Result<O, ()> { unreachable!() 
+
+}
 }
 
 impl_ensure_origin_with_arg_ignoring_arg! {
@@ -1502,11 +1502,11 @@ where
 pub fn ensure_authorized<OuterOrigin, AccountId>(o: OuterOrigin) -> Result<(), BadOrigin>
 where
 	OuterOrigin: Into<Result<RawOrigin<AccountId>, OuterOrigin>>,
-{
-	match o.into() {
-		Ok(RawOrigin::Authorized) => Ok(()),
-		_ => Err(BadOrigin),
-	}
+{ unreachable!() 
+
+
+
+
 }
 
 /// Reference status; can be either referenced or unreferenced.
@@ -1577,9 +1577,9 @@ impl<T: Config> Pallet<T> {
 	///
 	/// Example:
 	#[doc = docify::embed!("src/tests.rs", last_runtime_upgrade_spec_version_usage)]
-	pub fn last_runtime_upgrade_spec_version() -> u32 {
-		LastRuntimeUpgrade::<T>::get().map_or(0, |l| l.spec_version.0)
-	}
+	pub fn last_runtime_upgrade_spec_version() -> u32 { unreachable!() 
+
+}
 
 	/// Returns true if the given account exists.
 	pub fn account_exists(who: &T::AccountId) -> bool {
@@ -1649,28 +1649,28 @@ impl<T: Config> Pallet<T> {
 
 	/// Increment the reference counter on an account.
 	#[deprecated = "Use `inc_consumers` instead"]
-	pub fn inc_ref(who: &T::AccountId) {
-		let _ = Self::inc_consumers(who);
-	}
+	pub fn inc_ref(who: &T::AccountId) { unreachable!() 
+
+}
 
 	/// Decrement the reference counter on an account. This *MUST* only be done once for every time
 	/// you called `inc_consumers` on `who`.
 	#[deprecated = "Use `dec_consumers` instead"]
-	pub fn dec_ref(who: &T::AccountId) {
-		let _ = Self::dec_consumers(who);
-	}
+	pub fn dec_ref(who: &T::AccountId) { unreachable!() 
+
+}
 
 	/// The number of outstanding references for the account `who`.
 	#[deprecated = "Use `consumers` instead"]
-	pub fn refs(who: &T::AccountId) -> RefCount {
-		Self::consumers(who)
-	}
+	pub fn refs(who: &T::AccountId) -> RefCount { unreachable!() 
+
+}
 
 	/// True if the account has no outstanding references.
 	#[deprecated = "Use `!is_provider_required` instead"]
-	pub fn allow_death(who: &T::AccountId) -> bool {
-		!Self::is_provider_required(who)
-	}
+	pub fn allow_death(who: &T::AccountId) -> bool { unreachable!() 
+
+}
 
 	/// Increment the provider reference counter on an account.
 	pub fn inc_providers(who: &T::AccountId) -> IncRefStatus {
@@ -1690,45 +1690,45 @@ impl<T: Config> Pallet<T> {
 	/// Decrement the provider reference counter on an account.
 	///
 	/// This *MUST* only be done once for every time you called `inc_providers` on `who`.
-	pub fn dec_providers(who: &T::AccountId) -> Result<DecRefStatus, DispatchError> {
-		Account::<T>::try_mutate_exists(who, |maybe_account| {
-			if let Some(mut account) = maybe_account.take() {
-				if account.providers == 0 {
-					// Logic error - cannot decrement beyond zero.
-					log::error!(
-						target: LOG_TARGET,
-						"Logic error: Unexpected underflow in reducing provider",
-					);
-					account.providers = 1;
-				}
-				match (account.providers, account.consumers, account.sufficients) {
-					(1, 0, 0) => {
-						// No providers left (and no consumers) and no sufficients. Account dead.
+	pub fn dec_providers(who: &T::AccountId) -> Result<DecRefStatus, DispatchError> { unreachable!() 
 
-						Pallet::<T>::on_killed_account(who.clone());
-						Ok(DecRefStatus::Reaped)
-					},
-					(1, c, _) if c > 0 => {
-						// Cannot remove last provider if there are consumers.
-						Err(DispatchError::ConsumerRemaining)
-					},
-					(x, _, _) => {
-						// Account will continue to exist as there is either > 1 provider or
-						// > 0 sufficients.
-						account.providers = x - 1;
-						*maybe_account = Some(account);
-						Ok(DecRefStatus::Exists)
-					},
-				}
-			} else {
-				log::error!(
-					target: LOG_TARGET,
-					"Logic error: Account already dead when reducing provider",
-				);
-				Ok(DecRefStatus::Reaped)
-			}
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Increment the self-sufficient reference counter on an account.
 	pub fn inc_sufficients(who: &T::AccountId) -> IncRefStatus {
@@ -1780,39 +1780,39 @@ impl<T: Config> Pallet<T> {
 	}
 
 	/// The number of outstanding provider references for the account `who`.
-	pub fn providers(who: &T::AccountId) -> RefCount {
-		Account::<T>::get(who).providers
-	}
+	pub fn providers(who: &T::AccountId) -> RefCount { unreachable!() 
+
+}
 
 	/// The number of outstanding sufficient references for the account `who`.
-	pub fn sufficients(who: &T::AccountId) -> RefCount {
-		Account::<T>::get(who).sufficients
-	}
+	pub fn sufficients(who: &T::AccountId) -> RefCount { unreachable!() 
+
+}
 
 	/// The number of outstanding provider and sufficient references for the account `who`.
-	pub fn reference_count(who: &T::AccountId) -> RefCount {
-		let a = Account::<T>::get(who);
-		a.providers + a.sufficients
-	}
+	pub fn reference_count(who: &T::AccountId) -> RefCount { unreachable!() 
+
+
+}
 
 	/// Increment the reference counter on an account.
 	///
 	/// The account `who`'s `providers` must be non-zero and the current number of consumers must
 	/// be less than `MaxConsumers::max_consumers()` or this will return an error.
-	pub fn inc_consumers(who: &T::AccountId) -> Result<(), DispatchError> {
-		Account::<T>::try_mutate(who, |a| {
-			if a.providers > 0 {
-				if a.consumers < T::MaxConsumers::max_consumers() {
-					a.consumers = a.consumers.saturating_add(1);
-					Ok(())
-				} else {
-					Err(DispatchError::TooManyConsumers)
-				}
-			} else {
-				Err(DispatchError::NoProviders)
-			}
-		})
-	}
+	pub fn inc_consumers(who: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Increment the reference counter on an account, ignoring the `MaxConsumers` limits.
 	///
@@ -1844,36 +1844,36 @@ impl<T: Config> Pallet<T> {
 	}
 
 	/// The number of outstanding references for the account `who`.
-	pub fn consumers(who: &T::AccountId) -> RefCount {
-		Account::<T>::get(who).consumers
-	}
+	pub fn consumers(who: &T::AccountId) -> RefCount { unreachable!() 
+
+}
 
 	/// True if the account has some outstanding consumer references.
-	pub fn is_provider_required(who: &T::AccountId) -> bool {
-		Account::<T>::get(who).consumers != 0
-	}
+	pub fn is_provider_required(who: &T::AccountId) -> bool { unreachable!() 
+
+}
 
 	/// True if the account has no outstanding consumer references or more than one provider.
-	pub fn can_dec_provider(who: &T::AccountId) -> bool {
-		let a = Account::<T>::get(who);
-		a.consumers == 0 || a.providers > 1
-	}
+	pub fn can_dec_provider(who: &T::AccountId) -> bool { unreachable!() 
+
+
+}
 
 	/// True if the account has at least one provider reference and adding `amount` consumer
 	/// references would not take it above the the maximum.
-	pub fn can_accrue_consumers(who: &T::AccountId, amount: u32) -> bool {
-		let a = Account::<T>::get(who);
-		match a.consumers.checked_add(amount) {
-			Some(c) => a.providers > 0 && c <= T::MaxConsumers::max_consumers(),
-			None => false,
-		}
-	}
+	pub fn can_accrue_consumers(who: &T::AccountId, amount: u32) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// True if the account has at least one provider reference and fewer consumer references than
 	/// the maximum.
-	pub fn can_inc_consumer(who: &T::AccountId) -> bool {
-		Self::can_accrue_consumers(who, 1)
-	}
+	pub fn can_inc_consumer(who: &T::AccountId) -> bool { unreachable!() 
+
+}
 
 	/// Deposits an event into this block's event record.
 	///
@@ -1936,9 +1936,9 @@ impl<T: Config> Pallet<T> {
 	}
 
 	/// Returns the current active execution phase.
-	pub fn execution_phase() -> Option<Phase> {
-		ExecutionPhase::<T>::get()
-	}
+	pub fn execution_phase() -> Option<Phase> { unreachable!() 
+
+}
 
 	/// Inform the system pallet of some additional weight that should be accounted for, in the
 	/// current block.
@@ -2156,9 +2156,9 @@ impl<T: Config> Pallet<T> {
 	///
 	/// Should only be called if you know what you are doing and outside of the runtime block
 	/// execution else it can have a large impact on the PoV size of a block.
-	pub fn event_no_consensus(index: usize) -> Option<T::RuntimeEvent> {
-		Self::read_events_no_consensus().nth(index).map(|e| e.event.clone())
-	}
+	pub fn event_no_consensus(index: usize) -> Option<T::RuntimeEvent> { unreachable!() 
+
+}
 
 	/// Get the current events deposited by the runtime.
 	///
@@ -2176,13 +2176,13 @@ impl<T: Config> Pallet<T> {
 	pub fn read_events_for_pallet<E>() -> Vec<E>
 	where
 		T::RuntimeEvent: TryInto<E>,
-	{
-		Events::<T>::get()
-			.into_iter()
-			.map(|er| er.event)
-			.filter_map(|e| e.try_into().ok())
-			.collect::<_>()
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 
 	/// Simulate the execution of a block sequence up to a specified height, injecting the
 	/// provided hooks at each block.
@@ -2321,9 +2321,9 @@ impl<T: Config> Pallet<T> {
 	}
 
 	/// Increment a particular account's nonce by 1.
-	pub fn inc_account_nonce(who: impl EncodeLike<T::AccountId>) {
-		Account::<T>::mutate(who, |a| a.nonce += T::Nonce::one());
-	}
+	pub fn inc_account_nonce(who: impl EncodeLike<T::AccountId>) { unreachable!() 
+
+}
 
 	/// Note what the extrinsic data of the current extrinsic index is.
 	///
@@ -2497,49 +2497,49 @@ impl<T: Config> Pallet<T> {
 
 /// Returns a 32 byte datum which is guaranteed to be universally unique. `entropy` is provided
 /// as a facility to reduce the potential for precalculating results.
-pub fn unique(entropy: impl Encode) -> [u8; 32] {
-	let mut last = [0u8; 32];
-	sp_io::storage::read(well_known_keys::INTRABLOCK_ENTROPY, &mut last[..], 0);
-	let next = (b"frame_system::unique", entropy, last).using_encoded(blake2_256);
-	sp_io::storage::set(well_known_keys::INTRABLOCK_ENTROPY, &next);
-	next
+pub fn unique(entropy: impl Encode) -> [u8; 32] { unreachable!() 
+
+
+
+
+
 }
 
 /// Event handler which registers a provider when created.
 pub struct Provider<T>(PhantomData<T>);
 impl<T: Config> HandleLifetime<T::AccountId> for Provider<T> {
-	fn created(t: &T::AccountId) -> Result<(), DispatchError> {
-		Pallet::<T>::inc_providers(t);
-		Ok(())
-	}
-	fn killed(t: &T::AccountId) -> Result<(), DispatchError> {
-		Pallet::<T>::dec_providers(t).map(|_| ())
-	}
+	fn created(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
+
+
+}
+	fn killed(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
+
+}
 }
 
 /// Event handler which registers a self-sufficient when created.
 pub struct SelfSufficient<T>(PhantomData<T>);
 impl<T: Config> HandleLifetime<T::AccountId> for SelfSufficient<T> {
-	fn created(t: &T::AccountId) -> Result<(), DispatchError> {
-		Pallet::<T>::inc_sufficients(t);
-		Ok(())
-	}
-	fn killed(t: &T::AccountId) -> Result<(), DispatchError> {
-		Pallet::<T>::dec_sufficients(t);
-		Ok(())
-	}
+	fn created(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
+
+
+}
+	fn killed(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
+
+
+}
 }
 
 /// Event handler which registers a consumer when created.
 pub struct Consumer<T>(PhantomData<T>);
 impl<T: Config> HandleLifetime<T::AccountId> for Consumer<T> {
-	fn created(t: &T::AccountId) -> Result<(), DispatchError> {
-		Pallet::<T>::inc_consumers(t)
-	}
-	fn killed(t: &T::AccountId) -> Result<(), DispatchError> {
-		Pallet::<T>::dec_consumers(t);
-		Ok(())
-	}
+	fn created(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
+
+}
+	fn killed(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
+
+
+}
 }
 
 impl<T: Config> BlockNumberProvider for Pallet<T> {
@@ -2550,9 +2550,9 @@ impl<T: Config> BlockNumberProvider for Pallet<T> {
 	}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn set_block_number(n: BlockNumberFor<T>) {
-		Self::set_block_number(n)
-	}
+	fn set_block_number(n: BlockNumberFor<T>) { unreachable!() 
+
+}
 }
 
 /// Implement StoredMap for a simple single-item, provide-when-not-default system. This works fine
@@ -2561,39 +2561,39 @@ impl<T: Config> BlockNumberProvider for Pallet<T> {
 ///
 /// Anything more complex will need more sophisticated logic.
 impl<T: Config> StoredMap<T::AccountId, T::AccountData> for Pallet<T> {
-	fn get(k: &T::AccountId) -> T::AccountData {
-		Account::<T>::get(k).data
-	}
+	fn get(k: &T::AccountId) -> T::AccountData { unreachable!() 
+
+}
 
 	fn try_mutate_exists<R, E: From<DispatchError>>(
 		k: &T::AccountId,
 		f: impl FnOnce(&mut Option<T::AccountData>) -> Result<R, E>,
-	) -> Result<R, E> {
-		let account = Account::<T>::get(k);
-		let is_default = account.data == T::AccountData::default();
-		let mut some_data = if is_default { None } else { Some(account.data) };
-		let result = f(&mut some_data)?;
-		if Self::providers(k) > 0 || Self::sufficients(k) > 0 {
-			Account::<T>::mutate(k, |a| a.data = some_data.unwrap_or_default());
-		} else {
-			Account::<T>::remove(k)
-		}
-		Ok(result)
-	}
+	) -> Result<R, E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Split an `option` into two constituent options, as defined by a `splitter` function.
 pub fn split_inner<T, R, S>(
 	option: Option<T>,
 	splitter: impl FnOnce(T) -> (R, S),
-) -> (Option<R>, Option<S>) {
-	match option {
-		Some(inner) => {
-			let (r, s) = splitter(inner);
-			(Some(r), Some(s))
-		},
-		None => (None, None),
-	}
+) -> (Option<R>, Option<S>) { unreachable!() 
+
+
+
+
+
+
+
 }
 
 pub struct ChainContext<T>(PhantomData<T>);

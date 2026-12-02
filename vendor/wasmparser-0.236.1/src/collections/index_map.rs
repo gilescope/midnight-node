@@ -33,21 +33,21 @@ impl<K, V> Default for IndexMap<K, V> {
 impl<K, V> IndexMap<K, V> {
     /// Clears the [`IndexMap`], removing all elements.
     #[inline]
-    pub fn clear(&mut self) {
-        self.inner.clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns the number of elements in the [`IndexMap`].
     #[inline]
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the [`IndexMap`] contains no elements.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator that yields the items in the [`IndexMap`].
     #[inline]
@@ -75,25 +75,25 @@ impl<K, V> IndexMap<K, V> {
 
     /// Returns an iterator that yields the values in the [`IndexMap`].
     #[inline]
-    pub fn values(&self) -> Values<'_, K, V> {
-        Values {
-            inner: self.inner.values(),
-        }
-    }
+    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Returns a mutable iterator that yields the values in the [`IndexMap`].
     #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> {
-        ValuesMut {
-            inner: self.inner.values_mut(),
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Returns the key-value entry at the given `index` if any.
     #[inline]
-    pub fn get_index(&self, index: usize) -> Option<(&K, &V)> {
-        self.inner.get_index(index)
-    }
+    pub fn get_index(&self, index: usize) -> Option<(&K, &V)> { unreachable!() 
+
+}
 
     /// Returns the mutable key-value entry at the given `index` if any.
     #[inline]
@@ -108,9 +108,9 @@ where
 {
     /// Reserves capacity for at least `additional` more elements to be inserted in the [`IndexMap`].
     #[inline]
-    pub fn reserve(&mut self, additional: usize) {
-        self.inner.reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Returns true if `key` is contains in the [`IndexMap`].
     #[inline]
@@ -118,9 +118,9 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + Ord,
-    {
-        self.inner.contains_key(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the value corresponding to the `key`.
     #[inline]
@@ -139,9 +139,9 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + Ord,
-    {
-        self.inner.get_key_value(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the key-value pair corresponding to the supplied key
     /// as well as the unique index of the returned key-value pair.
@@ -194,9 +194,9 @@ where
     where
         K: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.swap_remove(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove and return the key-value pair equivalent to `key`.
     ///
@@ -212,18 +212,18 @@ where
     where
         K: Borrow<Q>,
         Q: ?Sized + Hash + Eq + Ord,
-    {
-        self.inner.swap_remove_entry(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Gets the given key's corresponding entry in the [`IndexMap`] for in-place manipulation.
     #[inline]
-    pub fn entry(&mut self, key: K) -> Entry<'_, K, V> {
-        match self.inner.entry(key) {
-            detail::EntryImpl::Occupied(entry) => Entry::Occupied(OccupiedEntry { inner: entry }),
-            detail::EntryImpl::Vacant(entry) => Entry::Vacant(VacantEntry { inner: entry }),
-        }
-    }
+    pub fn entry(&mut self, key: K) -> Entry<'_, K, V> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, Q, V> Index<&Q> for IndexMap<K, V>
@@ -234,9 +234,9 @@ where
     type Output = V;
 
     #[inline]
-    fn index(&self, key: &Q) -> &V {
-        &self.inner[key]
-    }
+    fn index(&self, key: &Q) -> &V { unreachable!() 
+
+}
 }
 
 impl<K, V> Index<usize> for IndexMap<K, V>
@@ -256,9 +256,9 @@ where
     K: Eq + Hash + Ord + Clone,
 {
     #[inline]
-    fn extend<Iter: IntoIterator<Item = (K, V)>>(&mut self, iter: Iter) {
-        self.inner.extend(iter)
-    }
+    fn extend<Iter: IntoIterator<Item = (K, V)>>(&mut self, iter: Iter) { unreachable!() 
+
+}
 }
 
 /// A view into a single entry in a [`IndexMap`], which may either be vacant or occupied.
@@ -294,12 +294,12 @@ where
     /// Ensures a value is in the entry by inserting the default value if empty,
     /// and returns a mutable reference to the value in the entry.
     #[inline]
-    pub fn or_default(self) -> &'a mut V {
-        match self {
-            Self::Occupied(entry) => entry.into_mut(),
-            Self::Vacant(entry) => entry.insert(Default::default()),
-        }
-    }
+    pub fn or_default(self) -> &'a mut V { unreachable!() 
+
+
+
+
+}
 }
 
 /// A view into an occupied entry in a [`IndexMap`].
@@ -316,9 +316,9 @@ where
 {
     /// Gets a reference to the key in the entry.
     #[inline]
-    pub fn key(&self) -> &K {
-        self.inner.key()
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Gets a reference to the value in the entry.
     #[inline]
@@ -341,9 +341,9 @@ where
     /// Converts the [`OccupiedEntry`] into a mutable reference to the value in the entry
     /// with a lifetime bound to the map itself.
     #[inline]
-    pub fn into_mut(self) -> &'a mut V {
-        self.inner.into_mut()
-    }
+    pub fn into_mut(self) -> &'a mut V { unreachable!() 
+
+}
 }
 
 /// A view into a vacant entry in a [`IndexMap`].
@@ -375,9 +375,9 @@ where
     pub fn insert(self, value: V) -> &'a mut V
     where
         K: Hash,
-    {
-        self.inner.insert(value)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<K, V> FromIterator<(K, V)> for IndexMap<K, V>
@@ -388,11 +388,11 @@ where
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = (K, V)>,
-    {
-        Self {
-            inner: <detail::IndexMapImpl<K, V>>::from_iter(iter),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, K, V> IntoIterator for &'a IndexMap<K, V> {
@@ -400,9 +400,9 @@ impl<'a, K, V> IntoIterator for &'a IndexMap<K, V> {
     type IntoIter = Iter<'a, K, V>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// An iterator over the items of a [`IndexMap`].
@@ -415,9 +415,9 @@ impl<'a, K, V> Iterator for Iter<'a, K, V> {
     type Item = (&'a K, &'a V);
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
     fn next(&mut self) -> Option<Self::Item> {
@@ -478,11 +478,11 @@ impl<K, V> IntoIterator for IndexMap<K, V> {
     type IntoIter = IntoIter<K, V>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter {
-            inner: self.inner.into_iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over the owned items of an [`IndexMap`].
@@ -495,14 +495,14 @@ impl<K, V> Iterator for IntoIter<K, V> {
     type Item = (K, V);
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for IntoIter<K, V> {
@@ -558,16 +558,16 @@ impl<'a, K, V> Iterator for Values<'a, K, V> {
 }
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> ExactSizeIterator for Values<'a, K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> FusedIterator for Values<'a, K, V> {}
@@ -587,9 +587,9 @@ impl<'a, K, V> Iterator for ValuesMut<'a, K, V> {
 }
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> ExactSizeIterator for ValuesMut<'a, K, V> {
@@ -610,9 +610,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::ser::Serializer,
-    {
-        serde::Serialize::serialize(&self.inner, serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]

@@ -41,16 +41,16 @@ impl HashBuffers {
 }
 
 impl Default for HashBuffers {
-    fn default() -> HashBuffers {
-        HashBuffers {
-            dict: vec![0; LZ_DICT_FULL_SIZE]
-                .into_boxed_slice()
-                .try_into()
-                .unwrap(),
-            next: vec![0; LZ_DICT_SIZE].into_boxed_slice().try_into().unwrap(),
-            hash: vec![0; LZ_DICT_SIZE].into_boxed_slice().try_into().unwrap(),
-        }
-    }
+    fn default() -> HashBuffers { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct LocalBuf {
@@ -58,9 +58,9 @@ pub struct LocalBuf {
 }
 
 impl Default for LocalBuf {
-    fn default() -> LocalBuf {
-        LocalBuf {
-            b: [0; OUT_BUF_SIZE],
-        }
-    }
+    fn default() -> LocalBuf { unreachable!() 
+
+
+
+}
 }

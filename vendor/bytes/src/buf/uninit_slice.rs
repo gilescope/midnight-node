@@ -56,9 +56,9 @@ impl UninitSlice {
         unsafe { &mut *(slice as *mut [MaybeUninit<u8>] as *mut UninitSlice) }
     }
 
-    fn uninit_ref(slice: &[MaybeUninit<u8>]) -> &UninitSlice {
-        unsafe { &*(slice as *const [MaybeUninit<u8>] as *const UninitSlice) }
-    }
+    fn uninit_ref(slice: &[MaybeUninit<u8>]) -> &UninitSlice { unreachable!() 
+
+}
 
     /// Create a `&mut UninitSlice` from a pointer and a length.
     ///
@@ -79,11 +79,11 @@ impl UninitSlice {
     /// let slice = unsafe { UninitSlice::from_raw_parts_mut(ptr, len) };
     /// ```
     #[inline]
-    pub unsafe fn from_raw_parts_mut<'a>(ptr: *mut u8, len: usize) -> &'a mut UninitSlice {
-        let maybe_init: &mut [MaybeUninit<u8>] =
-            core::slice::from_raw_parts_mut(ptr as *mut _, len);
-        Self::uninit(maybe_init)
-    }
+    pub unsafe fn from_raw_parts_mut<'a>(ptr: *mut u8, len: usize) -> &'a mut UninitSlice { unreachable!() 
+
+
+
+}
 
     /// Write a single byte at the specified offset.
     ///
@@ -104,11 +104,11 @@ impl UninitSlice {
     /// assert_eq!(b"boo", &data[..]);
     /// ```
     #[inline]
-    pub fn write_byte(&mut self, index: usize, byte: u8) {
-        assert!(index < self.len());
+    pub fn write_byte(&mut self, index: usize, byte: u8) { unreachable!() 
 
-        unsafe { self[index..].as_mut_ptr().write(byte) }
-    }
+
+
+}
 
     /// Copies bytes from `src` into `self`.
     ///
@@ -208,15 +208,15 @@ impl UninitSlice {
 }
 
 impl fmt::Debug for UninitSlice {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("UninitSlice[...]").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a mut [u8]> for &'a mut UninitSlice {
-    fn from(slice: &'a mut [u8]) -> Self {
-        UninitSlice::new(slice)
-    }
+    fn from(slice: &'a mut [u8]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a mut [MaybeUninit<u8>]> for &'a mut UninitSlice {

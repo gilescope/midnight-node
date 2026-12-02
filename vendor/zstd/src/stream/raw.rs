@@ -146,9 +146,9 @@ fn create_dctx<'a>() -> io::Result<zstd_safe::DCtx<'a>> {
 
 impl Decoder<'static> {
     /// Creates a new decoder.
-    pub fn new() -> io::Result<Self> { unreachable!() 
-
-}
+    pub fn new() -> io::Result<Self> {
+        Self::with_dictionary(&[])
+    }
 
     /// Creates a new decoder initialized with the given dictionary.
     pub fn with_dictionary(dictionary: &[u8]) -> io::Result<Self> {

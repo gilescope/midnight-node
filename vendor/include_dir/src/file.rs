@@ -35,9 +35,9 @@ impl<'a> File<'a> {
     }
 
     /// The file's contents interpreted as a string.
-    pub fn contents_utf8(&self) -> Option<&str> {
-        std::str::from_utf8(self.contents()).ok()
-    }
+    pub fn contents_utf8(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "metadata")]
@@ -54,28 +54,28 @@ impl<'a> File<'a> {
     }
 
     /// Get the [`File`]'s [`Metadata`], if available.
-    pub fn metadata(&self) -> Option<&crate::Metadata> {
-        self.metadata.as_ref()
-    }
+    pub fn metadata(&self) -> Option<&crate::Metadata> { unreachable!() 
+
+}
 }
 
 impl<'a> Debug for File<'a> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        let File {
-            path,
-            contents,
-            #[cfg(feature = "metadata")]
-            metadata,
-        } = self;
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        let mut d = f.debug_struct("File");
 
-        d.field("path", path)
-            .field("contents", &format!("<{} bytes>", contents.len()));
 
-        #[cfg(feature = "metadata")]
-        d.field("metadata", metadata);
 
-        d.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

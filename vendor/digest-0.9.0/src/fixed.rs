@@ -19,19 +19,19 @@ pub trait FixedOutput {
     fn finalize_fixed(self) -> GenericArray<u8, Self::OutputSize>
     where
         Self: Sized,
-    {
-        let mut out = Default::default();
-        self.finalize_into(&mut out);
-        out
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Retrieve result and reset the hasher instance.
     #[inline]
-    fn finalize_fixed_reset(&mut self) -> GenericArray<u8, Self::OutputSize> {
-        let mut out = Default::default();
-        self.finalize_into_reset(&mut out);
-        out
-    }
+    fn finalize_fixed_reset(&mut self) -> GenericArray<u8, Self::OutputSize> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for fixed-output digest implementations to use to retrieve the
@@ -59,13 +59,13 @@ impl<D: FixedOutputDirty + Reset> FixedOutput for D {
     type OutputSize = D::OutputSize;
 
     #[inline]
-    fn finalize_into(mut self, out: &mut GenericArray<u8, Self::OutputSize>) {
-        self.finalize_into_dirty(out);
-    }
+    fn finalize_into(mut self, out: &mut GenericArray<u8, Self::OutputSize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn finalize_into_reset(&mut self, out: &mut GenericArray<u8, Self::OutputSize>) {
-        self.finalize_into_dirty(out);
-        self.reset();
-    }
+    fn finalize_into_reset(&mut self, out: &mut GenericArray<u8, Self::OutputSize>) { unreachable!() 
+
+
+}
 }

@@ -43,9 +43,9 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Residue<MOD, LIMBS> {
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize, const RHS_LIMBS: usize>
     PowBoundedExp<Uint<RHS_LIMBS>> for Residue<MOD, LIMBS>
 {
-    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: usize) -> Self {
-        self.pow_bounded_exp(exponent, exponent_bits)
-    }
+    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize, MOD: ResidueParams<LIMBS>, const LIMBS: usize, const RHS_LIMBS: usize>
@@ -55,28 +55,28 @@ impl<const N: usize, MOD: ResidueParams<LIMBS>, const LIMBS: usize, const RHS_LI
     fn multi_exponentiate_bounded_exp(
         bases_and_exponents: &[(Self, Uint<RHS_LIMBS>); N],
         exponent_bits: usize,
-    ) -> Self {
-        let mut bases_and_exponents_montgomery_form =
-            [(Uint::<LIMBS>::ZERO, Uint::<RHS_LIMBS>::ZERO); N];
+    ) -> Self { unreachable!() 
 
-        let mut i = 0;
-        while i < N {
-            let (base, exponent) = bases_and_exponents[i];
-            bases_and_exponents_montgomery_form[i] = (base.montgomery_form, exponent);
-            i += 1;
-        }
 
-        Self {
-            montgomery_form: multi_exponentiate_montgomery_form_array(
-                &bases_and_exponents_montgomery_form,
-                exponent_bits,
-                &MOD::MODULUS,
-                &MOD::R,
-                MOD::MOD_NEG_INV,
-            ),
-            phantom: core::marker::PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -87,22 +87,22 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize, const RHS_LIMBS: usize>
     fn multi_exponentiate_bounded_exp(
         bases_and_exponents: &[(Self, Uint<RHS_LIMBS>)],
         exponent_bits: usize,
-    ) -> Self {
-        let bases_and_exponents: Vec<(Uint<LIMBS>, Uint<RHS_LIMBS>)> = bases_and_exponents
-            .iter()
-            .map(|(base, exp)| (base.montgomery_form, *exp))
-            .collect();
-        Self {
-            montgomery_form: multi_exponentiate_montgomery_form_slice(
-                &bases_and_exponents,
-                exponent_bits,
-                &MOD::MODULUS,
-                &MOD::R,
-                MOD::MOD_NEG_INV,
-            ),
-            phantom: core::marker::PhantomData,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

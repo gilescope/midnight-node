@@ -211,49 +211,49 @@ impl<T: WrappingAdd> WrappingAdd for Wrapping<T>
 where
     Wrapping<T>: Add<Output = Wrapping<T>>,
 {
-    fn wrapping_add(&self, v: &Self) -> Self {
-        Wrapping(self.0.wrapping_add(&v.0))
-    }
+    fn wrapping_add(&self, v: &Self) -> Self { unreachable!() 
+
+}
 }
 impl<T: WrappingSub> WrappingSub for Wrapping<T>
 where
     Wrapping<T>: Sub<Output = Wrapping<T>>,
 {
-    fn wrapping_sub(&self, v: &Self) -> Self {
-        Wrapping(self.0.wrapping_sub(&v.0))
-    }
+    fn wrapping_sub(&self, v: &Self) -> Self { unreachable!() 
+
+}
 }
 impl<T: WrappingMul> WrappingMul for Wrapping<T>
 where
     Wrapping<T>: Mul<Output = Wrapping<T>>,
 {
-    fn wrapping_mul(&self, v: &Self) -> Self {
-        Wrapping(self.0.wrapping_mul(&v.0))
-    }
+    fn wrapping_mul(&self, v: &Self) -> Self { unreachable!() 
+
+}
 }
 impl<T: WrappingNeg> WrappingNeg for Wrapping<T>
 where
     Wrapping<T>: Neg<Output = Wrapping<T>>,
 {
-    fn wrapping_neg(&self) -> Self {
-        Wrapping(self.0.wrapping_neg())
-    }
+    fn wrapping_neg(&self) -> Self { unreachable!() 
+
+}
 }
 impl<T: WrappingShl> WrappingShl for Wrapping<T>
 where
     Wrapping<T>: Shl<usize, Output = Wrapping<T>>,
 {
-    fn wrapping_shl(&self, rhs: u32) -> Self {
-        Wrapping(self.0.wrapping_shl(rhs))
-    }
+    fn wrapping_shl(&self, rhs: u32) -> Self { unreachable!() 
+
+}
 }
 impl<T: WrappingShr> WrappingShr for Wrapping<T>
 where
     Wrapping<T>: Shr<usize, Output = Wrapping<T>>,
 {
-    fn wrapping_shr(&self, rhs: u32) -> Self {
-        Wrapping(self.0.wrapping_shr(rhs))
-    }
+    fn wrapping_shr(&self, rhs: u32) -> Self { unreachable!() 
+
+}
 }
 
 #[test]

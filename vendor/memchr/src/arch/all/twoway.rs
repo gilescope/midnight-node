@@ -111,19 +111,19 @@ impl Finder {
     /// An empty `needle` results in a match at every position in a haystack,
     /// including at `haystack.len()`.
     #[inline]
-    pub fn new(needle: &[u8]) -> Finder {
-        let byteset = ApproximateByteSet::new(needle);
-        let min_suffix = Suffix::forward(needle, SuffixKind::Minimal);
-        let max_suffix = Suffix::forward(needle, SuffixKind::Maximal);
-        let (period_lower_bound, critical_pos) =
-            if min_suffix.pos > max_suffix.pos {
-                (min_suffix.period, min_suffix.pos)
-            } else {
-                (max_suffix.period, max_suffix.pos)
-            };
-        let shift = Shift::forward(needle, period_lower_bound, critical_pos);
-        Finder(TwoWay { byteset, critical_pos, shift })
-    }
+    pub fn new(needle: &[u8]) -> Finder { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the first occurrence of `needle` in the given `haystack`, or
     /// `None` if no such occurrence could be found.
@@ -134,9 +134,9 @@ impl Finder {
     /// An empty `needle` results in a match at every position in a haystack,
     /// including at `haystack.len()`.
     #[inline]
-    pub fn find(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> {
-        self.find_with_prefilter(None, haystack, needle)
-    }
+    pub fn find(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> { unreachable!() 
+
+}
 
     /// This is like [`Finder::find`], but it accepts a prefilter for
     /// accelerating searches.
@@ -275,19 +275,19 @@ impl FinderRev {
     /// An empty `needle` results in a match at every position in a haystack,
     /// including at `haystack.len()`.
     #[inline]
-    pub fn new(needle: &[u8]) -> FinderRev {
-        let byteset = ApproximateByteSet::new(needle);
-        let min_suffix = Suffix::reverse(needle, SuffixKind::Minimal);
-        let max_suffix = Suffix::reverse(needle, SuffixKind::Maximal);
-        let (period_lower_bound, critical_pos) =
-            if min_suffix.pos < max_suffix.pos {
-                (min_suffix.period, min_suffix.pos)
-            } else {
-                (max_suffix.period, max_suffix.pos)
-            };
-        let shift = Shift::reverse(needle, period_lower_bound, critical_pos);
-        FinderRev(TwoWay { byteset, critical_pos, shift })
-    }
+    pub fn new(needle: &[u8]) -> FinderRev { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the last occurrence of `needle` in the given `haystack`, or
     /// `None` if no such occurrence could be found.
@@ -298,20 +298,20 @@ impl FinderRev {
     /// An empty `needle` results in a match at every position in a haystack,
     /// including at `haystack.len()`.
     #[inline]
-    pub fn rfind(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> {
-        // For the reverse case, we don't use a prefilter. It's plausible that
-        // perhaps we should, but it's a lot of additional code to do it, and
-        // it's not clear that it's actually worth it. If you have a really
-        // compelling use case for this, please file an issue.
-        match self.0.shift {
-            Shift::Small { period } => {
-                self.rfind_small_imp(haystack, needle, period)
-            }
-            Shift::Large { shift } => {
-                self.rfind_large_imp(haystack, needle, shift)
-            }
-        }
-    }
+    pub fn rfind(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(always)]
     fn rfind_small_imp(
@@ -441,18 +441,18 @@ impl Shift {
         needle: &[u8],
         period_lower_bound: usize,
         critical_pos: usize,
-    ) -> Shift {
-        let large = cmp::max(critical_pos, needle.len() - critical_pos);
-        if critical_pos * 2 >= needle.len() {
-            return Shift::Large { shift: large };
-        }
+    ) -> Shift { unreachable!() 
 
-        let (u, v) = needle.split_at(critical_pos);
-        if !is_suffix(&v[..period_lower_bound], u) {
-            return Shift::Large { shift: large };
-        }
-        Shift::Small { period: period_lower_bound }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Compute the shift for a given needle in the reverse direction.
     ///
@@ -464,18 +464,18 @@ impl Shift {
         needle: &[u8],
         period_lower_bound: usize,
         critical_pos: usize,
-    ) -> Shift {
-        let large = cmp::max(critical_pos, needle.len() - critical_pos);
-        if (needle.len() - critical_pos) * 2 >= needle.len() {
-            return Shift::Large { shift: large };
-        }
+    ) -> Shift { unreachable!() 
 
-        let (v, u) = needle.split_at(critical_pos);
-        if !is_prefix(&v[v.len() - period_lower_bound..], u) {
-            return Shift::Large { shift: large };
-        }
-        Shift::Small { period: period_lower_bound }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A suffix extracted from a needle along with its period.
@@ -497,92 +497,92 @@ struct Suffix {
 }
 
 impl Suffix {
-    fn forward(needle: &[u8], kind: SuffixKind) -> Suffix {
-        // suffix represents our maximal (or minimal) suffix, along with
-        // its period.
-        let mut suffix = Suffix { pos: 0, period: 1 };
-        // The start of a suffix in `needle` that we are considering as a
-        // more maximal (or minimal) suffix than what's in `suffix`.
-        let mut candidate_start = 1;
-        // The current offset of our suffixes that we're comparing.
-        //
-        // When the characters at this offset are the same, then we mush on
-        // to the next position since no decision is possible. When the
-        // candidate's character is greater (or lesser) than the corresponding
-        // character than our current maximal (or minimal) suffix, then the
-        // current suffix is changed over to the candidate and we restart our
-        // search. Otherwise, the candidate suffix is no good and we restart
-        // our search on the next candidate.
-        //
-        // The three cases above correspond to the three cases in the loop
-        // below.
-        let mut offset = 0;
+    fn forward(needle: &[u8], kind: SuffixKind) -> Suffix { unreachable!() 
 
-        while candidate_start + offset < needle.len() {
-            let current = needle[suffix.pos + offset];
-            let candidate = needle[candidate_start + offset];
-            match kind.cmp(current, candidate) {
-                SuffixOrdering::Accept => {
-                    suffix = Suffix { pos: candidate_start, period: 1 };
-                    candidate_start += 1;
-                    offset = 0;
-                }
-                SuffixOrdering::Skip => {
-                    candidate_start += offset + 1;
-                    offset = 0;
-                    suffix.period = candidate_start - suffix.pos;
-                }
-                SuffixOrdering::Push => {
-                    if offset + 1 == suffix.period {
-                        candidate_start += suffix.period;
-                        offset = 0;
-                    } else {
-                        offset += 1;
-                    }
-                }
-            }
-        }
-        suffix
-    }
 
-    fn reverse(needle: &[u8], kind: SuffixKind) -> Suffix {
-        // See the comments in `forward` for how this works.
-        let mut suffix = Suffix { pos: needle.len(), period: 1 };
-        if needle.len() == 1 {
-            return suffix;
-        }
-        let mut candidate_start = match needle.len().checked_sub(1) {
-            None => return suffix,
-            Some(candidate_start) => candidate_start,
-        };
-        let mut offset = 0;
 
-        while offset < candidate_start {
-            let current = needle[suffix.pos - offset - 1];
-            let candidate = needle[candidate_start - offset - 1];
-            match kind.cmp(current, candidate) {
-                SuffixOrdering::Accept => {
-                    suffix = Suffix { pos: candidate_start, period: 1 };
-                    candidate_start -= 1;
-                    offset = 0;
-                }
-                SuffixOrdering::Skip => {
-                    candidate_start -= offset + 1;
-                    offset = 0;
-                    suffix.period = suffix.pos - candidate_start;
-                }
-                SuffixOrdering::Push => {
-                    if offset + 1 == suffix.period {
-                        candidate_start -= suffix.period;
-                        offset = 0;
-                    } else {
-                        offset += 1;
-                    }
-                }
-            }
-        }
-        suffix
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn reverse(needle: &[u8], kind: SuffixKind) -> Suffix { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The kind of suffix to extract.
@@ -627,18 +627,18 @@ impl SuffixKind {
     /// Returns true if and only if the given candidate byte indicates that
     /// it should replace the current suffix as the maximal (or minimal)
     /// suffix.
-    fn cmp(self, current: u8, candidate: u8) -> SuffixOrdering {
-        use self::SuffixOrdering::*;
+    fn cmp(self, current: u8, candidate: u8) -> SuffixOrdering { unreachable!() 
 
-        match self {
-            SuffixKind::Minimal if candidate < current => Accept,
-            SuffixKind::Minimal if candidate > current => Skip,
-            SuffixKind::Minimal => Push,
-            SuffixKind::Maximal if candidate > current => Accept,
-            SuffixKind::Maximal if candidate < current => Skip,
-            SuffixKind::Maximal => Push,
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A bitset used to track whether a particular byte exists in a needle or not.
@@ -652,13 +652,13 @@ struct ApproximateByteSet(u64);
 
 impl ApproximateByteSet {
     /// Create a new set from the given needle.
-    fn new(needle: &[u8]) -> ApproximateByteSet {
-        let mut bits = 0;
-        for &b in needle {
-            bits |= 1 << (b % 64);
-        }
-        ApproximateByteSet(bits)
-    }
+    fn new(needle: &[u8]) -> ApproximateByteSet { unreachable!() 
+
+
+
+
+
+}
 
     /// Return true if and only if the given byte might be in this set. This
     /// may return a false positive, but will never return a false negative.

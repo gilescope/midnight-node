@@ -62,9 +62,9 @@ impl<const T: usize> std::ops::Index<std::ops::Range<usize>> for Repr<T> {
 impl<const T: usize> std::ops::Index<usize> for Repr<T> {
     type Output = u8;
 
-    fn index(&self, index: usize) -> &Self::Output {
-        &self.0[index]
-    }
+    fn index(&self, index: usize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<const T: usize> std::ops::Index<std::ops::RangeTo<usize>> for Repr<T> {

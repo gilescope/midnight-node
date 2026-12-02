@@ -42,38 +42,38 @@ pub struct ReadRng<R> {
 
 impl<R: Read> ReadRng<R> {
     /// Create a new `ReadRng` from a `Read`.
-    pub fn new(r: R) -> ReadRng<R> {
-        ReadRng { reader: r }
-    }
+    pub fn new(r: R) -> ReadRng<R> { unreachable!() 
+
+}
 }
 
 impl<R: Read> RngCore for ReadRng<R> {
-    fn next_u32(&mut self) -> u32 {
-        impls::next_u32_via_fill(self)
-    }
+    fn next_u32(&mut self) -> u32 { unreachable!() 
 
-    fn next_u64(&mut self) -> u64 {
-        impls::next_u64_via_fill(self)
-    }
+}
 
-    fn fill_bytes(&mut self, dest: &mut [u8]) {
-        self.try_fill_bytes(dest).unwrap_or_else(|err| {
-            panic!(
-                "reading random bytes from Read implementation failed; error: {}",
-                err
-            )
-        });
-    }
+    fn next_u64(&mut self) -> u64 { unreachable!() 
 
-    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), Error> {
-        if dest.is_empty() {
-            return Ok(());
-        }
-        // Use `std::io::read_exact`, which retries on `ErrorKind::Interrupted`.
-        self.reader
-            .read_exact(dest)
-            .map_err(|e| Error::new(ReadError(e)))
-    }
+}
+
+    fn fill_bytes(&mut self, dest: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// `ReadRng` error type
@@ -82,15 +82,15 @@ impl<R: Read> RngCore for ReadRng<R> {
 pub struct ReadError(std::io::Error);
 
 impl fmt::Display for ReadError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "ReadError: {}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for ReadError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        Some(&self.0)
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 

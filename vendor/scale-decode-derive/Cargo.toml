@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.81.0"
 name = "scale-decode-derive"
 version = "0.16.2"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 include = [
     "Cargo.toml",
     "src/**/*.rs",
@@ -41,11 +40,10 @@ repository = "https://github.com/paritytech/scale-decode"
 
 [lib]
 name = "scale_decode_derive"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.darling]
-version = "0.20.9"
+version = "0.23"
 
 [dependencies.proc-macro2]
 version = "1"

@@ -107,25 +107,25 @@ pub struct Equal;
 /// Returns `core::cmp::Ordering::Greater`
 impl Ord for Greater {
     #[inline]
-    fn to_ordering() -> Ordering {
-        Ordering::Greater
-    }
+    fn to_ordering() -> Ordering { unreachable!() 
+
+}
 }
 
 /// Returns `core::cmp::Ordering::Less`
 impl Ord for Less {
     #[inline]
-    fn to_ordering() -> Ordering {
-        Ordering::Less
-    }
+    fn to_ordering() -> Ordering { unreachable!() 
+
+}
 }
 
 /// Returns `core::cmp::Ordering::Equal`
 impl Ord for Equal {
     #[inline]
-    fn to_ordering() -> Ordering {
-        Ordering::Equal
-    }
+    fn to_ordering() -> Ordering { unreachable!() 
+
+}
 }
 
 /// Asserts that two types are the same.

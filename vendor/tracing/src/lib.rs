@@ -1034,9 +1034,9 @@ pub mod __macro_support {
     /// without warning.
     #[inline]
     #[cfg(not(feature = "log"))]
-    pub fn __disabled_span(_: &'static Metadata<'static>) -> crate::Span {
-        crate::Span::none()
-    }
+    pub fn __disabled_span(_: &'static Metadata<'static>) -> crate::Span { unreachable!() 
+
+}
 
     /// /!\ WARNING: This is *not* a stable API! /!\
     /// This function, and all code contained in the `__macro_support` module, is
@@ -1120,12 +1120,12 @@ pub mod __macro_support {
     }
 
     impl<const N: usize> fmt::Debug for FieldName<N> {
-        fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-            formatter
-                .debug_tuple("FieldName")
-                .field(&self.as_str())
-                .finish()
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     static CALLSITE: crate::callsite::DefaultCallsite =

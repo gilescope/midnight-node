@@ -40,14 +40,14 @@ impl ElementSegment {
 }
 
 	/// Sequence of function indices.
-	pub fn members(&self) -> &[u32] {
-		&self.members
-	}
+	pub fn members(&self) -> &[u32] { unreachable!() 
+
+}
 
 	/// Sequence of function indices (mutable)
-	pub fn members_mut(&mut self) -> &mut Vec<u32> {
-		&mut self.members
-	}
+	pub fn members_mut(&mut self) -> &mut Vec<u32> { unreachable!() 
+
+}
 
 	/// Table index (currently valid only value of `0`)
 	pub fn index(&self) -> u32 { unreachable!() 

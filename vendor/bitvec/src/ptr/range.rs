@@ -110,9 +110,9 @@ where
 	/// assert_eq!(range.start, range.end);
 	/// ```
 	#[inline]
-	pub fn is_empty(&self) -> bool {
-		self.start == self.end
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Tests if a given bit-pointer is contained within the range.
 	///
@@ -181,11 +181,11 @@ where
 	///
 	/// This method is only safe to call when the range is non-empty.
 	#[inline]
-	fn take_front(&mut self) -> BitPtr<M, T, O> {
-		let start = self.start;
-		self.start = start.wrapping_add(1);
-		start
-	}
+	fn take_front(&mut self) -> BitPtr<M, T, O> { unreachable!() 
+
+
+
+}
 
 	/// Decrements `.end`, then returns it.
 	///
@@ -193,11 +193,11 @@ where
 	///
 	/// This method is only safe to call when the range is non-empty.
 	#[inline]
-	fn take_back(&mut self) -> BitPtr<M, T, O> {
-		let prev = self.end.wrapping_sub(1);
-		self.end = prev;
-		prev
-	}
+	fn take_back(&mut self) -> BitPtr<M, T, O> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(not(tarpaulin_include))]
@@ -320,12 +320,12 @@ where
 	easy_iter!();
 
 	#[inline]
-	fn next(&mut self) -> Option<Self::Item> {
-		if Self::is_empty(&*self) {
-			return None;
-		}
-		Some(self.take_front())
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 
 	#[inline]
 	fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
@@ -345,12 +345,12 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn next_back(&mut self) -> Option<Self::Item> {
-		if Self::is_empty(&*self) {
-			return None;
-		}
-		Some(self.take_back())
-	}
+	fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 
 	#[inline]
 	fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
@@ -371,9 +371,9 @@ where
 	O: BitOrder,
 {
 	#[inline]
-	fn len(&self) -> usize {
-		(unsafe { self.end.offset_from(self.start) }) as usize
-	}
+	fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<M, T, O> FusedIterator for BitPtrRange<M, T, O>

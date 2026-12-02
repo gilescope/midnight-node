@@ -2,7 +2,7 @@
 
 use super::{is_highest_bit_set, uint, value_cmp};
 use crate::{
-    AnyRef, BytesRef, DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader,
+    AnyRef, BytesRef, DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader,
     Result, Tag, ValueOrd, Writer, asn1::integer::AsIntRef, ord::OrdIsValueOrd,
 };
 use core::cmp::Ordering;
@@ -188,15 +188,15 @@ impl AsIntRef for IntRef<'_> {
 
 #[cfg(feature = "alloc")]
 mod allocating {
-    use super::IntRef;
+    use super::{IntRef, strip_leading_ones, validate_canonical};
     use crate::{
-        BytesOwned, DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader,
+        BytesOwned, DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader,
         Result, Tag, Writer,
         asn1::{Uint, integer::AsIntRef},
         ord::OrdIsValueOrd,
         referenced::{OwnedToRef, RefToOwned},
     };
-    
+    use alloc::{borrow::ToOwned, vec::Vec};
 
     /// Signed arbitrary precision ASN.1 `INTEGER` type.
     ///
@@ -397,6 +397,8 @@ mod allocating {
     }
 }
 
+/// Ensure `INTEGER` is canonically encoded.
+fn validate_canonical(bytes: &[u8]) -> Result<()> { unreachable!() 
 
 
 
@@ -408,9 +410,7 @@ mod allocating {
 
 
 
-
-
-
+}
 
 /// Decode an signed integer of the specified size.
 ///
@@ -449,6 +449,8 @@ fn negative_encoded_len(bytes: &[u8]) -> Result<Length> { unreachable!()
 
 }
 
+/// Strip the leading all-ones bytes from the given byte slice.
+pub(crate) fn strip_leading_ones(mut bytes: &[u8]) -> &[u8] { unreachable!() 
 
 
 
@@ -459,9 +461,7 @@ fn negative_encoded_len(bytes: &[u8]) -> Result<Length> { unreachable!()
 
 
 
-
-
-
+}
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]

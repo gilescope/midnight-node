@@ -76,9 +76,9 @@ cfg_if! {
 impl Eq for FieldElement {}
 
 impl PartialEq for FieldElement {
-    fn eq(&self, other: &FieldElement) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &FieldElement) -> bool { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for FieldElement {
@@ -158,42 +158,42 @@ impl FieldElement {
     ///
     /// When an input `FieldElement` is zero, its value is unchanged.
     #[cfg(feature = "alloc")]
-    pub(crate) fn batch_invert(inputs: &mut [FieldElement]) {
-        // Montgomery’s Trick and Fast Implementation of Masked AES
-        // Genelle, Prouff and Quisquater
-        // Section 3.2
+    pub(crate) fn batch_invert(inputs: &mut [FieldElement]) { unreachable!() 
 
-        let n = inputs.len();
-        let mut scratch = vec![FieldElement::ONE; n];
 
-        // Keep an accumulator of all of the previous products
-        let mut acc = FieldElement::ONE;
 
-        // Pass through the input vector, recording the previous
-        // products in the scratch space
-        for (input, scratch) in inputs.iter().zip(scratch.iter_mut()) {
-            *scratch = acc;
-            // acc <- acc * input, but skipping zeros (constant-time)
-            acc.conditional_assign(&(&acc * input), !input.is_zero());
-        }
 
-        // acc is nonzero because we skipped zeros in inputs
-        assert!(bool::from(!acc.is_zero()));
 
-        // Compute the inverse of all products
-        acc = acc.invert();
 
-        // Pass through the vector backwards to compute the inverses
-        // in place
-        for (input, scratch) in inputs.iter_mut().rev().zip(scratch.into_iter().rev()) {
-            let tmp = &acc * input;
-            // input <- acc * scratch, then acc <- tmp
-            // Again, we skip zeros in a constant-time way
-            let nz = !input.is_zero();
-            input.conditional_assign(&(&acc * &scratch), nz);
-            acc.conditional_assign(&tmp, nz);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a nonzero field element, compute its inverse.
     ///

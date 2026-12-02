@@ -70,21 +70,21 @@ struct Region {
 }
 
 impl Region {
-    fn update_extent(&mut self, column: Column<Any>, row: usize) {
-        self.columns.insert(column);
+    fn update_extent(&mut self, column: Column<Any>, row: usize) { unreachable!() 
 
-        // The region start is the earliest row assigned to.
-        // The region end is the latest row assigned to.
-        let (mut start, mut end) = self.rows.unwrap_or((row, row));
-        if row < start {
-            // The first row assigned was not at start 0 within the region.
-            start = row;
-        }
-        if row > end {
-            end = row;
-        }
-        self.rows = Some((start, end));
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The value of a particular cell within the circuit.

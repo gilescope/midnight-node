@@ -96,36 +96,36 @@ pub struct SubstrateWeight<T>(PhantomData<T>);
 impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `Scheduler::IncompleteSince` (r:1 w:1)
 	/// Proof: `Scheduler::IncompleteSince` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
-	fn service_agendas_base() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `1489`
-		// Minimum execution time: 1_275_000 picoseconds.
-		Weight::from_parts(1_335_000, 1489)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn service_agendas_base() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[0, 512]`.
-	fn service_agenda_base(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5 + s * (177 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 2_379_000 picoseconds.
-		Weight::from_parts(2_409_000, 110487)
-			// Standard Error: 990
-			.saturating_add(Weight::from_parts(486_046, 0).saturating_mul(s.into()))
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
-	fn service_task_base() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_889_000 picoseconds.
-		Weight::from_parts(2_991_000, 0)
-	}
+	fn service_agenda_base(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+	fn service_task_base() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Preimage::PreimageFor` (r:1 w:1)
 	/// Proof: `Preimage::PreimageFor` (`max_values`: None, `max_size`: Some(4194344), added: 4196819, mode: `Measured`)
 	/// Storage: `Preimage::StatusFor` (r:1 w:0)
@@ -133,68 +133,68 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `Preimage::RequestStatusFor` (r:1 w:1)
 	/// Proof: `Preimage::RequestStatusFor` (`max_values`: None, `max_size`: Some(91), added: 2566, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[128, 4194304]`.
-	fn service_task_fetched(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `66 + s * (1 ±0)`
-		//  Estimated: `3556 + s * (1 ±0)`
-		// Minimum execution time: 16_320_000 picoseconds.
-		Weight::from_parts(16_792_000, 3556)
-			// Standard Error: 263
-			.saturating_add(Weight::from_parts(23_402, 0).saturating_mul(s.into()))
-			.saturating_add(T::DbWeight::get().reads(3_u64))
-			.saturating_add(T::DbWeight::get().writes(2_u64))
-			.saturating_add(Weight::from_parts(0, 1).saturating_mul(s.into()))
-	}
+	fn service_task_fetched(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:0 w:1)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
-	fn service_task_named() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 4_107_000 picoseconds.
-		Weight::from_parts(4_292_000, 0)
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
-	fn service_task_periodic() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_895_000 picoseconds.
-		Weight::from_parts(2_974_000, 0)
-	}
+	fn service_task_named() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
+	fn service_task_periodic() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `SafeMode::EnteredUntil` (r:1 w:0)
 	/// Proof: `SafeMode::EnteredUntil` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
 	/// Storage: `TxPause::PausedCalls` (r:1 w:0)
 	/// Proof: `TxPause::PausedCalls` (`max_values`: None, `max_size`: Some(532), added: 3007, mode: `MaxEncodedLen`)
-	fn execute_dispatch_signed() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `3997`
-		// Minimum execution time: 4_008_000 picoseconds.
-		Weight::from_parts(4_155_000, 3997)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-	}
-	fn execute_dispatch_unsigned() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_776_000 picoseconds.
-		Weight::from_parts(1_858_000, 0)
-	}
+	fn execute_dispatch_signed() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
+	fn execute_dispatch_unsigned() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[0, 511]`.
-	fn schedule(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5 + s * (177 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 7_853_000 picoseconds.
-		Weight::from_parts(3_815_234, 110487)
-			// Standard Error: 1_794
-			.saturating_add(Weight::from_parts(538_417, 0).saturating_mul(s.into()))
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn schedule(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
@@ -202,33 +202,33 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `Scheduler::Lookup` (r:0 w:1)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[1, 512]`.
-	fn cancel(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5 + s * (177 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 13_972_000 picoseconds.
-		Weight::from_parts(2_524_382, 110487)
-			// Standard Error: 2_303
-			.saturating_add(Weight::from_parts(777_710, 0).saturating_mul(s.into()))
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(3_u64))
-	}
+	fn cancel(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:1 w:1)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[0, 511]`.
-	fn schedule_named(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `521 + s * (178 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 11_024_000 picoseconds.
-		Weight::from_parts(8_965_037, 110487)
-			// Standard Error: 1_998
-			.saturating_add(Weight::from_parts(559_963, 0).saturating_mul(s.into()))
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(2_u64))
-	}
+	fn schedule_named(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:1 w:1)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
@@ -236,125 +236,125 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[1, 512]`.
-	fn cancel_named(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `634 + s * (177 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 16_476_000 picoseconds.
-		Weight::from_parts(7_403_622, 110487)
-			// Standard Error: 2_213
-			.saturating_add(Weight::from_parts(778_228, 0).saturating_mul(s.into()))
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(3_u64))
-	}
+	fn cancel_named(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[1, 512]`.
-	fn schedule_retry(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `31`
-		//  Estimated: `110487`
-		// Minimum execution time: 8_844_000 picoseconds.
-		Weight::from_parts(10_762_174, 110487)
-			// Standard Error: 267
-			.saturating_add(Weight::from_parts(16_285, 0).saturating_mul(s.into()))
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(2_u64))
-	}
+	fn schedule_retry(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:0)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn set_retry() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `90629`
-		//  Estimated: `110487`
-		// Minimum execution time: 160_504_000 picoseconds.
-		Weight::from_parts(169_783_000, 110487)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn set_retry() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:1 w:0)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Agenda` (r:1 w:0)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn set_retry_named() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `91672`
-		//  Estimated: `110487`
-		// Minimum execution time: 170_680_000 picoseconds.
-		Weight::from_parts(186_544_000, 110487)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn set_retry_named() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:0)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn cancel_retry() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `90630`
-		//  Estimated: `110487`
-		// Minimum execution time: 161_130_000 picoseconds.
-		Weight::from_parts(169_076_000, 110487)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn cancel_retry() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:1 w:0)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Agenda` (r:1 w:0)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn cancel_retry_named() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `91672`
-		//  Estimated: `110487`
-		// Minimum execution time: 170_742_000 picoseconds.
-		Weight::from_parts(182_329_000, 110487)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn cancel_retry_named() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // For backwards compatibility and tests.
 impl WeightInfo for () {
 	/// Storage: `Scheduler::IncompleteSince` (r:1 w:1)
 	/// Proof: `Scheduler::IncompleteSince` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
-	fn service_agendas_base() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `1489`
-		// Minimum execution time: 1_275_000 picoseconds.
-		Weight::from_parts(1_335_000, 1489)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn service_agendas_base() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[0, 512]`.
-	fn service_agenda_base(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5 + s * (177 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 2_379_000 picoseconds.
-		Weight::from_parts(2_409_000, 110487)
-			// Standard Error: 990
-			.saturating_add(Weight::from_parts(486_046, 0).saturating_mul(s.into()))
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
-	fn service_task_base() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_889_000 picoseconds.
-		Weight::from_parts(2_991_000, 0)
-	}
+	fn service_agenda_base(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+	fn service_task_base() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Preimage::PreimageFor` (r:1 w:1)
 	/// Proof: `Preimage::PreimageFor` (`max_values`: None, `max_size`: Some(4194344), added: 4196819, mode: `Measured`)
 	/// Storage: `Preimage::StatusFor` (r:1 w:0)
@@ -362,68 +362,68 @@ impl WeightInfo for () {
 	/// Storage: `Preimage::RequestStatusFor` (r:1 w:1)
 	/// Proof: `Preimage::RequestStatusFor` (`max_values`: None, `max_size`: Some(91), added: 2566, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[128, 4194304]`.
-	fn service_task_fetched(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `66 + s * (1 ±0)`
-		//  Estimated: `3556 + s * (1 ±0)`
-		// Minimum execution time: 16_320_000 picoseconds.
-		Weight::from_parts(16_792_000, 3556)
-			// Standard Error: 263
-			.saturating_add(Weight::from_parts(23_402, 0).saturating_mul(s.into()))
-			.saturating_add(RocksDbWeight::get().reads(3_u64))
-			.saturating_add(RocksDbWeight::get().writes(2_u64))
-			.saturating_add(Weight::from_parts(0, 1).saturating_mul(s.into()))
-	}
+	fn service_task_fetched(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:0 w:1)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
-	fn service_task_named() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 4_107_000 picoseconds.
-		Weight::from_parts(4_292_000, 0)
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
-	fn service_task_periodic() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_895_000 picoseconds.
-		Weight::from_parts(2_974_000, 0)
-	}
+	fn service_task_named() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
+	fn service_task_periodic() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `SafeMode::EnteredUntil` (r:1 w:0)
 	/// Proof: `SafeMode::EnteredUntil` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
 	/// Storage: `TxPause::PausedCalls` (r:1 w:0)
 	/// Proof: `TxPause::PausedCalls` (`max_values`: None, `max_size`: Some(532), added: 3007, mode: `MaxEncodedLen`)
-	fn execute_dispatch_signed() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `3997`
-		// Minimum execution time: 4_008_000 picoseconds.
-		Weight::from_parts(4_155_000, 3997)
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-	}
-	fn execute_dispatch_unsigned() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_776_000 picoseconds.
-		Weight::from_parts(1_858_000, 0)
-	}
+	fn execute_dispatch_signed() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
+	fn execute_dispatch_unsigned() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[0, 511]`.
-	fn schedule(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5 + s * (177 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 7_853_000 picoseconds.
-		Weight::from_parts(3_815_234, 110487)
-			// Standard Error: 1_794
-			.saturating_add(Weight::from_parts(538_417, 0).saturating_mul(s.into()))
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn schedule(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
@@ -431,33 +431,33 @@ impl WeightInfo for () {
 	/// Storage: `Scheduler::Lookup` (r:0 w:1)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[1, 512]`.
-	fn cancel(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5 + s * (177 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 13_972_000 picoseconds.
-		Weight::from_parts(2_524_382, 110487)
-			// Standard Error: 2_303
-			.saturating_add(Weight::from_parts(777_710, 0).saturating_mul(s.into()))
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(3_u64))
-	}
+	fn cancel(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:1 w:1)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[0, 511]`.
-	fn schedule_named(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `521 + s * (178 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 11_024_000 picoseconds.
-		Weight::from_parts(8_965_037, 110487)
-			// Standard Error: 1_998
-			.saturating_add(Weight::from_parts(559_963, 0).saturating_mul(s.into()))
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(2_u64))
-	}
+	fn schedule_named(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:1 w:1)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
@@ -465,87 +465,87 @@ impl WeightInfo for () {
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[1, 512]`.
-	fn cancel_named(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `634 + s * (177 ±0)`
-		//  Estimated: `110487`
-		// Minimum execution time: 16_476_000 picoseconds.
-		Weight::from_parts(7_403_622, 110487)
-			// Standard Error: 2_213
-			.saturating_add(Weight::from_parts(778_228, 0).saturating_mul(s.into()))
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(3_u64))
-	}
+	fn cancel_named(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:1)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// The range of component `s` is `[1, 512]`.
-	fn schedule_retry(s: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `31`
-		//  Estimated: `110487`
-		// Minimum execution time: 8_844_000 picoseconds.
-		Weight::from_parts(10_762_174, 110487)
-			// Standard Error: 267
-			.saturating_add(Weight::from_parts(16_285, 0).saturating_mul(s.into()))
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(2_u64))
-	}
+	fn schedule_retry(s: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:0)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn set_retry() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `90629`
-		//  Estimated: `110487`
-		// Minimum execution time: 160_504_000 picoseconds.
-		Weight::from_parts(169_783_000, 110487)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn set_retry() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:1 w:0)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Agenda` (r:1 w:0)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn set_retry_named() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `91672`
-		//  Estimated: `110487`
-		// Minimum execution time: 170_680_000 picoseconds.
-		Weight::from_parts(186_544_000, 110487)
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn set_retry_named() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Agenda` (r:1 w:0)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn cancel_retry() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `90630`
-		//  Estimated: `110487`
-		// Minimum execution time: 161_130_000 picoseconds.
-		Weight::from_parts(169_076_000, 110487)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn cancel_retry() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Scheduler::Lookup` (r:1 w:0)
 	/// Proof: `Scheduler::Lookup` (`max_values`: None, `max_size`: Some(48), added: 2523, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Agenda` (r:1 w:0)
 	/// Proof: `Scheduler::Agenda` (`max_values`: None, `max_size`: Some(107022), added: 109497, mode: `MaxEncodedLen`)
 	/// Storage: `Scheduler::Retries` (r:0 w:1)
 	/// Proof: `Scheduler::Retries` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn cancel_retry_named() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `91672`
-		//  Estimated: `110487`
-		// Minimum execution time: 170_742_000 picoseconds.
-		Weight::from_parts(182_329_000, 110487)
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn cancel_retry_named() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 }

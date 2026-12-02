@@ -42,9 +42,9 @@ impl Finder {
     /// Create a new prefilter that reports possible locations where the given
     /// needle matches.
     #[inline]
-    pub fn new(needle: &[u8]) -> Option<Finder> {
-        Finder::with_pair(needle, Pair::new(needle)?)
-    }
+    pub fn new(needle: &[u8]) -> Option<Finder> { unreachable!() 
+
+}
 
     /// Create a new prefilter using the pair given.
     ///
@@ -53,60 +53,60 @@ impl Finder {
     /// This constructor permits callers to control precisely which pair of
     /// bytes is used as a predicate.
     #[inline]
-    pub fn with_pair(needle: &[u8], pair: Pair) -> Option<Finder> {
-        let byte1 = needle[usize::from(pair.index1())];
-        let byte2 = needle[usize::from(pair.index2())];
-        // Currently this can never fail so we could just return a Finder,
-        // but it's conceivable this could change.
-        Some(Finder { pair, byte1, byte2 })
-    }
+    pub fn with_pair(needle: &[u8], pair: Pair) -> Option<Finder> { unreachable!() 
+
+
+
+
+
+}
 
     /// Run this finder on the given haystack as a prefilter.
     ///
     /// If a candidate match is found, then an offset where the needle *could*
     /// begin in the haystack is returned.
     #[inline]
-    pub fn find_prefilter(&self, haystack: &[u8]) -> Option<usize> {
-        let mut i = 0;
-        let index1 = usize::from(self.pair.index1());
-        let index2 = usize::from(self.pair.index2());
-        loop {
-            // Use a fast vectorized implementation to skip to the next
-            // occurrence of the rarest byte (heuristically chosen) in the
-            // needle.
-            i += memchr(self.byte1, &haystack[i..])?;
-            let found = i;
-            i += 1;
+    pub fn find_prefilter(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
 
-            // If we can't align our first byte match with the haystack, then a
-            // match is impossible.
-            let aligned1 = match found.checked_sub(index1) {
-                None => continue,
-                Some(aligned1) => aligned1,
-            };
 
-            // Now align the second byte match with the haystack. A mismatch
-            // means that a match is impossible.
-            let aligned2 = match aligned1.checked_add(index2) {
-                None => continue,
-                Some(aligned_index2) => aligned_index2,
-            };
-            if haystack.get(aligned2).map_or(true, |&b| b != self.byte2) {
-                continue;
-            }
 
-            // We've done what we can. There might be a match here.
-            return Some(aligned1);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the pair of offsets (into the needle) used to check as a
     /// predicate before confirming whether a needle exists at a particular
     /// position.
     #[inline]
-    pub fn pair(&self) -> &Pair {
-        &self.pair
-    }
+    pub fn pair(&self) -> &Pair { unreachable!() 
+
+}
 }
 
 /// A pair of byte offsets into a needle to use as a predicate.
@@ -146,9 +146,9 @@ impl Pair {
     /// This chooses the pair in the needle that is believed to be as
     /// predictive of an overall match of the needle as possible.
     #[inline]
-    pub fn new(needle: &[u8]) -> Option<Pair> {
-        Pair::with_ranker(needle, DefaultFrequencyRank)
-    }
+    pub fn new(needle: &[u8]) -> Option<Pair> { unreachable!() 
+
+}
 
     /// Create a new pair of offsets from the given needle and ranker.
     ///
@@ -163,38 +163,38 @@ impl Pair {
     pub fn with_ranker<R: HeuristicFrequencyRank>(
         needle: &[u8],
         ranker: R,
-    ) -> Option<Pair> {
-        if needle.len() <= 1 {
-            return None;
-        }
-        // Find the rarest two bytes. We make them distinct indices by
-        // construction. (The actual byte value may be the same in degenerate
-        // cases, but that's OK.)
-        let (mut rare1, mut index1) = (needle[0], 0);
-        let (mut rare2, mut index2) = (needle[1], 1);
-        if ranker.rank(rare2) < ranker.rank(rare1) {
-            core::mem::swap(&mut rare1, &mut rare2);
-            core::mem::swap(&mut index1, &mut index2);
-        }
-        let max = usize::from(core::u8::MAX);
-        for (i, &b) in needle.iter().enumerate().take(max).skip(2) {
-            if ranker.rank(b) < ranker.rank(rare1) {
-                rare2 = rare1;
-                index2 = index1;
-                rare1 = b;
-                index1 = u8::try_from(i).unwrap();
-            } else if b != rare1 && ranker.rank(b) < ranker.rank(rare2) {
-                rare2 = b;
-                index2 = u8::try_from(i).unwrap();
-            }
-        }
-        // While not strictly required for how a Pair is normally used, we
-        // really don't want these to be equivalent. If they were, it would
-        // reduce the effectiveness of candidate searching using these rare
-        // bytes by increasing the rate of false positives.
-        assert_ne!(index1, index2);
-        Some(Pair { index1, index2 })
-    }
+    ) -> Option<Pair> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new pair using the offsets given for the needle given.
     ///
@@ -215,35 +215,35 @@ impl Pair {
         needle: &[u8],
         index1: u8,
         index2: u8,
-    ) -> Option<Pair> {
-        // While not strictly required for how a Pair is normally used, we
-        // really don't want these to be equivalent. If they were, it would
-        // reduce the effectiveness of candidate searching using these rare
-        // bytes by increasing the rate of false positives.
-        if index1 == index2 {
-            return None;
-        }
-        // Similarly, invalid indices means the Pair is invalid too.
-        if usize::from(index1) >= needle.len() {
-            return None;
-        }
-        if usize::from(index2) >= needle.len() {
-            return None;
-        }
-        Some(Pair { index1, index2 })
-    }
+    ) -> Option<Pair> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the first offset of the pair.
     #[inline]
-    pub fn index1(&self) -> u8 {
-        self.index1
-    }
+    pub fn index1(&self) -> u8 { unreachable!() 
+
+}
 
     /// Returns the second offset of the pair.
     #[inline]
-    pub fn index2(&self) -> u8 {
-        self.index2
-    }
+    pub fn index2(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// This trait allows the user to customize the heuristic used to determine the
@@ -321,9 +321,9 @@ pub trait HeuristicFrequencyRank {
 pub(crate) struct DefaultFrequencyRank;
 
 impl HeuristicFrequencyRank for DefaultFrequencyRank {
-    fn rank(&self, byte: u8) -> u8 {
-        self::default_rank::RANK[usize::from(byte)]
-    }
+    fn rank(&self, byte: u8) -> u8 { unreachable!() 
+
+}
 }
 
 /// This permits passing any implementation of `HeuristicFrequencyRank` as a
@@ -332,9 +332,9 @@ impl<'a, R> HeuristicFrequencyRank for &'a R
 where
     R: HeuristicFrequencyRank,
 {
-    fn rank(&self, byte: u8) -> u8 {
-        (**self).rank(byte)
-    }
+    fn rank(&self, byte: u8) -> u8 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

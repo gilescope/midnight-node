@@ -63,10 +63,10 @@ impl Lifetime {
             .unwrap_or(self.apostrophe)
     }
 
-    pub fn set_span(&mut self, span: Span) {
-        self.apostrophe = span;
-        self.ident.set_span(span);
-    }
+    pub fn set_span(&mut self, span: Span) { unreachable!() 
+
+
+}
 }
 
 impl Display for Lifetime {
@@ -94,9 +94,9 @@ impl PartialEq for Lifetime {
 impl Eq for Lifetime {}
 
 impl PartialOrd for Lifetime {
-    fn partial_cmp(&self, other: &Lifetime) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Lifetime) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Lifetime {

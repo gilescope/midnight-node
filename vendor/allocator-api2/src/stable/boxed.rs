@@ -784,18 +784,18 @@ impl<T, A: Allocator> Box<[T], A> {
     pub fn try_new_uninit_slice_in(
         len: usize,
         alloc: A,
-    ) -> Result<Box<[MaybeUninit<T>], A>, AllocError> {
-        let ptr = if mem::size_of::<T>() == 0 || len == 0 {
-            NonNull::dangling()
-        } else {
-            let layout = match Layout::array::<mem::MaybeUninit<T>>(len) {
-                Ok(l) => l,
-                Err(_) => return Err(AllocError),
-            };
-            alloc.allocate(layout)?.cast()
-        };
-        unsafe { Ok(RawVec::from_raw_parts_in(ptr.as_ptr(), len, alloc).into_box(len)) }
-    }
+    ) -> Result<Box<[MaybeUninit<T>], A>, AllocError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Constructs a new boxed slice with uninitialized contents in the provided allocator, with the memory
     /// being filled with `0` bytes. Returns an error if the allocation fails.
@@ -822,18 +822,18 @@ impl<T, A: Allocator> Box<[T], A> {
     pub fn try_new_zeroed_slice_in(
         len: usize,
         alloc: A,
-    ) -> Result<Box<[mem::MaybeUninit<T>], A>, AllocError> {
-        let ptr = if mem::size_of::<T>() == 0 || len == 0 {
-            NonNull::dangling()
-        } else {
-            let layout = match Layout::array::<mem::MaybeUninit<T>>(len) {
-                Ok(l) => l,
-                Err(_) => return Err(AllocError),
-            };
-            alloc.allocate_zeroed(layout)?.cast()
-        };
-        unsafe { Ok(RawVec::from_raw_parts_in(ptr.as_ptr(), len, alloc).into_box(len)) }
-    }
+    ) -> Result<Box<[mem::MaybeUninit<T>], A>, AllocError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts `self` into a vector without clones or allocation.
     ///
@@ -853,13 +853,13 @@ impl<T, A: Allocator> Box<[T], A> {
     pub fn into_vec(self) -> Vec<T, A>
     where
         A: Allocator,
-    {
-        unsafe {
-            let len = self.len();
-            let (b, alloc) = Box::into_raw_with_allocator(self);
-            Vec::from_raw_parts_in(b as *mut T, len, len, alloc)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, A: Allocator> Box<mem::MaybeUninit<T>, A> {
@@ -1603,12 +1603,12 @@ impl<T, A: Allocator, const N: usize> Box<[T; N], A> {
     pub fn into_vec(self) -> Vec<T, A>
     where
         A: Allocator,
-    {
-        unsafe {
-            let (b, alloc) = Box::into_raw_with_allocator(self);
-            Vec::from_raw_parts_in(b as *mut T, N, N, alloc)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(not(no_global_oom_handling))]
@@ -2120,99 +2120,99 @@ mod error {
 #[cfg(feature = "std")]
 impl<R: std::io::Read + ?Sized, A: Allocator> std::io::Read for Box<R, A> {
     #[inline]
-    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-        (**self).read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn read_to_end(&mut self, buf: &mut std::vec::Vec<u8>) -> std::io::Result<usize> {
-        (**self).read_to_end(buf)
-    }
+    fn read_to_end(&mut self, buf: &mut std::vec::Vec<u8>) -> std::io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn read_to_string(&mut self, buf: &mut String) -> std::io::Result<usize> {
-        (**self).read_to_string(buf)
-    }
+    fn read_to_string(&mut self, buf: &mut String) -> std::io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn read_exact(&mut self, buf: &mut [u8]) -> std::io::Result<()> {
-        (**self).read_exact(buf)
-    }
+    fn read_exact(&mut self, buf: &mut [u8]) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<W: std::io::Write + ?Sized, A: Allocator> std::io::Write for Box<W, A> {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        (**self).write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn flush(&mut self) -> std::io::Result<()> {
-        (**self).flush()
-    }
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> std::io::Result<()> {
-        (**self).write_all(buf)
-    }
+    fn write_all(&mut self, buf: &[u8]) -> std::io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_fmt(&mut self, fmt: fmt::Arguments<'_>) -> std::io::Result<()> {
-        (**self).write_fmt(fmt)
-    }
+    fn write_fmt(&mut self, fmt: fmt::Arguments<'_>) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<S: std::io::Seek + ?Sized, A: Allocator> std::io::Seek for Box<S, A> {
     #[inline]
-    fn seek(&mut self, pos: std::io::SeekFrom) -> std::io::Result<u64> {
-        (**self).seek(pos)
-    }
+    fn seek(&mut self, pos: std::io::SeekFrom) -> std::io::Result<u64> { unreachable!() 
+
+}
 
     #[inline]
-    fn stream_position(&mut self) -> std::io::Result<u64> {
-        (**self).stream_position()
-    }
+    fn stream_position(&mut self) -> std::io::Result<u64> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<B: std::io::BufRead + ?Sized, A: Allocator> std::io::BufRead for Box<B, A> {
     #[inline]
-    fn fill_buf(&mut self) -> std::io::Result<&[u8]> {
-        (**self).fill_buf()
-    }
+    fn fill_buf(&mut self) -> std::io::Result<&[u8]> { unreachable!() 
+
+}
 
     #[inline]
-    fn consume(&mut self, amt: usize) {
-        (**self).consume(amt)
-    }
+    fn consume(&mut self, amt: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn read_until(&mut self, byte: u8, buf: &mut std::vec::Vec<u8>) -> std::io::Result<usize> {
-        (**self).read_until(byte, buf)
-    }
+    fn read_until(&mut self, byte: u8, buf: &mut std::vec::Vec<u8>) -> std::io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn read_line(&mut self, buf: &mut std::string::String) -> std::io::Result<usize> {
-        (**self).read_line(buf)
-    }
+    fn read_line(&mut self, buf: &mut std::string::String) -> std::io::Result<usize> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<A: Allocator> Extend<Box<str, A>> for alloc_crate::string::String {
-    fn extend<I: IntoIterator<Item = Box<str, A>>>(&mut self, iter: I) {
-        iter.into_iter().for_each(move |s| self.push_str(&s));
-    }
+    fn extend<I: IntoIterator<Item = Box<str, A>>>(&mut self, iter: I) { unreachable!() 
+
+}
 }
 
 #[cfg(not(no_global_oom_handling))]
 #[cfg(feature = "std")]
 impl Clone for Box<std::ffi::CStr> {
     #[inline]
-    fn clone(&self) -> Self {
-        (**self).into()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(no_global_oom_handling))]
@@ -2220,19 +2220,19 @@ impl Clone for Box<std::ffi::CStr> {
 impl From<&std::ffi::CStr> for Box<std::ffi::CStr> {
     /// Converts a `&CStr` into a `Box<CStr>`,
     /// by copying the contents into a newly allocated [`Box`].
-    fn from(s: &std::ffi::CStr) -> Box<std::ffi::CStr> {
-        let boxed: Box<[u8]> = Box::from(s.to_bytes_with_nul());
-        unsafe { Box::from_raw(Box::into_raw(boxed) as *mut std::ffi::CStr) }
-    }
+    fn from(s: &std::ffi::CStr) -> Box<std::ffi::CStr> { unreachable!() 
+
+
+}
 }
 
 #[cfg(not(no_global_oom_handling))]
 #[cfg(feature = "fresh-rust")]
 impl Clone for Box<core::ffi::CStr> {
     #[inline]
-    fn clone(&self) -> Self {
-        (**self).into()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(no_global_oom_handling))]
@@ -2240,10 +2240,10 @@ impl Clone for Box<core::ffi::CStr> {
 impl From<&core::ffi::CStr> for Box<core::ffi::CStr> {
     /// Converts a `&CStr` into a `Box<CStr>`,
     /// by copying the contents into a newly allocated [`Box`].
-    fn from(s: &core::ffi::CStr) -> Box<core::ffi::CStr> {
-        let boxed: Box<[u8]> = Box::from(s.to_bytes_with_nul());
-        unsafe { Box::from_raw(Box::into_raw(boxed) as *mut core::ffi::CStr) }
-    }
+    fn from(s: &core::ffi::CStr) -> Box<core::ffi::CStr> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "serde")]

@@ -46,36 +46,36 @@ impl<'a> PartialEq for TokenTreeHelper<'a> {
 }
 
 impl<'a> Hash for TokenTreeHelper<'a> {
-    fn hash<H: Hasher>(&self, h: &mut H) {
-        use proc_macro2::Spacing;
+    fn hash<H: Hasher>(&self, h: &mut H) { unreachable!() 
 
-        match self.0 {
-            TokenTree::Group(g) => {
-                0u8.hash(h);
-                match g.delimiter() {
-                    Delimiter::Parenthesis => 0u8.hash(h),
-                    Delimiter::Brace => 1u8.hash(h),
-                    Delimiter::Bracket => 2u8.hash(h),
-                    Delimiter::None => 3u8.hash(h),
-                }
 
-                for item in g.stream() {
-                    TokenTreeHelper(&item).hash(h);
-                }
-                0xffu8.hash(h); // terminator w/ a variant we don't normally hash
-            }
-            TokenTree::Punct(op) => {
-                1u8.hash(h);
-                op.as_char().hash(h);
-                match op.spacing() {
-                    Spacing::Alone => 0u8.hash(h),
-                    Spacing::Joint => 1u8.hash(h),
-                }
-            }
-            TokenTree::Literal(lit) => (2u8, lit.to_string()).hash(h),
-            TokenTree::Ident(word) => (3u8, word).hash(h),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct TokenStreamHelper<'a>(pub &'a TokenStream);
@@ -97,11 +97,11 @@ impl<'a> PartialEq for TokenStreamHelper<'a> {
 }
 
 impl<'a> Hash for TokenStreamHelper<'a> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        let tts = self.0.clone().into_iter().collect::<Vec<_>>();
-        tts.len().hash(state);
-        for tt in tts {
-            TokenTreeHelper(&tt).hash(state);
-        }
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+
+}
 }

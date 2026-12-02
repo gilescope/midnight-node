@@ -129,332 +129,332 @@ impl WideScalar {
     /// Multiplies `a` by `b` (without modulo reduction) divide the result by `2^shift`
     /// (rounding to the nearest integer).
     /// Variable time in respect to `shift`.
-    pub(crate) fn mul_shift_vartime(a: &Scalar, b: &Scalar, shift: usize) -> Scalar {
-        debug_assert!(shift >= 256);
+    pub(crate) fn mul_shift_vartime(a: &Scalar, b: &Scalar, shift: usize) -> Scalar { unreachable!() 
 
-        let l = Self::mul_wide(a, b).0.to_words();
-        let shiftlimbs = shift >> 5;
-        let shiftlow = shift & 0x1F;
-        let shifthigh = 32 - shiftlow;
 
-        let r0 = if shift < 512 {
-            let lo = l[shiftlimbs] >> shiftlow;
-            let hi = if shift < 480 && shiftlow != 0 {
-                l[1 + shiftlimbs] << shifthigh
-            } else {
-                0
-            };
-            hi | lo
-        } else {
-            0
-        };
 
-        let r1 = if shift < 480 {
-            let lo = l[1 + shiftlimbs] >> shiftlow;
-            let hi = if shift < 448 && shiftlow != 0 {
-                l[2 + shiftlimbs] << shifthigh
-            } else {
-                0
-            };
-            hi | lo
-        } else {
-            0
-        };
 
-        let r2 = if shift < 448 {
-            let lo = l[2 + shiftlimbs] >> shiftlow;
-            let hi = if shift < 416 && shiftlow != 0 {
-                l[3 + shiftlimbs] << shifthigh
-            } else {
-                0
-            };
-            hi | lo
-        } else {
-            0
-        };
 
-        let r3 = if shift < 416 {
-            let lo = l[3 + shiftlimbs] >> shiftlow;
-            let hi = if shift < 384 && shiftlow != 0 {
-                l[4 + shiftlimbs] << shifthigh
-            } else {
-                0
-            };
-            hi | lo
-        } else {
-            0
-        };
 
-        let r4 = if shift < 384 {
-            let lo = l[4 + shiftlimbs] >> shiftlow;
-            let hi = if shift < 352 && shiftlow != 0 {
-                l[5 + shiftlimbs] << shifthigh
-            } else {
-                0
-            };
-            hi | lo
-        } else {
-            0
-        };
 
-        let r5 = if shift < 352 {
-            let lo = l[5 + shiftlimbs] >> shiftlow;
-            let hi = if shift < 320 && shiftlow != 0 {
-                l[6 + shiftlimbs] << shifthigh
-            } else {
-                0
-            };
-            hi | lo
-        } else {
-            0
-        };
 
-        let r6 = if shift < 320 {
-            let lo = l[6 + shiftlimbs] >> shiftlow;
-            let hi = if shift < 288 && shiftlow != 0 {
-                l[7 + shiftlimbs] << shifthigh
-            } else {
-                0
-            };
-            hi | lo
-        } else {
-            0
-        };
 
-        let r7 = if shift < 288 {
-            l[7 + shiftlimbs] >> shiftlow
-        } else {
-            0
-        };
 
-        let res = Scalar(U256::from_words([r0, r1, r2, r3, r4, r5, r6, r7]));
 
-        // Check the highmost discarded bit and round up if it is set.
-        let c = (l[(shift - 1) >> 5] >> ((shift - 1) & 0x1f)) & 1;
-        Scalar::conditional_select(&res, &res.add(&Scalar::ONE), Choice::from(c as u8))
-    }
 
-    pub(super) fn reduce_impl(&self, modulus_minus_one: bool) -> Scalar {
-        let neg_modulus0 = if modulus_minus_one {
-            NEG_MODULUS[0] + 1
-        } else {
-            NEG_MODULUS[0]
-        };
-        let modulus = if modulus_minus_one {
-            ORDER.wrapping_sub(&U256::ONE)
-        } else {
-            ORDER
-        };
 
-        let w = self.0.to_words();
-        let n0 = w[8];
-        let n1 = w[9];
-        let n2 = w[10];
-        let n3 = w[11];
-        let n4 = w[12];
-        let n5 = w[13];
-        let n6 = w[14];
-        let n7 = w[15];
 
-        // 96 bit accumulator.
-        //
-        // Reduce 512 bits into 385.
-        // m[0..12] = l[0..7] + n[0..7] * NEG_MODULUS.
-        let c0 = w[0];
-        let c1 = 0;
-        let c2 = 0;
-        let (c0, c1) = muladd_fast(n0, neg_modulus0, c0, c1);
-        let (m0, c0, c1) = (c0, c1, 0);
-        let (c0, c1) = sumadd_fast(w[1], c0, c1);
-        let (c0, c1, c2) = muladd(n1, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(n0, NEG_MODULUS[1], c0, c1, c2);
-        let (m1, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(w[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n2, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(n1, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n0, NEG_MODULUS[2], c0, c1, c2);
-        let (m2, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(w[3], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n3, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(n2, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n1, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n0, NEG_MODULUS[3], c0, c1, c2);
-        let (m3, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(w[4], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n4, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(n3, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n2, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n1, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(n0, c0, c1, c2);
-        let (m4, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(w[5], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n5, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(n4, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n3, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n2, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(n1, c0, c1, c2);
-        let (m5, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(w[6], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n6, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(n5, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n4, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n3, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(n2, c0, c1, c2);
-        let (m6, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(w[7], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n7, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(n6, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n5, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n4, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(n3, c0, c1, c2);
-        let (m7, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = muladd(n7, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n6, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n5, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(n4, c0, c1, c2);
-        let (m8, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = muladd(n7, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(n6, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(n5, c0, c1, c2);
-        let (m9, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = muladd(n7, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(n6, c0, c1, c2);
-        let (m10, c0, c1, _c2) = (c0, c1, c2, 0);
-        let (c0, c1) = sumadd_fast(n7, c0, c1);
-        let (m11, c0, _c1) = (c0, c1, 0);
-        debug_assert!(c0 <= 1);
-        let m12 = c0;
 
-        // Reduce 385 bits into 258.
-        // p[0..8] = m[0..7] + m[8..12] * NEG_MODULUS.
-        let c0 = m0;
-        let c1 = 0;
-        let c2 = 0;
-        let (c0, c1) = muladd_fast(m8, neg_modulus0, c0, c1);
-        let (p0, c0, c1) = (c0, c1, 0);
-        let (c0, c1) = sumadd_fast(m1, c0, c1);
-        let (c0, c1, c2) = muladd(m9, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(m8, NEG_MODULUS[1], c0, c1, c2);
-        let (p1, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(m2, c0, c1, c2);
-        let (c0, c1, c2) = muladd(m10, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(m9, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(m8, NEG_MODULUS[2], c0, c1, c2);
-        let (p2, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(m3, c0, c1, c2);
-        let (c0, c1, c2) = muladd(m11, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(m10, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(m9, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(m8, NEG_MODULUS[3], c0, c1, c2);
-        let (p3, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(m4, c0, c1, c2);
-        let (c0, c1, c2) = muladd(m12, neg_modulus0, c0, c1, c2);
-        let (c0, c1, c2) = muladd(m11, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(m10, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(m9, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(m8, c0, c1, c2);
-        let (p4, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(m5, c0, c1, c2);
-        let (c0, c1, c2) = muladd(m12, NEG_MODULUS[1], c0, c1, c2);
-        let (c0, c1, c2) = muladd(m11, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(m10, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(m9, c0, c1, c2);
-        let (p5, c0, c1, c2) = (c0, c1, c2, 0);
-        let (c0, c1, c2) = sumadd(m6, c0, c1, c2);
-        let (c0, c1, c2) = muladd(m12, NEG_MODULUS[2], c0, c1, c2);
-        let (c0, c1, c2) = muladd(m11, NEG_MODULUS[3], c0, c1, c2);
-        let (c0, c1, c2) = sumadd(m10, c0, c1, c2);
-        let (p6, c0, c1, _c2) = (c0, c1, c2, 0);
-        let (c0, c1) = sumadd_fast(m7, c0, c1);
-        let (c0, c1) = muladd_fast(m12, NEG_MODULUS[3], c0, c1);
-        let (c0, c1) = sumadd_fast(m11, c0, c1);
-        let (p7, c0, _c1) = (c0, c1, 0);
-        let p8 = c0 + m12;
-        debug_assert!(p8 <= 2);
 
-        // Reduce 258 bits into 256.
-        // r[0..7] = p[0..7] + p[8] * NEG_MODULUS.
-        let mut c = p0 as u64 + (neg_modulus0 as u64) * (p8 as u64);
-        let r0 = (c & 0xFFFFFFFFu64) as u32;
-        c >>= 32;
-        c += p1 as u64 + (NEG_MODULUS[1] as u64) * (p8 as u64);
-        let r1 = (c & 0xFFFFFFFFu64) as u32;
-        c >>= 32;
-        c += p2 as u64 + (NEG_MODULUS[2] as u64) * (p8 as u64);
-        let r2 = (c & 0xFFFFFFFFu64) as u32;
-        c >>= 32;
-        c += p3 as u64 + (NEG_MODULUS[3] as u64) * (p8 as u64);
-        let r3 = (c & 0xFFFFFFFFu64) as u32;
-        c >>= 32;
-        c += p4 as u64 + p8 as u64;
-        let r4 = (c & 0xFFFFFFFFu64) as u32;
-        c >>= 32;
-        c += p5 as u64;
-        let r5 = (c & 0xFFFFFFFFu64) as u32;
-        c >>= 32;
-        c += p6 as u64;
-        let r6 = (c & 0xFFFFFFFFu64) as u32;
-        c >>= 32;
-        c += p7 as u64;
-        let r7 = (c & 0xFFFFFFFFu64) as u32;
-        c >>= 32;
 
-        // Final reduction of r.
-        let r = U256::from([r0, r1, r2, r3, r4, r5, r6, r7]);
-        let (r2, underflow) = r.sbb(&modulus, Limb::ZERO);
-        let high_bit = Choice::from(c as u8);
-        let underflow = Choice::from((underflow.0 >> 31) as u8);
-        Scalar(U256::conditional_select(&r, &r2, !underflow | high_bit))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(super) fn reduce_impl(&self, modulus_minus_one: bool) -> Scalar { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(always)] // only used in Scalar::mul(), so won't cause binary bloat
     pub(super) fn reduce(&self) -> Scalar {
         self.reduce_impl(false)
     }
 
-    pub(super) fn reduce_nonzero(&self) -> Scalar {
-        self.reduce_impl(true) + Scalar::ONE
-    }
+    pub(super) fn reduce_nonzero(&self) -> Scalar { unreachable!() 
+
+}
 }
 
 /// Add a to the number defined by (c0,c1,c2). c2 must never overflow.
-fn sumadd(a: u32, c0: u32, c1: u32, c2: u32) -> (u32, u32, u32) {
-    let (new_c0, carry0) = c0.overflowing_add(a);
-    let (new_c1, carry1) = c1.overflowing_add(carry0 as u32);
-    let new_c2 = c2 + (carry1 as u32);
-    (new_c0, new_c1, new_c2)
+fn sumadd(a: u32, c0: u32, c1: u32, c2: u32) -> (u32, u32, u32) { unreachable!() 
+
+
+
+
 }
 
 /// Add a to the number defined by (c0,c1). c1 must never overflow.
-fn sumadd_fast(a: u32, c0: u32, c1: u32) -> (u32, u32) {
-    let (new_c0, carry0) = c0.overflowing_add(a);
-    let new_c1 = c1 + (carry0 as u32);
-    (new_c0, new_c1)
+fn sumadd_fast(a: u32, c0: u32, c1: u32) -> (u32, u32) { unreachable!() 
+
+
+
 }
 
 /// Add a*b to the number defined by (c0,c1,c2). c2 must never overflow.
-fn muladd(a: u32, b: u32, c0: u32, c1: u32, c2: u32) -> (u32, u32, u32) {
-    let t = (a as u64) * (b as u64);
-    let th = (t >> 32) as u32; // at most 0xFFFFFFFFFFFFFFFE
-    let tl = t as u32;
+fn muladd(a: u32, b: u32, c0: u32, c1: u32, c2: u32) -> (u32, u32, u32) { unreachable!() 
 
-    let (new_c0, carry0) = c0.overflowing_add(tl);
-    let new_th = th.wrapping_add(carry0 as u32); // at most 0xFFFFFFFFFFFFFFFF
-    let (new_c1, carry1) = c1.overflowing_add(new_th);
-    let new_c2 = c2 + (carry1 as u32);
 
-    (new_c0, new_c1, new_c2)
+
+
+
+
+
+
+
+
 }
 
 /// Add a*b to the number defined by (c0,c1). c1 must never overflow.
-fn muladd_fast(a: u32, b: u32, c0: u32, c1: u32) -> (u32, u32) {
-    let t = (a as u64) * (b as u64);
-    let th = (t >> 32) as u32; // at most 0xFFFFFFFFFFFFFFFE
-    let tl = t as u32;
+fn muladd_fast(a: u32, b: u32, c0: u32, c1: u32) -> (u32, u32) { unreachable!() 
 
-    let (new_c0, carry0) = c0.overflowing_add(tl);
-    let new_th = th.wrapping_add(carry0 as u32); // at most 0xFFFFFFFFFFFFFFFF
-    let new_c1 = c1 + new_th;
 
-    (new_c0, new_c1)
+
+
+
+
+
+
+
 }

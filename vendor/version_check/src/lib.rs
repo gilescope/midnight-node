@@ -199,11 +199,11 @@ pub fn triple() -> Option<(Version, Channel, Date)> {
 /// If the date cannot be retrieved or parsed, or if `min_date` could not be
 /// parsed, returns `None`. Otherwise returns `true` if the installed `rustc`
 /// was release on or after `min_date` and `false` otherwise.
-pub fn is_min_date(min_date: &str) -> Option<bool> {
-    match (Date::read(), Date::parse(min_date)) {
-        (Some(rustc_date), Some(min_date)) => Some(rustc_date >= min_date),
-        _ => None
-    }
+pub fn is_min_date(min_date: &str) -> Option<bool> { unreachable!() 
+
+
+
+
 }
 
 /// Checks that the running or installed `rustc` was released **on or before**
@@ -215,11 +215,11 @@ pub fn is_min_date(min_date: &str) -> Option<bool> {
 /// If the date cannot be retrieved or parsed, or if `max_date` could not be
 /// parsed, returns `None`. Otherwise returns `true` if the installed `rustc`
 /// was release on or before `max_date` and `false` otherwise.
-pub fn is_max_date(max_date: &str) -> Option<bool> {
-    match (Date::read(), Date::parse(max_date)) {
-        (Some(rustc_date), Some(max_date)) => Some(rustc_date <= max_date),
-        _ => None
-    }
+pub fn is_max_date(max_date: &str) -> Option<bool> { unreachable!() 
+
+
+
+
 }
 
 /// Checks that the running or installed `rustc` was released **exactly** on
@@ -231,11 +231,11 @@ pub fn is_max_date(max_date: &str) -> Option<bool> {
 /// If the date cannot be retrieved or parsed, or if `date` could not be parsed,
 /// returns `None`. Otherwise returns `true` if the installed `rustc` was
 /// release on `date` and `false` otherwise.
-pub fn is_exact_date(date: &str) -> Option<bool> {
-    match (Date::read(), Date::parse(date)) {
-        (Some(rustc_date), Some(date)) => Some(rustc_date == date),
-        _ => None
-    }
+pub fn is_exact_date(date: &str) -> Option<bool> { unreachable!() 
+
+
+
+
 }
 
 /// Checks that the running or installed `rustc` is **at least** some minimum
@@ -278,11 +278,11 @@ pub fn is_max_version(max_version: &str) -> Option<bool> {
 /// If the version cannot be retrieved or parsed, or if `version` could not be
 /// parsed, returns `None`. Otherwise returns `true` if the installed `rustc` is
 /// exactly `version` and `false` otherwise.
-pub fn is_exact_version(version: &str) -> Option<bool> {
-    match (Version::read(), Version::parse(version)) {
-        (Some(rustc_ver), Some(version)) => Some(rustc_ver == version),
-        _ => None
-    }
+pub fn is_exact_version(version: &str) -> Option<bool> { unreachable!() 
+
+
+
+
 }
 
 /// Checks whether the running or installed `rustc` supports feature flags.

@@ -74,7 +74,7 @@ features = [
     "http2",
     "logging",
     "ring",
-    "rustls-native-certs",
+    "webpki-roots",
     "tls12",
 ]
 default-features = false

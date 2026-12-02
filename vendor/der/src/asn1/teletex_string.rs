@@ -105,7 +105,7 @@ mod allocation {
     use super::TeletexStringRef;
 
     use crate::{
-        Error, FixedTag, Result, StringOwned, Tag,
+        BytesRef, Error, FixedTag, Result, StringOwned, Tag,
         asn1::AnyRef,
         referenced::{OwnedToRef, RefToOwned},
     };

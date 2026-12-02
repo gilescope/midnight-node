@@ -156,9 +156,9 @@ impl From<TokenStream> for proc_macro::TokenStream {
 }
 
 impl From<fallback::TokenStream> for TokenStream {
-    fn from(inner: fallback::TokenStream) -> Self {
-        TokenStream::Fallback(inner)
-    }
+    fn from(inner: fallback::TokenStream) -> Self { unreachable!() 
+
+}
 }
 
 // Assumes inside_proc_macro().
@@ -275,9 +275,9 @@ impl LexError {
 }
 
 impl From<proc_macro::LexError> for LexError {
-    fn from(e: proc_macro::LexError) -> Self {
-        LexError::Compiler(e)
-    }
+    fn from(e: proc_macro::LexError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<fallback::LexError> for LexError {
@@ -394,13 +394,13 @@ impl Span {
     }
 
     #[cfg(super_unstable)]
-    pub(crate) fn def_site() -> Self {
-        if inside_proc_macro() {
-            Span::Compiler(proc_macro::Span::def_site())
-        } else {
-            Span::Fallback(fallback::Span::def_site())
-        }
-    }
+    pub(crate) fn def_site() -> Self { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn resolved_at(&self, other: Span) -> Span {
         match (self, other) {
@@ -420,23 +420,23 @@ impl Span {
         }
     }
 
-    pub(crate) fn unwrap(self) -> proc_macro::Span {
-        match self {
-            Span::Compiler(s) => s,
-            Span::Fallback(_) => panic!("proc_macro::Span is only available in procedural macros"),
-        }
-    }
+    pub(crate) fn unwrap(self) -> proc_macro::Span { unreachable!() 
+
+
+
+
+}
 
     #[cfg(span_locations)]
-    pub(crate) fn byte_range(&self) -> Range<usize> {
-        match self {
-            #[cfg(proc_macro_span)]
-            Span::Compiler(s) => proc_macro_span::byte_range(s),
-            #[cfg(not(proc_macro_span))]
-            Span::Compiler(_) => 0..0,
-            Span::Fallback(s) => s.byte_range(),
-        }
-    }
+    pub(crate) fn byte_range(&self) -> Range<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(span_locations)]
     pub(crate) fn start(&self) -> LineColumn {
@@ -470,26 +470,26 @@ impl Span {
     }
 
     #[cfg(span_locations)]
-    pub(crate) fn file(&self) -> String {
-        match self {
-            #[cfg(proc_macro_span_file)]
-            Span::Compiler(s) => proc_macro_span_file::file(s),
-            #[cfg(not(proc_macro_span_file))]
-            Span::Compiler(_) => "<token stream>".to_owned(),
-            Span::Fallback(s) => s.file(),
-        }
-    }
+    pub(crate) fn file(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(span_locations)]
-    pub(crate) fn local_file(&self) -> Option<PathBuf> {
-        match self {
-            #[cfg(proc_macro_span_file)]
-            Span::Compiler(s) => proc_macro_span_file::local_file(s),
-            #[cfg(not(proc_macro_span_file))]
-            Span::Compiler(_) => None,
-            Span::Fallback(s) => s.local_file(),
-        }
-    }
+    pub(crate) fn local_file(&self) -> Option<PathBuf> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub(crate) fn join(&self, other: Span) -> Option<Span> {
         let ret = match (self, other) {
@@ -502,23 +502,23 @@ impl Span {
     }
 
     #[cfg(super_unstable)]
-    pub(crate) fn eq(&self, other: &Span) -> bool {
-        match (self, other) {
-            (Span::Compiler(a), Span::Compiler(b)) => a.eq(b),
-            (Span::Fallback(a), Span::Fallback(b)) => a.eq(b),
-            _ => false,
-        }
-    }
+    pub(crate) fn eq(&self, other: &Span) -> bool { unreachable!() 
 
-    pub(crate) fn source_text(&self) -> Option<String> {
-        match self {
-            #[cfg(not(no_source_text))]
-            Span::Compiler(s) => s.source_text(),
-            #[cfg(no_source_text)]
-            Span::Compiler(_) => None,
-            Span::Fallback(s) => s.source_text(),
-        }
-    }
+
+
+
+
+}
+
+    pub(crate) fn source_text(&self) -> Option<String> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn unwrap_nightly(self) -> proc_macro::Span {
         match self {
@@ -799,13 +799,13 @@ impl Literal {
         }
     }
 
-    pub(crate) unsafe fn from_str_unchecked(repr: &str) -> Self {
-        if inside_proc_macro() {
-            Literal::Compiler(proc_macro::Literal::from_str_unchecked(repr))
-        } else {
-            Literal::Fallback(unsafe { fallback::Literal::from_str_unchecked(repr) })
-        }
-    }
+    pub(crate) unsafe fn from_str_unchecked(repr: &str) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     suffixed_numbers! {
         u8_suffixed => u8,
@@ -840,21 +840,21 @@ impl Literal {
         isize_unsuffixed => isize,
     }
 
-    pub(crate) fn f32_unsuffixed(f: f32) -> Literal {
-        if inside_proc_macro() {
-            Literal::Compiler(proc_macro::Literal::f32_unsuffixed(f))
-        } else {
-            Literal::Fallback(fallback::Literal::f32_unsuffixed(f))
-        }
-    }
+    pub(crate) fn f32_unsuffixed(f: f32) -> Literal { unreachable!() 
 
-    pub(crate) fn f64_unsuffixed(f: f64) -> Literal {
-        if inside_proc_macro() {
-            Literal::Compiler(proc_macro::Literal::f64_unsuffixed(f))
-        } else {
-            Literal::Fallback(fallback::Literal::f64_unsuffixed(f))
-        }
-    }
+
+
+
+
+}
+
+    pub(crate) fn f64_unsuffixed(f: f64) -> Literal { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn string(string: &str) -> Literal {
         if inside_proc_macro() {
@@ -872,24 +872,24 @@ impl Literal {
         }
     }
 
-    pub(crate) fn byte_character(byte: u8) -> Literal {
-        if inside_proc_macro() {
-            Literal::Compiler({
-                #[cfg(not(no_literal_byte_character))]
-                {
-                    proc_macro::Literal::byte_character(byte)
-                }
+    pub(crate) fn byte_character(byte: u8) -> Literal { unreachable!() 
 
-                #[cfg(no_literal_byte_character)]
-                {
-                    let fallback = fallback::Literal::byte_character(byte);
-                    proc_macro::Literal::from_str_unchecked(&fallback.repr)
-                }
-            })
-        } else {
-            Literal::Fallback(fallback::Literal::byte_character(byte))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn byte_string(bytes: &[u8]) -> Literal {
         if inside_proc_macro() {
@@ -899,24 +899,24 @@ impl Literal {
         }
     }
 
-    pub(crate) fn c_string(string: &CStr) -> Literal {
-        if inside_proc_macro() {
-            Literal::Compiler({
-                #[cfg(not(no_literal_c_string))]
-                {
-                    proc_macro::Literal::c_string(string)
-                }
+    pub(crate) fn c_string(string: &CStr) -> Literal { unreachable!() 
 
-                #[cfg(no_literal_c_string)]
-                {
-                    let fallback = fallback::Literal::c_string(string);
-                    proc_macro::Literal::from_str_unchecked(&fallback.repr)
-                }
-            })
-        } else {
-            Literal::Fallback(fallback::Literal::c_string(string))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn span(&self) -> Span {
         match self {
@@ -977,12 +977,12 @@ impl Debug for Literal {
 }
 
 #[cfg(span_locations)]
-pub(crate) fn invalidate_current_thread_spans() {
-    if inside_proc_macro() {
-        panic!(
-            "proc_macro2::extra::invalidate_current_thread_spans is not available in procedural macros"
-        );
-    } else {
-        crate::fallback::invalidate_current_thread_spans();
-    }
+pub(crate) fn invalidate_current_thread_spans() { unreachable!() 
+
+
+
+
+
+
+
 }

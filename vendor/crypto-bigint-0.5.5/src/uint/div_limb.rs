@@ -220,32 +220,32 @@ impl Reciprocal {
     }
 
     /// A non-const-fn version of `new_const()`, wrapping the result in a `CtOption`.
-    pub fn new(divisor: Limb) -> CtOption<Self> {
-        let (rec, is_some) = Self::ct_new(divisor);
-        CtOption::new(rec, is_some.into())
-    }
+    pub fn new(divisor: Limb) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl ConditionallySelectable for Reciprocal {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self {
-            divisor_normalized: Word::conditional_select(
-                &a.divisor_normalized,
-                &b.divisor_normalized,
-                choice,
-            ),
-            shift: u32::conditional_select(&a.shift, &b.shift, choice),
-            reciprocal: Word::conditional_select(&a.reciprocal, &b.reciprocal, choice),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // `CtOption.map()` needs this; for some reason it doesn't use the value it already has
 // for the `None` branch.
 impl Default for Reciprocal {
-    fn default() -> Self {
-        Self::default()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Divides `u` by the divisor encoded in the `reciprocal`, and returns

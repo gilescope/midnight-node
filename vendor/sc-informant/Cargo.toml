@@ -34,7 +34,7 @@ name = "sc_informant"
 path = "src/lib.rs"
 
 [dependencies.console]
-version = "0.15.8"
+version = "0.16"
 
 [dependencies.futures]
 version = "0.3.31"

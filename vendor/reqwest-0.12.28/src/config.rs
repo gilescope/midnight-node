@@ -79,9 +79,9 @@ where
     }
 
     /// Retrieve the value from the request's Extensions.
-    pub(crate) fn get(ext: &Extensions) -> Option<&T::Value> {
-        ext.get::<RequestConfig<T>>().and_then(|v| v.0.as_ref())
-    }
+    pub(crate) fn get(ext: &Extensions) -> Option<&T::Value> { unreachable!() 
+
+}
 
     /// Retrieve the mutable value from the request's Extensions.
     pub(crate) fn get_mut(ext: &mut Extensions) -> &mut Option<T::Value> { unreachable!() 

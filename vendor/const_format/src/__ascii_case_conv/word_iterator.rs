@@ -19,16 +19,16 @@ use core::ops::Range;
 struct ByteKind(u8);
 
 impl Debug for ByteKind {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match () {
-            _ if self.0 == Self::Other.0 => "Other",
-            _ if self.0 == Self::Number.0 => "Number",
-            _ if self.0 == Self::LowerCase.0 => "LowerCase",
-            _ if self.0 == Self::UpperCase.0 => "UpperCase",
-            _ if self.0 == Self::NonAscii.0 => "NonAscii",
-            _ => unreachable!(),
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(non_upper_case_globals)]

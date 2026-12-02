@@ -161,9 +161,9 @@ impl DeprecatedWarningBuilder {
 
 	/// Fallibly build a warning.
 	#[deprecated(note = "Use `try_build` instead; Will be removed after Q1 2024")]
-	pub fn maybe_build(self) -> Result<Warning, String> {
-		self.try_build()
-	}
+	pub fn maybe_build(self) -> Result<Warning, String> { unreachable!() 
+
+}
 
 	/// Try to build the warning.
 	pub fn try_build(self) -> Result<Warning, String> {
@@ -179,9 +179,9 @@ impl DeprecatedWarningBuilder {
 	/// Unwraps [`Self::maybe_build`] for convenience.
 	#[must_use]
 	#[deprecated(note = "Use `build_or_panic` instead; Will be removed after Q1 2024")]
-	pub fn build(self) -> Warning {
-		self.build_or_panic()
-	}
+	pub fn build(self) -> Warning { unreachable!() 
+
+}
 
 	/// Build the warning or panic if it fails.
 	#[must_use]

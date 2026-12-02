@@ -217,9 +217,9 @@ impl<L: TrieLayout> Default for SeenHashes<L> {
 }
 
 impl<L: TrieLayout> Clone for SeenHashes<L> {
-	fn clone(&self) -> Self {
-		SeenHashes { nodes: self.nodes.clone(), values: self.values.clone() }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// Detached value if included does write a reserved header,
@@ -268,8 +268,8 @@ fn detached_value<L: TrieLayout>(
 pub fn encode_compact<L>(db: &TrieDB<L>) -> Result<Vec<Vec<u8>>, TrieHash<L>, CError<L>>
 where
 	L: TrieLayout,
-{
-	encode_compact_inner(db, None)
+{ unreachable!() 
+
 }
 
 /// Variant of [`encode_compact`] that emits each distinct item — trie node or detached value
@@ -569,8 +569,8 @@ pub fn decode_compact<L, DB>(
 where
 	L: TrieLayout,
 	DB: HashDB<L::Hash, DBValue>,
-{
-	decode_compact_from_iter::<L, DB, _>(db, encoded.iter().map(Vec::as_slice))
+{ unreachable!() 
+
 }
 
 /// Variant of 'decode_compact' that accept an iterator of encoded nodes as input.

@@ -39,9 +39,9 @@ impl<T, A, R> Fn1<A> for T
 where
     T: Fn(A) -> R,
 {
-    fn call(&self, arg: A) -> R {
-        self(arg)
-    }
+    fn call(&self, arg: A) -> R { unreachable!() 
+
+}
 }
 
 macro_rules! trivial_fn_impls {
@@ -74,16 +74,16 @@ macro_rules! trivial_fn_impls {
 pub struct OkFn<E>(PhantomData<fn(E)>);
 
 impl<E> Default for OkFn<E> {
-    fn default() -> Self {
-        Self(PhantomData)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<A, E> FnOnce1<A> for OkFn<E> {
     type Output = Result<A, E>;
-    fn call_once(self, arg: A) -> Self::Output {
-        Ok(arg)
-    }
+    fn call_once(self, arg: A) -> Self::Output { unreachable!() 
+
+}
 }
 
 trivial_fn_impls!(ok_fn <T> OkFn<T> = "Ok");
@@ -97,30 +97,30 @@ where
     G: FnOnce1<F::Output>,
 {
     type Output = G::Output;
-    fn call_once(self, arg: A) -> Self::Output {
-        self.1.call_once(self.0.call_once(arg))
-    }
+    fn call_once(self, arg: A) -> Self::Output { unreachable!() 
+
+}
 }
 impl<F, G, A> FnMut1<A> for ChainFn<F, G>
 where
     F: FnMut1<A>,
     G: FnMut1<F::Output>,
 {
-    fn call_mut(&mut self, arg: A) -> Self::Output {
-        self.1.call_mut(self.0.call_mut(arg))
-    }
+    fn call_mut(&mut self, arg: A) -> Self::Output { unreachable!() 
+
+}
 }
 impl<F, G, A> Fn1<A> for ChainFn<F, G>
 where
     F: Fn1<A>,
     G: Fn1<F::Output>,
 {
-    fn call(&self, arg: A) -> Self::Output {
-        self.1.call(self.0.call(arg))
-    }
+    fn call(&self, arg: A) -> Self::Output { unreachable!() 
+
 }
-pub(crate) fn chain_fn<F, G>(f: F, g: G) -> ChainFn<F, G> {
-    ChainFn(f, g)
+}
+pub(crate) fn chain_fn<F, G>(f: F, g: G) -> ChainFn<F, G> { unreachable!() 
+
 }
 
 #[derive(Default)]
@@ -128,12 +128,12 @@ pub struct MergeResultFn;
 
 impl<T> FnOnce1<Result<T, T>> for MergeResultFn {
     type Output = T;
-    fn call_once(self, arg: Result<T, T>) -> Self::Output {
-        match arg {
-            Ok(x) => x,
-            Err(x) => x,
-        }
-    }
+    fn call_once(self, arg: Result<T, T>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 trivial_fn_impls!(merge_result_fn <> MergeResultFn = "merge_result");
 
@@ -146,33 +146,33 @@ where
     F: for<'a> FnOnce1<&'a A, Output = ()>,
 {
     type Output = A;
-    fn call_once(self, arg: A) -> Self::Output {
-        self.0.call_once(&arg);
-        arg
-    }
+    fn call_once(self, arg: A) -> Self::Output { unreachable!() 
+
+
+}
 }
 #[allow(single_use_lifetimes)] // https://github.com/rust-lang/rust/issues/55058
 impl<F, A> FnMut1<A> for InspectFn<F>
 where
     F: for<'a> FnMut1<&'a A, Output = ()>,
 {
-    fn call_mut(&mut self, arg: A) -> Self::Output {
-        self.0.call_mut(&arg);
-        arg
-    }
+    fn call_mut(&mut self, arg: A) -> Self::Output { unreachable!() 
+
+
+}
 }
 #[allow(single_use_lifetimes)] // https://github.com/rust-lang/rust/issues/55058
 impl<F, A> Fn1<A> for InspectFn<F>
 where
     F: for<'a> Fn1<&'a A, Output = ()>,
 {
-    fn call(&self, arg: A) -> Self::Output {
-        self.0.call(&arg);
-        arg
-    }
+    fn call(&self, arg: A) -> Self::Output { unreachable!() 
+
+
 }
-pub(crate) fn inspect_fn<F>(f: F) -> InspectFn<F> {
-    InspectFn(f)
+}
+pub(crate) fn inspect_fn<F>(f: F) -> InspectFn<F> { unreachable!() 
+
 }
 
 #[derive(Debug, Copy, Clone, Default)]
@@ -199,9 +199,9 @@ impl<F, T, E> Fn1<Result<T, E>> for MapOkFn<F>
 where
     F: Fn1<T>,
 {
-    fn call(&self, arg: Result<T, E>) -> Self::Output {
-        arg.map(|x| self.0.call(x))
-    }
+    fn call(&self, arg: Result<T, E>) -> Self::Output { unreachable!() 
+
+}
 }
 pub(crate) fn map_ok_fn<F>(f: F) -> MapOkFn<F> {
     MapOkFn(f)
@@ -231,9 +231,9 @@ impl<F, T, E> Fn1<Result<T, E>> for MapErrFn<F>
 where
     F: Fn1<E>,
 {
-    fn call(&self, arg: Result<T, E>) -> Self::Output {
-        arg.map_err(|x| self.0.call(x))
-    }
+    fn call(&self, arg: Result<T, E>) -> Self::Output { unreachable!() 
+
+}
 }
 pub(crate) fn map_err_fn<F>(f: F) -> MapErrFn<F> {
     MapErrFn(f)
@@ -247,34 +247,34 @@ where
     F: FnOnce1<&'a T, Output = ()>,
 {
     type Output = ();
-    fn call_once(self, arg: &'a Result<T, E>) -> Self::Output {
-        if let Ok(x) = arg {
-            self.0.call_once(x)
-        }
-    }
+    fn call_once(self, arg: &'a Result<T, E>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 impl<'a, F, T, E> FnMut1<&'a Result<T, E>> for InspectOkFn<F>
 where
     F: FnMut1<&'a T, Output = ()>,
 {
-    fn call_mut(&mut self, arg: &'a Result<T, E>) -> Self::Output {
-        if let Ok(x) = arg {
-            self.0.call_mut(x)
-        }
-    }
+    fn call_mut(&mut self, arg: &'a Result<T, E>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 impl<'a, F, T, E> Fn1<&'a Result<T, E>> for InspectOkFn<F>
 where
     F: Fn1<&'a T, Output = ()>,
 {
-    fn call(&self, arg: &'a Result<T, E>) -> Self::Output {
-        if let Ok(x) = arg {
-            self.0.call(x)
-        }
-    }
+    fn call(&self, arg: &'a Result<T, E>) -> Self::Output { unreachable!() 
+
+
+
 }
-pub(crate) fn inspect_ok_fn<F>(f: F) -> InspectOkFn<F> {
-    InspectOkFn(f)
+}
+pub(crate) fn inspect_ok_fn<F>(f: F) -> InspectOkFn<F> { unreachable!() 
+
 }
 
 #[derive(Debug, Copy, Clone)]
@@ -285,39 +285,39 @@ where
     F: FnOnce1<&'a E, Output = ()>,
 {
     type Output = ();
-    fn call_once(self, arg: &'a Result<T, E>) -> Self::Output {
-        if let Err(x) = arg {
-            self.0.call_once(x)
-        }
-    }
+    fn call_once(self, arg: &'a Result<T, E>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 impl<'a, F, T, E> FnMut1<&'a Result<T, E>> for InspectErrFn<F>
 where
     F: FnMut1<&'a E, Output = ()>,
 {
-    fn call_mut(&mut self, arg: &'a Result<T, E>) -> Self::Output {
-        if let Err(x) = arg {
-            self.0.call_mut(x)
-        }
-    }
+    fn call_mut(&mut self, arg: &'a Result<T, E>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 impl<'a, F, T, E> Fn1<&'a Result<T, E>> for InspectErrFn<F>
 where
     F: Fn1<&'a E, Output = ()>,
 {
-    fn call(&self, arg: &'a Result<T, E>) -> Self::Output {
-        if let Err(x) = arg {
-            self.0.call(x)
-        }
-    }
+    fn call(&self, arg: &'a Result<T, E>) -> Self::Output { unreachable!() 
+
+
+
 }
-pub(crate) fn inspect_err_fn<F>(f: F) -> InspectErrFn<F> {
-    InspectErrFn(f)
+}
+pub(crate) fn inspect_err_fn<F>(f: F) -> InspectErrFn<F> { unreachable!() 
+
 }
 
 pub(crate) type MapOkOrElseFn<F, G> = ChainFn<MapOkFn<F>, ChainFn<MapErrFn<G>, MergeResultFn>>;
-pub(crate) fn map_ok_or_else_fn<F, G>(f: F, g: G) -> MapOkOrElseFn<F, G> {
-    chain_fn(map_ok_fn(f), chain_fn(map_err_fn(g), merge_result_fn()))
+pub(crate) fn map_ok_or_else_fn<F, G>(f: F, g: G) -> MapOkOrElseFn<F, G> { unreachable!() 
+
 }
 
 #[derive(Debug, Copy, Clone, Default)]
@@ -328,45 +328,45 @@ where
     F: FnOnce1<E, Output = T>,
 {
     type Output = T;
-    fn call_once(self, arg: Result<T, E>) -> Self::Output {
-        arg.unwrap_or_else(|x| self.0.call_once(x))
-    }
+    fn call_once(self, arg: Result<T, E>) -> Self::Output { unreachable!() 
+
+}
 }
 impl<F, T, E> FnMut1<Result<T, E>> for UnwrapOrElseFn<F>
 where
     F: FnMut1<E, Output = T>,
 {
-    fn call_mut(&mut self, arg: Result<T, E>) -> Self::Output {
-        arg.unwrap_or_else(|x| self.0.call_mut(x))
-    }
+    fn call_mut(&mut self, arg: Result<T, E>) -> Self::Output { unreachable!() 
+
+}
 }
 impl<F, T, E> Fn1<Result<T, E>> for UnwrapOrElseFn<F>
 where
     F: Fn1<E, Output = T>,
 {
-    fn call(&self, arg: Result<T, E>) -> Self::Output {
-        arg.unwrap_or_else(|x| self.0.call(x))
-    }
+    fn call(&self, arg: Result<T, E>) -> Self::Output { unreachable!() 
+
 }
-pub(crate) fn unwrap_or_else_fn<F>(f: F) -> UnwrapOrElseFn<F> {
-    UnwrapOrElseFn(f)
+}
+pub(crate) fn unwrap_or_else_fn<F>(f: F) -> UnwrapOrElseFn<F> { unreachable!() 
+
 }
 
 pub struct IntoFn<T>(PhantomData<fn() -> T>);
 
 impl<T> Default for IntoFn<T> {
-    fn default() -> Self {
-        Self(PhantomData)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 impl<A, T> FnOnce1<A> for IntoFn<T>
 where
     A: Into<T>,
 {
     type Output = T;
-    fn call_once(self, arg: A) -> Self::Output {
-        arg.into()
-    }
+    fn call_once(self, arg: A) -> Self::Output { unreachable!() 
+
+}
 }
 
 trivial_fn_impls!(into_fn <T> IntoFn<T> = "Into::into");

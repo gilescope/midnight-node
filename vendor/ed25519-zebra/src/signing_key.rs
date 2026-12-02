@@ -68,11 +68,11 @@ pub struct SigningKey {
 }
 
 impl core::fmt::Debug for SigningKey {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-        fmt.debug_struct("SigningKey")
-            .field("vk", &self.vk)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> From<&'a SigningKey> for VerificationKey {
@@ -82,15 +82,15 @@ impl<'a> From<&'a SigningKey> for VerificationKey {
 }
 
 impl<'a> From<&'a SigningKey> for VerificationKeyBytes {
-    fn from(sk: &'a SigningKey) -> VerificationKeyBytes {
-        sk.vk.into()
-    }
+    fn from(sk: &'a SigningKey) -> VerificationKeyBytes { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for SigningKey {
-    fn as_ref(&self) -> &[u8] {
-        &self.seed[..]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl From<SigningKey> for SecretKey {
@@ -151,15 +151,15 @@ impl From<SecretKey> for SigningKey {
 }
 
 impl ConstantTimeEq for SigningKey {
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        self.seed.ct_eq(&other.seed)
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+}
 }
 
 impl PartialEq for SigningKey {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for SigningKey {}
@@ -167,96 +167,96 @@ impl Eq for SigningKey {}
 #[cfg(feature = "pkcs8")]
 impl<'a> TryFrom<PrivateKeyInfo<'a>> for SigningKey {
     type Error = Error;
-    fn try_from(pki: PrivateKeyInfo) -> Result<Self, Self::Error> {
-        if pki.algorithm == ALGORITHM_ID {
-            SigningKey::try_from(pki.private_key)
-        } else {
-            Err(Self::Error::MalformedSecretKey)
-        }
-    }
+    fn try_from(pki: PrivateKeyInfo) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl EncodePublicKey for SigningKey {
     /// Serialize the public key for a [`SigningKey`] to an ASN.1 DER-encoded document.
-    fn to_public_key_der(&self) -> pkcs8::spki::Result<Document> {
-        self.vk.to_public_key_der()
-    }
+    fn to_public_key_der(&self) -> pkcs8::spki::Result<Document> { unreachable!() 
+
+}
 }
 
 impl Signer<Signature> for SigningKey {
     /// Generate a [`Signature`] using a given [`SigningKey`].
-    fn try_sign(&self, message: &[u8]) -> Result<Signature, ed25519::signature::Error> {
-        Ok(self.sign(message))
-    }
+    fn try_sign(&self, message: &[u8]) -> Result<Signature, ed25519::signature::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl TryFrom<KeypairBytes> for SigningKey {
     type Error = pkcs8::Error;
 
-    fn try_from(pkcs8_key: KeypairBytes) -> pkcs8::Result<Self> {
-        SigningKey::try_from(&pkcs8_key)
-    }
+    fn try_from(pkcs8_key: KeypairBytes) -> pkcs8::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl TryFrom<&KeypairBytes> for SigningKey {
     type Error = pkcs8::Error;
 
-    fn try_from(pkcs8_key: &KeypairBytes) -> pkcs8::Result<Self> {
-        let signing_key = SigningKey::from_der(&pkcs8_key.secret_key);
+    fn try_from(pkcs8_key: &KeypairBytes) -> pkcs8::Result<Self> { unreachable!() 
 
-        // Validate the public key in the PKCS#8 document if present
-        if let Some(public_bytes) = &pkcs8_key.public_key {
-            let expected_verifying_key =
-                VerificationKey::from_public_key_der(public_bytes.as_ref())
-                    .map_err(|_| pkcs8::Error::KeyMalformed)?;
 
-            if VerificationKey::from(&signing_key.unwrap()).A_bytes != expected_verifying_key.into()
-            {
-                return Err(pkcs8::Error::KeyMalformed);
-            }
-        }
 
-        signing_key
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pem")]
 impl From<SigningKey> for KeypairBytes {
-    fn from(signing_key: SigningKey) -> KeypairBytes {
-        KeypairBytes::from(&signing_key)
-    }
+    fn from(signing_key: SigningKey) -> KeypairBytes { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]
 impl From<&SigningKey> for KeypairBytes {
-    fn from(signing_key: &SigningKey) -> KeypairBytes {
-        KeypairBytes {
-            secret_key: signing_key.s.to_bytes(),
-            public_key: Some(PublicKeyBytes(signing_key.vk.into())),
-        }
-    }
+    fn from(signing_key: &SigningKey) -> KeypairBytes { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
 impl EncodePrivateKey for SigningKey {
     /// Serialize [`SigningKey`] to an ASN.1 DER-encoded secret document. Note that this
     /// will generate a v2 (RFC 5958) DER encoding with a public key.
-    fn to_pkcs8_der(&self) -> pkcs8::Result<SecretDocument> {
-        // In RFC 8410, the octet string containing the private key is encapsulated by
-        // another octet string. Just add octet string bytes to the key when building
-        // the document.
-        let mut final_key = [0u8; 34];
-        final_key[..2].copy_from_slice(&[0x04, 0x20]);
-        final_key[2..].copy_from_slice(&self.seed);
-        SecretDocument::try_from(PrivateKeyInfo {
-            algorithm: ALGORITHM_ID,
-            private_key: &final_key,
-            public_key: Some(self.vk.A_bytes.0.as_slice()),
-        })
-    }
+    fn to_pkcs8_der(&self) -> pkcs8::Result<SecretDocument> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
@@ -265,68 +265,68 @@ impl DecodePrivateKey for SigningKey {
     /// accompanying public key, as defined in RFC 5958 (v1 and v2), but the call will
     /// fail if the public key doesn't match the private key's true accompanying public
     /// key.
-    fn from_pkcs8_der(bytes: &[u8]) -> pkcs8::Result<Self> {
-        let keypair = KeypairBytes::from_pkcs8_der(bytes).unwrap();
-        let sk = SigningKey::from(keypair.secret_key);
-        match keypair.public_key {
-            Some(vk2) => {
-                if sk.vk.A_bytes.0 == vk2.to_bytes() {
-                    Ok(sk)
-                } else {
-                    Err(pkcs8::Error::KeyMalformed)
-                }
-            }
-            None => Ok(sk),
-        }
-    }
+    fn from_pkcs8_der(bytes: &[u8]) -> pkcs8::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 struct SerdeHelper([u8; 32]);
 
 impl From<SerdeHelper> for SigningKey {
-    fn from(helper: SerdeHelper) -> SigningKey {
-        helper.0.into()
-    }
+    fn from(helper: SerdeHelper) -> SigningKey { unreachable!() 
+
+}
 }
 
 impl From<SigningKey> for SerdeHelper {
-    fn from(sk: SigningKey) -> Self {
-        Self(sk.into())
-    }
+    fn from(sk: SigningKey) -> Self { unreachable!() 
+
+}
 }
 
 impl SigningKey {
     /// Construct a [`SigningKey`] from a `SecretKey`
     ///
     #[inline]
-    pub fn from_bytes(secret_key: &SecretKey) -> Self {
-        (*secret_key).into()
-    }
+    pub fn from_bytes(secret_key: &SecretKey) -> Self { unreachable!() 
+
+}
 
     /// Convert this [`SigningKey`] into a `SecretKey`
     #[inline]
-    pub fn to_bytes(&self) -> SecretKey {
-        (*self).into()
-    }
+    pub fn to_bytes(&self) -> SecretKey { unreachable!() 
+
+}
 
     /// Convert this [`SigningKey`] into a `SecretKey` reference
     #[inline]
-    pub fn as_bytes(&self) -> &SecretKey {
-        &self.seed
-    }
+    pub fn as_bytes(&self) -> &SecretKey { unreachable!() 
+
+}
 
     /// Generate a new signing key.
-    pub fn new<R: RngCore + CryptoRng>(mut rng: R) -> SigningKey {
-        let mut bytes = [0u8; 32];
-        rng.fill_bytes(&mut bytes[..]);
-        bytes.into()
-    }
+    pub fn new<R: RngCore + CryptoRng>(mut rng: R) -> SigningKey { unreachable!() 
+
+
+
+}
 
     /// Get the [`VerificationKey`] for this [`SigningKey`].
-    pub fn verification_key(&self) -> VerificationKey {
-        self.into()
-    }
+    pub fn verification_key(&self) -> VerificationKey { unreachable!() 
+
+}
 
     /// Create a signature on `msg` using this key.
     #[allow(non_snake_case)]
@@ -351,24 +351,24 @@ impl SigningKey {
 
     /// Parse [`SigningKey`] from ASN.1 DER bytes.
     #[cfg(feature = "pkcs8")]
-    pub fn from_der(bytes: &[u8]) -> pkcs8::Result<Self> {
-        bytes
-            .try_into()
-            .map_err(|_| pkcs8::Error::ParametersMalformed)
-    }
+    pub fn from_der(bytes: &[u8]) -> pkcs8::Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Serialize [`SigningKey`] to an ASN.1 DER-encoded secret document. Note that this
     /// will generate a v1 (RFC 5958) DER encoding without a public key.
     #[cfg(feature = "pkcs8")]
-    pub fn to_pkcs8_der_v1(&self) -> pkcs8::Result<SecretDocument> {
-        // In RFC 8410, the octet string containing the private key is encapsulated by
-        // another octet string. Just add octet string bytes to the key when building
-        // the document.
-        let mut final_key = [0u8; 34];
-        final_key[..2].copy_from_slice(&[0x04, 0x20]);
-        final_key[2..].copy_from_slice(&self.seed);
-        SecretDocument::try_from(PrivateKeyInfo::new(ALGORITHM_ID, &final_key))
-    }
+    pub fn to_pkcs8_der_v1(&self) -> pkcs8::Result<SecretDocument> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Serialize [`SigningKey`] as a PEM-encoded PKCS#8 string. Note that this
     /// will generate a v1 (RFC 5958) PEM encoding without a public key.
@@ -376,8 +376,8 @@ impl SigningKey {
     pub fn to_pkcs8_pem_v1(
         &self,
         line_ending: LineEnding,
-    ) -> Result<Zeroizing<String>, pkcs8::Error> {
-        let doc = self.to_pkcs8_der_v1()?;
-        Ok(doc.to_pem(PrivateKeyInfo::PEM_LABEL, line_ending)?)
-    }
+    ) -> Result<Zeroizing<String>, pkcs8::Error> { unreachable!() 
+
+
+}
 }

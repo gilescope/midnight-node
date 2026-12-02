@@ -25,17 +25,17 @@ impl FoldHasher {
     /// Initializes this [`FoldHasher`] with the given per-hasher seed and
     /// [`SharedSeed`].
     #[inline]
-    pub fn with_seed(per_hasher_seed: u64, shared_seed: &SharedSeed) -> FoldHasher {
-        FoldHasher {
-            accumulator: per_hasher_seed,
-            sponge: 0,
-            sponge_len: 0,
-            fold_seed: shared_seed.seeds[0],
-            expand_seed: shared_seed.seeds[1],
-            expand_seed2: shared_seed.seeds[2],
-            expand_seed3: shared_seed.seeds[3],
-        }
-    }
+    pub fn with_seed(per_hasher_seed: u64, shared_seed: &SharedSeed) -> FoldHasher { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(always)]
     fn write_num<T: Into<u128>>(&mut self, x: T) {

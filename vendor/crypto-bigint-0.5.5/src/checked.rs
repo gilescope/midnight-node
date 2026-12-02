@@ -14,50 +14,50 @@ pub struct Checked<T>(pub CtOption<T>);
 
 impl<T> Checked<T> {
     /// Create a new checked arithmetic wrapper for the given value.
-    pub fn new(val: T) -> Self {
-        Self(CtOption::new(val, Choice::from(1)))
-    }
+    pub fn new(val: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Default for Checked<T>
 where
     T: Default,
 {
-    fn default() -> Self {
-        Self::new(T::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ConditionallySelectable> ConditionallySelectable for Checked<T> {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self(CtOption::conditional_select(&a.0, &b.0, choice))
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ConstantTimeEq> ConstantTimeEq for Checked<T> {
     #[inline]
-    fn ct_eq(&self, rhs: &Self) -> Choice {
-        self.0.ct_eq(&rhs.0)
-    }
+    fn ct_eq(&self, rhs: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<T> From<Checked<T>> for CtOption<T> {
-    fn from(checked: Checked<T>) -> CtOption<T> {
-        checked.0
-    }
+    fn from(checked: Checked<T>) -> CtOption<T> { unreachable!() 
+
+}
 }
 
 impl<T> From<CtOption<T>> for Checked<T> {
-    fn from(ct_option: CtOption<T>) -> Checked<T> {
-        Checked(ct_option)
-    }
+    fn from(ct_option: CtOption<T>) -> Checked<T> { unreachable!() 
+
+}
 }
 
 impl<T> From<Checked<T>> for Option<T> {
-    fn from(checked: Checked<T>) -> Option<T> {
-        checked.0.into()
-    }
+    fn from(checked: Checked<T>) -> Option<T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -65,11 +65,11 @@ impl<'de, T: Default + Deserialize<'de>> Deserialize<'de> for Checked<T> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let value = Option::<T>::deserialize(deserializer)?;
-        let choice = Choice::from(value.is_some() as u8);
-        Ok(Self(CtOption::new(value.unwrap_or_default(), choice)))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -77,9 +77,9 @@ impl<T: Copy + Serialize> Serialize for Checked<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        Option::<T>::from(self.0).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, feature = "serde"))]

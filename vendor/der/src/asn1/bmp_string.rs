@@ -4,7 +4,7 @@ use crate::{
     BytesOwned, DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader, Result, Tag,
     Writer, ord::OrdIsValueOrd,
 };
-use alloc::boxed::Box;
+use alloc::{boxed::Box, vec::Vec};
 use core::{fmt, str::FromStr};
 
 /// ASN.1 `BMPString` type.

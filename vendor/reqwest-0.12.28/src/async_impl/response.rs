@@ -65,9 +65,9 @@ impl Response {
 
     /// Get the `Headers` of this `Response`.
     #[inline]
-    pub fn headers(&self) -> &HeaderMap {
-        self.res.headers()
-    }
+    pub fn headers(&self) -> &HeaderMap { unreachable!() 
+
+}
 
     /// Get a mutable reference to the `Headers` of this `Response`.
     #[inline]
@@ -87,11 +87,11 @@ impl Response {
     ///   request).
     /// - The response is gzipped and automatically decoded (thus changing the
     ///   actual decoded length).
-    pub fn content_length(&self) -> Option<u64> {
-        use hyper::body::Body;
+    pub fn content_length(&self) -> Option<u64> { unreachable!() 
 
-        Body::size_hint(self.res.body()).exact()
-    }
+
+
+}
 
     /// Retrieve the cookies contained in the response.
     ///
@@ -121,9 +121,9 @@ impl Response {
 }
 
     /// Returns a reference to the associated extensions.
-    pub fn extensions(&self) -> &http::Extensions {
-        self.res.extensions()
-    }
+    pub fn extensions(&self) -> &http::Extensions { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the associated extensions.
     pub fn extensions_mut(&mut self) -> &mut http::Extensions { unreachable!() 
@@ -205,23 +205,23 @@ impl Response {
     /// ```
     #[cfg(feature = "charset")]
     #[cfg_attr(docsrs, doc(cfg(feature = "charset")))]
-    pub async fn text_with_charset(self, default_encoding: &str) -> crate::Result<String> {
-        let content_type = self
-            .headers()
-            .get(crate::header::CONTENT_TYPE)
-            .and_then(|value| value.to_str().ok())
-            .and_then(|value| value.parse::<Mime>().ok());
-        let encoding_name = content_type
-            .as_ref()
-            .and_then(|mime| mime.get_param("charset").map(|charset| charset.as_str()))
-            .unwrap_or(default_encoding);
-        let encoding = Encoding::for_label(encoding_name.as_bytes()).unwrap_or(UTF_8);
+    pub async fn text_with_charset(self, default_encoding: &str) -> crate::Result<String> { unreachable!() 
 
-        let full = self.bytes().await?;
 
-        let (text, _, _) = encoding.decode(&full);
-        Ok(text.into_owned())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Try to deserialize the response body as JSON.
     ///
@@ -266,11 +266,11 @@ impl Response {
     /// [`serde_json::from_reader`]: https://docs.serde.rs/serde_json/fn.from_reader.html
     #[cfg(feature = "json")]
     #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-    pub async fn json<T: DeserializeOwned>(self) -> crate::Result<T> {
-        let full = self.bytes().await?;
+    pub async fn json<T: DeserializeOwned>(self) -> crate::Result<T> { unreachable!() 
 
-        serde_json::from_slice(&full).map_err(crate::error::decode)
-    }
+
+
+}
 
     /// Get the full response body as `Bytes`.
     ///
@@ -380,15 +380,15 @@ impl Response {
     /// }
     /// # fn main() {}
     /// ```
-    pub fn error_for_status(self) -> crate::Result<Self> {
-        let status = self.status();
-        let reason = self.extensions().get::<hyper::ext::ReasonPhrase>().cloned();
-        if status.is_client_error() || status.is_server_error() {
-            Err(crate::error::status_code(*self.url, status, reason))
-        } else {
-            Ok(self)
-        }
-    }
+    pub fn error_for_status(self) -> crate::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Turn a reference to a response into an error if the server returned an error.
     ///

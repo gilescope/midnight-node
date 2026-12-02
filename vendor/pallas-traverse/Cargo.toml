@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "pallas-traverse"
 version = "0.33.0"
 authors = ["Santiago Carmuega <santiago@carmuega.me>"]
-build = false
 autolib = false
 description = "Utilities to traverse over multi-era block data"
 homepage = "https://github.com/txpipe/pallas"
@@ -32,13 +31,12 @@ unstable = []
 
 [lib]
 name = "pallas_traverse"
-path = "src/lib.rs"
 
 [dependencies.hex]
 version = "0.4.3"
 
 [dependencies.itertools]
-version = "0.13.0"
+version = "0.14"
 
 [dependencies.pallas-addresses]
 version = "=0.33.0"

@@ -644,9 +644,9 @@ impl Token for Group {
         lookahead::is_delimiter(cursor, Delimiter::None)
     }
 
-    fn display() -> &'static str {
-        "invisible group"
-    }
+    fn display() -> &'static str { unreachable!() 
+
+}
 }
 
 define_keywords! {

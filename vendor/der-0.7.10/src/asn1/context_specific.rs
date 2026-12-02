@@ -45,9 +45,9 @@ impl<T> ContextSpecific<T> {
     ) -> Result<Option<Self>>
     where
         T: Decode<'a>,
-    {
-        Self::decode_with(reader, tag_number, |reader| Self::decode(reader))
-    }
+    { unreachable!() 
+
+}
 
     /// Attempt to decode an `IMPLICIT` ASN.1 `CONTEXT-SPECIFIC` field with the
     /// provided [`TagNumber`].
@@ -61,22 +61,22 @@ impl<T> ContextSpecific<T> {
     ) -> Result<Option<Self>>
     where
         T: DecodeValue<'a> + Tagged,
-    {
-        Self::decode_with(reader, tag_number, |reader| {
-            let header = Header::decode(reader)?;
-            let value = T::decode_value(reader, header)?;
+    { unreachable!() 
 
-            if header.tag.is_constructed() != value.tag().is_constructed() {
-                return Err(header.tag.non_canonical_error());
-            }
 
-            Ok(Self {
-                tag_number,
-                tag_mode: TagMode::Implicit,
-                value,
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempt to decode a context-specific field with the given
     /// helper callback.
@@ -87,87 +87,87 @@ impl<T> ContextSpecific<T> {
     ) -> Result<Option<Self>>
     where
         F: FnOnce(&mut R) -> Result<Self>,
-    {
-        while let Some(octet) = reader.peek_byte() {
-            let tag = Tag::try_from(octet)?;
+    { unreachable!() 
 
-            if !tag.is_context_specific() || (tag.number() > tag_number) {
-                break;
-            } else if tag.number() == tag_number {
-                return Some(f(reader)).transpose();
-            } else {
-                AnyRef::decode(reader)?;
-            }
-        }
 
-        Ok(None)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> Choice<'a> for ContextSpecific<T>
 where
     T: Decode<'a> + Tagged,
 {
-    fn can_decode(tag: Tag) -> bool {
-        tag.is_context_specific()
-    }
+    fn can_decode(tag: Tag) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T> Decode<'a> for ContextSpecific<T>
 where
     T: Decode<'a>,
 {
-    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Self> {
-        let header = Header::decode(reader)?;
+    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Self> { unreachable!() 
 
-        match header.tag {
-            Tag::ContextSpecific {
-                number,
-                constructed: true,
-            } => Ok(Self {
-                tag_number: number,
-                tag_mode: TagMode::default(),
-                value: reader.read_nested(header.length, |reader| T::decode(reader))?,
-            }),
-            tag => Err(tag.unexpected_error(None)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> EncodeValue for ContextSpecific<T>
 where
     T: EncodeValue + Tagged,
 {
-    fn value_len(&self) -> Result<Length> {
-        match self.tag_mode {
-            TagMode::Explicit => self.value.encoded_len(),
-            TagMode::Implicit => self.value.value_len(),
-        }
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        match self.tag_mode {
-            TagMode::Explicit => self.value.encode(writer),
-            TagMode::Implicit => self.value.encode_value(writer),
-        }
-    }
+
+
+
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Tagged for ContextSpecific<T>
 where
     T: Tagged,
 {
-    fn tag(&self) -> Tag {
-        let constructed = match self.tag_mode {
-            TagMode::Explicit => true,
-            TagMode::Implicit => self.value.tag().is_constructed(),
-        };
+    fn tag(&self) -> Tag { unreachable!() 
 
-        Tag::ContextSpecific {
-            number: self.tag_number,
-            constructed,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> TryFrom<AnyRef<'a>> for ContextSpecific<T>
@@ -176,31 +176,31 @@ where
 {
     type Error = Error;
 
-    fn try_from(any: AnyRef<'a>) -> Result<ContextSpecific<T>> {
-        match any.tag() {
-            Tag::ContextSpecific {
-                number,
-                constructed: true,
-            } => Ok(Self {
-                tag_number: number,
-                tag_mode: TagMode::default(),
-                value: T::from_der(any.value())?,
-            }),
-            tag => Err(tag.unexpected_error(None)),
-        }
-    }
+    fn try_from(any: AnyRef<'a>) -> Result<ContextSpecific<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> ValueOrd for ContextSpecific<T>
 where
     T: EncodeValue + ValueOrd + Tagged,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> {
-        match self.tag_mode {
-            TagMode::Explicit => self.der_cmp(other),
-            TagMode::Implicit => self.value_cmp(other),
-        }
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Context-specific field reference.
@@ -222,35 +222,35 @@ pub struct ContextSpecificRef<'a, T> {
 
 impl<'a, T> ContextSpecificRef<'a, T> {
     /// Convert to a [`ContextSpecific`].
-    fn encoder(&self) -> ContextSpecific<EncodeValueRef<'a, T>> {
-        ContextSpecific {
-            tag_number: self.tag_number,
-            tag_mode: self.tag_mode,
-            value: EncodeValueRef(self.value),
-        }
-    }
+    fn encoder(&self) -> ContextSpecific<EncodeValueRef<'a, T>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, T> EncodeValue for ContextSpecificRef<'a, T>
 where
     T: EncodeValue + Tagged,
 {
-    fn value_len(&self) -> Result<Length> {
-        self.encoder().value_len()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        self.encoder().encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a, T> Tagged for ContextSpecificRef<'a, T>
 where
     T: Tagged,
 {
-    fn tag(&self) -> Tag {
-        self.encoder().tag()
-    }
+    fn tag(&self) -> Tag { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

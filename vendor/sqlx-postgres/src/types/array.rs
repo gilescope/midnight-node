@@ -136,9 +136,9 @@ where
     T: Encode<'q, Postgres>,
 {
     #[inline]
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        self.as_slice().encode_by_ref(buf)
-    }
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+}
 }
 
 impl<'q, T, const N: usize> Encode<'q, Postgres> for [T; N]
@@ -155,41 +155,41 @@ impl<'q, T> Encode<'q, Postgres> for &'_ [T]
 where
     T: Encode<'q, Postgres> + Type<Postgres>,
 {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        let type_info = self
-            .first()
-            .and_then(Encode::produces)
-            .unwrap_or_else(T::type_info);
+    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
 
-        buf.extend(&1_i32.to_be_bytes()); // number of dimensions
-        buf.extend(&0_i32.to_be_bytes()); // flags
 
-        // element type
-        match type_info.0 {
-            PgType::DeclareWithName(name) => buf.patch_type_by_name(&name),
-            PgType::DeclareArrayOf(array) => buf.patch_array_type(array),
 
-            ty => {
-                buf.extend(&ty.oid().0.to_be_bytes());
-            }
-        }
 
-        let array_len = i32::try_from(self.len()).map_err(|_| {
-            format!(
-                "encoded array length is too large for Postgres: {}",
-                self.len()
-            )
-        })?;
 
-        buf.extend(array_len.to_be_bytes()); // len
-        buf.extend(&1_i32.to_be_bytes()); // lower bound
 
-        for element in self.iter() {
-            buf.encode(element)?;
-        }
 
-        Ok(IsNull::No)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'r, T, const N: usize> Decode<'r, Postgres> for [T; N]

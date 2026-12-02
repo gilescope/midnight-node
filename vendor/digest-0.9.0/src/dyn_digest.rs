@@ -30,35 +30,35 @@ pub trait DynDigest {
 }
 
 impl<D: Update + FixedOutput + Reset + Clone + 'static> DynDigest for D {
-    fn update(&mut self, data: &[u8]) {
-        Update::update(self, data);
-    }
+    fn update(&mut self, data: &[u8]) { unreachable!() 
 
-    fn finalize_reset(&mut self) -> Box<[u8]> {
-        let res = self.finalize_fixed_reset().to_vec().into_boxed_slice();
-        Reset::reset(self);
-        res
-    }
+}
 
-    fn finalize(self: Box<Self>) -> Box<[u8]> {
-        self.finalize_fixed().to_vec().into_boxed_slice()
-    }
+    fn finalize_reset(&mut self) -> Box<[u8]> { unreachable!() 
 
-    fn reset(&mut self) {
-        Reset::reset(self);
-    }
 
-    fn output_size(&self) -> usize {
-        <Self as FixedOutput>::OutputSize::to_usize()
-    }
 
-    fn box_clone(&self) -> Box<dyn DynDigest> {
-        Box::new(self.clone())
-    }
+}
+
+    fn finalize(self: Box<Self>) -> Box<[u8]> { unreachable!() 
+
+}
+
+    fn reset(&mut self) { unreachable!() 
+
+}
+
+    fn output_size(&self) -> usize { unreachable!() 
+
+}
+
+    fn box_clone(&self) -> Box<dyn DynDigest> { unreachable!() 
+
+}
 }
 
 impl Clone for Box<dyn DynDigest> {
-    fn clone(&self) -> Self {
-        self.box_clone()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }

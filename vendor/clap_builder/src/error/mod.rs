@@ -199,9 +199,9 @@ impl<F: ErrorFormatter> Error<F> {
     /// If this `ContextKind` is already present, its value is replaced and the old value is returned.
     #[inline(never)]
     #[cfg(feature = "error-context")]
-    pub fn insert(&mut self, kind: ContextKind, value: ContextValue) -> Option<ContextValue> {
-        self.inner.context.insert(kind, value)
-    }
+    pub fn insert(&mut self, kind: ContextKind, value: ContextValue) -> Option<ContextValue> { unreachable!() 
+
+}
 
     /// Remove a piece of context, return the old value if any
     ///

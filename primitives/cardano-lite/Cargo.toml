@@ -1,0 +1,20 @@
+[package]
+name = "cardano-lite"
+version = "0.1.0"
+description = "The Cardano data the node reads from db-sync: Plutus data from detailed-schema JSON, and Shelley addresses."
+authors.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# 0.7: the version the code this crate replaces decoded addresses with. Decoding rules differ
+# between bech32 releases, and what counts as a valid address must not move.
+bech32 = "0.7.3"
+hex = { workspace = true }
+num-bigint = { workspace = true }
+# `arbitrary_precision`: an integer in a datum is read from the digits as written, at any size.
+serde_json = { workspace = true, features = ["arbitrary_precision", "std"] }

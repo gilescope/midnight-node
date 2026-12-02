@@ -52,32 +52,32 @@ pub trait Index: private::Sealed {
 }
 
 impl Index for usize {
-    fn index_into<'v>(&self, v: &'v Value) -> Option<&'v Value> {
-        match v {
-            Value::Array(vec) => vec.get(*self),
-            _ => None,
-        }
-    }
-    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> {
-        match v {
-            Value::Array(vec) => vec.get_mut(*self),
-            _ => None,
-        }
-    }
-    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value {
-        match v {
-            Value::Array(vec) => {
-                let len = vec.len();
-                vec.get_mut(*self).unwrap_or_else(|| {
-                    panic!(
-                        "cannot access index {} of JSON array of length {}",
-                        self, len
-                    )
-                })
-            }
-            _ => panic!("cannot access index {} of JSON {}", self, Type(v)),
-        }
-    }
+    fn index_into<'v>(&self, v: &'v Value) -> Option<&'v Value> { unreachable!() 
+
+
+
+
+}
+    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> { unreachable!() 
+
+
+
+
+}
+    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Index for str {
@@ -87,33 +87,33 @@ impl Index for str {
             _ => None,
         }
     }
-    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> {
-        match v {
-            Value::Object(map) => map.get_mut(self),
-            _ => None,
-        }
-    }
-    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value {
-        if let Value::Null = v {
-            *v = Value::Object(Map::new());
-        }
-        match v {
-            Value::Object(map) => map.entry(self.to_owned()).or_insert(Value::Null),
-            _ => panic!("cannot access key {:?} in JSON {}", self, Type(v)),
-        }
-    }
+    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> { unreachable!() 
+
+
+
+
+}
+    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Index for String {
-    fn index_into<'v>(&self, v: &'v Value) -> Option<&'v Value> {
-        self[..].index_into(v)
-    }
-    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> {
-        self[..].index_into_mut(v)
-    }
-    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value {
-        self[..].index_or_insert(v)
-    }
+    fn index_into<'v>(&self, v: &'v Value) -> Option<&'v Value> { unreachable!() 
+
+}
+    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> { unreachable!() 
+
+}
+    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value { unreachable!() 
+
+}
 }
 
 impl<T> Index for &T
@@ -123,12 +123,12 @@ where
     fn index_into<'v>(&self, v: &'v Value) -> Option<&'v Value> {
         (**self).index_into(v)
     }
-    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> {
-        (**self).index_into_mut(v)
-    }
-    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value {
-        (**self).index_or_insert(v)
-    }
+    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> { unreachable!() 
+
+}
+    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value { unreachable!() 
+
+}
 }
 
 // Prevent users from implementing the Index trait.
@@ -144,16 +144,16 @@ mod private {
 struct Type<'a>(&'a Value);
 
 impl<'a> Display for Type<'a> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match *self.0 {
-            Value::Null => formatter.write_str("null"),
-            Value::Bool(_) => formatter.write_str("boolean"),
-            Value::Number(_) => formatter.write_str("number"),
-            Value::String(_) => formatter.write_str("string"),
-            Value::Array(_) => formatter.write_str("array"),
-            Value::Object(_) => formatter.write_str("object"),
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // The usual semantics of Index is to panic on invalid indexing.
@@ -209,10 +209,10 @@ where
     /// assert_eq!(data["a"], json!(null)); // returns null for undefined values
     /// assert_eq!(data["a"]["b"], json!(null)); // does not panic
     /// ```
-    fn index(&self, index: I) -> &Value {
-        static NULL: Value = Value::Null;
-        index.index_into(self).unwrap_or(&NULL)
-    }
+    fn index(&self, index: I) -> &Value { unreachable!() 
+
+
+}
 }
 
 impl<I> ops::IndexMut<I> for Value
@@ -252,7 +252,7 @@ where
     ///
     /// println!("{}", data);
     /// ```
-    fn index_mut(&mut self, index: I) -> &mut Value {
-        index.index_or_insert(self)
-    }
+    fn index_mut(&mut self, index: I) -> &mut Value { unreachable!() 
+
+}
 }

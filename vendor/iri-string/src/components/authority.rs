@@ -27,20 +27,20 @@ impl<'a> AuthorityComponents<'a> {
 
 }
 
-    
+    /// Creates a new `AuthorityComponents` from the IRI, and return it with authority offset.
+    ///
+    /// # Precondition
+    ///
+    /// The parameter `iri` must be a valid IRI reference. If the condition is
+    /// not met, this function may panic or return a wrong result (but won't
+    /// cause undefined behavior).
+    #[cfg(feature = "alloc")]
+    #[must_use]
+    pub(crate) fn from_iri_get_offset(iri: &'a str) -> Option<(Self, usize)> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
+}
 
     /// Returns the `userinfo` part, excluding the following `@`.
     #[must_use]

@@ -27,42 +27,42 @@ where
 
     /// Compute a new lookup table from the given point.
     #[inline]
-    pub fn new(p: Point) -> Self {
-        let mut points = [p; LUT_SIZE];
+    pub fn new(p: Point) -> Self { unreachable!() 
 
-        for j in 0..(LUT_SIZE - 1) {
-            points[j + 1] = p + points[j];
-        }
 
-        Self { points }
-    }
+
+
+
+
+
+}
 
     /// Given `-8 <= x <= 8`, returns `x * p` in constant time.
     #[allow(clippy::cast_sign_loss)]
     #[inline]
-    pub fn select(&self, x: i8) -> Point {
-        debug_assert!((-8..=8).contains(&x));
+    pub fn select(&self, x: i8) -> Point { unreachable!() 
 
-        // Compute xabs = |x|
-        let xmask = x >> 7;
-        let xabs = (x + xmask) ^ xmask;
 
-        // Get an array element in constant time
-        let mut t = Point::identity();
 
-        #[allow(clippy::cast_possible_truncation)]
-        for j in 1..(LUT_SIZE + 1) {
-            let c = (xabs as u8).ct_eq(&(j as u8));
-            t.conditional_assign(&self.points[j - 1], c);
-        }
-        // Now t == |x| * p.
 
-        let neg_mask = Choice::from((xmask & 1) as u8);
-        t.conditional_assign(&-t, neg_mask);
-        // Now t == x * p.
 
-        t
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given `-8 <= x <= 8`, returns `x * p` in variable time.
     #[allow(clippy::cast_sign_loss)]

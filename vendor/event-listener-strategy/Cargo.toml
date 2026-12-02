@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60"
 name = "event-listener-strategy"
 version = "0.5.4"
 authors = ["John Nunley <dev@notgull.net>"]
-build = false
 exclude = ["/.*"]
 autolib = false
 description = "Block or poll on event_listener easily"
@@ -53,7 +52,6 @@ std = ["event-listener/std"]
 
 [lib]
 name = "event_listener_strategy"
-path = "src/lib.rs"
 
 [dependencies.event-listener]
 version = "5.0.0"

@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "frame-metadata-hash-extension"
 version = "0.17.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 autolib = false
 description = "FRAME signed extension for verifying the metadata hash"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
@@ -40,7 +39,6 @@ std = [
 
 [lib]
 name = "frame_metadata_hash_extension"
-path = "src/lib.rs"
 
 [dependencies.array-bytes]
 version = "6.2.2"

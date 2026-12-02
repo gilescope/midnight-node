@@ -63,16 +63,16 @@ impl<T: ConstBounded<i128>, const N: i128> CheckOverflowI128<T, N> {
 pub struct ConstUint<const N: u128>;
 
 impl<const N: u128> core::fmt::Debug for ConstUint<N> {
-	fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-		fmt.write_str(&alloc::format!("ConstUint<{}>", N))
-	}
+	fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const N: u128> TypedGet for ConstUint<N> {
 	type Type = u128;
-	fn get() -> u128 {
-		N
-	}
+	fn get() -> u128 { unreachable!() 
+
+}
 }
 
 /// Const getter for signed integers.
@@ -80,16 +80,16 @@ impl<const N: u128> TypedGet for ConstUint<N> {
 pub struct ConstInt<const N: i128>;
 
 impl<const N: i128> core::fmt::Debug for ConstInt<N> {
-	fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
-		fmt.write_str(&alloc::format!("ConstInt<{}>", N))
-	}
+	fn fmt(&self, fmt: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const N: i128> TypedGet for ConstInt<N> {
 	type Type = i128;
-	fn get() -> i128 {
-		N
-	}
+	fn get() -> i128 { unreachable!() 
+
+}
 }
 
 macro_rules! impl_const_int {

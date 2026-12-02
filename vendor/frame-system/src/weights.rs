@@ -87,225 +87,225 @@ pub trait WeightInfo {
 pub struct SubstrateWeight<T>(PhantomData<T>);
 impl<T: crate::Config> WeightInfo for SubstrateWeight<T> {
 	/// The range of component `b` is `[0, 3932160]`.
-	fn remark(b: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_518_000 picoseconds.
-		Weight::from_parts(1_586_000, 0)
-			// Standard Error: 122
-			.saturating_add(Weight::from_parts(10_920, 0).saturating_mul(b.into()))
-	}
+	fn remark(b: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// The range of component `b` is `[0, 3932160]`.
-	fn remark_with_event(b: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 4_558_000 picoseconds.
-		Weight::from_parts(4_725_000, 0)
-			// Standard Error: 120
-			.saturating_add(Weight::from_parts(12_386, 0).saturating_mul(b.into()))
-	}
+	fn remark_with_event(b: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: UNKNOWN KEY `0x3a686561707061676573` (r:0 w:1)
 	/// Proof: UNKNOWN KEY `0x3a686561707061676573` (r:0 w:1)
-	fn set_heap_pages() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_639_000 picoseconds.
-		Weight::from_parts(2_836_000, 0)
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn set_heap_pages() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `MultiBlockMigrations::Cursor` (r:1 w:0)
 	/// Proof: `MultiBlockMigrations::Cursor` (`max_values`: Some(1), `max_size`: Some(65550), added: 66045, mode: `MaxEncodedLen`)
 	/// Storage: UNKNOWN KEY `0x3a636f6465` (r:0 w:1)
 	/// Proof: UNKNOWN KEY `0x3a636f6465` (r:0 w:1)
-	fn set_code() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `67035`
-		// Minimum execution time: 161_314_402_000 picoseconds.
-		Weight::from_parts(164_247_810_000, 67035)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn set_code() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Skipped::Metadata` (r:0 w:0)
 	/// Proof: `Skipped::Metadata` (`max_values`: None, `max_size`: None, mode: `Measured`)
 	/// The range of component `i` is `[0, 1000]`.
-	fn set_storage(i: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_518_000 picoseconds.
-		Weight::from_parts(1_565_000, 0)
-			// Standard Error: 2_255
-			.saturating_add(Weight::from_parts(733_648, 0).saturating_mul(i.into()))
-			.saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(i.into())))
-	}
+	fn set_storage(i: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Skipped::Metadata` (r:0 w:0)
 	/// Proof: `Skipped::Metadata` (`max_values`: None, `max_size`: None, mode: `Measured`)
 	/// The range of component `i` is `[0, 1000]`.
-	fn kill_storage(i: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_583_000 picoseconds.
-		Weight::from_parts(1_624_000, 0)
-			// Standard Error: 1_360
-			.saturating_add(Weight::from_parts(566_903, 0).saturating_mul(i.into()))
-			.saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(i.into())))
-	}
+	fn kill_storage(i: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Skipped::Metadata` (r:0 w:0)
 	/// Proof: `Skipped::Metadata` (`max_values`: None, `max_size`: None, mode: `Measured`)
 	/// The range of component `p` is `[0, 1000]`.
-	fn kill_prefix(p: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `12 + p * (69 ±0)`
-		//  Estimated: `0 + p * (70 ±0)`
-		// Minimum execution time: 2_884_000 picoseconds.
-		Weight::from_parts(2_964_000, 0)
-			// Standard Error: 1_896
-			.saturating_add(Weight::from_parts(1_340_742, 0).saturating_mul(p.into()))
-			.saturating_add(T::DbWeight::get().reads((1_u64).saturating_mul(p.into())))
-			.saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(p.into())))
-			.saturating_add(Weight::from_parts(0, 70).saturating_mul(p.into()))
-	}
+	fn kill_prefix(p: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `System::AuthorizedUpgrade` (r:0 w:1)
 	/// Proof: `System::AuthorizedUpgrade` (`max_values`: Some(1), `max_size`: Some(33), added: 528, mode: `MaxEncodedLen`)
-	fn authorize_upgrade() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 12_466_000 picoseconds.
-		Weight::from_parts(15_570_000, 0)
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn authorize_upgrade() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `System::AuthorizedUpgrade` (r:1 w:1)
 	/// Proof: `System::AuthorizedUpgrade` (`max_values`: Some(1), `max_size`: Some(33), added: 528, mode: `MaxEncodedLen`)
 	/// Storage: `MultiBlockMigrations::Cursor` (r:1 w:0)
 	/// Proof: `MultiBlockMigrations::Cursor` (`max_values`: Some(1), `max_size`: Some(65550), added: 66045, mode: `MaxEncodedLen`)
 	/// Storage: UNKNOWN KEY `0x3a636f6465` (r:0 w:1)
 	/// Proof: UNKNOWN KEY `0x3a636f6465` (r:0 w:1)
-	fn apply_authorized_upgrade() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `21`
-		//  Estimated: `67035`
-		// Minimum execution time: 163_673_542_000 picoseconds.
-		Weight::from_parts(166_858_158_000, 67035)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(2_u64))
-	}
+	fn apply_authorized_upgrade() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // For backwards compatibility and tests.
 impl WeightInfo for () {
 	/// The range of component `b` is `[0, 3932160]`.
-	fn remark(b: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_518_000 picoseconds.
-		Weight::from_parts(1_586_000, 0)
-			// Standard Error: 122
-			.saturating_add(Weight::from_parts(10_920, 0).saturating_mul(b.into()))
-	}
+	fn remark(b: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// The range of component `b` is `[0, 3932160]`.
-	fn remark_with_event(b: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 4_558_000 picoseconds.
-		Weight::from_parts(4_725_000, 0)
-			// Standard Error: 120
-			.saturating_add(Weight::from_parts(12_386, 0).saturating_mul(b.into()))
-	}
+	fn remark_with_event(b: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: UNKNOWN KEY `0x3a686561707061676573` (r:0 w:1)
 	/// Proof: UNKNOWN KEY `0x3a686561707061676573` (r:0 w:1)
-	fn set_heap_pages() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_639_000 picoseconds.
-		Weight::from_parts(2_836_000, 0)
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn set_heap_pages() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `MultiBlockMigrations::Cursor` (r:1 w:0)
 	/// Proof: `MultiBlockMigrations::Cursor` (`max_values`: Some(1), `max_size`: Some(65550), added: 66045, mode: `MaxEncodedLen`)
 	/// Storage: UNKNOWN KEY `0x3a636f6465` (r:0 w:1)
 	/// Proof: UNKNOWN KEY `0x3a636f6465` (r:0 w:1)
-	fn set_code() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `67035`
-		// Minimum execution time: 161_314_402_000 picoseconds.
-		Weight::from_parts(164_247_810_000, 67035)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn set_code() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Skipped::Metadata` (r:0 w:0)
 	/// Proof: `Skipped::Metadata` (`max_values`: None, `max_size`: None, mode: `Measured`)
 	/// The range of component `i` is `[0, 1000]`.
-	fn set_storage(i: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_518_000 picoseconds.
-		Weight::from_parts(1_565_000, 0)
-			// Standard Error: 2_255
-			.saturating_add(Weight::from_parts(733_648, 0).saturating_mul(i.into()))
-			.saturating_add(RocksDbWeight::get().writes((1_u64).saturating_mul(i.into())))
-	}
+	fn set_storage(i: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Skipped::Metadata` (r:0 w:0)
 	/// Proof: `Skipped::Metadata` (`max_values`: None, `max_size`: None, mode: `Measured`)
 	/// The range of component `i` is `[0, 1000]`.
-	fn kill_storage(i: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_583_000 picoseconds.
-		Weight::from_parts(1_624_000, 0)
-			// Standard Error: 1_360
-			.saturating_add(Weight::from_parts(566_903, 0).saturating_mul(i.into()))
-			.saturating_add(RocksDbWeight::get().writes((1_u64).saturating_mul(i.into())))
-	}
+	fn kill_storage(i: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Skipped::Metadata` (r:0 w:0)
 	/// Proof: `Skipped::Metadata` (`max_values`: None, `max_size`: None, mode: `Measured`)
 	/// The range of component `p` is `[0, 1000]`.
-	fn kill_prefix(p: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `12 + p * (69 ±0)`
-		//  Estimated: `0 + p * (70 ±0)`
-		// Minimum execution time: 2_884_000 picoseconds.
-		Weight::from_parts(2_964_000, 0)
-			// Standard Error: 1_896
-			.saturating_add(Weight::from_parts(1_340_742, 0).saturating_mul(p.into()))
-			.saturating_add(RocksDbWeight::get().reads((1_u64).saturating_mul(p.into())))
-			.saturating_add(RocksDbWeight::get().writes((1_u64).saturating_mul(p.into())))
-			.saturating_add(Weight::from_parts(0, 70).saturating_mul(p.into()))
-	}
+	fn kill_prefix(p: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `System::AuthorizedUpgrade` (r:0 w:1)
 	/// Proof: `System::AuthorizedUpgrade` (`max_values`: Some(1), `max_size`: Some(33), added: 528, mode: `MaxEncodedLen`)
-	fn authorize_upgrade() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 12_466_000 picoseconds.
-		Weight::from_parts(15_570_000, 0)
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn authorize_upgrade() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `System::AuthorizedUpgrade` (r:1 w:1)
 	/// Proof: `System::AuthorizedUpgrade` (`max_values`: Some(1), `max_size`: Some(33), added: 528, mode: `MaxEncodedLen`)
 	/// Storage: `MultiBlockMigrations::Cursor` (r:1 w:0)
 	/// Proof: `MultiBlockMigrations::Cursor` (`max_values`: Some(1), `max_size`: Some(65550), added: 66045, mode: `MaxEncodedLen`)
 	/// Storage: UNKNOWN KEY `0x3a636f6465` (r:0 w:1)
 	/// Proof: UNKNOWN KEY `0x3a636f6465` (r:0 w:1)
-	fn apply_authorized_upgrade() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `21`
-		//  Estimated: `67035`
-		// Minimum execution time: 163_673_542_000 picoseconds.
-		Weight::from_parts(166_858_158_000, 67035)
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(2_u64))
-	}
+	fn apply_authorized_upgrade() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 }

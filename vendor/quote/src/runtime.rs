@@ -127,9 +127,9 @@ pub mod ext {
     impl<'q, T: RepAsIteratorExt<'q> + ?Sized> RepAsIteratorExt<'q> for &mut T {
         type Iter = T::Iter;
 
-        fn quote_into_iter(&'q self) -> (Self::Iter, HasIterator<true>) {
-            <T as RepAsIteratorExt>::quote_into_iter(*self)
-        }
+        fn quote_into_iter(&'q self) -> (Self::Iter, HasIterator<true>) { unreachable!() 
+
+}
     }
 
     impl<'q, T: 'q> RepAsIteratorExt<'q> for [T] {
@@ -192,9 +192,9 @@ impl<T> RepInterp<T> {
 impl<T: Iterator> Iterator for RepInterp<T> {
     type Item = T::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T: ToTokens> ToTokens for RepInterp<T> {
@@ -236,9 +236,9 @@ mod get_span {
 
     impl<T> GetSpanBase<T> {
         #[allow(clippy::unused_self)]
-        pub fn __into_span(&self) -> T {
-            unreachable!()
-        }
+        pub fn __into_span(&self) -> T { unreachable!() 
+
+}
     }
 
     impl<T> Deref for GetSpan<T> {
@@ -254,9 +254,9 @@ mod get_span {
         type Target = GetSpanBase<T>;
 
         #[inline]
-        fn deref(&self) -> &Self::Target {
-            &self.0
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 }
 
@@ -482,25 +482,25 @@ impl<T: IdentFragment> fmt::Display for IdentFragmentAdapter<T> {
 }
 
 impl<T: IdentFragment + fmt::Octal> fmt::Octal for IdentFragmentAdapter<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Octal::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: IdentFragment + fmt::LowerHex> fmt::LowerHex for IdentFragmentAdapter<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::LowerHex::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: IdentFragment + fmt::UpperHex> fmt::UpperHex for IdentFragmentAdapter<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::UpperHex::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: IdentFragment + fmt::Binary> fmt::Binary for IdentFragmentAdapter<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Binary::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

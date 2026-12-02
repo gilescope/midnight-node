@@ -93,18 +93,18 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[1, 99]`.
-	fn add_member(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 8_764_000 picoseconds.
-		Weight::from_parts(9_308_742, 4687)
-			// Standard Error: 488
-			.saturating_add(Weight::from_parts(26_797, 0).saturating_mul(m.into()))
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(3_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn add_member(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:1)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Proposals` (r:1 w:0)
@@ -116,18 +116,18 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[2, 100]`.
-	fn remove_member(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `73 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 12_017_000 picoseconds.
-		Weight::from_parts(12_554_406, 4687)
-			// Standard Error: 245
-			.saturating_add(Weight::from_parts(24_524, 0).saturating_mul(m.into()))
-			.saturating_add(T::DbWeight::get().reads(3_u64))
-			.saturating_add(T::DbWeight::get().writes(3_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn remove_member(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:1)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Proposals` (r:1 w:0)
@@ -139,18 +139,18 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[2, 100]`.
-	fn swap_member(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `73 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 12_318_000 picoseconds.
-		Weight::from_parts(12_625_174, 4687)
-			// Standard Error: 464
-			.saturating_add(Weight::from_parts(39_371, 0).saturating_mul(m.into()))
-			.saturating_add(T::DbWeight::get().reads(3_u64))
-			.saturating_add(T::DbWeight::get().writes(3_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn swap_member(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:1)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Proposals` (r:1 w:0)
@@ -162,18 +162,18 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[1, 100]`.
-	fn reset_members(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `73 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 11_503_000 picoseconds.
-		Weight::from_parts(12_733_911, 4687)
-			// Standard Error: 563
-			.saturating_add(Weight::from_parts(107_985, 0).saturating_mul(m.into()))
-			.saturating_add(T::DbWeight::get().reads(3_u64))
-			.saturating_add(T::DbWeight::get().writes(3_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn reset_members(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:1)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Proposals` (r:1 w:0)
@@ -185,18 +185,18 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[1, 100]`.
-	fn change_key(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `73 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 12_367_000 picoseconds.
-		Weight::from_parts(12_884_989, 4687)
-			// Standard Error: 768
-			.saturating_add(Weight::from_parts(43_064, 0).saturating_mul(m.into()))
-			.saturating_add(T::DbWeight::get().reads(3_u64))
-			.saturating_add(T::DbWeight::get().writes(4_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn change_key(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:0)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalMembership::Prime` (r:0 w:1)
@@ -204,30 +204,30 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[1, 100]`.
-	fn set_prime(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0 + m * (32 ±0)`
-		//  Estimated: `4687 + m * (32 ±0)`
-		// Minimum execution time: 4_060_000 picoseconds.
-		Weight::from_parts(4_409_075, 4687)
-			// Standard Error: 136
-			.saturating_add(Weight::from_parts(13_153, 0).saturating_mul(m.into()))
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(2_u64))
-			.saturating_add(Weight::from_parts(0, 32).saturating_mul(m.into()))
-	}
+	fn set_prime(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Prime` (r:0 w:1)
 	/// Proof: `TechnicalMembership::Prime` (`max_values`: Some(1), `max_size`: Some(32), added: 527, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
-	fn clear_prime() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_843_000 picoseconds.
-		Weight::from_parts(1_972_000, 0)
-			.saturating_add(T::DbWeight::get().writes(2_u64))
-	}
+	fn clear_prime() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // For backwards compatibility and tests.
@@ -241,18 +241,18 @@ impl WeightInfo for () {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[1, 99]`.
-	fn add_member(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 8_764_000 picoseconds.
-		Weight::from_parts(9_308_742, 4687)
-			// Standard Error: 488
-			.saturating_add(Weight::from_parts(26_797, 0).saturating_mul(m.into()))
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(3_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn add_member(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:1)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Proposals` (r:1 w:0)
@@ -264,18 +264,18 @@ impl WeightInfo for () {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[2, 100]`.
-	fn remove_member(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `73 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 12_017_000 picoseconds.
-		Weight::from_parts(12_554_406, 4687)
-			// Standard Error: 245
-			.saturating_add(Weight::from_parts(24_524, 0).saturating_mul(m.into()))
-			.saturating_add(RocksDbWeight::get().reads(3_u64))
-			.saturating_add(RocksDbWeight::get().writes(3_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn remove_member(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:1)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Proposals` (r:1 w:0)
@@ -287,18 +287,18 @@ impl WeightInfo for () {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[2, 100]`.
-	fn swap_member(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `73 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 12_318_000 picoseconds.
-		Weight::from_parts(12_625_174, 4687)
-			// Standard Error: 464
-			.saturating_add(Weight::from_parts(39_371, 0).saturating_mul(m.into()))
-			.saturating_add(RocksDbWeight::get().reads(3_u64))
-			.saturating_add(RocksDbWeight::get().writes(3_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn swap_member(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:1)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Proposals` (r:1 w:0)
@@ -310,18 +310,18 @@ impl WeightInfo for () {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[1, 100]`.
-	fn reset_members(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `73 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 11_503_000 picoseconds.
-		Weight::from_parts(12_733_911, 4687)
-			// Standard Error: 563
-			.saturating_add(Weight::from_parts(107_985, 0).saturating_mul(m.into()))
-			.saturating_add(RocksDbWeight::get().reads(3_u64))
-			.saturating_add(RocksDbWeight::get().writes(3_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn reset_members(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:1)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Proposals` (r:1 w:0)
@@ -333,18 +333,18 @@ impl WeightInfo for () {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[1, 100]`.
-	fn change_key(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `73 + m * (64 ±0)`
-		//  Estimated: `4687 + m * (64 ±0)`
-		// Minimum execution time: 12_367_000 picoseconds.
-		Weight::from_parts(12_884_989, 4687)
-			// Standard Error: 768
-			.saturating_add(Weight::from_parts(43_064, 0).saturating_mul(m.into()))
-			.saturating_add(RocksDbWeight::get().reads(3_u64))
-			.saturating_add(RocksDbWeight::get().writes(4_u64))
-			.saturating_add(Weight::from_parts(0, 64).saturating_mul(m.into()))
-	}
+	fn change_key(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Members` (r:1 w:0)
 	/// Proof: `TechnicalMembership::Members` (`max_values`: Some(1), `max_size`: Some(3202), added: 3697, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalMembership::Prime` (r:0 w:1)
@@ -352,28 +352,28 @@ impl WeightInfo for () {
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
 	/// The range of component `m` is `[1, 100]`.
-	fn set_prime(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0 + m * (32 ±0)`
-		//  Estimated: `4687 + m * (32 ±0)`
-		// Minimum execution time: 4_060_000 picoseconds.
-		Weight::from_parts(4_409_075, 4687)
-			// Standard Error: 136
-			.saturating_add(Weight::from_parts(13_153, 0).saturating_mul(m.into()))
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(2_u64))
-			.saturating_add(Weight::from_parts(0, 32).saturating_mul(m.into()))
-	}
+	fn set_prime(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `TechnicalMembership::Prime` (r:0 w:1)
 	/// Proof: `TechnicalMembership::Prime` (`max_values`: Some(1), `max_size`: Some(32), added: 527, mode: `MaxEncodedLen`)
 	/// Storage: `TechnicalCommittee::Prime` (r:0 w:1)
 	/// Proof: `TechnicalCommittee::Prime` (`max_values`: Some(1), `max_size`: None, mode: `Measured`)
-	fn clear_prime() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 1_843_000 picoseconds.
-		Weight::from_parts(1_972_000, 0)
-			.saturating_add(RocksDbWeight::get().writes(2_u64))
-	}
+	fn clear_prime() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 }

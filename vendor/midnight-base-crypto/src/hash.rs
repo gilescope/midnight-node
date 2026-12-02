@@ -72,9 +72,9 @@ serialize::randomised_serialization_test!(HashOutput);
 pub const BLANK_HASH: HashOutput = HashOutput([0u8; PERSISTENT_HASH_BYTES]);
 
 impl rand::distributions::Distribution<HashOutput> for rand::distributions::Standard {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> HashOutput {
-        HashOutput(rng.r#gen())
-    }
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> HashOutput { unreachable!() 
+
+}
 }
 
 impl Debug for HashOutput {

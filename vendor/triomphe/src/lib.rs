@@ -60,13 +60,13 @@ use std::process::abort;
 // `no_std`-compatible abort by forcing a panic while already panicking.
 #[cfg(not(feature = "std"))]
 #[cold]
-fn abort() -> ! {
-    struct PanicOnDrop;
-    impl Drop for PanicOnDrop {
-        fn drop(&mut self) {
-            panic!()
-        }
-    }
-    let _double_panicer = PanicOnDrop;
-    panic!();
+fn abort() -> ! { unreachable!() 
+
+
+
+
+
+
+
+
 }

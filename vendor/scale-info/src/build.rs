@@ -207,19 +207,19 @@ impl<S> TypeBuilder<PortableForm, S> {
     pub fn docs_portable<I>(mut self, docs: I) -> Self
     where
         I: IntoIterator<Item = <PortableForm as Form>::String>,
-    {
-        self.docs = docs.into_iter().collect();
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<S> TypeBuilder<MetaForm, S> {
     #[cfg(feature = "docs")]
     /// Set the type documentation
-    pub fn docs(mut self, docs: &[&'static str]) -> Self {
-        self.docs = docs.to_vec();
-        self
-    }
+    pub fn docs(mut self, docs: &[&'static str]) -> Self { unreachable!() 
+
+
+}
 
     #[cfg(not(feature = "docs"))]
     #[inline]
@@ -324,10 +324,10 @@ impl FieldsBuilder<MetaForm, UnnamedFields> {
 }
 
 impl<T> FieldsBuilder<PortableForm, T> {
-    fn push_field(mut self, field: Field<PortableForm>) -> Self {
-        self.fields.push(field);
-        self
-    }
+    fn push_field(mut self, field: Field<PortableForm>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl FieldsBuilder<PortableForm, NamedFields> {
@@ -338,10 +338,10 @@ impl FieldsBuilder<PortableForm, NamedFields> {
             FieldBuilder<PortableForm, field_state::NameNotAssigned, field_state::TypeNotAssigned>,
         )
             -> FieldBuilder<PortableForm, field_state::NameAssigned, field_state::TypeAssigned>,
-    {
-        let builder = builder(FieldBuilder::new());
-        self.push_field(builder.finalize())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl FieldsBuilder<PortableForm, UnnamedFields> {
@@ -355,10 +355,10 @@ impl FieldsBuilder<PortableForm, UnnamedFields> {
             field_state::NameNotAssigned,
             field_state::TypeAssigned,
         >,
-    {
-        let builder = builder(FieldBuilder::new());
-        self.push_field(builder.finalize())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Type states for building a field.
@@ -454,15 +454,15 @@ impl<N> FieldBuilder<PortableForm, N, field_state::TypeNotAssigned> {
     pub fn ty<T>(self, ty: T) -> FieldBuilder<PortableForm, N, field_state::TypeAssigned>
     where
         T: Into<<PortableForm as Form>::Type>,
-    {
-        FieldBuilder {
-            name: self.name,
-            ty: Some(ty.into()),
-            type_name: self.type_name,
-            docs: self.docs,
-            marker: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<F: Form, N, T> FieldBuilder<F, N, T> {
@@ -484,24 +484,24 @@ impl<N, T> FieldBuilder<PortableForm, N, T> {
     pub fn docs_portable<I>(mut self, docs: I) -> Self
     where
         I: IntoIterator<Item = <PortableForm as Form>::String>,
-    {
-        self.docs = docs.into_iter().collect();
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<N, T> FieldBuilder<MetaForm, N, T> {
     #[cfg(feature = "docs")]
     /// Initialize the documentation of a field (optional).
-    pub fn docs(self, docs: &'static [&'static str]) -> Self {
-        FieldBuilder {
-            name: self.name,
-            ty: self.ty,
-            type_name: self.type_name,
-            docs: docs.to_vec(),
-            marker: PhantomData,
-        }
-    }
+    pub fn docs(self, docs: &'static [&'static str]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "docs"))]
     #[inline]
@@ -561,11 +561,11 @@ impl<F: Form> Variants<F> {
     }
 
     /// Add a unit variant (without fields).
-    pub fn variant_unit(mut self, name: F::String, index: u8) -> Self {
-        let builder = VariantBuilder::new(name).index(index);
-        self.variants.push(builder.finalize());
-        self
-    }
+    pub fn variant_unit(mut self, name: F::String, index: u8) -> Self { unreachable!() 
+
+
+
+}
 
     /// Construct a new [`TypeDefVariant`] from the initialized builder variants.
     pub fn finalize(self) -> TypeDefVariant<F> {
@@ -620,10 +620,10 @@ impl<F: Form> VariantBuilder<F, variant_state::IndexNotAssigned> {
 
 impl<F: Form, S> VariantBuilder<F, S> {
     /// Set the variant's discriminant.
-    pub fn discriminant(mut self, discriminant: u64) -> Self {
-        self.discriminant = Some(discriminant);
-        self
-    }
+    pub fn discriminant(mut self, discriminant: u64) -> Self { unreachable!() 
+
+
+}
 
     /// Initialize the variant's fields.
     pub fn fields<T>(mut self, fields_builder: FieldsBuilder<F, T>) -> Self {
@@ -638,19 +638,19 @@ impl<S> VariantBuilder<PortableForm, S> {
     pub fn docs_portable<I>(mut self, docs: I) -> Self
     where
         I: IntoIterator<Item = <PortableForm as Form>::String>,
-    {
-        self.docs = docs.into_iter().collect();
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<S> VariantBuilder<MetaForm, S> {
     #[cfg(feature = "docs")]
     /// Initialize the variant's documentation.
-    pub fn docs(mut self, docs: &[&'static str]) -> Self {
-        self.docs = docs.to_vec();
-        self
-    }
+    pub fn docs(mut self, docs: &[&'static str]) -> Self { unreachable!() 
+
+
+}
 
     #[cfg(not(feature = "docs"))]
     #[inline]

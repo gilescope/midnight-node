@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "bollard"
 version = "0.21.1"
 authors = ["Bollard contributors"]
-build = false
 autolib = false
 description = "An asynchronous Docker daemon API"
 homepage = "https://github.com/fussybeaver/bollard"
@@ -126,7 +125,6 @@ websocket = ["tokio-tungstenite"]
 
 [lib]
 name = "bollard"
-path = "src/lib.rs"
 
 [dependencies.async-stream]
 version = "0.3.5"

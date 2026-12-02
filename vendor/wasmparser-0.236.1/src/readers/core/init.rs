@@ -37,27 +37,27 @@ impl<'a> ConstExpr<'a> {
 }
 
     /// Gets a binary reader for the initialization expression.
-    pub fn get_binary_reader(&self) -> BinaryReader<'a> {
-        self.reader.clone()
-    }
+    pub fn get_binary_reader(&self) -> BinaryReader<'a> { unreachable!() 
+
+}
 
     /// Gets an operators parser for the initialization expression.
-    pub fn get_operators_reader(&self) -> OperatorsReader<'a> {
-        OperatorsReader::new(self.get_binary_reader())
-    }
+    pub fn get_operators_reader(&self) -> OperatorsReader<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> FromReader<'a> for ConstExpr<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        // FIXME(#188) ideally shouldn't need to skip here
-        let reader = reader.skip(|reader| {
-            let mut ops = OperatorsReader::new(reader.clone());
-            ops.skip_const_expr()?;
-            *reader = ops.get_binary_reader();
-            Ok(())
-        })?;
-        Ok(ConstExpr { reader })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for ConstExpr<'_> {

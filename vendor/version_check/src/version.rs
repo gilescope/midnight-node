@@ -101,12 +101,12 @@ impl Version {
     /// assert_eq!(Version::parse("1.35.1").unwrap().to_mmp(), (1, 35, 1));
     /// assert_eq!(Version::parse("1.13.2").unwrap().to_mmp(), (1, 13, 2));
     /// ```
-    pub fn to_mmp(&self) -> (u16, u16, u16) {
-        let major = self.0 >> 32;
-        let minor = self.0 >> 16;
-        let patch = self.0;
-        (major as u16, minor as u16, patch as u16)
-    }
+    pub fn to_mmp(&self) -> (u16, u16, u16) { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if `self` is greater than or equal to `version`.
     ///
@@ -181,25 +181,25 @@ impl Version {
     /// assert!(!version.exactly("1.35.1"));
     /// assert!(!version.exactly("1.13.2"));
     /// ```
-    pub fn exactly(&self, version: &str) -> bool {
-        Version::parse(version)
-            .map(|version| self == &version)
-            .unwrap_or(false)
-    }
+    pub fn exactly(&self, version: &str) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for Version {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let (major, minor, patch) = self.to_mmp();
-        write!(f, "{}.{}.{}", major, minor, patch)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl fmt::Debug for Version {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        // We don't use `debug_*` because it's not available in `1.0.0`.
-        write!(f, "Version({:?}, {:?})", self.0, self.to_mmp())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

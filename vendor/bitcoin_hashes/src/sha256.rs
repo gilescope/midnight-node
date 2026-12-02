@@ -40,14 +40,14 @@ fn from_engine(mut e: HashEngine) -> Hash {
 }
 
 #[cfg(hashes_fuzz)]
-fn from_engine(e: HashEngine) -> Hash {
-    let mut hash = e.midstate().to_byte_array();
-    if hash == [0; 32] {
-        // Assume sha256 is secure and never generate 0-hashes (which represent invalid
-        // secp256k1 secret keys, causing downstream application breakage).
-        hash[0] = 1;
-    }
-    Hash(hash)
+fn from_engine(e: HashEngine) -> Hash { unreachable!() 
+
+
+
+
+
+
+
 }
 
 const BLOCK_SIZE: usize = 64;
@@ -86,11 +86,11 @@ impl crate::HashEngine for HashEngine {
     }
 
     #[cfg(hashes_fuzz)]
-    fn midstate(&self) -> Midstate {
-        let mut ret = [0; 32];
-        ret.copy_from_slice(&self.buffer[..32]);
-        Midstate(ret)
-    }
+    fn midstate(&self) -> Midstate { unreachable!() 
+
+
+
+}
 
     const BLOCK_SIZE: usize = 64;
 
@@ -101,9 +101,9 @@ impl crate::HashEngine for HashEngine {
 
 impl Hash {
     /// Iterate the sha256 algorithm to turn a sha256 hash into a sha256d hash
-    pub fn hash_again(&self) -> sha256d::Hash {
-        crate::Hash::from_byte_array(<Self as crate::Hash>::hash(&self.0).0)
-    }
+    pub fn hash_again(&self) -> sha256d::Hash { unreachable!() 
+
+}
 
     /// Computes hash from `bytes` in `const` context.
     ///
@@ -144,15 +144,15 @@ impl Midstate {
     pub const fn from_byte_array(inner: [u8; 32]) -> Self { Midstate(inner) }
 
     /// Copies a byte slice into the [`Midstate`] object.
-    pub fn from_slice(sl: &[u8]) -> Result<Midstate, FromSliceError> {
-        if sl.len() != Self::LEN {
-            Err(FromSliceError { expected: Self::LEN, got: sl.len() })
-        } else {
-            let mut ret = [0; 32];
-            ret.copy_from_slice(sl);
-            Ok(Midstate(ret))
-        }
-    }
+    pub fn from_slice(sl: &[u8]) -> Result<Midstate, FromSliceError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Unwraps the [`Midstate`] and returns the underlying byte array.
     pub fn to_byte_array(self) -> [u8; 32] { self.0 }
@@ -178,12 +178,12 @@ impl Midstate {
 impl hex::FromHex for Midstate {
     type Error = hex::HexToArrayError;
 
-    fn from_hex(s: &str) -> Result<Self, Self::Error> {
-        // DISPLAY_BACKWARD is true
-        let mut bytes = <[u8; 32]>::from_hex(s)?;
-        bytes.reverse();
-        Ok(Midstate(bytes))
-    }
+    fn from_hex(s: &str) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 #[allow(non_snake_case)]
@@ -430,16 +430,16 @@ impl HashEngine {
     /// # Panics
     ///
     /// If `length` is not a multiple of the block size.
-    pub fn from_midstate(midstate: Midstate, length: usize) -> HashEngine {
-        assert!(length % BLOCK_SIZE == 0, "length is no multiple of the block size");
+    pub fn from_midstate(midstate: Midstate, length: usize) -> HashEngine { unreachable!() 
 
-        let mut ret = [0; 8];
-        for (ret_val, midstate_bytes) in ret.iter_mut().zip(midstate[..].chunks_exact(4)) {
-            *ret_val = u32::from_be_bytes(midstate_bytes.try_into().expect("4 byte slice"));
-        }
 
-        HashEngine { buffer: [0; BLOCK_SIZE], h: ret, length }
-    }
+
+
+
+
+
+
+}
 
     fn process_block(&mut self) {
         #[cfg(all(feature = "std", any(target_arch = "x86", target_arch = "x86_64")))]

@@ -79,19 +79,19 @@ impl<T: ?Sized + RefUnwindSafe> UnwindSafe for Arc<T> {}
 impl<T> Arc<T> {
     /// Construct an `Arc<T>`
     #[inline]
-    pub fn new(data: T) -> Self {
-        let ptr = Box::into_raw(Box::new(ArcInner {
-            count: atomic::AtomicUsize::new(1),
-            data,
-        }));
+    pub fn new(data: T) -> Self { unreachable!() 
 
-        unsafe {
-            Arc {
-                p: ptr::NonNull::new_unchecked(ptr),
-                phantom: PhantomData,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Temporarily converts |self| into a bonafide OffsetArc and exposes it to the
     /// provided callback. The refcount is not modified.
@@ -270,13 +270,13 @@ impl<T: ?Sized> Arc<T> {
     ///
     /// Same as into_raw except `self` isn't consumed.
     #[inline]
-    pub fn as_ptr(&self) -> *const T {
-        // SAFETY: This cannot go through a reference to `data`, because this method
-        // is used to implement `into_raw`. To reconstruct the full `Arc` from this
-        // pointer, it needs to maintain its full provenance, and not be reduced to
-        // just the contained `T`.
-        unsafe { ptr::addr_of_mut!((*self.ptr()).data) }
-    }
+    pub fn as_ptr(&self) -> *const T { unreachable!() 
+
+
+
+
+
+}
 
     /// Produce a pointer to the data that can be converted back
     /// to an Arc. This is basically an `&Arc<T>`, without the extra indirection.
@@ -307,48 +307,48 @@ impl<T: ?Sized> Arc<T> {
 }
 
     #[inline]
-    pub(super) fn into_raw_inner(this: Self) -> *mut ArcInner<T> {
-        let this = ManuallyDrop::new(this);
-        this.ptr()
-    }
+    pub(super) fn into_raw_inner(this: Self) -> *mut ArcInner<T> { unreachable!() 
+
+
+}
 
     /// Construct an `Arc` from an allocated `ArcInner`.
     /// # Safety
     /// The `ptr` must point to a valid instance, allocated by an `Arc`. The reference could will
     /// not be modified.
-    pub(super) unsafe fn from_raw_inner(ptr: *mut ArcInner<T>) -> Self {
-        Arc {
-            p: ptr::NonNull::new_unchecked(ptr),
-            phantom: PhantomData,
-        }
-    }
+    pub(super) unsafe fn from_raw_inner(ptr: *mut ArcInner<T>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub(super) fn inner(&self) -> &ArcInner<T> {
-        // This unsafety is ok because while this arc is alive we're guaranteed
-        // that the inner pointer is valid. Furthermore, we know that the
-        // `ArcInner` structure itself is `Sync` because the inner data is
-        // `Sync` as well, so we're ok loaning out an immutable pointer to these
-        // contents.
-        unsafe { &*self.ptr() }
-    }
+    pub(super) fn inner(&self) -> &ArcInner<T> { unreachable!() 
+
+
+
+
+
+
+}
 
     // Non-inlined part of `drop`. Just invokes the destructor.
     #[inline(never)]
-    unsafe fn drop_slow(&mut self) {
-        let _ = Box::from_raw(self.ptr());
-    }
+    unsafe fn drop_slow(&mut self) { unreachable!() 
+
+}
 
     /// Returns `true` if the two `Arc`s point to the same allocation in a vein similar to
     /// [`ptr::eq`]. This function ignores the metadata of  `dyn Trait` pointers.
     #[inline]
-    pub fn ptr_eq(this: &Self, other: &Self) -> bool {
-        ptr::addr_eq(this.ptr(), other.ptr())
-    }
+    pub fn ptr_eq(this: &Self, other: &Self) -> bool { unreachable!() 
 
-    pub(crate) fn ptr(&self) -> *mut ArcInner<T> {
-        self.p.as_ptr()
-    }
+}
+
+    pub(crate) fn ptr(&self) -> *mut ArcInner<T> { unreachable!() 
+
+}
 
     /// Allocates an `ArcInner<T>` with sufficient space for
     /// a possibly-unsized inner value where the value has the layout provided.
@@ -367,19 +367,19 @@ impl<T: ?Sized> Arc<T> {
     pub(super) unsafe fn allocate_for_layout(
         value_layout: Layout,
         mem_to_arcinner: impl FnOnce(*mut u8) -> *mut ArcInner<T>,
-    ) -> NonNull<ArcInner<T>> {
-        let layout = Layout::new::<ArcInner<()>>()
-            .extend(value_layout)
-            .unwrap()
-            .0
-            .pad_to_align();
+    ) -> NonNull<ArcInner<T>> { unreachable!() 
 
-        // Safety: we propagate safety requirements to the caller
-        unsafe {
-            Arc::try_allocate_for_layout(value_layout, mem_to_arcinner)
-                .unwrap_or_else(|_| handle_alloc_error(layout))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Allocates an `ArcInner<T>` with sufficient space for
     /// a possibly-unsized inner value where the value has the layout provided,
@@ -399,55 +399,55 @@ impl<T: ?Sized> Arc<T> {
     unsafe fn try_allocate_for_layout(
         value_layout: Layout,
         mem_to_arcinner: impl FnOnce(*mut u8) -> *mut ArcInner<T>,
-    ) -> Result<NonNull<ArcInner<T>>, ()> {
-        let layout = Layout::new::<ArcInner<()>>()
-            .extend(value_layout)
-            .unwrap()
-            .0
-            .pad_to_align();
+    ) -> Result<NonNull<ArcInner<T>>, ()> { unreachable!() 
 
-        let ptr = NonNull::new(alloc::alloc::alloc(layout)).ok_or(())?;
 
-        // Initialize the ArcInner
-        let inner = mem_to_arcinner(ptr.as_ptr());
-        debug_assert_eq!(unsafe { Layout::for_value(&*inner) }, layout);
 
-        unsafe {
-            ptr::write(&mut (*inner).count, atomic::AtomicUsize::new(1));
-        }
 
-        // Safety: `ptr` is checked to be non-null,
-        //         `inner` is the same as `ptr` (per the safety requirements of this function)
-        unsafe { Ok(NonNull::new_unchecked(inner)) }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H, T> Arc<HeaderSlice<H, [T]>> {
     pub(super) fn allocate_for_header_and_slice(
         len: usize,
-    ) -> NonNull<ArcInner<HeaderSlice<H, [T]>>> {
-        let layout = Layout::new::<H>()
-            .extend(Layout::array::<T>(len).unwrap())
-            .unwrap()
-            .0
-            .pad_to_align();
+    ) -> NonNull<ArcInner<HeaderSlice<H, [T]>>> { unreachable!() 
 
-        unsafe {
-            // Safety:
-            // - the provided closure does not change the pointer (except for meta & type)
-            // - the provided layout is valid for `HeaderSlice<H, [T]>`
-            Arc::allocate_for_layout(layout, |mem| {
-                // Synthesize the fat pointer. We do this by claiming we have a direct
-                // pointer to a [T], and then changing the type of the borrow. The key
-                // point here is that the length portion of the fat pointer applies
-                // only to the number of elements in the dynamically-sized portion of
-                // the type, so the value will be the same whether it points to a [T]
-                // or something else with a [T] as its last member.
-                let fake_slice = ptr::slice_from_raw_parts_mut(mem as *mut T, len);
-                fake_slice as *mut ArcInner<HeaderSlice<H, [T]>>
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Arc<MaybeUninit<T>> {
@@ -511,49 +511,49 @@ impl<T> Arc<[MaybeUninit<T>]> {
 
 impl<T: ?Sized> Clone for Arc<T> {
     #[inline]
-    fn clone(&self) -> Self {
-        // Using a relaxed ordering is alright here, as knowledge of the
-        // original reference prevents other threads from erroneously deleting
-        // the object.
-        //
-        // As explained in the [Boost documentation][1], Increasing the
-        // reference counter can always be done with memory_order_relaxed: New
-        // references to an object can only be formed from an existing
-        // reference, and passing an existing reference from one thread to
-        // another must already provide any required synchronization.
-        //
-        // [1]: (www.boost.org/doc/libs/1_55_0/doc/html/atomic/usage_examples.html)
-        let old_size = self.inner().count.fetch_add(1, Relaxed);
+    fn clone(&self) -> Self { unreachable!() 
 
-        // However we need to guard against massive refcounts in case someone
-        // is `mem::forget`ing Arcs. If we don't do this the count can overflow
-        // and users will use-after free. We racily saturate to `isize::MAX` on
-        // the assumption that there aren't ~2 billion threads incrementing
-        // the reference count at once. This branch will never be taken in
-        // any realistic program.
-        //
-        // We abort because such a program is incredibly degenerate, and we
-        // don't care to support it.
-        if old_size > MAX_REFCOUNT {
-            abort();
-        }
 
-        unsafe {
-            Arc {
-                p: ptr::NonNull::new_unchecked(self.ptr()),
-                phantom: PhantomData,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized> Deref for Arc<T> {
     type Target = T;
 
     #[inline]
-    fn deref(&self) -> &T {
-        &self.inner().data
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: Clone> Arc<T> {
@@ -571,21 +571,21 @@ impl<T: Clone> Arc<T> {
     ///
     /// [mm]: https://doc.rust-lang.org/stable/std/sync/struct.Arc.html#method.make_mut
     #[inline]
-    pub fn make_mut(this: &mut Self) -> &mut T {
-        if !this.is_unique() {
-            // Another pointer exists; clone
-            *this = Arc::new(T::clone(this));
-        }
+    pub fn make_mut(this: &mut Self) -> &mut T { unreachable!() 
 
-        unsafe {
-            // This unsafety is ok because we're guaranteed that the pointer
-            // returned is the *only* pointer that will ever be returned to T. Our
-            // reference count is guaranteed to be 1 at this point, and we required
-            // the Arc itself to be `mut`, so we're returning the only possible
-            // reference to the inner data.
-            &mut (*this.ptr()).data
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Makes a `UniqueArc` from an `Arc`, cloning if necessary.
     ///
@@ -637,17 +637,17 @@ impl<T: ?Sized> Arc<T> {
 }
 
     /// Whether or not the `Arc` is uniquely owned (is the refcount 1?).
-    pub fn is_unique(&self) -> bool {
-        // See the extensive discussion in [1] for why this needs to be Acquire.
-        //
-        // [1] https://github.com/servo/servo/issues/21186
-        Self::count(self) == 1
-    }
+    pub fn is_unique(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Gets the number of [`Arc`] pointers to this allocation
-    pub fn count(this: &Self) -> usize {
-        this.inner().count.load(Acquire)
-    }
+    pub fn count(this: &Self) -> usize { unreachable!() 
+
+}
 
     /// Returns a [`UniqueArc`] if the [`Arc`] has exactly one strong reference.
     ///
@@ -689,50 +689,50 @@ impl<T: ?Sized> Arc<T> {
 
 }
 
-    fn drop_inner(&mut self) {
-        // Because `fetch_sub` is already atomic, we do not need to synchronize
-        // with other threads unless we are going to delete the object.
-        if self.inner().count.fetch_sub(1, Release) != 1 {
-            return;
-        }
+    fn drop_inner(&mut self) { unreachable!() 
 
-        // This fence is needed to prevent reordering of use of the data and
-        // deletion of the data. Because it is marked `Release`, the decreasing
-        // of the reference count synchronizes with this `Acquire` fence. This
-        // means that use of the data happens before decreasing the reference
-        // count, which happens before this fence, which happens before the
-        // deletion of the data.
-        //
-        // As explained in the [Boost documentation][1],
-        //
-        // > It is important to enforce any possible access to the object in one
-        // > thread (through an existing reference) to *happen before* deleting
-        // > the object in a different thread. This is achieved by a "release"
-        // > operation after dropping a reference (any access to the object
-        // > through this reference must obviously happened before), and an
-        // > "acquire" operation before deleting the object.
-        //
-        // In particular, while the contents of an Arc are usually immutable, it's
-        // possible to have interior writes to something like a Mutex<T>. Since a
-        // Mutex is not acquired when it is deleted, we can't rely on its
-        // synchronization logic to make writes in thread A visible to a destructor
-        // running in thread B.
-        //
-        // [1]: (www.boost.org/doc/libs/1_55_0/doc/html/atomic/usage_examples.html)
-        atomic::fence(Acquire);
 
-        unsafe {
-            self.drop_slow();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(feature = "unstable_dropck_eyepatch"))]
 impl<T: ?Sized> Drop for Arc<T> {
     #[inline]
-    fn drop(&mut self) {
-        self.drop_inner();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 // SAFETY: We do not access the inner `T`, so we are fine to drop Arc with an already dropped T.

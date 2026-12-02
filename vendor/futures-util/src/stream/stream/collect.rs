@@ -32,9 +32,9 @@ where
     St: FusedStream,
     C: Default + Extend<St::Item>,
 {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, C> Future for Collect<St, C>

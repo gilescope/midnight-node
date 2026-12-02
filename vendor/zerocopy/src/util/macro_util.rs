@@ -790,9 +790,9 @@ where
     Dst: ?Sized,
 {
     #[allow(clippy::must_use_candidate, clippy::missing_inline_in_public_items, clippy::empty_loop)]
-    pub fn transmute_mut_inference_helper(self) -> &'a mut Dst {
-        loop {}
-    }
+    pub fn transmute_mut_inference_helper(self) -> &'a mut Dst { unreachable!() 
+
+}
 }
 
 impl<'a, Src, Dst> Wrap<&'a mut Src, &'a mut Dst> {

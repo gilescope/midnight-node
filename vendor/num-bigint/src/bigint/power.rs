@@ -68,27 +68,27 @@ pow_impl!(usize);
 pow_impl!(u128);
 pow_impl!(BigUint);
 
-pub(super) fn modpow(x: &BigInt, exponent: &BigInt, modulus: &BigInt) -> BigInt {
-    assert!(
-        !exponent.is_negative(),
-        "negative exponentiation is not supported!"
-    );
-    assert!(
-        !modulus.is_zero(),
-        "attempt to calculate with zero modulus!"
-    );
+pub(super) fn modpow(x: &BigInt, exponent: &BigInt, modulus: &BigInt) -> BigInt { unreachable!() 
 
-    let result = x.data.modpow(&exponent.data, &modulus.data);
-    if result.is_zero() {
-        return BigInt::ZERO;
-    }
 
-    // The sign of the result follows the modulus, like `mod_floor`.
-    let (sign, mag) = match (x.is_negative() && exponent.is_odd(), modulus.is_negative()) {
-        (false, false) => (Plus, result),
-        (true, false) => (Plus, &modulus.data - result),
-        (false, true) => (Minus, &modulus.data - result),
-        (true, true) => (Minus, result),
-    };
-    BigInt::from_biguint(sign, mag)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

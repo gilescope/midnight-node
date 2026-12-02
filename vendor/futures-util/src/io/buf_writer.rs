@@ -84,38 +84,38 @@ impl<W: AsyncWrite> BufWriter<W> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<io::Result<usize>> {
-        self.project().inner.poll_write(cx, buf)
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 
     /// Write directly using `inner`, bypassing buffering
     pub(super) fn inner_poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        self.project().inner.poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 }
 
 impl<W> BufWriter<W> {
     delegate_access_inner!(inner, W, ());
 
     /// Returns a reference to the internally buffered data.
-    pub fn buffer(&self) -> &[u8] {
-        &self.buf
-    }
+    pub fn buffer(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Capacity of `buf`. how many chars can be held in buffer
-    pub(super) fn capacity(&self) -> usize {
-        self.buf.capacity()
-    }
+    pub(super) fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Remaining number of bytes to reach `buf` 's capacity
     #[inline]
-    pub(super) fn spare_capacity(&self) -> usize {
-        self.buf.capacity() - self.buf.len()
-    }
+    pub(super) fn spare_capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Write a byte slice directly into buffer
     ///
@@ -123,34 +123,34 @@ impl<W> BufWriter<W> {
     /// calculate the size of your slice to avoid losing bytes
     ///
     /// Based on `std::io::BufWriter`
-    pub(super) fn write_to_buf(self: Pin<&mut Self>, buf: &[u8]) -> usize {
-        let available = self.spare_capacity();
-        let amt_to_buffer = available.min(buf.len());
+    pub(super) fn write_to_buf(self: Pin<&mut Self>, buf: &[u8]) -> usize { unreachable!() 
 
-        // SAFETY: `amt_to_buffer` is <= buffer's spare capacity by construction.
-        unsafe {
-            self.write_to_buffer_unchecked(&buf[..amt_to_buffer]);
-        }
 
-        amt_to_buffer
-    }
+
+
+
+
+
+
+
+}
 
     /// Write byte slice directly into `self.buf`
     ///
     /// Based on `std::io::BufWriter`
     #[inline]
-    unsafe fn write_to_buffer_unchecked(self: Pin<&mut Self>, buf: &[u8]) {
-        debug_assert!(buf.len() <= self.spare_capacity());
-        let this = self.project();
-        let old_len = this.buf.len();
-        let buf_len = buf.len();
-        let src = buf.as_ptr();
-        unsafe {
-            let dst = this.buf.as_mut_ptr().add(old_len);
-            ptr::copy_nonoverlapping(src, dst, buf_len);
-            this.buf.set_len(old_len + buf_len);
-        }
-    }
+    unsafe fn write_to_buffer_unchecked(self: Pin<&mut Self>, buf: &[u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<W: AsyncWrite> AsyncWrite for BufWriter<W> {
@@ -173,17 +173,17 @@ impl<W: AsyncWrite> AsyncWrite for BufWriter<W> {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        let total_len = bufs.iter().map(|b| b.len()).sum::<usize>();
-        if self.buf.len() + total_len > self.buf.capacity() {
-            ready!(self.as_mut().flush_buf(cx))?;
-        }
-        if total_len >= self.buf.capacity() {
-            self.project().inner.poll_write_vectored(cx, bufs)
-        } else {
-            Poll::Ready(self.project().buf.write_vectored(bufs))
-        }
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
         ready!(self.as_mut().flush_buf(cx))?;
@@ -205,13 +205,13 @@ impl<W: AsyncBufRead> AsyncBufRead for BufWriter<W> {
 }
 
 impl<W: fmt::Debug> fmt::Debug for BufWriter<W> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("BufWriter")
-            .field("writer", &self.inner)
-            .field("buffer", &format_args!("{}/{}", self.buf.len(), self.buf.capacity()))
-            .field("written", &self.written)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<W: AsyncWrite + AsyncSeek> AsyncSeek for BufWriter<W> {
@@ -222,8 +222,8 @@ impl<W: AsyncWrite + AsyncSeek> AsyncSeek for BufWriter<W> {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         pos: SeekFrom,
-    ) -> Poll<io::Result<u64>> {
-        ready!(self.as_mut().flush_buf(cx))?;
-        self.project().inner.poll_seek(cx, pos)
-    }
+    ) -> Poll<io::Result<u64>> { unreachable!() 
+
+
+}
 }

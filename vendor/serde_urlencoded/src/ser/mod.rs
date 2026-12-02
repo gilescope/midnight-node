@@ -27,10 +27,10 @@ use std::str;
 ///     serde_urlencoded::to_string(meal),
 ///     Ok("bread=baguette&cheese=comt%C3%A9&meat=ham&fat=butter".to_owned()));
 /// ```
-pub fn to_string<T: ser::Serialize>(input: T) -> Result<String, Error> {
-    let mut urlencoder = UrlEncodedSerializer::new("".to_owned());
-    input.serialize(Serializer::new(&mut urlencoder))?;
-    Ok(urlencoder.finish())
+pub fn to_string<T: ser::Serialize>(input: T) -> Result<String, Error> { unreachable!() 
+
+
+
 }
 
 /// A serializer for the `application/x-www-form-urlencoded` format.
@@ -52,9 +52,9 @@ impl<'input, 'output, Target: 'output + UrlEncodedTarget>
     /// Returns a new `Serializer`.
     pub fn new(
         urlencoder: &'output mut UrlEncodedSerializer<'input, Target>,
-    ) -> Self {
-        Serializer { urlencoder }
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 /// Errors returned during serializing to `application/x-www-form-urlencoded`.
@@ -65,43 +65,43 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Error::Custom(ref msg) => msg.fmt(f),
-            Error::Utf8(ref err) => write!(f, "invalid UTF-8: {}", err),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl error::Error for Error {
-    fn description(&self) -> &str {
-        match *self {
-            Error::Custom(ref msg) => msg,
-            Error::Utf8(ref err) => error::Error::description(err),
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+}
 
     /// The lower-level cause of this error, in the case of a `Utf8` error.
-    fn cause(&self) -> Option<&dyn error::Error> {
-        match *self {
-            Error::Custom(_) => None,
-            Error::Utf8(ref err) => Some(err),
-        }
-    }
+    fn cause(&self) -> Option<&dyn error::Error> { unreachable!() 
+
+
+
+
+}
 
     /// The lower-level source of this error, in the case of a `Utf8` error.
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match *self {
-            Error::Custom(_) => None,
-            Error::Utf8(ref err) => Some(err),
-        }
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl ser::Error for Error {
-    fn custom<T: fmt::Display>(msg: T) -> Self {
-        Error::Custom(format!("{}", msg).into())
-    }
+    fn custom<T: fmt::Display>(msg: T) -> Self { unreachable!() 
+
+}
 }
 
 /// Sequence serializer.
@@ -226,9 +226,9 @@ where
 }
 
     /// Returns an error.
-    fn serialize_str(self, _value: &str) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_str(self, _value: &str) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
     fn serialize_bytes(self, _value: &[u8]) -> Result<Self::Ok, Error> { unreachable!() 
@@ -347,11 +347,11 @@ where
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStruct, Error> {
-        Ok(StructSerializer {
-            urlencoder: self.urlencoder,
-        })
-    }
+    ) -> Result<Self::SerializeStruct, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns an error.
     fn serialize_struct_variant(
@@ -511,14 +511,14 @@ where
         &mut self,
         key: &'static str,
         value: &T,
-    ) -> Result<(), Error> {
-        let value_sink = value::ValueSink::new(self.urlencoder, key);
-        value.serialize(part::PartSerializer::new(value_sink))
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Error> {
-        Ok(self.urlencoder)
-    }
+
+}
+
+    fn end(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<'input, 'output, Target> ser::SerializeStructVariant
@@ -543,13 +543,13 @@ where
 }
 
 impl Error {
-    fn top_level() -> Self {
-        let msg = "top-level serializer supports only maps and structs";
-        Error::Custom(msg.into())
-    }
-
-    
+    fn top_level() -> Self { unreachable!() 
 
 
+}
 
+    fn no_key() -> Self { unreachable!() 
+
+
+}
 }

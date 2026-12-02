@@ -55,15 +55,15 @@ where
 	/// When verifying the proof created by this function, you must include all of the keys and
 	/// values of the proof, else the verifier will complain that extra nodes are provided in the
 	/// proof that are not needed.
-	pub fn create_multi_proof(&self, keys: &[Key]) -> Result<Vec<u8>, DispatchError> {
-		sp_trie::generate_trie_proof::<LayoutV1<Hashing>, _, _, _>(
-			&self.db,
-			self.root,
-			&keys.into_iter().map(|k| k.encode()).collect::<Vec<Vec<u8>>>(),
-		)
-		.map_err(|err| TrieError::from(*err).into())
-		.map(|structured_proof| structured_proof.encode())
-	}
+	pub fn create_multi_proof(&self, keys: &[Key]) -> Result<Vec<u8>, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<Hashing, Key, Value> ProvingTrie<Hashing, Key, Value> for BasicProvingTrie<Hashing, Key, Value>
@@ -76,45 +76,45 @@ where
 	fn generate_for<I>(items: I) -> Result<Self, DispatchError>
 	where
 		I: IntoIterator<Item = (Key, Value)>,
-	{
-		let mut db = MemoryDB::with_hasher(RandomState::default());
-		let mut root = Default::default();
+	{ unreachable!() 
 
-		{
-			let mut trie = TrieDBMutBuilderV1::new(&mut db, &mut root).build();
-			for (key, value) in items.into_iter() {
-				key.using_encoded(|k| value.using_encoded(|v| trie.insert(k, v)))
-					.map_err(|_| "failed to insert into trie")?;
-			}
-		}
 
-		Ok(Self { db, root, _phantom: Default::default() })
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Access the underlying trie root.
-	fn root(&self) -> &Hashing::Out {
-		&self.root
-	}
+	fn root(&self) -> &Hashing::Out { unreachable!() 
+
+}
 
 	/// Query a value contained within the current trie. Returns `None` if the
 	/// nodes within the current `MemoryDB` are insufficient to query the item.
-	fn query(&self, key: &Key) -> Option<Value> {
-		let trie = TrieDBBuilder::new(&self.db, &self.root).build();
-		key.using_encoded(|s| trie.get(s))
-			.ok()?
-			.and_then(|raw| Value::decode(&mut &*raw).ok())
-	}
+	fn query(&self, key: &Key) -> Option<Value> { unreachable!() 
+
+
+
+
+}
 
 	/// Create a compact merkle proof needed to prove a single key and its value are in the trie.
-	fn create_proof(&self, key: &Key) -> Result<Vec<u8>, DispatchError> {
-		sp_trie::generate_trie_proof::<LayoutV1<Hashing>, _, _, _>(
-			&self.db,
-			self.root,
-			&[key.encode()],
-		)
-		.map_err(|err| TrieError::from(*err).into())
-		.map(|structured_proof| structured_proof.encode())
-	}
+	fn create_proof(&self, key: &Key) -> Result<Vec<u8>, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Verify the existence of `key` and `value` in a given trie root and proof.
 	fn verify_proof(
@@ -122,9 +122,9 @@ where
 		proof: &[u8],
 		key: &Key,
 		value: &Value,
-	) -> Result<(), DispatchError> {
-		verify_proof::<Hashing, Key, Value>(root, proof, key, value)
-	}
+	) -> Result<(), DispatchError> { unreachable!() 
+
+}
 }
 
 impl<Hashing, Key, Value> ProofToHashes for BasicProvingTrie<Hashing, Key, Value>
@@ -136,12 +136,12 @@ where
 	type Proof = [u8];
 	// This base 16 trie uses a raw proof of `Vec<Vec<u8>`, where the length of the first `Vec`
 	// is the depth of the trie. We can use this to predict the number of hashes.
-	fn proof_to_hashes(proof: &[u8]) -> Result<u32, DispatchError> {
-		use codec::DecodeLength;
-		let depth =
-			<Vec<Vec<u8>> as DecodeLength>::len(proof).map_err(|_| TrieError::DecodeError)?;
-		Ok(depth as u32)
-	}
+	fn proof_to_hashes(proof: &[u8]) -> Result<u32, DispatchError> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Verify the existence of `key` and `value` in a given trie root and proof.
@@ -155,15 +155,15 @@ where
 	Hashing: sp_core::Hasher,
 	Key: Encode,
 	Value: Encode,
-{
-	let structured_proof: Vec<Vec<u8>> =
-		Decode::decode(&mut &proof[..]).map_err(|_| TrieError::DecodeError)?;
-	sp_trie::verify_trie_proof::<LayoutV1<Hashing>, _, _, _>(
-		&root,
-		&structured_proof,
-		&[(key.encode(), Some(value.encode()))],
-	)
-	.map_err(|err| TrieError::from(err).into())
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Verify the existence of multiple `items` in a given trie root and proof.
@@ -176,20 +176,20 @@ where
 	Hashing: sp_core::Hasher,
 	Key: Encode,
 	Value: Encode,
-{
-	let structured_proof: Vec<Vec<u8>> =
-		Decode::decode(&mut &proof[..]).map_err(|_| TrieError::DecodeError)?;
-	let items_encoded = items
-		.into_iter()
-		.map(|(key, value)| (key.encode(), Some(value.encode())))
-		.collect::<Vec<(Vec<u8>, Option<Vec<u8>>)>>();
+{ unreachable!() 
 
-	sp_trie::verify_trie_proof::<LayoutV1<Hashing>, _, _, _>(
-		&root,
-		&structured_proof,
-		&items_encoded,
-	)
-	.map_err(|err| TrieError::from(err).into())
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

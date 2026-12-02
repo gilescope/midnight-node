@@ -19,14 +19,14 @@ pin_project! {
 }
 
 impl<St: Stream, FromA: Default, FromB: Default> Unzip<St, FromA, FromB> {
-    fn finish(self: Pin<&mut Self>) -> (FromA, FromB) {
-        let this = self.project();
-        (mem::take(this.left), mem::take(this.right))
-    }
+    fn finish(self: Pin<&mut Self>) -> (FromA, FromB) { unreachable!() 
 
-    pub(super) fn new(stream: St) -> Self {
-        Self { stream, left: Default::default(), right: Default::default() }
-    }
+
+}
+
+    pub(super) fn new(stream: St) -> Self { unreachable!() 
+
+}
 }
 
 impl<St, A, B, FromA, FromB> FusedFuture for Unzip<St, FromA, FromB>
@@ -35,9 +35,9 @@ where
     FromA: Default + Extend<A>,
     FromB: Default + Extend<B>,
 {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, A, B, FromA, FromB> Future for Unzip<St, FromA, FromB>
@@ -48,16 +48,16 @@ where
 {
     type Output = (FromA, FromB);
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<(FromA, FromB)> {
-        let mut this = self.as_mut().project();
-        loop {
-            match ready!(this.stream.as_mut().poll_next(cx)) {
-                Some(e) => {
-                    this.left.extend(Some(e.0));
-                    this.right.extend(Some(e.1));
-                }
-                None => return Poll::Ready(self.finish()),
-            }
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<(FromA, FromB)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

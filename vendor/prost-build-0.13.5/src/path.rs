@@ -12,9 +12,9 @@ pub(crate) struct PathMap<T> {
 
 impl<T> PathMap<T> {
     /// Inserts a new matcher and associated value to the path map.
-    pub(crate) fn insert(&mut self, matcher: String, value: T) {
-        self.matchers.push((matcher, value));
-    }
+    pub(crate) fn insert(&mut self, matcher: String, value: T) { unreachable!() 
+
+}
 
     /// Returns a iterator over all the value matching the given fd_path and associated suffix/prefix path
     pub(crate) fn get(&self, fq_path: &str) -> Iter<'_, T> {
@@ -40,9 +40,9 @@ impl<T> PathMap<T> {
     }
 
     /// Removes all matchers from the path map.
-    pub(crate) fn clear(&mut self) {
-        self.matchers.clear();
-    }
+    pub(crate) fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns the first value found best matching the path
     /// See [sub_path_iter()] for paths test order

@@ -222,9 +222,9 @@ impl CodeMemory {
 
     /// Returns the contents of the `ELF_WASMTIME_DWARF` section.
     #[inline]
-    pub fn wasm_dwarf(&self) -> &[u8] {
-        &self.mmap[self.wasm_dwarf.clone()]
-    }
+    pub fn wasm_dwarf(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Returns the data in the `ELF_NAME_DATA` section.
     #[inline]

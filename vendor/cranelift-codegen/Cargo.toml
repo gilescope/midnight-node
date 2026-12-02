@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "cranelift-codegen"
 version = "0.123.19"
 authors = ["The Cranelift Project Developers"]
-build = "build.rs"
 autolib = false
 description = "Low-level code generator library"
 documentation = "https://docs.rs/cranelift-codegen"
@@ -95,7 +94,6 @@ x86 = []
 
 [lib]
 name = "cranelift_codegen"
-path = "src/lib.rs"
 
 [dependencies.anyhow]
 version = "1.0.93"
@@ -139,7 +137,7 @@ optional = true
 default-features = false
 
 [dependencies.hashbrown]
-version = "0.15"
+version = "0.17"
 default-features = false
 
 [dependencies.log]

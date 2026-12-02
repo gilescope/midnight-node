@@ -95,22 +95,22 @@ pub fn compute_inner_product<F: Field>(a: &[F], b: &[F]) -> F {
 pub fn kate_division<'a, F: Field, I: IntoIterator<Item = &'a F>>(a: I, mut b: F) -> Vec<F>
 where
     I::IntoIter: DoubleEndedIterator + ExactSizeIterator,
-{
-    b = -b;
-    let a = a.into_iter();
+{ unreachable!() 
 
-    let mut q = vec![F::ZERO; a.len() - 1];
 
-    let mut tmp = F::ZERO;
-    for (q, r) in q.iter_mut().rev().zip(a.rev()) {
-        let mut lead_coeff = *r;
-        lead_coeff.sub_assign(&tmp);
-        *q = lead_coeff;
-        tmp = lead_coeff;
-        tmp.mul_assign(&b);
-    }
 
-    q
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// This utility function will parallelize an operation that is to be

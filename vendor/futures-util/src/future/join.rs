@@ -142,9 +142,9 @@ where
     Fut1: Future,
     Fut2: Future,
     Fut3: Future,
-{
-    let f = Join3::new(future1, future2, future3);
-    assert_future::<(Fut1::Output, Fut2::Output, Fut3::Output), _>(f)
+{ unreachable!() 
+
+
 }
 
 /// Same as [`join`](join()), but with more futures.
@@ -175,9 +175,9 @@ where
     Fut2: Future,
     Fut3: Future,
     Fut4: Future,
-{
-    let f = Join4::new(future1, future2, future3, future4);
-    assert_future::<(Fut1::Output, Fut2::Output, Fut3::Output, Fut4::Output), _>(f)
+{ unreachable!() 
+
+
 }
 
 /// Same as [`join`](join()), but with more futures.
@@ -211,7 +211,7 @@ where
     Fut3: Future,
     Fut4: Future,
     Fut5: Future,
-{
-    let f = Join5::new(future1, future2, future3, future4, future5);
-    assert_future::<(Fut1::Output, Fut2::Output, Fut3::Output, Fut4::Output, Fut5::Output), _>(f)
+{ unreachable!() 
+
+
 }

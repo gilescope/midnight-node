@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.56.1"
 name = "keccak-hash"
 version = "0.11.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 description = "`keccak-hash` is a set of utility functions to facilitate working with Keccak hashes (256/512 bits long)."
 readme = "README.md"
 license = "MIT OR Apache-2.0"
@@ -27,7 +26,6 @@ repository = "https://github.com/paritytech/parity-common"
 
 [lib]
 name = "keccak_hash"
-path = "src/lib.rs"
 
 [dependencies.primitive-types]
 version = "0.13"

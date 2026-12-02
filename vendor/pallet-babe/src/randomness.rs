@@ -131,43 +131,43 @@ pub struct ParentBlockRandomness<T>(core::marker::PhantomData<T>);
 pub struct CurrentBlockRandomness<T>(core::marker::PhantomData<T>);
 
 impl<T: Config> RandomnessT<T::Hash, BlockNumberFor<T>> for RandomnessFromTwoEpochsAgo<T> {
-	fn random(subject: &[u8]) -> (T::Hash, BlockNumberFor<T>) {
-		let mut subject = subject.to_vec();
-		subject.reserve(RANDOMNESS_LENGTH);
-		subject.extend_from_slice(&Randomness::<T>::get()[..]);
+	fn random(subject: &[u8]) -> (T::Hash, BlockNumberFor<T>) { unreachable!() 
 
-		(T::Hashing::hash(&subject[..]), EpochStart::<T>::get().0)
-	}
+
+
+
+
+}
 }
 
 impl<T: Config> RandomnessT<T::Hash, BlockNumberFor<T>> for RandomnessFromOneEpochAgo<T> {
-	fn random(subject: &[u8]) -> (T::Hash, BlockNumberFor<T>) {
-		let mut subject = subject.to_vec();
-		subject.reserve(RANDOMNESS_LENGTH);
-		subject.extend_from_slice(&NextRandomness::<T>::get()[..]);
+	fn random(subject: &[u8]) -> (T::Hash, BlockNumberFor<T>) { unreachable!() 
 
-		(T::Hashing::hash(&subject[..]), EpochStart::<T>::get().1)
-	}
+
+
+
+
+}
 }
 
 impl<T: Config> RandomnessT<Option<T::Hash>, BlockNumberFor<T>> for ParentBlockRandomness<T> {
-	fn random(subject: &[u8]) -> (Option<T::Hash>, BlockNumberFor<T>) {
-		let random = AuthorVrfRandomness::<T>::get().map(|random| {
-			let mut subject = subject.to_vec();
-			subject.reserve(RANDOMNESS_LENGTH);
-			subject.extend_from_slice(&random);
+	fn random(subject: &[u8]) -> (Option<T::Hash>, BlockNumberFor<T>) { unreachable!() 
 
-			T::Hashing::hash(&subject[..])
-		});
 
-		(random, <frame_system::Pallet<T>>::block_number().saturating_sub(One::one()))
-	}
+
+
+
+
+
+
+
+}
 }
 
 #[allow(deprecated)]
 impl<T: Config> RandomnessT<Option<T::Hash>, BlockNumberFor<T>> for CurrentBlockRandomness<T> {
-	fn random(subject: &[u8]) -> (Option<T::Hash>, BlockNumberFor<T>) {
-		let (random, _) = ParentBlockRandomness::<T>::random(subject);
-		(random, <frame_system::Pallet<T>>::block_number())
-	}
+	fn random(subject: &[u8]) -> (Option<T::Hash>, BlockNumberFor<T>) { unreachable!() 
+
+
+}
 }

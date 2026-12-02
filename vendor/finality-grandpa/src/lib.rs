@@ -93,9 +93,9 @@ pub struct Prevote<H, N> {
 
 impl<H, N> Prevote<H, N> {
 	/// Create a new prevote for the given block (hash and number).
-	pub fn new(target_hash: H, target_number: N) -> Self {
-		Prevote { target_hash, target_number }
-	}
+	pub fn new(target_hash: H, target_number: N) -> Self { unreachable!() 
+
+}
 }
 
 /// A precommit for a block and its ancestors.
@@ -110,9 +110,9 @@ pub struct Precommit<H, N> {
 
 impl<H, N> Precommit<H, N> {
 	/// Create a new precommit for the given block (hash and number).
-	pub fn new(target_hash: H, target_number: N) -> Self {
-		Precommit { target_hash, target_number }
-	}
+	pub fn new(target_hash: H, target_number: N) -> Self { unreachable!() 
+
+}
 }
 
 /// A primary proposed block, this is a broadcast of the last round's estimate.
@@ -128,9 +128,9 @@ pub struct PrimaryPropose<H, N> {
 
 impl<H, N> PrimaryPropose<H, N> {
 	/// Create a new primary proposal for the given block (hash and number).
-	pub fn new(target_hash: H, target_number: N) -> Self {
-		PrimaryPropose { target_hash, target_number }
-	}
+	pub fn new(target_hash: H, target_number: N) -> Self { unreachable!() 
+
+}
 }
 
 /// Top-level error type used by this crate.
@@ -152,11 +152,11 @@ impl std::fmt::Display for Error {
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {
-	fn description(&self) -> &str {
-		match *self {
-			Error::NotDescendent => "Block not descendent of base",
-		}
-	}
+	fn description(&self) -> &str { unreachable!() 
+
+
+
+}
 }
 
 /// Arithmetic necessary for a block number.
@@ -365,18 +365,18 @@ impl<H, N, S, Id> From<CompactCommit<H, N, S, Id>> for Commit<H, N, S, Id> {
 }
 
 impl<H: Clone, N: Clone, S, Id> From<Commit<H, N, S, Id>> for CompactCommit<H, N, S, Id> {
-	fn from(commit: Commit<H, N, S, Id>) -> CompactCommit<H, N, S, Id> {
-		CompactCommit {
-			target_hash: commit.target_hash,
-			target_number: commit.target_number,
-			precommits: commit.precommits.iter().map(|signed| signed.precommit.clone()).collect(),
-			auth_data: commit
-				.precommits
-				.into_iter()
-				.map(|signed| (signed.signature, signed.id))
-				.collect(),
-		}
-	}
+	fn from(commit: Commit<H, N, S, Id>) -> CompactCommit<H, N, S, Id> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Struct returned from `validate_commit` function with information
@@ -398,25 +398,25 @@ impl CommitValidationResult {
 	}
 
 	/// Returns the number of precommits in the commit.
-	pub fn num_precommits(&self) -> usize {
-		self.num_precommits
-	}
+	pub fn num_precommits(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns the number of duplicate precommits in the commit.
-	pub fn num_duplicated_precommits(&self) -> usize {
-		self.num_duplicated_precommits
-	}
+	pub fn num_duplicated_precommits(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns the number of equivocated precommits in the commit.
-	pub fn num_equivocations(&self) -> usize {
-		self.num_equivocations
-	}
+	pub fn num_equivocations(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns the number of invalid voters in the commit, i.e. votes from
 	/// identities that are not part of the voter set.
-	pub fn num_invalid_voters(&self) -> usize {
-		self.num_invalid_voters
-	}
+	pub fn num_invalid_voters(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Validates a GRANDPA commit message.
@@ -529,12 +529,12 @@ where
 pub fn process_commit_validation_result(
 	validation_result: CommitValidationResult,
 	mut callback: voter::Callback<voter::CommitProcessingOutcome>,
-) {
-	if validation_result.is_valid() {
-		callback.run(voter::CommitProcessingOutcome::Good(voter::GoodCommit::new()))
-	} else {
-		callback.run(voter::CommitProcessingOutcome::Bad(voter::BadCommit::from(validation_result)))
-	}
+) { unreachable!() 
+
+
+
+
+
 }
 
 /// Historical votes seen in a round.
@@ -558,9 +558,9 @@ impl<H, N, S, Id> HistoricalVotes<H, N, S, Id> {
 		seen: Vec<SignedMessage<H, N, S, Id>>,
 		prevote_idx: Option<u64>,
 		precommit_idx: Option<u64>,
-	) -> Self {
-		HistoricalVotes { seen, prevote_idx, precommit_idx }
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Push a vote into the list. The value of `self` before this call
 	/// is considered to be a prefix of the value post-call.
@@ -575,15 +575,15 @@ impl<H, N, S, Id> HistoricalVotes<H, N, S, Id> {
 
 	/// Return the number of messages seen before prevoting.
 	/// None in case we didn't prevote yet.
-	pub fn prevote_idx(&self) -> Option<u64> {
-		self.prevote_idx
-	}
+	pub fn prevote_idx(&self) -> Option<u64> { unreachable!() 
+
+}
 
 	/// Return the number of messages seen before precommiting.
 	/// None in case we didn't precommit yet.
-	pub fn precommit_idx(&self) -> Option<u64> {
-		self.precommit_idx
-	}
+	pub fn precommit_idx(&self) -> Option<u64> { unreachable!() 
+
+}
 
 	/// Set the number of messages seen before prevoting.
 	pub fn set_prevoted_idx(&mut self) {

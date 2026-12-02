@@ -35,31 +35,31 @@ where
     }
 
     /// The wrapped value
-    pub fn into_value(self) -> T {
-        self.value
-    }
+    pub fn into_value(self) -> T { unreachable!() 
+
+}
 
     /// Returns the raw representation, if available.
-    pub fn as_repr(&self) -> Option<&Repr> {
-        self.repr.as_ref()
-    }
+    pub fn as_repr(&self) -> Option<&Repr> { unreachable!() 
+
+}
 
     /// Returns the default raw representation.
     #[cfg(feature = "display")]
-    pub fn default_repr(&self) -> Repr {
-        self.value.to_repr()
-    }
+    pub fn default_repr(&self) -> Repr { unreachable!() 
+
+}
 
     /// Returns a raw representation.
     #[cfg(feature = "display")]
-    pub fn display_repr(&self) -> Cow<'_, str> {
-        self.as_repr()
-            .and_then(|r| r.as_raw().as_str())
-            .map(Cow::Borrowed)
-            .unwrap_or_else(|| {
-                Cow::Owned(self.default_repr().as_raw().as_str().unwrap().to_owned())
-            })
-    }
+    pub fn display_repr(&self) -> Cow<'_, str> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// The location within the original document
     ///
@@ -81,14 +81,14 @@ where
     }
 
     /// Returns the surrounding whitespace
-    pub fn decor(&self) -> &Decor {
-        &self.decor
-    }
+    pub fn decor(&self) -> &Decor { unreachable!() 
+
+}
 
     /// Auto formats the value.
-    pub fn fmt(&mut self) {
-        self.repr = None;
-    }
+    pub fn fmt(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T> std::fmt::Debug for Formatted<T>
@@ -113,9 +113,9 @@ impl<T> std::fmt::Display for Formatted<T>
 where
     T: ValueRepr,
 {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        crate::encode::encode_formatted(self, f, None, ("", ""))
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 pub trait ValueRepr: crate::private::Sealed {
@@ -149,9 +149,9 @@ impl Repr {
     }
 
     /// Access the underlying value
-    pub fn as_raw(&self) -> &RawString {
-        &self.raw_value
-    }
+    pub fn as_raw(&self) -> &RawString { unreachable!() 
+
+}
 
     /// The location within the original document
     ///
@@ -165,9 +165,9 @@ impl Repr {
     }
 
     #[cfg(feature = "display")]
-    pub(crate) fn encode(&self, buf: &mut dyn std::fmt::Write, input: &str) -> std::fmt::Result {
-        self.as_raw().encode(buf, input)
-    }
+    pub(crate) fn encode(&self, buf: &mut dyn std::fmt::Write, input: &str) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::fmt::Debug for Repr {
@@ -207,9 +207,9 @@ impl Decor {
     }
 
     /// Get the prefix.
-    pub fn prefix(&self) -> Option<&RawString> {
-        self.prefix.as_ref()
-    }
+    pub fn prefix(&self) -> Option<&RawString> { unreachable!() 
+
+}
 
     #[cfg(feature = "display")]
     pub(crate) fn prefix_encode(
@@ -217,13 +217,13 @@ impl Decor {
         buf: &mut dyn std::fmt::Write,
         input: Option<&str>,
         default: &str,
-    ) -> std::fmt::Result {
-        if let Some(prefix) = self.prefix() {
-            prefix.encode_with_default(buf, input, default)
-        } else {
-            write!(buf, "{default}")
-        }
-    }
+    ) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the prefix.
     pub fn set_prefix(&mut self, prefix: impl Into<RawString>) {
@@ -231,9 +231,9 @@ impl Decor {
     }
 
     /// Get the suffix.
-    pub fn suffix(&self) -> Option<&RawString> {
-        self.suffix.as_ref()
-    }
+    pub fn suffix(&self) -> Option<&RawString> { unreachable!() 
+
+}
 
     #[cfg(feature = "display")]
     pub(crate) fn suffix_encode(
@@ -241,13 +241,13 @@ impl Decor {
         buf: &mut dyn std::fmt::Write,
         input: Option<&str>,
         default: &str,
-    ) -> std::fmt::Result {
-        if let Some(suffix) = self.suffix() {
-            suffix.encode_with_default(buf, input, default)
-        } else {
-            write!(buf, "{default}")
-        }
-    }
+    ) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the suffix.
     pub fn set_suffix(&mut self, suffix: impl Into<RawString>) {

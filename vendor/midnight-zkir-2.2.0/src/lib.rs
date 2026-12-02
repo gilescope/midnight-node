@@ -46,78 +46,78 @@ impl<
     async fn check(
         &self,
         preimage: &transient_crypto::proofs::ProofPreimage,
-    ) -> Result<Vec<Option<usize>>, anyhow::Error> {
-        let proving_data = self
-            .resolver
-            .resolve_key(preimage.key_location.clone())
-            .await?
-            .ok_or_else(|| {
-                anyhow::anyhow!(
-                    "attempted to check proof for '{}' without circuit data!",
-                    preimage.key_location.0
-                )
-            })?;
-        let ir = IrSource::load_from_tagged(std::io::Cursor::new(&proving_data.ir_source[..]))?;
-        use transient_crypto::proofs::Zkir;
-        ir.check(preimage)
-    }
+    ) -> Result<Vec<Option<usize>>, anyhow::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     async fn prove(
         self,
         preimage: &transient_crypto::proofs::ProofPreimage,
         overwrite_binding_input: Option<transient_crypto::curve::Fr>,
-    ) -> Result<Proof, anyhow::Error> {
-        let mut preimage = preimage.clone();
-        if let Some(binding_input) = overwrite_binding_input {
-            preimage.binding_input = binding_input;
-        }
+    ) -> Result<Proof, anyhow::Error> { unreachable!() 
 
-        // Resolve to determine the IR version.
-        let proving_data = self
-            .resolver
-            .resolve_key(preimage.key_location.clone())
-            .await?
-            .ok_or_else(|| {
-                anyhow::anyhow!(
-                    "attempted to prove '{}' without circuit data!",
-                    preimage.key_location.0
-                )
-            })?;
-        let ir = IrSource::load_from_tagged(std::io::Cursor::new(&proving_data.ir_source[..]))?;
 
-        match ir.version {
-            IrMinorVersion::V0 | IrMinorVersion::V1 => {
-                // V0/V1: use old Zkir pipeline directly.
-                // Load PK via IrSource's multi-tag loader, then convert to old ProverKey.
-                use transient_crypto::proofs::Zkir as _;
-                let current_pk = IrSource::load_prover_key_from_tagged(std::io::Cursor::new(
-                    &proving_data.prover_key[..],
-                ))?;
-                let mut pk_buf = Vec::new();
-                serialize::Serializable::serialize(&current_pk, &mut pk_buf)?;
-                let pk: transient_crypto_old::proofs::ProverKey<IrSource> =
-                    serialize::Deserializable::deserialize(&mut &pk_buf[..], 0)?;
-                let old_preimage = ir_v1::preimage_to_v1(&preimage);
-                let v1_params = ir_v1::V1Params(self.params);
-                let (proof, _, _) = transient_crypto_old::proofs::Zkir::prove(
-                    &ir,
-                    self.rng,
-                    &v1_params,
-                    pk,
-                    &old_preimage,
-                )
-                .await?;
-                Ok(Proof(proof.0))
-            }
-            _ => {
-                // V2+: use the current pipeline.
-                let (proof, _) = preimage
-                    .prove::<IrSource>(self.rng, self.params, self.resolver)
-                    .await?;
-                Ok(proof)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn split(&mut self) -> Self { unreachable!() 
 
@@ -142,43 +142,43 @@ impl<
     async fn check(
         &self,
         preimage: &transient_crypto_old::proofs::ProofPreimage,
-    ) -> Result<Vec<Option<usize>>, anyhow::Error> {
-        let proving_data = self
-            .resolver
-            .resolve_key(preimage.key_location.clone())
-            .await?
-            .ok_or_else(|| {
-                anyhow::anyhow!(
-                    "attempted to check proof for '{}' without circuit data!",
-                    preimage.key_location.0
-                )
-            })?;
-        let ir = IrSource::load_from_tagged(std::io::Cursor::new(&proving_data.ir_source[..]))?;
-        use transient_crypto_old::proofs::Zkir as V1Zkir;
-        ir.check(preimage)
-    }
+    ) -> Result<Vec<Option<usize>>, anyhow::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     async fn prove(
         self,
         preimage: &transient_crypto_old::proofs::ProofPreimage,
         overwrite_binding_input: Option<transient_crypto_old::curve::Fr>,
-    ) -> Result<transient_crypto_old::proofs::Proof, anyhow::Error> {
-        let mut preimage = preimage.clone();
-        if let Some(binding_input) = overwrite_binding_input {
-            preimage.binding_input = binding_input;
-        }
+    ) -> Result<transient_crypto_old::proofs::Proof, anyhow::Error> { unreachable!() 
 
-        let (proof, _) = preimage
-            .prove::<IrSource>(self.rng, self.params, self.resolver)
-            .await?;
-        Ok(proof)
-    }
 
-    fn split(&mut self) -> Self {
-        Self {
-            rng: self.rng.split(),
-            resolver: self.resolver,
-            params: self.params,
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    fn split(&mut self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

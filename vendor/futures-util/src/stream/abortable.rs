@@ -12,8 +12,8 @@ use crate::Stream;
 pub fn abortable<St>(stream: St) -> (Abortable<St>, AbortHandle)
 where
     St: Stream,
-{
-    let (handle, reg) = AbortHandle::new_pair();
-    let abortable = assert_stream::<St::Item, _>(Abortable::new(stream, reg));
-    (abortable, handle)
+{ unreachable!() 
+
+
+
 }

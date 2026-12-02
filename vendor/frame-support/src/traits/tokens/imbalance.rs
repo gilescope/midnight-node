@@ -197,61 +197,61 @@ pub trait TryMerge: Sized {
 #[cfg(feature = "std")]
 impl<Balance: Default> Imbalance<Balance> for () {
 	type Opposite = ();
-	fn zero() -> Self {
-		()
-	}
-	fn drop_zero(self) -> Result<(), Self> {
-		Ok(())
-	}
-	fn split(self, _: Balance) -> (Self, Self) {
-		((), ())
-	}
-	fn extract(&mut self, _: Balance) -> Self {
-		()
-	}
+	fn zero() -> Self { unreachable!() 
+
+}
+	fn drop_zero(self) -> Result<(), Self> { unreachable!() 
+
+}
+	fn split(self, _: Balance) -> (Self, Self) { unreachable!() 
+
+}
+	fn extract(&mut self, _: Balance) -> Self { unreachable!() 
+
+}
 	fn ration(self, _: u32, _: u32) -> (Self, Self)
 	where
 		Balance: From<u32> + Saturating + Div<Output = Balance>,
-	{
-		((), ())
-	}
-	fn split_merge(self, _: Balance, _: (Self, Self)) -> (Self, Self) {
-		((), ())
-	}
+	{ unreachable!() 
+
+}
+	fn split_merge(self, _: Balance, _: (Self, Self)) -> (Self, Self) { unreachable!() 
+
+}
 	fn ration_merge(self, _: u32, _: u32, _: (Self, Self)) -> (Self, Self)
 	where
 		Balance: From<u32> + Saturating + Div<Output = Balance>,
-	{
-		((), ())
-	}
+	{ unreachable!() 
+
+}
 	fn split_merge_into(self, _: Balance, _: &mut (Self, Self)) {}
 	fn ration_merge_into(self, _: u32, _: u32, _: &mut (Self, Self))
 	where
 		Balance: From<u32> + Saturating + Div<Output = Balance>,
 	{
 	}
-	fn merge(self, _: Self) -> Self {
-		()
-	}
+	fn merge(self, _: Self) -> Self { unreachable!() 
+
+}
 	fn merge_into(self, _: &mut Self) {}
-	fn maybe_merge(self, _: Option<Self>) -> Self {
-		()
-	}
+	fn maybe_merge(self, _: Option<Self>) -> Self { unreachable!() 
+
+}
 	fn subsume(&mut self, _: Self) {}
-	fn maybe_subsume(&mut self, _: Option<Self>) {
-		()
-	}
-	fn offset(self, _: Self::Opposite) -> SameOrOther<Self, Self::Opposite> {
-		SameOrOther::None
-	}
-	fn peek(&self) -> Balance {
-		Default::default()
-	}
+	fn maybe_subsume(&mut self, _: Option<Self>) { unreachable!() 
+
+}
+	fn offset(self, _: Self::Opposite) -> SameOrOther<Self, Self::Opposite> { unreachable!() 
+
+}
+	fn peek(&self) -> Balance { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl TryMerge for () {
-	fn try_merge(self, _: Self) -> Result<Self, (Self, Self)> {
-		Ok(())
-	}
+	fn try_merge(self, _: Self) -> Result<Self, (Self, Self)> { unreachable!() 
+
+}
 }

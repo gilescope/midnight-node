@@ -66,29 +66,29 @@ impl<'a> LeftNibbleSlice<'a> {
 		(0..partial.len()).all(|i| self.at(offset + i) == Some(partial.at(i)))
 	}
 
-	fn cmp(&self, other: &Self) -> Ordering {
-		let common_len = cmp::min(self.len(), other.len());
-		let common_byte_len = common_len / NIBBLE_PER_BYTE;
+	fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
 
-		// Quickly compare the common prefix of the byte slices.
-		match self.bytes[..common_byte_len].cmp(&other.bytes[..common_byte_len]) {
-			Ordering::Equal => {},
-			ordering => return ordering,
-		}
 
-		// Compare nibble-by-nibble (either 0 or 1 nibbles) any after the common byte prefix.
-		for i in (common_byte_len * NIBBLE_PER_BYTE)..common_len {
-			let a = self.at(i).expect("i < len; len == self.len() qed");
-			let b = other.at(i).expect("i < len; len == other.len(); qed");
-			match a.cmp(&b) {
-				Ordering::Equal => {},
-				ordering => return ordering,
-			}
-		}
 
-		// If common nibble prefix is the same, finally compare lengths.
-		self.len().cmp(&other.len())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> PartialEq for LeftNibbleSlice<'a> {
@@ -120,29 +120,29 @@ impl<'a> PartialEq for LeftNibbleSlice<'a> {
 impl<'a> Eq for LeftNibbleSlice<'a> {}
 
 impl<'a> PartialOrd for LeftNibbleSlice<'a> {
-	fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a> Ord for LeftNibbleSlice<'a> {
-	fn cmp(&self, other: &Self) -> Ordering {
-		self.cmp(other)
-	}
+	fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'a> std::fmt::Debug for LeftNibbleSlice<'a> {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		for i in 0..self.len() {
-			let nibble = self.at(i).expect("i < self.len(); qed");
-			match i {
-				0 => write!(f, "{:01x}", nibble)?,
-				_ => write!(f, "'{:01x}", nibble)?,
-			}
-		}
-		Ok(())
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

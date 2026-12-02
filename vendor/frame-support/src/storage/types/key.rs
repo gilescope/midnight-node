@@ -76,34 +76,34 @@ impl<H: StorageHasher, K: FullCodec + StaticTypeInfo> KeyGenerator for Key<H, K>
 
 	const HASHER_METADATA: &'static [sp_metadata_ir::StorageHasherIR] = &[H::METADATA];
 
-	fn final_key<KArg: EncodeLikeTuple<Self::KArg> + TupleToEncodedIter>(key: KArg) -> Vec<u8> {
-		H::hash(&key.to_encoded_iter().next().expect("should have at least one element!"))
-			.as_ref()
-			.to_vec()
-	}
+	fn final_key<KArg: EncodeLikeTuple<Self::KArg> + TupleToEncodedIter>(key: KArg) -> Vec<u8> { unreachable!() 
+
+
+
+}
 
 	fn migrate_key<KArg: EncodeLikeTuple<Self::KArg> + TupleToEncodedIter>(
 		key: &KArg,
 		hash_fns: Self::HArg,
-	) -> Vec<u8> {
-		(hash_fns.0)(&key.to_encoded_iter().next().expect("should have at least one element!"))
-	}
+	) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl<H: StorageHasher, K: FullCodec + MaxEncodedLen + StaticTypeInfo> KeyGeneratorMaxEncodedLen
 	for Key<H, K>
 {
-	fn key_max_encoded_len() -> usize {
-		H::max_len::<K>()
-	}
+	fn key_max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl<H: StorageHasher, K: FullCodec + StaticTypeInfo> KeyGeneratorInner for Key<H, K> {
 	type Hasher = H;
 
-	fn final_hash(encoded: &[u8]) -> Vec<u8> {
-		H::hash(encoded).as_ref().to_vec()
-	}
+	fn final_hash(encoded: &[u8]) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 #[impl_trait_for_tuples::impl_for_tuples(1, 18)]
@@ -215,18 +215,18 @@ impl TupleToEncodedIter for Tuple {
 }
 
 impl<T: TupleToEncodedIter> TupleToEncodedIter for &T {
-	fn to_encoded_iter(&self) -> alloc::vec::IntoIter<Vec<u8>> {
-		(*self).to_encoded_iter()
-	}
+	fn to_encoded_iter(&self) -> alloc::vec::IntoIter<Vec<u8>> { unreachable!() 
+
+}
 }
 
 impl<'a, T: EncodeLike<U> + TupleToEncodedIter, U: Encode> TupleToEncodedIter
 	for codec::Ref<'a, T, U>
 {
-	fn to_encoded_iter(&self) -> alloc::vec::IntoIter<Vec<u8>> {
-		use core::ops::Deref as _;
-		self.deref().to_encoded_iter()
-	}
+	fn to_encoded_iter(&self) -> alloc::vec::IntoIter<Vec<u8>> { unreachable!() 
+
+
+}
 }
 
 /// A trait that indicates the hashers for the keys generated are all reversible.
@@ -240,11 +240,11 @@ impl<H: ReversibleStorageHasher, K: FullCodec + StaticTypeInfo> ReversibleKeyGen
 {
 	type ReversibleHasher = H;
 
-	fn decode_final_key(key_material: &[u8]) -> Result<(Self::Key, &[u8]), codec::Error> {
-		let mut current_key_material = Self::ReversibleHasher::reverse(key_material);
-		let key = K::decode(&mut current_key_material)?;
-		Ok((key, current_key_material))
-	}
+	fn decode_final_key(key_material: &[u8]) -> Result<(Self::Key, &[u8]), codec::Error> { unreachable!() 
+
+
+
+}
 }
 
 #[impl_trait_for_tuples::impl_for_tuples(2, 18)]

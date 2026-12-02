@@ -42,22 +42,22 @@ use crate::{
 ///
 /// This function results in an error if the inputs are not equal or the types
 /// are not supported.
-pub fn constrain_eq_offcircuit(a: &IrValue, b: &IrValue) -> Result<(), anyhow::Error> {
-    if a.get_type() != b.get_type() {
-        return Err(anyhow::anyhow!(
-            "Unsupported constrain_eq: {:?} == {:?}",
-            a.get_type(),
-            b.get_type()
-        ));
-    }
+pub fn constrain_eq_offcircuit(a: &IrValue, b: &IrValue) -> Result<(), anyhow::Error> { unreachable!() 
 
-    if a != b {
-        return Err(anyhow::anyhow!(
-            "Equality constraint failed: {a:?} != {b:?}"
-        ));
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Constrains in-circuit the given inputs to be equal.
@@ -86,55 +86,55 @@ pub fn constrain_eq_incircuit(
     layouter: &mut impl Layouter<F>,
     a: &CircuitValue,
     b: &CircuitValue,
-) -> Result<(), plonk::Error> {
-    use CircuitValue::*;
-    match (a, b) {
-        (Native(x), Native(y)) => std_lib.assert_equal(layouter, x, y),
+) -> Result<(), plonk::Error> { unreachable!() 
 
-        (Bool(a), Bool(b)) => std_lib.assert_equal(layouter, a, b),
 
-        (Byte(a), Byte(b)) => std_lib.assert_equal(layouter, a, b),
 
-        (Bytes(xs), Bytes(ys)) if xs.len() == ys.len() => xs
-            .iter()
-            .zip(ys.iter())
-            .try_for_each(|(x, y)| std_lib.assert_equal(layouter, x, y)),
 
-        (JubjubPoint(p), JubjubPoint(q)) => std_lib.jubjub().assert_equal(layouter, p, q),
-        (JubjubScalar(s), JubjubScalar(r)) => std_lib.jubjub().assert_equal(layouter, s, r),
 
-        (Secp256k1Point(p), Secp256k1Point(q)) => std_lib.secp256k1().assert_equal(layouter, p, q),
-        (Secp256k1Base(s), Secp256k1Base(r)) => {
-            (std_lib.secp256k1().base_field_chip()).assert_equal(layouter, s, r)
-        }
-        (Secp256k1Scalar(s), Secp256k1Scalar(r)) => {
-            (std_lib.secp256k1().scalar_field_chip()).assert_equal(layouter, s, r)
-        }
 
-        (Secp256r1Point(p), Secp256r1Point(q)) => std_lib.p256().assert_equal(layouter, p, q),
-        (Secp256r1Base(s), Secp256r1Base(r)) => {
-            (std_lib.p256().base_field_chip()).assert_equal(layouter, s, r)
-        }
-        (Secp256r1Scalar(s), Secp256r1Scalar(r)) => {
-            (std_lib.p256().scalar_field_chip()).assert_equal(layouter, s, r)
-        }
 
-        (Curve25519Point(p), Curve25519Point(q)) => {
-            std_lib.curve25519().assert_equal(layouter, p, q)
-        }
-        (Curve25519Base(s), Curve25519Base(r)) => {
-            (std_lib.curve25519().base_field_chip()).assert_equal(layouter, s, r)
-        }
-        (Curve25519Scalar(s), Curve25519Scalar(r)) => {
-            (std_lib.curve25519().scalar_field_chip()).assert_equal(layouter, s, r)
-        }
 
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported constrain_eq: {:?} == {:?}",
-            a.get_type(),
-            b.get_type()
-        ))),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

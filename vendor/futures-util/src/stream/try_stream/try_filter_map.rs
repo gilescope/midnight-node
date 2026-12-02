@@ -26,12 +26,12 @@ where
     St: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TryFilterMap")
-            .field("stream", &self.stream)
-            .field("pending", &self.pending)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<St, Fut, F> TryFilterMap<St, Fut, F> {
@@ -48,9 +48,9 @@ where
     Fut: TryFuture<Ok = Option<T>, Error = St::Error>,
     F: FnMut(St::Ok) -> Fut,
 {
-    fn is_terminated(&self) -> bool {
-        self.pending.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, Fut, F, T> Stream for TryFilterMap<St, Fut, F>

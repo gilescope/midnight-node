@@ -10,9 +10,9 @@ pub struct GlobalEntry {
 
 impl GlobalEntry {
 	/// New global entry.
-	pub fn new(global_type: GlobalType, init_expr: InitExpr) -> Self {
-		GlobalEntry { global_type, init_expr }
-	}
+	pub fn new(global_type: GlobalType, init_expr: InitExpr) -> Self { unreachable!() 
+
+}
 	/// Global type.
 	pub fn global_type(&self) -> &GlobalType { unreachable!() 
 

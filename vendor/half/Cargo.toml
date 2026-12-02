@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.81"
 name = "half"
 version = "2.7.1"
 authors = ["Kathryn Long <squeeself@gmail.com>"]
-build = false
 exclude = [
     ".git*",
     ".editorconfig",
@@ -62,7 +61,6 @@ zerocopy = []
 
 [lib]
 name = "half"
-path = "src/lib.rs"
 
 [dependencies.arbitrary]
 version = "1.4.1"

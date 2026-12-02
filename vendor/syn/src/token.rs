@@ -584,11 +584,11 @@ pub fn Group<S: IntoSpans<Span>>(span: S) -> Group {
 }
 
 impl core::default::Default for Group {
-    fn default() -> Self {
-        Group {
-            span: Span::call_site(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "clone-impls")]
@@ -618,9 +618,9 @@ impl cmp::Eq for Group {}
 #[cfg(feature = "extra-traits")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for Group {
-    fn eq(&self, _other: &Group) -> bool {
-        true
-    }
+    fn eq(&self, _other: &Group) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "extra-traits")]
@@ -684,9 +684,9 @@ impl Token for Group {
         cursor.group(Delimiter::None).is_some()
     }
 
-    fn display() -> &'static str {
-        "invisible group"
-    }
+    fn display() -> &'static str { unreachable!() 
+
+}
 }
 
 define_keywords! {

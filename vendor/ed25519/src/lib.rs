@@ -358,17 +358,17 @@ impl Signature {
 
     /// Convert this signature into a byte vector.
     #[cfg(feature = "alloc")]
-    pub fn to_vec(&self) -> Vec<u8> {
-        self.to_bytes().to_vec()
-    }
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl SignatureEncoding for Signature {
     type Repr = SignatureBytes;
 
-    fn to_bytes(&self) -> SignatureBytes {
-        self.to_bytes()
-    }
+    fn to_bytes(&self) -> SignatureBytes { unreachable!() 
+
+}
 }
 
 impl From<Signature> for SignatureBytes {
@@ -378,9 +378,9 @@ impl From<Signature> for SignatureBytes {
 }
 
 impl From<&Signature> for SignatureBytes {
-    fn from(sig: &Signature) -> SignatureBytes {
-        sig.to_bytes()
-    }
+    fn from(sig: &Signature) -> SignatureBytes { unreachable!() 
+
+}
 }
 
 impl From<SignatureBytes> for Signature {
@@ -390,9 +390,9 @@ impl From<SignatureBytes> for Signature {
 }
 
 impl From<&SignatureBytes> for Signature {
-    fn from(bytes: &SignatureBytes) -> Self {
-        Signature::from_bytes(bytes)
-    }
+    fn from(bytes: &SignatureBytes) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for Signature {
@@ -404,16 +404,16 @@ impl TryFrom<&[u8]> for Signature {
 }
 
 impl fmt::Debug for Signature {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ed25519::Signature")
-            .field("R", &hex::ComponentFormatter(self.r_bytes()))
-            .field("s", &hex::ComponentFormatter(self.s_bytes()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for Signature {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:X}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

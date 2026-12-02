@@ -71,18 +71,18 @@ pub fn generate_k<D, N>(
 where
     D: Digest + BlockSizeUser + FixedOutput<OutputSize = N> + FixedOutputReset,
     N: ArrayLength<u8>,
-{
-    let mut hmac_drbg = HmacDrbg::<D>::new(x, h, data);
+{ unreachable!() 
 
-    loop {
-        let mut k = ByteArray::<N>::default();
-        hmac_drbg.fill_bytes(&mut k);
 
-        let k_is_zero = ct_cmp::ct_eq(&k, &ByteArray::default());
-        if (!k_is_zero & ct_cmp::ct_lt(&k, n)).into() {
-            return k;
-        }
-    }
+
+
+
+
+
+
+
+
+
 }
 
 /// Internal implementation of `HMAC_DRBG` as described in NIST SP800-90A.
@@ -107,43 +107,43 @@ where
     D: Digest + BlockSizeUser + FixedOutputReset,
 {
     /// Initialize `HMAC_DRBG`
-    pub fn new(entropy_input: &[u8], nonce: &[u8], additional_data: &[u8]) -> Self {
-        let mut k = SimpleHmac::new(&Default::default());
-        let mut v = GenericArray::default();
+    pub fn new(entropy_input: &[u8], nonce: &[u8], additional_data: &[u8]) -> Self { unreachable!() 
 
-        for b in &mut v {
-            *b = 0x01;
-        }
 
-        for i in 0..=1 {
-            k.update(&v);
-            k.update(&[i]);
-            k.update(entropy_input);
-            k.update(nonce);
-            k.update(additional_data);
-            k = SimpleHmac::new_from_slice(&k.finalize().into_bytes()).expect("HMAC error");
 
-            // Steps 3.2.e,g: v = HMAC_k(v)
-            k.update(&v);
-            v = k.finalize_reset().into_bytes();
-        }
 
-        Self { k, v }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Write the next `HMAC_DRBG` output to the given byte slice.
-    pub fn fill_bytes(&mut self, out: &mut [u8]) {
-        for out_chunk in out.chunks_mut(self.v.len()) {
-            self.k.update(&self.v);
-            self.v = self.k.finalize_reset().into_bytes();
-            out_chunk.copy_from_slice(&self.v[..out_chunk.len()]);
-        }
+    pub fn fill_bytes(&mut self, out: &mut [u8]) { unreachable!() 
 
-        self.k.update(&self.v);
-        self.k.update(&[0x00]);
-        self.k =
-            SimpleHmac::new_from_slice(&self.k.finalize_reset().into_bytes()).expect("HMAC error");
-        self.k.update(&self.v);
-        self.v = self.k.finalize_reset().into_bytes();
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }

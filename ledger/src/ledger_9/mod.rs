@@ -108,7 +108,10 @@ use crate::boundary::types::{
 };
 
 #[cfg(feature = "std")]
-use {crate::boundary::types::split_tag, lazy_static::lazy_static, moka::sync::Cache};
+use {
+	crate::{boundary::types::split_tag, bounded_cache::BoundedCache as Cache},
+	lazy_static::lazy_static,
+};
 
 pub const LOG_TARGET: &str = "midnight::ledger_v2";
 pub const MINT_COINS_DOMAIN_SEPARATOR: &[u8; 10] = b"mint_coins";
@@ -195,19 +198,12 @@ lazy_static! {
 	///
 	/// When retrieving, we downcast to the concrete VerifiedTransaction type.
 	static ref STRICT_TX_VALIDATION_CACHE: Cache<StrictTxValidationKey, Arc<dyn Any + Send + Sync>> =
-		Cache::builder()
-			.max_capacity(STRICT_TX_VALIDATION_CACHE_CAPACITY)
-			.time_to_idle(TX_VALIDATION_CACHE_TTI)
-			.build();
+		Cache::new(STRICT_TX_VALIDATION_CACHE_CAPACITY, TX_VALIDATION_CACHE_TTI, None);
 
 	/// Soft cache: stores validation result for mempool revalidation.
 	/// No type erasure needed since Result<(), LedgerApiError> is not generic.
 	static ref SOFT_TX_VALIDATION_CACHE: Cache<SoftTxValidationKey, Result<(), LedgerApiError>> =
-		Cache::builder()
-			.max_capacity(SOFT_TX_VALIDATION_CACHE_CAPACITY)
-			.time_to_idle(TX_VALIDATION_CACHE_TTI)
-			.time_to_live(SOFT_TX_VALIDATION_CACHE_TTL)
-			.build();
+		Cache::new(SOFT_TX_VALIDATION_CACHE_CAPACITY, TX_VALIDATION_CACHE_TTI, Some(SOFT_TX_VALIDATION_CACHE_TTL));
 }
 
 #[cfg(feature = "std")]

@@ -36,40 +36,40 @@ use crate::{
 /// # Errors
 ///
 /// Errors if the inputs are of the supported types, declared above.
-pub fn from_coordinates_offcircuit(x: &IrValue, y: &IrValue) -> Result<IrValue, anyhow::Error> {
-    use IrValue::*;
-    match (x, y) {
-        (Native(x), Native(y)) => JubjubExtended::from_xy(x.0, y.0)
-            .map(<JubjubExtended as CofactorGroup>::into_subgroup)
-            .and_then(Into::<Option<JubjubSubgroup>>::into)
-            .map(JubjubPoint)
-            .ok_or_else(|| anyhow::anyhow!("Cannot build a Jubjub point from ({x}, {y})")),
+pub fn from_coordinates_offcircuit(x: &IrValue, y: &IrValue) -> Result<IrValue, anyhow::Error> { unreachable!() 
 
-        (Secp256k1Base(x), Secp256k1Base(y)) => k256::K256::from_xy(*x, *y)
-            .map(Secp256k1Point)
-            .ok_or_else(|| {
-                anyhow::anyhow!("Cannot build a Secp256k1Point point from ({x:?}, {y:?})")
-            }),
 
-        (Secp256r1Base(x), Secp256r1Base(y)) => p256::P256::from_xy(*x, *y)
-            .map(Secp256r1Point)
-            .ok_or_else(|| {
-                anyhow::anyhow!("Cannot build a Secp256r1Point point from ({x:?}, {y:?})")
-            }),
 
-        (Curve25519Base(x), Curve25519Base(y)) => curve25519::Curve25519::from_xy(*x, *y)
-            .and_then(|p| curve25519::Curve25519Subgroup::from_edwards(p.0))
-            .map(Curve25519Point)
-            .ok_or_else(|| {
-                anyhow::anyhow!("Cannot build a Curve25519Point point from ({x:?}, {y:?})")
-            }),
 
-        (x, y) => Err(anyhow::anyhow!(
-            "Unsupported `from_coordinates` on ({:?}, {:?})",
-            x.get_type(),
-            y.get_type(),
-        )),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Constructs (in-circuit) a point from a pair of affine coordinates `(x, y)`.
@@ -90,35 +90,35 @@ pub fn from_coordinates_incircuit(
     layouter: &mut impl Layouter<F>,
     x: &CircuitValue,
     y: &CircuitValue,
-) -> Result<CircuitValue, plonk::Error> {
-    use CircuitValue::*;
-    match (x, y) {
-        (Native(x), Native(y)) => std_lib
-            .jubjub()
-            .point_from_coordinates(layouter, x, y)
-            .map(JubjubPoint),
+) -> Result<CircuitValue, plonk::Error> { unreachable!() 
 
-        (Secp256k1Base(x), Secp256k1Base(y)) => std_lib
-            .secp256k1()
-            .point_from_coordinates(layouter, x, y)
-            .map(Secp256k1Point),
 
-        (Secp256r1Base(x), Secp256r1Base(y)) => std_lib
-            .p256()
-            .point_from_coordinates(layouter, x, y)
-            .map(Secp256r1Point),
 
-        (Curve25519Base(x), Curve25519Base(y)) => std_lib
-            .curve25519()
-            .point_from_coordinates(layouter, x, y)
-            .map(Curve25519Point),
 
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported `from_coordinates` on ({:?}, {:?})",
-            x.get_type(),
-            y.get_type(),
-        ))),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

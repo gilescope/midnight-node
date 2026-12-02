@@ -60,27 +60,27 @@ pub trait Checksum {
     ///
     /// This function never needs to be called by users, but anyone defining a checksum
     /// should add a unit test to their codebase which calls this.
-    fn sanity_check() {
-        // Check that the declared midstate type can actually hold the whole checksum.
-        assert!(Self::CHECKSUM_LENGTH <= Self::MidstateRepr::WIDTH);
+    fn sanity_check() { unreachable!() 
 
-        // Check that the provided generator polynomials are, indeed, the same polynomial just shifted.
-        for i in 1..5 {
-            for j in 0..Self::MidstateRepr::WIDTH {
-                let last = Self::GENERATOR_SH[i - 1].unpack(j);
-                let curr = Self::GENERATOR_SH[i].unpack(j);
-                // GF32 is defined by extending GF2 with a root of x^5 + x^3 + 1 = 0
-                // which when written as bit coefficients is 41 = 0. Hence xoring
-                // (adding, in GF32) by 41 is the way to reduce x^5.
-                assert_eq!(
-                    curr,
-                    (last << 1) ^ if last & 0x10 == 0x10 { 41 } else { 0 },
-                    "Element {} of generator << 2^{} was incorrectly computed. (Should have been {} << 1)",
-                    j, i, last,
-                );
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A checksum engine, which can be used to compute or verify a checksum.
@@ -129,11 +129,11 @@ impl<Ck: Checksum> Engine<Ck> {
     /// target with the actual. This method lets us compute the actual residue
     /// without doing any string concatenations.
     #[inline]
-    pub fn input_target_residue(&mut self) {
-        for i in 0..Ck::CHECKSUM_LENGTH {
-            self.input_fe(Fe32(Ck::TARGET_RESIDUE.unpack(Ck::CHECKSUM_LENGTH - i - 1)));
-        }
-    }
+    pub fn input_target_residue(&mut self) { unreachable!() 
+
+
+
+}
 
     /// Returns for the current checksum residue.
     #[inline]
@@ -257,22 +257,22 @@ impl<'hrp> Iterator for HrpFe32Iter<'hrp> {
     }
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let high = match &self.high_iter {
-            Some(high_iter) => {
-                let (min, max) = high_iter.size_hint();
-                (min + 1, max.map(|max| max + 1)) // +1 for the extra Q
-            }
-            None => (0, Some(0)),
-        };
-        let low = match &self.low_iter {
-            Some(low_iter) => low_iter.size_hint(),
-            None => (0, Some(0)),
-        };
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        let min = high.0 + 1 + low.0;
-        let max = high.1.zip(low.1).map(|(high, low)| high + 1 + low);
 
-        (min, max)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

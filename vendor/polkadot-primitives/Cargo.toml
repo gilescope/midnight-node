@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "polkadot-primitives"
 version = "26.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 autolib = false
 description = "Shared primitives used by Polkadot runtime"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
@@ -61,7 +60,6 @@ test = []
 
 [lib]
 name = "polkadot_primitives"
-path = "src/lib.rs"
 
 [dependencies.bitvec]
 version = "1.0.1"

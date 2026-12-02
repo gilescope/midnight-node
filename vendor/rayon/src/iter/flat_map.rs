@@ -22,9 +22,9 @@ impl<I: Debug, F> Debug for FlatMap<I, F> {
 
 impl<I, F> FlatMap<I, F> {
     /// Creates a new `FlatMap` iterator.
-    pub(super) fn new(base: I, map_op: F) -> Self {
-        FlatMap { base, map_op }
-    }
+    pub(super) fn new(base: I, map_op: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<I, F, PI> ParallelIterator for FlatMap<I, F>
@@ -38,10 +38,10 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let consumer = FlatMapConsumer::new(consumer, &self.map_op);
-        self.base.drive_unindexed(consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -53,9 +53,9 @@ struct FlatMapConsumer<'f, C, F> {
 }
 
 impl<'f, C, F> FlatMapConsumer<'f, C, F> {
-    fn new(base: C, map_op: &'f F) -> Self {
-        FlatMapConsumer { base, map_op }
-    }
+    fn new(base: C, map_op: &'f F) -> Self { unreachable!() 
+
+}
 }
 
 impl<'f, T, U, C, F> Consumer<T> for FlatMapConsumer<'f, C, F>
@@ -68,26 +68,26 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            FlatMapConsumer::new(left, self.map_op),
-            FlatMapConsumer::new(right, self.map_op),
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        FlatMapFolder {
-            base: self.base,
-            map_op: self.map_op,
-            previous: None,
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'f, T, U, C, F> UnindexedConsumer<T> for FlatMapConsumer<'f, C, F>
@@ -119,35 +119,35 @@ where
 {
     type Result = C::Result;
 
-    fn consume(self, item: T) -> Self {
-        let map_op = self.map_op;
-        let par_iter = map_op(item).into_par_iter();
-        let consumer = self.base.split_off_left();
-        let result = par_iter.drive_unindexed(consumer);
+    fn consume(self, item: T) -> Self { unreachable!() 
 
-        let previous = match self.previous {
-            None => Some(result),
-            Some(previous) => {
-                let reducer = self.base.to_reducer();
-                Some(reducer.reduce(previous, result))
-            }
-        };
 
-        FlatMapFolder {
-            base: self.base,
-            map_op,
-            previous,
-        }
-    }
 
-    fn complete(self) -> Self::Result {
-        match self.previous {
-            Some(previous) => previous,
-            None => self.base.into_folder().complete(),
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complete(self) -> Self::Result { unreachable!() 
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

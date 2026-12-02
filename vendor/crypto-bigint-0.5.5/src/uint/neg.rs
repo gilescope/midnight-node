@@ -5,9 +5,9 @@ use crate::{CtChoice, Limb, Uint, WideWord, Word, Wrapping};
 impl<const LIMBS: usize> Neg for Wrapping<Uint<LIMBS>> {
     type Output = Self;
 
-    fn neg(self) -> Self::Output {
-        Self(self.0.wrapping_neg())
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Uint<LIMBS> {

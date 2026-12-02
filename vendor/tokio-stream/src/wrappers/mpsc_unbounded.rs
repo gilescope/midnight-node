@@ -37,9 +37,9 @@ pub struct UnboundedReceiverStream<T> {
 
 impl<T> UnboundedReceiverStream<T> {
     /// Create a new `UnboundedReceiverStream`.
-    pub fn new(recv: UnboundedReceiver<T>) -> Self {
-        Self { inner: recv }
-    }
+    pub fn new(recv: UnboundedReceiver<T>) -> Self { unreachable!() 
+
+}
 
     /// Get back the inner `UnboundedReceiver`.
     pub fn into_inner(self) -> UnboundedReceiver<T> { unreachable!() 
@@ -58,23 +58,23 @@ impl<T> UnboundedReceiverStream<T> {
 impl<T> Stream for UnboundedReceiverStream<T> {
     type Item = T;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.inner.poll_recv(cx)
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 
     /// Returns the bounds of the stream based on the underlying receiver.
     ///
     /// For open channels, it returns `(receiver.len(), None)`.
     ///
     /// For closed channels, it returns `(receiver.len(), receiver.len())`.
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.inner.is_closed() {
-            let len = self.inner.len();
-            (len, Some(len))
-        } else {
-            (self.inner.len(), None)
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T> AsRef<UnboundedReceiver<T>> for UnboundedReceiverStream<T> {

@@ -18,11 +18,11 @@ impl<T> ToTomlValue for T
 where
     T: WriteTomlValue + ?Sized,
 {
-    fn to_toml_value(&self) -> String {
-        let mut result = String::new();
-        let _ = self.write_toml_value(&mut result);
-        result
-    }
+    fn to_toml_value(&self) -> String { unreachable!() 
+
+
+
+}
 }
 
 pub trait WriteTomlValue {
@@ -140,11 +140,11 @@ impl WriteTomlValue for char {
 }
 
 impl WriteTomlValue for str {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-
-
-}
+    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
+        crate::TomlStringBuilder::new(self)
+            .as_default()
+            .write_toml_value(writer)
+    }
 }
 
 #[cfg(feature = "alloc")]
@@ -243,7 +243,7 @@ fn write_toml_inline_table<
 }
 
 impl<V: WriteTomlValue + ?Sized> WriteTomlValue for &V {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-}
+    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
+        (*self).write_toml_value(writer)
+    }
 }

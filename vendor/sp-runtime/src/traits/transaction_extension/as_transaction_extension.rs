@@ -36,15 +36,15 @@ use super::*;
 pub struct AsTransactionExtension<SE: SignedExtension>(pub SE);
 
 impl<SE: SignedExtension + Default> Default for AsTransactionExtension<SE> {
-	fn default() -> Self {
-		Self(SE::default())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<SE: SignedExtension> From<SE> for AsTransactionExtension<SE> {
-	fn from(value: SE) -> Self {
-		Self(value)
-	}
+	fn from(value: SE) -> Self { unreachable!() 
+
+}
 }
 
 impl<SE: SignedExtension> TransactionExtension<SE::Call> for AsTransactionExtension<SE>
@@ -54,15 +54,15 @@ where
 	const IDENTIFIER: &'static str = SE::IDENTIFIER;
 	type Implicit = SE::AdditionalSigned;
 
-	fn implicit(&self) -> Result<Self::Implicit, TransactionValidityError> {
-		self.0.additional_signed()
-	}
-	fn metadata() -> Vec<TransactionExtensionMetadata> {
-		SE::metadata()
-	}
-	fn weight(&self, _call: &SE::Call) -> Weight {
-		Weight::zero()
-	}
+	fn implicit(&self) -> Result<Self::Implicit, TransactionValidityError> { unreachable!() 
+
+}
+	fn metadata() -> Vec<TransactionExtensionMetadata> { unreachable!() 
+
+}
+	fn weight(&self, _call: &SE::Call) -> Weight { unreachable!() 
+
+}
 	type Val = ();
 	type Pre = SE::Pre;
 
@@ -75,11 +75,11 @@ where
 		_self_implicit: Self::Implicit,
 		_inherited_implication: &impl Encode,
 		_source: TransactionSource,
-	) -> ValidateResult<Self::Val, SE::Call> {
-		let who = origin.as_system_origin_signer().ok_or(InvalidTransaction::BadSigner)?;
-		let r = self.0.validate(who, call, info, len)?;
-		Ok((r, (), origin))
-	}
+	) -> ValidateResult<Self::Val, SE::Call> { unreachable!() 
+
+
+
+}
 
 	fn prepare(
 		self,
@@ -88,10 +88,10 @@ where
 		call: &SE::Call,
 		info: &DispatchInfoOf<SE::Call>,
 		len: usize,
-	) -> Result<Self::Pre, TransactionValidityError> {
-		let who = origin.as_system_origin_signer().ok_or(InvalidTransaction::BadSigner)?;
-		self.0.pre_dispatch(who, call, info, len)
-	}
+	) -> Result<Self::Pre, TransactionValidityError> { unreachable!() 
+
+
+}
 
 	fn post_dispatch_details(
 		pre: Self::Pre,
@@ -99,33 +99,33 @@ where
 		post_info: &PostDispatchInfoOf<SE::Call>,
 		len: usize,
 		result: &DispatchResult,
-	) -> Result<Weight, TransactionValidityError> {
-		SE::post_dispatch(Some(pre), info, post_info, len, result)?;
-		Ok(Weight::zero())
-	}
+	) -> Result<Weight, TransactionValidityError> { unreachable!() 
+
+
+}
 
 	fn bare_validate(
 		call: &SE::Call,
 		info: &DispatchInfoOf<SE::Call>,
 		len: usize,
-	) -> TransactionValidity {
-		SE::validate_unsigned(call, info, len)
-	}
+	) -> TransactionValidity { unreachable!() 
+
+}
 
 	fn bare_validate_and_prepare(
 		call: &SE::Call,
 		info: &DispatchInfoOf<SE::Call>,
 		len: usize,
-	) -> Result<(), TransactionValidityError> {
-		SE::pre_dispatch_unsigned(call, info, len)
-	}
+	) -> Result<(), TransactionValidityError> { unreachable!() 
+
+}
 
 	fn bare_post_dispatch(
 		info: &DispatchInfoOf<SE::Call>,
 		post_info: &mut PostDispatchInfoOf<SE::Call>,
 		len: usize,
 		result: &DispatchResult,
-	) -> Result<(), TransactionValidityError> {
-		SE::post_dispatch(None, info, post_info, len, result)
-	}
+	) -> Result<(), TransactionValidityError> { unreachable!() 
+
+}
 }

@@ -299,9 +299,9 @@ where
 
     #[cfg(not(feature = "raw_value"))]
     #[inline]
-    fn discard(&mut self) {
-        self.ch = None;
-    }
+    fn discard(&mut self) { unreachable!() 
+
+}
 
     #[cfg(feature = "raw_value")]
     fn discard(&mut self) {
@@ -340,10 +340,10 @@ where
     fn parse_str_raw<'s>(
         &'s mut self,
         scratch: &'s mut Vec<u8>,
-    ) -> Result<Reference<'de, 's, [u8]>> {
-        self.parse_str_bytes(scratch, false, |_, bytes| Ok(bytes))
-            .map(Reference::Copied)
-    }
+    ) -> Result<Reference<'de, 's, [u8]>> { unreachable!() 
+
+
+}
 
     fn ignore_str(&mut self) -> Result<()> {
         loop {
@@ -718,17 +718,17 @@ impl<'a> Read<'a> for StrRead<'a> {
     fn parse_str_raw<'s>(
         &'s mut self,
         scratch: &'s mut Vec<u8>,
-    ) -> Result<Reference<'a, 's, [u8]>> {
-        self.delegate.parse_str_raw(scratch)
-    }
+    ) -> Result<Reference<'a, 's, [u8]>> { unreachable!() 
+
+}
 
     fn ignore_str(&mut self) -> Result<()> {
         self.delegate.ignore_str()
     }
 
-    fn decode_hex_escape(&mut self) -> Result<u16> {
-        self.delegate.decode_hex_escape()
-    }
+    fn decode_hex_escape(&mut self) -> Result<u16> { unreachable!() 
+
+}
 
     #[cfg(feature = "raw_value")]
     fn begin_raw_buffering(&mut self) {
@@ -763,67 +763,67 @@ impl<'de, R> Read<'de> for &mut R
 where
     R: Read<'de>,
 {
-    fn next(&mut self) -> Result<Option<u8>> {
-        R::next(self)
-    }
+    fn next(&mut self) -> Result<Option<u8>> { unreachable!() 
 
-    fn peek(&mut self) -> Result<Option<u8>> {
-        R::peek(self)
-    }
+}
 
-    fn discard(&mut self) {
-        R::discard(self);
-    }
+    fn peek(&mut self) -> Result<Option<u8>> { unreachable!() 
 
-    fn position(&self) -> Position {
-        R::position(self)
-    }
+}
 
-    fn peek_position(&self) -> Position {
-        R::peek_position(self)
-    }
+    fn discard(&mut self) { unreachable!() 
 
-    fn byte_offset(&self) -> usize {
-        R::byte_offset(self)
-    }
+}
 
-    fn parse_str<'s>(&'s mut self, scratch: &'s mut Vec<u8>) -> Result<Reference<'de, 's, str>> {
-        R::parse_str(self, scratch)
-    }
+    fn position(&self) -> Position { unreachable!() 
+
+}
+
+    fn peek_position(&self) -> Position { unreachable!() 
+
+}
+
+    fn byte_offset(&self) -> usize { unreachable!() 
+
+}
+
+    fn parse_str<'s>(&'s mut self, scratch: &'s mut Vec<u8>) -> Result<Reference<'de, 's, str>> { unreachable!() 
+
+}
 
     fn parse_str_raw<'s>(
         &'s mut self,
         scratch: &'s mut Vec<u8>,
-    ) -> Result<Reference<'de, 's, [u8]>> {
-        R::parse_str_raw(self, scratch)
-    }
+    ) -> Result<Reference<'de, 's, [u8]>> { unreachable!() 
 
-    fn ignore_str(&mut self) -> Result<()> {
-        R::ignore_str(self)
-    }
+}
 
-    fn decode_hex_escape(&mut self) -> Result<u16> {
-        R::decode_hex_escape(self)
-    }
+    fn ignore_str(&mut self) -> Result<()> { unreachable!() 
+
+}
+
+    fn decode_hex_escape(&mut self) -> Result<u16> { unreachable!() 
+
+}
 
     #[cfg(feature = "raw_value")]
-    fn begin_raw_buffering(&mut self) {
-        R::begin_raw_buffering(self);
-    }
+    fn begin_raw_buffering(&mut self) { unreachable!() 
+
+}
 
     #[cfg(feature = "raw_value")]
     fn end_raw_buffering<V>(&mut self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        R::end_raw_buffering(self, visitor)
-    }
+    { unreachable!() 
+
+}
 
     const should_early_return_if_failed: bool = R::should_early_return_if_failed;
 
-    fn set_failed(&mut self, failed: &mut bool) {
-        R::set_failed(self, failed);
-    }
+    fn set_failed(&mut self, failed: &mut bool) { unreachable!() 
+
+}
 }
 
 //////////////////////////////////////////////////////////////////////////////

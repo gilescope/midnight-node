@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "frame-benchmarking"
 version = "50.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 autolib = false
 description = "Macro for benchmarking a FRAME runtime."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
@@ -43,7 +42,6 @@ std = [
     "frame-support-procedural/std",
     "frame-support/std",
     "frame-system/std",
-    "linregress",
     "log/std",
     "scale-info/std",
     "serde",
@@ -61,7 +59,6 @@ std = [
 
 [lib]
 name = "frame_benchmarking"
-path = "src/lib.rs"
 
 [dependencies.anyhow]
 version = "1.0.81"
@@ -84,10 +81,6 @@ default-features = false
 [dependencies.frame-system]
 path = "../frame-system"
 default-features = false
-
-[dependencies.linregress]
-version = "0.5.1"
-optional = true
 
 [dependencies.log]
 version = "0.4.22"

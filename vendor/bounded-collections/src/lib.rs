@@ -79,9 +79,9 @@ where
 	/// Returns the converted value by:
 	/// 1. Getting the inner value of type `I`
 	/// 2. Converting it to type `R` using [`Into`]
-	fn get() -> R {
-		Inner::get().into()
-	}
+	fn get() -> R { unreachable!() 
+
+}
 }
 
 /// Implement Get by returning Default for any type that implements Default.

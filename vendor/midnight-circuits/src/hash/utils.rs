@@ -22,31 +22,31 @@ pub const MASK_EVN_64: u64 = 0x5555_5555_5555_5555; // 010101...01 (even positio
 pub(crate) const MASK_ODD_64: u64 = 0xAAAA_AAAA_AAAA_AAAA; // 101010...10 (odd positions in u64)
 
 /// Returns the even and odd bits of little-endian binary representation of u64.
-pub(crate) fn get_even_and_odd_bits(value: u64) -> (u32, u32) {
-    (compact_even(value), compact_even(value >> 1))
+pub(crate) fn get_even_and_odd_bits(value: u64) -> (u32, u32) { unreachable!() 
+
 }
 
 /// Compacts the even bits of the u64 into the least-significant u32 half.
-fn compact_even(mut x: u64) -> u32 {
-    x &= 0x5555_5555_5555_5555;
-    x = (x | (x >> 1)) & 0x3333_3333_3333_3333;
-    x = (x | (x >> 2)) & 0x0f0f_0f0f_0f0f_0f0f;
-    x = (x | (x >> 4)) & 0x00ff_00ff_00ff_00ff;
-    x = (x | (x >> 8)) & 0x0000_ffff_0000_ffff;
-    x = (x | (x >> 16)) & 0x0000_0000_ffff_ffff;
-    x as u32
+fn compact_even(mut x: u64) -> u32 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Asserts x is in correct spreaded form, i.e. its little-endian binary
 /// representation has zeros in odd positions.
-pub(crate) fn assert_in_valid_spreaded_form(x: u64) {
-    assert_eq!(MASK_ODD_64 & x, 0, "Input must be in valid spreaded form")
+pub(crate) fn assert_in_valid_spreaded_form(x: u64) { unreachable!() 
+
 }
 
 /// Spreads the input value, which is by definition inserting a zero between all
 /// its bits: [bn, ..., b1, b0] ->  [0, bn,..., 0, b1, 0, b0].
-pub(crate) fn spread(x: u32) -> u64 {
-    (0..32).fold(0u64, |acc, i| acc | (((x as u64 >> i) & 1) << (2 * i)))
+pub(crate) fn spread(x: u32) -> u64 { unreachable!() 
+
 }
 
 /// Negates the even bits of u64 (in little-endian representation).
@@ -54,9 +54,9 @@ pub(crate) fn spread(x: u32) -> u64 {
 /// # Panics
 ///
 /// If the input is not in clean spreaded form.
-pub(crate) fn negate_spreaded(x: u64) -> u64 {
-    assert_in_valid_spreaded_form(x);
-    x ^ MASK_EVN_64
+pub(crate) fn negate_spreaded(x: u64) -> u64 { unreachable!() 
+
+
 }
 
 /// Breaks the value into big-endian limbs following the required limb lengths.
@@ -65,19 +65,19 @@ pub(crate) fn negate_spreaded(x: u64) -> u64 {
 ///
 /// If sum(limb_lengths) != 32.
 /// If any given limb length equals 0.
-pub(crate) fn u32_in_be_limbs<const N: usize>(value: u32, limb_lengths: [usize; N]) -> [u32; N] {
-    assert_eq!(limb_lengths.iter().sum::<usize>(), 32);
+pub(crate) fn u32_in_be_limbs<const N: usize>(value: u32, limb_lengths: [usize; N]) -> [u32; N] { unreachable!() 
 
-    let mut result = [0u32; N];
-    let mut shift = 32;
 
-    for (i, &len) in limb_lengths.iter().enumerate() {
-        assert!(len != 0);
-        shift -= len;
-        result[i] = (value >> shift) & ((1 << len) - 1);
-    }
 
-    result
+
+
+
+
+
+
+
+
+
 }
 
 /// Generates the plain-spreaded lookup table for the given set of tag lengths.

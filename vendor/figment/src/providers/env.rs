@@ -131,15 +131,15 @@ impl Env {
 
     fn chain<F: Clone + 'static>(self, f: F) -> Self
         where F: for<'a> Fn(Option<Uncased<'a>>) -> Option<Uncased<'a>>
-    {
-        let filter_map = self.filter_map;
-        Env {
-            filter_map: Box::new(move |key| f(filter_map(key))),
-            profile: self.profile,
-            prefix: self.prefix,
-            lowercase: true,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Constructs and `Env` provider that does not filter or map any
     /// environment variables.
@@ -195,17 +195,17 @@ impl Env {
     ///     Ok(())
     /// });
     /// ```
-    pub fn prefixed(prefix: &str) -> Self {
-        let owned_prefix = prefix.to_string();
-        let mut env = Env::new()
-            .filter_map(move |key| match key.starts_with(&owned_prefix) {
-                true => Some(key[owned_prefix.len()..].into()),
-                false => None
-            });
+    pub fn prefixed(prefix: &str) -> Self { unreachable!() 
 
-        env.prefix = Some(prefix.into());
-        env
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Applys an additional filter to the keys of environment variables being
     /// considered.
@@ -313,9 +313,9 @@ impl Env {
     /// ```
     pub fn filter_map<F: Clone + 'static>(self, f: F) -> Self
         where F: Fn(&UncasedStr) -> Option<Uncased<'_>>
-    {
-        self.chain(move |prev| prev.and_then(|v| f(&v).map(|v| v.into_owned())))
-    }
+    { unreachable!() 
+
+}
 
     /// Whether to lowercase keys before emitting them. Defaults to `true`.
     ///

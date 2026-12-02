@@ -1,4 +1,4 @@
-use super::{Action, Attempt, Policy};
+use super::{eq_origin, Action, Attempt, Policy};
 use std::fmt;
 
 /// A redirection [`Policy`] that stops cross-origin redirections.

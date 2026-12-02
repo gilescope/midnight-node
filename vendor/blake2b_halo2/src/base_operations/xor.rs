@@ -42,39 +42,39 @@ impl XorConfig {
     pub(crate) fn populate_xor_lookup_table<F: PrimeField>(
         &self,
         layouter: &mut impl Layouter<F>,
-    ) -> Result<(), Error> {
-        layouter.assign_table(
-            || "xor check table",
-            |mut table| {
-                for left in 0..256 {
-                    for right in 0..256 {
-                        let index = left * 256 + right;
-                        let result = left ^ right;
-                        table.assign_cell(
-                            || "left_value",
-                            self.t_xor_left,
-                            index,
-                            || Value::known(F::from(left as u64)),
-                        )?;
-                        table.assign_cell(
-                            || "right_value",
-                            self.t_xor_right,
-                            index,
-                            || Value::known(F::from(right as u64)),
-                        )?;
-                        table.assign_cell(
-                            || "out_value",
-                            self.t_xor_out,
-                            index,
-                            || Value::known(F::from(result as u64)),
-                        )?;
-                    }
-                }
-                Ok(())
-            },
-        )?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     
 

@@ -196,9 +196,9 @@ impl BitXor for Choice {
 
 impl BitXorAssign for Choice {
     #[inline]
-    fn bitxor_assign(&mut self, rhs: Choice) {
-        *self = *self ^ rhs;
-    }
+    fn bitxor_assign(&mut self, rhs: Choice) { unreachable!() 
+
+}
 }
 
 impl Not for Choice {
@@ -281,9 +281,9 @@ pub trait ConstantTimeEq {
     /// * `Choice(0u8)` if `self == other`;
     /// * `Choice(1u8)` if `self != other`.
     #[inline]
-    fn ct_ne(&self, other: &Self) -> Choice {
-        !self.ct_eq(other)
-    }
+    fn ct_ne(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<T: ConstantTimeEq> ConstantTimeEq for [T] {
@@ -378,9 +378,9 @@ generate_integer_equal!(usize, isize, ::core::mem::size_of::<usize>() * 8);
 /// `Ordering` is `#[repr(i8)]` making it possible to leverage `i8::ct_eq`.
 impl ConstantTimeEq for cmp::Ordering {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> Choice {
-        (*self as i8).ct_eq(&(*other as i8))
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 /// A type which can be conditionally selected in constant time.
@@ -554,22 +554,22 @@ generate_integer_conditional_select!(u128 i128);
 /// Given this, it's possible to operate on orderings as if they're integers,
 /// which allows leveraging conditional masking for predication.
 impl ConditionallySelectable for cmp::Ordering {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        let a = *a as i8;
-        let b = *b as i8;
-        let ret = i8::conditional_select(&a, &b, choice);
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
 
-        // SAFETY: `Ordering` is `#[repr(i8)]` and `ret` has been assigned to
-        // a value which was originally a valid `Ordering` then cast to `i8`
-        unsafe { *((&ret as *const _) as *const cmp::Ordering) }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ConditionallySelectable for Choice {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Choice(u8::conditional_select(&a.0, &b.0, choice))
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "const-generics")]
@@ -578,17 +578,17 @@ where
     T: ConditionallySelectable,
 {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        let mut output = *a;
-        output.conditional_assign(b, choice);
-        output
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
 
-    fn conditional_assign(&mut self, other: &Self, choice: Choice) {
-        for (a_i, b_i) in self.iter_mut().zip(other) {
-            a_i.conditional_assign(b_i, choice)
-        }
-    }
+
+
+}
+
+    fn conditional_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
+
+
+
+}
 }
 
 /// A type which can be conditionally negated in constant time.
@@ -793,12 +793,12 @@ impl<T> CtOption<T> {
     where
         T: ConditionallySelectable,
         F: FnOnce() -> CtOption<T>,
-    {
-        let is_none = self.is_none();
-        let f = f();
+    { unreachable!() 
 
-        Self::conditional_select(&self, &f, is_none)
-    }
+
+
+
+}
 
     /// Convert the `CtOption<T>` wrapper into an `Option<T>`, depending on whether
     /// the underlying `is_some` `Choice` was a `0` or a `1` once unwrapped.
@@ -818,24 +818,24 @@ impl<T> CtOption<T> {
 }
 
 impl<T: ConditionallySelectable> ConditionallySelectable for CtOption<T> {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        CtOption::new(
-            T::conditional_select(&a.value, &b.value, choice),
-            Choice::conditional_select(&a.is_some, &b.is_some, choice),
-        )
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ConstantTimeEq> ConstantTimeEq for CtOption<T> {
     /// Two `CtOption<T>`s are equal if they are both `Some` and
     /// their values are equal, or both `None`.
     #[inline]
-    fn ct_eq(&self, rhs: &CtOption<T>) -> Choice {
-        let a = self.is_some();
-        let b = rhs.is_some();
+    fn ct_eq(&self, rhs: &CtOption<T>) -> Choice { unreachable!() 
 
-        (a & b & self.value.ct_eq(&rhs.value)) | (!a & !b)
-    }
+
+
+
+}
 }
 
 /// A type which can be compared in some manner and be determined to be greater
@@ -920,12 +920,12 @@ generate_unsigned_integer_greater!(u128, 128);
 
 impl ConstantTimeGreater for cmp::Ordering {
     #[inline]
-    fn ct_gt(&self, other: &Self) -> Choice {
-        // No impl of `ConstantTimeGreater` for `i8`, so use `u8`
-        let a = (*self as i8) + 1;
-        let b = (*other as i8) + 1;
-        (a as u8).ct_gt(&(b as u8))
-    }
+    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+}
 }
 
 /// A type which can be compared in some manner and be determined to be less
@@ -967,9 +967,9 @@ pub trait ConstantTimeLess: ConstantTimeEq + ConstantTimeGreater {
     /// assert_eq!(x_lt_x.unwrap_u8(), 0);
     /// ```
     #[inline]
-    fn ct_lt(&self, other: &Self) -> Choice {
-        !self.ct_gt(other) & !self.ct_eq(other)
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl ConstantTimeLess for u8 {}
@@ -981,12 +981,12 @@ impl ConstantTimeLess for u128 {}
 
 impl ConstantTimeLess for cmp::Ordering {
     #[inline]
-    fn ct_lt(&self, other: &Self) -> Choice {
-        // No impl of `ConstantTimeLess` for `i8`, so use `u8`
-        let a = (*self as i8) + 1;
-        let b = (*other as i8) + 1;
-        (a as u8).ct_lt(&(b as u8))
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+}
 }
 
 /// Wrapper type which implements an optimization barrier for all accesses.
@@ -997,12 +997,12 @@ impl<T: Copy> BlackBox<T> {
     /// Constructs a new instance of `BlackBox` which will wrap the specified value.
     ///
     /// All access to the inner value will be mediated by a `black_box` optimization barrier.
-    pub fn new(value: T) -> Self {
-        Self(value)
-    }
+    pub fn new(value: T) -> Self { unreachable!() 
+
+}
 
     /// Read the inner value, applying an optimization barrier on access.
-    pub fn get(self) -> T {
-        black_box(self.0)
-    }
+    pub fn get(self) -> T { unreachable!() 
+
+}
 }

@@ -26,9 +26,9 @@ impl<T: Hash + schemars::JsonSchema> schemars::JsonSchema for Hmac<T> {
 
     fn schema_name() -> std::string::String { <T as schemars::JsonSchema>::schema_name() }
 
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        <T as schemars::JsonSchema>::json_schema(gen)
-    }
+    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema { unreachable!() 
+
+}
 }
 
 impl<T: Hash + str::FromStr> str::FromStr for Hmac<T> {
@@ -63,47 +63,47 @@ impl<T: Hash> HmacEngine<T> {
     /// # Panics
     ///
     /// Larger hashes will result in a panic.
-    pub fn new(key: &[u8]) -> HmacEngine<T> {
-        debug_assert!(T::Engine::BLOCK_SIZE <= 128);
+    pub fn new(key: &[u8]) -> HmacEngine<T> { unreachable!() 
 
-        let mut ipad = [0x36u8; 128];
-        let mut opad = [0x5cu8; 128];
-        let mut ret = HmacEngine { iengine: <T as Hash>::engine(), oengine: <T as Hash>::engine() };
 
-        if key.len() > T::Engine::BLOCK_SIZE {
-            let hash = <T as Hash>::hash(key);
-            for (b_i, b_h) in ipad.iter_mut().zip(&hash[..]) {
-                *b_i ^= *b_h;
-            }
-            for (b_o, b_h) in opad.iter_mut().zip(&hash[..]) {
-                *b_o ^= *b_h;
-            }
-        } else {
-            for (b_i, b_h) in ipad.iter_mut().zip(key) {
-                *b_i ^= *b_h;
-            }
-            for (b_o, b_h) in opad.iter_mut().zip(key) {
-                *b_o ^= *b_h;
-            }
-        };
 
-        HashEngine::input(&mut ret.iengine, &ipad[..T::Engine::BLOCK_SIZE]);
-        HashEngine::input(&mut ret.oengine, &opad[..T::Engine::BLOCK_SIZE]);
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// A special constructor giving direct access to the underlying "inner" and "outer" engines.
-    pub fn from_inner_engines(iengine: T::Engine, oengine: T::Engine) -> HmacEngine<T> {
-        HmacEngine { iengine, oengine }
-    }
+    pub fn from_inner_engines(iengine: T::Engine, oengine: T::Engine) -> HmacEngine<T> { unreachable!() 
+
+}
 }
 
 impl<T: Hash> HashEngine for HmacEngine<T> {
     type MidState = HmacMidState<T>;
 
-    fn midstate(&self) -> Self::MidState {
-        HmacMidState { inner: self.iengine.midstate(), outer: self.oengine.midstate() }
-    }
+    fn midstate(&self) -> Self::MidState { unreachable!() 
+
+}
 
     const BLOCK_SIZE: usize = T::Engine::BLOCK_SIZE;
 
@@ -157,12 +157,12 @@ impl<T: Hash> Hash for Hmac<T> {
     type Engine = HmacEngine<T>;
     type Bytes = T::Bytes;
 
-    fn from_engine(mut e: HmacEngine<T>) -> Hmac<T> {
-        let ihash = T::from_engine(e.iengine);
-        e.oengine.input(&ihash[..]);
-        let ohash = T::from_engine(e.oengine);
-        Hmac(ohash)
-    }
+    fn from_engine(mut e: HmacEngine<T>) -> Hmac<T> { unreachable!() 
+
+
+
+
+}
 
     const LEN: usize = T::LEN;
 
@@ -174,25 +174,25 @@ impl<T: Hash> Hash for Hmac<T> {
 
     fn from_byte_array(bytes: T::Bytes) -> Self { Hmac(T::from_byte_array(bytes)) }
 
-    fn all_zeros() -> Self {
-        let zeros = T::all_zeros();
-        Hmac(zeros)
-    }
+    fn all_zeros() -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<T: Hash + Serialize> Serialize for Hmac<T> {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        Serialize::serialize(&self.0, s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<'de, T: Hash + Deserialize<'de>> Deserialize<'de> for Hmac<T> {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Hmac<T>, D::Error> {
-        let bytes = Deserialize::deserialize(d)?;
-        Ok(Hmac(bytes))
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Hmac<T>, D::Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

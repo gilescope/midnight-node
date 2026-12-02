@@ -275,15 +275,15 @@ impl<'a> Drop for ParseBuffer<'a> {
 }
 
 impl<'a> Display for ParseBuffer<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Display::fmt(&self.cursor().token_stream(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> Debug for ParseBuffer<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Debug::fmt(&self.cursor().token_stream(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> UnwindSafe for ParseBuffer<'a> {}
@@ -359,9 +359,9 @@ impl<'c, 'a> Deref for StepCursor<'c, 'a> {
 impl<'c, 'a> Copy for StepCursor<'c, 'a> {}
 
 impl<'c, 'a> Clone for StepCursor<'c, 'a> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'c, 'a> StepCursor<'c, 'a> {
@@ -1200,36 +1200,36 @@ impl Parse for TokenTree {
 
 #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
 impl Parse for Group {
-    fn parse(input: ParseStream) -> Result<Self> {
-        input.step(|cursor| {
-            if let Some((group, rest)) = cursor.any_group_token() {
-                if group.delimiter() != Delimiter::None {
-                    return Ok((group, rest));
-                }
-            }
-            Err(cursor.error("expected group token"))
-        })
-    }
+    fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
 impl Parse for Punct {
-    fn parse(input: ParseStream) -> Result<Self> {
-        input.step(|cursor| match cursor.punct() {
-            Some((punct, rest)) => Ok((punct, rest)),
-            None => Err(cursor.error("expected punctuation token")),
-        })
-    }
+    fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
 impl Parse for Literal {
-    fn parse(input: ParseStream) -> Result<Self> {
-        input.step(|cursor| match cursor.literal() {
-            Some((literal, rest)) => Ok((literal, rest)),
-            None => Err(cursor.error("expected literal token")),
-        })
-    }
+    fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Parser that can parse Rust tokens into a particular syntax tree node.
@@ -1271,10 +1271,10 @@ pub trait Parser: Sized {
 
     // Not public API.
     #[doc(hidden)]
-    fn __parse_scoped(self, scope: Span, tokens: TokenStream) -> Result<Self::Output> {
-        let _ = scope;
-        self.parse2(tokens)
-    }
+    fn __parse_scoped(self, scope: Span, tokens: TokenStream) -> Result<Self::Output> { unreachable!() 
+
+
+}
 }
 
 fn tokens_to_parse_buffer(tokens: &TokenBuffer) -> ParseBuffer {
@@ -1376,17 +1376,17 @@ impl Parse for Nothing {
 #[cfg(feature = "printing")]
 #[cfg_attr(docsrs, doc(cfg(feature = "printing")))]
 impl ToTokens for Nothing {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        let _ = tokens;
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "clone-impls")]
 #[cfg_attr(docsrs, doc(cfg(feature = "clone-impls")))]
 impl Clone for Nothing {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "clone-impls")]
@@ -1396,9 +1396,9 @@ impl Copy for Nothing {}
 #[cfg(feature = "extra-traits")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
 impl Debug for Nothing {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("Nothing")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "extra-traits")]
@@ -1408,9 +1408,9 @@ impl Eq for Nothing {}
 #[cfg(feature = "extra-traits")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
 impl PartialEq for Nothing {
-    fn eq(&self, _other: &Self) -> bool {
-        true
-    }
+    fn eq(&self, _other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "extra-traits")]

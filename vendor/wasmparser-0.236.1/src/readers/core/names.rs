@@ -31,14 +31,14 @@ pub struct Naming<'a> {
 }
 
 impl<'a> FromReader<'a> for Naming<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let index = reader.read_var_u32()?;
-        // This seems to match what browsers do where they don't limit the
-        // length of names in the `name` section while they do limit the names
-        // in the import and export section for example.
-        let name = reader.read_unlimited_string()?;
-        Ok(Naming { index, name })
-    }
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Represents a reader for indirect names from the names custom section.
@@ -54,26 +54,26 @@ pub struct IndirectNaming<'a> {
 }
 
 impl<'a> FromReader<'a> for IndirectNaming<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> {
-        let index = reader.read_var_u32()?;
+    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-        // Skip the `NameMap` manually here.
-        //
-        // FIXME(#188) shouldn't need to skip here
-        let names = reader.skip(|reader| {
-            let count = reader.read_var_u32()?;
-            for _ in 0..count {
-                reader.read_var_u32()?;
-                reader.skip_string()?;
-            }
-            Ok(())
-        })?;
 
-        Ok(IndirectNaming {
-            index,
-            names: NameMap::new(names)?,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a name read from the names custom section.
@@ -124,39 +124,39 @@ pub enum Name<'a> {
 pub type NameSectionReader<'a> = Subsections<'a, Name<'a>>;
 
 impl<'a> Subsection<'a> for Name<'a> {
-    fn from_reader(id: u8, mut reader: BinaryReader<'a>) -> Result<Self> {
-        let data = reader.remaining_buffer();
-        let offset = reader.original_position();
-        Ok(match id {
-            0 => {
-                let name = reader.read_string()?;
-                if !reader.eof() {
-                    return Err(BinaryReaderError::new(
-                        "trailing data at the end of a name",
-                        reader.original_position(),
-                    ));
-                }
-                Name::Module {
-                    name,
-                    name_range: offset..reader.original_position(),
-                }
-            }
-            1 => Name::Function(NameMap::new(reader)?),
-            2 => Name::Local(IndirectNameMap::new(reader)?),
-            3 => Name::Label(IndirectNameMap::new(reader)?),
-            4 => Name::Type(NameMap::new(reader)?),
-            5 => Name::Table(NameMap::new(reader)?),
-            6 => Name::Memory(NameMap::new(reader)?),
-            7 => Name::Global(NameMap::new(reader)?),
-            8 => Name::Element(NameMap::new(reader)?),
-            9 => Name::Data(NameMap::new(reader)?),
-            10 => Name::Field(IndirectNameMap::new(reader)?),
-            11 => Name::Tag(NameMap::new(reader)?),
-            ty => Name::Unknown {
-                ty,
-                data,
-                range: offset..offset + data.len(),
-            },
-        })
-    }
+    fn from_reader(id: u8, mut reader: BinaryReader<'a>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -328,9 +328,9 @@ pub trait Decode: Sized {
 	///
 	/// The default implementation of this function is just calling [`Decode::decode`].
 	/// When possible, an implementation should provide a specialized implementation.
-	fn skip<I: Input>(input: &mut I) -> Result<(), Error> {
-		Self::decode(input).map(|_| ())
-	}
+	fn skip<I: Input>(input: &mut I) -> Result<(), Error> { unreachable!() 
+
+}
 
 	/// Returns the fixed encoded size of the type.
 	///
@@ -338,9 +338,9 @@ pub trait Decode: Sized {
 	/// type have the given size (in bytes) when encoded.
 	///
 	/// NOTE: A type with a fixed encoded size may return `None`.
-	fn encoded_fixed_size() -> Option<usize> {
-		None
-	}
+	fn encoded_fixed_size() -> Option<usize> { unreachable!() 
+
+}
 }
 
 /// Trait that allows zero-copy read/write of value-references to/from slices in LE format.
@@ -529,12 +529,12 @@ pub trait WrapperTypeDecode: Sized {
 	fn decode_wrapped<I: Input>(input: &mut I) -> Result<Self, Error>
 	where
 		Self::Wrapped: Decode,
-	{
-		input.descend_ref()?;
-		let result = Ok(Self::Wrapped::decode(input)?.into());
-		input.ascend_ref();
-		result
-	}
+	{ unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> WrapperTypeDecode for Box<T> {
@@ -601,10 +601,10 @@ impl<T> WrapperTypeDecode for Rc<T> {
 	fn decode_wrapped<I: Input>(input: &mut I) -> Result<Self, Error>
 	where
 		Self::Wrapped: Decode,
-	{
-		// TODO: This is inefficient; use `Rc::new_uninit` once that's stable.
-		Box::<T>::decode(input).map(|output| output.into())
-	}
+	{ unreachable!() 
+
+
+}
 }
 
 // `Rc<T>` uses `Box::<T>::decode()` internally, so it supports `DecodeWithMemTracking`.
@@ -722,36 +722,36 @@ impl<T: DecodeWithMemTracking, E: DecodeWithMemTracking> DecodeWithMemTracking f
 pub struct OptionBool(pub Option<bool>);
 
 impl fmt::Debug for OptionBool {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		self.0.fmt(f)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Encode for OptionBool {
-	fn size_hint(&self) -> usize {
-		1
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		f(&[match *self {
-			OptionBool(None) => 0u8,
-			OptionBool(Some(true)) => 1u8,
-			OptionBool(Some(false)) => 2u8,
-		}])
-	}
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl EncodeLike for OptionBool {}
 
 impl Decode for OptionBool {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		match input.read_byte()? {
-			0 => Ok(OptionBool(None)),
-			1 => Ok(OptionBool(Some(true))),
-			2 => Ok(OptionBool(Some(false))),
-			_ => Err("unexpected first byte decoding OptionBool".into()),
-		}
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl DecodeWithMemTracking for OptionBool {}
@@ -1011,21 +1011,21 @@ impl<T: Decode, const N: usize> Decode for [T; N] {
 		unsafe { Ok(DecodeFinished::assert_decoding_finished()) }
 	}
 
-	fn skip<I: Input>(input: &mut I) -> Result<(), Error> {
-		if Self::encoded_fixed_size().is_some() {
-			// Should skip the bytes, but Input does not support skip.
-			for _ in 0..N {
-				T::skip(input)?;
-			}
-		} else {
-			Self::decode(input)?;
-		}
-		Ok(())
-	}
+	fn skip<I: Input>(input: &mut I) -> Result<(), Error> { unreachable!() 
 
-	fn encoded_fixed_size() -> Option<usize> {
-		Some(<T as Decode>::encoded_fixed_size()? * N)
-	}
+
+
+
+
+
+
+
+
+}
+
+	fn encoded_fixed_size() -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: DecodeWithMemTracking, const N: usize> DecodeWithMemTracking for [T; N] {}
@@ -1310,21 +1310,21 @@ impl_encode_for_collection! {
 }
 
 impl<T: Decode> Decode for LinkedList<T> {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		<Compact<u32>>::decode(input).and_then(move |Compact(len)| {
-			input.descend_ref()?;
-			// We account for the size of the `prev` and `next` pointers of each list node,
-			// plus the decoded element.
-			input.on_before_alloc_mem((len as usize).saturating_mul(mem::size_of::<(
-				usize,
-				usize,
-				T,
-			)>()))?;
-			let result = Result::from_iter((0..len).map(|_| Decode::decode(input)));
-			input.ascend_ref();
-			result
-		})
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: DecodeWithMemTracking> DecodeWithMemTracking for LinkedList<T> where LinkedList<T>: Decode {}
@@ -1335,9 +1335,9 @@ impl_encode_for_collection! {
 }
 
 impl<T: Decode + Ord> Decode for BinaryHeap<T> {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		Ok(Vec::decode(input)?.into())
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 impl<T: DecodeWithMemTracking> DecodeWithMemTracking for BinaryHeap<T> where BinaryHeap<T>: Decode {}
 
@@ -1608,35 +1608,35 @@ impl Decode for bool {
 		}
 	}
 
-	fn encoded_fixed_size() -> Option<usize> {
-		Some(1)
-	}
+	fn encoded_fixed_size() -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl DecodeWithMemTracking for bool {}
 
 impl Encode for Duration {
-	fn size_hint(&self) -> usize {
-		mem::size_of::<u64>() + mem::size_of::<u32>()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode(&self) -> Vec<u8> {
-		let secs = self.as_secs();
-		let nanos = self.subsec_nanos();
-		(secs, nanos).encode()
-	}
+}
+
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 }
 
 impl Decode for Duration {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		let (secs, nanos) = <(u64, u32)>::decode(input)
-			.map_err(|e| e.chain("Could not decode `Duration(u64, u32)`"))?;
-		if nanos >= A_BILLION {
-			Err("Could not decode `Duration`: Number of nanoseconds should not be higher than 10^9.".into())
-		} else {
-			Ok(Duration::new(secs, nanos))
-		}
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl DecodeWithMemTracking for Duration {}
@@ -1647,24 +1647,24 @@ impl<T> Encode for Range<T>
 where
 	T: Encode,
 {
-	fn size_hint(&self) -> usize {
-		2 * mem::size_of::<T>()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode(&self) -> Vec<u8> {
-		(&self.start, &self.end).encode()
-	}
+}
+
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl<T> Decode for Range<T>
 where
 	T: Decode,
 {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		let (start, end) =
-			<(T, T)>::decode(input).map_err(|e| e.chain("Could not decode `Range<T>`"))?;
-		Ok(Range { start, end })
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<T: DecodeWithMemTracking> DecodeWithMemTracking for Range<T> {}
@@ -1673,24 +1673,24 @@ impl<T> Encode for RangeInclusive<T>
 where
 	T: Encode,
 {
-	fn size_hint(&self) -> usize {
-		2 * mem::size_of::<T>()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode(&self) -> Vec<u8> {
-		(self.start(), self.end()).encode()
-	}
+}
+
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl<T> Decode for RangeInclusive<T>
 where
 	T: Decode,
 {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		let (start, end) =
-			<(T, T)>::decode(input).map_err(|e| e.chain("Could not decode `RangeInclusive<T>`"))?;
-		Ok(RangeInclusive::new(start, end))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<T: DecodeWithMemTracking> DecodeWithMemTracking for RangeInclusive<T> {}

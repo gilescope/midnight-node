@@ -452,56 +452,56 @@ impl Eq for Metadata<'_> {}
 
 impl PartialEq for Metadata<'_> {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        if core::ptr::eq(self, other) {
-            true
-        } else if cfg!(not(debug_assertions)) {
-            // In a well-behaving application, two `Metadata` can be assumed to
-            // be totally equal so long as they share the same callsite.
-            self.callsite() == other.callsite()
-        } else {
-            // However, when debug-assertions are enabled, do not assume that
-            // the application is well-behaving; check every field of `Metadata`
-            // for equality.
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
 
-            // `Metadata` is destructured here to ensure a compile-error if the
-            // fields of `Metadata` change.
-            let Metadata {
-                name: lhs_name,
-                target: lhs_target,
-                level: lhs_level,
-                module_path: lhs_module_path,
-                file: lhs_file,
-                line: lhs_line,
-                fields: lhs_fields,
-                kind: lhs_kind,
-            } = self;
 
-            let Metadata {
-                name: rhs_name,
-                target: rhs_target,
-                level: rhs_level,
-                module_path: rhs_module_path,
-                file: rhs_file,
-                line: rhs_line,
-                fields: rhs_fields,
-                kind: rhs_kind,
-            } = &other;
 
-            // The initial comparison of callsites is purely an optimization;
-            // it can be removed without affecting the overall semantics of the
-            // expression.
-            self.callsite() == other.callsite()
-                && lhs_name == rhs_name
-                && lhs_target == rhs_target
-                && lhs_level == rhs_level
-                && lhs_module_path == rhs_module_path
-                && lhs_file == rhs_file
-                && lhs_line == rhs_line
-                && lhs_fields == rhs_fields
-                && lhs_kind == rhs_kind
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl Level =====
@@ -531,15 +531,15 @@ impl Level {
     /// Returns the string representation of the `Level`.
     ///
     /// This returns the same string as the `fmt::Display` implementation.
-    pub fn as_str(&self) -> &'static str {
-        match *self {
-            Level::TRACE => "TRACE",
-            Level::DEBUG => "DEBUG",
-            Level::INFO => "INFO",
-            Level::WARN => "WARN",
-            Level::ERROR => "ERROR",
-        }
-    }
+    pub fn as_str(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Level {
@@ -611,23 +611,23 @@ enum LevelInner {
 
 impl From<Level> for LevelFilter {
     #[inline]
-    fn from(level: Level) -> Self {
-        Self::from_level(level)
-    }
+    fn from(level: Level) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Option<Level>> for LevelFilter {
     #[inline]
-    fn from(level: Option<Level>) -> Self {
-        Self(level)
-    }
+    fn from(level: Option<Level>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<LevelFilter> for Option<Level> {
     #[inline]
-    fn from(filter: LevelFilter) -> Self {
-        filter.into_level()
-    }
+    fn from(filter: LevelFilter) -> Self { unreachable!() 
+
+}
 }
 
 impl LevelFilter {
@@ -768,16 +768,16 @@ impl fmt::Display for LevelFilter {
 }
 
 impl fmt::Debug for LevelFilter {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            LevelFilter::OFF => f.pad("LevelFilter::OFF"),
-            LevelFilter::ERROR => f.pad("LevelFilter::ERROR"),
-            LevelFilter::WARN => f.pad("LevelFilter::WARN"),
-            LevelFilter::INFO => f.pad("LevelFilter::INFO"),
-            LevelFilter::DEBUG => f.pad("LevelFilter::DEBUG"),
-            LevelFilter::TRACE => f.pad("LevelFilter::TRACE"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for LevelFilter {
@@ -815,12 +815,12 @@ pub struct ParseLevelError {
 }
 
 impl fmt::Display for ParseLevelError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad(
-            "error parsing level: expected one of \"error\", \"warn\", \
-             \"info\", \"debug\", \"trace\", or a number 1-5",
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for ParseLevelFilterError {

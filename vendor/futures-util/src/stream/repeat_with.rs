@@ -19,19 +19,19 @@ impl<A, F: FnMut() -> A> Unpin for RepeatWith<F> {}
 impl<A, F: FnMut() -> A> Stream for RepeatWith<F> {
     type Item = A;
 
-    fn poll_next(mut self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        Poll::Ready(Some((&mut self.repeater)()))
-    }
+    fn poll_next(mut self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (usize::MAX, None)
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<A, F: FnMut() -> A> FusedStream for RepeatWith<F> {
-    fn is_terminated(&self) -> bool {
-        false
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Creates a new stream that repeats elements of type `A` endlessly by
@@ -88,6 +88,6 @@ impl<A, F: FnMut() -> A> FusedStream for RepeatWith<F> {
 /// assert_eq!(None, pow2.next().await);
 /// # });
 /// ```
-pub fn repeat_with<A, F: FnMut() -> A>(repeater: F) -> RepeatWith<F> {
-    assert_stream::<A, _>(RepeatWith { repeater })
+pub fn repeat_with<A, F: FnMut() -> A>(repeater: F) -> RepeatWith<F> { unreachable!() 
+
 }

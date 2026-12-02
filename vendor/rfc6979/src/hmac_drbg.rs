@@ -25,58 +25,58 @@ where
 {
     /// Initialize `HMAC_DRBG`.
     #[must_use]
-    pub(crate) fn new(entropy_input: &[u8], nonce: &[u8], personalization_string: &[u8]) -> Self {
-        let mut drbg = Self {
-            k: Array::default(),
-            v: Array::default(),
-        };
-        drbg.v.fill(0x01);
-        drbg.update(&[entropy_input, nonce, personalization_string]);
-        drbg
-    }
+    pub(crate) fn new(entropy_input: &[u8], nonce: &[u8], personalization_string: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Write the next `HMAC_DRBG` output to the given byte slice.
-    pub(crate) fn fill_bytes(&mut self, out: &mut [u8]) {
-        for out_chunk in out.chunks_mut(self.v.len()) {
-            self.update_v();
-            out_chunk.copy_from_slice(&self.v[..out_chunk.len()]);
-        }
+    pub(crate) fn fill_bytes(&mut self, out: &mut [u8]) { unreachable!() 
 
-        self.update(&[]);
-    }
+
+
+
+
+
+}
 
     /// Update `K` and `V` using the provided seed material.
-    fn update(&mut self, inputs: &[&[u8]]) {
-        let mut hmac = self.hmac_k();
-        hmac.update(&self.v);
-        hmac.update(&[0x00]);
-        inputs.iter().for_each(|&input| hmac.update(input));
+    fn update(&mut self, inputs: &[&[u8]]) { unreachable!() 
 
-        self.k = hmac.finalize().into_bytes();
-        self.update_v();
 
-        if !inputs.is_empty() {
-            let mut hmac = self.hmac_k();
-            hmac.update(&self.v);
-            hmac.update(&[0x01]);
-            inputs.iter().for_each(|&input| hmac.update(input));
 
-            self.k = hmac.finalize().into_bytes();
-            self.update_v();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Update `V = HMAC(K, V)`.
-    fn update_v(&mut self) {
-        let mut hmac = self.hmac_k();
-        hmac.update(&self.v);
-        self.v = hmac.finalize().into_bytes();
-    }
+    fn update_v(&mut self) { unreachable!() 
+
+
+
+}
 
     /// Initialize HMAC using the current value of `K`.
-    fn hmac_k(&self) -> SimpleHmac<D> {
-        SimpleHmac::<D>::new_from_slice(&self.k).expect("HMAC key should be valid")
-    }
+    fn hmac_k(&self) -> SimpleHmac<D> { unreachable!() 
+
+}
 }
 
 impl<D> Debug for HmacDrbg<D>

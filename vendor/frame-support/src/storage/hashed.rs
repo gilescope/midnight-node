@@ -27,8 +27,8 @@ where
 	T: Decode + Sized,
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::get(hash(key).as_ref())
+{ unreachable!() 
+
 }
 
 /// Return the value of the item in storage under `key`, or the type's default if there is no
@@ -38,8 +38,8 @@ where
 	T: Decode + Sized + Default,
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::get_or_default(hash(key).as_ref())
+{ unreachable!() 
+
 }
 
 /// Return the value of the item in storage under `key`, or `default_value` if there is no
@@ -49,8 +49,8 @@ where
 	T: Decode + Sized,
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::get_or(hash(key).as_ref(), default_value)
+{ unreachable!() 
+
 }
 
 /// Return the value of the item in storage under `key`, or `default_value()` if there is no
@@ -61,8 +61,8 @@ where
 	F: FnOnce() -> T,
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::get_or_else(hash(key).as_ref(), default_value)
+{ unreachable!() 
+
 }
 
 /// Put `value` in storage under `key`.
@@ -71,8 +71,8 @@ where
 	T: Encode,
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::put(hash(key).as_ref(), value)
+{ unreachable!() 
+
 }
 
 /// Remove `key` from storage, returning its value if it had an explicit entry or `None` otherwise.
@@ -81,8 +81,8 @@ where
 	T: Decode + Sized,
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::take(hash(key).as_ref())
+{ unreachable!() 
+
 }
 
 /// Remove `key` from storage, returning its value, or, if there was no explicit entry in storage,
@@ -92,8 +92,8 @@ where
 	T: Decode + Sized + Default,
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::take_or_default(hash(key).as_ref())
+{ unreachable!() 
+
 }
 
 /// Return the value of the item in storage under `key`, or `default_value` if there is no
@@ -103,8 +103,8 @@ where
 	T: Decode + Sized,
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::take_or(hash(key).as_ref(), default_value)
+{ unreachable!() 
+
 }
 
 /// Return the value of the item in storage under `key`, or `default_value()` if there is no
@@ -115,8 +115,8 @@ where
 	F: FnOnce() -> T,
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::take_or_else(hash(key).as_ref(), default_value)
+{ unreachable!() 
+
 }
 
 /// Check to see if `key` has an explicit entry in storage.
@@ -124,8 +124,8 @@ pub fn exists<HashFn, R>(hash: &HashFn, key: &[u8]) -> bool
 where
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::exists(hash(key).as_ref())
+{ unreachable!() 
+
 }
 
 /// Ensure `key` has no explicit entry in storage.
@@ -133,8 +133,8 @@ pub fn kill<HashFn, R>(hash: &HashFn, key: &[u8])
 where
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::kill(hash(key).as_ref())
+{ unreachable!() 
+
 }
 
 /// Get a Vec of bytes from storage.
@@ -142,8 +142,8 @@ pub fn get_raw<HashFn, R>(hash: &HashFn, key: &[u8]) -> Option<Vec<u8>>
 where
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::get_raw(hash(key).as_ref())
+{ unreachable!() 
+
 }
 
 /// Put a raw byte slice into storage.
@@ -151,6 +151,6 @@ pub fn put_raw<HashFn, R>(hash: &HashFn, key: &[u8], value: &[u8])
 where
 	HashFn: Fn(&[u8]) -> R,
 	R: AsRef<[u8]>,
-{
-	unhashed::put_raw(hash(key).as_ref(), value)
+{ unreachable!() 
+
 }

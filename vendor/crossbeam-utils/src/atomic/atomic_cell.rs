@@ -136,15 +136,15 @@ impl<T> AtomicCell<T> {
     /// a.store(8);
     /// assert_eq!(a.load(), 8);
     /// ```
-    pub fn store(&self, val: T) {
-        if mem::needs_drop::<T>() {
-            drop(self.swap(val));
-        } else {
-            unsafe {
-                atomic_store(self.as_ptr(), val);
-            }
-        }
-    }
+    pub fn store(&self, val: T) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Stores `val` into the atomic cell and returns the previous value.
     ///
@@ -159,9 +159,9 @@ impl<T> AtomicCell<T> {
     /// assert_eq!(a.swap(8), 7);
     /// assert_eq!(a.load(), 8);
     /// ```
-    pub fn swap(&self, val: T) -> T {
-        unsafe { atomic_swap(self.as_ptr(), val) }
-    }
+    pub fn swap(&self, val: T) -> T { unreachable!() 
+
+}
 
     /// Returns a raw pointer to the underlying data in this atomic cell.
     ///
@@ -263,9 +263,9 @@ impl<T: Copy + Eq> AtomicCell<T> {
     /// assert_eq!(a.compare_exchange(1, 2), Ok(1));
     /// assert_eq!(a.load(), 2);
     /// ```
-    pub fn compare_exchange(&self, current: T, new: T) -> Result<T, T> {
-        unsafe { atomic_compare_exchange_weak(self.as_ptr(), current, new) }
-    }
+    pub fn compare_exchange(&self, current: T, new: T) -> Result<T, T> { unreachable!() 
+
+}
 
     /// Fetches the value, and applies a function to it that returns an optional
     /// new value. Returns a `Result` of `Ok(previous_value)` if the function returned `Some(_)`, else
@@ -941,9 +941,9 @@ impl AtomicCell<bool> {
 }
 
 impl<T: Default> Default for AtomicCell<T> {
-    fn default() -> AtomicCell<T> {
-        AtomicCell::new(T::default())
-    }
+    fn default() -> AtomicCell<T> { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for AtomicCell<T> {
@@ -1031,9 +1031,9 @@ impl AtomicUnit {
         _new: (),
         _success: Ordering,
         _failure: Ordering,
-    ) -> Result<(), ()> {
-        Ok(())
-    }
+    ) -> Result<(), ()> { unreachable!() 
+
+}
 }
 
 /// Returns `true` if operations on `AtomicCell<T>` are lock-free.
@@ -1087,39 +1087,39 @@ where
 ///
 /// This operation uses the `Release` ordering. If possible, an atomic instructions is used, and a
 /// global lock otherwise.
-unsafe fn atomic_store<T>(dst: *mut T, val: T) {
-    atomic! {
-        T, a,
-        {
-            a = &*(dst as *const _ as *const _);
-            a.store(mem::transmute_copy(&val), Ordering::Release);
-            mem::forget(val);
-        },
-        {
-            let _guard = lock(dst as usize).write();
-            ptr::write(dst, val);
-        }
-    }
+unsafe fn atomic_store<T>(dst: *mut T, val: T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Atomically swaps data at `dst` with `val`.
 ///
 /// This operation uses the `AcqRel` ordering. If possible, an atomic instructions is used, and a
 /// global lock otherwise.
-unsafe fn atomic_swap<T>(dst: *mut T, val: T) -> T {
-    atomic! {
-        T, a,
-        {
-            a = &*(dst as *const _ as *const _);
-            let res = mem::transmute_copy(&a.swap(mem::transmute_copy(&val), Ordering::AcqRel));
-            mem::forget(val);
-            res
-        },
-        {
-            let _guard = lock(dst as usize).write();
-            ptr::replace(dst, val)
-        }
-    }
+unsafe fn atomic_swap<T>(dst: *mut T, val: T) -> T { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Atomically compares data at `dst` to `current` and, if equal byte-for-byte, exchanges data at
@@ -1133,50 +1133,50 @@ unsafe fn atomic_swap<T>(dst: *mut T, val: T) -> T {
 unsafe fn atomic_compare_exchange_weak<T>(dst: *mut T, mut current: T, new: T) -> Result<T, T>
 where
     T: Copy + Eq,
-{
-    atomic! {
-        T, a,
-        {
-            a = &*(dst as *const _ as *const _);
-            let mut current_raw = mem::transmute_copy(&current);
-            let new_raw = mem::transmute_copy(&new);
+{ unreachable!() 
 
-            loop {
-                match a.compare_exchange_weak(
-                    current_raw,
-                    new_raw,
-                    Ordering::AcqRel,
-                    Ordering::Acquire,
-                ) {
-                    Ok(_) => break Ok(current),
-                    Err(previous_raw) => {
-                        let previous = mem::transmute_copy(&previous_raw);
 
-                        if !T::eq(&previous, &current) {
-                            break Err(previous);
-                        }
 
-                        // The compare-exchange operation has failed and didn't store `new`. The
-                        // failure is either spurious, or `previous` was semantically equal to
-                        // `current` but not byte-equal. Let's retry with `previous` as the new
-                        // `current`.
-                        current = previous;
-                        current_raw = previous_raw;
-                    }
-                }
-            }
-        },
-        {
-            let guard = lock(dst as usize).write();
 
-            if T::eq(&*dst, &current) {
-                Ok(ptr::replace(dst, new))
-            } else {
-                let val = ptr::read(dst);
-                // The value hasn't been changed. Drop the guard without incrementing the stamp.
-                guard.abort();
-                Err(val)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

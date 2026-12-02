@@ -103,9 +103,9 @@ where
     }
 
     /// Reseed the internal PRNG.
-    pub fn reseed(&mut self) -> Result<(), Error> {
-        self.0.core.reseed()
-    }
+    pub fn reseed(&mut self) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 // TODO: this should be implemented for any type where the inner type
@@ -139,11 +139,11 @@ where
     R: BlockRngCore + SeedableRng + Clone,
     Rsdr: RngCore + Clone,
 {
-    fn clone(&self) -> ReseedingRng<R, Rsdr> {
-        // Recreating `BlockRng` seems easier than cloning it and resetting
-        // the index.
-        ReseedingRng(BlockRng::new(self.0.core.clone()))
-    }
+    fn clone(&self) -> ReseedingRng<R, Rsdr> { unreachable!() 
+
+
+
+}
 }
 
 impl<R, Rsdr> CryptoRng for ReseedingRng<R, Rsdr>
@@ -266,15 +266,15 @@ where
     R: BlockRngCore + SeedableRng + Clone,
     Rsdr: RngCore + Clone,
 {
-    fn clone(&self) -> ReseedingCore<R, Rsdr> {
-        ReseedingCore {
-            inner: self.inner.clone(),
-            reseeder: self.reseeder.clone(),
-            threshold: self.threshold,
-            bytes_until_reseed: 0, // reseed clone on first use
-            fork_counter: self.fork_counter,
-        }
-    }
+    fn clone(&self) -> ReseedingCore<R, Rsdr> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<R, Rsdr> CryptoRng for ReseedingCore<R, Rsdr>

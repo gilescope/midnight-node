@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "heapless"
 version = "0.7.17"
@@ -93,3 +93,6 @@ optional = true
 
 [target.xtensa-esp32s2-none-elf.dependencies.atomic-polyfill]
 version = "1"
+
+[lib]
+path = "src/lib.rs"

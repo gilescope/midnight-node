@@ -153,9 +153,9 @@ impl<F: CircuitField> Chip<F> for Sha512Chip<F> {
     type Config = Sha512Config;
     type Loaded = ();
 
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
 
     fn loaded(&self) -> &Self::Loaded { unreachable!() 
 
@@ -170,12 +170,12 @@ impl<F: CircuitField> ComposableChip<F> for Sha512Chip<F> {
 
     type InstructionDeps = NativeGadget<F, P2RDecompositionChip<F>, NativeChip<F>>;
 
-    fn new(config: &Sha512Config, native_gadget: &Self::InstructionDeps) -> Self {
-        Self {
-            config: config.clone(),
-            native_gadget: native_gadget.clone(),
-        }
-    }
+    fn new(config: &Sha512Config, native_gadget: &Self::InstructionDeps) -> Self { unreachable!() 
+
+
+
+
+}
 
     fn configure(
         meta: &mut ConstraintSystem<F>,
@@ -670,25 +670,25 @@ impl<F: CircuitField> ComposableChip<F> for Sha512Chip<F> {
         }
     }
 
-    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        let SpreadTable {
-            nbits_col,
-            plain_col,
-            sprdd_col,
-        } = self.config().table;
+    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
 
-        layouter.assign_table(
-            || "spread table",
-            |mut table| {
-                for (index, triple) in gen_spread_table::<F>().enumerate() {
-                    table.assign_cell(|| "nbits", nbits_col, index, || Value::known(triple.0))?;
-                    table.assign_cell(|| "plain", plain_col, index, || Value::known(triple.1))?;
-                    table.assign_cell(|| "sprdd", sprdd_col, index, || Value::known(triple.2))?;
-                }
-                Ok(())
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: CircuitField> Sha512Chip<F> {
@@ -697,45 +697,45 @@ impl<F: CircuitField> Sha512Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         input_bytes: &[AssignedByte<F>],
-    ) -> Result<[AssignedPlain<F, 64>; 8], Error> {
-        let mut state = CompressionState::<F>::fixed(layouter, &self.native_gadget, IV)?;
+    ) -> Result<[AssignedPlain<F, 64>; 8], Error> { unreachable!() 
 
-        for block_bytes in self.pad(layouter, input_bytes)?.chunks(128) {
-            let block = self.block_from_bytes(layouter, block_bytes.try_into().unwrap())?;
-            let message_blocks = self.message_schedule(layouter, &block)?;
-            let mut compression_state = state.clone();
-            for i in 0..80 {
-                compression_state = self.compression_round(
-                    layouter,
-                    &compression_state,
-                    ROUND_CONSTANTS[i],
-                    &message_blocks[i],
-                )?;
-            }
-            state = state.add(self, layouter, &compression_state)?;
-        }
 
-        Ok(state.plain())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Pads the input byte array to be a multiple of 128 bytes (1024 bits).
     fn pad(
         &self,
         layouter: &mut impl Layouter<F>,
         bytes: &[AssignedByte<F>],
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        let l = 8 * bytes.len();
-        let k = 1024 - (l + 129) % 1024;
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
 
-        let mut padded = bytes.to_vec();
-        padded.push(self.native_gadget.assign_fixed(layouter, 128u8)?); // k is always 7 mod 8
-        padded.extend(vec![self.native_gadget.assign_fixed(layouter, 0u8)?; k / 8]);
-        for byte in u128::to_be_bytes(l as u128) {
-            padded.push(self.native_gadget.assign_fixed(layouter, byte)?);
-        }
 
-        Ok(padded)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a byte array of exactly 128 bytes, this function converts it into
     /// a block of 16 `AssignedPlain` values, each (64 bits) value representing
@@ -744,18 +744,18 @@ impl<F: CircuitField> Sha512Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         bytes: &[AssignedByte<F>; 128],
-    ) -> Result<[AssignedPlain<F, 64>; 16], Error> {
-        Ok(bytes
-            .chunks(8)
-            .map(|word_bytes| {
-                self.native_gadget
-                    .assigned_from_be_bytes(layouter, word_bytes)
-                    .map(AssignedPlain)
-            })
-            .collect::<Result<Vec<_>, Error>>()?
-            .try_into()
-            .unwrap())
-    }
+    ) -> Result<[AssignedPlain<F, 64>; 16], Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Takes a 1024-bits block, represented with 16 `AssignedPlain<64>` words.
     /// Outputs the 80 `AssignedPlain<64>` words Wi from SHA512's message
@@ -764,36 +764,36 @@ impl<F: CircuitField> Sha512Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         block: &[AssignedPlain<F, 64>; 16],
-    ) -> Result<[AssignedPlain<F, 64>; 80], Error> {
-        let message_word = self.prepare_message_word(layouter, &[block[0].clone()])?;
-        let mut message_words: [AssignedMessageWord<F>; 80] =
-            core::array::from_fn(|_| message_word.clone());
+    ) -> Result<[AssignedPlain<F, 64>; 80], Error> { unreachable!() 
 
-        // The first 16 message words are got by decomposing the block words
-        // into 3_13x3_3_11_1_1_5_1 limbs directly.
-        for word_idx in 1..16 {
-            message_words[word_idx] =
-                self.prepare_message_word(layouter, &[block[word_idx].clone()])?;
-        }
-        // The remaining 64 message words are computed using the recurrence relation
-        // W.i = W.(i-16) + W.(i-7) + σ₀(W.(i-15)) + σ₁(W.(i-2))
-        // and decomposing into 3_13x3_3_11_1_1_5_1 limbs.
-        for word_idx in 16..80 {
-            let sigma0_w_i_minus_15 = &self.sigma_0(layouter, &message_words[word_idx - 15])?;
-            let sigma1_w_i_minus_2 = &self.sigma_1(layouter, &message_words[word_idx - 2])?;
-            message_words[word_idx] = self.prepare_message_word(
-                layouter,
-                &[
-                    message_words[word_idx - 16].combined_plain.clone(),
-                    message_words[word_idx - 7].combined_plain.clone(),
-                    sigma0_w_i_minus_15.clone(),
-                    sigma1_w_i_minus_2.clone(),
-                ],
-            )?;
-        }
 
-        Ok(message_words.map(|w| w.combined_plain))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// A compression round. This is called 80 times per block.
     pub(super) fn compression_round(
@@ -802,54 +802,54 @@ impl<F: CircuitField> Sha512Chip<F> {
         state: &CompressionState<F>,
         round_k: u64,
         round_w: &AssignedPlain<F, 64>,
-    ) -> Result<CompressionState<F>, Error> {
-        let round_k = AssignedPlain::<F, 64>::fixed(layouter, &self.native_gadget, round_k)?;
+    ) -> Result<CompressionState<F>, Error> { unreachable!() 
 
-        let Sigma_0_of_a = self.Sigma_0(layouter, &state.a)?;
-        let Maj_of_a_b_c = self.maj(
-            layouter,
-            &state.a.combined.spreaded,
-            &state.b.spreaded,
-            &state.c.spreaded,
-        )?;
-        let Sigma_1_of_e = self.Sigma_1(layouter, &state.e)?;
-        let Ch_of_e_f_g = self.ch(
-            layouter,
-            &state.e.combined.spreaded,
-            &state.f.spreaded,
-            &state.g.spreaded,
-        )?;
 
-        let next_a_summands = [
-            state.h.clone(),
-            Sigma_1_of_e.clone(),
-            Ch_of_e_f_g.clone(),
-            round_k.clone(),
-            round_w.clone(),
-            Sigma_0_of_a,
-            Maj_of_a_b_c,
-        ];
 
-        let next_e_summands = [
-            state.d.clone(),
-            state.h.clone(),
-            Sigma_1_of_e,
-            Ch_of_e_f_g,
-            round_k.clone(),
-            round_w.clone(),
-        ];
 
-        Ok(CompressionState {
-            a: self.prepare_A(layouter, &next_a_summands)?,
-            b: state.a.combined.clone(),
-            c: state.b.clone(),
-            d: state.c.plain.clone(),
-            e: self.prepare_E(layouter, &next_e_summands)?,
-            f: state.e.combined.clone(),
-            g: state.f.clone(),
-            h: state.g.plain.clone(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes Maj(A, B, C).
     fn maj(
@@ -858,71 +858,71 @@ impl<F: CircuitField> Sha512Chip<F> {
         sprdd_a: &AssignedSpreaded<F, 64>,
         sprdd_b: &AssignedSpreaded<F, 64>,
         sprdd_c: &AssignedSpreaded<F, 64>,
-    ) -> Result<AssignedPlain<F, 64>, Error> {
-        /*
-        We need to compute:
-            Maj(A, B, C) = (A ∧ B) ⊕ (A ∧ C) ⊕ (B ∧ C)
+    ) -> Result<AssignedPlain<F, 64>, Error> { unreachable!() 
 
-        Note that the "majority" function (bit-wise most commont value) between A, B, C
-        is encoded in the odd bits of (~A + ~B + ~C). This is because, for every bit
-        position i, iff at least two out of three are 1, the sum A_i + B_i + C_i will
-        overflow, leaving a carry bit of 1 (the result of majority for that bit).
 
-        Maj can be encoded by
 
-        1) applying the plain-spreaded lookup on 13x4-12 limbs of Evn and Odd:
-             Evn: (Evn.13a, Evn.13b, Evn.13c, Evn.13d, Evn.12)
-             Odd: (Odd.13a, Odd.13b, Odd.13c, Odd.13d, Odd.12)
 
-        2) asserting the 13x4-12 decomposition identity for Odd:
-              2^51 * Odd.13a + 2^38 * Odd.13b + 2^25 * Odd.13c + 2^12 * Odd.13d + Odd.12
-            = Odd
 
-        3) asserting the major identity regarding the spreaded values:
-              (4^51 * ~Evn.13a + 4^38 * ~Evn.13b + 4^25 * ~Evn.13c + 4^12 * ~Evn.13d + ~Evn.12)
-          2 * (4^51 * ~Odd.13a + 4^38 * ~Odd.13b + 4^25 * ~Odd.13c + 4^12 * ~Odd.13d + ~Odd.12)
-             = ~A + ~B + ~C
 
-        The output is Odd.
 
-        We distribute these values in the PLONK table as follows.
 
-        | T0 |    A0    |     A1    | T1 |    A2    |     A3    |  A4  |   A5  |  A6   |
-        |----|----------|-----------|----|----------|-----------|------|-------|-------|
-        | 13 |  Odd.13a | ~Odd.13a  | 13 |  Evn.13a | ~Evn.13a  | Odd  |  ~A   |  ~B   |
-        | 13 |  Odd.13b | ~Odd.13b  | 13 |  Evn.13b | ~Evn.13b  |      |  ~C   |       | <- q_maj
-        | 13 |  Odd.13c | ~Odd.13c  | 13 |  Evn.13c | ~Evn.13c  |      |       |       |
-        | 13 |  Odd.13d | ~Odd.13d  | 13 |  Evn.13d | ~Evn.13d  |      |       |       |
-        | 12 |  Odd.12  | ~Odd.12   | 12 |  Evn.12  | ~Evn.12   |      |       |       |
-        */
 
-        let adv_cols = self.config().advice_cols;
 
-        layouter.assign_region(
-            || "Maj(A, B, C)",
-            |mut region| {
-                self.config().q_maj.enable(&mut region, 1)?;
 
-                sprdd_a.0.copy_advice(|| "~A", &mut region, adv_cols[5], 0)?;
-                sprdd_b.0.copy_advice(|| "~B", &mut region, adv_cols[6], 0)?;
-                sprdd_c.0.copy_advice(|| "~C", &mut region, adv_cols[5], 1)?;
 
-                let val_of_sprdd_forms: Value<[u128; 3]> = Value::from_iter([
-                    sprdd_a.0.value().copied().map(fe_to_u128),
-                    sprdd_b.0.value().copied().map(fe_to_u128),
-                    sprdd_c.0.value().copied().map(fe_to_u128),
-                ])
-                .map(|sprdd_forms: Vec<u128>| sprdd_forms.try_into().unwrap());
 
-                self.assign_sprdd_13x4_12(
-                    &mut region,
-                    val_of_sprdd_forms.map(spreaded_maj),
-                    Parity::Odd,
-                    0,
-                )
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes Ch(E, F, G)
     fn ch(
@@ -931,465 +931,465 @@ impl<F: CircuitField> Sha512Chip<F> {
         sprdd_E: &AssignedSpreaded<F, 64>,
         sprdd_F: &AssignedSpreaded<F, 64>,
         sprdd_G: &AssignedSpreaded<F, 64>,
-    ) -> Result<AssignedPlain<F, 64>, Error> {
-        /*
-        We need to compute:
-            Ch(E, F, G) = (E ∧ F) ⊕ (¬E ∧ G)
+    ) -> Result<AssignedPlain<F, 64>, Error> { unreachable!() 
 
-        which can be achieved by
 
-        1) applying the plain-spreaded lookup on 13x4-12 limbs of Evn and Odd,
-           for both (~E + ~F) and (~(¬E) + ~G):
-             Evn_EF: (Evn_EF.13a, Evn_EF.13b, Evn_EF.13c, Evn_EF.13d, Evn_EF.12)
-             Odd_EF: (Odd_EF.13a, Odd_EF.13b, Odd_EF.13c, Odd_EF.13d, Odd_EF.12)
 
-             Evn_nEG: (Evn_nEG.13a, Evn_nEG.13b, Evn_nEG.13c, Evn_nEG.13d, Evn_nEG.12)
-             Odd_nEG: (Odd_nEG.13a, Odd_nEG.13b, Odd_nEG.13c, Odd_nEG.13d, Odd_nEG.12)
 
-        2) asserting the 13x4-12 decomposition identity for Odd_EF and Odd_nEG:
-              2^51 * Odd_EF.13a + 2^38 * Odd_EF.13b + 2^25 * Odd_EF.13c + 2^12 * Odd_EF.13d + Odd_EF.12
-            = Odd_EF
 
-              2^51 * Odd_nEG.13a + 2^38 * Odd_nEG.13b + 2^25 * Odd_nEG.13c + 2^12 * Odd_nEG.13d + Odd_nEG.12
-            = Odd_nEG
 
-        3) asserting the spreaded addition identity for (~E + ~F) and (~(¬E) + ~G):
-              (4^51 * ~Evn_EF.13a + 4^38 * ~Evn_EF.13b + 4^25 * ~Evn_EF.13c + 4^12 * ~Evn_EF.13d + ~Evn_EF.12)
-          2 * (4^51 * ~Odd_EF.13a + 4^38 * ~Odd_EF.13b + 4^25 * ~Odd_EF.13c + 4^12 * ~Odd_EF.13d + ~Odd_EF.12)
-             = ~E + ~F
 
-              (4^51 * ~Evn_nEG.13a + 4^38 * ~Evn_nEG.13b + 4^25 * ~Evn_nEG.13c + 4^12 * ~Evn_nEG.13d + ~Evn_nEG.12)
-          2 * (4^51 * ~Odd_nEG.13a + 4^38 * ~Odd_nEG.13b + 4^25 * ~Odd_nEG.13c + 4^12 * ~Odd_nEG.13d + ~Odd_nEG.12)
-             = ~(¬E) + ~G
 
-        4) asserting the following two addition identities:
-                     Ret = Odd_EF + Odd_nEG
-            MASK_EVN_128 = ~E + ~(¬E)
 
-        The output is Ret.
 
-        We distribute these values in the PLONK table as follows.
 
-        | T0 |      A0      |       A1      | T1 |       A2     |       A3      |     A4  |    A5   |      A6     |
-        |----|--------------|---------------|----|--------------|---------------|---------|---------|-------------|
-        | 13 |  Odd_EF.13a  |  ~Odd_EF.13a  | 13 |  Evn_EF.13a  |  ~Evn_EF.13a  | Odd_EF  |    ~E   |     ~F      |
-        | 13 |  Odd_EF.13b  |  ~Odd_EF.13b  | 13 |  Evn_EF.13b  |  ~Evn_EF.13b  | Odd_EF  | Odd_nEG |     Ret     | <- q_ch
-        | 13 |  Odd_EF.13c  |  ~Odd_EF.13c  | 13 |  Evn_EF.13c  |  ~Evn_EF.13c  |         |         |             |
-        | 13 |  Odd_EF.13d  |  ~Odd_EF.13d  | 13 |  Evn_EF.13d  |  ~Evn_EF.13d  |         |         |             |
-        | 12 |  Odd_EF.12   |  ~Odd_EF.12   | 12 |  Evn_EF.12   |  ~Evn_EF.12   |         |         |             |
-        | 13 |  Odd_nEF.13a |  ~Odd_nEF.13a | 13 |  Evn_nEF.13a |  ~Evn_nEF.13a | Odd_nEG |  ~(¬E)  |     ~G      |
-        | 13 |  Odd_nEF.13b |  ~Odd_nEF.13b | 13 |  Evn_nEF.13b |  ~Evn_nEF.13b |   ~E    |  ~(¬E)  |MASK_EVN_128 | <- q_ch
-        | 13 |  Odd_nEF.13c |  ~Odd_nEF.13c | 13 |  Evn_nEF.13c |  ~Evn_nEF.13c |         |         |             |
-        | 13 |  Odd_nEF.13d |  ~Odd_nEF.13d | 13 |  Evn_nEF.13d |  ~Evn_nEF.13d |         |         |             |
-        | 12 |  Odd_nEF.12  |  ~Odd_nEF.12  | 12 |  Evn_nEF.12  |  ~Evn_nEF.12  |         |         |             |
-        */
 
-        let adv_cols = self.config().advice_cols;
 
-        let sprdd_E_val = sprdd_E.0.value().copied().map(fe_to_u128);
-        let sprdd_F_val = sprdd_F.0.value().copied().map(fe_to_u128);
-        let sprdd_G_val = sprdd_G.0.value().copied().map(fe_to_u128);
-        let sprdd_nE_val = sprdd_E_val.map(negate_spreaded);
 
-        let EpF_val = sprdd_E_val + sprdd_F_val;
-        let nEpG_val = sprdd_nE_val + sprdd_G_val;
-        let sprdd_nE_val: Value<F> = sprdd_nE_val.map(u128_to_fe);
 
-        let mask_evn_128: AssignedNative<F> =
-            (self.native_gadget).assign_fixed(layouter, u128_to_fe(MASK_EVN_128))?;
 
-        layouter.assign_region(
-            || "Ch(E, F, G)",
-            |mut region| {
-                self.config().q_half_ch.enable(&mut region, 1)?;
-                self.config().q_half_ch.enable(&mut region, 6)?;
 
-                sprdd_E.0.copy_advice(|| "~E", &mut region, adv_cols[5], 0)?;
-                sprdd_E.0.copy_advice(|| "~E", &mut region, adv_cols[4], 6)?;
 
-                sprdd_F.0.copy_advice(|| "~F", &mut region, adv_cols[6], 0)?;
-                sprdd_G.0.copy_advice(|| "~G", &mut region, adv_cols[6], 5)?;
 
-                let sprdd_nE = region.assign_advice(|| "~(¬E)", adv_cols[5], 5, || sprdd_nE_val)?;
-                sprdd_nE.copy_advice(|| "~(¬E)", &mut region, adv_cols[5], 6)?;
 
-                mask_evn_128.copy_advice(|| "MASK_EVN_128", &mut region, adv_cols[6], 6)?;
 
-                let odd_EF = self.assign_sprdd_13x4_12(&mut region, EpF_val, Parity::Odd, 0)?;
-                odd_EF.0.copy_advice(|| "Odd_EF", &mut region, adv_cols[4], 1)?;
 
-                let odd_nEG = self.assign_sprdd_13x4_12(&mut region, nEpG_val, Parity::Odd, 5)?;
-                odd_nEG.0.copy_advice(|| "Odd_nEG", &mut region, adv_cols[5], 1)?;
 
-                let ret_val = odd_EF.0.value().copied() + odd_nEG.0.value().copied();
-                region
-                    .assign_advice(|| "Ret", adv_cols[6], 1, || ret_val)
-                    .map(AssignedPlain::<F, 64>)
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes Σ₀(A).
     fn Sigma_0(
         &self,
         layouter: &mut impl Layouter<F>,
         a: &LimbsOfA<F>,
-    ) -> Result<AssignedPlain<F, 64>, Error> {
-        /*
-        Given
-                    A:  ( A.13a || A.12 || A.05 || A.06 || A.13b || A.13c || A.02 )
+    ) -> Result<AssignedPlain<F, 64>, Error> { unreachable!() 
 
-        We need to compute:
-            A >>> 28 :  ( A.13b || A.13c || A.02  || A.13a || A.12  || A.05  || A.06 )
-          ⊕ A >>> 34 :  ( A.06  || A.13b || A.13c || A.02  || A.13a || A.12  || A.05 )
-          ⊕ A >>> 39 :  ( A.05  || A.06  || A.13b || A.13c || A.02  || A.13a || A.12 )
 
-        which can be achieved by
 
-        1) applying the plain-spreaded lookup on 13x4-12 limbs of Evn and Odd:
-             Evn: (Evn.13a, Evn.13b, Evn.13c, Evn.13d, Evn.12)
-             Odd: (Odd.13a, Odd.13b, Odd.13c, Odd.13d, Odd.12)
 
-        2) asserting the 13x4-12 decomposition identity for Evn:
-              2^51 * Evn.13a + 2^38 * Evn.13b + 2^25 * Evn.13c + 2^12 * Evn.13d + Evn.12
-            = Evn
 
-        3) asserting the Sigma_0 identity regarding the spreaded values:
-              (4^51 * ~Evn.13a + 4^38 * ~Evn.13b + 4^25 * ~Evn.13c + 4^12 * ~Evn.13d + ~Evn.12) +
-          2 * (4^51 * ~Odd.13a + 4^38 * ~Odd.13b + 4^25 * ~Odd.13c + 4^12 * ~Odd.13d + ~Odd.12)
-             = 4^51 * ~A.13b + 4^38 * ~A.13c + 4^36 * ~A.02  + 4^23 * ~A.13a + 4^11 * ~A.12  + 4^6  * ~A.05  + ~A.06
-             + 4^58 * ~A.06  + 4^45 * ~A.13b + 4^32 * ~A.13c + 4^30 * ~A.02  + 4^17 * ~A.13a + 4^5  * ~A.12  + ~A.05
-             + 4^59 * ~A.05  + 4^53 * ~A.06  + 4^40 * ~A.13b + 4^27 * ~A.13c + 4^25 * ~A.02  + 4^12 * ~A.13a + ~A.12
 
-        The output is Evn.
 
-        We distribute these values in the PLONK table as follows.
 
-        | T0 |    A0    |     A1    | T1 |    A2    |     A3    |  A4  |    A5    |   A6   |
-        |----|----------|-----------|----|----------|-----------|------|----------|--------|
-        | 13 |  Evn.13a | ~Evn.13a  | 13 |  Odd.13a | ~Odd.13a  | Evn  |  ~A.13a  | ~A.12  |
-        | 13 |  Evn.13b | ~Evn.13b  | 13 |  Odd.13b | ~Odd.13b  |      |  ~A.05   | ~A.06  | <- q_Sigma_0
-        | 13 |  Evn.13c | ~Evn.13c  | 13 |  Odd.13c | ~Odd.13c  |      |  ~A.13b  | ~A.13c |
-        | 13 |  Evn.13d | ~Evn.13d  | 13 |  Odd.13d | ~Odd.13d  |      |  ~A.02   |        |
-        | 12 |  Evn.12  | ~Evn.12   | 12 |  Odd.12  | ~Odd.12   |      |          |        |
-        */
 
-        let adv_cols = self.config().advice_cols;
 
-        layouter.assign_region(
-            || "Σ₀(A)",
-            |mut region| {
-                self.config().q_Sigma_0.enable(&mut region, 1)?;
 
-                // Copy and assign the input.
-                a.spreaded_limb_13a.0.copy_advice(|| "~A.13a", &mut region, adv_cols[5], 0)?;
-                a.spreaded_limb_12.0.copy_advice(|| "~A.12", &mut region, adv_cols[6], 0)?;
-                a.spreaded_limb_05.0.copy_advice(|| "~A.05", &mut region, adv_cols[5], 1)?;
-                a.spreaded_limb_06.0.copy_advice(|| "~A.06", &mut region, adv_cols[6], 1)?;
-                a.spreaded_limb_13b.0.copy_advice(|| "~A.13b", &mut region, adv_cols[5], 2)?;
-                a.spreaded_limb_13c.0.copy_advice(|| "~A.13c", &mut region, adv_cols[6], 2)?;
-                a.spreaded_limb_02.0.copy_advice(|| "~A.02", &mut region, adv_cols[5], 3)?;
 
-                // Compute the spreaded Σ₀(A) off-circuit, assign the 13x4-12 limbs
-                // of its even and odd bits into the circuit, enable the q_13x4_12
-                // selector for the even part and q_lookup selector for the
-                // related rows, return the assigned 64 even bits.
-                let val_of_sprdd_limbs: Value<[u128; 7]> = Value::from_iter([
-                    a.spreaded_limb_13a.0.value().copied().map(fe_to_u128),
-                    a.spreaded_limb_12.0.value().copied().map(fe_to_u128),
-                    a.spreaded_limb_05.0.value().copied().map(fe_to_u128),
-                    a.spreaded_limb_06.0.value().copied().map(fe_to_u128),
-                    a.spreaded_limb_13b.0.value().copied().map(fe_to_u128),
-                    a.spreaded_limb_13c.0.value().copied().map(fe_to_u128),
-                    a.spreaded_limb_02.0.value().copied().map(fe_to_u128),
-                ])
-                .map(|limbs: Vec<u128>| limbs.try_into().unwrap());
 
-                self.assign_sprdd_13x4_12(
-                    &mut region,
-                    val_of_sprdd_limbs.map(spreaded_Sigma_0),
-                    Parity::Evn,
-                    0,
-                )
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes Σ₁(E).
     fn Sigma_1(
         &self,
         layouter: &mut impl Layouter<F>,
         e: &LimbsOfE<F>,
-    ) -> Result<AssignedPlain<F, 64>, Error> {
-        /*
-        Given
-                    E:  ( E.13a || E.10a || E.13b || E.10b || E.04 || E.13c || E.01 )
+    ) -> Result<AssignedPlain<F, 64>, Error> { unreachable!() 
 
-        We need to compute:
-            E >>> 14 :  ( E.13c || E.01  || E.13a || E.10a || E.13b || E.10b || E.04  )
-          ⊕ E >>> 18 :  ( E.04  || E.13c || E.01  || E.13a || E.10a || E.13b || E.10b )
-          ⊕ E >>> 41 :  ( E.13b || E.10b || E.04  || E.13c || E.01  || E.13a || E.10a )
 
-        which can be achieved by
 
-        1) applying the plain-spreaded lookup on 13x4-12 limbs of Evn and Odd:
-             Evn: (Evn.13a, Evn.13b, Evn.13c, Evn.13d, Evn.12)
-             Odd: (Odd.13a, Odd.13b, Odd.13c, Odd.13d, Odd.12)
 
-        2) asserting the 13x4-12 decomposition identity for Evn:
-              2^51 * Evn.13a + 2^38 * Evn.13b + 2^25 * Evn.13c + 2^12 * Evn.13d + Evn.12
-            = Evn
 
-        3) asserting the Sigma_0 identity regarding the spreaded values:
-              (4^51 * ~Evn.13a + 4^38 * ~Evn.13b + 4^25 * ~Evn.13c + 4^12 * ~Evn.13d + ~Evn.12) +
-          2 * (4^51 * ~Odd.13a + 4^38 * ~Odd.13b + 4^25 * ~Odd.13c + 4^12 * ~Odd.13d + ~Odd.12)
-             = 4^51 * ~E.13c + 4^50 * ~E.01  + 4^37 * ~E.13a + 4^27 * ~E.10a + 4^14 * ~E.13b + 4^4  * ~E.10b  + ~E.04
-             + 4^60 * ~E.04  + 4^47 * ~E.13c + 4^46 * ~E.01  + 4^33 * ~E.13a + 4^23 * ~E.10a + 4^10 * ~E.13b  + ~E.10b
-             + 4^51 * ~E.13b + 4^41 * ~E.10b + 4^37 * ~E.04  + 4^24 * ~E.13c + 4^23 * ~E.01  + 4^10 * ~E.13a  + ~E.10a
 
-        The output is Evn.
 
-        We distribute these values in the PLONK table as follows.
 
-        | T0 |    A0    |     A1    | T1 |    A2    |     A3    |  A4  |    A5    |   A6   |
-        |----|----------|-----------|----|----------|-----------|------|----------|--------|
-        | 13 |  Evn.13a | ~Evn.13a  | 13 |  Odd.13a | ~Odd.13a  | Evn  |  ~E.13a  | ~E.10a |
-        | 13 |  Evn.13b | ~Evn.13b  | 13 |  Odd.13b | ~Odd.13b  |      |  ~E.13b  | ~E.10b | <- q_Sigma_1
-        | 13 |  Evn.13c | ~Evn.13c  | 13 |  Odd.13c | ~Odd.13c  |      |  ~E.04   | ~E.13c |
-        | 13 |  Evn.13d | ~Evn.13d  | 13 |  Odd.13d | ~Odd.13d  |      |  ~E.01   |        |
-        | 12 |  Evn.12  | ~Evn.12   | 12 |  Odd.12  | ~Odd.12   |      |          |        |
-        */
 
-        let adv_cols = self.config().advice_cols;
 
-        layouter.assign_region(
-            || "Σ₁(E)",
-            |mut region| {
-                self.config().q_Sigma_1.enable(&mut region, 1)?;
 
-                // Copy and assign the input.
-                e.spreaded_limb_13a.0.copy_advice(|| "~E.13a", &mut region, adv_cols[5], 0)?;
-                e.spreaded_limb_10a.0.copy_advice(|| "~E.10a", &mut region, adv_cols[6], 0)?;
-                e.spreaded_limb_13b.0.copy_advice(|| "~E.13b", &mut region, adv_cols[5], 1)?;
-                e.spreaded_limb_10b.0.copy_advice(|| "~E.10b", &mut region, adv_cols[6], 1)?;
-                e.spreaded_limb_04.0.copy_advice(|| "~E.04", &mut region, adv_cols[5], 2)?;
-                e.spreaded_limb_13c.0.copy_advice(|| "~E.13c", &mut region, adv_cols[6], 2)?;
-                e.spreaded_limb_01.0.copy_advice(|| "~E.01", &mut region, adv_cols[5], 3)?;
 
-                // Compute the spreaded Σ₁(E) off-circuit, assign the 13x4-12 limbs
-                // of its even and odd bits into the circuit, enable the q_13x4_12
-                // selector for the even part and q_lookup selector for the
-                // related rows, return the assigned 64 even bits.
-                let val_of_sprdd_limbs: Value<[u128; 7]> = Value::from_iter([
-                    e.spreaded_limb_13a.0.value().copied().map(fe_to_u128),
-                    e.spreaded_limb_10a.0.value().copied().map(fe_to_u128),
-                    e.spreaded_limb_13b.0.value().copied().map(fe_to_u128),
-                    e.spreaded_limb_10b.0.value().copied().map(fe_to_u128),
-                    e.spreaded_limb_04.0.value().copied().map(fe_to_u128),
-                    e.spreaded_limb_13c.0.value().copied().map(fe_to_u128),
-                    e.spreaded_limb_01.0.value().copied().map(fe_to_u128),
-                ])
-                .map(|limbs: Vec<u128>| limbs.try_into().unwrap());
 
-                self.assign_sprdd_13x4_12(
-                    &mut region,
-                    val_of_sprdd_limbs.map(spreaded_Sigma_1),
-                    Parity::Evn,
-                    0,
-                )
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes σ₀(W).
     fn sigma_0(
         &self,
         layouter: &mut impl Layouter<F>,
         w: &AssignedMessageWord<F>,
-    ) -> Result<AssignedPlain<F, 64>, Error> {
-        /*
-        Given
-                    W:  ( W.03a || W.13a || W.13b || W.13c || W.03b || W.11 || W.01a || W.01b || W.05 || W.01c )
+    ) -> Result<AssignedPlain<F, 64>, Error> { unreachable!() 
 
-        We need to compute:
-            W  >>  7 :  ( W.03a || W.13a || W.13b || W.13c || W.03b || W.11  || W.01a )
-          ⊕ W >>>  1 :  ( W.01c || W.03a || W.13a || W.13b || W.13c || W.03b || W.11  || W.01a || W.01b || W.05 )
-          ⊕ W >>>  8 :  ( W.01a || W.01b || W.05  || W.01c || W.03a || W.13a || W.13b || W.13c || W.03b || W.11 )
 
-        which can be achieved by
 
-        1) applying the plain-spreaded lookup on 13x4-12 limbs of Evn and Odd:
-             Evn: (Evn.13a, Evn.13b, Evn.13c, Evn.13d, Evn.12)
-             Odd: (Odd.13a, Odd.13b, Odd.13c, Odd.13d, Odd.12)
 
-        2) asserting the 13x4-12 decomposition identity for Evn:
-              2^51 * Evn.13a + 2^38 * Evn.13b + 2^25 * Evn.13c + 2^12 * Evn.13d + Evn.12
-            = Evn
 
-        3) asserting the Sigma_0 identity regarding the spreaded values:
-              (4^51 * ~Evn.13a + 4^38 * ~Evn.13b + 4^25 * ~Evn.13c + 4^12 * ~Evn.13d + ~Evn.12) +
-          2 * (4^51 * ~Odd.13a + 4^38 * ~Odd.13b + 4^25 * ~Odd.13c + 4^12 * ~Odd.13d + ~Odd.12)
-             = 4^54 * ~W.03a + 4^41 * ~W.13a + 4^28 * ~W.13b + 4^15 * ~W.13c + 4^12 * ~W.03b + 4^1
-             * ~W.11  + ~W.01a
-             + 4^63 * ~W.01c + 4^60 * ~W.03a + 4^47 * ~W.13a + 4^34 * ~W.13b + 4^21 * ~W.13c + 4^18
-             * ~W.03b + 4^7  * ~W.11 + 4^6  * ~W.01a + 4^5  * ~W.01b + ~W.05
-             + 4^63 * ~W.05  + 4^62 * ~W.06  + 4^57 * ~W.13b + 4^56 * ~W.13c + 4^53 * ~W.02  + 4^40
-             * ~W.13a + 4^27 * ~W.12 + 4^14 * ~W.12  + 4^11 * ~W.03b + ~W.11
 
-        The output is Evn.
 
-        We distribute these values in the PLONK table as follows.
 
-        | T0 |    A0    |     A1    | T1 |    A2    |     A3    |  A4  |    A5    |   A6   |
-        |----|----------|-----------|----|----------|-----------|------|----------|--------|
-        | 13 |  Evn.13a | ~Evn.13a  | 13 |  Odd.13a | ~Odd.13a  | Evn  |  ~W.03a  | ~W.13a |
-        | 13 |  Evn.13b | ~Evn.13b  | 13 |  Odd.13b | ~Odd.13b  |      |  ~W.13b  | ~W.13c | <- q_sigma_0
-        | 13 |  Evn.13c | ~Evn.13c  | 13 |  Odd.13c | ~Odd.13c  |      |  ~W.03b  | ~W.11  |
-        | 13 |  Evn.13d | ~Evn.13d  | 13 |  Odd.13d | ~Odd.13d  |      |  ~W.01a  | ~W.01b |
-        | 12 |  Evn.12  | ~Evn.12   | 12 |  Odd.12  | ~Odd.12   |      |  ~W.05   | ~W.01c |
-        */
 
-        let adv_cols = self.config().advice_cols;
 
-        layouter.assign_region(
-            || "σ₀(W)",
-            |mut region| {
-                self.config().q_sigma_0.enable(&mut region, 1)?;
 
-                // Copy and assign the input.
-                w.spreaded_w_03a.0.copy_advice(|| "~W.03a", &mut region, adv_cols[5], 0)?;
-                w.spreaded_w_13a.0.copy_advice(|| "~W.13a", &mut region, adv_cols[6], 0)?;
-                w.spreaded_w_13b.0.copy_advice(|| "~W.13b", &mut region, adv_cols[5], 1)?;
-                w.spreaded_w_13c.0.copy_advice(|| "~W.13c", &mut region, adv_cols[6], 1)?;
-                w.spreaded_w_03b.0.copy_advice(|| "~W.03b", &mut region, adv_cols[5], 2)?;
-                w.spreaded_w_11.0.copy_advice(|| "~W.11", &mut region, adv_cols[6], 2)?;
-                w.spreaded_w_01a.0.copy_advice(|| "~W.01a", &mut region, adv_cols[5], 3)?;
-                w.spreaded_w_01b.0.copy_advice(|| "~W.01b", &mut region, adv_cols[6], 3)?;
-                w.spreaded_w_05.0.copy_advice(|| "~W.05", &mut region, adv_cols[5], 4)?;
-                w.spreaded_w_01c.0.copy_advice(|| "~W.01c", &mut region, adv_cols[6], 4)?;
 
-                // Compute the spreaded σ₀(W) off-circuit, assign the 13x4-12 limbs
-                // of its even and odd bits into the circuit, enable the q_13x4_12
-                // selector for the even part and q_lookup selector for the
-                // related rows, return the assigned 64 even bits.
-                let val_of_sprdd_limbs: Value<[u128; 10]> = Value::from_iter([
-                    w.spreaded_w_03a.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_13a.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_13b.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_13c.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_03b.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_11.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_01a.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_01b.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_05.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_01c.0.value().copied().map(fe_to_u128),
-                ])
-                .map(|limbs: Vec<u128>| limbs.try_into().unwrap());
 
-                self.assign_sprdd_13x4_12(
-                    &mut region,
-                    val_of_sprdd_limbs.map(spreaded_sigma_0),
-                    Parity::Evn,
-                    0,
-                )
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes σ₁(W).
     fn sigma_1(
         &self,
         layouter: &mut impl Layouter<F>,
         w: &AssignedMessageWord<F>,
-    ) -> Result<AssignedPlain<F, 64>, Error> {
-        /*
-        Given
-                    W:  ( W.03a || W.13a || W.13b || W.13c || W.03b || W.11 || W.01a || W.01b || W.05 || W.01c )
+    ) -> Result<AssignedPlain<F, 64>, Error> { unreachable!() 
 
-        We need to compute:
-            W  >>  6 :  ( W.03a || W.13a || W.13b || W.13c || W.03b || W.11  || W.01a || W.01b )
-          ⊕ W >>> 19 :  ( W.11  || W.01a || W.01b || W.05  || W.01c || W.03a || W.13a || W.13b || W.13c || W.03b )
-          ⊕ W >>> 61 :  ( W.13a || W.13b || W.13c || W.03b || W.11  || W.01a || W.01b || W.05  || W.01c || W.03a )
 
-        which can be achieved by
 
-        1) applying the plain-spreaded lookup on 13x4-12 limbs of Evn and Odd:
-             Evn: (Evn.13a, Evn.13b, Evn.13c, Evn.13d, Evn.12)
-             Odd: (Odd.13a, Odd.13b, Odd.13c, Odd.13d, Odd.12)
 
-        2) asserting the 13x4-12 decomposition identity for Evn:
-              2^51 * Evn.13a + 2^38 * Evn.13b + 2^25 * Evn.13c + 2^12 * Evn.13d + Evn.12
-            = Evn
 
-        3) asserting the Sigma_0 identity regarding the spreaded values:
-              (4^51 * ~Evn.13a + 4^38 * ~Evn.13b + 4^25 * ~Evn.13c + 4^12 * ~Evn.13d + ~Evn.12) +
-          2 * (4^51 * ~Odd.13a + 4^38 * ~Odd.13b + 4^25 * ~Odd.13c + 4^12 * ~Odd.13d + ~Odd.12)
-             = 4^55 * ~W.03a + 4^42 * ~W.13a + 4^29 * ~W.13b + 4^16 * ~W.13c + 4^13 * ~W.03b + 4^2
-             * ~W.11  + 4^1  * ~W.01a + ~W.01b
-             + 4^53 * ~W.11  + 4^52 * ~W.01a + 4^51 * ~W.01b + 4^46 * ~W.05  + 4^45 * ~W.01c + 4^42
-             * ~W.03a + 4^29 * ~W.13a + 4^16 * ~W.13b + 4^3 * ~W.13c + ~W.03b
-             + 4^51 * ~W.13a + 4^38 * ~W.13b + 4^25 * ~W.13c + 4^22 * ~W.03b + 4^11 * ~W.11  + 4^10
-             * ~W.01a + 4^9 * ~W.01b  + 4^4  * ~W.05  + 4^3 * ~W.01c + ~W.03a
 
-        The output is Evn.
 
-        We distribute these values in the PLONK table as follows.
 
-        | T0 |    A0    |     A1    | T1 |    A2    |     A3    |  A4  |    A5    |   A6   |
-        |----|----------|-----------|----|----------|-----------|------|----------|--------|
-        | 13 |  Evn.13a | ~Evn.13a  | 13 |  Odd.13a | ~Odd.13a  | Evn  |  ~W.03a  | ~W.13a |
-        | 13 |  Evn.13b | ~Evn.13b  | 13 |  Odd.13b | ~Odd.13b  |      |  ~W.13b  | ~W.13c | <- q_sigma_1
-        | 13 |  Evn.13c | ~Evn.13c  | 13 |  Odd.13c | ~Odd.13c  |      |  ~W.03b  | ~W.11  |
-        | 13 |  Evn.13d | ~Evn.13d  | 13 |  Odd.13d | ~Odd.13d  |      |  ~W.01a  | ~W.01b |
-        | 12 |  Evn.12  | ~Evn.12   | 12 |  Odd.12  | ~Odd.12   |      |  ~W.05   | ~W.01c |
-        */
 
-        let adv_cols = self.config().advice_cols;
 
-        layouter.assign_region(
-            || "σ₁(W)",
-            |mut region| {
-                self.config().q_sigma_1.enable(&mut region, 1)?;
 
-                // Copy and assign the input.
-                w.spreaded_w_03a.0.copy_advice(|| "~W.03a", &mut region, adv_cols[5], 0)?;
-                w.spreaded_w_13a.0.copy_advice(|| "~W.13a", &mut region, adv_cols[6], 0)?;
-                w.spreaded_w_13b.0.copy_advice(|| "~W.13b", &mut region, adv_cols[5], 1)?;
-                w.spreaded_w_13c.0.copy_advice(|| "~W.13c", &mut region, adv_cols[6], 1)?;
-                w.spreaded_w_03b.0.copy_advice(|| "~W.03b", &mut region, adv_cols[5], 2)?;
-                w.spreaded_w_11.0.copy_advice(|| "~W.11", &mut region, adv_cols[6], 2)?;
-                w.spreaded_w_01a.0.copy_advice(|| "~W.01a", &mut region, adv_cols[5], 3)?;
-                w.spreaded_w_01b.0.copy_advice(|| "~W.01b", &mut region, adv_cols[6], 3)?;
-                w.spreaded_w_05.0.copy_advice(|| "~W.05", &mut region, adv_cols[5], 4)?;
-                w.spreaded_w_01c.0.copy_advice(|| "~W.01c", &mut region, adv_cols[6], 4)?;
 
-                // Compute the spreaded σ₁(W) off-circuit, assign the 13x4-12 limbs
-                // of its even and odd bits into the circuit, enable the q_13x4_12
-                // selector for the even part and q_lookup selector for the
-                // related rows, return the assigned 64 even bits.
-                let val_of_sprdd_limbs: Value<[u128; 10]> = Value::from_iter([
-                    w.spreaded_w_03a.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_13a.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_13b.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_13c.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_03b.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_11.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_01a.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_01b.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_05.0.value().copied().map(fe_to_u128),
-                    w.spreaded_w_01c.0.value().copied().map(fe_to_u128),
-                ])
-                .map(|limbs: Vec<u128>| limbs.try_into().unwrap());
 
-                self.assign_sprdd_13x4_12(
-                    &mut region,
-                    val_of_sprdd_limbs.map(spreaded_sigma_1),
-                    Parity::Evn,
-                    0,
-                )
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a u128, representing a spreaded value, this function fills a
     /// lookup table with the limbs of its even and odd parts (or vice versa)
@@ -1428,45 +1428,45 @@ impl<F: CircuitField> Sha512Chip<F> {
         value: Value<u128>,
         even_or_odd: Parity,
         offset: usize,
-    ) -> Result<AssignedPlain<F, 64>, Error> {
-        self.config().q_13x4_12.enable(region, offset + 1)?;
+    ) -> Result<AssignedPlain<F, 64>, Error> { unreachable!() 
 
-        let (evn_val, odd_val) = value.map(get_even_and_odd_bits).unzip();
 
-        let [evn0_13, evn1_13, evn2_13, evn3_13, evn4_12] =
-            evn_val.map(|v| u64_in_be_limbs(v, [13, 13, 13, 13, 12])).transpose_array();
 
-        let [odd0_13, odd1_13, odd2_13, odd3_13, odd4_12] =
-            odd_val.map(|v| u64_in_be_limbs(v, [13, 13, 13, 13, 12])).transpose_array();
 
-        let idx = match even_or_odd {
-            Parity::Evn => 0,
-            Parity::Odd => 1,
-        };
 
-        self.assign_plain_and_spreaded::<13>(region, evn0_13, offset, idx)?;
-        self.assign_plain_and_spreaded::<13>(region, evn1_13, offset + 1, idx)?;
-        self.assign_plain_and_spreaded::<13>(region, evn2_13, offset + 2, idx)?;
-        self.assign_plain_and_spreaded::<13>(region, evn3_13, offset + 3, idx)?;
-        self.assign_plain_and_spreaded::<12>(region, evn4_12, offset + 4, idx)?;
 
-        self.assign_plain_and_spreaded::<13>(region, odd0_13, offset, 1 - idx)?;
-        self.assign_plain_and_spreaded::<13>(region, odd1_13, offset + 1, 1 - idx)?;
-        self.assign_plain_and_spreaded::<13>(region, odd2_13, offset + 2, 1 - idx)?;
-        self.assign_plain_and_spreaded::<13>(region, odd3_13, offset + 3, 1 - idx)?;
-        self.assign_plain_and_spreaded::<12>(region, odd4_12, offset + 4, 1 - idx)?;
 
-        let out_col = self.config().advice_cols[4];
-        match even_or_odd {
-            Parity::Evn => {
-                region.assign_advice(|| "Evn", out_col, offset, || evn_val.map(u64_to_fe))
-            }
-            Parity::Odd => {
-                region.assign_advice(|| "Odd", out_col, offset, || odd_val.map(u64_to_fe))
-            }
-        }
-        .map(AssignedPlain)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a slice of at most 7 `AssignedPlain` values, it adds them
     /// modulo 2^64 and decomposes the result (named A) into (big-endian)
@@ -1478,85 +1478,85 @@ impl<F: CircuitField> Sha512Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         summands: &[AssignedPlain<F, 64>],
-    ) -> Result<LimbsOfA<F>, Error> {
-        /*
-        Given assigned plain inputs S0, ..., S6 (if fewer inputs are given
-        they will be completed up to length 7, padding with fixed zeros),
-        let A be their sum modulo 2^64.
+    ) -> Result<LimbsOfA<F>, Error> { unreachable!() 
 
-        We use the following table distribution.
 
-        | T0 |    A0    |     A1    | T1 |    A2    |     A3    |   A4   |  A5  |  A6  |
-        |----|----------|-----------|----|----------|-----------|--------|------|------|
-        | 13 |   A.13a  |  ~A.13a   | 12 |   A.12   |   ~A.12   |   A    |  S0  |  S1  |
-        | 05 |   A.05   |  ~A.05    | 06 |   A.06   |   ~A.06   |   ~A   |  S2  |  S3  | <- q_13_12_5_6_13_13_2
-        | 13 |   A.13b  |  ~A.13b   | 13 |   A.13c  |   ~A.13c  |   S4   |  S5  |  S6  |
-        | 02 |   A.02   |  ~A.02    | 03 |   carry  |   ~carry  |        |      |      |
 
-        Apart from the lookups, the following identities are checked via a
-        custom gate with selector q_13_12_5_6_13_13_2:
 
-            A = 2^51 *  A.13a + 2^39 *  A.12  + 2^34 *  A.05 + 2^28 * A.06
-              + 2^15 *  A.13b + 2^2  *  A.13c + A.02
-           ~A = 4^51 * ~A.13a + 4^39 * ~A.12  + 4^34 * ~A.05 + 4^28 * ~A.06
-              + 4^15 * ~A.13b + 4^2  * ~A.13c + ~A.02
 
-        and the following is checked with a custom gate with selector
-        q_add_mod_2_32:
 
-            S0 + S1 + S2 + S3 + S4 + S5 + S6 = A + carry * 2^64
 
-        Note that A is implicitly being range-checked in [0, 2^64) via
-        the lookup, and the carry is range-checked in [0, 8). This makes
-        the gate complete and sound (the range on the carry does not need
-        to be tight as long as it prevents overflows in the native field).
-        */
 
-        let zero = AssignedPlain::<F, 64>::fixed(layouter, &self.native_gadget, 0)?;
 
-        layouter.assign_region(
-            || "decompose A in 13-12-5-6-13-13-2 limbs",
-            |mut region| {
-                self.config().q_13_12_5_6_13_13_2.enable(&mut region, 1)?;
 
-                let a_plain = self.assign_add_mod_2_64(&mut region, summands, &zero)?;
-                let a_sprdd_val =
-                    a_plain.0.value().copied().map(fe_to_u64).map(spread).map(u128_to_fe);
-                let a_sprdd = region
-                    .assign_advice(|| "~A", self.config().advice_cols[4], 1, || a_sprdd_val)
-                    .map(AssignedSpreaded)?;
 
-                let [val_13a, val_12, val_05, val_06, val_13b, val_13c, val_02] = a_plain
-                    .0
-                    .value()
-                    .copied()
-                    .map(|a| u64_in_be_limbs(fe_to_u64(a), [13, 12, 5, 6, 13, 13, 2]))
-                    .transpose_array();
 
-                let limb_13a = self.assign_plain_and_spreaded(&mut region, val_13a, 0, 0)?;
-                let limb_12 = self.assign_plain_and_spreaded(&mut region, val_12, 0, 1)?;
-                let limb_05 = self.assign_plain_and_spreaded(&mut region, val_05, 1, 0)?;
-                let limb_06 = self.assign_plain_and_spreaded(&mut region, val_06, 1, 1)?;
-                let limb_13b = self.assign_plain_and_spreaded(&mut region, val_13b, 2, 0)?;
-                let limb_13c = self.assign_plain_and_spreaded(&mut region, val_13c, 2, 1)?;
-                let limb_02 = self.assign_plain_and_spreaded(&mut region, val_02, 3, 0)?;
 
-                Ok(LimbsOfA {
-                    combined: AssignedPlainSpreaded {
-                        plain: a_plain,
-                        spreaded: a_sprdd,
-                    },
-                    spreaded_limb_13a: limb_13a.spreaded,
-                    spreaded_limb_12: limb_12.spreaded,
-                    spreaded_limb_05: limb_05.spreaded,
-                    spreaded_limb_06: limb_06.spreaded,
-                    spreaded_limb_13b: limb_13b.spreaded,
-                    spreaded_limb_13c: limb_13c.spreaded,
-                    spreaded_limb_02: limb_02.spreaded,
-                })
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a slice of at most 7 `AssignedPlain` values, it adds them
     /// modulo 2^64 and decomposes the result (named E) into (big-endian)
@@ -1568,85 +1568,85 @@ impl<F: CircuitField> Sha512Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         summands: &[AssignedPlain<F, 64>],
-    ) -> Result<LimbsOfE<F>, Error> {
-        /*
-        Given assigned plain inputs S0, ..., S6 (if fewer inputs are given
-        they will be completed up to length 7, padding with fixed zeros),
-        let E be their sum modulo 2^64.
+    ) -> Result<LimbsOfE<F>, Error> { unreachable!() 
 
-        We use the following table distribution.
 
-        | T0 |    A0    |     A1    | T1 |    A2    |     A3    |   A4   |  A5  |  A6  |
-        |----|----------|-----------|----|----------|-----------|--------|------|------|
-        | 13 |   E.13a  |  ~E.13a   | 10 |   E.10a  |   ~E.10a  |   E    |  S0  |  S1  |
-        | 13 |   E.13b  |  ~E.13b   | 10 |   E.10b  |   ~E.10b  |   ~E   |  S2  |  S3  | <- q_13_10_13_10_4_13_1
-        | 04 |   E.04   |  ~E.04    | 13 |   E.13c  |   ~E.13c  |   S4   |  S5  |  S6  |
-        | 01 |   E.01   |  ~E.01    | 03 |   carry  |   ~carry  |        |      |      |
 
-        Apart from the lookups, the following identities are checked via a
-        custom gate with selector q_13_10_13_10_4_13_1:
 
-            E = 2^51 *  E.13a + 2^41 *  E.10a + 2^28  *  E.13b + 2^18 * E.10b
-              + 2^14 *  E.04  + 2^1  *  E.13c + E.01
-           ~E = 4^51 * ~E.13a + 4^41 * ~E.10a + 4^28  * ~E.13b + 4^18 * ~E.10b
-              + 4^14 * ~E.04  + 4^1  * ~E.13c + ~E.01
 
-        and the following is checked with a custom gate with selector
-        q_add_mod_2_64:
 
-            S0 + S1 + S2 + S3 + S4 + S5 + S6 = E + carry * 2^64
 
-        Note that E is implicitly being range-checked in [0, 2^64) via
-        the lookup, and the carry is range-checked in [0, 8). This makes
-        the gate complete and sound (the range on the carry does not need
-        to be tight as long as it prevents overflows in the native field).
-        */
 
-        let zero = AssignedPlain::<F, 64>::fixed(layouter, &self.native_gadget, 0)?;
 
-        layouter.assign_region(
-            || "decompose E in 13-10-13-10-4-13-1 limbs",
-            |mut region| {
-                self.config().q_13_10_13_10_4_13_1.enable(&mut region, 1)?;
 
-                let e_plain = self.assign_add_mod_2_64(&mut region, summands, &zero)?;
-                let e_sprdd_val =
-                    e_plain.0.value().copied().map(fe_to_u64).map(spread).map(u128_to_fe);
-                let e_sprdd = region
-                    .assign_advice(|| "~E", self.config().advice_cols[4], 1, || e_sprdd_val)
-                    .map(AssignedSpreaded)?;
 
-                let [val_13a, val_10a, val_13b, val_10b, val_04, val_13c, val_01] = e_plain
-                    .0
-                    .value()
-                    .copied()
-                    .map(|e| u64_in_be_limbs(fe_to_u64(e), [13, 10, 13, 10, 4, 13, 1]))
-                    .transpose_array();
 
-                let limb_13a = self.assign_plain_and_spreaded(&mut region, val_13a, 0, 0)?;
-                let limb_10a = self.assign_plain_and_spreaded(&mut region, val_10a, 0, 1)?;
-                let limb_13b = self.assign_plain_and_spreaded(&mut region, val_13b, 1, 0)?;
-                let limb_10b = self.assign_plain_and_spreaded(&mut region, val_10b, 1, 1)?;
-                let limb_04 = self.assign_plain_and_spreaded(&mut region, val_04, 2, 0)?;
-                let limb_13c = self.assign_plain_and_spreaded(&mut region, val_13c, 2, 1)?;
-                let limb_01 = self.assign_plain_and_spreaded(&mut region, val_01, 3, 0)?;
 
-                Ok(LimbsOfE {
-                    combined: AssignedPlainSpreaded {
-                        plain: e_plain,
-                        spreaded: e_sprdd,
-                    },
-                    spreaded_limb_13a: limb_13a.spreaded,
-                    spreaded_limb_10a: limb_10a.spreaded,
-                    spreaded_limb_13b: limb_13b.spreaded,
-                    spreaded_limb_10b: limb_10b.spreaded,
-                    spreaded_limb_04: limb_04.spreaded,
-                    spreaded_limb_13c: limb_13c.spreaded,
-                    spreaded_limb_01: limb_01.spreaded,
-                })
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a slice of at most 7 `AssignedPlain` values, this function adds
     /// them modulo 2^64 and decomposes the result (named W_i) into (big-endian)
@@ -1655,86 +1655,86 @@ impl<F: CircuitField> Sha512Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         summands: &[AssignedPlain<F, 64>],
-    ) -> Result<AssignedMessageWord<F>, Error> {
-        /*
-        Given assigned plain inputs S0, ..., S6 (if fewer inputs are given
-        they will be completed up to length 7, padding with fixed zeros),
-        and computes W.i as their sum modulo 2^64.
+    ) -> Result<AssignedMessageWord<F>, Error> { unreachable!() 
 
-        We use the following table distribution.
 
-        | T0 |    A0    |     A1    | T1 |    A2    |     A3    |    A4   |  A5  |  A6  |  A.7  |
-        |----|----------|-----------|----|----------|-----------|---------|------|------|-------|
-        | 03 |   W.03a  |  ~W.03a   | 13 |   W.13a  |  ~W.13a   |  W.i    |  S0  |  S1  | W.01a |
-        | 13 |   W.13b  |  ~W.13b   | 13 |   W.13c  |  ~W.13c   |         |  S2  |  S3  | W.01b | <- q_3_13x3_3_11_1_1_5_1
-        | 03 |   W.03b  |  ~W.03b   | 11 |   W.11   |  ~W.11    |   S4    |  S5  |  S6  | W.01c |
-        | 05 |   W.05   |  ~W.05    | 03 |   carry  |  ~carry   |         |      |      |       |
 
-        Apart from the lookups, the following identities are checked via a
-        custom gate with selector q_3_13x3_3_11_1_1_5_1:
 
-          W.i =   2^61 * W.03a + 2^48 * W.13a + 2^35 * W.13b + 2^22 * W.13c
-                + 2^19 * W.03b + 2^8  * W.11  + 2^7  * W.01a + 2^6  * W.01b
-                + 2^1 * W.05 + W.01c
 
-          W.01a * (W.01a - 1) = 0
-          W.01b * (W.01b - 1) = 0
-          W.01c * (W.01c - 1) = 0
 
-        and the following is checked with a custom gate with selector
-        q_add_mod_2_32:
 
-          S0 + S1 + S2 + S3 + S4 + S5 + S6 = W.i + carry * 2^64
 
-        Note that W.i is implicitly being range-checked in [0, 2^64) via
-        the lookup, and the carry is range-checked in [0, 8). This makes
-        the gate complete and sound (the range on the carry does not need
-        to be tight as long as it prevents overflows in the native field).
-        */
 
-        let zero = AssignedPlain::<F, 64>::fixed(layouter, &self.native_gadget, 0)?;
 
-        layouter.assign_region(
-            || "prepare message word",
-            |mut region| {
-                self.config().q_3_13x3_3_11_1_1_5_1.enable(&mut region, 1)?;
 
-                let w_i_plain = self.assign_add_mod_2_64(&mut region, summands, &zero)?;
 
-                let [val_03a, val_13a, val_13b, val_13c, val_03b, val_11, val_01a, val_01b, val_05, val_01c] =
-                    w_i_plain.0.value().copied()
-                        .map(|w| u64_in_be_limbs(fe_to_u64(w), [3, 13, 13, 13, 3, 11, 1, 1, 5, 1]))
-                        .transpose_array();
-                let limb_03a = self.assign_plain_and_spreaded(&mut region, val_03a, 0, 0)?;
-                let limb_13a = self.assign_plain_and_spreaded(&mut region, val_13a, 0, 1)?;
-                let limb_13b = self.assign_plain_and_spreaded(&mut region, val_13b, 1, 0)?;
-                let limb_13c = self.assign_plain_and_spreaded(&mut region, val_13c, 1, 1)?;
-                let limb_03b = self.assign_plain_and_spreaded(&mut region, val_03b, 2, 0)?;
-                let limb_11 = self.assign_plain_and_spreaded(&mut region, val_11, 2, 1)?;
-                let limb_05 = self.assign_plain_and_spreaded(&mut region, val_05, 3, 0)?;
 
-                // The spreaded forms of 1-bit values W.01a, W.01b and W.01c equal themselves.
-                let col = self.config().advice_cols[7];
-                let limb_01a = region.assign_advice(|| "W.01a", col, 0, || val_01a.map(u64_to_fe))?;
-                let limb_01b = region.assign_advice(|| "W.01b", col, 1, || val_01b.map(u64_to_fe))?;
-                let limb_01c = region.assign_advice(|| "W.01c", col, 2, || val_01c.map(u64_to_fe))?;
 
-                Ok(AssignedMessageWord {
-                    combined_plain: w_i_plain,
-                    spreaded_w_03a: limb_03a.spreaded,
-                    spreaded_w_13a: limb_13a.spreaded,
-                    spreaded_w_13b: limb_13b.spreaded,
-                    spreaded_w_13c: limb_13c.spreaded,
-                    spreaded_w_03b: limb_03b.spreaded,
-                    spreaded_w_11: limb_11.spreaded,
-                    spreaded_w_01a: AssignedSpreaded(limb_01a),
-                    spreaded_w_01b: AssignedSpreaded(limb_01b),
-                    spreaded_w_05: limb_05.spreaded,
-                    spreaded_w_01c: AssignedSpreaded(limb_01c),
-                })
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a plain u64 value, supposedly in the range [0, 2^L), assigns it
     /// in plain and spreaded form, returning an `AssignedPlainSpreaded<F, L>`.
@@ -1757,26 +1757,26 @@ impl<F: CircuitField> Sha512Chip<F> {
         plain_val: Value<u64>,
         offset: usize,
         lookup_idx: usize,
-    ) -> Result<AssignedPlainSpreaded<F, L>, Error> {
-        self.config().q_lookup.enable(region, offset)?;
+    ) -> Result<AssignedPlainSpreaded<F, L>, Error> { unreachable!() 
 
-        let nbits_col = self.config().fixed_cols[lookup_idx]; // 0 or 1
-        let plain_col = self.config().advice_cols[2 * lookup_idx]; // 0 or 2
-        let sprdd_col = self.config().advice_cols[2 * lookup_idx + 1]; // 1 or 3
 
-        let nbits_val = Value::known(F::from(L as u64));
-        let sprdd_val = plain_val.map(spread).map(u128_to_fe);
-        let plain_val = plain_val.map(u64_to_fe);
 
-        region.assign_fixed(|| "nbits", nbits_col, offset, || nbits_val)?;
-        let plain = region.assign_advice(|| "plain", plain_col, offset, || plain_val)?;
-        let spreaded = region.assign_advice(|| "sprdd", sprdd_col, offset, || sprdd_val)?;
 
-        Ok(AssignedPlainSpreaded {
-            plain: AssignedPlain(plain),
-            spreaded: AssignedSpreaded(spreaded),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a slice of at most 7 `AssignedPlain` values, this function adds
     /// them modulo 2^64.
@@ -1793,46 +1793,46 @@ impl<F: CircuitField> Sha512Chip<F> {
         region: &mut Region<'_, F>,
         summands: &[AssignedPlain<F, 64>],
         zero: &AssignedPlain<F, 64>,
-    ) -> Result<AssignedPlain<F, 64>, Error> {
-        /*
-        We distribute values in the PLONK table as follows.
+    ) -> Result<AssignedPlain<F, 64>, Error> { unreachable!() 
 
-        | T1 |   A2  |   A3   |     A4    | A5 | A6 |
-        |----|-------|--------|-----------|----|----|
-        |    |       |        | sum_plain | S0 | S1 |
-        |    |       |        |           | S2 | S3 | <- q_add_mod_2_64
-        |    |       |        |     S4    | S5 | S6 |
-        |  3 | carry | ~carry |           |    |    |
 
-        We enforce S0 + S1 + S2 + S3 + S4 + S5 + S6 = sum_plain + carry * 2^64.
-        */
 
-        assert!(summands.len() <= 7);
 
-        self.config().q_add_mod_2_64.enable(region, 1)?;
-        let adv_cols = self.config().advice_cols;
 
-        let mut summands = summands.to_vec();
-        summands.resize(7, zero.clone());
 
-        let (carry_val, sum_val): (Value<u64>, Value<F>) =
-            Value::<Vec<F>>::from_iter(summands.iter().map(|s| s.0.value().copied()))
-                .map(|v| v.into_iter().map(fe_to_u128).sum())
-                .map(|s: u128| s.div_rem(&(1 << 64)))
-                .map(|(carry, r)| (carry as u64, u128_to_fe(r)))
-                .unzip();
 
-        summands[0].0.copy_advice(|| "S0", region, adv_cols[5], 0)?;
-        summands[1].0.copy_advice(|| "S1", region, adv_cols[6], 0)?;
-        summands[2].0.copy_advice(|| "S2", region, adv_cols[5], 1)?;
-        summands[3].0.copy_advice(|| "S3", region, adv_cols[6], 1)?;
-        summands[4].0.copy_advice(|| "S4", region, adv_cols[4], 2)?;
-        summands[5].0.copy_advice(|| "S5", region, adv_cols[5], 2)?;
-        summands[6].0.copy_advice(|| "S6", region, adv_cols[6], 2)?;
-        let _carry: AssignedPlainSpreaded<F, 3> =
-            self.assign_plain_and_spreaded(region, carry_val, 3, 1)?;
-        region.assign_advice(|| "sum", adv_cols[4], 0, || sum_val).map(AssignedPlain)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: CircuitField> CompressionState<F> {
@@ -1842,30 +1842,30 @@ impl<F: CircuitField> CompressionState<F> {
         sha512_chip: &Sha512Chip<F>,
         layouter: &mut impl Layouter<F>,
         other: &Self,
-    ) -> Result<Self, Error> {
-        let a = sha512_chip.prepare_A(layouter, &[self.a.plain(), other.a.plain()])?;
-        let b = sha512_chip.prepare_A(layouter, &[self.b.plain.clone(), other.b.plain.clone()])?;
-        let c = sha512_chip.prepare_A(layouter, &[self.c.plain.clone(), other.c.plain.clone()])?;
-        let d = sha512_chip.prepare_A(layouter, &[self.d.clone(), other.d.clone()])?;
-        // NB: d can be optimized and do it in a single row without `prepare_A`.
+    ) -> Result<Self, Error> { unreachable!() 
 
-        let e = sha512_chip.prepare_E(layouter, &[self.e.plain(), other.e.plain()])?;
-        let f = sha512_chip.prepare_E(layouter, &[self.f.plain.clone(), other.f.plain.clone()])?;
-        let g = sha512_chip.prepare_E(layouter, &[self.g.plain.clone(), other.g.plain.clone()])?;
-        let h = sha512_chip.prepare_E(layouter, &[self.h.clone(), other.h.clone()])?;
-        // NB: h can be optimized and do it in a single row without `prepare_E`.
 
-        Ok(Self {
-            a,
-            b: b.combined,
-            c: c.combined,
-            d: d.combined.plain,
-            e,
-            f: f.combined,
-            g: g.combined,
-            h: h.combined.plain,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

@@ -1,6 +1,6 @@
 use crate::faker::boolean::raw::*;
 use crate::locales::Data;
-use crate::Dummy;
+use crate::{Dummy, Fake};
 use rand::Rng;
 
 impl<L: Data> Dummy<Boolean<L>> for bool {

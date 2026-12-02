@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "diff"
 version = "0.1.13"
 authors = ["Utkarsh Kukreti <utkarshkukreti@gmail.com>"]
@@ -31,3 +31,6 @@ version = "1.0.3"
 
 [dev-dependencies.speculate]
 version = "0.1.2"
+
+[lib]
+path = "src/lib.rs"

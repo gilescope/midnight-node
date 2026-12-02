@@ -33,9 +33,9 @@ where
     /// # let read_debug_ranges_section_somehow = || &buf;
     /// let debug_ranges = DebugRanges::new(read_debug_ranges_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(section, endian))
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> DebugRanges<T> {
@@ -57,9 +57,9 @@ impl<R> Section<R> for DebugRanges<R> {
         SectionId::DebugRanges
     }
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugRanges<R> {
@@ -94,9 +94,9 @@ where
     /// let debug_rnglists =
     ///     DebugRngLists::new(read_debug_rnglists_section_somehow(), LittleEndian);
     /// ```
-    pub fn new(section: &'input [u8], endian: Endian) -> Self {
-        Self::from(EndianSlice::new(section, endian))
-    }
+    pub fn new(section: &'input [u8], endian: Endian) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> DebugRngLists<T> {

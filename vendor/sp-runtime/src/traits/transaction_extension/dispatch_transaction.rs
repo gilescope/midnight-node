@@ -170,17 +170,17 @@ where
 		substitute: impl FnOnce(
 			Self::Origin,
 		) -> crate::DispatchResultWithInfo<<Call as Dispatchable>::PostInfo>,
-	) -> Self::Result {
-		let (pre, origin) =
-			self.validate_and_prepare(origin, &call, info, len, extension_version)?;
-		let mut res = substitute(origin);
-		let pd_res = res.map(|_| ()).map_err(|e| e.error);
-		let post_info = match &mut res {
-			Ok(info) => info,
-			Err(err) => &mut err.post_info,
-		};
-		post_info.set_extension_weight(info);
-		T::post_dispatch(pre, info, post_info, len, &pd_res)?;
-		Ok(res)
-	}
+	) -> Self::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

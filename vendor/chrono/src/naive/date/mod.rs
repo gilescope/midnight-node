@@ -1562,9 +1562,9 @@ impl Datelike for NaiveDate {
     /// assert_eq!(NaiveDate::from_ymd_opt(-308, 3, 14).unwrap().month0(), 2);
     /// ```
     #[inline]
-    fn month0(&self) -> u32 {
-        self.month() - 1
-    }
+    fn month0(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the day of month starting from 1.
     ///

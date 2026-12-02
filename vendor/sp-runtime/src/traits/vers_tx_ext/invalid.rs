@@ -59,31 +59,31 @@ impl<Call: Dispatchable> Pipeline<Call> for InvalidVersion {
 		_info: &DispatchInfoOf<Call>,
 		_len: usize,
 		_source: TransactionSource,
-	) -> Result<ValidTransaction, TransactionValidityError> {
-		// The type cannot be instantiated so this method is never called.
-		unreachable!()
-	}
+	) -> Result<ValidTransaction, TransactionValidityError> { unreachable!() 
+
+
+}
 	fn dispatch_transaction(
 		self,
 		_origin: DispatchOriginOf<Call>,
 		_call: Call,
 		_info: &DispatchInfoOf<Call>,
 		_len: usize,
-	) -> crate::ApplyExtrinsicResultWithInfo<PostDispatchInfoOf<Call>> {
-		// The type cannot be instantiated so this method is never called.
-		unreachable!()
-	}
-	fn weight(&self, _call: &Call) -> Weight {
-		// The type cannot be instantiated so this method is never called.
-		unreachable!()
-	}
+	) -> crate::ApplyExtrinsicResultWithInfo<PostDispatchInfoOf<Call>> { unreachable!() 
+
+
+}
+	fn weight(&self, _call: &Call) -> Weight { unreachable!() 
+
+
+}
 }
 
 impl PipelineVersion for InvalidVersion {
-	fn version(&self) -> u8 {
-		// The type cannot be instantiated so this method is never called.
-		unreachable!()
-	}
+	fn version(&self) -> u8 { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

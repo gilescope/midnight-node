@@ -85,13 +85,13 @@ pub enum ArithmeticError {
 }
 
 impl From<ArithmeticError> for &'static str {
-	fn from(e: ArithmeticError) -> &'static str {
-		match e {
-			ArithmeticError::Underflow => "An underflow would occur",
-			ArithmeticError::Overflow => "An overflow would occur",
-			ArithmeticError::DivisionByZero => "Division by zero",
-		}
-	}
+	fn from(e: ArithmeticError) -> &'static str { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Trait for comparing two numbers with an threshold.
@@ -109,27 +109,27 @@ impl<T> ThresholdOrd<T> for T
 where
 	T: Ord + PartialOrd + Copy + Clone + traits::Zero + traits::Saturating,
 {
-	fn tcmp(&self, other: &T, threshold: T) -> Ordering {
-		// early exit.
-		if threshold.is_zero() {
-			return self.cmp(other);
-		}
+	fn tcmp(&self, other: &T, threshold: T) -> Ordering { unreachable!() 
 
-		let upper_bound = other.saturating_add(threshold);
-		let lower_bound = other.saturating_sub(threshold);
 
-		if upper_bound <= lower_bound {
-			// defensive only. Can never happen.
-			self.cmp(other)
-		} else {
-			// upper_bound is guaranteed now to be bigger than lower.
-			match (self.cmp(&lower_bound), self.cmp(&upper_bound)) {
-				(Ordering::Greater, Ordering::Greater) => Ordering::Greater,
-				(Ordering::Less, Ordering::Less) => Ordering::Less,
-				_ => Ordering::Equal,
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A collection-like object that is made of values of type `T` and can normalize its individual
@@ -159,17 +159,17 @@ macro_rules! impl_normalize_for_numeric {
 impl_normalize_for_numeric!(u8, u16, u32, u64, u128);
 
 impl<P: PerThing> Normalizable<P> for Vec<P> {
-	fn normalize(&self, targeted_sum: P) -> Result<Vec<P>, &'static str> {
-		let uppers = self.iter().map(|p| <UpperOf<P>>::from(p.deconstruct())).collect::<Vec<_>>();
+	fn normalize(&self, targeted_sum: P) -> Result<Vec<P>, &'static str> { unreachable!() 
 
-		let normalized =
-			normalize(uppers.as_ref(), <UpperOf<P>>::from(targeted_sum.deconstruct()))?;
 
-		Ok(normalized
-			.into_iter()
-			.map(|i: UpperOf<P>| P::from_parts(i.saturated_into::<P::Inner>()))
-			.collect())
-	}
+
+
+
+
+
+
+
+}
 }
 
 /// Normalize `input` so that the sum of all elements reaches `targeted_sum`.
@@ -204,119 +204,119 @@ impl<P: PerThing> Normalizable<P> for Vec<P> {
 pub fn normalize<T>(input: &[T], targeted_sum: T) -> Result<Vec<T>, &'static str>
 where
 	T: Clone + Copy + Ord + BaseArithmetic + Unsigned + Debug,
-{
-	// compute sum and return error if failed.
-	let mut sum = T::zero();
-	for t in input.iter() {
-		sum = sum.checked_add(t).ok_or("sum of input cannot fit in `T`")?;
-	}
+{ unreachable!() 
 
-	// convert count and return error if failed.
-	let count = input.len();
-	let count_t: T = count.try_into().map_err(|_| "length of `inputs` cannot fit in `T`")?;
 
-	// Nothing to do here.
-	if count.is_zero() {
-		return Ok(Vec::<T>::new());
-	}
 
-	let diff = targeted_sum.max(sum) - targeted_sum.min(sum);
-	if diff.is_zero() {
-		return Ok(input.to_vec());
-	}
 
-	let needs_bump = targeted_sum > sum;
-	let per_round = diff / count_t;
-	let mut leftover = diff % count_t;
 
-	// sort output once based on diff. This will require more data transfer and saving original
-	// index, but we sort only twice instead: once now and once at the very end.
-	let mut output_with_idx = input.iter().cloned().enumerate().collect::<Vec<(usize, T)>>();
-	output_with_idx.sort_by_key(|x| x.1);
 
-	if needs_bump {
-		// must increase the values a bit. Bump from the min element. Index of minimum is now zero
-		// because we did a sort. If at any point the min goes greater or equal the `max_threshold`,
-		// we move to the next minimum.
-		let mut min_index = 0;
-		// at this threshold we move to next index.
-		let threshold = targeted_sum / count_t;
 
-		if !per_round.is_zero() {
-			for _ in 0..count {
-				output_with_idx[min_index].1 = output_with_idx[min_index]
-					.1
-					.checked_add(&per_round)
-					.expect("Proof provided in the module doc; qed.");
-				if output_with_idx[min_index].1 >= threshold {
-					min_index += 1;
-					min_index %= count;
-				}
-			}
-		}
 
-		// continue with the previous min_index
-		while !leftover.is_zero() {
-			output_with_idx[min_index].1 = output_with_idx[min_index]
-				.1
-				.checked_add(&T::one())
-				.expect("Proof provided in the module doc; qed.");
-			if output_with_idx[min_index].1 >= threshold {
-				min_index += 1;
-				min_index %= count;
-			}
-			leftover -= One::one();
-		}
-	} else {
-		// must decrease the stakes a bit. decrement from the max element. index of maximum is now
-		// last. if at any point the max goes less or equal the `min_threshold`, we move to the next
-		// maximum.
-		let mut max_index = count - 1;
-		// at this threshold we move to next index.
-		let threshold = output_with_idx
-			.first()
-			.expect("length of input is greater than zero; it must have a first; qed")
-			.1;
 
-		if !per_round.is_zero() {
-			for _ in 0..count {
-				output_with_idx[max_index].1 =
-					output_with_idx[max_index].1.checked_sub(&per_round).unwrap_or_else(|| {
-						let remainder = per_round - output_with_idx[max_index].1;
-						leftover += remainder;
-						output_with_idx[max_index].1.saturating_sub(per_round)
-					});
-				if output_with_idx[max_index].1 <= threshold {
-					max_index = max_index.checked_sub(1).unwrap_or(count - 1);
-				}
-			}
-		}
 
-		// continue with the previous max_index
-		while !leftover.is_zero() {
-			if let Some(next) = output_with_idx[max_index].1.checked_sub(&One::one()) {
-				output_with_idx[max_index].1 = next;
-				if output_with_idx[max_index].1 <= threshold {
-					max_index = max_index.checked_sub(1).unwrap_or(count - 1);
-				}
-				leftover -= One::one();
-			} else {
-				max_index = max_index.checked_sub(1).unwrap_or(count - 1);
-			}
-		}
-	}
 
-	debug_assert_eq!(
-		output_with_idx.iter().fold(T::zero(), |acc, (_, x)| acc + *x),
-		targeted_sum,
-		"sum({:?}) != {:?}",
-		output_with_idx,
-		targeted_sum
-	);
 
-	// sort again based on the original index.
-	output_with_idx.sort_by_key(|x| x.0);
-	Ok(output_with_idx.into_iter().map(|(_, t)| t).collect())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

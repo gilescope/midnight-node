@@ -42,9 +42,9 @@ where
 	T::RuntimeCall: Dispatchable<Info = DispatchInfo, PostInfo = PostDispatchInfo>,
 {
 	/// Creates new `TransactionExtension` to recalculate the extrinsic weight after dispatch.
-	pub fn new() -> Self {
-		Self(Default::default())
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config + Send + Sync> TransactionExtension<T::RuntimeCall> for WeightReclaim<T>

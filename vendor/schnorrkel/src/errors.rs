@@ -32,14 +32,14 @@ pub enum MultiSignatureStage {
 }
 
 impl Display for MultiSignatureStage {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use self::MultiSignatureStage::*;
-        match *self {
-            Commitment => write!(f, "commitment"),
-            Reveal => write!(f, "reveal"),
-            Cosignature => write!(f, "cosignature"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Errors which may occur while processing signatures and keypairs.
@@ -151,6 +151,6 @@ impl failure::Fail for SignatureError {}
 pub fn serde_error_from_signature_error<E>(err: SignatureError) -> E
 where
     E: serde_crate::de::Error,
-{
-    E::custom(err)
+{ unreachable!() 
+
 }

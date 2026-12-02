@@ -79,9 +79,9 @@ where
     }
 
     /// Returns the number of elements the map can hold without reallocating.
-    pub fn capacity(&self) -> usize {
-        self.elems.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the element at `k` if it exists.
     #[inline(always)]
@@ -112,9 +112,9 @@ where
 }
 
     /// Iterate over all the keys in this map.
-    pub fn keys(&self) -> Keys<K> {
-        Keys::with_len(self.elems.len())
-    }
+    pub fn keys(&self) -> Keys<K> { unreachable!() 
+
+}
 
     /// Iterate over all the values in this map.
     pub fn values(&self) -> slice::Iter<'_, V> {
@@ -127,9 +127,9 @@ where
 }
 
     /// Resize the map to have `n` entries by adding default entries as needed.
-    pub fn resize(&mut self, n: usize) {
-        self.elems.resize(n, self.default.clone());
-    }
+    pub fn resize(&mut self, n: usize) { unreachable!() 
+
+}
 
     /// Slow path for `index_mut` which resizes the vector.
     #[cold]
@@ -154,16 +154,16 @@ where
     K: EntityRef,
     V: Clone + Default,
 {
-    fn from_iter<T: IntoIterator<Item = (K, V)>>(iter: T) -> Self {
-        let iter = iter.into_iter();
-        let (min, max) = iter.size_hint();
-        let cap = max.unwrap_or_else(|| 2 * min);
-        let mut map = Self::with_capacity(cap);
-        for (k, v) in iter {
-            map[k] = v;
-        }
-        map
-    }
+    fn from_iter<T: IntoIterator<Item = (K, V)>>(iter: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Immutable indexing into an `SecondaryMap`.
@@ -230,21 +230,21 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        // TODO: bincode encodes option as "byte for Some/None" and then optionally the content
-        // TODO: we can actually optimize it by encoding manually bitmask, then elements
-        let mut elems_cnt = self.elems.len();
-        while elems_cnt > 0 && self.elems[elems_cnt - 1] == self.default {
-            elems_cnt -= 1;
-        }
-        let mut seq = serializer.serialize_seq(Some(1 + elems_cnt))?;
-        seq.serialize_element(&Some(self.default.clone()))?;
-        for e in self.elems.iter().take(elems_cnt) {
-            let some_e = Some(e);
-            seq.serialize_element(if *e == self.default { &None } else { &some_e })?;
-        }
-        seq.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "enable-serde")]

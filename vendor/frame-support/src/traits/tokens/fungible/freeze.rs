@@ -42,9 +42,9 @@ pub trait Inspect<AccountId>: super::Inspect<AccountId> {
 	fn balance_frozen(id: &Self::Id, who: &AccountId) -> Self::Balance;
 
 	/// The amount of the balance which can become frozen. Defaults to `total_balance()`.
-	fn balance_freezable(who: &AccountId) -> Self::Balance {
-		Self::total_balance(who)
-	}
+	fn balance_freezable(who: &AccountId) -> Self::Balance { unreachable!() 
+
+}
 
 	/// Returns `true` if it's possible to introduce a freeze for the given `id` onto the
 	/// account of `who`. This will be true as long as the implementor supports as many
@@ -84,11 +84,11 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 		who: &AccountId,
 		amount: Self::Balance,
 		fortitude: Fortitude,
-	) -> DispatchResult {
-		let force = fortitude == Fortitude::Force;
-		ensure!(force || Self::balance_freezable(who) >= amount, TokenError::FundsUnavailable);
-		Self::set_freeze(id, who, amount)
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+}
 
 	/// Attempt to set the amount frozen under the given `id` to `amount`, iff this would increase
 	/// the amount frozen under `id`. Do nothing otherwise.
@@ -100,27 +100,27 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 		who: &AccountId,
 		amount: Self::Balance,
 		fortitude: Fortitude,
-	) -> DispatchResult {
-		let force = fortitude == Fortitude::Force;
-		ensure!(force || Self::balance_freezable(who) >= amount, TokenError::FundsUnavailable);
-		Self::extend_freeze(id, who, amount)
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+}
 
 	/// Decrease the amount which is being frozen for a particular freeze, failing in the case of
 	/// underflow.
-	fn decrease_frozen(id: &Self::Id, who: &AccountId, amount: Self::Balance) -> DispatchResult {
-		let a = Self::balance_frozen(id, who)
-			.checked_sub(&amount)
-			.ok_or(ArithmeticError::Underflow)?;
-		Self::set_freeze(id, who, a)
-	}
+	fn decrease_frozen(id: &Self::Id, who: &AccountId, amount: Self::Balance) -> DispatchResult { unreachable!() 
+
+
+
+
+}
 
 	/// Increase the amount which is being frozen for a particular freeze, failing in the case that
 	/// too little balance is available for being frozen.
-	fn increase_frozen(id: &Self::Id, who: &AccountId, amount: Self::Balance) -> DispatchResult {
-		let a = Self::balance_frozen(id, who)
-			.checked_add(&amount)
-			.ok_or(ArithmeticError::Overflow)?;
-		Self::set_frozen(id, who, a, Fortitude::Polite)
-	}
+	fn increase_frozen(id: &Self::Id, who: &AccountId, amount: Self::Balance) -> DispatchResult { unreachable!() 
+
+
+
+
+}
 }

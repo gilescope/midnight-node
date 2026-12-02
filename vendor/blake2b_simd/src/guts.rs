@@ -83,15 +83,15 @@ impl Implementation {
         None
     }
 
-    pub fn degree(&self) -> usize {
-        match self.0 {
-            #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-            Platform::AVX2 => avx2::DEGREE,
-            #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-            Platform::SSE41 => sse41::DEGREE,
-            Platform::Portable => 1,
-        }
-    }
+    pub fn degree(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn compress1_loop(
         &self,
@@ -142,16 +142,16 @@ pub struct Job<'a, 'b> {
 }
 
 impl<'a, 'b> core::fmt::Debug for Job<'a, 'b> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        // NB: Don't print the words. Leaking them would allow length extension.
-        write!(
-            f,
-            "Job {{ input_len: {}, count: {}, last_node: {} }}",
-            self.input.len(),
-            self.count,
-            self.last_node.yes(),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // Finalize could just be a bool, but this is easier to read at callsites.

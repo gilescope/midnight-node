@@ -23,8 +23,8 @@ pub(crate) fn wrap(content: &str, hard_width: usize) -> String {
 }
 
 #[cfg(not(feature = "wrap_help"))]
-pub(crate) fn wrap(content: &str, _hard_width: usize) -> String {
-    content.to_owned()
+pub(crate) fn wrap(content: &str, _hard_width: usize) -> String { unreachable!() 
+
 }
 
 #[cfg(test)]

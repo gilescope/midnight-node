@@ -12,12 +12,11 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 name = "frame-decode"
 version = "0.17.2"
-build = false
 autolib = false
 description = "Decode extrinsics and storage from Substrate based chains"
 homepage = "https://www.parity.io/"
@@ -51,7 +50,6 @@ std = [
 
 [lib]
 name = "frame_decode"
-path = "src/lib.rs"
 
 [dependencies.frame-metadata]
 version = "23.0.0"

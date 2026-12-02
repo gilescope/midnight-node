@@ -56,9 +56,9 @@ struct SharedPollState {
 
 impl SharedPollState {
     /// Constructs new `SharedPollState` with the given state.
-    fn new(value: u8) -> Self {
-        Self { state: Arc::new(AtomicU8::new(value)) }
-    }
+    fn new(value: u8) -> Self { unreachable!() 
+
+}
 
     /// Attempts to start polling, returning stored state in case of success.
     /// Returns `None` if either waker is waking at the moment.
@@ -120,45 +120,45 @@ impl SharedPollState {
     ///   * Wakers called during the `POLLING` phase won't propagate their calls
     ///   * `POLLING` phase can't start if some of the wakers are active
     ///     So no wrapped waker can touch the inner waker's cell, it's safe to poll again.
-    fn stop_polling(&self, to_poll: u8, will_be_woken: bool) -> u8 {
-        self.state
-            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |mut value| {
-                let mut next_value = to_poll;
+    fn stop_polling(&self, to_poll: u8, will_be_woken: bool) -> u8 { unreachable!() 
 
-                value &= NEED_TO_POLL_ALL;
-                if value != NONE || will_be_woken {
-                    next_value |= WOKEN;
-                }
-                next_value |= value;
 
-                Some(next_value & !POLLING & !WAKING)
-            })
-            .unwrap()
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Toggles state to non-waking, allowing to start polling.
-    fn stop_waking(&self) -> u8 {
-        let value = self
-            .state
-            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |value| {
-                let next_value = value & !WAKING | WOKEN;
+    fn stop_waking(&self) -> u8 { unreachable!() 
 
-                if next_value != value {
-                    Some(next_value)
-                } else {
-                    None
-                }
-            })
-            .unwrap_or_else(identity);
 
-        debug_assert!(value & (WOKEN | POLLING | WAKING) == WAKING);
-        value
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resets current state allowing to poll the stream and wake up wakers.
-    fn reset(&self) -> u8 {
-        self.state.swap(NEED_TO_POLL_ALL, Ordering::SeqCst)
-    }
+    fn reset(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Used to execute some function on the given state when dropped.
@@ -169,22 +169,22 @@ struct PollStateBomb<'a, F: FnOnce(&SharedPollState) -> u8> {
 
 impl<'a, F: FnOnce(&SharedPollState) -> u8> PollStateBomb<'a, F> {
     /// Constructs new bomb with the given state.
-    fn new(state: &'a SharedPollState, drop: F) -> Self {
-        Self { state, drop: Some(drop) }
-    }
+    fn new(state: &'a SharedPollState, drop: F) -> Self { unreachable!() 
+
+}
 
     /// Deactivates bomb, forces it to not call provided function when dropped.
-    fn deactivate(mut self) {
-        self.drop.take();
-    }
+    fn deactivate(mut self) { unreachable!() 
+
+}
 }
 
 impl<F: FnOnce(&SharedPollState) -> u8> Drop for PollStateBomb<'_, F> {
-    fn drop(&mut self) {
-        if let Some(drop) = self.drop.take() {
-            (drop)(self.state);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 /// Will update state with the provided value on `wake_by_ref` call
@@ -207,9 +207,9 @@ impl WrappedWaker {
     ///
     /// This function will modify waker's `inner_waker` via `UnsafeCell`, so
     /// it should be used only during `POLLING` phase by one thread at the time.
-    unsafe fn replace_waker(self_arc: &mut Arc<Self>, cx: &Context<'_>) {
-        unsafe { *self_arc.inner_waker.get() = cx.waker().clone().into() }
-    }
+    unsafe fn replace_waker(self_arc: &mut Arc<Self>, cx: &Context<'_>) { unreachable!() 
+
+}
 
     /// Attempts to start the waking process for the waker with the given value.
     /// If succeeded, then the stream isn't yet woken and not being polled at the moment.
@@ -219,20 +219,20 @@ impl WrappedWaker {
 }
 
 impl ArcWake for WrappedWaker {
-    fn wake_by_ref(self_arc: &Arc<Self>) {
-        if let Some((_, state_bomb)) = self_arc.start_waking() {
-            // Safety: now state is not `POLLING`
-            let waker_opt = unsafe { self_arc.inner_waker.get().as_ref().unwrap() };
+    fn wake_by_ref(self_arc: &Arc<Self>) { unreachable!() 
 
-            if let Some(inner_waker) = waker_opt.clone() {
-                // Stop waking to allow polling stream
-                drop(state_bomb);
 
-                // Wake up inner waker
-                inner_waker.wake();
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -253,27 +253,27 @@ pin_project! {
 
 impl<St> PollStreamFut<St> {
     /// Constructs new `PollStreamFut` using given `stream`.
-    fn new(stream: impl Into<Option<St>>) -> Self {
-        Self { stream: stream.into() }
-    }
+    fn new(stream: impl Into<Option<St>>) -> Self { unreachable!() 
+
+}
 }
 
 impl<St: Stream + Unpin> Future for PollStreamFut<St> {
     type Output = Option<(St::Item, Self)>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let mut stream = self.project().stream;
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        let item = if let Some(stream) = stream.as_mut().as_pin_mut() {
-            ready!(stream.poll_next(cx))
-        } else {
-            None
-        };
-        let next_item_fut = Self::new(stream.get_mut().take());
-        let out = item.map(|item| (item, next_item_fut));
 
-        Poll::Ready(out)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -300,16 +300,16 @@ where
     St: Stream + fmt::Debug,
     St::Item: Stream + fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FlattenUnorderedWithFlowController")
-            .field("poll_state", &self.poll_state)
-            .field("inner_streams", &self.inner_streams)
-            .field("limit", &self.limit)
-            .field("stream", &self.stream)
-            .field("is_stream_done", &self.is_stream_done)
-            .field("flow_controller", &self.flow_controller)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<St, Fc> FlattenUnorderedWithFlowController<St, Fc>
@@ -318,28 +318,28 @@ where
     Fc: FlowController<St::Item, <St::Item as Stream>::Item>,
     St::Item: Stream + Unpin,
 {
-    pub(crate) fn new(stream: St, limit: Option<usize>) -> Self {
-        let poll_state = SharedPollState::new(NEED_TO_POLL_STREAM);
+    pub(crate) fn new(stream: St, limit: Option<usize>) -> Self { unreachable!() 
 
-        Self {
-            inner_streams: FuturesUnordered::new(),
-            stream,
-            is_stream_done: false,
-            limit: limit.and_then(NonZeroUsize::new),
-            inner_streams_waker: Arc::new(WrappedWaker {
-                inner_waker: UnsafeCell::new(None),
-                poll_state: poll_state.clone(),
-                need_to_poll: NEED_TO_POLL_INNER_STREAMS,
-            }),
-            stream_waker: Arc::new(WrappedWaker {
-                inner_waker: UnsafeCell::new(None),
-                poll_state: poll_state.clone(),
-                need_to_poll: NEED_TO_POLL_STREAM,
-            }),
-            poll_state,
-            flow_controller: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     delegate_access_inner!(stream, St, ());
 }
@@ -351,9 +351,9 @@ pub trait FlowController<I, O> {
 }
 
 impl<I, O> FlowController<I, O> for () {
-    fn next_step(item: I) -> FlowStep<I, O> {
-        FlowStep::Continue(item)
-    }
+    fn next_step(item: I) -> FlowStep<I, O> { unreachable!() 
+
+}
 }
 
 /// Describes the next flow step.
@@ -370,9 +370,9 @@ where
     St: Stream,
 {
     /// Checks if current `inner_streams` bucket size is greater than optional limit.
-    fn is_exceeded_limit(&self) -> bool {
-        self.limit.map_or(false, |limit| self.inner_streams.len() >= limit.get())
-    }
+    fn is_exceeded_limit(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, Fc> FusedStream for FlattenUnorderedWithFlowController<St, Fc>
@@ -381,9 +381,9 @@ where
     Fc: FlowController<St::Item, <St::Item as Stream>::Item>,
     St::Item: Stream + Unpin,
 {
-    fn is_terminated(&self) -> bool {
-        self.stream.is_terminated() && self.inner_streams.is_empty()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<St, Fc> Stream for FlattenUnorderedWithFlowController<St, Fc>
@@ -394,129 +394,129 @@ where
 {
     type Item = <St::Item as Stream>::Item;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut next_item = None;
-        let mut need_to_poll_next = NONE;
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        let mut this = self.as_mut().project();
 
-        // Attempt to start polling, in case some waker is holding the lock, wait in loop
-        let (mut poll_state_value, state_bomb) = loop {
-            if let Some(value) = this.poll_state.start_polling() {
-                break value;
-            }
-        };
 
-        // Safety: now state is `POLLING`.
-        unsafe {
-            WrappedWaker::replace_waker(this.stream_waker, cx);
-            WrappedWaker::replace_waker(this.inner_streams_waker, cx)
-        };
 
-        if poll_state_value & NEED_TO_POLL_STREAM != NONE {
-            let mut stream_waker = None;
 
-            // Here we need to poll the base stream.
-            //
-            // To improve performance, we will attempt to place as many items as we can
-            // to the `FuturesUnordered` bucket before polling inner streams
-            loop {
-                if this.is_exceeded_limit() || *this.is_stream_done {
-                    // We either exceeded the limit or the stream is exhausted
-                    if !*this.is_stream_done {
-                        // The stream needs to be polled in the next iteration
-                        need_to_poll_next |= NEED_TO_POLL_STREAM;
-                    }
 
-                    break;
-                } else {
-                    let mut cx = Context::from_waker(
-                        stream_waker.get_or_insert_with(|| waker(this.stream_waker.clone())),
-                    );
 
-                    match this.stream.as_mut().poll_next(&mut cx) {
-                        Poll::Ready(Some(item)) => {
-                            let next_item_fut = match Fc::next_step(item) {
-                                // Propagates an item immediately (the main use-case is for errors)
-                                FlowStep::Return(item) => {
-                                    need_to_poll_next |= NEED_TO_POLL_STREAM
-                                        | (poll_state_value & NEED_TO_POLL_INNER_STREAMS);
-                                    poll_state_value &= !NEED_TO_POLL_INNER_STREAMS;
 
-                                    next_item = Some(item);
 
-                                    break;
-                                }
-                                // Yields an item and continues processing (normal case)
-                                FlowStep::Continue(inner_stream) => {
-                                    PollStreamFut::new(inner_stream)
-                                }
-                            };
-                            // Add new stream to the inner streams bucket
-                            this.inner_streams.as_mut().push(next_item_fut);
-                            // Inner streams must be polled afterward
-                            poll_state_value |= NEED_TO_POLL_INNER_STREAMS;
-                        }
-                        Poll::Ready(None) => {
-                            // Mark the base stream as done
-                            *this.is_stream_done = true;
-                        }
-                        Poll::Pending => {
-                            break;
-                        }
-                    }
-                }
-            }
-        }
 
-        if poll_state_value & NEED_TO_POLL_INNER_STREAMS != NONE {
-            let inner_streams_waker = waker(this.inner_streams_waker.clone());
-            let mut cx = Context::from_waker(&inner_streams_waker);
 
-            match this.inner_streams.as_mut().poll_next(&mut cx) {
-                Poll::Ready(Some(Some((item, next_item_fut)))) => {
-                    // Push next inner stream item future to the list of inner streams futures
-                    this.inner_streams.as_mut().push(next_item_fut);
-                    // Take the received item
-                    next_item = Some(item);
-                    // On the next iteration, inner streams must be polled again
-                    need_to_poll_next |= NEED_TO_POLL_INNER_STREAMS;
-                }
-                Poll::Ready(Some(None)) => {
-                    // On the next iteration, inner streams must be polled again
-                    need_to_poll_next |= NEED_TO_POLL_INNER_STREAMS;
-                }
-                _ => {}
-            }
-        }
 
-        // We didn't have any `poll_next` panic, so it's time to deactivate the bomb
-        state_bomb.deactivate();
 
-        // Call the waker at the end of polling if
-        let mut force_wake =
-            // we need to poll the stream and didn't reach the limit yet
-            need_to_poll_next & NEED_TO_POLL_STREAM != NONE && !this.is_exceeded_limit()
-            // or we need to poll the inner streams again
-            || need_to_poll_next & NEED_TO_POLL_INNER_STREAMS != NONE;
 
-        // Stop polling and swap the latest state
-        poll_state_value = this.poll_state.stop_polling(need_to_poll_next, force_wake);
-        // If state was changed during `POLLING` phase, we also need to manually call a waker
-        force_wake |= poll_state_value & NEED_TO_POLL_ALL != NONE;
 
-        let is_done = *this.is_stream_done && this.inner_streams.is_empty();
 
-        if next_item.is_some() || is_done {
-            Poll::Ready(next_item)
-        } else {
-            if force_wake {
-                cx.waker().wake_by_ref();
-            }
 
-            Poll::Pending
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

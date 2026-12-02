@@ -52,100 +52,100 @@ where
     New: Index<usize> + ?Sized,
     D: DiffHook,
     New::Output: PartialEq<Old::Output>,
-{
-    if is_empty_range(&new_range) {
-        d.delete(old_range.start, old_range.len(), new_range.start)?;
-        d.finish()?;
-        return Ok(());
-    } else if is_empty_range(&old_range) {
-        d.insert(old_range.start, new_range.start, new_range.len())?;
-        d.finish()?;
-        return Ok(());
-    }
+{ unreachable!() 
 
-    let common_prefix_len = common_prefix_len(old, old_range.clone(), new, new_range.clone());
-    let common_suffix_len = common_suffix_len(
-        old,
-        old_range.start + common_prefix_len..old_range.end,
-        new,
-        new_range.start + common_prefix_len..new_range.end,
-    );
 
-    // If the sequences are not different then we're done
-    if common_prefix_len == old_range.len() && (old_range.len() == new_range.len()) {
-        d.equal(0, 0, old_range.len())?;
-        d.finish()?;
-        return Ok(());
-    }
 
-    let maybe_table = make_table(
-        old,
-        common_prefix_len..(old_range.len() - common_suffix_len),
-        new,
-        common_prefix_len..(new_range.len() - common_suffix_len),
-        deadline,
-    );
-    let mut old_idx = 0;
-    let mut new_idx = 0;
-    let new_len = new_range.len() - common_prefix_len - common_suffix_len;
-    let old_len = old_range.len() - common_prefix_len - common_suffix_len;
 
-    if common_prefix_len > 0 {
-        d.equal(old_range.start, new_range.start, common_prefix_len)?;
-    }
 
-    if let Some(table) = maybe_table {
-        while new_idx < new_len && old_idx < old_len {
-            let old_orig_idx = old_range.start + common_prefix_len + old_idx;
-            let new_orig_idx = new_range.start + common_prefix_len + new_idx;
 
-            if new[new_orig_idx] == old[old_orig_idx] {
-                d.equal(old_orig_idx, new_orig_idx, 1)?;
-                old_idx += 1;
-                new_idx += 1;
-            } else if table.get(&(new_idx, old_idx + 1)).unwrap_or(&0)
-                >= table.get(&(new_idx + 1, old_idx)).unwrap_or(&0)
-            {
-                d.delete(old_orig_idx, 1, new_orig_idx)?;
-                old_idx += 1;
-            } else {
-                d.insert(old_orig_idx, new_orig_idx, 1)?;
-                new_idx += 1;
-            }
-        }
-    } else {
-        let old_orig_idx = old_range.start + common_prefix_len + old_idx;
-        let new_orig_idx = new_range.start + common_prefix_len + new_idx;
-        d.delete(old_orig_idx, old_len, new_orig_idx)?;
-        d.insert(old_orig_idx, new_orig_idx, new_len)?;
-    }
 
-    if old_idx < old_len {
-        d.delete(
-            old_range.start + common_prefix_len + old_idx,
-            old_len - old_idx,
-            new_range.start + common_prefix_len + new_idx,
-        )?;
-        old_idx += old_len - old_idx;
-    }
 
-    if new_idx < new_len {
-        d.insert(
-            old_range.start + common_prefix_len + old_idx,
-            new_range.start + common_prefix_len + new_idx,
-            new_len - new_idx,
-        )?;
-    }
 
-    if common_suffix_len > 0 {
-        d.equal(
-            old_range.start + old_len + common_prefix_len,
-            new_range.start + new_len + common_prefix_len,
-            common_suffix_len,
-        )?;
-    }
 
-    d.finish()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn make_table<Old, New>(
@@ -159,33 +159,33 @@ where
     Old: Index<usize> + ?Sized,
     New: Index<usize> + ?Sized,
     New::Output: PartialEq<Old::Output>,
-{
-    let old_len = old_range.len();
-    let new_len = new_range.len();
-    let mut table = BTreeMap::new();
+{ unreachable!() 
 
-    for i in (0..new_len).rev() {
-        // are we running for too long?  give up on the table
-        if deadline_exceeded(deadline) {
-            return None;
-        }
 
-        for j in (0..old_len).rev() {
-            let val = if new[i] == old[j] {
-                table.get(&(i + 1, j + 1)).unwrap_or(&0) + 1
-            } else {
-                *table
-                    .get(&(i + 1, j))
-                    .unwrap_or(&0)
-                    .max(table.get(&(i, j + 1)).unwrap_or(&0))
-            };
-            if val > 0 {
-                table.insert((i, j), val);
-            }
-        }
-    }
 
-    Some(table)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]

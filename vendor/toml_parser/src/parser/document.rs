@@ -34,18 +34,18 @@ pub fn parse_document(
 }
 
 /// Parse lexed tokens into [`Event`][super::Event]s
-pub fn parse_key(tokens: &[Token], receiver: &mut dyn EventReceiver, error: &mut dyn ErrorSink) {
-    let mut tokens = TokenSlice::new(tokens);
-    #[cfg(feature = "debug")]
-    let mut receiver = DebugEventReceiver::new(receiver);
-    #[cfg(feature = "debug")]
-    let receiver = &mut receiver;
-    #[cfg(feature = "debug")]
-    let mut error = DebugErrorSink::new(error);
-    #[cfg(feature = "debug")]
-    let error = &mut error;
-    key(&mut tokens, "invalid key", receiver, error);
-    eof(&mut tokens, receiver, error);
+pub fn parse_key(tokens: &[Token], receiver: &mut dyn EventReceiver, error: &mut dyn ErrorSink) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parse lexed tokens into [`Event`][super::Event]s
@@ -53,33 +53,33 @@ pub fn parse_simple_key(
     tokens: &[Token],
     receiver: &mut dyn EventReceiver,
     error: &mut dyn ErrorSink,
-) {
-    let mut tokens = TokenSlice::new(tokens);
-    #[cfg(feature = "debug")]
-    let mut receiver = DebugEventReceiver::new(receiver);
-    #[cfg(feature = "debug")]
-    let receiver = &mut receiver;
-    #[cfg(feature = "debug")]
-    let mut error = DebugErrorSink::new(error);
-    #[cfg(feature = "debug")]
-    let error = &mut error;
-    simple_key(&mut tokens, "invalid key", receiver, error);
-    eof(&mut tokens, receiver, error);
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parse lexed tokens into [`Event`][super::Event]s
-pub fn parse_value(tokens: &[Token], receiver: &mut dyn EventReceiver, error: &mut dyn ErrorSink) {
-    let mut tokens = TokenSlice::new(tokens);
-    #[cfg(feature = "debug")]
-    let mut receiver = DebugEventReceiver::new(receiver);
-    #[cfg(feature = "debug")]
-    let receiver = &mut receiver;
-    #[cfg(feature = "debug")]
-    let mut error = DebugErrorSink::new(error);
-    #[cfg(feature = "debug")]
-    let error = &mut error;
-    value(&mut tokens, receiver, error);
-    eof(&mut tokens, receiver, error);
+pub fn parse_value(tokens: &[Token], receiver: &mut dyn EventReceiver, error: &mut dyn ErrorSink) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 type Stream<'i> = TokenSlice<'i, Token>;
@@ -472,74 +472,74 @@ fn simple_key(
     invalid_description: &'static str,
     receiver: &mut dyn EventReceiver,
     error: &mut dyn ErrorSink,
-) {
-    let Some(current_token) = tokens.next_token() else {
-        let previous_span = tokens
-            .previous_tokens()
-            .find(|t| {
-                !matches!(
-                    t.kind(),
-                    TokenKind::Whitespace
-                        | TokenKind::Comment
-                        | TokenKind::Newline
-                        | TokenKind::Eof
-                )
-            })
-            .map(|t| t.span())
-            .unwrap_or_default();
-        error.report_error(
-            ParseError::new(invalid_description)
-                .with_context(previous_span)
-                .with_expected(&[Expected::Description("key")])
-                .with_unexpected(previous_span.after()),
-        );
-        return;
-    };
+) { unreachable!() 
 
-    const EXPECTED_KEYS: [Expected; 3] = [
-        Expected::Description(Encoding::LiteralString.description()),
-        Expected::Description(Encoding::BasicString.description()),
-        Expected::Description(UNQUOTED_STRING),
-    ];
 
-    let kind = match current_token.kind() {
-        TokenKind::Dot
-        | TokenKind::RightSquareBracket
-        | TokenKind::Comment
-        | TokenKind::Equals
-        | TokenKind::Comma
-        | TokenKind::LeftSquareBracket
-        | TokenKind::LeftCurlyBracket
-        | TokenKind::RightCurlyBracket
-        | TokenKind::Newline
-        | TokenKind::Eof
-        | TokenKind::Whitespace => {
-            on_missing_key(tokens, current_token, invalid_description, receiver, error);
-            return;
-        }
-        TokenKind::LiteralString => Some(Encoding::LiteralString),
-        TokenKind::BasicString => Some(Encoding::BasicString),
-        TokenKind::MlLiteralString => {
-            error.report_error(
-                ParseError::new(invalid_description)
-                    .with_context(current_token.span())
-                    .with_expected(&EXPECTED_KEYS)
-                    .with_unexpected(current_token.span()),
-            );
-            Some(Encoding::MlLiteralString)
-        }
-        TokenKind::MlBasicString => {
-            error.report_error(
-                ParseError::new(invalid_description)
-                    .with_context(current_token.span())
-                    .with_expected(&EXPECTED_KEYS)
-                    .with_unexpected(current_token.span()),
-            );
-            Some(Encoding::MlBasicString)
-        }
-        TokenKind::Atom => None,
-    };
-    receiver.simple_key(current_token.span(), kind, error);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Start a key from the first key compatible token type
@@ -1546,22 +1546,22 @@ fn on_missing_key(
     invalid_description: &'static str,
     receiver: &mut dyn EventReceiver,
     error: &mut dyn ErrorSink,
-) {
-    error.report_error(
-        ParseError::new(invalid_description)
-            .with_context(token.span())
-            .with_expected(&[Expected::Description("key")])
-            .with_unexpected(token.span().before()),
-    );
+) { unreachable!() 
 
-    if token.kind() == TokenKind::Eof {
-    } else if token.kind() == TokenKind::Newline {
-        receiver.newline(token.span(), error);
-    } else if token.kind() == TokenKind::Comment {
-        on_comment(tokens, token, receiver, error);
-    } else {
-        receiver.error(token.span(), error);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cold]

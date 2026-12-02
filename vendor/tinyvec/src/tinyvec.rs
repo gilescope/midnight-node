@@ -114,18 +114,18 @@ where
   }
 
   #[inline]
-  fn clone_from(&mut self, o: &Self) {
-    if o.len() > self.len() {
-      self.reserve(o.len() - self.len());
-    } else {
-      self.truncate(o.len());
-    }
-    let (start, end) = o.split_at(self.len());
-    for (dst, src) in self.iter_mut().zip(start) {
-      dst.clone_from(src);
-    }
-    self.extend_from_slice(end);
-  }
+  fn clone_from(&mut self, o: &Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> Default for TinyVec<A> {
@@ -194,13 +194,13 @@ where
   fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
   where
     S: Serializer,
-  {
-    let mut seq = serializer.serialize_seq(Some(self.len()))?;
-    for element in self.iter() {
-      seq.serialize_element(element)?;
-    }
-    seq.end()
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -212,9 +212,9 @@ where
   fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
   where
     D: Deserializer<'de>,
-  {
-    deserializer.deserialize_seq(TinyVecVisitor(PhantomData))
-  }
+  { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "borsh")]
@@ -225,13 +225,13 @@ where
 {
   fn serialize<W: borsh::io::Write>(
     &self, writer: &mut W,
-  ) -> borsh::io::Result<()> {
-    <usize as borsh::BorshSerialize>::serialize(&self.len(), writer)?;
-    for elem in self.iter() {
-      <<A as Array>::Item as borsh::BorshSerialize>::serialize(elem, writer)?;
-    }
-    Ok(())
-  }
+  ) -> borsh::io::Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "borsh")]
@@ -242,20 +242,20 @@ where
 {
   fn deserialize_reader<R: borsh::io::Read>(
     reader: &mut R,
-  ) -> borsh::io::Result<Self> {
-    let len = <usize as borsh::BorshDeserialize>::deserialize_reader(reader)?;
-    let mut new_tinyvec = Self::with_capacity(len);
+  ) -> borsh::io::Result<Self> { unreachable!() 
 
-    for _ in 0..len {
-      new_tinyvec.push(
-        <<A as Array>::Item as borsh::BorshDeserialize>::deserialize_reader(
-          reader,
-        )?,
-      )
-    }
 
-    Ok(new_tinyvec)
-  }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -265,12 +265,12 @@ where
   A: Array,
   A::Item: arbitrary::Arbitrary<'a>,
 {
-  fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-    let v = Vec::arbitrary(u)?;
-    let mut tv = TinyVec::Heap(v);
-    tv.shrink_to_fit();
-    Ok(tv)
-  }
+  fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A: Array> TinyVec<A> {
@@ -302,23 +302,23 @@ impl<A: Array> TinyVec<A> {
   /// assert!(tv.is_inline());
   /// ```
   #[inline]
-  pub fn shrink_to_fit(&mut self) {
-    let vec = match self {
-      TinyVec::Inline(_) => return,
-      TinyVec::Heap(h) => h,
-    };
+  pub fn shrink_to_fit(&mut self) { unreachable!() 
 
-    if vec.len() > A::CAPACITY {
-      return vec.shrink_to_fit();
-    }
 
-    let moved_vec = core::mem::take(vec);
 
-    let mut av = ArrayVec::default();
-    let mut rest = av.fill(moved_vec);
-    debug_assert!(rest.next().is_none());
-    *self = TinyVec::Inline(av);
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Moves the content of the TinyVec to the heap, if it's inline.
   /// ```rust
@@ -329,15 +329,15 @@ impl<A: Array> TinyVec<A> {
   /// assert!(tv.is_heap());
   /// ```
   #[allow(clippy::missing_inline_in_public_items)]
-  pub fn move_to_the_heap(&mut self) {
-    let arr = match self {
-      TinyVec::Heap(_) => return,
-      TinyVec::Inline(a) => a,
-    };
+  pub fn move_to_the_heap(&mut self) { unreachable!() 
 
-    let v = arr.drain_to_vec();
-    *self = TinyVec::Heap(v);
-  }
+
+
+
+
+
+
+}
 
   /// Tries to move the content of the TinyVec to the heap, if it's inline.
   ///
@@ -355,16 +355,16 @@ impl<A: Array> TinyVec<A> {
   /// ```
   #[inline]
   #[cfg(feature = "rustc_1_57")]
-  pub fn try_move_to_the_heap(&mut self) -> Result<(), TryReserveError> {
-    let arr = match self {
-      TinyVec::Heap(_) => return Ok(()),
-      TinyVec::Inline(a) => a,
-    };
+  pub fn try_move_to_the_heap(&mut self) -> Result<(), TryReserveError> { unreachable!() 
 
-    let v = arr.try_drain_to_vec()?;
-    *self = TinyVec::Heap(v);
-    return Ok(());
-  }
+
+
+
+
+
+
+
+}
 
   /// If TinyVec is inline, moves the content of it to the heap.
   /// Also reserves additional space.
@@ -377,15 +377,15 @@ impl<A: Array> TinyVec<A> {
   /// assert!(tv.capacity() >= 35);
   /// ```
   #[inline]
-  pub fn move_to_the_heap_and_reserve(&mut self, n: usize) {
-    let arr = match self {
-      TinyVec::Heap(h) => return h.reserve(n),
-      TinyVec::Inline(a) => a,
-    };
+  pub fn move_to_the_heap_and_reserve(&mut self, n: usize) { unreachable!() 
 
-    let v = arr.drain_to_vec_and_reserve(n);
-    *self = TinyVec::Heap(v);
-  }
+
+
+
+
+
+
+}
 
   /// If TinyVec is inline, try to move the content of it to the heap.
   /// Also reserves additional space.
@@ -406,16 +406,16 @@ impl<A: Array> TinyVec<A> {
   #[cfg(feature = "rustc_1_57")]
   pub fn try_move_to_the_heap_and_reserve(
     &mut self, n: usize,
-  ) -> Result<(), TryReserveError> {
-    let arr = match self {
-      TinyVec::Heap(h) => return h.try_reserve(n),
-      TinyVec::Inline(a) => a,
-    };
+  ) -> Result<(), TryReserveError> { unreachable!() 
 
-    let v = arr.try_drain_to_vec_and_reserve(n)?;
-    *self = TinyVec::Heap(v);
-    return Ok(());
-  }
+
+
+
+
+
+
+
+}
 
   /// Reserves additional space.
   /// Moves to the heap if array can't hold `n` more items
@@ -460,20 +460,20 @@ impl<A: Array> TinyVec<A> {
   /// ```
   #[inline]
   #[cfg(feature = "rustc_1_57")]
-  pub fn try_reserve(&mut self, n: usize) -> Result<(), TryReserveError> {
-    let arr = match self {
-      TinyVec::Heap(h) => return h.try_reserve(n),
-      TinyVec::Inline(a) => a,
-    };
+  pub fn try_reserve(&mut self, n: usize) -> Result<(), TryReserveError> { unreachable!() 
 
-    if n > arr.capacity() - arr.len() {
-      let v = arr.try_drain_to_vec_and_reserve(n)?;
-      *self = TinyVec::Heap(v);
-    }
 
-    /* In this place array has enough place, so no work is needed more */
-    return Ok(());
-  }
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Reserves additional space.
   /// Moves to the heap if array can't hold `n` more items
@@ -493,20 +493,20 @@ impl<A: Array> TinyVec<A> {
   /// assert!(tv.capacity() >= 5);
   /// ```
   #[inline]
-  pub fn reserve_exact(&mut self, n: usize) {
-    let arr = match self {
-      TinyVec::Heap(h) => return h.reserve_exact(n),
-      TinyVec::Inline(a) => a,
-    };
+  pub fn reserve_exact(&mut self, n: usize) { unreachable!() 
 
-    if n > arr.capacity() - arr.len() {
-      let v = arr.drain_to_vec_and_reserve(n);
-      *self = TinyVec::Heap(v);
-    }
 
-    /* In this place array has enough place, so no work is needed more */
-    return;
-  }
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Tries to reserve additional space.
   /// Moves to the heap if array can't hold `n` more items
@@ -531,20 +531,20 @@ impl<A: Array> TinyVec<A> {
   /// ```
   #[inline]
   #[cfg(feature = "rustc_1_57")]
-  pub fn try_reserve_exact(&mut self, n: usize) -> Result<(), TryReserveError> {
-    let arr = match self {
-      TinyVec::Heap(h) => return h.try_reserve_exact(n),
-      TinyVec::Inline(a) => a,
-    };
+  pub fn try_reserve_exact(&mut self, n: usize) -> Result<(), TryReserveError> { unreachable!() 
 
-    if n > arr.capacity() - arr.len() {
-      let v = arr.try_drain_to_vec_and_reserve(n)?;
-      *self = TinyVec::Heap(v);
-    }
 
-    /* In this place array has enough place, so no work is needed more */
-    return Ok(());
-  }
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Makes a new TinyVec with _at least_ the given capacity.
   ///
@@ -562,13 +562,13 @@ impl<A: Array> TinyVec<A> {
   /// ```
   #[inline]
   #[must_use]
-  pub fn with_capacity(cap: usize) -> Self {
-    if cap <= A::CAPACITY {
-      TinyVec::Inline(ArrayVec::default())
-    } else {
-      TinyVec::Heap(Vec::with_capacity(cap))
-    }
-  }
+  pub fn with_capacity(cap: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
   /// Converts a `TinyVec<[T; N]>` into a `Box<[T]>`.
   ///
@@ -597,9 +597,9 @@ impl<A: Array> TinyVec<A> {
   /// ```
   #[inline]
   #[must_use]
-  pub fn into_boxed_slice(self) -> alloc::boxed::Box<[A::Item]> {
-    self.into_vec().into_boxed_slice()
-  }
+  pub fn into_boxed_slice(self) -> alloc::boxed::Box<[A::Item]> { unreachable!() 
+
+}
 
   /// Converts a `TinyVec<[T; N]>` into a `Vec<T>`.
   ///
@@ -625,24 +625,24 @@ impl<A: Array> TinyVec<A> {
   /// ```
   #[inline]
   #[must_use]
-  pub fn into_vec(self) -> Vec<A::Item> {
-    self.into()
-  }
+  pub fn into_vec(self) -> Vec<A::Item> { unreachable!() 
+
+}
 }
 
 impl<A: Array> TinyVec<A> {
   /// Move all values from `other` into this vec.
   #[inline]
-  pub fn append(&mut self, other: &mut Self) {
-    self.reserve(other.len());
+  pub fn append(&mut self, other: &mut Self) { unreachable!() 
 
-    /* Doing append should be faster, because it is effectively a memcpy */
-    match (self, other) {
-      (TinyVec::Heap(sh), TinyVec::Heap(oh)) => sh.append(oh),
-      (TinyVec::Inline(a), TinyVec::Heap(h)) => a.extend(h.drain(..)),
-      (ref mut this, TinyVec::Inline(arr)) => this.extend(arr.drain(..)),
-    }
-  }
+
+
+
+
+
+
+
+}
 
   impl_mirrored! {
     type Mirror = TinyVec;
@@ -742,12 +742,12 @@ impl<A: Array> TinyVec<A> {
   /// assert_eq!(tv.as_slice(), &[2, 4][..]);
   /// ```
   #[inline]
-  pub fn retain<F: FnMut(&A::Item) -> bool>(&mut self, acceptable: F) {
-    match self {
-      TinyVec::Inline(i) => i.retain(acceptable),
-      TinyVec::Heap(h) => h.retain(acceptable),
-    }
-  }
+  pub fn retain<F: FnMut(&A::Item) -> bool>(&mut self, acceptable: F) { unreachable!() 
+
+
+
+
+}
 
   /// Walk the vec and keep only the elements that pass the predicate given,
   /// having the opportunity to modify the elements at the same time.
@@ -763,12 +763,12 @@ impl<A: Array> TinyVec<A> {
   /// ```
   #[inline]
   #[cfg(feature = "rustc_1_61")]
-  pub fn retain_mut<F: FnMut(&mut A::Item) -> bool>(&mut self, acceptable: F) {
-    match self {
-      TinyVec::Inline(i) => i.retain_mut(acceptable),
-      TinyVec::Heap(h) => h.retain_mut(acceptable),
-    }
-  }
+  pub fn retain_mut<F: FnMut(&mut A::Item) -> bool>(&mut self, acceptable: F) { unreachable!() 
+
+
+
+
+}
 
   /// Helper for getting the mut slice.
   #[inline(always)]
@@ -851,12 +851,12 @@ impl<A: Array> TinyVec<A> {
   #[inline]
   pub fn drain<R: RangeBounds<usize>>(
     &mut self, range: R,
-  ) -> TinyVecDrain<'_, A> {
-    match self {
-      TinyVec::Inline(i) => TinyVecDrain::Inline(i.drain(range)),
-      TinyVec::Heap(h) => TinyVecDrain::Heap(h.drain(range)),
-    }
-  }
+  ) -> TinyVecDrain<'_, A> { unreachable!() 
+
+
+
+
+}
 
   /// Clone each element of the slice into this vec.
   /// ```rust
@@ -887,14 +887,14 @@ impl<A: Array> TinyVec<A> {
   #[inline]
   #[must_use]
   #[allow(clippy::match_wild_err_arm)]
-  pub fn from_array_len(data: A, len: usize) -> Self {
-    match Self::try_from_array_len(data, len) {
-      Ok(out) => out,
-      Err(_) => {
-        panic!("TinyVec: length {} exceeds capacity {}!", len, A::CAPACITY)
-      }
-    }
-  }
+  pub fn from_array_len(data: A, len: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
   /// This is an internal implementation detail of the `tiny_vec!` macro, and
   /// using it other than from that macro is not supported by this crate's
@@ -925,28 +925,28 @@ impl<A: Array> TinyVec<A> {
   /// assert_eq!(tv.as_slice(), &[1, 4, 2, 3, 5]);
   /// ```
   #[inline]
-  pub fn insert(&mut self, index: usize, item: A::Item) {
-    assert!(
-      index <= self.len(),
-      "insertion index (is {}) should be <= len (is {})",
-      index,
-      self.len()
-    );
+  pub fn insert(&mut self, index: usize, item: A::Item) { unreachable!() 
 
-    let arr = match self {
-      TinyVec::Heap(v) => return v.insert(index, item),
-      TinyVec::Inline(a) => a,
-    };
 
-    if let Some(x) = arr.try_insert(index, item) {
-      let mut v = Vec::with_capacity(arr.len() * 2);
-      let mut it = arr.iter_mut().map(core::mem::take);
-      v.extend(it.by_ref().take(index));
-      v.push(x);
-      v.extend(it);
-      *self = TinyVec::Heap(v);
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// If the vec is empty.
   #[inline(always)]
@@ -1016,9 +1016,9 @@ impl<A: Array> TinyVec<A> {
   pub fn resize(&mut self, new_len: usize, new_val: A::Item)
   where
     A::Item: Clone,
-  {
-    self.resize_with(new_len, || new_val.clone());
-  }
+  { unreachable!() 
+
+}
 
   /// Resize the vec to the new length.
   ///
@@ -1043,17 +1043,17 @@ impl<A: Array> TinyVec<A> {
   /// assert_eq!(tv.as_slice(), &[2, 4, 8, 16][..]);
   /// ```
   #[inline]
-  pub fn resize_with<F: FnMut() -> A::Item>(&mut self, new_len: usize, f: F) {
-    match new_len.checked_sub(self.len()) {
-      None => return self.truncate(new_len),
-      Some(n) => self.reserve(n),
-    }
+  pub fn resize_with<F: FnMut() -> A::Item>(&mut self, new_len: usize, f: F) { unreachable!() 
 
-    match self {
-      TinyVec::Inline(a) => a.resize_with(new_len, f),
-      TinyVec::Heap(v) => v.resize_with(new_len, f),
-    }
-  }
+
+
+
+
+
+
+
+
+}
 
   /// Splits the collection at the point given.
   ///
@@ -1073,12 +1073,12 @@ impl<A: Array> TinyVec<A> {
   /// assert_eq!(tv2.as_slice(), &[2, 3][..]);
   /// ```
   #[inline]
-  pub fn split_off(&mut self, at: usize) -> Self {
-    match self {
-      TinyVec::Inline(a) => TinyVec::Inline(a.split_off(at)),
-      TinyVec::Heap(v) => TinyVec::Heap(v.split_off(at)),
-    }
-  }
+  pub fn split_off(&mut self, at: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
   /// Creates a splicing iterator that removes the specified range in the
   /// vector, yields the removed items, and replaces them with elements from
@@ -1110,38 +1110,38 @@ impl<A: Array> TinyVec<A> {
   where
     R: RangeBounds<usize>,
     I: IntoIterator<Item = A::Item>,
-  {
-    use core::ops::Bound;
-    let start = match range.start_bound() {
-      Bound::Included(x) => *x,
-      Bound::Excluded(x) => x.saturating_add(1),
-      Bound::Unbounded => 0,
-    };
-    let end = match range.end_bound() {
-      Bound::Included(x) => x.saturating_add(1),
-      Bound::Excluded(x) => *x,
-      Bound::Unbounded => self.len(),
-    };
-    assert!(
-      start <= end,
-      "TinyVec::splice> Illegal range, {} to {}",
-      start,
-      end
-    );
-    assert!(
-      end <= self.len(),
-      "TinyVec::splice> Range ends at {} but length is only {}!",
-      end,
-      self.len()
-    );
+  { unreachable!() 
 
-    TinyVecSplice {
-      removal_start: start,
-      removal_end: end,
-      parent: self,
-      replacement: replacement.into_iter().fuse(),
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Wraps an array, using the given length as the starting length.
   ///
@@ -1153,10 +1153,10 @@ impl<A: Array> TinyVec<A> {
   /// If the given length is greater than the capacity of the array this will
   /// error, and you'll get the array back in the `Err`.
   #[inline]
-  pub fn try_from_array_len(data: A, len: usize) -> Result<Self, A> {
-    let arr = ArrayVec::try_from_array_len(data, len)?;
-    Ok(TinyVec::Inline(arr))
-  }
+  pub fn try_from_array_len(data: A, len: usize) -> Result<Self, A> { unreachable!() 
+
+
+}
 }
 
 /// Draining iterator for `TinyVecDrain`
@@ -1189,12 +1189,12 @@ impl<'p, A: Array> Iterator for TinyVecDrain<'p, A> {
   }
 
   #[inline]
-  fn for_each<F: FnMut(Self::Item)>(self, f: F) {
-    match self {
-      TinyVecDrain::Inline(i) => i.for_each(f),
-      TinyVecDrain::Heap(h) => h.for_each(f),
-    }
-  }
+  fn for_each<F: FnMut(Self::Item)>(self, f: F) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'p, A: Array> DoubleEndedIterator for TinyVecDrain<'p, A> {
@@ -1227,33 +1227,33 @@ where
   type Item = A::Item;
 
   #[inline]
-  fn next(&mut self) -> Option<A::Item> {
-    if self.removal_start < self.removal_end {
-      match self.replacement.next() {
-        Some(replacement) => {
-          let removed = core::mem::replace(
-            &mut self.parent[self.removal_start],
-            replacement,
-          );
-          self.removal_start += 1;
-          Some(removed)
-        }
-        None => {
-          let removed = self.parent.remove(self.removal_start);
-          self.removal_end -= 1;
-          Some(removed)
-        }
-      }
-    } else {
-      None
-    }
-  }
+  fn next(&mut self) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   #[inline]
-  fn size_hint(&self) -> (usize, Option<usize>) {
-    let len = self.len();
-    (len, Some(len))
-  }
+  fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'p, A, I> ExactSizeIterator for TinyVecSplice<'p, A, I>
@@ -1262,9 +1262,9 @@ where
   I: Iterator<Item = A::Item>,
 {
   #[inline]
-  fn len(&self) -> usize {
-    self.removal_end - self.removal_start
-  }
+  fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'p, A, I> FusedIterator for TinyVecSplice<'p, A, I>
@@ -1280,44 +1280,44 @@ where
   I: Iterator<Item = A::Item> + DoubleEndedIterator,
 {
   #[inline]
-  fn next_back(&mut self) -> Option<A::Item> {
-    if self.removal_start < self.removal_end {
-      match self.replacement.next_back() {
-        Some(replacement) => {
-          let removed = core::mem::replace(
-            &mut self.parent[self.removal_end - 1],
-            replacement,
-          );
-          self.removal_end -= 1;
-          Some(removed)
-        }
-        None => {
-          let removed = self.parent.remove(self.removal_end - 1);
-          self.removal_end -= 1;
-          Some(removed)
-        }
-      }
-    } else {
-      None
-    }
-  }
+  fn next_back(&mut self) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'p, A: Array, I: Iterator<Item = A::Item>> Drop
   for TinyVecSplice<'p, A, I>
 {
   #[inline]
-  fn drop(&mut self) {
-    for _ in self.by_ref() {}
+  fn drop(&mut self) { unreachable!() 
 
-    let (lower_bound, _) = self.replacement.size_hint();
-    self.parent.reserve(lower_bound);
 
-    for replacement in self.replacement.by_ref() {
-      self.parent.insert(self.removal_end, replacement);
-      self.removal_end += 1;
-    }
-  }
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> AsMut<[A::Item]> for TinyVec<A> {
@@ -1384,9 +1384,9 @@ impl<A: Array> From<ArrayVec<A>> for TinyVec<A> {
 
 impl<A: Array> From<A> for TinyVec<A> {
   #[inline]
-  fn from(array: A) -> Self {
-    TinyVec::Inline(ArrayVec::from(array))
-  }
+  fn from(array: A) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, A> From<&'_ [T]> for TinyVec<A>
@@ -1410,9 +1410,9 @@ where
   A: Array<Item = T>,
 {
   #[inline]
-  fn from(slice: &mut [T]) -> Self {
-    Self::from(&*slice)
-  }
+  fn from(slice: &mut [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<A: Array> FromIterator<A::Item> for TinyVec<A> {
@@ -1470,12 +1470,12 @@ impl<A: Array> Into<Vec<A::Item>> for TinyVec<A> {
   /// assert!(type_of(&vec).ends_with("Vec<u8>"));
   /// ```
   #[inline]
-  fn into(self) -> Vec<A::Item> {
-    match self {
-      Self::Heap(inner) => inner,
-      Self::Inline(mut inner) => inner.drain_to_vec(),
-    }
-  }
+  fn into(self) -> Vec<A::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Iterator for consuming an `TinyVec` and returning owned elements.
@@ -1548,9 +1548,9 @@ where
   A::Item: Debug,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-    f.debug_tuple("TinyVecIterator").field(&self.as_slice()).finish()
-  }
+  fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
@@ -1559,9 +1559,9 @@ impl<A: Array> defmt::Format for TinyVecIterator<A>
 where
   A::Item: defmt::Format,
 {
-  fn format(&self, fmt: defmt::Formatter<'_>) {
-    defmt::write!(fmt, "TinyVecIterator({:?})", self.as_slice())
-  }
+  fn format(&self, fmt: defmt::Formatter<'_>) { unreachable!() 
+
+}
 }
 
 impl<A: Array> IntoIterator for TinyVec<A> {
@@ -1599,9 +1599,9 @@ where
   A::Item: PartialEq,
 {
   #[inline]
-  fn eq(&self, other: &Self) -> bool {
-    self.as_slice().eq(other.as_slice())
-  }
+  fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl<A: Array> Eq for TinyVec<A> where A::Item: Eq {}
 
@@ -1610,18 +1610,18 @@ where
   A::Item: PartialOrd,
 {
   #[inline]
-  fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-    self.as_slice().partial_cmp(other.as_slice())
-  }
+  fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 impl<A: Array> Ord for TinyVec<A>
 where
   A::Item: Ord,
 {
   #[inline]
-  fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-    self.as_slice().cmp(other.as_slice())
-  }
+  fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<A: Array> PartialEq<&A> for TinyVec<A>
@@ -1629,9 +1629,9 @@ where
   A::Item: PartialEq,
 {
   #[inline]
-  fn eq(&self, other: &&A) -> bool {
-    self.as_slice().eq(other.as_slice())
-  }
+  fn eq(&self, other: &&A) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: Array> PartialEq<&[A::Item]> for TinyVec<A>
@@ -1639,9 +1639,9 @@ where
   A::Item: PartialEq,
 {
   #[inline]
-  fn eq(&self, other: &&[A::Item]) -> bool {
-    self.as_slice().eq(*other)
-  }
+  fn eq(&self, other: &&[A::Item]) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: Array> Hash for TinyVec<A>
@@ -1649,9 +1649,9 @@ where
   A::Item: Hash,
 {
   #[inline]
-  fn hash<H: Hasher>(&self, state: &mut H) {
-    self.as_slice().hash(state)
-  }
+  fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 // // // // // // // //
@@ -1663,22 +1663,22 @@ where
   A::Item: Binary,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Binary::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> Debug for TinyVec<A>
@@ -1686,9 +1686,9 @@ where
   A::Item: Debug,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    <[A::Item] as Debug>::fmt(self.as_slice(), f)
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
@@ -1697,9 +1697,9 @@ impl<A: Array> defmt::Format for TinyVec<A>
 where
   A::Item: defmt::Format,
 {
-  fn format(&self, fmt: defmt::Formatter<'_>) {
-    defmt::Format::format(self.as_slice(), fmt)
-  }
+  fn format(&self, fmt: defmt::Formatter<'_>) { unreachable!() 
+
+}
 }
 
 impl<A: Array> Display for TinyVec<A>
@@ -1707,22 +1707,22 @@ where
   A::Item: Display,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Display::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> LowerExp for TinyVec<A>
@@ -1730,22 +1730,22 @@ where
   A::Item: LowerExp,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      LowerExp::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> LowerHex for TinyVec<A>
@@ -1753,22 +1753,22 @@ where
   A::Item: LowerHex,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      LowerHex::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> Octal for TinyVec<A>
@@ -1776,22 +1776,22 @@ where
   A::Item: Octal,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Octal::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> Pointer for TinyVec<A>
@@ -1799,22 +1799,22 @@ where
   A::Item: Pointer,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Pointer::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> UpperExp for TinyVec<A>
@@ -1822,22 +1822,22 @@ where
   A::Item: UpperExp,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      UpperExp::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> UpperHex for TinyVec<A>
@@ -1845,22 +1845,22 @@ where
   A::Item: UpperHex,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      UpperHex::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -1876,23 +1876,23 @@ where
 
   fn expecting(
     &self, formatter: &mut core::fmt::Formatter,
-  ) -> core::fmt::Result {
-    formatter.write_str("a sequence")
-  }
+  ) -> core::fmt::Result { unreachable!() 
+
+}
 
   fn visit_seq<S>(self, mut seq: S) -> Result<Self::Value, S::Error>
   where
     S: SeqAccess<'de>,
-  {
-    let mut new_tinyvec = match seq.size_hint() {
-      Some(expected_size) => TinyVec::with_capacity(expected_size),
-      None => Default::default(),
-    };
+  { unreachable!() 
 
-    while let Some(value) = seq.next_element()? {
-      new_tinyvec.push(value);
-    }
 
-    Ok(new_tinyvec)
-  }
+
+
+
+
+
+
+
+
+}
 }

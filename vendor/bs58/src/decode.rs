@@ -117,13 +117,13 @@ impl<A: smallvec::Array<Item = u8>> DecodeTarget for smallvec::SmallVec<A> {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let original = self.len();
-        self.resize(original + max_len, 0);
-        let len = f(&mut self[original..])?;
-        self.truncate(original + len);
-        Ok(len)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "tinyvec")]
@@ -132,13 +132,13 @@ impl<A: tinyvec::Array<Item = u8>> DecodeTarget for tinyvec::ArrayVec<A> {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let _ = max_len;
-        let original = self.len();
-        let len = f(self.grab_spare_slice_mut())?;
-        self.set_len(original + len);
-        Ok(len)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "tinyvec")]
@@ -147,13 +147,13 @@ impl DecodeTarget for tinyvec::SliceVec<'_, u8> {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let _ = max_len;
-        let original = self.len();
-        let len = f(self.grab_spare_slice_mut())?;
-        self.set_len(original + len);
-        Ok(len)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "tinyvec", feature = "alloc"))]
@@ -162,13 +162,13 @@ impl<A: tinyvec::Array<Item = u8>> DecodeTarget for tinyvec::TinyVec<A> {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let original = self.len();
-        self.resize(original + max_len, 0);
-        let len = f(&mut self[original..])?;
-        self.truncate(original + len);
-        Ok(len)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl DecodeTarget for [u8] {
@@ -176,10 +176,10 @@ impl DecodeTarget for [u8] {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let _ = max_len;
-        f(&mut *self)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+}
 }
 
 impl<const N: usize> DecodeTarget for [u8; N] {
@@ -187,10 +187,10 @@ impl<const N: usize> DecodeTarget for [u8; N] {
         &mut self,
         max_len: usize,
         f: impl for<'a> FnOnce(&'a mut [u8]) -> Result<usize>,
-    ) -> Result<usize> {
-        let _ = max_len;
-        f(&mut *self)
-    }
+    ) -> Result<usize> { unreachable!() 
+
+
+}
 }
 
 impl<'a, I: AsRef<[u8]>> DecodeBuilder<'a, I> {
@@ -249,10 +249,10 @@ impl<'a, I: AsRef<[u8]>> DecodeBuilder<'a, I> {
     /// # Ok::<(), bs58::decode::Error>(())
     /// ```
     #[cfg(feature = "check")]
-    pub fn with_check(self, expected_ver: Option<u8>) -> DecodeBuilder<'a, I> {
-        let check = Check::Enabled(expected_ver);
-        DecodeBuilder { check, ..self }
-    }
+    pub fn with_check(self, expected_ver: Option<u8>) -> DecodeBuilder<'a, I> { unreachable!() 
+
+
+}
 
     /// Expect and check checksum using the [CB58][] algorithm when
     /// decoding.
@@ -273,10 +273,10 @@ impl<'a, I: AsRef<[u8]>> DecodeBuilder<'a, I> {
     /// # Ok::<(), bs58::decode::Error>(())
     /// ```
     #[cfg(feature = "cb58")]
-    pub fn as_cb58(self, expected_ver: Option<u8>) -> DecodeBuilder<'a, I> {
-        let check = Check::CB58(expected_ver);
-        DecodeBuilder { check, ..self }
-    }
+    pub fn as_cb58(self, expected_ver: Option<u8>) -> DecodeBuilder<'a, I> { unreachable!() 
+
+
+}
     /// Decode into a new vector of bytes.
     ///
     /// See the documentation for [`bs58::decode`](crate::decode()) for an
@@ -455,44 +455,44 @@ fn decode_check_into(
     output: &mut [u8],
     alpha: &Alphabet,
     expected_ver: Option<u8>,
-) -> Result<usize> {
-    use sha2::{Digest, Sha256};
+) -> Result<usize> { unreachable!() 
 
-    let decoded_len = decode_into(input, output, alpha)?;
-    if decoded_len < CHECKSUM_LEN {
-        return Err(Error::NoChecksum);
-    }
-    let checksum_index = decoded_len - CHECKSUM_LEN;
 
-    let expected_checksum = &output[checksum_index..decoded_len];
 
-    let first_hash = Sha256::digest(&output[0..checksum_index]);
-    let second_hash = Sha256::digest(first_hash);
-    let (checksum, _) = second_hash.split_at(CHECKSUM_LEN);
 
-    if checksum == expected_checksum {
-        if let Some(ver) = expected_ver {
-            if output[0] == ver {
-                Ok(checksum_index)
-            } else {
-                Err(Error::InvalidVersion {
-                    ver: output[0],
-                    expected_ver: ver,
-                })
-            }
-        } else {
-            Ok(checksum_index)
-        }
-    } else {
-        let mut a: [u8; CHECKSUM_LEN] = Default::default();
-        a.copy_from_slice(checksum);
-        let mut b: [u8; CHECKSUM_LEN] = Default::default();
-        b.copy_from_slice(expected_checksum);
-        Err(Error::InvalidChecksum {
-            checksum: a,
-            expected_checksum: b,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "cb58")]
@@ -501,43 +501,43 @@ fn decode_cb58_into(
     output: &mut [u8],
     alpha: &Alphabet,
     expected_ver: Option<u8>,
-) -> Result<usize> {
-    use sha2::{Digest, Sha256};
+) -> Result<usize> { unreachable!() 
 
-    let decoded_len = decode_into(input, output, alpha)?;
-    if decoded_len < CHECKSUM_LEN {
-        return Err(Error::NoChecksum);
-    }
-    let checksum_index = decoded_len - CHECKSUM_LEN;
 
-    let expected_checksum = &output[checksum_index..decoded_len];
 
-    let hash = Sha256::digest(&output[0..checksum_index]);
-    let (_, checksum) = hash.split_at(hash.len() - CHECKSUM_LEN);
 
-    if checksum == expected_checksum {
-        if let Some(ver) = expected_ver {
-            if output[0] == ver {
-                Ok(checksum_index)
-            } else {
-                Err(Error::InvalidVersion {
-                    ver: output[0],
-                    expected_ver: ver,
-                })
-            }
-        } else {
-            Ok(checksum_index)
-        }
-    } else {
-        let mut a: [u8; CHECKSUM_LEN] = Default::default();
-        a.copy_from_slice(checksum);
-        let mut b: [u8; CHECKSUM_LEN] = Default::default();
-        b.copy_from_slice(expected_checksum);
-        Err(Error::InvalidChecksum {
-            checksum: a,
-            expected_checksum: b,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const fn decode_into_const<const N: usize>(input: &[u8], alpha: &Alphabet) -> Result<[u8; N]> {

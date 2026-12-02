@@ -32,21 +32,21 @@ pub(crate) enum ParseErrorKind {
 
 #[allow(dead_code)]
 impl ParseErrorKind {
-    pub fn not_a_number(what: &str) -> Self {
-        Self::NotANumber {
-            what: what.to_string(),
-        }
-    }
-    pub fn not_an_ident(what: &str) -> Self {
-        Self::NotAnIdent {
-            what: what.to_string(),
-        }
-    }
-    pub fn unknown_formatting(what: &str) -> Self {
-        Self::UnknownFormatting {
-            what: what.to_string(),
-        }
-    }
+    pub fn not_a_number(what: &str) -> Self { unreachable!() 
+
+
+
+}
+    pub fn not_an_ident(what: &str) -> Self { unreachable!() 
+
+
+
+}
+    pub fn unknown_formatting(what: &str) -> Self { unreachable!() 
+
+
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////

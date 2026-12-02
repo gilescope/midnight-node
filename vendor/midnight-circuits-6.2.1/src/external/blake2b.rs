@@ -57,15 +57,15 @@ impl<F: PrimeField> Chip<F> for Blake2bWrapper<F> {
 impl<F: PrimeField> ComposableChip<F> for Blake2bWrapper<F> {
     type SharedResources = (Column<Fixed>, [Column<Advice>; NB_BLAKE2B_ADVICE_COLS]);
     type InstructionDeps = NG<F>;
-    fn new(config: &Self::Config, sub_chips: &Self::InstructionDeps) -> Self {
-        Self {
-            blake2b_chip: Blake2bChip::new(config),
-            native_gadget: sub_chips.clone(),
-        }
-    }
-    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        self.blake2b_chip.load(layouter)
-    }
+    fn new(config: &Self::Config, sub_chips: &Self::InstructionDeps) -> Self { unreachable!() 
+
+
+
+
+}
+    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+}
     fn configure(
         meta: &mut ConstraintSystem<F>,
         shared_resources: &Self::SharedResources,

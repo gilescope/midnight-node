@@ -19,10 +19,10 @@ pub(super) fn waker_vtable<W: ArcWake + 'static>() -> &'static RawWakerVTable {
 pub fn waker<W>(wake: Arc<W>) -> Waker
 where
     W: ArcWake + 'static,
-{
-    let ptr = Arc::into_raw(wake).cast::<()>();
+{ unreachable!() 
 
-    unsafe { Waker::from_raw(RawWaker::new(ptr, waker_vtable::<W>())) }
+
+
 }
 
 // FIXME: panics on Arc::clone / refcount changes could wreak havoc on the

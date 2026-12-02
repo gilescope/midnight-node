@@ -18,9 +18,9 @@ impl<Elem, Store> MMRBatch<Elem, Store> {
         self.memory_batch.push((pos, elems));
     }
 
-    pub fn store(&self) -> &Store {
-        &self.store
-    }
+    pub fn store(&self) -> &Store { unreachable!() 
+
+}
 }
 
 impl<Elem: Clone, Store: MMRStoreReadOps<Elem>> MMRBatch<Elem, Store> {
@@ -51,9 +51,9 @@ impl<Elem, Store> IntoIterator for MMRBatch<Elem, Store> {
     type Item = (u64, Vec<Elem>);
     type IntoIter = crate::vec::IntoIter<Self::Item>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.memory_batch.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 pub trait MMRStoreReadOps<Elem> {

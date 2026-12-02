@@ -83,8 +83,8 @@ where
 /// assert!(!constant_time_eq(b"foo", b"quux"));
 /// ```
 #[must_use]
-pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
-    simd::constant_time_eq(a, b)
+pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool { unreachable!() 
+
 }
 
 // Fixed-size array variant.
@@ -100,8 +100,8 @@ pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
 /// assert!(!constant_time_eq_n(&[3; 20], &[7; 20]));
 /// ```
 #[must_use]
-pub fn constant_time_eq_n<const N: usize>(a: &[u8; N], b: &[u8; N]) -> bool {
-    simd::constant_time_eq_n(a, b)
+pub fn constant_time_eq_n<const N: usize>(a: &[u8; N], b: &[u8; N]) -> bool { unreachable!() 
+
 }
 
 // Fixed-size variants for the most common sizes.
@@ -118,8 +118,8 @@ pub fn constant_time_eq_n<const N: usize>(a: &[u8; N], b: &[u8; N]) -> bool {
 /// ```
 #[inline]
 #[must_use]
-pub fn constant_time_eq_16(a: &[u8; 16], b: &[u8; 16]) -> bool {
-    constant_time_eq_n(a, b)
+pub fn constant_time_eq_16(a: &[u8; 16], b: &[u8; 16]) -> bool { unreachable!() 
+
 }
 
 /// Compares two 256-bit byte strings in constant time.
@@ -134,8 +134,8 @@ pub fn constant_time_eq_16(a: &[u8; 16], b: &[u8; 16]) -> bool {
 /// ```
 #[inline]
 #[must_use]
-pub fn constant_time_eq_32(a: &[u8; 32], b: &[u8; 32]) -> bool {
-    constant_time_eq_n(a, b)
+pub fn constant_time_eq_32(a: &[u8; 32], b: &[u8; 32]) -> bool { unreachable!() 
+
 }
 
 /// Compares two 512-bit byte strings in constant time.
@@ -150,6 +150,6 @@ pub fn constant_time_eq_32(a: &[u8; 32], b: &[u8; 32]) -> bool {
 /// ```
 #[inline]
 #[must_use]
-pub fn constant_time_eq_64(a: &[u8; 64], b: &[u8; 64]) -> bool {
-    constant_time_eq_n(a, b)
+pub fn constant_time_eq_64(a: &[u8; 64], b: &[u8; 64]) -> bool { unreachable!() 
+
 }

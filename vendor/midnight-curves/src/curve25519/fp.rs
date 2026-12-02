@@ -233,20 +233,20 @@ impl Fp {
 }
 
 impl fmt::Debug for Fp {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let tmp = self.to_repr();
-        f.write_fmt(format_args!("0x"))?;
-        for &b in tmp.as_ref().iter().rev() {
-            f.write_fmt(format_args!("{0:02x}", b))?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ConstantTimeEq for Fp {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        Choice::from(self.0.iter().zip(other.0).all(|(a, b)| bool::from(a.ct_eq(&b))) as u8)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for Fp {
@@ -356,14 +356,14 @@ impl Fp {
 
     /// Attempts to convert a little-endian byte representation of
     /// a scalar into an `Fp`, failing if the input is not canonical.
-    pub fn from_bytes(bytes: &[u8; Self::SIZE]) -> CtOption<Self> {
-        let mut el = Fp::default();
-        Fp::ENDIAN.from_bytes(bytes, &mut el.0);
-        CtOption::new(
-            el * Self::R2,
-            Choice::from(Self::is_less_than_modulus(&el.0) as u8),
-        )
-    }
+    pub fn from_bytes(bytes: &[u8; Self::SIZE]) -> CtOption<Self> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Converts an element of `Fp` into a little-endian byte representation.
     pub fn to_bytes(&self) -> [u8; Self::SIZE] {
@@ -434,26 +434,26 @@ impl Field for Fp {
         }
     }
 
-    fn sqrt(&self) -> CtOption<Self> {
-        // Algorithm 3 https://eprint.iacr.org/2012/685.pdf
-        // for p = 5 mod 8.
-        const EXP: [u64; 4] = [
-            0xfffffffffffffffd,
-            0xffffffffffffffff,
-            0xffffffffffffffff,
-            0x0fffffffffffffff,
-        ];
-        let a1 = self.pow_vartime(EXP);
-        let a0 = (a1.square() * self).square();
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-        let invalid = a0.ct_eq(&-Self::ONE);
 
-        let b = Self::T_SQRT * a1;
-        let ab = b * self;
-        let i = (ab * b).double();
-        let x = ab * (i - Self::ONE);
-        CtOption::new(x, !invalid)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
 
@@ -499,14 +499,14 @@ impl PrimeField for Fp {
 
 }
 
-    fn from_repr(repr: Self::Repr) -> CtOption<Self> {
-        let mut el = Fp::default();
-        Endian::LE.from_bytes(repr.as_ref(), &mut el.0);
-        CtOption::new(
-            el * Self::R2,
-            Choice::from(Self::is_less_than_modulus(&el.0) as u8),
-        )
-    }
+    fn from_repr(repr: Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn to_repr(&self) -> Self::Repr {
         let el = self.from_mont();

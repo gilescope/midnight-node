@@ -34,13 +34,13 @@ impl<T: IdentFragment + ?Sized> IdentFragment for &T {
 }
 
 impl<T: IdentFragment + ?Sized> IdentFragment for &mut T {
-    fn span(&self) -> Option<Span> {
-        <T as IdentFragment>::span(*self)
-    }
+    fn span(&self) -> Option<Span> { unreachable!() 
 
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        IdentFragment::fmt(*self, f)
-    }
+}
+
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl IdentFragment for Ident {
@@ -62,13 +62,13 @@ impl<T> IdentFragment for Cow<'_, T>
 where
     T: IdentFragment + ToOwned + ?Sized,
 {
-    fn span(&self) -> Option<Span> {
-        T::span(self)
-    }
+    fn span(&self) -> Option<Span> { unreachable!() 
 
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        T::fmt(self, f)
-    }
+}
+
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Limited set of types which this is implemented for, as we want to avoid types

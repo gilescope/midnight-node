@@ -32,21 +32,21 @@ where
     S: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Scan")
-            .field("stream", &self.stream)
-            .field("state", &self.state_f.as_ref().map(|s| &s.state))
-            .field("future", &self.future)
-            .field("done_taking", &self.is_done_taking())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<St: Stream, S, Fut, F> Scan<St, S, Fut, F> {
     /// Checks if internal state is `None`.
-    fn is_done_taking(&self) -> bool {
-        self.state_f.is_none()
-    }
+    fn is_done_taking(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<B, St, S, Fut, F> Scan<St, S, Fut, F>
@@ -55,9 +55,9 @@ where
     F: FnMut(&mut S, St::Item) -> Fut,
     Fut: Future<Output = Option<B>>,
 {
-    pub(super) fn new(stream: St, initial_state: S, f: F) -> Self {
-        Self { stream, state_f: Some(StateFn { state: initial_state, f }), future: None }
-    }
+    pub(super) fn new(stream: St, initial_state: S, f: F) -> Self { unreachable!() 
+
+}
 
     delegate_access_inner!(stream, St, ());
 }
@@ -70,39 +70,39 @@ where
 {
     type Item = B;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<B>> {
-        if self.is_done_taking() {
-            return Poll::Ready(None);
-        }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<B>> { unreachable!() 
 
-        let mut this = self.project();
 
-        Poll::Ready(loop {
-            if let Some(fut) = this.future.as_mut().as_pin_mut() {
-                let item = ready!(fut.poll(cx));
-                this.future.set(None);
 
-                if item.is_none() {
-                    *this.state_f = None;
-                }
 
-                break item;
-            } else if let Some(item) = ready!(this.stream.as_mut().poll_next(cx)) {
-                let state_f = this.state_f.as_mut().unwrap();
-                this.future.set(Some((state_f.f)(&mut state_f.state, item)))
-            } else {
-                break None;
-            }
-        })
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.is_done_taking() {
-            (0, Some(0))
-        } else {
-            self.stream.size_hint() // can't know a lower bound, due to the predicate
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<B, St, S, Fut, F> FusedStream for Scan<St, S, Fut, F>
@@ -111,9 +111,9 @@ where
     F: FnMut(&mut S, St::Item) -> Fut,
     Fut: Future<Output = Option<B>>,
 {
-    fn is_terminated(&self) -> bool {
-        self.is_done_taking() || self.future.is_none() && self.stream.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

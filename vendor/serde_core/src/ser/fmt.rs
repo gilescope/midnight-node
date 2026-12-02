@@ -2,9 +2,9 @@ use crate::lib::*;
 use crate::ser::{Error, Impossible, Serialize, Serializer};
 
 impl Error for fmt::Error {
-    fn custom<T: Display>(_msg: T) -> Self {
-        fmt::Error
-    }
+    fn custom<T: Display>(_msg: T) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! fmt_primitives {
@@ -70,35 +70,35 @@ impl<'a> Serializer for &mut fmt::Formatter<'a> {
         _name: &'static str,
         _variant_index: u32,
         variant: &'static str,
-    ) -> fmt::Result {
-        Display::fmt(variant, self)
-    }
+    ) -> fmt::Result { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(self, _name: &'static str, value: &T) -> fmt::Result
     where
         T: ?Sized + Serialize,
-    {
-        Serialize::serialize(value, self)
-    }
+    { unreachable!() 
 
-    fn serialize_bytes(self, _v: &[u8]) -> fmt::Result {
-        Err(fmt::Error)
-    }
+}
 
-    fn serialize_none(self) -> fmt::Result {
-        Err(fmt::Error)
-    }
+    fn serialize_bytes(self, _v: &[u8]) -> fmt::Result { unreachable!() 
+
+}
+
+    fn serialize_none(self) -> fmt::Result { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, _value: &T) -> fmt::Result
     where
         T: ?Sized + Serialize,
-    {
-        Err(fmt::Error)
-    }
+    { unreachable!() 
 
-    fn serialize_unit(self) -> fmt::Result {
-        Err(fmt::Error)
-    }
+}
+
+    fn serialize_unit(self) -> fmt::Result { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -109,25 +109,25 @@ impl<'a> Serializer for &mut fmt::Formatter<'a> {
     ) -> fmt::Result
     where
         T: ?Sized + Serialize,
-    {
-        Err(fmt::Error)
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, fmt::Error> {
-        Err(fmt::Error)
-    }
+}
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, fmt::Error> {
-        Err(fmt::Error)
-    }
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, fmt::Error> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, fmt::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct, fmt::Error> {
-        Err(fmt::Error)
-    }
+    ) -> Result<Self::SerializeTupleStruct, fmt::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -135,21 +135,21 @@ impl<'a> Serializer for &mut fmt::Formatter<'a> {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant, fmt::Error> {
-        Err(fmt::Error)
-    }
+    ) -> Result<Self::SerializeTupleVariant, fmt::Error> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, fmt::Error> {
-        Err(fmt::Error)
-    }
+}
+
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, fmt::Error> { unreachable!() 
+
+}
 
     fn serialize_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStruct, fmt::Error> {
-        Err(fmt::Error)
-    }
+    ) -> Result<Self::SerializeStruct, fmt::Error> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -157,14 +157,14 @@ impl<'a> Serializer for &mut fmt::Formatter<'a> {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, fmt::Error> {
-        Err(fmt::Error)
-    }
+    ) -> Result<Self::SerializeStructVariant, fmt::Error> { unreachable!() 
+
+}
 
     fn collect_str<T>(self, value: &T) -> fmt::Result
     where
         T: ?Sized + Display,
-    {
-        Display::fmt(value, self)
-    }
+    { unreachable!() 
+
+}
 }

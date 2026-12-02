@@ -53,17 +53,17 @@ pub struct NInt<U: Unsigned + NonZero> {
 impl<U: Unsigned + NonZero> PInt<U> {
     /// Instantiates a singleton representing this strictly positive integer.
     #[inline]
-    pub fn new() -> PInt<U> {
-        PInt::default()
-    }
+    pub fn new() -> PInt<U> { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned + NonZero> NInt<U> {
     /// Instantiates a singleton representing this strictly negative integer.
     #[inline]
-    pub fn new() -> NInt<U> {
-        NInt::default()
-    }
+    pub fn new() -> NInt<U> { unreachable!() 
+
+}
 }
 
 /// The type-level signed integer 0.
@@ -74,9 +74,9 @@ pub struct Z0;
 impl Z0 {
     /// Instantiates a singleton representing the integer 0.
     #[inline]
-    pub fn new() -> Z0 {
-        Z0
-    }
+    pub fn new() -> Z0 { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned + NonZero> NonZero for PInt<U> {}
@@ -95,30 +95,30 @@ impl Integer for Z0 {
     const ISIZE: isize = 0;
 
     #[inline]
-    fn to_i8() -> i8 {
-        0
-    }
+    fn to_i8() -> i8 { unreachable!() 
+
+}
     #[inline]
-    fn to_i16() -> i16 {
-        0
-    }
+    fn to_i16() -> i16 { unreachable!() 
+
+}
     #[inline]
-    fn to_i32() -> i32 {
-        0
-    }
+    fn to_i32() -> i32 { unreachable!() 
+
+}
     #[inline]
-    fn to_i64() -> i64 {
-        0
-    }
+    fn to_i64() -> i64 { unreachable!() 
+
+}
     #[cfg(feature = "i128")]
     #[inline]
-    fn to_i128() -> i128 {
-        0
-    }
+    fn to_i128() -> i128 { unreachable!() 
+
+}
     #[inline]
-    fn to_isize() -> isize {
-        0
-    }
+    fn to_isize() -> isize { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned + NonZero> Integer for PInt<U> {
@@ -131,30 +131,30 @@ impl<U: Unsigned + NonZero> Integer for PInt<U> {
     const ISIZE: isize = U::ISIZE;
 
     #[inline]
-    fn to_i8() -> i8 {
-        <U as Unsigned>::to_i8()
-    }
+    fn to_i8() -> i8 { unreachable!() 
+
+}
     #[inline]
-    fn to_i16() -> i16 {
-        <U as Unsigned>::to_i16()
-    }
+    fn to_i16() -> i16 { unreachable!() 
+
+}
     #[inline]
-    fn to_i32() -> i32 {
-        <U as Unsigned>::to_i32()
-    }
+    fn to_i32() -> i32 { unreachable!() 
+
+}
     #[inline]
-    fn to_i64() -> i64 {
-        <U as Unsigned>::to_i64()
-    }
+    fn to_i64() -> i64 { unreachable!() 
+
+}
     #[cfg(feature = "i128")]
     #[inline]
-    fn to_i128() -> i128 {
-        <U as Unsigned>::to_i128()
-    }
+    fn to_i128() -> i128 { unreachable!() 
+
+}
     #[inline]
-    fn to_isize() -> isize {
-        <U as Unsigned>::to_isize()
-    }
+    fn to_isize() -> isize { unreachable!() 
+
+}
 }
 
 // Simply negating the result of e.g. `U::I8` will result in overflow for `std::i8::MIN`. Instead,
@@ -169,51 +169,51 @@ impl<U: Unsigned + NonZero> Integer for NInt<U> {
     const ISIZE: isize = -((U::USIZE - 1) as isize) - 1;
 
     #[inline]
-    fn to_i8() -> i8 {
-        Self::I8
-    }
+    fn to_i8() -> i8 { unreachable!() 
+
+}
     #[inline]
-    fn to_i16() -> i16 {
-        Self::I16
-    }
+    fn to_i16() -> i16 { unreachable!() 
+
+}
     #[inline]
-    fn to_i32() -> i32 {
-        Self::I32
-    }
+    fn to_i32() -> i32 { unreachable!() 
+
+}
     #[inline]
-    fn to_i64() -> i64 {
-        Self::I64
-    }
+    fn to_i64() -> i64 { unreachable!() 
+
+}
     #[cfg(feature = "i128")]
     #[inline]
-    fn to_i128() -> i128 {
-        Self::I128
-    }
+    fn to_i128() -> i128 { unreachable!() 
+
+}
     #[inline]
-    fn to_isize() -> isize {
-        Self::ISIZE
-    }
+    fn to_isize() -> isize { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
 // Formatting as binary
 
 impl core::fmt::Binary for Z0 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "0")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned + NonZero + core::fmt::Binary> core::fmt::Binary for PInt<U> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "+{:b}", self.n)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<U: Unsigned + NonZero + core::fmt::Binary> core::fmt::Binary for NInt<U> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "-{:b}", self.n)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -223,27 +223,27 @@ impl<U: Unsigned + NonZero + core::fmt::Binary> core::fmt::Binary for NInt<U> {
 impl Neg for Z0 {
     type Output = Z0;
     #[inline]
-    fn neg(self) -> Self::Output {
-        Z0
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `-PInt = NInt`
 impl<U: Unsigned + NonZero> Neg for PInt<U> {
     type Output = NInt<U>;
     #[inline]
-    fn neg(self) -> Self::Output {
-        NInt::new()
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `-NInt = PInt`
 impl<U: Unsigned + NonZero> Neg for NInt<U> {
     type Output = PInt<U>;
     #[inline]
-    fn neg(self) -> Self::Output {
-        PInt::new()
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -253,27 +253,27 @@ impl<U: Unsigned + NonZero> Neg for NInt<U> {
 impl<I: Integer> Add<I> for Z0 {
     type Output = I;
     #[inline]
-    fn add(self, rhs: I) -> Self::Output {
-        rhs
-    }
+    fn add(self, rhs: I) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `PInt + Z0 = PInt`
 impl<U: Unsigned + NonZero> Add<Z0> for PInt<U> {
     type Output = PInt<U>;
     #[inline]
-    fn add(self, _: Z0) -> Self::Output {
-        PInt::new()
-    }
+    fn add(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `NInt + Z0 = NInt`
 impl<U: Unsigned + NonZero> Add<Z0> for NInt<U> {
     type Output = NInt<U>;
     #[inline]
-    fn add(self, _: Z0) -> Self::Output {
-        NInt::new()
-    }
+    fn add(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `P(Ul) + P(Ur) = P(Ul + Ur)`
@@ -284,9 +284,9 @@ where
 {
     type Output = PInt<<Ul as Add<Ur>>::Output>;
     #[inline]
-    fn add(self, _: PInt<Ur>) -> Self::Output {
-        PInt::new()
-    }
+    fn add(self, _: PInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `N(Ul) + N(Ur) = N(Ul + Ur)`
@@ -297,9 +297,9 @@ where
 {
     type Output = NInt<<Ul as Add<Ur>>::Output>;
     #[inline]
-    fn add(self, _: NInt<Ur>) -> Self::Output {
-        NInt::new()
-    }
+    fn add(self, _: NInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `P(Ul) + N(Ur)`: We resolve this with our `PrivateAdd`
@@ -309,12 +309,12 @@ where
 {
     type Output = <Ul as PrivateIntegerAdd<<Ul as Cmp<Ur>>::Output, Ur>>::Output;
     #[inline]
-    fn add(self, rhs: NInt<Ur>) -> Self::Output {
-        let lhs = self.n;
-        let rhs = rhs.n;
-        let lhs_cmp_rhs = lhs.compare::<Internal>(&rhs);
-        lhs.private_integer_add(lhs_cmp_rhs, rhs)
-    }
+    fn add(self, rhs: NInt<Ur>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `N(Ul) + P(Ur)`: We resolve this with our `PrivateAdd`
@@ -325,12 +325,12 @@ where
 {
     type Output = <Ur as PrivateIntegerAdd<<Ur as Cmp<Ul>>::Output, Ul>>::Output;
     #[inline]
-    fn add(self, rhs: PInt<Ur>) -> Self::Output {
-        let lhs = self.n;
-        let rhs = rhs.n;
-        let rhs_cmp_lhs = rhs.compare::<Internal>(&lhs);
-        rhs.private_integer_add(rhs_cmp_lhs, lhs)
-    }
+    fn add(self, rhs: PInt<Ur>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `P + N = 0` where `P == N`
@@ -338,9 +338,9 @@ impl<N: Unsigned, P: Unsigned> PrivateIntegerAdd<Equal, N> for P {
     type Output = Z0;
 
     #[inline]
-    fn private_integer_add(self, _: Equal, _: N) -> Self::Output {
-        Z0
-    }
+    fn private_integer_add(self, _: Equal, _: N) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `P + N = Positive` where `P > N`
@@ -352,9 +352,9 @@ where
     type Output = PInt<<P as Sub<N>>::Output>;
 
     #[inline]
-    fn private_integer_add(self, _: Greater, n: N) -> Self::Output {
-        PInt { n: self - n }
-    }
+    fn private_integer_add(self, _: Greater, n: N) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `P + N = Negative` where `P < N`
@@ -366,9 +366,9 @@ where
     type Output = NInt<<N as Sub<P>>::Output>;
 
     #[inline]
-    fn private_integer_add(self, _: Less, n: N) -> Self::Output {
-        NInt { n: n - self }
-    }
+    fn private_integer_add(self, _: Less, n: N) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -378,45 +378,45 @@ where
 impl Sub<Z0> for Z0 {
     type Output = Z0;
     #[inline]
-    fn sub(self, _: Z0) -> Self::Output {
-        Z0
-    }
+    fn sub(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `Z0 - P = N`
 impl<U: Unsigned + NonZero> Sub<PInt<U>> for Z0 {
     type Output = NInt<U>;
     #[inline]
-    fn sub(self, _: PInt<U>) -> Self::Output {
-        NInt::new()
-    }
+    fn sub(self, _: PInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `Z0 - N = P`
 impl<U: Unsigned + NonZero> Sub<NInt<U>> for Z0 {
     type Output = PInt<U>;
     #[inline]
-    fn sub(self, _: NInt<U>) -> Self::Output {
-        PInt::new()
-    }
+    fn sub(self, _: NInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `PInt - Z0 = PInt`
 impl<U: Unsigned + NonZero> Sub<Z0> for PInt<U> {
     type Output = PInt<U>;
     #[inline]
-    fn sub(self, _: Z0) -> Self::Output {
-        PInt::new()
-    }
+    fn sub(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `NInt - Z0 = NInt`
 impl<U: Unsigned + NonZero> Sub<Z0> for NInt<U> {
     type Output = NInt<U>;
     #[inline]
-    fn sub(self, _: Z0) -> Self::Output {
-        NInt::new()
-    }
+    fn sub(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `P(Ul) - N(Ur) = P(Ul + Ur)`
@@ -427,9 +427,9 @@ where
 {
     type Output = PInt<<Ul as Add<Ur>>::Output>;
     #[inline]
-    fn sub(self, _: NInt<Ur>) -> Self::Output {
-        PInt::new()
-    }
+    fn sub(self, _: NInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `N(Ul) - P(Ur) = N(Ul + Ur)`
@@ -440,9 +440,9 @@ where
 {
     type Output = NInt<<Ul as Add<Ur>>::Output>;
     #[inline]
-    fn sub(self, _: PInt<Ur>) -> Self::Output {
-        NInt::new()
-    }
+    fn sub(self, _: PInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `P(Ul) - P(Ur)`: We resolve this with our `PrivateAdd`
@@ -452,12 +452,12 @@ where
 {
     type Output = <Ul as PrivateIntegerAdd<<Ul as Cmp<Ur>>::Output, Ur>>::Output;
     #[inline]
-    fn sub(self, rhs: PInt<Ur>) -> Self::Output {
-        let lhs = self.n;
-        let rhs = rhs.n;
-        let lhs_cmp_rhs = lhs.compare::<Internal>(&rhs);
-        lhs.private_integer_add(lhs_cmp_rhs, rhs)
-    }
+    fn sub(self, rhs: PInt<Ur>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// `N(Ul) - N(Ur)`: We resolve this with our `PrivateAdd`
@@ -468,12 +468,12 @@ where
 {
     type Output = <Ur as PrivateIntegerAdd<<Ur as Cmp<Ul>>::Output, Ul>>::Output;
     #[inline]
-    fn sub(self, rhs: NInt<Ur>) -> Self::Output {
-        let lhs = self.n;
-        let rhs = rhs.n;
-        let rhs_cmp_lhs = rhs.compare::<Internal>(&lhs);
-        rhs.private_integer_add(rhs_cmp_lhs, lhs)
-    }
+    fn sub(self, rhs: NInt<Ur>) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -483,27 +483,27 @@ where
 impl<I: Integer> Mul<I> for Z0 {
     type Output = Z0;
     #[inline]
-    fn mul(self, _: I) -> Self::Output {
-        Z0
-    }
+    fn mul(self, _: I) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `P * Z0 = Z0`
 impl<U: Unsigned + NonZero> Mul<Z0> for PInt<U> {
     type Output = Z0;
     #[inline]
-    fn mul(self, _: Z0) -> Self::Output {
-        Z0
-    }
+    fn mul(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// `N * Z0 = Z0`
 impl<U: Unsigned + NonZero> Mul<Z0> for NInt<U> {
     type Output = Z0;
     #[inline]
-    fn mul(self, _: Z0) -> Self::Output {
-        Z0
-    }
+    fn mul(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// P(Ul) * P(Ur) = P(Ul * Ur)
@@ -514,9 +514,9 @@ where
 {
     type Output = PInt<<Ul as Mul<Ur>>::Output>;
     #[inline]
-    fn mul(self, _: PInt<Ur>) -> Self::Output {
-        PInt::new()
-    }
+    fn mul(self, _: PInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// N(Ul) * N(Ur) = P(Ul * Ur)
@@ -527,9 +527,9 @@ where
 {
     type Output = PInt<<Ul as Mul<Ur>>::Output>;
     #[inline]
-    fn mul(self, _: NInt<Ur>) -> Self::Output {
-        PInt::new()
-    }
+    fn mul(self, _: NInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// P(Ul) * N(Ur) = N(Ul * Ur)
@@ -540,9 +540,9 @@ where
 {
     type Output = NInt<<Ul as Mul<Ur>>::Output>;
     #[inline]
-    fn mul(self, _: NInt<Ur>) -> Self::Output {
-        NInt::new()
-    }
+    fn mul(self, _: NInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// N(Ul) * P(Ur) = N(Ul * Ur)
@@ -553,9 +553,9 @@ where
 {
     type Output = NInt<<Ul as Mul<Ur>>::Output>;
     #[inline]
-    fn mul(self, _: PInt<Ur>) -> Self::Output {
-        NInt::new()
-    }
+    fn mul(self, _: PInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -565,9 +565,9 @@ where
 impl<I: Integer + NonZero> Div<I> for Z0 {
     type Output = Z0;
     #[inline]
-    fn div(self, _: I) -> Self::Output {
-        Z0
-    }
+    fn div(self, _: I) -> Self::Output { unreachable!() 
+
+}
 }
 
 macro_rules! impl_int_div {
@@ -641,9 +641,9 @@ where
 {
     type Output = Quot<M, N>;
     #[inline]
-    fn partial_div(self, rhs: N) -> Self::Output {
-        self / rhs
-    }
+    fn partial_div(self, rhs: N) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -654,9 +654,9 @@ impl Cmp<Z0> for Z0 {
     type Output = Equal;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &Z0) -> Self::Output {
-        Equal
-    }
+    fn compare<IM: InternalMarker>(&self, _: &Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// 0 > -X
@@ -664,9 +664,9 @@ impl<U: Unsigned + NonZero> Cmp<NInt<U>> for Z0 {
     type Output = Greater;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &NInt<U>) -> Self::Output {
-        Greater
-    }
+    fn compare<IM: InternalMarker>(&self, _: &NInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// 0 < X
@@ -674,9 +674,9 @@ impl<U: Unsigned + NonZero> Cmp<PInt<U>> for Z0 {
     type Output = Less;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &PInt<U>) -> Self::Output {
-        Less
-    }
+    fn compare<IM: InternalMarker>(&self, _: &PInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// X > 0
@@ -684,9 +684,9 @@ impl<U: Unsigned + NonZero> Cmp<Z0> for PInt<U> {
     type Output = Greater;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &Z0) -> Self::Output {
-        Greater
-    }
+    fn compare<IM: InternalMarker>(&self, _: &Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// -X < 0
@@ -694,9 +694,9 @@ impl<U: Unsigned + NonZero> Cmp<Z0> for NInt<U> {
     type Output = Less;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &Z0) -> Self::Output {
-        Less
-    }
+    fn compare<IM: InternalMarker>(&self, _: &Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// -X < Y
@@ -704,9 +704,9 @@ impl<P: Unsigned + NonZero, N: Unsigned + NonZero> Cmp<PInt<P>> for NInt<N> {
     type Output = Less;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &PInt<P>) -> Self::Output {
-        Less
-    }
+    fn compare<IM: InternalMarker>(&self, _: &PInt<P>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// X > - Y
@@ -714,9 +714,9 @@ impl<P: Unsigned + NonZero, N: Unsigned + NonZero> Cmp<NInt<N>> for PInt<P> {
     type Output = Greater;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, _: &NInt<N>) -> Self::Output {
-        Greater
-    }
+    fn compare<IM: InternalMarker>(&self, _: &NInt<N>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// X <==> Y
@@ -724,9 +724,9 @@ impl<Pl: Cmp<Pr> + Unsigned + NonZero, Pr: Unsigned + NonZero> Cmp<PInt<Pr>> for
     type Output = <Pl as Cmp<Pr>>::Output;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, rhs: &PInt<Pr>) -> Self::Output {
-        self.n.compare::<Internal>(&rhs.n)
-    }
+    fn compare<IM: InternalMarker>(&self, rhs: &PInt<Pr>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// -X <==> -Y
@@ -734,9 +734,9 @@ impl<Nl: Unsigned + NonZero, Nr: Cmp<Nl> + Unsigned + NonZero> Cmp<NInt<Nr>> for
     type Output = <Nr as Cmp<Nl>>::Output;
 
     #[inline]
-    fn compare<IM: InternalMarker>(&self, rhs: &NInt<Nr>) -> Self::Output {
-        rhs.n.compare::<Internal>(&self.n)
-    }
+    fn compare<IM: InternalMarker>(&self, rhs: &NInt<Nr>) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -746,9 +746,9 @@ impl<Nl: Unsigned + NonZero, Nr: Cmp<Nl> + Unsigned + NonZero> Cmp<NInt<Nr>> for
 impl<I: Integer + NonZero> Rem<I> for Z0 {
     type Output = Z0;
     #[inline]
-    fn rem(self, _: I) -> Self::Output {
-        Z0
-    }
+    fn rem(self, _: I) -> Self::Output { unreachable!() 
+
+}
 }
 
 macro_rules! impl_int_rem {
@@ -802,72 +802,72 @@ impl_int_rem!(NInt, NInt, NInt);
 impl Pow<Z0> for Z0 {
     type Output = P1;
     #[inline]
-    fn powi(self, _: Z0) -> Self::Output {
-        P1::new()
-    }
+    fn powi(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// 0^P = 0
 impl<U: Unsigned + NonZero> Pow<PInt<U>> for Z0 {
     type Output = Z0;
     #[inline]
-    fn powi(self, _: PInt<U>) -> Self::Output {
-        Z0
-    }
+    fn powi(self, _: PInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// 0^N = 0
 impl<U: Unsigned + NonZero> Pow<NInt<U>> for Z0 {
     type Output = Z0;
     #[inline]
-    fn powi(self, _: NInt<U>) -> Self::Output {
-        Z0
-    }
+    fn powi(self, _: NInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// 1^N = 1
 impl<U: Unsigned + NonZero> Pow<NInt<U>> for P1 {
     type Output = P1;
     #[inline]
-    fn powi(self, _: NInt<U>) -> Self::Output {
-        P1::new()
-    }
+    fn powi(self, _: NInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// (-1)^N = 1 if N is even
 impl<U: Unsigned> Pow<NInt<UInt<U, B0>>> for N1 {
     type Output = P1;
     #[inline]
-    fn powi(self, _: NInt<UInt<U, B0>>) -> Self::Output {
-        P1::new()
-    }
+    fn powi(self, _: NInt<UInt<U, B0>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// (-1)^N = -1 if N is odd
 impl<U: Unsigned> Pow<NInt<UInt<U, B1>>> for N1 {
     type Output = N1;
     #[inline]
-    fn powi(self, _: NInt<UInt<U, B1>>) -> Self::Output {
-        N1::new()
-    }
+    fn powi(self, _: NInt<UInt<U, B1>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// P^0 = 1
 impl<U: Unsigned + NonZero> Pow<Z0> for PInt<U> {
     type Output = P1;
     #[inline]
-    fn powi(self, _: Z0) -> Self::Output {
-        P1::new()
-    }
+    fn powi(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// N^0 = 1
 impl<U: Unsigned + NonZero> Pow<Z0> for NInt<U> {
     type Output = P1;
     #[inline]
-    fn powi(self, _: Z0) -> Self::Output {
-        P1::new()
-    }
+    fn powi(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// P(Ul)^P(Ur) = P(Ul^Ur)
@@ -878,9 +878,9 @@ where
 {
     type Output = PInt<<Ul as Pow<Ur>>::Output>;
     #[inline]
-    fn powi(self, _: PInt<Ur>) -> Self::Output {
-        PInt::new()
-    }
+    fn powi(self, _: PInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// N(Ul)^P(Ur) = P(Ul^Ur) if Ur is even
@@ -891,9 +891,9 @@ where
 {
     type Output = PInt<<Ul as Pow<UInt<Ur, B0>>>::Output>;
     #[inline]
-    fn powi(self, _: PInt<UInt<Ur, B0>>) -> Self::Output {
-        PInt::new()
-    }
+    fn powi(self, _: PInt<UInt<Ur, B0>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// N(Ul)^P(Ur) = N(Ul^Ur) if Ur is odd
@@ -904,9 +904,9 @@ where
 {
     type Output = NInt<<Ul as Pow<UInt<Ur, B1>>>::Output>;
     #[inline]
-    fn powi(self, _: PInt<UInt<Ur, B1>>) -> Self::Output {
-        NInt::new()
-    }
+    fn powi(self, _: PInt<UInt<Ur, B1>>) -> Self::Output { unreachable!() 
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -988,9 +988,9 @@ use crate::{Max, Maximum, Min, Minimum};
 impl Min<Z0> for Z0 {
     type Output = Z0;
     #[inline]
-    fn min(self, _: Z0) -> Self::Output {
-        self
-    }
+    fn min(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Min<PInt<U>> for Z0
@@ -999,9 +999,9 @@ where
 {
     type Output = Z0;
     #[inline]
-    fn min(self, _: PInt<U>) -> Self::Output {
-        self
-    }
+    fn min(self, _: PInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Min<NInt<U>> for Z0
@@ -1010,9 +1010,9 @@ where
 {
     type Output = NInt<U>;
     #[inline]
-    fn min(self, rhs: NInt<U>) -> Self::Output {
-        rhs
-    }
+    fn min(self, rhs: NInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Min<Z0> for PInt<U>
@@ -1021,9 +1021,9 @@ where
 {
     type Output = Z0;
     #[inline]
-    fn min(self, rhs: Z0) -> Self::Output {
-        rhs
-    }
+    fn min(self, rhs: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Min<Z0> for NInt<U>
@@ -1032,9 +1032,9 @@ where
 {
     type Output = NInt<U>;
     #[inline]
-    fn min(self, _: Z0) -> Self::Output {
-        self
-    }
+    fn min(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Ul, Ur> Min<PInt<Ur>> for PInt<Ul>
@@ -1045,11 +1045,11 @@ where
 {
     type Output = PInt<Minimum<Ul, Ur>>;
     #[inline]
-    fn min(self, rhs: PInt<Ur>) -> Self::Output {
-        PInt {
-            n: self.n.min(rhs.n),
-        }
-    }
+    fn min(self, rhs: PInt<Ur>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<Ul, Ur> Min<PInt<Ur>> for NInt<Ul>
@@ -1059,9 +1059,9 @@ where
 {
     type Output = NInt<Ul>;
     #[inline]
-    fn min(self, _: PInt<Ur>) -> Self::Output {
-        self
-    }
+    fn min(self, _: PInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Ul, Ur> Min<NInt<Ur>> for PInt<Ul>
@@ -1071,9 +1071,9 @@ where
 {
     type Output = NInt<Ur>;
     #[inline]
-    fn min(self, rhs: NInt<Ur>) -> Self::Output {
-        rhs
-    }
+    fn min(self, rhs: NInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Ul, Ur> Min<NInt<Ur>> for NInt<Ul>
@@ -1084,11 +1084,11 @@ where
 {
     type Output = NInt<Maximum<Ul, Ur>>;
     #[inline]
-    fn min(self, rhs: NInt<Ur>) -> Self::Output {
-        NInt {
-            n: self.n.max(rhs.n),
-        }
-    }
+    fn min(self, rhs: NInt<Ur>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1097,9 +1097,9 @@ where
 impl Max<Z0> for Z0 {
     type Output = Z0;
     #[inline]
-    fn max(self, _: Z0) -> Self::Output {
-        self
-    }
+    fn max(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Max<PInt<U>> for Z0
@@ -1108,9 +1108,9 @@ where
 {
     type Output = PInt<U>;
     #[inline]
-    fn max(self, rhs: PInt<U>) -> Self::Output {
-        rhs
-    }
+    fn max(self, rhs: PInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Max<NInt<U>> for Z0
@@ -1119,9 +1119,9 @@ where
 {
     type Output = Z0;
     #[inline]
-    fn max(self, _: NInt<U>) -> Self::Output {
-        self
-    }
+    fn max(self, _: NInt<U>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Max<Z0> for PInt<U>
@@ -1130,9 +1130,9 @@ where
 {
     type Output = PInt<U>;
     #[inline]
-    fn max(self, _: Z0) -> Self::Output {
-        self
-    }
+    fn max(self, _: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<U> Max<Z0> for NInt<U>
@@ -1141,9 +1141,9 @@ where
 {
     type Output = Z0;
     #[inline]
-    fn max(self, rhs: Z0) -> Self::Output {
-        rhs
-    }
+    fn max(self, rhs: Z0) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Ul, Ur> Max<PInt<Ur>> for PInt<Ul>
@@ -1154,11 +1154,11 @@ where
 {
     type Output = PInt<Maximum<Ul, Ur>>;
     #[inline]
-    fn max(self, rhs: PInt<Ur>) -> Self::Output {
-        PInt {
-            n: self.n.max(rhs.n),
-        }
-    }
+    fn max(self, rhs: PInt<Ur>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<Ul, Ur> Max<PInt<Ur>> for NInt<Ul>
@@ -1168,9 +1168,9 @@ where
 {
     type Output = PInt<Ur>;
     #[inline]
-    fn max(self, rhs: PInt<Ur>) -> Self::Output {
-        rhs
-    }
+    fn max(self, rhs: PInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Ul, Ur> Max<NInt<Ur>> for PInt<Ul>
@@ -1180,9 +1180,9 @@ where
 {
     type Output = PInt<Ul>;
     #[inline]
-    fn max(self, _: NInt<Ur>) -> Self::Output {
-        self
-    }
+    fn max(self, _: NInt<Ur>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Ul, Ur> Max<NInt<Ur>> for NInt<Ul>
@@ -1193,11 +1193,11 @@ where
 {
     type Output = NInt<Minimum<Ul, Ur>>;
     #[inline]
-    fn max(self, rhs: NInt<Ur>) -> Self::Output {
-        NInt {
-            n: self.n.min(rhs.n),
-        }
-    }
+    fn max(self, rhs: NInt<Ur>) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 // -----------------------------------------
@@ -1205,50 +1205,50 @@ where
 
 impl ToInt<i8> for Z0 {
     #[inline]
-    fn to_int() -> i8 {
-        Self::I8
-    }
+    fn to_int() -> i8 { unreachable!() 
+
+}
     const INT: i8 = Self::I8;
 }
 
 impl ToInt<i16> for Z0 {
     #[inline]
-    fn to_int() -> i16 {
-        Self::I16
-    }
+    fn to_int() -> i16 { unreachable!() 
+
+}
     const INT: i16 = Self::I16;
 }
 
 impl ToInt<i32> for Z0 {
     #[inline]
-    fn to_int() -> i32 {
-        Self::I32
-    }
+    fn to_int() -> i32 { unreachable!() 
+
+}
     const INT: i32 = Self::I32;
 }
 
 impl ToInt<i64> for Z0 {
     #[inline]
-    fn to_int() -> i64 {
-        Self::I64
-    }
+    fn to_int() -> i64 { unreachable!() 
+
+}
     const INT: i64 = Self::I64;
 }
 
 impl ToInt<isize> for Z0 {
     #[inline]
-    fn to_int() -> isize {
-        Self::ISIZE
-    }
+    fn to_int() -> isize { unreachable!() 
+
+}
     const INT: isize = Self::ISIZE;
 }
 
 #[cfg(feature = "i128")]
 impl ToInt<i128> for Z0 {
     #[inline]
-    fn to_int() -> i128 {
-        Self::I128
-    }
+    fn to_int() -> i128 { unreachable!() 
+
+}
     const INT: i128 = Self::I128;
 }
 
@@ -1259,9 +1259,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i8 {
-        Self::I8
-    }
+    fn to_int() -> i8 { unreachable!() 
+
+}
     const INT: i8 = Self::I8;
 }
 
@@ -1270,9 +1270,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i16 {
-        Self::I16
-    }
+    fn to_int() -> i16 { unreachable!() 
+
+}
     const INT: i16 = Self::I16;
 }
 
@@ -1281,9 +1281,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i32 {
-        Self::I32
-    }
+    fn to_int() -> i32 { unreachable!() 
+
+}
     const INT: i32 = Self::I32;
 }
 
@@ -1292,9 +1292,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i64 {
-        Self::I64
-    }
+    fn to_int() -> i64 { unreachable!() 
+
+}
     const INT: i64 = Self::I64;
 }
 
@@ -1303,9 +1303,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> isize {
-        Self::ISIZE
-    }
+    fn to_int() -> isize { unreachable!() 
+
+}
     const INT: isize = Self::ISIZE;
 }
 
@@ -1315,9 +1315,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i128 {
-        Self::I128
-    }
+    fn to_int() -> i128 { unreachable!() 
+
+}
     const INT: i128 = Self::I128;
 }
 
@@ -1328,9 +1328,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i8 {
-        Self::I8
-    }
+    fn to_int() -> i8 { unreachable!() 
+
+}
     const INT: i8 = Self::I8;
 }
 
@@ -1339,9 +1339,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i16 {
-        Self::I16
-    }
+    fn to_int() -> i16 { unreachable!() 
+
+}
     const INT: i16 = Self::I16;
 }
 
@@ -1350,9 +1350,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i32 {
-        Self::I32
-    }
+    fn to_int() -> i32 { unreachable!() 
+
+}
     const INT: i32 = Self::I32;
 }
 
@@ -1361,9 +1361,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i64 {
-        Self::I64
-    }
+    fn to_int() -> i64 { unreachable!() 
+
+}
     const INT: i64 = Self::I64;
 }
 
@@ -1372,9 +1372,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> isize {
-        Self::ISIZE
-    }
+    fn to_int() -> isize { unreachable!() 
+
+}
     const INT: isize = Self::ISIZE;
 }
 
@@ -1384,9 +1384,9 @@ where
     U: Unsigned + NonZero,
 {
     #[inline]
-    fn to_int() -> i128 {
-        Self::I128
-    }
+    fn to_int() -> i128 { unreachable!() 
+
+}
     const INT: i128 = Self::I128;
 }
 

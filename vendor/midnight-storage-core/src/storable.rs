@@ -132,19 +132,19 @@ pub trait Storable<D: DB>: Clone + Sync + Send + 'static {
     }
 
     /// Represents self as a `ArenaKey`
-    fn as_child(&self) -> ArenaKey<D::Hasher> {
-        let children = self.children();
-        assert!(
-            children.len() <= 16,
-            "In order to represent the arena as an MPT Storable values must have no more than 16 children (found: {} on type {})",
-            children.len(),
-            std::any::type_name::<Self>(),
-        );
-        let mut data: std::vec::Vec<u8> = std::vec::Vec::new();
-        self.to_binary_repr(&mut data)
-            .expect("Storable data should be able to be represented in binary");
-        child_from(&data, &children)
-    }
+    fn as_child(&self) -> ArenaKey<D::Hasher> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) fn child_from<H: WellBehavedHasher>(

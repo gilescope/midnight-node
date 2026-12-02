@@ -42,7 +42,7 @@ default-features = true
 package = "parity-scale-codec"
 
 [dependencies.console]
-version = "0.15.8"
+version = "0.16"
 
 [dependencies.is-terminal]
 version = "0.4.9"

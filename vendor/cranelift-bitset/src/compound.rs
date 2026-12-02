@@ -51,10 +51,10 @@ pub struct CompoundBitSet<T = usize> {
 }
 
 impl core::fmt::Debug for CompoundBitSet {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "CompoundBitSet ")?;
-        f.debug_set().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl CompoundBitSet {
@@ -118,9 +118,9 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
     /// assert_eq!(bitset.len(), 3);
     /// ```
     #[inline]
-    pub fn len(&self) -> usize {
-        self.elems.iter().map(|sub| usize::from(sub.len())).sum()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Get `n + 1` where `n` is the largest value that can be stored inside
     /// this set without growing the backing storage.
@@ -165,9 +165,9 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
     /// assert!(!bitset.is_empty());
     /// ```
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Convert an element `i` into the `word` that can be used to index into
     /// `self.elems` and the `bit` that can be tested in the
@@ -183,11 +183,11 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
     /// The opposite of `word_and_bit`: convert the pair of an index into
     /// `self.elems` and associated bit index into a set element.
     #[inline]
-    fn elem(word: usize, bit: u8) -> usize {
-        let bit = usize::from(bit);
-        debug_assert!(bit < Self::BITS_PER_SCALAR);
-        word * Self::BITS_PER_SCALAR + bit
-    }
+    fn elem(word: usize, bit: u8) -> usize { unreachable!() 
+
+
+
+}
 
     /// Is `i` contained in this bitset?
     ///
@@ -333,32 +333,32 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
     /// assert!(was_present);
     /// ```
     #[inline]
-    pub fn remove(&mut self, i: usize) -> bool {
-        let (word, bit) = Self::word_and_bit(i);
-        if word < self.elems.len() {
-            let sub = &mut self.elems[word];
-            let was_present = sub.remove(bit);
-            if was_present && self.max() == Some(i) {
-                self.update_max(word);
-            }
-            was_present
-        } else {
-            false
-        }
-    }
+    pub fn remove(&mut self, i: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Update the `self.max` field, based on the old word index of `self.max`.
-    fn update_max(&mut self, word_of_old_max: usize) {
-        self.max = self.elems[0..word_of_old_max + 1]
-            .iter()
-            .enumerate()
-            .rev()
-            .filter_map(|(word, sub)| {
-                let bit = sub.max()?;
-                Some(u32::try_from(Self::elem(word, bit)).unwrap())
-            })
-            .next();
-    }
+    fn update_max(&mut self, word_of_old_max: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the largest value in this set, or `None` if this set is empty.
     ///
@@ -380,9 +380,9 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
     /// assert_eq!(bitset.max(), Some(999));
     /// ```
     #[inline]
-    pub fn max(&self) -> Option<usize> {
-        self.max.map(|m| usize::try_from(m).unwrap())
-    }
+    pub fn max(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Removes and returns the largest value in this set.
     ///
@@ -433,18 +433,18 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
     /// assert!(bitset.is_empty());
     /// ```
     #[inline]
-    pub fn clear(&mut self) {
-        let max = match self.max() {
-            Some(max) => max,
-            None => return,
-        };
-        let (word, _bit) = Self::word_and_bit(max);
-        debug_assert!(self.elems[word + 1..].iter().all(|sub| sub.is_empty()));
-        for sub in &mut self.elems[..=word] {
-            *sub = ScalarBitSet::new();
-        }
-        self.max = None;
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterate over the elements in this bitset.
     ///
@@ -469,13 +469,13 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
     /// );
     /// ```
     #[inline]
-    pub fn iter(&self) -> Iter<'_, T> {
-        Iter {
-            bitset: self,
-            word: 0,
-            sub: None,
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns an iterator over the words of this bit-set or the in-memory
     /// representation of the bit set.
@@ -544,19 +544,19 @@ impl<T: ScalarBitSetStorage> Iterator for Iter<'_, T> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        loop {
-            if let Some(sub) = &mut self.sub {
-                if let Some(bit) = sub.next() {
-                    return Some(CompoundBitSet::<T>::elem(self.word, bit));
-                } else {
-                    self.word += 1;
-                }
-            }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
 
-            self.sub = Some(self.bitset.elems.get(self.word)?.iter());
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

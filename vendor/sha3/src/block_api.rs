@@ -61,14 +61,14 @@ where
     OutputSize: ArraySize + IsLessOrEqual<U200, Output = True>,
 {
     #[inline]
-    fn update_blocks(&mut self, blocks: &[Block<Self>]) {
-        self.keccak.with_f1600(|f1600| {
-            for block in blocks {
-                xor_block(&mut self.state, block);
-                f1600(&mut self.state);
-            }
-        });
-    }
+    fn update_blocks(&mut self, blocks: &[Block<Self>]) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<Rate, OutputSize, const PAD: u8> FixedOutputCore for Sha3HasherCore<Rate, OutputSize, PAD>
@@ -77,22 +77,22 @@ where
     OutputSize: ArraySize + IsLessOrEqual<U200, Output = True>,
 {
     #[inline]
-    fn finalize_fixed_core(&mut self, buffer: &mut Buffer<Self>, out: &mut Output<Self>) {
-        let pos = buffer.get_pos();
-        let mut block = buffer.pad_with_zeros();
-        block[pos] = PAD;
-        let n = block.len();
-        block[n - 1] |= 0x80;
+    fn finalize_fixed_core(&mut self, buffer: &mut Buffer<Self>, out: &mut Output<Self>) { unreachable!() 
 
-        self.keccak.with_f1600(|f1600| {
-            xor_block(&mut self.state, &block);
-            f1600(&mut self.state);
 
-            for (o, s) in out.chunks_mut(8).zip(self.state.as_mut().iter()) {
-                o.copy_from_slice(&s.to_le_bytes()[..o.len()]);
-            }
-        });
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Rate, const PAD: u8> ExtendableOutputCore for Sha3HasherCore<Rate, U0, PAD>
@@ -124,13 +124,13 @@ where
     OutputSize: ArraySize + IsLessOrEqual<U200, Output = True>,
 {
     #[inline]
-    fn default() -> Self {
-        Self {
-            state: Default::default(),
-            keccak: Keccak::new(),
-            _pd: PhantomData,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Rate, OutputSize, const PAD: u8> Reset for Sha3HasherCore<Rate, OutputSize, PAD>
@@ -170,13 +170,13 @@ where
     Rate: BlockSizes + IsLessOrEqual<U200, Output = True>,
     OutputSize: ArraySize + IsLessOrEqual<U200, Output = True>,
 {
-    fn drop(&mut self) {
-        #[cfg(feature = "zeroize")]
-        {
-            use digest::zeroize::Zeroize;
-            self.state.as_mut().zeroize();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]
@@ -293,19 +293,19 @@ impl<Rate> digest::zeroize::ZeroizeOnDrop for Sha3ReaderCore<Rate> where
 {
 }
 
-pub(crate) fn xor_block(state: &mut State1600, block: &[u8]) {
-    assert!(size_of_val(block) < size_of_val(state));
+pub(crate) fn xor_block(state: &mut State1600, block: &[u8]) { unreachable!() 
 
-    let mut chunks = block.chunks_exact(8);
-    for (s, chunk) in state.iter_mut().zip(&mut chunks) {
-        *s ^= u64::from_le_bytes(chunk.try_into().unwrap());
-    }
 
-    let rem = chunks.remainder();
-    if !rem.is_empty() {
-        let mut buf = [0u8; 8];
-        buf[..rem.len()].copy_from_slice(rem);
-        let n = block.len() / 8;
-        state[n] ^= u64::from_le_bytes(buf);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }

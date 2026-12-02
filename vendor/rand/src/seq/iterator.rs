@@ -66,57 +66,57 @@ pub trait IteratorRandom: Iterator + Sized {
     fn choose<R>(mut self, rng: &mut R) -> Option<Self::Item>
     where
         R: Rng + ?Sized,
-    {
-        let (mut lower, mut upper) = self.size_hint();
-        let mut result = None;
+    { unreachable!() 
 
-        // Handling for this condition outside the loop allows the optimizer to eliminate the loop
-        // when the Iterator is an ExactSizeIterator. This has a large performance impact on e.g.
-        // seq_iter_choose_from_1000.
-        if upper == Some(lower) {
-            return match lower {
-                0 => None,
-                1 => self.next(),
-                _ => self.nth(rng.random_range(..lower)),
-            };
-        }
 
-        let mut coin_flipper = CoinFlipper::new(rng);
-        let mut consumed = 0;
 
-        // Continue until the iterator is exhausted
-        loop {
-            if lower > 1 {
-                let ix = coin_flipper.rng.random_range(..lower + consumed);
-                let skip = if ix < lower {
-                    result = self.nth(ix);
-                    lower - (ix + 1)
-                } else {
-                    lower
-                };
-                if upper == Some(lower) {
-                    return result;
-                }
-                consumed += lower;
-                if skip > 0 {
-                    self.nth(skip - 1);
-                }
-            } else {
-                let elem = self.next();
-                if elem.is_none() {
-                    return result;
-                }
-                consumed += 1;
-                if coin_flipper.random_ratio_one_over(consumed) {
-                    result = elem;
-                }
-            }
 
-            let hint = self.size_hint();
-            lower = hint.0;
-            upper = hint.1;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Uniformly sample one element (stable)
     ///
@@ -145,45 +145,45 @@ pub trait IteratorRandom: Iterator + Sized {
     fn choose_stable<R>(mut self, rng: &mut R) -> Option<Self::Item>
     where
         R: Rng + ?Sized,
-    {
-        let mut consumed = 0;
-        let mut result = None;
-        let mut coin_flipper = CoinFlipper::new(rng);
+    { unreachable!() 
 
-        loop {
-            // Currently the only way to skip elements is `nth()`. So we need to
-            // store what index to access next here.
-            // This should be replaced by `advance_by()` once it is stable:
-            // https://github.com/rust-lang/rust/issues/77404
-            let mut next = 0;
 
-            let (lower, _) = self.size_hint();
-            if lower >= 2 {
-                let highest_selected = (0..lower)
-                    .filter(|ix| coin_flipper.random_ratio_one_over(consumed + ix + 1))
-                    .last();
 
-                consumed += lower;
-                next = lower;
 
-                if let Some(ix) = highest_selected {
-                    result = self.nth(ix);
-                    next -= ix + 1;
-                    debug_assert!(result.is_some(), "iterator shorter than size_hint().0");
-                }
-            }
 
-            let elem = self.nth(next);
-            if elem.is_none() {
-                return result;
-            }
 
-            if coin_flipper.random_ratio_one_over(consumed + 1) {
-                result = elem;
-            }
-            consumed += 1;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Uniformly sample `amount` distinct elements into a buffer
     ///
@@ -203,28 +203,28 @@ pub trait IteratorRandom: Iterator + Sized {
     fn sample_fill<R>(mut self, rng: &mut R, buf: &mut [Self::Item]) -> usize
     where
         R: Rng + ?Sized,
-    {
-        let amount = buf.len();
-        let mut len = 0;
-        while len < amount {
-            if let Some(elem) = self.next() {
-                buf[len] = elem;
-                len += 1;
-            } else {
-                // Iterator exhausted; stop early
-                return len;
-            }
-        }
+    { unreachable!() 
 
-        // Continue, since the iterator was not exhausted
-        for (i, elem) in self.enumerate() {
-            let k = rng.random_range(..i + 1 + amount);
-            if let Some(slot) = buf.get_mut(k) {
-                *slot = elem;
-            }
-        }
-        len
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Uniformly sample `amount` distinct elements into a [`Vec`]
     ///
@@ -244,32 +244,32 @@ pub trait IteratorRandom: Iterator + Sized {
     fn sample<R>(mut self, rng: &mut R, amount: usize) -> Vec<Self::Item>
     where
         R: Rng + ?Sized,
-    {
-        let mut reservoir = Vec::from_iter(self.by_ref().take(amount));
+    { unreachable!() 
 
-        // Continue unless the iterator was exhausted
-        //
-        // note: this prevents iterators that "restart" from causing problems.
-        // If the iterator stops once, then so do we.
-        if reservoir.len() == amount {
-            for (i, elem) in self.enumerate() {
-                let k = rng.random_range(..i + 1 + amount);
-                if let Some(slot) = reservoir.get_mut(k) {
-                    *slot = elem;
-                }
-            }
-        }
-        reservoir
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Deprecated: use [`Self::sample_fill`] instead
     #[deprecated(since = "0.10.0", note = "Renamed to `sample_fill`")]
     fn choose_multiple_fill<R>(self, rng: &mut R, buf: &mut [Self::Item]) -> usize
     where
         R: Rng + ?Sized,
-    {
-        self.sample_fill(rng, buf)
-    }
+    { unreachable!() 
+
+}
 
     /// Deprecated: use [`Self::sample`] instead
     #[cfg(feature = "alloc")]
@@ -277,9 +277,9 @@ pub trait IteratorRandom: Iterator + Sized {
     fn choose_multiple<R>(self, rng: &mut R, amount: usize) -> Vec<Self::Item>
     where
         R: Rng + ?Sized,
-    {
-        self.sample(rng, amount)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<I> IteratorRandom for I where I: Iterator + Sized {}

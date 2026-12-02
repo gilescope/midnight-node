@@ -20,9 +20,9 @@ where
     pub fn new(
         urlencoder: &'target mut UrlEncodedSerializer<'input, Target>,
         key: &'key str,
-    ) -> Self {
-        ValueSink { urlencoder, key }
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 impl<'input, 'key, 'target, Target> Sink
@@ -32,29 +32,29 @@ where
 {
     type Ok = ();
 
-    fn serialize_str(self, value: &str) -> Result<(), Error> {
-        self.urlencoder.append_pair(self.key, value);
-        Ok(())
-    }
+    fn serialize_str(self, value: &str) -> Result<(), Error> { unreachable!() 
 
-    fn serialize_static_str(self, value: &'static str) -> Result<(), Error> {
-        self.serialize_str(value)
-    }
+
+}
+
+    fn serialize_static_str(self, value: &'static str) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn serialize_string(self, value: String) -> Result<(), Error> { unreachable!() 
 
 }
 
-    fn serialize_none(self) -> Result<Self::Ok, Error> {
-        Ok(())
-    }
+    fn serialize_none(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     fn serialize_some<T: ?Sized + Serialize>(
         self,
         value: &T,
-    ) -> Result<Self::Ok, Error> {
-        value.serialize(PartSerializer::new(self))
-    }
+    ) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     fn unsupported(self) -> Error { unreachable!() 
 

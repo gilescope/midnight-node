@@ -149,17 +149,17 @@ where
 }
 }
 
+/// Create a new `Coalesce`.
+pub fn coalesce<I, F>(iter: I, f: F) -> Coalesce<I, F>
+where
+    I: Iterator,
+{ unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
+}
 
 /// An iterator adaptor that removes repeated duplicates, determining equality using a comparison function.
 ///
@@ -206,30 +206,30 @@ impl<T, F: FnMut(&T, &T) -> bool> DedupPredicate<T> for F {
 }
 }
 
+/// Create a new `DedupBy`.
+pub fn dedup_by<I, Pred>(iter: I, dedup_pred: Pred) -> DedupBy<I, Pred>
+where
+    I: Iterator,
+{ unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
+}
 
 /// An iterator adaptor that removes repeated duplicates.
 ///
 /// See [`.dedup()`](crate::Itertools::dedup) for more information.
 pub type Dedup<I> = DedupBy<I, DedupEq>;
 
+/// Create a new `Dedup`.
+pub fn dedup<I>(iter: I) -> Dedup<I>
+where
+    I: Iterator,
+{ unreachable!() 
 
-
-
-
-
-
-
+}
 
 /// An iterator adaptor that removes repeated duplicates, while keeping a count of how many
 /// repeated elements were present. This will determine equality using a comparison function.
@@ -265,22 +265,22 @@ where
 /// See [`.dedup_with_count()`](crate::Itertools::dedup_with_count) for more information.
 pub type DedupWithCount<I> = DedupByWithCount<I, DedupEq>;
 
+/// Create a new `DedupByWithCount`.
+pub fn dedup_by_with_count<I, Pred>(iter: I, dedup_pred: Pred) -> DedupByWithCount<I, Pred>
+where
+    I: Iterator,
+{ unreachable!() 
 
 
 
 
 
+}
 
+/// Create a new `DedupWithCount`.
+pub fn dedup_with_count<I>(iter: I) -> DedupWithCount<I>
+where
+    I: Iterator,
+{ unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
+}

@@ -51,7 +51,7 @@ optional = true
 version = "1.0.0"
 
 [dependencies.hashbrown]
-version = "0.14.0"
+version = "0.17"
 default-features = false
 
 [dependencies.lock_api]

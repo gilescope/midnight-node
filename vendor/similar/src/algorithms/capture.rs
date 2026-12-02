@@ -9,14 +9,14 @@ pub struct Capture(Vec<DiffOp>);
 
 impl Capture {
     /// Creates a new capture hook.
-    pub fn new() -> Capture {
-        Capture::default()
-    }
+    pub fn new() -> Capture { unreachable!() 
+
+}
 
     /// Converts the capture hook into a vector of ops.
-    pub fn into_ops(self) -> Vec<DiffOp> {
-        self.0
-    }
+    pub fn into_ops(self) -> Vec<DiffOp> { unreachable!() 
+
+}
 
     /// Isolate change clusters by eliminating ranges with no changes.
     ///

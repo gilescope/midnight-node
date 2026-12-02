@@ -141,31 +141,31 @@ unsafe impl BitOrder for Lsb0 {
 	) -> BitMask<R>
 	where
 		R: BitRegister,
-	{
-		let from = from.into().unwrap_or(BitIdx::MIN).into_inner();
-		let upto = upto.into().unwrap_or(BitEnd::MAX).into_inner();
-		debug_assert!(
-			from <= upto,
-			"Ranges must run from low index ({}) to high ({})",
-			from,
-			upto,
-		);
-		let ct = upto - from;
-		if ct == bits_of::<R>() as u8 {
-			return BitMask::ALL;
-		}
-		/* This expression does the following work:
-		 * 1. Set all bits in the mask to `1`.
-		 * 2. Shift left by the number of bits in the mask. The mask bits are
-		 *    now at LSedge and `0`.
-		 * 3. Invert the mask. The mask bits are now at LSedge and `1`; all
-		 *    else are `0`.
-		 * 4. Shift left by the `from` distance from LSedge. The mask bits now
-		 *    begin at `from` left of LSedge and extend to `upto` left of
-		 *    LSedge.
-		 */
-		BitMask::new(!(R::ALL << ct) << from)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl BitOrder for Msb0 {
@@ -177,15 +177,15 @@ unsafe impl BitOrder for Msb0 {
 
 	#[inline]
 	fn select<R>(index: BitIdx<R>) -> BitSel<R>
-	where R: BitRegister {
-		/* Shift the MSbit down by the index count. This is not equivalent to
-		 * the expression `1 << (mask - index)`, because that is required to
-		 * perform a runtime subtraction before the shift, while this produces
-		 * a constant that is shifted.
-		 */
-		let msbit: R = R::ONE << R::MASK;
-		unsafe { BitSel::new_unchecked(msbit >> index.into_inner()) }
-	}
+	where R: BitRegister { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	#[inline]
 	fn mask<R>(
@@ -194,31 +194,31 @@ unsafe impl BitOrder for Msb0 {
 	) -> BitMask<R>
 	where
 		R: BitRegister,
-	{
-		let from = from.into().unwrap_or(BitIdx::MIN).into_inner();
-		let upto = upto.into().unwrap_or(BitEnd::MAX).into_inner();
-		debug_assert!(
-			from <= upto,
-			"ranges must run from low index ({}) to high ({})",
-			from,
-			upto,
-		);
-		let ct = upto - from;
-		if ct == bits_of::<R>() as u8 {
-			return BitMask::ALL;
-		}
-		/* This expression does the following work:
-		 * 1. Set all bits in the mask to `1`.
-		 * 2. Shift right by the number of bits in the mask. The mask bits are
-		 *    now at MSedge and `0`.
-		 * 3. Invert the mask. The mask bits are now at MSedge and `1`; all
-		 *    else are `0`.
-		 * 4. Shift right by the `from` distance from MSedge. The mask bits
-		 *    now begin at `from` right of MSedge and extend to `upto` right
-		 *    of MSedge.
-		 */
-		BitMask::new(!(R::ALL >> ct) >> from)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(target_endian = "little")]

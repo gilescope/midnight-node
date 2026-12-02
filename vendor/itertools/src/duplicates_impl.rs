@@ -191,15 +191,15 @@ mod private {
 /// See [`.duplicates_by()`](crate::Itertools::duplicates_by) for more information.
 pub type DuplicatesBy<I, V, F> = private::DuplicatesBy<I, V, private::ByFn<F>>;
 
+/// Create a new `DuplicatesBy` iterator.
+pub fn duplicates_by<I, Key, F>(iter: I, f: F) -> DuplicatesBy<I, Key, F>
+where
+    Key: Eq + Hash,
+    F: FnMut(&I::Item) -> Key,
+    I: Iterator,
+{ unreachable!() 
 
-
-
-
-
-
-
-
-
+}
 
 /// An iterator adapter to filter out duplicate elements.
 ///

@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "cquisitor-minicbor"
 version = "0.19.0"
 authors = ["Toralf Wittner <tw@dtex.org>"]
-build = "build.rs"
 autolib = false
 description = "A small CBOR codec suitable for no_std environments."
 documentation = "https://twittner.gitlab.io/minicbor/minicbor/"
@@ -52,10 +51,9 @@ std = [
 
 [lib]
 name = "cquisitor_minicbor"
-path = "src/lib.rs"
 
 [dependencies.half]
-version = "1"
+version = "2"
 optional = true
 default-features = false
 

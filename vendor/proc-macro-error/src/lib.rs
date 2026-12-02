@@ -311,17 +311,17 @@ pub struct SpanRange {
 
 impl SpanRange {
     /// Create a range with the `first` and `last` spans being the same.
-    pub fn single_span(span: Span) -> Self {
-        SpanRange {
-            first: span,
-            last: span,
-        }
-    }
+    pub fn single_span(span: Span) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create a `SpanRange` resolving at call site.
-    pub fn call_site() -> Self {
-        SpanRange::single_span(Span::call_site())
-    }
+    pub fn call_site() -> Self { unreachable!() 
+
+}
 
     /// Construct span range from a `TokenStream`. This method always preserves all the
     /// range.
@@ -331,27 +331,27 @@ impl SpanRange {
     /// If the stream is empty, the result is `SpanRange::call_site()`. If the stream
     /// consists of only one `TokenTree`, the result is `SpanRange::single_span(tt.span())`
     /// that doesn't lose anything.
-    pub fn from_tokens(ts: &dyn ToTokens) -> Self {
-        let mut spans = ts.to_token_stream().into_iter().map(|tt| tt.span());
-        let first = spans.next().unwrap_or_else(|| Span::call_site());
-        let last = spans.last().unwrap_or(first);
+    pub fn from_tokens(ts: &dyn ToTokens) -> Self { unreachable!() 
 
-        SpanRange { first, last }
-    }
+
+
+
+
+}
 
     /// Join two span ranges. The resulting range will start at `self.first` and end at
     /// `other.last`.
-    pub fn join_range(self, other: SpanRange) -> Self {
-        SpanRange {
-            first: self.first,
-            last: other.last,
-        }
-    }
+    pub fn join_range(self, other: SpanRange) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Collapse the range into single span, preserving as much information as possible.
-    pub fn collapse(self) -> Span {
-        self.first.join(self.last).unwrap_or(self.first)
-    }
+    pub fn collapse(self) -> Span { unreachable!() 
+
+}
 }
 
 /// This traits expands `Result<T, Into<Diagnostic>>` with some handy shortcuts.
@@ -383,41 +383,41 @@ pub trait OptionExt {
 /// Abort macro execution and display all the emitted errors, if any.
 ///
 /// Does nothing if no errors were emitted (warnings do not count).
-pub fn abort_if_dirty() {
-    imp::abort_if_dirty();
+pub fn abort_if_dirty() { unreachable!() 
+
 }
 
 impl<T, E: Into<Diagnostic>> ResultExt for Result<T, E> {
     type Ok = T;
 
-    fn unwrap_or_abort(self) -> T {
-        match self {
-            Ok(res) => res,
-            Err(e) => e.into().abort(),
-        }
-    }
+    fn unwrap_or_abort(self) -> T { unreachable!() 
 
-    fn expect_or_abort(self, message: &str) -> T {
-        match self {
-            Ok(res) => res,
-            Err(e) => {
-                let mut e = e.into();
-                e.msg = format!("{}: {}", message, e.msg);
-                e.abort()
-            }
-        }
-    }
+
+
+
+}
+
+    fn expect_or_abort(self, message: &str) -> T { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> OptionExt for Option<T> {
     type Some = T;
 
-    fn expect_or_abort(self, message: &str) -> T {
-        match self {
-            Some(res) => res,
-            None => abort_call_site!(message),
-        }
-    }
+    fn expect_or_abort(self, message: &str) -> T { unreachable!() 
+
+
+
+
+}
 }
 
 /// This is the entry point for a proc-macro.
@@ -553,8 +553,8 @@ pub mod __export {
     }
 
     impl SpanRangeAsSpanRange for SpanRange {
-        fn FIRST_ARG_MUST_EITHER_BE_Span_OR_IMPLEMENT_ToTokens_OR_BE_SpanRange(&self) -> SpanRange {
-            *self
-        }
+        fn FIRST_ARG_MUST_EITHER_BE_Span_OR_IMPLEMENT_ToTokens_OR_BE_SpanRange(&self) -> SpanRange { unreachable!() 
+
+}
     }
 }

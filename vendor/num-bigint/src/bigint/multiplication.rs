@@ -82,50 +82,50 @@ impl Mul<u32> for BigInt {
 
 impl MulAssign<u32> for BigInt {
     #[inline]
-    fn mul_assign(&mut self, other: u32) {
-        self.data *= other;
-        if self.data.is_zero() {
-            self.sign = NoSign;
-        }
-    }
+    fn mul_assign(&mut self, other: u32) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Mul<u64> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn mul(self, other: u64) -> BigInt {
-        BigInt::from_biguint(self.sign, self.data * other)
-    }
+    fn mul(self, other: u64) -> BigInt { unreachable!() 
+
+}
 }
 
 impl MulAssign<u64> for BigInt {
     #[inline]
-    fn mul_assign(&mut self, other: u64) {
-        self.data *= other;
-        if self.data.is_zero() {
-            self.sign = NoSign;
-        }
-    }
+    fn mul_assign(&mut self, other: u64) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Mul<u128> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn mul(self, other: u128) -> BigInt {
-        BigInt::from_biguint(self.sign, self.data * other)
-    }
+    fn mul(self, other: u128) -> BigInt { unreachable!() 
+
+}
 }
 
 impl MulAssign<u128> for BigInt {
     #[inline]
-    fn mul_assign(&mut self, other: u128) {
-        self.data *= other;
-        if self.data.is_zero() {
-            self.sign = NoSign;
-        }
-    }
+    fn mul_assign(&mut self, other: u128) { unreachable!() 
+
+
+
+
+}
 }
 
 forward_all_scalar_binop_to_val_val_commutative!(impl Mul<i32> for BigInt, mul);
@@ -146,72 +146,72 @@ impl Mul<i32> for BigInt {
 
 impl MulAssign<i32> for BigInt {
     #[inline]
-    fn mul_assign(&mut self, other: i32) {
-        match other.checked_uabs() {
-            Positive(u) => *self *= u,
-            Negative(u) => {
-                self.sign = -self.sign;
-                self.data *= u;
-            }
-        }
-    }
+    fn mul_assign(&mut self, other: i32) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Mul<i64> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn mul(self, other: i64) -> BigInt {
-        match other.checked_uabs() {
-            Positive(u) => self * u,
-            Negative(u) => -self * u,
-        }
-    }
+    fn mul(self, other: i64) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl MulAssign<i64> for BigInt {
     #[inline]
-    fn mul_assign(&mut self, other: i64) {
-        match other.checked_uabs() {
-            Positive(u) => *self *= u,
-            Negative(u) => {
-                self.sign = -self.sign;
-                self.data *= u;
-            }
-        }
-    }
+    fn mul_assign(&mut self, other: i64) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Mul<i128> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn mul(self, other: i128) -> BigInt {
-        match other.checked_uabs() {
-            Positive(u) => self * u,
-            Negative(u) => -self * u,
-        }
-    }
+    fn mul(self, other: i128) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl MulAssign<i128> for BigInt {
     #[inline]
-    fn mul_assign(&mut self, other: i128) {
-        match other.checked_uabs() {
-            Positive(u) => *self *= u,
-            Negative(u) => {
-                self.sign = -self.sign;
-                self.data *= u;
-            }
-        }
-    }
+    fn mul_assign(&mut self, other: i128) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl CheckedMul for BigInt {
     #[inline]
-    fn checked_mul(&self, v: &BigInt) -> Option<BigInt> {
-        Some(self.mul(v))
-    }
+    fn checked_mul(&self, v: &BigInt) -> Option<BigInt> { unreachable!() 
+
+}
 }
 
 impl_product_iter_type!(BigInt);

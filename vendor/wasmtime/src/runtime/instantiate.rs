@@ -229,38 +229,38 @@ impl CompiledModule {
     /// Basically this makes a thing which parses debuginfo and can tell you
     /// what filename and line number a wasm pc comes from.
     #[cfg(feature = "addr2line")]
-    pub fn symbolize_context(&self) -> Result<Option<SymbolizeContext<'_>>> {
-        use gimli::EndianSlice;
-        if !self.meta.has_wasm_debuginfo {
-            return Ok(None);
-        }
-        let dwarf = gimli::Dwarf::load(|id| -> Result<_> {
-            // Lookup the `id` in the `dwarf` array prepared for this module
-            // during module serialization where it's sorted by the `id` key. If
-            // found this is a range within the general module's concatenated
-            // dwarf section which is extracted here, otherwise it's just an
-            // empty list to represent that it's not present.
-            let data = self
-                .meta
-                .dwarf
-                .binary_search_by_key(&(id as u8), |(id, _)| *id)
-                .ok()
-                .and_then(|i| {
-                    let (_, range) = &self.meta.dwarf[i];
-                    let start = range.start.try_into().ok()?;
-                    let end = range.end.try_into().ok()?;
-                    self.code_memory().wasm_dwarf().get(start..end)
-                })
-                .unwrap_or(&[]);
-            Ok(EndianSlice::new(data, gimli::LittleEndian))
-        })?;
-        let cx = addr2line::Context::from_dwarf(dwarf)
-            .context("failed to create addr2line dwarf mapping context")?;
-        Ok(Some(SymbolizeContext {
-            inner: cx,
-            code_section_offset: self.meta.code_section_offset,
-        }))
-    }
+    pub fn symbolize_context(&self) -> Result<Option<SymbolizeContext<'_>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns whether the original wasm module had unparsed debug information
     /// based on the tunables configuration.
@@ -293,13 +293,13 @@ pub struct SymbolizeContext<'a> {
 impl<'a> SymbolizeContext<'a> {
     /// Returns access to the [`addr2line::Context`] which can be used to query
     /// frame information with.
-    pub fn addr2line(&self) -> &Addr2LineContext<'a> {
-        &self.inner
-    }
+    pub fn addr2line(&self) -> &Addr2LineContext<'a> { unreachable!() 
+
+}
 
     /// Returns the offset of the code section in the original wasm file, used
     /// to calculate lookup values into the DWARF.
-    pub fn code_section_offset(&self) -> u64 {
-        self.code_section_offset
-    }
+    pub fn code_section_offset(&self) -> u64 { unreachable!() 
+
+}
 }

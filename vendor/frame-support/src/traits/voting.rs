@@ -68,19 +68,19 @@ pub enum PollStatus<Tally, Moment, Class> {
 }
 
 impl<Tally, Moment, Class> PollStatus<Tally, Moment, Class> {
-	pub fn ensure_ongoing(self) -> Option<(Tally, Class)> {
-		match self {
-			Self::Ongoing(t, c) => Some((t, c)),
-			_ => None,
-		}
-	}
+	pub fn ensure_ongoing(self) -> Option<(Tally, Class)> { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct ClassCountOf<P, T>(core::marker::PhantomData<(P, T)>);
 impl<T, P: Polling<T>> sp_runtime::traits::Get<u32> for ClassCountOf<P, T> {
-	fn get() -> u32 {
-		P::classes().len() as u32
-	}
+	fn get() -> u32 { unreachable!() 
+
+}
 }
 
 pub trait Polling<Tally> {
@@ -124,9 +124,9 @@ pub trait Polling<Tally> {
 	/// The maximum amount of ongoing polls within any single class. By default it practically
 	/// unlimited (`u32::max_value()`).
 	#[cfg(feature = "runtime-benchmarks")]
-	fn max_ongoing() -> (Self::Class, u32) {
-		(Self::classes().into_iter().next().expect("Always one class"), u32::max_value())
-	}
+	fn max_ongoing() -> (Self::Class, u32) { unreachable!() 
+
+}
 }
 
 /// NoOp polling is required if pallet-referenda functionality not needed.
@@ -137,40 +137,40 @@ impl<Tally, Moment> Polling<Tally> for NoOpPoll<Moment> {
 	type Class = u16;
 	type Moment = Moment;
 
-	fn classes() -> Vec<Self::Class> {
-		vec![]
-	}
+	fn classes() -> Vec<Self::Class> { unreachable!() 
 
-	fn as_ongoing(_index: Self::Index) -> Option<(Tally, Self::Class)> {
-		None
-	}
+}
+
+	fn as_ongoing(_index: Self::Index) -> Option<(Tally, Self::Class)> { unreachable!() 
+
+}
 
 	fn access_poll<R>(
 		_index: Self::Index,
 		f: impl FnOnce(PollStatus<&mut Tally, Self::Moment, Self::Class>) -> R,
-	) -> R {
-		f(PollStatus::None)
-	}
+	) -> R { unreachable!() 
+
+}
 
 	fn try_access_poll<R>(
 		_index: Self::Index,
 		f: impl FnOnce(PollStatus<&mut Tally, Self::Moment, Self::Class>) -> Result<R, DispatchError>,
-	) -> Result<R, DispatchError> {
-		f(PollStatus::None)
-	}
+	) -> Result<R, DispatchError> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn create_ongoing(_class: Self::Class) -> Result<Self::Index, ()> {
-		Err(())
-	}
+	fn create_ongoing(_class: Self::Class) -> Result<Self::Index, ()> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn end_ongoing(_index: Self::Index, _approved: bool) -> Result<(), ()> {
-		Err(())
-	}
+	fn end_ongoing(_index: Self::Index, _approved: bool) -> Result<(), ()> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn max_ongoing() -> (Self::Class, u32) {
-		(0, 0)
-	}
+	fn max_ongoing() -> (Self::Class, u32) { unreachable!() 
+
+}
 }

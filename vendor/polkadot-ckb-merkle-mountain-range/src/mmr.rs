@@ -39,17 +39,17 @@ impl<T, M, S> MMR<T, M, S> {
         self.mmr_size
     }
 
-    pub fn is_empty(&self) -> bool {
-        self.mmr_size == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
 
-    pub fn batch(&self) -> &MMRBatch<T, S> {
-        &self.batch
-    }
+}
 
-    pub fn store(&self) -> &S {
-        self.batch.store()
-    }
+    pub fn batch(&self) -> &MMRBatch<T, S> { unreachable!() 
+
+}
+
+    pub fn store(&self) -> &S { unreachable!() 
+
+}
 }
 
 impl<T: Clone + PartialEq, M: Merge<Item = T>, S: MMRStoreReadOps<T>> MMR<T, M, S> {
@@ -339,52 +339,52 @@ impl<T: Clone + PartialEq, M: Merge<Item = T>, S: MMRStoreReadOps<T>> MMR<T, M, 
     /// 1. sort positions
     /// 2. push merkle proof to proof by peak from left to right
     /// 3. push bagged right hand side root
-    pub fn gen_node_proof(&self, mut pos_list: Vec<u64>) -> Result<NodeMerkleProof<T, M>> {
-        if pos_list.is_empty() {
-            return Err(Error::GenProofForInvalidNodes);
-        }
-        if self.mmr_size == 1 && pos_list == [0] {
-            return Ok(NodeMerkleProof::new(self.mmr_size, Vec::new()));
-        }
-        // ensure positions are sorted and unique
-        pos_list.sort_unstable();
-        pos_list.dedup();
-        let peaks = get_peaks(self.mmr_size);
-        let mut proof: Vec<(u64, T)> = Vec::new();
-        // generate merkle proof for each peaks
-        let mut bagging_track = 0;
-        for peak_pos in peaks {
-            let pos_list: Vec<_> = take_while_vec(&mut pos_list, |&pos| pos <= peak_pos);
-            if pos_list.is_empty() {
-                bagging_track += 1;
-            } else {
-                bagging_track = 0;
-            }
-            self.gen_node_proof_for_peak(&mut proof, pos_list, peak_pos)?;
-        }
+    pub fn gen_node_proof(&self, mut pos_list: Vec<u64>) -> Result<NodeMerkleProof<T, M>> { unreachable!() 
 
-        // ensure no remain positions
-        if !pos_list.is_empty() {
-            return Err(Error::GenProofForInvalidNodes);
-        }
 
-        // starting from the rightmost peak, an unbroken sequence of
-        // peaks that don't have descendants to be proven can be bagged
-        // during the proof construction already since during verification,
-        // they'll only be utilized during the bagging step anyway
-        if bagging_track > 1 {
-            let rhs_peaks = proof.split_off(proof.len() - bagging_track);
-            proof.push((
-                rhs_peaks[0].0,
-                self.bag_rhs_peaks(rhs_peaks.iter().map(|(_pos, item)| item.clone()).collect())?
-                    .expect("bagging rhs peaks"),
-            ));
-        }
 
-        proof.sort_by_key(|(pos, _)| *pos);
 
-        Ok(NodeMerkleProof::new(self.mmr_size, proof))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generate proof that prior merkle root r' is an ancestor of current merkle proof r
     /// 1. calculate positions of peaks of old root r' given mmr size n
@@ -472,9 +472,9 @@ impl<T: Clone + PartialEq, M: Merge<Item = T>> MerkleProof<T, M> {
         }
     }
 
-    pub fn mmr_size(&self) -> u64 {
-        self.mmr_size
-    }
+    pub fn mmr_size(&self) -> u64 { unreachable!() 
+
+}
 
     pub fn proof_items(&self) -> &[T] {
         &self.proof
@@ -494,25 +494,25 @@ impl<T: Clone + PartialEq, M: Merge<Item = T>> MerkleProof<T, M> {
         new_pos: u64,
         new_elem: T,
         new_mmr_size: u64,
-    ) -> Result<T> {
-        let pos_height = pos_height_in_tree(new_pos);
-        let next_height = pos_height_in_tree(new_pos + 1);
-        if next_height > pos_height {
-            let mut peaks_hashes =
-                calculate_peaks_hashes::<_, M, _>(leaves, self.mmr_size, self.proof.iter())?;
-            let peaks_pos = get_peaks(new_mmr_size);
-            // reverse touched peaks
-            let mut i = 0;
-            while peaks_pos[i] < new_pos {
-                i += 1
-            }
-            peaks_hashes[i..].reverse();
-            calculate_root::<_, M, _>(vec![(new_pos, new_elem)], new_mmr_size, peaks_hashes.iter())
-        } else {
-            leaves.push((new_pos, new_elem));
-            calculate_root::<_, M, _>(leaves, new_mmr_size, self.proof.iter())
-        }
-    }
+    ) -> Result<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn verify(&self, root: T, leaves: Vec<(u64, T)>) -> Result<bool> {
         self.calculate_root(leaves)
@@ -526,55 +526,55 @@ impl<T: Clone + PartialEq, M: Merge<Item = T>> MerkleProof<T, M> {
     /// - All incremental leaves are on the current MMR.
     /// - The MMR, which could generate the old root, appends all incremental leaves, becomes the
     ///   current MMR.
-    pub fn verify_incremental(&self, root: T, prev_root: T, incremental: Vec<T>) -> Result<bool> {
-        if !is_valid_mmr_size(self.mmr_size) {
-            return Err(Error::CorruptedProof);
-        }
-        let current_leaves_count = get_peak_map(self.mmr_size);
-        if current_leaves_count <= incremental.len() as u64 {
-            return Err(Error::CorruptedProof);
-        }
-        // Test if previous root is correct.
-        let prev_leaves_count = current_leaves_count - incremental.len() as u64;
-        let prev_peaks_positions = {
-            let prev_index = prev_leaves_count - 1;
-            let prev_mmr_size = leaf_index_to_mmr_size(prev_index);
-            let prev_peaks_positions = get_peaks(prev_mmr_size);
-            if prev_peaks_positions.len() != self.proof.len() {
-                return Err(Error::CorruptedProof);
-            }
-            prev_peaks_positions
-        };
-        let current_peaks_positions = get_peaks(self.mmr_size);
+    pub fn verify_incremental(&self, root: T, prev_root: T, incremental: Vec<T>) -> Result<bool> { unreachable!() 
 
-        let mut reverse_index = prev_peaks_positions.len() - 1;
-        for (i, position) in prev_peaks_positions.iter().enumerate() {
-            if *position < current_peaks_positions[i] {
-                reverse_index = i;
-                break;
-            }
-        }
-        let mut prev_peaks: Vec<_> = self.proof_items().to_vec();
-        let mut reverse_peaks = prev_peaks.split_off(reverse_index);
-        reverse_peaks.reverse();
-        prev_peaks.extend(reverse_peaks);
 
-        let calculated_prev_root = bagging_peaks_hashes::<T, M>(prev_peaks)?;
-        if calculated_prev_root != prev_root {
-            return Ok(false);
-        }
 
-        // Test if incremental leaves are correct.
-        let leaves = incremental
-            .into_iter()
-            .enumerate()
-            .map(|(index, leaf)| {
-                let pos = leaf_index_to_pos(prev_leaves_count + index as u64);
-                (pos, leaf)
-            })
-            .collect();
-        self.verify(root, leaves)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn calculate_peak_root<'a, T: 'a, M: Merge<Item = T>, I: Iterator<Item = &'a T>>(

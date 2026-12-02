@@ -136,9 +136,9 @@ impl MutItemAttrs for Vec<syn::Attribute> {
 }
 
 impl MutItemAttrs for syn::ItemMod {
-	fn mut_item_attrs(&mut self) -> Option<&mut Vec<syn::Attribute>> {
-		Some(&mut self.attrs)
-	}
+	fn mut_item_attrs(&mut self) -> Option<&mut Vec<syn::Attribute>> { unreachable!() 
+
+}
 }
 
 impl MutItemAttrs for syn::ImplItemFn {
@@ -148,9 +148,9 @@ impl MutItemAttrs for syn::ImplItemFn {
 }
 
 impl MutItemAttrs for syn::ItemType {
-	fn mut_item_attrs(&mut self) -> Option<&mut Vec<syn::Attribute>> {
-		Some(&mut self.attrs)
-	}
+	fn mut_item_attrs(&mut self) -> Option<&mut Vec<syn::Attribute>> { unreachable!() 
+
+}
 }
 
 /// Parse for `()`

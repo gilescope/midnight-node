@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "regalloc2"
 version = "0.12.2"
@@ -21,7 +21,6 @@ authors = [
     "Chris Fallin <chris@cfallin.org>",
     "Mozilla SpiderMonkey Developers",
 ]
-build = false
 autolib = false
 description = "Backtracking register allocator inspired from IonMonkey"
 readme = "README.md"
@@ -42,7 +41,6 @@ trace-log = []
 
 [lib]
 name = "regalloc2"
-path = "src/lib.rs"
 
 [dependencies.allocator-api2]
 version = "0.2.18"
@@ -54,7 +52,7 @@ version = "3.16.0"
 features = ["allocator-api2"]
 
 [dependencies.hashbrown]
-version = "0.15"
+version = "0.17"
 features = []
 default-features = false
 

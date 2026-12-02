@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "wasmtime-internal-cranelift"
 version = "36.0.19"
 authors = ["The Wasmtime Project Developers"]
-build = false
 autolib = false
 description = "INTERNAL: Integration between Cranelift and Wasmtime"
 documentation = "https://docs.rs/wasmtime-cranelift/"
@@ -58,7 +57,6 @@ wmemcheck = ["wasmtime-environ/wmemcheck"]
 
 [lib]
 name = "wasmtime_internal_cranelift"
-path = "src/lib.rs"
 
 [dependencies.anyhow]
 version = "1.0.93"

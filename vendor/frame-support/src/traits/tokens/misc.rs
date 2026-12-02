@@ -110,20 +110,20 @@ pub enum WithdrawConsequence<Balance> {
 impl<Balance: Zero> WithdrawConsequence<Balance> {
 	/// Convert the type into a `Result` with `DispatchError` as the error or the additional
 	/// `Balance` by which the account will be reduced.
-	pub fn into_result(self, keep_nonzero: bool) -> Result<Balance, DispatchError> {
-		use WithdrawConsequence::*;
-		match self {
-			BalanceLow => Err(TokenError::FundsUnavailable.into()),
-			WouldDie => Err(TokenError::OnlyProvider.into()),
-			UnknownAsset => Err(TokenError::UnknownAsset.into()),
-			Underflow => Err(ArithmeticError::Underflow.into()),
-			Overflow => Err(ArithmeticError::Overflow.into()),
-			Frozen => Err(TokenError::Frozen.into()),
-			ReducedToZero(_) if keep_nonzero => Err(TokenError::NotExpendable.into()),
-			ReducedToZero(result) => Ok(result),
-			Success => Ok(Zero::zero()),
-		}
-	}
+	pub fn into_result(self, keep_nonzero: bool) -> Result<Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// One of a number of consequences of withdrawing a fungible from an account.
@@ -151,17 +151,17 @@ pub enum DepositConsequence {
 
 impl DepositConsequence {
 	/// Convert the type into a `Result` with `TokenError` as the error.
-	pub fn into_result(self) -> Result<(), DispatchError> {
-		use DepositConsequence::*;
-		Err(match self {
-			BelowMinimum => TokenError::BelowMinimum.into(),
-			CannotCreate => TokenError::CannotCreate.into(),
-			UnknownAsset => TokenError::UnknownAsset.into(),
-			Overflow => ArithmeticError::Overflow.into(),
-			Blocked => TokenError::Blocked.into(),
-			Success => return Ok(()),
-		})
-	}
+	pub fn into_result(self) -> Result<(), DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Simple boolean for whether an account needs to be kept in existence.
@@ -225,11 +225,11 @@ impl WithdrawReasons {
 	/// 	);
 	/// # }
 	/// ```
-	pub fn except(one: WithdrawReasons) -> WithdrawReasons {
-		let mut flags = Self::all();
-		flags.toggle(one);
-		flags
-	}
+	pub fn except(one: WithdrawReasons) -> WithdrawReasons { unreachable!() 
+
+
+
+}
 }
 
 /// Simple amalgamation trait to collect together properties for an AssetId under one roof.
@@ -321,9 +321,9 @@ where
 	AssetBalance: Into<OutBalance>,
 {
 	type Error = ();
-	fn from_asset_balance(balance: AssetBalance, _: AssetId) -> Result<OutBalance, Self::Error> {
-		Ok(balance.into())
-	}
+	fn from_asset_balance(balance: AssetBalance, _: AssetId) -> Result<OutBalance, Self::Error> { unreachable!() 
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
 	fn ensure_successful(_: AssetId) {}
 }
@@ -333,9 +333,9 @@ where
 	InBalance: Into<AssetBalance>,
 {
 	type Error = ();
-	fn to_asset_balance(balance: InBalance, _: AssetId) -> Result<AssetBalance, Self::Error> {
-		Ok(balance.into())
-	}
+	fn to_asset_balance(balance: InBalance, _: AssetId) -> Result<AssetBalance, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Implements [`ConversionFromAssetBalance`] and [`ConversionToAssetBalance`], allowing for a 1:1
@@ -353,16 +353,16 @@ where
 	fn from_asset_balance(
 		balance: AssetBalance,
 		asset_id: AssetId,
-	) -> Result<OutBalance, Self::Error> {
-		if C::contains(&asset_id) {
-			return Ok(balance.into());
-		}
-		O::from_asset_balance(balance, asset_id)
-	}
+	) -> Result<OutBalance, Self::Error> { unreachable!() 
+
+
+
+
+}
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful(asset_id: AssetId) {
-		O::ensure_successful(asset_id)
-	}
+	fn ensure_successful(asset_id: AssetId) { unreachable!() 
+
+}
 }
 impl<InBalance, AssetId, AssetBalance, C, O>
 	ConversionToAssetBalance<InBalance, AssetId, AssetBalance> for UnityOrOuterConversion<C, O>
@@ -375,12 +375,12 @@ where
 	fn to_asset_balance(
 		balance: InBalance,
 		asset_id: AssetId,
-	) -> Result<AssetBalance, Self::Error> {
-		if C::contains(&asset_id) {
-			return Ok(balance.into());
-		}
-		O::to_asset_balance(balance, asset_id)
-	}
+	) -> Result<AssetBalance, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Provides asset trusted-reserves identifiers for an asset.
@@ -388,9 +388,9 @@ pub trait ProvideAssetReserves<A, R> {
 	fn reserves(id: &A) -> Vec<R>;
 }
 impl<A, R> ProvideAssetReserves<A, R> for () {
-	fn reserves(_id: &A) -> Vec<R> {
-		vec![]
-	}
+	fn reserves(_id: &A) -> Vec<R> { unreachable!() 
+
+}
 }
 
 /// Trait to handle NFT locking mechanism to ensure interactions with the asset can be implemented
@@ -404,9 +404,9 @@ impl<CollectionId, ItemId> Locker<CollectionId, ItemId> for () {
 	// Default will be false if not implemented downstream.
 	// Note: The logic check in this function must be constant time and consistent for benchmarks
 	// to work.
-	fn is_locked(_collection: CollectionId, _item: ItemId) -> bool {
-		false
-	}
+	fn is_locked(_collection: CollectionId, _item: ItemId) -> bool { unreachable!() 
+
+}
 }
 
 /// Retrieve the salary for a member of a particular rank.
@@ -419,9 +419,9 @@ pub trait GetSalary<Rank, AccountId, Balance> {
 /// Adapter for a rank-to-salary `Convert` implementation into a `GetSalary` implementation.
 pub struct ConvertRank<C>(core::marker::PhantomData<C>);
 impl<A, R, B, C: Convert<R, B>> GetSalary<R, A, B> for ConvertRank<C> {
-	fn get_salary(rank: R, _: &A) -> B {
-		C::convert(rank)
-	}
+	fn get_salary(rank: R, _: &A) -> B { unreachable!() 
+
+}
 }
 
 /// An identifier and balance.

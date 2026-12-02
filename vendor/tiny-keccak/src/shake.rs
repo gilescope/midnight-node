@@ -21,9 +21,9 @@ impl Shake {
     /// Creates  new [`Shake`] hasher with a security level of 128 bits.
     ///
     /// [`Shake`]: struct.Shake.html
-    pub fn v128() -> Shake {
-        Shake::new(128)
-    }
+    pub fn v128() -> Shake { unreachable!() 
+
+}
 
     /// Creates  new [`Shake`] hasher with a security level of 256 bits.
     ///
@@ -44,9 +44,9 @@ impl Hasher for Shake {
         self.state.update(input);
     }
 
-    fn finalize(self, output: &mut [u8]) {
-        self.state.finalize(output);
-    }
+    fn finalize(self, output: &mut [u8]) { unreachable!() 
+
+}
 }
 
 impl Xof for Shake {

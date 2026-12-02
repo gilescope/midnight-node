@@ -38,117 +38,117 @@ pub fn assign_incircuit(
     layouter: &mut impl Layouter<F>,
     t: &IrType,
     values: &[Value<IrValue>],
-) -> Result<Vec<CircuitValue>, Error> {
-    fn convert_values<T: TryFrom<IrValue>>(
-        values: &[Value<IrValue>],
-    ) -> Result<Vec<Value<T>>, Error>
-    where
-        T::Error: std::fmt::Display,
-    {
-        values
-            .iter()
-            .map(|v| {
-                v.as_ref().map_with_result(|x| {
-                    x.clone()
-                        .try_into()
-                        .map_err(|e| Error::Synthesis(format!("{}", e)))
-                })
-            })
-            .collect()
-    }
+) -> Result<Vec<CircuitValue>, Error> { unreachable!() 
 
-    match t {
-        IrType::Native => {
-            let fr_values = convert_values::<Fr>(values)?;
-            let field_values: Vec<Value<_>> =
-                fr_values.into_iter().map(|v| v.map(|fr| fr.0)).collect();
-            std_lib
-                .assign_many(layouter, &field_values)
-                .map(|xs| xs.into_iter().map(CircuitValue::Native).collect())
-        }
 
-        IrType::Bool => std_lib
-            .assign_many(layouter, &convert_values::<bool>(values)?)
-            .map(|bs| bs.into_iter().map(CircuitValue::Bool).collect()),
 
-        IrType::Byte => std_lib
-            .assign_many(layouter, &convert_values::<u8>(values)?)
-            .map(|bs| bs.into_iter().map(CircuitValue::Byte).collect()),
 
-        IrType::Bytes(n) => {
-            let n = *n as usize;
-            let mut byte_strings = vec![];
-            for value in convert_values::<Vec<u8>>(values)? {
-                // `transpose_vec` yields the `n` per-byte values, asserting the
-                // (known) witness is exactly `n` bytes long.
-                let assigned = std_lib.assign_many(layouter, &value.transpose_vec(n))?;
-                byte_strings.push(CircuitValue::Bytes(assigned));
-            }
-            Ok(byte_strings)
-        }
 
-        IrType::JubjubPoint => std_lib
-            .jubjub()
-            .assign_many(layouter, &convert_values::<JubjubSubgroup>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::JubjubPoint).collect()),
 
-        IrType::JubjubScalar => std_lib
-            .jubjub()
-            .assign_many(layouter, &convert_values::<JubjubFr>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::JubjubScalar).collect()),
 
-        IrType::Secp256k1Point => std_lib
-            .secp256k1()
-            .assign_many(layouter, &convert_values::<k256::K256>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::Secp256k1Point).collect()),
 
-        IrType::Secp256k1Base => std_lib
-            .secp256k1()
-            .base_field_chip()
-            .assign_many(layouter, &convert_values::<k256::Fp>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::Secp256k1Base).collect()),
 
-        IrType::Secp256k1Scalar => std_lib
-            .secp256k1()
-            .scalar_field_chip()
-            .assign_many(layouter, &convert_values::<k256::Fq>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::Secp256k1Scalar).collect()),
 
-        IrType::Secp256r1Point => std_lib
-            .p256()
-            .assign_many(layouter, &convert_values::<p256::P256>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::Secp256r1Point).collect()),
 
-        IrType::Secp256r1Base => std_lib
-            .p256()
-            .base_field_chip()
-            .assign_many(layouter, &convert_values::<p256::Fp>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::Secp256r1Base).collect()),
 
-        IrType::Secp256r1Scalar => std_lib
-            .p256()
-            .scalar_field_chip()
-            .assign_many(layouter, &convert_values::<p256::Fq>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::Secp256r1Scalar).collect()),
 
-        IrType::Curve25519Point => std_lib
-            .curve25519()
-            .assign_many(
-                layouter,
-                &convert_values::<curve25519::Curve25519Subgroup>(values)?,
-            )
-            .map(|xs| xs.into_iter().map(CircuitValue::Curve25519Point).collect()),
 
-        IrType::Curve25519Base => std_lib
-            .curve25519()
-            .base_field_chip()
-            .assign_many(layouter, &convert_values::<curve25519::Fp>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::Curve25519Base).collect()),
 
-        IrType::Curve25519Scalar => std_lib
-            .curve25519()
-            .scalar_field_chip()
-            .assign_many(layouter, &convert_values::<curve25519::Scalar>(values)?)
-            .map(|xs| xs.into_iter().map(CircuitValue::Curve25519Scalar).collect()),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

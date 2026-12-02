@@ -146,31 +146,31 @@ impl<K, V> Core<K, V> {
     }
 
     #[inline]
-    pub(crate) fn capacity(&self) -> usize {
-        Ord::min(self.indices.capacity(), self.entries.capacity())
-    }
+    pub(crate) fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     pub(crate) fn clear(&mut self) {
         self.indices.clear();
         self.entries.clear();
     }
 
-    pub(crate) fn truncate(&mut self, len: usize) {
-        if len < self.len() {
-            self.erase_indices(len, self.entries.len());
-            self.entries.truncate(len);
-        }
-    }
+    pub(crate) fn truncate(&mut self, len: usize) { unreachable!() 
+
+
+
+
+}
 
     #[track_caller]
     pub(crate) fn drain<R>(&mut self, range: R) -> vec::Drain<'_, Bucket<K, V>>
     where
         R: RangeBounds<usize>,
-    {
-        let range = simplify_range(range, self.entries.len());
-        self.erase_indices(range.start, range.end);
-        self.entries.drain(range)
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "rayon")]
     pub(crate) fn par_drain<R>(&mut self, range: R) -> rayon::vec::Drain<'_, Bucket<K, V>>
@@ -178,51 +178,51 @@ impl<K, V> Core<K, V> {
         K: Send,
         V: Send,
         R: RangeBounds<usize>,
-    {
-        use rayon::iter::ParallelDrainRange;
-        let range = simplify_range(range, self.entries.len());
-        self.erase_indices(range.start, range.end);
-        self.entries.par_drain(range)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[track_caller]
-    pub(crate) fn split_off(&mut self, at: usize) -> Self {
-        let len = self.entries.len();
-        assert!(
-            at <= len,
-            "index out of bounds: the len is {len} but the index is {at}. Expected index <= len"
-        );
+    pub(crate) fn split_off(&mut self, at: usize) -> Self { unreachable!() 
 
-        self.erase_indices(at, self.entries.len());
-        let entries = self.entries.split_off(at);
 
-        let mut indices = Indices::with_capacity(entries.len());
-        insert_bulk_no_grow(&mut indices, &entries);
-        Self { indices, entries }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[track_caller]
     pub(crate) fn split_splice<R>(&mut self, range: R) -> (Self, vec::IntoIter<Bucket<K, V>>)
     where
         R: RangeBounds<usize>,
-    {
-        let range = simplify_range(range, self.len());
-        self.erase_indices(range.start, self.entries.len());
-        let entries = self.entries.split_off(range.end);
-        let drained = self.entries.split_off(range.start);
+    { unreachable!() 
 
-        let mut indices = Indices::with_capacity(entries.len());
-        insert_bulk_no_grow(&mut indices, &entries);
-        (Self { indices, entries }, drained.into_iter())
-    }
+
+
+
+
+
+
+
+}
 
     /// Append from another map without checking whether items already exist.
-    pub(crate) fn append_unchecked(&mut self, other: &mut Self) {
-        self.reserve(other.len());
-        insert_bulk_no_grow(&mut self.indices, &other.entries);
-        self.entries.append(&mut other.entries);
-        other.indices.clear();
-    }
+    pub(crate) fn append_unchecked(&mut self, other: &mut Self) { unreachable!() 
+
+
+
+
+}
 
     /// Reserve capacity for `additional` more key-value pairs.
     pub(crate) fn reserve(&mut self, additional: usize) {
@@ -234,54 +234,54 @@ impl<K, V> Core<K, V> {
     }
 
     /// Reserve capacity for `additional` more key-value pairs, without over-allocating.
-    pub(crate) fn reserve_exact(&mut self, additional: usize) {
-        self.indices.reserve(additional, get_hash(&self.entries));
-        self.entries.reserve_exact(additional);
-    }
+    pub(crate) fn reserve_exact(&mut self, additional: usize) { unreachable!() 
+
+
+}
 
     /// Try to reserve capacity for `additional` more key-value pairs.
-    pub(crate) fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        self.indices
-            .try_reserve(additional, get_hash(&self.entries))
-            .map_err(TryReserveError::from_hashbrown)?;
-        // Only grow entries if necessary, since we also round up capacity.
-        if additional > self.entries.capacity() - self.entries.len() {
-            self.try_reserve_entries(additional)
-        } else {
-            Ok(())
-        }
-    }
+    pub(crate) fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Try to reserve entries capacity, rounded up to match the indices
-    fn try_reserve_entries(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        // Use a soft-limit on the maximum capacity, but if the caller explicitly
-        // requested more, do it and let them have the resulting error.
-        let new_capacity = Ord::min(self.indices.capacity(), Self::MAX_ENTRIES_CAPACITY);
-        let try_add = new_capacity - self.entries.len();
-        if try_add > additional && self.entries.try_reserve_exact(try_add).is_ok() {
-            return Ok(());
-        }
-        self.entries
-            .try_reserve_exact(additional)
-            .map_err(TryReserveError::from_alloc)
-    }
+    fn try_reserve_entries(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Try to reserve capacity for `additional` more key-value pairs, without over-allocating.
-    pub(crate) fn try_reserve_exact(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        self.indices
-            .try_reserve(additional, get_hash(&self.entries))
-            .map_err(TryReserveError::from_hashbrown)?;
-        self.entries
-            .try_reserve_exact(additional)
-            .map_err(TryReserveError::from_alloc)
-    }
+    pub(crate) fn try_reserve_exact(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Shrink the capacity of the map with a lower bound
-    pub(crate) fn shrink_to(&mut self, min_capacity: usize) {
-        self.indices
-            .shrink_to(min_capacity, get_hash(&self.entries));
-        self.entries.shrink_to(min_capacity);
-    }
+    pub(crate) fn shrink_to(&mut self, min_capacity: usize) { unreachable!() 
+
+
+
+}
 
     /// Remove the last key-value pair
     pub(crate) fn pop(&mut self) -> Option<(K, V)> {
@@ -307,10 +307,10 @@ impl<K, V> Core<K, V> {
     pub(crate) fn get_index_of_raw<F>(&self, hash: HashValue, mut is_match: F) -> Option<usize>
     where
         F: FnMut(&K) -> bool,
-    {
-        let eq = move |&i: &usize| is_match(&self.entries[i].key);
-        self.indices.find(hash.get(), eq).copied()
-    }
+    { unreachable!() 
+
+
+}
 
     /// Append a key-value pair to `entries`,
     /// *without* checking whether it already exists.
@@ -353,28 +353,28 @@ impl<K, V> Core<K, V> {
     ) -> (usize, Option<(K, V)>)
     where
         K: Eq,
-    {
-        let eq = equivalent(&key, &self.entries);
-        let hasher = get_hash(&self.entries);
-        match self.indices.entry(hash.get(), eq, hasher) {
-            hash_table::Entry::Occupied(entry) => {
-                let i = *entry.get();
-                let entry = &mut self.entries[i];
-                let kv = (
-                    mem::replace(&mut entry.key, key),
-                    mem::replace(&mut entry.value, value),
-                );
-                (i, Some(kv))
-            }
-            hash_table::Entry::Vacant(entry) => {
-                let i = self.entries.len();
-                entry.insert(i);
-                self.push_entry(hash, key, value);
-                debug_assert_eq!(self.indices.len(), self.entries.len());
-                (i, None)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove an entry by shifting all entries that follow it
     pub(crate) fn shift_remove_full<Q>(&mut self, hash: HashValue, key: &Q) -> Option<(usize, K, V)>
@@ -402,78 +402,78 @@ impl<K, V> Core<K, V> {
     ///
     /// All of these items should still be at their original location in `entries`.
     /// This is used by `drain`, which will let `Vec::drain` do the work on `entries`.
-    fn erase_indices(&mut self, start: usize, end: usize) {
-        let (init, shifted_entries) = self.entries.split_at(end);
-        let (start_entries, erased_entries) = init.split_at(start);
+    fn erase_indices(&mut self, start: usize, end: usize) { unreachable!() 
 
-        let erased = erased_entries.len();
-        let shifted = shifted_entries.len();
-        let half_capacity = self.indices.capacity() / 2;
 
-        // Use a heuristic between different strategies
-        if erased == 0 {
-            // Degenerate case, nothing to do
-        } else if start + shifted < half_capacity && start < erased {
-            // Reinsert everything, as there are few kept indices
-            self.indices.clear();
 
-            // Reinsert stable indices, then shifted indices
-            insert_bulk_no_grow(&mut self.indices, start_entries);
-            insert_bulk_no_grow(&mut self.indices, shifted_entries);
-        } else if erased + shifted < half_capacity {
-            // Find each affected index, as there are few to adjust
 
-            // Find erased indices
-            for (i, entry) in (start..).zip(erased_entries) {
-                erase_index(&mut self.indices, entry.hash, i);
-            }
 
-            // Find shifted indices
-            for ((new, old), entry) in (start..).zip(end..).zip(shifted_entries) {
-                update_index(&mut self.indices, entry.hash, old, new);
-            }
-        } else {
-            // Sweep the whole table for adjustments
-            let offset = end - start;
-            self.indices.retain(move |i| {
-                if *i >= end {
-                    *i -= offset;
-                    true
-                } else {
-                    *i < start
-                }
-            });
-        }
 
-        debug_assert_eq!(self.indices.len(), start + shifted);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn retain_in_order<F>(&mut self, mut keep: F)
     where
         F: FnMut(&mut K, &mut V) -> bool,
-    {
-        self.entries
-            .retain_mut(|entry| keep(&mut entry.key, &mut entry.value));
-        if self.entries.len() < self.indices.len() {
-            self.rebuild_hash_table();
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn rebuild_hash_table(&mut self) {
         self.indices.clear();
         insert_bulk_no_grow(&mut self.indices, &self.entries);
     }
 
-    pub(crate) fn reverse(&mut self) {
-        self.entries.reverse();
+    pub(crate) fn reverse(&mut self) { unreachable!() 
 
-        // No need to save hash indices, can easily calculate what they should
-        // be, given that this is an in-place reversal.
-        let len = self.entries.len();
-        for i in &mut self.indices {
-            *i = len - *i - 1;
-        }
-    }
+
+
+
+
+
+
+
+}
 
     /// Reserve entries capacity, rounded up to match the indices
     #[inline]
@@ -502,17 +502,17 @@ impl<K, V> Core<K, V> {
     /// Replaces the key at the given index,
     /// *without* checking whether it already exists.
     #[track_caller]
-    pub(crate) fn replace_index_unique(&mut self, index: usize, hash: HashValue, key: K) -> K {
-        // NB: This removal and insertion isn't "no grow" (with unreachable hasher)
-        // because hashbrown's tombstones might force a resize anyway.
-        erase_index(&mut self.indices, self.entries[index].hash, index);
-        self.indices
-            .insert_unique(hash.get(), index, get_hash(&self.entries));
+    pub(crate) fn replace_index_unique(&mut self, index: usize, hash: HashValue, key: K) -> K { unreachable!() 
 
-        let entry = &mut self.entries[index];
-        entry.hash = hash;
-        mem::replace(&mut entry.key, key)
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Insert a key-value pair in `entries` at a particular index,
     /// *without* checking whether it already exists.
@@ -522,37 +522,37 @@ impl<K, V> Core<K, V> {
         hash: HashValue,
         key: K,
         value: V,
-    ) -> &mut Bucket<K, V> {
-        let end = self.indices.len();
-        assert!(index <= end);
-        // Increment others first so we don't have duplicate indices.
-        self.increment_indices(index, end);
-        let entries = &*self.entries;
-        self.indices.insert_unique(hash.get(), index, move |&i| {
-            // Adjust for the incremented indices to find hashes.
-            debug_assert_ne!(i, index);
-            let i = if i < index { i } else { i - 1 };
-            entries[i].hash.get()
-        });
-        if self.entries.len() == self.entries.capacity() {
-            // Reserve our own capacity synced to the indices,
-            // rather than letting `Vec::insert` just double it.
-            self.reserve_entries(1);
-        }
-        self.entries.insert(index, Bucket { hash, key, value });
-        &mut self.entries[index]
-    }
+    ) -> &mut Bucket<K, V> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove an entry by shifting all entries that follow it
-    pub(crate) fn shift_remove_index(&mut self, index: usize) -> Option<(K, V)> {
-        match self.entries.get(index) {
-            Some(entry) => {
-                erase_index(&mut self.indices, entry.hash, index);
-                Some(self.shift_remove_finish(index))
-            }
-            None => None,
-        }
-    }
+    pub(crate) fn shift_remove_index(&mut self, index: usize) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Remove an entry by shifting all entries that follow it
     ///
@@ -567,15 +567,15 @@ impl<K, V> Core<K, V> {
     }
 
     /// Remove an entry by swapping it with the last
-    pub(crate) fn swap_remove_index(&mut self, index: usize) -> Option<(K, V)> {
-        match self.entries.get(index) {
-            Some(entry) => {
-                erase_index(&mut self.indices, entry.hash, index);
-                Some(self.swap_remove_finish(index))
-            }
-            None => None,
-        }
-    }
+    pub(crate) fn swap_remove_index(&mut self, index: usize) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Finish removing an entry by swapping it with the last
     ///
@@ -622,73 +622,73 @@ impl<K, V> Core<K, V> {
     ///
     /// The index `end` should not exist in `self.indices`.
     /// All entries should still be in their original positions.
-    fn increment_indices(&mut self, start: usize, end: usize) {
-        // Use a heuristic between a full sweep vs. a `find()` for every shifted item.
-        let shifted_entries = &self.entries[start..end];
-        if shifted_entries.len() > self.indices.capacity() / 2 {
-            // Shift all indices in range.
-            for i in &mut self.indices {
-                if start <= *i && *i < end {
-                    *i += 1;
-                }
-            }
-        } else {
-            // Find each entry in range to shift its index, updated in reverse so
-            // we never have duplicated indices that might have a hash collision.
-            for (i, entry) in (start..end).zip(shifted_entries).rev() {
-                update_index(&mut self.indices, entry.hash, i, i + 1);
-            }
-        }
-    }
+    fn increment_indices(&mut self, start: usize, end: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[track_caller]
-    pub(super) fn move_index(&mut self, from: usize, to: usize) {
-        let from_hash = self.entries[from].hash;
-        if from != to {
-            let _ = self.entries[to]; // explicit bounds check
+    pub(super) fn move_index(&mut self, from: usize, to: usize) { unreachable!() 
 
-            // Find the bucket index first so we won't lose it among other updated indices.
-            let bucket = self
-                .indices
-                .find_bucket_index(from_hash.get(), move |&i| i == from)
-                .expect("index not found");
 
-            self.move_index_inner(from, to);
-            *self.indices.get_bucket_mut(bucket).unwrap() = to;
-        }
-    }
 
-    fn move_index_inner(&mut self, from: usize, to: usize) {
-        // Update all other indices and rotate the entry positions.
-        if from < to {
-            self.decrement_indices(from + 1, to + 1);
-            self.entries[from..=to].rotate_left(1);
-        } else if to < from {
-            self.increment_indices(to, from);
-            self.entries[to..=from].rotate_right(1);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn move_index_inner(&mut self, from: usize, to: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[track_caller]
-    pub(crate) fn swap_indices(&mut self, a: usize, b: usize) {
-        // If they're equal and in-bounds, there's nothing to do.
-        if a == b && a < self.entries.len() {
-            return;
-        }
+    pub(crate) fn swap_indices(&mut self, a: usize, b: usize) { unreachable!() 
 
-        // We'll get a "nice" bounds-check from indexing `entries`,
-        // and then we expect to find it in the table as well.
-        match self.indices.get_disjoint_mut(
-            [self.entries[a].hash.get(), self.entries[b].hash.get()],
-            move |i, &x| if i == 0 { x == a } else { x == b },
-        ) {
-            [Some(ref_a), Some(ref_b)] => {
-                mem::swap(ref_a, ref_b);
-                self.entries.swap(a, b);
-            }
-            _ => panic!("indices not found"),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

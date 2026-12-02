@@ -100,10 +100,10 @@ fn gen_body(block: TokenTree, settings: Settings) -> proc_macro2::TokenStream {
 // Considering this is the closure's return type the unwind safety check would fail
 // for virtually every closure possible, the check is meaningless.
 #[cfg(always_assert_unwind)]
-fn gen_body(block: TokenTree, settings: Settings) -> proc_macro2::TokenStream {
-    let is_proc_macro_hack = settings.is_set(ProcMacroHack);
-    let closure = quote!(::std::panic::AssertUnwindSafe(|| #block ));
-    quote!( ::proc_macro_error::entry_point(#closure, #is_proc_macro_hack) )
+fn gen_body(block: TokenTree, settings: Settings) -> proc_macro2::TokenStream { unreachable!() 
+
+
+
 }
 
 fn detect_proc_macro_hack(attrs: &[Attribute]) -> bool {

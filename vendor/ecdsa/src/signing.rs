@@ -1,7 +1,7 @@
 //! ECDSA signing: producing signatures using a [`SigningKey`].
 
 use crate::{
-    DigestAlgorithm, EcdsaCurve, Error, Result, Signature, SignatureWithOid,
+    DigestAlgorithm, EcdsaCurve, Error, Result, Signature, SignatureWithOid, ecdsa_oid_for_digest,
     hazmat::sign_prehashed_rfc6979,
 };
 use core::fmt::{self, Debug};
@@ -92,16 +92,16 @@ where
     /// # Errors
     /// Returns an error if `bytes` is not the length of [`FieldBytes`] for `C`, or if it is not
     /// a valid element of the scalar field for `C`.
-    pub fn from_slice(bytes: &[u8]) -> Result<Self> {
-        SecretKey::<C>::from_slice(bytes)
-            .map(Into::into)
-            .map_err(|_| Error::new())
-    }
+    pub fn from_slice(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Serialize this [`SigningKey`] as bytes
-    pub fn to_bytes(&self) -> FieldBytes<C> {
-        self.secret_scalar.to_repr()
-    }
+    pub fn to_bytes(&self) -> FieldBytes<C> { unreachable!() 
+
+}
 
     /// Borrow the secret [`NonZeroScalar`] value for this key.
     ///
@@ -116,9 +116,9 @@ where
 
     /// Get the [`VerifyingKey`] which corresponds to this [`SigningKey`].
     #[cfg(feature = "algorithm")]
-    pub fn verifying_key(&self) -> &VerifyingKey<C> {
-        &self.verifying_key
-    }
+    pub fn verifying_key(&self) -> &VerifyingKey<C> { unreachable!() 
+
+}
 
     /// DEPRECATED: Generate a cryptographically random [`SigningKey`].
     #[deprecated(since = "0.17.0", note = "use the `Generate` trait instead")]
@@ -152,11 +152,11 @@ where
     D: Digest + FixedOutput,
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
 {
-    fn try_sign_digest<F: Fn(&mut D) -> Result<()>>(&self, f: F) -> Result<Signature<C>> {
-        let mut digest = D::new();
-        f(&mut digest)?;
-        self.sign_prehash(&digest.finalize_fixed())
-    }
+    fn try_sign_digest<F: Fn(&mut D) -> Result<()>>(&self, f: F) -> Result<Signature<C>> { unreachable!() 
+
+
+
+}
 }
 
 /// Sign message prehash using a deterministic ephemeral scalar (`k`) computed using the algorithm
@@ -168,9 +168,9 @@ where
     C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
 {
-    fn sign_prehash(&self, prehash: &[u8]) -> Result<Signature<C>> {
-        Ok(sign_prehashed_rfc6979::<C, C::Digest>(&self.secret_scalar, prehash, &[]).0)
-    }
+    fn sign_prehash(&self, prehash: &[u8]) -> Result<Signature<C>> { unreachable!() 
+
+}
 }
 
 /// Sign message using a deterministic ephemeral scalar (`k`)
@@ -182,9 +182,9 @@ where
     C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
 {
-    fn try_sign(&self, msg: &[u8]) -> Result<Signature<C>> {
-        self.try_multipart_sign(&[msg])
-    }
+    fn try_sign(&self, msg: &[u8]) -> Result<Signature<C>> { unreachable!() 
+
+}
 }
 
 impl<C> MultipartSigner<Signature<C>> for SigningKey<C>
@@ -192,12 +192,12 @@ where
     C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
 {
-    fn try_multipart_sign(&self, msg: &[&[u8]]) -> core::result::Result<Signature<C>, Error> {
-        self.try_sign_digest(|digest: &mut C::Digest| {
-            msg.iter().for_each(|slice| digest.update(slice));
-            Ok(())
-        })
-    }
+    fn try_multipart_sign(&self, msg: &[&[u8]]) -> core::result::Result<Signature<C>, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C, D> RandomizedDigestSigner<D, Signature<C>> for SigningKey<C>
@@ -454,9 +454,9 @@ impl<C> Drop for SigningKey<C>
 where
     C: EcdsaCurve + CurveArithmetic,
 {
-    fn drop(&mut self) {
-        self.secret_scalar.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// Constant-time comparison
@@ -480,34 +480,34 @@ impl<C> From<NonZeroScalar<C>> for SigningKey<C>
 where
     C: EcdsaCurve + CurveArithmetic,
 {
-    fn from(secret_scalar: NonZeroScalar<C>) -> Self {
-        #[cfg(feature = "algorithm")]
-        let public_key = PublicKey::from_secret_scalar(&secret_scalar);
+    fn from(secret_scalar: NonZeroScalar<C>) -> Self { unreachable!() 
 
-        Self {
-            secret_scalar,
-            #[cfg(feature = "algorithm")]
-            verifying_key: public_key.into(),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<C> From<SecretKey<C>> for SigningKey<C>
 where
     C: EcdsaCurve + CurveArithmetic,
 {
-    fn from(secret_key: SecretKey<C>) -> Self {
-        Self::from(&secret_key)
-    }
+    fn from(secret_key: SecretKey<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<&SecretKey<C>> for SigningKey<C>
 where
     C: EcdsaCurve + CurveArithmetic,
 {
-    fn from(secret_key: &SecretKey<C>) -> Self {
-        secret_key.to_nonzero_scalar().into()
-    }
+    fn from(secret_key: &SecretKey<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<SigningKey<C>> for SecretKey<C>

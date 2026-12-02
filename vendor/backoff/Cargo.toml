@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "backoff"
 version = "0.4.0"
@@ -83,3 +83,6 @@ tokio = ["futures", "tokio_1"]
 wasm-bindgen = ["instant/wasm-bindgen", "getrandom/js"]
 [badges.travis-ci]
 repository = "ihrwein/backoff"
+
+[lib]
+path = "src/lib.rs"

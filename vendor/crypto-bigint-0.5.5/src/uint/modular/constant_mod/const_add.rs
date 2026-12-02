@@ -22,9 +22,9 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Add<&Residue<MOD, LIMBS>>
     for &Residue<MOD, LIMBS>
 {
     type Output = Residue<MOD, LIMBS>;
-    fn add(self, rhs: &Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> {
-        self.add(rhs)
-    }
+    fn add(self, rhs: &Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Add<Residue<MOD, LIMBS>>
@@ -32,9 +32,9 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Add<Residue<MOD, LIMBS>>
 {
     type Output = Residue<MOD, LIMBS>;
     #[allow(clippy::op_ref)]
-    fn add(self, rhs: Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> {
-        self + &rhs
-    }
+    fn add(self, rhs: Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Add<&Residue<MOD, LIMBS>>
@@ -42,30 +42,30 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Add<&Residue<MOD, LIMBS>>
 {
     type Output = Residue<MOD, LIMBS>;
     #[allow(clippy::op_ref)]
-    fn add(self, rhs: &Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> {
-        &self + rhs
-    }
+    fn add(self, rhs: &Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Add<Residue<MOD, LIMBS>>
     for Residue<MOD, LIMBS>
 {
     type Output = Residue<MOD, LIMBS>;
-    fn add(self, rhs: Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> {
-        &self + &rhs
-    }
+    fn add(self, rhs: Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> AddAssign<&Self> for Residue<MOD, LIMBS> {
-    fn add_assign(&mut self, rhs: &Self) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: &Self) { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> AddAssign<Self> for Residue<MOD, LIMBS> {
-    fn add_assign(&mut self, rhs: Self) {
-        *self += &rhs;
-    }
+    fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -68,54 +68,54 @@ type Account<V, T: Config> = StorageMap<
 >;
 
 /// Migrate from unique `u8` reference counting to triple `u32` reference counting.
-pub fn migrate_from_single_u8_to_triple_ref_count<V: V2ToV3, T: Config>() -> Weight {
-	let mut translated: usize = 0;
-	<Account<V, T>>::translate::<(V::Nonce, u8, V::AccountData), _>(|_key, (nonce, rc, data)| {
-		translated += 1;
-		Some(AccountInfo { nonce, consumers: rc as RefCount, providers: 1, sufficients: 0, data })
-	});
-	log::info!(
-		target: LOG_TARGET,
-		"Applied migration from single u8 to triple reference counting to {:?} elements.",
-		translated
-	);
-	<UpgradedToU32RefCount<T>>::put(true);
-	<UpgradedToTripleRefCount<T>>::put(true);
-	Weight::MAX
+pub fn migrate_from_single_u8_to_triple_ref_count<V: V2ToV3, T: Config>() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Migrate from unique `u32` reference counting to triple `u32` reference counting.
-pub fn migrate_from_single_to_triple_ref_count<V: V2ToV3, T: Config>() -> Weight {
-	let mut translated: usize = 0;
-	<Account<V, T>>::translate::<(V::Nonce, RefCount, V::AccountData), _>(
-		|_key, (nonce, consumers, data)| {
-			translated += 1;
-			Some(AccountInfo { nonce, consumers, providers: 1, sufficients: 0, data })
-		},
-	);
-	log::info!(
-		target: LOG_TARGET,
-		"Applied migration from single to triple reference counting to {:?} elements.",
-		translated
-	);
-	<UpgradedToTripleRefCount<T>>::put(true);
-	Weight::MAX
+pub fn migrate_from_single_to_triple_ref_count<V: V2ToV3, T: Config>() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Migrate from dual `u32` reference counting to triple `u32` reference counting.
-pub fn migrate_from_dual_to_triple_ref_count<V: V2ToV3, T: Config>() -> Weight {
-	let mut translated: usize = 0;
-	<Account<V, T>>::translate::<(V::Nonce, RefCount, RefCount, V::AccountData), _>(
-		|_key, (nonce, consumers, providers, data)| {
-			translated += 1;
-			Some(AccountInfo { nonce, consumers, providers, sufficients: 0, data })
-		},
-	);
-	log::info!(
-		target: LOG_TARGET,
-		"Applied migration from dual to triple reference counting to {:?} elements.",
-		translated
-	);
-	<UpgradedToTripleRefCount<T>>::put(true);
-	Weight::MAX
+pub fn migrate_from_dual_to_triple_ref_count<V: V2ToV3, T: Config>() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

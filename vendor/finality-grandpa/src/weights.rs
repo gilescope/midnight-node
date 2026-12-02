@@ -58,15 +58,15 @@ impl Sub for VoteWeight {
 impl Sub<VoterWeight> for VoteWeight {
 	type Output = Self;
 
-	fn sub(self, rhs: VoterWeight) -> Self {
-		self - VoteWeight(rhs.get())
-	}
+	fn sub(self, rhs: VoterWeight) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq<VoterWeight> for VoteWeight {
-	fn eq(&self, other: &VoterWeight) -> bool {
-		self.0 == other.get()
-	}
+	fn eq(&self, other: &VoterWeight) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<VoterWeight> for VoteWeight {
@@ -76,9 +76,9 @@ impl PartialOrd<VoterWeight> for VoteWeight {
 }
 
 impl From<u64> for VoteWeight {
-	fn from(weight: u64) -> Self {
-		VoteWeight(weight)
-	}
+	fn from(weight: u64) -> Self { unreachable!() 
+
+}
 }
 
 /// The (non-zero) weight of one or more voters.
@@ -123,7 +123,7 @@ impl Sub<VoterWeight> for VoterWeight {
 impl std::convert::TryFrom<u64> for VoterWeight {
 	type Error = &'static str;
 
-	fn try_from(weight: u64) -> Result<Self, Self::Error> {
-		VoterWeight::new(weight).ok_or("VoterWeight only takes non-zero values.")
-	}
+	fn try_from(weight: u64) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }

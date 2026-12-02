@@ -62,9 +62,9 @@ impl<T: IsTerminal + ?Sized> IsTerminal for Box<T> {
 
 impl IsTerminal for std::io::Stdout {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        is_terminal_polyfill::IsTerminal::is_terminal(self)
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl IsTerminal for std::io::StdoutLock<'_> {
@@ -76,9 +76,9 @@ impl IsTerminal for std::io::StdoutLock<'_> {
 
 impl IsTerminal for std::io::Stderr {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        is_terminal_polyfill::IsTerminal::is_terminal(self)
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl IsTerminal for std::io::StderrLock<'_> {
@@ -111,9 +111,9 @@ impl IsTerminal for dyn std::io::Write + Send + Sync {
 
 impl IsTerminal for Vec<u8> {
     #[inline]
-    fn is_terminal(&self) -> bool {
-        false
-    }
+    fn is_terminal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl IsTerminal for std::fs::File {
@@ -188,9 +188,9 @@ impl AsLockedWrite for std::io::Stderr {
     type Write<'w> = std::io::StderrLock<'w>;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        self.lock()
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 impl AsLockedWrite for std::io::StderrLock<'static> {
@@ -233,9 +233,9 @@ impl AsLockedWrite for Vec<u8> {
     type Write<'w> = &'w mut Self;
 
     #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> {
-        self
-    }
+    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
+
+}
 }
 
 impl AsLockedWrite for std::fs::File {

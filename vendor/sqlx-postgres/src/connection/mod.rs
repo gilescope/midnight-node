@@ -131,12 +131,12 @@ impl PgConnection {
         Ok(())
     }
 
-    pub(crate) fn in_transaction(&self) -> bool {
-        match self.inner.transaction_status {
-            TransactionStatus::Transaction => true,
-            TransactionStatus::Error | TransactionStatus::Idle => false,
-        }
-    }
+    pub(crate) fn in_transaction(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl Debug for PgConnection {
@@ -188,9 +188,9 @@ impl Connection for PgConnection {
     fn begin(&mut self) -> BoxFuture<'_, Result<Transaction<'_, Self::Database>, Error>>
     where
         Self: Sized,
-    {
-        Transaction::begin(self, None)
-    }
+    { unreachable!() 
+
+}
 
     fn begin_with(
         &mut self,

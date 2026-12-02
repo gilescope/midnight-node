@@ -811,9 +811,9 @@ pub trait TypedValueParser: Clone + Send + Sync + 'static {
     where
         T: Send + Sync + Clone,
         F: Fn(Self::Value) -> T + Clone,
-    {
-        MapValueParser::new(self, func)
-    }
+    { unreachable!() 
+
+}
 
     /// Adapt a `TypedValueParser` from one value to another
     ///
@@ -996,9 +996,9 @@ pub struct PathBufValueParser {}
 
 impl PathBufValueParser {
     /// Implementation for [`ValueParser::path_buf`]
-    pub fn new() -> Self {
-        Self {}
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl TypedValueParser for PathBufValueParser {
@@ -2023,9 +2023,9 @@ where
     F: Fn(P::Value) -> T + Clone,
     T: Send + Sync + Clone,
 {
-    fn new(parser: P, func: F) -> Self {
-        Self { parser, func }
-    }
+    fn new(parser: P, func: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<P, F, T> TypedValueParser for MapValueParser<P, F>
@@ -2042,11 +2042,11 @@ where
         cmd: &crate::Command,
         arg: Option<&crate::Arg>,
         value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> {
-        let value = ok!(self.parser.parse_ref(cmd, arg, value));
-        let value = (self.func)(value);
-        Ok(value)
-    }
+    ) -> Result<Self::Value, crate::Error> { unreachable!() 
+
+
+
+}
 
     fn parse(
         &self,
@@ -2061,9 +2061,9 @@ where
 
     fn possible_values(
         &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> {
-        self.parser.possible_values()
-    }
+    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
+
+}
 }
 
 /// Adapt a `TypedValueParser` from one value to another

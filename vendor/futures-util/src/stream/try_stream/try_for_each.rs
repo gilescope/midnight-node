@@ -23,12 +23,12 @@ where
     St: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TryForEach")
-            .field("stream", &self.stream)
-            .field("future", &self.future)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<St, Fut, F> TryForEach<St, Fut, F>

@@ -457,11 +457,11 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbol<'data>
 }
 
     #[inline]
-    fn is_undefined(&self) -> bool {
-        self.symbol.storage_class() == pe::IMAGE_SYM_CLASS_EXTERNAL
-            && self.symbol.section_number() == pe::IMAGE_SYM_UNDEFINED
-            && self.symbol.value() == 0
-    }
+    fn is_undefined(&self) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn is_definition(&self) -> bool {
@@ -492,12 +492,12 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbol<'data>
 }
 
     #[inline]
-    fn is_global(&self) -> bool {
-        match self.symbol.storage_class() {
-            pe::IMAGE_SYM_CLASS_EXTERNAL | pe::IMAGE_SYM_CLASS_WEAK_EXTERNAL => true,
-            _ => false,
-        }
-    }
+    fn is_global(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn is_local(&self) -> bool { unreachable!() 

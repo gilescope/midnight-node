@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.66"
 name = "signal-hook"
@@ -22,7 +22,6 @@ authors = [
     "Michal 'vorner' Vaner <vorner@vorner.cz>",
     "Thomas Himmelstoss <thimm@posteo.de>",
 ]
-build = "build.rs"
 include = [
     "CHANGELOG.md",
     "LICENSE-MIT",
@@ -72,7 +71,6 @@ iterator = ["channel"]
 
 [lib]
 name = "signal_hook"
-path = "src/lib.rs"
 
 [dependencies.libc]
 version = "^0.2"

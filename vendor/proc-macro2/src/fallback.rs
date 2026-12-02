@@ -39,16 +39,16 @@ use std::thread_local;
 
 /// Force use of proc-macro2's fallback implementation of the API for now, even
 /// if the compiler's implementation is available.
-pub fn force() {
-    #[cfg(wrap_proc_macro)]
-    crate::detection::force_fallback();
+pub fn force() { unreachable!() 
+
+
 }
 
 /// Resume using the compiler's implementation of the proc macro API if it is
 /// available.
-pub fn unforce() {
-    #[cfg(wrap_proc_macro)]
-    crate::detection::unforce_fallback();
+pub fn unforce() { unreachable!() 
+
+
 }
 
 #[derive(Clone)]
@@ -94,9 +94,9 @@ impl TokenStream {
     }
 
     #[cfg(feature = "proc-macro")]
-    pub(crate) fn from_str_unchecked(src: &str) -> Self {
-        Self::from_str_checked(src).unwrap()
-    }
+    pub(crate) fn from_str_unchecked(src: &str) -> Self { unreachable!() 
+
+}
 
     pub(crate) fn is_empty(&self) -> bool {
         self.inner.len() == 0
@@ -254,16 +254,16 @@ impl Debug for TokenStream {
 
 #[cfg(feature = "proc-macro")]
 impl From<proc_macro::TokenStream> for TokenStream {
-    fn from(inner: proc_macro::TokenStream) -> Self {
-        TokenStream::from_str_unchecked(&inner.to_string())
-    }
+    fn from(inner: proc_macro::TokenStream) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "proc-macro")]
 impl From<TokenStream> for proc_macro::TokenStream {
-    fn from(inner: TokenStream) -> Self {
-        proc_macro::TokenStream::from_str_unchecked(&inner.to_string())
-    }
+    fn from(inner: TokenStream) -> Self { unreachable!() 
+
+}
 }
 
 impl From<TokenTree> for TokenStream {
@@ -285,15 +285,15 @@ impl FromIterator<TokenTree> for TokenStream {
 }
 
 impl FromIterator<TokenStream> for TokenStream {
-    fn from_iter<I: IntoIterator<Item = TokenStream>>(streams: I) -> Self {
-        let mut v = RcVecBuilder::new();
+    fn from_iter<I: IntoIterator<Item = TokenStream>>(streams: I) -> Self { unreachable!() 
 
-        for stream in streams {
-            v.extend(stream.take_inner());
-        }
 
-        TokenStream { inner: v.build() }
-    }
+
+
+
+
+
+}
 }
 
 impl Extend<TokenTree> for TokenStream {
@@ -337,9 +337,9 @@ thread_local! {
 }
 
 #[cfg(span_locations)]
-pub(crate) fn invalidate_current_thread_spans() {
-    #[cfg(not(fuzzing))]
-    SOURCE_MAP.with(|sm| sm.borrow_mut().files.truncate(1));
+pub(crate) fn invalidate_current_thread_spans() { unreachable!() 
+
+
 }
 
 #[cfg(all(span_locations, not(fuzzing)))]
@@ -374,59 +374,59 @@ impl FileInfo {
         span.lo >= self.span.lo && span.hi <= self.span.hi
     }
 
-    fn byte_range(&mut self, span: Span) -> Range<usize> {
-        self.byte(span.lo)..self.byte(span.hi)
-    }
+    fn byte_range(&mut self, span: Span) -> Range<usize> { unreachable!() 
 
-    fn byte(&mut self, ch: u32) -> usize {
-        let char_index = (ch - self.span.lo) as usize;
+}
 
-        // Look up offset of the largest already-computed char index that is
-        // less than or equal to the current requested one.
-        let (&previous_char_index, &previous_byte_offset) = self
-            .char_index_to_byte_offset
-            .range(..=char_index)
-            .next_back()
-            .unwrap_or((&0, &0));
+    fn byte(&mut self, ch: u32) -> usize { unreachable!() 
 
-        if previous_char_index == char_index {
-            return previous_byte_offset;
-        }
 
-        // Look up next char index that is greater than the requested one. We
-        // resume counting chars from whichever point is closer.
-        let byte_offset = match self.char_index_to_byte_offset.range(char_index..).next() {
-            Some((&next_char_index, &next_byte_offset))
-                if next_char_index - char_index < char_index - previous_char_index =>
-            {
-                self.source_text[..next_byte_offset]
-                    .char_indices()
-                    .nth_back(next_char_index - char_index - 1)
-                    .unwrap()
-                    .0
-            }
-            _ => {
-                match self.source_text[previous_byte_offset..]
-                    .char_indices()
-                    .nth(char_index - previous_char_index)
-                {
-                    Some((byte_offset_from_previous, _ch)) => {
-                        previous_byte_offset + byte_offset_from_previous
-                    }
-                    None => self.source_text.len(),
-                }
-            }
-        };
 
-        self.char_index_to_byte_offset
-            .insert(char_index, byte_offset);
-        byte_offset
-    }
 
-    fn source_text(&mut self, span: Span) -> String {
-        let byte_range = self.byte_range(span);
-        self.source_text[byte_range].to_owned()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn source_text(&mut self, span: Span) -> String { unreachable!() 
+
+
+}
 }
 
 /// Computes the offsets of each line in the given source string
@@ -496,24 +496,24 @@ impl SourceMap {
         }
     }
 
-    fn filepath(&self, span: Span) -> String {
-        let i = self.find(span);
-        if i == 0 {
-            "<unspecified>".to_owned()
-        } else {
-            format!("<parsed string {}>", i)
-        }
-    }
+    fn filepath(&self, span: Span) -> String { unreachable!() 
+
+
+
+
+
+
+}
 
     fn fileinfo(&self, span: Span) -> &FileInfo {
         let i = self.find(span);
         &self.files[i]
     }
 
-    fn fileinfo_mut(&mut self, span: Span) -> &mut FileInfo {
-        let i = self.find(span);
-        &mut self.files[i]
-    }
+    fn fileinfo_mut(&mut self, span: Span) -> &mut FileInfo { unreachable!() 
+
+
+}
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -540,9 +540,9 @@ impl Span {
     }
 
     #[cfg(procmacro2_semver_exempt)]
-    pub(crate) fn def_site() -> Self {
-        Span::call_site()
-    }
+    pub(crate) fn def_site() -> Self { unreachable!() 
+
+}
 
     pub(crate) fn resolved_at(&self, _other: Span) -> Span {
         // Stable spans consist only of line/column information, so
@@ -556,19 +556,19 @@ impl Span {
     }
 
     #[cfg(span_locations)]
-    pub(crate) fn byte_range(&self) -> Range<usize> {
-        #[cfg(fuzzing)]
-        return 0..0;
+    pub(crate) fn byte_range(&self) -> Range<usize> { unreachable!() 
 
-        #[cfg(not(fuzzing))]
-        {
-            if self.is_call_site() {
-                0..0
-            } else {
-                SOURCE_MAP.with(|sm| sm.borrow_mut().fileinfo_mut(*self).byte_range(*self))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(span_locations)]
     pub(crate) fn start(&self) -> LineColumn {
@@ -597,21 +597,21 @@ impl Span {
     }
 
     #[cfg(span_locations)]
-    pub(crate) fn file(&self) -> String {
-        #[cfg(fuzzing)]
-        return "<unspecified>".to_owned();
+    pub(crate) fn file(&self) -> String { unreachable!() 
 
-        #[cfg(not(fuzzing))]
-        SOURCE_MAP.with(|sm| {
-            let sm = sm.borrow();
-            sm.filepath(*self)
-        })
-    }
+
+
+
+
+
+
+
+}
 
     #[cfg(span_locations)]
-    pub(crate) fn local_file(&self) -> Option<PathBuf> {
-        None
-    }
+    pub(crate) fn local_file(&self) -> Option<PathBuf> { unreachable!() 
+
+}
 
     #[cfg(not(span_locations))]
     pub(crate) fn join(&self, _other: Span) -> Option<Span> {
@@ -641,24 +641,24 @@ impl Span {
     }
 
     #[cfg(not(span_locations))]
-    pub(crate) fn source_text(&self) -> Option<String> {
-        None
-    }
+    pub(crate) fn source_text(&self) -> Option<String> { unreachable!() 
+
+}
 
     #[cfg(span_locations)]
-    pub(crate) fn source_text(&self) -> Option<String> {
-        #[cfg(fuzzing)]
-        return None;
+    pub(crate) fn source_text(&self) -> Option<String> { unreachable!() 
 
-        #[cfg(not(fuzzing))]
-        {
-            if self.is_call_site() {
-                None
-            } else {
-                Some(SOURCE_MAP.with(|sm| sm.borrow_mut().fileinfo_mut(*self).source_text(*self)))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(span_locations))]
     pub(crate) fn first_byte(self) -> Self {
@@ -999,9 +999,9 @@ impl Literal {
         Err(LexError::call_site())
     }
 
-    pub(crate) unsafe fn from_str_unchecked(repr: &str) -> Self {
-        Literal::_new(repr.to_owned())
-    }
+    pub(crate) unsafe fn from_str_unchecked(repr: &str) -> Self { unreachable!() 
+
+}
 
     suffixed_numbers! {
         u8_suffixed => u8,
@@ -1036,21 +1036,21 @@ impl Literal {
         isize_unsuffixed => isize,
     }
 
-    pub(crate) fn f32_unsuffixed(f: f32) -> Literal {
-        let mut s = f.to_string();
-        if !s.contains('.') {
-            s.push_str(".0");
-        }
-        Literal::_new(s)
-    }
+    pub(crate) fn f32_unsuffixed(f: f32) -> Literal { unreachable!() 
 
-    pub(crate) fn f64_unsuffixed(f: f64) -> Literal {
-        let mut s = f.to_string();
-        if !s.contains('.') {
-            s.push_str(".0");
-        }
-        Literal::_new(s)
-    }
+
+
+
+
+}
+
+    pub(crate) fn f64_unsuffixed(f: f64) -> Literal { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn string(string: &str) -> Literal {
         let mut repr = String::with_capacity(string.len() + 2);
@@ -1073,24 +1073,24 @@ impl Literal {
         Literal::_new(repr)
     }
 
-    pub(crate) fn byte_character(byte: u8) -> Literal {
-        let mut repr = "b'".to_string();
-        #[allow(clippy::match_overlapping_arm)]
-        match byte {
-            b'\0' => repr.push_str(r"\0"),
-            b'\t' => repr.push_str(r"\t"),
-            b'\n' => repr.push_str(r"\n"),
-            b'\r' => repr.push_str(r"\r"),
-            b'\'' => repr.push_str(r"\'"),
-            b'\\' => repr.push_str(r"\\"),
-            b'\x20'..=b'\x7E' => repr.push(byte as char),
-            _ => {
-                let _ = write!(repr, r"\x{:02X}", byte);
-            }
-        }
-        repr.push('\'');
-        Literal::_new(repr)
-    }
+    pub(crate) fn byte_character(byte: u8) -> Literal { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn byte_string(bytes: &[u8]) -> Literal {
         let mut repr = "b\"".to_string();
@@ -1118,33 +1118,33 @@ impl Literal {
         Literal::_new(repr)
     }
 
-    pub(crate) fn c_string(string: &CStr) -> Literal {
-        let mut repr = "c\"".to_string();
-        let mut bytes = string.to_bytes();
-        while !bytes.is_empty() {
-            let (valid, invalid) = match str::from_utf8(bytes) {
-                Ok(all_valid) => {
-                    bytes = b"";
-                    (all_valid, bytes)
-                }
-                Err(utf8_error) => {
-                    let (valid, rest) = bytes.split_at(utf8_error.valid_up_to());
-                    let valid = str::from_utf8(valid).unwrap();
-                    let invalid = utf8_error
-                        .error_len()
-                        .map_or(rest, |error_len| &rest[..error_len]);
-                    bytes = &bytes[valid.len() + invalid.len()..];
-                    (valid, invalid)
-                }
-            };
-            escape_utf8(valid, &mut repr);
-            for &byte in invalid {
-                let _ = write!(repr, r"\x{:02X}", byte);
-            }
-        }
-        repr.push('"');
-        Literal::_new(repr)
-    }
+    pub(crate) fn c_string(string: &CStr) -> Literal { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn span(&self) -> Span {
         self.span

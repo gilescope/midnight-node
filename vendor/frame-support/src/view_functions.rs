@@ -55,9 +55,9 @@ pub enum ViewFunctionDispatchError {
 }
 
 impl From<codec::Error> for ViewFunctionDispatchError {
-	fn from(_: codec::Error) -> Self {
-		ViewFunctionDispatchError::Codec
-	}
+	fn from(_: codec::Error) -> Self { unreachable!() 
+
+}
 }
 
 /// Implemented by both pallets and the runtime. The runtime is dispatching by prefix using the
@@ -82,9 +82,9 @@ impl DispatchViewFunction for () {
 		_id: &ViewFunctionId,
 		_input: &mut &[u8],
 		_output: &mut O,
-	) -> Result<(), ViewFunctionDispatchError> {
-		Err(ViewFunctionDispatchError::NotImplemented)
-	}
+	) -> Result<(), ViewFunctionDispatchError> { unreachable!() 
+
+}
 }
 
 /// Automatically implemented for each pallet by the macro [`pallet`](crate::pallet).
@@ -109,12 +109,12 @@ pub trait ViewFunction: DecodeAll {
 	fn execute<O: Output>(
 		input: &mut &[u8],
 		output: &mut O,
-	) -> Result<(), ViewFunctionDispatchError> {
-		let view_function = Self::decode_all(input)?;
-		let result = view_function.invoke();
-		Encode::encode_to(&result, output);
-		Ok(())
-	}
+	) -> Result<(), ViewFunctionDispatchError> { unreachable!() 
+
+
+
+
+}
 }
 
 pub mod runtime_api {

@@ -128,9 +128,9 @@ tuple_repr!(A, B, C, D, E, F, G, H, I, J, K, L);
 integer_hash_repr!(u8, u16, u32, u64, u128, i8, i16, i32, i64, i128);
 
 impl BinaryHashRepr for bool {
-    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
-        writer.write(&[*self as u8]);
-    }
+    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) { unreachable!() 
+
+}
     fn binary_len(&self) -> usize { unreachable!() 
 
 }

@@ -33,113 +33,113 @@ use alloc::{boxed::Box, borrow::{Cow, ToOwned}};
 pub struct ByteSlice([u8]);
 
 impl<'a> From<&'a [u8]> for &'a ByteSlice {
-    fn from(xs: &'a [u8]) -> Self {
-        unsafe {
-            &*(xs as *const [u8] as *const ByteSlice)
-        }
-    }
+    fn from(xs: &'a [u8]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> From<&'a mut [u8]> for &'a mut ByteSlice {
-    fn from(xs: &'a mut [u8]) -> Self {
-        unsafe {
-            &mut *(xs as *mut [u8] as *mut ByteSlice)
-        }
-    }
+    fn from(xs: &'a mut [u8]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Deref for ByteSlice {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl DerefMut for ByteSlice {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for ByteSlice {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsMut<[u8]> for ByteSlice {
-    fn as_mut(&mut self) -> &mut [u8] {
-        &mut self.0
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl<'a, 'b: 'a, C> Decode<'b, C> for &'a ByteSlice {
-    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> {
-        d.bytes().map(<&ByteSlice>::from)
-    }
+    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+}
 }
 
 impl<C> Encode<C> for ByteSlice {
-    fn encode<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> {
-        e.bytes(self)?.ok()
-    }
+    fn encode<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 impl<C> CborLen<C> for ByteSlice {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        let n = self.len();
-        n.cbor_len(ctx) + n
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl core::borrow::Borrow<ByteSlice> for Vec<u8> {
-    fn borrow(&self) -> &ByteSlice {
-        self.as_slice().into()
-    }
+    fn borrow(&self) -> &ByteSlice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl core::borrow::BorrowMut<ByteSlice> for Vec<u8> {
-    fn borrow_mut(&mut self) -> &mut ByteSlice {
-        self.as_mut_slice().into()
-    }
+    fn borrow_mut(&mut self) -> &mut ByteSlice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl core::borrow::Borrow<ByteSlice> for ByteVec {
-    fn borrow(&self) -> &ByteSlice {
-        self.as_slice().into()
-    }
+    fn borrow(&self) -> &ByteSlice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl core::borrow::BorrowMut<ByteSlice> for ByteVec {
-    fn borrow_mut(&mut self) -> &mut ByteSlice {
-        self.as_mut_slice().into()
-    }
+    fn borrow_mut(&mut self) -> &mut ByteSlice { unreachable!() 
+
+}
 }
 
 impl<const N: usize> core::borrow::Borrow<ByteSlice> for ByteArray<N> {
-    fn borrow(&self) -> &ByteSlice {
-        self.0[..].into()
-    }
+    fn borrow(&self) -> &ByteSlice { unreachable!() 
+
+}
 }
 
 impl<const N: usize> core::borrow::BorrowMut<ByteSlice> for ByteArray<N> {
-    fn borrow_mut(&mut self) -> &mut ByteSlice {
-        (&mut self.0[..]).into()
-    }
+    fn borrow_mut(&mut self) -> &mut ByteSlice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl alloc::borrow::ToOwned for ByteSlice {
     type Owned = ByteVec;
 
-    fn to_owned(&self) -> Self::Owned {
-        ByteVec::from(self.to_vec())
-    }
+    fn to_owned(&self) -> Self::Owned { unreachable!() 
+
+}
 }
 
 /// Newtype for `[u8; N]`.
@@ -151,64 +151,64 @@ impl alloc::borrow::ToOwned for ByteSlice {
 pub struct ByteArray<const N: usize>([u8; N]);
 
 impl<const N: usize> From<[u8; N]> for ByteArray<N> {
-    fn from(a: [u8; N]) -> Self {
-        ByteArray(a)
-    }
+    fn from(a: [u8; N]) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize> From<ByteArray<N>> for [u8; N] {
-    fn from(a: ByteArray<N>) -> Self {
-        a.0
-    }
+    fn from(a: ByteArray<N>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Deref for ByteArray<N> {
     type Target = [u8; N];
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<const N: usize> DerefMut for ByteArray<N> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<const N: usize> AsRef<[u8; N]> for ByteArray<N> {
-    fn as_ref(&self) -> &[u8; N] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8; N] { unreachable!() 
+
+}
 }
 
 impl<const N: usize> AsMut<[u8; N]> for ByteArray<N> {
-    fn as_mut(&mut self) -> &mut [u8; N] {
-        &mut self.0
-    }
+    fn as_mut(&mut self) -> &mut [u8; N] { unreachable!() 
+
+}
 }
 
 impl<'b, C, const N: usize> Decode<'b, C> for ByteArray<N> {
-    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> {
-        let pos   = d.position();
-        let slice = d.bytes()?;
-        let array = <[u8; N]>::try_from(slice).map_err(|_| {
-            decode::Error::message("byte slice length does not match expected array length").at(pos)
-        })?;
-        Ok(ByteArray(array))
-    }
+    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<C, const N: usize> Encode<C> for ByteArray<N> {
-    fn encode<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> {
-        e.bytes(&self.0[..])?.ok()
-    }
+    fn encode<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 impl<C, const N: usize> CborLen<C> for ByteArray<N> {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        N.cbor_len(ctx) + N
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+}
 }
 
 /// Newtype for `Vec<u8>`.
@@ -221,54 +221,54 @@ pub struct ByteVec(Vec<u8>);
 
 #[cfg(feature = "alloc")]
 impl From<Vec<u8>> for ByteVec {
-    fn from(xs: Vec<u8>) -> Self {
-        ByteVec(xs)
-    }
+    fn from(xs: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<ByteVec> for Vec<u8> {
-    fn from(b: ByteVec) -> Self {
-        b.0
-    }
+    fn from(b: ByteVec) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Deref for ByteVec {
     type Target = Vec<u8>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl DerefMut for ByteVec {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<C> Decode<'_, C> for ByteVec {
-    fn decode(d: &mut Decoder<'_>, _: &mut C) -> Result<Self, decode::Error> {
-        d.bytes().map(|xs| xs.to_vec().into())
-    }
+    fn decode(d: &mut Decoder<'_>, _: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<C> Encode<C> for ByteVec {
-    fn encode<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> {
-        e.bytes(self)?.ok()
-    }
+    fn encode<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<C> CborLen<C> for ByteVec {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        let n = self.len();
-        n.cbor_len(ctx) + n
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+
+}
 }
 
 // Traits /////////////////////////////////////////////////////////////////////
@@ -278,9 +278,9 @@ impl<C> CborLen<C> for ByteVec {
 pub trait EncodeBytes<C> {
     fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>>;
 
-    fn is_nil(&self) -> bool {
-        false
-    }
+    fn is_nil(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Like [`Decode`] but specific for decoding from byte slices.
@@ -288,9 +288,9 @@ pub trait EncodeBytes<C> {
 pub trait DecodeBytes<'b, C>: Sized {
     fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error>;
 
-    fn nil() -> Option<Self> {
-        None
-    }
+    fn nil() -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// Like [`CborLen`] but specific for byte slices.
@@ -301,229 +301,229 @@ pub trait CborLenBytes<C> {
 
 #[cfg(feature = "derive")]
 impl<'a, C, T: EncodeBytes<C> + ?Sized> EncodeBytes<C> for &'a T {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> {
-        (**self).encode_bytes(e, ctx)
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C> EncodeBytes<C> for [u8] {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> {
-        e.bytes(self)?.ok()
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<'a, 'b: 'a, C> DecodeBytes<'b, C> for &'a [u8] {
-    fn decode_bytes(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> {
-        d.bytes()
-    }
+    fn decode_bytes(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<'a, C, T: CborLenBytes<C> + ?Sized> CborLenBytes<C> for &'a T {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        (**self).cbor_len(ctx)
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C> CborLenBytes<C> for [u8] {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        let n = self.len();
-        n.cbor_len(ctx) + n
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C, const N: usize> EncodeBytes<C> for [u8; N] {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> {
-        e.bytes(&self[..])?.ok()
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<'b, C, const N: usize> DecodeBytes<'b, C> for [u8; N] {
-    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> {
-        ByteArray::decode(d, ctx).map(ByteArray::into)
-    }
+    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C, const N: usize> CborLenBytes<C> for [u8; N] {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        N.cbor_len(ctx) + N
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<C> EncodeBytes<C> for Vec<u8> {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> {
-        e.bytes(self.as_slice())?.ok()
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<'b, C> DecodeBytes<'b, C> for Vec<u8> {
-    fn decode_bytes(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> {
-        d.bytes().map(Vec::from)
-    }
+    fn decode_bytes(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<C> CborLenBytes<C> for Vec<u8> {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        let n = self.len();
-        n.cbor_len(ctx) + n
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<C> EncodeBytes<C> for Box<[u8]> {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> {
-        e.bytes(self)?.ok()
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, _: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<'b, C> DecodeBytes<'b, C> for Box<[u8]> {
-    fn decode_bytes(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> {
-        d.bytes().map(Box::from)
-    }
+    fn decode_bytes(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<C> CborLenBytes<C> for Box<[u8]> {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        let n = self.len();
-        n.cbor_len(ctx) + n
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C> EncodeBytes<C> for ByteSlice {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> {
-        Self::encode(self, e, ctx)
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<'a, 'b: 'a, C> DecodeBytes<'b, C> for &'a ByteSlice {
-    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> {
-        Self::decode(d, ctx)
-    }
+    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C> CborLenBytes<C> for ByteSlice {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        <Self as CborLen<C>>::cbor_len(self, ctx)
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C, const N: usize> EncodeBytes<C> for ByteArray<N> {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> {
-        Self::encode(self, e, ctx)
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<'b, C, const N: usize> DecodeBytes<'b, C> for ByteArray<N> {
-    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> {
-        Self::decode(d, ctx)
-    }
+    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C, const N: usize> CborLenBytes<C> for ByteArray<N> {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        <Self as CborLen<C>>::cbor_len(self, ctx)
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<C> EncodeBytes<C> for ByteVec {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> {
-        Self::encode(self, e, ctx)
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<'b, C> DecodeBytes<'b, C> for ByteVec {
-    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> {
-        Self::decode(d, ctx)
-    }
+    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<C> CborLenBytes<C> for ByteVec {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        <Self as CborLen<C>>::cbor_len(self, ctx)
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C, T: EncodeBytes<C>> EncodeBytes<C> for Option<T> {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> {
-        if let Some(x) = self {
-            x.encode_bytes(e, ctx)
-        } else {
-            e.null()?.ok()
-        }
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
 
-    fn is_nil(&self) -> bool {
-        self.is_none()
-    }
+
+
+
+
+}
+
+    fn is_nil(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<'b, C, T: DecodeBytes<'b, C>> DecodeBytes<'b, C> for Option<T> {
-    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> {
-        if crate::data::Type::Null == d.datatype()? {
-            d.skip()?;
-            return Ok(None)
-        }
-        T::decode_bytes(d, ctx).map(Some)
-    }
+    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> { unreachable!() 
 
-    fn nil() -> Option<Self> {
-        Some(None)
-    }
+
+
+
+
+}
+
+    fn nil() -> Option<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "derive")]
 impl<C, T: CborLenBytes<C>> CborLenBytes<C> for Option<T> {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        if let Some(x) = self {
-            x.cbor_len(ctx)
-        } else {
-            1
-        }
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<C> EncodeBytes<C> for Cow<'_, [u8]> {
-    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> {
-        self.as_ref().encode_bytes(e, ctx)
-    }
+    fn encode_bytes<W: Write>(&self, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<'b, C> DecodeBytes<'b, C> for Cow<'_, [u8]> {
-    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> {
-        let slice = <&'b ByteSlice>::decode_bytes(d, ctx)?;
-        Ok(Cow::Owned(slice.to_owned().into()))
-    }
+    fn decode_bytes(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, decode::Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "derive"))]
 impl<C> CborLenBytes<C> for Cow<'_, [u8]> {
-    fn cbor_len(&self, ctx: &mut C) -> usize {
-        <_ as CborLenBytes<C>>::cbor_len(self.as_ref(), ctx)
-    }
+    fn cbor_len(&self, ctx: &mut C) -> usize { unreachable!() 
+
+}
 }
 
 /// Freestanding function calling `DecodeBytes::decode_bytes`.
@@ -534,16 +534,16 @@ impl<C> CborLenBytes<C> for Cow<'_, [u8]> {
 pub fn decode<'b, C, T>(d: &mut Decoder<'b>, ctx: &mut C) -> Result<T, decode::Error>
 where
     T: DecodeBytes<'b, C>
-{
-    T::decode_bytes(d, ctx)
+{ unreachable!() 
+
 }
 
 #[cfg(feature = "derive")]
 pub fn nil<'b, C, T>() -> Option<T>
 where
     T: DecodeBytes<'b, C>
-{
-    T::nil()
+{ unreachable!() 
+
 }
 
 /// Freestanding function calling `EncodeBytes::encode_bytes`.
@@ -555,22 +555,22 @@ pub fn encode<C, T, W>(xs: &T, e: &mut Encoder<W>, ctx: &mut C) -> Result<(), en
 where
     T: EncodeBytes<C>,
     W: Write
-{
-    T::encode_bytes(xs, e, ctx)
+{ unreachable!() 
+
 }
 
 #[cfg(feature = "derive")]
 pub fn is_nil<C, T>(xs: &T) -> bool
 where
     T: EncodeBytes<C>
-{
-    T::is_nil(xs)
+{ unreachable!() 
+
 }
 
 #[cfg(feature = "derive")]
 pub fn cbor_len<C, T>(xs: T, ctx: &mut C) -> usize
 where
     T: CborLenBytes<C>
-{
-    xs.cbor_len(ctx)
+{ unreachable!() 
+
 }

@@ -19,11 +19,11 @@ impl Date {
     ///     None => format!("Failed to read the release date.")
     /// };
     /// ```
-    pub fn read() -> Option<Date> {
-        ::get_version_and_date()
-            .and_then(|(_, date)| date)
-            .and_then(|date| Date::parse(&date))
-    }
+    pub fn read() -> Option<Date> { unreachable!() 
+
+
+
+}
 
     /// Parse a release date of the form `%Y-%m-%d`. Returns `None` if `date` is
     /// not in `%Y-%m-%d` format.
@@ -91,12 +91,12 @@ impl Date {
     }
 
     /// Return the original (YYYY, MM, DD).
-    fn to_ymd(&self) -> (u16, u8, u8) {
-        let y = self.0 >> 9;
-        let m = (self.0 >> 5) & 0xF;
-        let d = self.0 & 0x1F;
-        (y as u16, m as u8, d as u8)
-    }
+    fn to_ymd(&self) -> (u16, u8, u8) { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if `self` occurs on or after `date`.
     ///
@@ -117,11 +117,11 @@ impl Date {
     /// assert!(!date.at_least("2020-01-02"));
     /// assert!(!date.at_least("2024-08-18"));
     /// ```
-    pub fn at_least(&self, date: &str) -> bool {
-        Date::parse(date)
-            .map(|date| self >= &date)
-            .unwrap_or(false)
-    }
+    pub fn at_least(&self, date: &str) -> bool { unreachable!() 
+
+
+
+}
 
     /// Returns `true` if `self` occurs on or before `date`.
     ///
@@ -142,11 +142,11 @@ impl Date {
     /// assert!(!date.at_most("2019-12-31"));
     /// assert!(!date.at_most("2014-04-31"));
     /// ```
-    pub fn at_most(&self, date: &str) -> bool {
-        Date::parse(date)
-            .map(|date| self <= &date)
-            .unwrap_or(false)
-    }
+    pub fn at_most(&self, date: &str) -> bool { unreachable!() 
+
+
+
+}
 
     /// Returns `true` if `self` occurs exactly on `date`.
     ///
@@ -167,18 +167,18 @@ impl Date {
     /// assert!(!date.exactly("2020-01-02"));
     /// assert!(!date.exactly("2024-08-18"));
     /// ```
-    pub fn exactly(&self, date: &str) -> bool {
-        Date::parse(date)
-            .map(|date| self == &date)
-            .unwrap_or(false)
-    }
+    pub fn exactly(&self, date: &str) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for Date {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let (y, m, d) = self.to_ymd();
-        write!(f, "{}-{:02}-{:02}", y, m, d)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

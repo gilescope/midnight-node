@@ -962,102 +962,102 @@ impl Printer {
     }
 
     #[cfg(feature = "verbatim")]
-    fn expr_verbatim(&mut self, tokens: &TokenStream, fixup: FixupContext) {
-        use syn::parse::discouraged::Speculative;
-        use syn::parse::{Parse, ParseStream, Result};
-        use syn::{parenthesized, Ident};
+    fn expr_verbatim(&mut self, tokens: &TokenStream, fixup: FixupContext) { unreachable!() 
 
-        enum ExprVerbatim {
-            Empty,
-            Ellipsis,
-            Become(Become),
-            Builtin(Builtin),
-        }
 
-        struct Become {
-            attrs: Vec<Attribute>,
-            tail_call: Expr,
-        }
 
-        struct Builtin {
-            attrs: Vec<Attribute>,
-            name: Ident,
-            args: TokenStream,
-        }
 
-        mod kw {
-            syn::custom_keyword!(builtin);
-            syn::custom_keyword!(raw);
-        }
 
-        impl Parse for ExprVerbatim {
-            fn parse(input: ParseStream) -> Result<Self> {
-                let ahead = input.fork();
-                let attrs = ahead.call(Attribute::parse_outer)?;
-                let lookahead = ahead.lookahead1();
-                if input.is_empty() {
-                    Ok(ExprVerbatim::Empty)
-                } else if lookahead.peek(Token![become]) {
-                    input.advance_to(&ahead);
-                    input.parse::<Token![become]>()?;
-                    let tail_call: Expr = input.parse()?;
-                    Ok(ExprVerbatim::Become(Become { attrs, tail_call }))
-                } else if lookahead.peek(kw::builtin) {
-                    input.advance_to(&ahead);
-                    input.parse::<kw::builtin>()?;
-                    input.parse::<Token![#]>()?;
-                    let name: Ident = input.parse()?;
-                    let args;
-                    parenthesized!(args in input);
-                    let args: TokenStream = args.parse()?;
-                    Ok(ExprVerbatim::Builtin(Builtin { attrs, name, args }))
-                } else if lookahead.peek(Token![...]) {
-                    input.parse::<Token![...]>()?;
-                    Ok(ExprVerbatim::Ellipsis)
-                } else {
-                    Err(lookahead.error())
-                }
-            }
-        }
 
-        let expr: ExprVerbatim = match syn::parse2(tokens.clone()) {
-            Ok(expr) => expr,
-            Err(_) => unimplemented!("Expr::Verbatim `{}`", tokens),
-        };
 
-        match expr {
-            ExprVerbatim::Empty => {}
-            ExprVerbatim::Ellipsis => {
-                self.word("...");
-            }
-            ExprVerbatim::Become(expr) => {
-                self.outer_attrs(&expr.attrs);
-                self.word("become");
-                self.nbsp();
-                self.expr(
-                    &expr.tail_call,
-                    fixup.rightmost_subexpression_fixup(true, false, Precedence::Jump),
-                );
-            }
-            ExprVerbatim::Builtin(expr) => {
-                self.outer_attrs(&expr.attrs);
-                self.word("builtin # ");
-                self.ident(&expr.name);
-                self.word("(");
-                if !expr.args.is_empty() {
-                    self.cbox(INDENT);
-                    self.zerobreak();
-                    self.ibox(0);
-                    self.macro_rules_tokens(expr.args, false);
-                    self.end();
-                    self.zerobreak();
-                    self.offset(-INDENT);
-                    self.end();
-                }
-                self.word(")");
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn expr_while(&mut self, expr: &ExprWhile) {
         self.outer_attrs(&expr.attrs);

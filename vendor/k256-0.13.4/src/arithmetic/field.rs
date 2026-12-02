@@ -63,27 +63,27 @@ impl FieldElement {
     /// # Returns
     ///
     /// If zero, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_zero(&self) -> Choice {
-        self.0.is_zero()
-    }
+    pub fn is_zero(&self) -> Choice { unreachable!() 
+
+}
 
     /// Determine if this `FieldElement` is even in the SEC1 sense: `self mod 2 == 0`.
     ///
     /// # Returns
     ///
     /// If even, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_even(&self) -> Choice {
-        !self.0.is_odd()
-    }
+    pub fn is_even(&self) -> Choice { unreachable!() 
+
+}
 
     /// Determine if this `FieldElement` is odd in the SEC1 sense: `self mod 2 == 1`.
     ///
     /// # Returns
     ///
     /// If odd, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_odd(&self) -> Choice {
-        self.0.is_odd()
-    }
+    pub fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     /// Attempts to parse the given byte array as an SEC1-encoded field element.
     /// Does not check the result for being in the correct range.
@@ -95,9 +95,9 @@ impl FieldElement {
     ///
     /// Returns None if the byte array does not contain a big-endian integer in the range
     /// [0, p).
-    pub fn from_bytes(bytes: &FieldBytes) -> CtOption<Self> {
-        FieldElementImpl::from_bytes(bytes).map(Self)
-    }
+    pub fn from_bytes(bytes: &FieldBytes) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Convert a `u64` to a field element.
     pub const fn from_u64(w: u64) -> Self {
@@ -123,122 +123,122 @@ impl FieldElement {
 
     /// Weakly normalizes the field element.
     /// Brings the magnitude to 1, but does not guarantee the value to be less than the modulus.
-    pub fn normalize_weak(&self) -> Self {
-        Self(self.0.normalize_weak())
-    }
+    pub fn normalize_weak(&self) -> Self { unreachable!() 
+
+}
 
     /// Checks if the field element becomes zero if normalized.
-    pub fn normalizes_to_zero(&self) -> Choice {
-        self.0.normalizes_to_zero()
-    }
+    pub fn normalizes_to_zero(&self) -> Choice { unreachable!() 
+
+}
 
     /// Multiplies by a single-limb integer.
     /// Multiplies the magnitude by the same value.
-    pub fn mul_single(&self, rhs: u32) -> Self {
-        Self(self.0.mul_single(rhs))
-    }
+    pub fn mul_single(&self, rhs: u32) -> Self { unreachable!() 
+
+}
 
     /// Returns 2*self.
     /// Doubles the magnitude.
-    pub fn double(&self) -> Self {
-        Self(self.0.add(&(self.0)))
-    }
+    pub fn double(&self) -> Self { unreachable!() 
+
+}
 
     /// Returns self * rhs mod p
     /// Brings the magnitude to 1 (but doesn't normalize the result).
     /// The magnitudes of arguments should be <= 8.
-    pub fn mul(&self, rhs: &Self) -> Self {
-        Self(self.0.mul(&(rhs.0)))
-    }
+    pub fn mul(&self, rhs: &Self) -> Self { unreachable!() 
+
+}
 
     /// Returns self * self.
     ///
     /// Brings the magnitude to 1 (but doesn't normalize the result).
     /// The magnitudes of arguments should be <= 8.
-    pub fn square(&self) -> Self {
-        Self(self.0.square())
-    }
+    pub fn square(&self) -> Self { unreachable!() 
+
+}
 
     /// Raises the scalar to the power `2^k`
-    fn pow2k(&self, k: usize) -> Self {
-        let mut x = *self;
-        for _j in 0..k {
-            x = x.square();
-        }
-        x
-    }
+    fn pow2k(&self, k: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the multiplicative inverse of self, if self is non-zero.
     /// The result has magnitude 1, but is not normalized.
-    pub fn invert(&self) -> CtOption<Self> {
-        // The binary representation of (p - 2) has 5 blocks of 1s, with lengths in
-        // { 1, 2, 22, 223 }. Use an addition chain to calculate 2^n - 1 for each block:
-        // [1], [2], 3, 6, 9, 11, [22], 44, 88, 176, 220, [223]
+    pub fn invert(&self) -> CtOption<Self> { unreachable!() 
 
-        let x2 = self.pow2k(1).mul(self);
-        let x3 = x2.pow2k(1).mul(self);
-        let x6 = x3.pow2k(3).mul(&x3);
-        let x9 = x6.pow2k(3).mul(&x3);
-        let x11 = x9.pow2k(2).mul(&x2);
-        let x22 = x11.pow2k(11).mul(&x11);
-        let x44 = x22.pow2k(22).mul(&x22);
-        let x88 = x44.pow2k(44).mul(&x44);
-        let x176 = x88.pow2k(88).mul(&x88);
-        let x220 = x176.pow2k(44).mul(&x44);
-        let x223 = x220.pow2k(3).mul(&x3);
 
-        // The final result is then assembled using a sliding window over the blocks.
-        let res = x223
-            .pow2k(23)
-            .mul(&x22)
-            .pow2k(5)
-            .mul(self)
-            .pow2k(3)
-            .mul(&x2)
-            .pow2k(2)
-            .mul(self);
 
-        CtOption::new(res, !self.normalizes_to_zero())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the square root of self mod p, or `None` if no square root exists.
     /// The result has magnitude 1, but is not normalized.
-    pub fn sqrt(&self) -> CtOption<Self> {
-        /*
-        Given that p is congruent to 3 mod 4, we can compute the square root of
-        a mod p as the (p+1)/4'th power of a.
+    pub fn sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-        As (p+1)/4 is an even number, it will have the same result for a and for
-        (-a). Only one of these two numbers actually has a square root however,
-        so we test at the end by squaring and comparing to the input.
-        Also because (p+1)/4 is an even number, the computed square root is
-        itself always a square (a ** ((p+1)/4) is the square of a ** ((p+1)/8)).
-        */
 
-        // The binary representation of (p + 1)/4 has 3 blocks of 1s, with lengths in
-        // { 2, 22, 223 }. Use an addition chain to calculate 2^n - 1 for each block:
-        // 1, [2], 3, 6, 9, 11, [22], 44, 88, 176, 220, [223]
 
-        let x2 = self.pow2k(1).mul(self);
-        let x3 = x2.pow2k(1).mul(self);
-        let x6 = x3.pow2k(3).mul(&x3);
-        let x9 = x6.pow2k(3).mul(&x3);
-        let x11 = x9.pow2k(2).mul(&x2);
-        let x22 = x11.pow2k(11).mul(&x11);
-        let x44 = x22.pow2k(22).mul(&x22);
-        let x88 = x44.pow2k(44).mul(&x44);
-        let x176 = x88.pow2k(88).mul(&x88);
-        let x220 = x176.pow2k(44).mul(&x44);
-        let x223 = x220.pow2k(3).mul(&x3);
 
-        // The final result is then assembled using a sliding window over the blocks.
-        let res = x223.pow2k(23).mul(&x22).pow2k(6).mul(&x2).pow2k(2);
 
-        let is_root = (res.mul(&res).negate(1) + self).normalizes_to_zero();
 
-        // Only return Some if it's the square root.
-        CtOption::new(res, is_root)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(test)]
     pub fn modulus_as_biguint() -> BigUint {
@@ -249,47 +249,47 @@ impl FieldElement {
 impl Invert for FieldElement {
     type Output = CtOption<Self>;
 
-    fn invert(&self) -> CtOption<Self> {
-        self.invert()
-    }
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl Field for FieldElement {
     const ZERO: Self = Self::ZERO;
     const ONE: Self = Self::ONE;
 
-    fn random(mut rng: impl RngCore) -> Self {
-        let mut bytes = FieldBytes::default();
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-        loop {
-            rng.fill_bytes(&mut bytes);
-            if let Some(fe) = Self::from_bytes(&bytes).into() {
-                return fe;
-            }
-        }
-    }
 
-    #[must_use]
-    fn square(&self) -> Self {
-        self.square()
-    }
+
+
+
+
+
+
+}
 
     #[must_use]
-    fn double(&self) -> Self {
-        self.double()
-    }
+    fn square(&self) -> Self { unreachable!() 
 
-    fn invert(&self) -> CtOption<Self> {
-        self.invert()
-    }
+}
 
-    fn sqrt(&self) -> CtOption<Self> {
-        self.sqrt()
-    }
+    #[must_use]
+    fn double(&self) -> Self { unreachable!() 
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        ff::helpers::sqrt_ratio_generic(num, div)
-    }
+}
+
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+}
 }
 
 impl PrimeField for FieldElement {
@@ -318,17 +318,17 @@ impl PrimeField for FieldElement {
     ]));
     const DELTA: Self = Self::from_u64(9);
 
-    fn from_repr(repr: Self::Repr) -> CtOption<Self> {
-        Self::from_bytes(&repr)
-    }
+    fn from_repr(repr: Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn to_repr(&self) -> Self::Repr {
         self.to_bytes()
     }
 
-    fn is_odd(&self) -> Choice {
-        self.is_odd()
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for FieldElement {
@@ -339,15 +339,15 @@ impl ConditionallySelectable for FieldElement {
 }
 
 impl ConstantTimeEq for FieldElement {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0.ct_eq(&(other.0))
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl Default for FieldElement {
-    fn default() -> Self {
-        Self::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl DefaultIsZeroes for FieldElement {}
@@ -355,87 +355,87 @@ impl DefaultIsZeroes for FieldElement {}
 impl Eq for FieldElement {}
 
 impl From<u64> for FieldElement {
-    fn from(k: u64) -> Self {
-        Self(FieldElementImpl::from_u64(k))
-    }
+    fn from(k: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq for FieldElement {
-    fn eq(&self, other: &Self) -> bool {
-        self.0.ct_eq(&(other.0)).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Add<FieldElement> for FieldElement {
     type Output = FieldElement;
 
-    fn add(self, other: FieldElement) -> FieldElement {
-        FieldElement(self.0.add(&(other.0)))
-    }
+    fn add(self, other: FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Add<&FieldElement> for FieldElement {
     type Output = FieldElement;
 
-    fn add(self, other: &FieldElement) -> FieldElement {
-        FieldElement(self.0.add(&(other.0)))
-    }
+    fn add(self, other: &FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Add<&FieldElement> for &FieldElement {
     type Output = FieldElement;
 
-    fn add(self, other: &FieldElement) -> FieldElement {
-        FieldElement(self.0.add(&(other.0)))
-    }
+    fn add(self, other: &FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl AddAssign<FieldElement> for FieldElement {
-    fn add_assign(&mut self, other: FieldElement) {
-        *self = *self + &other;
-    }
+    fn add_assign(&mut self, other: FieldElement) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&FieldElement> for FieldElement {
-    fn add_assign(&mut self, other: &FieldElement) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &FieldElement) { unreachable!() 
+
+}
 }
 
 impl Sub<FieldElement> for FieldElement {
     type Output = FieldElement;
 
-    fn sub(self, other: FieldElement) -> FieldElement {
-        self + -other
-    }
+    fn sub(self, other: FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Sub<&FieldElement> for FieldElement {
     type Output = FieldElement;
 
-    fn sub(self, other: &FieldElement) -> FieldElement {
-        self + -other
-    }
+    fn sub(self, other: &FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl SubAssign<FieldElement> for FieldElement {
-    fn sub_assign(&mut self, other: FieldElement) {
-        *self = *self + -other;
-    }
+    fn sub_assign(&mut self, other: FieldElement) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&FieldElement> for FieldElement {
-    fn sub_assign(&mut self, other: &FieldElement) {
-        *self = *self + -other;
-    }
+    fn sub_assign(&mut self, other: &FieldElement) { unreachable!() 
+
+}
 }
 
 impl Mul<FieldElement> for FieldElement {
     type Output = FieldElement;
 
-    fn mul(self, other: FieldElement) -> FieldElement {
-        FieldElement(self.0.mul(&(other.0)))
-    }
+    fn mul(self, other: FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Mul<&FieldElement> for FieldElement {
@@ -450,21 +450,21 @@ impl Mul<&FieldElement> for FieldElement {
 impl Mul<&FieldElement> for &FieldElement {
     type Output = FieldElement;
 
-    fn mul(self, other: &FieldElement) -> FieldElement {
-        FieldElement(self.0.mul(&(other.0)))
-    }
+    fn mul(self, other: &FieldElement) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl MulAssign<FieldElement> for FieldElement {
-    fn mul_assign(&mut self, rhs: FieldElement) {
-        *self = *self * &rhs;
-    }
+    fn mul_assign(&mut self, rhs: FieldElement) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&FieldElement> for FieldElement {
-    fn mul_assign(&mut self, rhs: &FieldElement) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: &FieldElement) { unreachable!() 
+
+}
 }
 
 impl Neg for FieldElement {
@@ -478,34 +478,34 @@ impl Neg for FieldElement {
 impl Neg for &FieldElement {
     type Output = FieldElement;
 
-    fn neg(self) -> FieldElement {
-        self.negate(1)
-    }
+    fn neg(self) -> FieldElement { unreachable!() 
+
+}
 }
 
 impl Sum for FieldElement {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(core::ops::Add::add).unwrap_or(Self::ZERO)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a FieldElement> for FieldElement {
     #[inline]
-    fn sum<I: Iterator<Item = &'a FieldElement>>(iter: I) -> Self {
-        iter.copied().sum()
-    }
+    fn sum<I: Iterator<Item = &'a FieldElement>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl Product for FieldElement {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(core::ops::Mul::mul).unwrap_or(Self::ONE)
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Product<&'a FieldElement> for FieldElement {
-    fn product<I: Iterator<Item = &'a FieldElement>>(iter: I) -> Self {
-        iter.copied().product()
-    }
+    fn product<I: Iterator<Item = &'a FieldElement>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

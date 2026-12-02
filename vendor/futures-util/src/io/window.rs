@@ -29,38 +29,38 @@ impl<T: AsRef<[u8]>> Window<T> {
     ///
     /// Further methods can be called on the returned `Window<T>` to alter the
     /// window into the data provided.
-    pub fn new(t: T) -> Self {
-        Self { range: 0..t.as_ref().len(), inner: t }
-    }
+    pub fn new(t: T) -> Self { unreachable!() 
+
+}
 
     /// Gets a shared reference to the underlying buffer inside of this
     /// `Window`.
-    pub fn get_ref(&self) -> &T {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the underlying buffer inside of this
     /// `Window`.
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Consumes this `Window`, returning the underlying buffer.
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Returns the starting index of this window into the underlying buffer
     /// `T`.
-    pub fn start(&self) -> usize {
-        self.range.start
-    }
+    pub fn start(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the end index of this window into the underlying buffer
     /// `T`.
-    pub fn end(&self) -> usize {
-        self.range.end
-    }
+    pub fn end(&self) -> usize { unreachable!() 
+
+}
 
     /// Changes the range of this window to the range specified.
     ///
@@ -71,34 +71,34 @@ impl<T: AsRef<[u8]>> Window<T> {
     ///
     /// [`start_bound()`]: std::ops::RangeBounds::start_bound
     /// [`end_bound()`]: std::ops::RangeBounds::end_bound
-    pub fn set<R: RangeBounds<usize>>(&mut self, range: R) {
-        let start = match range.start_bound() {
-            Bound::Included(n) => *n,
-            Bound::Excluded(n) => *n + 1,
-            Bound::Unbounded => 0,
-        };
-        let end = match range.end_bound() {
-            Bound::Included(n) => *n + 1,
-            Bound::Excluded(n) => *n,
-            Bound::Unbounded => self.inner.as_ref().len(),
-        };
+    pub fn set<R: RangeBounds<usize>>(&mut self, range: R) { unreachable!() 
 
-        assert!(end <= self.inner.as_ref().len());
-        assert!(start <= end);
 
-        self.range.start = start;
-        self.range.end = end;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: AsRef<[u8]>> AsRef<[u8]> for Window<T> {
-    fn as_ref(&self) -> &[u8] {
-        &self.inner.as_ref()[self.range.start..self.range.end]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<T: AsMut<[u8]>> AsMut<[u8]> for Window<T> {
-    fn as_mut(&mut self) -> &mut [u8] {
-        &mut self.inner.as_mut()[self.range.start..self.range.end]
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }

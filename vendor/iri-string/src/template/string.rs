@@ -16,8 +16,8 @@ use alloc::sync::Arc;
 use crate::spec::Spec;
 use crate::template::components::{VarListIter, VarName};
 use crate::template::context::{Context, DynamicContext};
-use crate::template::error::Error;
-use crate::template::expand::{Chunks, Expanded};
+use crate::template::error::{Error, ErrorKind};
+use crate::template::expand::{expand_whole_dynamic, Chunk, Chunks, Expanded};
 use crate::template::parser::validate_template_str;
 
 #[cfg(feature = "alloc")]

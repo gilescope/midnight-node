@@ -97,11 +97,11 @@ where
 	}
 
 	/// Enumerate all elements in the map after a given key.
-	fn iter_from(starting_raw_key: Vec<u8>) -> Self::Iterator {
-		let mut iter = Self::iter();
-		iter.set_last_raw_key(starting_raw_key);
-		iter
-	}
+	fn iter_from(starting_raw_key: Vec<u8>) -> Self::Iterator { unreachable!() 
+
+
+
+}
 
 	/// Enumerate all keys in the map.
 	fn iter_keys() -> Self::KeyIterator {
@@ -118,18 +118,18 @@ where
 	}
 
 	/// Enumerate all keys in the map after a given key.
-	fn iter_keys_from(starting_raw_key: Vec<u8>) -> Self::KeyIterator {
-		let mut iter = Self::iter_keys();
-		iter.set_last_raw_key(starting_raw_key);
-		iter
-	}
+	fn iter_keys_from(starting_raw_key: Vec<u8>) -> Self::KeyIterator { unreachable!() 
+
+
+
+}
 
 	/// Enumerate all elements in the map.
-	fn drain() -> Self::Iterator {
-		let mut iterator = Self::iter();
-		iterator.drain = true;
-		iterator
-	}
+	fn drain() -> Self::Iterator { unreachable!() 
+
+
+
+}
 
 	fn translate<O: Decode, F: FnMut(K, O) -> Option<V>>(mut f: F) {
 		let mut previous_key = None;
@@ -190,22 +190,22 @@ impl<K: FullEncode, V: FullCodec, G: StorageMap<K, V>> storage::StorageMap<K, V>
 		Self::storage_map_final_key(key)
 	}
 
-	fn swap<KeyArg1: EncodeLike<K>, KeyArg2: EncodeLike<K>>(key1: KeyArg1, key2: KeyArg2) {
-		let k1 = Self::storage_map_final_key(key1);
-		let k2 = Self::storage_map_final_key(key2);
+	fn swap<KeyArg1: EncodeLike<K>, KeyArg2: EncodeLike<K>>(key1: KeyArg1, key2: KeyArg2) { unreachable!() 
 
-		let v1 = unhashed::get_raw(k1.as_ref());
-		if let Some(val) = unhashed::get_raw(k2.as_ref()) {
-			unhashed::put_raw(k1.as_ref(), &val);
-		} else {
-			unhashed::kill(k1.as_ref())
-		}
-		if let Some(val) = v1 {
-			unhashed::put_raw(k2.as_ref(), &val);
-		} else {
-			unhashed::kill(k2.as_ref())
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn contains_key<KeyArg: EncodeLike<K>>(key: KeyArg) -> bool {
 		unhashed::exists(Self::storage_map_final_key(key).as_ref())
@@ -215,16 +215,16 @@ impl<K: FullEncode, V: FullCodec, G: StorageMap<K, V>> storage::StorageMap<K, V>
 		G::from_optional_value_to_query(unhashed::get(Self::storage_map_final_key(key).as_ref()))
 	}
 
-	fn try_get<KeyArg: EncodeLike<K>>(key: KeyArg) -> Result<V, ()> {
-		unhashed::get(Self::storage_map_final_key(key).as_ref()).ok_or(())
-	}
+	fn try_get<KeyArg: EncodeLike<K>>(key: KeyArg) -> Result<V, ()> { unreachable!() 
 
-	fn set<KeyArg: EncodeLike<K>>(key: KeyArg, q: Self::Query) {
-		match G::from_query_to_optional_value(q) {
-			Some(v) => Self::insert(key, v),
-			None => Self::remove(key),
-		}
-	}
+}
+
+	fn set<KeyArg: EncodeLike<K>>(key: KeyArg, q: Self::Query) { unreachable!() 
+
+
+
+
+}
 
 	fn insert<KeyArg: EncodeLike<K>, ValArg: EncodeLike<V>>(key: KeyArg, val: ValArg) {
 		unhashed::put(Self::storage_map_final_key(key).as_ref(), &val)
@@ -298,23 +298,23 @@ impl<K: FullEncode, V: FullCodec, G: StorageMap<K, V>> storage::StorageMap<K, V>
 		sp_io::storage::append(&key, item.encode());
 	}
 
-	fn migrate_key<OldHasher: StorageHasher, KeyArg: EncodeLike<K>>(key: KeyArg) -> Option<V> {
-		let old_key = {
-			let storage_prefix = storage_prefix(Self::pallet_prefix(), Self::storage_prefix());
-			let key_hashed = key.using_encoded(OldHasher::hash);
+	fn migrate_key<OldHasher: StorageHasher, KeyArg: EncodeLike<K>>(key: KeyArg) -> Option<V> { unreachable!() 
 
-			let mut final_key =
-				Vec::with_capacity(storage_prefix.len() + key_hashed.as_ref().len());
 
-			final_key.extend_from_slice(&storage_prefix);
-			final_key.extend_from_slice(key_hashed.as_ref());
 
-			final_key
-		};
-		unhashed::take(old_key.as_ref()).inspect(|value| {
-			unhashed::put(Self::storage_map_final_key(key).as_ref(), &value);
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Test iterators for StorageMap

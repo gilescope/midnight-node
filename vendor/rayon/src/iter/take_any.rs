@@ -1,6 +1,6 @@
 use super::plumbing::*;
 use super::*;
-use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// `TakeAny` is an iterator that iterates over `n` elements from anywhere in `I`.
 /// This struct is created by the [`take_any()`] method on [`ParallelIterator`]
@@ -101,10 +101,10 @@ struct TakeAnyFolder<'f, C> {
     count: &'f AtomicUsize,
 }
 
+fn checked_decrement(u: &AtomicUsize) -> bool { unreachable!() 
 
 
-
-
+}
 
 impl<'f, T, C> Folder<T> for TakeAnyFolder<'f, C>
 where

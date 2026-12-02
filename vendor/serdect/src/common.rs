@@ -3,7 +3,7 @@ use core::fmt;
 use core::marker::PhantomData;
 use serde::{
     Serializer,
-    de::{Error, Visitor},
+    de::{Error, Unexpected, Visitor},
 };
 
 #[cfg(feature = "alloc")]

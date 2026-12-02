@@ -41,14 +41,14 @@ pub struct Curve25519Affine {
 
 impl Curve25519Affine {
     /// Returns the x coordinate.
-    pub fn x(&self) -> &Fp {
-        &self.x
-    }
+    pub fn x(&self) -> &Fp { unreachable!() 
+
+}
 
     /// Returns the y coordinate.
-    pub fn y(&self) -> &Fp {
-        &self.y
-    }
+    pub fn y(&self) -> &Fp { unreachable!() 
+
+}
 
     /// Returns the cached EdwardsPoint.
     pub fn to_edwards(&self) -> EdwardsPoint { unreachable!() 
@@ -56,57 +56,57 @@ impl Curve25519Affine {
 }
 
     /// Creates a new `Curve25519Affine` from an `EdwardsPoint`.
-    pub fn from_edwards(point: EdwardsPoint) -> Self {
-        let compressed = point.compress();
-        let bytes = compressed.to_bytes();
+    pub fn from_edwards(point: EdwardsPoint) -> Self { unreachable!() 
 
-        // Extract y (stored in bytes[0..31] with sign bit in bytes[31] bit 7).
-        let mut y_bytes = bytes;
-        let x_sign = (y_bytes[31] >> 7) & 1;
-        y_bytes[31] &= 0x7f; // Clear sign bit.
 
-        let y = Fp::from_bytes(&y_bytes).unwrap();
 
-        // Recover x from y using curve equation: -x^2 + y^2 = 1 + d*x^2*y^2
-        // Rearranged: x^2 = (y^2 - 1) / (1 + d*y^2)
-        let y2 = y.square();
-        let u_num = y2 - Fp::ONE;
-        let u_den = Fp::ONE + CURVE_D * y2;
 
-        let mut x = Fp::sqrt(&(u_num * u_den.invert().unwrap())).unwrap();
 
-        // Apply sign correction.
-        if (x.to_bytes()[0] & 1) != x_sign {
-            x = -x;
-        }
 
-        Self { x, y, point }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `Curve25519Affine` from x and y coordinates.
     ///
     /// Validates that the point is on the curve.
-    pub fn from_xy(x: Fp, y: Fp) -> Option<Self> {
-        // Validate that (x, y) is on the curve: a*x² + y² = 1 + d*x²*y²
-        let x2 = x.square();
-        let y2 = y.square();
-        let lhs = CURVE_A * x2 + y2;
-        let rhs = Fp::ONE + CURVE_D * x2 * y2;
+    pub fn from_xy(x: Fp, y: Fp) -> Option<Self> { unreachable!() 
 
-        if lhs != rhs {
-            return None;
-        }
 
-        // Encode as compressed bytes and decompress to get EdwardsPoint.
-        let mut bytes = y.to_bytes();
-        let x_sign = x.to_bytes()[0] & 1;
-        bytes[31] |= x_sign << 7;
 
-        let compressed = CompressedEdwardsY(bytes);
-        let point = compressed.decompress()?;
 
-        Some(Self { x, y, point })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for Curve25519Affine {
@@ -150,9 +150,9 @@ impl From<Curve25519> for Curve25519Affine {
 }
 
 impl From<Curve25519Affine> for Curve25519 {
-    fn from(affine: Curve25519Affine) -> Self {
-        Curve25519(affine.point)
-    }
+    fn from(affine: Curve25519Affine) -> Self { unreachable!() 
+
+}
 }
 
 impl GroupEncoding for Curve25519Affine {

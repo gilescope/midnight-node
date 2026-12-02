@@ -1,4 +1,4 @@
-use crate::Dummy;
+use crate::{Dummy, Fake, Faker};
 use rand::Rng;
 
 pub trait IntoInner {

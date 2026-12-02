@@ -103,20 +103,20 @@ fn run_executor<T, F: FnMut(&mut Context<'_>) -> Poll<T>>(mut f: F) -> T {
 }
 
 /// Check for a wakeup, but don't consume it.
-fn woken() -> bool {
-    CURRENT_THREAD_NOTIFY.with(|thread_notify| thread_notify.unparked.load(Ordering::Acquire))
+fn woken() -> bool { unreachable!() 
+
 }
 
 impl LocalPool {
     /// Create a new, empty pool of tasks.
-    pub fn new() -> Self {
-        Self { pool: FuturesUnordered::new(), incoming: Default::default() }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Get a clonable handle to the pool as a [`Spawn`].
-    pub fn spawner(&self) -> LocalSpawner {
-        LocalSpawner { incoming: Rc::downgrade(&self.incoming) }
-    }
+    pub fn spawner(&self) -> LocalSpawner { unreachable!() 
+
+}
 
     /// Run all tasks in the pool to completion.
     ///
@@ -133,9 +133,9 @@ impl LocalPool {
     ///
     /// The function will block the calling thread until *all* tasks in the pool
     /// are complete, including any spawned while running existing tasks.
-    pub fn run(&mut self) {
-        run_executor(|cx| self.poll_pool(cx))
-    }
+    pub fn run(&mut self) { unreachable!() 
+
+}
 
     /// Runs all the tasks in the pool until the given future completes.
     ///
@@ -154,22 +154,22 @@ impl LocalPool {
     /// be inert after the call completes, but can continue with further use of
     /// one of the pool's run or poll methods. While the function is running,
     /// however, all tasks in the pool will try to make progress.
-    pub fn run_until<F: Future>(&mut self, future: F) -> F::Output {
-        let mut future = pin!(future);
+    pub fn run_until<F: Future>(&mut self, future: F) -> F::Output { unreachable!() 
 
-        run_executor(|cx| {
-            {
-                // if our main task is done, so are we
-                let result = future.as_mut().poll(cx);
-                if let Poll::Ready(output) = result {
-                    return Poll::Ready(output);
-                }
-            }
 
-            let _ = self.poll_pool(cx);
-            Poll::Pending
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Runs all tasks and returns after completing one future or until no more progress
     /// can be made. Returns `true` if one future was completed, `false` otherwise.
@@ -199,31 +199,31 @@ impl LocalPool {
     /// task was completed; Remaining incomplete tasks in the pool can continue with
     /// further use of one of the pool's run or poll methods.
     /// Though only one task will be completed, progress may be made on multiple tasks.
-    pub fn try_run_one(&mut self) -> bool {
-        run_executor(|cx| {
-            loop {
-                self.drain_incoming();
+    pub fn try_run_one(&mut self) -> bool { unreachable!() 
 
-                match self.pool.poll_next_unpin(cx) {
-                    // Success!
-                    Poll::Ready(Some(())) => return Poll::Ready(true),
-                    // The pool was empty.
-                    Poll::Ready(None) => return Poll::Ready(false),
-                    Poll::Pending => (),
-                }
 
-                if !self.incoming.borrow().is_empty() {
-                    // New tasks were spawned; try again.
-                    continue;
-                } else if woken() {
-                    // The pool yielded to us, but there's more progress to be made.
-                    return Poll::Pending;
-                } else {
-                    return Poll::Ready(false);
-                }
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Runs all tasks in the pool and returns if no more progress can be made
     /// on any task.
@@ -250,20 +250,20 @@ impl LocalPool {
     /// remaining incomplete tasks in the pool can continue with further use of one
     /// of the pool's run or poll methods. While the function is running, all tasks
     /// in the pool will try to make progress.
-    pub fn run_until_stalled(&mut self) {
-        run_executor(|cx| match self.poll_pool(cx) {
-            // The pool is empty.
-            Poll::Ready(()) => Poll::Ready(()),
-            Poll::Pending => {
-                if woken() {
-                    Poll::Pending
-                } else {
-                    // We're stalled for now.
-                    Poll::Ready(())
-                }
-            }
-        });
-    }
+    pub fn run_until_stalled(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Poll `self.pool`, re-filling it with any newly-spawned tasks.
     /// Repeat until either the pool is empty, or it returns `Pending`.
@@ -272,38 +272,38 @@ impl LocalPool {
     ///
     /// NOTE: the pool may call `wake`, so `Pending` doesn't necessarily
     /// mean that the pool can't make progress.
-    fn poll_pool(&mut self, cx: &mut Context<'_>) -> Poll<()> {
-        loop {
-            self.drain_incoming();
+    fn poll_pool(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-            let pool_ret = self.pool.poll_next_unpin(cx);
 
-            // We queued up some new tasks; add them and poll again.
-            if !self.incoming.borrow().is_empty() {
-                continue;
-            }
 
-            match pool_ret {
-                Poll::Ready(Some(())) => continue,
-                Poll::Ready(None) => return Poll::Ready(()),
-                Poll::Pending => return Poll::Pending,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Empty the incoming queue of newly-spawned tasks.
-    fn drain_incoming(&mut self) {
-        let mut incoming = self.incoming.borrow_mut();
-        for task in incoming.drain(..) {
-            self.pool.push(task)
-        }
-    }
+    fn drain_incoming(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for LocalPool {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Run a future to completion on the current thread.
@@ -320,8 +320,8 @@ pub fn block_on<F: Future>(f: F) -> F::Output {
 ///
 /// When `next` is called on the resulting `BlockingStream`, the caller
 /// will be blocked until the next element of the `Stream` becomes available.
-pub fn block_on_stream<S: Stream + Unpin>(stream: S) -> BlockingStream<S> {
-    BlockingStream { stream }
+pub fn block_on_stream<S: Stream + Unpin>(stream: S) -> BlockingStream<S> { unreachable!() 
+
 }
 
 /// An iterator which blocks on values from a stream until they become available.
@@ -332,70 +332,70 @@ pub struct BlockingStream<S: Stream + Unpin> {
 
 impl<S: Stream + Unpin> Deref for BlockingStream<S> {
     type Target = S;
-    fn deref(&self) -> &Self::Target {
-        &self.stream
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<S: Stream + Unpin> DerefMut for BlockingStream<S> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.stream
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<S: Stream + Unpin> BlockingStream<S> {
     /// Convert this `BlockingStream` into the inner `Stream` type.
-    pub fn into_inner(self) -> S {
-        self.stream
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+}
 }
 
 impl<S: Stream + Unpin> Iterator for BlockingStream<S> {
     type Item = S::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        LocalPool::new().run_until(self.stream.next())
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.stream.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl Spawn for LocalSpawner {
-    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> {
-        if let Some(incoming) = self.incoming.upgrade() {
-            incoming.borrow_mut().push(future.into());
-            Ok(())
-        } else {
-            Err(SpawnError::shutdown())
-        }
-    }
+    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-    fn status(&self) -> Result<(), SpawnError> {
-        if self.incoming.upgrade().is_some() {
-            Ok(())
-        } else {
-            Err(SpawnError::shutdown())
-        }
-    }
+
+
+
+
+
+}
+
+    fn status(&self) -> Result<(), SpawnError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl LocalSpawn for LocalSpawner {
-    fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> {
-        if let Some(incoming) = self.incoming.upgrade() {
-            incoming.borrow_mut().push(future);
-            Ok(())
-        } else {
-            Err(SpawnError::shutdown())
-        }
-    }
+    fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-    fn status_local(&self) -> Result<(), SpawnError> {
-        if self.incoming.upgrade().is_some() {
-            Ok(())
-        } else {
-            Err(SpawnError::shutdown())
-        }
-    }
+
+
+
+
+
+}
+
+    fn status_local(&self) -> Result<(), SpawnError> { unreachable!() 
+
+
+
+
+
+}
 }

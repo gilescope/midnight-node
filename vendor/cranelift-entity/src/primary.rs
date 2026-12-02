@@ -58,9 +58,9 @@ where
     }
 
     /// Check if `k` is a valid key in the map.
-    pub fn is_valid(&self, k: K) -> bool {
-        k.index() < self.elems.len()
-    }
+    pub fn is_valid(&self, k: K) -> bool { unreachable!() 
+
+}
 
     /// Get the element at `k` if it exists.
     pub fn get(&self, k: K) -> Option<&V> {
@@ -108,9 +108,9 @@ where
     }
 
     /// Remove all entries from this map.
-    pub fn clear(&mut self) {
-        self.elems.clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Get the key that will be assigned to the next pushed value.
     pub fn next_key(&self) -> K {
@@ -144,9 +144,9 @@ where
     }
 
     /// Reserves the minimum capacity for exactly `additional` more elements to be inserted.
-    pub fn reserve_exact(&mut self, additional: usize) {
-        self.elems.reserve_exact(additional)
-    }
+    pub fn reserve_exact(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Shrinks the capacity of the `PrimaryMap` as much as possible.
     pub fn shrink_to_fit(&mut self) { unreachable!() 
@@ -274,9 +274,9 @@ where
     type Item = (K, &'a mut V);
     type IntoIter = IterMut<'a, K, V>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IterMut::new(self.elems.iter_mut())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<K, V> FromIterator<V> for PrimaryMap<K, V>
@@ -286,33 +286,33 @@ where
     fn from_iter<T>(iter: T) -> Self
     where
         T: IntoIterator<Item = V>,
-    {
-        Self {
-            elems: Vec::from_iter(iter),
-            unused: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, V> From<Vec<V>> for PrimaryMap<K, V>
 where
     K: EntityRef,
 {
-    fn from(elems: Vec<V>) -> Self {
-        Self {
-            elems,
-            unused: PhantomData,
-        }
-    }
+    fn from(elems: Vec<V>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, V> From<PrimaryMap<K, V>> for Vec<V>
 where
     K: EntityRef,
 {
-    fn from(map: PrimaryMap<K, V>) -> Self {
-        map.elems
-    }
+    fn from(map: PrimaryMap<K, V>) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: EntityRef + fmt::Debug, V: fmt::Debug> fmt::Debug for PrimaryMap<K, V> {

@@ -63,10 +63,10 @@ impl Payload {
 	/// Returns a raw payload under given `id`.
 	///
 	/// If the [`BeefyPayloadId`] is not found in the payload `None` is returned.
-	pub fn get_raw(&self, id: &BeefyPayloadId) -> Option<&Vec<u8>> {
-		let index = self.0.binary_search_by(|probe| probe.0.cmp(id)).ok()?;
-		Some(&self.0[index].1)
-	}
+	pub fn get_raw(&self, id: &BeefyPayloadId) -> Option<&Vec<u8>> { unreachable!() 
+
+
+}
 
 	/// Returns all the raw payloads under given `id`.
 	pub fn get_all_raw<'a>(
@@ -81,9 +81,9 @@ impl Payload {
 	/// Returns a decoded payload value under given `id`.
 	///
 	/// In case the value is not there, or it cannot be decoded `None` is returned.
-	pub fn get_decoded<T: Decode>(&self, id: &BeefyPayloadId) -> Option<T> {
-		self.get_raw(id).and_then(|raw| T::decode(&mut &raw[..]).ok())
-	}
+	pub fn get_decoded<T: Decode>(&self, id: &BeefyPayloadId) -> Option<T> { unreachable!() 
+
+}
 
 	/// Returns all decoded payload values under given `id`.
 	pub fn get_all_decoded<'a, T: Decode>(

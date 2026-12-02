@@ -309,20 +309,20 @@ fn table_get_ge(r: &mut Affine, pre: &[Affine], n: i32, w: usize) {
     }
 }
 
-fn table_get_ge_const(r: &mut Affine, pre: &[Affine], n: i32, w: usize) {
-    let abs_n = n * (if n > 0 { 1 } else { 0 } * 2 - 1);
-    let idx_n = abs_n / 2;
-    debug_assert!(n & 1 == 1);
-    debug_assert!(n >= -((1 << (w - 1)) - 1));
-    debug_assert!(n <= ((1 << (w - 1)) - 1));
-    for m in 0..pre.len() {
-        let flag = m == idx_n as usize;
-        r.x.cmov(&pre[m].x, flag);
-        r.y.cmov(&pre[m].y, flag);
-    }
-    r.infinity = false;
-    let neg_y = r.y.neg(1);
-    r.y.cmov(&neg_y, n != abs_n);
+fn table_get_ge_const(r: &mut Affine, pre: &[Affine], n: i32, w: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn table_get_ge_storage(r: &mut Affine, pre: &[AffineStorage], n: i32, w: usize) {
@@ -391,63 +391,63 @@ pub fn ecmult_wnaf(wnaf: &mut [i32], a: &Scalar, w: usize) -> i32 {
     last_set_bit + 1
 }
 
-pub fn ecmult_wnaf_const(wnaf: &mut [i32], a: &Scalar, w: usize) -> i32 {
-    let mut s = *a;
-    let mut word = 0;
+pub fn ecmult_wnaf_const(wnaf: &mut [i32], a: &Scalar, w: usize) -> i32 { unreachable!() 
 
-    /* Note that we cannot handle even numbers by negating them to be
-     * odd, as is done in other implementations, since if our scalars
-     * were specified to have width < 256 for performance reasons,
-     * their negations would have width 256 and we'd lose any
-     * performance benefit. Instead, we use a technique from Section
-     * 4.2 of the Okeya/Tagaki paper, which is to add either 1 (for
-     * even) or 2 (for odd) to the number we are encoding, returning a
-     * skew value indicating this, and having the caller compensate
-     * after doing the multiplication. */
 
-    /* Negative numbers will be negated to keep their bit
-     * representation below the maximum width */
-    let flip = s.is_high();
-    /* We add 1 to even numbers, 2 to odd ones, noting that negation
-     * flips parity */
-    let bit = flip ^ !s.is_even();
-    /* We add 1 to even numbers, 2 to odd ones, noting that negation
-     * flips parity */
-    let neg_s = -s;
-    let not_neg_one = !neg_s.is_one();
-    s.cadd_bit(if bit { 1 } else { 0 }, not_neg_one);
-    /* If we had negative one, flip == 1, s.d[0] == 0, bit == 1, so
-     * caller expects that we added two to it and flipped it. In fact
-     * for -1 these operations are identical. We only flipped, but
-     * since skewing is required (in the sense that the skew must be 1
-     * or 2, never zero) and flipping is not, we need to change our
-     * flags to claim that we only skewed. */
-    let mut global_sign = if flip { -1 } else { 1 };
-    s.cond_neg_assign(Choice::from(flip as u8));
-    global_sign *= if not_neg_one { 1 } else { 0 } * 2 - 1;
-    let skew = 1 << (if bit { 1 } else { 0 });
 
-    let mut u_last: i32 = s.shr_int(w) as i32;
-    let mut u: i32 = 0;
-    while word * w < WNAF_BITS {
-        u = s.shr_int(w) as i32;
-        let even = (u & 1) == 0;
-        let sign = 2 * (if u_last > 0 { 1 } else { 0 }) - 1;
-        u += sign * if even { 1 } else { 0 };
-        u_last -= sign * if even { 1 } else { 0 } * (1 << w);
 
-        wnaf[word] = (u_last as i32 * global_sign as i32) as i32;
-        word += 1;
 
-        u_last = u;
-    }
-    wnaf[word] = u * global_sign as i32;
 
-    debug_assert!(s.is_zero());
-    let wnaf_size = (WNAF_BITS + w - 1) / w;
-    debug_assert!(word == wnaf_size);
 
-    skew
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl ECMultContext {
@@ -488,96 +488,96 @@ impl ECMultContext {
         }
     }
 
-    pub fn ecmult_const(&self, r: &mut Jacobian, a: &Affine, scalar: &Scalar) {
-        const WNAF_SIZE: usize = (WNAF_BITS + (WINDOW_A - 1) - 1) / (WINDOW_A - 1);
+    pub fn ecmult_const(&self, r: &mut Jacobian, a: &Affine, scalar: &Scalar) { unreachable!() 
 
-        let mut tmpa = Affine::default();
-        let mut pre_a: [Affine; ECMULT_TABLE_SIZE_A] = Default::default();
-        let mut z = Field::default();
 
-        let mut wnaf_1 = [0i32; 1 + WNAF_SIZE];
 
-        let sc = *scalar;
-        let skew_1 = ecmult_wnaf_const(&mut wnaf_1, &sc, WINDOW_A - 1);
 
-        /* Calculate odd multiples of a.  All multiples are brought to
-         * the same Z 'denominator', which is stored in Z. Due to
-         * secp256k1' isomorphism we can do all operations pretending
-         * that the Z coordinate was 1, use affine addition formulae,
-         * and correct the Z coordinate of the result once at the end.
-         */
-        r.set_ge(a);
-        odd_multiples_table_globalz_windowa(&mut pre_a, &mut z, r);
-        for i in 0..ECMULT_TABLE_SIZE_A {
-            pre_a[i].y.normalize_weak();
-        }
 
-        /* first loop iteration (separated out so we can directly set
-         * r, rather than having it start at infinity, get doubled
-         * several times, then have its new value added to it) */
-        let i = wnaf_1[WNAF_SIZE];
-        debug_assert!(i != 0);
-        table_get_ge_const(&mut tmpa, &pre_a, i, WINDOW_A);
-        r.set_ge(&tmpa);
 
-        /* remaining loop iterations */
-        for i in (0..WNAF_SIZE).rev() {
-            for _ in 0..(WINDOW_A - 1) {
-                let r2 = *r;
-                r.double_nonzero_in_place(&r2, None);
-            }
 
-            let n = wnaf_1[i];
-            table_get_ge_const(&mut tmpa, &pre_a, n, WINDOW_A);
-            debug_assert!(n != 0);
-            *r = r.add_ge(&tmpa);
-        }
 
-        r.z *= &z;
 
-        /* Correct for wNAF skew */
-        let mut correction = *a;
-        let mut correction_1_stor: AffineStorage;
-        let a2_stor: AffineStorage;
-        let mut tmpj = Jacobian::default();
-        tmpj.set_ge(&correction);
-        tmpj = tmpj.double_var(None);
-        correction.set_gej(&tmpj);
-        correction_1_stor = (*a).into();
-        a2_stor = correction.into();
 
-        /* For odd numbers this is 2a (so replace it), for even ones a (so no-op) */
-        correction_1_stor.cmov(&a2_stor, skew_1 == 2);
 
-        /* Apply the correction */
-        correction = correction_1_stor.into();
-        correction = correction.neg();
-        *r = r.add_ge(&correction)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ECMultGenContext {
-    pub fn ecmult_gen(&self, r: &mut Jacobian, gn: &Scalar) {
-        let mut adds = AffineStorage::default();
-        *r = self.initial;
+    pub fn ecmult_gen(&self, r: &mut Jacobian, gn: &Scalar) { unreachable!() 
 
-        let mut gnb = gn + &self.blind;
-        let mut add = Affine::default();
-        add.infinity = false;
 
-        for j in 0..64 {
-            let mut bits = gnb.bits(j * 4, 4);
-            for i in 0..16 {
-                adds.cmov(&self.prec[j][i], i as u32 == bits);
-            }
-            add = adds.into();
-            *r = r.add_ge(&add);
-            #[allow(unused_assignments)]
-            {
-                bits = 0;
-            }
-        }
-        add.clear();
-        gnb.clear();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

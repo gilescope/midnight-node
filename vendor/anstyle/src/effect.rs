@@ -226,9 +226,9 @@ impl core::ops::BitOr for Effects {
 /// ```
 impl core::ops::BitOrAssign for Effects {
     #[inline]
-    fn bitor_assign(&mut self, other: Self) {
-        *self = self.insert(other);
-    }
+    fn bitor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 /// # Examples

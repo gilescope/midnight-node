@@ -52,44 +52,44 @@ pub trait Digest {
 impl<D: Update + FixedOutput + Reset + Clone + Default> Digest for D {
     type OutputSize = <Self as FixedOutput>::OutputSize;
 
-    fn new() -> Self {
-        Self::default()
-    }
+    fn new() -> Self { unreachable!() 
 
-    fn update(&mut self, data: impl AsRef<[u8]>) {
-        Update::update(self, data);
-    }
+}
+
+    fn update(&mut self, data: impl AsRef<[u8]>) { unreachable!() 
+
+}
 
     fn chain(self, data: impl AsRef<[u8]>) -> Self
     where
         Self: Sized,
-    {
-        Update::chain(self, data)
-    }
+    { unreachable!() 
 
-    fn finalize(self) -> Output<Self> {
-        self.finalize_fixed()
-    }
+}
 
-    fn finalize_reset(&mut self) -> Output<Self> {
-        let res = self.clone().finalize_fixed();
-        self.reset();
-        res
-    }
+    fn finalize(self) -> Output<Self> { unreachable!() 
 
-    fn reset(&mut self) {
-        <Self as Reset>::reset(self)
-    }
+}
 
-    fn output_size() -> usize {
-        Self::OutputSize::to_usize()
-    }
+    fn finalize_reset(&mut self) -> Output<Self> { unreachable!() 
 
-    fn digest(data: &[u8]) -> Output<Self> {
-        let mut hasher = Self::default();
-        Update::update(&mut hasher, data);
-        hasher.finalize_fixed()
-    }
+
+
+}
+
+    fn reset(&mut self) { unreachable!() 
+
+}
+
+    fn output_size() -> usize { unreachable!() 
+
+}
+
+    fn digest(data: &[u8]) -> Output<Self> { unreachable!() 
+
+
+
+}
 }
 
 /// Output of a [`Digest`] function

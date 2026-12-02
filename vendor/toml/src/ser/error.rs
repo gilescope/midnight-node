@@ -7,42 +7,42 @@ pub struct Error {
 }
 
 impl Error {
-    pub(crate) fn new(inner: impl core::fmt::Display) -> Self { unreachable!() 
+    pub(crate) fn new(inner: impl core::fmt::Display) -> Self {
+        Self {
+            inner: ErrorInner::Custom(inner.to_string()),
+        }
+    }
+
+    pub(crate) fn unsupported_type(t: Option<&'static str>) -> Self {
+        Self {
+            inner: ErrorInner::UnsupportedType(t),
+        }
+    }
+
+    pub(crate) fn unsupported_none() -> Self {
+        Self {
+            inner: ErrorInner::UnsupportedNone,
+        }
+    }
+
+    pub(crate) fn key_not_string() -> Self { unreachable!() 
 
 
 
 }
 
-    
-
-
-
-
-
-    
-
-
-
-
-
-    
-
-
-
-
-
-    
-
-
-
-
-
+    #[cfg(feature = "display")]
+    pub(crate) fn date_invalid() -> Self {
+        Self {
+            inner: ErrorInner::DateInvalid,
+        }
+    }
 }
 
 impl From<core::fmt::Error> for Error {
-    fn from(_: core::fmt::Error) -> Self { unreachable!() 
-
-}
+    fn from(_: core::fmt::Error) -> Self {
+        Self::new("an error occurred when writing a value")
+    }
 }
 
 impl serde_core::ser::Error for Error {
@@ -61,9 +61,9 @@ impl core::fmt::Display for Error {
 }
 
 impl core::fmt::Debug for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
-
-}
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        self.inner.fmt(f)
+    }
 }
 
 #[cfg(feature = "std")]

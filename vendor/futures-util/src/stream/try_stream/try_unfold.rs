@@ -60,8 +60,8 @@ pub fn try_unfold<T, F, Fut, Item>(init: T, f: F) -> TryUnfold<T, F, Fut>
 where
     F: FnMut(T) -> Fut,
     Fut: TryFuture<Ok = Option<(Item, T)>>,
-{
-    assert_stream::<Result<Item, Fut::Error>, _>(TryUnfold { f, state: Some(init), fut: None })
+{ unreachable!() 
+
 }
 
 pin_project! {
@@ -80,9 +80,9 @@ where
     T: fmt::Debug,
     Fut: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TryUnfold").field("state", &self.state).field("fut", &self.fut).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, F, Fut, Item> Stream for TryUnfold<T, F, Fut>
@@ -92,31 +92,31 @@ where
 {
     type Item = Result<Item, Fut::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        if let Some(state) = this.state.take() {
-            this.fut.set(Some((this.f)(state)));
-        }
 
-        match this.fut.as_mut().as_pin_mut() {
-            None => {
-                // The future previously errored
-                Poll::Ready(None)
-            }
-            Some(future) => {
-                let step = ready!(future.try_poll(cx));
-                this.fut.set(None);
 
-                match step {
-                    Ok(Some((item, next_state))) => {
-                        *this.state = Some(next_state);
-                        Poll::Ready(Some(Ok(item)))
-                    }
-                    Ok(None) => Poll::Ready(None),
-                    Err(e) => Poll::Ready(Some(Err(e))),
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

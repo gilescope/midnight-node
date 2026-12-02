@@ -102,9 +102,9 @@ impl<T> SyncWrapper<T> {
     /// *value = 0;
     /// assert_eq!(*mutex.get_mut(), 0);
     /// ```
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.0
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Acquires a pinned reference to the protected value.
     ///
@@ -235,9 +235,9 @@ pub struct SyncStream<S> {
 }
 #[cfg(feature = "futures")]
 impl <S: futures_core::Stream> SyncStream<S> {
-    pub fn new(inner: S) -> Self {
-        Self { inner: SyncWrapper::new(inner) }
-    }
+    pub fn new(inner: S) -> Self { unreachable!() 
+
+}
     pub fn into_inner(self) -> S { unreachable!() 
 
 }
@@ -245,10 +245,10 @@ impl <S: futures_core::Stream> SyncStream<S> {
 #[cfg(feature = "futures")]
 impl <S: futures_core::Stream> futures_core::Stream for SyncStream<S> {
     type Item = S::Item;
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let inner = unsafe { self.map_unchecked_mut(|x| x.inner.get_mut()) };
-        inner.poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+}
 }
 #[cfg(feature = "futures")]
 impl<T> Debug for SyncStream<T> {

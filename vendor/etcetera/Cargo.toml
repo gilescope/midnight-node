@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.87.0"
 name = "etcetera"
 version = "0.11.0"
-build = false
 autolib = false
 description = "An unopinionated library for obtaining configuration, data, cache, & other directories"
 homepage = "https://github.com/lunacookies/etcetera"
@@ -37,7 +36,6 @@ repository = "https://github.com/lunacookies/etcetera"
 
 [lib]
 name = "etcetera"
-path = "src/lib.rs"
 
 [dependencies.cfg-if]
 version = "1"

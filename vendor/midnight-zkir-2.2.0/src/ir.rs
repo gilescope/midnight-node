@@ -63,29 +63,29 @@ pub(crate) struct OldIrSource {
 }
 
 impl From<OldIrSource> for IrSource {
-    fn from(value: OldIrSource) -> Self {
-        IrSource {
-            version: IrMinorVersion::V0,
-            num_inputs: value.num_inputs,
-            do_communications_commitment: value.do_communications_commitment,
-            instructions: value.instructions,
-        }
-    }
+    fn from(value: OldIrSource) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<&IrSource> for OldIrSource {
     type Error = ();
-    fn try_from(value: &IrSource) -> Result<Self, ()> {
-        if value.version == IrMinorVersion::V0 {
-            Ok(OldIrSource {
-                num_inputs: value.num_inputs,
-                do_communications_commitment: value.do_communications_commitment,
-                instructions: value.instructions.clone(),
-            })
-        } else {
-            Err(())
-        }
-    }
+    fn try_from(value: &IrSource) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -119,9 +119,9 @@ impl Zkir for IrSource {
     fn check(
         &self,
         preimage: &ProofPreimage,
-    ) -> std::result::Result<Vec<Option<usize>>, transient_crypto::proofs::ProvingError> {
-        Ok(self.preprocess(preimage)?.pi_skips)
-    }
+    ) -> std::result::Result<Vec<Option<usize>>, transient_crypto::proofs::ProvingError> { unreachable!() 
+
+}
 
     async fn prove(
         &self,
@@ -129,34 +129,34 @@ impl Zkir for IrSource {
         params: &impl ParamsProverProvider,
         pk: ProverKey<Self>,
         preimage: &ProofPreimage,
-    ) -> Result<(Proof, Vec<Fr>, Vec<Option<usize>>), ProvingError> {
-        match self.version {
-            IrMinorVersion::V0 | IrMinorVersion::V1 => {
-                anyhow::bail!(
-                    "V0/V1 circuits must use transient_crypto_old::proofs::Zkir for proving"
-                )
-            }
-            IrMinorVersion::V2 => {
-                let inner_pk = pk
-                    .init()
-                    .map_err(|e| anyhow::anyhow!("Could not init pk: {e:?}"))?;
-                use midnight_zk_stdlib::prove;
-                let params_k = params.get_params(inner_pk.k()).await?;
-                let preproc = self.preprocess(preimage)?;
-                let pis = preproc.pis.clone();
-                let pi_skips = preproc.pi_skips.clone();
-                let proof = prove::<_, TranscriptHash>(
-                    params_k.as_ref(),
-                    &inner_pk,
-                    self,
-                    &pis,
-                    preproc,
-                    rng,
-                )?;
-                Ok((Proof(proof), pis.into_iter().map(Fr).collect(), pi_skips))
-            }
-        }
-    }
+    ) -> Result<(Proof, Vec<Fr>, Vec<Option<usize>>), ProvingError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn k(&self) -> u8 { unreachable!() 
 
@@ -201,48 +201,48 @@ impl Zkir for IrSource {
 
 }
 
-    fn read_raw_pk(reader: impl Read) -> io::Result<Self::ProverKey> {
-        let mut reader = flate2::read::GzDecoder::new(reader);
-        let pk = MidnightPK::read(
-            &mut { &mut reader },
-            midnight_proofs::utils::SerdeFormat::RawBytesUnchecked,
-        )?;
-        Ok(pk)
-    }
+    fn read_raw_pk(reader: impl Read) -> io::Result<Self::ProverKey> { unreachable!() 
 
-    fn write_raw_pk(writer: impl Write, pk: &Self::ProverKey) -> io::Result<()> {
-        let mut writer =
-            flate2::write::GzEncoder::new(writer, flate2::Compression::new(PK_COMPRESSION_LEVEL));
-        pk.write(&mut { writer }, SerdeFormat::RawBytesUnchecked)
-    }
 
-    fn load_ir_from_tagged(reader: impl Read + Seek) -> io::Result<Self> {
-        Self::load_from_tagged(reader)
-    }
 
-    fn load_prover_key_from_tagged(mut reader: impl Read + Seek) -> io::Result<ProverKey<Self>> {
-        let tag = peek_tag(&mut reader)?;
-        let expected_tag_new = <ProverKey<IrSource>>::tag();
-        let expected_tag_old = FacadeProverKey::tag();
-        if tag == expected_tag_new {
-            serialize::tagged_deserialize(&mut reader)
-        } else if tag == expected_tag_old {
-            let FacadeProverKey(data) = serialize::tagged_deserialize::<FacadeProverKey>(reader)?;
-            let mut header = Vec::new();
-            Serializable::serialize(&(data.len() as u32), &mut header)?;
-            let mut header_cursor = &header[..];
-            let mut data_cursor = &data[..];
-            let mut reader = Read::chain(&mut header_cursor, &mut data_cursor);
-            Deserializable::deserialize(&mut reader, 0)
-        } else {
-            Err(io::Error::new(
-                io::ErrorKind::InvalidData,
-                format!(
-                    "expected one of '{expected_tag_new}' or '{expected_tag_old}', got '{tag}'."
-                ),
-            ))
-        }
-    }
+
+
+
+}
+
+    fn write_raw_pk(writer: impl Write, pk: &Self::ProverKey) -> io::Result<()> { unreachable!() 
+
+
+
+}
+
+    fn load_ir_from_tagged(reader: impl Read + Seek) -> io::Result<Self> { unreachable!() 
+
+}
+
+    fn load_prover_key_from_tagged(mut reader: impl Read + Seek) -> io::Result<ProverKey<Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An index referring to the circuit memory of the IR machine
@@ -569,23 +569,23 @@ impl IrSource {
     /// Attempts to load from a tagged source, accepting both
     /// `ir-source[v2-generic]` (current, with version field) and `ir-source[v2]`
     /// (legacy, no version field).
-    pub fn load_from_tagged<R: Read + Seek>(mut reader: R) -> io::Result<Self> {
-        let tag = peek_tag(&mut reader)?;
-        let expected_tag_new = IrSource::tag();
-        let expected_tag_old = OldIrSource::tag();
-        if tag == *expected_tag_new {
-            serialize::tagged_deserialize(&mut reader)
-        } else if tag == *expected_tag_old {
-            serialize::tagged_deserialize::<OldIrSource>(reader).map(Into::into)
-        } else {
-            Err(io::Error::new(
-                io::ErrorKind::InvalidData,
-                format!(
-                    "expected one of '{expected_tag_new}' or '{expected_tag_old}', got '{tag}'."
-                ),
-            ))
-        }
-    }
+    pub fn load_from_tagged<R: Read + Seek>(mut reader: R) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes out with tag, preserving v0's old tag structure.
     pub fn serialize_to_tagged<W: Write>(&self, writer: W) -> io::Result<()> { unreachable!() 

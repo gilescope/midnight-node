@@ -1101,11 +1101,11 @@ impl DateTime<FixedOffset> {
     ///         .unwrap())
     /// );
     /// ```
-    pub fn parse_from_str(s: &str, fmt: &str) -> ParseResult<DateTime<FixedOffset>> {
-        let mut parsed = Parsed::new();
-        parse(&mut parsed, s, StrftimeItems::new(fmt))?;
-        parsed.to_datetime()
-    }
+    pub fn parse_from_str(s: &str, fmt: &str) -> ParseResult<DateTime<FixedOffset>> { unreachable!() 
+
+
+
+}
 
     /// Parses a string from a user-specified format into a `DateTime<FixedOffset>` value, and a
     /// slice with the remaining portion of the string.
@@ -1157,10 +1157,10 @@ where
     where
         I: Iterator<Item = B> + Clone,
         B: Borrow<Item<'a>>,
-    {
-        let local = self.overflowing_naive_local();
-        DelayedFormat::new_with_offset(Some(local.date()), Some(local.time()), &self.offset, items)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Formats the combined date and time per the specified format string.
     ///
@@ -1177,9 +1177,9 @@ where
     #[cfg(feature = "alloc")]
     #[inline]
     #[must_use]
-    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> {
-        self.format_with_items(StrftimeItems::new(fmt))
-    }
+    pub fn format<'a>(&self, fmt: &'a str) -> DelayedFormat<StrftimeItems<'a>> { unreachable!() 
+
+}
 
     /// Formats the combined date and time with the specified formatting items and locale.
     #[cfg(all(feature = "unstable-locales", feature = "alloc"))]

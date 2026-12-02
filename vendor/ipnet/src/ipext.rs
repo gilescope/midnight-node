@@ -377,7 +377,9 @@ impl Ipv4AddrRange {
 
 
 }
-    
+    /// Counts the number of Ipv4Addr in this range.
+    /// This method will never overflow or panic.
+    fn count_u64(&self) -> u64 { unreachable!() 
 
 
 
@@ -387,9 +389,7 @@ impl Ipv4AddrRange {
 
 
 
-
-
-
+}
 }
 
 impl Ipv6AddrRange {
@@ -399,7 +399,10 @@ impl Ipv6AddrRange {
 
 
 }
-    
+    /// Counts the number of Ipv6Addr in this range.
+    /// This method may overflow or panic if start
+    /// is 0 and end is u128::MAX
+    fn count_u128(&self) -> u128 { unreachable!() 
 
 
 
@@ -409,15 +412,12 @@ impl Ipv6AddrRange {
 
 
 
+}
+    /// True only if count_u128 does not overflow
+    fn can_count_u128(&self) -> bool { unreachable!() 
 
 
-
-
-    
-
-
-
-
+}
 }
 
 impl Iterator for IpAddrRange {

@@ -6,8 +6,8 @@ use serde_core::de::value::BorrowedStrDeserializer;
 use crate::Spanned;
 
 /// Check if deserializing a [`Spanned`]
-pub fn is_spanned(name: &'static str) -> bool {
-    crate::spanned::is_spanned(name)
+pub fn is_spanned(name: &'static str) -> bool { unreachable!() 
+
 }
 
 /// Deserializer / format support for emitting [`Spanned`]
@@ -29,15 +29,15 @@ where
     E: serde_core::de::Error,
 {
     /// Create a deserializer to emit [`Spanned`]
-    pub fn new(value: T, span: core::ops::Range<usize>) -> Self {
-        Self {
-            start: Some(span.start),
-            end: Some(span.end),
-            value: Some(value),
-            _lifetime: Default::default(),
-            _error: Default::default(),
-        }
-    }
+    pub fn new(value: T, span: core::ops::Range<usize>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, T, E> serde_core::de::MapAccess<'de> for SpannedDeserializer<'de, T, E>
@@ -49,33 +49,33 @@ where
     fn next_key_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>, Self::Error>
     where
         K: serde_core::de::DeserializeSeed<'de>,
-    {
-        if self.start.is_some() {
-            seed.deserialize(BorrowedStrDeserializer::new(Spanned::<T>::START_FIELD))
-                .map(Some)
-        } else if self.end.is_some() {
-            seed.deserialize(BorrowedStrDeserializer::new(Spanned::<T>::END_FIELD))
-                .map(Some)
-        } else if self.value.is_some() {
-            seed.deserialize(BorrowedStrDeserializer::new(Spanned::<T>::VALUE_FIELD))
-                .map(Some)
-        } else {
-            Ok(None)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<V>(&mut self, seed: V) -> Result<V::Value, Self::Error>
     where
         V: serde_core::de::DeserializeSeed<'de>,
-    {
-        if let Some(start) = self.start.take() {
-            seed.deserialize(start.into_deserializer())
-        } else if let Some(end) = self.end.take() {
-            seed.deserialize(end.into_deserializer())
-        } else if let Some(value) = self.value.take() {
-            seed.deserialize(value.into_deserializer())
-        } else {
-            panic!("next_value_seed called before next_key_seed")
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

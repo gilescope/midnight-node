@@ -53,10 +53,10 @@ impl OnceNonZeroUsize {
 
     /// Gets the underlying value.
     #[inline]
-    pub fn get(&self) -> Option<NonZeroUsize> {
-        let val = self.inner.load(Ordering::Acquire);
-        NonZeroUsize::new(val)
-    }
+    pub fn get(&self) -> Option<NonZeroUsize> { unreachable!() 
+
+
+}
 
     /// Get the reference to the underlying value, without checking if the cell
     /// is initialized.
@@ -65,51 +65,51 @@ impl OnceNonZeroUsize {
     ///
     /// Caller must ensure that the cell is in initialized state, and that
     /// the contents are acquired by (synchronized to) this thread.
-    pub unsafe fn get_unchecked(&self) -> NonZeroUsize {
-        #[inline(always)]
-        fn as_const_ptr(r: &AtomicUsize) -> *const usize {
-            use core::mem::align_of;
+    pub unsafe fn get_unchecked(&self) -> NonZeroUsize { unreachable!() 
 
-            let p: *const AtomicUsize = r;
-            // SAFETY: "This type has the same size and bit validity as
-            // the underlying integer type, usize. However, the alignment of
-            // this type is always equal to its size, even on targets where
-            // usize has a lesser alignment."
-            const _ALIGNMENT_COMPATIBLE: () =
-                assert!(align_of::<AtomicUsize>() % align_of::<usize>() == 0);
-            p.cast::<usize>()
-        }
 
-        // TODO(MSRV-1.70): Use `AtomicUsize::as_ptr().cast_const()`
-        // See https://github.com/rust-lang/rust/issues/138246.
-        let p = as_const_ptr(&self.inner);
 
-        // SAFETY: The caller is responsible for ensuring that the value
-        // was initialized and that the contents have been acquired by
-        // this thread. Assuming that, we can assume there will be no
-        // conflicting writes to the value since the value will never
-        // change once initialized. This relies on the statement in
-        // https://doc.rust-lang.org/1.83.0/core/sync/atomic/ that "(A
-        // `compare_exchange` or `compare_exchange_weak` that does not
-        // succeed is not considered a write."
-        let val = unsafe { p.read() };
 
-        // SAFETY: The caller is responsible for ensuring the value is
-        // initialized and thus not zero.
-        unsafe { NonZeroUsize::new_unchecked(val) }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the contents of this cell to `value`.
     ///
     /// Returns `Ok(())` if the cell was empty and `Err(())` if it was
     /// full.
     #[inline]
-    pub fn set(&self, value: NonZeroUsize) -> Result<(), ()> {
-        match self.compare_exchange(value) {
-            Ok(_) => Ok(()),
-            Err(_) => Err(()),
-        }
-    }
+    pub fn set(&self, value: NonZeroUsize) -> Result<(), ()> { unreachable!() 
+
+
+
+
+}
 
     /// Gets the contents of the cell, initializing it with `f` if the cell was
     /// empty.
@@ -120,13 +120,13 @@ impl OnceNonZeroUsize {
     pub fn get_or_init<F>(&self, f: F) -> NonZeroUsize
     where
         F: FnOnce() -> NonZeroUsize,
-    {
-        enum Void {}
-        match self.get_or_try_init(|| Ok::<NonZeroUsize, Void>(f())) {
-            Ok(val) => val,
-            Err(void) => match void {},
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the contents of the cell, initializing it with `f` if
     /// the cell was empty. If the cell was empty and `f` failed, an
@@ -138,23 +138,23 @@ impl OnceNonZeroUsize {
     pub fn get_or_try_init<F, E>(&self, f: F) -> Result<NonZeroUsize, E>
     where
         F: FnOnce() -> Result<NonZeroUsize, E>,
-    {
-        match self.get() {
-            Some(it) => Ok(it),
-            None => self.init(f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[cold]
     #[inline(never)]
-    fn init<E>(&self, f: impl FnOnce() -> Result<NonZeroUsize, E>) -> Result<NonZeroUsize, E> {
-        let nz = f()?;
-        let mut val = nz.get();
-        if let Err(old) = self.compare_exchange(nz) {
-            val = old;
-        }
-        Ok(unsafe { NonZeroUsize::new_unchecked(val) })
-    }
+    fn init<E>(&self, f: impl FnOnce() -> Result<NonZeroUsize, E>) -> Result<NonZeroUsize, E> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline(always)]
     fn compare_exchange(&self, val: NonZeroUsize) -> Result<usize, usize> {
@@ -177,18 +177,18 @@ impl OnceBool {
 
     /// Gets the underlying value.
     #[inline]
-    pub fn get(&self) -> Option<bool> {
-        self.inner.get().map(Self::from_usize)
-    }
+    pub fn get(&self) -> Option<bool> { unreachable!() 
+
+}
 
     /// Sets the contents of this cell to `value`.
     ///
     /// Returns `Ok(())` if the cell was empty and `Err(())` if it was
     /// full.
     #[inline]
-    pub fn set(&self, value: bool) -> Result<(), ()> {
-        self.inner.set(Self::to_usize(value))
-    }
+    pub fn set(&self, value: bool) -> Result<(), ()> { unreachable!() 
+
+}
 
     /// Gets the contents of the cell, initializing it with `f` if the cell was
     /// empty.
@@ -199,9 +199,9 @@ impl OnceBool {
     pub fn get_or_init<F>(&self, f: F) -> bool
     where
         F: FnOnce() -> bool,
-    {
-        Self::from_usize(self.inner.get_or_init(|| Self::to_usize(f())))
-    }
+    { unreachable!() 
+
+}
 
     /// Gets the contents of the cell, initializing it with `f` if
     /// the cell was empty. If the cell was empty and `f` failed, an
@@ -213,19 +213,19 @@ impl OnceBool {
     pub fn get_or_try_init<F, E>(&self, f: F) -> Result<bool, E>
     where
         F: FnOnce() -> Result<bool, E>,
-    {
-        self.inner.get_or_try_init(|| f().map(Self::to_usize)).map(Self::from_usize)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn from_usize(value: NonZeroUsize) -> bool {
-        value.get() == 1
-    }
+    fn from_usize(value: NonZeroUsize) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn to_usize(value: bool) -> NonZeroUsize {
-        unsafe { NonZeroUsize::new_unchecked(if value { 1 } else { 2 }) }
-    }
+    fn to_usize(value: bool) -> NonZeroUsize { unreachable!() 
+
+}
 }
 
 /// A thread-safe cell which can be written to only once.
@@ -238,15 +238,15 @@ pub struct OnceRef<'a, T> {
 unsafe impl<'a, T: Sync> Sync for OnceRef<'a, T> {}
 
 impl<'a, T> core::fmt::Debug for OnceRef<'a, T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "OnceRef({:?})", self.inner)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T> Default for OnceRef<'a, T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> OnceRef<'a, T> {
@@ -256,21 +256,21 @@ impl<'a, T> OnceRef<'a, T> {
     }
 
     /// Gets a reference to the underlying value.
-    pub fn get(&self) -> Option<&'a T> {
-        let ptr = self.inner.load(Ordering::Acquire);
-        unsafe { ptr.as_ref() }
-    }
+    pub fn get(&self) -> Option<&'a T> { unreachable!() 
+
+
+}
 
     /// Sets the contents of this cell to `value`.
     ///
     /// Returns `Ok(())` if the cell was empty and `Err(value)` if it was
     /// full.
-    pub fn set(&self, value: &'a T) -> Result<(), ()> {
-        match self.compare_exchange(value) {
-            Ok(_) => Ok(()),
-            Err(_) => Err(()),
-        }
-    }
+    pub fn set(&self, value: &'a T) -> Result<(), ()> { unreachable!() 
+
+
+
+
+}
 
     /// Gets the contents of the cell, initializing it with `f` if the cell was
     /// empty.
@@ -281,13 +281,13 @@ impl<'a, T> OnceRef<'a, T> {
     pub fn get_or_init<F>(&self, f: F) -> &'a T
     where
         F: FnOnce() -> &'a T,
-    {
-        enum Void {}
-        match self.get_or_try_init(|| Ok::<&'a T, Void>(f())) {
-            Ok(val) => val,
-            Err(void) => match void {},
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the contents of the cell, initializing it with `f` if
     /// the cell was empty. If the cell was empty and `f` failed, an
@@ -299,22 +299,22 @@ impl<'a, T> OnceRef<'a, T> {
     pub fn get_or_try_init<F, E>(&self, f: F) -> Result<&'a T, E>
     where
         F: FnOnce() -> Result<&'a T, E>,
-    {
-        match self.get() {
-            Some(val) => Ok(val),
-            None => self.init(f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[cold]
     #[inline(never)]
-    fn init<E>(&self, f: impl FnOnce() -> Result<&'a T, E>) -> Result<&'a T, E> {
-        let mut value: &'a T = f()?;
-        if let Err(old) = self.compare_exchange(value) {
-            value = unsafe { &*old };
-        }
-        Ok(value)
-    }
+    fn init<E>(&self, f: impl FnOnce() -> Result<&'a T, E>) -> Result<&'a T, E> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline(always)]
     fn compare_exchange(&self, value: &'a T) -> Result<(), *const T> {
@@ -364,24 +364,24 @@ mod once_box {
     }
 
     impl<T> core::fmt::Debug for OnceBox<T> {
-        fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-            write!(f, "OnceBox({:?})", self.inner.load(Ordering::Relaxed))
-        }
+        fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
     }
 
     impl<T> Default for OnceBox<T> {
-        fn default() -> Self {
-            Self::new()
-        }
+        fn default() -> Self { unreachable!() 
+
+}
     }
 
     impl<T> Drop for OnceBox<T> {
-        fn drop(&mut self) {
-            let ptr = *self.inner.get_mut();
-            if !ptr.is_null() {
-                drop(unsafe { Box::from_raw(ptr) })
-            }
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T> OnceBox<T> {
@@ -391,9 +391,9 @@ mod once_box {
         }
 
         /// Creates a new cell with the given value.
-        pub fn with_value(value: Box<T>) -> Self {
-            Self { inner: AtomicPtr::new(Box::into_raw(value)), ghost: PhantomData }
-        }
+        pub fn with_value(value: Box<T>) -> Self { unreachable!() 
+
+}
 
         /// Gets a reference to the underlying value.
         pub fn get(&self) -> Option<&T> {
@@ -408,20 +408,20 @@ mod once_box {
         ///
         /// Returns `Ok(())` if the cell was empty and `Err(value)` if it was
         /// full.
-        pub fn set(&self, value: Box<T>) -> Result<(), Box<T>> {
-            let ptr = Box::into_raw(value);
-            let exchange = self.inner.compare_exchange(
-                ptr::null_mut(),
-                ptr,
-                Ordering::Release,
-                Ordering::Acquire,
-            );
-            if exchange.is_err() {
-                let value = unsafe { Box::from_raw(ptr) };
-                return Err(value);
-            }
-            Ok(())
-        }
+        pub fn set(&self, value: Box<T>) -> Result<(), Box<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         /// Gets the contents of the cell, initializing it with `f` if the cell was
         /// empty.
@@ -479,12 +479,12 @@ mod once_box {
     unsafe impl<T: Sync + Send> Sync for OnceBox<T> {}
 
     impl<T: Clone> Clone for OnceBox<T> {
-        fn clone(&self) -> Self {
-            match self.get() {
-                Some(value) => OnceBox::with_value(Box::new(value.clone())),
-                None => OnceBox::new(),
-            }
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
     }
 
     /// ```compile_fail

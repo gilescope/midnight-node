@@ -17,9 +17,9 @@ pub(super) fn new<T>(inner: T, limit: usize) -> Limit<T> {
 
 impl<T> Limit<T> {
     /// Consumes this `Limit`, returning the underlying value.
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Gets a reference to the underlying `BufMut`.
     ///
@@ -41,9 +41,9 @@ impl<T> Limit<T> {
     ///
     /// If the inner `BufMut` has fewer bytes than indicated by this method then
     /// that is the actual number of available bytes.
-    pub fn limit(&self) -> usize {
-        self.limit
-    }
+    pub fn limit(&self) -> usize { unreachable!() 
+
+}
 
     /// Sets the maximum number of bytes that can be written.
     ///
@@ -51,9 +51,9 @@ impl<T> Limit<T> {
     ///
     /// If the inner `BufMut` has fewer bytes than `lim` then that is the actual
     /// number of available bytes.
-    pub fn set_limit(&mut self, lim: usize) {
-        self.limit = lim
-    }
+    pub fn set_limit(&mut self, lim: usize) { unreachable!() 
+
+}
 }
 
 unsafe impl<T: BufMut> BufMut for Limit<T> {

@@ -53,8 +53,8 @@ pub enum MockedMigrationKind {
 use MockedMigrationKind::*; // C style
 
 /// Creates a migration identifier with a specific `kind` and `steps`.
-pub fn mocked_id(kind: MockedMigrationKind, steps: u32) -> MockedIdentifier {
-	(b"MockedMigration", kind, steps).encode().try_into().unwrap()
+pub fn mocked_id(kind: MockedMigrationKind, steps: u32) -> MockedIdentifier { unreachable!() 
+
 }
 
 frame_support::parameter_types! {
@@ -67,115 +67,115 @@ frame_support::parameter_types! {
 /// It achieves this by using the storage to store the migrations to run.
 pub struct MockedMigrations;
 impl SteppedMigrations for MockedMigrations {
-	fn len() -> u32 {
-		MIGRATIONS::get().len() as u32
-	}
+	fn len() -> u32 { unreachable!() 
 
-	fn nth_id(n: u32) -> Option<Vec<u8>> {
-		let k = MIGRATIONS::get().get(n as usize).copied();
-		k.map(|(kind, steps)| mocked_id(kind, steps).into_inner())
-	}
+}
+
+	fn nth_id(n: u32) -> Option<Vec<u8>> { unreachable!() 
+
+
+}
 
 	fn nth_step(
 		n: u32,
 		cursor: Option<Vec<u8>>,
 		_meter: &mut WeightMeter,
-	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> {
-		let (kind, steps) = MIGRATIONS::get()[n as usize];
+	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> { unreachable!() 
 
-		let mut count: u32 =
-			cursor.as_ref().and_then(|c| Decode::decode(&mut &c[..]).ok()).unwrap_or(0);
-		log::debug!("MockedMigration: Step {count} vs max {steps}");
-		if count != steps || matches!(kind, TimeoutAfter) {
-			count += 1;
-			return Some(Ok(Some(count.encode())));
-		}
 
-		Some(match kind {
-			SucceedAfter => {
-				log::debug!("MockedMigration: Succeeded after {count} steps");
-				Ok(None)
-			},
-			HighWeightAfter(required) => {
-				log::debug!("MockedMigration: Not enough weight after {count} steps");
-				Err(SteppedMigrationError::InsufficientWeight { required })
-			},
-			FailAfter => {
-				log::debug!("MockedMigration: Failed after {count} steps");
-				Err(SteppedMigrationError::Failed)
-			},
-			TimeoutAfter => unreachable!(),
-			#[cfg(feature = "try-runtime")]
-			PreUpgradeFail | PostUpgradeFail => Ok(None),
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn nth_transactional_step(
 		n: u32,
 		cursor: Option<Vec<u8>>,
 		meter: &mut WeightMeter,
-	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> {
-		// This is a hack but should be fine. We don't need it in testing.
-		Self::nth_step(n, cursor, meter)
-	}
+	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> { unreachable!() 
 
-	fn nth_max_steps(n: u32) -> Option<Option<u32>> {
-		MIGRATIONS::get().get(n as usize).map(|(_, s)| Some(*s))
-	}
 
-	fn nth_migrating_prefixes(n: u32) -> Option<Option<Vec<Vec<u8>>>> {
-		MIGRATIONS::get()
-			.get(n as usize)
-			.map(|(k, s)| Some(vec![mocked_id(*k, *s).into_inner()]))
-	}
+}
+
+	fn nth_max_steps(n: u32) -> Option<Option<u32>> { unreachable!() 
+
+}
+
+	fn nth_migrating_prefixes(n: u32) -> Option<Option<Vec<Vec<u8>>>> { unreachable!() 
+
+
+
+}
 
 	#[cfg(feature = "try-runtime")]
-	fn nth_pre_upgrade(n: u32) -> Option<Result<Vec<u8>, sp_runtime::TryRuntimeError>> {
-		let (kind, _) = MIGRATIONS::get()[n as usize];
+	fn nth_pre_upgrade(n: u32) -> Option<Result<Vec<u8>, sp_runtime::TryRuntimeError>> { unreachable!() 
 
-		if let PreUpgradeFail = kind {
-			return Some(Err("Some pre-upgrade error".into()));
-		}
 
-		Some(Ok(vec![]))
-	}
+
+
+
+
+
+}
 
 	#[cfg(feature = "try-runtime")]
 	fn nth_post_upgrade(
 		n: u32,
 		_state: Vec<u8>,
-	) -> Option<Result<(), sp_runtime::TryRuntimeError>> {
-		let (kind, _) = MIGRATIONS::get()[n as usize];
+	) -> Option<Result<(), sp_runtime::TryRuntimeError>> { unreachable!() 
 
-		if let PostUpgradeFail = kind {
-			return Some(Err("Some post-upgrade error".into()));
-		}
 
-		Some(Ok(()))
-	}
 
-	fn cursor_max_encoded_len() -> usize {
-		65_536
-	}
 
-	fn identifier_max_encoded_len() -> usize {
-		256
-	}
+
+
+
+}
+
+	fn cursor_max_encoded_len() -> usize { unreachable!() 
+
+}
+
+	fn identifier_max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl MockedMigrations {
 	/// Set the migrations to run.
-	pub fn set(migrations: Vec<(MockedMigrationKind, u32)>) {
-		MIGRATIONS::set(&migrations);
-	}
+	pub fn set(migrations: Vec<(MockedMigrationKind, u32)>) { unreachable!() 
+
+}
 }
 
 impl crate::MockedMigrations for MockedMigrations {
-	fn set_fail_after(steps: u32) {
-		MIGRATIONS::set(&vec![(FailAfter, steps)]);
-	}
+	fn set_fail_after(steps: u32) { unreachable!() 
 
-	fn set_success_after(steps: u32) {
-		MIGRATIONS::set(&vec![(SucceedAfter, steps)]);
-	}
+}
+
+	fn set_success_after(steps: u32) { unreachable!() 
+
+}
 }

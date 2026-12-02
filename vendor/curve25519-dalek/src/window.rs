@@ -193,9 +193,9 @@ impl<T: Copy> NafLookupTable5<T> {
 }
 
 impl<T: Debug> Debug for NafLookupTable5<T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "NafLookupTable5({:?})", self.0)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a EdwardsPoint> for NafLookupTable5<ProjectiveNielsPoint> {
@@ -211,15 +211,15 @@ impl<'a> From<&'a EdwardsPoint> for NafLookupTable5<ProjectiveNielsPoint> {
 }
 
 impl<'a> From<&'a EdwardsPoint> for NafLookupTable5<AffineNielsPoint> {
-    fn from(A: &'a EdwardsPoint) -> Self {
-        let mut Ai = [A.as_affine_niels(); 8];
-        let A2 = A.double();
-        for i in 0..7 {
-            Ai[i + 1] = (&A2 + &Ai[i]).as_extended().as_affine_niels();
-        }
-        // Now Ai = [A, 3A, 5A, 7A, 9A, 11A, 13A, 15A]
-        NafLookupTable5(Ai)
-    }
+    fn from(A: &'a EdwardsPoint) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Holds stuff up to 8. The only time we use tables this big is for precomputed basepoint tables
@@ -240,37 +240,37 @@ impl<T: Copy> NafLookupTable8<T> {
 
 #[cfg(any(feature = "precomputed-tables", feature = "alloc"))]
 impl<T: Debug> Debug for NafLookupTable8<T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        writeln!(f, "NafLookupTable8([")?;
-        for i in 0..64 {
-            writeln!(f, "\t{:?},", &self.0[i])?;
-        }
-        write!(f, "])")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "precomputed-tables", feature = "alloc"))]
 impl<'a> From<&'a EdwardsPoint> for NafLookupTable8<ProjectiveNielsPoint> {
-    fn from(A: &'a EdwardsPoint) -> Self {
-        let mut Ai = [A.as_projective_niels(); 64];
-        let A2 = A.double();
-        for i in 0..63 {
-            Ai[i + 1] = (&A2 + &Ai[i]).as_extended().as_projective_niels();
-        }
-        // Now Ai = [A, 3A, 5A, 7A, 9A, 11A, 13A, 15A, ..., 127A]
-        NafLookupTable8(Ai)
-    }
+    fn from(A: &'a EdwardsPoint) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "precomputed-tables", feature = "alloc"))]
 impl<'a> From<&'a EdwardsPoint> for NafLookupTable8<AffineNielsPoint> {
-    fn from(A: &'a EdwardsPoint) -> Self {
-        let mut Ai = [A.as_affine_niels(); 64];
-        let A2 = A.double();
-        for i in 0..63 {
-            Ai[i + 1] = (&A2 + &Ai[i]).as_extended().as_affine_niels();
-        }
-        // Now Ai = [A, 3A, 5A, 7A, 9A, 11A, 13A, 15A, ..., 127A]
-        NafLookupTable8(Ai)
-    }
+    fn from(A: &'a EdwardsPoint) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }

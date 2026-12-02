@@ -49,9 +49,9 @@ pub trait SpawnExt: Spawn {
     fn spawn<Fut>(&self, future: Fut) -> Result<(), SpawnError>
     where
         Fut: Future<Output = ()> + Send + 'static,
-    {
-        self.spawn_obj(FutureObj::new(Box::new(future)))
-    }
+    { unreachable!() 
+
+}
 
     /// Spawns a task that polls the given future to completion and returns a
     /// future that resolves to the spawned future's output.
@@ -81,11 +81,11 @@ pub trait SpawnExt: Spawn {
     where
         Fut: Future + Send + 'static,
         Fut::Output: Send,
-    {
-        let (future, handle) = future.remote_handle();
-        self.spawn(future)?;
-        Ok(handle)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Wraps a [`Spawn`] and makes it usable as a futures 0.1 `Executor`.
     /// Requires the `compat` feature to enable.
@@ -94,9 +94,9 @@ pub trait SpawnExt: Spawn {
     fn compat(self) -> Compat<Self>
     where
         Self: Sized,
-    {
-        Compat::new(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extension trait for `LocalSpawn`.
@@ -130,9 +130,9 @@ pub trait LocalSpawnExt: LocalSpawn {
     fn spawn_local<Fut>(&self, future: Fut) -> Result<(), SpawnError>
     where
         Fut: Future<Output = ()> + 'static,
-    {
-        self.spawn_local_obj(LocalFutureObj::new(Box::new(future)))
-    }
+    { unreachable!() 
+
+}
 
     /// Spawns a task that polls the given future to completion and returns a
     /// future that resolves to the spawned future's output.
@@ -161,9 +161,9 @@ pub trait LocalSpawnExt: LocalSpawn {
     ) -> Result<RemoteHandle<Fut::Output>, SpawnError>
     where
         Fut: Future + 'static,
-    {
-        let (future, handle) = future.remote_handle();
-        self.spawn_local(future)?;
-        Ok(handle)
-    }
+    { unreachable!() 
+
+
+
+}
 }

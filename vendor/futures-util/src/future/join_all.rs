@@ -52,15 +52,15 @@ where
     F: Future + fmt::Debug,
     F::Output: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.kind {
-            JoinAllKind::Small { ref elems } => {
-                f.debug_struct("JoinAll").field("elems", elems).finish()
-            }
-            #[cfg_attr(target_os = "none", cfg(target_has_atomic = "ptr"))]
-            JoinAllKind::Big { ref fut, .. } => fmt::Debug::fmt(fut, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a future which represents a collection of the outputs of the futures
@@ -161,7 +161,7 @@ where
 }
 
 impl<F: Future> FromIterator<F> for JoinAll<F> {
-    fn from_iter<T: IntoIterator<Item = F>>(iter: T) -> Self {
-        join_all(iter)
-    }
+    fn from_iter<T: IntoIterator<Item = F>>(iter: T) -> Self { unreachable!() 
+
+}
 }

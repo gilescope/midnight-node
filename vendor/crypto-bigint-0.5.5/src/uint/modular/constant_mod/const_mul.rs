@@ -41,9 +41,9 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Mul<&Residue<MOD, LIMBS>>
     for &Residue<MOD, LIMBS>
 {
     type Output = Residue<MOD, LIMBS>;
-    fn mul(self, rhs: &Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> {
-        self.mul(rhs)
-    }
+    fn mul(self, rhs: &Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Mul<Residue<MOD, LIMBS>>
@@ -51,9 +51,9 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Mul<Residue<MOD, LIMBS>>
 {
     type Output = Residue<MOD, LIMBS>;
     #[allow(clippy::op_ref)]
-    fn mul(self, rhs: Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> {
-        self * &rhs
-    }
+    fn mul(self, rhs: Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Mul<&Residue<MOD, LIMBS>>
@@ -61,34 +61,34 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Mul<&Residue<MOD, LIMBS>>
 {
     type Output = Residue<MOD, LIMBS>;
     #[allow(clippy::op_ref)]
-    fn mul(self, rhs: &Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> {
-        &self * rhs
-    }
+    fn mul(self, rhs: &Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Mul<Residue<MOD, LIMBS>>
     for Residue<MOD, LIMBS>
 {
     type Output = Residue<MOD, LIMBS>;
-    fn mul(self, rhs: Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> {
-        &self * &rhs
-    }
+    fn mul(self, rhs: Residue<MOD, LIMBS>) -> Residue<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> MulAssign<&Self> for Residue<MOD, LIMBS> {
-    fn mul_assign(&mut self, rhs: &Residue<MOD, LIMBS>) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: &Residue<MOD, LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> MulAssign<Self> for Residue<MOD, LIMBS> {
-    fn mul_assign(&mut self, rhs: Self) {
-        *self *= &rhs;
-    }
+    fn mul_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Square for Residue<MOD, LIMBS> {
-    fn square(&self) -> Self {
-        Residue::square(self)
-    }
+    fn square(&self) -> Self { unreachable!() 
+
+}
 }

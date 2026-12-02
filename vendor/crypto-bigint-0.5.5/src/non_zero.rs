@@ -45,10 +45,10 @@ where
     T: Zero,
 {
     /// Create a new non-zero integer.
-    pub fn new(n: T) -> CtOption<Self> {
-        let is_zero = n.is_zero();
-        CtOption::new(Self(n), !is_zero)
-    }
+    pub fn new(n: T) -> CtOption<Self> { unreachable!() 
+
+
+}
 }
 
 impl<T> NonZero<T>
@@ -67,14 +67,14 @@ where
     T: Encoding + Zero,
 {
     /// Decode from big endian bytes.
-    pub fn from_be_bytes(bytes: T::Repr) -> CtOption<Self> {
-        Self::new(T::from_be_bytes(bytes))
-    }
+    pub fn from_be_bytes(bytes: T::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Decode from little endian bytes.
-    pub fn from_le_bytes(bytes: T::Repr) -> CtOption<Self> {
-        Self::new(T::from_le_bytes(bytes))
-    }
+    pub fn from_le_bytes(bytes: T::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "generic-array")]
@@ -83,41 +83,41 @@ where
     T: ArrayEncoding + Zero,
 {
     /// Decode a non-zero integer from big endian bytes.
-    pub fn from_be_byte_array(bytes: ByteArray<T>) -> CtOption<Self> {
-        Self::new(T::from_be_byte_array(bytes))
-    }
+    pub fn from_be_byte_array(bytes: ByteArray<T>) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Decode a non-zero integer from big endian bytes.
-    pub fn from_le_byte_array(bytes: ByteArray<T>) -> CtOption<Self> {
-        Self::new(T::from_be_byte_array(bytes))
-    }
+    pub fn from_le_byte_array(bytes: ByteArray<T>) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl<T> AsRef<T> for NonZero<T>
 where
     T: Zero,
 {
-    fn as_ref(&self) -> &T {
-        &self.0
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> ConditionallySelectable for NonZero<T>
 where
     T: ConditionallySelectable + Zero,
 {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self(T::conditional_select(&a.0, &b.0, choice))
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> ConstantTimeEq for NonZero<T>
 where
     T: Zero,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0.ct_eq(&other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<T> Deref for NonZero<T>
@@ -126,9 +126,9 @@ where
 {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.0
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand_core")]
@@ -137,61 +137,61 @@ where
     T: Random + Zero,
 {
     /// Generate a random `NonZero<T>`.
-    fn random(mut rng: &mut impl CryptoRngCore) -> Self {
-        // Use rejection sampling to eliminate zero values.
-        // While this method isn't constant-time, the attacker shouldn't learn
-        // anything about unrelated outputs so long as `rng` is a CSRNG.
-        loop {
-            if let Some(result) = Self::new(T::random(&mut rng)).into() {
-                break result;
-            }
-        }
-    }
+    fn random(mut rng: &mut impl CryptoRngCore) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> fmt::Display for NonZero<T>
 where
     T: fmt::Display + Zero,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Binary for NonZero<T>
 where
     T: fmt::Binary + Zero,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Binary::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Octal for NonZero<T>
 where
     T: fmt::Octal + Zero,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Octal::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::LowerHex for NonZero<T>
 where
     T: fmt::LowerHex + Zero,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::LowerHex::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::UpperHex for NonZero<T>
 where
     T: fmt::UpperHex + Zero,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::UpperHex::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl NonZero<Limb> {
@@ -222,21 +222,21 @@ impl NonZero<Limb> {
 }
 
 impl From<NonZeroU8> for NonZero<Limb> {
-    fn from(integer: NonZeroU8) -> Self {
-        Self::from_u8(integer)
-    }
+    fn from(integer: NonZeroU8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NonZeroU16> for NonZero<Limb> {
-    fn from(integer: NonZeroU16) -> Self {
-        Self::from_u16(integer)
-    }
+    fn from(integer: NonZeroU16) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NonZeroU32> for NonZero<Limb> {
-    fn from(integer: NonZeroU32) -> Self {
-        Self::from_u32(integer)
-    }
+    fn from(integer: NonZeroU32) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(target_pointer_width = "64")]
@@ -293,33 +293,33 @@ impl<const LIMBS: usize> NonZero<Uint<LIMBS>> {
 }
 
 impl<const LIMBS: usize> From<NonZeroU8> for NonZero<Uint<LIMBS>> {
-    fn from(integer: NonZeroU8) -> Self {
-        Self::from_u8(integer)
-    }
+    fn from(integer: NonZeroU8) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<NonZeroU16> for NonZero<Uint<LIMBS>> {
-    fn from(integer: NonZeroU16) -> Self {
-        Self::from_u16(integer)
-    }
+    fn from(integer: NonZeroU16) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<NonZeroU32> for NonZero<Uint<LIMBS>> {
-    fn from(integer: NonZeroU32) -> Self {
-        Self::from_u32(integer)
-    }
+    fn from(integer: NonZeroU32) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<NonZeroU64> for NonZero<Uint<LIMBS>> {
-    fn from(integer: NonZeroU64) -> Self {
-        Self::from_u64(integer)
-    }
+    fn from(integer: NonZeroU64) -> Self { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> From<NonZeroU128> for NonZero<Uint<LIMBS>> {
-    fn from(integer: NonZeroU128) -> Self {
-        Self::from_u128(integer)
-    }
+    fn from(integer: NonZeroU128) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -327,18 +327,18 @@ impl<'de, T: Deserialize<'de> + Zero> Deserialize<'de> for NonZero<T> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let value: T = T::deserialize(deserializer)?;
+    { unreachable!() 
 
-        if bool::from(value.is_zero()) {
-            Err(D::Error::invalid_value(
-                Unexpected::Other("zero"),
-                &"a non-zero value",
-            ))
-        } else {
-            Ok(Self(value))
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -346,9 +346,9 @@ impl<T: Serialize + Zero> Serialize for NonZero<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, feature = "serde"))]

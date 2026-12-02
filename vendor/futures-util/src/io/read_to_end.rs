@@ -19,10 +19,10 @@ pub struct ReadToEnd<'a, R: ?Sized> {
 impl<R: ?Sized + Unpin> Unpin for ReadToEnd<'_, R> {}
 
 impl<'a, R: AsyncRead + ?Sized + Unpin> ReadToEnd<'a, R> {
-    pub(super) fn new(reader: &'a mut R, buf: &'a mut Vec<u8>) -> Self {
-        let start_len = buf.len();
-        Self { reader, buf, start_len }
-    }
+    pub(super) fn new(reader: &'a mut R, buf: &'a mut Vec<u8>) -> Self { unreachable!() 
+
+
+}
 }
 
 struct Guard<'a> {
@@ -31,11 +31,11 @@ struct Guard<'a> {
 }
 
 impl Drop for Guard<'_> {
-    fn drop(&mut self) {
-        unsafe {
-            self.buf.set_len(self.len);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 // This uses an adaptive system to extend the vector when it fills. We want to
@@ -52,29 +52,29 @@ pub(super) fn read_to_end_internal<R: AsyncRead + ?Sized>(
     cx: &mut Context<'_>,
     buf: &mut Vec<u8>,
     start_len: usize,
-) -> Poll<io::Result<usize>> {
-    let mut g = Guard { len: buf.len(), buf };
-    loop {
-        if g.len == g.buf.len() {
-            g.buf.reserve(32);
-            let spare_capacity = g.buf.capacity() - g.buf.len();
-            // FIXME: switch to `Vec::resize` once rust-lang/rust#120050 is fixed
-            g.buf.extend(iter::repeat(0).take(spare_capacity));
-        }
+) -> Poll<io::Result<usize>> { unreachable!() 
 
-        let buf = &mut g.buf[g.len..];
-        match ready!(rd.as_mut().poll_read(cx, buf)) {
-            Ok(0) => return Poll::Ready(Ok(g.len - start_len)),
-            Ok(n) => {
-                // We can't allow bogus values from read. If it is too large, the returned vec could have its length
-                // set past its capacity, or if it overflows the vec could be shortened which could create an invalid
-                // string if this is called via read_to_string.
-                assert!(n <= buf.len());
-                g.len += n;
-            }
-            Err(e) => return Poll::Ready(Err(e)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<A> Future for ReadToEnd<'_, A>
@@ -83,8 +83,8 @@ where
 {
     type Output = io::Result<usize>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = &mut *self;
-        read_to_end_internal(Pin::new(&mut this.reader), cx, this.buf, this.start_len)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }

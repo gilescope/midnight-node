@@ -66,13 +66,13 @@ where
 pub fn is_ancestry_proof_optimal<H>(ancestry_proof: &AncestryProof<H::Output>) -> bool
 where
 	H: frame::traits::Hash,
-{
-	let prev_mmr_size = NodesUtils::new(ancestry_proof.prev_leaf_count).size();
-	let mmr_size = NodesUtils::new(ancestry_proof.leaf_count).size();
+{ unreachable!() 
 
-	let expected_proof_size =
-		mmr_lib::ancestry_proof::expected_ancestry_proof_size(prev_mmr_size, mmr_size);
-	ancestry_proof.items.len() == expected_proof_size
+
+
+
+
+
 }
 
 pub fn verify_ancestry_proof<H, L>(
@@ -82,37 +82,37 @@ pub fn verify_ancestry_proof<H, L>(
 where
 	H: Hash,
 	L: FullLeaf,
-{
-	let mmr_size = NodesUtils::new(ancestry_proof.leaf_count).size();
+{ unreachable!() 
 
-	let prev_peaks_proof = mmr_lib::NodeMerkleProof::<Node<H, L>, Hasher<H, L>>::new(
-		mmr_size,
-		ancestry_proof
-			.items
-			.into_iter()
-			.map(|(index, hash)| (index, Node::Hash(hash)))
-			.collect(),
-	);
 
-	let raw_ancestry_proof = mmr_lib::AncestryProof::<Node<H, L>, Hasher<H, L>> {
-		prev_mmr_size: mmr_lib::helper::leaf_index_to_mmr_size(ancestry_proof.prev_leaf_count - 1),
-		prev_peaks: ancestry_proof.prev_peaks.into_iter().map(|hash| Node::Hash(hash)).collect(),
-		prev_peaks_proof,
-	};
 
-	let prev_root = mmr_lib::ancestry_proof::bagging_peaks_hashes::<Node<H, L>, Hasher<H, L>>(
-		raw_ancestry_proof.prev_peaks.clone(),
-	)
-	.map_err(|e| Error::Verify.log_debug(e))?;
 
-	let is_valid = raw_ancestry_proof
-		.verify_ancestor(Node::Hash(root), prev_root.clone())
-		.map_err(|e| Error::Verify.log_debug(e))?;
-	if !is_valid {
-		return Err(Error::Verify.log_debug("invalid ancestry proof"));
-	}
 
-	Ok(prev_root.hash())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A wrapper around an MMR library to expose limited functionality.
@@ -277,40 +277,40 @@ where
 	/// The generated proof contains all the leafs in the MMR, so this way we can generate a proof
 	/// with exactly `leaf_count` items.
 	#[cfg(feature = "runtime-benchmarks")]
-	pub fn generate_mock_ancestry_proof(&self) -> Result<AncestryProof<HashOf<T, I>>, Error> {
-		use crate::ModuleMmr;
-		use alloc::vec;
-		use mmr_lib::helper;
+	pub fn generate_mock_ancestry_proof(&self) -> Result<AncestryProof<HashOf<T, I>>, Error> { unreachable!() 
 
-		let mmr: ModuleMmr<OffchainStorage, T, I> = Mmr::new(self.leaves);
-		let store = <Storage<OffchainStorage, T, I, L>>::default();
 
-		let mut prev_peaks = vec![];
-		for peak_pos in helper::get_peaks(mmr.size()) {
-			let peak = store
-				.get_elem(peak_pos)
-				.map_err(|_| Error::GenerateProof)?
-				.ok_or(Error::GenerateProof)?
-				.hash();
-			prev_peaks.push(peak);
-		}
 
-		let mut proof_items = vec![];
-		for leaf_idx in 0..self.leaves {
-			let leaf_pos = NodesUtils::leaf_index_to_leaf_node_index(leaf_idx);
-			let leaf = store
-				.get_elem(leaf_pos)
-				.map_err(|_| Error::GenerateProof)?
-				.ok_or(Error::GenerateProof)?
-				.hash();
-			proof_items.push((leaf_pos, leaf));
-		}
 
-		Ok(AncestryProof {
-			prev_peaks,
-			prev_leaf_count: self.leaves,
-			leaf_count: self.leaves,
-			items: proof_items,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

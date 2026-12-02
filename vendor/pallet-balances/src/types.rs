@@ -47,25 +47,25 @@ pub enum Reasons {
 }
 
 impl From<WithdrawReasons> for Reasons {
-	fn from(r: WithdrawReasons) -> Reasons {
-		if r == WithdrawReasons::TRANSACTION_PAYMENT {
-			Reasons::Fee
-		} else if r.contains(WithdrawReasons::TRANSACTION_PAYMENT) {
-			Reasons::All
-		} else {
-			Reasons::Misc
-		}
-	}
+	fn from(r: WithdrawReasons) -> Reasons { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl BitOr for Reasons {
 	type Output = Reasons;
-	fn bitor(self, other: Reasons) -> Reasons {
-		if self == other {
-			return self;
-		}
-		Reasons::All
-	}
+	fn bitor(self, other: Reasons) -> Reasons { unreachable!() 
+
+
+
+
+}
 }
 
 /// A single lock on a balance. There can be many of these on an account and they "overlap", so the
@@ -132,31 +132,31 @@ const IS_NEW_LOGIC: u128 = 0x80000000_00000000_00000000_00000000u128;
 )]
 pub struct ExtraFlags(pub(crate) u128);
 impl Default for ExtraFlags {
-	fn default() -> Self {
-		Self(IS_NEW_LOGIC)
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 impl ExtraFlags {
-	pub fn old_logic() -> Self {
-		Self(0)
-	}
-	pub fn set_new_logic(&mut self) {
-		self.0 = self.0 | IS_NEW_LOGIC
-	}
-	pub fn is_new_logic(&self) -> bool {
-		(self.0 & IS_NEW_LOGIC) == IS_NEW_LOGIC
-	}
+	pub fn old_logic() -> Self { unreachable!() 
+
+}
+	pub fn set_new_logic(&mut self) { unreachable!() 
+
+}
+	pub fn is_new_logic(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Balance: Saturating + Copy + Ord> AccountData<Balance> {
-	pub fn usable(&self) -> Balance {
-		self.free.saturating_sub(self.frozen)
-	}
+	pub fn usable(&self) -> Balance { unreachable!() 
+
+}
 
 	/// The total balance in this account including any that is reserved and ignoring any frozen.
-	pub fn total(&self) -> Balance {
-		self.free.saturating_add(self.reserved)
-	}
+	pub fn total(&self) -> Balance { unreachable!() 
+
+}
 }
 
 pub struct DustCleaner<T: Config<I>, I: 'static = ()>(
@@ -164,12 +164,12 @@ pub struct DustCleaner<T: Config<I>, I: 'static = ()>(
 );
 
 impl<T: Config<I>, I: 'static> Drop for DustCleaner<T, I> {
-	fn drop(&mut self) {
-		if let Some((who, dust)) = self.0.take() {
-			Pallet::<T, I>::deposit_event(Event::DustLost { account: who, amount: dust.peek() });
-			T::DustRemoval::on_unbalanced(dust);
-		}
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Whether something should be interpreted as an increase or a decrease.

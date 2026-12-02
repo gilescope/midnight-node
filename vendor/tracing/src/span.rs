@@ -458,9 +458,9 @@ impl Span {
     /// [metadata]: super::Metadata
     /// [field values]: super::field::ValueSet
     /// [`follows_from`]: super::Span::follows_from
-    pub fn new_root(meta: &'static Metadata<'static>, values: &field::ValueSet<'_>) -> Span {
-        dispatcher::get_default(|dispatch| Self::new_root_with(meta, values, dispatch))
-    }
+    pub fn new_root(meta: &'static Metadata<'static>, values: &field::ValueSet<'_>) -> Span { unreachable!() 
+
+}
 
     #[inline]
     #[doc(hidden)]
@@ -468,10 +468,10 @@ impl Span {
         meta: &'static Metadata<'static>,
         values: &field::ValueSet<'_>,
         dispatch: &Dispatch,
-    ) -> Span {
-        let new_span = Attributes::new_root(meta, values);
-        Self::make_with(meta, new_span, dispatch)
-    }
+    ) -> Span { unreachable!() 
+
+
+}
 
     /// Constructs a new `Span` as child of the given parent span, with the
     /// given [metadata] and set of [field values].
@@ -1024,12 +1024,12 @@ impl Span {
     /// [async tasks]: std::task
     /// [`instrument`]: crate::instrument::Instrument::instrument
     /// [`in_current_span`]: crate::instrument::Instrument::in_current_span
-    pub fn or_current(self) -> Self {
-        if self.is_disabled() {
-            return Self::current();
-        }
-        self
-    }
+    pub fn or_current(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline(always)]
     fn do_enter(&self) {
@@ -1104,16 +1104,16 @@ impl Span {
 
     /// Returns a [`Field`][super::field::Field] for the field with the
     /// given `name`, if one exists,
-    pub fn field<Q: field::AsField + ?Sized>(&self, field: &Q) -> Option<field::Field> {
-        self.metadata().and_then(|meta| field.as_field(meta))
-    }
+    pub fn field<Q: field::AsField + ?Sized>(&self, field: &Q) -> Option<field::Field> { unreachable!() 
+
+}
 
     /// Returns true if this `Span` has a field for the given
     /// [`Field`][super::field::Field] or field name.
     #[inline]
-    pub fn has_field<Q: field::AsField + ?Sized>(&self, field: &Q) -> bool {
-        self.field(field).is_some()
-    }
+    pub fn has_field<Q: field::AsField + ?Sized>(&self, field: &Q) -> bool { unreachable!() 
+
+}
 
     /// Records that the field described by `field` has the value `value`.
     ///
@@ -1194,19 +1194,19 @@ impl Span {
         &self,
         field: &Q,
         value: V,
-    ) -> &Self {
-        if let Some(meta) = self.meta {
-            if let Some(field) = field.as_field(meta) {
-                self.record_all(
-                    &meta
-                        .fields()
-                        .value_set(&[(&field, Some(&value as &dyn field::Value))]),
-                );
-            }
-        }
+    ) -> &Self { unreachable!() 
 
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Records all the fields in the provided `ValueSet`.
     #[doc(hidden)]
@@ -1256,9 +1256,9 @@ impl Span {
     /// [`Span::none`]: Span::none()
     /// [`is_disabled`]: Span::is_disabled()
     #[inline]
-    pub fn is_none(&self) -> bool {
-        self.is_disabled() && self.meta.is_none()
-    }
+    pub fn is_none(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates that the span with the given ID has an indirect causal
     /// relationship with this span.
@@ -1322,9 +1322,9 @@ impl Span {
     }
 
     /// Returns this span's `Metadata`, if it is enabled.
-    pub fn metadata(&self) -> Option<&'static Metadata<'static>> {
-        self.meta
-    }
+    pub fn metadata(&self) -> Option<&'static Metadata<'static>> { unreachable!() 
+
+}
 
     #[cfg(feature = "log")]
     #[inline]
@@ -1365,73 +1365,73 @@ impl Span {
     /// if this span is enabled, the provided function is called, and the result is returned.
     /// If the span is disabled, the function is not called, and this method returns `None`
     /// instead.
-    pub fn with_subscriber<T>(&self, f: impl FnOnce((&Id, &Dispatch)) -> T) -> Option<T> {
-        self.inner
-            .as_ref()
-            .map(|inner| f((&inner.id, &inner.subscriber)))
-    }
+    pub fn with_subscriber<T>(&self, f: impl FnOnce((&Id, &Dispatch)) -> T) -> Option<T> { unreachable!() 
+
+
+
+}
 }
 
 impl cmp::PartialEq for Span {
-    fn eq(&self, other: &Self) -> bool {
-        match (&self.meta, &other.meta) {
-            (Some(this), Some(that)) => {
-                this.callsite() == that.callsite() && self.inner == other.inner
-            }
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Hash for Span {
-    fn hash<H: Hasher>(&self, hasher: &mut H) {
-        self.inner.hash(hasher);
-    }
+    fn hash<H: Hasher>(&self, hasher: &mut H) { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Span {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut span = f.debug_struct("Span");
-        if let Some(meta) = self.meta {
-            span.field("name", &meta.name())
-                .field("level", &meta.level())
-                .field("target", &meta.target());
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-            if let Some(ref inner) = self.inner {
-                span.field("id", &inner.id());
-            } else {
-                span.field("disabled", &true);
-            }
 
-            if let Some(ref path) = meta.module_path() {
-                span.field("module_path", &path);
-            }
 
-            if let Some(ref line) = meta.line() {
-                span.field("line", &line);
-            }
 
-            if let Some(ref file) = meta.file() {
-                span.field("file", &file);
-            }
-        } else {
-            span.field("none", &true);
-        }
 
-        span.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> From<&'a Span> for Option<&'a Id> {
-    fn from(span: &'a Span) -> Self {
-        span.inner.as_ref().map(|inner| &inner.id)
-    }
+    fn from(span: &'a Span) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Span> for Option<Id> {
-    fn from(span: &'a Span) -> Self {
-        span.inner.as_ref().map(Inner::id)
-    }
+    fn from(span: &'a Span) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Span> for Option<Id> {
@@ -1441,15 +1441,15 @@ impl From<Span> for Option<Id> {
 }
 
 impl<'a> From<&'a EnteredSpan> for Option<&'a Id> {
-    fn from(span: &'a EnteredSpan) -> Self {
-        span.inner.as_ref().map(|inner| &inner.id)
-    }
+    fn from(span: &'a EnteredSpan) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a EnteredSpan> for Option<Id> {
-    fn from(span: &'a EnteredSpan) -> Self {
-        span.inner.as_ref().map(Inner::id)
-    }
+    fn from(span: &'a EnteredSpan) -> Self { unreachable!() 
+
+}
 }
 
 impl Drop for Span {
@@ -1515,15 +1515,15 @@ impl Inner {
 }
 
 impl cmp::PartialEq for Inner {
-    fn eq(&self, other: &Self) -> bool {
-        self.id == other.id
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Hash for Inner {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.id.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl Clone for Inner {
@@ -1539,27 +1539,27 @@ impl Clone for Inner {
 
 impl EnteredSpan {
     /// Returns this span's `Id`, if it is enabled.
-    pub fn id(&self) -> Option<Id> {
-        self.inner.as_ref().map(Inner::id)
-    }
+    pub fn id(&self) -> Option<Id> { unreachable!() 
+
+}
 
     /// Exits this span, returning the underlying [`Span`].
     #[inline]
-    pub fn exit(mut self) -> Span {
-        // One does not simply move out of a struct with `Drop`.
-        let span = mem::replace(&mut self.span, Span::none());
-        span.do_exit();
-        span
-    }
+    pub fn exit(mut self) -> Span { unreachable!() 
+
+
+
+
+}
 }
 
 impl Deref for EnteredSpan {
     type Target = Span;
 
     #[inline]
-    fn deref(&self) -> &Span {
-        &self.span
-    }
+    fn deref(&self) -> &Span { unreachable!() 
+
+}
 }
 
 impl Drop for Entered<'_> {

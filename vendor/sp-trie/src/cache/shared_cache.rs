@@ -329,9 +329,9 @@ impl<H: AsRef<[u8]> + Eq + std::hash::Hash> SharedNodeCache<H> {
 	}
 
 	/// Reset the cache.
-	fn reset(&mut self) {
-		self.lru.clear();
-	}
+	fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 /// The hash of [`ValueCacheKey`].
@@ -583,9 +583,9 @@ impl<H: Eq + std::hash::Hash + Clone + Copy + AsRef<[u8]>> SharedValueCache<H> {
 	}
 
 	/// Reset the cache.
-	fn reset(&mut self) {
-		self.lru.clear();
-	}
+	fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 /// The inner of [`SharedTrieCache`].
@@ -826,20 +826,20 @@ impl<H: Hasher> SharedTrieCache<H> {
 	}
 
 	/// Reset the node cache.
-	pub fn reset_node_cache(&self) {
-		self.inner.write().node_cache.reset();
-	}
+	pub fn reset_node_cache(&self) { unreachable!() 
+
+}
 
 	/// Reset the value cache.
-	pub fn reset_value_cache(&self) {
-		self.inner.write().value_cache.reset();
-	}
+	pub fn reset_value_cache(&self) { unreachable!() 
+
+}
 
 	/// Reset the entire cache.
-	pub fn reset(&self) {
-		self.reset_node_cache();
-		self.reset_value_cache();
-	}
+	pub fn reset(&self) { unreachable!() 
+
+
+}
 
 	/// Returns the read locked inner.
 	#[cfg(test)]

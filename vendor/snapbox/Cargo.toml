@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85"
 name = "snapbox"
 version = "1.2.1"
-build = false
 include = [
     "build.rs",
     "src/**/*",
@@ -124,7 +123,6 @@ term-svg = [
 
 [lib]
 name = "snapbox"
-path = "src/lib.rs"
 
 [dependencies.anstream]
 version = "1.0.0"

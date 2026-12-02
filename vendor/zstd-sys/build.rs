@@ -236,9 +236,9 @@ fn pkg_config() -> (Vec<&'static str>, Vec<PathBuf>) {
 fn set_legacy(_config: &mut cc::Build) {}
 
 #[cfg(all(feature = "legacy", not(feature = "cmake")))]
-fn set_legacy(config: &mut cc::Build) {
-    config.define("ZSTD_LEGACY_SUPPORT", Some("1"));
-    config.include("zstd/lib/legacy");
+fn set_legacy(config: &mut cc::Build) { unreachable!() 
+
+
 }
 
 #[cfg(all(feature = "zstdmt", not(feature = "cmake")))]

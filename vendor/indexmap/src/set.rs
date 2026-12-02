@@ -100,9 +100,9 @@ where
         }
     }
 
-    fn clone_from(&mut self, other: &Self) {
-        self.map.clone_from(&other.map);
-    }
+    fn clone_from(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<T, S> fmt::Debug for IndexSet<T, S>
@@ -147,11 +147,11 @@ impl<T, S> IndexSet<T, S> {
     /// (Does not allocate if `n` is zero.)
     ///
     /// Computes in **O(n)** time.
-    pub fn with_capacity_and_hasher(n: usize, hash_builder: S) -> Self {
-        IndexSet {
-            map: IndexMap::with_capacity_and_hasher(n, hash_builder),
-        }
-    }
+    pub fn with_capacity_and_hasher(n: usize, hash_builder: S) -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a new set with `hash_builder`.
     ///
@@ -164,9 +164,9 @@ impl<T, S> IndexSet<T, S> {
     }
 
     #[inline]
-    pub(crate) fn into_entries(self) -> Vec<Bucket<T>> {
-        self.map.into_entries()
-    }
+    pub(crate) fn into_entries(self) -> Vec<Bucket<T>> { unreachable!() 
+
+}
 
     #[inline]
     pub(crate) fn as_entries(&self) -> &[Bucket<T>] {
@@ -176,9 +176,9 @@ impl<T, S> IndexSet<T, S> {
     pub(crate) fn with_entries<F>(&mut self, f: F)
     where
         F: FnOnce(&mut [Bucket<T>]),
-    {
-        self.map.with_entries(f);
-    }
+    { unreachable!() 
+
+}
 
     /// Return the number of elements the set can hold without reallocating.
     ///
@@ -186,14 +186,14 @@ impl<T, S> IndexSet<T, S> {
     /// but is guaranteed to be able to hold at least this many.
     ///
     /// Computes in **O(1)** time.
-    pub fn capacity(&self) -> usize {
-        self.map.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Return a reference to the set's `BuildHasher`.
-    pub fn hasher(&self) -> &S {
-        self.map.hasher()
-    }
+    pub fn hasher(&self) -> &S { unreachable!() 
+
+}
 
     /// Return the number of elements in the set.
     ///
@@ -205,9 +205,9 @@ impl<T, S> IndexSet<T, S> {
     /// Returns true if the set contains no elements.
     ///
     /// Computes in **O(1)** time.
-    pub fn is_empty(&self) -> bool {
-        self.map.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Return an iterator over the values of the set, in their order
     pub fn iter(&self) -> Iter<'_, T> {
@@ -217,16 +217,16 @@ impl<T, S> IndexSet<T, S> {
     /// Remove all elements in the set, while preserving its capacity.
     ///
     /// Computes in **O(n)** time.
-    pub fn clear(&mut self) {
-        self.map.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Shortens the set, keeping the first `len` elements and dropping the rest.
     ///
     /// If `len` is greater than the set's current length, this has no effect.
-    pub fn truncate(&mut self, len: usize) {
-        self.map.truncate(len);
-    }
+    pub fn truncate(&mut self, len: usize) { unreachable!() 
+
+}
 
     /// Clears the `IndexSet` in the given index range, returning those values
     /// as a drain iterator.
@@ -245,9 +245,9 @@ impl<T, S> IndexSet<T, S> {
     pub fn drain<R>(&mut self, range: R) -> Drain<'_, T>
     where
         R: RangeBounds<usize>,
-    {
-        Drain::new(self.map.core.drain(range))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an iterator which uses a closure to determine if a value should be removed,
     /// for all values in the given range.
@@ -291,9 +291,9 @@ impl<T, S> IndexSet<T, S> {
     where
         F: FnMut(&T) -> bool,
         R: RangeBounds<usize>,
-    {
-        ExtractIf::new(&mut self.map.core, range, pred)
-    }
+    { unreachable!() 
+
+}
 
     /// Splits the collection into two at the given index.
     ///
@@ -306,18 +306,18 @@ impl<T, S> IndexSet<T, S> {
     pub fn split_off(&mut self, at: usize) -> Self
     where
         S: Clone,
-    {
-        Self {
-            map: self.map.split_off(at),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Reserve capacity for `additional` more values.
     ///
     /// Computes in **O(n)** time.
-    pub fn reserve(&mut self, additional: usize) {
-        self.map.reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Reserve capacity for `additional` more values, without over-allocating.
     ///
@@ -327,16 +327,16 @@ impl<T, S> IndexSet<T, S> {
     /// cannot be relied upon to be precisely minimal.
     ///
     /// Computes in **O(n)** time.
-    pub fn reserve_exact(&mut self, additional: usize) {
-        self.map.reserve_exact(additional);
-    }
+    pub fn reserve_exact(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Try to reserve capacity for `additional` more values.
     ///
     /// Computes in **O(n)** time.
-    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        self.map.try_reserve(additional)
-    }
+    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+}
 
     /// Try to reserve capacity for `additional` more values, without over-allocating.
     ///
@@ -346,23 +346,23 @@ impl<T, S> IndexSet<T, S> {
     /// cannot be relied upon to be precisely minimal.
     ///
     /// Computes in **O(n)** time.
-    pub fn try_reserve_exact(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        self.map.try_reserve_exact(additional)
-    }
+    pub fn try_reserve_exact(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+}
 
     /// Shrink the capacity of the set as much as possible.
     ///
     /// Computes in **O(n)** time.
-    pub fn shrink_to_fit(&mut self) {
-        self.map.shrink_to_fit();
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     /// Shrink the capacity of the set with a lower limit.
     ///
     /// Computes in **O(n)** time.
-    pub fn shrink_to(&mut self, min_capacity: usize) {
-        self.map.shrink_to(min_capacity);
-    }
+    pub fn shrink_to(&mut self, min_capacity: usize) { unreachable!() 
+
+}
 }
 
 impl<T, S> IndexSet<T, S>
@@ -391,10 +391,10 @@ where
     /// of the inserted item and `true`.
     ///
     /// Computes in **O(1)** time (amortized average).
-    pub fn insert_full(&mut self, value: T) -> (usize, bool) {
-        let (index, existing) = self.map.insert_full(value, ());
-        (index, existing.is_none())
-    }
+    pub fn insert_full(&mut self, value: T) -> (usize, bool) { unreachable!() 
+
+
+}
 
     /// Insert the value into the set at its ordered position among sorted values.
     ///
@@ -417,10 +417,10 @@ where
     pub fn insert_sorted(&mut self, value: T) -> (usize, bool)
     where
         T: Ord,
-    {
-        let (index, existing) = self.map.insert_sorted(value, ());
-        (index, existing.is_none())
-    }
+    { unreachable!() 
+
+
+}
 
     /// Insert the value into the set at its ordered position among values
     /// sorted by `cmp`.
@@ -437,12 +437,12 @@ where
     pub fn insert_sorted_by<F>(&mut self, value: T, mut cmp: F) -> (usize, bool)
     where
         F: FnMut(&T, &T) -> Ordering,
-    {
-        let (index, existing) = self
-            .map
-            .insert_sorted_by(value, (), |a, (), b, ()| cmp(a, b));
-        (index, existing.is_none())
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Insert the value into the set at its ordered position among values
     /// using a sort-key extraction function.
@@ -460,10 +460,10 @@ where
     where
         B: Ord,
         F: FnMut(&T) -> B,
-    {
-        let (index, existing) = self.map.insert_sorted_by_key(value, (), |k, _| sort_key(k));
-        (index, existing.is_none())
-    }
+    { unreachable!() 
+
+
+}
 
     /// Insert the value into the set before the value at the given index, or at the end.
     ///
@@ -509,10 +509,10 @@ where
     /// assert_eq!(set.len(), 28);
     /// ```
     #[track_caller]
-    pub fn insert_before(&mut self, index: usize, value: T) -> (usize, bool) {
-        let (index, existing) = self.map.insert_before(index, value, ());
-        (index, existing.is_none())
-    }
+    pub fn insert_before(&mut self, index: usize, value: T) -> (usize, bool) { unreachable!() 
+
+
+}
 
     /// Insert the value into the set at the given index.
     ///
@@ -567,31 +567,31 @@ where
     /// set.shift_insert(set.len(), 'a');
     /// ```
     #[track_caller]
-    pub fn shift_insert(&mut self, index: usize, value: T) -> bool {
-        self.map.shift_insert(index, value, ()).is_none()
-    }
+    pub fn shift_insert(&mut self, index: usize, value: T) -> bool { unreachable!() 
+
+}
 
     /// Adds a value to the set, replacing the existing value, if any, that is
     /// equal to the given one, without altering its insertion order. Returns
     /// the replaced value.
     ///
     /// Computes in **O(1)** time (average).
-    pub fn replace(&mut self, value: T) -> Option<T> {
-        self.replace_full(value).1
-    }
+    pub fn replace(&mut self, value: T) -> Option<T> { unreachable!() 
+
+}
 
     /// Adds a value to the set, replacing the existing value, if any, that is
     /// equal to the given one, without altering its insertion order. Returns
     /// the index of the item and its replaced value.
     ///
     /// Computes in **O(1)** time (average).
-    pub fn replace_full(&mut self, value: T) -> (usize, Option<T>) {
-        let hash = self.map.hash(&value);
-        match self.map.core.replace_full(hash, value, ()) {
-            (i, Some((replaced, ()))) => (i, Some(replaced)),
-            (i, None) => (i, None),
-        }
-    }
+    pub fn replace_full(&mut self, value: T) -> (usize, Option<T>) { unreachable!() 
+
+
+
+
+
+}
 
     /// Replaces the value at the given index. The new value does not need to be
     /// equivalent to the one it is replacing, but it must be unique to the rest
@@ -605,9 +605,9 @@ where
     ///
     /// Computes in **O(1)** time (average).
     #[track_caller]
-    pub fn replace_index(&mut self, index: usize, value: T) -> Result<T, (usize, T)> {
-        self.map.replace_index(index, value)
-    }
+    pub fn replace_index(&mut self, index: usize, value: T) -> Result<T, (usize, T)> { unreachable!() 
+
+}
 
     /// Return an iterator over the values that are in `self` but not `other`.
     ///
@@ -615,9 +615,9 @@ where
     pub fn difference<'a, S2>(&'a self, other: &'a IndexSet<T, S2>) -> Difference<'a, T, S2>
     where
         S2: BuildHasher,
-    {
-        Difference::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator over the values that are in `self` or `other`,
     /// but not in both.
@@ -630,9 +630,9 @@ where
     ) -> SymmetricDifference<'a, T, S, S2>
     where
         S2: BuildHasher,
-    {
-        SymmetricDifference::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator over the values that are in both `self` and `other`.
     ///
@@ -640,9 +640,9 @@ where
     pub fn intersection<'a, S2>(&'a self, other: &'a IndexSet<T, S2>) -> Intersection<'a, T, S2>
     where
         S2: BuildHasher,
-    {
-        Intersection::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator over all values that are in `self` or `other`.
     ///
@@ -651,9 +651,9 @@ where
     pub fn union<'a, S2>(&'a self, other: &'a IndexSet<T, S2>) -> Union<'a, T, S>
     where
         S2: BuildHasher,
-    {
-        Union::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a splicing iterator that replaces the specified range in the set
     /// with the given `replace_with` iterator and yields the removed items.
@@ -689,9 +689,9 @@ where
     where
         R: RangeBounds<usize>,
         I: IntoIterator<Item = T>,
-    {
-        Splice::new(self, range, replace_with.into_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// Moves all values from `other` into `self`, leaving `other` empty.
     ///
@@ -719,9 +719,9 @@ where
     ///
     /// assert!(a.iter().eq(&[3, 2, 1, 4, 5]));
     /// ```
-    pub fn append<S2>(&mut self, other: &mut IndexSet<T, S2>) {
-        self.map.append(&mut other.map);
-    }
+    pub fn append<S2>(&mut self, other: &mut IndexSet<T, S2>) { unreachable!() 
+
+}
 }
 
 impl<T, S> IndexSet<T, S>
@@ -734,9 +734,9 @@ where
     pub fn contains<Q>(&self, value: &Q) -> bool
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.contains_key(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Return a reference to the value stored in the set, if it is present,
     /// else `None`.
@@ -745,17 +745,17 @@ where
     pub fn get<Q>(&self, value: &Q) -> Option<&T>
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.get_key_value(value).map(|(x, &())| x)
-    }
+    { unreachable!() 
+
+}
 
     /// Return item index and value
     pub fn get_full<Q>(&self, value: &Q) -> Option<(usize, &T)>
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.get_full(value).map(|(i, x, &())| (i, x))
-    }
+    { unreachable!() 
+
+}
 
     /// Return item index, if it exists in the set
     ///
@@ -763,9 +763,9 @@ where
     pub fn get_index_of<Q>(&self, value: &Q) -> Option<usize>
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.get_index_of(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove the value from the set, and return `true` if it was present.
     ///
@@ -778,9 +778,9 @@ where
     pub fn remove<Q>(&mut self, value: &Q) -> bool
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.swap_remove(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove the value from the set, and return `true` if it was present.
     ///
@@ -794,9 +794,9 @@ where
     pub fn swap_remove<Q>(&mut self, value: &Q) -> bool
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.swap_remove(value).is_some()
-    }
+    { unreachable!() 
+
+}
 
     /// Remove the value from the set, and return `true` if it was present.
     ///
@@ -810,9 +810,9 @@ where
     pub fn shift_remove<Q>(&mut self, value: &Q) -> bool
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.shift_remove(value).is_some()
-    }
+    { unreachable!() 
+
+}
 
     /// Removes and returns the value in the set, if any, that is equal to the
     /// given one.
@@ -826,9 +826,9 @@ where
     pub fn take<Q>(&mut self, value: &Q) -> Option<T>
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.swap_take(value)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes and returns the value in the set, if any, that is equal to the
     /// given one.
@@ -843,9 +843,9 @@ where
     pub fn swap_take<Q>(&mut self, value: &Q) -> Option<T>
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.swap_remove_entry(value).map(|(x, ())| x)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes and returns the value in the set, if any, that is equal to the
     /// given one.
@@ -860,9 +860,9 @@ where
     pub fn shift_take<Q>(&mut self, value: &Q) -> Option<T>
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.shift_remove_entry(value).map(|(x, ())| x)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove the value from the set return it and the index it had.
     ///
@@ -874,9 +874,9 @@ where
     pub fn swap_remove_full<Q>(&mut self, value: &Q) -> Option<(usize, T)>
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.swap_remove_full(value).map(|(i, x, ())| (i, x))
-    }
+    { unreachable!() 
+
+}
 
     /// Remove the value from the set return it and the index it had.
     ///
@@ -888,9 +888,9 @@ where
     pub fn shift_remove_full<Q>(&mut self, value: &Q) -> Option<(usize, T)>
     where
         Q: ?Sized + Hash + Equivalent<T>,
-    {
-        self.map.shift_remove_full(value).map(|(i, x, ())| (i, x))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, S> IndexSet<T, S> {
@@ -900,9 +900,9 @@ impl<T, S> IndexSet<T, S> {
     ///
     /// Computes in **O(1)** time (average).
     #[doc(alias = "pop_last")] // like `BTreeSet`
-    pub fn pop(&mut self) -> Option<T> {
-        self.map.pop().map(|(x, ())| x)
-    }
+    pub fn pop(&mut self) -> Option<T> { unreachable!() 
+
+}
 
     /// Removes and returns the last value from a set if the predicate
     /// returns `true`, or [`None`] if the predicate returns false or the set
@@ -924,14 +924,14 @@ impl<T, S> IndexSet<T, S> {
     /// assert_eq!(set.as_slice(), &[1, 2, 3]);
     /// assert_eq!(set.pop_if(pred), None);
     /// ```
-    pub fn pop_if(&mut self, predicate: impl FnOnce(&T) -> bool) -> Option<T> {
-        let last = self.last()?;
-        if predicate(last) {
-            self.pop()
-        } else {
-            None
-        }
-    }
+    pub fn pop_if(&mut self, predicate: impl FnOnce(&T) -> bool) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Scan through each value in the set and keep those where the
     /// closure `keep` returns `true`.
@@ -943,9 +943,9 @@ impl<T, S> IndexSet<T, S> {
     pub fn retain<F>(&mut self, mut keep: F)
     where
         F: FnMut(&T) -> bool,
-    {
-        self.map.retain(move |x, &mut ()| keep(x))
-    }
+    { unreachable!() 
+
+}
 
     /// Sort the set's values by their default ordering.
     ///
@@ -957,9 +957,9 @@ impl<T, S> IndexSet<T, S> {
     pub fn sort(&mut self)
     where
         T: Ord,
-    {
-        self.map.sort_keys()
-    }
+    { unreachable!() 
+
+}
 
     /// Sort the set's values in place using the comparison function `cmp`.
     ///
@@ -967,9 +967,9 @@ impl<T, S> IndexSet<T, S> {
     pub fn sort_by<F>(&mut self, mut cmp: F)
     where
         F: FnMut(&T, &T) -> Ordering,
-    {
-        self.map.sort_by(move |a, (), b, ()| cmp(a, b));
-    }
+    { unreachable!() 
+
+}
 
     /// Sort the values of the set and return a by-value iterator of
     /// the values with the result.
@@ -978,11 +978,11 @@ impl<T, S> IndexSet<T, S> {
     pub fn sorted_by<F>(self, mut cmp: F) -> IntoIter<T>
     where
         F: FnMut(&T, &T) -> Ordering,
-    {
-        let mut entries = self.into_entries();
-        entries.sort_by(move |a, b| cmp(&a.key, &b.key));
-        IntoIter::new(entries)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the set's values in place using a key extraction function.
     ///
@@ -991,11 +991,11 @@ impl<T, S> IndexSet<T, S> {
     where
         K: Ord,
         F: FnMut(&T) -> K,
-    {
-        self.with_entries(move |entries| {
-            entries.sort_by_key(move |a| sort_key(&a.key));
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the set's values by their default ordering.
     ///
@@ -1003,9 +1003,9 @@ impl<T, S> IndexSet<T, S> {
     pub fn sort_unstable(&mut self)
     where
         T: Ord,
-    {
-        self.map.sort_unstable_keys()
-    }
+    { unreachable!() 
+
+}
 
     /// Sort the set's values in place using the comparison function `cmp`.
     ///
@@ -1013,20 +1013,20 @@ impl<T, S> IndexSet<T, S> {
     pub fn sort_unstable_by<F>(&mut self, mut cmp: F)
     where
         F: FnMut(&T, &T) -> Ordering,
-    {
-        self.map.sort_unstable_by(move |a, _, b, _| cmp(a, b))
-    }
+    { unreachable!() 
+
+}
 
     /// Sort the values of the set and return a by-value iterator of
     /// the values with the result.
     pub fn sorted_unstable_by<F>(self, mut cmp: F) -> IntoIter<T>
     where
         F: FnMut(&T, &T) -> Ordering,
-    {
-        let mut entries = self.into_entries();
-        entries.sort_unstable_by(move |a, b| cmp(&a.key, &b.key));
-        IntoIter::new(entries)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the set's values in place using a key extraction function.
     ///
@@ -1035,11 +1035,11 @@ impl<T, S> IndexSet<T, S> {
     where
         K: Ord,
         F: FnMut(&T) -> K,
-    {
-        self.with_entries(move |entries| {
-            entries.sort_unstable_by_key(move |a| sort_key(&a.key));
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the set's values in place using a key extraction function.
     ///
@@ -1053,11 +1053,11 @@ impl<T, S> IndexSet<T, S> {
     where
         K: Ord,
         F: FnMut(&T) -> K,
-    {
-        self.with_entries(move |entries| {
-            entries.sort_by_cached_key(move |a| sort_key(&a.key));
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Search over a sorted set for a value.
     ///
@@ -1069,9 +1069,9 @@ impl<T, S> IndexSet<T, S> {
     pub fn binary_search(&self, x: &T) -> Result<usize, usize>
     where
         T: Ord,
-    {
-        self.as_slice().binary_search(x)
-    }
+    { unreachable!() 
+
+}
 
     /// Search over a sorted set with a comparator function.
     ///
@@ -1083,9 +1083,9 @@ impl<T, S> IndexSet<T, S> {
     pub fn binary_search_by<'a, F>(&'a self, f: F) -> Result<usize, usize>
     where
         F: FnMut(&'a T) -> Ordering,
-    {
-        self.as_slice().binary_search_by(f)
-    }
+    { unreachable!() 
+
+}
 
     /// Search over a sorted set with an extraction function.
     ///
@@ -1098,27 +1098,27 @@ impl<T, S> IndexSet<T, S> {
     where
         F: FnMut(&'a T) -> B,
         B: Ord,
-    {
-        self.as_slice().binary_search_by_key(b, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if the values of this set are sorted.
     #[inline]
     pub fn is_sorted(&self) -> bool
     where
         T: PartialOrd,
-    {
-        self.as_slice().is_sorted()
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if this set is sorted using the given comparator function.
     #[inline]
     pub fn is_sorted_by<'a, F>(&'a self, cmp: F) -> bool
     where
         F: FnMut(&'a T, &'a T) -> bool,
-    {
-        self.as_slice().is_sorted_by(cmp)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if this set is sorted using the given sort-key function.
     #[inline]
@@ -1126,9 +1126,9 @@ impl<T, S> IndexSet<T, S> {
     where
         F: FnMut(&'a T) -> K,
         K: PartialOrd,
-    {
-        self.as_slice().is_sorted_by_key(sort_key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the index of the partition point of a sorted set according to the given predicate
     /// (the index of the first element of the second partition).
@@ -1140,64 +1140,64 @@ impl<T, S> IndexSet<T, S> {
     pub fn partition_point<P>(&self, pred: P) -> usize
     where
         P: FnMut(&T) -> bool,
-    {
-        self.as_slice().partition_point(pred)
-    }
+    { unreachable!() 
+
+}
 
     /// Reverses the order of the set's values in place.
     ///
     /// Computes in **O(n)** time and **O(1)** space.
-    pub fn reverse(&mut self) {
-        self.map.reverse()
-    }
+    pub fn reverse(&mut self) { unreachable!() 
+
+}
 
     /// Returns a slice of all the values in the set.
     ///
     /// Computes in **O(1)** time.
-    pub fn as_slice(&self) -> &Slice<T> {
-        Slice::from_slice(self.as_entries())
-    }
+    pub fn as_slice(&self) -> &Slice<T> { unreachable!() 
+
+}
 
     /// Converts into a boxed slice of all the values in the set.
     ///
     /// Note that this will drop the inner hash table and any excess capacity.
-    pub fn into_boxed_slice(self) -> Box<Slice<T>> {
-        Slice::from_boxed(self.into_entries().into_boxed_slice())
-    }
+    pub fn into_boxed_slice(self) -> Box<Slice<T>> { unreachable!() 
+
+}
 
     /// Get a value by index
     ///
     /// Valid indices are `0 <= index < self.len()`.
     ///
     /// Computes in **O(1)** time.
-    pub fn get_index(&self, index: usize) -> Option<&T> {
-        self.as_entries().get(index).map(Bucket::key_ref)
-    }
+    pub fn get_index(&self, index: usize) -> Option<&T> { unreachable!() 
+
+}
 
     /// Returns a slice of values in the given range of indices.
     ///
     /// Valid indices are `0 <= index < self.len()`.
     ///
     /// Computes in **O(1)** time.
-    pub fn get_range<R: RangeBounds<usize>>(&self, range: R) -> Option<&Slice<T>> {
-        let entries = self.as_entries();
-        let range = try_simplify_range(range, entries.len())?;
-        entries.get(range).map(Slice::from_slice)
-    }
+    pub fn get_range<R: RangeBounds<usize>>(&self, range: R) -> Option<&Slice<T>> { unreachable!() 
+
+
+
+}
 
     /// Get the first value
     ///
     /// Computes in **O(1)** time.
-    pub fn first(&self) -> Option<&T> {
-        self.as_entries().first().map(Bucket::key_ref)
-    }
+    pub fn first(&self) -> Option<&T> { unreachable!() 
+
+}
 
     /// Get the last value
     ///
     /// Computes in **O(1)** time.
-    pub fn last(&self) -> Option<&T> {
-        self.as_entries().last().map(Bucket::key_ref)
-    }
+    pub fn last(&self) -> Option<&T> { unreachable!() 
+
+}
 
     /// Remove the value by index
     ///
@@ -1208,9 +1208,9 @@ impl<T, S> IndexSet<T, S> {
     /// the position of what used to be the last element!**
     ///
     /// Computes in **O(1)** time (average).
-    pub fn swap_remove_index(&mut self, index: usize) -> Option<T> {
-        self.map.swap_remove_index(index).map(|(x, ())| x)
-    }
+    pub fn swap_remove_index(&mut self, index: usize) -> Option<T> { unreachable!() 
+
+}
 
     /// Remove the value by index
     ///
@@ -1221,9 +1221,9 @@ impl<T, S> IndexSet<T, S> {
     /// **This perturbs the index of all of those elements!**
     ///
     /// Computes in **O(n)** time (average).
-    pub fn shift_remove_index(&mut self, index: usize) -> Option<T> {
-        self.map.shift_remove_index(index).map(|(x, ())| x)
-    }
+    pub fn shift_remove_index(&mut self, index: usize) -> Option<T> { unreachable!() 
+
+}
 
     /// Moves the position of a value from one index to another
     /// by shifting all other values in-between.
@@ -1235,9 +1235,9 @@ impl<T, S> IndexSet<T, S> {
     ///
     /// Computes in **O(n)** time (average).
     #[track_caller]
-    pub fn move_index(&mut self, from: usize, to: usize) {
-        self.map.move_index(from, to)
-    }
+    pub fn move_index(&mut self, from: usize, to: usize) { unreachable!() 
+
+}
 
     /// Swaps the position of two values in the set.
     ///
@@ -1245,9 +1245,9 @@ impl<T, S> IndexSet<T, S> {
     ///
     /// Computes in **O(1)** time (average).
     #[track_caller]
-    pub fn swap_indices(&mut self, a: usize, b: usize) {
-        self.map.swap_indices(a, b)
-    }
+    pub fn swap_indices(&mut self, a: usize, b: usize) { unreachable!() 
+
+}
 }
 
 /// Access [`IndexSet`] values at indexed positions.
@@ -1284,16 +1284,16 @@ impl<T, S> Index<usize> for IndexSet<T, S> {
     /// Returns a reference to the value at the supplied `index`.
     ///
     /// ***Panics*** if `index` is out of bounds.
-    fn index(&self, index: usize) -> &T {
-        if let Some(value) = self.get_index(index) {
-            value
-        } else {
-            panic!(
-                "index out of bounds: the len is {len} but the index is {index}",
-                len = self.len()
-            );
-        }
-    }
+    fn index(&self, index: usize) -> &T { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S> FromIterator<T> for IndexSet<T, S>
@@ -1301,12 +1301,12 @@ where
     T: Hash + Eq,
     S: BuildHasher + Default,
 {
-    fn from_iter<I: IntoIterator<Item = T>>(iterable: I) -> Self {
-        let iter = iterable.into_iter().map(|x| (x, ()));
-        IndexSet {
-            map: IndexMap::from_iter(iter),
-        }
-    }
+    fn from_iter<I: IntoIterator<Item = T>>(iterable: I) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1324,9 +1324,9 @@ where
     /// let set2: IndexSet<_> = [1, 2, 3, 4].into();
     /// assert_eq!(set1, set2);
     /// ```
-    fn from(arr: [T; N]) -> Self {
-        Self::from_iter(arr)
-    }
+    fn from(arr: [T; N]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, S> Extend<T> for IndexSet<T, S>
@@ -1345,10 +1345,10 @@ where
     T: Hash + Eq + Copy + 'a,
     S: BuildHasher,
 {
-    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iterable: I) {
-        let iter = iterable.into_iter().copied();
-        self.extend(iter);
-    }
+    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iterable: I) { unreachable!() 
+
+
+}
 }
 
 impl<T, S> Default for IndexSet<T, S>
@@ -1356,11 +1356,11 @@ where
     S: Default,
 {
     /// Return an empty [`IndexSet`]
-    fn default() -> Self {
-        IndexSet {
-            map: IndexMap::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S1, S2> PartialEq<IndexSet<T, S2>> for IndexSet<T, S1>
@@ -1369,9 +1369,9 @@ where
     S1: BuildHasher,
     S2: BuildHasher,
 {
-    fn eq(&self, other: &IndexSet<T, S2>) -> bool {
-        self.len() == other.len() && self.is_subset(other)
-    }
+    fn eq(&self, other: &IndexSet<T, S2>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, S> Eq for IndexSet<T, S>
@@ -1390,29 +1390,29 @@ where
     pub fn is_disjoint<S2>(&self, other: &IndexSet<T, S2>) -> bool
     where
         S2: BuildHasher,
-    {
-        if self.len() <= other.len() {
-            self.iter().all(move |value| !other.contains(value))
-        } else {
-            other.iter().all(move |value| !self.contains(value))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if all elements of `self` are contained in `other`.
     pub fn is_subset<S2>(&self, other: &IndexSet<T, S2>) -> bool
     where
         S2: BuildHasher,
-    {
-        self.len() <= other.len() && self.iter().all(move |value| other.contains(value))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns `true` if all elements of `other` are contained in `self`.
     pub fn is_superset<S2>(&self, other: &IndexSet<T, S2>) -> bool
     where
         S2: BuildHasher,
-    {
-        other.is_subset(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, S1, S2> BitAnd<&IndexSet<T, S2>> for &IndexSet<T, S1>
@@ -1426,9 +1426,9 @@ where
     /// Returns the set intersection, cloned into a new set.
     ///
     /// Values are collected in the same order that they appear in `self`.
-    fn bitand(self, other: &IndexSet<T, S2>) -> Self::Output {
-        self.intersection(other).cloned().collect()
-    }
+    fn bitand(self, other: &IndexSet<T, S2>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T, S1, S2> BitOr<&IndexSet<T, S2>> for &IndexSet<T, S1>
@@ -1443,9 +1443,9 @@ where
     ///
     /// Values from `self` are collected in their original order, followed by
     /// values that are unique to `other` in their original order.
-    fn bitor(self, other: &IndexSet<T, S2>) -> Self::Output {
-        self.union(other).cloned().collect()
-    }
+    fn bitor(self, other: &IndexSet<T, S2>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T, S1, S2> BitXor<&IndexSet<T, S2>> for &IndexSet<T, S1>
@@ -1460,9 +1460,9 @@ where
     ///
     /// Values from `self` are collected in their original order, followed by
     /// values from `other` in their original order.
-    fn bitxor(self, other: &IndexSet<T, S2>) -> Self::Output {
-        self.symmetric_difference(other).cloned().collect()
-    }
+    fn bitxor(self, other: &IndexSet<T, S2>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T, S1, S2> Sub<&IndexSet<T, S2>> for &IndexSet<T, S1>
@@ -1476,7 +1476,7 @@ where
     /// Returns the set difference, cloned into a new set.
     ///
     /// Values are collected in the same order that they appear in `self`.
-    fn sub(self, other: &IndexSet<T, S2>) -> Self::Output {
-        self.difference(other).cloned().collect()
-    }
+    fn sub(self, other: &IndexSet<T, S2>) -> Self::Output { unreachable!() 
+
+}
 }

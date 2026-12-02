@@ -10,13 +10,13 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 // `cautious` is based on the function of the same name in `serde`, but specialized to `u32`:
 // https://github.com/dtolnay/serde/blob/399ef081ecc36d2f165ff1f6debdcbf6a1dc7efb/serde/src/private/size_hint.rs#L11-L22
-fn cautious(hint: Option<usize>) -> usize {
-    const MAX_PREALLOC_BYTES: usize = 1024 * 1024;
+fn cautious(hint: Option<usize>) -> usize { unreachable!() 
 
-    cmp::min(
-        hint.unwrap_or(0),
-        MAX_PREALLOC_BYTES / mem::size_of::<u32>(),
-    )
+
+
+
+
+
 }
 
 impl Serialize for BigUint {
@@ -64,9 +64,9 @@ impl<'de> Deserialize<'de> for BigUint {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_seq(U32Visitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct U32Visitor;
@@ -74,9 +74,9 @@ struct U32Visitor;
 impl<'de> Visitor<'de> for U32Visitor {
     type Value = BigUint;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a sequence of unsigned 32-bit numbers")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     cfg_digit!(
         fn visit_seq<S>(self, mut seq: S) -> Result<Self::Value, S::Error>

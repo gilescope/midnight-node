@@ -53,29 +53,29 @@ impl core::ops::Deref for Slot {
 impl core::ops::Add for Slot {
 	type Output = Self;
 
-	fn add(self, other: Self) -> Self {
-		Self(self.0 + other.0)
-	}
+	fn add(self, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl core::ops::Sub for Slot {
 	type Output = Self;
 
-	fn sub(self, other: Self) -> Self {
-		Self(self.0 - other.0)
-	}
+	fn sub(self, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl core::ops::AddAssign for Slot {
-	fn add_assign(&mut self, rhs: Self) {
-		self.0 += rhs.0
-	}
+	fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl core::ops::SubAssign for Slot {
-	fn sub_assign(&mut self, rhs: Self) {
-		self.0 -= rhs.0
-	}
+	fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<u64> for Slot {
@@ -112,9 +112,9 @@ impl Slot {
 	}
 
 	/// Saturating addition.
-	pub fn saturating_add<T: Into<u64>>(self, rhs: T) -> Self {
-		Self(self.0.saturating_add(rhs.into()))
-	}
+	pub fn saturating_add<T: Into<u64>>(self, rhs: T) -> Self { unreachable!() 
+
+}
 
 	/// Saturating subtraction.
 	pub fn saturating_sub<T: Into<u64>>(self, rhs: T) -> Self {
@@ -177,9 +177,9 @@ impl SlotDuration {
 }
 
 impl From<core::time::Duration> for SlotDuration {
-	fn from(duration: core::time::Duration) -> Self {
-		Self::from_millis(duration.as_millis() as u64)
-	}
+	fn from(duration: core::time::Duration) -> Self { unreachable!() 
+
+}
 }
 
 /// Represents an equivocation proof. An equivocation happens when a validator

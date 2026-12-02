@@ -28,13 +28,13 @@ where
     St: TryStream,
     St::Ok: TryFuture,
 {
-    pub(super) fn new(stream: St, n: usize) -> Self {
-        Self {
-            stream: IntoStream::new(stream).fuse(),
-            in_progress_queue: FuturesUnordered::new(),
-            max: n,
-        }
-    }
+    pub(super) fn new(stream: St, n: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     delegate_access_inner!(stream, St, (. .));
 }
@@ -46,31 +46,31 @@ where
 {
     type Item = Result<<St::Ok as TryFuture>::Ok, St::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        // First up, try to spawn off as many futures as possible by filling up
-        // our queue of futures. Propagate errors from the stream immediately.
-        while this.in_progress_queue.len() < *this.max {
-            match this.stream.as_mut().poll_next(cx)? {
-                Poll::Ready(Some(fut)) => this.in_progress_queue.push(fut.into_future()),
-                Poll::Ready(None) | Poll::Pending => break,
-            }
-        }
 
-        // Attempt to pull the next value from the in_progress_queue
-        match this.in_progress_queue.poll_next_unpin(cx) {
-            x @ Poll::Pending | x @ Poll::Ready(Some(_)) => return x,
-            Poll::Ready(None) => {}
-        }
 
-        // If more values are still coming from the stream, we're not done yet
-        if this.stream.is_done() {
-            Poll::Ready(None)
-        } else {
-            Poll::Pending
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Forwarding impl of Sink from the underlying stream

@@ -48,16 +48,16 @@ impl<V> Value<V> {
     /// Obtains the inner value for assigning into the circuit.
     ///
     /// Returns `Error::Synthesis` if this is [`Value::unknown()`].
-    pub(crate) fn assign(self) -> Result<V, Error> {
-        self.inner.ok_or(Error::Synthesis("witness not provided".into()))
-    }
+    pub(crate) fn assign(self) -> Result<V, Error> { unreachable!() 
+
+}
 
     /// Converts from `&Value<V>` to `Value<&V>`.
-    pub fn as_ref(&self) -> Value<&V> {
-        Value {
-            inner: self.inner.as_ref(),
-        }
-    }
+    pub fn as_ref(&self) -> Value<&V> { unreachable!() 
+
+
+
+}
 
     /// Converts from `&mut Value<V>` to `Value<&mut V>`.
     pub fn as_mut(&mut self) -> Value<&mut V> { unreachable!() 
@@ -89,20 +89,20 @@ impl<V> Value<V> {
     ///
     /// The error check is ignored if `self` is [`Value::unknown()`]. Do not try
     /// to enforce circuit constraints with this method!
-    pub fn error_if_known_and<F: FnOnce(&V) -> bool>(&self, f: F) -> Result<(), Error> {
-        match self.inner.as_ref() {
-            Some(value) if f(value) => Err(Error::Synthesis("error_if_known_and".into())),
-            _ => Ok(()),
-        }
-    }
+    pub fn error_if_known_and<F: FnOnce(&V) -> bool>(&self, f: F) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     /// Maps a `Value<V>` to `Value<W>` by applying a function to the contained
     /// value.
-    pub fn map<W, F: FnOnce(V) -> W>(self, f: F) -> Value<W> {
-        Value {
-            inner: self.inner.map(f),
-        }
-    }
+    pub fn map<W, F: FnOnce(V) -> W>(self, f: F) -> Value<W> { unreachable!() 
+
+
+
+}
 
     /// Maps a `Value<V>` to `Value<W>` by applying a function to the contained
     /// value (that returns Result).
@@ -130,11 +130,11 @@ impl<V> Value<V> {
     /// If `self` is `Value::known(s)` and `other` is `Value::known(o)`, this
     /// method returns `Value::known((s, o))`. Otherwise,
     /// [`Value::unknown()`] is returned.
-    pub fn zip<W>(self, other: Value<W>) -> Value<(V, W)> {
-        Value {
-            inner: self.inner.zip(other.inner),
-        }
-    }
+    pub fn zip<W>(self, other: Value<W>) -> Value<(V, W)> { unreachable!() 
+
+
+
+}
 }
 
 impl<V, W> Value<(V, W)> {
@@ -143,12 +143,12 @@ impl<V, W> Value<(V, W)> {
     /// If `self` is `Value::known((a, b)), this method returns
     /// `(Value::known(a), Value::known(b))`. Otherwise,
     /// `(Value::unknown(), Value::unknown())` is returned.
-    pub fn unzip(self) -> (Value<V>, Value<W>) {
-        match self.inner {
-            Some((a, b)) => (Value::known(a), Value::known(b)),
-            None => (Value::unknown(), Value::unknown()),
-        }
-    }
+    pub fn unzip(self) -> (Value<V>, Value<W>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<V> Value<&V> {
@@ -157,22 +157,22 @@ impl<V> Value<&V> {
     pub fn copied(self) -> Value<V>
     where
         V: Copy,
-    {
-        Value {
-            inner: self.inner.copied(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Maps a `Value<&V>` to a `Value<V>` by cloning the contents of the value.
     #[must_use = "`self` will be dropped if the result is not used"]
     pub fn cloned(self) -> Value<V>
     where
         V: Clone,
-    {
-        Value {
-            inner: self.inner.cloned(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<V> Value<&mut V> {
@@ -205,15 +205,15 @@ impl<V: Copy, const LEN: usize> Value<[V; LEN]> {
     /// Transposes a `Value<[V; LEN]>` into a `[Value<V>; LEN]`.
     ///
     /// [`Value::unknown()`] will be mapped to `[Value::unknown(); LEN]`.
-    pub fn transpose_array(self) -> [Value<V>; LEN] {
-        let mut ret = [Value::unknown(); LEN];
-        if let Some(arr) = self.inner {
-            for (entry, value) in ret.iter_mut().zip(arr) {
-                *entry = Value::known(value);
-            }
-        }
-        ret
-    }
+    pub fn transpose_array(self) -> [Value<V>; LEN] { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<V, I> Value<I>
@@ -229,16 +229,16 @@ where
     /// # Panics
     ///
     /// Panics if `self` is `Value::known(values)` and `|values| != length`.
-    pub fn transpose_vec(self, length: usize) -> Vec<Value<V>> {
-        match self.inner {
-            Some(values) => {
-                let values = values.into_iter();
-                assert_eq!(values.len(), length);
-                values.map(Value::known).collect()
-            }
-            None => (0..length).map(|_| Value::unknown()).collect(),
-        }
-    }
+    pub fn transpose_vec(self, length: usize) -> Vec<Value<V>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 //
@@ -250,11 +250,11 @@ impl<A, V: FromIterator<A>> FromIterator<Value<A>> for Value<V> {
     /// no further elements are taken, and the [`Value::unknown()`] is
     /// returned. Should no [`Value::unknown()`] occur, a container of type
     /// `V` containing the values of each [`Value`] is returned.
-    fn from_iter<I: IntoIterator<Item = Value<A>>>(iter: I) -> Self {
-        Self {
-            inner: iter.into_iter().map(|v| v.inner).collect(),
-        }
-    }
+    fn from_iter<I: IntoIterator<Item = Value<A>>>(iter: I) -> Self { unreachable!() 
+
+
+
+}
 }
 
 //
@@ -281,11 +281,11 @@ where
 {
     type Output = Value<O>;
 
-    fn add(self, rhs: Self) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a + b),
-        }
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Add for &Value<V>
@@ -359,11 +359,11 @@ where
 {
     type Output = Value<O>;
 
-    fn sub(self, rhs: Self) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a - b),
-        }
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Sub for &Value<V>
@@ -437,11 +437,11 @@ where
 {
     type Output = Value<O>;
 
-    fn mul(self, rhs: Self) -> Self::Output {
-        Value {
-            inner: self.inner.zip(rhs.inner).map(|(a, b)| a * b),
-        }
-    }
+    fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<V, O> Mul for &Value<V>
@@ -630,21 +630,21 @@ impl<V> Value<V> {
     pub fn to_field<F: Field>(&self) -> Value<Rational<F>>
     where
         for<'v> Rational<F>: From<&'v V>,
-    {
-        Value {
-            inner: self.inner.as_ref().map(|v| v.into()),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Returns the field element corresponding to this value.
     pub fn into_field<F: Field>(self) -> Value<Rational<F>>
     where
         V: Into<Rational<F>>,
-    {
-        Value {
-            inner: self.inner.map(|v| v.into()),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Doubles this field element.
     ///

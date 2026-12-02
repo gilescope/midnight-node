@@ -103,9 +103,9 @@ impl<T, H: WellBehavedHasher> TypedArenaKey<T, H> {
 }
 
 impl<T, H: WellBehavedHasher> From<TypedArenaKey<T, H>> for ArenaKey<H> {
-    fn from(val: TypedArenaKey<T, H>) -> Self {
-        val.key
-    }
+    fn from(val: TypedArenaKey<T, H>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, H: WellBehavedHasher> From<ArenaKey<H>> for TypedArenaKey<T, H> {

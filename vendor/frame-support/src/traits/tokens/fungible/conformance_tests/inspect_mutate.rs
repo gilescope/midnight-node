@@ -42,27 +42,27 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let account_0 = AccountId::from(0);
-	let account_1 = AccountId::from(1);
+{ unreachable!() 
 
-	// Test: Mint an amount into each account
-	let amount_0 = T::minimum_balance();
-	let amount_1 = T::minimum_balance() + 5.into();
-	T::mint_into(&account_0, amount_0).unwrap();
-	T::mint_into(&account_1, amount_1).unwrap();
 
-	// Verify: Account balances are updated correctly
-	assert_eq!(T::total_balance(&account_0), amount_0);
-	assert_eq!(T::total_balance(&account_1), amount_1);
-	assert_eq!(T::balance(&account_0), amount_0);
-	assert_eq!(T::balance(&account_1), amount_1);
 
-	// Verify: Total issuance is updated correctly
-	assert_eq!(T::total_issuance(), initial_total_issuance + amount_0 + amount_1);
-	assert_eq!(T::active_issuance(), initial_active_issuance + amount_0 + amount_1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `mint_into` function for overflow prevention.
@@ -81,25 +81,25 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let account = AccountId::from(10);
-	let amount = T::Balance::max_value() - 5.into() - initial_total_issuance;
+{ unreachable!() 
 
-	// Mint just below the maximum balance
-	T::mint_into(&account, amount).unwrap();
 
-	// Verify: Minting beyond the maximum balance value returns an Err
-	T::mint_into(&account, 10.into()).unwrap_err();
 
-	// Verify: The balance did not change
-	assert_eq!(T::total_balance(&account), amount);
-	assert_eq!(T::balance(&account), amount);
 
-	// Verify: The total issuance did not change
-	assert_eq!(T::total_issuance(), initial_total_issuance + amount);
-	assert_eq!(T::active_issuance(), initial_active_issuance + amount);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `mint_into` function for handling balances below the minimum value.
@@ -118,25 +118,25 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	// Skip if there is no minimum balance
-	if T::minimum_balance() == T::Balance::zero() {
-		return;
-	}
+{ unreachable!() 
 
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let account = AccountId::from(10);
-	let amount = T::minimum_balance() - 1.into();
 
-	// Verify: Minting below the minimum balance returns Err
-	T::mint_into(&account, amount).unwrap_err();
 
-	// Verify: noop
-	assert_eq!(T::total_balance(&account), T::Balance::zero());
-	assert_eq!(T::balance(&account), T::Balance::zero());
-	assert_eq!(T::total_issuance(), initial_total_issuance);
-	assert_eq!(T::active_issuance(), initial_active_issuance);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `burn_from` function for successfully burning an exact amount of tokens.
@@ -155,27 +155,27 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
+{ unreachable!() 
 
-	// Setup account
-	let account = AccountId::from(5);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::mint_into(&account, initial_balance).unwrap();
 
-	// Test: Burn an exact amount from the account
-	let amount_to_burn = T::Balance::from(5);
-	let preservation = Preservation::Expendable;
-	let precision = Precision::Exact;
-	let force = Fortitude::Polite;
-	T::burn_from(&account, amount_to_burn, preservation, precision, force).unwrap();
 
-	// Verify: The balance and total issuance should be reduced by the burned amount
-	assert_eq!(T::balance(&account), initial_balance - amount_to_burn);
-	assert_eq!(T::total_balance(&account), initial_balance - amount_to_burn);
-	assert_eq!(T::total_issuance(), initial_total_issuance + initial_balance - amount_to_burn);
-	assert_eq!(T::active_issuance(), initial_active_issuance + initial_balance - amount_to_burn);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `burn_from` function for successfully burning tokens with a best-effort approach.
@@ -195,32 +195,32 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
+{ unreachable!() 
 
-	// Setup account
-	let account = AccountId::from(5);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::mint_into(&account, initial_balance).unwrap();
 
-	// Get reducible balance
-	let force = Fortitude::Polite;
-	let reducible_balance = T::reducible_balance(&account, Preservation::Expendable, force);
 
-	// Test: Burn a best effort amount from the account that is greater than the reducible balance
-	let amount_to_burn = reducible_balance + 5.into();
-	let preservation = Preservation::Expendable;
-	let precision = Precision::BestEffort;
-	assert!(amount_to_burn > reducible_balance);
-	assert!(amount_to_burn > T::balance(&account));
-	T::burn_from(&account, amount_to_burn, preservation, precision, force).unwrap();
 
-	// Verify: The balance and total issuance should be reduced by the reducible_balance
-	assert_eq!(T::balance(&account), initial_balance - reducible_balance);
-	assert_eq!(T::total_balance(&account), initial_balance - reducible_balance);
-	assert_eq!(T::total_issuance(), initial_total_issuance + initial_balance - reducible_balance);
-	assert_eq!(T::active_issuance(), initial_active_issuance + initial_balance - reducible_balance);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `burn_from` function for handling insufficient funds with `Precision::Exact`.
@@ -240,26 +240,26 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	// Set up the initial conditions and parameters for the test
-	let account = AccountId::from(5);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::mint_into(&account, initial_balance).unwrap();
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
+{ unreachable!() 
 
-	// Verify: Burn an amount greater than the account's balance with Exact precision returns Err
-	let amount_to_burn = initial_balance + 10.into();
-	let preservation = Preservation::Expendable;
-	let precision = Precision::Exact;
-	let force = Fortitude::Polite;
-	T::burn_from(&account, amount_to_burn, preservation, precision, force).unwrap_err();
 
-	// Verify: The balance and total issuance should remain unchanged
-	assert_eq!(T::balance(&account), initial_balance);
-	assert_eq!(T::total_balance(&account), initial_balance);
-	assert_eq!(T::total_issuance(), initial_total_issuance);
-	assert_eq!(T::active_issuance(), initial_active_issuance);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `restore` function for successful restoration.
@@ -278,27 +278,27 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let account_0 = AccountId::from(0);
-	let account_1 = AccountId::from(1);
+{ unreachable!() 
 
-	// Test: Restore an amount into each account
-	let amount_0 = T::minimum_balance();
-	let amount_1 = T::minimum_balance() + 5.into();
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	T::restore(&account_0, amount_0).unwrap();
-	T::restore(&account_1, amount_1).unwrap();
 
-	// Verify: Account balances are updated correctly
-	assert_eq!(T::total_balance(&account_0), amount_0);
-	assert_eq!(T::total_balance(&account_1), amount_1);
-	assert_eq!(T::balance(&account_0), amount_0);
-	assert_eq!(T::balance(&account_1), amount_1);
 
-	// Verify: Total issuance is updated correctly
-	assert_eq!(T::total_issuance(), initial_total_issuance + amount_0 + amount_1);
-	assert_eq!(T::active_issuance(), initial_active_issuance + amount_0 + amount_1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `restore` function for handling balance overflow.
@@ -317,23 +317,23 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let account = AccountId::from(10);
-	let amount = T::Balance::max_value() - 5.into() - initial_total_issuance;
+{ unreachable!() 
 
-	// Restore just below the maximum balance
-	T::restore(&account, amount).unwrap();
 
-	// Verify: Restoring beyond the maximum balance returns an Err
-	T::restore(&account, 10.into()).unwrap_err();
 
-	// Verify: The balance and total issuance did not change
-	assert_eq!(T::total_balance(&account), amount);
-	assert_eq!(T::balance(&account), amount);
-	assert_eq!(T::total_issuance(), initial_total_issuance + amount);
-	assert_eq!(T::active_issuance(), initial_active_issuance + amount);
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `restore` function for handling restoration below the minimum balance.
@@ -352,25 +352,25 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	// Skip if there is no minimum balance
-	if T::minimum_balance() == T::Balance::zero() {
-		return;
-	}
+{ unreachable!() 
 
-	let account = AccountId::from(10);
-	let amount = T::minimum_balance() - 1.into();
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
 
-	// Verify: Restoring below the minimum balance returns Err
-	T::restore(&account, amount).unwrap_err();
 
-	// Verify: noop
-	assert_eq!(T::total_balance(&account), T::Balance::zero());
-	assert_eq!(T::balance(&account), T::Balance::zero());
-	assert_eq!(T::total_issuance(), initial_total_issuance);
-	assert_eq!(T::active_issuance(), initial_active_issuance);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `shelve` function for successful shelving.
@@ -389,25 +389,25 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
+{ unreachable!() 
 
-	// Setup account
-	let account = AccountId::from(5);
-	let initial_balance = T::minimum_balance() + 10.into();
 
-	T::restore(&account, initial_balance).unwrap();
 
-	// Test: Shelve an amount from the account
-	let amount_to_shelve = T::Balance::from(5);
-	T::shelve(&account, amount_to_shelve).unwrap();
 
-	// Verify: The balance and total issuance should be reduced by the shelved amount
-	assert_eq!(T::balance(&account), initial_balance - amount_to_shelve);
-	assert_eq!(T::total_balance(&account), initial_balance - amount_to_shelve);
-	assert_eq!(T::total_issuance(), initial_total_issuance + initial_balance - amount_to_shelve);
-	assert_eq!(T::active_issuance(), initial_active_issuance + initial_balance - amount_to_shelve);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `shelve` function for handling insufficient funds.
@@ -426,24 +426,24 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
+{ unreachable!() 
 
-	// Set up the initial conditions and parameters for the test
-	let account = AccountId::from(5);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::restore(&account, initial_balance).unwrap();
 
-	// Verify: Shelving greater than the balance with Exact precision returns Err
-	let amount_to_shelve = initial_balance + 10.into();
-	T::shelve(&account, amount_to_shelve).unwrap_err();
 
-	// Verify: The balance and total issuance should remain unchanged
-	assert_eq!(T::balance(&account), initial_balance);
-	assert_eq!(T::total_balance(&account), initial_balance);
-	assert_eq!(T::total_issuance(), initial_total_issuance + initial_balance);
-	assert_eq!(T::active_issuance(), initial_active_issuance + initial_balance);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `transfer` function for a successful transfer.
@@ -463,28 +463,28 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let account_0 = AccountId::from(0);
-	let account_1 = AccountId::from(1);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::set_balance(&account_0, initial_balance);
-	T::set_balance(&account_1, initial_balance);
+{ unreachable!() 
 
-	// Test: Transfer an amount from account_0 to account_1
-	let transfer_amount = T::Balance::from(3);
-	T::transfer(&account_0, &account_1, transfer_amount, Preservation::Expendable).unwrap();
 
-	// Verify: Account balances are updated correctly
-	assert_eq!(T::total_balance(&account_0), initial_balance - transfer_amount);
-	assert_eq!(T::total_balance(&account_1), initial_balance + transfer_amount);
-	assert_eq!(T::balance(&account_0), initial_balance - transfer_amount);
-	assert_eq!(T::balance(&account_1), initial_balance + transfer_amount);
 
-	// Verify: Total issuance doesn't change
-	assert_eq!(T::total_issuance(), initial_total_issuance + initial_balance * 2.into());
-	assert_eq!(T::active_issuance(), initial_active_issuance + initial_balance * 2.into());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `transfer` function with `Preservation::Expendable` for transferring the entire
@@ -505,29 +505,29 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let account_0 = AccountId::from(0);
-	let account_1 = AccountId::from(1);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::set_balance(&account_0, initial_balance);
-	T::set_balance(&account_1, initial_balance);
+{ unreachable!() 
 
-	// Test: Transfer entire balance from account_0 to account_1
-	let preservation = Preservation::Expendable;
-	let transfer_amount = initial_balance;
-	T::transfer(&account_0, &account_1, transfer_amount, preservation).unwrap();
 
-	// Verify: Account balances are updated correctly
-	assert_eq!(T::total_balance(&account_0), T::Balance::zero());
-	assert_eq!(T::total_balance(&account_1), initial_balance * 2.into());
-	assert_eq!(T::balance(&account_0), T::Balance::zero());
-	assert_eq!(T::balance(&account_1), initial_balance * 2.into());
 
-	// Verify: Total issuance doesn't change
-	assert_eq!(T::total_issuance(), initial_total_issuance + initial_balance * 2.into());
-	assert_eq!(T::active_issuance(), initial_active_issuance + initial_balance * 2.into());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the transfer function with Preservation::Expendable for transferring amounts that leaves
@@ -554,62 +554,62 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	if T::minimum_balance() == T::Balance::zero() {
-		return;
-	}
+{ unreachable!() 
 
-	let account_0 = AccountId::from(10);
-	let account_1 = AccountId::from(20);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::set_balance(&account_0, initial_balance);
-	T::set_balance(&account_1, initial_balance);
 
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let initial_dust_trap_balance = match dust_trap.clone() {
-		Some(dust_trap) => T::total_balance(&dust_trap),
-		None => T::Balance::zero(),
-	};
 
-	// Test: Transfer balance
-	let preservation = Preservation::Expendable;
-	let transfer_amount = T::Balance::from(11);
-	T::transfer(&account_0, &account_1, transfer_amount, preservation).unwrap();
 
-	// Verify: Account balances are updated correctly
-	assert_eq!(T::total_balance(&account_0), T::Balance::zero());
-	assert_eq!(T::total_balance(&account_1), initial_balance + transfer_amount);
-	assert_eq!(T::balance(&account_0), T::Balance::zero());
-	assert_eq!(T::balance(&account_1), initial_balance + transfer_amount);
 
-	match dust_trap {
-		Some(dust_trap) => {
-			// Verify: Total issuance and active issuance don't change
-			assert_eq!(T::total_issuance(), initial_total_issuance);
-			assert_eq!(T::active_issuance(), initial_active_issuance);
-			// Verify: Dust is collected into dust trap
-			assert_eq!(
-				T::total_balance(&dust_trap),
-				initial_dust_trap_balance + T::minimum_balance() - 1.into()
-			);
-			assert_eq!(
-				T::balance(&dust_trap),
-				initial_dust_trap_balance + T::minimum_balance() - 1.into()
-			);
-		},
-		None => {
-			// Verify: Total issuance and active issuance are reduced by the dust amount
-			assert_eq!(
-				T::total_issuance(),
-				initial_total_issuance - T::minimum_balance() + 1.into()
-			);
-			assert_eq!(
-				T::active_issuance(),
-				initial_active_issuance - T::minimum_balance() + 1.into()
-			);
-		},
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the `transfer` function with `Preservation::Protect` and `Preservation::Preserve` for
@@ -630,44 +630,44 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	// This test means nothing if there is no minimum balance
-	if T::minimum_balance() == T::Balance::zero() {
-		return;
-	}
+{ unreachable!() 
 
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let account_0 = AccountId::from(0);
-	let account_1 = AccountId::from(1);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::set_balance(&account_0, initial_balance);
-	T::set_balance(&account_1, initial_balance);
 
-	// Verify: Transfer Protect entire balance from account_0 to account_1 should Err
-	let preservation = Preservation::Protect;
-	let transfer_amount = initial_balance;
-	T::transfer(&account_0, &account_1, transfer_amount, preservation).unwrap_err();
 
-	// Verify: Noop
-	assert_eq!(T::total_balance(&account_0), initial_balance);
-	assert_eq!(T::total_balance(&account_1), initial_balance);
-	assert_eq!(T::balance(&account_0), initial_balance);
-	assert_eq!(T::balance(&account_1), initial_balance);
-	assert_eq!(T::total_issuance(), initial_total_issuance + initial_balance * 2.into());
-	assert_eq!(T::active_issuance(), initial_active_issuance + initial_balance * 2.into());
 
-	// Verify: Transfer Preserve entire balance from account_0 to account_1 should Err
-	let preservation = Preservation::Preserve;
-	T::transfer(&account_0, &account_1, transfer_amount, preservation).unwrap_err();
 
-	// Verify: Noop
-	assert_eq!(T::total_balance(&account_0), initial_balance);
-	assert_eq!(T::total_balance(&account_1), initial_balance);
-	assert_eq!(T::balance(&account_0), initial_balance);
-	assert_eq!(T::balance(&account_1), initial_balance);
-	assert_eq!(T::total_issuance(), initial_total_issuance + initial_balance * 2.into());
-	assert_eq!(T::active_issuance(), initial_active_issuance + initial_balance * 2.into());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the set_balance function for successful minting.
@@ -686,26 +686,26 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let account = AccountId::from(10);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::mint_into(&account, initial_balance).unwrap();
+{ unreachable!() 
 
-	// Test: Increase the account balance with set_balance
-	let increase_amount: T::Balance = 5.into();
-	let new = T::set_balance(&account, initial_balance + increase_amount);
 
-	// Verify: set_balance returned the new balance
-	let expected_new = initial_balance + increase_amount;
-	assert_eq!(new, expected_new);
 
-	// Verify: Balance and issuance is updated correctly
-	assert_eq!(T::total_balance(&account), expected_new);
-	assert_eq!(T::balance(&account), expected_new);
-	assert_eq!(T::total_issuance(), initial_total_issuance + expected_new);
-	assert_eq!(T::active_issuance(), initial_active_issuance + expected_new);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the set_balance function for successful burning.
@@ -724,26 +724,26 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let initial_total_issuance = T::total_issuance();
-	let initial_active_issuance = T::active_issuance();
-	let account = AccountId::from(10);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::mint_into(&account, initial_balance).unwrap();
+{ unreachable!() 
 
-	// Test: Increase the account balance with set_balance
-	let burn_amount: T::Balance = 5.into();
-	let new = T::set_balance(&account, initial_balance - burn_amount);
 
-	// Verify: set_balance returned the new balance
-	let expected_new = initial_balance - burn_amount;
-	assert_eq!(new, expected_new);
 
-	// Verify: Balance and issuance is updated correctly
-	assert_eq!(T::total_balance(&account), expected_new);
-	assert_eq!(T::balance(&account), expected_new);
-	assert_eq!(T::total_issuance(), initial_total_issuance + expected_new);
-	assert_eq!(T::active_issuance(), initial_active_issuance + expected_new);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the can_deposit function for returning a success value.
@@ -762,16 +762,16 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let account = AccountId::from(10);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::mint_into(&account, initial_balance).unwrap();
+{ unreachable!() 
 
-	// Test: can_deposit a reasonable amount
-	let ret = T::can_deposit(&account, 5.into(), Provenance::Minted);
 
-	// Verify: Returns success
-	assert_eq!(ret, DepositConsequence::Success);
+
+
+
+
+
+
+
 }
 
 /// Test the can_deposit function for returning a minimum balance error.
@@ -790,19 +790,19 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	// can_deposit always returns Success for amount 0
-	if T::minimum_balance() < 2.into() {
-		return;
-	}
+{ unreachable!() 
 
-	let account = AccountId::from(10);
 
-	// Test: can_deposit below the minimum
-	let ret = T::can_deposit(&account, T::minimum_balance() - 1.into(), Provenance::Minted);
 
-	// Verify: Returns success
-	assert_eq!(ret, DepositConsequence::BelowMinimum);
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the can_deposit function for returning an overflow error.
@@ -821,16 +821,16 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let account = AccountId::from(10);
+{ unreachable!() 
 
-	// Test: Try deposit over the max balance
-	let initial_balance = T::Balance::max_value() - 5.into() - T::total_issuance();
-	T::mint_into(&account, initial_balance).unwrap();
-	let ret = T::can_deposit(&account, 10.into(), Provenance::Minted);
 
-	// Verify: Returns success
-	assert_eq!(ret, DepositConsequence::Overflow);
+
+
+
+
+
+
+
 }
 
 /// Test the can_withdraw function for returning a success value.
@@ -849,16 +849,16 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let account = AccountId::from(10);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::mint_into(&account, initial_balance).unwrap();
+{ unreachable!() 
 
-	// Test: can_withdraw a reasonable amount
-	let ret = T::can_withdraw(&account, 5.into());
 
-	// Verify: Returns success
-	assert_eq!(ret, WithdrawConsequence::Success);
+
+
+
+
+
+
+
 }
 
 /// Test the can_withdraw function for withdrawal resulting in a reduced balance of zero.
@@ -877,18 +877,18 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	if T::minimum_balance() == T::Balance::zero() {
-		return;
-	}
+{ unreachable!() 
 
-	let account = AccountId::from(10);
-	let initial_balance = T::minimum_balance();
-	T::mint_into(&account, initial_balance).unwrap();
 
-	// Verify: can_withdraw below the minimum balance returns ReducedToZero
-	let ret = T::can_withdraw(&account, 1.into());
-	assert_eq!(ret, WithdrawConsequence::ReducedToZero(T::minimum_balance() - 1.into()));
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the can_withdraw function for returning a low balance error.
@@ -907,20 +907,20 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	if T::minimum_balance() == T::Balance::zero() {
-		return;
-	}
+{ unreachable!() 
 
-	let account = AccountId::from(10);
-	let other_account = AccountId::from(100);
-	let initial_balance = T::minimum_balance() + 5.into();
-	T::mint_into(&account, initial_balance).unwrap();
-	T::mint_into(&other_account, initial_balance * 2.into()).unwrap();
 
-	// Verify: can_withdraw below the account balance returns BalanceLow
-	let ret = T::can_withdraw(&account, initial_balance + 1.into());
-	assert_eq!(ret, WithdrawConsequence::BalanceLow);
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Test the reducible_balance function with Preservation::Expendable.
@@ -939,14 +939,14 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let account = AccountId::from(10);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::mint_into(&account, initial_balance).unwrap();
+{ unreachable!() 
 
-	// Verify: reducible_balance returns the full balance
-	let ret = T::reducible_balance(&account, Preservation::Expendable, Fortitude::Polite);
-	assert_eq!(ret, initial_balance);
+
+
+
+
+
+
 }
 
 /// Test the reducible_balance function with Preservation::Protect and Preservation::Preserve.
@@ -965,14 +965,14 @@ where
 	T: Mutate<AccountId>,
 	<T as Inspect<AccountId>>::Balance: AtLeast8BitUnsigned + Debug,
 	AccountId: AtLeast8BitUnsigned,
-{
-	let account = AccountId::from(10);
-	let initial_balance = T::minimum_balance() + 10.into();
-	T::mint_into(&account, initial_balance).unwrap();
+{ unreachable!() 
 
-	// Verify: reducible_balance returns the full balance - min balance
-	let ret = T::reducible_balance(&account, Preservation::Protect, Fortitude::Polite);
-	assert_eq!(ret, initial_balance - T::minimum_balance());
-	let ret = T::reducible_balance(&account, Preservation::Preserve, Fortitude::Polite);
-	assert_eq!(ret, initial_balance - T::minimum_balance());
+
+
+
+
+
+
+
+
 }

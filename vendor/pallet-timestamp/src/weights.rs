@@ -83,22 +83,22 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Timestamp::Now` (`max_values`: Some(1), `max_size`: Some(8), added: 503, mode: `MaxEncodedLen`)
 	/// Storage: `Babe::CurrentSlot` (r:1 w:0)
 	/// Proof: `Babe::CurrentSlot` (`max_values`: Some(1), `max_size`: Some(8), added: 503, mode: `MaxEncodedLen`)
-	fn set() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `1493`
-		// Minimum execution time: 3_691_000 picoseconds.
-		Weight::from_parts(3_816_000, 1493)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
-	fn on_finalize() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `36`
-		//  Estimated: `0`
-		// Minimum execution time: 3_111_000 picoseconds.
-		Weight::from_parts(3_246_000, 0)
-	}
+	fn set() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn on_finalize() -> Weight { unreachable!() 
+
+
+
+
+
+}
 }
 
 // For backwards compatibility and tests.
@@ -107,20 +107,20 @@ impl WeightInfo for () {
 	/// Proof: `Timestamp::Now` (`max_values`: Some(1), `max_size`: Some(8), added: 503, mode: `MaxEncodedLen`)
 	/// Storage: `Babe::CurrentSlot` (r:1 w:0)
 	/// Proof: `Babe::CurrentSlot` (`max_values`: Some(1), `max_size`: Some(8), added: 503, mode: `MaxEncodedLen`)
-	fn set() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `1493`
-		// Minimum execution time: 3_691_000 picoseconds.
-		Weight::from_parts(3_816_000, 1493)
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
-	fn on_finalize() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `36`
-		//  Estimated: `0`
-		// Minimum execution time: 3_111_000 picoseconds.
-		Weight::from_parts(3_246_000, 0)
-	}
+	fn set() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn on_finalize() -> Weight { unreachable!() 
+
+
+
+
+
+}
 }

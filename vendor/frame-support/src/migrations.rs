@@ -126,14 +126,14 @@ impl<
 	/// [`VersionedPostUpgradeData`] before passing them to post_upgrade, so it knows whether the
 	/// migration ran or not.
 	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<alloc::vec::Vec<u8>, sp_runtime::TryRuntimeError> {
-		let on_chain_version = Pallet::on_chain_storage_version();
-		if on_chain_version == FROM {
-			Ok(VersionedPostUpgradeData::MigrationExecuted(Inner::pre_upgrade()?).encode())
-		} else {
-			Ok(VersionedPostUpgradeData::Noop.encode())
-		}
-	}
+	fn pre_upgrade() -> Result<alloc::vec::Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Executes the versioned runtime upgrade.
 	///
@@ -177,17 +177,17 @@ impl<
 	#[cfg(feature = "try-runtime")]
 	fn post_upgrade(
 		versioned_post_upgrade_data_bytes: alloc::vec::Vec<u8>,
-	) -> Result<(), sp_runtime::TryRuntimeError> {
-		use codec::DecodeAll;
-		match <VersionedPostUpgradeData>::decode_all(&mut &versioned_post_upgrade_data_bytes[..])
-			.map_err(|_| "VersionedMigration post_upgrade failed to decode PreUpgradeData")?
-		{
-			VersionedPostUpgradeData::MigrationExecuted(inner_bytes) => {
-				Inner::post_upgrade(inner_bytes)
-			},
-			VersionedPostUpgradeData::Noop => Ok(()),
-		}
-	}
+	) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Can store the in-code pallet version on-chain.
@@ -199,18 +199,18 @@ pub trait StoreInCodeStorageVersion<T: GetStorageVersion + PalletInfoAccess> {
 impl<T: GetStorageVersion<InCodeStorageVersion = StorageVersion> + PalletInfoAccess>
 	StoreInCodeStorageVersion<T> for StorageVersion
 {
-	fn store_in_code_storage_version() {
-		let version = <T as GetStorageVersion>::in_code_storage_version();
-		version.put::<T>();
-	}
+	fn store_in_code_storage_version() { unreachable!() 
+
+
+}
 }
 
 impl<T: GetStorageVersion<InCodeStorageVersion = NoStorageVersionSet> + PalletInfoAccess>
 	StoreInCodeStorageVersion<T> for NoStorageVersionSet
 {
-	fn store_in_code_storage_version() {
-		StorageVersion::default().put::<T>();
-	}
+	fn store_in_code_storage_version() { unreachable!() 
+
+}
 }
 
 /// Trait used by [`migrate_from_pallet_version_to_storage_version`] to do the actual migration.
@@ -222,32 +222,32 @@ impl<T: GetStorageVersion + PalletInfoAccess> PalletVersionToStorageVersionHelpe
 where
 	T::InCodeStorageVersion: StoreInCodeStorageVersion<T>,
 {
-	fn migrate(db_weight: &RuntimeDbWeight) -> Weight {
-		const PALLET_VERSION_STORAGE_KEY_POSTFIX: &[u8] = b":__PALLET_VERSION__:";
+	fn migrate(db_weight: &RuntimeDbWeight) -> Weight { unreachable!() 
 
-		fn pallet_version_key(name: &str) -> [u8; 32] {
-			crate::storage::storage_prefix(name.as_bytes(), PALLET_VERSION_STORAGE_KEY_POSTFIX)
-		}
 
-		sp_io::storage::clear(&pallet_version_key(<T as PalletInfoAccess>::name()));
 
-		<T::InCodeStorageVersion as StoreInCodeStorageVersion<T>>::store_in_code_storage_version();
 
-		db_weight.writes(2)
-	}
+
+
+
+
+
+
+
+}
 }
 
 #[cfg_attr(all(not(feature = "tuples-96"), not(feature = "tuples-128")), impl_for_tuples(64))]
 #[cfg_attr(all(feature = "tuples-96", not(feature = "tuples-128")), impl_for_tuples(96))]
 #[cfg_attr(feature = "tuples-128", impl_for_tuples(128))]
 impl PalletVersionToStorageVersionHelper for T {
-	fn migrate(db_weight: &RuntimeDbWeight) -> Weight {
-		let mut weight = Weight::zero();
+	fn migrate(db_weight: &RuntimeDbWeight) -> Weight { unreachable!() 
 
-		for_tuples!( #( weight = weight.saturating_add(T::migrate(db_weight)); )* );
 
-		weight
-	}
+
+
+
+}
 }
 
 /// Migrate from the `PalletVersion` struct to the new [`StorageVersion`] struct.
@@ -257,8 +257,8 @@ pub fn migrate_from_pallet_version_to_storage_version<
 	Pallets: PalletVersionToStorageVersionHelper,
 >(
 	db_weight: &RuntimeDbWeight,
-) -> Weight {
-	Pallets::migrate(db_weight)
+) -> Weight { unreachable!() 
+
 }
 
 /// `RemovePallet` is a utility struct used to remove all storage items associated with a specific
@@ -318,53 +318,53 @@ pub struct RemovePallet<P: Get<&'static str>, DbWeight: Get<RuntimeDbWeight>>(
 impl<P: Get<&'static str>, DbWeight: Get<RuntimeDbWeight>> frame_support::traits::OnRuntimeUpgrade
 	for RemovePallet<P, DbWeight>
 {
-	fn on_runtime_upgrade() -> frame_support::weights::Weight {
-		let hashed_prefix = twox_128(P::get().as_bytes());
-		let keys_removed = match clear_prefix(&hashed_prefix, None) {
-			KillStorageResult::AllRemoved(value) => value,
-			KillStorageResult::SomeRemaining(value) => {
-				log::error!(
-					"`clear_prefix` failed to remove all keys for {}. THIS SHOULD NEVER HAPPEN! 🚨",
-					P::get()
-				);
-				value
-			},
-		} as u64;
+	fn on_runtime_upgrade() -> frame_support::weights::Weight { unreachable!() 
 
-		log::info!("Removed {} {} keys 🧹", keys_removed, P::get());
 
-		DbWeight::get().reads_writes(keys_removed + 1, keys_removed)
-	}
 
-	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<alloc::vec::Vec<u8>, sp_runtime::TryRuntimeError> {
-		use crate::storage::unhashed::contains_prefixed_key;
 
-		let hashed_prefix = twox_128(P::get().as_bytes());
-		match contains_prefixed_key(&hashed_prefix) {
-			true => log::info!("Found {} keys pre-removal 👀", P::get()),
-			false => log::warn!(
-				"Migration RemovePallet<{}> can be removed (no keys found pre-removal).",
-				P::get()
-			),
-		};
-		Ok(alloc::vec::Vec::new())
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: alloc::vec::Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-		use crate::storage::unhashed::contains_prefixed_key;
+	fn pre_upgrade() -> Result<alloc::vec::Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-		let hashed_prefix = twox_128(P::get().as_bytes());
-		match contains_prefixed_key(&hashed_prefix) {
-			true => {
-				log::error!("{} has keys remaining post-removal ❗", P::get());
-				return Err("Keys remaining post-removal, this should never happen 🚨".into());
-			},
-			false => log::info!("No {} keys found post-removal 🎉", P::get()),
-		};
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+}
+
+	#[cfg(feature = "try-runtime")]
+	fn post_upgrade(_state: alloc::vec::Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `RemoveStorage` is a utility struct used to remove a storage item from a specific pallet.
@@ -425,54 +425,54 @@ pub struct RemoveStorage<P: Get<&'static str>, S: Get<&'static str>, DbWeight: G
 impl<P: Get<&'static str>, S: Get<&'static str>, DbWeight: Get<RuntimeDbWeight>>
 	frame_support::traits::OnRuntimeUpgrade for RemoveStorage<P, S, DbWeight>
 {
-	fn on_runtime_upgrade() -> frame_support::weights::Weight {
-		let hashed_prefix = storage_prefix(P::get().as_bytes(), S::get().as_bytes());
-		let keys_removed = match clear_prefix(&hashed_prefix, None) {
-			KillStorageResult::AllRemoved(value) => value,
-			KillStorageResult::SomeRemaining(value) => {
-				log::error!(
-					"`clear_prefix` failed to remove all keys for storage `{}` from pallet `{}`. THIS SHOULD NEVER HAPPEN! 🚨",
-					S::get(), P::get()
-				);
-				value
-			},
-		} as u64;
+	fn on_runtime_upgrade() -> frame_support::weights::Weight { unreachable!() 
 
-		log::info!("Removed `{}` `{}` `{}` keys 🧹", keys_removed, P::get(), S::get());
 
-		DbWeight::get().reads_writes(keys_removed + 1, keys_removed)
-	}
 
-	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<alloc::vec::Vec<u8>, sp_runtime::TryRuntimeError> {
-		use crate::storage::unhashed::contains_prefixed_key;
 
-		let hashed_prefix = storage_prefix(P::get().as_bytes(), S::get().as_bytes());
-		match contains_prefixed_key(&hashed_prefix) {
-			true => log::info!("Found `{}` `{}` keys pre-removal 👀", P::get(), S::get()),
-			false => log::warn!(
-				"Migration RemoveStorage<{}, {}> can be removed (no keys found pre-removal).",
-				P::get(),
-				S::get()
-			),
-		};
-		Ok(Default::default())
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: alloc::vec::Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-		use crate::storage::unhashed::contains_prefixed_key;
+	fn pre_upgrade() -> Result<alloc::vec::Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-		let hashed_prefix = storage_prefix(P::get().as_bytes(), S::get().as_bytes());
-		match contains_prefixed_key(&hashed_prefix) {
-			true => {
-				log::error!("`{}` `{}` has keys remaining post-removal ❗", P::get(), S::get());
-				return Err("Keys remaining post-removal, this should never happen 🚨".into());
-			},
-			false => log::info!("No `{}` `{}` keys found post-removal 🎉", P::get(), S::get()),
-		};
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	#[cfg(feature = "try-runtime")]
+	fn post_upgrade(_state: alloc::vec::Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A migration that can proceed in multiple steps.
@@ -493,9 +493,9 @@ pub trait SteppedMigration {
 	/// This can be used to enforce progress and prevent migrations becoming stuck forever. A
 	/// migration that exceeds its max steps is treated as failed. `None` means that there is no
 	/// limit.
-	fn max_steps() -> Option<u32> {
-		None
-	}
+	fn max_steps() -> Option<u32> { unreachable!() 
+
+}
 
 	/// Returns the prefixes of the keys to be migrated or `None` if the migration does not know.
 	///
@@ -522,25 +522,25 @@ pub trait SteppedMigration {
 	fn transactional_step(
 		mut cursor: Option<Self::Cursor>,
 		meter: &mut WeightMeter,
-	) -> Result<Option<Self::Cursor>, SteppedMigrationError> {
-		with_transaction_opaque_err(move || match Self::step(cursor, meter) {
-			Ok(new_cursor) => {
-				cursor = new_cursor;
-				sp_runtime::TransactionOutcome::Commit(Ok(cursor))
-			},
-			Err(err) => sp_runtime::TransactionOutcome::Rollback(Err(err)),
-		})
-		.map_err(|()| SteppedMigrationError::Failed)?
-	}
+	) -> Result<Option<Self::Cursor>, SteppedMigrationError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Hook for testing that is run before the migration is started.
 	///
 	/// Returns some bytes which are passed into `post_upgrade` after the migration is completed.
 	/// This is not run for the real migration, so panicking is not an issue here.
 	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-		Ok(Vec::new())
-	}
+	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
+
+}
 
 	/// Hook for testing that is run after the migration is completed.
 	///
@@ -548,9 +548,9 @@ pub trait SteppedMigration {
 	/// is the return value from `pre_upgrade`. This is not run for the real migration, so panicking
 	/// is not an issue here.
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-		Ok(())
-	}
+	fn post_upgrade(_state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+}
 }
 
 /// Error that can occur during a [`SteppedMigration`].
@@ -626,9 +626,9 @@ impl FailedMigrationHandler for FreezeChainOnFailedMigration {
 pub struct ForceUnstuckOnFailedMigration;
 
 impl frame_support::migrations::FailedMigrationHandler for ForceUnstuckOnFailedMigration {
-	fn failed(_migration: Option<u32>) -> FailedMigrationHandling {
-		FailedMigrationHandling::ForceUnstuck
-	}
+	fn failed(_migration: Option<u32>) -> FailedMigrationHandling { unreachable!() 
+
+}
 }
 
 /// Enter safe mode on a failed runtime upgrade.
@@ -644,20 +644,20 @@ impl<Else: FailedMigrationHandler, SM: SafeMode> FailedMigrationHandler
 where
 	<SM as SafeMode>::BlockNumber: Bounded,
 {
-	fn failed(migration: Option<u32>) -> FailedMigrationHandling {
-		let entered = if SM::is_entered() {
-			SM::extend(Bounded::max_value())
-		} else {
-			SM::enter(Bounded::max_value())
-		};
+	fn failed(migration: Option<u32>) -> FailedMigrationHandling { unreachable!() 
 
-		// If we could not enter or extend safe mode (for whatever reason), then we try the next.
-		if entered.is_err() {
-			Else::failed(migration)
-		} else {
-			FailedMigrationHandling::KeepStuck
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// How to proceed after a runtime upgrade failed.
@@ -697,9 +697,9 @@ impl MultiStepMigrator for () {
 		false
 	}
 
-	fn step() -> Weight {
-		Weight::zero()
-	}
+	fn step() -> Weight { unreachable!() 
+
+}
 }
 
 /// Multiple [`SteppedMigration`].
@@ -765,27 +765,27 @@ pub trait SteppedMigrations {
 	/// Should be executed as part of a test prior to runtime usage. May or may not need
 	/// externalities.
 	#[cfg(feature = "std")]
-	fn integrity_test() -> Result<(), &'static str> {
-		use crate::ensure;
-		let l = Self::len();
+	fn integrity_test() -> Result<(), &'static str> { unreachable!() 
 
-		for n in 0..l {
-			ensure!(Self::nth_id(n).is_some(), "id is None");
-			ensure!(Self::nth_max_steps(n).is_some(), "steps is None");
 
-			// The cursor that we use does not matter. Hence use empty.
-			ensure!(
-				Self::nth_step(n, Some(vec![]), &mut WeightMeter::new()).is_some(),
-				"steps is None"
-			);
-			ensure!(
-				Self::nth_transactional_step(n, Some(vec![]), &mut WeightMeter::new()).is_some(),
-				"steps is None"
-			);
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl SteppedMigrations for () {
@@ -805,9 +805,9 @@ impl SteppedMigrations for () {
 		_n: u32,
 		_cursor: Option<Vec<u8>>,
 		_meter: &mut WeightMeter,
-	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> {
-		None
-	}
+	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> { unreachable!() 
+
+}
 
 	fn nth_transactional_step(
 		_n: u32,
@@ -817,124 +817,124 @@ impl SteppedMigrations for () {
 		None
 	}
 
-	fn nth_migrating_prefixes(_n: u32) -> Option<Option<Vec<Vec<u8>>>> {
-		None
-	}
+	fn nth_migrating_prefixes(_n: u32) -> Option<Option<Vec<Vec<u8>>>> { unreachable!() 
+
+}
 
 	#[cfg(feature = "try-runtime")]
-	fn nth_pre_upgrade(_n: u32) -> Option<Result<Vec<u8>, sp_runtime::TryRuntimeError>> {
-		Some(Ok(Vec::new()))
-	}
+	fn nth_pre_upgrade(_n: u32) -> Option<Result<Vec<u8>, sp_runtime::TryRuntimeError>> { unreachable!() 
+
+}
 
 	#[cfg(feature = "try-runtime")]
 	fn nth_post_upgrade(
 		_n: u32,
 		_state: Vec<u8>,
-	) -> Option<Result<(), sp_runtime::TryRuntimeError>> {
-		Some(Ok(()))
-	}
+	) -> Option<Result<(), sp_runtime::TryRuntimeError>> { unreachable!() 
 
-	fn cursor_max_encoded_len() -> usize {
-		0
-	}
+}
 
-	fn identifier_max_encoded_len() -> usize {
-		0
-	}
+	fn cursor_max_encoded_len() -> usize { unreachable!() 
+
+}
+
+	fn identifier_max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 // A collection consisting of only a single migration.
 impl<T: SteppedMigration> SteppedMigrations for T {
-	fn len() -> u32 {
-		1
-	}
-	// It should be generally fine to call with n>0, but the code should not attempt to.
-	fn nth_id(n: u32) -> Option<Vec<u8>> {
-		n.is_zero()
-			.then(|| T::id().encode())
-			.defensive_proof("nth_id should only be called with n==0")
-	}
+	fn len() -> u32 { unreachable!() 
 
-	fn nth_max_steps(n: u32) -> Option<Option<u32>> {
-		n.is_zero()
-			.then(|| T::max_steps())
-			.defensive_proof("nth_max_steps should only be called with n==0")
-	}
+}
+	// It should be generally fine to call with n>0, but the code should not attempt to.
+	fn nth_id(n: u32) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+}
+
+	fn nth_max_steps(n: u32) -> Option<Option<u32>> { unreachable!() 
+
+
+
+}
 
 	fn nth_step(
 		n: u32,
 		cursor: Option<Vec<u8>>,
 		meter: &mut WeightMeter,
-	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> {
-		if !n.is_zero() {
-			defensive!("nth_step should only be called with n==0");
-			return None;
-		}
+	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> { unreachable!() 
 
-		let cursor = match cursor {
-			Some(cursor) => match T::Cursor::decode(&mut &cursor[..]) {
-				Ok(cursor) => Some(cursor),
-				Err(_) => return Some(Err(SteppedMigrationError::InvalidCursor)),
-			},
-			None => None,
-		};
 
-		Some(T::step(cursor, meter).map(|cursor| cursor.map(|cursor| cursor.encode())))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn nth_transactional_step(
 		n: u32,
 		cursor: Option<Vec<u8>>,
 		meter: &mut WeightMeter,
-	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> {
-		if n != 0 {
-			defensive!("nth_transactional_step should only be called with n==0");
-			return None;
-		}
+	) -> Option<Result<Option<Vec<u8>>, SteppedMigrationError>> { unreachable!() 
 
-		let cursor = match cursor {
-			Some(cursor) => match T::Cursor::decode(&mut &cursor[..]) {
-				Ok(cursor) => Some(cursor),
-				Err(_) => return Some(Err(SteppedMigrationError::InvalidCursor)),
-			},
-			None => None,
-		};
 
-		Some(
-			T::transactional_step(cursor, meter).map(|cursor| cursor.map(|cursor| cursor.encode())),
-		)
-	}
 
-	fn nth_migrating_prefixes(n: u32) -> Option<Option<Vec<Vec<u8>>>> {
-		n.is_zero()
-			.then(|| T::migrating_prefixes().map(|p| p.into_iter().collect()))
-			.defensive_proof("nth_migrating_prefixes should only be called with n==0")
-	}
 
-	#[cfg(feature = "try-runtime")]
-	fn nth_pre_upgrade(n: u32) -> Option<Result<Vec<u8>, sp_runtime::TryRuntimeError>> {
-		if n != 0 {
-			defensive!("nth_pre_upgrade should only be called with n==0");
-		}
 
-		Some(T::pre_upgrade())
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn nth_migrating_prefixes(n: u32) -> Option<Option<Vec<Vec<u8>>>> { unreachable!() 
+
+
+
+}
 
 	#[cfg(feature = "try-runtime")]
-	fn nth_post_upgrade(n: u32, state: Vec<u8>) -> Option<Result<(), sp_runtime::TryRuntimeError>> {
-		if n != 0 {
-			defensive!("nth_post_upgrade should only be called with n==0");
-		}
-		Some(T::post_upgrade(state))
-	}
+	fn nth_pre_upgrade(n: u32) -> Option<Result<Vec<u8>, sp_runtime::TryRuntimeError>> { unreachable!() 
 
-	fn cursor_max_encoded_len() -> usize {
-		T::Cursor::max_encoded_len()
-	}
 
-	fn identifier_max_encoded_len() -> usize {
-		T::Identifier::max_encoded_len()
-	}
+
+
+
+}
+
+	#[cfg(feature = "try-runtime")]
+	fn nth_post_upgrade(n: u32, state: Vec<u8>) -> Option<Result<(), sp_runtime::TryRuntimeError>> { unreachable!() 
+
+
+
+
+}
+
+	fn cursor_max_encoded_len() -> usize { unreachable!() 
+
+}
+
+	fn identifier_max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 #[impl_trait_for_tuples::impl_for_tuples(1, 30)]

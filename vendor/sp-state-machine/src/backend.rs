@@ -113,13 +113,13 @@ where
 	H: Hasher,
 	I: StorageIterator<H> + Default,
 {
-	fn default() -> Self {
-		Self {
-			backend: Default::default(),
-			raw_iter: Default::default(),
-			_phantom: Default::default(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, H, I> PairsIter<'a, H, I>
@@ -160,13 +160,13 @@ where
 	H: Hasher,
 	I: StorageIterator<H> + Default,
 {
-	fn default() -> Self {
-		Self {
-			backend: Default::default(),
-			raw_iter: Default::default(),
-			_phantom: Default::default(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The transaction type used by [`Backend`].

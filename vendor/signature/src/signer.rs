@@ -12,9 +12,9 @@ use crate::rand_core::{CryptoRng, TryCryptoRng};
 /// HSM), returning a digital signature.
 pub trait Signer<S> {
     /// Sign the given message and return a digital signature.
-    fn sign(&self, msg: &[u8]) -> S {
-        self.try_sign(msg).expect("signature operation failed")
-    }
+    fn sign(&self, msg: &[u8]) -> S { unreachable!() 
+
+}
 
     /// Attempt to sign the given message, returning a digital signature on success, or an error if
     /// something went wrong.
@@ -114,10 +114,10 @@ pub trait DigestSigner<D: Update, S> {
 #[cfg(feature = "rand_core")]
 pub trait RandomizedSigner<S> {
     /// Sign the given message and return a digital signature
-    fn sign_with_rng<R: CryptoRng + ?Sized>(&self, rng: &mut R, msg: &[u8]) -> S {
-        self.try_sign_with_rng(rng, msg)
-            .expect("signature operation failed")
-    }
+    fn sign_with_rng<R: CryptoRng + ?Sized>(&self, rng: &mut R, msg: &[u8]) -> S { unreachable!() 
+
+
+}
 
     /// Attempt to sign the given message, returning a digital signature on success, or an error if
     /// something went wrong.

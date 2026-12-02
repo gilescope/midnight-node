@@ -84,9 +84,9 @@ where
 	/// assert_eq!(bits![0; 10].len(), 10);
 	/// ```
 	#[inline]
-	pub fn len(&self) -> usize {
-		self.as_bitspan().len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Tests if the bit-slice is empty (length zero).
 	///
@@ -478,9 +478,9 @@ where
 	/// [`.get()`]: Self::get
 	#[inline]
 	pub unsafe fn get_unchecked<'a, I>(&'a self, index: I) -> I::Immut
-	where I: BitSliceIndex<'a, T, O> {
-		index.get_unchecked(self)
-	}
+	where I: BitSliceIndex<'a, T, O> { unreachable!() 
+
+}
 
 	/// Gets a mutable reference to a single bit or a subsection of the
 	/// bit-slice, depending on the type of `index`.
@@ -520,9 +520,9 @@ where
 	/// [`.get_mut()`]: Self::get_mut
 	#[inline]
 	pub unsafe fn get_unchecked_mut<'a, I>(&'a mut self, index: I) -> I::Mut
-	where I: BitSliceIndex<'a, T, O> {
-		index.get_unchecked_mut(self)
-	}
+	where I: BitSliceIndex<'a, T, O> { unreachable!() 
+
+}
 
 	#[inline]
 	#[cfg(not(tarpaulin_include))]
@@ -663,9 +663,9 @@ where
 	/// [`.by_refs()`]: crate::slice::Iter::by_refs
 	/// [`.by_vals()`]: crate::slice::Iter::by_vals
 	#[inline]
-	pub fn iter(&self) -> Iter<T, O> {
-		Iter::new(self)
-	}
+	pub fn iter(&self) -> Iter<T, O> { unreachable!() 
+
+}
 
 	/// Produces a mutable iterator over each bit in the bit-slice.
 	///
@@ -780,9 +780,9 @@ where
 	/// [`.chunks_mut()`]: Self::chunks_mut
 	/// [`.rchunks()`]: Self::rchunks
 	#[inline]
-	pub fn chunks(&self, chunk_size: usize) -> Chunks<T, O> {
-		Chunks::new(self, chunk_size)
-	}
+	pub fn chunks(&self, chunk_size: usize) -> Chunks<T, O> { unreachable!() 
+
+}
 
 	/// Iterates over non-overlapping mutable subslices of a bit-slice.
 	///
@@ -831,9 +831,9 @@ where
 	/// [`.rchunks_mut()`]: Self::rchunks_mut
 	/// [`.remove_alias()`]: crate::slice::ChunksMut::remove_alias
 	#[inline]
-	pub fn chunks_mut(&mut self, chunk_size: usize) -> ChunksMut<T, O> {
-		ChunksMut::new(self, chunk_size)
-	}
+	pub fn chunks_mut(&mut self, chunk_size: usize) -> ChunksMut<T, O> { unreachable!() 
+
+}
 
 	/// Iterates over non-overlapping subslices of a bit-slice.
 	///
@@ -2034,28 +2034,28 @@ where
 	/// assert_eq!(bits, bits![1, 0, 1, 0, 0, 0]);
 	/// ```
 	#[inline]
-	pub fn rotate_left(&mut self, mut by: usize) {
-		let len = self.len();
-		assert!(
-			by <= len,
-			"bit-slices cannot be rotated by more than their length",
-		);
-		if by == 0 || by == len {
-			return;
-		}
-		let mut tmp = BitArray::<usize, O>::ZERO;
-		while by > 0 {
-			let shamt = cmp::min(mem::bits_of::<usize>(), by);
-			unsafe {
-				let tmp_bits = tmp.get_unchecked_mut(.. shamt);
-				tmp_bits.clone_from_bitslice(self.get_unchecked(.. shamt));
-				self.copy_within_unchecked(shamt .., 0);
-				self.get_unchecked_mut(len - shamt ..)
-					.clone_from_bitslice(tmp_bits);
-			}
-			by -= shamt;
-		}
-	}
+	pub fn rotate_left(&mut self, mut by: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Rotates the contents of a bit-slice to the right (away from the zero
 	/// index).
@@ -2126,25 +2126,25 @@ where
 	/// assert_eq!(bits, bits![1; 5]);
 	/// ```
 	#[inline]
-	pub fn fill(&mut self, value: bool) {
-		let fill = if value { T::Mem::ALL } else { T::Mem::ZERO };
-		match self.domain_mut() {
-			Domain::Enclave(mut elem) => {
-				elem.store_value(fill);
-			},
-			Domain::Region { head, body, tail } => {
-				if let Some(mut elem) = head {
-					elem.store_value(fill);
-				}
-				for elem in body {
-					elem.store_value(fill);
-				}
-				if let Some(mut elem) = tail {
-					elem.store_value(fill);
-				}
-			},
-		}
-	}
+	pub fn fill(&mut self, value: bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Fills the bit-slice with bits produced by a generator function.
 	///

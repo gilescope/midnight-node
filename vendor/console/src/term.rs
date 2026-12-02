@@ -183,14 +183,14 @@ impl Term {
 }
 
     /// Return a new buffered terminal to stderr.
-    pub fn buffered_stderr() -> Term {
-        Term::with_inner(TermInner {
-            target: TermTarget::Stderr,
-            buffer: Some(Mutex::new(vec![])),
-            prompt: RwLock::new(String::new()),
-            prompt_guard: Mutex::new(()),
-        })
-    }
+    pub fn buffered_stderr() -> Term { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return a terminal for the given Read/Write pair styled like stderr.
     #[cfg(unix)]
@@ -234,35 +234,35 @@ impl Term {
 
     /// Return the target of this terminal.
     #[inline]
-    pub fn target(&self) -> TermTarget {
-        self.inner.target.clone()
-    }
+    pub fn target(&self) -> TermTarget { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    pub fn write_str(&self, s: &str) -> io::Result<()> {
-        match self.inner.buffer {
-            Some(ref buffer) => buffer.lock().unwrap().write_all(s.as_bytes()),
-            None => self.write_through(s.as_bytes()),
-        }
-    }
+    pub fn write_str(&self, s: &str) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     /// Write a string to the terminal and add a newline.
-    pub fn write_line(&self, s: &str) -> io::Result<()> {
-        let prompt = self.inner.prompt.read().unwrap();
-        if !prompt.is_empty() {
-            self.clear_line()?;
-        }
-        match self.inner.buffer {
-            Some(ref mutex) => {
-                let mut buffer = mutex.lock().unwrap();
-                buffer.extend_from_slice(s.as_bytes());
-                buffer.push(b'\n');
-                buffer.extend_from_slice(prompt.as_bytes());
-                Ok(())
-            }
-            None => self.write_through(format!("{}\n{}", s, prompt.as_str()).as_bytes()),
-        }
-    }
+    pub fn write_line(&self, s: &str) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Read a single character from the terminal.
     ///
@@ -393,16 +393,16 @@ impl Term {
     /// This forces the contents of the internal buffer to be written to
     /// the terminal.  This is unnecessary for unbuffered terminals which
     /// will automatically flush.
-    pub fn flush(&self) -> io::Result<()> {
-        if let Some(ref buffer) = self.inner.buffer {
-            let mut buffer = buffer.lock().unwrap();
-            if !buffer.is_empty() {
-                self.write_through(&buffer[..])?;
-                buffer.clear();
-            }
-        }
-        Ok(())
-    }
+    pub fn flush(&self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Check if the terminal is indeed a terminal.
     #[inline]
@@ -418,17 +418,17 @@ impl Term {
 
     /// Return the terminal size in rows and columns or gets sensible defaults.
     #[inline]
-    pub fn size(&self) -> (u16, u16) {
-        self.size_checked().unwrap_or((24, DEFAULT_WIDTH))
-    }
+    pub fn size(&self) -> (u16, u16) { unreachable!() 
+
+}
 
     /// Return the terminal size in rows and columns.
     ///
     /// If the size cannot be reliably determined `None` is returned.
     #[inline]
-    pub fn size_checked(&self) -> Option<(u16, u16)> {
-        terminal_size(self)
-    }
+    pub fn size_checked(&self) -> Option<(u16, u16)> { unreachable!() 
+
+}
 
     /// Move the cursor to row `x` and column `y`. Values are 0-based.
     #[inline]
@@ -441,18 +441,18 @@ impl Term {
     /// If there are less than `n` lines above the current cursor position,
     /// the cursor is moved to the top line of the terminal (i.e., as far up as possible).
     #[inline]
-    pub fn move_cursor_up(&self, n: usize) -> io::Result<()> {
-        move_cursor_up(self, n)
-    }
+    pub fn move_cursor_up(&self, n: usize) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Move the cursor down by `n` lines, if possible.
     ///
     /// If there are less than `n` lines below the current cursor position,
     /// the cursor is moved to the bottom line of the terminal (i.e., as far down as possible).
     #[inline]
-    pub fn move_cursor_down(&self, n: usize) -> io::Result<()> {
-        move_cursor_down(self, n)
-    }
+    pub fn move_cursor_down(&self, n: usize) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Move the cursor `n` characters to the left, if possible.
     ///
@@ -476,9 +476,9 @@ impl Term {
     ///
     /// Position the cursor at the beginning of the current line.
     #[inline]
-    pub fn clear_line(&self) -> io::Result<()> {
-        clear_line(self)
-    }
+    pub fn clear_line(&self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Clear the last `n` lines before the current line.
     ///
@@ -553,25 +553,25 @@ impl Term {
         self.write_through_common(bytes)
     }
 
-    pub(crate) fn write_through_common(&self, bytes: &[u8]) -> io::Result<()> {
-        match self.inner.target {
-            TermTarget::Stdout => {
-                io::stdout().write_all(bytes)?;
-                io::stdout().flush()?;
-            }
-            TermTarget::Stderr => {
-                io::stderr().write_all(bytes)?;
-                io::stderr().flush()?;
-            }
-            #[cfg(unix)]
-            TermTarget::ReadWritePair(ReadWritePair { ref write, .. }) => {
-                let mut write = write.lock().unwrap();
-                write.write_all(bytes)?;
-                write.flush()?;
-            }
-        }
-        Ok(())
-    }
+    pub(crate) fn write_through_common(&self, bytes: &[u8]) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A fast way to check if the application has a user attended for stdout.

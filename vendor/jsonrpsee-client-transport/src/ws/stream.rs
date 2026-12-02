@@ -52,37 +52,37 @@ impl AsyncRead for EitherStream {
 		self: Pin<&mut Self>,
 		cx: &mut Context,
 		buf: &mut tokio::io::ReadBuf<'_>,
-	) -> Poll<Result<(), IoError>> {
-		match self.project() {
-			EitherStreamProj::Plain(stream) => AsyncRead::poll_read(stream, cx, buf),
-			#[cfg(feature = "tls")]
-			EitherStreamProj::Tls(stream) => AsyncRead::poll_read(stream, cx, buf),
-		}
-	}
+	) -> Poll<Result<(), IoError>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl AsyncWrite for EitherStream {
-	fn poll_write(self: Pin<&mut Self>, cx: &mut Context, buf: &[u8]) -> Poll<Result<usize, IoError>> {
-		match self.project() {
-			EitherStreamProj::Plain(stream) => AsyncWrite::poll_write(stream, cx, buf),
-			#[cfg(feature = "tls")]
-			EitherStreamProj::Tls(stream) => AsyncWrite::poll_write(stream, cx, buf),
-		}
-	}
+	fn poll_write(self: Pin<&mut Self>, cx: &mut Context, buf: &[u8]) -> Poll<Result<usize, IoError>> { unreachable!() 
 
-	fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), IoError>> {
-		match self.project() {
-			EitherStreamProj::Plain(stream) => AsyncWrite::poll_flush(stream, cx),
-			#[cfg(feature = "tls")]
-			EitherStreamProj::Tls(stream) => AsyncWrite::poll_flush(stream, cx),
-		}
-	}
 
-	fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), IoError>> {
-		match self.project() {
-			EitherStreamProj::Plain(stream) => AsyncWrite::poll_shutdown(stream, cx),
-			#[cfg(feature = "tls")]
-			EitherStreamProj::Tls(stream) => AsyncWrite::poll_shutdown(stream, cx),
-		}
-	}
+
+
+
+}
+
+	fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), IoError>> { unreachable!() 
+
+
+
+
+
+}
+
+	fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), IoError>> { unreachable!() 
+
+
+
+
+
+}
 }

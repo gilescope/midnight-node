@@ -195,27 +195,27 @@ impl<Src, Dst: ?Sized + Unaligned, S, V> From<ConvertError<AlignmentError<Src, D
     /// }
     /// ```
     #[inline]
-    fn from(err: ConvertError<AlignmentError<Src, Dst>, S, V>) -> ConvertError<Infallible, S, V> {
-        match err {
-            ConvertError::Alignment(e) => {
-                #[allow(unreachable_code)]
-                return ConvertError::Alignment(Infallible::from(e));
-            }
-            ConvertError::Size(e) => ConvertError::Size(e),
-            ConvertError::Validity(e) => ConvertError::Validity(e),
-        }
-    }
+    fn from(err: ConvertError<AlignmentError<Src, Dst>, S, V>) -> ConvertError<Infallible, S, V> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: fmt::Debug, S: fmt::Debug, V: fmt::Debug> fmt::Debug for ConvertError<A, S, V> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Alignment(e) => f.debug_tuple("Alignment").field(e).finish(),
-            Self::Size(e) => f.debug_tuple("Size").field(e).finish(),
-            Self::Validity(e) => f.debug_tuple("Validity").field(e).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Produces a human-readable error message.
@@ -225,13 +225,13 @@ impl<A: fmt::Debug, S: fmt::Debug, V: fmt::Debug> fmt::Debug for ConvertError<A,
 /// potentially sensitive information.
 impl<A: fmt::Display, S: fmt::Display, V: fmt::Display> fmt::Display for ConvertError<A, S, V> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Alignment(e) => e.fmt(f),
-            Self::Size(e) => e.fmt(f),
-            Self::Validity(e) => e.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(any(not(no_zerocopy_core_error_1_81_0), feature = "std", test))]
@@ -260,17 +260,17 @@ impl<Src, Dst: ?Sized> AlignmentError<Src, Dst> {
     ///
     /// The caller must ensure that `Dst`'s alignment requirement is greater
     /// than one.
-    pub(crate) unsafe fn new_unchecked(src: Src) -> Self {
-        // INVARIANT: The caller guarantees that `Dst`'s alignment requirement
-        // is greater than one.
-        Self { src, _dst: SendSyncPhantomData::default() }
-    }
+    pub(crate) unsafe fn new_unchecked(src: Src) -> Self { unreachable!() 
+
+
+
+}
 
     /// Produces the source underlying the failed conversion.
     #[inline]
-    pub fn into_src(self) -> Src {
-        self.src
-    }
+    pub fn into_src(self) -> Src { unreachable!() 
+
+}
 
     pub(crate) fn with_src<NewSrc>(self, new_src: NewSrc) -> AlignmentError<NewSrc, Dst> {
         // INVARIANT: `with_src` doesn't change the type of `Dst`, so the
@@ -300,9 +300,9 @@ impl<Src, Dst: ?Sized> AlignmentError<Src, Dst> {
     /// });
     /// ```
     #[inline]
-    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> AlignmentError<NewSrc, Dst> {
-        AlignmentError { src: f(self.src), _dst: SendSyncPhantomData::default() }
-    }
+    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> AlignmentError<NewSrc, Dst> { unreachable!() 
+
+}
 
     pub(crate) fn into<S, V>(self) -> ConvertError<Self, S, V> {
         ConvertError::Alignment(self)
@@ -315,42 +315,42 @@ impl<Src, Dst: ?Sized> AlignmentError<Src, Dst> {
     where
         Src: Deref,
         Dst: KnownLayout,
-    {
-        #[allow(clippy::as_conversions)]
-        let addr = self.src.deref() as *const _ as *const ();
-        let addr_align = 2usize.pow((crate::util::AsAddress::addr(addr)).trailing_zeros());
+    { unreachable!() 
 
-        f.write_str("\n\nSource type: ")?;
-        f.write_str(core::any::type_name::<Src>())?;
 
-        f.write_str("\nSource address: ")?;
-        addr.fmt(f)?;
-        f.write_str(" (a multiple of ")?;
-        addr_align.fmt(f)?;
-        f.write_str(")")?;
 
-        f.write_str("\nDestination type: ")?;
-        f.write_str(core::any::type_name::<Dst>())?;
 
-        f.write_str("\nDestination alignment: ")?;
-        <Dst as KnownLayout>::LAYOUT.align.get().fmt(f)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Src: Clone, Dst: ?Sized> Clone for AlignmentError<Src, Dst> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self { src: self.src.clone(), _dst: SendSyncPhantomData::default() }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<Src: PartialEq, Dst: ?Sized> PartialEq for AlignmentError<Src, Dst> {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.src == other.src
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Src: Eq, Dst: ?Sized> Eq for AlignmentError<Src, Dst> {}
@@ -380,9 +380,9 @@ impl<Src, Dst> AlignmentError<Src, Dst> {
 
 impl<Src, Dst: ?Sized> fmt::Debug for AlignmentError<Src, Dst> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("AlignmentError").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Produces a human-readable error message.
@@ -396,15 +396,15 @@ where
     Dst: KnownLayout,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("The conversion failed because the address of the source is not a multiple of the alignment of the destination type.")?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if cfg!(debug_assertions) {
-            self.display_verbose_extras(f)
-        } else {
-            Ok(())
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(not(no_zerocopy_core_error_1_81_0), feature = "std", test))]
@@ -440,14 +440,14 @@ impl<Src, Dst: ?Sized> SizeError<Src, Dst> {
 
     /// Produces the source underlying the failed conversion.
     #[inline]
-    pub fn into_src(self) -> Src {
-        self.src
-    }
+    pub fn into_src(self) -> Src { unreachable!() 
+
+}
 
     /// Sets the source value associated with the conversion error.
-    pub(crate) fn with_src<NewSrc>(self, new_src: NewSrc) -> SizeError<NewSrc, Dst> {
-        SizeError { src: new_src, _dst: SendSyncPhantomData::default() }
-    }
+    pub(crate) fn with_src<NewSrc>(self, new_src: NewSrc) -> SizeError<NewSrc, Dst> { unreachable!() 
+
+}
 
     /// Maps the source value associated with the conversion error.
     ///
@@ -471,9 +471,9 @@ impl<Src, Dst: ?Sized> SizeError<Src, Dst> {
     /// });
     /// ```
     #[inline]
-    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> SizeError<NewSrc, Dst> {
-        SizeError { src: f(self.src), _dst: SendSyncPhantomData::default() }
-    }
+    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> SizeError<NewSrc, Dst> { unreachable!() 
+
+}
 
     /// Sets the destination type associated with the conversion error.
     pub(crate) fn with_dst<NewDst: ?Sized>(self) -> SizeError<Src, NewDst> {
@@ -492,50 +492,50 @@ impl<Src, Dst: ?Sized> SizeError<Src, Dst> {
     where
         Src: Deref,
         Dst: KnownLayout,
-    {
-        // include the source type
-        f.write_str("\nSource type: ")?;
-        f.write_str(core::any::type_name::<Src>())?;
+    { unreachable!() 
 
-        // include the source.deref() size
-        let src_size = core::mem::size_of_val(&*self.src);
-        f.write_str("\nSource size: ")?;
-        src_size.fmt(f)?;
-        f.write_str(" byte")?;
-        if src_size != 1 {
-            f.write_char('s')?;
-        }
 
-        // if `Dst` is `Sized`, include the `Dst` size
-        if let crate::SizeInfo::Sized { size } = Dst::LAYOUT.size_info {
-            f.write_str("\nDestination size: ")?;
-            size.fmt(f)?;
-            f.write_str(" byte")?;
-            if size != 1 {
-                f.write_char('s')?;
-            }
-        }
 
-        // include the destination type
-        f.write_str("\nDestination type: ")?;
-        f.write_str(core::any::type_name::<Dst>())?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Src: Clone, Dst: ?Sized> Clone for SizeError<Src, Dst> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self { src: self.src.clone(), _dst: SendSyncPhantomData::default() }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<Src: PartialEq, Dst: ?Sized> PartialEq for SizeError<Src, Dst> {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.src == other.src
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Src: Eq, Dst: ?Sized> Eq for SizeError<Src, Dst> {}
@@ -558,14 +558,14 @@ where
     Dst: KnownLayout,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("The conversion failed because the source was incorrectly sized to complete the conversion into the destination type.")?;
-        if cfg!(debug_assertions) {
-            f.write_str("\n")?;
-            self.display_verbose_extras(f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(not(no_zerocopy_core_error_1_81_0), feature = "std", test))]
@@ -593,15 +593,15 @@ pub struct ValidityError<Src, Dst: ?Sized + TryFromBytes> {
 }
 
 impl<Src, Dst: ?Sized + TryFromBytes> ValidityError<Src, Dst> {
-    pub(crate) fn new(src: Src) -> Self {
-        Self { src, _dst: SendSyncPhantomData::default() }
-    }
+    pub(crate) fn new(src: Src) -> Self { unreachable!() 
+
+}
 
     /// Produces the source underlying the failed conversion.
     #[inline]
-    pub fn into_src(self) -> Src {
-        self.src
-    }
+    pub fn into_src(self) -> Src { unreachable!() 
+
+}
 
     /// Maps the source value associated with the conversion error.
     ///
@@ -624,14 +624,14 @@ impl<Src, Dst: ?Sized + TryFromBytes> ValidityError<Src, Dst> {
     /// });
     /// ```
     #[inline]
-    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> ValidityError<NewSrc, Dst> {
-        ValidityError { src: f(self.src), _dst: SendSyncPhantomData::default() }
-    }
+    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> ValidityError<NewSrc, Dst> { unreachable!() 
+
+}
 
     /// Converts the error into a general [`ConvertError`].
-    pub(crate) fn into<A, S>(self) -> ConvertError<A, S, Self> {
-        ConvertError::Validity(self)
-    }
+    pub(crate) fn into<A, S>(self) -> ConvertError<A, S, Self> { unreachable!() 
+
+}
 
     /// Format extra details for a verbose, human-readable error message.
     ///
@@ -639,18 +639,18 @@ impl<Src, Dst: ?Sized + TryFromBytes> ValidityError<Src, Dst> {
     fn display_verbose_extras(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
     where
         Dst: KnownLayout,
-    {
-        f.write_str("Destination type: ")?;
-        f.write_str(core::any::type_name::<Dst>())?;
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<Src: Clone, Dst: ?Sized + TryFromBytes> Clone for ValidityError<Src, Dst> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self { src: self.src.clone(), _dst: SendSyncPhantomData::default() }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 // SAFETY: `ValidityError` contains a single `Self::Inner = Src`, and no other
@@ -662,25 +662,25 @@ where
 {
     type Inner = Src;
     type Mapped = crate::ValidityError<NewSrc, Dst>;
-    fn map<F: FnOnce(Src) -> NewSrc>(self, f: F) -> Self::Mapped {
-        self.map_src(f)
-    }
+    fn map<F: FnOnce(Src) -> NewSrc>(self, f: F) -> Self::Mapped { unreachable!() 
+
+}
 }
 
 impl<Src: PartialEq, Dst: ?Sized + TryFromBytes> PartialEq for ValidityError<Src, Dst> {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.src == other.src
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Src: Eq, Dst: ?Sized + TryFromBytes> Eq for ValidityError<Src, Dst> {}
 
 impl<Src, Dst: ?Sized + TryFromBytes> fmt::Debug for ValidityError<Src, Dst> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ValidityError").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Produces a human-readable error message.
@@ -693,14 +693,14 @@ where
     Dst: KnownLayout + TryFromBytes,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("The conversion failed because the source bytes are not a valid value of the destination type.")?;
-        if cfg!(debug_assertions) {
-            f.write_str("\n\n")?;
-            self.display_verbose_extras(f)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(not(no_zerocopy_core_error_1_81_0), feature = "std", test))]
@@ -729,22 +729,22 @@ pub type CastError<Src, Dst: ?Sized> =
 impl<Src, Dst: ?Sized> CastError<Src, Dst> {
     /// Produces the source underlying the failed conversion.
     #[inline]
-    pub fn into_src(self) -> Src {
-        match self {
-            Self::Alignment(e) => e.src,
-            Self::Size(e) => e.src,
-            Self::Validity(i) => match i {},
-        }
-    }
+    pub fn into_src(self) -> Src { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the source value associated with the conversion error.
-    pub(crate) fn with_src<NewSrc>(self, new_src: NewSrc) -> CastError<NewSrc, Dst> {
-        match self {
-            Self::Alignment(e) => CastError::Alignment(e.with_src(new_src)),
-            Self::Size(e) => CastError::Size(e.with_src(new_src)),
-            Self::Validity(i) => match i {},
-        }
-    }
+    pub(crate) fn with_src<NewSrc>(self, new_src: NewSrc) -> CastError<NewSrc, Dst> { unreachable!() 
+
+
+
+
+
+}
 
     /// Maps the source value associated with the conversion error.
     ///
@@ -768,25 +768,25 @@ impl<Src, Dst: ?Sized> CastError<Src, Dst> {
     /// });
     /// ```
     #[inline]
-    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> CastError<NewSrc, Dst> {
-        match self {
-            Self::Alignment(e) => CastError::Alignment(e.map_src(f)),
-            Self::Size(e) => CastError::Size(e.map_src(f)),
-            Self::Validity(i) => match i {},
-        }
-    }
+    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> CastError<NewSrc, Dst> { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts the error into a general [`ConvertError`].
     pub(crate) fn into(self) -> TryCastError<Src, Dst>
     where
         Dst: TryFromBytes,
-    {
-        match self {
-            Self::Alignment(e) => TryCastError::Alignment(e),
-            Self::Size(e) => TryCastError::Size(e),
-            Self::Validity(i) => match i {},
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 // SAFETY: `CastError` is either a single `AlignmentError` or a single
@@ -800,9 +800,9 @@ where
     type Inner = Src;
     type Mapped = crate::CastError<NewSrc, Dst>;
 
-    fn map<F: FnOnce(Src) -> NewSrc>(self, f: F) -> Self::Mapped {
-        self.map_src(f)
-    }
+    fn map<F: FnOnce(Src) -> NewSrc>(self, f: F) -> Self::Mapped { unreachable!() 
+
+}
 }
 
 impl<Src, Dst: ?Sized + Unaligned> From<CastError<Src, Dst>> for SizeError<Src, Dst> {
@@ -873,13 +873,13 @@ pub type TryCastError<Src, Dst: ?Sized + TryFromBytes> =
 impl<Src, Dst: ?Sized + TryFromBytes> TryCastError<Src, Dst> {
     /// Produces the source underlying the failed conversion.
     #[inline]
-    pub fn into_src(self) -> Src {
-        match self {
-            Self::Alignment(e) => e.src,
-            Self::Size(e) => e.src,
-            Self::Validity(e) => e.src,
-        }
-    }
+    pub fn into_src(self) -> Src { unreachable!() 
+
+
+
+
+
+}
 
     /// Maps the source value associated with the conversion error.
     ///
@@ -905,24 +905,24 @@ impl<Src, Dst: ?Sized + TryFromBytes> TryCastError<Src, Dst> {
     ///     });
     /// ```
     #[inline]
-    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> TryCastError<NewSrc, Dst> {
-        match self {
-            Self::Alignment(e) => TryCastError::Alignment(e.map_src(f)),
-            Self::Size(e) => TryCastError::Size(e.map_src(f)),
-            Self::Validity(e) => TryCastError::Validity(e.map_src(f)),
-        }
-    }
+    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> TryCastError<NewSrc, Dst> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Src, Dst: ?Sized + TryFromBytes> From<CastError<Src, Dst>> for TryCastError<Src, Dst> {
     #[inline]
-    fn from(value: CastError<Src, Dst>) -> Self {
-        match value {
-            CastError::Alignment(e) => Self::Alignment(e),
-            CastError::Size(e) => Self::Size(e),
-            CastError::Validity(i) => match i {},
-        }
-    }
+    fn from(value: CastError<Src, Dst>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The error type of fallible read-conversions.
@@ -939,13 +939,13 @@ pub type TryReadError<Src, Dst: ?Sized + TryFromBytes> =
 impl<Src, Dst: ?Sized + TryFromBytes> TryReadError<Src, Dst> {
     /// Produces the source underlying the failed conversion.
     #[inline]
-    pub fn into_src(self) -> Src {
-        match self {
-            Self::Alignment(i) => match i {},
-            Self::Size(e) => e.src,
-            Self::Validity(e) => e.src,
-        }
-    }
+    pub fn into_src(self) -> Src { unreachable!() 
+
+
+
+
+
+}
 
     /// Maps the source value associated with the conversion error.
     ///
@@ -971,13 +971,13 @@ impl<Src, Dst: ?Sized + TryFromBytes> TryReadError<Src, Dst> {
     ///     });
     /// ```
     #[inline]
-    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> TryReadError<NewSrc, Dst> {
-        match self {
-            Self::Alignment(i) => match i {},
-            Self::Size(e) => TryReadError::Size(e.map_src(f)),
-            Self::Validity(e) => TryReadError::Validity(e.map_src(f)),
-        }
-    }
+    pub fn map_src<NewSrc>(self, f: impl FnOnce(Src) -> NewSrc) -> TryReadError<NewSrc, Dst> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The error type of well-aligned, fallible casts.

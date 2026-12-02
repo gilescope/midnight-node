@@ -66,9 +66,9 @@ where
 	}
 
 	/// Create a new instance of `TestExternalities` with storage.
-	pub fn new(storage: Storage) -> Self {
-		Self::new_with_code_and_state(&[], storage, Default::default())
-	}
+	pub fn new(storage: Storage) -> Self { unreachable!() 
+
+}
 
 	/// Create a new instance of `TestExternalities` with storage for a given state version.
 	pub fn new_with_state_version(storage: Storage, state_version: StateVersion) -> Self {
@@ -76,14 +76,14 @@ where
 	}
 
 	/// New empty test externalities.
-	pub fn new_empty() -> Self {
-		Self::new_with_code_and_state(&[], Storage::default(), Default::default())
-	}
+	pub fn new_empty() -> Self { unreachable!() 
+
+}
 
 	/// Create a new instance of `TestExternalities` with code and storage.
-	pub fn new_with_code(code: &[u8], storage: Storage) -> Self {
-		Self::new_with_code_and_state(code, storage, Default::default())
-	}
+	pub fn new_with_code(code: &[u8], storage: Storage) -> Self { unreachable!() 
+
+}
 
 	/// Create a new instance of `TestExternalities` with code and storage for a given state
 	/// version.
@@ -110,47 +110,47 @@ where
 	}
 
 	/// Returns the overlayed changes.
-	pub fn overlayed_changes(&self) -> &OverlayedChanges<H> {
-		&self.overlay
-	}
+	pub fn overlayed_changes(&self) -> &OverlayedChanges<H> { unreachable!() 
+
+}
 
 	/// Move offchain changes from overlay to the persistent store.
-	pub fn persist_offchain_overlay(&mut self) {
-		self.offchain_db.apply_offchain_changes(self.overlay.offchain_drain_committed());
-	}
+	pub fn persist_offchain_overlay(&mut self) { unreachable!() 
+
+}
 
 	/// A shared reference type around the offchain worker storage.
-	pub fn offchain_db(&self) -> TestPersistentOffchainDB {
-		self.offchain_db.clone()
-	}
+	pub fn offchain_db(&self) -> TestPersistentOffchainDB { unreachable!() 
+
+}
 
 	/// Batch insert key/values into backend
 	pub fn batch_insert<I>(&mut self, kvs: I)
 	where
 		I: IntoIterator<Item = (StorageKey, StorageValue)>,
-	{
-		self.backend.insert(
-			Some((None, kvs.into_iter().map(|(k, v)| (k, Some(v))).collect())),
-			self.state_version,
-		);
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	/// Insert key/value into backend
-	pub fn insert(&mut self, k: StorageKey, v: StorageValue) {
-		self.backend.insert(vec![(None, vec![(k, Some(v))])], self.state_version);
-	}
+	pub fn insert(&mut self, k: StorageKey, v: StorageValue) { unreachable!() 
+
+}
 
 	/// Insert key/value into backend.
 	///
 	/// This only supports inserting keys in child tries.
-	pub fn insert_child(&mut self, c: sp_core::storage::ChildInfo, k: StorageKey, v: StorageValue) {
-		self.backend.insert(vec![(Some(c), vec![(k, Some(v))])], self.state_version);
-	}
+	pub fn insert_child(&mut self, c: sp_core::storage::ChildInfo, k: StorageKey, v: StorageValue) { unreachable!() 
+
+}
 
 	/// Registers the given extension for this instance.
-	pub fn register_extension<E: Any + Extension>(&mut self, ext: E) {
-		self.extensions.register(ext);
-	}
+	pub fn register_extension<E: Any + Extension>(&mut self, ext: E) { unreachable!() 
+
+}
 
 	/// Sets raw storage key/values and a root.
 	///
@@ -160,85 +160,85 @@ where
 		raw_storage: Vec<(Vec<u8>, (Vec<u8>, i32))>,
 		storage_root: H::Out,
 		state_version: StateVersion,
-	) -> Self {
-		let mut backend = PrefixedMemoryDB::default();
+	) -> Self { unreachable!() 
 
-		for (key, (v, ref_count)) in raw_storage {
-			let mut hash = H::Out::default();
-			let hash_len = hash.as_ref().len();
 
-			if key.len() < hash_len {
-				log::warn!("Invalid key in `from_raw_snapshot`: {key:?}");
-				continue;
-			}
 
-			hash.as_mut().copy_from_slice(&key[(key.len() - hash_len)..]);
 
-			// Each time .emplace is called the internal MemoryDb ref count increments.
-			// Repeatedly call emplace to initialise the ref count to the correct value.
-			for _ in 0..ref_count {
-				backend.emplace(hash, (&key[..(key.len() - hash_len)], None), v.clone());
-			}
-		}
 
-		Self {
-			backend: TrieBackendBuilder::new(backend, storage_root).build(),
-			overlay: Default::default(),
-			offchain_db: Default::default(),
-			extensions: Default::default(),
-			state_version,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Drains the underlying raw storage key/values and returns the root hash.
 	///
 	/// Useful for backing up the storage in a format that can be quickly re-loaded.
-	pub fn into_raw_snapshot(mut self) -> (Vec<(Vec<u8>, (Vec<u8>, i32))>, H::Out) {
-		let raw_key_values = self
-			.backend
-			.backend_storage_mut()
-			.drain()
-			.into_iter()
-			.filter(|(_, (_, r))| *r > 0)
-			.collect::<Vec<(Vec<u8>, (Vec<u8>, i32))>>();
+	pub fn into_raw_snapshot(mut self) -> (Vec<(Vec<u8>, (Vec<u8>, i32))>, H::Out) { unreachable!() 
 
-		(raw_key_values, *self.backend.root())
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Return a new backend with all pending changes.
 	///
 	/// In contrast to [`commit_all`](Self::commit_all) this will not panic if there are open
 	/// transactions.
-	pub fn as_backend(&mut self) -> InMemoryBackend<H> {
-		let top: Vec<_> = self
-			.overlay
-			.changes_mut()
-			.map(|(k, v)| (k.clone(), v.value().cloned()))
-			.collect();
-		let mut transaction = vec![(None, top)];
+	pub fn as_backend(&mut self) -> InMemoryBackend<H> { unreachable!() 
 
-		for (child_changes, child_info) in self.overlay.children_mut() {
-			transaction.push((
-				Some(child_info.clone()),
-				child_changes.map(|(k, v)| (k.clone(), v.value().cloned())).collect(),
-			))
-		}
 
-		self.backend.update(transaction, self.state_version)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Commit all pending changes to the underlying backend.
 	///
 	/// # Panic
 	///
 	/// This will panic if there are still open transactions.
-	pub fn commit_all(&mut self) -> Result<(), String> {
-		let changes = self.overlay.drain_storage_changes(&self.backend, self.state_version)?;
+	pub fn commit_all(&mut self) -> Result<(), String> { unreachable!() 
 
-		self.backend
-			.apply_transaction(changes.transaction_storage_root, changes.transaction);
-		Ok(())
-	}
+
+
+
+
+}
 
 	/// Execute the given closure while `self` is set as externalities.
 	///
@@ -253,18 +253,18 @@ where
 	///
 	/// This implementation will wipe the proof recorded in between calls. Consecutive calls will
 	/// get their own proof from scratch.
-	pub fn execute_and_prove<R>(&mut self, execute: impl FnOnce() -> R) -> (R, StorageProof) {
-		let proving_backend = TrieBackendBuilder::wrap(&self.backend)
-			.with_recorder(Default::default())
-			.build();
-		let mut proving_ext =
-			Ext::new(&mut self.overlay, &proving_backend, Some(&mut self.extensions));
+	pub fn execute_and_prove<R>(&mut self, execute: impl FnOnce() -> R) -> (R, StorageProof) { unreachable!() 
 
-		let outcome = sp_externalities::set_and_run_with_externalities(&mut proving_ext, execute);
-		let proof = proving_backend.extract_proof().expect("Failed to extract storage proof");
 
-		(outcome, proof)
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Execute the given closure while `self` set as externalities and the given `proof_recorder`
 	/// enabled.
@@ -272,14 +272,14 @@ where
 		&mut self,
 		proof_recorder: Recorder<H>,
 		execute: impl FnOnce() -> R,
-	) -> R {
-		let proving_backend =
-			TrieBackendBuilder::wrap(&self.backend).with_recorder(proof_recorder).build();
-		let mut proving_ext =
-			Ext::new(&mut self.overlay, &proving_backend, Some(&mut self.extensions));
+	) -> R { unreachable!() 
 
-		sp_externalities::set_and_run_with_externalities(&mut proving_ext, execute)
-	}
+
+
+
+
+
+}
 
 	/// Execute the given closure while `self` is set as externalities.
 	///
@@ -288,32 +288,32 @@ where
 	pub fn execute_with_safe<R>(
 		&mut self,
 		f: impl FnOnce() -> R + UnwindSafe,
-	) -> Result<R, String> {
-		let mut ext = AssertUnwindSafe(self.ext());
-		std::panic::catch_unwind(move || {
-			sp_externalities::set_and_run_with_externalities(&mut *ext, f)
-		})
-		.map_err(|e| format!("Closure panicked: {:?}", e))
-	}
+	) -> Result<R, String> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Resets the overlay to its default state.
-	pub fn reset_overlay(&mut self) {
-		self.overlay = Default::default();
-	}
+	pub fn reset_overlay(&mut self) { unreachable!() 
+
+}
 }
 
 impl<H: Hasher> std::fmt::Debug for TestExternalities<H>
 where
 	H::Out: Ord + codec::Codec,
 {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		let pairs: Vec<_> = self
-			.backend
-			.pairs(Default::default())
-			.expect("creating an iterator over all of the pairs doesn't fail in tests")
-			.collect();
-		write!(f, "overlay: {:?}\nbackend: {:?}", self.overlay, pairs)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<H> TestExternalities<H>
@@ -323,19 +323,19 @@ where
 {
 	/// This doesn't test if they are in the same state, only if they contains the
 	/// same data at this state
-	pub fn eq(&mut self, other: &mut TestExternalities<H>) -> bool {
-		self.as_backend().eq(&other.as_backend())
-	}
+	pub fn eq(&mut self, other: &mut TestExternalities<H>) -> bool { unreachable!() 
+
+}
 }
 
 impl<H: Hasher> Default for TestExternalities<H>
 where
 	H::Out: Ord + 'static + codec::Codec,
 {
-	fn default() -> Self {
-		// default to default version.
-		Self::new_with_state_version(Storage::default(), Default::default())
-	}
+	fn default() -> Self { unreachable!() 
+
+
+}
 }
 
 impl<H: Hasher> From<Storage> for TestExternalities<H>
@@ -351,9 +351,9 @@ impl<H: Hasher> From<(Storage, StateVersion)> for TestExternalities<H>
 where
 	H::Out: Ord + 'static + codec::Codec,
 {
-	fn from((storage, state_version): (Storage, StateVersion)) -> Self {
-		Self::new_with_state_version(storage, state_version)
-	}
+	fn from((storage, state_version): (Storage, StateVersion)) -> Self { unreachable!() 
+
+}
 }
 
 impl<H> sp_externalities::ExtensionStore for TestExternalities<H>
@@ -361,28 +361,28 @@ where
 	H: Hasher,
 	H::Out: Ord + codec::Codec,
 {
-	fn extension_by_type_id(&mut self, type_id: TypeId) -> Option<&mut dyn Any> {
-		self.extensions.get_mut(type_id)
-	}
+	fn extension_by_type_id(&mut self, type_id: TypeId) -> Option<&mut dyn Any> { unreachable!() 
+
+}
 
 	fn register_extension_with_type_id(
 		&mut self,
 		type_id: TypeId,
 		extension: Box<dyn Extension>,
-	) -> Result<(), sp_externalities::Error> {
-		self.extensions.register_with_type_id(type_id, extension)
-	}
+	) -> Result<(), sp_externalities::Error> { unreachable!() 
+
+}
 
 	fn deregister_extension_by_type_id(
 		&mut self,
 		type_id: TypeId,
-	) -> Result<(), sp_externalities::Error> {
-		if self.extensions.deregister(type_id) {
-			Ok(())
-		} else {
-			Err(sp_externalities::Error::ExtensionIsNotRegistered(type_id))
-		}
-	}
+	) -> Result<(), sp_externalities::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<H> sp_externalities::ExternalitiesExt for TestExternalities<H>
@@ -390,17 +390,17 @@ where
 	H: Hasher,
 	H::Out: Ord + codec::Codec,
 {
-	fn extension<T: Any + Extension>(&mut self) -> Option<&mut T> {
-		self.extension_by_type_id(TypeId::of::<T>()).and_then(<dyn Any>::downcast_mut)
-	}
+	fn extension<T: Any + Extension>(&mut self) -> Option<&mut T> { unreachable!() 
 
-	fn register_extension<T: Extension>(&mut self, ext: T) -> Result<(), sp_externalities::Error> {
-		self.register_extension_with_type_id(TypeId::of::<T>(), Box::new(ext))
-	}
+}
 
-	fn deregister_extension<T: Extension>(&mut self) -> Result<(), sp_externalities::Error> {
-		self.deregister_extension_by_type_id(TypeId::of::<T>())
-	}
+	fn register_extension<T: Extension>(&mut self, ext: T) -> Result<(), sp_externalities::Error> { unreachable!() 
+
+}
+
+	fn deregister_extension<T: Extension>(&mut self) -> Result<(), sp_externalities::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

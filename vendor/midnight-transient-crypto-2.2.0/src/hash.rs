@@ -36,19 +36,19 @@ impl FieldRepr for HashOutput {
 
 impl FromFieldRepr for HashOutput {
     const FIELD_SIZE: usize = <[u8; PERSISTENT_HASH_BYTES] as FromFieldRepr>::FIELD_SIZE;
-    fn from_field_repr(mut repr: &[Fr]) -> Option<Self> {
-        let size = <[u8; PERSISTENT_HASH_BYTES] as FromFieldRepr>::FIELD_SIZE;
-        if size > repr.len() {
-            return None;
-        }
-        let field_0 = <[u8; PERSISTENT_HASH_BYTES]>::from_field_repr(&repr[..size])?;
-        repr = &repr[size..];
-        if repr.is_empty() {
-            Some(HashOutput(field_0))
-        } else {
-            None
-        }
-    }
+    fn from_field_repr(mut repr: &[Fr]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A hash-to-field, transforming arbitrary (binary) data into a single [Fr]

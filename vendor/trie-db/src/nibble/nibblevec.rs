@@ -190,11 +190,11 @@ impl NibbleVec {
 		&self,
 		o_slice: Option<&NibbleSlice>,
 		o_index: Option<u8>,
-	) -> Self {
-		let mut p = self.clone();
-		p.append_optional_slice_and_nibble(o_slice, o_index);
-		p
-	}
+	) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Get the underlying byte slice.
 	pub fn inner(&self) -> &[u8] {

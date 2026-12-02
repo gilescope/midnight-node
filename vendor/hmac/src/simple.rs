@@ -26,20 +26,20 @@ impl<D: Digest + BlockSizeUser> KeyInit for SimpleHmac<D> {
 }
 
     #[inline]
-    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> {
-        let mut buf = get_der_key::<D>(key);
-        buf.iter_mut().for_each(|b: &mut u8| *b ^= IPAD);
+    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
 
-        let mut digest = D::new();
-        digest.update(&buf);
 
-        buf.iter_mut().for_each(|b: &mut u8| *b ^= OPAD ^ IPAD);
 
-        Ok(Self {
-            digest,
-            opad_key: buf,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<D: Digest + BlockSizeUser> Update for SimpleHmac<D> {
@@ -54,12 +54,12 @@ impl<D: Digest + BlockSizeUser> OutputSizeUser for SimpleHmac<D> {
 }
 
 impl<D: Digest + BlockSizeUser> FixedOutput for SimpleHmac<D> {
-    fn finalize_into(self, out: &mut Output<Self>) {
-        let mut h = D::new();
-        h.update(&self.opad_key);
-        h.update(self.digest.finalize());
-        h.finalize_into(out);
-    }
+    fn finalize_into(self, out: &mut Output<Self>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<D: Digest + BlockSizeUser + fmt::Debug> fmt::Debug for SimpleHmac<D> {

@@ -174,14 +174,14 @@ impl Config {
     where
         I: IntoIterator<Item = S>,
         S: AsRef<str>,
-    {
-        self.bytes_type.clear();
-        for matcher in paths {
-            self.bytes_type
-                .insert(matcher.as_ref().to_string(), BytesType::Bytes);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Add additional attribute to matched fields.
     ///
@@ -382,10 +382,10 @@ impl Config {
 
     /// Configures the code generator to not use the `prost_types` crate for Protobuf well-known
     /// types, and instead generate Protobuf well-known types from their `.proto` definitions.
-    pub fn compile_well_known_types(&mut self) -> &mut Self {
-        self.prost_types = false;
-        self
-    }
+    pub fn compile_well_known_types(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the code generator to omit documentation comments on generated Protobuf types.
     ///
@@ -414,14 +414,14 @@ impl Config {
     where
         I: IntoIterator<Item = S>,
         S: AsRef<str>,
-    {
-        self.disable_comments.clear();
-        for matcher in paths {
-            self.disable_comments
-                .insert(matcher.as_ref().to_string(), ());
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Skips generating `impl Debug` for types
     pub fn skip_debug<I, S>(&mut self, paths: I) -> &mut Self
@@ -576,10 +576,10 @@ impl Config {
     pub fn file_descriptor_set_path<P>(&mut self, path: P) -> &mut Self
     where
         P: Into<PathBuf>,
-    {
-        self.file_descriptor_set_path = Some(path.into());
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// In combination with with `file_descriptor_set_path`, this can be used to provide a file
     /// descriptor set as an input file, rather than having prost-build generate the file by calling
@@ -594,10 +594,10 @@ impl Config {
     ///     .compile_protos(&["src/items.proto"], &["src/"]);
     /// ```
     ///
-    pub fn skip_protoc_run(&mut self) -> &mut Self {
-        self.skip_protoc_run = true;
-        self
-    }
+    pub fn skip_protoc_run(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the code generator to remove surrounding comments and documentation.
     ///

@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.88.0"
 name = "time-core"
@@ -22,7 +22,6 @@ authors = [
     "Jacob Pratt <open-source@jhpratt.dev>",
     "Time contributors",
 ]
-build = false
 autolib = false
 description = "This crate is an implementation detail and should not be relied upon directly."
 readme = false
@@ -46,5 +45,4 @@ large-dates = []
 
 [lib]
 name = "time_core"
-path = "src/lib.rs"
 

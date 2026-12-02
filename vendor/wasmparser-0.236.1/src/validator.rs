@@ -67,30 +67,30 @@ use self::types::{TypeAlloc, Types, TypesRef};
 pub use func::{FuncToValidate, FuncValidator, FuncValidatorAllocations};
 pub use operators::Frame;
 
-fn check_max(cur_len: usize, amt_added: u32, max: usize, desc: &str, offset: usize) -> Result<()> {
-    if max
-        .checked_sub(cur_len)
-        .and_then(|amt| amt.checked_sub(amt_added as usize))
-        .is_none()
-    {
-        if max == 1 {
-            bail!(offset, "multiple {desc}");
-        }
+fn check_max(cur_len: usize, amt_added: u32, max: usize, desc: &str, offset: usize) -> Result<()> { unreachable!() 
 
-        bail!(offset, "{desc} count exceeds limit of {max}");
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn combine_type_sizes(a: u32, b: u32, offset: usize) -> Result<u32> {
-    match a.checked_add(b) {
-        Some(sum) if sum < MAX_WASM_TYPE_SIZE => Ok(sum),
-        _ => Err(format_err!(
-            offset,
-            "effective type size exceeds the limit of {MAX_WASM_TYPE_SIZE}",
-        )),
-    }
+fn combine_type_sizes(a: u32, b: u32, offset: usize) -> Result<u32> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// A unique identifier for a particular `Validator`.
@@ -104,10 +104,10 @@ pub struct ValidatorId(usize);
 
 impl Default for ValidatorId {
     #[inline]
-    fn default() -> Self {
-        static ID_COUNTER: AtomicUsize = AtomicUsize::new(0);
-        ValidatorId(ID_COUNTER.fetch_add(1, Ordering::AcqRel))
-    }
+    fn default() -> Self { unreachable!() 
+
+
+}
 }
 
 /// Validator for a WebAssembly binary module or component.
@@ -179,56 +179,56 @@ enum State {
 }
 
 impl State {
-    fn ensure_parsable(&self, offset: usize) -> Result<()> {
-        match self {
-            Self::Module => Ok(()),
-            #[cfg(feature = "component-model")]
-            Self::Component => Ok(()),
-            Self::Unparsed(_) => Err(BinaryReaderError::new(
-                "unexpected section before header was parsed",
-                offset,
-            )),
-            Self::End => Err(BinaryReaderError::new(
-                "unexpected section after parsing has completed",
-                offset,
-            )),
-        }
-    }
+    fn ensure_parsable(&self, offset: usize) -> Result<()> { unreachable!() 
 
-    fn ensure_module(&self, section: &str, offset: usize) -> Result<()> {
-        self.ensure_parsable(offset)?;
-        let _ = section;
 
-        match self {
-            Self::Module => Ok(()),
-            #[cfg(feature = "component-model")]
-            Self::Component => Err(format_err!(
-                offset,
-                "unexpected module {section} section while parsing a component",
-            )),
-            _ => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn ensure_module(&self, section: &str, offset: usize) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "component-model")]
-    fn ensure_component(&self, section: &str, offset: usize) -> Result<()> {
-        self.ensure_parsable(offset)?;
+    fn ensure_component(&self, section: &str, offset: usize) -> Result<()> { unreachable!() 
 
-        match self {
-            Self::Component => Ok(()),
-            Self::Module => Err(format_err!(
-                offset,
-                "unexpected component {section} section while parsing a module",
-            )),
-            _ => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for State {
-    fn default() -> Self {
-        Self::Unparsed(None)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl WasmFeatures {
@@ -236,109 +236,109 @@ impl WasmFeatures {
     ///
     /// To check that reference types are valid, we need access to the module
     /// types. Use module.check_value_type.
-    pub(crate) fn check_value_type(&self, ty: ValType) -> Result<(), &'static str> {
-        match ty {
-            ValType::I32 | ValType::I64 => Ok(()),
-            ValType::F32 | ValType::F64 => {
-                if self.floats() {
-                    Ok(())
-                } else {
-                    Err("floating-point support is disabled")
-                }
-            }
-            ValType::Ref(r) => self.check_ref_type(r),
-            ValType::V128 => {
-                if self.simd() {
-                    Ok(())
-                } else {
-                    Err("SIMD support is not enabled")
-                }
-            }
-        }
-    }
+    pub(crate) fn check_value_type(&self, ty: ValType) -> Result<(), &'static str> { unreachable!() 
 
-    pub(crate) fn check_ref_type(&self, r: RefType) -> Result<(), &'static str> {
-        if !self.reference_types() {
-            return Err("reference types support is not enabled");
-        }
-        match r.heap_type() {
-            HeapType::Concrete(_) => {
-                // Note that `self.gc_types()` is not checked here because
-                // concrete pointers to function types are allowed. GC types
-                // are disallowed by instead rejecting the definition of
-                // array/struct types and only allowing the definition of
-                // function types.
 
-                // Indexed types require either the function-references or gc
-                // proposal as gc implies function references here.
-                if self.function_references() || self.gc() {
-                    Ok(())
-                } else {
-                    Err("function references required for index reference types")
-                }
-            }
-            HeapType::Abstract { shared, ty } => {
-                use AbstractHeapType::*;
-                if shared && !self.shared_everything_threads() {
-                    return Err(
-                        "shared reference types require the shared-everything-threads proposal",
-                    );
-                }
 
-                // Apply the "gc-types" feature which disallows all heap types
-                // except exnref/funcref.
-                if !self.gc_types() && ty != Func && ty != Exn {
-                    return Err("gc types are disallowed but found type which requires gc");
-                }
 
-                match (ty, r.is_nullable()) {
-                    // funcref/externref only require `reference-types`.
-                    (Func, true) | (Extern, true) => Ok(()),
 
-                    // Non-nullable func/extern references requires the
-                    // `function-references` proposal.
-                    (Func | Extern, false) => {
-                        if self.function_references() {
-                            Ok(())
-                        } else {
-                            Err("function references required for non-nullable types")
-                        }
-                    }
 
-                    // These types were added in the gc proposal.
-                    (Any | None | Eq | Struct | Array | I31 | NoExtern | NoFunc, _) => {
-                        if self.gc() {
-                            Ok(())
-                        } else {
-                            Err("heap types not supported without the gc feature")
-                        }
-                    }
 
-                    // These types were added in the exception-handling proposal.
-                    (Exn | NoExn, _) => {
-                        if self.exceptions() {
-                            Ok(())
-                        } else {
-                            Err(
-                                "exception refs not supported without the exception handling feature",
-                            )
-                        }
-                    }
 
-                    // These types were added in the stack switching proposal.
-                    (Cont | NoCont, _) => {
-                        if self.stack_switching() {
-                            Ok(())
-                        } else {
-                            Err(
-                                "continuation refs not supported without the stack switching feature",
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn check_ref_type(&self, r: RefType) -> Result<(), &'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Possible return values from [`Validator::payload`].
@@ -365,9 +365,9 @@ impl Validator {
     /// The new validator will receive payloads parsed from
     /// [`Parser`], and expects the first payload received to be
     /// the version header from the parser.
-    pub fn new() -> Validator {
-        Validator::default()
-    }
+    pub fn new() -> Validator { unreachable!() 
+
+}
 
     /// Creates a new [`Validator`] which has the specified set of wasm
     /// features activated for validation.
@@ -376,16 +376,16 @@ impl Validator {
     /// you to customize the active wasm features in use for validation. This
     /// can allow enabling experimental proposals or also turning off
     /// on-by-default wasm proposals.
-    pub fn new_with_features(features: WasmFeatures) -> Validator {
-        let mut ret = Validator::new();
-        ret.features = features;
-        ret
-    }
+    pub fn new_with_features(features: WasmFeatures) -> Validator { unreachable!() 
+
+
+
+}
 
     /// Returns the wasm features used for this validator.
-    pub fn features(&self) -> &WasmFeatures {
-        &self.features
-    }
+    pub fn features(&self) -> &WasmFeatures { unreachable!() 
+
+}
 
     /// Reset this validator's state such that it is ready to validate a new
     /// Wasm module or component.
@@ -487,9 +487,9 @@ impl Validator {
     /// `Validator` instance, when you can't otherwise statically ensure that
     /// property by e.g. storing a reference to the validator inside your
     /// structure.
-    pub fn id(&self) -> ValidatorId {
-        self.id
-    }
+    pub fn id(&self) -> ValidatorId { unreachable!() 
+
+}
 
     /// Validates an entire in-memory module or component with this validator.
     ///
@@ -538,25 +538,25 @@ impl Validator {
     /// get the types of the component containing that module/component.
     ///
     /// Returns `None` if there is no module/component that many levels up.
-    pub fn types(&self, mut level: usize) -> Option<TypesRef<'_>> {
-        if let Some(module) = &self.module {
-            if level == 0 {
-                return Some(TypesRef::from_module(self.id, &self.types, &module.module));
-            } else {
-                level -= 1;
-                let _ = level;
-            }
-        }
+    pub fn types(&self, mut level: usize) -> Option<TypesRef<'_>> { unreachable!() 
 
-        #[cfg(feature = "component-model")]
-        return self
-            .components
-            .iter()
-            .nth_back(level)
-            .map(|component| TypesRef::from_component(self.id, &self.types, component));
-        #[cfg(not(feature = "component-model"))]
-        return None;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convenience function to validate a single [`Payload`].
     ///
@@ -571,421 +571,421 @@ impl Validator {
     /// one of a few possible actions that need to be taken after a payload is
     /// validated. For example function contents are not validated here, they're
     /// returned through [`ValidPayload`] for validation by the caller.
-    pub fn payload<'a>(&mut self, payload: &Payload<'a>) -> Result<ValidPayload<'a>> {
-        use crate::Payload::*;
-        match payload {
-            Version {
-                num,
-                encoding,
-                range,
-            } => self.version(*num, *encoding, range)?,
+    pub fn payload<'a>(&mut self, payload: &Payload<'a>) -> Result<ValidPayload<'a>> { unreachable!() 
 
-            // Module sections
-            TypeSection(s) => self.type_section(s)?,
-            ImportSection(s) => self.import_section(s)?,
-            FunctionSection(s) => self.function_section(s)?,
-            TableSection(s) => self.table_section(s)?,
-            MemorySection(s) => self.memory_section(s)?,
-            TagSection(s) => self.tag_section(s)?,
-            GlobalSection(s) => self.global_section(s)?,
-            ExportSection(s) => self.export_section(s)?,
-            StartSection { func, range } => self.start_section(*func, range)?,
-            ElementSection(s) => self.element_section(s)?,
-            DataCountSection { count, range } => self.data_count_section(*count, range)?,
-            CodeSectionStart {
-                count: _,
-                range,
-                size: _,
-            } => self.code_section_start(range)?,
-            CodeSectionEntry(body) => {
-                let func_validator = self.code_section_entry(body)?;
-                return Ok(ValidPayload::Func(func_validator, body.clone()));
-            }
-            DataSection(s) => self.data_section(s)?,
 
-            // Component sections
-            #[cfg(feature = "component-model")]
-            ModuleSection {
-                parser,
-                unchecked_range: range,
-                ..
-            } => {
-                self.module_section(range)?;
-                return Ok(ValidPayload::Parser(parser.clone()));
-            }
-            #[cfg(feature = "component-model")]
-            InstanceSection(s) => self.instance_section(s)?,
-            #[cfg(feature = "component-model")]
-            CoreTypeSection(s) => self.core_type_section(s)?,
-            #[cfg(feature = "component-model")]
-            ComponentSection {
-                parser,
-                unchecked_range: range,
-                ..
-            } => {
-                self.component_section(range)?;
-                return Ok(ValidPayload::Parser(parser.clone()));
-            }
-            #[cfg(feature = "component-model")]
-            ComponentInstanceSection(s) => self.component_instance_section(s)?,
-            #[cfg(feature = "component-model")]
-            ComponentAliasSection(s) => self.component_alias_section(s)?,
-            #[cfg(feature = "component-model")]
-            ComponentTypeSection(s) => self.component_type_section(s)?,
-            #[cfg(feature = "component-model")]
-            ComponentCanonicalSection(s) => self.component_canonical_section(s)?,
-            #[cfg(feature = "component-model")]
-            ComponentStartSection { start, range } => self.component_start_section(start, range)?,
-            #[cfg(feature = "component-model")]
-            ComponentImportSection(s) => self.component_import_section(s)?,
-            #[cfg(feature = "component-model")]
-            ComponentExportSection(s) => self.component_export_section(s)?,
 
-            End(offset) => return Ok(ValidPayload::End(self.end(*offset)?)),
 
-            CustomSection { .. } => {} // no validation for custom sections
-            UnknownSection { id, range, .. } => self.unknown_section(*id, range)?,
-        }
-        Ok(ValidPayload::Ok)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::Version`](crate::Payload).
-    pub fn version(&mut self, num: u16, encoding: Encoding, range: &Range<usize>) -> Result<()> {
-        match &self.state {
-            State::Unparsed(expected) => {
-                if let Some(expected) = expected {
-                    if *expected != encoding {
-                        bail!(
-                            range.start,
-                            "expected a version header for a {}",
-                            match expected {
-                                Encoding::Module => "module",
-                                Encoding::Component => "component",
-                            }
-                        );
-                    }
-                }
-            }
-            _ => {
-                return Err(BinaryReaderError::new(
-                    "wasm version header out of order",
-                    range.start,
-                ));
-            }
-        }
+    pub fn version(&mut self, num: u16, encoding: Encoding, range: &Range<usize>) -> Result<()> { unreachable!() 
 
-        self.state = match encoding {
-            Encoding::Module => {
-                if num == WASM_MODULE_VERSION {
-                    assert!(self.module.is_none());
-                    self.module = Some(ModuleState::new(self.features));
-                    State::Module
-                } else {
-                    bail!(range.start, "unknown binary version: {num:#x}");
-                }
-            }
-            Encoding::Component => {
-                if !self.features.component_model() {
-                    bail!(
-                        range.start,
-                        "unknown binary version and encoding combination: {num:#x} and 0x1, \
-                        note: encoded as a component but the WebAssembly component model feature \
-                        is not enabled - enable the feature to allow component validation",
-                    );
-                }
-                #[cfg(feature = "component-model")]
-                if num == crate::WASM_COMPONENT_VERSION {
-                    self.components
-                        .push(ComponentState::new(ComponentKind::Component, self.features));
-                    State::Component
-                } else if num < crate::WASM_COMPONENT_VERSION {
-                    bail!(range.start, "unsupported component version: {num:#x}");
-                } else {
-                    bail!(range.start, "unknown component version: {num:#x}");
-                }
-                #[cfg(not(feature = "component-model"))]
-                bail!(
-                    range.start,
-                    "component model validation support disabled \
-                     at compile time"
-                );
-            }
-        };
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::TypeSection`](crate::Payload).
-    pub fn type_section(&mut self, section: &crate::TypeSectionReader<'_>) -> Result<()> {
-        self.process_module_section(
-            section,
-            "type",
-            |state, _types, count, offset| {
-                check_max(
-                    state.module.types.len(),
-                    count,
-                    MAX_WASM_TYPES,
-                    "types",
-                    offset,
-                )?;
-                state.module.assert_mut().types.reserve(count as usize);
-                Ok(())
-            },
-            |state, types, rec_group, offset| {
-                state
-                    .module
-                    .assert_mut()
-                    .add_types(rec_group, types, offset, true)?;
-                Ok(())
-            },
-        )
-    }
+    pub fn type_section(&mut self, section: &crate::TypeSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ImportSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn import_section(&mut self, section: &crate::ImportSectionReader<'_>) -> Result<()> {
-        self.process_module_section(
-            section,
-            "import",
-            |state, _, count, offset| {
-                check_max(
-                    state.module.imports.len(),
-                    count,
-                    MAX_WASM_IMPORTS,
-                    "imports",
-                    offset,
-                )?;
-                state.module.assert_mut().imports.reserve(count as usize);
-                Ok(())
-            },
-            |state, types, import, offset| {
-                state.module.assert_mut().add_import(import, types, offset)
-            },
-        )
-    }
+    pub fn import_section(&mut self, section: &crate::ImportSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::FunctionSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn function_section(&mut self, section: &crate::FunctionSectionReader<'_>) -> Result<()> {
-        self.process_module_section(
-            section,
-            "function",
-            |state, _, count, offset| {
-                check_max(
-                    state.module.functions.len(),
-                    count,
-                    MAX_WASM_FUNCTIONS,
-                    "functions",
-                    offset,
-                )?;
-                state.module.assert_mut().functions.reserve(count as usize);
-                Ok(())
-            },
-            |state, types, ty, offset| state.module.assert_mut().add_function(ty, types, offset),
-        )
-    }
+    pub fn function_section(&mut self, section: &crate::FunctionSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::TableSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn table_section(&mut self, section: &crate::TableSectionReader<'_>) -> Result<()> {
-        self.process_module_section(
-            section,
-            "table",
-            |state, _, count, offset| {
-                check_max(
-                    state.module.tables.len(),
-                    count,
-                    state.module.max_tables(),
-                    "tables",
-                    offset,
-                )?;
-                state.module.assert_mut().tables.reserve(count as usize);
-                Ok(())
-            },
-            |state, types, table, offset| state.add_table(table, types, offset),
-        )
-    }
+    pub fn table_section(&mut self, section: &crate::TableSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::MemorySection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn memory_section(&mut self, section: &crate::MemorySectionReader<'_>) -> Result<()> {
-        self.process_module_section(
-            section,
-            "memory",
-            |state, _, count, offset| {
-                check_max(
-                    state.module.memories.len(),
-                    count,
-                    state.module.max_memories(),
-                    "memories",
-                    offset,
-                )?;
-                state.module.assert_mut().memories.reserve(count as usize);
-                Ok(())
-            },
-            |state, _, ty, offset| state.module.assert_mut().add_memory(ty, offset),
-        )
-    }
+    pub fn memory_section(&mut self, section: &crate::MemorySectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::TagSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn tag_section(&mut self, section: &crate::TagSectionReader<'_>) -> Result<()> {
-        if !self.features.exceptions() {
-            return Err(BinaryReaderError::new(
-                "exceptions proposal not enabled",
-                section.range().start,
-            ));
-        }
-        self.process_module_section(
-            section,
-            "tag",
-            |state, _, count, offset| {
-                check_max(
-                    state.module.tags.len(),
-                    count,
-                    MAX_WASM_TAGS,
-                    "tags",
-                    offset,
-                )?;
-                state.module.assert_mut().tags.reserve(count as usize);
-                Ok(())
-            },
-            |state, types, ty, offset| state.module.assert_mut().add_tag(ty, types, offset),
-        )
-    }
+    pub fn tag_section(&mut self, section: &crate::TagSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::GlobalSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn global_section(&mut self, section: &crate::GlobalSectionReader<'_>) -> Result<()> {
-        self.process_module_section(
-            section,
-            "global",
-            |state, _, count, offset| {
-                check_max(
-                    state.module.globals.len(),
-                    count,
-                    MAX_WASM_GLOBALS,
-                    "globals",
-                    offset,
-                )?;
-                state.module.assert_mut().globals.reserve(count as usize);
-                Ok(())
-            },
-            |state, types, global, offset| state.add_global(global, types, offset),
-        )
-    }
+    pub fn global_section(&mut self, section: &crate::GlobalSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ExportSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn export_section(&mut self, section: &crate::ExportSectionReader<'_>) -> Result<()> {
-        self.process_module_section(
-            section,
-            "export",
-            |state, _, count, offset| {
-                check_max(
-                    state.module.exports.len(),
-                    count,
-                    MAX_WASM_EXPORTS,
-                    "exports",
-                    offset,
-                )?;
-                state.module.assert_mut().exports.reserve(count as usize);
-                Ok(())
-            },
-            |state, types, e, offset| {
-                let state = state.module.assert_mut();
-                let ty = state.export_to_entity_type(&e, offset)?;
-                state.add_export(e.name, ty, offset, false /* checked above */, types)
-            },
-        )
-    }
+    pub fn export_section(&mut self, section: &crate::ExportSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::StartSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn start_section(&mut self, func: u32, range: &Range<usize>) -> Result<()> {
-        let offset = range.start;
-        self.state.ensure_module("start", offset)?;
-        let state = self.module.as_mut().unwrap();
+    pub fn start_section(&mut self, func: u32, range: &Range<usize>) -> Result<()> { unreachable!() 
 
-        let ty = state.module.get_func_type(func, &self.types, offset)?;
-        if !ty.params().is_empty() || !ty.results().is_empty() {
-            return Err(BinaryReaderError::new(
-                "invalid start function type",
-                offset,
-            ));
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ElementSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn element_section(&mut self, section: &crate::ElementSectionReader<'_>) -> Result<()> {
-        self.process_module_section(
-            section,
-            "element",
-            |state, _, count, offset| {
-                check_max(
-                    state.module.element_types.len(),
-                    count,
-                    MAX_WASM_ELEMENT_SEGMENTS,
-                    "element segments",
-                    offset,
-                )?;
-                state
-                    .module
-                    .assert_mut()
-                    .element_types
-                    .reserve(count as usize);
-                Ok(())
-            },
-            |state, types, e, offset| state.add_element_segment(e, types, offset),
-        )
-    }
+    pub fn element_section(&mut self, section: &crate::ElementSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::DataCountSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn data_count_section(&mut self, count: u32, range: &Range<usize>) -> Result<()> {
-        let offset = range.start;
-        self.state.ensure_module("data count", offset)?;
+    pub fn data_count_section(&mut self, count: u32, range: &Range<usize>) -> Result<()> { unreachable!() 
 
-        let state = self.module.as_mut().unwrap();
 
-        if count > MAX_WASM_DATA_SEGMENTS as u32 {
-            return Err(BinaryReaderError::new(
-                "data count section specifies too many data segments",
-                offset,
-            ));
-        }
 
-        state.module.assert_mut().data_count = Some(count);
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::CodeSectionStart`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn code_section_start(&mut self, range: &Range<usize>) -> Result<()> {
-        let offset = range.start;
-        self.state.ensure_module("code", offset)?;
+    pub fn code_section_start(&mut self, range: &Range<usize>) -> Result<()> { unreachable!() 
 
-        let state = self.module.as_mut().unwrap();
 
-        // Take a snapshot of the types when we start the code section.
-        state.module.assert_mut().snapshot = Some(Arc::new(self.types.commit()));
 
-        Ok(())
-    }
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::CodeSectionEntry`](crate::Payload).
     ///
@@ -1003,133 +1003,133 @@ impl Validator {
     pub fn code_section_entry(
         &mut self,
         body: &crate::FunctionBody,
-    ) -> Result<FuncToValidate<ValidatorResources>> {
-        let offset = body.range().start;
-        self.state.ensure_module("code", offset)?;
+    ) -> Result<FuncToValidate<ValidatorResources>> { unreachable!() 
 
-        let state = self.module.as_mut().unwrap();
 
-        let (index, ty) = state.next_code_index_and_type();
-        Ok(FuncToValidate {
-            index,
-            ty,
-            resources: ValidatorResources(state.module.arc().clone()),
-            features: self.features,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::DataSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a module.
-    pub fn data_section(&mut self, section: &crate::DataSectionReader<'_>) -> Result<()> {
-        self.process_module_section(
-            section,
-            "data",
-            |_, _, count, offset| {
-                check_max(0, count, MAX_WASM_DATA_SEGMENTS, "data segments", offset)
-            },
-            |state, types, d, offset| state.add_data_segment(d, types, offset),
-        )
-    }
+    pub fn data_section(&mut self, section: &crate::DataSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ModuleSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a component.
     #[cfg(feature = "component-model")]
-    pub fn module_section(&mut self, range: &Range<usize>) -> Result<()> {
-        self.state.ensure_component("module", range.start)?;
+    pub fn module_section(&mut self, range: &Range<usize>) -> Result<()> { unreachable!() 
 
-        let current = self.components.last_mut().unwrap();
-        check_max(
-            current.core_modules.len(),
-            1,
-            MAX_WASM_MODULES,
-            "modules",
-            range.start,
-        )?;
 
-        match mem::replace(&mut self.state, State::Unparsed(Some(Encoding::Module))) {
-            State::Component => {}
-            _ => unreachable!(),
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::InstanceSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a component.
     #[cfg(feature = "component-model")]
-    pub fn instance_section(&mut self, section: &crate::InstanceSectionReader) -> Result<()> {
-        self.process_component_section(
-            section,
-            "core instance",
-            |components, _, count, offset| {
-                let current = components.last_mut().unwrap();
-                check_max(
-                    current.instance_count(),
-                    count,
-                    MAX_WASM_INSTANCES,
-                    "instances",
-                    offset,
-                )?;
-                current.core_instances.reserve(count as usize);
-                Ok(())
-            },
-            |components, types, _features, instance, offset| {
-                components
-                    .last_mut()
-                    .unwrap()
-                    .add_core_instance(instance, types, offset)
-            },
-        )
-    }
+    pub fn instance_section(&mut self, section: &crate::InstanceSectionReader) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::CoreTypeSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a component.
     #[cfg(feature = "component-model")]
-    pub fn core_type_section(&mut self, section: &crate::CoreTypeSectionReader<'_>) -> Result<()> {
-        self.process_component_section(
-            section,
-            "core type",
-            |components, _types, count, offset| {
-                let current = components.last_mut().unwrap();
-                check_max(current.type_count(), count, MAX_WASM_TYPES, "types", offset)?;
-                current.core_types.reserve(count as usize);
-                Ok(())
-            },
-            |components, types, _features, ty, offset| {
-                ComponentState::add_core_type(
-                    components, ty, types, offset, false, /* checked above */
-                )
-            },
-        )
-    }
+    pub fn core_type_section(&mut self, section: &crate::CoreTypeSectionReader<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ComponentSection`](crate::Payload).
     ///
     /// This method should only be called when parsing a component.
     #[cfg(feature = "component-model")]
-    pub fn component_section(&mut self, range: &Range<usize>) -> Result<()> {
-        self.state.ensure_component("component", range.start)?;
+    pub fn component_section(&mut self, range: &Range<usize>) -> Result<()> { unreachable!() 
 
-        let current = self.components.last_mut().unwrap();
-        check_max(
-            current.components.len(),
-            1,
-            MAX_WASM_COMPONENTS,
-            "components",
-            range.start,
-        )?;
 
-        match mem::replace(&mut self.state, State::Unparsed(Some(Encoding::Component))) {
-            State::Component => {}
-            _ => unreachable!(),
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ComponentInstanceSection`](crate::Payload).
     ///
@@ -1138,30 +1138,30 @@ impl Validator {
     pub fn component_instance_section(
         &mut self,
         section: &crate::ComponentInstanceSectionReader,
-    ) -> Result<()> {
-        self.process_component_section(
-            section,
-            "instance",
-            |components, _, count, offset| {
-                let current = components.last_mut().unwrap();
-                check_max(
-                    current.instance_count(),
-                    count,
-                    MAX_WASM_INSTANCES,
-                    "instances",
-                    offset,
-                )?;
-                current.instances.reserve(count as usize);
-                Ok(())
-            },
-            |components, types, _features, instance, offset| {
-                components
-                    .last_mut()
-                    .unwrap()
-                    .add_instance(instance, types, offset)
-            },
-        )
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ComponentAliasSection`](crate::Payload).
     ///
@@ -1170,16 +1170,16 @@ impl Validator {
     pub fn component_alias_section(
         &mut self,
         section: &crate::ComponentAliasSectionReader<'_>,
-    ) -> Result<()> {
-        self.process_component_section(
-            section,
-            "alias",
-            |_, _, _, _| Ok(()), // maximums checked via `add_alias`
-            |components, types, _features, alias, offset| -> Result<(), BinaryReaderError> {
-                ComponentState::add_alias(components, alias, types, offset)
-            },
-        )
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ComponentTypeSection`](crate::Payload).
     ///
@@ -1188,23 +1188,23 @@ impl Validator {
     pub fn component_type_section(
         &mut self,
         section: &crate::ComponentTypeSectionReader,
-    ) -> Result<()> {
-        self.process_component_section(
-            section,
-            "type",
-            |components, _types, count, offset| {
-                let current = components.last_mut().unwrap();
-                check_max(current.type_count(), count, MAX_WASM_TYPES, "types", offset)?;
-                current.types.reserve(count as usize);
-                Ok(())
-            },
-            |components, types, _features, ty, offset| {
-                ComponentState::add_type(
-                    components, ty, types, offset, false, /* checked above */
-                )
-            },
-        )
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ComponentCanonicalSection`](crate::Payload).
     ///
@@ -1213,28 +1213,28 @@ impl Validator {
     pub fn component_canonical_section(
         &mut self,
         section: &crate::ComponentCanonicalSectionReader,
-    ) -> Result<()> {
-        self.process_component_section(
-            section,
-            "function",
-            |components, _, count, offset| {
-                let current = components.last_mut().unwrap();
-                check_max(
-                    current.function_count(),
-                    count,
-                    MAX_WASM_FUNCTIONS,
-                    "functions",
-                    offset,
-                )?;
-                current.funcs.reserve(count as usize);
-                Ok(())
-            },
-            |components, types, _features, func, offset| {
-                let current = components.last_mut().unwrap();
-                current.canonical_function(func, types, offset)
-            },
-        )
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ComponentStartSection`](crate::Payload).
     ///
@@ -1244,17 +1244,17 @@ impl Validator {
         &mut self,
         f: &crate::ComponentStartFunction,
         range: &Range<usize>,
-    ) -> Result<()> {
-        self.state.ensure_component("start", range.start)?;
+    ) -> Result<()> { unreachable!() 
 
-        self.components.last_mut().unwrap().add_start(
-            f.func_index,
-            &f.arguments,
-            f.results,
-            &mut self.types,
-            range.start,
-        )
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ComponentImportSection`](crate::Payload).
     ///
@@ -1263,19 +1263,19 @@ impl Validator {
     pub fn component_import_section(
         &mut self,
         section: &crate::ComponentImportSectionReader,
-    ) -> Result<()> {
-        self.process_component_section(
-            section,
-            "import",
-            |_, _, _, _| Ok(()), // add_import will check limits
-            |components, types, _features, import, offset| {
-                components
-                    .last_mut()
-                    .unwrap()
-                    .add_import(import, types, offset)
-            },
-        )
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::ComponentExportSection`](crate::Payload).
     ///
@@ -1284,102 +1284,102 @@ impl Validator {
     pub fn component_export_section(
         &mut self,
         section: &crate::ComponentExportSectionReader,
-    ) -> Result<()> {
-        self.process_component_section(
-            section,
-            "export",
-            |components, _, count, offset| {
-                let current = components.last_mut().unwrap();
-                check_max(
-                    current.exports.len(),
-                    count,
-                    MAX_WASM_EXPORTS,
-                    "exports",
-                    offset,
-                )?;
-                current.exports.reserve(count as usize);
-                Ok(())
-            },
-            |components, types, _features, export, offset| {
-                let current = components.last_mut().unwrap();
-                let ty = current.export_to_entity_type(&export, types, offset)?;
-                current.add_export(
-                    export.name,
-                    ty,
-                    types,
-                    offset,
-                    false, /* checked above */
-                )
-            },
-        )
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Validates [`Payload::UnknownSection`](crate::Payload).
     ///
     /// Currently always returns an error.
-    pub fn unknown_section(&mut self, id: u8, range: &Range<usize>) -> Result<()> {
-        Err(format_err!(range.start, "malformed section id: {id}"))
-    }
+    pub fn unknown_section(&mut self, id: u8, range: &Range<usize>) -> Result<()> { unreachable!() 
+
+}
 
     /// Validates [`Payload::End`](crate::Payload).
     ///
     /// Returns the types known to the validator for the module or component.
-    pub fn end(&mut self, offset: usize) -> Result<Types> {
-        match mem::replace(&mut self.state, State::End) {
-            State::Unparsed(_) => Err(BinaryReaderError::new(
-                "cannot call `end` before a header has been parsed",
-                offset,
-            )),
-            State::End => Err(BinaryReaderError::new(
-                "cannot call `end` after parsing has completed",
-                offset,
-            )),
-            State::Module => {
-                let mut state = self.module.take().unwrap();
+    pub fn end(&mut self, offset: usize) -> Result<Types> { unreachable!() 
 
-                // If there's a parent component, we'll add a module to the parent state
-                // and continue to validate the component
-                #[cfg(feature = "component-model")]
-                if let Some(parent) = self.components.last_mut() {
-                    parent.add_core_module(&state.module, &mut self.types, offset)?;
-                    self.state = State::Component;
-                }
 
-                Ok(Types::from_module(
-                    self.id,
-                    self.types.commit(),
-                    state.module.arc().clone(),
-                ))
-            }
-            #[cfg(feature = "component-model")]
-            State::Component => {
-                let mut component = self.components.pop().unwrap();
 
-                // Validate that all values were used for the component
-                if let Some(index) = component.values.iter().position(|(_, used)| !*used) {
-                    bail!(
-                        offset,
-                        "value index {index} was not used as part of an \
-                         instantiation, start function, or export"
-                    );
-                }
 
-                // If there's a parent component, pop the stack, add it to the parent,
-                // and continue to validate the component
-                let ty = component.finish(&self.types, offset)?;
-                if let Some(parent) = self.components.last_mut() {
-                    parent.add_component(ty, &mut self.types)?;
-                    self.state = State::Component;
-                }
 
-                Ok(Types::from_component(
-                    self.id,
-                    self.types.commit(),
-                    component,
-                ))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn process_module_section<'a, T>(
         &mut self,
@@ -1390,21 +1390,21 @@ impl Validator {
     ) -> Result<()>
     where
         T: FromReader<'a>,
-    {
-        let offset = section.range().start;
-        self.state.ensure_module(name, offset)?;
+    { unreachable!() 
 
-        let state = self.module.as_mut().unwrap();
 
-        validate_section(state, &mut self.types, section.count(), offset)?;
 
-        for item in section.clone().into_iter_with_offsets() {
-            let (offset, item) = item?;
-            validate_item(state, &mut self.types, item, offset)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "component-model")]
     fn process_component_section<'a, T>(
@@ -1427,30 +1427,30 @@ impl Validator {
     ) -> Result<()>
     where
         T: FromReader<'a>,
-    {
-        let offset = section.range().start;
+    { unreachable!() 
 
-        self.state.ensure_component(name, offset)?;
-        validate_section(
-            &mut self.components,
-            &mut self.types,
-            section.count(),
-            offset,
-        )?;
 
-        for item in section.clone().into_iter_with_offsets() {
-            let (offset, item) = item?;
-            validate_item(
-                &mut self.components,
-                &mut self.types,
-                &self.features,
-                item,
-                offset,
-            )?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -59,9 +59,9 @@ pub trait Inspect<AccountId>: super::Inspect<AccountId> {
 		asset: Self::AssetId,
 		who: &AccountId,
 		_force: Fortitude,
-	) -> Self::Balance {
-		Self::total_balance_on_hold(asset, who)
-	}
+	) -> Self::Balance { unreachable!() 
+
+}
 
 	/// Amount of funds on hold (for the given reason) of `who`.
 	fn balance_on_hold(
@@ -77,9 +77,9 @@ pub trait Inspect<AccountId>: super::Inspect<AccountId> {
 	/// NOTE: This does not take into account changes which could be made to the account of `who`
 	/// (such as removing a provider reference) after this call is made. Any usage of this should
 	/// therefore ensure the account is already in the appropriate state prior to calling it.
-	fn hold_available(_asset: Self::AssetId, _reason: &Self::Reason, _who: &AccountId) -> bool {
-		true
-	}
+	fn hold_available(_asset: Self::AssetId, _reason: &Self::Reason, _who: &AccountId) -> bool { unreachable!() 
+
+}
 
 	/// Check to see if some `amount` of funds of `who` may be placed on hold with the given
 	/// `reason`. Reasons why this may not be true:
@@ -103,14 +103,14 @@ pub trait Inspect<AccountId>: super::Inspect<AccountId> {
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> DispatchResult {
-		ensure!(Self::hold_available(asset.clone(), reason, who), TokenError::CannotCreateHold);
-		ensure!(
-			amount <= Self::reducible_balance(asset, who, Protect, Force),
-			TokenError::FundsUnavailable
-		);
-		Ok(())
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Check to see if some `amount` of funds of `who` may be placed on hold for the given
 	/// `reason`. Reasons why this may not be true:
@@ -129,9 +129,9 @@ pub trait Inspect<AccountId>: super::Inspect<AccountId> {
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> bool {
-		Self::ensure_can_hold(asset, reason, who, amount).is_ok()
-	}
+	) -> bool { unreachable!() 
+
+}
 }
 
 /// A fungible, holdable token class where the balance on hold can be set arbitrarily.
@@ -178,15 +178,15 @@ pub trait Unbalanced<AccountId>: Inspect<AccountId> {
 		who: &AccountId,
 		mut amount: Self::Balance,
 		precision: Precision,
-	) -> Result<Self::Balance, DispatchError> {
-		let old_balance = Self::balance_on_hold(asset.clone(), reason, who);
-		if let BestEffort = precision {
-			amount = amount.min(old_balance);
-		}
-		let new_balance = old_balance.checked_sub(&amount).ok_or(TokenError::FundsUnavailable)?;
-		Self::set_balance_on_hold(asset, reason, who, new_balance)?;
-		Ok(amount)
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Increase the balance on hold of `who` by `amount`.
 	///
@@ -198,19 +198,19 @@ pub trait Unbalanced<AccountId>: Inspect<AccountId> {
 		who: &AccountId,
 		amount: Self::Balance,
 		precision: Precision,
-	) -> Result<Self::Balance, DispatchError> {
-		let old_balance = Self::balance_on_hold(asset.clone(), reason, who);
-		let new_balance = if let BestEffort = precision {
-			old_balance.saturating_add(amount)
-		} else {
-			old_balance.checked_add(&amount).ok_or(ArithmeticError::Overflow)?
-		};
-		let amount = new_balance.saturating_sub(old_balance);
-		if !amount.is_zero() {
-			Self::set_balance_on_hold(asset, reason, who, new_balance)?;
-		}
-		Ok(amount)
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Trait for slashing a fungible asset which can be place on hold.
@@ -230,18 +230,18 @@ pub trait Balanced<AccountId>:
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> (Credit<AccountId, Self>, Self::Balance) {
-		let decrease =
-			Self::decrease_balance_on_hold(asset.clone(), reason, who, amount, BestEffort)
-				.unwrap_or(Default::default());
-		let credit =
-			Imbalance::<Self::AssetId, Self::Balance, Self::OnDropCredit, Self::OnDropDebt>::new(
-				asset.clone(),
-				decrease,
-			);
-		Self::done_slash(asset, reason, who, decrease);
-		(credit, amount.saturating_sub(decrease))
-	}
+	) -> (Credit<AccountId, Self>, Self::Balance) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Trait for optional bookkeeping callbacks after a slash
@@ -269,17 +269,17 @@ pub trait Mutate<AccountId>:
 		reason: &Self::Reason,
 		who: &AccountId,
 		amount: Self::Balance,
-	) -> DispatchResult {
-		// NOTE: This doesn't change the total balance of the account so there's no need to
-		// check liquidity.
+	) -> DispatchResult { unreachable!() 
 
-		Self::ensure_can_hold(asset.clone(), reason, who, amount)?;
-		// Should be infallible now, but we proceed softly anyway.
-		Self::decrease_balance(asset.clone(), who, amount, Exact, Protect, Force)?;
-		Self::increase_balance_on_hold(asset.clone(), reason, who, amount, BestEffort)?;
-		Self::done_hold(asset, reason, who, amount);
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Release up to `amount` held funds in an account.
 	///
@@ -293,25 +293,25 @@ pub trait Mutate<AccountId>:
 		who: &AccountId,
 		amount: Self::Balance,
 		precision: Precision,
-	) -> Result<Self::Balance, DispatchError> {
-		// NOTE: This doesn't change the total balance of the account so there's no need to
-		// check liquidity.
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
 
-		// We want to make sure we can deposit the amount in advance. If we can't then something is
-		// very wrong.
-		ensure!(
-			Self::can_deposit(asset.clone(), who, amount, Extant) == Success,
-			TokenError::CannotCreate
-		);
-		// Get the amount we can actually take from the hold. This might be less than what we want
-		// if we're only doing a best-effort.
-		let amount = Self::decrease_balance_on_hold(asset.clone(), reason, who, amount, precision)?;
-		// Increase the main balance by what we took. We always do a best-effort here because we
-		// already checked that we can deposit before.
-		let actual = Self::increase_balance(asset.clone(), who, amount, BestEffort)?;
-		Self::done_release(asset, reason, who, actual);
-		Ok(actual)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Attempt to decrease the `asset` balance of `who` which is held for the given `reason` by
 	/// `amount`.
@@ -330,22 +330,22 @@ pub trait Mutate<AccountId>:
 		mut amount: Self::Balance,
 		precision: Precision,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		// We must check total-balance requirements if `!force`.
-		let liquid = Self::reducible_total_balance_on_hold(asset.clone(), who, force);
-		if let BestEffort = precision {
-			amount = amount.min(liquid);
-		} else {
-			ensure!(amount <= liquid, TokenError::Frozen);
-		}
-		let amount = Self::decrease_balance_on_hold(asset.clone(), reason, who, amount, precision)?;
-		Self::set_total_issuance(
-			asset.clone(),
-			Self::total_issuance(asset.clone()).saturating_sub(amount),
-		);
-		Self::done_burn_held(asset, reason, who, amount);
-		Ok(amount)
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Attempt to decrease the `asset` balance of `who` which is held for the given `reason` to
 	/// zero.
@@ -363,10 +363,10 @@ pub trait Mutate<AccountId>:
 		who: &AccountId,
 		precision: Precision,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		let amount = Self::balance_on_hold(asset.clone(), reason, who);
-		Self::burn_held(asset, reason, who, amount, precision, force)
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+}
 
 	/// Transfer held funds into a destination account.
 	///
@@ -392,38 +392,38 @@ pub trait Mutate<AccountId>:
 		precision: Precision,
 		mode: Restriction,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		// We must check total-balance requirements if `!force`.
-		let have = Self::balance_on_hold(asset.clone(), reason, source);
-		let liquid = Self::reducible_total_balance_on_hold(asset.clone(), source, force);
-		if let BestEffort = precision {
-			amount = amount.min(liquid).min(have);
-		} else {
-			ensure!(amount <= liquid, TokenError::Frozen);
-			ensure!(amount <= have, TokenError::FundsUnavailable);
-		}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
 
-		// We want to make sure we can deposit the amount in advance. If we can't then something is
-		// very wrong.
-		ensure!(
-			Self::can_deposit(asset.clone(), dest, amount, Extant) == Success,
-			TokenError::CannotCreate
-		);
-		ensure!(
-			mode == Free || Self::hold_available(asset.clone(), reason, dest),
-			TokenError::CannotCreateHold
-		);
 
-		let amount =
-			Self::decrease_balance_on_hold(asset.clone(), reason, source, amount, precision)?;
-		let actual = if mode == OnHold {
-			Self::increase_balance_on_hold(asset.clone(), reason, dest, amount, precision)?
-		} else {
-			Self::increase_balance(asset.clone(), dest, amount, precision)?
-		};
-		Self::done_transfer_on_hold(asset, reason, source, dest, actual);
-		Ok(actual)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Transfer some `amount` of free balance from `source` to become owned by `dest` but on hold
 	/// for `reason`.
@@ -451,18 +451,18 @@ pub trait Mutate<AccountId>:
 		precision: Precision,
 		expendability: Preservation,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		ensure!(Self::hold_available(asset.clone(), reason, dest), TokenError::CannotCreateHold);
-		ensure!(
-			Self::can_deposit(asset.clone(), dest, amount, Extant) == Success,
-			TokenError::CannotCreate
-		);
-		let actual =
-			Self::decrease_balance(asset.clone(), source, amount, precision, expendability, force)?;
-		Self::increase_balance_on_hold(asset.clone(), reason, dest, actual, precision)?;
-		Self::done_transfer_on_hold(asset, reason, source, dest, actual);
-		Ok(actual)
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn done_hold(
 		_asset: Self::AssetId,

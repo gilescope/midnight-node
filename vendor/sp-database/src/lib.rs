@@ -94,9 +94,9 @@ pub trait Database<H: Clone + AsRef<[u8]>>: Send + Sync {
 }
 
 	/// Check value size in the database possibly without retrieving it.
-	fn value_size(&self, col: ColumnId, key: &[u8]) -> Option<usize> {
-		self.get(col, key).map(|v| v.len())
-	}
+	fn value_size(&self, col: ColumnId, key: &[u8]) -> Option<usize> { unreachable!() 
+
+}
 
 	/// Call `f` with the value previously stored against `key`.
 	///
@@ -111,9 +111,9 @@ pub trait Database<H: Clone + AsRef<[u8]>>: Send + Sync {
 	/// Check if database supports internal ref counting for state data.
 	///
 	/// For backwards compatibility returns `false` by default.
-	fn supports_ref_counting(&self) -> bool {
-		false
-	}
+	fn supports_ref_counting(&self) -> bool { unreachable!() 
+
+}
 
 	/// Remove a possible path-prefix from the key.
 	///

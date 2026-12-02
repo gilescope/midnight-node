@@ -285,9 +285,9 @@ impl<V: Vector> Finder<V> {
     /// predicate before confirming whether a needle exists at a particular
     /// position.
     #[inline]
-    pub(crate) fn pair(&self) -> &Pair {
-        &self.pair
-    }
+    pub(crate) fn pair(&self) -> &Pair { unreachable!() 
+
+}
 
     /// Returns the minimum haystack length that this `Finder` can search.
     ///

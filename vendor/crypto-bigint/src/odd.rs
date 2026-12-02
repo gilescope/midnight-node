@@ -76,9 +76,9 @@ impl<T> Odd<T> {
 
     /// Returns the inner value.
     #[inline]
-    pub fn get(self) -> T {
-        self.0
-    }
+    pub fn get(self) -> T { unreachable!() 
+
+}
 
     /// Returns a copy of the inner value for `Copy` types.
     ///

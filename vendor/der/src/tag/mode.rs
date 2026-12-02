@@ -1,6 +1,6 @@
 //! Tag modes.
 
-use crate::{Error, Result};
+use crate::{Error, ErrorKind, Result};
 use core::{fmt, str::FromStr};
 
 /// Tagging modes: `EXPLICIT` versus `IMPLICIT`.

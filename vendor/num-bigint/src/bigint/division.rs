@@ -22,9 +22,9 @@ impl Div<&BigInt> for &BigInt {
 
 impl DivAssign<&BigInt> for BigInt {
     #[inline]
-    fn div_assign(&mut self, other: &BigInt) {
-        *self = &*self / other;
-    }
+    fn div_assign(&mut self, other: &BigInt) { unreachable!() 
+
+}
 }
 forward_val_assign!(impl DivAssign for BigInt, div_assign);
 
@@ -45,77 +45,77 @@ impl Div<u32> for BigInt {
 
 impl DivAssign<u32> for BigInt {
     #[inline]
-    fn div_assign(&mut self, other: u32) {
-        self.data /= other;
-        if self.data.is_zero() {
-            self.sign = NoSign;
-        }
-    }
+    fn div_assign(&mut self, other: u32) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Div<BigInt> for u32 {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: BigInt) -> BigInt {
-        BigInt::from_biguint(other.sign, self / other.data)
-    }
+    fn div(self, other: BigInt) -> BigInt { unreachable!() 
+
+}
 }
 
 impl Div<u64> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: u64) -> BigInt {
-        BigInt::from_biguint(self.sign, self.data / other)
-    }
+    fn div(self, other: u64) -> BigInt { unreachable!() 
+
+}
 }
 
 impl DivAssign<u64> for BigInt {
     #[inline]
-    fn div_assign(&mut self, other: u64) {
-        self.data /= other;
-        if self.data.is_zero() {
-            self.sign = NoSign;
-        }
-    }
+    fn div_assign(&mut self, other: u64) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Div<BigInt> for u64 {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: BigInt) -> BigInt {
-        BigInt::from_biguint(other.sign, self / other.data)
-    }
+    fn div(self, other: BigInt) -> BigInt { unreachable!() 
+
+}
 }
 
 impl Div<u128> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: u128) -> BigInt {
-        BigInt::from_biguint(self.sign, self.data / other)
-    }
+    fn div(self, other: u128) -> BigInt { unreachable!() 
+
+}
 }
 
 impl DivAssign<u128> for BigInt {
     #[inline]
-    fn div_assign(&mut self, other: u128) {
-        self.data /= other;
-        if self.data.is_zero() {
-            self.sign = NoSign;
-        }
-    }
+    fn div_assign(&mut self, other: u128) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Div<BigInt> for u128 {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: BigInt) -> BigInt {
-        BigInt::from_biguint(other.sign, self / other.data)
-    }
+    fn div(self, other: BigInt) -> BigInt { unreachable!() 
+
+}
 }
 
 forward_all_scalar_binop_to_val_val!(impl Div<i32> for BigInt, div);
@@ -126,111 +126,111 @@ impl Div<i32> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: i32) -> BigInt {
-        match other.checked_uabs() {
-            Positive(u) => self / u,
-            Negative(u) => -self / u,
-        }
-    }
+    fn div(self, other: i32) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl DivAssign<i32> for BigInt {
     #[inline]
-    fn div_assign(&mut self, other: i32) {
-        match other.checked_uabs() {
-            Positive(u) => *self /= u,
-            Negative(u) => {
-                self.sign = -self.sign;
-                *self /= u;
-            }
-        }
-    }
+    fn div_assign(&mut self, other: i32) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Div<BigInt> for i32 {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: BigInt) -> BigInt {
-        match self.checked_uabs() {
-            Positive(u) => u / other,
-            Negative(u) => u / -other,
-        }
-    }
+    fn div(self, other: BigInt) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl Div<i64> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: i64) -> BigInt {
-        match other.checked_uabs() {
-            Positive(u) => self / u,
-            Negative(u) => -self / u,
-        }
-    }
+    fn div(self, other: i64) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl DivAssign<i64> for BigInt {
     #[inline]
-    fn div_assign(&mut self, other: i64) {
-        match other.checked_uabs() {
-            Positive(u) => *self /= u,
-            Negative(u) => {
-                self.sign = -self.sign;
-                *self /= u;
-            }
-        }
-    }
+    fn div_assign(&mut self, other: i64) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Div<BigInt> for i64 {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: BigInt) -> BigInt {
-        match self.checked_uabs() {
-            Positive(u) => u / other,
-            Negative(u) => u / -other,
-        }
-    }
+    fn div(self, other: BigInt) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl Div<i128> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: i128) -> BigInt {
-        match other.checked_uabs() {
-            Positive(u) => self / u,
-            Negative(u) => -self / u,
-        }
-    }
+    fn div(self, other: i128) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl DivAssign<i128> for BigInt {
     #[inline]
-    fn div_assign(&mut self, other: i128) {
-        match other.checked_uabs() {
-            Positive(u) => *self /= u,
-            Negative(u) => {
-                self.sign = -self.sign;
-                *self /= u;
-            }
-        }
-    }
+    fn div_assign(&mut self, other: i128) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Div<BigInt> for i128 {
     type Output = BigInt;
 
     #[inline]
-    fn div(self, other: BigInt) -> BigInt {
-        match self.checked_uabs() {
-            Positive(u) => u / other,
-            Negative(u) => u / -other,
-        }
-    }
+    fn div(self, other: BigInt) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 forward_all_binop_to_ref_ref!(impl Rem for BigInt, rem);
@@ -253,9 +253,9 @@ impl Rem<&BigInt> for &BigInt {
 
 impl RemAssign<&BigInt> for BigInt {
     #[inline]
-    fn rem_assign(&mut self, other: &BigInt) {
-        *self = &*self % other;
-    }
+    fn rem_assign(&mut self, other: &BigInt) { unreachable!() 
+
+}
 }
 forward_val_assign!(impl RemAssign for BigInt, rem_assign);
 
@@ -276,77 +276,77 @@ impl Rem<u32> for BigInt {
 
 impl RemAssign<u32> for BigInt {
     #[inline]
-    fn rem_assign(&mut self, other: u32) {
-        self.data %= other;
-        if self.data.is_zero() {
-            self.sign = NoSign;
-        }
-    }
+    fn rem_assign(&mut self, other: u32) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Rem<BigInt> for u32 {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: BigInt) -> BigInt {
-        BigInt::from(self % other.data)
-    }
+    fn rem(self, other: BigInt) -> BigInt { unreachable!() 
+
+}
 }
 
 impl Rem<u64> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: u64) -> BigInt {
-        BigInt::from_biguint(self.sign, self.data % other)
-    }
+    fn rem(self, other: u64) -> BigInt { unreachable!() 
+
+}
 }
 
 impl RemAssign<u64> for BigInt {
     #[inline]
-    fn rem_assign(&mut self, other: u64) {
-        self.data %= other;
-        if self.data.is_zero() {
-            self.sign = NoSign;
-        }
-    }
+    fn rem_assign(&mut self, other: u64) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Rem<BigInt> for u64 {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: BigInt) -> BigInt {
-        BigInt::from(self % other.data)
-    }
+    fn rem(self, other: BigInt) -> BigInt { unreachable!() 
+
+}
 }
 
 impl Rem<u128> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: u128) -> BigInt {
-        BigInt::from_biguint(self.sign, self.data % other)
-    }
+    fn rem(self, other: u128) -> BigInt { unreachable!() 
+
+}
 }
 
 impl RemAssign<u128> for BigInt {
     #[inline]
-    fn rem_assign(&mut self, other: u128) {
-        self.data %= other;
-        if self.data.is_zero() {
-            self.sign = NoSign;
-        }
-    }
+    fn rem_assign(&mut self, other: u128) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Rem<BigInt> for u128 {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: BigInt) -> BigInt {
-        BigInt::from(self % other.data)
-    }
+    fn rem(self, other: BigInt) -> BigInt { unreachable!() 
+
+}
 }
 
 forward_all_scalar_binop_to_val_val!(impl Rem<i32> for BigInt, rem);
@@ -364,150 +364,150 @@ impl Rem<i32> for BigInt {
 
 impl RemAssign<i32> for BigInt {
     #[inline]
-    fn rem_assign(&mut self, other: i32) {
-        *self %= other.unsigned_abs();
-    }
+    fn rem_assign(&mut self, other: i32) { unreachable!() 
+
+}
 }
 
 impl Rem<BigInt> for i32 {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: BigInt) -> BigInt {
-        match self.checked_uabs() {
-            Positive(u) => u % other,
-            Negative(u) => -(u % other),
-        }
-    }
+    fn rem(self, other: BigInt) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl Rem<i64> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: i64) -> BigInt {
-        self % other.unsigned_abs()
-    }
+    fn rem(self, other: i64) -> BigInt { unreachable!() 
+
+}
 }
 
 impl RemAssign<i64> for BigInt {
     #[inline]
-    fn rem_assign(&mut self, other: i64) {
-        *self %= other.unsigned_abs();
-    }
+    fn rem_assign(&mut self, other: i64) { unreachable!() 
+
+}
 }
 
 impl Rem<BigInt> for i64 {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: BigInt) -> BigInt {
-        match self.checked_uabs() {
-            Positive(u) => u % other,
-            Negative(u) => -(u % other),
-        }
-    }
+    fn rem(self, other: BigInt) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl Rem<i128> for BigInt {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: i128) -> BigInt {
-        self % other.unsigned_abs()
-    }
+    fn rem(self, other: i128) -> BigInt { unreachable!() 
+
+}
 }
 
 impl RemAssign<i128> for BigInt {
     #[inline]
-    fn rem_assign(&mut self, other: i128) {
-        *self %= other.unsigned_abs();
-    }
+    fn rem_assign(&mut self, other: i128) { unreachable!() 
+
+}
 }
 
 impl Rem<BigInt> for i128 {
     type Output = BigInt;
 
     #[inline]
-    fn rem(self, other: BigInt) -> BigInt {
-        match self.checked_uabs() {
-            Positive(u) => u % other,
-            Negative(u) => -(u % other),
-        }
-    }
+    fn rem(self, other: BigInt) -> BigInt { unreachable!() 
+
+
+
+
+}
 }
 
 impl CheckedDiv for BigInt {
     #[inline]
-    fn checked_div(&self, v: &BigInt) -> Option<BigInt> {
-        if v.is_zero() {
-            return None;
-        }
-        Some(self.div(v))
-    }
+    fn checked_div(&self, v: &BigInt) -> Option<BigInt> { unreachable!() 
+
+
+
+
+}
 }
 
 impl CheckedEuclid for BigInt {
     #[inline]
-    fn checked_div_euclid(&self, v: &BigInt) -> Option<BigInt> {
-        if v.is_zero() {
-            return None;
-        }
-        Some(self.div_euclid(v))
-    }
+    fn checked_div_euclid(&self, v: &BigInt) -> Option<BigInt> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn checked_rem_euclid(&self, v: &BigInt) -> Option<BigInt> {
-        if v.is_zero() {
-            return None;
-        }
-        Some(self.rem_euclid(v))
-    }
+    fn checked_rem_euclid(&self, v: &BigInt) -> Option<BigInt> { unreachable!() 
 
-    fn checked_div_rem_euclid(&self, v: &Self) -> Option<(Self, Self)> {
-        Some(self.div_rem_euclid(v))
-    }
+
+
+
+}
+
+    fn checked_div_rem_euclid(&self, v: &Self) -> Option<(Self, Self)> { unreachable!() 
+
+}
 }
 
 impl Euclid for BigInt {
     #[inline]
-    fn div_euclid(&self, v: &BigInt) -> BigInt {
-        let (q, r) = self.div_rem(v);
-        if r.is_negative() {
-            if v.is_positive() {
-                q - 1
-            } else {
-                q + 1
-            }
-        } else {
-            q
-        }
-    }
+    fn div_euclid(&self, v: &BigInt) -> BigInt { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn rem_euclid(&self, v: &BigInt) -> BigInt {
-        let r = self % v;
-        if r.is_negative() {
-            if v.is_positive() {
-                r + v
-            } else {
-                r - v
-            }
-        } else {
-            r
-        }
-    }
+    fn rem_euclid(&self, v: &BigInt) -> BigInt { unreachable!() 
 
-    fn div_rem_euclid(&self, v: &Self) -> (Self, Self) {
-        let (q, r) = self.div_rem(v);
-        if r.is_negative() {
-            if v.is_positive() {
-                (q - 1, r + v)
-            } else {
-                (q + 1, r - v)
-            }
-        } else {
-            (q, r)
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn div_rem_euclid(&self, v: &Self) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

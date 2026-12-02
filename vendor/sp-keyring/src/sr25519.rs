@@ -54,47 +54,47 @@ pub enum Keyring {
 }
 
 impl Keyring {
-	pub fn from_public(who: &Public) -> Option<Keyring> {
-		Self::iter().find(|&k| &Public::from(k) == who)
-	}
+	pub fn from_public(who: &Public) -> Option<Keyring> { unreachable!() 
 
-	pub fn from_account_id(who: &AccountId32) -> Option<Keyring> {
-		Self::iter().find(|&k| &k.to_account_id() == who)
-	}
+}
 
-	pub fn from_raw_public(who: [u8; 32]) -> Option<Keyring> {
-		Self::from_public(&Public::from_raw(who))
-	}
+	pub fn from_account_id(who: &AccountId32) -> Option<Keyring> { unreachable!() 
 
-	pub fn to_raw_public(self) -> [u8; 32] {
-		*Public::from(self).as_array_ref()
-	}
+}
 
-	pub fn from_h256_public(who: H256) -> Option<Keyring> {
-		Self::from_public(&Public::from_raw(who.into()))
-	}
+	pub fn from_raw_public(who: [u8; 32]) -> Option<Keyring> { unreachable!() 
 
-	pub fn to_h256_public(self) -> H256 {
-		Public::from(self).as_array_ref().into()
-	}
+}
 
-	pub fn to_raw_public_vec(self) -> Vec<u8> {
-		Public::from(self).to_raw_vec()
-	}
+	pub fn to_raw_public(self) -> [u8; 32] { unreachable!() 
 
-	pub fn to_account_id(self) -> AccountId32 {
-		self.to_raw_public().into()
-	}
+}
+
+	pub fn from_h256_public(who: H256) -> Option<Keyring> { unreachable!() 
+
+}
+
+	pub fn to_h256_public(self) -> H256 { unreachable!() 
+
+}
+
+	pub fn to_raw_public_vec(self) -> Vec<u8> { unreachable!() 
+
+}
+
+	pub fn to_account_id(self) -> AccountId32 { unreachable!() 
+
+}
 
 	#[cfg(feature = "std")]
-	pub fn sign(self, msg: &[u8]) -> Signature {
-		Pair::from(self).sign(msg)
-	}
+	pub fn sign(self, msg: &[u8]) -> Signature { unreachable!() 
 
-	pub fn pair(self) -> Pair {
-		Pair::from_string(&format!("//{}", <&'static str>::from(self)), None)
-			.expect("static values are known good; qed")
-	}
+}
+
+	pub fn pair(self) -> Pair { unreachable!() 
+
+
+}
 
 	/// Returns an iterator over all test accounts.
 	pub fn iter() -> impl Iterator<Item = Keyring> {
@@ -105,19 +105,19 @@ impl Keyring {
 		Public::from(self)
 	}
 
-	pub fn to_seed(self) -> String {
-		format!("//{}", self)
-	}
+	pub fn to_seed(self) -> String { unreachable!() 
+
+}
 
 	/// Create a crypto `Pair` from a numeric value.
-	pub fn numeric(idx: usize) -> Pair {
-		Pair::from_string(&format!("//{}", idx), None).expect("numeric values are known good; qed")
-	}
+	pub fn numeric(idx: usize) -> Pair { unreachable!() 
+
+}
 
 	/// Get account id of a `numeric` account.
-	pub fn numeric_id(idx: usize) -> AccountId32 {
-		(*Self::numeric(idx).public().as_array_ref()).into()
-	}
+	pub fn numeric_id(idx: usize) -> AccountId32 { unreachable!() 
+
+}
 
 	pub fn well_known() -> impl Iterator<Item = Keyring> {
 		Self::iter().take(12)
@@ -129,60 +129,60 @@ impl Keyring {
 }
 
 impl From<Keyring> for &'static str {
-	fn from(k: Keyring) -> Self {
-		match k {
-			Keyring::Alice => "Alice",
-			Keyring::Bob => "Bob",
-			Keyring::Charlie => "Charlie",
-			Keyring::Dave => "Dave",
-			Keyring::Eve => "Eve",
-			Keyring::Ferdie => "Ferdie",
-			Keyring::AliceStash => "Alice//stash",
-			Keyring::BobStash => "Bob//stash",
-			Keyring::CharlieStash => "Charlie//stash",
-			Keyring::DaveStash => "Dave//stash",
-			Keyring::EveStash => "Eve//stash",
-			Keyring::FerdieStash => "Ferdie//stash",
-			Keyring::One => "One",
-			Keyring::Two => "Two",
-		}
-	}
+	fn from(k: Keyring) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Keyring> for sp_runtime::MultiSigner {
-	fn from(x: Keyring) -> Self {
-		sp_runtime::MultiSigner::Sr25519(x.into())
-	}
+	fn from(x: Keyring) -> Self { unreachable!() 
+
+}
 }
 
 impl FromStr for Keyring {
 	type Err = ParseKeyringError;
 
-	fn from_str(s: &str) -> Result<Self, <Self as FromStr>::Err> {
-		match s {
-			"Alice" | "alice" => Ok(Keyring::Alice),
-			"Bob" | "bob" => Ok(Keyring::Bob),
-			"Charlie" | "charlie" => Ok(Keyring::Charlie),
-			"Dave" | "dave" => Ok(Keyring::Dave),
-			"Eve" | "eve" => Ok(Keyring::Eve),
-			"Ferdie" | "ferdie" => Ok(Keyring::Ferdie),
-			"Alice//stash" | "alice//stash" => Ok(Keyring::AliceStash),
-			"Bob//stash" | "bob//stash" => Ok(Keyring::BobStash),
-			"Charlie//stash" | "charlie//stash" => Ok(Keyring::CharlieStash),
-			"Dave//stash" | "dave//stash" => Ok(Keyring::DaveStash),
-			"Eve//stash" | "eve//stash" => Ok(Keyring::EveStash),
-			"Ferdie//stash" | "ferdie//stash" => Ok(Keyring::FerdieStash),
-			"One" | "one" => Ok(Keyring::One),
-			"Two" | "two" => Ok(Keyring::Two),
-			_ => Err(ParseKeyringError),
-		}
-	}
+	fn from_str(s: &str) -> Result<Self, <Self as FromStr>::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Keyring> for AccountId32 {
-	fn from(k: Keyring) -> Self {
-		k.to_account_id()
-	}
+	fn from(k: Keyring) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Keyring> for Public {
@@ -192,9 +192,9 @@ impl From<Keyring> for Public {
 }
 
 impl From<Keyring> for Pair {
-	fn from(k: Keyring) -> Self {
-		k.pair()
-	}
+	fn from(k: Keyring) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Keyring> for [u8; 32] {
@@ -247,9 +247,9 @@ impl From<Keyring> for [u8; 32] {
 }
 
 impl From<Keyring> for H256 {
-	fn from(k: Keyring) -> Self {
-		k.into()
-	}
+	fn from(k: Keyring) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -17,15 +17,15 @@ pub(super) fn gen_spread_table<F: PrimeField>() -> impl Iterator<Item = (F, F, F
 /// # Panics
 ///
 /// If A, B, C are not in clean spreaded form.
-pub(super) fn spreaded_maj(spreaded_forms: [u64; 3]) -> u64 {
-    spreaded_forms.into_iter().for_each(assert_in_valid_spreaded_form);
+pub(super) fn spreaded_maj(spreaded_forms: [u64; 3]) -> u64 { unreachable!() 
 
-    let [sA, sB, sC] = spreaded_forms;
 
-    // As each of sA, sB, sC is in valid spreaded form, their sum
-    // is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    sA + sB + sC
+
+
+
+
+
+
 }
 
 /// Computes off-circuit spreaded Σ₀(A) with A in (big endian) spreaded limbs.
@@ -33,17 +33,17 @@ pub(super) fn spreaded_maj(spreaded_forms: [u64; 3]) -> u64 {
 /// # Panics
 ///
 /// If the limbs are not in clean spreaded form.
-pub(super) fn spreaded_Sigma_0(spreaded_limbs: [u64; 4]) -> u64 {
-    spreaded_limbs.into_iter().for_each(assert_in_valid_spreaded_form);
+pub(super) fn spreaded_Sigma_0(spreaded_limbs: [u64; 4]) -> u64 { unreachable!() 
 
-    let [sA_10, sA_09, sA_11, sA_02] = spreaded_limbs;
 
-    // As each limb is in valid spreaded form, the sum of three rotations composed
-    // by the limbs is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    pow4_ip([30, 20, 11, 0], [sA_02, sA_10, sA_09, sA_11])
-        + pow4_ip([21, 19, 9, 0], [sA_11, sA_02, sA_10, sA_09])
-        + pow4_ip([23, 12, 10, 0], [sA_09, sA_11, sA_02, sA_10])
+
+
+
+
+
+
+
+
 }
 
 /// Computes off-circuit spreaded Σ₁(E) with E in (big endian) spreaded limbs.
@@ -51,17 +51,17 @@ pub(super) fn spreaded_Sigma_0(spreaded_limbs: [u64; 4]) -> u64 {
 /// # Panics
 ///
 /// If the limbs are not in clean spreaded form.
-pub(super) fn spreaded_Sigma_1(spreaded_limbs: [u64; 5]) -> u64 {
-    spreaded_limbs.into_iter().for_each(assert_in_valid_spreaded_form);
+pub(super) fn spreaded_Sigma_1(spreaded_limbs: [u64; 5]) -> u64 { unreachable!() 
 
-    let [sE_07, sE_12, sE_02, sE_05, sE_06] = spreaded_limbs;
 
-    // As each limb is in valid spreaded form, the sum of three rotations composed
-    // by the limbs is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    pow4_ip([26, 19, 7, 5, 0], [sE_06, sE_07, sE_12, sE_02, sE_05])
-        + pow4_ip([27, 21, 14, 2, 0], [sE_05, sE_06, sE_07, sE_12, sE_02])
-        + pow4_ip([20, 18, 13, 7, 0], [sE_12, sE_02, sE_05, sE_06, sE_07])
+
+
+
+
+
+
+
+
 }
 
 /// Computes off-circuit spreaded σ₀(W) with W in (big endian) spreaded limbs.
@@ -69,24 +69,24 @@ pub(super) fn spreaded_Sigma_1(spreaded_limbs: [u64; 5]) -> u64 {
 /// # Panics
 ///
 /// If the limbs are not in clean spreaded form.
-pub(super) fn spreaded_sigma_0(spreaded_limbs: [u64; 8]) -> u64 {
-    spreaded_limbs.into_iter().for_each(assert_in_valid_spreaded_form);
+pub(super) fn spreaded_sigma_0(spreaded_limbs: [u64; 8]) -> u64 { unreachable!() 
 
-    let [sW_12, sW_1a, sW_1b, sW_1c, sW_07, sW_3a, sW_04, sW_3b] = spreaded_limbs;
 
-    // As each limb is in valid spreaded form, the sum of three rotations composed
-    // by the limbs is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    pow4_ip(
-        [17, 16, 15, 14, 7, 4, 0],
-        [sW_12, sW_1a, sW_1b, sW_1c, sW_07, sW_3a, sW_04],
-    ) + pow4_ip(
-        [28, 25, 13, 12, 11, 10, 3, 0],
-        [sW_04, sW_3b, sW_12, sW_1a, sW_1b, sW_1c, sW_07, sW_3a],
-    ) + pow4_ip(
-        [31, 24, 21, 17, 14, 2, 1, 0],
-        [sW_1c, sW_07, sW_3a, sW_04, sW_3b, sW_12, sW_1a, sW_1b],
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Computes off-circuit spreaded σ₁(W) with W in (big endian) spreaded limbs.
@@ -94,28 +94,28 @@ pub(super) fn spreaded_sigma_0(spreaded_limbs: [u64; 8]) -> u64 {
 /// # Panics
 ///
 /// If the limbs are not in clean spreaded form.
-pub(super) fn spreaded_sigma_1(spreaded_limbs: [u64; 8]) -> u64 {
-    spreaded_limbs.into_iter().for_each(assert_in_valid_spreaded_form);
+pub(super) fn spreaded_sigma_1(spreaded_limbs: [u64; 8]) -> u64 { unreachable!() 
 
-    let [sW_12, sW_1a, sW_1b, sW_1c, sW_07, sW_3a, sW_04, sW_3b] = spreaded_limbs;
 
-    // As each limb is in valid spreaded form, the sum of three rotations composed
-    // by the limbs is at most: 3 * 0b0101..01 = 0b1111..11.
-    // Hence, the sum will never overflow u64.
-    pow4_ip([10, 9, 8, 7, 0], [sW_12, sW_1a, sW_1b, sW_1c, sW_07])
-        + pow4_ip(
-            [25, 22, 18, 15, 3, 2, 1, 0],
-            [sW_07, sW_3a, sW_04, sW_3b, sW_12, sW_1a, sW_1b, sW_1c],
-        )
-        + pow4_ip(
-            [31, 30, 23, 20, 16, 13, 1, 0],
-            [sW_1b, sW_1c, sW_07, sW_3a, sW_04, sW_3b, sW_12, sW_1a],
-        )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns sum_i 4^(exponents\[i\]) * terms\[i\].
-fn pow4_ip<const N: usize>(exponents: [u8; N], terms: [u64; N]) -> u64 {
-    exponents.iter().zip(terms.iter()).map(|(e, t)| (1 << (2 * e)) * t).sum()
+fn pow4_ip<const N: usize>(exponents: [u8; N], terms: [u64; N]) -> u64 { unreachable!() 
+
 }
 
 #[cfg(test)]

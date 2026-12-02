@@ -127,15 +127,15 @@ impl RawValue {
         unsafe { mem::transmute::<Box<str>, Box<RawValue>>(json) }
     }
 
-    fn into_owned(raw_value: Box<Self>) -> Box<str> {
-        unsafe { mem::transmute::<Box<RawValue>, Box<str>>(raw_value) }
-    }
+    fn into_owned(raw_value: Box<Self>) -> Box<str> { unreachable!() 
+
+}
 }
 
 impl Clone for Box<RawValue> {
-    fn clone(&self) -> Self {
-        (**self).to_owned()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl ToOwned for RawValue {
@@ -147,9 +147,9 @@ impl ToOwned for RawValue {
 }
 
 impl Default for Box<RawValue> {
-    fn default() -> Self {
-        RawValue::NULL.to_owned()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Debug for RawValue {
@@ -162,9 +162,9 @@ impl Debug for RawValue {
 }
 
 impl Display for RawValue {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str(&self.json)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl RawValue {
@@ -183,13 +183,13 @@ impl RawValue {
     ///
     /// - the input has no leading or trailing whitespace, and
     /// - the input has capacity equal to its length.
-    pub fn from_string(json: String) -> Result<Box<Self>, Error> {
-        let borrowed = tri!(crate::from_str::<&Self>(&json));
-        if borrowed.json.len() < json.len() {
-            return Ok(borrowed.to_owned());
-        }
-        Ok(Self::from_owned(json.into_boxed_str()))
-    }
+    pub fn from_string(json: String) -> Result<Box<Self>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Access the JSON text underlying a raw value.
     ///
@@ -230,9 +230,9 @@ impl RawValue {
 }
 
 impl From<Box<RawValue>> for Box<str> {
-    fn from(raw_value: Box<RawValue>) -> Self {
-        RawValue::into_owned(raw_value)
-    }
+    fn from(raw_value: Box<RawValue>) -> Self { unreachable!() 
+
+}
 }
 
 /// Convert a `T` into a boxed `RawValue`.
@@ -418,9 +418,9 @@ impl<'de> DeserializeSeed<'de> for ReferenceFromString {
 impl<'de> Visitor<'de> for ReferenceFromString {
     type Value = &'de RawValue;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("raw value")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_borrowed_str<E>(self, s: &'de str) -> Result<Self::Value, E>
     where
@@ -495,19 +495,19 @@ impl<'de> MapAccess<'de> for OwnedRawDeserializer {
     fn next_key_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>, Error>
     where
         K: de::DeserializeSeed<'de>,
-    {
-        if self.raw_value.is_none() {
-            return Ok(None);
-        }
-        seed.deserialize(RawKeyDeserializer).map(Some)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn next_value_seed<V>(&mut self, seed: V) -> Result<V::Value, Error>
     where
         V: de::DeserializeSeed<'de>,
-    {
-        seed.deserialize(self.raw_value.take().unwrap().into_deserializer())
-    }
+    { unreachable!() 
+
+}
 }
 
 pub struct BorrowedRawDeserializer<'de> {
@@ -538,9 +538,9 @@ impl<'de> MapAccess<'de> for BorrowedRawDeserializer<'de> {
 impl<'de> IntoDeserializer<'de, Error> for &'de RawValue {
     type Deserializer = &'de RawValue;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 impl<'de> Deserializer<'de> for &'de RawValue {
@@ -549,156 +549,156 @@ impl<'de> Deserializer<'de> for &'de RawValue {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_any(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_bool(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i8<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_i8(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i16<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_i16(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i32<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_i32(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i64<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_i64(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_i128(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u8<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_u8(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u16<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_u16(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u32<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_u32(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u64<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_u64(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u128<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_u128(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_f32<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_f32(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_f64<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_f64(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_char<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_char(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_str<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_str(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_string<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_string(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_bytes(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_byte_buf(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_option(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_unit(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit_struct<V>(self, name: &'static str, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_unit_struct(name, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -707,23 +707,23 @@ impl<'de> Deserializer<'de> for &'de RawValue {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_newtype_struct(name, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_tuple(len, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -733,16 +733,16 @@ impl<'de> Deserializer<'de> for &'de RawValue {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_tuple_struct(name, len, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_map(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -752,9 +752,9 @@ impl<'de> Deserializer<'de> for &'de RawValue {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_struct(name, fields, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -764,21 +764,21 @@ impl<'de> Deserializer<'de> for &'de RawValue {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_enum(name, variants, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_identifier(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        crate::Deserializer::from_str(&self.json).deserialize_ignored_any(visitor)
-    }
+    { unreachable!() 
+
+}
 }

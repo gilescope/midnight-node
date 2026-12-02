@@ -464,29 +464,29 @@ pub mod pallet {
 	}
 
 	impl<T: Config> From<EquivocationEvidenceFor<T>> for Call<T> {
-		fn from(evidence: EquivocationEvidenceFor<T>) -> Self {
-			match evidence {
-				EquivocationEvidenceFor::DoubleVotingProof(equivocation_proof, key_owner_proof) => {
-					Call::report_double_voting_unsigned {
-						equivocation_proof: Box::new(equivocation_proof),
-						key_owner_proof,
-					}
-				},
-				EquivocationEvidenceFor::ForkVotingProof(equivocation_proof, key_owner_proof) => {
-					Call::report_fork_voting_unsigned {
-						equivocation_proof: Box::new(equivocation_proof),
-						key_owner_proof,
-					}
-				},
-				EquivocationEvidenceFor::FutureBlockVotingProof(
-					equivocation_proof,
-					key_owner_proof,
-				) => Call::report_future_block_voting_unsigned {
-					equivocation_proof: Box::new(equivocation_proof),
-					key_owner_proof,
-				},
-			}
-		}
+		fn from(evidence: EquivocationEvidenceFor<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 }
 
@@ -562,13 +562,13 @@ impl<T: Config> Pallet<T> {
 			<T::BeefyId as RuntimeAppPublic>::Signature,
 		>,
 		key_owner_proof: T::KeyOwnerProof,
-	) -> Option<()> {
-		T::EquivocationReportSystem::publish_evidence(EquivocationEvidenceFor::DoubleVotingProof(
-			equivocation_proof,
-			key_owner_proof,
-		))
-		.ok()
-	}
+	) -> Option<()> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Submits an extrinsic to report a fork voting equivocation. This method will create
 	/// an unsigned extrinsic with a call to `report_fork_voting_unsigned` and
@@ -580,13 +580,13 @@ impl<T: Config> Pallet<T> {
 			<T::AncestryHelper as AncestryHelper<HeaderFor<T>>>::Proof,
 		>,
 		key_owner_proof: T::KeyOwnerProof,
-	) -> Option<()> {
-		T::EquivocationReportSystem::publish_evidence(EquivocationEvidenceFor::ForkVotingProof(
-			equivocation_proof,
-			key_owner_proof,
-		))
-		.ok()
-	}
+	) -> Option<()> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Submits an extrinsic to report a future block voting equivocation. This method will create
 	/// an unsigned extrinsic with a call to `report_future_block_voting_unsigned` and
@@ -594,12 +594,12 @@ impl<T: Config> Pallet<T> {
 	pub fn submit_unsigned_future_block_voting_report(
 		equivocation_proof: FutureBlockVotingProof<BlockNumberFor<T>, T::BeefyId>,
 		key_owner_proof: T::KeyOwnerProof,
-	) -> Option<()> {
-		T::EquivocationReportSystem::publish_evidence(
-			EquivocationEvidenceFor::FutureBlockVotingProof(equivocation_proof, key_owner_proof),
-		)
-		.ok()
-	}
+	) -> Option<()> { unreachable!() 
+
+
+
+
+}
 
 	fn change_authorities(
 		new: BoundedVec<T::BeefyId, T::MaxAuthorities>,
@@ -732,20 +732,20 @@ where
 		}
 	}
 
-	fn on_disabled(i: u32) {
-		let log = DigestItem::Consensus(
-			BEEFY_ENGINE_ID,
-			ConsensusLog::<T::BeefyId>::OnDisabled(i as AuthorityIndex).encode(),
-		);
+	fn on_disabled(i: u32) { unreachable!() 
 
-		frame_system::Pallet::<T>::deposit_log(log);
-	}
+
+
+
+
+
+}
 }
 
 impl<T: Config> IsMember<T::BeefyId> for Pallet<T> {
-	fn is_member(authority_id: &T::BeefyId) -> bool {
-		Authorities::<T>::get().iter().any(|id| id == authority_id)
-	}
+	fn is_member(authority_id: &T::BeefyId) -> bool { unreachable!() 
+
+}
 }
 
 pub trait WeightInfo {

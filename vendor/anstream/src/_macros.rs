@@ -349,16 +349,16 @@ pub const FEATURE_TEST_ACTIVATED: bool = cfg!(feature = "test");
 pub fn to_adapted_string(
     display: &dyn std::fmt::Display,
     stream: &impl crate::stream::RawStream,
-) -> String {
-    use std::io::Write as _;
+) -> String { unreachable!() 
 
-    let choice = crate::AutoStream::choice(stream);
-    let buffer = Vec::new();
-    let mut stream = crate::AutoStream::new(buffer, choice);
-    // Ignore errors rather than panic
-    let _ = ::std::write!(&mut stream, "{display}");
-    let buffer = stream.into_inner();
-    // Should be UTF-8 but not wanting to panic
-    let buffer = String::from_utf8_lossy(&buffer).into_owned();
-    buffer
+
+
+
+
+
+
+
+
+
+
 }

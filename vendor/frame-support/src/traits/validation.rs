@@ -63,9 +63,9 @@ impl<A> FindAuthor<A> for () {
 	fn find_author<'a, I>(_: I) -> Option<A>
 	where
 		I: 'a + IntoIterator<Item = (ConsensusEngineId, &'a [u8])>,
-	{
-		None
-	}
+	{ unreachable!() 
+
+}
 }
 
 /// A trait for verifying the seal of a header and returning the author.
@@ -139,17 +139,17 @@ pub trait EstimateNextSessionRotation<BlockNumber> {
 }
 
 impl<BlockNumber: Zero> EstimateNextSessionRotation<BlockNumber> for () {
-	fn average_session_length() -> BlockNumber {
-		Zero::zero()
-	}
+	fn average_session_length() -> BlockNumber { unreachable!() 
 
-	fn estimate_current_session_progress(_: BlockNumber) -> (Option<Permill>, Weight) {
-		(None, Zero::zero())
-	}
+}
 
-	fn estimate_next_session_rotation(_: BlockNumber) -> (Option<BlockNumber>, Weight) {
-		(None, Zero::zero())
-	}
+	fn estimate_current_session_progress(_: BlockNumber) -> (Option<Permill>, Weight) { unreachable!() 
+
+}
+
+	fn estimate_next_session_rotation(_: BlockNumber) -> (Option<BlockNumber>, Weight) { unreachable!() 
+
+}
 }
 
 /// Something that can estimate at which block scheduling of the next session will happen (i.e when
@@ -175,13 +175,13 @@ pub trait EstimateNextNewSession<BlockNumber> {
 }
 
 impl<BlockNumber: Zero> EstimateNextNewSession<BlockNumber> for () {
-	fn average_session_length() -> BlockNumber {
-		Zero::zero()
-	}
+	fn average_session_length() -> BlockNumber { unreachable!() 
 
-	fn estimate_next_new_session(_: BlockNumber) -> (Option<BlockNumber>, Weight) {
-		(None, Zero::zero())
-	}
+}
+
+	fn estimate_next_new_session(_: BlockNumber) -> (Option<BlockNumber>, Weight) { unreachable!() 
+
+}
 }
 
 /// Something which can compute and check proofs of
@@ -213,13 +213,13 @@ impl<Key> KeyOwnerProofSystem<Key> for () {
 	type Proof = sp_core::Void;
 	type IdentificationTuple = sp_core::Void;
 
-	fn prove(_key: Key) -> Option<Self::Proof> {
-		None
-	}
+	fn prove(_key: Key) -> Option<Self::Proof> { unreachable!() 
 
-	fn check_proof(_key: Key, _proof: Self::Proof) -> Option<Self::IdentificationTuple> {
-		None
-	}
+}
+
+	fn check_proof(_key: Key, _proof: Self::Proof) -> Option<Self::IdentificationTuple> { unreachable!() 
+
+}
 }
 
 /// Trait to be used by block producing consensus engine modules to determine
@@ -232,9 +232,9 @@ pub trait Lateness<N> {
 }
 
 impl<N: Zero> Lateness<N> for () {
-	fn lateness(&self) -> N {
-		Zero::zero()
-	}
+	fn lateness(&self) -> N { unreachable!() 
+
+}
 }
 
 /// Implementors of this trait provide information about whether or not some validator has
@@ -261,7 +261,7 @@ impl DisabledValidators for () {
 		false
 	}
 
-	fn disabled_validators() -> Vec<u32> {
-		vec![]
-	}
+	fn disabled_validators() -> Vec<u32> { unreachable!() 
+
+}
 }

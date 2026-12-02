@@ -214,24 +214,24 @@ pub trait Execute<'q, DB: Database>: Send + Sized {
 //       involved to write `conn.execute(format!("SELECT {val}"))`
 impl<'q, DB: Database> Execute<'q, DB> for &'q str {
     #[inline]
-    fn sql(&self) -> &'q str {
-        self
-    }
+    fn sql(&self) -> &'q str { unreachable!() 
+
+}
 
     #[inline]
-    fn statement(&self) -> Option<&DB::Statement<'q>> {
-        None
-    }
+    fn statement(&self) -> Option<&DB::Statement<'q>> { unreachable!() 
+
+}
 
     #[inline]
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> {
-        Ok(None)
-    }
+    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
+
+}
 
     #[inline]
-    fn persistent(&self) -> bool {
-        true
-    }
+    fn persistent(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'q, DB: Database> Execute<'q, DB> for (&'q str, Option<<DB as Database>::Arguments<'q>>) {

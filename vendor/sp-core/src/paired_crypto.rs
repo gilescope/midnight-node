@@ -100,16 +100,16 @@ pub mod ecdsa_bls377 {
 		where
 			H: Hasher,
 			H::Out: Into<[u8; 32]>,
-		{
-			let msg_hash = H::hash(message).into();
+		{ unreachable!() 
 
-			let mut raw: [u8; SIGNATURE_LEN] = [0u8; SIGNATURE_LEN];
-			raw[..ecdsa::SIGNATURE_SERIALIZED_SIZE]
-				.copy_from_slice(self.left.sign_prehashed(&msg_hash).as_ref());
-			raw[ecdsa::SIGNATURE_SERIALIZED_SIZE..]
-				.copy_from_slice(self.right.sign(message).as_ref());
-			<Self as PairT>::Signature::unchecked_from(raw)
-		}
+
+
+
+
+
+
+
+}
 
 		/// Hashes the `message` with the specified [`Hasher`] before verifying with the ECDSA
 		/// public component.
@@ -120,27 +120,27 @@ pub mod ecdsa_bls377 {
 		where
 			H: Hasher,
 			H::Out: Into<[u8; 32]>,
-		{
-			let msg_hash = H::hash(message).into();
+		{ unreachable!() 
 
-			let Ok(left_pub) = public.0[..ecdsa::PUBLIC_KEY_SERIALIZED_SIZE].try_into() else {
-				return false;
-			};
-			let Ok(left_sig) = sig.0[..ecdsa::SIGNATURE_SERIALIZED_SIZE].try_into() else {
-				return false;
-			};
-			if !ecdsa::Pair::verify_prehashed(&left_sig, &msg_hash, &left_pub) {
-				return false;
-			}
 
-			let Ok(right_pub) = public.0[ecdsa::PUBLIC_KEY_SERIALIZED_SIZE..].try_into() else {
-				return false;
-			};
-			let Ok(right_sig) = sig.0[ecdsa::SIGNATURE_SERIALIZED_SIZE..].try_into() else {
-				return false;
-			};
-			bls377::Pair::verify(&right_sig, message, &right_pub)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 }
 
@@ -221,16 +221,16 @@ pub mod ecdsa_bls381 {
 		where
 			H: Hasher,
 			H::Out: Into<[u8; 32]>,
-		{
-			let msg_hash = H::hash(message).into();
+		{ unreachable!() 
 
-			let mut raw: [u8; SIGNATURE_LEN] = [0u8; SIGNATURE_LEN];
-			raw[..ecdsa::SIGNATURE_SERIALIZED_SIZE]
-				.copy_from_slice(self.left.sign_prehashed(&msg_hash).as_ref());
-			raw[ecdsa::SIGNATURE_SERIALIZED_SIZE..]
-				.copy_from_slice(self.right.sign(message).as_ref());
-			<Self as PairT>::Signature::unchecked_from(raw)
-		}
+
+
+
+
+
+
+
+}
 
 		/// Hashes the `message` with the specified [`Hasher`] before verifying with the ECDSA
 		/// public component.
@@ -241,27 +241,27 @@ pub mod ecdsa_bls381 {
 		where
 			H: Hasher,
 			H::Out: Into<[u8; 32]>,
-		{
-			let msg_hash = H::hash(message).into();
+		{ unreachable!() 
 
-			let Ok(left_pub) = public.0[..ecdsa::PUBLIC_KEY_SERIALIZED_SIZE].try_into() else {
-				return false;
-			};
-			let Ok(left_sig) = sig.0[..ecdsa::SIGNATURE_SERIALIZED_SIZE].try_into() else {
-				return false;
-			};
-			if !ecdsa::Pair::verify_prehashed(&left_sig, &msg_hash, &left_pub) {
-				return false;
-			}
 
-			let Ok(right_pub) = public.0[ecdsa::PUBLIC_KEY_SERIALIZED_SIZE..].try_into() else {
-				return false;
-			};
-			let Ok(right_sig) = sig.0[ecdsa::SIGNATURE_SERIALIZED_SIZE..].try_into() else {
-				return false;
-			};
-			bls381::Pair::verify(&right_sig, message, &right_pub)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 }
 
@@ -301,9 +301,9 @@ where
 {
 	fn from(
 		x: Pair<LeftPair, RightPair, LEFT_PLUS_RIGHT_PUBLIC_LEN, SIGNATURE_LEN, POP_LEN, SubTag>,
-	) -> Self {
-		x.public()
-	}
+	) -> Self { unreachable!() 
+
+}
 }
 
 /// A pair of signatures of different types
@@ -338,9 +338,9 @@ impl<
 		SubTag,
 	> Clone for Pair<LeftPair, RightPair, PUBLIC_KEY_LEN, SIGNATURE_LEN, POP_LEN, SubTag>
 {
-	fn clone(&self) -> Self {
-		Self { left: self.left.clone(), right: self.right.clone(), _phantom: PhantomData }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// Implementation of keypair for paired cryptographic keys
@@ -365,14 +365,14 @@ where
 	type Signature = Signature<SIGNATURE_LEN, SubTag>;
 	type ProofOfPossession = Signature<POP_LEN, SubTag>;
 
-	fn from_seed_slice(seed_slice: &[u8]) -> Result<Self, SecretStringError> {
-		if seed_slice.len() != SECURE_SEED_LEN {
-			return Err(SecretStringError::InvalidSeedLength);
-		}
-		let left = LeftPair::from_seed_slice(&seed_slice)?;
-		let right = RightPair::from_seed_slice(&seed_slice)?;
-		Ok(Pair { left, right, _phantom: PhantomData })
-	}
+	fn from_seed_slice(seed_slice: &[u8]) -> Result<Self, SecretStringError> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Derive a child key from a series of given junctions.
 	///
@@ -382,60 +382,60 @@ where
 		&self,
 		path: Iter,
 		seed: Option<Self::Seed>,
-	) -> Result<(Self, Option<Self::Seed>), DeriveError> {
-		let left_path: Vec<_> = path.collect();
-		let right_path: Vec<_> = left_path.clone();
+	) -> Result<(Self, Option<Self::Seed>), DeriveError> { unreachable!() 
 
-		let left = self.left.derive(left_path.into_iter(), seed.map(|s| s.into()))?;
-		let right = self.right.derive(right_path.into_iter(), seed.map(|s| s.into()))?;
 
-		let seed = match (left.1, right.1) {
-			(Some(l), Some(r)) if l.as_ref() == r.as_ref() => Some(l.into()),
-			_ => None,
-		};
 
-		Ok((Self { left: left.0, right: right.0, _phantom: PhantomData }, seed))
-	}
 
-	fn public(&self) -> Self::Public {
-		let mut raw = [0u8; PUBLIC_KEY_LEN];
-		let left_pub = self.left.public();
-		let right_pub = self.right.public();
-		raw[..LeftPair::Public::LEN].copy_from_slice(left_pub.as_ref());
-		raw[LeftPair::Public::LEN..].copy_from_slice(right_pub.as_ref());
-		Self::Public::unchecked_from(raw)
-	}
+
+
+
+
+
+
+
+
+}
+
+	fn public(&self) -> Self::Public { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "full_crypto")]
-	fn sign(&self, message: &[u8]) -> Self::Signature {
-		let mut raw: [u8; SIGNATURE_LEN] = [0u8; SIGNATURE_LEN];
-		raw[..LeftPair::Signature::LEN].copy_from_slice(self.left.sign(message).as_ref());
-		raw[LeftPair::Signature::LEN..].copy_from_slice(self.right.sign(message).as_ref());
-		Self::Signature::unchecked_from(raw)
-	}
+	fn sign(&self, message: &[u8]) -> Self::Signature { unreachable!() 
+
+
+
+
+}
 
 	fn verify<Msg: AsRef<[u8]>>(
 		sig: &Self::Signature,
 		message: Msg,
 		public: &Self::Public,
-	) -> bool {
-		let Ok(left_pub) = public.0[..LeftPair::Public::LEN].try_into() else { return false };
-		let Ok(left_sig) = sig.0[0..LeftPair::Signature::LEN].try_into() else { return false };
-		if !LeftPair::verify(&left_sig, message.as_ref(), &left_pub) {
-			return false;
-		}
+	) -> bool { unreachable!() 
 
-		let Ok(right_pub) = public.0[LeftPair::Public::LEN..].try_into() else { return false };
-		let Ok(right_sig) = sig.0[LeftPair::Signature::LEN..].try_into() else { return false };
-		RightPair::verify(&right_sig, message.as_ref(), &right_pub)
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Get the seed/secret key for each key and then concatenate them.
-	fn to_raw_vec(&self) -> Vec<u8> {
-		let mut raw = self.left.to_raw_vec();
-		raw.extend(self.right.to_raw_vec());
-		raw
-	}
+	fn to_raw_vec(&self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 }
 
 impl<
@@ -456,19 +456,19 @@ where
 	RightPair::Seed: From<Seed> + Into<Seed>,
 {
 	#[cfg(feature = "full_crypto")]
-	fn generate_proof_of_possession(&mut self, owner: &[u8]) -> Self::ProofOfPossession {
-		let mut raw: [u8; POP_LEN] = [0u8; POP_LEN];
+	fn generate_proof_of_possession(&mut self, owner: &[u8]) -> Self::ProofOfPossession { unreachable!() 
 
-		raw.copy_from_slice(
-			[
-				self.left.generate_proof_of_possession(owner).to_raw_vec(),
-				self.right.generate_proof_of_possession(owner).to_raw_vec(),
-			]
-			.concat()
-			.as_slice(),
-		);
-		Self::ProofOfPossession::unchecked_from(raw)
-	}
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This requires that the proof_of_possession of LEFT is of LeftPair::Signature.
@@ -495,30 +495,30 @@ where
 		owner: &[u8],
 		proof_of_possession: &Self::ProofOfPossession,
 		allegedly_possessed_pubkey: &Self::Public,
-	) -> bool {
-		let Ok(left_pub) = allegedly_possessed_pubkey.0[..LeftPair::Public::LEN].try_into() else {
-			return false;
-		};
-		let Ok(left_proof_of_possession) =
-			proof_of_possession.0[0..LeftPair::ProofOfPossession::LEN].try_into()
-		else {
-			return false;
-		};
+	) -> bool { unreachable!() 
 
-		if !LeftPair::verify_proof_of_possession(owner, &left_proof_of_possession, &left_pub) {
-			return false;
-		}
 
-		let Ok(right_pub) = allegedly_possessed_pubkey.0[LeftPair::Public::LEN..].try_into() else {
-			return false;
-		};
-		let Ok(right_proof_of_possession) =
-			proof_of_possession.0[LeftPair::ProofOfPossession::LEN..].try_into()
-		else {
-			return false;
-		};
-		RightPair::verify_proof_of_possession(owner, &right_proof_of_possession, &right_pub)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Test set exercising the (ECDSA,BLS12-377) implementation

@@ -108,17 +108,17 @@ pub(super) const BASE64_TABLE: [(char, u8); 64] = [
 /// by shifting the first character 8 bits to the left, then adding the second
 /// character. The value of the combination is computed in analogous fashion,
 /// but with a 6 bit shift, since the values are in the [0, 64) range.
-pub(super) fn two_entry_table() -> Vec<(u16, u16)> {
-    let len = BASE64_TABLE.len();
-    let mut ret = vec![(0u16, 0u16); len * len];
-    for (i, (char_1, val_1)) in BASE64_TABLE.iter().enumerate() {
-        for (j, (char_2, val_2)) in BASE64_TABLE.iter().enumerate() {
-            let char = ((*char_1 as u16) << 8) ^ (*char_2 as u16);
-            let val = ((*val_1 as u16) << 6) ^ (*val_2 as u16);
-            ret[i * len + j] = (char, val)
-        }
-    }
-    ret
+pub(super) fn two_entry_table() -> Vec<(u16, u16)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns the default element of the first column of the table.

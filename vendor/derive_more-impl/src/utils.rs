@@ -63,9 +63,9 @@ pub struct DeterministicState;
 impl std::hash::BuildHasher for DeterministicState {
     type Hasher = std::collections::hash_map::DefaultHasher;
 
-    fn build_hasher(&self) -> Self::Hasher {
-        Self::Hasher::default()
-    }
+    fn build_hasher(&self) -> Self::Hasher { unreachable!() 
+
+}
 }
 
 pub type HashMap<K, V> = std::collections::HashMap<K, V, DeterministicState>;
@@ -79,157 +79,157 @@ pub enum RefType {
 }
 
 impl RefType {
-    pub fn lifetime(self) -> TokenStream {
-        match self {
-            RefType::No => quote! {},
-            _ => quote! { '__deriveMoreLifetime },
-        }
-    }
+    pub fn lifetime(self) -> TokenStream { unreachable!() 
 
-    pub fn reference(self) -> TokenStream {
-        match self {
-            RefType::No => quote! {},
-            RefType::Ref => quote! { & },
-            RefType::Mut => quote! { &mut },
-        }
-    }
 
-    pub fn mutability(self) -> TokenStream {
-        match self {
-            RefType::Mut => quote! { mut },
-            _ => quote! {},
-        }
-    }
 
-    pub fn pattern_ref(self) -> TokenStream {
-        match self {
-            RefType::Ref => quote! { ref },
-            RefType::Mut => quote! { ref mut },
-            RefType::No => quote! {},
-        }
-    }
 
-    pub fn reference_with_lifetime(self) -> TokenStream {
-        if !self.is_ref() {
-            return quote! {};
-        }
-        let lifetime = self.lifetime();
-        let mutability = self.mutability();
-        quote! { &#lifetime #mutability }
-    }
-
-    pub fn is_ref(self) -> bool {
-        !matches!(self, RefType::No)
-    }
-
-    pub fn from_attr_name(name: &str) -> Self {
-        match name {
-            "owned" => RefType::No,
-            "ref" => RefType::Ref,
-            "ref_mut" => RefType::Mut,
-            _ => panic!("`{name}` is not a `RefType`"),
-        }
-    }
 }
 
-pub fn numbered_vars(count: usize, prefix: &str) -> Vec<Ident> {
-    (0..count).map(|i| format_ident!("__{prefix}{i}")).collect()
+    pub fn reference(self) -> TokenStream { unreachable!() 
+
+
+
+
+
 }
 
-pub fn field_idents<'a>(fields: &'a [&'a Field]) -> Vec<&'a Ident> {
-    fields
-        .iter()
-        .map(|f| {
-            f.ident
-                .as_ref()
-                .expect("Tried to get field names of a tuple struct")
-        })
-        .collect()
+    pub fn mutability(self) -> TokenStream { unreachable!() 
+
+
+
+
+}
+
+    pub fn pattern_ref(self) -> TokenStream { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn reference_with_lifetime(self) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn is_ref(self) -> bool { unreachable!() 
+
+}
+
+    pub fn from_attr_name(name: &str) -> Self { unreachable!() 
+
+
+
+
+
+
+}
+}
+
+pub fn numbered_vars(count: usize, prefix: &str) -> Vec<Ident> { unreachable!() 
+
+}
+
+pub fn field_idents<'a>(fields: &'a [&'a Field]) -> Vec<&'a Ident> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 pub fn get_field_types_iter<'a>(
     fields: &'a [&'a Field],
-) -> Box<dyn Iterator<Item = &'a Type> + 'a> {
-    Box::new(fields.iter().map(|f| &f.ty))
+) -> Box<dyn Iterator<Item = &'a Type> + 'a> { unreachable!() 
+
 }
 
-pub fn get_field_types<'a>(fields: &'a [&'a Field]) -> Vec<&'a Type> {
-    get_field_types_iter(fields).collect()
+pub fn get_field_types<'a>(fields: &'a [&'a Field]) -> Vec<&'a Type> { unreachable!() 
+
 }
 
 pub fn add_extra_type_param_bound_op_output<'a>(
     generics: &'a Generics,
     trait_ident: &'a Ident,
-) -> Generics {
-    let mut generics = generics.clone();
-    for type_param in &mut generics.type_params_mut() {
-        let type_ident = &type_param.ident;
-        let bound: TypeParamBound = parse_quote! {
-            derive_more::core::ops::#trait_ident<Output = #type_ident>
-        };
-        type_param.bounds.push(bound)
-    }
+) -> Generics { unreachable!() 
 
-    generics
+
+
+
+
+
+
+
+
+
 }
 
 pub fn add_extra_ty_param_bound<'a>(
     generics: &'a Generics,
     bound: &'a TokenStream,
-) -> Generics {
-    let mut generics = generics.clone();
-    let bound: TypeParamBound = parse_quote! { #bound };
-    for type_param in &mut generics.type_params_mut() {
-        type_param.bounds.push(bound.clone())
-    }
+) -> Generics { unreachable!() 
 
-    generics
+
+
+
+
+
+
 }
 
 pub fn add_extra_generic_param(
     generics: &Generics,
     generic_param: TokenStream,
-) -> Generics {
-    let generic_param: GenericParam = parse_quote! { #generic_param };
-    let mut generics = generics.clone();
-    generics.params.push(generic_param);
+) -> Generics { unreachable!() 
 
-    generics
+
+
+
+
 }
 
 pub fn add_extra_generic_type_param(
     generics: &Generics,
     generic_param: TokenStream,
-) -> Generics {
-    let generic_param: GenericParam = parse_quote! { #generic_param };
-    let lifetimes: Vec<GenericParam> =
-        generics.lifetimes().map(|x| x.clone().into()).collect();
-    let type_params: Vec<GenericParam> =
-        generics.type_params().map(|x| x.clone().into()).collect();
-    let const_params: Vec<GenericParam> =
-        generics.const_params().map(|x| x.clone().into()).collect();
-    let mut generics = generics.clone();
-    generics.params = Default::default();
-    generics.params.extend(lifetimes);
-    generics.params.extend(type_params);
-    generics.params.push(generic_param);
-    generics.params.extend(const_params);
+) -> Generics { unreachable!() 
 
-    generics
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn add_extra_where_clauses(
     generics: &Generics,
     type_where_clauses: TokenStream,
-) -> Generics {
-    let mut type_where_clauses: WhereClause = parse_quote! { #type_where_clauses };
-    let mut new_generics = generics.clone();
-    if let Some(old_where) = new_generics.where_clause {
-        type_where_clauses.predicates.extend(old_where.predicates)
-    }
-    new_generics.where_clause = Some(type_where_clauses);
+) -> Generics { unreachable!() 
 
-    new_generics
+
+
+
+
+
+
+
 }
 
 pub fn add_where_clauses_for_new_ident<'a>(
@@ -238,32 +238,32 @@ pub fn add_where_clauses_for_new_ident<'a>(
     type_ident: &Ident,
     type_where_clauses: TokenStream,
     sized: bool,
-) -> Generics {
-    let generic_param = if fields.len() > 1 {
-        quote! { #type_ident: derive_more::core::marker::Copy }
-    } else if sized {
-        quote! { #type_ident }
-    } else {
-        quote! { #type_ident: ?derive_more::core::marker::Sized }
-    };
+) -> Generics { unreachable!() 
 
-    let generics = add_extra_where_clauses(generics, type_where_clauses);
-    add_extra_generic_type_param(&generics, generic_param)
+
+
+
+
+
+
+
+
+
 }
 
-pub fn unnamed_to_vec(fields: &FieldsUnnamed) -> Vec<&Field> {
-    fields.unnamed.iter().collect()
+pub fn unnamed_to_vec(fields: &FieldsUnnamed) -> Vec<&Field> { unreachable!() 
+
 }
 
-pub fn named_to_vec(fields: &FieldsNamed) -> Vec<&Field> {
-    fields.named.iter().collect()
+pub fn named_to_vec(fields: &FieldsNamed) -> Vec<&Field> { unreachable!() 
+
 }
 
-pub(crate) fn panic_one_field(trait_name: &str, trait_attr: &str) -> ! {
-    panic!(
-        "derive({trait_name}) only works when forwarding to a single field. \
-         Try putting #[{trait_attr}] or #[{trait_attr}(ignore)] on the fields in the struct",
-    )
+pub(crate) fn panic_one_field(trait_name: &str, trait_attr: &str) -> ! { unreachable!() 
+
+
+
+
 }
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -299,14 +299,14 @@ pub struct AttrParams {
 }
 
 impl AttrParams {
-    pub fn new(params: Vec<&'static str>) -> AttrParams {
-        AttrParams {
-            enum_: params.clone(),
-            struct_: params.clone(),
-            variant: params.clone(),
-            field: params,
-        }
-    }
+    pub fn new(params: Vec<&'static str>) -> AttrParams { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'input> State<'input> {
@@ -314,60 +314,60 @@ impl<'input> State<'input> {
         input: &'arg_input DeriveInput,
         trait_name: &'static str,
         trait_attr: String,
-    ) -> Result<State<'arg_input>> {
-        State::new_impl(input, trait_name, trait_attr, AttrParams::default(), true)
-    }
+    ) -> Result<State<'arg_input>> { unreachable!() 
+
+}
 
     pub fn with_field_ignore<'arg_input>(
         input: &'arg_input DeriveInput,
         trait_name: &'static str,
         trait_attr: String,
-    ) -> Result<State<'arg_input>> {
-        State::new_impl(
-            input,
-            trait_name,
-            trait_attr,
-            AttrParams::new(vec!["ignore"]),
-            true,
-        )
-    }
+    ) -> Result<State<'arg_input>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn with_field_ignore_and_forward<'arg_input>(
         input: &'arg_input DeriveInput,
         trait_name: &'static str,
         trait_attr: String,
-    ) -> Result<State<'arg_input>> {
-        State::new_impl(
-            input,
-            trait_name,
-            trait_attr,
-            AttrParams::new(vec!["ignore", "forward"]),
-            true,
-        )
-    }
+    ) -> Result<State<'arg_input>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn with_field_ignore_and_refs<'arg_input>(
         input: &'arg_input DeriveInput,
         trait_name: &'static str,
         trait_attr: String,
-    ) -> Result<State<'arg_input>> {
-        State::new_impl(
-            input,
-            trait_name,
-            trait_attr,
-            AttrParams::new(vec!["ignore", "owned", "ref", "ref_mut"]),
-            true,
-        )
-    }
+    ) -> Result<State<'arg_input>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn with_attr_params<'arg_input>(
         input: &'arg_input DeriveInput,
         trait_name: &'static str,
         trait_attr: String,
         allowed_attr_params: AttrParams,
-    ) -> Result<State<'arg_input>> {
-        State::new_impl(input, trait_name, trait_attr, allowed_attr_params, true)
-    }
+    ) -> Result<State<'arg_input>> { unreachable!() 
+
+}
 
     fn new_impl<'arg_input>(
         input: &'arg_input DeriveInput,
@@ -375,139 +375,139 @@ impl<'input> State<'input> {
         trait_attr: String,
         allowed_attr_params: AttrParams,
         add_type_bound: bool,
-    ) -> Result<State<'arg_input>> {
-        let trait_name = trait_name.trim_end_matches("ToInner");
-        let trait_ident = format_ident!("{trait_name}");
-        let method_ident = format_ident!("{trait_attr}");
-        let trait_path = quote! { derive_more::with_trait::#trait_ident };
-        let (derive_type, fields, variants): (_, Vec<_>, Vec<_>) = match input.data {
-            Data::Struct(ref data_struct) => match data_struct.fields {
-                Fields::Unnamed(ref fields) => {
-                    (DeriveType::Unnamed, unnamed_to_vec(fields), vec![])
-                }
+    ) -> Result<State<'arg_input>> { unreachable!() 
 
-                Fields::Named(ref fields) => {
-                    (DeriveType::Named, named_to_vec(fields), vec![])
-                }
-                Fields::Unit => (DeriveType::Named, vec![], vec![]),
-            },
-            Data::Enum(ref data_enum) => (
-                DeriveType::Enum,
-                vec![],
-                data_enum.variants.iter().collect(),
-            ),
-            Data::Union(_) => {
-                panic!("cannot derive({trait_name}) for union")
-            }
-        };
-        let attrs: Vec<_> = if derive_type == DeriveType::Enum {
-            variants.iter().map(|v| &v.attrs).collect()
-        } else {
-            fields.iter().map(|f| &f.attrs).collect()
-        };
 
-        let (allowed_attr_params_outer, allowed_attr_params_inner) =
-            if derive_type == DeriveType::Enum {
-                (&allowed_attr_params.enum_, &allowed_attr_params.variant)
-            } else {
-                (&allowed_attr_params.struct_, &allowed_attr_params.field)
-            };
 
-        let struct_meta_info =
-            get_meta_info(&trait_attr, &input.attrs, allowed_attr_params_outer)?;
-        let meta_infos: Result<Vec<_>> = attrs
-            .iter()
-            .map(|attrs| get_meta_info(&trait_attr, attrs, allowed_attr_params_inner))
-            .collect();
-        let meta_infos = meta_infos?;
-        let first_match = meta_infos
-            .iter()
-            .find_map(|info| info.enabled.map(|_| info));
 
-        // Default to enabled true, except when first attribute has explicit
-        // enabling.
-        //
-        // Except for derive Error.
-        //
-        // The way `else` case works is that if any field have any valid
-        // attribute specified, then all fields without any attributes
-        // specified are filtered out from `State::enabled_fields`.
-        //
-        // However, derive Error *infers* fields and there are cases when
-        // one of the fields may have an attribute specified, but another field
-        // would be inferred. So, for derive Error macro we default enabled
-        // to true unconditionally (i.e., even if some fields have attributes
-        // specified).
-        let default_enabled = if trait_name == "Error" {
-            true
-        } else {
-            first_match.map_or(true, |info| !info.enabled.unwrap())
-        };
 
-        let defaults = struct_meta_info.into_full(FullMetaInfo {
-            enabled: default_enabled,
-            forward: false,
-            // Default to owned true, except when first attribute has one of owned,
-            // ref or ref_mut
-            // - not a single attribute means default true
-            // - an attribute, but non of owned, ref or ref_mut means default true
-            // - an attribute, and owned, ref or ref_mut means default false
-            owned: first_match.map_or(true, |info| {
-                info.owned.is_none() && info.ref_.is_none() || info.ref_mut.is_none()
-            }),
-            ref_: false,
-            ref_mut: false,
-            info: MetaInfo::default(),
-        });
 
-        let full_meta_infos: Vec<_> = meta_infos
-            .into_iter()
-            .map(|info| info.into_full(defaults.clone()))
-            .collect();
 
-        let variant_states: Result<Vec<_>> = if derive_type == DeriveType::Enum {
-            variants
-                .iter()
-                .zip(full_meta_infos.iter().cloned())
-                .map(|(variant, info)| {
-                    State::from_variant(
-                        input,
-                        trait_name,
-                        trait_attr.clone(),
-                        allowed_attr_params.clone(),
-                        variant,
-                        info,
-                    )
-                })
-                .collect()
-        } else {
-            Ok(vec![])
-        };
 
-        let generics = if add_type_bound {
-            add_extra_ty_param_bound(&input.generics, &trait_path)
-        } else {
-            input.generics.clone()
-        };
 
-        Ok(State {
-            input,
-            trait_name,
-            method_ident,
-            trait_path,
-            trait_path_params: vec![],
-            trait_attr,
-            // input,
-            fields,
-            variants,
-            variant_states: variant_states?,
-            variant: None,
-            derive_type,
-            generics,
-            full_meta_infos,
-            default_info: defaults,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn from_variant<'arg_input>(
         input: &'arg_input DeriveInput,
@@ -516,232 +516,232 @@ impl<'input> State<'input> {
         allowed_attr_params: AttrParams,
         variant: &'arg_input Variant,
         default_info: FullMetaInfo,
-    ) -> Result<State<'arg_input>> {
-        let trait_name = trait_name.trim_end_matches("ToInner");
-        let trait_ident = format_ident!("{trait_name}");
-        let method_ident = format_ident!("{trait_attr}");
-        let trait_path = quote! { derive_more::with_trait::#trait_ident };
-        let (derive_type, fields): (_, Vec<_>) = match variant.fields {
-            Fields::Unnamed(ref fields) => {
-                (DeriveType::Unnamed, unnamed_to_vec(fields))
-            }
+    ) -> Result<State<'arg_input>> { unreachable!() 
 
-            Fields::Named(ref fields) => (DeriveType::Named, named_to_vec(fields)),
-            Fields::Unit => (DeriveType::Named, vec![]),
-        };
 
-        let meta_infos: Result<Vec<_>> = fields
-            .iter()
-            .map(|f| &f.attrs)
-            .map(|attrs| get_meta_info(&trait_attr, attrs, &allowed_attr_params.field))
-            .collect();
-        let meta_infos = meta_infos?;
 
-        let first_match = meta_infos
-            .iter()
-            .find_map(|info| info.enabled.map(|_| info));
 
-        let default_enabled = if trait_name == "Error" {
-            true
-        } else {
-            first_match.map_or(true, |info| !info.enabled.unwrap())
-        };
 
-        let default_info = FullMetaInfo {
-            enabled: default_enabled,
-            ..default_info.clone()
-        };
 
-        let full_meta_infos: Vec<_> = meta_infos
-            .into_iter()
-            .map(|info| info.into_full(default_info.clone()))
-            .collect();
 
-        let generics = add_extra_ty_param_bound(&input.generics, &trait_path);
 
-        Ok(State {
-            input,
-            trait_name,
-            trait_path,
-            trait_path_params: vec![],
-            trait_attr,
-            method_ident,
-            // input,
-            fields,
-            variants: vec![],
-            variant_states: vec![],
-            variant: Some(variant),
-            derive_type,
-            generics,
-            full_meta_infos,
-            default_info,
-        })
-    }
-    pub fn add_trait_path_type_param(&mut self, param: TokenStream) {
-        self.trait_path_params.push(param);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    pub fn add_trait_path_type_param(&mut self, param: TokenStream) { unreachable!() 
+
+}
 
     pub fn assert_single_enabled_field<'state>(
         &'state self,
-    ) -> SingleFieldData<'input, 'state> {
-        if self.derive_type == DeriveType::Enum {
-            panic_one_field(self.trait_name, &self.trait_attr);
-        }
-        let data = self.enabled_fields_data();
-        if data.fields.len() != 1 {
-            panic_one_field(self.trait_name, &self.trait_attr);
-        };
-        SingleFieldData {
-            input_type: data.input_type,
-            field: data.fields[0],
-            field_type: data.field_types[0],
-            member: data.members[0].clone(),
-            info: data.infos[0].clone(),
-            trait_path: data.trait_path,
-            trait_path_with_params: data.trait_path_with_params.clone(),
-            casted_trait: data.casted_traits[0].clone(),
-            ty_generics: data.ty_generics.clone(),
-        }
-    }
+    ) -> SingleFieldData<'input, 'state> { unreachable!() 
 
-    pub fn enabled_fields_data<'state>(&'state self) -> MultiFieldData<'input, 'state> {
-        if self.derive_type == DeriveType::Enum {
-            panic!("cannot derive({}) for enum", self.trait_name)
-        }
-        let fields = self.enabled_fields();
-        let field_idents = self.enabled_fields_idents();
-        let field_indexes = self.enabled_fields_indexes();
-        let field_types: Vec<_> = fields.iter().map(|f| &f.ty).collect();
-        let members: Vec<_> = field_idents
-            .iter()
-            .map(|ident| quote! { self.#ident })
-            .collect();
-        let trait_path = &self.trait_path;
-        let trait_path_with_params = if !self.trait_path_params.is_empty() {
-            let params = self.trait_path_params.iter();
-            quote! { #trait_path<#(#params),*> }
-        } else {
-            self.trait_path.clone()
-        };
 
-        let casted_traits: Vec<_> = field_types
-            .iter()
-            .map(|field_type| quote! { <#field_type as #trait_path_with_params> })
-            .collect();
-        let (_, ty_generics, _) = self.generics.split_for_impl();
-        let input_type = &self.input.ident;
-        let (variant_name, variant_type) = self.variant.map_or_else(
-            || (None, quote! { #input_type }),
-            |v| {
-                let variant_name = &v.ident;
-                (Some(variant_name), quote! { #input_type::#variant_name })
-            },
-        );
-        MultiFieldData {
-            input_type,
-            variant_type,
-            variant_name,
-            variant_info: self.default_info.clone(),
-            fields,
-            field_types,
-            field_indexes,
-            members,
-            infos: self.enabled_infos(),
-            field_idents,
-            method_ident: &self.method_ident,
-            trait_path,
-            trait_path_with_params,
-            casted_traits,
-            ty_generics,
-            state: self,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn enabled_fields_data<'state>(&'state self) -> MultiFieldData<'input, 'state> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn enabled_variant_data<'state>(
         &'state self,
-    ) -> MultiVariantData<'input, 'state> {
-        if self.derive_type != DeriveType::Enum {
-            panic!("can only derive({}) for enum", self.trait_name)
-        }
-        let variants = self.enabled_variants();
-        MultiVariantData {
-            variants,
-            variant_states: self.enabled_variant_states(),
-            infos: self.enabled_infos(),
-        }
-    }
+    ) -> MultiVariantData<'input, 'state> { unreachable!() 
 
-    fn enabled_variants(&self) -> Vec<&'input Variant> {
-        self.variants
-            .iter()
-            .zip(self.full_meta_infos.iter().map(|info| info.enabled))
-            .filter(|(_, ig)| *ig)
-            .map(|(v, _)| *v)
-            .collect()
-    }
 
-    fn enabled_variant_states(&self) -> Vec<&State<'input>> {
-        self.variant_states
-            .iter()
-            .zip(self.full_meta_infos.iter().map(|info| info.enabled))
-            .filter(|(_, ig)| *ig)
-            .map(|(v, _)| v)
-            .collect()
-    }
 
-    pub fn enabled_fields(&self) -> Vec<&'input Field> {
-        self.fields
-            .iter()
-            .zip(self.full_meta_infos.iter().map(|info| info.enabled))
-            .filter(|(_, ig)| *ig)
-            .map(|(f, _)| *f)
-            .collect()
-    }
 
-    fn field_idents(&self) -> Vec<TokenStream> {
-        if self.derive_type == DeriveType::Named {
-            self.fields
-                .iter()
-                .map(|f| {
-                    f.ident
-                        .as_ref()
-                        .expect("Tried to get field names of a tuple struct")
-                        .to_token_stream()
-                })
-                .collect()
-        } else {
-            let count = self.fields.len();
-            (0..count)
-                .map(|i| Index::from(i).to_token_stream())
-                .collect()
-        }
-    }
 
-    fn enabled_fields_idents(&self) -> Vec<TokenStream> {
-        self.field_idents()
-            .into_iter()
-            .zip(self.full_meta_infos.iter().map(|info| info.enabled))
-            .filter(|(_, ig)| *ig)
-            .map(|(f, _)| f)
-            .collect()
-    }
 
-    fn enabled_fields_indexes(&self) -> Vec<usize> {
-        self.full_meta_infos
-            .iter()
-            .map(|info| info.enabled)
-            .enumerate()
-            .filter(|(_, ig)| *ig)
-            .map(|(i, _)| i)
-            .collect()
-    }
-    fn enabled_infos(&self) -> Vec<FullMetaInfo> {
-        self.full_meta_infos
-            .iter()
-            .filter(|info| info.enabled)
-            .cloned()
-            .collect()
-    }
+
+
+
+}
+
+    fn enabled_variants(&self) -> Vec<&'input Variant> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn enabled_variant_states(&self) -> Vec<&State<'input>> { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn enabled_fields(&self) -> Vec<&'input Field> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn field_idents(&self) -> Vec<TokenStream> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn enabled_fields_idents(&self) -> Vec<TokenStream> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn enabled_fields_indexes(&self) -> Vec<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
+    fn enabled_infos(&self) -> Vec<FullMetaInfo> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -784,103 +784,103 @@ pub struct MultiVariantData<'input, 'state> {
 }
 
 impl MultiFieldData<'_, '_> {
-    pub fn initializer<T: ToTokens>(&self, initializers: &[T]) -> TokenStream {
-        let MultiFieldData {
-            variant_type,
-            field_idents,
-            ..
-        } = self;
-        if self.state.derive_type == DeriveType::Named {
-            quote! { #variant_type{#(#field_idents: #initializers),*} }
-        } else {
-            quote! { #variant_type(#(#initializers),*) }
-        }
-    }
+    pub fn initializer<T: ToTokens>(&self, initializers: &[T]) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     pub fn matcher<T: ToTokens>(
         &self,
         indexes: &[usize],
         bindings: &[T],
-    ) -> TokenStream {
-        let MultiFieldData { variant_type, .. } = self;
-        let full_bindings = (0..self.state.fields.len()).map(|i| {
-            indexes.iter().position(|index| i == *index).map_or_else(
-                || quote! { _ },
-                |found_index| bindings[found_index].to_token_stream(),
-            )
-        });
-        if self.state.derive_type == DeriveType::Named {
-            let field_idents = self.state.field_idents();
-            quote! { #variant_type{#(#field_idents: #full_bindings),*} }
-        } else {
-            quote! { #variant_type(#(#full_bindings),*) }
-        }
-    }
+    ) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn get_meta_info(
     trait_attr: &str,
     attrs: &[Attribute],
     allowed_attr_params: &[&str],
-) -> Result<MetaInfo> {
-    let mut it = attrs.iter().filter(|a| {
-        a.meta
-            .path()
-            .segments
-            .first()
-            .map(|p| p.ident == trait_attr)
-            .unwrap_or_default()
-    });
+) -> Result<MetaInfo> { unreachable!() 
 
-    let mut info = MetaInfo::default();
 
-    let Some(attr) = it.next() else {
-        return Ok(info);
-    };
 
-    if allowed_attr_params.is_empty() {
-        return Err(Error::new(attr.span(), "Attribute is not allowed here"));
-    }
 
-    info.enabled = Some(true);
 
-    if let Some(another_attr) = it.next() {
-        return Err(Error::new(
-            another_attr.span(),
-            "Only a single attribute is allowed",
-        ));
-    }
 
-    let list = match &attr.meta {
-        syn::Meta::Path(_) => {
-            if allowed_attr_params.contains(&"ignore") {
-                return Ok(info);
-            } else {
-                return Err(Error::new(
-                    attr.span(),
-                    format!(
-                        "Empty attribute is not allowed, add one of the following parameters: {}",
-                        allowed_attr_params.join(", "),
-                    ),
-                ));
-            }
-        }
-        syn::Meta::List(list) => list,
-        syn::Meta::NameValue(val) => {
-            return Err(Error::new(
-                val.span(),
-                "Attribute doesn't support name-value format here",
-            ));
-        }
-    };
 
-    parse_punctuated_nested_meta(
-        &mut info,
-        &list.parse_args_with(Punctuated::parse_terminated)?,
-        allowed_attr_params,
-        None,
-    )?;
 
-    Ok(info)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn parse_punctuated_nested_meta(
@@ -888,167 +888,167 @@ fn parse_punctuated_nested_meta(
     meta: &Punctuated<polyfill::Meta, Token![,]>,
     allowed_attr_params: &[&str],
     wrapper_name: Option<&str>,
-) -> Result<()> {
-    for meta in meta.iter() {
-        match meta {
-            polyfill::Meta::List(list) if list.path.is_ident("not") => {
-                if wrapper_name.is_some() {
-                    // Only single top-level `not` attribute is allowed.
-                    return Err(Error::new(
-                        list.span(),
-                        "Attribute doesn't support multiple multiple or nested `not` parameters",
-                    ));
-                }
-                parse_punctuated_nested_meta(
-                    info,
-                    &list.parse_args_with(Punctuated::parse_terminated)?,
-                    allowed_attr_params,
-                    Some("not"),
-                )?;
-            }
+) -> Result<()> { unreachable!() 
 
-            polyfill::Meta::List(list) => {
-                let path = &list.path;
-                if !allowed_attr_params.iter().any(|param| path.is_ident(param)) {
-                    return Err(Error::new(
-                        meta.span(),
-                        format!(
-                            "Attribute nested parameter not supported. \
-                             Supported attribute parameters are: {}",
-                            allowed_attr_params.join(", "),
-                        ),
-                    ));
-                }
 
-                let mut parse_nested = true;
 
-                let attr_name = path.get_ident().unwrap().to_string();
-                match (wrapper_name, attr_name.as_str()) {
-                    (None, "owned") => info.owned = Some(true),
-                    (None, "ref") => info.ref_ = Some(true),
-                    (None, "ref_mut") => info.ref_mut = Some(true),
 
-                    (None, "source") => info.source = Some(true),
 
-                    #[cfg(any(feature = "from", feature = "into"))]
-                    (None, "types")
-                    | (Some("owned"), "types")
-                    | (Some("ref"), "types")
-                    | (Some("ref_mut"), "types") => {
-                        parse_nested = false;
-                        for meta in &list.parse_args_with(
-                            Punctuated::<polyfill::NestedMeta, syn::token::Comma>::parse_terminated,
-                        )? {
-                            let typ: syn::Type = match meta {
-                                polyfill::NestedMeta::Meta(meta) => {
-                                    let polyfill::Meta::Path(path) = meta else {
-                                        return Err(Error::new(
-                                            meta.span(),
-                                            format!(
-                                                "Attribute doesn't support type {}",
-                                                quote! { #meta },
-                                            ),
-                                        ));
-                                    };
-                                    syn::TypePath {
-                                        qself: None,
-                                        path: path.clone().into(),
-                                    }
-                                    .into()
-                                }
-                                polyfill::NestedMeta::Lit(syn::Lit::Str(s)) => s.parse()?,
-                                polyfill::NestedMeta::Lit(lit) => return Err(Error::new(
-                                    lit.span(),
-                                    "Attribute doesn't support nested literals here",
-                                )),
-                            };
 
-                            for ref_type in wrapper_name
-                                .map(|n| vec![RefType::from_attr_name(n)])
-                                .unwrap_or_else(|| {
-                                    vec![RefType::No, RefType::Ref, RefType::Mut]
-                                })
-                            {
-                                if info
-                                    .types
-                                    .entry(ref_type)
-                                    .or_default()
-                                    .replace(typ.clone())
-                                    .is_some()
-                                {
-                                    return Err(Error::new(
-                                        typ.span(),
-                                        format!(
-                                            "Duplicate type `{}` specified",
-                                            quote! { #path },
-                                        ),
-                                    ));
-                                }
-                            }
-                        }
-                    }
 
-                    _ => {
-                        return Err(Error::new(
-                            list.span(),
-                            format!(
-                                "Attribute doesn't support nested parameter `{}` here",
-                                quote! { #path },
-                            ),
-                        ))
-                    }
-                };
 
-                if parse_nested {
-                    parse_punctuated_nested_meta(
-                        info,
-                        &list.parse_args_with(Punctuated::parse_terminated)?,
-                        allowed_attr_params,
-                        Some(&attr_name),
-                    )?;
-                }
-            }
 
-            polyfill::Meta::Path(path) => {
-                if !allowed_attr_params.iter().any(|param| path.is_ident(param)) {
-                    return Err(Error::new(
-                        meta.span(),
-                        format!(
-                            "Attribute parameter not supported. \
-                             Supported attribute parameters are: {}",
-                            allowed_attr_params.join(", "),
-                        ),
-                    ));
-                }
 
-                let attr_name = path.get_ident().unwrap().to_string();
-                match (wrapper_name, attr_name.as_str()) {
-                    (None, "ignore") => info.enabled = Some(false),
-                    (None, "forward") => info.forward = Some(true),
-                    (Some("not"), "forward") => info.forward = Some(false),
-                    (None, "owned") => info.owned = Some(true),
-                    (None, "ref") => info.ref_ = Some(true),
-                    (None, "ref_mut") => info.ref_mut = Some(true),
-                    (None, "source") => info.source = Some(true),
-                    (Some("not"), "source") => info.source = Some(false),
-                    (Some("source"), "optional") => info.source_optional = Some(true),
-                    (None, "backtrace") => info.backtrace = Some(true),
-                    (Some("not"), "backtrace") => info.backtrace = Some(false),
-                    _ => {
-                        return Err(Error::new(
-                            path.span(),
-                            format!(
-                                "Attribute doesn't support parameter `{}` here",
-                                quote! { #path }
-                            ),
-                        ))
-                    }
-                }
-            }
-        }
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // TODO: Remove this eventually, once all macros migrate to
@@ -1098,21 +1098,21 @@ pub(crate) mod polyfill {
             }
         }
 
-        pub fn get_ident(&self) -> Option<&syn::Ident> {
-            match self {
-                Self::Path(p) => p.get_ident(),
-                Self::Keyword(i) => Some(i),
-            }
-        }
+        pub fn get_ident(&self) -> Option<&syn::Ident> { unreachable!() 
+
+
+
+
+}
     }
 
     impl From<PathOrKeyword> for syn::Path {
-        fn from(p: PathOrKeyword) -> Self {
-            match p {
-                PathOrKeyword::Path(p) => p,
-                PathOrKeyword::Keyword(i) => i.into(),
-            }
-        }
+        fn from(p: PathOrKeyword) -> Self { unreachable!() 
+
+
+
+
+}
     }
 
     #[derive(Clone)]
@@ -1122,15 +1122,15 @@ pub(crate) mod polyfill {
     }
 
     impl Parse for MetaList {
-        fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
-            let path = input.parse::<PathOrKeyword>()?;
-            let tokens;
-            _ = syn::parenthesized!(tokens in input);
-            Ok(Self {
-                path,
-                tokens: tokens.parse()?,
-            })
-        }
+        fn parse(input: ParseStream<'_>) -> syn::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     impl ToTokens for MetaList {
@@ -1201,12 +1201,12 @@ pub(crate) mod polyfill {
     }
 
     impl ToTokens for NestedMeta {
-        fn to_tokens(&self, tokens: &mut TokenStream) {
-            match self {
-                Self::Meta(m) => m.to_tokens(tokens),
-                Self::Lit(l) => l.to_tokens(tokens),
-            }
-        }
+        fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+
+}
     }
 }
 
@@ -1235,87 +1235,87 @@ pub struct MetaInfo {
 }
 
 impl MetaInfo {
-    fn into_full(self, defaults: FullMetaInfo) -> FullMetaInfo {
-        FullMetaInfo {
-            enabled: self.enabled.unwrap_or(defaults.enabled),
-            forward: self.forward.unwrap_or(defaults.forward),
-            owned: self.owned.unwrap_or(defaults.owned),
-            ref_: self.ref_.unwrap_or(defaults.ref_),
-            ref_mut: self.ref_mut.unwrap_or(defaults.ref_mut),
-            info: self,
-        }
-    }
+    fn into_full(self, defaults: FullMetaInfo) -> FullMetaInfo { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl FullMetaInfo {
-    pub fn ref_types(&self) -> Vec<RefType> {
-        let mut ref_types = vec![];
-        if self.owned {
-            ref_types.push(RefType::No);
-        }
-        if self.ref_ {
-            ref_types.push(RefType::Ref);
-        }
-        if self.ref_mut {
-            ref_types.push(RefType::Mut);
-        }
-        ref_types
-    }
+    pub fn ref_types(&self) -> Vec<RefType> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub fn get_if_type_parameter_used_in_type(
     type_parameters: &HashSet<syn::Ident>,
     ty: &syn::Type,
-) -> Option<syn::Type> {
-    is_type_parameter_used_in_type(type_parameters, ty).then(|| match ty {
-        syn::Type::Reference(syn::TypeReference { elem: ty, .. }) => (**ty).clone(),
-        ty => ty.clone(),
-    })
+) -> Option<syn::Type> { unreachable!() 
+
+
+
+
 }
 
 pub fn is_type_parameter_used_in_type(
     type_parameters: &HashSet<syn::Ident>,
     ty: &syn::Type,
-) -> bool {
-    match ty {
-        syn::Type::Path(ty) => {
-            if let Some(qself) = &ty.qself {
-                if is_type_parameter_used_in_type(type_parameters, &qself.ty) {
-                    return true;
-                }
-            }
+) -> bool { unreachable!() 
 
-            if let Some(segment) = ty.path.segments.first() {
-                if type_parameters.contains(&segment.ident) {
-                    return true;
-                }
-            }
 
-            ty.path.segments.iter().any(|segment| {
-                if let syn::PathArguments::AngleBracketed(arguments) =
-                    &segment.arguments
-                {
-                    arguments.args.iter().any(|argument| match argument {
-                        syn::GenericArgument::Type(ty) => {
-                            is_type_parameter_used_in_type(type_parameters, ty)
-                        }
-                        syn::GenericArgument::Constraint(constraint) => {
-                            type_parameters.contains(&constraint.ident)
-                        }
-                        _ => false,
-                    })
-                } else {
-                    false
-                }
-            })
-        }
 
-        syn::Type::Reference(ty) => {
-            is_type_parameter_used_in_type(type_parameters, &ty.elem)
-        }
 
-        _ => false,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(any(
@@ -1486,15 +1486,15 @@ mod spanning {
     impl<T: ?Sized> Deref for Spanning<T> {
         type Target = T;
 
-        fn deref(&self) -> &Self::Target {
-            &self.item
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 
     impl<T: ?Sized> DerefMut for Spanning<T> {
-        fn deref_mut(&mut self) -> &mut Self::Target {
-            &mut self.item
-        }
+        fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
     }
 }
 
@@ -1712,16 +1712,16 @@ pub(crate) mod attr {
         pub(crate) struct Empty;
 
         impl Parse for Empty {
-            fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
-                if input.is_empty() {
-                    Ok(Self)
-                } else {
-                    Err(syn::Error::new(
-                        input.span(),
-                        "no attribute arguments allowed here",
-                    ))
-                }
-            }
+            fn parse(input: ParseStream<'_>) -> syn::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
         }
 
         impl ParseMultiple for Empty {
@@ -1814,69 +1814,69 @@ pub(crate) mod attr {
             ///
             /// [`syn::Ident`]: struct@syn::Ident
             /// [0]: https://doc.rust-lang.org/reference/items/enumerations.html#discriminants
-            pub(crate) fn ty(&self) -> syn::Ident {
-                self.0
-                    .as_ref()
-                    .cloned()
-                    .unwrap_or_else(|| syn::Ident::new("isize", Span::call_site()))
-            }
+            pub(crate) fn ty(&self) -> syn::Ident { unreachable!() 
+
+
+
+
+}
         }
 
         impl Parse for ReprInt {
-            fn parse(_: ParseStream<'_>) -> syn::Result<Self> {
-                unreachable!("call `attr::ParseMultiple::parse_attr_with()` instead")
-            }
+            fn parse(_: ParseStream<'_>) -> syn::Result<Self> { unreachable!() 
+
+}
         }
 
         impl ParseMultiple for ReprInt {
             fn parse_attr_with<P: Parser>(
                 attr: &syn::Attribute,
                 _: &P,
-            ) -> syn::Result<Self> {
-                let mut repr = None;
-                attr.parse_nested_meta(|meta| {
-                    if let Some(ident) = meta.path.get_ident() {
-                        if matches!(
-                            ident.to_string().as_str(),
-                            "u8" | "u16"
-                                | "u32"
-                                | "u64"
-                                | "u128"
-                                | "usize"
-                                | "i8"
-                                | "i16"
-                                | "i32"
-                                | "i64"
-                                | "i128"
-                                | "isize"
-                        ) {
-                            repr = Some(ident.clone());
-                            return Ok(());
-                        }
-                    }
-                    // Ignore all other attributes that could have a body, e.g. `align`.
-                    _ = meta.input.parse::<proc_macro2::Group>();
-                    Ok(())
-                })?;
-                Ok(Self(repr))
-            }
+            ) -> syn::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
             fn merge_attrs(
                 prev: Spanning<Self>,
                 new: Spanning<Self>,
                 name: &syn::Ident,
-            ) -> syn::Result<Spanning<Self>> {
-                match (&prev.item.0, &new.item.0) {
-                    (Some(_), None) | (None, None) => Ok(prev),
-                    (None, Some(_)) => Ok(new),
-                    (Some(_), Some(_)) => Err(syn::Error::new(
-                        new.span,
-                        format!(
-                            "only single `#[{name}(u/i*)]` attribute is expected here",
-                        ),
-                    )),
-                }
-            }
+            ) -> syn::Result<Spanning<Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
         }
     }
 
@@ -2029,9 +2029,9 @@ pub(crate) mod attr {
         }
 
         impl Parse for Conversion {
-            fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
-                Untyped::parse(input).map(Self::from)
-            }
+            fn parse(input: ParseStream<'_>) -> syn::Result<Self> { unreachable!() 
+
+}
         }
 
         impl ParseMultiple for Conversion {
@@ -2119,19 +2119,19 @@ pub(crate) mod attr {
         }
 
         impl From<FieldConversion> for Option<attr::Conversion> {
-            fn from(v: FieldConversion) -> Self {
-                match v {
-                    FieldConversion::Forward(f) => Some(attr::Conversion::Forward(f)),
-                    FieldConversion::Types(t) => Some(attr::Conversion::Types(t)),
-                    FieldConversion::Empty(_) | FieldConversion::Skip(_) => None,
-                }
-            }
+            fn from(v: FieldConversion) -> Self { unreachable!() 
+
+
+
+
+
+}
         }
 
         impl Parse for FieldConversion {
-            fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
-                Untyped::parse(input).map(Self::from)
-            }
+            fn parse(input: ParseStream<'_>) -> syn::Result<Self> { unreachable!() 
+
+}
         }
 
         impl ParseMultiple for FieldConversion {
@@ -2242,22 +2242,22 @@ pub(crate) mod attr {
         }
 
         impl Parse for ReprConversion {
-            fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
-                let prefix = syn::Ident::parse(input)?;
-                if prefix != "repr" {
-                    return Err(syn::Error::new(
-                        prefix.span(),
-                        "expected `repr` argument here",
-                    ));
-                }
-                if input.is_empty() {
-                    Ok(Self::Discriminant(attr::Empty))
-                } else {
-                    let inner;
-                    syn::parenthesized!(inner in input);
-                    Ok(Self::Types(attr::Types::parse(&inner)?))
-                }
-            }
+            fn parse(input: ParseStream<'_>) -> syn::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         }
 
         impl ParseMultiple for ReprConversion {
@@ -2265,29 +2265,29 @@ pub(crate) mod attr {
                 prev: Spanning<Self>,
                 new: Spanning<Self>,
                 name: &syn::Ident,
-            ) -> syn::Result<Spanning<Self>> {
-                Ok(match (prev.item, new.item) {
-                    (Self::Discriminant(_), Self::Discriminant(_)) => {
-                        return Err(syn::Error::new(
-                            new.span,
-                            format!("only single `#[{name}(repr)]` attribute is allowed here"),
-                        ))
-                    },
-                    (Self::Types(p), Self::Types(n)) => {
-                        attr::Types::merge_attrs(
-                            Spanning::new(p, prev.span),
-                            Spanning::new(n, new.span),
-                            name,
-                        )?.map(Self::Types)
-                    },
-                    _ => return Err(syn::Error::new(
-                        new.span,
-                        format!(
-                            "only single kind of `#[{name}(repr(...))]` attribute is allowed here",
-                        ),
-                    ))
-                })
-            }
+            ) -> syn::Result<Spanning<Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         }
     }
 
@@ -2890,51 +2890,51 @@ pub(crate) mod structural_inclusion {
     }
 
     impl TypeExt for syn::Type {
-        fn contains_type_structurally(&self, needle: &Self) -> bool {
-            if self == needle {
-                return true;
-            }
-            match self {
-                syn::Type::Array(syn::TypeArray { elem, .. })
-                | syn::Type::Group(syn::TypeGroup { elem, .. })
-                | syn::Type::Paren(syn::TypeParen { elem, .. })
-                | syn::Type::Ptr(syn::TypePtr { elem, .. })
-                | syn::Type::Reference(syn::TypeReference { elem, .. })
-                | syn::Type::Slice(syn::TypeSlice { elem, .. }) => {
-                    elem.contains_type_structurally(needle)
-                }
-                syn::Type::Tuple(syn::TypeTuple { elems, .. }) => {
-                    elems.iter().any(|elem| elem.contains_type_structurally(needle))
-                }
-                syn::Type::Path(syn::TypePath { path, .. }) => path
-                    .segments
-                    .iter()
-                    .filter_map(|seg| {
-                        if let syn::PathArguments::AngleBracketed(args) = &seg.arguments {
-                            Some(&args.args)
-                        } else {
-                            None
-                        }
-                    })
-                    .flatten()
-                    .any(|generic_arg| {
-                        matches!(
-                            generic_arg,
-                            syn::GenericArgument::Type(ty) if ty.contains_type_structurally(needle),
-                        )
-                    }),
-                syn::Type::BareFn(_)
-                | syn::Type::ImplTrait(_)
-                | syn::Type::Infer(_)
-                | syn::Type::Macro(_)
-                | syn::Type::Never(_)
-                | syn::Type::TraitObject(_)
-                | syn::Type::Verbatim(_) => false,
-                _ => unimplemented!(
-                    "syntax is not supported by `derive_more`, please report a bug",
-                ),
-            }
-        }
+        fn contains_type_structurally(&self, needle: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg(test)]
@@ -3067,56 +3067,56 @@ pub(crate) mod pattern_matching {
             &self,
             prefix: &str,
             skipped_indices: &HashSet<usize>,
-        ) -> TokenStream {
-            match self {
-                Self::Named(fields) => {
-                    let fields = fields
-                        .named
-                        .iter()
-                        .enumerate()
-                        .filter(|(num, _)| !skipped_indices.contains(num))
-                        .map(|(num, field)| {
-                            let name = &field.ident;
-                            let binding = format_ident!("{prefix}{num}");
-                            quote! { #name: #binding }
-                        });
-                    let wildcard =
-                        (!skipped_indices.is_empty()).then(syn::token::DotDot::default);
-                    quote! {{ #( #fields , )* #wildcard }}
-                }
-                Self::Unnamed(fields) => {
-                    let fields = (0..fields.unnamed.len()).map(|num| {
-                        if skipped_indices.contains(&num) {
-                            quote! { _ }
-                        } else {
-                            let binding = format_ident!("{prefix}{num}");
-                            quote! { #binding }
-                        }
-                    });
-                    quote! {( #( #fields , )* )}
-                }
-                Self::Unit => quote! {},
-            }
-        }
+        ) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         #[cfg(any(feature = "add", feature = "mul"))]
-        fn exhaustive_arm_pattern(&self, prefix: &str) -> TokenStream {
-            match self {
-                Self::Named(fields) => {
-                    let fields = fields.named.iter().enumerate().map(|(num, field)| {
-                        let name = &field.ident;
-                        let binding = format_ident!("{prefix}{num}");
-                        quote! { #name: #binding }
-                    });
-                    quote! {{ #( #fields , )* }}
-                }
-                Self::Unnamed(fields) => {
-                    let fields = (0..fields.unnamed.len())
-                        .map(|num| format_ident!("{prefix}{num}"));
-                    quote! {( #( #fields , )* )}
-                }
-                Self::Unit => quote! {},
-            }
-        }
+        fn exhaustive_arm_pattern(&self, prefix: &str) -> TokenStream { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }

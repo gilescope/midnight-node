@@ -33,8 +33,8 @@ const MAX_RESERVED: usize = 32 * 1024 * 1024;
 /// # Ok(())
 /// # }
 /// ```
-pub fn decompressed_size(data: &[u8]) -> Option<u64> {
-    zstd_safe::get_frame_content_size(data).ok().flatten()
+pub fn decompressed_size(data: &[u8]) -> Option<u64> { unreachable!() 
+
 }
 
 /// Decompress from the given source as if using a `Decoder`.
@@ -46,23 +46,23 @@ pub fn decompressed_size(data: &[u8]) -> Option<u64> {
 /// so prefer this to driving a `Decoder` into a `Vec::new()` yourself. If you
 /// are decompressing into a buffer you own, [`decompressed_size()`] gives you
 /// the same number.
-pub fn decode_all<R: io::Read>(source: R) -> io::Result<Vec<u8>> {
-    // Peek at the frame header - `fill_buf` does not consume it - so the
-    // output can be sized before we start.
-    let mut source =
-        io::BufReader::with_capacity(zstd_safe::DCtx::in_size(), source);
-    let reserve = decompressed_size(source.fill_buf()?)
-        .unwrap_or(0)
-        .min(MAX_RESERVED as u64) as usize;
+pub fn decode_all<R: io::Read>(source: R) -> io::Result<Vec<u8>> { unreachable!() 
 
-    let mut result = Vec::new();
-    // A failed reservation is not fatal: decoding still works, just without
-    // the head start. This also keeps a huge claimed size from aborting.
-    let _ = result.try_reserve(reserve);
 
-    let mut decoder = Decoder::with_buffer(source)?;
-    io::copy(&mut decoder, &mut result)?;
-    Ok(result)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decompress from the given source as if using a `Decoder`.
@@ -91,10 +91,10 @@ where
 /// for a slice you already hold, [`compress_file()`] for a file, or
 /// [`compress_sized()`] when you know the length some other way; all three
 /// record it.
-pub fn encode_all<R: io::Read>(source: R, level: i32) -> io::Result<Vec<u8>> {
-    let mut result = Vec::<u8>::new();
-    copy_encode(source, &mut result, level)?;
-    Ok(result)
+pub fn encode_all<R: io::Read>(source: R, level: i32) -> io::Result<Vec<u8>> { unreachable!() 
+
+
+
 }
 
 /// Compress everything from `source`, whose length you already know.
@@ -243,11 +243,11 @@ pub fn copy_encode<R, W>(
 where
     R: io::Read,
     W: io::Write,
-{
-    let mut encoder = Encoder::new(destination, level)?;
-    io::copy(&mut source, &mut encoder)?;
-    encoder.finish()?;
-    Ok(())
+{ unreachable!() 
+
+
+
+
 }
 
 #[cfg(test)]

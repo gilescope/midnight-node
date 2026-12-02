@@ -21,9 +21,9 @@ use frame_support::{pallet_prelude::*, traits::Get, weights::Weight};
 
 struct __LastTimestamp<T>(core::marker::PhantomData<T>);
 impl<T: RemoveLastTimestamp> frame_support::traits::StorageInstance for __LastTimestamp<T> {
-	fn pallet_prefix() -> &'static str {
-		T::PalletPrefix::get()
-	}
+	fn pallet_prefix() -> &'static str { unreachable!() 
+
+}
 	const STORAGE_PREFIX: &'static str = "LastTimestamp";
 }
 
@@ -39,7 +39,7 @@ pub trait RemoveLastTimestamp: super::Config {
 /// value, it is safe to call this method multiple times.
 ///
 /// This migration requires a type `T` that implements [`RemoveLastTimestamp`].
-pub fn remove_last_timestamp<T: RemoveLastTimestamp>() -> Weight {
-	LastTimestamp::<T>::kill();
-	T::DbWeight::get().writes(1)
+pub fn remove_last_timestamp<T: RemoveLastTimestamp>() -> Weight { unreachable!() 
+
+
 }

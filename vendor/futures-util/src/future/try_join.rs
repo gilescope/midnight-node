@@ -178,10 +178,10 @@ where
     Fut1: TryFuture,
     Fut2: TryFuture<Error = Fut1::Error>,
     Fut3: TryFuture<Error = Fut1::Error>,
-{
-    assert_future::<Result<(Fut1::Ok, Fut2::Ok, Fut3::Ok), Fut1::Error>, _>(TryJoin3::new(
-        future1, future2, future3,
-    ))
+{ unreachable!() 
+
+
+
 }
 
 /// Same as [`try_join`](try_join()), but with more futures.
@@ -212,10 +212,10 @@ where
     Fut2: TryFuture<Error = Fut1::Error>,
     Fut3: TryFuture<Error = Fut1::Error>,
     Fut4: TryFuture<Error = Fut1::Error>,
-{
-    assert_future::<Result<(Fut1::Ok, Fut2::Ok, Fut3::Ok, Fut4::Ok), Fut1::Error>, _>(
-        TryJoin4::new(future1, future2, future3, future4),
-    )
+{ unreachable!() 
+
+
+
 }
 
 /// Same as [`try_join`](try_join()), but with more futures.
@@ -249,8 +249,8 @@ where
     Fut3: TryFuture<Error = Fut1::Error>,
     Fut4: TryFuture<Error = Fut1::Error>,
     Fut5: TryFuture<Error = Fut1::Error>,
-{
-    assert_future::<Result<(Fut1::Ok, Fut2::Ok, Fut3::Ok, Fut4::Ok, Fut5::Ok), Fut1::Error>, _>(
-        TryJoin5::new(future1, future2, future3, future4, future5),
-    )
+{ unreachable!() 
+
+
+
 }

@@ -196,27 +196,27 @@ impl Display for InvalidUpdate {
 impl Error for InvalidUpdate {}
 
 /// The hash of any given leaf.
-pub fn leaf_hash<T: BinaryHashRepr + ?Sized>(value: &T) -> HashOutput {
-    let mut data = Vec::with_capacity(value.binary_len() + LEAF_HASH_DOMAIN_SEP.len());
-    data.extend(LEAF_HASH_DOMAIN_SEP);
-    value.binary_repr(&mut data);
-    persistent_hash(&data)
+pub fn leaf_hash<T: BinaryHashRepr + ?Sized>(value: &T) -> HashOutput { unreachable!() 
+
+
+
+
 }
 
 impl<T: BinaryHashRepr> MerklePath<T> {
     /// The tree root that matches a Merkle path.
-    pub fn root(&self) -> MerkleTreeDigest {
-        MerkleTreeDigest(self.path.iter().fold(
-            degrade_to_transient(leaf_hash(&self.leaf)),
-            |acc, entry| {
-                if entry.goes_left {
-                    transient_hash(&[acc, entry.sibling.0])
-                } else {
-                    transient_hash(&[entry.sibling.0, acc])
-                }
-            },
-        ))
-    }
+    pub fn root(&self) -> MerkleTreeDigest { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// One entry in the Merkle path.
@@ -325,40 +325,40 @@ impl Debug for MerkleTreeCollapsedUpdate {
 }
 
 impl MerkleTreeCollapsedUpdate {
-    fn step_sizes(mut a: u64, b: u64) -> Vec<u8> {
-        // A hash of height 0 can step from x to x+1
-        // A hash of height h can step from x to x+(2^h) IF 2^h | x
-        // We want to step from a to b in the fewest number of steps
-        // Ex: 010110 -> 011101
-        //   - 010110 -> 011000 (+ 10)
-        //   - 011000 -> 011100 (+ 100)
-        //   - 011100 -> 011101 (+ 1)
-        // Two stages:
-        // 1. Get the MSB that differs flipped, by adding increasing powers of
-        //    two when possible
-        // 2. Cascade down, decreasing powers of two until equal to b.
-        let msb_diff = (b ^ a).ilog2() as u8;
-        let mut res = Vec::with_capacity(u8::max(1, msb_diff) as usize * 2 - 1);
-        // Stage 1: Flip increasing
-        for bit in 0..msb_diff {
-            let shifted = 1 << bit as u64;
-            if (a & shifted) != 0 {
-                a += shifted;
-                res.push(bit);
-            }
-        }
-        // Stage 1.5: Flip msb
-        if a & (1 << msb_diff) == 0 {
-            res.push(msb_diff);
-        }
-        // Stage 2: Flip decreasing
-        for bit in (0..msb_diff).rev() {
-            if (b & (1 << bit as u64)) != 0 {
-                res.push(bit);
-            }
-        }
-        res
-    }
+    fn step_sizes(mut a: u64, b: u64) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     
 
@@ -719,61 +719,61 @@ impl<A: Storable<D>, D: DB> MerkleTreeNode<A, D> {
         &self,
         leaf: (HashOutput, A),
         path: &[TreeInsertionPathEntry],
-    ) -> Result<Self, InvalidUpdate> {
-        if let Collapsed { height, .. } = self {
-            let hash = if path.is_empty() {
-                degrade_to_transient(leaf.0)
-            } else {
-                path.last()
-                    .expect("non-empty")
-                    .hash
-                    .ok_or(InvalidUpdate::BadUpdatePath)?
-                    .0
-            };
-            return Ok(Collapsed {
-                hash,
-                height: *height,
-            });
-        }
-        if path.is_empty() {
-            return Ok(Leaf {
-                hash: leaf.0,
-                aux: leaf.1,
-            });
-        }
-        let entry = path.last().expect("non-empty");
-        Ok(match self {
-            Node {
-                left,
-                right,
-                height,
-                ..
-            } => {
-                if entry.goes_left {
-                    Node {
-                        hash: None,
-                        left: Sp::new(
-                            left.update_from_evidence_internal(leaf, &path[..path.len() - 1])?,
-                        ),
-                        right: right.clone(),
-                        height: *height,
-                    }
-                } else {
-                    Node {
-                        hash: None,
-                        left: left.clone(),
-                        right: Sp::new(
-                            right.update_from_evidence_internal(leaf, &path[..path.len() - 1])?,
-                        ),
-                        height: *height,
-                    }
-                }
-            }
-            Stub { .. } | Leaf { .. } | Collapsed { .. } => {
-                return Err(InvalidUpdate::BadUpdatePath);
-            }
-        })
-    }
+    ) -> Result<Self, InvalidUpdate> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Retrieves the leaf hash value at a given index, if available.
     /// `index` *must* be within range of the tree height. Returns `None` if the
@@ -806,48 +806,48 @@ impl<A: Storable<D>, D: DB> MerkleTreeNode<A, D> {
         idx: u128,
         height: u8,
         digest: MerkleTreeDigest,
-    ) -> Result<Sp<Self, D>, InvalidUpdate> {
-        let hdiff = self.height() - height;
-        #[allow(clippy::type_complexity)]
-        let mut stack: Vec<(Sp<MerkleTreeNode<A, D>, D>, bool)> =
-            Vec::with_capacity(hdiff as usize);
-        let theight = self.height();
-        let mut curr: Sp<MerkleTreeNode<A, D>, D> = Sp::new(self.clone());
-        for i in 0..hdiff {
-            let go_left = idx & (1u128 << (theight - i - 1)) == 0;
-            match curr.clone().deref() {
-                Leaf { .. } => unreachable!(),
-                Node { left, right, .. } => {
-                    curr = if go_left { left.clone() } else { right.clone() };
-                    stack.push((if go_left { right.clone() } else { left.clone() }, go_left));
-                }
-                Stub { height } => {
-                    curr = Sp::new(Stub { height: height - 1 });
-                    stack.push((Sp::new(Stub { height: height - 1 }), go_left));
-                }
-                Collapsed { .. } => return Err(InvalidUpdate::CollapsedIndex(idx, height)),
-            }
-        }
-        Ok(stack.into_iter().rev().enumerate().fold(
-            Sp::new(Collapsed {
-                hash: digest.0,
-                height,
-            }),
-            |acc, (i, (sibling, goes_left))| {
-                let (left, right) = if goes_left {
-                    (acc, sibling)
-                } else {
-                    (sibling, acc)
-                };
-                Sp::new(Node {
-                    left,
-                    right,
-                    height: height + 1 + i as u8,
-                    hash: None,
-                })
-            },
-        ))
-    }
+    ) -> Result<Sp<Self, D>, InvalidUpdate> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Force rehash this node and its children
     pub fn rehash(&self) -> Self {
@@ -1098,31 +1098,31 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
         idx: u128,
         height: u8,
         digest: MerkleTreeDigest,
-    ) -> Result<Self, InvalidUpdate> {
-        Ok(MerkleTree(self.0.partial_insert(idx, height, digest)?))
-    }
+    ) -> Result<Self, InvalidUpdate> { unreachable!() 
+
+}
 
     /// Apply a collapsed update to the current tree. This update should *not*
     /// touch any collapsed part of the current tree, and should be well-formed.
     pub fn apply_collapsed_update(
         &self,
         update: &MerkleTreeCollapsedUpdate,
-    ) -> Result<Self, InvalidUpdate> {
-        let segments = MerkleTreeCollapsedUpdate::step_sizes(update.start, update.end + 1);
-        if segments.len() != update.hashes.len() {
-            return Err(InvalidUpdate::WrongNumberOfSegments(
-                segments.len(),
-                update.hashes.len(),
-            ));
-        }
-        let mut curr_idx = update.start as u128;
-        let mut curr = self.clone();
-        for (segment, hash) in segments.into_iter().zip(update.hashes.iter()) {
-            curr = curr.partial_insert(curr_idx, segment, *hash)?.clone();
-            curr_idx += 1u128 << segment as u128;
-        }
-        Ok(curr)
-    }
+    ) -> Result<Self, InvalidUpdate> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
@@ -1189,9 +1189,9 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
     /// `O(2^height)` worst-case behavior, this should only be used for small trees.
     ///
     /// May panic if the Merkle tree has not been rehashed.
-    pub fn find_path_for_leaf<T: BinaryHashRepr>(&self, leaf: T) -> Option<MerklePath<T>> {
-        self.find_path_for_leaf_inner(leaf_hash(&leaf), leaf, ..)
-    }
+    pub fn find_path_for_leaf<T: BinaryHashRepr>(&self, leaf: T) -> Option<MerklePath<T>> { unreachable!() 
+
+}
 
     /// Acts as [`find_path_for_leaf`], but limits search to a specified range.
     pub fn find_path_for_leaf_within_range<T: BinaryHashRepr>(
@@ -1216,22 +1216,22 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
         leaf_hash: HashOutput,
         leaf: T,
         range: impl RangeBounds<u64>,
-    ) -> Option<MerklePath<T>> {
-        for (index, hash) in self
-            .0
-            .leaves_in_range((range.start_bound().cloned(), range.end_bound().cloned()))
-            .into_iter()
-            .filter_map(|leaf| match leaf {
-                LeafOrCollapsed::Leaf { index, hash, .. } => Some((index, hash)),
-                _ => None,
-            })
-        {
-            if leaf_hash == hash {
-                return self.path_for_leaf(index, leaf).ok();
-            }
-        }
-        None
-    }
+    ) -> Option<MerklePath<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to replay a piece of insertion evidence against this tree.
     /// Note that this requires the insertion to be from a trusted source, as
@@ -1242,12 +1242,12 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
     ) -> Result<Self, InvalidUpdate>
     where
         A: Serializable + Deserializable + Clone + Sync + Send + 'static,
-    {
-        Ok(MerkleTree(Sp::new(self.0.update_from_evidence_internal(
-            insertion.leaf,
-            &insertion.path,
-        )?)))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Produces insertion evidence for a specific index; this index must be
     /// present and not collapsed.
@@ -1279,33 +1279,33 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
     /// Given a leaf at a specific index, produces a [`MerklePath`] for it.
     ///
     /// May panic if the Merkle tree has not been rehashed.
-    pub fn path_for_leaf<T>(&self, index: u64, leaf: T) -> Result<MerklePath<T>, InvalidIndex> {
-        if self.height() == 0 {
-            return if index == 0 {
-                Ok(MerklePath {
-                    leaf,
-                    path: Vec::new(),
-                })
-            } else {
-                Err(InvalidIndex(index))
-            };
-        }
-        let (path, lefts) = self.path_for_index_internal(index, true)?;
-        Ok(MerklePath {
-            leaf,
-            path: path
-                .into_iter()
-                .zip(lefts)
-                .map(|(sibling, goes_left)| {
-                    Ok(MerklePathEntry {
-                        sibling: MerkleTreeDigest(sibling.ok_or(InvalidIndex(index))?),
-                        goes_left,
-                    })
-                })
-                .rev()
-                .collect::<Result<_, _>>()?,
-        })
-    }
+    pub fn path_for_leaf<T>(&self, index: u64, leaf: T) -> Result<MerklePath<T>, InvalidIndex> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn path_for_index_internal(
         &self,

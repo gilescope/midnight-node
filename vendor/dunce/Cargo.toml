@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "dunce"
 version = "1.0.5"
 authors = ["Kornel <kornel@geekhood.net>"]
-build = false
 description = "Normalize Windows paths to the most compatible format, avoiding UNC where possible"
 homepage = "https://lib.rs/crates/dunce"
 documentation = "https://docs.rs/dunce"
@@ -40,7 +39,6 @@ targets = ["x86_64-unknown-linux-gnu"]
 
 [lib]
 name = "dunce"
-path = "src/lib.rs"
 
 [badges.appveyor]
 repository = "pornel/dunce"

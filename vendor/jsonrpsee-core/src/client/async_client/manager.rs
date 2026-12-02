@@ -110,14 +110,14 @@ impl RequestManager {
 		&mut self,
 		id: RequestId,
 		send_back: PendingCallOneshot,
-	) -> Result<(), PendingCallOneshot> {
-		if let Entry::Vacant(v) = self.requests.entry(id) {
-			v.insert(Kind::PendingMethodCall(send_back));
-			Ok(())
-		} else {
-			Err(send_back)
-		}
-	}
+	) -> Result<(), PendingCallOneshot> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Tries to insert a new batch request.
 	///
@@ -126,14 +126,14 @@ impl RequestManager {
 		&mut self,
 		batch: Range<u64>,
 		send_back: PendingBatchOneshot,
-	) -> Result<(), PendingBatchOneshot> {
-		if let Entry::Vacant(v) = self.batches.entry(batch) {
-			v.insert(BatchState { send_back });
-			Ok(())
-		} else {
-			Err(send_back)
-		}
-	}
+	) -> Result<(), PendingBatchOneshot> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Tries to insert a new pending subscription and reserves a slot for a "potential" unsubscription request.
 	///
@@ -144,20 +144,20 @@ impl RequestManager {
 		unsub_req_id: RequestId,
 		send_back: PendingSubscriptionOneshot,
 		unsubscribe_method: UnsubscribeMethod,
-	) -> Result<(), PendingSubscriptionOneshot> {
-		// The request IDs are not in the manager and the `sub_id` and `unsub_id` are not equal.
-		if !self.requests.contains_key(&sub_req_id)
-			&& !self.requests.contains_key(&unsub_req_id)
-			&& sub_req_id != unsub_req_id
-		{
-			self.requests
-				.insert(sub_req_id, Kind::PendingSubscription((unsub_req_id.clone(), send_back, unsubscribe_method)));
-			self.requests.insert(unsub_req_id, Kind::PendingMethodCall(None));
-			Ok(())
-		} else {
-			Err(send_back)
-		}
-	}
+	) -> Result<(), PendingSubscriptionOneshot> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Tries to insert a new subscription.
 	///
@@ -169,36 +169,36 @@ impl RequestManager {
 		subscription_id: SubscriptionId<'static>,
 		send_back: SubscriptionSink,
 		unsubscribe_method: UnsubscribeMethod,
-	) -> Result<(), SubscriptionSink> {
-		if let (Entry::Vacant(request), Entry::Vacant(subscription)) =
-			(self.requests.entry(sub_req_id.clone()), self.subscriptions.entry(subscription_id))
-		{
-			request.insert(Kind::Subscription((unsub_req_id, send_back, unsubscribe_method)));
-			subscription.insert(sub_req_id);
-			Ok(())
-		} else {
-			Err(send_back)
-		}
-	}
+	) -> Result<(), SubscriptionSink> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Inserts a handler for incoming notifications.
 	pub(crate) fn insert_notification_handler(
 		&mut self,
 		method: &str,
 		send_back: SubscriptionSink,
-	) -> Result<(), RegisterMethodError> {
-		if let Entry::Vacant(handle) = self.notification_handlers.entry(method.to_owned()) {
-			handle.insert(send_back);
-			Ok(())
-		} else {
-			Err(RegisterMethodError::AlreadyRegistered(method.to_owned()))
-		}
-	}
+	) -> Result<(), RegisterMethodError> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Removes a notification handler.
-	pub(crate) fn remove_notification_handler(&mut self, method: &str) -> Option<SubscriptionSink> {
-		self.notification_handlers.remove(method)
-	}
+	pub(crate) fn remove_notification_handler(&mut self, method: &str) -> Option<SubscriptionSink> { unreachable!() 
+
+}
 
 	/// Tries to complete a pending subscription.
 	///
@@ -206,49 +206,49 @@ impl RequestManager {
 	pub(crate) fn complete_pending_subscription(
 		&mut self,
 		request_id: RequestId,
-	) -> Option<(RequestId, PendingSubscriptionOneshot, UnsubscribeMethod)> {
-		match self.requests.entry(request_id) {
-			Entry::Occupied(request) if matches!(request.get(), Kind::PendingSubscription(_)) => {
-				let (_req_id, kind) = request.remove_entry();
-				if let Kind::PendingSubscription(send_back) = kind {
-					Some(send_back)
-				} else {
-					unreachable!("Pending subscription is Pending subscription checked above; qed");
-				}
-			}
-			_ => None,
-		}
-	}
+	) -> Option<(RequestId, PendingSubscriptionOneshot, UnsubscribeMethod)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Tries to complete a pending batch request.
 	///
 	/// Returns `Some` if the subscription was completed otherwise `None`.
-	pub(crate) fn complete_pending_batch(&mut self, batch: Range<u64>) -> Option<BatchState> {
-		match self.batches.entry(batch) {
-			Entry::Occupied(request) => {
-				let (_digest, state) = request.remove_entry();
-				Some(state)
-			}
-			_ => None,
-		}
-	}
+	pub(crate) fn complete_pending_batch(&mut self, batch: Range<u64>) -> Option<BatchState> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Tries to complete a pending call.
 	///
 	/// Returns `Some` if the call was completed otherwise `None`.
-	pub(crate) fn complete_pending_call(&mut self, request_id: RequestId) -> Option<PendingCallOneshot> {
-		match self.requests.entry(request_id) {
-			Entry::Occupied(request) if matches!(request.get(), Kind::PendingMethodCall(_)) => {
-				let (_req_id, kind) = request.remove_entry();
-				if let Kind::PendingMethodCall(send_back) = kind {
-					Some(send_back)
-				} else {
-					unreachable!("Pending call is Pending call checked above; qed");
-				}
-			}
-			_ => None,
-		}
-	}
+	pub(crate) fn complete_pending_call(&mut self, request_id: RequestId) -> Option<PendingCallOneshot> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes the subscription without waiting for the unsubscribe call.
 	///
@@ -257,23 +257,23 @@ impl RequestManager {
 		&mut self,
 		request_id: RequestId,
 		subscription_id: SubscriptionId<'static>,
-	) -> Option<(RequestId, SubscriptionSink, UnsubscribeMethod, SubscriptionId)> {
-		match (self.requests.entry(request_id), self.subscriptions.entry(subscription_id)) {
-			(Entry::Occupied(request), Entry::Occupied(subscription))
-				if matches!(request.get(), Kind::Subscription(_)) =>
-			{
-				// Mark the request ID as pending unsubscription.
-				let (_req_id, kind) = request.remove_entry();
-				let (sub_id, _req_id) = subscription.remove_entry();
-				if let Kind::Subscription((unsub_req_id, send_back, unsub)) = kind {
-					Some((unsub_req_id, send_back, unsub, sub_id))
-				} else {
-					unreachable!("Subscription is Subscription checked above; qed");
-				}
-			}
-			_ => None,
-		}
-	}
+	) -> Option<(RequestId, SubscriptionSink, UnsubscribeMethod, SubscriptionId)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Initiates an unsubscribe which is not completed until the unsubscribe call
 	/// has been acknowledged.
@@ -283,58 +283,58 @@ impl RequestManager {
 		&mut self,
 		request_id: RequestId,
 		subscription_id: SubscriptionId<'static>,
-	) -> Option<(RequestId, SubscriptionSink, UnsubscribeMethod, SubscriptionId)> {
-		match (self.requests.entry(request_id), self.subscriptions.entry(subscription_id)) {
-			(Entry::Occupied(mut request), Entry::Occupied(subscription))
-				if matches!(request.get(), Kind::Subscription(_)) =>
-			{
-				// Mark the request ID as "pending unsubscription" which will be resolved once the
-				// unsubscribe call has been acknowledged.
-				let kind = std::mem::replace(request.get_mut(), Kind::PendingMethodCall(None));
-				let (sub_id, _req_id) = subscription.remove_entry();
-				if let Kind::Subscription((unsub_req_id, send_back, unsub)) = kind {
-					Some((unsub_req_id, send_back, unsub, sub_id))
-				} else {
-					unreachable!("Subscription is Subscription checked above; qed");
-				}
-			}
-			_ => None,
-		}
-	}
+	) -> Option<(RequestId, SubscriptionSink, UnsubscribeMethod, SubscriptionId)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the status of a request ID
-	pub(crate) fn request_status(&mut self, id: &RequestId) -> RequestStatus {
-		self.requests.get(id).map_or(RequestStatus::Invalid, |kind| match kind {
-			Kind::PendingMethodCall(_) => RequestStatus::PendingMethodCall,
-			Kind::PendingSubscription(_) => RequestStatus::PendingSubscription,
-			Kind::Subscription(_) => RequestStatus::Subscription,
-		})
-	}
+	pub(crate) fn request_status(&mut self, id: &RequestId) -> RequestStatus { unreachable!() 
+
+
+
+
+
+}
 
 	/// Get a mutable reference to underlying `Sink` in order to send messages to the subscription.
 	///
 	/// Returns `Some` if the `request_id` was registered as a subscription otherwise `None`.
-	pub(crate) fn as_subscription_mut(&mut self, request_id: &RequestId) -> Option<&mut SubscriptionSink> {
-		if let Some(Kind::Subscription((_, sink, _))) = self.requests.get_mut(request_id) {
-			Some(sink)
-		} else {
-			None
-		}
-	}
+	pub(crate) fn as_subscription_mut(&mut self, request_id: &RequestId) -> Option<&mut SubscriptionSink> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Get a mutable reference to underlying `Sink` in order to send incoming notifications to the subscription.
 	///
 	/// Returns `Some` if the `method` was registered as a NotificationHandler otherwise `None`.
-	pub(crate) fn as_notification_handler_mut(&mut self, method: String) -> Option<&mut SubscriptionSink> {
-		self.notification_handlers.get_mut(&method)
-	}
+	pub(crate) fn as_notification_handler_mut(&mut self, method: String) -> Option<&mut SubscriptionSink> { unreachable!() 
+
+}
 
 	/// Reverse lookup to get the request ID for a subscription ID.
 	///
 	/// Returns `Some` if the subscription ID was registered as a subscription otherwise `None`.
-	pub(crate) fn get_request_id_by_subscription_id(&self, sub_id: &SubscriptionId) -> Option<RequestId> {
-		self.subscriptions.get(sub_id).map(|id| id.clone().into_owned())
-	}
+	pub(crate) fn get_request_id_by_subscription_id(&self, sub_id: &SubscriptionId) -> Option<RequestId> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

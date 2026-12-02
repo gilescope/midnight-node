@@ -285,9 +285,9 @@ impl Scalar {
 }
 
 impl Debug for Scalar {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "Scalar{{\n\tbytes: {:?},\n}}", &self.bytes)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl Eq for Scalar {}
@@ -313,9 +313,9 @@ impl Index<usize> for Scalar {
 }
 
 impl<'b> MulAssign<&'b Scalar> for Scalar {
-    fn mul_assign(&mut self, _rhs: &'b Scalar) {
-        *self = UnpackedScalar::mul(&self.unpack(), &_rhs.unpack()).pack();
-    }
+    fn mul_assign(&mut self, _rhs: &'b Scalar) { unreachable!() 
+
+}
 }
 
 define_mul_assign_variants!(LHS = Scalar, RHS = Scalar);
@@ -330,9 +330,9 @@ impl<'a, 'b> Mul<&'b Scalar> for &'a Scalar {
 define_mul_variants!(LHS = Scalar, RHS = Scalar, Output = Scalar);
 
 impl<'b> AddAssign<&'b Scalar> for Scalar {
-    fn add_assign(&mut self, _rhs: &'b Scalar) {
-        *self = *self + _rhs;
-    }
+    fn add_assign(&mut self, _rhs: &'b Scalar) { unreachable!() 
+
+}
 }
 
 define_add_assign_variants!(LHS = Scalar, RHS = Scalar);
@@ -350,9 +350,9 @@ impl<'a, 'b> Add<&'b Scalar> for &'a Scalar {
 define_add_variants!(LHS = Scalar, RHS = Scalar, Output = Scalar);
 
 impl<'b> SubAssign<&'b Scalar> for Scalar {
-    fn sub_assign(&mut self, _rhs: &'b Scalar) {
-        *self = *self - _rhs;
-    }
+    fn sub_assign(&mut self, _rhs: &'b Scalar) { unreachable!() 
+
+}
 }
 
 define_sub_assign_variants!(LHS = Scalar, RHS = Scalar);
@@ -387,14 +387,14 @@ impl Neg for Scalar {
 }
 
 impl ConditionallySelectable for Scalar {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        let mut bytes = [0u8; 32];
-        #[allow(clippy::needless_range_loop)]
-        for i in 0..32 {
-            bytes[i] = u8::conditional_select(&a.bytes[i], &b.bytes[i], choice);
-        }
-        Scalar { bytes }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -408,14 +408,14 @@ impl Serialize for Scalar {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use serde::ser::SerializeTuple;
-        let mut tup = serializer.serialize_tuple(32)?;
-        for byte in self.as_bytes().iter() {
-            tup.serialize_element(byte)?;
-        }
-        tup.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -424,37 +424,37 @@ impl<'de> Deserialize<'de> for Scalar {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct ScalarVisitor;
+    { unreachable!() 
 
-        impl<'de> Visitor<'de> for ScalarVisitor {
-            type Value = Scalar;
 
-            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-                formatter.write_str(
-                    "a sequence of 32 bytes whose little-endian interpretation is less than the \
-                    basepoint order ℓ",
-                )
-            }
 
-            fn visit_seq<A>(self, mut seq: A) -> Result<Scalar, A::Error>
-            where
-                A: serde::de::SeqAccess<'de>,
-            {
-                let mut bytes = [0u8; 32];
-                #[allow(clippy::needless_range_loop)]
-                for i in 0..32 {
-                    bytes[i] = seq
-                        .next_element()?
-                        .ok_or_else(|| serde::de::Error::invalid_length(i, &"expected 32 bytes"))?;
-                }
-                Option::from(Scalar::from_canonical_bytes(bytes))
-                    .ok_or_else(|| serde::de::Error::custom("scalar was not canonically encoded"))
-            }
-        }
 
-        deserializer.deserialize_tuple(32, ScalarVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Product<T> for Scalar
@@ -464,9 +464,9 @@ where
     fn product<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        iter.fold(Scalar::ONE, |acc, item| acc * item.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> Sum<T> for Scalar
@@ -476,41 +476,41 @@ where
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        iter.fold(Scalar::ZERO, |acc, item| acc + item.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Default for Scalar {
-    fn default() -> Scalar {
-        Scalar::ZERO
-    }
+    fn default() -> Scalar { unreachable!() 
+
+}
 }
 
 impl From<u8> for Scalar {
-    fn from(x: u8) -> Scalar {
-        let mut s_bytes = [0u8; 32];
-        s_bytes[0] = x;
-        Scalar { bytes: s_bytes }
-    }
+    fn from(x: u8) -> Scalar { unreachable!() 
+
+
+
+}
 }
 
 impl From<u16> for Scalar {
-    fn from(x: u16) -> Scalar {
-        let mut s_bytes = [0u8; 32];
-        let x_bytes = x.to_le_bytes();
-        s_bytes[0..x_bytes.len()].copy_from_slice(&x_bytes);
-        Scalar { bytes: s_bytes }
-    }
+    fn from(x: u16) -> Scalar { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<u32> for Scalar {
-    fn from(x: u32) -> Scalar {
-        let mut s_bytes = [0u8; 32];
-        let x_bytes = x.to_le_bytes();
-        s_bytes[0..x_bytes.len()].copy_from_slice(&x_bytes);
-        Scalar { bytes: s_bytes }
-    }
+    fn from(x: u32) -> Scalar { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<u64> for Scalar {
@@ -535,21 +535,21 @@ impl From<u64> for Scalar {
     ///
     /// assert!(fourtytwo == six * seven);
     /// ```
-    fn from(x: u64) -> Scalar {
-        let mut s_bytes = [0u8; 32];
-        let x_bytes = x.to_le_bytes();
-        s_bytes[0..x_bytes.len()].copy_from_slice(&x_bytes);
-        Scalar { bytes: s_bytes }
-    }
+    fn from(x: u64) -> Scalar { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<u128> for Scalar {
-    fn from(x: u128) -> Scalar {
-        let mut s_bytes = [0u8; 32];
-        let x_bytes = x.to_le_bytes();
-        s_bytes[0..x_bytes.len()].copy_from_slice(&x_bytes);
-        Scalar { bytes: s_bytes }
-    }
+    fn from(x: u128) -> Scalar { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]
@@ -625,11 +625,11 @@ impl Scalar {
     pub fn hash_from_bytes<D>(input: &[u8]) -> Scalar
     where
         D: Digest<OutputSize = U64> + Default,
-    {
-        let mut hash = D::default();
-        hash.update(input);
-        Scalar::from_hash(hash)
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "digest")]
     /// Construct a scalar from an existing `Digest` instance.
@@ -744,9 +744,9 @@ impl Scalar {
     /// let should_be_one: Scalar = &inv_X * &X;
     /// assert!(should_be_one == Scalar::ONE);
     /// ```
-    pub fn invert(&self) -> Scalar {
-        self.unpack().invert().pack()
-    }
+    pub fn invert(&self) -> Scalar { unreachable!() 
+
+}
 
     /// Given a slice of nonzero (possibly secret) `Scalar`s,
     /// compute their inverses in a batch.
@@ -785,56 +785,56 @@ impl Scalar {
     /// # }
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn batch_invert(inputs: &mut [Scalar]) -> Scalar {
-        // This code is essentially identical to the FieldElement
-        // implementation, and is documented there.  Unfortunately,
-        // it's not easy to write it generically, since here we want
-        // to use `UnpackedScalar`s internally, and `Scalar`s
-        // externally, but there's no corresponding distinction for
-        // field elements.
+    pub fn batch_invert(inputs: &mut [Scalar]) -> Scalar { unreachable!() 
 
-        let n = inputs.len();
-        let one: UnpackedScalar = Scalar::ONE.unpack().as_montgomery();
 
-        let mut scratch = vec![one; n];
 
-        // Keep an accumulator of all of the previous products
-        let mut acc = Scalar::ONE.unpack().as_montgomery();
 
-        // Pass through the input vector, recording the previous
-        // products in the scratch space
-        for (input, scratch) in inputs.iter_mut().zip(scratch.iter_mut()) {
-            *scratch = acc;
 
-            // Avoid unnecessary Montgomery multiplication in second pass by
-            // keeping inputs in Montgomery form
-            let tmp = input.unpack().as_montgomery();
-            *input = tmp.pack();
-            acc = UnpackedScalar::montgomery_mul(&acc, &tmp);
-        }
 
-        // acc is nonzero iff all inputs are nonzero
-        debug_assert!(acc.pack() != Scalar::ZERO);
 
-        // Compute the inverse of all products
-        acc = acc.montgomery_invert().from_montgomery();
 
-        // We need to return the product of all inverses later
-        let ret = acc.pack();
 
-        // Pass through the vector backwards to compute the inverses
-        // in place
-        for (input, scratch) in inputs.iter_mut().rev().zip(scratch.iter().rev()) {
-            let tmp = UnpackedScalar::montgomery_mul(&acc, &input.unpack());
-            *input = UnpackedScalar::montgomery_mul(&acc, scratch).pack();
-            acc = tmp;
-        }
 
-        #[cfg(feature = "zeroize")]
-        Zeroize::zeroize(&mut scratch);
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the bits of the scalar, in little-endian order
     pub(crate) fn bits_le(&self) -> impl DoubleEndedIterator<Item = bool> + '_ {
@@ -1203,9 +1203,9 @@ impl UnpackedScalar {
     }
 
     /// Inverts an UnpackedScalar not in Montgomery form.
-    pub fn invert(&self) -> UnpackedScalar {
-        self.as_montgomery().montgomery_invert().from_montgomery()
-    }
+    pub fn invert(&self) -> UnpackedScalar { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
@@ -1213,74 +1213,74 @@ impl Field for Scalar {
     const ZERO: Self = Self::ZERO;
     const ONE: Self = Self::ONE;
 
-    fn random(mut rng: impl RngCore) -> Self {
-        // NOTE: this is duplicated due to different `rng` bounds
-        let mut scalar_bytes = [0u8; 64];
-        rng.fill_bytes(&mut scalar_bytes);
-        Self::from_bytes_mod_order_wide(&scalar_bytes)
-    }
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-    fn square(&self) -> Self {
-        self * self
-    }
 
-    fn double(&self) -> Self {
-        self + self
-    }
 
-    fn invert(&self) -> CtOption<Self> {
-        CtOption::new(self.invert(), !self.is_zero())
-    }
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        #[allow(unused_qualifications)]
-        group::ff::helpers::sqrt_ratio_generic(num, div)
-    }
+}
 
-    fn sqrt(&self) -> CtOption<Self> {
-        #[allow(unused_qualifications)]
-        group::ff::helpers::sqrt_tonelli_shanks(
-            self,
-            [
-                0xcb02_4c63_4b9e_ba7d,
-                0x029b_df3b_d45e_f39a,
-                0x0000_0000_0000_0000,
-                0x0200_0000_0000_0000,
-            ],
-        )
-    }
+    fn square(&self) -> Self { unreachable!() 
+
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
+
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+
+}
+
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "group")]
 impl PrimeField for Scalar {
     type Repr = [u8; 32];
 
-    fn from_repr(repr: Self::Repr) -> CtOption<Self> {
-        Self::from_canonical_bytes(repr)
-    }
+    fn from_repr(repr: Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_repr_vartime(repr: Self::Repr) -> Option<Self> {
-        // Check that the high bit is not set
-        if (repr[31] >> 7) != 0u8 {
-            return None;
-        }
+}
 
-        let candidate = Scalar { bytes: repr };
+    fn from_repr_vartime(repr: Self::Repr) -> Option<Self> { unreachable!() 
 
-        if candidate == candidate.reduce() {
-            Some(candidate)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn to_repr(&self) -> Self::Repr {
         self.to_bytes()
     }
 
-    fn is_odd(&self) -> Choice {
-        Choice::from(self.as_bytes()[0] & 1)
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     const MODULUS: &'static str =
         "0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed";
@@ -1327,20 +1327,20 @@ impl PrimeField for Scalar {
 impl PrimeFieldBits for Scalar {
     type ReprBits = [u8; 32];
 
-    fn to_le_bits(&self) -> FieldBits<Self::ReprBits> {
-        self.to_repr().into()
-    }
+    fn to_le_bits(&self) -> FieldBits<Self::ReprBits> { unreachable!() 
 
-    fn char_le_bits() -> FieldBits<Self::ReprBits> {
-        constants::BASEPOINT_ORDER_PRIVATE.to_bytes().into()
-    }
+}
+
+    fn char_le_bits() -> FieldBits<Self::ReprBits> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "group")]
 impl FromUniformBytes<64> for Scalar {
-    fn from_uniform_bytes(bytes: &[u8; 64]) -> Self {
-        Scalar::from_bytes_mod_order_wide(bytes)
-    }
+    fn from_uniform_bytes(bytes: &[u8; 64]) -> Self { unreachable!() 
+
+}
 }
 
 /// Read one or more u64s stored as little endian bytes.

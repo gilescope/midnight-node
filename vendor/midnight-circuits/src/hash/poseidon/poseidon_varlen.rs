@@ -40,12 +40,12 @@ pub struct VarLenPoseidonGadget<F: PoseidonField> {
 
 impl<F: PoseidonField> VarLenPoseidonGadget<F> {
     /// Create a new variable-length Poseidon gadget from its dependencies.
-    pub fn new(poseidon_chip: &PoseidonChip<F>, native_gadget: &NG<F>) -> Self {
-        Self {
-            poseidon_chip: poseidon_chip.clone(),
-            native_gadget: native_gadget.clone(),
-        }
-    }
+    pub fn new(poseidon_chip: &PoseidonChip<F>, native_gadget: &NG<F>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 // Inherit SpongeCPU trait from PoseidonChip.

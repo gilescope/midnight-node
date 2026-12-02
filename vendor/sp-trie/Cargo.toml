@@ -76,7 +76,7 @@ version = "0.16.0"
 default-features = false
 
 [dependencies.hashbrown]
-version = "0.15.3"
+version = "0.17"
 
 [dependencies.memory-db]
 version = "0.34.0"

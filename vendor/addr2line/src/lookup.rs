@@ -82,14 +82,14 @@ impl<L: LookupContinuation> LookupResult<L> {
     /// the data that is available and may be less accurate than the
     /// the results that would be produced if the caller did properly
     /// support split DWARF.
-    pub fn skip_all_loads(mut self) -> L::Output {
-        loop {
-            self = match self {
-                LookupResult::Output(t) => return t,
-                LookupResult::Load { continuation, .. } => continuation.resume(None),
-            };
-        }
-    }
+    pub fn skip_all_loads(mut self) -> L::Output { unreachable!() 
+
+
+
+
+
+
+}
 
     pub(crate) fn map<T, F: FnOnce(L::Output) -> T>(
         self,

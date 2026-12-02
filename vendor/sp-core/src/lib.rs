@@ -136,9 +136,9 @@ impl codec::WrapperTypeDecode for Bytes {
 impl alloc::str::FromStr for Bytes {
 	type Err = bytes::FromHexError;
 
-	fn from_str(s: &str) -> Result<Self, Self::Err> {
-		bytes::from_hex(s).map(Bytes)
-	}
+	fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 /// Stores the encoded `RuntimeMetadata` for the native side as opaque type.
@@ -155,9 +155,9 @@ impl OpaqueMetadata {
 impl Deref for OpaqueMetadata {
 	type Target = Vec<u8>;
 
-	fn deref(&self) -> &Self::Target {
-		&self.0
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 /// Simple blob to hold a `PeerId` without committing to its format.
@@ -228,15 +228,15 @@ impl From<RuntimeInterfaceLogLevel> for u8 {
 }
 
 impl From<u32> for RuntimeInterfaceLogLevel {
-	fn from(val: u32) -> Self {
-		match val {
-			x if x == RuntimeInterfaceLogLevel::Warn as u32 => RuntimeInterfaceLogLevel::Warn,
-			x if x == RuntimeInterfaceLogLevel::Info as u32 => RuntimeInterfaceLogLevel::Info,
-			x if x == RuntimeInterfaceLogLevel::Debug as u32 => RuntimeInterfaceLogLevel::Debug,
-			x if x == RuntimeInterfaceLogLevel::Trace as u32 => RuntimeInterfaceLogLevel::Trace,
-			_ => RuntimeInterfaceLogLevel::Error,
-		}
-	}
+	fn from(val: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<log::Level> for RuntimeInterfaceLogLevel {

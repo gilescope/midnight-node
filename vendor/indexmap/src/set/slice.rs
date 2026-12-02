@@ -28,19 +28,19 @@ impl<T> Slice<T> {
         unsafe { &*(entries as *const [Bucket<T>] as *const Self) }
     }
 
-    pub(super) fn from_boxed(entries: Box<[Bucket<T>]>) -> Box<Self> {
-        unsafe { Box::from_raw(Box::into_raw(entries) as *mut Self) }
-    }
+    pub(super) fn from_boxed(entries: Box<[Bucket<T>]>) -> Box<Self> { unreachable!() 
 
-    fn into_boxed(self: Box<Self>) -> Box<[Bucket<T>]> {
-        unsafe { Box::from_raw(Box::into_raw(self) as *mut [Bucket<T>]) }
-    }
+}
+
+    fn into_boxed(self: Box<Self>) -> Box<[Bucket<T>]> { unreachable!() 
+
+}
 }
 
 impl<T> Slice<T> {
-    pub(crate) fn into_entries(self: Box<Self>) -> Vec<Bucket<T>> {
-        self.into_boxed().into_vec()
-    }
+    pub(crate) fn into_entries(self: Box<Self>) -> Vec<Bucket<T>> { unreachable!() 
+
+}
 
     /// Returns an empty slice.
     pub const fn new<'a>() -> &'a Self {
@@ -60,17 +60,17 @@ impl<T> Slice<T> {
     /// Get a value by index.
     ///
     /// Valid indices are `0 <= index < self.len()`.
-    pub fn get_index(&self, index: usize) -> Option<&T> {
-        self.entries.get(index).map(Bucket::key_ref)
-    }
+    pub fn get_index(&self, index: usize) -> Option<&T> { unreachable!() 
+
+}
 
     /// Returns a slice of values in the given range of indices.
     ///
     /// Valid indices are `0 <= index < self.len()`.
-    pub fn get_range<R: RangeBounds<usize>>(&self, range: R) -> Option<&Self> {
-        let range = try_simplify_range(range, self.entries.len())?;
-        self.entries.get(range).map(Self::from_slice)
-    }
+    pub fn get_range<R: RangeBounds<usize>>(&self, range: R) -> Option<&Self> { unreachable!() 
+
+
+}
 
     /// Get the first value.
     pub const fn first(&self) -> Option<&T> {
@@ -132,9 +132,9 @@ impl<T> Slice<T> {
     }
 
     /// Return an iterator over the values of the set slice.
-    pub fn iter(&self) -> Iter<'_, T> {
-        Iter::new(&self.entries)
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+}
 
     /// Search over a sorted set for a value.
     ///
@@ -147,9 +147,9 @@ impl<T> Slice<T> {
     pub fn binary_search(&self, x: &T) -> Result<usize, usize>
     where
         T: Ord,
-    {
-        self.binary_search_by(|p| p.cmp(x))
-    }
+    { unreachable!() 
+
+}
 
     /// Search over a sorted set with a comparator function.
     ///
@@ -161,9 +161,9 @@ impl<T> Slice<T> {
     pub fn binary_search_by<'a, F>(&'a self, mut f: F) -> Result<usize, usize>
     where
         F: FnMut(&'a T) -> Ordering,
-    {
-        self.entries.binary_search_by(move |a| f(&a.key))
-    }
+    { unreachable!() 
+
+}
 
     /// Search over a sorted set with an extraction function.
     ///
@@ -176,27 +176,27 @@ impl<T> Slice<T> {
     where
         F: FnMut(&'a T) -> B,
         B: Ord,
-    {
-        self.binary_search_by(|k| f(k).cmp(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if the values of this slice are sorted.
     #[inline]
     pub fn is_sorted(&self) -> bool
     where
         T: PartialOrd,
-    {
-        self.entries.is_sorted_by(|a, b| a.key <= b.key)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if this slice is sorted using the given comparator function.
     #[inline]
     pub fn is_sorted_by<'a, F>(&'a self, mut cmp: F) -> bool
     where
         F: FnMut(&'a T, &'a T) -> bool,
-    {
-        self.entries.is_sorted_by(move |a, b| cmp(&a.key, &b.key))
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if this slice is sorted using the given sort-key function.
     #[inline]
@@ -204,9 +204,9 @@ impl<T> Slice<T> {
     where
         F: FnMut(&'a T) -> K,
         K: PartialOrd,
-    {
-        self.entries.is_sorted_by_key(move |a| sort_key(&a.key))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the index of the partition point of a sorted set according to the given predicate
     /// (the index of the first element of the second partition).
@@ -218,133 +218,133 @@ impl<T> Slice<T> {
     pub fn partition_point<P>(&self, mut pred: P) -> usize
     where
         P: FnMut(&T) -> bool,
-    {
-        self.entries.partition_point(move |a| pred(&a.key))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, T> IntoIterator for &'a Slice<T> {
     type IntoIter = Iter<'a, T>;
     type Item = &'a T;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T> IntoIterator for Box<Slice<T>> {
     type IntoIter = IntoIter<T>;
     type Item = T;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter::new(self.into_entries())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T> Default for &'_ Slice<T> {
-    fn default() -> Self {
-        Slice::from_slice(&[])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Default for Box<Slice<T>> {
-    fn default() -> Self {
-        Slice::from_boxed(Box::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Clone> Clone for Box<Slice<T>> {
-    fn clone(&self) -> Self {
-        Slice::from_boxed(self.entries.to_vec().into_boxed_slice())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Copy> From<&Slice<T>> for Box<Slice<T>> {
-    fn from(slice: &Slice<T>) -> Self {
-        Slice::from_boxed(Box::from(&slice.entries))
-    }
+    fn from(slice: &Slice<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for Slice<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, U> PartialEq<Slice<U>> for Slice<T>
 where
     T: PartialEq<U>,
 {
-    fn eq(&self, other: &Slice<U>) -> bool {
-        slice_eq(&self.entries, &other.entries, |b1, b2| b1.key == b2.key)
-    }
+    fn eq(&self, other: &Slice<U>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, U> PartialEq<[U]> for Slice<T>
 where
     T: PartialEq<U>,
 {
-    fn eq(&self, other: &[U]) -> bool {
-        slice_eq(&self.entries, other, |b, o| b.key == *o)
-    }
+    fn eq(&self, other: &[U]) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, U> PartialEq<Slice<U>> for [T]
 where
     T: PartialEq<U>,
 {
-    fn eq(&self, other: &Slice<U>) -> bool {
-        slice_eq(self, &other.entries, |o, b| *o == b.key)
-    }
+    fn eq(&self, other: &Slice<U>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, U, const N: usize> PartialEq<[U; N]> for Slice<T>
 where
     T: PartialEq<U>,
 {
-    fn eq(&self, other: &[U; N]) -> bool {
-        <Self as PartialEq<[U]>>::eq(self, other)
-    }
+    fn eq(&self, other: &[U; N]) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize, U> PartialEq<Slice<U>> for [T; N]
 where
     T: PartialEq<U>,
 {
-    fn eq(&self, other: &Slice<U>) -> bool {
-        <[T] as PartialEq<Slice<U>>>::eq(self, other)
-    }
+    fn eq(&self, other: &Slice<U>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Eq> Eq for Slice<T> {}
 
 impl<T: PartialOrd> PartialOrd for Slice<T> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.iter().partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord> Ord for Slice<T> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.iter().cmp(other)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T: Hash> Hash for Slice<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.len().hash(state);
-        for value in self {
-            value.hash(state);
-        }
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Index<usize> for Slice<T> {
     type Output = T;
 
-    fn index(&self, index: usize) -> &Self::Output {
-        &self.entries[index].key
-    }
+    fn index(&self, index: usize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 // We can't have `impl<I: RangeBounds<usize>> Index<I>` because that conflicts with `Index<usize>`.

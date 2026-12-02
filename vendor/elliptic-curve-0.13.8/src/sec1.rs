@@ -81,16 +81,16 @@ where
     fn validate_public_key(
         secret_key: &SecretKey<Self>,
         public_key: &EncodedPoint<Self>,
-    ) -> Result<()> {
-        // Provide a default "always succeeds" implementation.
-        // This is the intended default for curve implementations which
-        // do not provide an arithmetic implementation, since they have no
-        // way to verify this.
-        //
-        // Implementations with an arithmetic impl will receive a blanket impl
-        // of this trait.
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arithmetic")]
@@ -100,15 +100,15 @@ where
     AffinePoint<C>: FromEncodedPoint<C> + ToEncodedPoint<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn validate_public_key(secret_key: &SecretKey<C>, public_key: &EncodedPoint<C>) -> Result<()> {
-        let pk = secret_key
-            .public_key()
-            .to_encoded_point(public_key.is_compressed());
+    fn validate_public_key(secret_key: &SecretKey<C>, public_key: &EncodedPoint<C>) -> Result<()> { unreachable!() 
 
-        if public_key == &pk {
-            Ok(())
-        } else {
-            Err(Error)
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }

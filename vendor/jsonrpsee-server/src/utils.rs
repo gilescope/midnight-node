@@ -43,9 +43,9 @@ pub(crate) struct TowerToHyperService<S> {
 }
 
 impl<S> TowerToHyperService<S> {
-	pub(crate) fn new(service: S) -> Self {
-		Self { service }
-	}
+	pub(crate) fn new(service: S) -> Self { unreachable!() 
+
+}
 }
 
 impl<S> hyper::service::Service<HttpRequest<hyper::body::Incoming>> for TowerToHyperService<S>
@@ -56,10 +56,10 @@ where
 	type Error = S::Error;
 	type Future = TowerToHyperServiceFuture<S, HttpRequest>;
 
-	fn call(&self, req: HttpRequest<hyper::body::Incoming>) -> Self::Future {
-		let req = req.map(HttpBody::new);
-		TowerToHyperServiceFuture { future: self.service.clone().oneshot(req) }
-	}
+	fn call(&self, req: HttpRequest<hyper::body::Incoming>) -> Self::Future { unreachable!() 
+
+
+}
 }
 
 #[pin_project]
@@ -78,9 +78,9 @@ where
 	type Output = Result<S::Response, S::Error>;
 
 	#[inline]
-	fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-		self.project().future.poll(cx)
-	}
+	fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 /// Serve a service over a TCP connection without graceful shutdown.

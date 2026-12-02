@@ -143,11 +143,11 @@ impl<F: PoseidonField> HashInstructions<F, AssignedNative<F>, AssignedNative<F>>
         &self,
         layouter: &mut impl Layouter<F>,
         inputs: &[AssignedNative<F>],
-    ) -> Result<AssignedNative<F>, Error> {
-        let mut state = self.init(layouter, Some(inputs.len()))?;
-        self.absorb(layouter, &mut state, inputs)?;
-        self.squeeze(layouter, &mut state)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+}
 }
 
 // Inherit HashCPU trait from PoseidonChip.

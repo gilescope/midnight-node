@@ -27,9 +27,9 @@ impl<'a> AsDisplay<'a> for Path {
     type Target = path::Display<'a>;
 
     #[inline]
-    fn as_display(&'a self) -> Self::Target {
-        self.display()
-    }
+    fn as_display(&'a self) -> Self::Target { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -37,9 +37,9 @@ impl<'a> AsDisplay<'a> for PathBuf {
     type Target = path::Display<'a>;
 
     #[inline]
-    fn as_display(&'a self) -> Self::Target {
-        self.display()
-    }
+    fn as_display(&'a self) -> Self::Target { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -67,15 +67,15 @@ mod placeholder {
         type Target = Self;
 
         #[inline]
-        fn as_display(&'a self) -> Self::Target {
-            Placeholder
-        }
+        fn as_display(&'a self) -> Self::Target { unreachable!() 
+
+}
     }
 
     impl Display for Placeholder {
-        fn fmt(&self, _formatter: &mut fmt::Formatter) -> fmt::Result {
-            unreachable!()
-        }
+        fn fmt(&self, _formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl Sealed for Placeholder {}

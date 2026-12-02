@@ -66,21 +66,21 @@ impl Request {
 
     /// Get the url.
     #[inline]
-    pub fn url(&self) -> &Url {
-        &self.url
-    }
+    pub fn url(&self) -> &Url { unreachable!() 
+
+}
 
     /// Get a mutable reference to the url.
     #[inline]
-    pub fn url_mut(&mut self) -> &mut Url {
-        &mut self.url
-    }
+    pub fn url_mut(&mut self) -> &mut Url { unreachable!() 
+
+}
 
     /// Get the headers.
     #[inline]
-    pub fn headers(&self) -> &HeaderMap {
-        &self.headers
-    }
+    pub fn headers(&self) -> &HeaderMap { unreachable!() 
+
+}
 
     /// Get a mutable reference to the headers.
     #[inline]
@@ -114,9 +114,9 @@ impl Request {
 
     /// Get the timeout.
     #[inline]
-    pub fn timeout(&self) -> Option<&Duration> {
-        RequestConfig::<TotalTimeout>::get(&self.extensions)
-    }
+    pub fn timeout(&self) -> Option<&Duration> { unreachable!() 
+
+}
 
     /// Get a mutable reference to the timeout.
     #[inline]
@@ -444,25 +444,25 @@ impl RequestBuilder {
     /// fail, or if `T` contains a map with non-string keys.
     #[cfg(feature = "json")]
     #[cfg_attr(docsrs, doc(cfg(feature = "json")))]
-    pub fn json<T: Serialize + ?Sized>(mut self, json: &T) -> RequestBuilder {
-        let mut error = None;
-        if let Ok(ref mut req) = self.request {
-            match serde_json::to_vec(json) {
-                Ok(body) => {
-                    if !req.headers().contains_key(CONTENT_TYPE) {
-                        req.headers_mut()
-                            .insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
-                    }
-                    *req.body_mut() = Some(body.into());
-                }
-                Err(err) => error = Some(crate::error::builder(err)),
-            }
-        }
-        if let Some(err) = error {
-            self.request = Err(err);
-        }
-        self
-    }
+    pub fn json<T: Serialize + ?Sized>(mut self, json: &T) -> RequestBuilder { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // This was a shell only meant to help with rendered documentation.
     // However, docs.rs can now show the docs for the wasm platforms, so this

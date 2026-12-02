@@ -51,7 +51,7 @@ where
     S: Sink<Item> + FusedStream,
     S::Error: Into<E>,
 {
-    fn is_terminated(&self) -> bool {
-        self.sink.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }

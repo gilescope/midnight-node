@@ -64,12 +64,12 @@ type WnafBase = wnaf::WnafBase<ProjectivePoint, WnafWindowSize>;
 type WnafScalar = wnaf::WnafScalar<Scalar, WnafWindowSize>;
 
 impl<const N: usize> LinearCombination<[(ProjectivePoint, Scalar); N]> for ProjectivePoint {
-    fn lincomb(points_and_scalars: &[(ProjectivePoint, Scalar); N]) -> Self {
-        let mut tables = [(LookupTable::default(), LookupTable::default()); N];
-        let mut digits: [(Radix16Decomposition<U33>, Radix16Decomposition<U33>); N] =
-            array::from_fn(|_| Default::default());
-        lincomb(points_and_scalars, &mut tables, &mut digits)
-    }
+    fn lincomb(points_and_scalars: &[(ProjectivePoint, Scalar); N]) -> Self { unreachable!() 
+
+
+
+
+}
 
     fn lincomb_vartime(points_and_scalars: &[(ProjectivePoint, Scalar); N]) -> Self { unreachable!() 
 
@@ -113,53 +113,53 @@ fn lincomb(
     xks: &[(ProjectivePoint, Scalar)],
     tables: &mut [(LookupTable, LookupTable)],
     digits: &mut [(Radix16Decomposition<U33>, Radix16Decomposition<U33>)],
-) -> ProjectivePoint {
-    xks.iter().enumerate().for_each(|(i, (x, k))| {
-        let (r1, r2) = glv::decompose_scalar(k);
-        let x_beta = x.endomorphism();
-        let (r1_sign, r2_sign) = (r1.is_high(), r2.is_high());
+) -> ProjectivePoint { unreachable!() 
 
-        let (r1_c, r2_c) = (
-            Scalar::conditional_select(&r1, &-r1, r1_sign),
-            Scalar::conditional_select(&r2, &-r2, r2_sign),
-        );
 
-        tables[i] = (
-            LookupTable::new(ProjectivePoint::conditional_select(x, &-*x, r1_sign)),
-            LookupTable::new(ProjectivePoint::conditional_select(
-                &x_beta, &-x_beta, r2_sign,
-            )),
-        );
 
-        digits[i] = (
-            Radix16Decomposition::<U33>::new(&r1_c),
-            Radix16Decomposition::<U33>::new(&r2_c),
-        );
-    });
 
-    let mut acc = ProjectivePoint::IDENTITY;
-    for component in 0..xks.len() {
-        let (digit1, digit2) = &digits[component];
-        let (table1, table2) = tables[component];
 
-        acc += &table1.select(digit1[32]);
-        acc += &table2.select(digit2[32]);
-    }
 
-    for i in (0..32).rev() {
-        for _j in 0..4 {
-            acc.double_in_place();
-        }
 
-        for component in 0..xks.len() {
-            let (digit1, digit2) = &digits[component];
-            let (table1, table2) = tables[component];
 
-            acc += &table1.select(digit1[i]);
-            acc += &table2.select(digit2[i]);
-        }
-    }
-    acc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Linear combination / multiscalar multiplication using inputs decomposed for the GLV endomorphism
@@ -177,30 +177,30 @@ fn lincomb_vartime_glv_wnaf(
 impl ProjectivePoint {
     /// Calculates `k * G`, where `G` is the generator.
     #[must_use]
-    pub fn mul_by_generator(k: &Scalar) -> ProjectivePoint {
-        #[cfg(feature = "precomputed-tables")]
-        {
-            let digits = Radix16Decomposition::<U65>::new(k);
-            let table = *BASEPOINT_TABLE;
-            let mut acc = table[32].select(digits[64]);
-            let mut acc2 = ProjectivePoint::IDENTITY;
-            for i in (0..32).rev() {
-                acc2 += &table[i].select(digits[i * 2 + 1]);
-                acc += &table[i].select(digits[i * 2]);
-            }
-            // This is the price of halving the precomputed table size (from 60kb to 30kb)
-            // The performance hit is minor, about 3%.
-            for _ in 0..4 {
-                acc2.double_in_place();
-            }
-            acc + acc2
-        }
+    pub fn mul_by_generator(k: &Scalar) -> ProjectivePoint { unreachable!() 
 
-        #[cfg(not(feature = "precomputed-tables"))]
-        {
-            ProjectivePoint::GENERATOR * k
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Calculates `k * G` in variable-time, where `G` is the generator.
     #[must_use]
@@ -233,8 +233,8 @@ impl ProjectivePoint {
 }
 
 #[inline]
-fn mul(x: &ProjectivePoint, k: &Scalar) -> ProjectivePoint {
-    ProjectivePoint::lincomb(&[(*x, *k)])
+fn mul(x: &ProjectivePoint, k: &Scalar) -> ProjectivePoint { unreachable!() 
+
 }
 
 /// Variable-time `k * self` using width-5 wNAF + GLV endomorphism.
@@ -268,9 +268,9 @@ impl Mul<&Scalar> for ProjectivePoint {
     type Output = ProjectivePoint;
 
     #[inline]
-    fn mul(self, other: &Scalar) -> ProjectivePoint {
-        mul(&self, other)
-    }
+    fn mul(self, other: &Scalar) -> ProjectivePoint { unreachable!() 
+
+}
 }
 
 impl MulVartime<Scalar> for ProjectivePoint {

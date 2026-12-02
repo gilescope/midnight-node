@@ -86,10 +86,10 @@ pub(crate) fn partial_round_cpu_for_circuits<F: PoseidonField>(
     pre_computed: &PreComputedRoundCircuit<F>,
     round_batch_index: usize,
     state: &mut [F], // Length `WIDTH`.
-) -> [F; NB_SKIPS_CIRCUIT] {
-    pre_computed
-        .partial_round_id
-        .eval::<NB_SKIPS_CIRCUIT>(&pre_computed.round_constants[round_batch_index], state)
+) -> [F; NB_SKIPS_CIRCUIT] { unreachable!() 
+
+
+
 }
 
 // Alternative partial round version, without any skips.

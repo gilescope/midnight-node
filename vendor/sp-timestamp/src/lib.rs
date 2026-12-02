@@ -53,9 +53,9 @@ impl Timestamp {
 	}
 
 	/// Checked subtraction that returns `None` on an underflow.
-	pub fn checked_sub(self, other: Self) -> Option<Self> {
-		self.0.checked_sub(other.0).map(Self)
-	}
+	pub fn checked_sub(self, other: Self) -> Option<Self> { unreachable!() 
+
+}
 
 	/// The current timestamp using the system time.
 	#[cfg(feature = "std")]
@@ -88,21 +88,21 @@ impl core::ops::Add for Timestamp {
 impl core::ops::Add<u64> for Timestamp {
 	type Output = Self;
 
-	fn add(self, other: u64) -> Self {
-		Self(self.0 + other)
-	}
+	fn add(self, other: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Into<u64> + Copy> core::cmp::PartialEq<T> for Timestamp {
-	fn eq(&self, eq: &T) -> bool {
-		self.0 == (*eq).into()
-	}
+	fn eq(&self, eq: &T) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Into<u64> + Copy> core::cmp::PartialOrd<T> for Timestamp {
-	fn partial_cmp(&self, other: &T) -> Option<core::cmp::Ordering> {
-		self.0.partial_cmp(&(*other).into())
-	}
+	fn partial_cmp(&self, other: &T) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -119,9 +119,9 @@ impl From<u64> for Timestamp {
 }
 
 impl From<Timestamp> for u64 {
-	fn from(timestamp: Timestamp) -> u64 {
-		timestamp.0
-	}
+	fn from(timestamp: Timestamp) -> u64 { unreachable!() 
+
+}
 }
 
 impl From<Duration> for Timestamp {
@@ -173,9 +173,9 @@ pub trait TimestampInherentData {
 }
 
 impl TimestampInherentData for InherentData {
-	fn timestamp_inherent_data(&self) -> Result<Option<InherentType>, sp_inherents::Error> {
-		self.get_data(&INHERENT_IDENTIFIER)
-	}
+	fn timestamp_inherent_data(&self) -> Result<Option<InherentType>, sp_inherents::Error> { unreachable!() 
+
+}
 }
 
 /// Provide duration since unix epoch in millisecond for timestamp inherent.
@@ -207,15 +207,15 @@ impl InherentDataProvider {
 	/// The maximum drift is used when checking the inherents of a runtime. If the current timestamp
 	/// plus the maximum drift is smaller than the timestamp in the block, the block will be
 	/// rejected as being too far in the future.
-	pub fn with_max_drift(mut self, max_drift: std::time::Duration) -> Self {
-		self.max_drift = max_drift.into();
-		self
-	}
+	pub fn with_max_drift(mut self, max_drift: std::time::Duration) -> Self { unreachable!() 
+
+
+}
 
 	/// Returns the timestamp of this inherent data provider.
-	pub fn timestamp(&self) -> InherentType {
-		self.timestamp
-	}
+	pub fn timestamp(&self) -> InherentType { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

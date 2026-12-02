@@ -22,9 +22,9 @@ pub struct TryReserveError {
 
 impl TryReserveError {
     /// Details about the allocation that caused the error
-    pub fn kind(&self) -> TryReserveErrorKind {
-        self.kind.clone()
-    }
+    pub fn kind(&self) -> TryReserveErrorKind { unreachable!() 
+
+}
 }
 
 /// Details of the allocation that caused a `TryReserveError`
@@ -65,18 +65,18 @@ impl fmt::Display for TryReserveError {
     fn fmt(
         &self,
         fmt: &mut core::fmt::Formatter<'_>,
-    ) -> core::result::Result<(), core::fmt::Error> {
-        fmt.write_str("memory allocation failed")?;
-        let reason = match self.kind {
-            TryReserveErrorKind::CapacityOverflow => {
-                " because the computed capacity exceeded the collection's maximum"
-            }
-            TryReserveErrorKind::AllocError { .. } => {
-                " because the memory allocator returned an error"
-            }
-        };
-        fmt.write_str(reason)
-    }
+    ) -> core::result::Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -637,6 +637,6 @@ fn alloc_guard(alloc_size: usize) -> Result<(), TryReserveError> {
 // ensure that the code generation related to these panics is minimal as there's
 // only one location which panics rather than a bunch throughout the module.
 #[cfg(not(no_global_oom_handling))]
-fn capacity_overflow() -> ! {
-    panic!("capacity overflow");
+fn capacity_overflow() -> ! { unreachable!() 
+
 }

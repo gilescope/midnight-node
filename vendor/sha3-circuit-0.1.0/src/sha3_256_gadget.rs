@@ -212,12 +212,12 @@ where
     KeccakF: Keccackf1600Instructions<F>,
 {
     /// Generates a new chip from the packed chip.
-    pub fn new(chip: KeccakF) -> Self {
-        Self {
-            chip,
-            phantom: PhantomData,
-        }
-    }
+    pub fn new(chip: KeccakF) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Digests the `hash_input` in circuit and returns the assigned output.
     pub fn digest(
@@ -262,12 +262,12 @@ where
     KeccakF: Keccackf1600Instructions<F>,
 {
     /// Generates a new chip from the packed chip.
-    pub fn new(chip: KeccakF) -> Self {
-        Self {
-            chip,
-            phantom: PhantomData,
-        }
-    }
+    pub fn new(chip: KeccakF) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Digests the `hash_input` in circuit. Takes the input in unassigned form,
     /// and returns both the assigned input and the assigned output (digest).
@@ -285,7 +285,7 @@ where
 // they share the same tables.
 impl<F: PrimeField> Keccak256<F, PackedChip<F>> {
     /// Loads the tables of the underlying packed chip.
-    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        self.chip.load_table(layouter)
-    }
+    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+}
 }

@@ -46,19 +46,19 @@ pub struct Context {
 
 impl Context {
 	/// Returns index in a global index space of a stack_height global variable.
-	fn stack_height_global_idx(&self) -> u32 {
-		self.stack_height_global_idx
-	}
+	fn stack_height_global_idx(&self) -> u32 { unreachable!() 
+
+}
 
 	/// Returns `stack_cost` for `func_idx`.
-	fn stack_cost(&self, func_idx: u32) -> Option<u32> {
-		self.func_stack_costs.get(func_idx as usize).cloned()
-	}
+	fn stack_cost(&self, func_idx: u32) -> Option<u32> { unreachable!() 
+
+}
 
 	/// Returns stack limit specified by the rules.
-	fn stack_limit(&self) -> u32 {
-		self.stack_limit
-	}
+	fn stack_limit(&self) -> u32 { unreachable!() 
+
+}
 }
 
 /// Inject the instumentation that makes stack overflows deterministic, by introducing
@@ -114,106 +114,106 @@ impl Context {
 pub fn inject(
 	mut module: elements::Module,
 	stack_limit: u32,
-) -> Result<elements::Module, &'static str> {
-	let mut ctx = Context {
-		stack_height_global_idx: generate_stack_height_global(&mut module),
-		func_stack_costs: compute_stack_costs(&module)?,
-		stack_limit,
-	};
+) -> Result<elements::Module, &'static str> { unreachable!() 
 
-	instrument_functions(&mut ctx, &mut module)?;
-	let module = thunk::generate_thunks(&mut ctx, module)?;
 
-	Ok(module)
+
+
+
+
+
+
+
+
 }
 
 /// Generate a new global that will be used for tracking current stack height.
-fn generate_stack_height_global(module: &mut elements::Module) -> u32 {
-	let global_entry = builder::global()
-		.value_type()
-		.i32()
-		.mutable()
-		.init_expr(Instruction::I32Const(0))
-		.build();
+fn generate_stack_height_global(module: &mut elements::Module) -> u32 { unreachable!() 
 
-	// Try to find an existing global section.
-	for section in module.sections_mut() {
-		if let elements::Section::Global(gs) = section {
-			gs.entries_mut().push(global_entry);
-			return (gs.entries().len() as u32) - 1
-		}
-	}
 
-	// Existing section not found, create one!
-	module
-		.sections_mut()
-		.push(elements::Section::Global(elements::GlobalSection::with_entries(vec![global_entry])));
-	0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Calculate stack costs for all functions.
 ///
 /// Returns a vector with a stack cost for each function, including imports.
-fn compute_stack_costs(module: &elements::Module) -> Result<Vec<u32>, &'static str> {
-	let func_imports = module.import_count(elements::ImportCountType::Function);
+fn compute_stack_costs(module: &elements::Module) -> Result<Vec<u32>, &'static str> { unreachable!() 
 
-	// TODO: optimize!
-	(0..module.functions_space())
-		.map(|func_idx| {
-			if func_idx < func_imports {
-				// We can't calculate stack_cost of the import functions.
-				Ok(0)
-			} else {
-				compute_stack_cost(func_idx as u32, module)
-			}
-		})
-		.collect()
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Stack cost of the given *defined* function is the sum of it's locals count (that is,
 /// number of arguments plus number of local variables) and the maximal stack
 /// height.
-fn compute_stack_cost(func_idx: u32, module: &elements::Module) -> Result<u32, &'static str> {
-	// To calculate the cost of a function we need to convert index from
-	// function index space to defined function spaces.
-	let func_imports = module.import_count(elements::ImportCountType::Function) as u32;
-	let defined_func_idx = func_idx
-		.checked_sub(func_imports)
-		.ok_or("This should be a index of a defined function")?;
+fn compute_stack_cost(func_idx: u32, module: &elements::Module) -> Result<u32, &'static str> { unreachable!() 
 
-	let code_section =
-		module.code_section().ok_or("Due to validation code section should exists")?;
-	let body = &code_section
-		.bodies()
-		.get(defined_func_idx as usize)
-		.ok_or("Function body is out of bounds")?;
 
-	let mut locals_count: u32 = 0;
-	for local_group in body.locals() {
-		locals_count =
-			locals_count.checked_add(local_group.count()).ok_or("Overflow in local count")?;
-	}
 
-	let max_stack_height = max_height::compute(defined_func_idx, module)?;
 
-	locals_count
-		.checked_add(max_stack_height)
-		.ok_or("Overflow in adding locals_count and max_stack_height")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn instrument_functions(
 	ctx: &mut Context,
 	module: &mut elements::Module,
-) -> Result<(), &'static str> {
-	for section in module.sections_mut() {
-		if let elements::Section::Code(code_section) = section {
-			for func_body in code_section.bodies_mut() {
-				let opcodes = func_body.code_mut();
-				instrument_function(ctx, opcodes)?;
-			}
-		}
-	}
-	Ok(())
+) -> Result<(), &'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// This function searches `call` instructions and wrap each call
@@ -242,107 +242,107 @@ fn instrument_functions(
 ///
 /// drop
 /// ```
-fn instrument_function(ctx: &mut Context, func: &mut Instructions) -> Result<(), &'static str> {
-	use Instruction::*;
+fn instrument_function(ctx: &mut Context, func: &mut Instructions) -> Result<(), &'static str> { unreachable!() 
 
-	struct InstrumentCall {
-		offset: usize,
-		callee: u32,
-		cost: u32,
-	}
 
-	let calls: Vec<_> = func
-		.elements()
-		.iter()
-		.enumerate()
-		.filter_map(|(offset, instruction)| {
-			if let Call(callee) = instruction {
-				ctx.stack_cost(*callee).and_then(|cost| {
-					if cost > 0 {
-						Some(InstrumentCall { callee: *callee, offset, cost })
-					} else {
-						None
-					}
-				})
-			} else {
-				None
-			}
-		})
-		.collect();
 
-	// The `instrumented_call!` contains the call itself. This is why we need to subtract one.
-	let len = func.elements().len() + calls.len() * (instrument_call!(0, 0, 0, 0).len() - 1);
-	let original_instrs = mem::replace(func.elements_mut(), Vec::with_capacity(len));
-	let new_instrs = func.elements_mut();
 
-	let mut calls = calls.into_iter().peekable();
-	for (original_pos, instr) in original_instrs.into_iter().enumerate() {
-		// whether there is some call instruction at this position that needs to be instrumented
-		let did_instrument = if let Some(call) = calls.peek() {
-			if call.offset == original_pos {
-				let new_seq = instrument_call!(
-					call.callee,
-					call.cost as i32,
-					ctx.stack_height_global_idx(),
-					ctx.stack_limit()
-				);
-				new_instrs.extend_from_slice(&new_seq);
-				true
-			} else {
-				false
-			}
-		} else {
-			false
-		};
 
-		if did_instrument {
-			calls.next();
-		} else {
-			new_instrs.push(instr);
-		}
-	}
 
-	if calls.next().is_some() {
-		return Err("Not all calls were used")
-	}
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn resolve_func_type(
 	func_idx: u32,
 	module: &elements::Module,
-) -> Result<&elements::FunctionType, &'static str> {
-	let types = module.type_section().map(|ts| ts.types()).unwrap_or(&[]);
-	let functions = module.function_section().map(|fs| fs.entries()).unwrap_or(&[]);
+) -> Result<&elements::FunctionType, &'static str> { unreachable!() 
 
-	let func_imports = module.import_count(elements::ImportCountType::Function);
-	let sig_idx = if func_idx < func_imports as u32 {
-		module
-			.import_section()
-			.expect("function import count is not zero; import section must exists; qed")
-			.entries()
-			.iter()
-			.filter_map(|entry| match entry.external() {
-				elements::External::Function(idx) => Some(*idx),
-				_ => None,
-			})
-			.nth(func_idx as usize)
-			.expect(
-				"func_idx is less than function imports count;
-				nth function import must be `Some`;
-				qed",
-			)
-	} else {
-		functions
-			.get(func_idx as usize - func_imports)
-			.ok_or("Function at the specified index is not defined")?
-			.type_ref()
-	};
-	let Type::Function(ty) = types
-		.get(sig_idx as usize)
-		.ok_or("The signature as specified by a function isn't defined")?;
-	Ok(ty)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

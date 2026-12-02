@@ -68,12 +68,12 @@ pub(super) unsafe fn ret_infallible(raw: c::c_int) {
 }
 
 #[inline]
-pub(super) fn ret_c_int(raw: c::c_int) -> io::Result<c::c_int> {
-    if raw == -1 {
-        Err(io::Errno::last_os_error())
-    } else {
-        Ok(raw)
-    }
+pub(super) fn ret_c_int(raw: c::c_int) -> io::Result<c::c_int> { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(any(

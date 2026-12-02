@@ -303,10 +303,10 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
         cache
     }
 
-    
+    /// Whether this LRU cache is unbounded.
+    fn is_unbounded(&self) -> bool { unreachable!() 
 
-
-
+}
 
     /// Puts a key-value pair into cache. If the key already exists in the cache, then it updates
     /// the key's value and returns the old value. Otherwise, `None` is returned.
@@ -483,18 +483,18 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    { unreachable!() 
+    {
+        if let Some(node) = self.map.get_mut(KeyWrapper::from_ref(k)) {
+            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
 
+            self.detach(node_ptr);
+            self.attach(node_ptr);
 
-
-
-
-
-
-
-
-
-}
+            Some(unsafe { &mut *(*node_ptr).val.as_mut_ptr() })
+        } else {
+            None
+        }
+    }
 
     /// Returns a key-value references pair of the key in the cache or `None` if it is not
     /// present in the cache. Moves the key to the head of the LRU list if it exists.
@@ -1279,29 +1279,29 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    { unreachable!() 
+    {
+        match self.map.remove(KeyWrapper::from_ref(k)) {
+            None => None,
+            Some(old_node) => {
+                let node_ptr: *mut LruEntry<K, V> = old_node.as_ptr();
 
+                // Detach the node from the linked list *before* freeing it and
+                // dropping the key. `ptr::drop_in_place` below runs the key's
+                // `Drop`, which may panic; if it does, unwinding must not leave
+                // dangling `prev`/`next` pointers in the list. Detaching first
+                // keeps the list consistent regardless of whether `Drop` panics.
+                self.detach(node_ptr);
 
+                let mut old_node = unsafe { *Box::from_raw(node_ptr) };
+                unsafe {
+                    ptr::drop_in_place(old_node.key.as_mut_ptr());
+                }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+                let LruEntry { key: _, val, .. } = old_node;
+                unsafe { Some(val.assume_init()) }
+            }
+        }
+    }
 
     /// Removes and returns the key and the value corresponding to the key from the cache or
     /// `None` if it does not exist.
@@ -1701,7 +1701,7 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
 
 }
 
-    
+    fn remove_first(&mut self) -> Option<Box<LruEntry<K, V>>> { unreachable!() 
 
 
 
@@ -1715,7 +1715,7 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
 
 
 
-
+}
 
     fn remove_last(&mut self) -> Option<Box<LruEntry<K, V>>> {
         let prev;
@@ -1751,14 +1751,14 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     }
 
     // Attaches `node` before the sigil `self.tail` node.
-    
+    fn attach_last(&mut self, node: *mut LruEntry<K, V>) { unreachable!() 
 
 
 
 
 
 
-
+}
 }
 
 impl<K, V, S> Drop for LruCache<K, V, S> {

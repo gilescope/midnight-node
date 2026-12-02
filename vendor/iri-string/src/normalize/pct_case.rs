@@ -9,14 +9,14 @@ use crate::parser::str::{find_split_hole, take_first_char};
 use crate::parser::trusted::take_xdigits2;
 use crate::spec::Spec;
 
+/// Returns true if the given string is percent-encoding normalized and case
+/// normalized.
+///
+/// Note that normalization of ASCII-only host requires additional case
+/// normalization, so checking by this function is not sufficient for that case.
+pub(crate) fn is_pct_case_normalized<S: Spec>(s: &str) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
+}
 
 /// Returns a character for the slice.
 ///

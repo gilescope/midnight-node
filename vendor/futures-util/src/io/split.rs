@@ -33,36 +33,36 @@ pub(super) fn split<T: AsyncRead + AsyncWrite>(t: T) -> (ReadHalf<T>, WriteHalf<
 
 impl<T> ReadHalf<T> {
     /// Checks if this `ReadHalf` and some `WriteHalf` were split from the same stream.
-    pub fn is_pair_of(&self, other: &WriteHalf<T>) -> bool {
-        self.handle.is_pair_of(&other.handle)
-    }
+    pub fn is_pair_of(&self, other: &WriteHalf<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Unpin> ReadHalf<T> {
     /// Attempts to put the two "halves" of a split `AsyncRead + AsyncWrite` back
     /// together. Succeeds only if the `ReadHalf<T>` and `WriteHalf<T>` are
     /// a matching pair originating from the same call to `AsyncReadExt::split`.
-    pub fn reunite(self, other: WriteHalf<T>) -> Result<T, ReuniteError<T>> {
-        self.handle
-            .reunite(other.handle)
-            .map_err(|err| ReuniteError(Self { handle: err.0 }, WriteHalf { handle: err.1 }))
-    }
+    pub fn reunite(self, other: WriteHalf<T>) -> Result<T, ReuniteError<T>> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> WriteHalf<T> {
     /// Checks if this `WriteHalf` and some `ReadHalf` were split from the same stream.
-    pub fn is_pair_of(&self, other: &ReadHalf<T>) -> bool {
-        self.handle.is_pair_of(&other.handle)
-    }
+    pub fn is_pair_of(&self, other: &ReadHalf<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Unpin> WriteHalf<T> {
     /// Attempts to put the two "halves" of a split `AsyncRead + AsyncWrite` back
     /// together. Succeeds only if the `ReadHalf<T>` and `WriteHalf<T>` are
     /// a matching pair originating from the same call to `AsyncReadExt::split`.
-    pub fn reunite(self, other: ReadHalf<T>) -> Result<T, ReuniteError<T>> {
-        other.reunite(self)
-    }
+    pub fn reunite(self, other: ReadHalf<T>) -> Result<T, ReuniteError<T>> { unreachable!() 
+
+}
 }
 
 impl<R: AsyncRead> AsyncRead for ReadHalf<R> {
@@ -78,9 +78,9 @@ impl<R: AsyncRead> AsyncRead for ReadHalf<R> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &mut [IoSliceMut<'_>],
-    ) -> Poll<io::Result<usize>> {
-        lock_and_then(&self.handle, cx, |l, cx| l.poll_read_vectored(cx, bufs))
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 }
 
 impl<W: AsyncWrite> AsyncWrite for WriteHalf<W> {
@@ -96,9 +96,9 @@ impl<W: AsyncWrite> AsyncWrite for WriteHalf<W> {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        lock_and_then(&self.handle, cx, |l, cx| l.poll_write_vectored(cx, bufs))
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+}
 
     fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
         lock_and_then(&self.handle, cx, |l, cx| l.poll_flush(cx))
@@ -114,15 +114,15 @@ impl<W: AsyncWrite> AsyncWrite for WriteHalf<W> {
 pub struct ReuniteError<T>(pub ReadHalf<T>, pub WriteHalf<T>);
 
 impl<T> fmt::Debug for ReuniteError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("ReuniteError").field(&"...").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for ReuniteError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "tried to reunite a ReadHalf and WriteHalf that don't form a pair")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

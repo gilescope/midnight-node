@@ -4,12 +4,12 @@ use crate::mem::{CompressError, DecompressError, FlushCompress, FlushDecompress,
 use crate::Compression;
 use std::mem::MaybeUninit;
 
-fn initialize_buffer(output: &mut [MaybeUninit<u8>]) -> &mut [u8] {
-    // SAFETY: Here we zero-initialize the output and cast it to [u8]
-    unsafe {
-        output.as_mut_ptr().write_bytes(0, output.len());
-        &mut *(output as *mut [MaybeUninit<u8>] as *mut [u8])
-    }
+fn initialize_buffer(output: &mut [MaybeUninit<u8>]) -> &mut [u8] { unreachable!() 
+
+
+
+
+
 }
 
 /// Traits specifying the interface of the backends.
@@ -53,9 +53,9 @@ pub trait DeflateBackend: Backend {
         input: &[u8],
         output: &mut [MaybeUninit<u8>],
         flush: FlushCompress,
-    ) -> Result<Status, CompressError> {
-        self.compress(input, initialize_buffer(output), flush)
-    }
+    ) -> Result<Status, CompressError> { unreachable!() 
+
+}
     fn reset(&mut self);
 }
 
@@ -82,7 +82,7 @@ pub use self::miniz_oxide::*;
 compile_error!("No compression backend selected; enable one of `zlib`, `zlib-ng`, `zlib-rs`, or the default `rust_backend` feature.");
 
 impl std::fmt::Debug for ErrorMessage {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        self.get().fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }

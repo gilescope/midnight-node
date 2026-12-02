@@ -177,10 +177,10 @@ impl WasmBuilder {
 	/// This file needs to be included to get access to the build WASM binary.
 	///
 	/// If this function is not called, `file_name` defaults to `wasm_binary.rs`
-	pub fn set_file_name(mut self, file_name: impl Into<String>) -> Self {
-		self.file_name = Some(file_name.into());
-		self
-	}
+	pub fn set_file_name(mut self, file_name: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
 	/// Instruct the linker to import the memory into the WASM binary.
 	///
@@ -193,18 +193,18 @@ impl WasmBuilder {
 	/// Append the given `flag` to `RUST_FLAGS`.
 	///
 	/// `flag` is appended as is, so it needs to be a valid flag.
-	pub fn append_to_rust_flags(mut self, flag: impl Into<String>) -> Self {
-		self.rust_flags.push(flag.into());
-		self
-	}
+	pub fn append_to_rust_flags(mut self, flag: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
 	/// Enable the given feature when building the wasm binary.
 	///
 	/// `feature` needs to be a valid feature that is defined in the project `Cargo.toml`.
-	pub fn enable_feature(mut self, feature: impl Into<String>) -> Self {
-		self.features_to_enable.push(feature.into());
-		self
-	}
+	pub fn enable_feature(mut self, feature: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
 	/// Enable generation of the metadata hash.
 	///
@@ -215,12 +215,12 @@ impl WasmBuilder {
 	/// - `token_symbol`: The symbol of the main native token of the chain.
 	/// - `decimals`: The number of decimals of the main native token.
 	#[cfg(feature = "metadata-hash")]
-	pub fn enable_metadata_hash(mut self, token_symbol: impl Into<String>, decimals: u8) -> Self {
-		self.enable_metadata_hash =
-			Some(MetadataExtraInfo { token_symbol: token_symbol.into(), decimals });
+	pub fn enable_metadata_hash(mut self, token_symbol: impl Into<String>, decimals: u8) -> Self { unreachable!() 
 
-		self
-	}
+
+
+
+}
 
 	/// Disable the check for the `runtime_version` wasm section.
 	///
@@ -228,10 +228,10 @@ impl WasmBuilder {
 	/// exists in the build wasm binary. This `runtime_version` section is used to get the
 	/// `RuntimeVersion` without needing to call into the wasm binary. However, for some
 	/// use cases (like tests) you may want to disable this check.
-	pub fn disable_runtime_version_section_check(mut self) -> Self {
-		self.disable_runtime_version_section_check = true;
-		self
-	}
+	pub fn disable_runtime_version_section_check(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// Build the WASM binary.
 	pub fn build(mut self) {

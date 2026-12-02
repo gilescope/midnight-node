@@ -669,14 +669,14 @@ impl<Call: Dispatchable> TransactionExtension<Call> for Tuple {
 impl<Call: Dispatchable> TransactionExtension<Call> for () {
 	const IDENTIFIER: &'static str = "UnitTransactionExtension";
 	type Implicit = ();
-	fn implicit(&self) -> core::result::Result<Self::Implicit, TransactionValidityError> {
-		Ok(())
-	}
+	fn implicit(&self) -> core::result::Result<Self::Implicit, TransactionValidityError> { unreachable!() 
+
+}
 	type Val = ();
 	type Pre = ();
-	fn weight(&self, _call: &Call) -> Weight {
-		Weight::zero()
-	}
+	fn weight(&self, _call: &Call) -> Weight { unreachable!() 
+
+}
 	fn validate(
 		&self,
 		origin: <Call as Dispatchable>::RuntimeOrigin,
@@ -689,9 +689,9 @@ impl<Call: Dispatchable> TransactionExtension<Call> for () {
 	) -> Result<
 		(ValidTransaction, (), <Call as Dispatchable>::RuntimeOrigin),
 		TransactionValidityError,
-	> {
-		Ok((ValidTransaction::default(), (), origin))
-	}
+	> { unreachable!() 
+
+}
 	fn prepare(
 		self,
 		_val: (),
@@ -699,9 +699,9 @@ impl<Call: Dispatchable> TransactionExtension<Call> for () {
 		_call: &Call,
 		_info: &DispatchInfoOf<Call>,
 		_len: usize,
-	) -> Result<(), TransactionValidityError> {
-		Ok(())
-	}
+	) -> Result<(), TransactionValidityError> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

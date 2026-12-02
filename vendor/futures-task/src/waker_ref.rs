@@ -19,12 +19,12 @@ pub struct WakerRef<'a> {
 impl<'a> WakerRef<'a> {
     /// Create a new [`WakerRef`] from a [`Waker`] reference.
     #[inline]
-    pub fn new(waker: &'a Waker) -> Self {
-        // copy the underlying (raw) waker without calling a clone,
-        // as we won't call Waker::drop either.
-        let waker = ManuallyDrop::new(unsafe { core::ptr::read(waker) });
-        Self { waker, _marker: PhantomData }
-    }
+    pub fn new(waker: &'a Waker) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create a new [`WakerRef`] from a [`Waker`] that must not be dropped.
     ///

@@ -27,12 +27,12 @@ use sp_crypto_hashing::twox_128;
 use sp_io::{storage, KillStorageResult};
 use sp_runtime::traits::One;
 
-fn assert_has_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	frame_system::Pallet::<T>::assert_has_event(generic_event.into());
+fn assert_has_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
 }
 
-fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	frame_system::Pallet::<T>::assert_last_event(generic_event.into());
+fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
 }
 
 #[benchmarks]
@@ -246,17 +246,17 @@ mod benches {
 		Ok(())
 	}
 
-	fn cursor<T: Config>() -> CursorOf<T> {
-		// Note: The weight of a function can depend on the weight of reading the `inner_cursor`.
-		// `Cursor` is a user provided type. Now instead of requiring something like `Cursor:
-		// From<u32>`, we instead rely on the fact that it is MEL and the PoV benchmarking will
-		// therefore already take the MEL bound, even when the cursor in storage is `None`.
-		MigrationCursor::Active(ActiveCursor {
-			index: u32::MAX,
-			inner_cursor: None,
-			started_at: 0u32.into(),
-		})
-	}
+	fn cursor<T: Config>() -> CursorOf<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	// Implements a test for each benchmark. Execute with:
 	// `cargo test -p pallet-migrations --features runtime-benchmarks`.

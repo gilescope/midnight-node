@@ -35,9 +35,9 @@ pub struct CheckSpecVersion<T: Config + Send + Sync>(core::marker::PhantomData<T
 
 impl<T: Config + Send + Sync> core::fmt::Debug for CheckSpecVersion<T> {
 	#[cfg(feature = "std")]
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		write!(f, "CheckSpecVersion")
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
 	#[cfg(not(feature = "std"))]
 	fn fmt(&self, _: &mut core::fmt::Formatter) -> core::fmt::Result {
@@ -47,9 +47,9 @@ impl<T: Config + Send + Sync> core::fmt::Debug for CheckSpecVersion<T> {
 
 impl<T: Config + Send + Sync> CheckSpecVersion<T> {
 	/// Create new `TransactionExtension` to check runtime version.
-	pub fn new() -> Self {
-		Self(core::marker::PhantomData)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Config + Send + Sync> TransactionExtension<<T as Config>::RuntimeCall>

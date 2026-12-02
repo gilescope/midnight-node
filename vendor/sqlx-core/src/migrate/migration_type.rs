@@ -42,13 +42,13 @@ impl MigrationType {
 
 }
 
-    pub fn is_down_migration(&self) -> bool {
-        match self {
-            MigrationType::Simple => false,
-            MigrationType::ReversibleUp => false,
-            MigrationType::ReversibleDown => true,
-        }
-    }
+    pub fn is_down_migration(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     pub fn label(&self) -> &'static str { unreachable!() 
 

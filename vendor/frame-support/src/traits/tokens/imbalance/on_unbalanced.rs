@@ -38,35 +38,35 @@ pub trait OnUnbalanced<Imbalance: TryDrop> {
 	fn on_unbalanceds(mut amounts: impl Iterator<Item = Imbalance>)
 	where
 		Imbalance: crate::traits::tokens::imbalance::TryMerge,
-	{
-		let mut sum: Option<Imbalance> = None;
-		while let Some(next) = amounts.next() {
-			sum = match sum {
-				Some(sum) => match sum.try_merge(next) {
-					Ok(sum) => Some(sum),
-					Err((sum, next)) => {
-						Self::on_unbalanced(next);
-						Some(sum)
-					},
-				},
-				None => Some(next),
-			}
-		}
-		if let Some(sum) = sum {
-			Self::on_unbalanced(sum)
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Handler for some imbalance. Infallible.
-	fn on_unbalanced(amount: Imbalance) {
-		amount.try_drop().unwrap_or_else(Self::on_nonzero_unbalanced)
-	}
+	fn on_unbalanced(amount: Imbalance) { unreachable!() 
+
+}
 
 	/// Actually handle a non-zero imbalance. You probably want to implement this rather than
 	/// `on_unbalanced`.
-	fn on_nonzero_unbalanced(amount: Imbalance) {
-		drop(amount);
-	}
+	fn on_nonzero_unbalanced(amount: Imbalance) { unreachable!() 
+
+}
 }
 
 impl<Imbalance: TryDrop> OnUnbalanced<Imbalance> for () {}
@@ -79,9 +79,9 @@ pub struct ResolveTo<A, F>(PhantomData<(A, F)>);
 impl<A: TypedGet, F: fungible::Balanced<A::Type>> OnUnbalanced<fungible::Credit<A::Type, F>>
 	for ResolveTo<A, F>
 {
-	fn on_nonzero_unbalanced(credit: fungible::Credit<A::Type, F>) {
-		let _ = F::resolve(&A::get(), credit).map_err(|c| drop(c));
-	}
+	fn on_nonzero_unbalanced(credit: fungible::Credit<A::Type, F>) { unreachable!() 
+
+}
 }
 
 /// Resolves received asset credit to account `A`, implementing [`OnUnbalanced`].
@@ -92,9 +92,9 @@ pub struct ResolveAssetTo<A, F>(PhantomData<(A, F)>);
 impl<A: TypedGet, F: fungibles::Balanced<A::Type>> OnUnbalanced<fungibles::Credit<A::Type, F>>
 	for ResolveAssetTo<A, F>
 {
-	fn on_nonzero_unbalanced(credit: fungibles::Credit<A::Type, F>) {
-		let _ = F::resolve(&A::get(), credit).map_err(|c| drop(c));
-	}
+	fn on_nonzero_unbalanced(credit: fungibles::Credit<A::Type, F>) { unreachable!() 
+
+}
 }
 
 /// Resolves received asset credit to account `Target` if `Target::get()` returns some, implementing
@@ -106,11 +106,11 @@ pub struct MaybeResolveAssetTo<Target, F, AccountId>(PhantomData<(Target, F, Acc
 impl<Target: TypedGet<Type = Option<AccountId>>, F: fungibles::Balanced<AccountId>, AccountId>
 	OnUnbalanced<fungibles::Credit<AccountId, F>> for MaybeResolveAssetTo<Target, F, AccountId>
 {
-	fn on_nonzero_unbalanced(credit: fungibles::Credit<AccountId, F>) {
-		if let Some(account) = Target::get() {
-			let _ = F::resolve(&account, credit).map_err(|c| drop(c));
-		} else {
-			drop(credit);
-		}
-	}
+	fn on_nonzero_unbalanced(credit: fungibles::Credit<AccountId, F>) { unreachable!() 
+
+
+
+
+
+}
 }

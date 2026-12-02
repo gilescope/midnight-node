@@ -36,49 +36,49 @@ impl<const LIMBS: usize> DynResidue<LIMBS> {
 
 impl<const LIMBS: usize> Mul<&DynResidue<LIMBS>> for &DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
-    fn mul(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        debug_assert_eq!(self.residue_params, rhs.residue_params);
-        self.mul(rhs)
-    }
+    fn mul(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+
+}
 }
 
 impl<const LIMBS: usize> Mul<DynResidue<LIMBS>> for &DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn mul(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        self * &rhs
-    }
+    fn mul(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Mul<&DynResidue<LIMBS>> for DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
     #[allow(clippy::op_ref)]
-    fn mul(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        &self * rhs
-    }
+    fn mul(self, rhs: &DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Mul<DynResidue<LIMBS>> for DynResidue<LIMBS> {
     type Output = DynResidue<LIMBS>;
-    fn mul(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> {
-        &self * &rhs
-    }
+    fn mul(self, rhs: DynResidue<LIMBS>) -> DynResidue<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> MulAssign<&DynResidue<LIMBS>> for DynResidue<LIMBS> {
-    fn mul_assign(&mut self, rhs: &DynResidue<LIMBS>) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: &DynResidue<LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> MulAssign<DynResidue<LIMBS>> for DynResidue<LIMBS> {
-    fn mul_assign(&mut self, rhs: DynResidue<LIMBS>) {
-        *self *= &rhs;
-    }
+    fn mul_assign(&mut self, rhs: DynResidue<LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<const LIMBS: usize> Square for DynResidue<LIMBS> {
-    fn square(&self) -> Self {
-        DynResidue::square(self)
-    }
+    fn square(&self) -> Self { unreachable!() 
+
+}
 }

@@ -55,9 +55,9 @@ primeorder::impl_mont_field_element!(
 
 impl FieldElement {
     /// Returns the multiplicative inverse of self, if self is non-zero.
-    pub fn invert(&self) -> CtOption<Self> {
-        CtOption::new(self.invert_unchecked(), !self.is_zero())
-    }
+    pub fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Returns the multiplicative inverse of self.
     ///
@@ -84,33 +84,33 @@ impl FieldElement {
     }
 
     /// Returns the square root of self mod p, or `None` if no square root exists.
-    pub fn sqrt(&self) -> CtOption<Self> {
-        // We need to find alpha such that alpha^2 = beta mod p. For secp256r1,
-        // p ≡ 3 mod 4. By Euler's Criterion, beta^(p-1)/2 ≡ 1 mod p. So:
-        //
-        //     alpha^2 = beta beta^((p - 1) / 2) mod p ≡ beta^((p + 1) / 2) mod p
-        //     alpha = ± beta^((p + 1) / 4) mod p
-        //
-        // Thus sqrt can be implemented with a single exponentiation.
+    pub fn sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-        let t11 = self.mul(&self.square());
-        let t1111 = t11.mul(&t11.sqn(2));
-        let t11111111 = t1111.mul(&t1111.sqn(4));
-        let x16 = t11111111.sqn(8).mul(&t11111111);
-        let sqrt = x16
-            .sqn(16)
-            .mul(&x16)
-            .sqn(32)
-            .mul(self)
-            .sqn(96)
-            .mul(self)
-            .sqn(94);
 
-        CtOption::new(
-            sqrt,
-            (&sqrt * &sqrt).ct_eq(self), // Only return Some if it's the square root.
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns self^(2^n) mod p
     const fn sqn(&self, n: usize) -> Self {
@@ -139,9 +139,9 @@ impl PrimeField for FieldElement {
     const DELTA: Self = Self::from_u64(36);
 
     #[inline]
-    fn from_repr(bytes: FieldBytes) -> CtOption<Self> {
-        Self::from_bytes(&bytes)
-    }
+    fn from_repr(bytes: FieldBytes) -> CtOption<Self> { unreachable!() 
+
+}
 
     #[inline]
     fn to_repr(&self) -> FieldBytes {
@@ -149,15 +149,15 @@ impl PrimeField for FieldElement {
     }
 
     #[inline]
-    fn is_odd(&self) -> Choice {
-        self.is_odd()
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl Debug for FieldElement {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "FieldElement(0x{:X})", &self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

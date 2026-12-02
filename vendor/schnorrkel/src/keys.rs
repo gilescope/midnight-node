@@ -97,21 +97,21 @@ pub enum ExpansionMode {
 pub struct MiniSecretKey(pub(crate) [u8; MINI_SECRET_KEY_LENGTH]);
 
 impl Debug for MiniSecretKey {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "MiniSecretKey: {:?}", &self.0[..])
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl Eq for MiniSecretKey {}
 impl PartialEq for MiniSecretKey {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).unwrap_u8() == 1u8
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl ConstantTimeEq for MiniSecretKey {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.0.ct_eq(&other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl MiniSecretKey {
@@ -241,9 +241,9 @@ impl MiniSecretKey {
     }
 
     /// Derive the `PublicKey` corresponding to this `MiniSecretKey`.
-    pub fn expand_to_public(&self, mode: ExpansionMode) -> PublicKey {
-        self.expand(mode).to_public()
-    }
+    pub fn expand_to_public(&self, mode: ExpansionMode) -> PublicKey { unreachable!() 
+
+}
 
     /// Convert this secret key to a byte array.
     #[inline]
@@ -308,11 +308,11 @@ impl MiniSecretKey {
     pub fn generate_with<R>(mut csprng: R) -> MiniSecretKey
     where
         R: CryptoRng + RngCore,
-    {
-        let mut sk: MiniSecretKey = MiniSecretKey([0u8; 32]);
-        csprng.fill_bytes(&mut sk.0);
-        sk
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Generate a `MiniSecretKey` from rand's `thread_rng`.
     ///
@@ -337,9 +337,9 @@ impl MiniSecretKey {
     /// let public_key: PublicKey = secret_key.expand_to_public(ExpansionMode::Ed25519);
     /// ```
     #[cfg(feature = "getrandom")]
-    pub fn generate() -> MiniSecretKey {
-        Self::generate_with(super::getrandom_or_panic())
-    }
+    pub fn generate() -> MiniSecretKey { unreachable!() 
+
+}
 }
 
 serde_boilerplate!(MiniSecretKey);
@@ -370,9 +370,9 @@ pub struct SecretKey {
 }
 
 impl Debug for SecretKey {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "SecretKey {{ key: {:?} nonce: {:?} }}", &self.key, &self.nonce)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl Eq for SecretKey {}
@@ -488,16 +488,16 @@ impl SecretKey {
     /// the secret scalar shifted ed25519 style, and the last 32 bytes
     /// being the seed for nonces.
     #[inline]
-    pub fn to_ed25519_bytes(&self) -> [u8; SECRET_KEY_LENGTH] {
-        let mut bytes: [u8; 64] = [0u8; 64];
-        let mut key = self.key.to_bytes();
-        // We multiply by the cofactor to improve ed25519 compatability,
-        // while our internally using a scalar mod l.
-        scalars::multiply_scalar_bytes_by_cofactor(&mut key);
-        bytes[..32].copy_from_slice(&key[..]);
-        bytes[32..].copy_from_slice(&self.nonce[..]);
-        bytes
-    }
+    pub fn to_ed25519_bytes(&self) -> [u8; SECRET_KEY_LENGTH] { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /* Unused tooling removed to reduce dependencies.
     /// Convert this `SecretKey` into an Ed25519 expanded secret key.
@@ -523,33 +523,33 @@ impl SecretKey {
     /// assert_eq!(secret_key.to_public().to_bytes(), public);
     /// ```
     #[inline]
-    pub fn from_ed25519_bytes(bytes: &[u8]) -> SignatureResult<SecretKey> {
-        if bytes.len() != SECRET_KEY_LENGTH {
-            return Err(SignatureError::BytesLengthError {
-                name: "SecretKey",
-                description: SecretKey::DESCRIPTION,
-                length: SECRET_KEY_LENGTH,
-            });
-        }
+    pub fn from_ed25519_bytes(bytes: &[u8]) -> SignatureResult<SecretKey> { unreachable!() 
 
-        let mut key: [u8; 32] = [0u8; 32];
-        key.copy_from_slice(&bytes[00..32]);
-        // We divide by the cofactor to internally keep a clean
-        // representation mod l.
-        scalars::divide_scalar_bytes_by_cofactor(&mut key);
 
-        let key = Scalar::from_canonical_bytes(key);
-        if bool::from(key.is_none()) {
-            // This should never trigger for keys which come from `to_ed25519_bytes`.
-            return Err(SignatureError::InvalidKey);
-        }
 
-        let key = key.unwrap();
-        let mut nonce: [u8; 32] = [0u8; 32];
-        nonce.copy_from_slice(&bytes[32..64]);
 
-        Ok(SecretKey { key, nonce })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generate an "unbiased" `SecretKey` directly from a user
     /// suplied `csprng` uniformly, bypassing the `MiniSecretKey`
@@ -557,20 +557,20 @@ impl SecretKey {
     pub fn generate_with<R>(mut csprng: R) -> SecretKey
     where
         R: CryptoRng + RngCore,
-    {
-        let mut key: [u8; 64] = [0u8; 64];
-        csprng.fill_bytes(&mut key);
-        let mut nonce: [u8; 32] = [0u8; 32];
-        csprng.fill_bytes(&mut nonce);
-        SecretKey { key: Scalar::from_bytes_mod_order_wide(&key), nonce }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Generate an "unbiased" `SecretKey` directly,
     /// bypassing the `MiniSecretKey` layer.
     #[cfg(feature = "getrandom")]
-    pub fn generate() -> SecretKey {
-        Self::generate_with(super::getrandom_or_panic())
-    }
+    pub fn generate() -> SecretKey { unreachable!() 
+
+}
 
     /// Derive the `PublicKey` corresponding to this `SecretKey`.
     pub fn to_public(&self) -> PublicKey {
@@ -599,15 +599,15 @@ serde_boilerplate!(SecretKey);
 pub struct PublicKey(pub(crate) RistrettoBoth);
 
 impl Debug for PublicKey {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "PublicKey( {:?} )", self.0)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for PublicKey {
-    fn ct_eq(&self, other: &PublicKey) -> Choice {
-        self.0.ct_eq(&other.0)
-    }
+    fn ct_eq(&self, other: &PublicKey) -> Choice { unreachable!() 
+
+}
 }
 
 /*
@@ -620,9 +620,9 @@ impl Zeroize for PublicKey {
 
 // We should imho drop this impl but it benifits users who start with ring.
 impl AsRef<[u8]> for PublicKey {
-    fn as_ref(&self) -> &[u8] {
-        self.as_compressed().as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 #[rustfmt::skip]
@@ -700,9 +700,9 @@ impl PublicKey {
 }
 
 impl From<SecretKey> for PublicKey {
-    fn from(source: SecretKey) -> PublicKey {
-        source.to_public()
-    }
+    fn from(source: SecretKey) -> PublicKey { unreachable!() 
+
+}
 }
 
 serde_boilerplate!(PublicKey);
@@ -768,13 +768,13 @@ impl Keypair {
     /// assert_eq!(&bytes[..], & keypair_too.to_bytes()[..]);
     /// # }
     /// ```
-    pub fn to_bytes(&self) -> [u8; KEYPAIR_LENGTH] {
-        let mut bytes: [u8; KEYPAIR_LENGTH] = [0u8; KEYPAIR_LENGTH];
+    pub fn to_bytes(&self) -> [u8; KEYPAIR_LENGTH] { unreachable!() 
 
-        bytes[..SECRET_KEY_LENGTH].copy_from_slice(&self.secret.to_bytes());
-        bytes[SECRET_KEY_LENGTH..].copy_from_slice(&self.public.to_bytes());
-        bytes
-    }
+
+
+
+
+}
 
     /// Deserialize a `Keypair` from bytes.
     ///
@@ -800,19 +800,19 @@ impl Keypair {
     ///
     /// A `Result` whose okay value is an EdDSA `Keypair` or whose error value
     /// is an `SignatureError` describing the error that occurred.
-    pub fn from_bytes(bytes: &[u8]) -> SignatureResult<Keypair> {
-        if bytes.len() != KEYPAIR_LENGTH {
-            return Err(SignatureError::BytesLengthError {
-                name: "Keypair",
-                description: Keypair::DESCRIPTION,
-                length: KEYPAIR_LENGTH,
-            });
-        }
-        let secret = SecretKey::from_bytes(&bytes[..SECRET_KEY_LENGTH])?;
-        let public = PublicKey::from_bytes(&bytes[SECRET_KEY_LENGTH..])?;
+    pub fn from_bytes(bytes: &[u8]) -> SignatureResult<Keypair> { unreachable!() 
 
-        Ok(Keypair { secret, public })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize `Keypair` to bytes with Ed25519 secret key format.
     ///
@@ -823,13 +823,13 @@ impl Keypair {
     /// `PublicKey`
     ///
     ///
-    pub fn to_half_ed25519_bytes(&self) -> [u8; KEYPAIR_LENGTH] {
-        let mut bytes: [u8; KEYPAIR_LENGTH] = [0u8; KEYPAIR_LENGTH];
+    pub fn to_half_ed25519_bytes(&self) -> [u8; KEYPAIR_LENGTH] { unreachable!() 
 
-        bytes[..SECRET_KEY_LENGTH].copy_from_slice(&self.secret.to_ed25519_bytes());
-        bytes[SECRET_KEY_LENGTH..].copy_from_slice(&self.public.to_bytes());
-        bytes
-    }
+
+
+
+
+}
 
     /// Deserialize a `Keypair` from bytes with Ed25519 style `SecretKey` format.
     ///
@@ -853,19 +853,19 @@ impl Keypair {
     ///
     /// A `Result` whose okay value is an EdDSA `Keypair` or whose error value
     /// is an `SignatureError` describing the error that occurred.
-    pub fn from_half_ed25519_bytes(bytes: &[u8]) -> SignatureResult<Keypair> {
-        if bytes.len() != KEYPAIR_LENGTH {
-            return Err(SignatureError::BytesLengthError {
-                name: "Keypair",
-                description: Keypair::DESCRIPTION,
-                length: KEYPAIR_LENGTH,
-            });
-        }
-        let secret = SecretKey::from_ed25519_bytes(&bytes[..SECRET_KEY_LENGTH])?;
-        let public = PublicKey::from_bytes(&bytes[SECRET_KEY_LENGTH..])?;
+    pub fn from_half_ed25519_bytes(bytes: &[u8]) -> SignatureResult<Keypair> { unreachable!() 
 
-        Ok(Keypair { secret, public })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generate a Ristretto Schnorr `Keypair` directly,
     /// bypassing the `MiniSecretKey` layer.
@@ -896,19 +896,19 @@ impl Keypair {
     pub fn generate_with<R>(csprng: R) -> Keypair
     where
         R: CryptoRng + RngCore,
-    {
-        let secret: SecretKey = SecretKey::generate_with(csprng);
-        let public: PublicKey = secret.to_public();
+    { unreachable!() 
 
-        Keypair { public, secret }
-    }
+
+
+
+}
 
     /// Generate a Ristretto Schnorr `Keypair` directly, from a user
     /// suplied `csprng`, bypassing the `MiniSecretKey` layer.
     #[cfg(feature = "getrandom")]
-    pub fn generate() -> Keypair {
-        Self::generate_with(super::getrandom_or_panic())
-    }
+    pub fn generate() -> Keypair { unreachable!() 
+
+}
 }
 
 serde_boilerplate!(Keypair);

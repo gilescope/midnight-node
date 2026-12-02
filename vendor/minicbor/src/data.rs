@@ -42,37 +42,37 @@ pub enum Type {
 }
 
 impl fmt::Display for Type {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            Type::Bool        => f.write_str("bool"),
-            Type::Null        => f.write_str("null"),
-            Type::Undefined   => f.write_str("undefined"),
-            Type::U8          => f.write_str("u8"),
-            Type::U16         => f.write_str("u16"),
-            Type::U32         => f.write_str("u32"),
-            Type::U64         => f.write_str("u64"),
-            Type::I8          => f.write_str("i8"),
-            Type::I16         => f.write_str("i16"),
-            Type::I32         => f.write_str("i32"),
-            Type::I64         => f.write_str("i64"),
-            Type::Int         => f.write_str("int"),
-            Type::F16         => f.write_str("f16"),
-            Type::F32         => f.write_str("f32"),
-            Type::F64         => f.write_str("f64"),
-            Type::Simple      => f.write_str("simple"),
-            Type::Bytes       => f.write_str("bytes"),
-            Type::BytesIndef  => f.write_str("indefinite bytes"),
-            Type::String      => f.write_str("string"),
-            Type::StringIndef => f.write_str("indefinite string"),
-            Type::Array       => f.write_str("array"),
-            Type::ArrayIndef  => f.write_str("indefinite array"),
-            Type::Map         => f.write_str("map"),
-            Type::MapIndef    => f.write_str("indefinite map"),
-            Type::Tag         => f.write_str("tag"),
-            Type::Break       => f.write_str("break"),
-            Type::Unknown(n)  => write!(f, "{n:#x}")
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// CBOR data item tag.
@@ -98,15 +98,15 @@ impl From<Tag> for u64 {
 }
 
 impl From<&Tag> for u64 {
-    fn from(t: &Tag) -> Self {
-        t.0
-    }
+    fn from(t: &Tag) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Tag {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// IANA registered tags.
@@ -160,60 +160,60 @@ pub enum IanaTag {
 }
 
 impl IanaTag {
-    pub fn tag(self) -> Tag {
-        self.into()
-    }
+    pub fn tag(self) -> Tag { unreachable!() 
+
+}
 }
 
 impl TryFrom<Tag> for IanaTag {
     type Error = UnknownTag;
 
-    fn try_from(t: Tag) -> Result<Self, Self::Error> {
-        match t.into() {
-            0x00  => Ok(Self::DateTime),
-            0x01  => Ok(Self::Timestamp),
-            0x02  => Ok(Self::PosBignum),
-            0x03  => Ok(Self::NegBignum),
-            0x04  => Ok(Self::Decimal),
-            0x05  => Ok(Self::Bigfloat),
-            0x15  => Ok(Self::ToBase64Url),
-            0x16  => Ok(Self::ToBase64),
-            0x17  => Ok(Self::ToBase16),
-            0x18  => Ok(Self::Cbor),
-            0x20  => Ok(Self::Uri),
-            0x21  => Ok(Self::Base64Url),
-            0x22  => Ok(Self::Base64),
-            0x23  => Ok(Self::Regex),
-            0x24  => Ok(Self::Mime),
-            0x28  => Ok(Self::MultiDimArrayR),
-            0x29  => Ok(Self::HomogenousArray),
-            0x40  => Ok(Self::TypedArrayU8),
-            0x41  => Ok(Self::TypedArrayU16B),
-            0x42  => Ok(Self::TypedArrayU32B),
-            0x43  => Ok(Self::TypedArrayU64B),
-            0x44  => Ok(Self::TypedArrayU8Clamped),
-            0x45  => Ok(Self::TypedArrayU16L),
-            0x46  => Ok(Self::TypedArrayU32L),
-            0x47  => Ok(Self::TypedArrayU64L),
-            0x48  => Ok(Self::TypedArrayI8),
-            0x49  => Ok(Self::TypedArrayI16B),
-            0x4a  => Ok(Self::TypedArrayI32B),
-            0x4b  => Ok(Self::TypedArrayI64B),
-            0x4d  => Ok(Self::TypedArrayI16L),
-            0x4e  => Ok(Self::TypedArrayI32L),
-            0x4f  => Ok(Self::TypedArrayI64L),
-            0x50  => Ok(Self::TypedArrayF16B),
-            0x51  => Ok(Self::TypedArrayF32B),
-            0x52  => Ok(Self::TypedArrayF64B),
-            0x53  => Ok(Self::TypedArrayF128B),
-            0x54  => Ok(Self::TypedArrayF16L),
-            0x55  => Ok(Self::TypedArrayF32L),
-            0x56  => Ok(Self::TypedArrayF64L),
-            0x57  => Ok(Self::TypedArrayF128L),
-            0x410 => Ok(Self::MultiDimArrayC),
-            _     => Err(UnknownTag(t))
-        }
-    }
+    fn try_from(t: Tag) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<IanaTag> for Tag {
@@ -265,21 +265,21 @@ impl From<IanaTag> for Tag {
 }
 
 impl From<&IanaTag> for Tag {
-    fn from(t: &IanaTag) -> Tag {
-        Tag::from(*t)
-    }
+    fn from(t: &IanaTag) -> Tag { unreachable!() 
+
+}
 }
 
 impl From<IanaTag> for u64 {
-    fn from(t: IanaTag) -> Self {
-        Tag::from(t).into()
-    }
+    fn from(t: IanaTag) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&IanaTag> for u64 {
-    fn from(t: &IanaTag) -> Self {
-        Tag::from(t).into()
-    }
+    fn from(t: &IanaTag) -> Self { unreachable!() 
+
+}
 }
 
 /// Error indicating that a tag value is unknown to [`IanaTag`].
@@ -287,9 +287,9 @@ impl From<&IanaTag> for u64 {
 pub struct UnknownTag(Tag);
 
 impl fmt::Display for UnknownTag {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "unknown tag: {:#x}", self.0.as_u64())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for UnknownTag {}
@@ -333,33 +333,33 @@ impl<const N: u64, T> Tagged<N, T> {
         &self.0
     }
 
-    pub fn value_mut(&mut self) -> &mut T {
-        &mut self.0
-    }
+    pub fn value_mut(&mut self) -> &mut T { unreachable!() 
 
-    pub fn into_value(self) -> T {
-        self.0
-    }
+}
+
+    pub fn into_value(self) -> T { unreachable!() 
+
+}
 }
 
 impl<const N: u64, T> From<T> for Tagged<N, T> {
-    fn from(val: T) -> Self {
-        Self::new(val)
-    }
+    fn from(val: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: u64, T> Deref for Tagged<N, T> {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<const N: u64, T> DerefMut for Tagged<N, T> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 
@@ -378,107 +378,107 @@ pub const MAX_INT: Int = Int { neg: false, val: u64::MAX };
 pub const MIN_INT: Int = Int { neg: true, val: u64::MAX };
 
 impl Int {
-    pub(crate) fn pos<T: Into<u64>>(val: T) -> Self {
-        Int { neg: false, val: val.into() }
-    }
+    pub(crate) fn pos<T: Into<u64>>(val: T) -> Self { unreachable!() 
 
-    pub(crate) fn neg<T: Into<u64>>(val: T) -> Self {
-        Int { neg: true, val: val.into() }
-    }
+}
 
-    pub(crate) fn value(&self) -> u64 {
-        self.val
-    }
+    pub(crate) fn neg<T: Into<u64>>(val: T) -> Self { unreachable!() 
 
-    pub(crate) fn is_negative(&self) -> bool {
-        self.neg
-    }
+}
+
+    pub(crate) fn value(&self) -> u64 { unreachable!() 
+
+}
+
+    pub(crate) fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Int {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{}", i128::from(*self))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 // Introductions:
 
 impl From<u8> for Int {
-    fn from(i: u8) -> Self {
-        Int::from(u64::from(i))
-    }
+    fn from(i: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u16> for Int {
-    fn from(i: u16) -> Self {
-        Int::from(u64::from(i))
-    }
+    fn from(i: u16) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u32> for Int {
-    fn from(i: u32) -> Self {
-        Int::from(u64::from(i))
-    }
+    fn from(i: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for Int {
-    fn from(i: u64) -> Self {
-        Int::pos(i)
-    }
+    fn from(i: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<u128> for Int {
     type Error = TryFromIntError;
 
-    fn try_from(i: u128) -> Result<Self, Self::Error> {
-        Ok(Int::from(u64::try_from(i).map_err(|_| TryFromIntError("u64"))?))
-    }
+    fn try_from(i: u128) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl From<i8> for Int {
-    fn from(i: i8) -> Self {
-        Int::from(i64::from(i))
-    }
+    fn from(i: i8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<i16> for Int {
-    fn from(i: i16) -> Self {
-        Int::from(i64::from(i))
-    }
+    fn from(i: i16) -> Self { unreachable!() 
+
+}
 }
 
 impl From<i32> for Int {
-    fn from(i: i32) -> Self {
-        Int::from(i64::from(i))
-    }
+    fn from(i: i32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<i64> for Int {
-    fn from(i: i64) -> Self {
-        if i.is_negative() {
-            Int { neg: true, val: (-1 - i) as u64 }
-        } else {
-            Int { neg: false, val: i as u64 }
-        }
-    }
+    fn from(i: i64) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TryFrom<i128> for Int {
     type Error = TryFromIntError;
 
-    fn try_from(i: i128) -> Result<Self, Self::Error> {
-        if i.is_negative() {
-            if i < -0x1_0000_0000_0000_0000 {
-                Err(TryFromIntError("Int"))
-            } else {
-                Ok(Int { neg: true, val: (-1 - i) as u64 })
-            }
-        } else if i > 0xFFFF_FFFF_FFFF_FFFF {
-            Err(TryFromIntError("Int"))
-        } else {
-            Ok(Int { neg: false, val: i as u64 })
-        }
-    }
+    fn try_from(i: i128) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Eliminations:
@@ -486,87 +486,87 @@ impl TryFrom<i128> for Int {
 impl TryFrom<Int> for u8 {
     type Error = TryFromIntError;
 
-    fn try_from(i: Int) -> Result<Self, Self::Error> {
-        u64::try_from(i).and_then(|n| u8::try_from(n).map_err(|_| TryFromIntError("u8")))
-    }
+    fn try_from(i: Int) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Int> for u16 {
     type Error = TryFromIntError;
 
-    fn try_from(i: Int) -> Result<Self, Self::Error> {
-        u64::try_from(i).and_then(|n| u16::try_from(n).map_err(|_| TryFromIntError("u16")))
-    }
+    fn try_from(i: Int) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Int> for u32 {
     type Error = TryFromIntError;
 
-    fn try_from(i: Int) -> Result<Self, Self::Error> {
-        u64::try_from(i).and_then(|n| u32::try_from(n).map_err(|_| TryFromIntError("u32")))
-    }
+    fn try_from(i: Int) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Int> for u64 {
     type Error = TryFromIntError;
 
-    fn try_from(i: Int) -> Result<Self, Self::Error> {
-        if i.neg {
-            return Err(TryFromIntError("u64"))
-        }
-        Ok(i.val)
-    }
+    fn try_from(i: Int) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<Int> for u128 {
     type Error = TryFromIntError;
 
-    fn try_from(i: Int) -> Result<Self, Self::Error> {
-        if i.neg {
-            return Err(TryFromIntError("u128"))
-        }
-        Ok(u128::from(i.val))
-    }
+    fn try_from(i: Int) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<Int> for i8 {
     type Error = TryFromIntError;
 
-    fn try_from(i: Int) -> Result<Self, Self::Error> {
-        i64::try_from(i).and_then(|n| i8::try_from(n).map_err(|_| TryFromIntError("i8")))
-    }
+    fn try_from(i: Int) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Int> for i16 {
     type Error = TryFromIntError;
 
-    fn try_from(i: Int) -> Result<Self, Self::Error> {
-        i64::try_from(i).and_then(|n| i16::try_from(n).map_err(|_| TryFromIntError("i16")))
-    }
+    fn try_from(i: Int) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Int> for i32 {
     type Error = TryFromIntError;
 
-    fn try_from(i: Int) -> Result<Self, Self::Error> {
-        i64::try_from(i).and_then(|n| i32::try_from(n).map_err(|_| TryFromIntError("i32")))
-    }
+    fn try_from(i: Int) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Int> for i64 {
     type Error = TryFromIntError;
 
-    fn try_from(i: Int) -> Result<Self, Self::Error> {
-        let j = i64::try_from(i.val).map_err(|_| TryFromIntError("i64"))?;
-        Ok(if i.neg { -1 - j } else { j })
-    }
+    fn try_from(i: Int) -> Result<Self, Self::Error> { unreachable!() 
+
+
+}
 }
 
 impl From<Int> for i128 {
-    fn from(i: Int) -> Self {
-        let j = i128::from(i.val);
-        if i.neg { -1 - j } else { j }
-    }
+    fn from(i: Int) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Error when conversion of a CBOR [`Int`] to another type failed.
@@ -574,9 +574,9 @@ impl From<Int> for i128 {
 pub struct TryFromIntError(&'static str);
 
 impl fmt::Display for TryFromIntError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "value out of {} range", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for TryFromIntError {}

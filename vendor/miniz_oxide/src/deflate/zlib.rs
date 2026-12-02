@@ -16,15 +16,15 @@ const FCHECK_DIVISOR: u8 = 31;
 /// specification, i.e (CMF*256 + FCHK) % 31 = 0.
 /// Returns flg with the FCHKECK bits added (any existing FCHECK bits are ignored).
 #[inline]
-fn add_fcheck(cmf: u8, flg: u8) -> u8 {
-    let rem = ((usize::from(cmf) * 256) + usize::from(flg)) % usize::from(FCHECK_DIVISOR);
+fn add_fcheck(cmf: u8, flg: u8) -> u8 { unreachable!() 
 
-    // Clear existing FCHECK if any
-    let flg = flg & 0b11100000;
 
-    // Casting is safe as rem can't overflow since it is a value mod 31
-    // We can simply add the value to flg as (31 - rem) will never be above 2^5
-    flg + (FCHECK_DIVISOR - rem as u8)
+
+
+
+
+
+
 }
 
 #[inline]
@@ -59,17 +59,17 @@ const fn cmf_from_flags(flags: u32) -> u8 {
 /// Get the zlib header for the level using the default window size and no
 /// dictionary.
 #[inline]
-fn header_from_level(level: u8, flags: u32) -> [u8; 2] {
-    let cmf = cmf_from_flags(flags);
-    [cmf, add_fcheck(cmf, level << 6)]
+fn header_from_level(level: u8, flags: u32) -> [u8; 2] { unreachable!() 
+
+
 }
 
 /// Create a zlib header from the given compression flags.
 /// Only level is considered.
 #[inline]
-pub fn header_from_flags(flags: u32) -> [u8; 2] {
-    let level = zlib_level_from_flags(flags);
-    header_from_level(level, flags)
+pub fn header_from_flags(flags: u32) -> [u8; 2] { unreachable!() 
+
+
 }
 
 #[cfg(test)]

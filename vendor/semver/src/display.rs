@@ -31,49 +31,49 @@ impl Display for Version {
 }
 
 impl Display for VersionReq {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        if self.comparators.is_empty() {
-            return formatter.write_str("*");
-        }
-        for (i, comparator) in self.comparators.iter().enumerate() {
-            if i > 0 {
-                formatter.write_str(", ")?;
-            }
-            write!(formatter, "{}", comparator)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for Comparator {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        let op = match self.op {
-            Op::Exact => "=",
-            Op::Greater => ">",
-            Op::GreaterEq => ">=",
-            Op::Less => "<",
-            Op::LessEq => "<=",
-            Op::Tilde => "~",
-            Op::Caret => "^",
-            Op::Wildcard => "",
-        };
-        formatter.write_str(op)?;
-        write!(formatter, "{}", self.major)?;
-        if let Some(minor) = &self.minor {
-            write!(formatter, ".{}", minor)?;
-            if let Some(patch) = &self.patch {
-                write!(formatter, ".{}", patch)?;
-                if !self.pre.is_empty() {
-                    write!(formatter, "-{}", self.pre)?;
-                }
-            } else if self.op == Op::Wildcard {
-                formatter.write_str(".*")?;
-            }
-        } else if self.op == Op::Wildcard {
-            formatter.write_str(".*")?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for Prerelease {

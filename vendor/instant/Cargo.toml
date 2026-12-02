@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "instant"
 version = "0.1.13"
@@ -110,3 +110,6 @@ optional = true
 
 [badges.maintenance]
 status = "looking-for-maintainer"
+
+[lib]
+path = "src/lib.rs"

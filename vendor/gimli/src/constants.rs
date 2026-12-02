@@ -1405,15 +1405,15 @@ impl ops::BitOr for DwEhPe {
 impl DwEhPe {
     /// Get the pointer encoding's format.
     #[inline]
-    pub fn format(self) -> DwEhPe {
-        DwEhPe(self.0 & DW_EH_PE_FORMAT_MASK)
-    }
+    pub fn format(self) -> DwEhPe { unreachable!() 
+
+}
 
     /// Get the pointer encoding's application.
     #[inline]
-    pub fn application(self) -> DwEhPe {
-        DwEhPe(self.0 & DW_EH_PE_APPLICATION_MASK)
-    }
+    pub fn application(self) -> DwEhPe { unreachable!() 
+
+}
 
     /// Is this encoding the absent pointer encoding?
     #[inline]

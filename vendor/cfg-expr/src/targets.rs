@@ -120,12 +120,12 @@ impl std::str::FromStr for HasAtomic {
 }
 
 impl std::fmt::Display for HasAtomic {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::IntegerSize(size) => write!(f, "{size}"),
-            Self::Pointer => write!(f, "ptr"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A set of families for a target.
@@ -141,11 +141,11 @@ impl Families {
     ///
     /// If you have a `&'static [&'static str]`, prefer [`Self::new_const`].
     #[inline]
-    pub fn new(val: impl IntoIterator<Item = Family>) -> Self {
-        let mut fams: Vec<_> = val.into_iter().collect();
-        fams.sort_unstable();
-        Self(Cow::Owned(fams))
-    }
+    pub fn new(val: impl IntoIterator<Item = Family>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Constructs a new instance of this field from a static slice of `&'static str`.
     ///
@@ -159,37 +159,37 @@ impl Families {
 
     /// Returns true if this list of families contains a given family.
     #[inline]
-    pub fn contains(&self, val: &Family) -> bool {
-        self.0.contains(val)
-    }
+    pub fn contains(&self, val: &Family) -> bool { unreachable!() 
+
+}
 }
 
 impl Deref for Families {
     type Target = [Family];
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl AsRef<[Family]> for Families {
     #[inline]
-    fn as_ref(&self) -> &[Family] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[Family] { unreachable!() 
+
+}
 }
 
 impl std::fmt::Display for Families {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{{")?;
-        let len = self.0.len();
-        for (idx, family) in self.0.iter().enumerate() {
-            write!(f, "{family}")?;
-            if idx + 1 < len {
-                write!(f, ", ")?;
-            }
-        }
-        write!(f, "}}")
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A set of [`HasAtomic`] instances a target.
@@ -201,11 +201,11 @@ impl HasAtomics {
     ///
     /// If you have a `&'static [HasAtomic]`, prefer [`Self::new_const`].
     #[inline]
-    pub fn new(val: impl IntoIterator<Item = HasAtomic>) -> Self {
-        let mut has_atomics: Vec<_> = val.into_iter().collect();
-        has_atomics.sort_unstable();
-        Self(Cow::Owned(has_atomics))
-    }
+    pub fn new(val: impl IntoIterator<Item = HasAtomic>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Constructs a new instance of this struct from a static slice of [`HasAtomic`].
     ///
@@ -219,37 +219,37 @@ impl HasAtomics {
 
     /// Returns true if this list of families contains a given family.
     #[inline]
-    pub fn contains(&self, val: HasAtomic) -> bool {
-        self.0.contains(&val)
-    }
+    pub fn contains(&self, val: HasAtomic) -> bool { unreachable!() 
+
+}
 }
 
 impl Deref for HasAtomics {
     type Target = [HasAtomic];
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl AsRef<[HasAtomic]> for HasAtomics {
     #[inline]
-    fn as_ref(&self) -> &[HasAtomic] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[HasAtomic] { unreachable!() 
+
+}
 }
 
 impl std::fmt::Display for HasAtomics {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{{")?;
-        let len = self.0.len();
-        for (idx, has_atomic) in self.0.iter().enumerate() {
-            write!(f, "{has_atomic}")?;
-            if idx + 1 < len {
-                write!(f, ", ")?;
-            }
-        }
-        write!(f, "}}")
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! target_enum {
@@ -360,19 +360,19 @@ pub struct TargetInfo {
 /// ```
 /// assert!(cfg_expr::targets::get_builtin_target_by_triple("x86_64-unknown-linux-musl").is_some());
 /// ```
-pub fn get_builtin_target_by_triple(triple: &str) -> Option<&'static TargetInfo> {
-    ALL_BUILTINS
-        .binary_search_by(|ti| ti.triple.as_ref().cmp(triple))
-        .map(|i| &ALL_BUILTINS[i])
-        .ok()
+pub fn get_builtin_target_by_triple(triple: &str) -> Option<&'static TargetInfo> { unreachable!() 
+
+
+
+
 }
 
 /// Retrieves the version of rustc for which the built-in targets were
 /// retrieved from.
 ///
 /// Targets may be added and removed between different rustc versions.
-pub fn rustc_version() -> &'static str {
-    builtins::RUSTC_VERSION
+pub fn rustc_version() -> &'static str { unreachable!() 
+
 }
 
 #[cfg(test)]

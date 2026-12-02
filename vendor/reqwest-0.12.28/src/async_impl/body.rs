@@ -97,20 +97,20 @@ impl Body {
         S: futures_core::stream::TryStream + Send + 'static,
         S::Error: Into<Box<dyn std::error::Error + Send + Sync>>,
         Bytes: From<S::Ok>,
-    {
-        use futures_util::TryStreamExt;
-        use http_body::Frame;
-        use http_body_util::StreamBody;
+    { unreachable!() 
 
-        let body = http_body_util::BodyExt::boxed(StreamBody::new(sync_wrapper::SyncStream::new(
-            stream
-                .map_ok(|d| Frame::data(Bytes::from(d)))
-                .map_err(Into::into),
-        )));
-        Body {
-            inner: Inner::Streaming(body),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn empty() -> Body {
         Body::reusable(Bytes::new())

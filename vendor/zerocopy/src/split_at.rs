@@ -93,10 +93,10 @@ pub unsafe trait SplitAt: KnownLayout<PointerMetadata = usize> {
     )]
     #[inline]
     #[must_use]
-    unsafe fn split_at_unchecked(&self, l_len: usize) -> Split<&Self> {
-        // SAFETY: By precondition on the caller, `l_len <= self.len()`.
-        unsafe { Split::<&Self>::new(self, l_len) }
-    }
+    unsafe fn split_at_unchecked(&self, l_len: usize) -> Split<&Self> { unreachable!() 
+
+
+}
 
     /// Attempts to split `self` in two.
     ///
@@ -155,16 +155,16 @@ pub unsafe trait SplitAt: KnownLayout<PointerMetadata = usize> {
     )]
     #[inline]
     #[must_use = "has no side effects"]
-    fn split_at(&self, l_len: usize) -> Option<Split<&Self>> {
-        MetadataOf::new_in_bounds(self, l_len).map(
-            #[inline(always)]
-            |l_len| {
-                // SAFETY: We have ensured that `l_len <= self.len()` (by
-                // post-condition on `MetadataOf::new_in_bounds`)
-                unsafe { Split::new(self, l_len.get()) }
-            },
-        )
-    }
+    fn split_at(&self, l_len: usize) -> Option<Split<&Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Unsafely splits `self` in two.
     ///
@@ -178,10 +178,10 @@ pub unsafe trait SplitAt: KnownLayout<PointerMetadata = usize> {
     /// See [`SplitAt::split_at_unchecked`](#method.split_at_unchecked.codegen).
     #[inline]
     #[must_use]
-    unsafe fn split_at_mut_unchecked(&mut self, l_len: usize) -> Split<&mut Self> {
-        // SAFETY: By precondition on the caller, `l_len <= self.len()`.
-        unsafe { Split::<&mut Self>::new(self, l_len) }
-    }
+    unsafe fn split_at_mut_unchecked(&mut self, l_len: usize) -> Split<&mut Self> { unreachable!() 
+
+
+}
 
     /// Attempts to split `self` in two.
     ///
@@ -235,16 +235,16 @@ pub unsafe trait SplitAt: KnownLayout<PointerMetadata = usize> {
     ///
     /// See [`SplitAt::split_at`](#method.split_at.codegen).
     #[inline]
-    fn split_at_mut(&mut self, l_len: usize) -> Option<Split<&mut Self>> {
-        MetadataOf::new_in_bounds(self, l_len).map(
-            #[inline(always)]
-            |l_len| {
-                // SAFETY: We have ensured that `l_len <= self.len()` (by
-                // post-condition on `MetadataOf::new_in_bounds`)
-                unsafe { Split::new(self, l_len.get()) }
-            },
-        )
-    }
+    fn split_at_mut(&mut self, l_len: usize) -> Option<Split<&mut Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // SAFETY: `[T]`'s trailing slice is `[T]`, which is trivially aligned.
@@ -808,22 +808,22 @@ where
     fn into_ref(self) -> Split<&'a T>
     where
         I: Invariants<Aliasing = Shared>,
-    {
-        // SAFETY: `self.source.as_ref()` points to exactly the same referent as
-        // `self.source` and thus maintains the invariants of `self` with
-        // respect to `l_len`.
-        unsafe { Split::new(self.source.as_ref(), self.l_len) }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn into_mut(self) -> Split<&'a mut T>
     where
         I: Invariants<Aliasing = Exclusive>,
-    {
-        // SAFETY: `self.source.as_mut()` points to exactly the same referent as
-        // `self.source` and thus maintains the invariants of `self` with
-        // respect to `l_len`.
-        unsafe { Split::new(self.source.unify_invariants().as_mut(), self.l_len) }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Produces the length of `self`'s left part.
     #[inline(always)]

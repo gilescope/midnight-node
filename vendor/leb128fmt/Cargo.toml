@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.56.0"
 name = "leb128fmt"
@@ -57,3 +57,5 @@ rustdoc-args = [
 alloc = []
 default = ["std"]
 std = []
+
+[lib]

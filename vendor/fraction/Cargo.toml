@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "fraction"
 version = "0.15.3"
 authors = ["dnsl48 <dnsl48@gmail.com>"]
@@ -102,3 +102,6 @@ with-serde-support = [
     "num/serde",
 ]
 with-unicode = []
+
+[lib]
+path = "src/lib.rs"

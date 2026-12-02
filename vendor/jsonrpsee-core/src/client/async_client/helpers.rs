@@ -54,37 +54,37 @@ pub(crate) fn process_batch_response(
 	manager: &mut RequestManager,
 	rps: Vec<InnerBatchResponse>,
 	range: Range<u64>,
-) -> Result<(), InvalidRequestId> {
-	let mut responses = Vec::with_capacity(rps.len());
+) -> Result<(), InvalidRequestId> { unreachable!() 
 
-	let start_idx = range.start;
 
-	let batch_state = match manager.complete_pending_batch(range.clone()) {
-		Some(state) => state,
-		None => {
-			tracing::debug!(target: LOG_TARGET, "Received unknown batch response");
-			return Err(InvalidRequestId::NotPendingRequest(format!("{:?}", range)));
-		}
-	};
 
-	for _ in range {
-		let err_obj = ErrorObject::borrowed(0, "", None);
-		responses.push(Err(err_obj));
-	}
 
-	for rp in rps {
-		let maybe_elem =
-			rp.id.checked_sub(start_idx).and_then(|p| p.try_into().ok()).and_then(|p: usize| responses.get_mut(p));
 
-		if let Some(elem) = maybe_elem {
-			*elem = rp.result;
-		} else {
-			return Err(InvalidRequestId::NotPendingRequest(rp.id.to_string()));
-		}
-	}
 
-	let _ = batch_state.send_back.send(Ok(responses));
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Attempts to process a subscription response.
@@ -94,30 +94,30 @@ pub(crate) fn process_batch_response(
 pub(crate) fn process_subscription_response(
 	manager: &mut RequestManager,
 	response: SubscriptionResponse<JsonValue>,
-) -> Option<SubscriptionId<'static>> {
-	let sub_id = response.params.subscription.into_owned();
-	let request_id = match manager.get_request_id_by_subscription_id(&sub_id) {
-		Some(request_id) => request_id,
-		None => {
-			tracing::debug!(target: LOG_TARGET, "Subscription {:?} is not active", sub_id);
-			return None;
-		}
-	};
+) -> Option<SubscriptionId<'static>> { unreachable!() 
 
-	match manager.as_subscription_mut(&request_id) {
-		Some(send_back_sink) => match send_back_sink.send(response.params.result) {
-			Ok(_) => None,
-			Err(TrySubscriptionSendError::Closed) => Some(sub_id),
-			Err(TrySubscriptionSendError::TooSlow(m)) => {
-				tracing::debug!(target: LOG_TARGET, "Subscription {{method={}, sub_id={:?}}} couldn't keep up with server; failed to send {m}", response.method, sub_id);
-				Some(sub_id)
-			}
-		},
-		None => {
-			tracing::debug!(target: LOG_TARGET, "Subscription {:?} is not active", sub_id);
-			None
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Attempts to close a subscription when a [`SubscriptionError`] is received.
@@ -129,16 +129,16 @@ pub(crate) fn process_subscription_response(
 pub(crate) fn process_subscription_close_response(
 	manager: &mut RequestManager,
 	response: SubscriptionError<JsonValue>,
-) {
-	let sub_id = response.params.subscription.into_owned();
-	match manager.get_request_id_by_subscription_id(&sub_id) {
-		Some(request_id) => {
-			manager.remove_subscription(request_id, sub_id).expect("Both request ID and sub ID in RequestManager; qed");
-		}
-		None => {
-			tracing::debug!(target: LOG_TARGET, "The server tried to close an non-pending subscription: {:?}", sub_id);
-		}
-	}
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Attempts to process an incoming notification
@@ -147,23 +147,23 @@ pub(crate) fn process_subscription_close_response(
 /// will continue.
 ///
 /// It's possible that user close down the subscription before this notification is received.
-pub(crate) fn process_notification(manager: &mut RequestManager, notif: Notification) {
-	match manager.as_notification_handler_mut(notif.method.to_string()) {
-		// If the notification doesn't have params, we just send an empty JSON object to indicate that to the user.
-		Some(send_back_sink) => match send_back_sink.send(notif.params.unwrap_or_default()) {
-			Ok(()) => (),
-			Err(TrySubscriptionSendError::Closed) => {
-				let _ = manager.remove_notification_handler(&notif.method);
-			}
-			Err(TrySubscriptionSendError::TooSlow(m)) => {
-				tracing::debug!(target: LOG_TARGET, "Notification `{}` couldn't keep up with server; failed to send {m}", notif.method);
-				let _ = manager.remove_notification_handler(&notif.method);
-			}
-		},
-		None => {
-			tracing::debug!(target: LOG_TARGET, "Notification: {:?} not a registered method", notif.method);
-		}
-	}
+pub(crate) fn process_notification(manager: &mut RequestManager, notif: Notification) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Process a response from the server.
@@ -175,59 +175,59 @@ pub(crate) fn process_single_response(
 	manager: &mut RequestManager,
 	response: Response<JsonValue>,
 	max_capacity_per_subscription: usize,
-) -> Result<Option<RequestMessage>, InvalidRequestId> {
-	let response_id = response.id.clone().into_owned();
-	let result = ResponseSuccess::try_from(response).map(|s| s.result).map_err(Error::Call);
+) -> Result<Option<RequestMessage>, InvalidRequestId> { unreachable!() 
 
-	match manager.request_status(&response_id) {
-		RequestStatus::PendingMethodCall => {
-			let send_back_oneshot = match manager.complete_pending_call(response_id.clone()) {
-				Some(Some(send)) => send,
-				Some(None) => return Ok(None),
-				None => return Err(InvalidRequestId::NotPendingRequest(response_id.to_string())),
-			};
 
-			let _ = send_back_oneshot.send(result);
-			Ok(None)
-		}
-		RequestStatus::PendingSubscription => {
-			let (unsub_id, send_back_oneshot, unsubscribe_method) = manager
-				.complete_pending_subscription(response_id.clone())
-				.ok_or(InvalidRequestId::NotPendingRequest(response_id.to_string()))?;
 
-			let sub_id = result.map(|r| SubscriptionId::try_from(r).ok());
 
-			let sub_id = match sub_id {
-				Ok(Some(sub_id)) => sub_id,
-				Ok(None) => {
-					let _ = send_back_oneshot.send(Err(Error::InvalidSubscriptionId));
-					return Ok(None);
-				}
-				Err(e) => {
-					let _ = send_back_oneshot.send(Err(e));
-					return Ok(None);
-				}
-			};
 
-			let (subscribe_tx, subscribe_rx) = subscription_channel(max_capacity_per_subscription);
-			if manager
-				.insert_subscription(response_id.clone(), unsub_id, sub_id.clone(), subscribe_tx, unsubscribe_method)
-				.is_ok()
-			{
-				match send_back_oneshot.send(Ok((subscribe_rx, sub_id.clone()))) {
-					Ok(_) => Ok(None),
-					Err(_) => Ok(build_unsubscribe_message(manager, response_id, sub_id)),
-				}
-			} else {
-				let _ = send_back_oneshot.send(Err(Error::InvalidSubscriptionId));
-				Ok(None)
-			}
-		}
 
-		RequestStatus::Subscription | RequestStatus::Invalid => {
-			Err(InvalidRequestId::NotPendingRequest(response_id.to_string()))
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Sends an unsubscribe to request to server to indicate
@@ -237,9 +237,9 @@ pub(crate) fn process_single_response(
 pub(crate) async fn stop_subscription<S: TransportSenderT>(
 	sender: &mut S,
 	unsub: RequestMessage,
-) -> Result<(), S::Error> {
-	sender.send(unsub.raw).await?;
-	Ok(())
+) -> Result<(), S::Error> { unreachable!() 
+
+
 }
 
 /// Builds an unsubscription message.
@@ -247,24 +247,24 @@ pub(crate) fn build_unsubscribe_message(
 	manager: &mut RequestManager,
 	sub_req_id: Id<'static>,
 	sub_id: SubscriptionId<'static>,
-) -> Option<RequestMessage> {
-	let (unsub_req_id, _, unsub, sub_id) = manager.unsubscribe(sub_req_id, sub_id)?;
+) -> Option<RequestMessage> { unreachable!() 
 
-	let mut params = ArrayParams::new();
-	params.insert(sub_id).ok()?;
-	let params = params.to_rpc_params().ok()?;
 
-	let raw = serde_json::to_string(&RequestSer::owned(unsub_req_id.clone(), unsub, params)).ok()?;
-	Some(RequestMessage { raw, id: unsub_req_id, send_back: None })
+
+
+
+
+
+
 }
 
 /// Wait for a stream to complete within the given timeout.
 pub(crate) async fn call_with_timeout<T>(
 	timeout: std::time::Duration,
 	rx: oneshot::Receiver<Result<T, Error>>,
-) -> Result<Result<T, Error>, oneshot::error::RecvError> {
-	match future::select(rx, Delay::new(timeout)).await {
-		Either::Left((res, _)) => res,
-		Either::Right((_, _)) => Ok(Err(Error::RequestTimeout)),
-	}
+) -> Result<Result<T, Error>, oneshot::error::RecvError> { unreachable!() 
+
+
+
+
 }

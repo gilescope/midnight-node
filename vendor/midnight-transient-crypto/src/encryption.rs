@@ -140,23 +140,23 @@ impl PublicKey {
         &self,
         rng: &mut R,
         msg: &T,
-    ) -> Ciphertext {
-        let y: EmbeddedFr = rng.r#gen();
-        let c = EmbeddedGroupAffine::generator() * y;
-        let k_star = self.0 * y;
-        let coords = if k_star.is_infinity() {
-            (0.into(), 0.into())
-        } else {
-            (k_star.x().unwrap(), k_star.y().unwrap())
-        };
-        let k = transient_hash(&[coords.0, coords.1]);
-        let ciph = once(0.into())
-            .chain(msg.field_vec())
-            .enumerate()
-            .map(|(ctr, msg)| transient_hash(&[k, (ctr as u64).into()]) + msg)
-            .collect();
-        Ciphertext { c, ciph }
-    }
+    ) -> Ciphertext { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl SecretKey {
@@ -169,10 +169,10 @@ impl SecretKey {
 }
 
     /// Initialize a key-pair from arbitrary 64 bytes (little-endian) ensuring the result falls into the space by taking modulo
-    pub fn from_uniform_bytes(bytes: &[u8; 64]) -> Self {
-        let value = embedded::Scalar::from_bytes_wide(bytes);
-        SecretKey(EmbeddedFr(value))
-    }
+    pub fn from_uniform_bytes(bytes: &[u8; 64]) -> Self { unreachable!() 
+
+
+}
 
     /// Initialize a key-pair from repr bytes
     pub fn from_repr(bytes: &[u8; Self::BYTES]) -> CtOption<Self> { unreachable!() 
@@ -186,38 +186,38 @@ impl SecretKey {
 }
 
     /// Derives the public key from the secret key.
-    pub fn public_key(&self) -> PublicKey {
-        PublicKey(EmbeddedGroupAffine::generator() * self.0)
-    }
+    pub fn public_key(&self) -> PublicKey { unreachable!() 
+
+}
 
     /// Attempts decryption of a given ciphertext.
-    pub fn decrypt<T: FromFieldRepr>(&self, ciph: &Ciphertext) -> Option<T> {
-        // NOTE: Allowing c to be the identity element would allow any key to potentially decrypt
-        // this, because k_star would always be the identity element for every secret key
-        // Effectively, this is because this is the only point that *is not* a group generator.
-        // Therefore, we exclude it.
-        if ciph.c.is_identity() {
-            return None;
-        }
-        let k_star = ciph.c * self.0;
-        let coords = if k_star.is_infinity() {
-            (0.into(), 0.into())
-        } else {
-            (k_star.x().unwrap(), k_star.y().unwrap())
-        };
-        let k = transient_hash(&[coords.0, coords.1]);
-        let plain = ciph
-            .ciph
-            .iter()
-            .enumerate()
-            .map(|(ctr, ciph)| *ciph - transient_hash(&[k, (ctr as u64).into()]))
-            .collect::<Vec<_>>();
-        if plain.is_empty() || plain[0] != 0.into() {
-            debug!("zero element check in decryption failed");
-            return None;
-        }
-        T::from_field_repr(&plain[1..])
-    }
+    pub fn decrypt<T: FromFieldRepr>(&self, ciph: &Ciphertext) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

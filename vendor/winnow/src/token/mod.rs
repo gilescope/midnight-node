@@ -72,14 +72,14 @@ fn any_<I, E: ParserError<I>, const PARTIAL: bool>(input: &mut I) -> Result<<I a
 where
     I: StreamIsPartial,
     I: Stream,
-{
-    input.next_token().ok_or_else(|| {
-        if PARTIAL && input.is_partial() {
-            ParserError::incomplete(input, Needed::new(1))
-        } else {
-            ParserError::from_input(input)
-        }
-    })
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Recognizes a literal
@@ -185,14 +185,14 @@ where
     I: StreamIsPartial,
     I: Stream + Compare<T>,
     T: core::fmt::Debug,
-{
-    match i.compare(t) {
-        CompareResult::Ok(len) => Ok(i.next_slice(len)),
-        CompareResult::Incomplete if PARTIAL && i.is_partial() => {
-            Err(ParserError::incomplete(i, Needed::Unknown))
-        }
-        CompareResult::Incomplete | CompareResult::Error => Err(ParserError::from_input(i)),
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Recognize a token that matches a [set of tokens][ContainsToken]
@@ -524,15 +524,15 @@ fn take_till0<P, I: StreamIsPartial + Stream, E: ParserError<I>, const PARTIAL: 
 ) -> Result<<I as Stream>::Slice, E>
 where
     P: Fn(I::Token) -> bool,
-{
-    let offset = match input.offset_for(predicate) {
-        Some(offset) => offset,
-        None if PARTIAL && input.is_partial() => {
-            return Err(ParserError::incomplete(input, Needed::new(1)));
-        }
-        None => input.eof_offset(),
-    };
-    Ok(input.next_slice(offset))
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 fn take_till1<P, I: StreamIsPartial + Stream, E: ParserError<I>, const PARTIAL: bool>(
@@ -541,19 +541,19 @@ fn take_till1<P, I: StreamIsPartial + Stream, E: ParserError<I>, const PARTIAL: 
 ) -> Result<<I as Stream>::Slice, E>
 where
     P: Fn(I::Token) -> bool,
-{
-    let offset = match input.offset_for(predicate) {
-        Some(offset) => offset,
-        None if PARTIAL && input.is_partial() => {
-            return Err(ParserError::incomplete(input, Needed::new(1)));
-        }
-        None => input.eof_offset(),
-    };
-    if offset == 0 {
-        Err(ParserError::from_input(input))
-    } else {
-        Ok(input.next_slice(offset))
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn take_till_m_n<P, I, Error: ParserError<I>, const PARTIAL: bool>(
@@ -566,47 +566,47 @@ where
     I: StreamIsPartial,
     I: Stream,
     P: Fn(I::Token) -> bool,
-{
-    if n < m {
-        return Err(ParserError::assert(
-            input,
-            "`occurrences` should be ascending, rather than descending",
-        ));
-    }
+{ unreachable!() 
 
-    let mut final_count = 0;
-    for (processed, (offset, token)) in input.iter_offsets().enumerate() {
-        if predicate(token) {
-            if processed < m {
-                return Err(ParserError::from_input(input));
-            } else {
-                return Ok(input.next_slice(offset));
-            }
-        } else {
-            if processed == n {
-                return Ok(input.next_slice(offset));
-            }
-            final_count = processed + 1;
-        }
-    }
-    if PARTIAL && input.is_partial() {
-        if final_count == n {
-            Ok(input.finish())
-        } else {
-            let needed = if m > input.eof_offset() {
-                m - input.eof_offset()
-            } else {
-                1
-            };
-            Err(ParserError::incomplete(input, Needed::new(needed)))
-        }
-    } else {
-        if m <= final_count {
-            Ok(input.finish())
-        } else {
-            Err(ParserError::from_input(input))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognize the longest input slice (if any) till a member of a [set of tokens][ContainsToken] is found.
@@ -805,12 +805,12 @@ fn take_<I, Error: ParserError<I>, const PARTIAL: bool>(
 where
     I: StreamIsPartial,
     I: Stream,
-{
-    match i.offset_at(c) {
-        Ok(offset) => Ok(i.next_slice(offset)),
-        Err(e) if PARTIAL && i.is_partial() => Err(ParserError::incomplete(i, e)),
-        Err(_needed) => Err(ParserError::from_input(i)),
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Recognize the input slice up to the first occurrence of a [literal].
@@ -956,12 +956,12 @@ fn take_until0_<T, I, Error: ParserError<I>, const PARTIAL: bool>(
 where
     I: StreamIsPartial,
     I: Stream + FindSlice<T>,
-{
-    match i.find_slice(t) {
-        Some(range) => Ok(i.next_slice(range.start)),
-        None if PARTIAL && i.is_partial() => Err(ParserError::incomplete(i, Needed::Unknown)),
-        None => Err(ParserError::from_input(i)),
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 fn take_until1_<T, I, Error: ParserError<I>, const PARTIAL: bool>(
@@ -971,18 +971,18 @@ fn take_until1_<T, I, Error: ParserError<I>, const PARTIAL: bool>(
 where
     I: StreamIsPartial,
     I: Stream + FindSlice<T>,
-{
-    match i.find_slice(t) {
-        None if PARTIAL && i.is_partial() => Err(ParserError::incomplete(i, Needed::Unknown)),
-        None => Err(ParserError::from_input(i)),
-        Some(range) => {
-            if range.start == 0 {
-                Err(ParserError::from_input(i))
-            } else {
-                Ok(i.next_slice(range.start))
-            }
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn take_until_m_n_<T, I, Error: ParserError<I>, const PARTIAL: bool>(
@@ -994,33 +994,33 @@ fn take_until_m_n_<T, I, Error: ParserError<I>, const PARTIAL: bool>(
 where
     I: StreamIsPartial,
     I: Stream + FindSlice<T>,
-{
-    if end < start {
-        return Err(ParserError::assert(
-            i,
-            "`occurrences` should be ascending, rather than descending",
-        ));
-    }
+{ unreachable!() 
 
-    match i.find_slice(t) {
-        Some(range) => {
-            let start_offset = i.offset_at(start);
-            let end_offset = i.offset_at(end).unwrap_or_else(|_err| i.eof_offset());
-            if start_offset.map(|s| range.start < s).unwrap_or(true) {
-                if PARTIAL && i.is_partial() {
-                    return Err(ParserError::incomplete(i, Needed::Unknown));
-                } else {
-                    return Err(ParserError::from_input(i));
-                }
-            }
-            if end_offset < range.start {
-                return Err(ParserError::from_input(i));
-            }
-            Ok(i.next_slice(range.start))
-        }
-        None if PARTIAL && i.is_partial() => Err(ParserError::incomplete(i, Needed::Unknown)),
-        None => Err(ParserError::from_input(i)),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Return the remaining input.
@@ -1050,8 +1050,8 @@ pub fn rest<Input, Error>(input: &mut Input) -> Result<<Input as Stream>::Slice,
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    trace("rest", move |input: &mut Input| Ok(input.finish())).parse_next(input)
+{ unreachable!() 
+
 }
 
 /// Return the length of the remaining input.
@@ -1087,10 +1087,10 @@ pub fn rest_len<Input, Error>(input: &mut Input) -> Result<usize, Error>
 where
     Input: Stream,
     Error: ParserError<Input>,
-{
-    trace("rest_len", move |input: &mut Input| {
-        let len = input.eof_offset();
-        Ok(len)
-    })
-    .parse_next(input)
+{ unreachable!() 
+
+
+
+
+
 }

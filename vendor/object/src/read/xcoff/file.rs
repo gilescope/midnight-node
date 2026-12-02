@@ -562,21 +562,21 @@ impl AuxHeader for xcoff::AuxHeader32 {
 
 }
 
-    fn o_snloader(&self) -> u16 {
-        self.o_snloader.get(BE)
-    }
+    fn o_snloader(&self) -> u16 { unreachable!() 
+
+}
 
     fn o_snbss(&self) -> u16 { unreachable!() 
 
 }
 
-    fn o_algntext(&self) -> u16 {
-        self.o_algntext.get(BE)
-    }
+    fn o_algntext(&self) -> u16 { unreachable!() 
 
-    fn o_algndata(&self) -> u16 {
-        self.o_algndata.get(BE)
-    }
+}
+
+    fn o_algndata(&self) -> u16 { unreachable!() 
+
+}
 
     fn o_modtype(&self) -> u16 { unreachable!() 
 
@@ -686,21 +686,21 @@ impl AuxHeader for xcoff::AuxHeader64 {
 
 }
 
-    fn o_snloader(&self) -> u16 {
-        self.o_snloader.get(BE)
-    }
+    fn o_snloader(&self) -> u16 { unreachable!() 
+
+}
 
     fn o_snbss(&self) -> u16 { unreachable!() 
 
 }
 
-    fn o_algntext(&self) -> u16 {
-        self.o_algntext.get(BE)
-    }
+    fn o_algntext(&self) -> u16 { unreachable!() 
 
-    fn o_algndata(&self) -> u16 {
-        self.o_algndata.get(BE)
-    }
+}
+
+    fn o_algndata(&self) -> u16 { unreachable!() 
+
+}
 
     fn o_modtype(&self) -> u16 { unreachable!() 
 

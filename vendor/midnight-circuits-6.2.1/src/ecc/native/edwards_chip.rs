@@ -78,12 +78,12 @@ impl<C: CircuitCurve> AssignedNativePoint<C> {
     // only the subgroup). To handle these cases safely, we use this auxiliary
     // closure to avoid unintentional assumptions about subgroup membership.
     /// Return the value of the assigned point
-    fn curve_value(&self) -> Value<C> {
-        self.x
-            .value()
-            .zip(self.y.value())
-            .map(|(x, y)| C::from_xy(*x, *y).expect("Valid coordinates."))
-    }
+    fn curve_value(&self) -> Value<C> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C: CircuitCurve> Instantiable<C::Base> for AssignedNativePoint<C> {
@@ -351,9 +351,9 @@ impl<C: EdwardsCurve> Chip<C::Base> for EccChip<C> {
     type Config = EccConfig;
     type Loaded = ();
 
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
 
     fn loaded(&self) -> &Self::Loaded { unreachable!() 
 
@@ -364,12 +364,12 @@ impl<C: EdwardsCurve> ComposableChip<C::Base> for EccChip<C> {
     type SharedResources = [Column<Advice>; NB_EDWARDS_COLS];
     type InstructionDeps = NG<C::Base>;
 
-    fn new(config: &Self::Config, sub_chips: &Self::InstructionDeps) -> Self {
-        Self {
-            config: config.clone(),
-            native_gadget: sub_chips.clone(),
-        }
-    }
+    fn new(config: &Self::Config, sub_chips: &Self::InstructionDeps) -> Self { unreachable!() 
+
+
+
+
+}
 
     fn configure(
         meta: &mut ConstraintSystem<C::Base>,
@@ -425,21 +425,21 @@ impl<C: EdwardsCurve> EccChip<C> {
         q: Value<C>,
         s: Value<C>,
         b: Value<bool>,
-    ) -> Result<AssignedNativePoint<C>, Error> {
-        let config = self.config();
-        config.q_cond_add.enable(region, offset)?;
+    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
 
-        let (xr_val, yr_val) = Self::p_plus_b_q(q, s, b);
-        let xr = region.assign_advice(|| "xr", config.advice_cols[5], offset, || xr_val)?;
-        let yr = region.assign_advice(|| "yr", config.advice_cols[6], offset, || yr_val)?;
 
-        let (xq, yq) = q.map(|q| q.coordinates().expect("non-id")).unzip();
-        let (xs, ys) = s.map(|s| s.coordinates().expect("non-id")).unzip();
-        let prod_val = xq * yq * xs * ys;
-        region.assign_advice(|| "xq_yq_xs_ys", config.advice_cols[8], offset, || prod_val)?;
 
-        Ok(AssignedNativePoint { x: xr, y: yr })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given `P`, `Q`, and bit `b`, supposedly already assigned in the
     /// current row, this function assigns `R` in the next row and
@@ -460,40 +460,40 @@ impl<C: EdwardsCurve> EccChip<C> {
         p_val: Value<C>,
         q_val: Value<C>,
         b_val: Value<bool>,
-    ) -> Result<AssignedNativePoint<C>, Error> {
-        let config = self.config();
+    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
 
-        config.q_cond_add.enable(region, offset)?;
-        config.q_double.enable(region, offset)?;
 
-        let (xs_val, ys_val) = Self::p_plus_b_q(p_val, q_val, b_val);
 
-        region.assign_advice(|| "xs", config.advice_cols[5], offset, || xs_val)?;
-        region.assign_advice(|| "ys", config.advice_cols[6], offset, || ys_val)?;
 
-        let s_val = xs_val.zip(ys_val).map(|(xs, ys)| C::from_xy(xs, ys).unwrap());
-        let r_val = s_val.map(|s| s + s);
 
-        let xr_val = r_val.map(|r: C| r.coordinates().expect("non-id").0);
-        let yr_val = r_val.map(|r: C| r.coordinates().expect("non-id").1);
 
-        let xr = region.assign_advice(|| "xr", config.advice_cols[0], offset + 1, || xr_val)?;
-        let yr = region.assign_advice(|| "yr", config.advice_cols[1], offset + 1, || yr_val)?;
 
-        region.assign_advice(
-            || "xs_xs",
-            config.advice_cols[7],
-            offset,
-            || xs_val * xs_val,
-        )?;
 
-        let (xp, yp) = p_val.map(|c| c.coordinates().expect("non-id")).unzip();
-        let (xq, yq) = q_val.map(|c| c.coordinates().expect("non-id")).unzip();
-        let prod_val = xp * yp * xq * yq;
-        region.assign_advice(|| "xp_yp_xq_yq", config.advice_cols[8], offset, || prod_val)?;
 
-        Ok(AssignedNativePoint { x: xr, y: yr })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given the scalar in little-endian, double and add for each bit.
     pub fn mul(
@@ -501,64 +501,64 @@ impl<C: EdwardsCurve> EccChip<C> {
         layouter: &mut impl Layouter<C::Base>,
         scalar: &AssignedScalarOfNativeCurve<C>,
         base: &AssignedNativePoint<C>,
-    ) -> Result<AssignedNativePoint<C>, Error> {
-        let config = &self.config();
+    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
 
-        // Convert to big-endian.
-        let scalar_be_bits = &mut scalar.0.clone();
-        scalar_be_bits.reverse();
 
-        let base_val = base.curve_value();
-        let id_point: AssignedNativePoint<C> =
-            self.assign_fixed(layouter, C::CryptographicGroup::identity())?;
 
-        layouter.assign_region(
-            || "assign mul",
-            |mut region: Region<'_, C::Base>| {
-                id_point.x.copy_advice(|| "id.x", &mut region, config.advice_cols[0], 0)?;
-                id_point.y.copy_advice(|| "id.y", &mut region, config.advice_cols[1], 0)?;
 
-                let mut acc = id_point.clone();
 
-                for (i, bit) in scalar_be_bits.iter().enumerate() {
-                    base.x.copy_advice(|| "base.x", &mut region, config.advice_cols[2], i)?;
-                    base.y.copy_advice(|| "base.y", &mut region, config.advice_cols[3], i)?;
-                    bit.0.copy_advice(|| "b cond_add", &mut region, config.advice_cols[4], i)?;
 
-                    if i < scalar_be_bits.len() - 1 {
-                        acc = self.assign_add_then_double(
-                            &mut region,
-                            i,
-                            acc.curve_value(),
-                            base_val,
-                            bit.value(),
-                        )?;
-                    }
-                    // In the last iteration, add but do not double.
-                    else {
-                        acc = self.assign_cond_add(
-                            &mut region,
-                            i,
-                            acc.curve_value(),
-                            base_val,
-                            bit.value(),
-                        )?;
-                    }
-                }
 
-                Ok(acc)
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given values of P, Q and b, computes the value of P + b * Q.
-    fn p_plus_b_q(p: Value<C>, q: Value<C>, b: Value<bool>) -> (Value<C::Base>, Value<C::Base>) {
-        p.zip(q)
-            .zip(b)
-            .map(|((p, q), b)| if b { p + q } else { p })
-            .map(|r| r.coordinates().expect("non-id"))
-            .unzip()
-    }
+    fn p_plus_b_q(p: Value<C>, q: Value<C>, b: Value<bool>) -> (Value<C::Base>, Value<C::Base>) { unreachable!() 
+
+
+
+
+
+}
 
     /// The native gadget carried by this chip.
     pub fn native_gadget(&self) -> &impl NativeInstructions<C::Base> {
@@ -576,23 +576,23 @@ impl<C: EdwardsCurve> EccInstructions<C::Base, C> for EccChip<C> {
         layouter: &mut impl Layouter<C::Base>,
         p: &Self::Point,
         q: &Self::Point,
-    ) -> Result<Self::Point, Error> {
-        let config = self.config();
-        let b: AssignedBit<C::Base> = self.native_gadget.assign_fixed(layouter, true)?;
+    ) -> Result<Self::Point, Error> { unreachable!() 
 
-        layouter.assign_region(
-            || "assign add",
-            |mut region: Region<'_, C::Base>| {
-                p.x.copy_advice(|| "px", &mut region, config.advice_cols[0], 0)?;
-                p.y.copy_advice(|| "py", &mut region, config.advice_cols[1], 0)?;
-                q.x.copy_advice(|| "qx", &mut region, config.advice_cols[2], 0)?;
-                q.y.copy_advice(|| "qy", &mut region, config.advice_cols[3], 0)?;
-                b.0.copy_advice(|| "b", &mut region, config.advice_cols[4], 0)?;
 
-                self.assign_cond_add(&mut region, 0, p.curve_value(), q.curve_value(), b.value())
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn double(
         &self,
@@ -618,63 +618,63 @@ impl<C: EdwardsCurve> EccInstructions<C::Base, C> for EccChip<C> {
         layouter: &mut impl Layouter<C::Base>,
         scalars: &[Self::Scalar],
         bases: &[Self::Point],
-    ) -> Result<Self::Point, Error> {
-        let scaled_points = scalars
-            .iter()
-            .zip(bases.iter())
-            .map(|(scalar, point)| self.mul(layouter, scalar, point))
-            .collect::<Result<Vec<Self::Point>, Error>>()?;
+    ) -> Result<Self::Point, Error> { unreachable!() 
 
-        scaled_points[1..].iter().try_fold(scaled_points[0].clone(), |acc, e| {
-            self.add(layouter, &acc, e)
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     fn mul_by_constant(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         scalar: C::Scalar,
         base: &Self::Point,
-    ) -> Result<Self::Point, Error> {
-        if scalar == C::Scalar::ZERO {
-            return self.assign_fixed(layouter, C::CryptographicGroup::identity());
-        }
+    ) -> Result<Self::Point, Error> { unreachable!() 
 
-        if scalar == C::Scalar::ONE {
-            return Ok(base.clone());
-        }
 
-        let s = self.assign_fixed(layouter, scalar)?;
-        self.msm(layouter, &[s], &[base.clone()])
-    }
+
+
+
+
+
+
+
+
+}
 
     fn point_from_coordinates(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         x: &Self::Coordinate,
         y: &Self::Coordinate,
-    ) -> Result<Self::Point, Error> {
-        layouter.assign_region(
-            || "assign new point",
-            |mut region: Region<'_, C::Base>| {
-                x.copy_advice(|| "x", &mut region, self.config.advice_cols[0], 0)?;
-                y.copy_advice(|| "y", &mut region, self.config.advice_cols[1], 0)?;
-                self.config.q_mem.enable(&mut region, 0)
-            },
-        )?;
-        Ok(AssignedNativePoint {
-            x: x.clone(),
-            y: y.clone(),
-        })
-    }
+    ) -> Result<Self::Point, Error> { unreachable!() 
 
-    fn x_coordinate(&self, point: &Self::Point) -> Self::Coordinate {
-        point.x.clone()
-    }
 
-    fn y_coordinate(&self, point: &Self::Point) -> Self::Coordinate {
-        point.y.clone()
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn x_coordinate(&self, point: &Self::Point) -> Self::Coordinate { unreachable!() 
+
+}
+
+    fn y_coordinate(&self, point: &Self::Point) -> Self::Coordinate { unreachable!() 
+
+}
 
     fn base_field(&self) -> &impl DecompositionInstructions<C::Base, Self::Coordinate> {
         &self.native_gadget
@@ -686,44 +686,44 @@ impl<C: EdwardsCurve> AssignmentInstructions<C::Base, AssignedNativePoint<C>> fo
         &self,
         layouter: &mut impl Layouter<C::Base>,
         value: Value<C::CryptographicGroup>,
-    ) -> Result<AssignedNativePoint<C>, Error> {
-        let config = self.config();
+    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
 
-        // Ensure the point lies in the correct subgroup.
-        // To achieve this, we first assign the point multiplied by the inverse of the
-        // cofactor. Then, we return the assigned point after multiplying it by
-        // the cofactor.
-        let cofactor = C::Scalar::from_u128(C::COFACTOR);
-        let (x_val, y_val) = value
-            .map(|p| {
-                let p = p * cofactor.invert().expect("cofactor should not be 0");
-                p.into().coordinates().expect("non-id")
-            })
-            .unzip();
 
-        let cf_root = layouter.assign_region(
-            || "assign point",
-            |mut region: Region<'_, C::Base>| {
-                config.q_mem.enable(&mut region, 0)?;
-                let x = region.assign_advice(|| "x", config.advice_cols[0], 0, || x_val)?;
-                let y = region.assign_advice(|| "y", config.advice_cols[1], 0, || y_val)?;
-                Ok(AssignedNativePoint { x, y })
-            },
-        )?;
 
-        self.mul_by_constant(layouter, cofactor, &cf_root)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         constant: C::CryptographicGroup,
-    ) -> Result<AssignedNativePoint<C>, Error> {
-        let coords = constant.into().coordinates().expect("non-id");
-        let x = self.native_gadget.assign_fixed(layouter, coords.0)?;
-        let y = self.native_gadget.assign_fixed(layouter, coords.1)?;
-        Ok(AssignedNativePoint { x, y })
-    }
+    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C: EdwardsCurve> AssignmentInstructions<C::Base, AssignedScalarOfNativeCurve<C>>
@@ -744,11 +744,11 @@ impl<C: EdwardsCurve> AssignmentInstructions<C::Base, AssignedScalarOfNativeCurv
         &self,
         layouter: &mut impl Layouter<C::Base>,
         constant: C::Scalar,
-    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> {
-        self.native_gadget
-            .assign_many_fixed(layouter, &fe_to_le_bits(&constant, None))
-            .map(AssignedScalarOfNativeCurve)
-    }
+    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<C: EdwardsCurve> AssertionInstructions<C::Base, AssignedNativePoint<C>> for EccChip<C> {
@@ -1028,11 +1028,11 @@ impl<C: EdwardsCurve>
         &self,
         layouter: &mut impl Layouter<C::Base>,
         x: &AssignedNative<C::Base>,
-    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> {
-        Ok(AssignedScalarOfNativeCurve(
-            self.native_gadget.assigned_to_le_bits(layouter, x, None, true)?,
-        ))
-    }
+    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -56,11 +56,11 @@ where
 		&self,
 		changes: T,
 		state_version: StateVersion,
-	) -> Self {
-		let mut clone = self.clone();
-		clone.insert(changes, state_version);
-		clone
-	}
+	) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Insert values into backend trie.
 	pub fn insert<T: IntoIterator<Item = (Option<ChildInfo>, StorageCollection)>>(
@@ -81,11 +81,11 @@ where
 	}
 
 	/// Merge trie nodes into this backend.
-	pub fn update_backend(&self, root: H::Out, changes: PrefixedMemoryDB<H>) -> Self {
-		let mut clone = self.backend_storage().clone();
-		clone.consolidate(changes);
-		TrieBackendBuilder::new(clone, root).build()
-	}
+	pub fn update_backend(&self, root: H::Out, changes: PrefixedMemoryDB<H>) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Apply the given transaction to this backend and set the root to the given value.
 	pub fn apply_transaction(&mut self, root: H::Out, transaction: PrefixedMemoryDB<H>) {
@@ -96,18 +96,18 @@ where
 	}
 
 	/// Compare with another in-memory backend.
-	pub fn eq(&self, other: &Self) -> bool {
-		self.root() == other.root()
-	}
+	pub fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<H: Hasher> Clone for TrieBackend<PrefixedMemoryDB<H>, H>
 where
 	H::Out: Codec + Ord,
 {
-	fn clone(&self) -> Self {
-		TrieBackendBuilder::new(self.backend_storage().clone(), *self.root()).build()
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<H> Default for TrieBackend<PrefixedMemoryDB<H>, H>
@@ -163,11 +163,11 @@ impl<H: Hasher> From<(BTreeMap<StorageKey, StorageValue>, StateVersion)>
 where
 	H::Out: Codec + Ord,
 {
-	fn from((inner, state_version): (BTreeMap<StorageKey, StorageValue>, StateVersion)) -> Self {
-		let mut expanded = MapType::new();
-		expanded.insert(None, inner);
-		(expanded, state_version).into()
-	}
+	fn from((inner, state_version): (BTreeMap<StorageKey, StorageValue>, StateVersion)) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<H: Hasher> From<(Vec<(Option<ChildInfo>, StorageCollection)>, StateVersion)>
@@ -177,19 +177,19 @@ where
 {
 	fn from(
 		(inner, state_version): (Vec<(Option<ChildInfo>, StorageCollection)>, StateVersion),
-	) -> Self {
-		let mut expanded: MapType<Option<ChildInfo>, BTreeMap<StorageKey, StorageValue>> =
-			MapType::new();
-		for (child_info, key_values) in inner {
-			let entry = expanded.entry(child_info).or_default();
-			for (key, value) in key_values {
-				if let Some(value) = value {
-					entry.insert(key, value);
-				}
-			}
-		}
-		(expanded, state_version).into()
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

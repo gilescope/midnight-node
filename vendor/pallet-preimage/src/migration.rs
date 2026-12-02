@@ -60,16 +60,16 @@ mod v0 {
 
 	/// Returns the number of images or `None` if the storage is corrupted.
 	#[cfg(feature = "try-runtime")]
-	pub fn image_count<T: Config>() -> Option<u32> {
-		let images = v0::PreimageFor::<T>::iter_values().count() as u32;
-		let status = v0::StatusFor::<T>::iter_values().count() as u32;
+	pub fn image_count<T: Config>() -> Option<u32> { unreachable!() 
 
-		if images == status {
-			Some(images)
-		} else {
-			None
-		}
-	}
+
+
+
+
+
+
+
+}
 }
 
 pub mod v1 {
@@ -83,111 +83,111 @@ pub mod v1 {
 
 	impl<T: Config> OnRuntimeUpgrade for Migration<T> {
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> {
-			ensure!(StorageVersion::get::<Pallet<T>>() == 0, "can only upgrade from version 0");
+		fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> { unreachable!() 
 
-			let images = v0::image_count::<T>().expect("v0 storage corrupted");
-			log::info!(target: TARGET, "Migrating {} images", &images);
-			Ok((images as u32).encode())
-		}
 
-		fn on_runtime_upgrade() -> Weight {
-			let mut weight = T::DbWeight::get().reads(1);
-			if StorageVersion::get::<Pallet<T>>() != 0 {
-				log::warn!(
-					target: TARGET,
-					"skipping MovePreimagesIntoBuckets: executed on wrong storage version.\
-				Expected version 0"
-				);
-				return weight;
-			}
 
-			let status = v0::StatusFor::<T>::drain().collect::<Vec<_>>();
-			weight.saturating_accrue(T::DbWeight::get().reads(status.len() as u64));
 
-			let preimages = v0::PreimageFor::<T>::drain().collect::<BTreeMap<_, _>>();
-			weight.saturating_accrue(T::DbWeight::get().reads(preimages.len() as u64));
 
-			for (hash, status) in status.into_iter() {
-				let preimage = if let Some(preimage) = preimages.get(&hash) {
-					preimage
-				} else {
-					log::error!(target: TARGET, "preimage not found for hash {:?}", &hash);
-					continue;
-				};
-				let len = preimage.len() as u32;
-				if len > MAX_SIZE {
-					log::error!(
-						target: TARGET,
-						"preimage too large for hash {:?}, len: {}",
-						&hash,
-						len
-					);
-					continue;
-				}
+}
 
-				let status = match status {
-					v0::OldRequestStatus::Unrequested(deposit) => match deposit {
-						Some(deposit) => OldRequestStatus::Unrequested { deposit, len },
-						// `None` depositor becomes system-requested.
-						None => {
-							OldRequestStatus::Requested { deposit: None, count: 1, len: Some(len) }
-						},
-					},
-					v0::OldRequestStatus::Requested(0) => {
-						log::error!(target: TARGET, "preimage has counter of zero: {:?}", hash);
-						continue;
-					},
-					v0::OldRequestStatus::Requested(count) => {
-						OldRequestStatus::Requested { deposit: None, count, len: Some(len) }
-					},
-				};
-				log::trace!(target: TARGET, "Moving preimage {:?} with len {}", hash, len);
+		fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-				#[allow(deprecated)]
-				crate::StatusFor::<T>::insert(hash, status);
-				crate::PreimageFor::<T>::insert(&(hash, len), preimage);
 
-				weight.saturating_accrue(T::DbWeight::get().writes(2));
-			}
-			StorageVersion::new(1).put::<Pallet<T>>();
 
-			weight.saturating_add(T::DbWeight::get().writes(1))
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(state: Vec<u8>) -> DispatchResult {
-			let old_images: u32 =
-				Decode::decode(&mut &state[..]).expect("pre_upgrade provides a valid state; qed");
-			let new_images = image_count::<T>().expect("V1 storage corrupted");
+		fn post_upgrade(state: Vec<u8>) -> DispatchResult { unreachable!() 
 
-			if new_images != old_images {
-				log::error!(
-					target: TARGET,
-					"migrated {} images, expected {}",
-					new_images,
-					old_images
-				);
-			}
-			ensure!(StorageVersion::get::<Pallet<T>>() == 1, "must upgrade");
-			Ok(())
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	/// Returns the number of images or `None` if the storage is corrupted.
 	#[cfg(feature = "try-runtime")]
-	pub fn image_count<T: Config>() -> Option<u32> {
-		// Use iter_values() to ensure that the values are decodable.
-		let images = crate::PreimageFor::<T>::iter_values().count() as u32;
-		#[allow(deprecated)]
-		let status = crate::StatusFor::<T>::iter_values().count() as u32;
+	pub fn image_count<T: Config>() -> Option<u32> { unreachable!() 
 
-		if images == status {
-			Some(images)
-		} else {
-			None
-		}
-	}
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

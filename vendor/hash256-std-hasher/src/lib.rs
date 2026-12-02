@@ -32,31 +32,31 @@ pub struct Hash256StdHasher {
 
 impl hash::Hasher for Hash256StdHasher {
 	#[inline]
-	fn finish(&self) -> u64 {
-		self.prefix
-	}
+	fn finish(&self) -> u64 { unreachable!() 
+
+}
 
 	#[inline]
 	#[allow(unused_assignments)]
-	fn write(&mut self, bytes: &[u8]) {
-		// we get a length written first as 8 bytes (possibly 4 on 32-bit platforms?). this
-		// keeps it safe.
-		debug_assert!(bytes.len() == 4 || bytes.len() == 8 || bytes.len() == 32);
-		if bytes.len() < 32 { return }
+	fn write(&mut self, bytes: &[u8]) { unreachable!() 
 
-		let mut bytes_ptr = bytes.as_ptr();
-		let mut prefix_ptr = &mut self.prefix as *mut u64 as *mut u8;
 
-		unroll! {
-			for _i in 0..8 {
-				unsafe {
-					*prefix_ptr ^= (*bytes_ptr ^ *bytes_ptr.offset(8)) ^ (*bytes_ptr.offset(16) ^ *bytes_ptr.offset(24));
-					bytes_ptr = bytes_ptr.offset(1);
-					prefix_ptr = prefix_ptr.offset(1);
-				}
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

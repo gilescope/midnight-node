@@ -34,26 +34,26 @@ impl PartialEq for Handle {
 }
 
 impl AsRawFd for crate::Handle {
-    fn as_raw_fd(&self) -> RawFd {
-        // unwrap() will not panic. Since we were able to open the
-        // file successfully, then `file` is guaranteed to be Some()
-        self.0.file.as_ref().take().unwrap().as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+
+
+}
 }
 
 impl IntoRawFd for crate::Handle {
-    fn into_raw_fd(mut self) -> RawFd {
-        // unwrap() will not panic. Since we were able to open the
-        // file successfully, then `file` is guaranteed to be Some()
-        self.0.file.take().unwrap().into_raw_fd()
-    }
+    fn into_raw_fd(mut self) -> RawFd { unreachable!() 
+
+
+
+}
 }
 
 impl Hash for Handle {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.dev.hash(state);
-        self.ino.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl Handle {
@@ -71,42 +71,42 @@ impl Handle {
         })
     }
 
-    pub fn from_std(file: File) -> io::Result<Handle> {
-        Handle::from_file(file).map(|mut h| {
-            h.is_std = true;
-            h
-        })
-    }
+    pub fn from_std(file: File) -> io::Result<Handle> { unreachable!() 
 
-    pub fn stdin() -> io::Result<Handle> {
-        Handle::from_std(unsafe { File::from_raw_fd(0) })
-    }
 
-    pub fn stdout() -> io::Result<Handle> {
-        Handle::from_std(unsafe { File::from_raw_fd(1) })
-    }
 
-    pub fn stderr() -> io::Result<Handle> {
-        Handle::from_std(unsafe { File::from_raw_fd(2) })
-    }
 
-    pub fn as_file(&self) -> &File {
-        // unwrap() will not panic. Since we were able to open the
-        // file successfully, then `file` is guaranteed to be Some()
-        self.file.as_ref().take().unwrap()
-    }
+}
 
-    pub fn as_file_mut(&mut self) -> &mut File {
-        // unwrap() will not panic. Since we were able to open the
-        // file successfully, then `file` is guaranteed to be Some()
-        self.file.as_mut().take().unwrap()
-    }
+    pub fn stdin() -> io::Result<Handle> { unreachable!() 
 
-    pub fn dev(&self) -> u64 {
-        self.dev
-    }
+}
 
-    pub fn ino(&self) -> u64 {
-        self.ino
-    }
+    pub fn stdout() -> io::Result<Handle> { unreachable!() 
+
+}
+
+    pub fn stderr() -> io::Result<Handle> { unreachable!() 
+
+}
+
+    pub fn as_file(&self) -> &File { unreachable!() 
+
+
+
+}
+
+    pub fn as_file_mut(&mut self) -> &mut File { unreachable!() 
+
+
+
+}
+
+    pub fn dev(&self) -> u64 { unreachable!() 
+
+}
+
+    pub fn ino(&self) -> u64 { unreachable!() 
+
+}
 }

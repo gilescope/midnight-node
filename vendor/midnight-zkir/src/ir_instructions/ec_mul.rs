@@ -30,19 +30,19 @@ use crate::{
 /// # Errors
 ///
 /// This function results in an error if the input types are not supported.
-pub fn ec_mul_offcircuit(point: &IrValue, scalar: &IrValue) -> Result<IrValue, anyhow::Error> {
-    use IrValue::*;
-    match (point, scalar) {
-        (JubjubPoint(p), JubjubScalar(s)) => Ok(JubjubPoint(p * s)),
-        (Secp256k1Point(p), Secp256k1Scalar(s)) => Ok(Secp256k1Point(*p * s)),
-        (Secp256r1Point(p), Secp256r1Scalar(s)) => Ok(Secp256r1Point(*p * s)),
-        (Curve25519Point(p), Curve25519Scalar(s)) => Ok(Curve25519Point(*p * s)),
-        _ => Err(anyhow::anyhow!(
-            "Unsupported EC multiplication: {:?} x {:?}",
-            point.get_type(),
-            scalar.get_type()
-        )),
-    }
+pub fn ec_mul_offcircuit(point: &IrValue, scalar: &IrValue) -> Result<IrValue, anyhow::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Multiplication (in-circuit) of an elliptic curve point by a scalar.
@@ -60,41 +60,41 @@ pub fn ec_mul_incircuit(
     layouter: &mut impl Layouter<F>,
     point: &CircuitValue,
     scalar: &CircuitValue,
-) -> Result<CircuitValue, plonk::Error> {
-    use CircuitValue::*;
-    match (point, scalar) {
-        (JubjubPoint(p), JubjubScalar(s)) => {
-            let r = std_lib.jubjub().mul(layouter, s, p)?;
-            Ok(JubjubPoint(r))
-        }
-        (Secp256k1Point(p), Secp256k1Scalar(s)) => {
-            let r = std_lib.secp256k1().msm(
-                layouter,
-                std::slice::from_ref(s),
-                std::slice::from_ref(p),
-            )?;
-            Ok(Secp256k1Point(r))
-        }
-        (Secp256r1Point(p), Secp256r1Scalar(s)) => {
-            let r = std_lib
-                .p256()
-                .msm(layouter, std::slice::from_ref(s), std::slice::from_ref(p))?;
-            Ok(Secp256r1Point(r))
-        }
-        (Curve25519Point(p), Curve25519Scalar(s)) => {
-            let r = std_lib.curve25519().msm(
-                layouter,
-                std::slice::from_ref(s),
-                std::slice::from_ref(p),
-            )?;
-            Ok(Curve25519Point(r))
-        }
-        _ => Err(plonk::Error::Synthesis(format!(
-            "Unsupported EC multiplication: {:?} x {:?}",
-            point.get_type(),
-            scalar.get_type()
-        ))),
-    }
+) -> Result<CircuitValue, plonk::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

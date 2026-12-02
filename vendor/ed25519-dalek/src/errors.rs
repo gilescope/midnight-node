@@ -108,9 +108,9 @@ pub type SignatureError = ed25519::signature::Error;
 
 impl From<InternalError> for SignatureError {
     #[cfg(not(feature = "std"))]
-    fn from(_err: InternalError) -> SignatureError {
-        SignatureError::new()
-    }
+    fn from(_err: InternalError) -> SignatureError { unreachable!() 
+
+}
 
     #[cfg(feature = "std")]
     fn from(err: InternalError) -> SignatureError {

@@ -66,11 +66,11 @@ impl<'s, T> SliceVec<'s, T> {
   pub fn append(&mut self, other: &mut Self)
   where
     T: Default,
-  {
-    for item in other.drain(..) {
-      self.push(item)
-    }
-  }
+  { unreachable!() 
+
+
+
+}
 
   /// A `*mut` pointer to the backing slice.
   ///
@@ -151,60 +151,60 @@ impl<'s, T> SliceVec<'s, T> {
   ) -> SliceVecDrain<'p, 's, T>
   where
     T: Default,
-  {
-    use core::ops::Bound;
-    let start = match range.start_bound() {
-      Bound::Included(x) => *x,
-      Bound::Excluded(x) => x.saturating_add(1),
-      Bound::Unbounded => 0,
-    };
-    let end = match range.end_bound() {
-      Bound::Included(x) => x.saturating_add(1),
-      Bound::Excluded(x) => *x,
-      Bound::Unbounded => self.len,
-    };
-    assert!(
-      start <= end,
-      "SliceVec::drain> Illegal range, {} to {}",
-      start,
-      end
-    );
-    assert!(
-      end <= self.len,
-      "SliceVec::drain> Range ends at {} but length is only {}!",
-      end,
-      self.len
-    );
-    SliceVecDrain {
-      parent: self,
-      target_start: start,
-      target_index: start,
-      target_end: end,
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   #[inline]
   pub fn extend_from_slice(&mut self, sli: &[T])
   where
     T: Clone,
-  {
-    if sli.is_empty() {
-      return;
-    }
+  { unreachable!() 
 
-    let new_len = self.len + sli.len();
-    if new_len > self.capacity() {
-      panic!(
-        "SliceVec::extend_from_slice> total length {} exceeds capacity {}",
-        new_len,
-        self.capacity()
-      )
-    }
 
-    let target = &mut self.data[self.len..new_len];
-    target.clone_from_slice(sli);
-    self.set_len(new_len);
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Fill the vector until its capacity has been reached.
   ///
@@ -233,13 +233,13 @@ impl<'s, T> SliceVec<'s, T> {
   /// assert_eq!(to_inf.next(), Some(4));
   /// ```
   #[inline]
-  pub fn fill<I: IntoIterator<Item = T>>(&mut self, iter: I) -> I::IntoIter {
-    let mut iter = iter.into_iter();
-    for element in iter.by_ref().take(self.capacity() - self.len()) {
-      self.push(element);
-    }
-    iter
-  }
+  pub fn fill<I: IntoIterator<Item = T>>(&mut self, iter: I) -> I::IntoIter { unreachable!() 
+
+
+
+
+
+}
 
   /// Wraps up a slice and uses the given length as the initial length.
   ///
@@ -252,10 +252,10 @@ impl<'s, T> SliceVec<'s, T> {
   #[inline]
   #[must_use]
   #[allow(clippy::match_wild_err_arm)]
-  pub fn from_slice_len(data: &'s mut [T], len: usize) -> Self {
-    assert!(len <= data.len());
-    Self { data, len }
-  }
+  pub fn from_slice_len(data: &'s mut [T], len: usize) -> Self { unreachable!() 
+
+
+}
 
   /// Inserts an item at the position given, moving all following elements +1
   /// index.
@@ -275,16 +275,16 @@ impl<'s, T> SliceVec<'s, T> {
   /// assert_eq!(sv.as_slice(), &[1, 4, 2, 3, 5]);
   /// ```
   #[inline]
-  pub fn insert(&mut self, index: usize, item: T) {
-    if index > self.len {
-      panic!("SliceVec::insert> index {} is out of bounds {}", index, self.len);
-    }
+  pub fn insert(&mut self, index: usize, item: T) { unreachable!() 
 
-    // Try to push the element.
-    self.push(item);
-    // And move it into its place.
-    self.as_mut_slice()[index..].rotate_right(1);
-  }
+
+
+
+
+
+
+
+}
 
   /// Checks if the length is 0.
   #[inline(always)]
@@ -325,15 +325,15 @@ impl<'s, T> SliceVec<'s, T> {
   pub fn pop(&mut self) -> Option<T>
   where
     T: Default,
-  {
-    if self.len > 0 {
-      self.len -= 1;
-      let out = core::mem::take(&mut self.data[self.len]);
-      Some(out)
-    } else {
-      None
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+}
 
   /// Place an element onto the end of the vec.
   ///
@@ -383,13 +383,13 @@ impl<'s, T> SliceVec<'s, T> {
   pub fn remove(&mut self, index: usize) -> T
   where
     T: Default,
-  {
-    let targets: &mut [T] = &mut self.deref_mut()[index..];
-    let item = core::mem::take(&mut targets[0]);
-    targets.rotate_left(1);
-    self.len -= 1;
-    item
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   /// As [`resize_with`](SliceVec::resize_with)
   /// and it clones the value as the closure.
@@ -414,9 +414,9 @@ impl<'s, T> SliceVec<'s, T> {
   pub fn resize(&mut self, new_len: usize, new_val: T)
   where
     T: Clone,
-  {
-    self.resize_with(new_len, || new_val.clone())
-  }
+  { unreachable!() 
+
+}
 
   /// Resize the vec to the new length.
   ///
@@ -445,25 +445,25 @@ impl<'s, T> SliceVec<'s, T> {
   /// assert_eq!(&sv[..], [2, 4, 8, 16]);
   /// ```
   #[inline]
-  pub fn resize_with<F: FnMut() -> T>(&mut self, new_len: usize, mut f: F) {
-    match new_len.checked_sub(self.len) {
-      None => {
-        if needs_drop::<T>() {
-          while self.len() > new_len {
-            self.len -= 1;
-            self.data[self.len] = f();
-          }
-        } else {
-          self.len = new_len;
-        }
-      }
-      Some(new_elements) => {
-        for _ in 0..new_elements {
-          self.push(f());
-        }
-      }
-    }
-  }
+  pub fn resize_with<F: FnMut() -> T>(&mut self, new_len: usize, mut f: F) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Walk the vec and keep only the elements that pass the predicate given.
   ///
@@ -481,36 +481,36 @@ impl<'s, T> SliceVec<'s, T> {
   pub fn retain<F: FnMut(&T) -> bool>(&mut self, mut acceptable: F)
   where
     T: Default,
-  {
-    // Drop guard to contain exactly the remaining elements when the test
-    // panics.
-    struct JoinOnDrop<'vec, Item> {
-      items: &'vec mut [Item],
-      done_end: usize,
-      // Start of tail relative to `done_end`.
-      tail_start: usize,
-    }
+  { unreachable!() 
 
-    impl<Item> Drop for JoinOnDrop<'_, Item> {
-      fn drop(&mut self) {
-        self.items[self.done_end..].rotate_left(self.tail_start);
-      }
-    }
 
-    let mut rest = JoinOnDrop { items: self.data, done_end: 0, tail_start: 0 };
 
-    for idx in 0..self.len {
-      // Loop start invariant: idx = rest.done_end + rest.tail_start
-      if !acceptable(&rest.items[idx]) {
-        let _ = core::mem::take(&mut rest.items[idx]);
-        self.len -= 1;
-        rest.tail_start += 1;
-      } else {
-        rest.items.swap(rest.done_end, idx);
-        rest.done_end += 1;
-      }
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Forces the length of the vector to `new_len`.
   ///
@@ -558,16 +558,16 @@ impl<'s, T> SliceVec<'s, T> {
   /// assert_eq!(&sv2[..], [2, 3]);
   /// ```
   #[inline]
-  pub fn split_off<'a>(&'a mut self, at: usize) -> SliceVec<'s, T> {
-    let mut new = Self::default();
-    let backing: &'s mut [T] = core::mem::take(&mut self.data);
-    let (me, other) = backing.split_at_mut(at);
-    new.len = self.len - at;
-    new.data = other;
-    self.len = me.len();
-    self.data = me;
-    new
-  }
+  pub fn split_off<'a>(&'a mut self, at: usize) -> SliceVec<'s, T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
   /// Remove an element, swapping the end of the vec into its place.
   ///
@@ -590,20 +590,20 @@ impl<'s, T> SliceVec<'s, T> {
   pub fn swap_remove(&mut self, index: usize) -> T
   where
     T: Default,
-  {
-    assert!(
-      index < self.len,
-      "SliceVec::swap_remove> index {} is out of bounds {}",
-      index,
-      self.len
-    );
-    if index == self.len - 1 {
-      self.pop().unwrap()
-    } else {
-      let i = self.pop().unwrap();
-      replace(&mut self[index], i)
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
   /// Reduces the vec's length to the given value.
   ///
@@ -612,15 +612,15 @@ impl<'s, T> SliceVec<'s, T> {
   pub fn truncate(&mut self, new_len: usize)
   where
     T: Default,
-  {
-    if needs_drop::<T>() {
-      while self.len > new_len {
-        self.pop();
-      }
-    } else {
-      self.len = self.len.min(new_len);
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+}
 
   /// Wraps a slice, using the given length as the starting length.
   ///
@@ -632,13 +632,13 @@ impl<'s, T> SliceVec<'s, T> {
   /// If the given length is greater than the length of the slice you get
   /// `None`.
   #[inline]
-  pub fn try_from_slice_len(data: &'s mut [T], len: usize) -> Option<Self> {
-    if len <= data.len() {
-      Some(Self { data, len })
-    } else {
-      None
-    }
-  }
+  pub fn try_from_slice_len(data: &'s mut [T], len: usize) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'s, T> SliceVec<'s, T> {
@@ -713,10 +713,10 @@ impl<'s, T> From<&'s mut [T]> for SliceVec<'s, T> {
   /// let mut sv = SliceVec::from(&mut arr[..]);
   /// ```
   #[inline]
-  fn from(data: &'s mut [T]) -> Self {
-    let len = data.len();
-    Self { data, len }
-  }
+  fn from(data: &'s mut [T]) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'s, T, A> From<&'s mut A> for SliceVec<'s, T>
@@ -731,11 +731,11 @@ where
   /// let mut sv = SliceVec::from(&mut arr);
   /// ```
   #[inline]
-  fn from(a: &'s mut A) -> Self {
-    let data = a.as_mut();
-    let len = data.len();
-    Self { data, len }
-  }
+  fn from(a: &'s mut A) -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Draining iterator for [`SliceVec`]
@@ -750,29 +750,29 @@ pub struct SliceVecDrain<'p, 's, T: Default> {
 impl<'p, 's, T: Default> Iterator for SliceVecDrain<'p, 's, T> {
   type Item = T;
   #[inline]
-  fn next(&mut self) -> Option<Self::Item> {
-    if self.target_index != self.target_end {
-      let out = core::mem::take(&mut self.parent[self.target_index]);
-      self.target_index += 1;
-      Some(out)
-    } else {
-      None
-    }
-  }
+  fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 impl<'p, 's, T: Default> FusedIterator for SliceVecDrain<'p, 's, T> {}
 impl<'p, 's, T: Default> Drop for SliceVecDrain<'p, 's, T> {
   #[inline]
-  fn drop(&mut self) {
-    // Changed because it was moving `self`, it's also more clear and the std
-    // does the same
-    self.for_each(drop);
-    // Implementation very similar to [`SliceVec::remove`](SliceVec::remove)
-    let count = self.target_end - self.target_start;
-    let targets: &mut [T] = &mut self.parent.deref_mut()[self.target_start..];
-    targets.rotate_left(count);
-    self.parent.len -= count;
-  }
+  fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'s, T> AsMut<[T]> for SliceVec<'s, T> {
@@ -805,11 +805,11 @@ impl<'s, T> BorrowMut<[T]> for SliceVec<'s, T> {
 
 impl<'s, T> Extend<T> for SliceVec<'s, T> {
   #[inline]
-  fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
-    for t in iter {
-      self.push(t)
-    }
-  }
+  fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<'s, T> IntoIterator for SliceVec<'s, T> {
@@ -826,9 +826,9 @@ where
   T: PartialEq,
 {
   #[inline]
-  fn eq(&self, other: &Self) -> bool {
-    self.as_slice().eq(other.as_slice())
-  }
+  fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl<'s, T> Eq for SliceVec<'s, T> where T: Eq {}
 
@@ -837,18 +837,18 @@ where
   T: PartialOrd,
 {
   #[inline]
-  fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-    self.as_slice().partial_cmp(other.as_slice())
-  }
+  fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 impl<'s, T> Ord for SliceVec<'s, T>
 where
   T: Ord,
 {
   #[inline]
-  fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-    self.as_slice().cmp(other.as_slice())
-  }
+  fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<'s, T> PartialEq<&[T]> for SliceVec<'s, T>
@@ -856,9 +856,9 @@ where
   T: PartialEq,
 {
   #[inline]
-  fn eq(&self, other: &&[T]) -> bool {
-    self.as_slice().eq(*other)
-  }
+  fn eq(&self, other: &&[T]) -> bool { unreachable!() 
+
+}
 }
 
 impl<'s, T> Hash for SliceVec<'s, T>
@@ -866,25 +866,25 @@ where
   T: Hash,
 {
   #[inline]
-  fn hash<H: Hasher>(&self, state: &mut H) {
-    self.as_slice().hash(state)
-  }
+  fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "experimental_write_impl")]
 impl<'s> core::fmt::Write for SliceVec<'s, u8> {
-  fn write_str(&mut self, s: &str) -> core::fmt::Result {
-    let my_len = self.len();
-    let str_len = s.as_bytes().len();
-    if my_len + str_len <= self.capacity() {
-      let remainder = &mut self.data[my_len..];
-      let target = &mut remainder[..str_len];
-      target.copy_from_slice(s.as_bytes());
-      Ok(())
-    } else {
-      Err(core::fmt::Error)
-    }
-  }
+  fn write_str(&mut self, s: &str) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // // // // // // // //
@@ -896,22 +896,22 @@ where
   T: Binary,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Binary::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'s, T> Debug for SliceVec<'s, T>
@@ -919,9 +919,9 @@ where
   T: Debug,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    <[T] as Debug>::fmt(self.as_slice(), f)
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "defmt")]
@@ -930,9 +930,9 @@ impl<'s, T> defmt::Format for SliceVec<'s, T>
 where
   T: defmt::Format,
 {
-  fn format(&self, fmt: defmt::Formatter<'_>) {
-    defmt::Format::format(self.as_slice(), fmt)
-  }
+  fn format(&self, fmt: defmt::Formatter<'_>) { unreachable!() 
+
+}
 }
 
 impl<'s, T> Display for SliceVec<'s, T>
@@ -940,22 +940,22 @@ where
   T: Display,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Display::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'s, T> LowerExp for SliceVec<'s, T>
@@ -963,22 +963,22 @@ where
   T: LowerExp,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      LowerExp::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'s, T> LowerHex for SliceVec<'s, T>
@@ -986,22 +986,22 @@ where
   T: LowerHex,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      LowerHex::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'s, T> Octal for SliceVec<'s, T>
@@ -1009,22 +1009,22 @@ where
   T: Octal,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Octal::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'s, T> Pointer for SliceVec<'s, T>
@@ -1032,22 +1032,22 @@ where
   T: Pointer,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      Pointer::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'s, T> UpperExp for SliceVec<'s, T>
@@ -1055,22 +1055,22 @@ where
   T: UpperExp,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      UpperExp::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'s, T> UpperHex for SliceVec<'s, T>
@@ -1078,22 +1078,22 @@ where
   T: UpperHex,
 {
   #[allow(clippy::missing_inline_in_public_items)]
-  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
-    write!(f, "[")?;
-    if f.alternate() {
-      write!(f, "\n    ")?;
-    }
-    for (i, elem) in self.iter().enumerate() {
-      if i > 0 {
-        write!(f, ",{}", if f.alternate() { "\n    " } else { " " })?;
-      }
-      UpperHex::fmt(elem, f)?;
-    }
-    if f.alternate() {
-      write!(f, ",\n")?;
-    }
-    write!(f, "]")
-  }
+  fn fmt(&self, f: &mut Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -485,20 +485,20 @@ impl<T: Storable<D>, D: DB> Queue<T, D> {
 
 pub trait TranslationTable<D: DB>: Send + Sync + 'static {
     const TABLE: &[(TranslationId, &dyn TypelessTranslation<D>)];
-    fn assert_closure() {
-        let mut missing_tls = vec![];
-        for (outer, tl) in Self::TABLE.iter() {
-            for inner in tl.required_translations() {
-                if Self::get(&inner).is_err() {
-                    missing_tls.push((outer.clone(), inner));
-                }
-            }
-        }
-        for (outer, inner) in missing_tls.iter() {
-            eprintln!("missing translation required for {outer:?}: {inner:?}");
-        }
-        assert!(missing_tls.is_empty());
-    }
+    fn assert_closure() { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
     fn get(id: &TranslationId) -> io::Result<&'static dyn TypelessTranslation<D>> {
         Self::TABLE
             .iter()

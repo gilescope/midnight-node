@@ -39,11 +39,11 @@ impl InlineTable {
     }
 
     /// Convert to a table
-    pub fn into_table(self) -> Table {
-        let mut t = Table::with_pairs(self.items);
-        t.fmt();
-        t
-    }
+    pub fn into_table(self) -> Table { unreachable!() 
+
+
+
+}
 }
 
 /// Formatting
@@ -96,9 +96,9 @@ impl InlineTable {
     }
 
     /// Whether the array will use a trailing comma
-    pub fn trailing_comma(&self) -> bool {
-        self.trailing_comma
-    }
+    pub fn trailing_comma(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whitespace after last element
     pub fn set_trailing(&mut self, trailing: impl Into<RawString>) {
@@ -106,9 +106,9 @@ impl InlineTable {
     }
 
     /// Whitespace after last element
-    pub fn trailing(&self) -> &RawString {
-        &self.trailing
-    }
+    pub fn trailing(&self) -> &RawString { unreachable!() 
+
+}
 
     /// Sorts [Key]/[Value]-pairs of the table
     ///
@@ -143,34 +143,34 @@ impl InlineTable {
     pub fn sort_values_by<F>(&mut self, mut compare: F)
     where
         F: FnMut(&Key, &Value, &Key, &Value) -> std::cmp::Ordering,
-    {
-        self.sort_values_by_internal(&mut compare);
-    }
+    { unreachable!() 
+
+}
 
     fn sort_values_by_internal<F>(&mut self, compare: &mut F)
     where
         F: FnMut(&Key, &Value, &Key, &Value) -> std::cmp::Ordering,
-    {
-        let modified_cmp =
-            |key1: &Key, val1: &Item, key2: &Key, val2: &Item| -> std::cmp::Ordering {
-                match (val1.as_value(), val2.as_value()) {
-                    (Some(v1), Some(v2)) => compare(key1, v1, key2, v2),
-                    (Some(_), None) => std::cmp::Ordering::Greater,
-                    (None, Some(_)) => std::cmp::Ordering::Less,
-                    (None, None) => std::cmp::Ordering::Equal,
-                }
-            };
+    { unreachable!() 
 
-        self.items.sort_by(modified_cmp);
-        for value in self.items.values_mut() {
-            match value {
-                Item::Value(Value::InlineTable(table)) if table.is_dotted() => {
-                    table.sort_values_by_internal(compare);
-                }
-                _ => {}
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If a table has no key/value pairs and implicit, it will not be displayed.
     ///
@@ -218,9 +218,9 @@ impl InlineTable {
     }
 
     /// Returns the surrounding whitespace
-    pub fn decor(&self) -> &Decor {
-        &self.decor
-    }
+    pub fn decor(&self) -> &Decor { unreachable!() 
+
+}
 
     /// Returns an accessor to a key's formatting
     pub fn key(&self, key: &str) -> Option<&'_ Key> {
@@ -266,15 +266,15 @@ impl InlineTable {
     }
 
     /// Returns an iterator over key/value pairs.
-    pub fn iter_mut(&mut self) -> InlineTableIterMut<'_> {
-        use indexmap::map::MutableKeys;
-        Box::new(
-            self.items
-                .iter_mut2()
-                .filter(|(_, value)| value.is_value())
-                .map(|(key, value)| (key.as_mut(), value.as_value_mut().unwrap())),
-        )
-    }
+    pub fn iter_mut(&mut self) -> InlineTableIterMut<'_> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the number of key/value pairs.
     pub fn len(&self) -> usize {
@@ -292,25 +292,25 @@ impl InlineTable {
     }
 
     /// Gets the given key's corresponding entry in the Table for in-place manipulation.
-    pub fn entry(&'_ mut self, key: impl Into<String>) -> InlineEntry<'_> {
-        match self.items.entry(key.into().into()) {
-            indexmap::map::Entry::Occupied(mut entry) => {
-                // Ensure it is a `Value` to simplify `InlineOccupiedEntry`'s code.
-                let scratch = std::mem::take(entry.get_mut());
-                let scratch = Item::Value(
-                    scratch
-                        .into_value()
-                        // HACK: `Item::None` is a corner case of a corner case, let's just pick a
-                        // "safe" value
-                        .unwrap_or_else(|_| Value::InlineTable(Default::default())),
-                );
-                *entry.get_mut() = scratch;
+    pub fn entry(&'_ mut self, key: impl Into<String>) -> InlineEntry<'_> { unreachable!() 
 
-                InlineEntry::Occupied(InlineOccupiedEntry { entry })
-            }
-            indexmap::map::Entry::Vacant(entry) => InlineEntry::Vacant(InlineVacantEntry { entry }),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets the given key's corresponding entry in the Table for in-place manipulation.
     pub fn entry_format<'a>(&'a mut self, key: &Key) -> InlineEntry<'a> {
@@ -334,16 +334,16 @@ impl InlineTable {
         }
     }
     /// Return an optional reference to the value at the given the key.
-    pub fn get(&self, key: &str) -> Option<&Value> {
-        self.items.get(key).and_then(|value| value.as_value())
-    }
+    pub fn get(&self, key: &str) -> Option<&Value> { unreachable!() 
+
+}
 
     /// Return an optional mutable reference to the value at the given the key.
-    pub fn get_mut(&mut self, key: &str) -> Option<&mut Value> {
-        self.items
-            .get_mut(key)
-            .and_then(|value| value.as_value_mut())
-    }
+    pub fn get_mut(&mut self, key: &str) -> Option<&mut Value> { unreachable!() 
+
+
+
+}
 
     /// Return references to the key-value pair stored for key, if it is present, else None.
     pub fn get_key_value<'a>(&'a self, key: &str) -> Option<(&'a Key, &'a Item)> {
@@ -383,14 +383,14 @@ impl InlineTable {
         &mut self,
         key: impl Into<String>,
         value: V,
-    ) -> &mut Value {
-        let key = key.into();
-        self.items
-            .entry(Key::new(key))
-            .or_insert(Item::Value(value.into()))
-            .as_value_mut()
-            .expect("non-value type in inline table")
-    }
+    ) -> &mut Value { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Inserts a key-value pair into the map.
     pub fn insert(&mut self, key: impl Into<String>, value: Value) -> Option<Value> {
@@ -411,21 +411,21 @@ impl InlineTable {
     }
 
     /// Inserts a key-value pair into the map.
-    pub fn insert_formatted(&mut self, key: &Key, value: Value) -> Option<Value> {
-        use indexmap::map::MutableEntryKey;
-        let value = Item::Value(value);
-        match self.items.entry(key.clone()) {
-            indexmap::map::Entry::Occupied(mut entry) => {
-                *entry.key_mut() = key.clone();
-                let old = std::mem::replace(entry.get_mut(), value);
-                old.into_value().ok()
-            }
-            indexmap::map::Entry::Vacant(entry) => {
-                entry.insert(value);
-                None
-            }
-        }
-    }
+    pub fn insert_formatted(&mut self, key: &Key, value: Value) -> Option<Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes an item given the key.
     pub fn remove(&mut self, key: &str) -> Option<Value> {
@@ -435,11 +435,11 @@ impl InlineTable {
     }
 
     /// Removes a key from the map, returning the stored key and value if the key was previously in the map.
-    pub fn remove_entry(&mut self, key: &str) -> Option<(Key, Value)> {
-        self.items
-            .shift_remove_entry(key)
-            .and_then(|(key, value)| Some((key, value.into_value().ok()?)))
-    }
+    pub fn remove_entry(&mut self, key: &str) -> Option<(Key, Value)> { unreachable!() 
+
+
+
+}
 
     /// Retains only the elements specified by the `keep` predicate.
     ///
@@ -450,64 +450,64 @@ impl InlineTable {
     pub fn retain<F>(&mut self, mut keep: F)
     where
         F: FnMut(&str, &mut Value) -> bool,
-    {
-        self.items.retain(|key, item| {
-            item.as_value_mut()
-                .map(|value| keep(key, value))
-                .unwrap_or(false)
-        });
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "display")]
 impl std::fmt::Display for InlineTable {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        crate::encode::encode_table(self, f, None, ("", ""))
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K: Into<Key>, V: Into<Value>> Extend<(K, V)> for InlineTable {
-    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) {
-        for (key, value) in iter {
-            let key = key.into();
-            let value = Item::Value(value.into());
-            self.items.insert(key, value);
-        }
-    }
+    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K: Into<Key>, V: Into<Value>> FromIterator<(K, V)> for InlineTable {
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = (K, V)>,
-    {
-        let mut table = Self::new();
-        table.extend(iter);
-        table
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl IntoIterator for InlineTable {
     type Item = (String, Value);
     type IntoIter = InlineTableIntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        Box::new(
-            self.items
-                .into_iter()
-                .filter(|(_, value)| value.is_value())
-                .map(|(key, value)| (key.into(), value.into_value().unwrap())),
-        )
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'s> IntoIterator for &'s InlineTable {
     type Item = (&'s str, &'s Value);
     type IntoIter = InlineTableIter<'s>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 fn decorate_inline_table(table: &mut InlineTable) {
@@ -638,30 +638,30 @@ impl<'a> InlineEntry<'a> {
     ///
     /// assert_eq!("hello", map.entry("hello").key());
     /// ```
-    pub fn key(&self) -> &str {
-        match self {
-            InlineEntry::Occupied(e) => e.key(),
-            InlineEntry::Vacant(e) => e.key(),
-        }
-    }
+    pub fn key(&self) -> &str { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default if empty, and returns
     /// a mutable reference to the value in the entry.
-    pub fn or_insert(self, default: Value) -> &'a mut Value {
-        match self {
-            InlineEntry::Occupied(entry) => entry.into_mut(),
-            InlineEntry::Vacant(entry) => entry.insert(default),
-        }
-    }
+    pub fn or_insert(self, default: Value) -> &'a mut Value { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default function if empty,
     /// and returns a mutable reference to the value in the entry.
-    pub fn or_insert_with<F: FnOnce() -> Value>(self, default: F) -> &'a mut Value {
-        match self {
-            InlineEntry::Occupied(entry) => entry.into_mut(),
-            InlineEntry::Vacant(entry) => entry.insert(default()),
-        }
-    }
+    pub fn or_insert_with<F: FnOnce() -> Value>(self, default: F) -> &'a mut Value { unreachable!() 
+
+
+
+
+}
 }
 
 /// A view into a single occupied location in an [`InlineTable`].
@@ -681,25 +681,25 @@ impl<'a> InlineOccupiedEntry<'a> {
     ///
     /// assert_eq!("foo", map.entry("foo").key());
     /// ```
-    pub fn key(&self) -> &str {
-        self.entry.key().get()
-    }
+    pub fn key(&self) -> &str { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the entry key
-    pub fn key_mut(&mut self) -> KeyMut<'_> {
-        use indexmap::map::MutableEntryKey;
-        self.entry.key_mut().as_mut()
-    }
+    pub fn key_mut(&mut self) -> KeyMut<'_> { unreachable!() 
+
+
+}
 
     /// Gets a reference to the value in the entry.
-    pub fn get(&self) -> &Value {
-        self.entry.get().as_value().unwrap()
-    }
+    pub fn get(&self) -> &Value { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the value in the entry.
-    pub fn get_mut(&mut self) -> &mut Value {
-        self.entry.get_mut().as_value_mut().unwrap()
-    }
+    pub fn get_mut(&mut self) -> &mut Value { unreachable!() 
+
+}
 
     /// Converts the `OccupiedEntry` into a mutable reference to the value in the entry
     /// with a lifetime bound to the map itself
@@ -708,15 +708,15 @@ impl<'a> InlineOccupiedEntry<'a> {
     }
 
     /// Sets the value of the entry, and returns the entry's old value
-    pub fn insert(&mut self, value: Value) -> Value {
-        let value = Item::Value(value);
-        self.entry.insert(value).into_value().unwrap()
-    }
+    pub fn insert(&mut self, value: Value) -> Value { unreachable!() 
+
+
+}
 
     /// Takes the value out of the entry, and returns it
-    pub fn remove(self) -> Value {
-        self.entry.shift_remove().into_value().unwrap()
-    }
+    pub fn remove(self) -> Value { unreachable!() 
+
+}
 }
 
 /// A view into a single empty location in an [`InlineTable`].
@@ -736,9 +736,9 @@ impl<'a> InlineVacantEntry<'a> {
     ///
     /// assert_eq!("foo", map.entry("foo").key());
     /// ```
-    pub fn key(&self) -> &str {
-        self.entry.key().get()
-    }
+    pub fn key(&self) -> &str { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the `VacantEntry`'s key,
     /// and returns a mutable reference to it

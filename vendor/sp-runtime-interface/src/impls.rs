@@ -115,9 +115,9 @@ impl RIType for bool {
 impl IntoFFIValue for bool {
 	type Destructor = ();
 
-	fn into_ffi_value(value: &mut bool) -> (Self::FFIType, Self::Destructor) {
-		(if *value { 1 } else { 0 }, ())
-	}
+	fn into_ffi_value(value: &mut bool) -> (Self::FFIType, Self::Destructor) { unreachable!() 
+
+}
 }
 
 #[cfg(substrate_runtime)]

@@ -164,25 +164,25 @@ impl<'a, W: Write, F: FnMut(io::Result<W>)> AutoFinishEncoder<'a, W, F> {
 }
 
 impl<W: Write, F: FnMut(io::Result<W>)> Drop for AutoFinishEncoder<'_, W, F> {
-    fn drop(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
+    fn drop(&mut self) {
+        let encoder = self.encoder.take().unwrap();
+        // The writer panicked and still has the same data pending: calling
+        // it again would panic again, and a second panic while unwinding
+        // aborts the process.
+        if encoder.writer.panicked() {
+            return;
+        }
+        let result = encoder.finish();
+        if let Some(mut on_finish) = self.on_finish.take() {
+            on_finish(result);
+        }
+    }
 }
 
 impl<W: Write, F: FnMut(io::Result<W>)> Write for AutoFinishEncoder<'_, W, F> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-}
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+        self.encoder.as_mut().unwrap().write(buf)
+    }
 
     fn flush(&mut self) -> io::Result<()> { unreachable!() 
 
@@ -265,12 +265,12 @@ impl<'a, W: Write> Encoder<'a, W> {
 }
 
     /// Returns a wrapper around `self` that will finish the stream on drop.
-    pub fn auto_finish(self) -> AutoFinishEncoder<'a, W> { unreachable!() 
-
-
-
-
-}
+    pub fn auto_finish(self) -> AutoFinishEncoder<'a, W> {
+        AutoFinishEncoder {
+            encoder: Some(self),
+            on_finish: None,
+        }
+    }
 
     /// Returns an encoder that will finish the stream on drop.
     ///

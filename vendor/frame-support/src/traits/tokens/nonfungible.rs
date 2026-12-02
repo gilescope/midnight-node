@@ -42,24 +42,24 @@ pub trait Inspect<AccountId> {
 	/// Returns the attribute value of `item` corresponding to `key`.
 	///
 	/// By default this is `None`; no attributes are defined.
-	fn attribute(_item: &Self::ItemId, _key: &[u8]) -> Option<Vec<u8>> {
-		None
-	}
+	fn attribute(_item: &Self::ItemId, _key: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+}
 
 	/// Returns the strongly-typed attribute value of `item` corresponding to `key`.
 	///
 	/// By default this just attempts to use `attribute`.
-	fn typed_attribute<K: Encode, V: Decode>(item: &Self::ItemId, key: &K) -> Option<V> {
-		key.using_encoded(|d| Self::attribute(item, d))
-			.and_then(|v| V::decode(&mut &v[..]).ok())
-	}
+	fn typed_attribute<K: Encode, V: Decode>(item: &Self::ItemId, key: &K) -> Option<V> { unreachable!() 
+
+
+}
 
 	/// Returns `true` if the `item` may be transferred.
 	///
 	/// Default implementation is that all items are transferable.
-	fn can_transfer(_item: &Self::ItemId) -> bool {
-		true
-	}
+	fn can_transfer(_item: &Self::ItemId) -> bool { unreachable!() 
+
+}
 }
 
 /// Interface for enumerating items in existence or owned by a given account over a collection
@@ -83,23 +83,23 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 	/// Mint some `item` to be owned by `who`.
 	///
 	/// By default, this is not a supported operation.
-	fn mint_into(_item: &Self::ItemId, _who: &AccountId) -> DispatchResult {
-		Err(TokenError::Unsupported.into())
-	}
+	fn mint_into(_item: &Self::ItemId, _who: &AccountId) -> DispatchResult { unreachable!() 
+
+}
 
 	/// Burn some `item`.
 	///
 	/// By default, this is not a supported operation.
-	fn burn(_item: &Self::ItemId, _maybe_check_owner: Option<&AccountId>) -> DispatchResult {
-		Err(TokenError::Unsupported.into())
-	}
+	fn burn(_item: &Self::ItemId, _maybe_check_owner: Option<&AccountId>) -> DispatchResult { unreachable!() 
+
+}
 
 	/// Set attribute `value` of `item`'s `key`.
 	///
 	/// By default, this is not a supported operation.
-	fn set_attribute(_item: &Self::ItemId, _key: &[u8], _value: &[u8]) -> DispatchResult {
-		Err(TokenError::Unsupported.into())
-	}
+	fn set_attribute(_item: &Self::ItemId, _key: &[u8], _value: &[u8]) -> DispatchResult { unreachable!() 
+
+}
 
 	/// Attempt to set the strongly-typed attribute `value` of `item`'s `key`.
 	///
@@ -108,9 +108,9 @@ pub trait Mutate<AccountId>: Inspect<AccountId> {
 		item: &Self::ItemId,
 		key: &K,
 		value: &V,
-	) -> DispatchResult {
-		key.using_encoded(|k| value.using_encoded(|v| Self::set_attribute(item, k, v)))
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 }
 
 /// Trait for providing a non-fungible set of items which can only be transferred.
@@ -134,18 +134,18 @@ impl<
 	> Inspect<AccountId> for ItemOf<F, A, AccountId>
 {
 	type ItemId = <F as nonfungibles::Inspect<AccountId>>::ItemId;
-	fn owner(item: &Self::ItemId) -> Option<AccountId> {
-		<F as nonfungibles::Inspect<AccountId>>::owner(&A::get(), item)
-	}
-	fn attribute(item: &Self::ItemId, key: &[u8]) -> Option<Vec<u8>> {
-		<F as nonfungibles::Inspect<AccountId>>::attribute(&A::get(), item, key)
-	}
-	fn typed_attribute<K: Encode, V: Decode>(item: &Self::ItemId, key: &K) -> Option<V> {
-		<F as nonfungibles::Inspect<AccountId>>::typed_attribute(&A::get(), item, key)
-	}
-	fn can_transfer(item: &Self::ItemId) -> bool {
-		<F as nonfungibles::Inspect<AccountId>>::can_transfer(&A::get(), item)
-	}
+	fn owner(item: &Self::ItemId) -> Option<AccountId> { unreachable!() 
+
+}
+	fn attribute(item: &Self::ItemId, key: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+}
+	fn typed_attribute<K: Encode, V: Decode>(item: &Self::ItemId, key: &K) -> Option<V> { unreachable!() 
+
+}
+	fn can_transfer(item: &Self::ItemId) -> bool { unreachable!() 
+
+}
 }
 
 impl<
@@ -158,13 +158,13 @@ impl<
 	type OwnedIterator =
 		<F as nonfungibles::InspectEnumerable<AccountId>>::OwnedInCollectionIterator;
 
-	fn items() -> Self::ItemsIterator {
-		<F as nonfungibles::InspectEnumerable<AccountId>>::items(&A::get())
-	}
+	fn items() -> Self::ItemsIterator { unreachable!() 
 
-	fn owned(who: &AccountId) -> Self::OwnedIterator {
-		<F as nonfungibles::InspectEnumerable<AccountId>>::owned_in_collection(&A::get(), who)
-	}
+}
+
+	fn owned(who: &AccountId) -> Self::OwnedIterator { unreachable!() 
+
+}
 }
 
 impl<
@@ -173,22 +173,22 @@ impl<
 		AccountId,
 	> Mutate<AccountId> for ItemOf<F, A, AccountId>
 {
-	fn mint_into(item: &Self::ItemId, who: &AccountId) -> DispatchResult {
-		<F as nonfungibles::Mutate<AccountId>>::mint_into(&A::get(), item, who)
-	}
-	fn burn(item: &Self::ItemId, maybe_check_owner: Option<&AccountId>) -> DispatchResult {
-		<F as nonfungibles::Mutate<AccountId>>::burn(&A::get(), item, maybe_check_owner)
-	}
-	fn set_attribute(item: &Self::ItemId, key: &[u8], value: &[u8]) -> DispatchResult {
-		<F as nonfungibles::Mutate<AccountId>>::set_attribute(&A::get(), item, key, value)
-	}
+	fn mint_into(item: &Self::ItemId, who: &AccountId) -> DispatchResult { unreachable!() 
+
+}
+	fn burn(item: &Self::ItemId, maybe_check_owner: Option<&AccountId>) -> DispatchResult { unreachable!() 
+
+}
+	fn set_attribute(item: &Self::ItemId, key: &[u8], value: &[u8]) -> DispatchResult { unreachable!() 
+
+}
 	fn set_typed_attribute<K: Encode, V: Encode>(
 		item: &Self::ItemId,
 		key: &K,
 		value: &V,
-	) -> DispatchResult {
-		<F as nonfungibles::Mutate<AccountId>>::set_typed_attribute(&A::get(), item, key, value)
-	}
+	) -> DispatchResult { unreachable!() 
+
+}
 }
 
 impl<
@@ -197,7 +197,7 @@ impl<
 		AccountId,
 	> Transfer<AccountId> for ItemOf<F, A, AccountId>
 {
-	fn transfer(item: &Self::ItemId, destination: &AccountId) -> DispatchResult {
-		<F as nonfungibles::Transfer<AccountId>>::transfer(&A::get(), item, destination)
-	}
+	fn transfer(item: &Self::ItemId, destination: &AccountId) -> DispatchResult { unreachable!() 
+
+}
 }

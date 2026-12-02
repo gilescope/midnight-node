@@ -52,9 +52,9 @@ pub trait Inspect<AccountId>: Sized {
 
 	/// The total amount of issuance in the system excluding those which are controlled by the
 	/// system.
-	fn active_issuance() -> Self::Balance {
-		Self::total_issuance()
-	}
+	fn active_issuance() -> Self::Balance { unreachable!() 
+
+}
 
 	/// The minimum balance any single account may have.
 	fn minimum_balance() -> Self::Balance;
@@ -114,9 +114,9 @@ pub struct Dust<A, T: Inspect<A>>(pub T::Balance);
 
 impl<A, T: Balanced<A>> Dust<A, T> {
 	/// Convert `Dust` into an instance of `Credit`.
-	pub fn into_credit(self) -> Credit<A, T> {
-		Credit::<A, T>::new(self.0)
-	}
+	pub fn into_credit(self) -> Credit<A, T> { unreachable!() 
+
+}
 }
 
 /// A fungible token class where the balance can be set arbitrarily.
@@ -133,9 +133,9 @@ pub trait Unbalanced<AccountId>: Inspect<AccountId> {
 	/// the entire fungibles API. The `amount` is capped at [`Inspect::minimum_balance()`] - 1`.
 	///
 	/// This should not be reimplemented.
-	fn handle_raw_dust(amount: Self::Balance) {
-		Self::handle_dust(Dust(amount.min(Self::minimum_balance().saturating_sub(One::one()))))
-	}
+	fn handle_raw_dust(amount: Self::Balance) { unreachable!() 
+
+}
 
 	/// Do something with the dust which has been destroyed from the system. [`Dust`] can be
 	/// converted into a [`Credit`] with the [`Balanced`] trait impl.
@@ -181,20 +181,20 @@ pub trait Unbalanced<AccountId>: Inspect<AccountId> {
 		precision: Precision,
 		preservation: Preservation,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		let old_balance = Self::balance(who);
-		let reducible = Self::reducible_balance(who, preservation, force);
-		match precision {
-			BestEffort => amount = amount.min(reducible),
-			Exact => ensure!(reducible >= amount, TokenError::FundsUnavailable),
-		}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
 
-		let new_balance = old_balance.checked_sub(&amount).ok_or(TokenError::FundsUnavailable)?;
-		if let Some(dust) = Self::write_balance(who, new_balance)? {
-			Self::handle_dust(Dust(dust));
-		}
-		Ok(old_balance.saturating_sub(new_balance))
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Increase the balance of `who` by `amount`.
 	///
@@ -206,31 +206,31 @@ pub trait Unbalanced<AccountId>: Inspect<AccountId> {
 		who: &AccountId,
 		amount: Self::Balance,
 		precision: Precision,
-	) -> Result<Self::Balance, DispatchError> {
-		let old_balance = Self::balance(who);
-		let new_balance = if let BestEffort = precision {
-			old_balance.saturating_add(amount)
-		} else {
-			old_balance.checked_add(&amount).ok_or(ArithmeticError::Overflow)?
-		};
-		if new_balance < Self::minimum_balance() {
-			// Attempt to increase from 0 to below minimum -> stays at zero.
-			if let BestEffort = precision {
-				Ok(Default::default())
-			} else {
-				Err(TokenError::BelowMinimum.into())
-			}
-		} else {
-			if new_balance == old_balance {
-				Ok(Default::default())
-			} else {
-				if let Some(dust) = Self::write_balance(who, new_balance)? {
-					Self::handle_dust(Dust(dust));
-				}
-				Ok(new_balance.saturating_sub(old_balance))
-			}
-		}
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Reduce the active issuance by some amount.
 	fn deactivate(_: Self::Balance) {}
@@ -246,13 +246,13 @@ where
 {
 	/// Increase the balance of `who` by exactly `amount`, minting new tokens. If that isn't
 	/// possible then an `Err` is returned and nothing is changed.
-	fn mint_into(who: &AccountId, amount: Self::Balance) -> Result<Self::Balance, DispatchError> {
-		Self::total_issuance().checked_add(&amount).ok_or(ArithmeticError::Overflow)?;
-		let actual = Self::increase_balance(who, amount, Exact)?;
-		Self::set_total_issuance(Self::total_issuance().saturating_add(actual));
-		Self::done_mint_into(who, amount);
-		Ok(actual)
-	}
+	fn mint_into(who: &AccountId, amount: Self::Balance) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Attempt to decrease the balance of `who`, burning the tokens.
 	/// The actual amount burned is derived from the `amount`, `preservation`, `precision` and
@@ -266,15 +266,15 @@ where
 		preservation: Preservation,
 		precision: Precision,
 		force: Fortitude,
-	) -> Result<Self::Balance, DispatchError> {
-		let actual = Self::reducible_balance(who, preservation, force).min(amount);
-		ensure!(actual == amount || precision == BestEffort, TokenError::FundsUnavailable);
-		Self::total_issuance().checked_sub(&actual).ok_or(ArithmeticError::Overflow)?;
-		let actual = Self::decrease_balance(who, actual, BestEffort, preservation, force)?;
-		Self::set_total_issuance(Self::total_issuance().saturating_sub(actual));
-		Self::done_burn_from(who, actual);
-		Ok(actual)
-	}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Attempt to decrease the `asset` balance of `who` by `amount`.
 	///
@@ -286,15 +286,15 @@ where
 	///
 	/// Because of this expectation, any metadata associated with the asset is expected to survive
 	/// the suspect-resume cycle.
-	fn shelve(who: &AccountId, amount: Self::Balance) -> Result<Self::Balance, DispatchError> {
-		let actual = Self::reducible_balance(who, Expendable, Polite).min(amount);
-		ensure!(actual == amount, TokenError::FundsUnavailable);
-		Self::total_issuance().checked_sub(&actual).ok_or(ArithmeticError::Overflow)?;
-		let actual = Self::decrease_balance(who, actual, BestEffort, Expendable, Polite)?;
-		Self::set_total_issuance(Self::total_issuance().saturating_sub(actual));
-		Self::done_shelve(who, actual);
-		Ok(actual)
-	}
+	fn shelve(who: &AccountId, amount: Self::Balance) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Attempt to increase the `asset` balance of `who` by `amount`.
 	///
@@ -306,13 +306,13 @@ where
 	///
 	/// Because of this expectation, any metadata associated with the asset is expected to survive
 	/// the suspect-resume cycle.
-	fn restore(who: &AccountId, amount: Self::Balance) -> Result<Self::Balance, DispatchError> {
-		Self::total_issuance().checked_add(&amount).ok_or(ArithmeticError::Overflow)?;
-		let actual = Self::increase_balance(who, amount, Exact)?;
-		Self::set_total_issuance(Self::total_issuance().saturating_add(actual));
-		Self::done_restore(who, amount);
-		Ok(actual)
-	}
+	fn restore(who: &AccountId, amount: Self::Balance) -> Result<Self::Balance, DispatchError> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Transfer funds from one account into another.
 	///
@@ -323,36 +323,36 @@ where
 		dest: &AccountId,
 		amount: Self::Balance,
 		preservation: Preservation,
-	) -> Result<Self::Balance, DispatchError> {
-		let _extra = Self::can_withdraw(source, amount).into_result(preservation != Expendable)?;
-		Self::can_deposit(dest, amount, Extant).into_result()?;
-		if source == dest {
-			return Ok(amount);
-		}
+	) -> Result<Self::Balance, DispatchError> { unreachable!() 
 
-		Self::decrease_balance(source, amount, BestEffort, preservation, Polite)?;
-		// This should never fail as we checked `can_deposit` earlier. But we do a best-effort
-		// anyway.
-		let _ = Self::increase_balance(dest, amount, BestEffort);
-		Self::done_transfer(source, dest, amount);
-		Ok(amount)
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Simple infallible function to force an account to have a particular balance, good for use
 	/// in tests and benchmarks but not recommended for production code owing to the lack of
 	/// error reporting.
 	///
 	/// Returns the new balance.
-	fn set_balance(who: &AccountId, amount: Self::Balance) -> Self::Balance {
-		let b = Self::balance(who);
-		if b > amount {
-			Self::burn_from(who, b - amount, Expendable, BestEffort, Force)
-				.map(|d| b.saturating_sub(d))
-		} else {
-			Self::mint_into(who, amount - b).map(|d| b.saturating_add(d))
-		}
-		.unwrap_or(b)
-	}
+	fn set_balance(who: &AccountId, amount: Self::Balance) -> Self::Balance { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	fn done_mint_into(_who: &AccountId, _amount: Self::Balance) {}
 	fn done_burn_from(_who: &AccountId, _amount: Self::Balance) {}
@@ -367,9 +367,9 @@ pub struct IncreaseIssuance<AccountId, U>(PhantomData<(AccountId, U)>);
 impl<AccountId, U: Unbalanced<AccountId>> HandleImbalanceDrop<U::Balance>
 	for IncreaseIssuance<AccountId, U>
 {
-	fn handle(amount: U::Balance) {
-		U::set_total_issuance(U::total_issuance().saturating_add(amount))
-	}
+	fn handle(amount: U::Balance) { unreachable!() 
+
+}
 }
 
 /// Simple handler for an imbalance drop which decreases the total issuance of the system by the
@@ -378,9 +378,9 @@ pub struct DecreaseIssuance<AccountId, U>(PhantomData<(AccountId, U)>);
 impl<AccountId, U: Unbalanced<AccountId>> HandleImbalanceDrop<U::Balance>
 	for DecreaseIssuance<AccountId, U>
 {
-	fn handle(amount: U::Balance) {
-		U::set_total_issuance(U::total_issuance().saturating_sub(amount))
-	}
+	fn handle(amount: U::Balance) { unreachable!() 
+
+}
 }
 
 /// A fungible token class where any creation and deletion of tokens is semi-explicit and where the
@@ -399,14 +399,14 @@ pub trait Balanced<AccountId>: Inspect<AccountId> + Unbalanced<AccountId> {
 	///
 	/// This is infallible, but doesn't guarantee that the entire `amount` is burnt, for example
 	/// in the case of underflow.
-	fn rescind(amount: Self::Balance) -> Debt<AccountId, Self> {
-		let old = Self::total_issuance();
-		let new = old.saturating_sub(amount);
-		Self::set_total_issuance(new);
-		let delta = old - new;
-		Self::done_rescind(delta);
-		Imbalance::<Self::Balance, Self::OnDropDebt, Self::OnDropCredit>::new(delta)
-	}
+	fn rescind(amount: Self::Balance) -> Debt<AccountId, Self> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Increase the total issuance by `amount` and return the according imbalance. The imbalance
 	/// will typically be used to increase an account by the same amount with e.g.
@@ -414,14 +414,14 @@ pub trait Balanced<AccountId>: Inspect<AccountId> + Unbalanced<AccountId> {
 	///
 	/// This is infallible, but doesn't guarantee that the entire `amount` is issued, for example
 	/// in the case of overflow.
-	fn issue(amount: Self::Balance) -> Credit<AccountId, Self> {
-		let old = Self::total_issuance();
-		let new = old.saturating_add(amount);
-		Self::set_total_issuance(new);
-		let delta = new - old;
-		Self::done_issue(delta);
-		Imbalance::<Self::Balance, Self::OnDropCredit, Self::OnDropDebt>::new(delta)
-	}
+	fn issue(amount: Self::Balance) -> Credit<AccountId, Self> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Produce a pair of imbalances that cancel each other out exactly.
 	///
@@ -433,18 +433,18 @@ pub trait Balanced<AccountId>: Inspect<AccountId> + Unbalanced<AccountId> {
 	/// [`Balanced::rescind`].
 	fn pair(
 		amount: Self::Balance,
-	) -> Result<(Debt<AccountId, Self>, Credit<AccountId, Self>), DispatchError> {
-		let issued = Self::issue(amount);
-		let rescinded = Self::rescind(amount);
-		// Need to check amount in case by some edge case both issued and rescinded are below
-		// `amount` by the exact same value
-		if issued.peek() != rescinded.peek() || issued.peek() != amount {
-			// Issued and rescinded will be dropped automatically
-			Err("Failed to issue and rescind equal amounts".into())
-		} else {
-			Ok((rescinded, issued))
-		}
-	}
+	) -> Result<(Debt<AccountId, Self>, Credit<AccountId, Self>), DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Mints `value` into the account of `who`, creating it as needed.
 	///
@@ -459,11 +459,11 @@ pub trait Balanced<AccountId>: Inspect<AccountId> + Unbalanced<AccountId> {
 		who: &AccountId,
 		value: Self::Balance,
 		precision: Precision,
-	) -> Result<Debt<AccountId, Self>, DispatchError> {
-		let increase = Self::increase_balance(who, value, precision)?;
-		Self::done_deposit(who, increase);
-		Ok(Imbalance::<Self::Balance, Self::OnDropDebt, Self::OnDropCredit>::new(increase))
-	}
+	) -> Result<Debt<AccountId, Self>, DispatchError> { unreachable!() 
+
+
+
+}
 
 	/// Removes `value` balance from `who` account if possible.
 	///
@@ -484,11 +484,11 @@ pub trait Balanced<AccountId>: Inspect<AccountId> + Unbalanced<AccountId> {
 		precision: Precision,
 		preservation: Preservation,
 		force: Fortitude,
-	) -> Result<Credit<AccountId, Self>, DispatchError> {
-		let decrease = Self::decrease_balance(who, value, precision, preservation, force)?;
-		Self::done_withdraw(who, decrease);
-		Ok(Imbalance::<Self::Balance, Self::OnDropCredit, Self::OnDropDebt>::new(decrease))
-	}
+	) -> Result<Credit<AccountId, Self>, DispatchError> { unreachable!() 
+
+
+
+}
 
 	/// The balance of `who` is increased in order to counter `credit`. If the whole of `credit`
 	/// cannot be countered, then nothing is changed and the original `credit` is returned in an
@@ -499,16 +499,16 @@ pub trait Balanced<AccountId>: Inspect<AccountId> + Unbalanced<AccountId> {
 	fn resolve(
 		who: &AccountId,
 		credit: Credit<AccountId, Self>,
-	) -> Result<(), Credit<AccountId, Self>> {
-		let v = credit.peek();
-		let debt = match Self::deposit(who, v, Exact) {
-			Err(_) => return Err(credit),
-			Ok(d) => d,
-		};
-		let result = credit.offset(debt).try_drop();
-		debug_assert!(result.is_ok(), "ok deposit return must be equal to credit value; qed");
-		Ok(())
-	}
+	) -> Result<(), Credit<AccountId, Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// The balance of `who` is decreased in order to counter `debt`. If the whole of `debt`
 	/// cannot be countered, then nothing is changed and the original `debt` is returned in an
@@ -517,22 +517,22 @@ pub trait Balanced<AccountId>: Inspect<AccountId> + Unbalanced<AccountId> {
 		who: &AccountId,
 		debt: Debt<AccountId, Self>,
 		preservation: Preservation,
-	) -> Result<Credit<AccountId, Self>, Debt<AccountId, Self>> {
-		let amount = debt.peek();
-		let credit = match Self::withdraw(who, amount, Exact, preservation, Polite) {
-			Err(_) => return Err(debt),
-			Ok(c) => c,
-		};
+	) -> Result<Credit<AccountId, Self>, Debt<AccountId, Self>> { unreachable!() 
 
-		match credit.offset(debt) {
-			SameOrOther::None => Ok(Credit::<AccountId, Self>::zero()),
-			SameOrOther::Same(dust) => Ok(dust),
-			SameOrOther::Other(rest) => {
-				debug_assert!(false, "ok withdraw return must be at least debt value; qed");
-				Err(rest)
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn done_rescind(_amount: Self::Balance) {}
 	fn done_issue(_amount: Self::Balance) {}
@@ -544,27 +544,27 @@ pub trait Balanced<AccountId>: Inspect<AccountId> + Unbalanced<AccountId> {
 #[cfg(feature = "std")]
 impl<AccountId> Inspect<AccountId> for () {
 	type Balance = u32;
-	fn total_issuance() -> Self::Balance {
-		0
-	}
-	fn minimum_balance() -> Self::Balance {
-		0
-	}
-	fn total_balance(_: &AccountId) -> Self::Balance {
-		0
-	}
-	fn balance(_: &AccountId) -> Self::Balance {
-		0
-	}
-	fn reducible_balance(_: &AccountId, _: Preservation, _: Fortitude) -> Self::Balance {
-		0
-	}
-	fn can_deposit(_: &AccountId, _: Self::Balance, _: Provenance) -> DepositConsequence {
-		DepositConsequence::Success
-	}
-	fn can_withdraw(_: &AccountId, _: Self::Balance) -> WithdrawConsequence<Self::Balance> {
-		WithdrawConsequence::Success
-	}
+	fn total_issuance() -> Self::Balance { unreachable!() 
+
+}
+	fn minimum_balance() -> Self::Balance { unreachable!() 
+
+}
+	fn total_balance(_: &AccountId) -> Self::Balance { unreachable!() 
+
+}
+	fn balance(_: &AccountId) -> Self::Balance { unreachable!() 
+
+}
+	fn reducible_balance(_: &AccountId, _: Preservation, _: Fortitude) -> Self::Balance { unreachable!() 
+
+}
+	fn can_deposit(_: &AccountId, _: Self::Balance, _: Provenance) -> DepositConsequence { unreachable!() 
+
+}
+	fn can_withdraw(_: &AccountId, _: Self::Balance) -> WithdrawConsequence<Self::Balance> { unreachable!() 
+
+}
 }
 
 /// Dummy implementation of [`Unbalanced`]
@@ -574,9 +574,9 @@ impl<AccountId> Unbalanced<AccountId> for () {
 	fn write_balance(
 		_: &AccountId,
 		_: Self::Balance,
-	) -> Result<Option<Self::Balance>, DispatchError> {
-		Ok(None)
-	}
+	) -> Result<Option<Self::Balance>, DispatchError> { unreachable!() 
+
+}
 	fn set_total_issuance(_: Self::Balance) {}
 }
 

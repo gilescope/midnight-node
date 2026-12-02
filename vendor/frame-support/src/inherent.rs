@@ -77,9 +77,9 @@ pub trait ProvideInherent {
 	///
 	/// This check is not guaranteed to be run by all full nodes and cannot be relied upon for
 	/// ensuring that the block is correct.
-	fn check_inherent(_: &Self::Call, _: &InherentData) -> Result<(), Self::Error> {
-		Ok(())
-	}
+	fn check_inherent(_: &Self::Call, _: &InherentData) -> Result<(), Self::Error> { unreachable!() 
+
+}
 
 	/// Return whether the call is an inherent call.
 	///

@@ -53,26 +53,26 @@ where
 
     /// Returns the floor value of the average of `self` and `other`.
     #[inline]
-    fn average_floor(&self, other: &I) -> I {
-        (self & other) + ((self ^ other) >> 1)
-    }
+    fn average_floor(&self, other: &I) -> I { unreachable!() 
+
+}
 
     /// Returns the ceil value of the average of `self` and `other`.
     #[inline]
-    fn average_ceil(&self, other: &I) -> I {
-        (self | other) - ((self ^ other) >> 1)
-    }
+    fn average_ceil(&self, other: &I) -> I { unreachable!() 
+
+}
 }
 
 /// Returns the floor value of the average of `x` and `y` --
 /// see [Average::average_floor](trait.Average.html#tymethod.average_floor).
 #[inline]
-pub fn average_floor<T: Average>(x: T, y: T) -> T {
-    x.average_floor(&y)
+pub fn average_floor<T: Average>(x: T, y: T) -> T { unreachable!() 
+
 }
 /// Returns the ceiling value of the average of `x` and `y` --
 /// see [Average::average_ceil](trait.Average.html#tymethod.average_ceil).
 #[inline]
-pub fn average_ceil<T: Average>(x: T, y: T) -> T {
-    x.average_ceil(&y)
+pub fn average_ceil<T: Average>(x: T, y: T) -> T { unreachable!() 
+
 }

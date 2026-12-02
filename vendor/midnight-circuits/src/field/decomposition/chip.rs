@@ -118,28 +118,28 @@ impl<F: CircuitField> ComposableChip<F> for P2RDecompositionChip<F> {
     type InstructionDeps = usize;
 
     /// Creates the chips given the two sub-chips it consists of
-    fn new(config: &Self::Config, &max_bit_len: &usize) -> Self {
-        let mut opt_limbs = HashMap::new();
-        // fill the HashMap. We do this here to avoid mutable references
-        // TODO: Consider hard coding this values
-        for bound in 0..=F::NUM_BITS {
-            compute_optimal_limb_sizes(
-                &mut opt_limbs,
-                config.pow2range_config.val_cols.len(),
-                max_bit_len,
-                bound as i32,
-            );
-        }
+    fn new(config: &Self::Config, &max_bit_len: &usize) -> Self { unreachable!() 
 
-        Self {
-            opt_limbs,
-            config: config.clone(),
-            max_bit_len,
-            native_chip: NativeChip::new(&config.native_config, &()),
-            pow2range_chip: Pow2RangeChip::new(&config.pow2range_config, max_bit_len),
-            _marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn configure(
         _meta: &mut ConstraintSystem<F>,
@@ -151,20 +151,20 @@ impl<F: CircuitField> ComposableChip<F> for P2RDecompositionChip<F> {
         }
     }
 
-    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        self.pow2range_chip.load_table(layouter)
-    }
+    fn load(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+}
 }
 impl<F: CircuitField> P2RDecompositionChip<F> {
     /// Gives direct access to the NativeChip
-    pub fn native_chip(&self) -> &NativeChip<F> {
-        &self.native_chip
-    }
+    pub fn native_chip(&self) -> &NativeChip<F> { unreachable!() 
+
+}
 
     /// Gives direct access to the Pow2RangeChip
-    pub fn pow2range_chip(&self) -> &Pow2RangeChip<F> {
-        &self.pow2range_chip
-    }
+    pub fn pow2range_chip(&self) -> &Pow2RangeChip<F> { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> P2RDecompositionChip<F> {
@@ -202,101 +202,101 @@ impl<F: CircuitField> P2RDecompositionChip<F> {
         layouter: &mut impl Layouter<F>,
         x: Value<F>,
         limb_sizes: &[usize],
-    ) -> Result<(AssignedNative<F>, Vec<AssignedNative<F>>), Error> {
-        let nr_pow2range_cols = self.pow2range_chip.config().val_cols.len();
+    ) -> Result<(AssignedNative<F>, Vec<AssignedNative<F>>), Error> { unreachable!() 
 
-        // assert limb_sizes structure is correct
 
-        // 1. max limb length is not bigger than max_bit_length of chip
-        #[cfg(not(test))]
-        assert!(
-            *limb_sizes.iter().max().unwrap_or(&0) <= self.max_bit_len,
-            "Decomposition chip: Try to use decompose_core with limb sizes greater than the supported max limb length",
-        );
 
-        // 2. the number of given limbs is multiple of ZkStdLibArch::nr_pow2range_cols
-        #[cfg(not(test))]
-        assert!(
-            limb_sizes.len().is_multiple_of(nr_pow2range_cols),
-            "Decomposition chip: number of limbs passed in decompose_core is not a multiple of ZkStdLibArch::nr_pow2range_cols",
-        );
 
-        // 3. each ZkStdLibArch::nr_pow2range_cols chunk is the same number and possibly
-        // some zeros
-        #[cfg(not(test))]
-        {
-            let limb_sizes_structure = limb_sizes.chunks(nr_pow2range_cols).all(|chunk| {
-                let mut v = chunk.to_vec();
-                v.sort();
-                v.dedup();
-                v.reverse(); // zeros at the end
-                             // length at most 2 ==> two possible limb sizes per chunk
-                let condition1 = v.len() <= 2;
-                // should not panic if length is 1 due to short_circuiting
-                let condition2 = (v.len() == 1) || (v[0] == 0) || (v[1] == 0);
-                // length is less than 2 AND if length is 2 then one of the elements should be
-                // zero
-                condition1 && condition2
-            });
-            assert!(
-                limb_sizes_structure,
-                "Decomposition chip: malformed limb sizes in decompose_core",
-            );
-        }
 
-        layouter.assign_region(
-            || "decompose core",
-            |mut region| {
-                let mut offset = 0;
 
-                // compute the range_check tags for each column
-                let tags = limb_sizes.chunks(nr_pow2range_cols).map(|x| x[0]).collect::<Vec<_>>();
 
-                // compute the linear combination terms, i.e. (coef, limb) pairs
-                // by convention the coefficient of a zero sized limb is 0 so no constraint
-                // needs to be imposed in the corresponding limb
-                let coefficients = variable_limbsize_coefficients::<F>(limb_sizes);
-                let limbs = x
-                    .map(|x_value| decompose_in_variable_limbsizes(&x_value, limb_sizes))
-                    .transpose_vec(limb_sizes.len());
 
-                // we create the terms for the linear combination.
-                let terms = coefficients.into_iter().zip(limbs.iter().copied()).collect::<Vec<_>>();
 
-                // assign terms for linear combination
-                let native_chip = self.native_chip();
-                let (assigned_limbs, assigned_result) = native_chip.assign_linear_combination_aux(
-                    &mut region,
-                    terms.as_slice(),
-                    F::ZERO,
-                    &x,
-                    nr_pow2range_cols,
-                    &mut offset,
-                )?;
-                offset += 1;
 
-                // enable the appropriate copy constraints in the rows where we assigned the
-                // linear combination terms
-                let pow2range_chip = self.pow2range_chip();
 
-                // we reverse since we do the range-checks from higher end to start
-                for (i, tag) in tags.into_iter().rev().enumerate() {
-                    let current_row = offset - (i + 1);
-                    pow2range_chip.assert_row_lower_than_2_pow_n(&mut region, tag, current_row)?;
-                }
 
-                // we remove the trivial coefficients, i.e. those corresponding to a zero size
-                // limb, and return
-                let limbs = assigned_limbs
-                    .into_iter()
-                    .zip(limb_sizes.iter())
-                    .filter(|(_assigned_limb, limb_size)| !limb_size.is_zero())
-                    .map(|(assigned_limb, _)| assigned_limb)
-                    .collect::<Vec<_>>();
-                Ok((assigned_result, limbs))
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: CircuitField> CoreDecompositionInstructions<F> for P2RDecompositionChip<F> {
@@ -309,164 +309,164 @@ impl<F: CircuitField> CoreDecompositionInstructions<F> for P2RDecompositionChip<
         x: &AssignedNative<F>,
         bit_length: usize,
         limb_size: usize,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        // compute the limbs_sizes. The last limb size might be smaller than limb size
-        let number_of_limbs = bit_length / limb_size;
-        let last_limb_size = bit_length % limb_size;
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-        let nr_pow2range_cols = self.pow2range_chip.config().val_cols.len();
 
-        // limb decomposition can be supported natively by the lookup table
-        if limb_size <= self.max_bit_len {
-            // prepare the limb_size slice by filling with zeros to do parallel lookups
-            let mut limb_sizes = vec![limb_size; number_of_limbs];
-            process_limb_sizes(nr_pow2range_cols, &mut limb_sizes);
-            // prepare the limb sizes for last (possibly smaller limb). This is either empty
-            // or contains exactly ZkStdLibArch::nr_pow2range_cols elements where the last
-            // ZkStdLibArch::nr_pow2range_cols-1 are 0s
-            if last_limb_size != 0 {
-                limb_sizes.push(last_limb_size);
-                process_limb_sizes(nr_pow2range_cols, &mut limb_sizes);
-            }
 
-            // we call the core function to retrieve the result
-            let (y, assigned_limbs) = self.decompose_core(
-                &mut layouter.namespace(|| "decompose fixed"),
-                x.value().copied(),
-                limb_sizes.as_slice(),
-            )?;
 
-            layouter.assign_region(
-                || "copy",
-                |mut region| region.constrain_equal(x.cell(), y.cell()),
-            )?;
 
-            Ok(assigned_limbs)
-        }
-        // limbs should be further range-checked since they are larger than the supported lookup
-        // bounds
-        else {
-            // prepare the limb_size slice by filling with zeros to do parallel lookups
-            let mut limb_sizes = vec![limb_size; number_of_limbs];
 
-            // if the last limb is non-zero sized add it to the limb sizes
-            if last_limb_size != 0 {
-                limb_sizes.push(last_limb_size);
-            }
 
-            let assigned_limbs = layouter.assign_region(
-                || "assign limbs decompose fixed",
-                |mut region| {
-                    let mut offset = 0;
 
-                    // compue the linear combination terms, i.e. (coef, limb) pairs
-                    let coefficients = variable_limbsize_coefficients::<F>(limb_sizes.as_slice());
-                    let limbs = x
-                        .value()
-                        .map(|x_value| {
-                            decompose_in_variable_limbsizes(x_value, limb_sizes.as_slice())
-                        })
-                        .transpose_vec(limb_sizes.len());
 
-                    // we create the terms for the linear combination
-                    let terms =
-                        coefficients.into_iter().zip(limbs.iter().copied()).collect::<Vec<_>>();
 
-                    // assign terms for linear combination to assert correct decomposition
-                    let (assigned_limbs, assigned_result) =
-                        self.native_chip().assign_linear_combination_aux(
-                            &mut region,
-                            terms.as_slice(),
-                            F::ZERO,
-                            &x.value().copied(),
-                            nr_pow2range_cols,
-                            &mut offset,
-                        )?;
 
-                    // copy constraint the linear combination result to equal the decomposed value
-                    region.constrain_equal(assigned_result.cell(), x.cell())?;
 
-                    Ok(assigned_limbs)
-                },
-            )?;
 
-            // range check assigned limbs and return them
-            assigned_limbs
-                .iter()
-                .zip(limb_sizes.iter())
-                .try_for_each(|(x_limb, &limb_size)| {
-                    self.assert_less_than_pow2(layouter, x_limb, limb_size)
-                })?;
 
-            Ok(assigned_limbs)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_less_than_pow2(
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<F>,
         bit_length: usize,
-    ) -> Result<AssignedNative<F>, Error> {
-        #[cfg(not(test))]
-        assert!((bit_length as u32) < F::NUM_BITS);
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        // 1. get the limb sizes that minimize the number of parallel lookup rangechecks
-        // should never panic since the HashMap contains all possible solutions
-        let mut optimal_limb_sizes = self.opt_limbs.get(&(bit_length as i32)).unwrap().clone();
 
-        // 2. process them by adding 0 terms in non-full rows
-        optimal_limb_sizes
-            .iter_mut()
-            .for_each(|row| process_limb_sizes(self.pow2range_chip.config().val_cols.len(), row));
-        let limb_sizes = optimal_limb_sizes.concat();
 
-        // 3. use decompose_core to compute the result
-        let (y, _) = self.decompose_core(layouter, value, &limb_sizes)?;
 
-        Ok(y)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_many_small(
         &self,
         layouter: &mut impl Layouter<F>,
         values: &[Value<F>],
         bit_length: usize,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        assert!(8 < F::NUM_BITS);
-        assert!(
-            bit_length <= 8,
-            "assign_many_small expects a bit_length <= 8"
-        );
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-        let mut assigned_values = Vec::with_capacity(values.len());
-        for chunk in values.chunks(self.pow2range_chip.config().val_cols.len()) {
-            let assigned_chunk: Vec<_> = layouter.assign_region(
-                || "assign_many_small",
-                |mut region| {
-                    let mut padded_chunk = chunk.to_vec();
-                    padded_chunk.resize(
-                        self.pow2range_chip.config().val_cols.len(),
-                        Value::known(F::ZERO),
-                    );
 
-                    self.pow2range_chip().assert_row_lower_than_2_pow_n(
-                        &mut region,
-                        bit_length,
-                        0,
-                    )?;
 
-                    padded_chunk
-                        .iter()
-                        .zip(self.config.pow2range_config.val_cols.iter())
-                        .map(|(value, col)| {
-                            region.assign_advice(|| "assign small", *col, 0, || *value)
-                        })
-                        .collect()
-                },
-            )?;
-            assigned_values.extend_from_slice(&assigned_chunk[..chunk.len()]);
-        }
-        Ok(assigned_values)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

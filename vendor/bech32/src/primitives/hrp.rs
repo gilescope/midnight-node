@@ -180,9 +180,9 @@ impl Hrp {
 
     /// Creates a lowercase character iterator over the ASCII characters of this HRP.
     #[inline]
-    pub fn lowercase_char_iter(&self) -> LowercaseCharIter<'_> {
-        LowercaseCharIter { iter: self.lowercase_byte_iter() }
-    }
+    pub fn lowercase_char_iter(&self) -> LowercaseCharIter<'_> { unreachable!() 
+
+}
 
     /// Returns the length (number of characters) of the human-readable part.
     ///
@@ -197,9 +197,9 @@ impl Hrp {
     ///
     /// [BIP-173]: <https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki#user-content-Segwit_address_format>
     #[inline]
-    pub fn is_valid_segwit(&self) -> bool {
-        self.is_valid_on_mainnet() || self.is_valid_on_testnet()
-    }
+    pub fn is_valid_segwit(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if this HRP is valid on the Bitcoin network i.e., HRP is "bc".
     #[inline]
@@ -223,20 +223,20 @@ impl Hrp {
 /// If an uppercase HRP was parsed during object construction then the returned string will be
 /// in uppercase also. For a lowercase string see `Self::to_lowercase`.
 impl fmt::Display for Hrp {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for c in self.char_iter() {
-            f.write_char(c)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Case insensitive comparison.
 impl Ord for Hrp {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.lowercase_byte_iter().cmp(other.lowercase_byte_iter())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 /// Case insensitive comparison.
@@ -248,9 +248,9 @@ impl PartialOrd for Hrp {
 /// Case insensitive comparison.
 impl PartialEq for Hrp {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.lowercase_byte_iter().eq(other.lowercase_byte_iter())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Hrp {}
@@ -336,9 +336,9 @@ impl<'b> ExactSizeIterator for LowercaseByteIter<'b> {
 
 impl<'b> DoubleEndedIterator for LowercaseByteIter<'b> {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back().map(|b| if is_ascii_uppercase(b) { b | 32 } else { b })
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'b> FusedIterator for LowercaseByteIter<'b> {}
@@ -389,28 +389,28 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use Error::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match *self {
-            TooLong(len) => write!(f, "hrp is too long, found {} characters, must be <= 126", len),
-            Empty => write!(f, "hrp is empty, must have at least 1 character"),
-            NonAsciiChar(c) => write!(f, "found non-ASCII character: {}", c),
-            InvalidAsciiByte(b) => write!(f, "byte value is not valid US-ASCII: \'{:x}\'", b),
-            MixedCase => write!(f, "hrp cannot mix upper and lower case"),
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        use Error::*;
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-        match *self {
-            TooLong(_) | Empty | NonAsciiChar(_) | InvalidAsciiByte(_) | MixedCase => None,
-        }
-    }
+
+
+
+
+}
 }
 
 #[cfg(test)]

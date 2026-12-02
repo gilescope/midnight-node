@@ -34,9 +34,9 @@ impl Finder {
     /// could not be constructed from the needle given, then `None` is
     /// returned.
     #[inline]
-    pub fn new(needle: &[u8]) -> Option<Finder> {
-        Finder::with_pair(needle, Pair::new(needle)?)
-    }
+    pub fn new(needle: &[u8]) -> Option<Finder> { unreachable!() 
+
+}
 
     /// Create a new "packed pair" finder using the pair of bytes given.
     ///
@@ -46,16 +46,16 @@ impl Finder {
     /// If AVX2 is unavailable in the current environment, then `None` is
     /// returned.
     #[inline]
-    pub fn with_pair(needle: &[u8], pair: Pair) -> Option<Finder> {
-        if Finder::is_available() {
-            // SAFETY: we check that sse2/avx2 is available above. We are also
-            // guaranteed to have needle.len() > 1 because we have a valid
-            // Pair.
-            unsafe { Some(Finder::with_pair_impl(needle, pair)) }
-        } else {
-            None
-        }
-    }
+    pub fn with_pair(needle: &[u8], pair: Pair) -> Option<Finder> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Create a new `Finder` specific to SSE2 vectors and routines.
     ///
@@ -84,30 +84,30 @@ impl Finder {
     /// Note also that for the lifetime of a single program, if this returns
     /// true then it will always return true.
     #[inline]
-    pub fn is_available() -> bool {
-        #[cfg(not(target_feature = "sse2"))]
-        {
-            false
-        }
-        #[cfg(target_feature = "sse2")]
-        {
-            #[cfg(target_feature = "avx2")]
-            {
-                true
-            }
-            #[cfg(not(target_feature = "avx2"))]
-            {
-                #[cfg(feature = "std")]
-                {
-                    std::is_x86_feature_detected!("avx2")
-                }
-                #[cfg(not(feature = "std"))]
-                {
-                    false
-                }
-            }
-        }
-    }
+    pub fn is_available() -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Execute a search using AVX2 vectors and routines.
     ///
@@ -115,10 +115,10 @@ impl Finder {
     ///
     /// When `haystack.len()` is less than [`Finder::min_haystack_len`].
     #[inline]
-    pub fn find(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> {
-        // SAFETY: Building a `Finder` means it's safe to call 'sse2' routines.
-        unsafe { self.find_impl(haystack, needle) }
-    }
+    pub fn find(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> { unreachable!() 
+
+
+}
 
     /// Run this finder on the given haystack as a prefilter.
     ///
@@ -129,10 +129,10 @@ impl Finder {
     ///
     /// When `haystack.len()` is less than [`Finder::min_haystack_len`].
     #[inline]
-    pub fn find_prefilter(&self, haystack: &[u8]) -> Option<usize> {
-        // SAFETY: Building a `Finder` means it's safe to call 'sse2' routines.
-        unsafe { self.find_prefilter_impl(haystack) }
-    }
+    pub fn find_prefilter(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+}
 
     /// Execute a search using AVX2 vectors and routines.
     ///
@@ -184,9 +184,9 @@ impl Finder {
     /// predicate before confirming whether a needle exists at a particular
     /// position.
     #[inline]
-    pub fn pair(&self) -> &Pair {
-        self.avx2.pair()
-    }
+    pub fn pair(&self) -> &Pair { unreachable!() 
+
+}
 
     /// Returns the minimum haystack length that this `Finder` can search.
     ///
@@ -196,20 +196,20 @@ impl Finder {
     /// strategy. In that sense, it avoids trying to handle all cases and
     /// instead only handles the cases that it can handle very well.
     #[inline]
-    pub fn min_haystack_len(&self) -> usize {
-        // The caller doesn't need to care about AVX2's min_haystack_len
-        // since this implementation will automatically switch to the SSE2
-        // implementation if the haystack is too short for AVX2. Therefore, the
-        // caller only needs to care about SSE2's min_haystack_len.
-        //
-        // This does assume that SSE2's min_haystack_len is less than or
-        // equal to AVX2's min_haystack_len. In practice, this is true and
-        // there is no way it could be false based on how this Finder is
-        // implemented. Namely, both SSE2 and AVX2 use the same `Pair`. If
-        // they used different pairs, then it's possible (although perhaps
-        // pathological) for SSE2's min_haystack_len to be bigger than AVX2's.
-        self.sse2.min_haystack_len()
-    }
+    pub fn min_haystack_len(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

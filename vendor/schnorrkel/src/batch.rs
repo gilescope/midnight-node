@@ -72,14 +72,14 @@ pub fn verify_batch<T, I>(
 where
     T: SigningTranscript,
     I: IntoIterator<Item = T>,
-{
-    verify_batch_rng(
-        transcripts,
-        signatures,
-        public_keys,
-        deduplicate_public_keys,
-        getrandom_or_panic(),
-    )
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 struct NotAnRng;
@@ -120,8 +120,8 @@ pub fn verify_batch_deterministic<T, I>(
 where
     T: SigningTranscript,
     I: IntoIterator<Item = T>,
-{
-    verify_batch_rng(transcripts, signatures, public_keys, deduplicate_public_keys, NotAnRng)
+{ unreachable!() 
+
 }
 
 /// Verify a batch of `signatures` on `messages` with their respective `public_keys`.
@@ -353,56 +353,56 @@ impl PreparedBatch {
 
     /// Reads a `PreparedBatch` from a correctly sized buffer
     #[allow(non_snake_case)]
-    pub fn read_bytes(&self, mut bytes: &[u8]) -> SignatureResult<PreparedBatch> {
-        use arrayref::array_ref;
-        if bytes.len() % 32 != 0 || bytes.len() < 64 {
-            return Err(SignatureError::BytesLengthError {
-                name: "PreparedBatch",
-                description: "A Prepared batched signature",
-                length: 0, // TODO: Maybe get rid of this silly field?
-            });
-        }
-        let l = (bytes.len() % 32) - 1;
-        let mut read = || {
-            let (head, tail) = bytes.split_at(32);
-            bytes = tail;
-            *array_ref![head, 0, 32]
-        };
-        let mut bs = read();
-        bs[31] &= 127;
-        let bs = super::sign::check_scalar(bs)?;
-        let mut Rs = Vec::with_capacity(l);
-        for _ in 0..l {
-            Rs.push(CompressedRistretto(read()));
-        }
-        Ok(PreparedBatch { bs, Rs })
-    }
+    pub fn read_bytes(&self, mut bytes: &[u8]) -> SignatureResult<PreparedBatch> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns buffer size required for serialization
     #[allow(non_snake_case)]
-    pub fn byte_len(&self) -> usize {
-        32 + 32 * self.Rs.len()
-    }
+    pub fn byte_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Serializes into exactly sized buffer
     #[allow(non_snake_case)]
-    pub fn write_bytes(&self, mut bytes: &mut [u8]) {
-        assert!(bytes.len() == self.byte_len());
-        let mut place = |s: &[u8]| reserve_mut(&mut bytes, 32).copy_from_slice(s);
-        let mut bs = self.bs.to_bytes();
-        bs[31] |= 128;
-        place(&bs[..]);
-        for R in self.Rs.iter() {
-            place(R.as_bytes());
-        }
-    }
+    pub fn write_bytes(&self, mut bytes: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
-pub fn reserve_mut<'heap, T>(heap: &mut &'heap mut [T], len: usize) -> &'heap mut [T] {
-    let tmp: &'heap mut [T] = core::mem::take(&mut *heap);
-    let (reserved, tmp) = tmp.split_at_mut(len);
-    *heap = tmp;
-    reserved
+pub fn reserve_mut<'heap, T>(heap: &mut &'heap mut [T], len: usize) -> &'heap mut [T] { unreachable!() 
+
+
+
+
 }
 
 #[cfg(test)]

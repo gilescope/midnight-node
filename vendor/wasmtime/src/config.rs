@@ -90,13 +90,13 @@ impl Default for ModuleVersionStrategy {
 }
 
 impl core::hash::Hash for ModuleVersionStrategy {
-    fn hash<H: core::hash::Hasher>(&self, hasher: &mut H) {
-        match self {
-            Self::WasmtimeVersion => env!("CARGO_PKG_VERSION").hash(hasher),
-            Self::Custom(s) => s.hash(hasher),
-            Self::None => {}
-        };
-    }
+    fn hash<H: core::hash::Hasher>(&self, hasher: &mut H) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Global configuration options used to create an [`Engine`](crate::Engine)
@@ -180,17 +180,17 @@ struct CompilerConfig {
 
 #[cfg(any(feature = "cranelift", feature = "winch"))]
 impl CompilerConfig {
-    fn new() -> Self {
-        Self {
-            strategy: Strategy::Auto.not_auto(),
-            settings: Default::default(),
-            flags: Default::default(),
-            #[cfg(all(feature = "incremental-cache", feature = "cranelift"))]
-            cache_store: None,
-            clif_dir: None,
-            wmemcheck: false,
-        }
-    }
+    fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Ensures that the key is not set or equals to the given value.
     /// If the key is not set, it will be set to the given value.
@@ -200,23 +200,23 @@ impl CompilerConfig {
     /// Returns true if successfully set or already had the given setting
     /// value, or false if the setting was explicitly set to something
     /// else previously.
-    fn ensure_setting_unset_or_given(&mut self, k: &str, v: &str) -> bool {
-        if let Some(value) = self.settings.get(k) {
-            if value != v {
-                return false;
-            }
-        } else {
-            self.settings.insert(k.to_string(), v.to_string());
-        }
-        true
-    }
+    fn ensure_setting_unset_or_given(&mut self, k: &str, v: &str) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "cranelift", feature = "winch"))]
 impl Default for CompilerConfig {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Config {
@@ -1241,10 +1241,10 @@ impl Config {
     /// The validation of this field is deferred until the engine is being built, and thus may
     /// cause `Engine::new` fail if the required feature is disabled, or the platform is not
     /// supported.
-    pub fn profiler(&mut self, profile: ProfilingStrategy) -> &mut Self {
-        self.profiling_strategy = profile;
-        self
-    }
+    pub fn profiler(&mut self, profile: ProfilingStrategy) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether the debug verifier of Cranelift is enabled or not.
     ///
@@ -1255,13 +1255,13 @@ impl Config {
     ///
     /// The default value for this is `false`
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn cranelift_debug_verifier(&mut self, enable: bool) -> &mut Self {
-        let val = if enable { "true" } else { "false" };
-        self.compiler_config
-            .settings
-            .insert("enable_verifier".to_string(), val.to_string());
-        self
-    }
+    pub fn cranelift_debug_verifier(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Configures the Cranelift code generator optimization level.
     ///
@@ -1271,17 +1271,17 @@ impl Config {
     ///
     /// The default value for this is `OptLevel::Speed`.
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn cranelift_opt_level(&mut self, level: OptLevel) -> &mut Self {
-        let val = match level {
-            OptLevel::None => "none",
-            OptLevel::Speed => "speed",
-            OptLevel::SpeedAndSize => "speed_and_size",
-        };
-        self.compiler_config
-            .settings
-            .insert("opt_level".to_string(), val.to_string());
-        self
-    }
+    pub fn cranelift_opt_level(&mut self, level: OptLevel) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Configures the regalloc algorithm used by the Cranelift code generator.
     ///
@@ -1317,13 +1317,13 @@ impl Config {
     ///
     /// The default value for this is `false`
     #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn cranelift_nan_canonicalization(&mut self, enable: bool) -> &mut Self {
-        let val = if enable { "true" } else { "false" };
-        self.compiler_config
-            .settings
-            .insert("enable_nan_canonicalization".to_string(), val.to_string());
-        self
-    }
+    pub fn cranelift_nan_canonicalization(&mut self, enable: bool) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Controls whether proof-carrying code (PCC) is used to validate
     /// lowering of Wasm sandbox checks.
@@ -1412,10 +1412,10 @@ impl Config {
     ///
     /// [docs]: https://bytecodealliance.github.io/wasmtime/cli-cache.html
     #[cfg(feature = "cache")]
-    pub fn cache(&mut self, cache: Option<Cache>) -> &mut Self {
-        self.cache = cache;
-        self
-    }
+    pub fn cache(&mut self, cache: Option<Cache>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets a custom memory creator.
     ///
@@ -1869,10 +1869,10 @@ impl Config {
     ///
     /// By default parallel compilation is enabled.
     #[cfg(feature = "parallel-compilation")]
-    pub fn parallel_compilation(&mut self, parallel: bool) -> &mut Self {
-        self.parallel_compilation = parallel;
-        self
-    }
+    pub fn parallel_compilation(&mut self, parallel: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures whether compiled artifacts will contain information to map
     /// native program addresses back to the original wasm module.
@@ -2374,165 +2374,165 @@ impl Config {
         mut self,
         tunables: &Tunables,
         features: WasmFeatures,
-    ) -> Result<(Self, Box<dyn wasmtime_environ::Compiler>)> {
-        let target = self.compiler_target();
+    ) -> Result<(Self, Box<dyn wasmtime_environ::Compiler>)> { unreachable!() 
 
-        // The target passed to the builders below is an `Option<Triple>` where
-        // `None` represents the current host with CPU features inferred from
-        // the host's CPU itself. The `target` above is not an `Option`, so
-        // switch it to `None` in the case that a target wasn't explicitly
-        // specified (which indicates no feature inference) and the target
-        // matches the host.
-        let target_for_builder =
-            if self.target.is_none() && target == target_lexicon::Triple::host() {
-                None
-            } else {
-                Some(target.clone())
-            };
 
-        let mut compiler = match self.compiler_config.strategy {
-            #[cfg(feature = "cranelift")]
-            Some(Strategy::Cranelift) => wasmtime_cranelift::builder(target_for_builder)?,
-            #[cfg(not(feature = "cranelift"))]
-            Some(Strategy::Cranelift) => bail!("cranelift support not compiled in"),
-            #[cfg(feature = "winch")]
-            Some(Strategy::Winch) => wasmtime_winch::builder(target_for_builder)?,
-            #[cfg(not(feature = "winch"))]
-            Some(Strategy::Winch) => bail!("winch support not compiled in"),
 
-            None | Some(Strategy::Auto) => unreachable!(),
-        };
 
-        if let Some(path) = &self.compiler_config.clif_dir {
-            compiler.clif_dir(path)?;
-        }
 
-        // If probestack is enabled for a target, Wasmtime will always use the
-        // inline strategy which doesn't require us to define a `__probestack`
-        // function or similar.
-        self.compiler_config
-            .settings
-            .insert("probestack_strategy".into(), "inline".into());
 
-        // We enable stack probing by default on all targets.
-        // This is required on Windows because of the way Windows
-        // commits its stacks, but it's also a good idea on other
-        // platforms to ensure guard pages are hit for large frame
-        // sizes.
-        self.compiler_config
-            .flags
-            .insert("enable_probestack".into());
 
-        // The current wasm multivalue implementation depends on this.
-        // FIXME(#9510) handle this in wasmtime-cranelift instead.
-        self.compiler_config
-            .flags
-            .insert("enable_multi_ret_implicit_sret".into());
 
-        if let Some(unwind_requested) = self.native_unwind_info {
-            if !self
-                .compiler_config
-                .ensure_setting_unset_or_given("unwind_info", &unwind_requested.to_string())
-            {
-                bail!(
-                    "incompatible settings requested for Cranelift and Wasmtime `unwind-info` settings"
-                );
-            }
-        }
 
-        if target.operating_system == target_lexicon::OperatingSystem::Windows {
-            if !self
-                .compiler_config
-                .ensure_setting_unset_or_given("unwind_info", "true")
-            {
-                bail!("`native_unwind_info` cannot be disabled on Windows");
-            }
-        }
 
-        // We require frame pointers for correct stack walking, which is safety
-        // critical in the presence of reference types, and otherwise it is just
-        // really bad developer experience to get wrong.
-        self.compiler_config
-            .settings
-            .insert("preserve_frame_pointers".into(), "true".into());
 
-        if !tunables.signals_based_traps {
-            let mut ok = self
-                .compiler_config
-                .ensure_setting_unset_or_given("enable_table_access_spectre_mitigation", "false");
-            ok = ok
-                && self.compiler_config.ensure_setting_unset_or_given(
-                    "enable_heap_access_spectre_mitigation",
-                    "false",
-                );
 
-            // Right now spectre-mitigated bounds checks will load from zero so
-            // if host-based signal handlers are disabled then that's a mismatch
-            // and doesn't work right now. Fixing this will require more thought
-            // of how to implement the bounds check in spectre-only mode.
-            if !ok {
-                bail!(
-                    "when signals-based traps are disabled then spectre \
-                     mitigations must also be disabled"
-                );
-            }
-        }
 
-        // check for incompatible compiler options and set required values
-        if features.contains(WasmFeatures::REFERENCE_TYPES) {
-            if !self
-                .compiler_config
-                .ensure_setting_unset_or_given("enable_safepoints", "true")
-            {
-                bail!(
-                    "compiler option 'enable_safepoints' must be enabled when 'reference types' is enabled"
-                );
-            }
-        }
 
-        if features.contains(WasmFeatures::RELAXED_SIMD) && !features.contains(WasmFeatures::SIMD) {
-            bail!("cannot disable the simd proposal but enable the relaxed simd proposal");
-        }
 
-        if features.contains(WasmFeatures::STACK_SWITCHING) {
-            use target_lexicon::OperatingSystem;
-            let model = match target.operating_system {
-                OperatingSystem::Windows => "update_windows_tib",
-                OperatingSystem::Linux
-                | OperatingSystem::MacOSX(_)
-                | OperatingSystem::Darwin(_) => "basic",
-                _ => bail!("stack-switching feature not supported on this platform "),
-            };
 
-            if !self
-                .compiler_config
-                .ensure_setting_unset_or_given("stack_switch_model", model)
-            {
-                bail!(
-                    "compiler option 'stack_switch_model' must be set to '{}' on this platform",
-                    model
-                );
-            }
-        }
 
-        // Apply compiler settings and flags
-        compiler.set_tunables(tunables.clone())?;
-        for (k, v) in self.compiler_config.settings.iter() {
-            compiler.set(k, v)?;
-        }
-        for flag in self.compiler_config.flags.iter() {
-            compiler.enable(flag)?;
-        }
 
-        #[cfg(all(feature = "incremental-cache", feature = "cranelift"))]
-        if let Some(cache_store) = &self.compiler_config.cache_store {
-            compiler.enable_incremental_compilation(cache_store.clone())?;
-        }
 
-        compiler.wmemcheck(self.compiler_config.wmemcheck);
 
-        Ok((self, compiler.build()?))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Internal setting for whether adapter modules for components will have
     /// extra WebAssembly instructions inserted performing more debug checks
@@ -2739,20 +2739,20 @@ pub enum Strategy {
 
 #[cfg(any(feature = "winch", feature = "cranelift"))]
 impl Strategy {
-    fn not_auto(&self) -> Option<Strategy> {
-        match self {
-            Strategy::Auto => {
-                if cfg!(feature = "cranelift") {
-                    Some(Strategy::Cranelift)
-                } else if cfg!(feature = "winch") {
-                    Some(Strategy::Winch)
-                } else {
-                    None
-                }
-            }
-            other => Some(*other),
-        }
-    }
+    fn not_auto(&self) -> Option<Strategy> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Possible garbage collector implementations for Wasm.

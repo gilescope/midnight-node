@@ -28,8 +28,8 @@ impl<const LIMBS: usize> DynResidue<LIMBS> {
 
 impl<const LIMBS: usize> Invert for DynResidue<LIMBS> {
     type Output = CtOption<Self>;
-    fn invert(&self) -> Self::Output {
-        let (value, is_some) = self.invert();
-        CtOption::new(value, is_some.into())
-    }
+    fn invert(&self) -> Self::Output { unreachable!() 
+
+
+}
 }

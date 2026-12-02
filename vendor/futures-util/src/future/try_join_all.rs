@@ -51,15 +51,15 @@ where
     F::Error: fmt::Debug,
     F::Output: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.kind {
-            TryJoinAllKind::Small { ref elems } => {
-                f.debug_struct("TryJoinAll").field("elems", elems).finish()
-            }
-            #[cfg_attr(target_os = "none", cfg(target_has_atomic = "ptr"))]
-            TryJoinAllKind::Big { ref fut, .. } => fmt::Debug::fmt(fut, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a future which represents either a collection of the results of the
@@ -195,7 +195,7 @@ impl<F> FromIterator<F> for TryJoinAll<F>
 where
     F: TryFuture,
 {
-    fn from_iter<T: IntoIterator<Item = F>>(iter: T) -> Self {
-        try_join_all(iter)
-    }
+    fn from_iter<T: IntoIterator<Item = F>>(iter: T) -> Self { unreachable!() 
+
+}
 }

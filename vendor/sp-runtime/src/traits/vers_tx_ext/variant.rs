@@ -63,12 +63,12 @@ impl<ExtensionV0, ExtensionOtherVersions: PipelineVersion> PipelineVersion
 impl<ExtensionV0: Encode, ExtensionOtherVersions: Encode> Encode
 	for ExtensionVariant<ExtensionV0, ExtensionOtherVersions>
 {
-	fn encode(&self) -> Vec<u8> {
-		match self {
-			ExtensionVariant::V0(ext) => ext.encode(),
-			ExtensionVariant::Other(ext) => ext.encode(),
-		}
-	}
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 	fn size_hint(&self) -> usize {
 		match self {
 			ExtensionVariant::V0(ext) => ext.size_hint(),
@@ -81,18 +81,18 @@ impl<ExtensionV0: Encode, ExtensionOtherVersions: Encode> Encode
 			ExtensionVariant::Other(ext) => ext.encode_to(dest),
 		}
 	}
-	fn encoded_size(&self) -> usize {
-		match self {
-			ExtensionVariant::V0(ext) => ext.encoded_size(),
-			ExtensionVariant::Other(ext) => ext.encoded_size(),
-		}
-	}
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		match self {
-			ExtensionVariant::V0(ext) => ext.using_encoded(f),
-			ExtensionVariant::Other(ext) => ext.using_encoded(f),
-		}
-	}
+	fn encoded_size(&self) -> usize { unreachable!() 
+
+
+
+
+}
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+
+
+
+}
 }
 
 impl<ExtensionV0: Decode, ExtensionOtherVersions: DecodeWithVersion> DecodeWithVersion

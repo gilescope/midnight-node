@@ -204,9 +204,9 @@ impl<T> Pointable for T {
         &*(ptr as *const T)
     }
 
-    unsafe fn deref_mut<'a>(ptr: usize) -> &'a mut Self {
-        &mut *(ptr as *mut T)
-    }
+    unsafe fn deref_mut<'a>(ptr: usize) -> &'a mut Self { unreachable!() 
+
+}
 
     unsafe fn drop(ptr: usize) {
         drop(Box::from_raw(ptr as *mut T));
@@ -405,9 +405,9 @@ impl<T: ?Sized + Pointable> Atomic<T> {
     /// let p = a.load_consume(guard);
     /// # unsafe { drop(a.into_owned()); } // avoid leak
     /// ```
-    pub fn load_consume<'g>(&self, _: &'g Guard) -> Shared<'g, T> {
-        unsafe { Shared::from_usize(self.data.load_consume()) }
-    }
+    pub fn load_consume<'g>(&self, _: &'g Guard) -> Shared<'g, T> { unreachable!() 
+
+}
 
     /// Stores a `Shared` or `Owned` pointer into the atomic pointer.
     ///
@@ -1226,17 +1226,17 @@ impl<T: Clone> Clone for Owned<T> {
 impl<T: ?Sized + Pointable> Deref for Owned<T> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        let (raw, _) = decompose_tag::<T>(self.data);
-        unsafe { T::deref(raw) }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+
+}
 }
 
 impl<T: ?Sized + Pointable> DerefMut for Owned<T> {
-    fn deref_mut(&mut self) -> &mut T {
-        let (raw, _) = decompose_tag::<T>(self.data);
-        unsafe { T::deref_mut(raw) }
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+
+}
 }
 
 impl<T> From<T> for Owned<T> {
@@ -1458,10 +1458,10 @@ impl<'g, T: ?Sized + Pointable> Shared<'g, T> {
     /// }
     /// # unsafe { drop(a.into_owned()); } // avoid leak
     /// ```
-    pub unsafe fn deref_mut(&mut self) -> &'g mut T {
-        let (raw, _) = decompose_tag::<T>(self.data);
-        T::deref_mut(raw)
-    }
+    pub unsafe fn deref_mut(&mut self) -> &'g mut T { unreachable!() 
+
+
+}
 
     /// Converts the pointer to a reference.
     ///

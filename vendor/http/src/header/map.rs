@@ -949,14 +949,14 @@ impl<T> HeaderMap<T> {
     ///     value.push_str("-boop");
     /// }
     /// ```
-    pub fn iter_mut(&mut self) -> IterMut<'_, T> {
-        IterMut {
-            map: self as *mut _,
-            entry: 0,
-            cursor: self.entries.first().map(|_| Cursor::Head),
-            lt: PhantomData,
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, T> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// An iterator visiting all keys.
     ///
@@ -1973,9 +1973,9 @@ impl<'a, T> IntoIterator for &'a mut HeaderMap<T> {
     type Item = (&'a HeaderName, &'a mut T);
     type IntoIter = IterMut<'a, T>;
 
-    fn into_iter(self) -> IterMut<'a, T> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> IterMut<'a, T> { unreachable!() 
+
+}
 }
 
 impl<T> IntoIterator for HeaderMap<T> {
@@ -2354,46 +2354,46 @@ unsafe impl<'a, T: Sync> Send for Iter<'a, T> {}
 // ===== impl IterMut =====
 
 impl<'a, T> IterMut<'a, T> {
-    fn next_unsafe(&mut self) -> Option<(&'a HeaderName, *mut T)> {
-        use self::Cursor::*;
+    fn next_unsafe(&mut self) -> Option<(&'a HeaderName, *mut T)> { unreachable!() 
 
-        if self.cursor.is_none() {
-            if (self.entry + 1) >= unsafe { &*self.map }.entries.len() {
-                return None;
-            }
 
-            self.entry += 1;
-            self.cursor = Some(Cursor::Head);
-        }
 
-        let entry = &mut unsafe { &mut *self.map }.entries[self.entry];
 
-        match self.cursor.unwrap() {
-            Head => {
-                self.cursor = entry.links.map(|l| Values(l.next));
-                Some((&entry.key, &mut entry.value as *mut _))
-            }
-            Values(idx) => {
-                let extra = &mut unsafe { &mut (*self.map) }.extra_values[idx];
 
-                match extra.next {
-                    Link::Entry(_) => self.cursor = None,
-                    Link::Extra(i) => self.cursor = Some(Values(i)),
-                }
 
-                Some((&entry.key, &mut extra.value as *mut _))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> Iterator for IterMut<'a, T> {
     type Item = (&'a HeaderName, &'a mut T);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next_unsafe()
-            .map(|(key, ptr)| (key, unsafe { &mut *ptr }))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 
     fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
@@ -3786,9 +3786,9 @@ mod into_header_name {
             self,
             map: &mut HeaderMap<T>,
             val: T,
-        ) -> Result<Option<T>, MaxSizeReached> {
-            HdrName::from_static(self, move |hdr| map.try_insert2(hdr, val))
-        }
+        ) -> Result<Option<T>, MaxSizeReached> { unreachable!() 
+
+}
         #[inline]
         fn try_append<T>(self, map: &mut HeaderMap<T>, val: T) -> Result<bool, MaxSizeReached> { unreachable!() 
 

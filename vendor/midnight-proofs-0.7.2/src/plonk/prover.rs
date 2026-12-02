@@ -79,159 +79,159 @@ where
         + Hash
         + Ord
         + FromUniformBytes<64>,
-{
-    #[cfg(not(feature = "committed-instances"))]
-    let nb_committed_instances: usize = 0;
+{ unreachable!() 
 
-    if circuits.len() != instances.len() {
-        return Err(Error::InvalidInstances);
-    }
 
-    for instances in instances.iter() {
-        if instances.len() != pk.vk.cs.num_instance_columns
-            || instances.len() < nb_committed_instances
-        {
-            return Err(Error::InvalidInstances);
-        }
-    }
 
-    // Hash verification key into transcript
-    pk.vk.hash_into(transcript)?;
 
-    let domain = &pk.vk.domain;
 
-    let instance = compute_instances(params, pk, instances, nb_committed_instances, transcript)?;
 
-    let (advice, challenges) = parse_advices(params, pk, circuits, instances, transcript, rng)?;
 
-    // Sample theta challenge for keeping lookup columns linearly independent
-    let theta: F = transcript.squeeze_challenge();
 
-    let lookups: Vec<Vec<lookup::prover::Permuted<F>>> = instance
-        .iter()
-        .zip(advice.iter())
-        .map(|(instance, advice)| -> Result<Vec<_>, Error> {
-            // Construct and commit to permuted values for each lookup
-            pk.vk
-                .cs
-                .lookups
-                .iter()
-                .map(|lookup| {
-                    lookup.commit_permuted(
-                        pk,
-                        params,
-                        domain,
-                        theta,
-                        &advice.advice_polys,
-                        &pk.fixed_values,
-                        &instance.instance_values,
-                        &challenges,
-                        rng,
-                        transcript,
-                    )
-                })
-                .collect()
-        })
-        .collect::<Result<Vec<_>, _>>()?;
 
-    // Sample beta challenge
-    let beta: F = transcript.squeeze_challenge();
 
-    // Sample gamma challenge
-    let gamma: F = transcript.squeeze_challenge();
 
-    // Commit to permutations.
-    let permutations: Vec<permutation::prover::Committed<F>> = instance
-        .iter()
-        .zip(advice.iter())
-        .map(|(instance, advice)| {
-            pk.vk.cs.permutation.commit(
-                params,
-                pk,
-                &pk.permutation,
-                &advice.advice_polys,
-                &pk.fixed_values,
-                &instance.instance_values,
-                beta,
-                gamma,
-                rng,
-                transcript,
-            )
-        })
-        .collect::<Result<Vec<_>, _>>()?;
 
-    let lookups: Vec<Vec<lookup::prover::Committed<F>>> = lookups
-        .into_iter()
-        .map(|lookups| -> Result<Vec<_>, _> {
-            // Construct and commit to products for each lookup
-            lookups
-                .into_iter()
-                .map(|lookup| lookup.commit_product(pk, params, beta, gamma, rng, transcript))
-                .collect::<Result<Vec<_>, _>>()
-        })
-        .collect::<Result<Vec<_>, _>>()?;
 
-    // Trash argument
-    let trash_challenge: F = transcript.squeeze_challenge();
 
-    let trashcans: Vec<Vec<trash::prover::Committed<F>>> = instance
-        .iter()
-        .zip(advice.iter())
-        .map(|(instance, advice)| -> Result<Vec<_>, Error> {
-            pk.vk
-                .cs
-                .trashcans
-                .iter()
-                .map(|trash| {
-                    trash.commit::<CS, _>(
-                        params,
-                        domain,
-                        trash_challenge,
-                        &advice.advice_polys,
-                        &pk.fixed_values,
-                        &instance.instance_values,
-                        &challenges,
-                        transcript,
-                    )
-                })
-                .collect()
-        })
-        .collect::<Result<Vec<_>, _>>()?;
 
-    // Commit to the vanishing argument's random polynomial for blinding h(x_3)
-    let vanishing = vanishing::Argument::<F, CS>::commit(params, domain, rng, transcript)?;
 
-    // Obtain challenge for keeping all separate gates linearly independent
-    let y: F = transcript.squeeze_challenge();
 
-    let (instance_polys, instance_values) =
-        instance.into_iter().map(|i| (i.instance_polys, i.instance_values)).unzip();
 
-    let advice_polys = advice
-        .into_iter()
-        .map(|a| {
-            a.advice_polys
-                .into_iter()
-                .map(|p| domain.lagrange_to_coeff(p))
-                .collect::<Vec<_>>()
-        })
-        .collect::<Vec<_>>();
 
-    Ok(ProverTrace {
-        advice_polys,
-        instance_polys,
-        instance_values,
-        vanishing,
-        lookups,
-        trashcans,
-        permutations,
-        challenges,
-        beta,
-        gamma,
-        theta,
-        trash_challenge,
-        y,
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// This takes the computed trace of a set of witnesses and creates a proof
@@ -258,84 +258,84 @@ where
         + Hash
         + Ord
         + FromUniformBytes<64>,
-{
-    #[cfg(not(feature = "committed-instances"))]
-    let nb_committed_instances: usize = 0;
+{ unreachable!() 
 
-    let domain = pk.get_vk().get_domain();
 
-    let h_poly = compute_h_poly(pk, &trace);
 
-    let ProverTrace {
-        advice_polys,
-        instance_polys,
-        lookups,
-        trashcans,
-        permutations,
-        vanishing,
-        ..
-    } = trace;
 
-    // Construct the vanishing argument's h(X) commitments
-    let vanishing = vanishing.construct::<CS, T>(params, domain, h_poly, rng, transcript)?;
 
-    let x: F = transcript.squeeze_challenge();
 
-    write_evals_to_transcript(
-        pk,
-        nb_committed_instances,
-        &instance_polys,
-        &advice_polys,
-        x,
-        transcript,
-    )?;
 
-    let vanishing = vanishing.evaluate(x, domain, transcript)?;
 
-    // Evaluate common permutation data
-    pk.permutation.evaluate(x, transcript)?;
 
-    // Evaluate the permutations, if any, at omega^i x.
-    let permutations: Vec<permutation::prover::Evaluated<F>> = permutations
-        .into_iter()
-        .map(|permutation| -> Result<_, _> { permutation.evaluate(pk, x, transcript) })
-        .collect::<Result<Vec<_>, _>>()?;
 
-    // Evaluate the lookups, if any, at omega^i x.
-    let lookups: Vec<Vec<lookup::prover::Evaluated<F>>> = lookups
-        .into_iter()
-        .map(|lookups| -> Result<Vec<_>, _> {
-            lookups
-                .into_iter()
-                .map(|p| p.evaluate(pk, x, transcript))
-                .collect::<Result<Vec<_>, _>>()
-        })
-        .collect::<Result<Vec<_>, _>>()?;
 
-    // Evaluate the trashcans, if any, at x.
-    let trashcans: Vec<Vec<trash::prover::Evaluated<F>>> = trashcans
-        .into_iter()
-        .map(|trash| -> Result<Vec<_>, _> {
-            trash
-                .into_iter()
-                .map(|p| p.evaluate(x, transcript))
-                .collect::<Result<Vec<_>, _>>()
-        })
-        .collect::<Result<Vec<_>, _>>()?;
 
-    let queries = compute_queries(
-        pk,
-        nb_committed_instances,
-        &instance_polys,
-        &advice_polys,
-        &permutations,
-        &lookups,
-        &trashcans,
-        &vanishing,
-        x,
-    );
 
-    CS::multi_open(params, &queries, transcript).map_err(|_| Error::ConstraintSystemFailure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// This creates a proof for the provided `circuit` when given the public
@@ -367,27 +367,27 @@ where
         + Hash
         + Ord
         + FromUniformBytes<64>,
-{
-    let mut rng = rng;
-    let trace = compute_trace(
-        params,
-        pk,
-        circuits,
-        #[cfg(feature = "committed-instances")]
-        nb_committed_instances,
-        instances,
-        &mut rng,
-        transcript,
-    )?;
-    finalise_proof(
-        params,
-        pk,
-        #[cfg(feature = "committed-instances")]
-        nb_committed_instances,
-        trace,
-        &mut rng,
-        transcript,
-    )
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(super) fn compute_instances<F, CS, T>(
@@ -407,54 +407,54 @@ where
         + Hash
         + Ord
         + FromUniformBytes<64>,
-{
-    instances
-        .iter()
-        .map(|instance| -> Result<InstanceSingle<F>, Error> {
-            let instance_values = instance
-                .iter()
-                .enumerate()
-                .map(|(i, values)| {
-                    // Committed instances go first.
-                    let is_committed_instance = i < nb_committed_instances;
-                    let mut poly = pk.vk.domain.empty_lagrange();
-                    assert_eq!(poly.len(), pk.vk.domain.n as usize);
-                    if values.len() > (poly.len() - (pk.vk.cs.blinding_factors() + 1)) {
-                        return Err(Error::InstanceTooLarge);
-                    }
-                    if !is_committed_instance {
-                        transcript.common(&F::from_u128(values.len() as u128))?;
-                    }
+{ unreachable!() 
 
-                    for (poly_eval, value) in poly.iter_mut().zip(values.iter()) {
-                        if !is_committed_instance {
-                            transcript.common(value)?;
-                        }
-                        *poly_eval = *value;
-                    }
 
-                    if is_committed_instance {
-                        transcript.common(&CS::commit_lagrange(params, &poly))?;
-                    }
 
-                    Ok(poly)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            let instance_polys: Vec<_> = instance_values
-                .iter()
-                .map(|poly| {
-                    let lagrange_vec = pk.vk.domain.lagrange_from_vec(poly.to_vec());
-                    pk.vk.domain.lagrange_to_coeff(lagrange_vec)
-                })
-                .collect();
 
-            Ok(InstanceSingle {
-                instance_values,
-                instance_polys,
-            })
-        })
-        .collect::<Result<Vec<_>, _>>()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[allow(clippy::type_complexity)]
@@ -478,180 +478,180 @@ where
         + Hash
         + Ord
         + FromUniformBytes<64>,
-{
-    let mut meta = ConstraintSystem::default();
-    #[cfg(feature = "circuit-params")]
-    let config = ConcreteCircuit::configure_with_params(&mut meta, circuits[0].params());
-    #[cfg(not(feature = "circuit-params"))]
-    let config = ConcreteCircuit::configure(&mut meta);
+{ unreachable!() 
 
-    let domain = &pk.vk.domain;
-    // Selector optimizations cannot be applied here; use the ConstraintSystem
-    // from the verification key.
-    let meta = &pk.vk.cs;
 
-    let mut advice = vec![
-        AdviceSingle::<F, LagrangeCoeff> {
-            advice_polys: vec![domain.empty_lagrange(); meta.num_advice_columns],
-        };
-        instances.len()
-    ];
-    let mut challenges = HashMap::<usize, F>::with_capacity(meta.num_challenges);
 
-    let unusable_rows_start = domain.n as usize - (meta.blinding_factors() + 1);
-    for current_phase in pk.vk.cs.phases() {
-        let column_indices = meta
-            .advice_column_phase
-            .iter()
-            .enumerate()
-            .filter_map(|(column_index, phase)| {
-                if current_phase == *phase {
-                    Some(column_index)
-                } else {
-                    None
-                }
-            })
-            .collect::<BTreeSet<_>>();
 
-        for ((circuit, advice), instances) in circuits.iter().zip(advice.iter_mut()).zip(instances)
-        {
-            let mut witness = WitnessCollection {
-                k: domain.k(),
-                current_phase,
-                advice: vec![domain.empty_lagrange_rational(); meta.num_advice_columns],
-                unblinded_advice: HashSet::from_iter(meta.unblinded_advice_columns.clone()),
-                instances,
-                challenges: &challenges,
-                // The prover will not be allowed to assign values to advice
-                // cells that exist within inactive rows, which include some
-                // number of blinding factors and an extra row for use in the
-                // permutation argument.
-                usable_rows: ..unusable_rows_start,
-                _marker: std::marker::PhantomData,
-            };
 
-            // Synthesize the circuit to obtain the witness and other information.
-            ConcreteCircuit::FloorPlanner::synthesize(
-                &mut witness,
-                circuit,
-                config.clone(),
-                meta.constants.clone(),
-            )?;
 
-            let mut advice_values = batch_invert_rational::<F>(
-                witness
-                    .advice
-                    .into_iter()
-                    .enumerate()
-                    .filter_map(|(column_index, advice)| {
-                        if column_indices.contains(&column_index) {
-                            Some(advice)
-                        } else {
-                            None
-                        }
-                    })
-                    .collect(),
-            );
 
-            for (column_index, advice_values) in column_indices.iter().zip(&mut advice_values) {
-                if !witness.unblinded_advice.contains(column_index) {
-                    for cell in &mut advice_values[unusable_rows_start..] {
-                        *cell = F::random(&mut *rng);
-                    }
-                } else {
-                    #[cfg(debug_assertions)]
-                    for cell in &advice_values[unusable_rows_start..] {
-                        assert_eq!(*cell, F::ZERO);
-                    }
-                }
-            }
 
-            let advice_commitments: Vec<_> =
-                advice_values.iter().map(|poly| CS::commit_lagrange(params, poly)).collect();
 
-            for commitment in &advice_commitments {
-                transcript.write(commitment)?;
-            }
-            for (column_index, advice_values) in column_indices.iter().zip(advice_values) {
-                advice.advice_polys[*column_index] = advice_values;
-            }
-        }
 
-        for (index, phase) in meta.challenge_phase.iter().enumerate() {
-            if current_phase == *phase {
-                let existing = challenges.insert(index, transcript.squeeze_challenge());
-                assert!(existing.is_none());
-            }
-        }
-    }
 
-    assert_eq!(challenges.len(), meta.num_challenges);
-    let challenges = (0..meta.num_challenges)
-        .map(|index| challenges.remove(&index).unwrap())
-        .collect::<Vec<_>>();
 
-    Ok((advice, challenges))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(super) fn compute_h_poly<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>>(
     pk: &ProvingKey<F, CS>,
     trace: &ProverTrace<F>,
-) -> Polynomial<F, ExtendedLagrangeCoeff> {
-    let ProverTrace {
-        advice_polys,
-        instance_polys,
-        lookups,
-        trashcans,
-        permutations,
-        challenges,
-        beta,
-        gamma,
-        theta,
-        trash_challenge,
-        y,
-        ..
-    } = &trace;
-    // Calculate the advice and instance cosets
-    let advice_cosets: Vec<Vec<Polynomial<F, ExtendedLagrangeCoeff>>> = advice_polys
-        .iter()
-        .map(|advice_polys| {
-            advice_polys
-                .iter()
-                .map(|poly| pk.vk.get_domain().coeff_to_extended(poly.clone()))
-                .collect()
-        })
-        .collect();
-    let instance_cosets: Vec<Vec<Polynomial<F, ExtendedLagrangeCoeff>>> = instance_polys
-        .iter()
-        .map(|instance_polys| {
-            instance_polys
-                .iter()
-                .map(|poly| pk.vk.get_domain().coeff_to_extended(poly.clone()))
-                .collect()
-        })
-        .collect();
+) -> Polynomial<F, ExtendedLagrangeCoeff> { unreachable!() 
 
-    // Evaluate the h(X) polynomial
-    pk.ev.evaluate_h::<ExtendedLagrangeCoeff>(
-        &pk.vk.domain,
-        &pk.vk.cs,
-        &advice_cosets.iter().map(|a| a.as_slice()).collect::<Vec<_>>(),
-        &instance_cosets.iter().map(|i| i.as_slice()).collect::<Vec<_>>(),
-        &pk.fixed_cosets,
-        challenges,
-        *y,
-        *beta,
-        *gamma,
-        *theta,
-        *trash_challenge,
-        lookups,
-        trashcans,
-        permutations,
-        &pk.l0,
-        &pk.l_last,
-        &pk.l_active_row,
-        &pk.permutation.cosets,
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(super) fn write_evals_to_transcript<F, CS, T>(
@@ -666,53 +666,53 @@ where
     F: WithSmallOrderMulGroup<3> + Hashable<T::Hash>,
     CS: PolynomialCommitmentScheme<F>,
     T: Transcript,
-{
-    let domain = &pk.vk.domain;
-    let meta = &pk.vk.cs;
-    // Compute and hash evals for the polynomials of the committed instances of
-    // each circuit
-    for instance in instance_polys.iter() {
-        // Evaluate polynomials at omega^i x
-        for &(column, at) in meta.instance_queries.iter() {
-            if column.index() < nb_committed_instances {
-                let eval = eval_polynomial(&instance[column.index()], domain.rotate_omega(x, at));
-                transcript.write(&eval)?;
-            }
-        }
-    }
+{ unreachable!() 
 
-    // Compute and hash advice evals for each circuit instance
-    for advice in advice_polys.iter() {
-        // Evaluate polynomials at omega^i x
-        let advice_evals: Vec<_> = meta
-            .advice_queries
-            .iter()
-            .map(|&(column, at)| {
-                eval_polynomial(&advice[column.index()], domain.rotate_omega(x, at))
-            })
-            .collect();
 
-        // Hash each advice column evaluation
-        for eval in advice_evals.iter() {
-            transcript.write(eval)?;
-        }
-    }
 
-    // Compute and hash fixed evals (shared across all circuit instances)
-    let fixed_evals: Vec<_> = meta
-        .fixed_queries
-        .iter()
-        .map(|&(column, at)| {
-            eval_polynomial(&pk.fixed_polys[column.index()], domain.rotate_omega(x, at))
-        })
-        .collect();
 
-    // Hash each fixed column evaluation
-    for eval in fixed_evals.iter() {
-        transcript.write(eval)?;
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -730,50 +730,50 @@ pub(super) fn compute_queries<
     trashcans: &'a [Vec<trash::prover::Evaluated<F>>],
     vanishing: &'a vanishing::prover::Evaluated<F>,
     x: F,
-) -> Vec<ProverQuery<'a, F>> {
-    let domain = pk.vk.get_domain();
-    instance_polys
-        .iter()
-        .zip(advice_polys.iter())
-        .zip(permutations.iter())
-        .zip(lookups.iter())
-        .zip(trashcans.iter())
-        .flat_map(
-            move |((((instance, advice), permutation), lookups), trash)| {
-                iter::empty()
-                    .chain(
-                        pk.vk.cs.instance_queries.iter().filter_map(move |&(column, at)| {
-                            if column.index() < nb_committed_instances {
-                                Some(ProverQuery {
-                                    point: domain.rotate_omega(x, at),
-                                    poly: &instance[column.index()],
-                                })
-                            } else {
-                                None
-                            }
-                        }),
-                    )
-                    .chain(
-                        pk.vk.cs.advice_queries.iter().map(move |&(column, at)| ProverQuery {
-                            point: domain.rotate_omega(x, at),
-                            poly: &advice[column.index()],
-                        }),
-                    )
-                    .chain(permutation.open(pk, x))
-                    .chain(lookups.iter().flat_map(move |p| p.open(pk, x)))
-                    .chain(trash.iter().flat_map(move |p| p.open(x)))
-            },
-        )
-        .chain(
-            pk.vk.cs.fixed_queries.iter().map(move |&(column, at)| ProverQuery {
-                point: domain.rotate_omega(x, at),
-                poly: &pk.fixed_polys[column.index()],
-            }),
-        )
-        .chain(pk.permutation.open(x))
-        // We query the h(X) polynomial at x
-        .chain(vanishing.open(x))
-        .collect::<Vec<_>>()
+) -> Vec<ProverQuery<'a, F>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Clone)]
@@ -803,43 +803,43 @@ impl<F: Field> Assignment<F> for WitnessCollection<'_, F> {
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        // Do nothing; we don't care about regions in this context.
-    }
+    { unreachable!() 
 
-    fn exit_region(&mut self) {
-        // Do nothing; we don't care about regions in this context.
-    }
+}
+
+    fn exit_region(&mut self) { unreachable!() 
+
+}
 
     fn enable_selector<A, AR>(&mut self, _: A, _: &Selector, _: usize) -> Result<(), Error>
     where
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        // We only care about advice columns here
+    { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 
     fn annotate_column<A, AR>(&mut self, _annotation: A, _column: Column<Any>)
     where
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        // Do nothing
-    }
+    { unreachable!() 
 
-    fn query_instance(&self, column: Column<Instance>, row: usize) -> Result<Value<F>, Error> {
-        if !self.usable_rows.contains(&row) {
-            return Err(Error::not_enough_rows_available(self.k));
-        }
+}
 
-        self.instances
-            .get(column.index())
-            .and_then(|column| column.get(row))
-            .map(|v| Value::known(*v))
-            .ok_or(Error::BoundsFailure)
-    }
+    fn query_instance(&self, column: Column<Instance>, row: usize) -> Result<Value<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_advice<V, VR, A, AR>(
         &mut self,
@@ -853,24 +853,24 @@ impl<F: Field> Assignment<F> for WitnessCollection<'_, F> {
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        // Ignore assignment of advice column in different phase than current one.
-        if self.current_phase != column.column_type().phase {
-            return Ok(());
-        }
+    { unreachable!() 
 
-        if !self.usable_rows.contains(&row) {
-            return Err(Error::not_enough_rows_available(self.k));
-        }
 
-        *self
-            .advice
-            .get_mut(column.index())
-            .and_then(|v| v.get_mut(row))
-            .ok_or(Error::BoundsFailure)? = to().into_field().assign()?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_fixed<V, VR, A, AR>(
         &mut self,
@@ -884,26 +884,26 @@ impl<F: Field> Assignment<F> for WitnessCollection<'_, F> {
         VR: Into<Rational<F>>,
         A: FnOnce() -> AR,
         AR: Into<String>,
-    {
-        // We only care about advice columns here
+    { unreachable!() 
 
-        Ok(())
-    }
 
-    fn copy(&mut self, _: Column<Any>, _: usize, _: Column<Any>, _: usize) -> Result<(), Error> {
-        // We only care about advice columns here
 
-        Ok(())
-    }
+}
+
+    fn copy(&mut self, _: Column<Any>, _: usize, _: Column<Any>, _: usize) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     fn fill_from_row(
         &mut self,
         _: Column<Fixed>,
         _: usize,
         _: Value<Rational<F>>,
-    ) -> Result<(), Error> {
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn get_challenge(&self, challenge: Challenge) -> Value<F> { unreachable!() 
 
@@ -917,9 +917,9 @@ impl<F: Field> Assignment<F> for WitnessCollection<'_, F> {
     where
         NR: Into<String>,
         N: FnOnce() -> NR,
-    {
-        // Do nothing; we don't care about namespaces in this context.
-    }
+    { unreachable!() 
+
+}
 
     fn pop_namespace(&mut self, _: Option<String>) { unreachable!() 
 

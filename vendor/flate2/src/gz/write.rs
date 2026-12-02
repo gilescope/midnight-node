@@ -2,10 +2,10 @@ use std::cmp;
 use std::io;
 use std::io::prelude::*;
 
-use super::{GzBuilder, GzHeader, GzHeaderParser};
+use super::{corrupt, GzBuilder, GzHeader, GzHeaderParser};
 use crate::crc::{Crc, CrcWriter};
 use crate::zio;
-use crate::{Compress, Compression, Decompress};
+use crate::{Compress, Compression, Decompress, Status};
 
 /// A gzip streaming encoder
 ///
@@ -37,13 +37,13 @@ pub struct GzEncoder<W: Write> {
     header: Vec<u8>,
 }
 
-pub fn gz_encoder<W: Write>(header: Vec<u8>, w: W, lvl: Compression) -> GzEncoder<W> {
-    GzEncoder {
-        inner: zio::Writer::new(w, Compress::new(lvl, false)),
-        crc: Crc::new(),
-        header,
-        crc_bytes_written: 0,
-    }
+pub fn gz_encoder<W: Write>(header: Vec<u8>, w: W, lvl: Compression) -> GzEncoder<W> { unreachable!() 
+
+
+
+
+
+
 }
 
 impl<W: Write> GzEncoder<W> {
@@ -54,9 +54,9 @@ impl<W: Write> GzEncoder<W> {
     ///
     /// The data written to the returned encoder will be compressed and then
     /// written to the stream `w`.
-    pub fn new(w: W, level: Compression) -> GzEncoder<W> {
-        GzBuilder::new().write(w, level)
-    }
+    pub fn new(w: W, level: Compression) -> GzEncoder<W> { unreachable!() 
+
+}
 
     /// Acquires a reference to the underlying writer.
     pub fn get_ref(&self) -> &W { unreachable!() 
@@ -86,28 +86,28 @@ impl<W: Write> GzEncoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn try_finish(&mut self) -> io::Result<()> {
-        self.write_header()?;
-        self.inner.finish()?;
+    pub fn try_finish(&mut self) -> io::Result<()> { unreachable!() 
 
-        while self.crc_bytes_written < 8 {
-            let (sum, amt) = (self.crc.sum(), self.crc.amount());
-            let buf = [
-                sum as u8,
-                (sum >> 8) as u8,
-                (sum >> 16) as u8,
-                (sum >> 24) as u8,
-                amt as u8,
-                (amt >> 8) as u8,
-                (amt >> 16) as u8,
-                (amt >> 24) as u8,
-            ];
-            let inner = self.inner.get_mut();
-            let n = inner.write(&buf[self.crc_bytes_written..])?;
-            self.crc_bytes_written += n;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Finish encoding this stream, returning the underlying writer once the
     /// encoding is done.
@@ -127,23 +127,23 @@ impl<W: Write> GzEncoder<W> {
 
 }
 
-    fn write_header(&mut self) -> io::Result<()> {
-        while !self.header.is_empty() {
-            let n = self.inner.get_mut().write(&self.header)?;
-            self.header.drain(..n);
-        }
-        Ok(())
-    }
+    fn write_header(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<W: Write> Write for GzEncoder<W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        assert_eq!(self.crc_bytes_written, 0);
-        self.write_header()?;
-        let n = self.inner.write(buf)?;
-        self.crc.update(&buf[..n]);
-        Ok(n)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+}
 
     fn flush(&mut self) -> io::Result<()> { unreachable!() 
 
@@ -159,11 +159,11 @@ impl<R: Read + Write> Read for GzEncoder<R> {
 }
 
 impl<W: Write> Drop for GzEncoder<W> {
-    fn drop(&mut self) {
-        if self.inner.is_present() {
-            let _ = self.try_finish();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 /// A decoder for a single member of a [gzip file].
@@ -214,7 +214,7 @@ pub struct GzDecoder<W: Write> {
     header_parser: GzHeaderParser,
 }
 
-
+const CRC_BYTES_LEN: usize = 8;
 
 impl<W: Write> GzDecoder<W> {
     /// Creates a new decoder which will write uncompressed data to the stream.
@@ -287,7 +287,7 @@ impl<W: Write> GzDecoder<W> {
 
 }
 
-    
+    fn finish_and_check_crc(&mut self) -> io::Result<()> { unreachable!() 
 
 
 
@@ -309,7 +309,7 @@ impl<W: Write> GzDecoder<W> {
 
 
 
-
+}
 }
 
 impl<W: Write> Write for GzDecoder<W> {

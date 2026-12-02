@@ -98,9 +98,9 @@ pub struct LlvmVersion {
 }
 
 impl fmt::Display for LlvmVersion {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}.{}", self.major, self.minor)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl FromStr for LlvmVersion {
@@ -306,41 +306,41 @@ impl From<num::ParseIntError> for LlvmVersionParseError {
 }
 
 impl fmt::Display for LlvmVersionParseError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            LlvmVersionParseError::ParseIntError(e) => {
-                write!(f, "error parsing LLVM version component: {}", e)
-            }
-            LlvmVersionParseError::ComponentMustNotHaveLeadingZeros => {
-                write!(f, "a version component must not have leading zeros")
-            }
-            LlvmVersionParseError::ComponentMustNotHaveSign => {
-                write!(f, "a version component must not have a sign")
-            }
-            LlvmVersionParseError::MinorVersionMustBeZeroAfter4 => write!(
-                f,
-                "LLVM's minor version component must be 0 for versions greater than 4.0"
-            ),
-            LlvmVersionParseError::MinorVersionRequiredBefore4 => write!(
-                f,
-                "LLVM's minor version component is required for versions less than 4.0"
-            ),
-            LlvmVersionParseError::TooManyComponents => write!(f, "too many version components"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl error::Error for LlvmVersionParseError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match self {
-            LlvmVersionParseError::ParseIntError(e) => Some(e),
-            LlvmVersionParseError::ComponentMustNotHaveLeadingZeros
-            | LlvmVersionParseError::ComponentMustNotHaveSign
-            | LlvmVersionParseError::MinorVersionMustBeZeroAfter4
-            | LlvmVersionParseError::MinorVersionRequiredBefore4
-            | LlvmVersionParseError::TooManyComponents => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The error type for this crate.
@@ -368,38 +368,38 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            CouldNotExecuteCommand(ref e) => write!(f, "could not execute command: {}", e),
-            CommandError {
-                ref stdout,
-                ref stderr,
-            } => write!(
-                f,
-                "error from command -- stderr:\n\n{}\n\nstderr:\n\n{}",
-                stderr, stdout,
-            ),
-            Utf8Error(_) => write!(f, "invalid UTF-8 output from `rustc -vV`"),
-            UnexpectedVersionFormat => write!(f, "unexpected `rustc -vV` format"),
-            SemVerError(ref e) => write!(f, "error parsing version: {}", e),
-            UnknownPreReleaseTag(ref i) => write!(f, "unknown pre-release tag: {}", i),
-            LlvmVersionError(ref e) => write!(f, "error parsing LLVM's version: {}", e),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl error::Error for Error {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match *self {
-            CouldNotExecuteCommand(ref e) => Some(e),
-            CommandError { .. } => None,
-            Utf8Error(ref e) => Some(e),
-            UnexpectedVersionFormat => None,
-            SemVerError(ref e) => Some(e),
-            UnknownPreReleaseTag(_) => None,
-            LlvmVersionError(ref e) => Some(e),
-        }
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_from {

@@ -40,36 +40,36 @@ pub struct IntoIter<Fut: Unpin> {
 impl<Fut: Unpin> Iterator for IntoIter<Fut> {
     type Item = Fut;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        // `head_all` can be accessed directly and we don't need to spin on
-        // `Task::next_all` since we have exclusive access to the set.
-        let task = self.inner.head_all.get_mut();
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        if (*task).is_null() {
-            return None;
-        }
 
-        unsafe {
-            // Moving out of the future is safe because it is `Unpin`
-            let future = (*(**task).future.get()).take().unwrap();
 
-            // Mutable access to a previously shared `FuturesUnordered` implies
-            // that the other threads already released the object before the
-            // current thread acquired it, so relaxed ordering can be used and
-            // valid `next_all` checks can be skipped.
-            let next = (**task).next_all.load(Relaxed);
-            *task = next;
-            if !task.is_null() {
-                *(**task).prev_all.get() = ptr::null_mut();
-            }
-            self.len -= 1;
-            Some(future)
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<Fut: Unpin> ExactSizeIterator for IntoIter<Fut> {}
@@ -96,9 +96,9 @@ impl<'a, Fut> Iterator for IterPinMut<'a, Fut> {
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<Fut> ExactSizeIterator for IterPinMut<'_, Fut> {}
@@ -110,9 +110,9 @@ impl<'a, Fut: Unpin> Iterator for IterMut<'a, Fut> {
         self.0.next().map(Pin::get_mut)
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<Fut: Unpin> ExactSizeIterator for IterMut<'_, Fut> {}

@@ -23,8 +23,8 @@ pub(crate) fn matches_req(req: &VersionReq, ver: &Version) -> bool {
     false
 }
 
-pub(crate) fn matches_comparator(cmp: &Comparator, ver: &Version) -> bool {
-    matches_impl(cmp, ver) && (ver.pre.is_empty() || pre_is_compatible(cmp, ver))
+pub(crate) fn matches_comparator(cmp: &Comparator, ver: &Version) -> bool { unreachable!() 
+
 }
 
 fn matches_impl(cmp: &Comparator, ver: &Version) -> bool {

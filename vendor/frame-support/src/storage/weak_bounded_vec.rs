@@ -27,9 +27,9 @@ pub use sp_runtime::WeakBoundedVec;
 impl<T, S> StorageDecodeLength for WeakBoundedVec<T, S> {}
 
 impl<T, S: Get<u32>> StorageTryAppend<T> for WeakBoundedVec<T, S> {
-	fn bound() -> usize {
-		S::get() as usize
-	}
+	fn bound() -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

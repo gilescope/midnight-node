@@ -194,44 +194,44 @@ impl<R: BlockRngCore<Item = u32>> RngCore for BlockRng<R> {
     }
 
     #[inline]
-    fn next_u64(&mut self) -> u64 {
-        let read_u64 = |results: &[u32], index| {
-            let data = &results[index..=index + 1];
-            (u64::from(data[1]) << 32) | u64::from(data[0])
-        };
+    fn next_u64(&mut self) -> u64 { unreachable!() 
 
-        let len = self.results.as_ref().len();
 
-        let index = self.index;
-        if index < len - 1 {
-            self.index += 2;
-            // Read an u64 from the current index
-            read_u64(self.results.as_ref(), index)
-        } else if index >= len {
-            self.generate_and_set(2);
-            read_u64(self.results.as_ref(), 0)
-        } else {
-            let x = u64::from(self.results.as_ref()[len - 1]);
-            self.generate_and_set(1);
-            let y = u64::from(self.results.as_ref()[0]);
-            (y << 32) | x
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn fill_bytes(&mut self, dest: &mut [u8]) {
-        let mut read_len = 0;
-        while read_len < dest.len() {
-            if self.index >= self.results.as_ref().len() {
-                self.generate_and_set(0);
-            }
-            let (consumed_u32, filled_u8) =
-                fill_via_chunks(&self.results.as_mut()[self.index..], &mut dest[read_len..]);
+    fn fill_bytes(&mut self, dest: &mut [u8]) { unreachable!() 
 
-            self.index += consumed_u32;
-            read_len += filled_u8;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: BlockRngCore + SeedableRng> SeedableRng for BlockRng<R> {

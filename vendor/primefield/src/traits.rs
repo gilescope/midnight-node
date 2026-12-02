@@ -16,15 +16,15 @@ pub trait PrimeFieldExt: FieldExt + ff::PrimeField {
     const REPR_ENDIANNESS: ByteOrder = ByteOrder::BigEndian;
 
     /// Encode `self` using a big endian representation.
-    fn to_be_repr(&self) -> Self::Repr {
-        let mut repr = self.to_repr();
+    fn to_be_repr(&self) -> Self::Repr { unreachable!() 
 
-        if Self::REPR_ENDIANNESS == ByteOrder::LittleEndian {
-            repr.as_mut().reverse();
-        }
 
-        repr
-    }
+
+
+
+
+
+}
 
     /// Encode `self` using a little endian representation.
     fn to_le_repr(&self) -> Self::Repr {

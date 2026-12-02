@@ -99,26 +99,26 @@ where
     pub fn begin(
         conn: impl Into<MaybePoolConnection<'c, DB>>,
         statement: Option<Cow<'static, str>>,
-    ) -> BoxFuture<'c, Result<Self, Error>> {
-        let mut conn = conn.into();
+    ) -> BoxFuture<'c, Result<Self, Error>> { unreachable!() 
 
-        Box::pin(async move {
-            DB::TransactionManager::begin(&mut conn, statement).await?;
 
-            Ok(Self {
-                connection: conn,
-                open: true,
-            })
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Commits this transaction or savepoint.
-    pub async fn commit(mut self) -> Result<(), Error> {
-        DB::TransactionManager::commit(&mut self.connection).await?;
-        self.open = false;
+    pub async fn commit(mut self) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+}
 
     /// Aborts this transaction or savepoint.
     pub async fn rollback(mut self) -> Result<(), Error> { unreachable!() 
@@ -226,9 +226,9 @@ where
     DB: Database,
 {
     #[inline]
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.connection
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 // Implement `AsMut<DB::Connection>` so `Transaction` can be given to a
@@ -261,42 +261,42 @@ impl<'c, DB> Drop for Transaction<'c, DB>
 where
     DB: Database,
 {
-    fn drop(&mut self) {
-        if self.open {
-            // starts a rollback operation
+    fn drop(&mut self) { unreachable!() 
 
-            // what this does depends on the database but generally this means we queue a rollback
-            // operation that will happen on the next asynchronous invocation of the underlying
-            // connection (including if the connection is returned to a pool)
 
-            DB::TransactionManager::start_rollback(&mut self.connection);
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
-pub fn begin_ansi_transaction_sql(depth: usize) -> Cow<'static, str> {
-    if depth == 0 {
-        Cow::Borrowed("BEGIN")
-    } else {
-        Cow::Owned(format!("SAVEPOINT _sqlx_savepoint_{depth}"))
-    }
+pub fn begin_ansi_transaction_sql(depth: usize) -> Cow<'static, str> { unreachable!() 
+
+
+
+
+
 }
 
-pub fn commit_ansi_transaction_sql(depth: usize) -> Cow<'static, str> {
-    if depth == 1 {
-        Cow::Borrowed("COMMIT")
-    } else {
-        Cow::Owned(format!("RELEASE SAVEPOINT _sqlx_savepoint_{}", depth - 1))
-    }
+pub fn commit_ansi_transaction_sql(depth: usize) -> Cow<'static, str> { unreachable!() 
+
+
+
+
+
 }
 
-pub fn rollback_ansi_transaction_sql(depth: usize) -> Cow<'static, str> {
-    if depth == 1 {
-        Cow::Borrowed("ROLLBACK")
-    } else {
-        Cow::Owned(format!(
-            "ROLLBACK TO SAVEPOINT _sqlx_savepoint_{}",
-            depth - 1
-        ))
-    }
+pub fn rollback_ansi_transaction_sql(depth: usize) -> Cow<'static, str> { unreachable!() 
+
+
+
+
+
+
+
+
 }

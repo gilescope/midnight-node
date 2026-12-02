@@ -177,7 +177,6 @@ optional = true
 
 [dependencies.transient-crypto]
 version = "3.0.0"
-features = ["cli"]
 package = "midnight-transient-crypto"
 
 [dependencies.transient-crypto-old]

@@ -165,9 +165,9 @@ pub trait WriteColor: io::Write {
     /// that can perform certain optimizations when the underlying writer
     /// doesn't rely on synchronous APIs. For example, ANSI escape sequences
     /// can be passed through to the end user's device as is.
-    fn is_synchronous(&self) -> bool {
-        false
-    }
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 
     /// Set the current hyperlink of the writer.
     ///
@@ -184,60 +184,60 @@ pub trait WriteColor: io::Write {
     /// This defaults to doing nothing.
     ///
     /// [OSC8]: https://github.com/Alhadis/OSC8-Adoption/
-    fn set_hyperlink(&mut self, _link: &HyperlinkSpec) -> io::Result<()> {
-        Ok(())
-    }
+    fn set_hyperlink(&mut self, _link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Returns true if and only if the underlying writer supports hyperlinks.
     ///
     /// This can be used to avoid generating hyperlink URIs unnecessarily.
     ///
     /// This defaults to `false`.
-    fn supports_hyperlinks(&self) -> bool {
-        false
-    }
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized + WriteColor> WriteColor for &'a mut T {
-    fn supports_color(&self) -> bool {
-        (&**self).supports_color()
-    }
-    fn supports_hyperlinks(&self) -> bool {
-        (&**self).supports_hyperlinks()
-    }
-    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
-        (&mut **self).set_color(spec)
-    }
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        (&mut **self).set_hyperlink(link)
-    }
-    fn reset(&mut self) -> io::Result<()> {
-        (&mut **self).reset()
-    }
-    fn is_synchronous(&self) -> bool {
-        (&**self).is_synchronous()
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
+
+}
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+}
+    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> { unreachable!() 
+
+}
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+}
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+}
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + WriteColor> WriteColor for Box<T> {
-    fn supports_color(&self) -> bool {
-        (&**self).supports_color()
-    }
-    fn supports_hyperlinks(&self) -> bool {
-        (&**self).supports_hyperlinks()
-    }
-    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
-        (&mut **self).set_color(spec)
-    }
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        (&mut **self).set_hyperlink(link)
-    }
-    fn reset(&mut self) -> io::Result<()> {
-        (&mut **self).reset()
-    }
-    fn is_synchronous(&self) -> bool {
-        (&**self).is_synchronous()
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
+
+}
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+}
+    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> { unreachable!() 
+
+}
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+}
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+}
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// ColorChoice represents the color preferences of an end user.
@@ -266,25 +266,25 @@ pub enum ColorChoice {
 
 /// The default is `Auto`.
 impl Default for ColorChoice {
-    fn default() -> ColorChoice {
-        ColorChoice::Auto
-    }
+    fn default() -> ColorChoice { unreachable!() 
+
+}
 }
 
 impl FromStr for ColorChoice {
     type Err = ColorChoiceParseError;
 
-    fn from_str(s: &str) -> Result<ColorChoice, ColorChoiceParseError> {
-        match s.to_lowercase().as_str() {
-            "always" => Ok(ColorChoice::Always),
-            "always-ansi" => Ok(ColorChoice::AlwaysAnsi),
-            "never" => Ok(ColorChoice::Never),
-            "auto" => Ok(ColorChoice::Auto),
-            unknown => Err(ColorChoiceParseError {
-                unknown_choice: unknown.to_string(),
-            }),
-        }
-    }
+    fn from_str(s: &str) -> Result<ColorChoice, ColorChoiceParseError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ColorChoice {
@@ -368,14 +368,14 @@ pub struct ColorChoiceParseError {
 impl std::error::Error for ColorChoiceParseError {}
 
 impl fmt::Display for ColorChoiceParseError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "unrecognized color choice '{}': valid choices are: \
-             always, always-ansi, never, auto",
-            self.unknown_choice,
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// `std::io` implements `Stdout` and `Stderr` (and their `Lock` variants) as
@@ -623,11 +623,11 @@ impl BufferedStandardStream {
     ///
     /// The specific color/style settings can be configured when writing via
     /// the `WriteColor` trait.
-    pub fn stdout(choice: ColorChoice) -> BufferedStandardStream {
-        let wtr =
-            WriterInner::create(StandardStreamType::StdoutBuffered, choice);
-        BufferedStandardStream { wtr: LossyStandardStream::new(wtr) }
-    }
+    pub fn stdout(choice: ColorChoice) -> BufferedStandardStream { unreachable!() 
+
+
+
+}
 
     /// Create a new `BufferedStandardStream` with the given color preferences
     /// that writes to standard error via a buffered writer.
@@ -637,11 +637,11 @@ impl BufferedStandardStream {
     ///
     /// The specific color/style settings can be configured when writing via
     /// the `WriteColor` trait.
-    pub fn stderr(choice: ColorChoice) -> BufferedStandardStream {
-        let wtr =
-            WriterInner::create(StandardStreamType::StderrBuffered, choice);
-        BufferedStandardStream { wtr: LossyStandardStream::new(wtr) }
-    }
+    pub fn stderr(choice: ColorChoice) -> BufferedStandardStream { unreachable!() 
+
+
+
+}
 }
 
 impl WriterInner<IoStandardStream> {
@@ -703,21 +703,21 @@ impl io::Write for StandardStream {
     }
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        self.wtr.flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl WriteColor for StandardStream {
     #[inline]
-    fn supports_color(&self) -> bool {
-        self.wtr.supports_color()
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn supports_hyperlinks(&self) -> bool {
-        self.wtr.supports_hyperlinks()
-    }
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
@@ -725,19 +725,19 @@ impl WriteColor for StandardStream {
     }
 
     #[inline]
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        self.wtr.set_hyperlink(link)
-    }
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self) -> io::Result<()> {
-        self.wtr.reset()
-    }
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_synchronous(&self) -> bool {
-        self.wtr.is_synchronous()
-    }
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> io::Write for StandardStreamLock<'a> {
@@ -754,14 +754,14 @@ impl<'a> io::Write for StandardStreamLock<'a> {
 
 impl<'a> WriteColor for StandardStreamLock<'a> {
     #[inline]
-    fn supports_color(&self) -> bool {
-        self.wtr.supports_color()
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn supports_hyperlinks(&self) -> bool {
-        self.wtr.supports_hyperlinks()
-    }
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
@@ -769,9 +769,9 @@ impl<'a> WriteColor for StandardStreamLock<'a> {
     }
 
     #[inline]
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        self.wtr.set_hyperlink(link)
-    }
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
     fn reset(&mut self) -> io::Result<()> {
@@ -779,59 +779,59 @@ impl<'a> WriteColor for StandardStreamLock<'a> {
     }
 
     #[inline]
-    fn is_synchronous(&self) -> bool {
-        self.wtr.is_synchronous()
-    }
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl io::Write for BufferedStandardStream {
     #[inline]
-    fn write(&mut self, b: &[u8]) -> io::Result<usize> {
-        self.wtr.write(b)
-    }
+    fn write(&mut self, b: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        self.wtr.flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl WriteColor for BufferedStandardStream {
     #[inline]
-    fn supports_color(&self) -> bool {
-        self.wtr.supports_color()
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn supports_hyperlinks(&self) -> bool {
-        self.wtr.supports_hyperlinks()
-    }
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
-        if self.is_synchronous() {
-            self.wtr.flush()?;
-        }
-        self.wtr.set_color(spec)
-    }
+    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        if self.is_synchronous() {
-            self.wtr.flush()?;
-        }
-        self.wtr.set_hyperlink(link)
-    }
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn reset(&mut self) -> io::Result<()> {
-        self.wtr.reset()
-    }
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_synchronous(&self) -> bool {
-        self.wtr.is_synchronous()
-    }
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<W: io::Write> io::Write for WriterInner<W> {
@@ -857,23 +857,23 @@ impl<W: io::Write> io::Write for WriterInner<W> {
 }
 
 impl<W: io::Write> WriteColor for WriterInner<W> {
-    fn supports_color(&self) -> bool {
-        match *self {
-            WriterInner::NoColor(_) => false,
-            WriterInner::Ansi(_) => true,
-            #[cfg(windows)]
-            WriterInner::Windows { .. } => true,
-        }
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
 
-    fn supports_hyperlinks(&self) -> bool {
-        match *self {
-            WriterInner::NoColor(_) => false,
-            WriterInner::Ansi(_) => true,
-            #[cfg(windows)]
-            WriterInner::Windows { .. } => false,
-        }
-    }
+
+
+
+
+
+}
+
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
         match *self {
@@ -888,36 +888,36 @@ impl<W: io::Write> WriteColor for WriterInner<W> {
         }
     }
 
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        match *self {
-            WriterInner::NoColor(ref mut wtr) => wtr.set_hyperlink(link),
-            WriterInner::Ansi(ref mut wtr) => wtr.set_hyperlink(link),
-            #[cfg(windows)]
-            WriterInner::Windows { .. } => Ok(()),
-        }
-    }
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
 
-    fn reset(&mut self) -> io::Result<()> {
-        match *self {
-            WriterInner::NoColor(ref mut wtr) => wtr.reset(),
-            WriterInner::Ansi(ref mut wtr) => wtr.reset(),
-            #[cfg(windows)]
-            WriterInner::Windows { ref mut wtr, ref mut console } => {
-                wtr.flush()?;
-                console.lock().unwrap().reset()?;
-                Ok(())
-            }
-        }
-    }
 
-    fn is_synchronous(&self) -> bool {
-        match *self {
-            WriterInner::NoColor(_) => false,
-            WriterInner::Ansi(_) => false,
-            #[cfg(windows)]
-            WriterInner::Windows { .. } => true,
-        }
-    }
+
+
+
+
+}
+
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, W: io::Write> io::Write for WriterInnerLock<'a, W> {
@@ -943,25 +943,25 @@ impl<'a, W: io::Write> io::Write for WriterInnerLock<'a, W> {
 }
 
 impl<'a, W: io::Write> WriteColor for WriterInnerLock<'a, W> {
-    fn supports_color(&self) -> bool {
-        match *self {
-            WriterInnerLock::Unreachable(_) => unreachable!(),
-            WriterInnerLock::NoColor(_) => false,
-            WriterInnerLock::Ansi(_) => true,
-            #[cfg(windows)]
-            WriterInnerLock::Windows { .. } => true,
-        }
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
 
-    fn supports_hyperlinks(&self) -> bool {
-        match *self {
-            WriterInnerLock::Unreachable(_) => unreachable!(),
-            WriterInnerLock::NoColor(_) => false,
-            WriterInnerLock::Ansi(_) => true,
-            #[cfg(windows)]
-            WriterInnerLock::Windows { .. } => false,
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
         match *self {
@@ -976,15 +976,15 @@ impl<'a, W: io::Write> WriteColor for WriterInnerLock<'a, W> {
         }
     }
 
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        match *self {
-            WriterInnerLock::Unreachable(_) => unreachable!(),
-            WriterInnerLock::NoColor(ref mut wtr) => wtr.set_hyperlink(link),
-            WriterInnerLock::Ansi(ref mut wtr) => wtr.set_hyperlink(link),
-            #[cfg(windows)]
-            WriterInnerLock::Windows { .. } => Ok(()),
-        }
-    }
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn reset(&mut self) -> io::Result<()> {
         match *self {
@@ -1000,15 +1000,15 @@ impl<'a, W: io::Write> WriteColor for WriterInnerLock<'a, W> {
         }
     }
 
-    fn is_synchronous(&self) -> bool {
-        match *self {
-            WriterInnerLock::Unreachable(_) => unreachable!(),
-            WriterInnerLock::NoColor(_) => false,
-            WriterInnerLock::Ansi(_) => false,
-            #[cfg(windows)]
-            WriterInnerLock::Windows { .. } => true,
-        }
-    }
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Writes colored buffers to stdout or stderr.
@@ -1090,9 +1090,9 @@ impl BufferWriter {
     ///
     /// The specific color/style settings can be configured when writing to
     /// the buffers themselves.
-    pub fn stdout(choice: ColorChoice) -> BufferWriter {
-        BufferWriter::create(StandardStreamType::Stdout, choice)
-    }
+    pub fn stdout(choice: ColorChoice) -> BufferWriter { unreachable!() 
+
+}
 
     /// Create a new `BufferWriter` that writes to stderr with the given
     /// color preferences.
@@ -1102,17 +1102,17 @@ impl BufferWriter {
     ///
     /// The specific color/style settings can be configured when writing to
     /// the buffers themselves.
-    pub fn stderr(choice: ColorChoice) -> BufferWriter {
-        BufferWriter::create(StandardStreamType::Stderr, choice)
-    }
+    pub fn stderr(choice: ColorChoice) -> BufferWriter { unreachable!() 
+
+}
 
     /// If set, the separator given is printed between buffers. By default, no
     /// separator is printed.
     ///
     /// The default value is `None`.
-    pub fn separator(&mut self, sep: Option<Vec<u8>>) {
-        self.separator = sep;
-    }
+    pub fn separator(&mut self, sep: Option<Vec<u8>>) { unreachable!() 
+
+}
 
     /// Creates a new `Buffer` with the current color preferences.
     ///
@@ -1137,35 +1137,35 @@ impl BufferWriter {
     /// It is safe to call this from multiple threads simultaneously. In
     /// particular, all buffers are written atomically. No interleaving will
     /// occur.
-    pub fn print(&self, buf: &Buffer) -> io::Result<()> {
-        if buf.is_empty() {
-            return Ok(());
-        }
-        let mut stream = self.stream.wrap(self.stream.get_ref().lock());
-        if let Some(ref sep) = self.separator {
-            if self.printed.load(Ordering::Relaxed) {
-                stream.write_all(sep)?;
-                stream.write_all(b"\n")?;
-            }
-        }
-        match buf.0 {
-            BufferInner::NoColor(ref b) => stream.write_all(&b.0)?,
-            BufferInner::Ansi(ref b) => stream.write_all(&b.0)?,
-            #[cfg(windows)]
-            BufferInner::Windows(ref b) => {
-                // We guarantee by construction that we have a console here.
-                // Namely, a BufferWriter is the only way to produce a Buffer.
-                let console_mutex = self
-                    .console
-                    .as_ref()
-                    .expect("got Windows buffer but have no Console");
-                let mut console = console_mutex.lock().unwrap();
-                b.print(&mut *console, &mut stream)?;
-            }
-        }
-        self.printed.store(true, Ordering::Relaxed);
-        Ok(())
-    }
+    pub fn print(&self, buf: &Buffer) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Write colored text to memory.
@@ -1229,14 +1229,14 @@ impl Buffer {
     }
 
     /// Create a buffer that drops all color information.
-    pub fn no_color() -> Buffer {
-        Buffer(BufferInner::NoColor(NoColor(vec![])))
-    }
+    pub fn no_color() -> Buffer { unreachable!() 
+
+}
 
     /// Create a buffer that uses ANSI escape sequences.
-    pub fn ansi() -> Buffer {
-        Buffer(BufferInner::Ansi(Ansi(vec![])))
-    }
+    pub fn ansi() -> Buffer { unreachable!() 
+
+}
 
     /// Create a buffer that can be written to a Windows console.
     #[cfg(windows)]
@@ -1245,141 +1245,141 @@ impl Buffer {
     }
 
     /// Returns true if and only if this buffer is empty.
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the length of this buffer in bytes.
-    pub fn len(&self) -> usize {
-        match self.0 {
-            BufferInner::NoColor(ref b) => b.0.len(),
-            BufferInner::Ansi(ref b) => b.0.len(),
-            #[cfg(windows)]
-            BufferInner::Windows(ref b) => b.buf.len(),
-        }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Clears this buffer.
-    pub fn clear(&mut self) {
-        match self.0 {
-            BufferInner::NoColor(ref mut b) => b.0.clear(),
-            BufferInner::Ansi(ref mut b) => b.0.clear(),
-            #[cfg(windows)]
-            BufferInner::Windows(ref mut b) => b.clear(),
-        }
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Consume this buffer and return the underlying raw data.
     ///
     /// On Windows, this unrecoverably drops all color information associated
     /// with the buffer.
-    pub fn into_inner(self) -> Vec<u8> {
-        match self.0 {
-            BufferInner::NoColor(b) => b.0,
-            BufferInner::Ansi(b) => b.0,
-            #[cfg(windows)]
-            BufferInner::Windows(b) => b.buf,
-        }
-    }
+    pub fn into_inner(self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the underlying data of the buffer.
-    pub fn as_slice(&self) -> &[u8] {
-        match self.0 {
-            BufferInner::NoColor(ref b) => &b.0,
-            BufferInner::Ansi(ref b) => &b.0,
-            #[cfg(windows)]
-            BufferInner::Windows(ref b) => &b.buf,
-        }
-    }
+    pub fn as_slice(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the underlying data of the buffer as a mutable slice.
-    pub fn as_mut_slice(&mut self) -> &mut [u8] {
-        match self.0 {
-            BufferInner::NoColor(ref mut b) => &mut b.0,
-            BufferInner::Ansi(ref mut b) => &mut b.0,
-            #[cfg(windows)]
-            BufferInner::Windows(ref mut b) => &mut b.buf,
-        }
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [u8] { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl io::Write for Buffer {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        match self.0 {
-            BufferInner::NoColor(ref mut w) => w.write(buf),
-            BufferInner::Ansi(ref mut w) => w.write(buf),
-            #[cfg(windows)]
-            BufferInner::Windows(ref mut w) => w.write(buf),
-        }
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        match self.0 {
-            BufferInner::NoColor(ref mut w) => w.flush(),
-            BufferInner::Ansi(ref mut w) => w.flush(),
-            #[cfg(windows)]
-            BufferInner::Windows(ref mut w) => w.flush(),
-        }
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl WriteColor for Buffer {
     #[inline]
-    fn supports_color(&self) -> bool {
-        match self.0 {
-            BufferInner::NoColor(_) => false,
-            BufferInner::Ansi(_) => true,
-            #[cfg(windows)]
-            BufferInner::Windows(_) => true,
-        }
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn supports_hyperlinks(&self) -> bool {
-        match self.0 {
-            BufferInner::NoColor(_) => false,
-            BufferInner::Ansi(_) => true,
-            #[cfg(windows)]
-            BufferInner::Windows(_) => false,
-        }
-    }
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
-        match self.0 {
-            BufferInner::NoColor(ref mut w) => w.set_color(spec),
-            BufferInner::Ansi(ref mut w) => w.set_color(spec),
-            #[cfg(windows)]
-            BufferInner::Windows(ref mut w) => w.set_color(spec),
-        }
-    }
+    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        match self.0 {
-            BufferInner::NoColor(ref mut w) => w.set_hyperlink(link),
-            BufferInner::Ansi(ref mut w) => w.set_hyperlink(link),
-            #[cfg(windows)]
-            BufferInner::Windows(ref mut w) => w.set_hyperlink(link),
-        }
-    }
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn reset(&mut self) -> io::Result<()> {
-        match self.0 {
-            BufferInner::NoColor(ref mut w) => w.reset(),
-            BufferInner::Ansi(ref mut w) => w.reset(),
-            #[cfg(windows)]
-            BufferInner::Windows(ref mut w) => w.reset(),
-        }
-    }
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_synchronous(&self) -> bool {
-        false
-    }
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Satisfies `WriteColor` but ignores all color options.
@@ -1389,24 +1389,24 @@ pub struct NoColor<W>(W);
 impl<W: Write> NoColor<W> {
     /// Create a new writer that satisfies `WriteColor` but drops all color
     /// information.
-    pub fn new(wtr: W) -> NoColor<W> {
-        NoColor(wtr)
-    }
+    pub fn new(wtr: W) -> NoColor<W> { unreachable!() 
+
+}
 
     /// Consume this `NoColor` value and return the inner writer.
-    pub fn into_inner(self) -> W {
-        self.0
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 
     /// Return a reference to the inner writer.
-    pub fn get_ref(&self) -> &W {
-        &self.0
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Return a mutable reference to the inner writer.
-    pub fn get_mut(&mut self) -> &mut W {
-        &mut self.0
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 }
 
 impl<W: io::Write> io::Write for NoColor<W> {
@@ -1423,14 +1423,14 @@ impl<W: io::Write> io::Write for NoColor<W> {
 
 impl<W: io::Write> WriteColor for NoColor<W> {
     #[inline]
-    fn supports_color(&self) -> bool {
-        false
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn supports_hyperlinks(&self) -> bool {
-        false
-    }
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn set_color(&mut self, _: &ColorSpec) -> io::Result<()> {
@@ -1438,9 +1438,9 @@ impl<W: io::Write> WriteColor for NoColor<W> {
     }
 
     #[inline]
-    fn set_hyperlink(&mut self, _: &HyperlinkSpec) -> io::Result<()> {
-        Ok(())
-    }
+    fn set_hyperlink(&mut self, _: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
     fn reset(&mut self) -> io::Result<()> {
@@ -1448,9 +1448,9 @@ impl<W: io::Write> WriteColor for NoColor<W> {
     }
 
     #[inline]
-    fn is_synchronous(&self) -> bool {
-        false
-    }
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Satisfies `WriteColor` using standard ANSI escape sequences.
@@ -1460,24 +1460,24 @@ pub struct Ansi<W>(W);
 impl<W: Write> Ansi<W> {
     /// Create a new writer that satisfies `WriteColor` using standard ANSI
     /// escape sequences.
-    pub fn new(wtr: W) -> Ansi<W> {
-        Ansi(wtr)
-    }
+    pub fn new(wtr: W) -> Ansi<W> { unreachable!() 
+
+}
 
     /// Consume this `Ansi` value and return the inner writer.
-    pub fn into_inner(self) -> W {
-        self.0
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 
     /// Return a reference to the inner writer.
-    pub fn get_ref(&self) -> &W {
-        &self.0
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Return a mutable reference to the inner writer.
-    pub fn get_mut(&mut self) -> &mut W {
-        &mut self.0
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 }
 
 impl<W: io::Write> io::Write for Ansi<W> {
@@ -1505,14 +1505,14 @@ impl<W: io::Write> io::Write for Ansi<W> {
 
 impl<W: io::Write> WriteColor for Ansi<W> {
     #[inline]
-    fn supports_color(&self) -> bool {
-        true
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn supports_hyperlinks(&self) -> bool {
-        true
-    }
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
@@ -1544,13 +1544,13 @@ impl<W: io::Write> WriteColor for Ansi<W> {
     }
 
     #[inline]
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        self.write_str("\x1B]8;;")?;
-        if let Some(uri) = link.uri() {
-            self.write_all(uri)?;
-        }
-        self.write_str("\x1B\\")
-    }
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn reset(&mut self) -> io::Result<()> {
@@ -1558,9 +1558,9 @@ impl<W: io::Write> WriteColor for Ansi<W> {
     }
 
     #[inline]
-    fn is_synchronous(&self) -> bool {
-        false
-    }
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<W: io::Write> Ansi<W> {
@@ -1679,25 +1679,25 @@ impl<W: io::Write> Ansi<W> {
 }
 
 impl WriteColor for io::Sink {
-    fn supports_color(&self) -> bool {
-        false
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
 
-    fn supports_hyperlinks(&self) -> bool {
-        false
-    }
+}
 
-    fn set_color(&mut self, _: &ColorSpec) -> io::Result<()> {
-        Ok(())
-    }
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
 
-    fn set_hyperlink(&mut self, _: &HyperlinkSpec) -> io::Result<()> {
-        Ok(())
-    }
+}
 
-    fn reset(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn set_color(&mut self, _: &ColorSpec) -> io::Result<()> { unreachable!() 
+
+}
+
+    fn set_hyperlink(&mut self, _: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+}
+
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 /// An in-memory buffer that provides Windows console coloring.
@@ -1858,9 +1858,9 @@ impl ColorSpec {
     }
 
     /// Get the foreground color.
-    pub fn fg(&self) -> Option<&Color> {
-        self.fg_color.as_ref()
-    }
+    pub fn fg(&self) -> Option<&Color> { unreachable!() 
+
+}
 
     /// Set the foreground color.
     pub fn set_fg(&mut self, color: Option<Color>) -> &mut ColorSpec {
@@ -1869,22 +1869,22 @@ impl ColorSpec {
     }
 
     /// Get the background color.
-    pub fn bg(&self) -> Option<&Color> {
-        self.bg_color.as_ref()
-    }
+    pub fn bg(&self) -> Option<&Color> { unreachable!() 
+
+}
 
     /// Set the background color.
-    pub fn set_bg(&mut self, color: Option<Color>) -> &mut ColorSpec {
-        self.bg_color = color;
-        self
-    }
+    pub fn set_bg(&mut self, color: Option<Color>) -> &mut ColorSpec { unreachable!() 
+
+
+}
 
     /// Get whether this is bold or not.
     ///
     /// Note that the bold setting has no effect in a Windows console.
-    pub fn bold(&self) -> bool {
-        self.bold
-    }
+    pub fn bold(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whether the text is bolded or not.
     ///
@@ -1897,62 +1897,62 @@ impl ColorSpec {
     /// Get whether this is dimmed or not.
     ///
     /// Note that the dimmed setting has no effect in a Windows console.
-    pub fn dimmed(&self) -> bool {
-        self.dimmed
-    }
+    pub fn dimmed(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whether the text is dimmed or not.
     ///
     /// Note that the dimmed setting has no effect in a Windows console.
-    pub fn set_dimmed(&mut self, yes: bool) -> &mut ColorSpec {
-        self.dimmed = yes;
-        self
-    }
+    pub fn set_dimmed(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
+
+
+}
 
     /// Get whether this is italic or not.
     ///
     /// Note that the italic setting has no effect in a Windows console.
-    pub fn italic(&self) -> bool {
-        self.italic
-    }
+    pub fn italic(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whether the text is italicized or not.
     ///
     /// Note that the italic setting has no effect in a Windows console.
-    pub fn set_italic(&mut self, yes: bool) -> &mut ColorSpec {
-        self.italic = yes;
-        self
-    }
+    pub fn set_italic(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
+
+
+}
 
     /// Get whether this is underline or not.
     ///
     /// Note that the underline setting has no effect in a Windows console.
-    pub fn underline(&self) -> bool {
-        self.underline
-    }
+    pub fn underline(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whether the text is underlined or not.
     ///
     /// Note that the underline setting has no effect in a Windows console.
-    pub fn set_underline(&mut self, yes: bool) -> &mut ColorSpec {
-        self.underline = yes;
-        self
-    }
+    pub fn set_underline(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
+
+
+}
 
     /// Get whether this is strikethrough or not.
     ///
     /// Note that the strikethrough setting has no effect in a Windows console.
-    pub fn strikethrough(&self) -> bool {
-        self.strikethrough
-    }
+    pub fn strikethrough(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whether the text is strikethrough or not.
     ///
     /// Note that the strikethrough setting has no effect in a Windows console.
-    pub fn set_strikethrough(&mut self, yes: bool) -> &mut ColorSpec {
-        self.strikethrough = yes;
-        self
-    }
+    pub fn set_strikethrough(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
+
+
+}
 
     /// Get whether reset is enabled or not.
     ///
@@ -1961,9 +1961,9 @@ impl ColorSpec {
     /// settings are applied.
     ///
     /// Note that the reset setting has no effect in a Windows console.
-    pub fn reset(&self) -> bool {
-        self.reset
-    }
+    pub fn reset(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whether to reset the terminal whenever color settings are applied.
     ///
@@ -1976,10 +1976,10 @@ impl ColorSpec {
     /// when using ANSI for colors.
     ///
     /// Note that the reset setting has no effect in a Windows console.
-    pub fn set_reset(&mut self, yes: bool) -> &mut ColorSpec {
-        self.reset = yes;
-        self
-    }
+    pub fn set_reset(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
+
+
+}
 
     /// Get whether this is intense or not.
     ///
@@ -1989,9 +1989,9 @@ impl ColorSpec {
     ///
     /// On Windows systems, this will output the ANSI escape sequence
     /// that will print a brighter version of the color specified.
-    pub fn intense(&self) -> bool {
-        self.intense
-    }
+    pub fn intense(&self) -> bool { unreachable!() 
+
+}
 
     /// Set whether the text is intense or not.
     ///
@@ -2007,28 +2007,28 @@ impl ColorSpec {
     }
 
     /// Returns true if this color specification has no colors or styles.
-    pub fn is_none(&self) -> bool {
-        self.fg_color.is_none()
-            && self.bg_color.is_none()
-            && !self.bold
-            && !self.underline
-            && !self.dimmed
-            && !self.italic
-            && !self.intense
-            && !self.strikethrough
-    }
+    pub fn is_none(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Clears this color specification so that it has no color/style settings.
-    pub fn clear(&mut self) {
-        self.fg_color = None;
-        self.bg_color = None;
-        self.bold = false;
-        self.underline = false;
-        self.intense = false;
-        self.dimmed = false;
-        self.italic = false;
-        self.strikethrough = false;
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Writes this color spec to the given Windows console.
     #[cfg(windows)]
@@ -2126,64 +2126,64 @@ impl Color {
     }
 
     /// Parses a numeric color string, either ANSI or RGB.
-    fn from_str_numeric(s: &str) -> Result<Color, ParseColorError> {
-        // The "ansi256" format is a single number (decimal or hex)
-        // corresponding to one of 256 colors.
-        //
-        // The "rgb" format is a triple of numbers (decimal or hex) delimited
-        // by a comma corresponding to one of 256^3 colors.
+    fn from_str_numeric(s: &str) -> Result<Color, ParseColorError> { unreachable!() 
 
-        fn parse_number(s: &str) -> Option<u8> {
-            use std::u8;
 
-            if s.starts_with("0x") {
-                u8::from_str_radix(&s[2..], 16).ok()
-            } else {
-                u8::from_str_radix(s, 10).ok()
-            }
-        }
 
-        let codes: Vec<&str> = s.split(',').collect();
-        if codes.len() == 1 {
-            if let Some(n) = parse_number(&codes[0]) {
-                Ok(Color::Ansi256(n))
-            } else {
-                if s.chars().all(|c| c.is_digit(16)) {
-                    Err(ParseColorError {
-                        kind: ParseColorErrorKind::InvalidAnsi256,
-                        given: s.to_string(),
-                    })
-                } else {
-                    Err(ParseColorError {
-                        kind: ParseColorErrorKind::InvalidName,
-                        given: s.to_string(),
-                    })
-                }
-            }
-        } else if codes.len() == 3 {
-            let mut v = vec![];
-            for code in codes {
-                let n = parse_number(code).ok_or_else(|| ParseColorError {
-                    kind: ParseColorErrorKind::InvalidRgb,
-                    given: s.to_string(),
-                })?;
-                v.push(n);
-            }
-            Ok(Color::Rgb(v[0], v[1], v[2]))
-        } else {
-            Err(if s.contains(",") {
-                ParseColorError {
-                    kind: ParseColorErrorKind::InvalidRgb,
-                    given: s.to_string(),
-                }
-            } else {
-                ParseColorError {
-                    kind: ParseColorErrorKind::InvalidName,
-                    given: s.to_string(),
-                }
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error from parsing an invalid color specification.
@@ -2202,66 +2202,66 @@ enum ParseColorErrorKind {
 
 impl ParseColorError {
     /// Return the string that couldn't be parsed as a valid color.
-    pub fn invalid(&self) -> &str {
-        &self.given
-    }
+    pub fn invalid(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl error::Error for ParseColorError {
-    fn description(&self) -> &str {
-        use self::ParseColorErrorKind::*;
-        match self.kind {
-            InvalidName => "unrecognized color name",
-            InvalidAnsi256 => "invalid ansi256 color number",
-            InvalidRgb => "invalid RGB color triple",
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for ParseColorError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use self::ParseColorErrorKind::*;
-        match self.kind {
-            InvalidName => write!(
-                f,
-                "unrecognized color name '{}'. Choose from: \
-                 black, blue, green, red, cyan, magenta, yellow, \
-                 white",
-                self.given
-            ),
-            InvalidAnsi256 => write!(
-                f,
-                "unrecognized ansi256 color number, \
-                 should be '[0-255]' (or a hex number), but is '{}'",
-                self.given
-            ),
-            InvalidRgb => write!(
-                f,
-                "unrecognized RGB color triple, \
-                 should be '[0-255],[0-255],[0-255]' (or a hex \
-                 triple), but is '{}'",
-                self.given
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for Color {
     type Err = ParseColorError;
 
-    fn from_str(s: &str) -> Result<Color, ParseColorError> {
-        match &*s.to_lowercase() {
-            "black" => Ok(Color::Black),
-            "blue" => Ok(Color::Blue),
-            "green" => Ok(Color::Green),
-            "red" => Ok(Color::Red),
-            "cyan" => Ok(Color::Cyan),
-            "magenta" => Ok(Color::Magenta),
-            "yellow" => Ok(Color::Yellow),
-            "white" => Ok(Color::White),
-            _ => Color::from_str_numeric(s),
-        }
-    }
+    fn from_str(s: &str) -> Result<Color, ParseColorError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A hyperlink specification.
@@ -2272,19 +2272,19 @@ pub struct HyperlinkSpec<'a> {
 
 impl<'a> HyperlinkSpec<'a> {
     /// Creates a new hyperlink specification.
-    pub fn open(uri: &'a [u8]) -> HyperlinkSpec<'a> {
-        HyperlinkSpec { uri: Some(uri) }
-    }
+    pub fn open(uri: &'a [u8]) -> HyperlinkSpec<'a> { unreachable!() 
+
+}
 
     /// Creates a hyperlink specification representing no hyperlink.
-    pub fn close() -> HyperlinkSpec<'a> {
-        HyperlinkSpec { uri: None }
-    }
+    pub fn close() -> HyperlinkSpec<'a> { unreachable!() 
+
+}
 
     /// Returns the URI of the hyperlink if one is attached to this spec.
-    pub fn uri(&self) -> Option<&'a [u8]> {
-        self.uri
-    }
+    pub fn uri(&self) -> Option<&'a [u8]> { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -2323,24 +2323,24 @@ impl<W: io::Write> LossyStandardStream<W> {
 }
 
 impl<W: WriteColor> WriteColor for LossyStandardStream<W> {
-    fn supports_color(&self) -> bool {
-        self.wtr.supports_color()
-    }
-    fn supports_hyperlinks(&self) -> bool {
-        self.wtr.supports_hyperlinks()
-    }
+    fn supports_color(&self) -> bool { unreachable!() 
+
+}
+    fn supports_hyperlinks(&self) -> bool { unreachable!() 
+
+}
     fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
         self.wtr.set_color(spec)
     }
-    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> {
-        self.wtr.set_hyperlink(link)
-    }
+    fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
+
+}
     fn reset(&mut self) -> io::Result<()> {
         self.wtr.reset()
     }
-    fn is_synchronous(&self) -> bool {
-        self.wtr.is_synchronous()
-    }
+    fn is_synchronous(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<W: io::Write> io::Write for LossyStandardStream<W> {

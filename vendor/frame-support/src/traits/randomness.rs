@@ -48,7 +48,7 @@ pub trait Randomness<Output, BlockNumber> {
 	/// made afterwards), then ensure no further commitments may be made and repeatedly
 	/// call this on later blocks until the block number returned is later than the latest
 	/// commitment.
-	fn random_seed() -> (Output, BlockNumber) {
-		Self::random(&[][..])
-	}
+	fn random_seed() -> (Output, BlockNumber) { unreachable!() 
+
+}
 }

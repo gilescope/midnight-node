@@ -64,9 +64,9 @@ impl<'a> IntoUrlSealed for &'a String {
 }
 
 impl IntoUrlSealed for String {
-    fn into_url(self) -> crate::Result<Url> {
-        (&*self).into_url()
-    }
+    fn into_url(self) -> crate::Result<Url> { unreachable!() 
+
+}
 
     fn as_str(&self) -> &str { unreachable!() 
 

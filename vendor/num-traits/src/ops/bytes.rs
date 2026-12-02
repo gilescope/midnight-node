@@ -81,13 +81,13 @@ pub trait ToBytes {
     /// let bytes = ToBytes::to_ne_bytes(&0x12345678u32);
     /// assert_eq!(bytes, expected)
     /// ```
-    fn to_ne_bytes(&self) -> Self::Bytes {
-        #[cfg(target_endian = "big")]
-        let bytes = self.to_be_bytes();
-        #[cfg(target_endian = "little")]
-        let bytes = self.to_le_bytes();
-        bytes
-    }
+    fn to_ne_bytes(&self) -> Self::Bytes { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub trait FromBytes: Sized {
@@ -139,13 +139,13 @@ pub trait FromBytes: Sized {
     /// let value: u32 = FromBytes::from_ne_bytes(&bytes);
     /// assert_eq!(value, 0x12345678)
     /// ```
-    fn from_ne_bytes(bytes: &Self::Bytes) -> Self {
-        #[cfg(target_endian = "big")]
-        let this = Self::from_be_bytes(bytes);
-        #[cfg(target_endian = "little")]
-        let this = Self::from_le_bytes(bytes);
-        this
-    }
+    fn from_ne_bytes(bytes: &Self::Bytes) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 macro_rules! float_to_from_bytes_impl {

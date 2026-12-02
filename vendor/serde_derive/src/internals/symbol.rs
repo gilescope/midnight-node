@@ -41,15 +41,15 @@ pub const VARIANT_IDENTIFIER: Symbol = Symbol("variant_identifier");
 pub const WITH: Symbol = Symbol("with");
 
 impl PartialEq<Symbol> for Ident {
-    fn eq(&self, word: &Symbol) -> bool {
-        self == word.0
-    }
+    fn eq(&self, word: &Symbol) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Symbol> for &Ident {
-    fn eq(&self, word: &Symbol) -> bool {
-        *self == word.0
-    }
+    fn eq(&self, word: &Symbol) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Symbol> for Path {
