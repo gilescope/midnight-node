@@ -241,9 +241,6 @@ default-features = true
 path = "../sp-version"
 default-features = true
 
-[dependencies.static_init]
-version = "1.0.4"
-
 [dependencies.tempfile]
 version = "3.8.1"
 

@@ -337,7 +337,6 @@ impl_for_tuples_attr! {
 	}
 }
 
-#[cfg_attr(doc, aquamarine::aquamarine)]
 /// The pallet hooks trait. This is merely an umbrella trait for:
 ///
 /// - [`OnInitialize`]

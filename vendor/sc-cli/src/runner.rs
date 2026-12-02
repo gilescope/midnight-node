@@ -20,7 +20,7 @@ use crate::{error::Error as CliError, Result, Signals, SubstrateCli};
 use chrono::prelude::*;
 use futures::{future::FutureExt, Future};
 use log::info;
-use sc_service::{Configuration, Error as ServiceError, TaskManager};
+use sc_service::{Configuration, Error as ServiceError, TaskManager, TempBasePathGuard};
 use sc_utils::metrics::{TOKIO_THREADS_ALIVE, TOKIO_THREADS_TOTAL};
 use std::{marker::PhantomData, time::Duration};
 
@@ -84,6 +84,8 @@ impl<C: SubstrateCli> Runner<C> {
 		F: Future<Output = std::result::Result<TaskManager, E>>,
 		E: std::error::Error + Send + Sync + 'static + From<ServiceError>,
 	{
+		// Declared first, so it drops last: after the runtime shutdown below.
+		let _tmp = TempBasePathGuard;
 		self.print_node_infos();
 
 		let mut task_manager = self.tokio_runtime.block_on(initialize(self.config))?;
@@ -139,6 +141,7 @@ impl<C: SubstrateCli> Runner<C> {
 	where
 		E: std::error::Error + Send + Sync + 'static + From<ServiceError>,
 	{
+		let _tmp = TempBasePathGuard;
 		runner(self.config)
 	}
 
@@ -152,11 +155,14 @@ impl<C: SubstrateCli> Runner<C> {
 		F: Future<Output = std::result::Result<(), E>>,
 		E: std::error::Error + Send + Sync + 'static + From<ServiceError> + From<CliError>,
 	{
+		let _tmp = TempBasePathGuard;
 		let (future, task_manager) = runner(self.config)?;
 		self.tokio_runtime.block_on(self.signals.run_until_signal(future.fuse()))?;
 		// Drop the task manager before dropping the rest, to ensure that all futures were informed
 		// about the shut down.
 		drop(task_manager);
+		// The runtime goes before `_tmp`, so no task still holds the temporary base directory.
+		drop(self.tokio_runtime);
 		Ok(())
 	}
 

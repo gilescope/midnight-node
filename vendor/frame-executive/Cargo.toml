@@ -62,9 +62,6 @@ with-tracing = ["sp-tracing/with-tracing"]
 name = "frame_executive"
 path = "src/lib.rs"
 
-[dependencies.aquamarine]
-version = "0.5.0"
-
 [dependencies.codec]
 version = "3.7.5"
 features = ["derive"]

@@ -44,6 +44,7 @@ use std::{
 	net::SocketAddr,
 	num::NonZeroU32,
 	path::{Path, PathBuf},
+	sync::{Mutex, PoisonError},
 };
 use tempfile::TempDir;
 
@@ -241,8 +242,20 @@ impl Configuration {
 	}
 }
 
-#[static_init::dynamic(drop, lazy)]
-static mut BASE_PATH_TEMP: Option<TempDir> = None;
+/// The process-wide `--tmp`/`--dev` base directory, so every [`BasePath::new_temp_dir`] call
+/// returns the same path (Landlock's writable list relies on it). Removed when a
+/// [`TempBasePathGuard`] drops.
+static BASE_PATH_TEMP: Mutex<Option<TempDir>> = Mutex::new(None);
+
+/// Deletes the temporary base directory on drop. Hold it until the node has fully shut down,
+/// database included: `static_init` used to do this at process exit.
+pub struct TempBasePathGuard;
+
+impl Drop for TempBasePathGuard {
+	fn drop(&mut self) {
+		drop(BASE_PATH_TEMP.lock().unwrap_or_else(PoisonError::into_inner).take());
+	}
+}
 
 /// The base path that is used for everything that needs to be written on disk to run a node.
 #[derive(Clone, Debug)]
@@ -258,7 +271,7 @@ impl BasePath {
 	/// exits. Every call to this function will return the same path for the lifetime of the
 	/// program.
 	pub fn new_temp_dir() -> io::Result<BasePath> {
-		let mut temp = BASE_PATH_TEMP.write();
+		let mut temp = BASE_PATH_TEMP.lock().unwrap_or_else(PoisonError::into_inner);
 
 		match &*temp {
 			Some(p) => Ok(Self::new(p.path())),

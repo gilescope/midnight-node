@@ -78,9 +78,6 @@ version = "0.13"
 version = "0.13"
 features = ["tests"]
 
-[dependencies.halo2derive]
-version = "0.2.0"
-
 [dependencies.hex]
 version = "0.4.3"
 features = ["serde"]
