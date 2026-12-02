@@ -312,13 +312,6 @@ fn maybe_compact_and_compress_wasm(
 			compact_blob_path.as_ref().and_then(|p| try_compress_blob(blob_paths, p));
 		(compact_blob_path, compact_compressed_blob_path)
 	} else {
-		// We at least want to lower the `sign-ext` code to `mvp`.
-		wasm_opt::OptimizationOptions::new_opt_level_0()
-			.add_pass(wasm_opt::Pass::SignextLowering)
-			.debug_info(true)
-			.run(bloaty_blob_binary.bloaty_path(), bloaty_blob_binary.bloaty_path())
-			.expect("Failed to lower sign-ext in WASM binary.");
-
 		(None, None)
 	};
 
@@ -1057,13 +1050,13 @@ fn build_bloaty_blob(
 fn compact_wasm(blob_paths: &BlobPaths, bloaty_binary: &WasmBinaryBloaty) -> Option<WasmBinary> {
 	let wasm_compact_path = blob_paths.compact();
 	let start = std::time::Instant::now();
-	wasm_opt::OptimizationOptions::new_opt_level_0()
-		.mvp_features_only()
-		.debug_info(true)
-		.add_pass(wasm_opt::Pass::StripDwarf)
-		.add_pass(wasm_opt::Pass::SignextLowering)
-		.run(bloaty_binary.bloaty_path(), &wasm_compact_path)
-		.expect("Failed to compact generated WASM binary.");
+	// No sign-ext lowering: `wasm32v1-none` (required by `prerequisites`) is WASM1 only, its
+	// prebuilt `core`/`alloc` included.
+	let bloaty = fs::read(bloaty_binary.bloaty_path()).expect("Failed to read WASM binary");
+	let compact = crate::strip::strip_debug_sections(&bloaty).unwrap_or_else(|e| {
+		panic!("Failed to strip DWARF from {}: {e}", bloaty_binary.bloaty_path().display())
+	});
+	fs::write(&wasm_compact_path, compact).expect("Failed to write compact WASM binary");
 
 	println!(
 		"{} {}",

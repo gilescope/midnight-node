@@ -134,6 +134,3 @@ version = "0.9"
 [dependencies.walkdir]
 version = "2.5.0"
 
-[dependencies.wasm-opt]
-version = "0.116"
-

@@ -267,12 +267,13 @@ fn check_wasm_toolchain_installed(
 		}
 	}
 
-	if cargo_command.supports_wasm32v1_none_target() &&
-		!cargo_command.is_wasm32v1_none_target_installed()
-	{
-		build_helper::warning!("You are building WASM runtime using `wasm32-unknown-unknown` target, although Rust >= 1.84 supports `wasm32v1-none` target!");
-		build_helper::warning!("You can install it with `rustup target add wasm32v1-none --toolchain {toolchain}` if you're using `rustup`.");
-		build_helper::warning!("After installing `wasm32v1-none` target, you must rebuild WASM runtime from scratch, use `cargo clean` before building.");
+	// `wasm32-unknown-unknown` ships a prebuilt std with post-MVP opcodes (sign-ext), which
+	// only binaryen could lower; this builder no longer links binaryen.
+	if !cargo_command.is_wasm32v1_none_target_available() {
+		return Err(colorize_error_message(&format!(
+			"Cannot compile the WASM runtime: the `wasm32v1-none` target (Rust >= 1.84) is required.\n\
+			 Install it with `rustup target add wasm32v1-none --toolchain {toolchain}` if you're using `rustup`."
+		)));
 	}
 
 	Ok(CargoCommandVersioned::new(cargo_command, version))

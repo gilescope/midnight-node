@@ -125,6 +125,7 @@ mod builder;
 #[cfg(feature = "metadata-hash")]
 mod metadata_hash;
 mod prerequisites;
+mod strip;
 mod version;
 mod wasm_project;
 
