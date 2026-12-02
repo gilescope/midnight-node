@@ -39,7 +39,7 @@ path = "src/lib.rs"
 bench = false
 
 [dependencies.base64]
-version = "0.13.1"
+version = "0.22"
 
 [dependencies.blake2b]
 version = "0.1.0"
