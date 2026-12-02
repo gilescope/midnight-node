@@ -101,14 +101,14 @@ pub fn varint_encode_u128<W: Writer>(
 
 }
 
-pub fn varint_encode_usize<W: Writer>(
-    writer: &mut W,
-    endian: Endianness,
-    val: usize,
-) -> Result<(), EncodeError> { unreachable!() 
 
 
-}
+
+
+
+
+
+
 
 #[test]
 fn test_encode_u16() {

@@ -14,18 +14,18 @@ use core::{
 /// Individual parameter name/value pair.
 pub type Pair<'a> = (Ident<'a>, Value<'a>);
 
-/// Delimiter character between name/value pairs.
-pub(crate) const PAIR_DELIMITER: char = '=';
 
-/// Delimiter character between parameters.
-pub(crate) const PARAMS_DELIMITER: char = ',';
+
+
+
+
 
 /// Maximum number of supported parameters.
 const MAX_LENGTH: usize = 127;
 
-/// Error message used with `expect` for when internal invariants are violated
-/// (i.e. the contents of a [`ParamsString`] should always be valid)
-const INVARIANT_VIOLATED_MSG: &str = "PHC params invariant violated";
+
+
+
 
 /// Algorithm parameter string.
 ///

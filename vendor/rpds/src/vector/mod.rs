@@ -177,10 +177,10 @@ where
 
 }
 
-    #[inline]
-    fn is_singleton(&self) -> bool { unreachable!() 
+    
 
-}
+
+
 
     fn used(&self) -> usize {
         match self {
@@ -421,11 +421,7 @@ where
         }
     }
 
-    /// Compresses a root.  A root is compressed if, whenever there is a branch, it has more than
-    /// one child.
-    ///
-    /// The trie must always have a compressed root.
-    fn compress_root(root: &mut Node<T, P>) -> Option<SharedPointer<Node<T, P>, P>> { unreachable!() 
+    
 
 
 
@@ -433,7 +429,11 @@ where
 
 
 
-}
+
+
+
+
+
 
     #[must_use]
     pub fn drop_last(&self) -> Option<Vector<T, P>> { unreachable!() 

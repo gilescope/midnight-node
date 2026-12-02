@@ -1,5 +1,5 @@
-use crate::common::{Encoding, Format};
-use crate::read::{Error, Reader, Result};
+use crate::common::Encoding;
+use crate::read::{Reader, Result};
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct ListsHeader {

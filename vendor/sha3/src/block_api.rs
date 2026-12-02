@@ -293,7 +293,6 @@ impl<Rate> digest::zeroize::ZeroizeOnDrop for Sha3ReaderCore<Rate> where
 {
 }
 
-pub(crate) fn xor_block(state: &mut State1600, block: &[u8]) { unreachable!() 
 
 
 
@@ -308,4 +307,5 @@ pub(crate) fn xor_block(state: &mut State1600, block: &[u8]) { unreachable!()
 
 
 
-}
+
+

@@ -45,28 +45,28 @@ pub enum Error {
 
 const NONCE_LEN: usize = 12;
 const PK_LEN: usize = 32;
-const AES_KEY_LEN: usize = 32;
-
-fn aes_encrypt(key: &[u8; AES_KEY_LEN], nonce: &[u8], plaintext: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
-
-
-
-
-}
-
-fn aes_decrypt(key: &[u8; AES_KEY_LEN], nonce: &[u8], ciphertext: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
-
-
-
-}
-
-fn kdf(shared_secret: &[u8]) -> [u8; AES_KEY_LEN] { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Encrypt `plaintext` with the given public x25519 public key. Decryption can be performed with
 /// the matching secret key.

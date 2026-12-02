@@ -165,19 +165,6 @@ mod query;
 mod reference;
 mod relative;
 
-/// Replaces the host in-place and returns the range of the new host, if authority is not empty.
-///
-/// If the IRI has no authority, returns `None` without doing nothing. Note
-/// that an empty host is distinguished from the absence of an authority.
-///
-/// If the new host is invalid (i.e., [`validate::validate_host`][`crate::validate::host`]
-/// returns `Err(_)`), also returns `None` without doing anything.
-#[cfg(feature = "alloc")]
-fn replace_domain_impl<S: crate::spec::Spec>(
-    iri_ref: &mut alloc::string::String,
-    new_host: &str,
-    replace_only_reg_name: bool,
-) -> Result<Option<core::ops::Range<usize>>, alloc::collections::TryReserveError> { unreachable!() 
 
 
 
@@ -209,4 +196,17 @@ fn replace_domain_impl<S: crate::spec::Spec>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

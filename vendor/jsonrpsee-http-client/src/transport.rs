@@ -8,16 +8,16 @@
 
 use base64::Engine;
 use hyper::body::Bytes;
-use hyper::http::{HeaderMap, HeaderValue};
+use hyper::http::HeaderMap;
 use hyper_util::client::legacy::connect::HttpConnector;
 use hyper_util::client::legacy::Client;
 use hyper_util::rt::TokioExecutor;
 use jsonrpsee_core::tracing::client::{rx_log_from_bytes, tx_log_from_str};
 use jsonrpsee_core::BoxError;
-use jsonrpsee_core::{
-	http_helpers::{self, HttpError},
-	TEN_MB_SIZE_BYTES,
-};
+use jsonrpsee_core::
+http_helpers::HttpError
+
+;
 use std::future::Future;
 use std::pin::Pin;
 use std::task::{Context, Poll};
@@ -31,7 +31,7 @@ use crate::{HttpBody, HttpRequest, HttpResponse};
 #[cfg(feature = "tls")]
 use crate::{CertificateStore, CustomCertStore};
 
-const CONTENT_TYPE_JSON: &str = "application/json";
+
 
 /// Wrapper over HTTP transport and connector.
 #[derive(Debug)]
@@ -319,7 +319,7 @@ where
 	B::Data: Send,
 	B::Error: Into<BoxError>,
 {
-	async fn inner_send(&self, body: String) -> Result<HttpResponse<B>, Error> { unreachable!() 
+	
 
 
 
@@ -337,7 +337,7 @@ where
 
 
 
-}
+
 
 	/// Send serialized message and wait until all bytes from the HTTP message body have been read.
 	pub(crate) async fn send_and_read_body(&self, body: String) -> Result<Vec<u8>, Error> { unreachable!() 

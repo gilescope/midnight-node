@@ -6,7 +6,7 @@ use crate::{
     AffinePoint, ArraySize, Field, LookupTable, MulBackend, PrimeCurveParams, Radix16Decomposition,
     Radix16Digits, point_arithmetic::PointArithmetic,
 };
-use core::{array, borrow::Borrow, iter::Sum, iter::zip};
+use core::{borrow::Borrow, iter::Sum};
 use elliptic_curve::{
     BatchNormalize, CurveGroup, Error, Generate, PublicKey, Result, Scalar,
     array::{sizes::U5, typenum::Unsigned},
@@ -34,15 +34,15 @@ use alloc::vec::Vec;
 #[cfg(feature = "serde")]
 use serdect::serde::{Deserialize, Serialize, de, ser};
 
-/// Default w-NAF window size to use.
-// TODO(tarcieri): per-curve customization?
-type DefaultWnafWindowSize = U5;
 
-/// `WnafBase` generic around an elliptic curve `C` using default window size for this curve.
-pub(crate) type WnafBase<C> = wnaf::WnafBase<ProjectivePoint<C>, DefaultWnafWindowSize>;
 
-/// `WnafScalar` generic around an elliptic curve `C` using default window size for this curve.
-pub(crate) type WnafScalar<C> = wnaf::WnafScalar<Scalar<C>, DefaultWnafWindowSize>;
+
+
+
+
+
+
+
 
 /// Point on a Weierstrass curve in projective coordinates.
 #[derive(Clone, Copy, Debug)]
@@ -77,13 +77,13 @@ where
 
 }
 
-    pub(super) fn to_affine_internal(self, zinv: C::FieldElement) -> AffinePoint<C> { unreachable!() 
+    
 
 
 
 
 
-}
+
 
     /// Returns `-self`.
     #[must_use]
@@ -104,14 +104,14 @@ where
 
 }
 
-    /// Returns `self + other`.
-    #[inline]
-    #[must_use]
-    fn add_mixed(&self, other: &AffinePoint<C>) -> Self { unreachable!() 
+    
 
 
 
-}
+
+
+
+
 
     /// Returns `self - other`.
     #[inline]
@@ -120,12 +120,12 @@ where
 
 }
 
-    /// Returns `self - other`.
-    #[inline]
-    #[must_use]
-    fn sub_mixed(&self, other: &AffinePoint<C>) -> Self { unreachable!() 
+    
 
-}
+
+
+
+
 
     /// Returns `[k] self`.
     #[inline]
@@ -448,15 +448,6 @@ where
 }
 }
 
-/// Generic implementation of batch normalization.
-fn batch_normalize_generic<C>(
-    points: &[ProjectivePoint<C>],
-    zs: &mut [C::FieldElement],
-    scratch: &mut [C::FieldElement],
-    out: &mut [AffinePoint<C>],
-) where
-    C: PrimeCurveParams,
-{ unreachable!() 
 
 
 
@@ -475,7 +466,16 @@ fn batch_normalize_generic<C>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 impl<C> LinearCombination<[(Self, Scalar<C>)]> for ProjectivePoint<C>
 where

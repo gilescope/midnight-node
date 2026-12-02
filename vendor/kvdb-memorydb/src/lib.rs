@@ -6,7 +6,7 @@
 // option. This file may not be copied, modified, or distributed
 // except according to those terms.
 
-use kvdb::{DBKeyValue, DBOp, DBTransaction, DBValue, KeyValueDB};
+use kvdb::{DBKeyValue, DBTransaction, DBValue, KeyValueDB};
 use parking_lot::RwLock;
 use std::{
 	collections::{BTreeMap, HashMap},
@@ -32,9 +32,9 @@ pub fn create(num_cols: u32) -> InMemory { unreachable!()
 
 }
 
-fn invalid_column(col: u32) -> io::Error { unreachable!() 
 
-}
+
+
 
 impl KeyValueDB for InMemory {
 	fn get(&self, col: u32, key: &[u8]) -> io::Result<Option<DBValue>> { unreachable!() 

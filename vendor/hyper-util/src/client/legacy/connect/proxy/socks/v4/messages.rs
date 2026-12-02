@@ -1,6 +1,6 @@
 use super::super::{ParsingError, SerializeError};
 
-use bytes::{Buf, BufMut, BytesMut};
+use bytes::{BufMut, BytesMut};
 use std::net::SocketAddrV4;
 
 /// +-----+-----+----+----+----+----+----+----+-------------+------+------------+------+
@@ -38,7 +38,7 @@ pub enum Status {
 }
 
 impl Request<'_> {
-    pub fn write_to_buf<B: BufMut>(&self, mut buf: B) -> Result<usize, SerializeError> { unreachable!() 
+    
 
 
 
@@ -77,7 +77,7 @@ impl Request<'_> {
 
 
 
-}
+
 }
 
 impl TryFrom<&mut BytesMut> for Response {

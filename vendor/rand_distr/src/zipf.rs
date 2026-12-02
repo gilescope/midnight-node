@@ -206,9 +206,7 @@ where F: Float, Standard: Distribution<F> {
 
 }
 
-    /// Inverse cumulative density function
-    #[inline]
-    fn inv_cdf(&self, p: F) -> F { unreachable!() 
+    
 
 
 
@@ -218,7 +216,9 @@ where F: Float, Standard: Distribution<F> {
 
 
 
-}
+
+
+
 }
 
 impl<F> Distribution<F> for Zipf<F>

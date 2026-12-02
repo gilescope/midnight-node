@@ -18,7 +18,7 @@ use core::ops::Range;
 use smallvec::{smallvec, SmallVec};
 
 use super::level::Level;
-use super::BidiClass::{self, *};
+use super::BidiClass::{self};
 
 /// A maximal substring of characters with the same embedding level.
 ///

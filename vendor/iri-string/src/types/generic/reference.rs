@@ -736,18 +736,7 @@ impl<S: Spec> RiReferenceString<S> {
 
 }
 
-    /// Replaces the host in-place and returns the new host, if authority is not empty.
-    ///
-    /// If the IRI has no authority, returns `None` without doing nothing. Note
-    /// that an empty host is distinguished from the absence of an authority.
-    ///
-    /// If the new host is invalid (i.e., [`validate::validate_host`][`crate::validate::host`]
-    /// returns `Err(_)`), also returns `None` without doing anything.
-    fn try_replace_host_impl(
-        &mut self,
-        new_host: &'_ str,
-        replace_only_reg_name: bool,
-    ) -> Result<Option<&str>, TryReserveError> { unreachable!() 
+    
 
 
 
@@ -763,7 +752,18 @@ impl<S: Spec> RiReferenceString<S> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Replaces the host in-place and returns the new host, if authority is not empty.
     ///

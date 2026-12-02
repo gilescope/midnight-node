@@ -131,15 +131,7 @@ impl<A: ArrayLike> ArrayVec<A> {
 
 }
 
-    pub fn clear(&mut self) { unreachable!() 
-
-
-
-
-
-}
-
-    pub fn try_push(&mut self, value: A::Item) -> Result<(), CapacityFull> { unreachable!() 
+    
 
 
 
@@ -147,11 +139,7 @@ impl<A: ArrayLike> ArrayVec<A> {
 
 
 
-
-
-}
-
-    pub fn try_insert(&mut self, index: usize, element: A::Item) -> Result<(), CapacityFull> { unreachable!() 
+    
 
 
 
@@ -163,12 +151,24 @@ impl<A: ArrayLike> ArrayVec<A> {
 
 
 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
     pub fn pop(&mut self) -> Option<A::Item> { unreachable!() 
 
@@ -180,23 +180,23 @@ impl<A: ArrayLike> ArrayVec<A> {
 
 }
 
-    pub fn swap_remove(&mut self, index: usize) -> A::Item { unreachable!() 
+    
 
 
 
-}
+
 }
 
 #[cfg(feature = "read")]
 impl<T> ArrayVec<Vec<T>> {
-    pub fn into_vec(mut self) -> Vec<T> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl<A: ArrayLike> Drop for ArrayVec<A> {

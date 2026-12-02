@@ -23,11 +23,11 @@ use stable_deref_trait::{CloneStableDeref, StableDeref};
 
 use crate::{abort, ArcBorrow, HeaderSlice, OffsetArc, UniqueArc};
 
-/// A soft limit on the amount of references that may be made to an `Arc`.
-///
-/// Going above this limit will abort your program (although not
-/// necessarily) at _exactly_ `MAX_REFCOUNT + 1` references.
-const MAX_REFCOUNT: usize = (isize::MAX) as usize;
+
+
+
+
+
 
 /// The object allocated by an `Arc<T>`
 #[repr(C)]
@@ -40,23 +40,23 @@ unsafe impl<T: ?Sized + Sync + Send> Send for ArcInner<T> {}
 unsafe impl<T: ?Sized + Sync + Send> Sync for ArcInner<T> {}
 
 impl<T: ?Sized> ArcInner<T> {
-    /// Compute the offset of the `data` field within `ArcInner<T>`.
-    ///
-    /// # Safety
-    ///
-    /// - The pointer must be created from `Arc::into_raw` or similar functions
-    /// - The pointee must be initialized (`&*value` must not be UB).
-    ///   That happens automatically if the pointer comes from `Arc` and type was not changed.
-    ///   This is **not** the case, for example, when `Arc` was uninitialized `MaybeUninit<T>`
-    ///   and the pointer was cast to `*const T`.
-    unsafe fn offset_of_data(value: *const T) -> usize { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An atomically reference counted shared pointer
@@ -423,9 +423,7 @@ impl<T: ?Sized> Arc<T> {
 }
 
 impl<H, T> Arc<HeaderSlice<H, [T]>> {
-    pub(super) fn allocate_for_header_and_slice(
-        len: usize,
-    ) -> NonNull<ArcInner<HeaderSlice<H, [T]>>> { unreachable!() 
+    
 
 
 
@@ -447,7 +445,9 @@ impl<H, T> Arc<HeaderSlice<H, [T]>> {
 
 
 
-}
+
+
+
 }
 
 impl<T> Arc<MaybeUninit<T>> {
@@ -689,7 +689,7 @@ impl<T: ?Sized> Arc<T> {
 
 }
 
-    fn drop_inner(&mut self) { unreachable!() 
+    
 
 
 
@@ -724,7 +724,7 @@ impl<T: ?Sized> Arc<T> {
 
 
 
-}
+
 }
 
 #[cfg(not(feature = "unstable_dropck_eyepatch"))]
@@ -902,13 +902,13 @@ unsafe impl<T, U: ?Sized> unsize::CoerciblePtr<U> for Arc<T> {
 }
 }
 
-#[track_caller]
-fn must_be_unique<T: ?Sized>(arc: &mut Arc<T>) -> &mut UniqueArc<T> { unreachable!() 
 
 
 
 
-}
+
+
+
 
 #[cfg(test)]
 mod tests {

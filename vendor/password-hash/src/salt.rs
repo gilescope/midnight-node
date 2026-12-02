@@ -7,9 +7,9 @@ use crate::errors::InvalidValue;
 #[cfg(feature = "rand_core")]
 use rand_core::CryptoRngCore;
 
-/// Error message used with `expect` for when internal invariants are violated
-/// (i.e. the contents of a [`Salt`] should always be valid)
-const INVARIANT_VIOLATED_MSG: &str = "salt string invariant violated";
+
+
+
 
 /// Salt string.
 ///

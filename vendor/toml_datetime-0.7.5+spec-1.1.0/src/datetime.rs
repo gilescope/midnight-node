@@ -178,8 +178,7 @@ pub enum Offset {
 }
 
 impl Datetime {
-    #[cfg(feature = "serde")]
-    fn type_name(&self) -> &'static str { unreachable!() 
+    
 
 
 
@@ -191,21 +190,22 @@ impl Datetime {
 
 
 
-}
+
+
 }
 
 impl Date {
-    #[cfg(feature = "serde")]
-    fn type_name() -> &'static str { unreachable!() 
+    
 
-}
+
+
 }
 
 impl Time {
-    #[cfg(feature = "serde")]
-    fn type_name() -> &'static str { unreachable!() 
+    
 
-}
+
+
 }
 
 impl From<Date> for Datetime {

@@ -366,8 +366,8 @@ impl_mul_assign!(Fq);
 const NUM_BITS: u32 = 255;
 // Size in bytes.
 const SIZE: usize = 32;
-/// The number of bits we should "shave" from a randomly sampled reputation.
-const REPR_SHAVE_BITS: usize = 256 - Fq::NUM_BITS as usize;
+
+
 
 impl Field for Fq {
     fn random(mut rng: impl RngCore) -> Self { unreachable!() 

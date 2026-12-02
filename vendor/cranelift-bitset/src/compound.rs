@@ -180,14 +180,14 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
         (word, bit)
     }
 
-    /// The opposite of `word_and_bit`: convert the pair of an index into
-    /// `self.elems` and associated bit index into a set element.
-    #[inline]
-    fn elem(word: usize, bit: u8) -> usize { unreachable!() 
+    
 
 
 
-}
+
+
+
+
 
     /// Is `i` contained in this bitset?
     ///
@@ -347,8 +347,7 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
 
 }
 
-    /// Update the `self.max` field, based on the old word index of `self.max`.
-    fn update_max(&mut self, word_of_old_max: usize) { unreachable!() 
+    
 
 
 
@@ -358,7 +357,8 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
 
 
 
-}
+
+
 
     /// Get the largest value in this set, or `None` if this set is empty.
     ///

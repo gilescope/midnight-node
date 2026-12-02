@@ -395,9 +395,9 @@ impl<H: WellBehavedHasher> InMemoryDB<H> {
         self.nodes.lock().expect("db lock poisoned")
     }
 
-    fn lock_roots(&self) -> std::sync::MutexGuard<'_, HashMap<ArenaHash<H>, u32>> { unreachable!() 
+    
 
-}
+
 }
 
 impl<H: WellBehavedHasher> DB for InMemoryDB<H> {

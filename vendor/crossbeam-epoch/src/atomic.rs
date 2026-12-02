@@ -13,17 +13,17 @@ use crate::guard::Guard;
 use crate::primitive::sync::atomic::{AtomicUsize, Ordering};
 use crossbeam_utils::atomic::AtomicConsume;
 
-/// Given ordering for the success case in a compare-exchange operation, returns the strongest
-/// appropriate ordering for the failure case.
-#[inline]
-fn strongest_failure_ordering(ord: Ordering) -> Ordering { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
 
 /// The error returned on failed compare-and-set operation.
 // TODO: remove in the next major version.

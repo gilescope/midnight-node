@@ -38,9 +38,9 @@ where
 
 }
 
-    pub(crate) fn new_unchecked(point: P) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<P> NonIdentity<P>

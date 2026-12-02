@@ -14,7 +14,7 @@ use core::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 #[cfg(feature = "std")]
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 
-use crate::ipext::{IpAdd, IpSub, IpStep, IpAddrRange, Ipv4AddrRange, Ipv6AddrRange};
+use crate::ipext::{IpAddrRange, Ipv4AddrRange, Ipv6AddrRange};
 use crate::mask::{ip_mask_to_prefix, ipv4_mask_to_prefix, ipv6_mask_to_prefix};
 
 /// An IP network address, either IPv4 or IPv6.
@@ -924,12 +924,12 @@ impl Ipv4Net {
     }
 
     // It is significantly faster to work on u32 than Ipv4Addr.
-    fn interval(&self) -> (u32, u32) { unreachable!() 
+    
 
 
 
 
-}
+
 
     /// Aggregate a `Vec` of `Ipv4Net`s and return the result as a new
     /// `Vec`.
@@ -1300,12 +1300,12 @@ impl Ipv6Net {
     }
 
     // It is significantly faster to work on u128 that Ipv6Addr.
-    fn interval(&self) -> (u128, u128) { unreachable!() 
+    
 
 
 
 
-}
+
 
     /// Aggregate a `Vec` of `Ipv6Net`s and return the result as a new
     /// `Vec`.
@@ -1609,21 +1609,6 @@ impl Iterator for IpSubnets {
 }
 }
 
-fn next_ipv4_subnet(start: Ipv4Addr, end: Ipv4Addr, min_prefix_len: u8) -> Ipv4Net { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn next_ipv6_subnet(start: Ipv6Addr, end: Ipv6Addr, min_prefix_len: u8) -> Ipv6Net { unreachable!() 
 
 
 
@@ -1636,7 +1621,22 @@ fn next_ipv6_subnet(start: Ipv6Addr, end: Ipv6Addr, min_prefix_len: u8) -> Ipv6N
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl Iterator for Ipv4Subnets {
     type Item = Ipv4Net;

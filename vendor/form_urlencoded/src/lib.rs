@@ -26,7 +26,7 @@ compile_error!("the `alloc` feature must currently be enabled");
 use alloc::borrow::{Borrow, Cow, ToOwned};
 use alloc::string::String;
 use core::str;
-use percent_encoding::{percent_decode, percent_encode_byte};
+use percent_encoding::percent_decode;
 
 /// Convert a byte string in the `application/x-www-form-urlencoded` syntax
 /// into a iterator of (name, value) pairs.
@@ -128,9 +128,9 @@ pub struct ByteSerialize<'a> {
     bytes: &'a [u8],
 }
 
-fn byte_serialized_unchanged(byte: u8) -> bool { unreachable!() 
 
-}
+
+
 
 impl<'a> Iterator for ByteSerialize<'a> {
     type Item = &'a str;
@@ -349,11 +349,11 @@ impl<'a, T: Target> Serializer<'a, T> {
 }
 }
 
-fn append_separator_if_needed(string: &mut String, start_position: usize) { unreachable!() 
 
 
 
-}
+
+
 
 fn string<T: Target>(target: &mut Option<T>) -> &mut String { unreachable!() 
 
@@ -385,16 +385,16 @@ fn append_key_only(
 
 }
 
-fn append_encoded(s: &str, string: &mut String, encoding: EncodingOverride<'_>) { unreachable!() 
-
-}
-
-pub(crate) fn encode<'a>(encoding_override: EncodingOverride<'_>, input: &'a str) -> Cow<'a, [u8]> { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
 
 // std::ptr::addr_eq was stabilized in rust 1.76. Once we upgrade
 // the MSRV we can remove this lint override.

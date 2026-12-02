@@ -14,10 +14,10 @@
 
 use crate::{EcdsaCurve, Error, RecoveryId, Result, Signature};
 use elliptic_curve::{
-    CurveArithmetic, FieldBytes, NonZeroScalar, ProjectivePoint, Scalar,
-    bigint::{BitOps, Encoding},
-    ff::PrimeField,
-    group::{Curve as _, Group},
+    CurveArithmetic, NonZeroScalar, ProjectivePoint, Scalar,
+    bigint::{BitOps, Encoding}
+,
+    group::Curve as _,
     ops::{Invert, MulByGeneratorVartime, Reduce},
     point::AffineCoordinates,
     scalar::IsHigh,

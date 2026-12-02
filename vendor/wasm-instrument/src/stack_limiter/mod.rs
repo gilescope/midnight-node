@@ -1,11 +1,11 @@
 //! Contains the code for the stack height limiter instrumentation.
 
-use alloc::{vec, vec::Vec};
+use alloc::vec::Vec;
 use core::mem;
-use parity_wasm::{
-	builder,
-	elements::{self, Instruction, Instructions, Type},
-};
+use parity_wasm::
+
+elements::{self, Instruction, Instructions}
+;
 
 /// Macro to generate preamble and postamble.
 macro_rules! instrument_call {
@@ -127,8 +127,6 @@ pub fn inject(
 
 }
 
-/// Generate a new global that will be used for tracking current stack height.
-fn generate_stack_height_global(module: &mut elements::Module) -> u32 { unreachable!() 
 
 
 
@@ -149,12 +147,7 @@ fn generate_stack_height_global(module: &mut elements::Module) -> u32 { unreacha
 
 
 
-}
 
-/// Calculate stack costs for all functions.
-///
-/// Returns a vector with a stack cost for each function, including imports.
-fn compute_stack_costs(module: &elements::Module) -> Result<Vec<u32>, &'static str> { unreachable!() 
 
 
 
@@ -168,12 +161,7 @@ fn compute_stack_costs(module: &elements::Module) -> Result<Vec<u32>, &'static s
 
 
 
-}
 
-/// Stack cost of the given *defined* function is the sum of it's locals count (that is,
-/// number of arguments plus number of local variables) and the maximal stack
-/// height.
-fn compute_stack_cost(func_idx: u32, module: &elements::Module) -> Result<u32, &'static str> { unreachable!() 
 
 
 
@@ -199,12 +187,7 @@ fn compute_stack_cost(func_idx: u32, module: &elements::Module) -> Result<u32, &
 
 
 
-}
 
-fn instrument_functions(
-	ctx: &mut Context,
-	module: &mut elements::Module,
-) -> Result<(), &'static str> { unreachable!() 
 
 
 
@@ -214,35 +197,7 @@ fn instrument_functions(
 
 
 
-}
 
-/// This function searches `call` instructions and wrap each call
-/// with preamble and postamble.
-///
-/// Before:
-///
-/// ```text
-/// get_local 0
-/// get_local 1
-/// call 228
-/// drop
-/// ```
-///
-/// After:
-///
-/// ```text
-/// get_local 0
-/// get_local 1
-///
-/// < ... preamble ... >
-///
-/// call 228
-///
-/// < .. postamble ... >
-///
-/// drop
-/// ```
-fn instrument_function(ctx: &mut Context, func: &mut Instructions) -> Result<(), &'static str> { unreachable!() 
 
 
 
@@ -307,7 +262,52 @@ fn instrument_function(ctx: &mut Context, func: &mut Instructions) -> Result<(),
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 fn resolve_func_type(
 	func_idx: u32,

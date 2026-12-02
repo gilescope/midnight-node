@@ -1,12 +1,12 @@
 use crate::raw;
 use core::mem::MaybeUninit;
-use core::{slice, str};
+use core::str;
 #[cfg(feature = "no-panic")]
 use no_panic::no_panic;
 
-const NAN: &str = "NaN";
-const INFINITY: &str = "inf";
-const NEG_INFINITY: &str = "-inf";
+
+
+
 
 /// Safe API for formatting floating point numbers to text.
 ///

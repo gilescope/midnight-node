@@ -3,7 +3,7 @@
 //! Support for formulas specialized to the short Weierstrass equation's
 //! 𝒂-coefficient.
 
-use elliptic_curve::{Field, subtle::ConditionallySelectable};
+use elliptic_curve::Field;
 
 use crate::{AffinePoint, PrimeCurveParams, ProjectivePoint};
 
@@ -30,23 +30,23 @@ mod sealed {
 pub(crate) use sealed::PointArithmetic;
 
 // Debug-only checks to ensure we don't accidentally use formulas specialized for a different `a`.
-#[inline(always)]
-fn debug_assert_equation_a_is_minus_three<C: PrimeCurveParams>() {
-    debug_assert_eq!(
-        C::EQUATION_A,
-        -C::FieldElement::from(3),
-        "this implementation is only valid for C::EQUATION_A = -3"
-    );
-}
 
-#[inline(always)]
-fn debug_assert_equation_a_is_zero<C: PrimeCurveParams>() {
-    debug_assert_eq!(
-        C::EQUATION_A,
-        C::FieldElement::ZERO,
-        "this implementation is only valid for C::EQUATION_A = 0"
-    );
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// The 𝒂-coefficient of the short Weierstrass equation does not have specific properties which
 /// allow for an optimized implementation.

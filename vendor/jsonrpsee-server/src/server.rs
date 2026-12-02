@@ -59,7 +59,7 @@ use jsonrpsee_types::error::{
 use jsonrpsee_types::{ErrorObject, Id, InvalidRequest, Notification};
 use soketto::handshake::http::is_upgrade_request;
 use tokio::net::{TcpListener, TcpStream, ToSocketAddrs};
-use tokio::sync::{mpsc, watch, OwnedSemaphorePermit};
+use tokio::sync::{mpsc, OwnedSemaphorePermit};
 use tokio_util::compat::TokioAsyncReadCompatExt;
 use tower::layer::util::Identity;
 use tower::{Layer, Service};
@@ -127,7 +127,7 @@ where
 
 }
 
-	async fn start_inner(self, methods: Methods, stop_handle: StopHandle) { unreachable!() 
+	
 
 
 
@@ -171,7 +171,7 @@ where
 
 
 
-}
+
 }
 
 /// Static server configuration which is shared per connection.
@@ -1176,78 +1176,78 @@ struct ProcessConnection<'a, HttpMiddleware, RpcMiddleware> {
 	methods: Methods,
 }
 
-#[instrument(name = "connection", skip_all, fields(remote_addr = %params.remote_addr, conn_id = %params.conn_id), level = "INFO")]
-fn process_connection<'a, RpcMiddleware, HttpMiddleware, Body>(params: ProcessConnection<HttpMiddleware, RpcMiddleware>)
-where
-	RpcMiddleware: 'static,
-	HttpMiddleware: Layer<TowerServiceNoHttp<RpcMiddleware>> + Send + 'static,
-	<HttpMiddleware as Layer<TowerServiceNoHttp<RpcMiddleware>>>::Service:
-		Send + 'static + Clone + Service<HttpRequest, Response = HttpResponse<Body>, Error = BoxError>,
-	<<HttpMiddleware as Layer<TowerServiceNoHttp<RpcMiddleware>>>::Service as Service<HttpRequest>>::Future:
-		Send + 'static,
-	Body: http_body::Body<Data = Bytes> + Send + 'static,
-	<Body as http_body::Body>::Error: Into<BoxError>,
-	<Body as http_body::Body>::Data: Send,
-{
-	let ProcessConnection {
-		http_middleware,
-		rpc_middleware,
-		conn_guard,
-		conn_id,
-		server_cfg,
-		socket,
-		stop_handle,
-		drop_on_completion,
-		methods,
-		..
-	} = params;
 
-	if let Err(e) = socket.set_nodelay(server_cfg.tcp_no_delay) {
-		tracing::warn!(target: LOG_TARGET, "Could not set NODELAY on socket: {:?}", e);
-		return;
-	}
 
-	let tower_service = TowerServiceNoHttp {
-		inner: ServiceData {
-			server_cfg,
-			methods,
-			stop_handle: stop_handle.clone(),
-			conn_id,
-			conn_guard: conn_guard.clone(),
-		},
-		rpc_middleware,
-		on_session_close: None,
-	};
 
-	let service = http_middleware.service(tower_service);
 
-	tokio::spawn(async {
-		// this requires Clone.
-		let service = crate::utils::TowerToHyperService::new(service);
-		let io = TokioIo::new(socket);
-		let builder = hyper_util::server::conn::auto::Builder::new(TokioExecutor::new());
 
-		let conn = builder.serve_connection_with_upgrades(io, service);
-		let stopped = stop_handle.shutdown();
 
-		tokio::pin!(stopped, conn);
 
-		let res = match future::select(conn, stopped).await {
-			Either::Left((conn, _)) => conn,
-			Either::Right((_, mut conn)) => {
-				// NOTE: the connection should continue to be polled until shutdown can finish.
-				// Thus, both lines below are needed and not a nit.
-				conn.as_mut().graceful_shutdown();
-				conn.await
-			}
-		};
 
-		if let Err(e) = res {
-			tracing::debug!(target: LOG_TARGET, "HTTP serve connection failed {:?}", e);
-		}
-		drop(drop_on_completion)
-	});
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 enum AcceptConnection<S> {
 	Shutdown,
@@ -1255,10 +1255,6 @@ enum AcceptConnection<S> {
 	Err((std::io::Error, S)),
 }
 
-async fn try_accept_conn<S>(listener: &TcpListener, stopped: S) -> AcceptConnection<S>
-where
-	S: Future + Unpin,
-{ unreachable!() 
 
 
 
@@ -1269,7 +1265,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 pub(crate) async fn handle_rpc_call<S>(
 	body: &[u8],

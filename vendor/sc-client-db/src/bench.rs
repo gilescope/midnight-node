@@ -18,23 +18,23 @@
 
 //! State backend that's useful for benchmarking
 
-use crate::{DbState, DbStateBuilder};
+use crate::DbState;
 use hash_db::{Hasher as DbHasher, Prefix};
-use kvdb::{DBTransaction, KeyValueDB};
+use kvdb::KeyValueDB;
 use linked_hash_map::LinkedHashMap;
 use parking_lot::Mutex;
-use sp_core::{
-	hexdisplay::HexDisplay,
-	storage::{ChildInfo, TrackedStorageKey},
-};
+use sp_core::
+
+storage::{ChildInfo, TrackedStorageKey}
+;
 use sp_runtime::{traits::Hash, StateVersion, Storage};
 use sp_state_machine::{
 	backend::Backend as StateBackend, BackendTransaction, ChildStorageCollection, DBValue,
 	IterArgs, StorageCollection, StorageIterator, StorageKey, StorageValue,
 };
 use sp_trie::{
-	cache::{CacheSize, SharedTrieCache},
-	prefixed_key, MemoryDB, MerkleValue,
+	cache::SharedTrieCache
+, MerkleValue,
 };
 use std::{
 	cell::{Cell, RefCell},
@@ -205,32 +205,32 @@ impl<Hasher: Hash> BenchmarkingState<Hasher> {
 
 }
 
-	fn add_whitelist_to_tracker(&self) { unreachable!() 
-
-}
-
-	fn wipe_tracker(&self) { unreachable!() 
+	
 
 
 
+	
 
-}
 
-	fn add_read_key(&self, childtrie: Option<&[u8]>, key: &[u8]) { unreachable!() 
 
-}
 
-	fn add_write_key(&self, childtrie: Option<&[u8]>, key: &[u8]) { unreachable!() 
 
-}
 
-	fn all_trackers(&self) -> Vec<TrackedStorageKey> { unreachable!() 
+	
 
-}
+
+
+	
+
+
+
+	
+
+
 }
 
 impl KeyTracker {
-	fn add_whitelist(&mut self, whitelist: &[TrackedStorageKey]) { unreachable!() 
+	
 
 
 
@@ -243,10 +243,10 @@ impl KeyTracker {
 
 
 
-}
+
 
 	// Childtrie is identified by its storage key (i.e. `ChildInfo::storage_key`)
-	fn add_read_key(&mut self, childtrie: Option<&[u8]>, key: &[u8]) { unreachable!() 
+	
 
 
 
@@ -284,10 +284,10 @@ impl KeyTracker {
 
 
 
-}
+
 
 	// Childtrie is identified by its storage key (i.e. `ChildInfo::storage_key`)
-	fn add_write_key(&mut self, childtrie: Option<&[u8]>, key: &[u8]) { unreachable!() 
+	
 
 
 
@@ -326,10 +326,10 @@ impl KeyTracker {
 
 
 
-}
+
 
 	// Return all the tracked storage keys among main and child trie.
-	fn all_trackers(&self) -> Vec<TrackedStorageKey> { unreachable!() 
+	
 
 
 
@@ -343,12 +343,12 @@ impl KeyTracker {
 
 
 
-}
-}
-
-fn state_err() -> String { unreachable!() 
 
 }
+
+
+
+
 
 impl<Hasher: Hash> StateBackend<Hasher> for BenchmarkingState<Hasher> {
 	type Error = <DbState<Hasher> as StateBackend<Hasher>>::Error;

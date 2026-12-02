@@ -190,8 +190,6 @@ impl<'a> fmt::Display for Value<'a> {
 }
 }
 
-/// Are all of the given bytes allowed in a [`Value`]?
-fn assert_valid_value(input: &str) -> Result<()> { unreachable!() 
 
 
 
@@ -199,12 +197,14 @@ fn assert_valid_value(input: &str) -> Result<()> { unreachable!()
 
 
 
-}
 
-/// Ensure the given ASCII character (i.e. byte) is allowed in a [`Value`].
-fn is_char_valid(c: char) -> bool { unreachable!() 
 
-}
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

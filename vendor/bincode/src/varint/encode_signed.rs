@@ -77,14 +77,14 @@ pub fn varint_encode_i128<W: Writer>(
 
 }
 
-pub fn varint_encode_isize<W: Writer>(
-    writer: &mut W,
-    endian: Endianness,
-    val: isize,
-) -> Result<(), EncodeError> { unreachable!() 
 
 
-}
+
+
+
+
+
+
 
 #[test]
 fn test_encode_i16() {

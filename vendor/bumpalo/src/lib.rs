@@ -362,14 +362,14 @@ impl EmptyChunkFooter {
 impl ChunkFooter {
     // Returns the start and length of the currently allocated region of this
     // chunk.
-    fn as_raw_parts(&self) -> (*const u8, usize) { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 
     /// Is this chunk the last empty chunk?
     fn is_empty(&self) -> bool {
@@ -453,14 +453,14 @@ pub(crate) fn round_mut_ptr_down_to(ptr: *mut u8, divisor: usize) -> *mut u8 {
     ptr.wrapping_sub(ptr as usize & (divisor - 1))
 }
 
-#[inline]
-pub(crate) unsafe fn round_mut_ptr_up_to_unchecked(ptr: *mut u8, divisor: usize) -> *mut u8 { unreachable!() 
 
 
 
 
 
-}
+
+
+
 
 // The typical page size these days.
 //

@@ -14,11 +14,11 @@ use std::path;
 use crate::reflection;
 use crate::Predicate;
 
-fn read_file(path: &path::Path) -> io::Result<Vec<u8>> { unreachable!() 
 
 
 
-}
+
+
 
 /// Predicate adapter that converts a `path` predicate to a byte predicate on its content.
 ///

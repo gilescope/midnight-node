@@ -92,13 +92,7 @@ impl<F: PrimeField> Blake2bCircuit<F> {
 
 }
 
-    /// Here the inputs are stored in the trace. It doesn't really matter how they're stored, this
-    /// specific circuit uses the limb columns to do it but that's arbitrary.
-    fn assign_inputs_to_the_trace(
-        config: Blake2bConfig,
-        layouter: &mut impl Layouter<F>,
-        input: &[Value<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+    
 
 
 
@@ -122,5 +116,11 @@ impl<F: PrimeField> Blake2bCircuit<F> {
 
 
 
-}
+
+
+
+
+
+
+
 }

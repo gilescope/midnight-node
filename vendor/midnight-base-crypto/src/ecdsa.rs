@@ -22,10 +22,10 @@ use rand::distributions::{Distribution, Standard};
 use rand::rngs::OsRng;
 use rand::{CryptoRng, Rng};
 use serde::{Deserialize, Serialize};
-use serialize::{Deserializable, Serializable, Tagged, VecExt, tag_enforcement_test};
+use serialize::{Deserializable, Serializable, Tagged, tag_enforcement_test};
 #[cfg(feature = "proptest")]
 use serialize::{NoStrategy, simple_arbitrary};
-use signature::{Signer, Verifier};
+use signature::Verifier;
 use std::borrow::Cow;
 use std::cmp::Ordering;
 use std::fmt::{self, Debug, Formatter};

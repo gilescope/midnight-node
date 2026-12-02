@@ -14,7 +14,6 @@ use alloc::format;
 use alloc::string::String;
 use core::sync::atomic::{AtomicUsize, Ordering};
 
-pub fn url_origin(url: &Url) -> Origin { unreachable!() 
 
 
 
@@ -33,7 +32,8 @@ pub fn url_origin(url: &Url) -> Origin { unreachable!()
 
 
 
-}
+
+
 
 /// The origin of an URL
 ///

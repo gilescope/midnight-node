@@ -1,4 +1,4 @@
-use crate::{Dummy, Fake, Faker};
+use crate::{Dummy, Faker};
 use rand::Rng;
 use std::collections::HashMap;
 use std::hash::{BuildHasher, Hash};

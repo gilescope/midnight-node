@@ -11,7 +11,7 @@ use crate::bls12_381::{
     Fp, Fp12, Fp2, Fp6, Fq, G1Affine, G1Projective, G2Affine, G2Projective, Gt, MillerLoopResult,
 };
 
-const ERR_CODE: &str = "deserialized bytes don't encode a group element";
+
 
 impl Serialize for G1Projective {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
@@ -61,19 +61,6 @@ impl<'de> Deserialize<'de> for G2Affine {
 }
 }
 
-/// Serialize a group element using its compressed representation.
-fn serialize_affine<S: Serializer, C: PrimeCurveAffine>(c: &C, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-/// Deserializes the compressed representation of a group element.
-fn deserialize_affine<'de, D: Deserializer<'de>, C: PrimeCurveAffine>(d: D) -> Result<C, D::Error> { unreachable!() 
 
 
 
@@ -104,7 +91,20 @@ fn deserialize_affine<'de, D: Deserializer<'de>, C: PrimeCurveAffine>(d: D) -> R
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl Serialize for Fq {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 

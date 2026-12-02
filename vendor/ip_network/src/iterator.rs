@@ -141,9 +141,9 @@ impl Ipv4NetworkIterator {
 
 }
 
-    fn step(&self) -> u32 { unreachable!() 
+    
 
-}
+
 }
 
 impl Iterator for Ipv4NetworkIterator {
@@ -222,9 +222,9 @@ impl Ipv6NetworkIterator {
 
 }
 
-    fn step(&self) -> u128 { unreachable!() 
+    
 
-}
+
 
     pub fn real_len(&self) -> u128 { unreachable!() 
 

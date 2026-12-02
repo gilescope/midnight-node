@@ -13,7 +13,7 @@ use core::ops::ControlFlow;
 use core::ops::{Index, IndexMut};
 use core::ptr::NonNull;
 use pulley_macros::interp_disable_if_cfg;
-use wasmtime_math::{WasmFloat, f32_cvt_to_int_bounds, f64_cvt_to_int_bounds};
+use wasmtime_math::WasmFloat;
 
 mod debug;
 #[cfg(all(not(pulley_tail_calls), not(pulley_assume_llvm_makes_tail_calls)))]
@@ -21,7 +21,7 @@ mod match_loop;
 #[cfg(any(pulley_tail_calls, pulley_assume_llvm_makes_tail_calls))]
 mod tail_loop;
 
-const DEFAULT_STACK_SIZE: usize = 1 << 20; // 1 MiB
+ // 1 MiB
 
 /// A virtual machine for interpreting Pulley bytecode.
 pub struct Vm {
@@ -892,8 +892,8 @@ index_reg!(FReg, FRegVal, f_regs);
 #[cfg(not(pulley_disable_interp_simd))]
 index_reg!(VReg, VRegVal, v_regs);
 
-/// Sentinel return address that signals the end of the call stack.
-const HOST_RETURN_ADDR: *mut u8 = usize::MAX as *mut u8;
+
+
 
 impl MachineState {
     fn with_stack(stack_size: usize) -> Self { unreachable!() 
@@ -962,52 +962,52 @@ mod done {
     }
 
     impl MachineState {
-        pub(super) fn debug_assert_done_reason_none(&mut self) { unreachable!() 
+        
 
-}
 
-        pub(super) fn done_decode(&mut self, Done { _priv }: Done) -> DoneReason<()> { unreachable!() 
 
-}
+        
+
+
     }
 
     impl Interpreter<'_> {
-        /// Finishes execution by recording `DoneReason::Trap`.
-        ///
-        /// This method takes an `I` generic parameter indicating which
-        /// instruction is executing this function and generating a trap. That's
-        /// used to go backwards from the current `pc` which is just beyond the
-        /// instruction to point to the instruction itself in the trap metadata
-        /// returned from the interpreter.
-        #[cold]
-        pub fn done_trap<I: Encode>(&mut self) -> ControlFlow<Done> { unreachable!() 
-
-}
-
-        /// Same as `done_trap` but with an explicit `TrapKind`.
-        #[cold]
-        pub fn done_trap_kind<I: Encode>(&mut self, kind: Option<TrapKind>) -> ControlFlow<Done> { unreachable!() 
-
-
-
-}
-
-        /// Finishes execution by recording `DoneReason::CallIndirectHost`.
-        #[cold]
-        pub fn done_call_indirect_host(&mut self, id: u8) -> ControlFlow<Done> { unreachable!() 
+        
 
 
 
 
 
-}
-
-        /// Finishes execution by recording `DoneReason::ReturnToHost`.
-        #[cold]
-        pub fn done_return_to_host(&mut self) -> ControlFlow<Done> { unreachable!() 
 
 
-}
+
+
+
+
+        
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
     }
 }
 

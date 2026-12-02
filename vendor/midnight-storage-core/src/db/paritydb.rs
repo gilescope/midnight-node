@@ -150,7 +150,6 @@ fn serialize_node<H: WellBehavedHasher>(node: &OnDiskObject<H>) -> Vec<u8> {
     bytes
 }
 
-fn bytes_to_arena_key<H: WellBehavedHasher>(key_bytes: Vec<u8>) -> ArenaHash<H> { unreachable!() 
 
 
 
@@ -161,7 +160,8 @@ fn bytes_to_arena_key<H: WellBehavedHasher>(key_bytes: Vec<u8>) -> ArenaHash<H> 
 
 
 
-}
+
+
 
 impl<H: WellBehavedHasher, const COLUMN_OFFSET: u8> ParityDb<H, OwnedDb, COLUMN_OFFSET> {
     /// Open a new `ParityDB` at the given *directory* path.

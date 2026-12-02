@@ -2,7 +2,7 @@ use crate::Adler32;
 use std::ops::{AddAssign, MulAssign, RemAssign};
 
 impl Adler32 {
-    pub(crate) fn compute(&mut self, bytes: &[u8]) { unreachable!() 
+    
 
 
 
@@ -105,7 +105,7 @@ impl Adler32 {
 
 
 
-}
+
 }
 
 #[derive(Copy, Clone)]

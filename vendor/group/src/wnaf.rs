@@ -14,8 +14,6 @@ pub trait WnafGroup: Group {
     fn recommended_wnaf_for_num_scalars(num_scalars: usize) -> usize;
 }
 
-/// Replaces the contents of `table` with a w-NAF window table for the given window size.
-pub(crate) fn wnaf_table<G: Group>(table: &mut Vec<G>, mut base: G, window: usize) { unreachable!() 
 
 
 
@@ -25,7 +23,9 @@ pub(crate) fn wnaf_table<G: Group>(table: &mut Vec<G>, mut base: G, window: usiz
 
 
 
-}
+
+
+
 
 /// This struct represents a view of a sequence of bytes as a sequence of
 /// `u64` limbs in little-endian byte order. It maintains a current index, and
@@ -55,7 +55,7 @@ impl<'a> LimbBuffer<'a> {
 
 }
 
-    fn increment_limb(&mut self) { unreachable!() 
+    
 
 
 
@@ -71,6 +71,15 @@ impl<'a> LimbBuffer<'a> {
 
 
 
+
+
+
+
+
+
+
+
+    
 
 
 
@@ -79,18 +88,12 @@ impl<'a> LimbBuffer<'a> {
 
 }
 
-    fn get(&mut self, idx: usize) -> (u64, u64) { unreachable!() 
 
 
 
 
 
-}
-}
 
-/// Replaces the contents of `wnaf` with the w-NAF representation of a little-endian
-/// scalar.
-pub(crate) fn wnaf_form<S: AsRef<[u8]>>(wnaf: &mut Vec<i64>, c: S, window: usize) { unreachable!() 
 
 
 
@@ -144,13 +147,7 @@ pub(crate) fn wnaf_form<S: AsRef<[u8]>>(wnaf: &mut Vec<i64>, c: S, window: usize
 
 
 
-}
 
-/// Performs w-NAF exponentiation with the provided window table and w-NAF form scalar.
-///
-/// This function must be provided a `table` and `wnaf` that were constructed with
-/// the same window size; otherwise, it may panic or produce invalid results.
-pub(crate) fn wnaf_exp<G: Group>(table: &[G], wnaf: &[i64]) -> G { unreachable!() 
 
 
 
@@ -172,7 +169,10 @@ pub(crate) fn wnaf_exp<G: Group>(table: &[G], wnaf: &[i64]) -> G { unreachable!(
 
 
 
-}
+
+
+
+
 
 /// A "w-ary non-adjacent form" scalar multiplication (also known as exponentiation)
 /// context.

@@ -3,20 +3,12 @@ use core::fmt;
 use core::marker::PhantomData;
 use serde::{
     Serializer,
-    de::{Error, Unexpected, Visitor},
+    de::{Error, Visitor},
 };
 
 #[cfg(feature = "alloc")]
 use alloc::vec::Vec;
 
-pub(crate) fn serialize_hex<S, T, const UPPERCASE: bool>(
-    value: &T,
-    serializer: S,
-) -> Result<S::Ok, S::Error>
-where
-    S: Serializer,
-    T: AsRef<[u8]>,
-{ unreachable!() 
 
 
 
@@ -24,7 +16,15 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 pub(crate) fn serialize_hex_lower_or_bin<S, T>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
 where

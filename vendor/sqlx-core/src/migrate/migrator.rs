@@ -25,10 +25,6 @@ pub struct Migrator {
     pub no_tx: bool,
 }
 
-fn validate_applied_migrations(
-    applied_migrations: &[AppliedMigration],
-    migrator: &Migrator,
-) -> Result<(), MigrateError> { unreachable!() 
 
 
 
@@ -42,7 +38,11 @@ fn validate_applied_migrations(
 
 
 
-}
+
+
+
+
+
 
 impl Migrator {
     #[doc(hidden)]

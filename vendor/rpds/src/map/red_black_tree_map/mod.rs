@@ -1183,11 +1183,7 @@ mod iter_utils {
 
 }
 
-        fn clear_if_finished<Q>(&mut self, start_bound: Bound<&Q>, end_bound: Bound<&Q>)
-        where
-            K: Borrow<Q>,
-            Q: Ord + ?Sized,
-        { unreachable!() 
+        
 
 
 
@@ -1209,7 +1205,11 @@ mod iter_utils {
 
 
 
-}
+
+
+
+
+
 
         #[inline]
         pub fn current(&self) -> Option<&'a SharedPointer<Entry<K, V>, P>> { unreachable!() 
@@ -1232,15 +1232,7 @@ mod iter_utils {
 
 }
 
-        fn dig_towards<Q>(
-            &mut self,
-            node: &'a Node<K, V, P>,
-            start_bound: Bound<&Q>,
-            end_bound: Bound<&Q>,
-        ) where
-            K: Borrow<Q>,
-            Q: Ord + ?Sized,
-        { unreachable!() 
+        
 
 
 
@@ -1271,7 +1263,15 @@ mod iter_utils {
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
         pub fn advance<Q>(&mut self, start_bound: Bound<&Q>, end_bound: Bound<&Q>)
         where
@@ -1291,17 +1291,17 @@ mod iter_utils {
 }
     }
 
-    pub fn lg_floor(size: usize) -> usize { unreachable!() 
+    
 
 
 
 
 
-}
 
-    pub fn conservative_height(size: usize) -> usize { unreachable!() 
 
-}
+    
+
+
 }
 
 #[derive(Debug)]

@@ -23,8 +23,8 @@ use alloc::string::ToString;
 const DEBUG: bool = false;
 
 // Whether or not these registers are dumped between each instruction.
-const DEBUG_X_REGS: bool = true;
-const DEBUG_F_REGS: bool = false;
+
+
 
 #[cfg(not(feature = "std"))]
 macro_rules! print {

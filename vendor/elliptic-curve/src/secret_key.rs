@@ -8,7 +8,7 @@
 #[cfg(all(feature = "pkcs8", feature = "sec1"))]
 mod pkcs8;
 
-use crate::{Curve, Error, FieldBytes, Result, ScalarValue, bigint::ByteOrder};
+use crate::{Curve, Error, FieldBytes, Result, ScalarValue};
 use array::typenum::Unsigned;
 use common::{Generate, InvalidKey, KeySizeUser, TryKeyInit};
 use core::fmt::{self, Debug};
@@ -37,7 +37,7 @@ use {
 use {
     crate::{
         DecodeError, DecodeResult, FieldBytesSize,
-        sec1::{ModulusSize, Sec1Point, ValidatePublicKey},
+        sec1::{ModulusSize, ValidatePublicKey},
     },
     sec1::der::{self, Decode, oid::AssociatedOid},
 };

@@ -477,13 +477,13 @@ impl Local {
 
 }
 
-    /// Increments the handle count.
-    #[inline]
-    pub(crate) fn acquire_handle(&self) { unreachable!() 
+    
 
 
 
-}
+
+
+
 
     /// Decrements the handle count.
     #[inline]

@@ -25,11 +25,11 @@ impl Error {
         }
     }
 
-    pub(crate) fn key_not_string() -> Self { unreachable!() 
+    
 
 
 
-}
+
 
     #[cfg(feature = "display")]
     pub(crate) fn date_invalid() -> Self {

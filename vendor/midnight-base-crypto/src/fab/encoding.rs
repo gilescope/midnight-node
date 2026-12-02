@@ -12,7 +12,7 @@
 // limitations under the License.
 
 use crate::fab::serialize::write_flagged_int;
-use crate::repr::{BinaryHashRepr, IoWrite, MemWrite};
+use crate::repr::{BinaryHashRepr, MemWrite};
 use const_hex::ToHexExt;
 use fake::Dummy;
 #[cfg(feature = "proptest")]
@@ -23,7 +23,7 @@ use rand::prelude::Distribution;
 use serde::{Deserialize, Serialize};
 #[cfg(feature = "proptest")]
 use serialize::{NoStrategy, simple_arbitrary};
-use serialize::{Serializable, Tagged, tag_enforcement_test};
+use serialize::{Tagged, tag_enforcement_test};
 use std::borrow::Borrow;
 use std::fmt::{self, Debug, Formatter};
 use std::iter::{empty, once};
@@ -232,14 +232,14 @@ impl BinaryHashRepr for Alignment {
 }
 
 impl Alignment {
-    fn sample_value<R: Rng + ?Sized>(&self, rng: &mut R) -> Value { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl<'a> From<&'a [AlignmentAtom]> for Alignment {
@@ -326,7 +326,7 @@ impl BinaryHashRepr for AlignmentSegment {
 }
 
 impl AlignmentSegment {
-    fn sample_value<R: Rng + ?Sized>(&self, rng: &mut R) -> Value { unreachable!() 
+    
 
 
 
@@ -336,7 +336,7 @@ impl AlignmentSegment {
 
 
 
-}
+
 }
 
 impl Debug for AlignmentSegment {
@@ -685,7 +685,7 @@ impl Distribution<AlignmentAtom> for Standard {
 }
 
 impl AlignmentAtom {
-    fn sample_value_atom<R: Rng + ?Sized>(&self, rng: &mut R) -> ValueAtom { unreachable!() 
+    
 
 
 
@@ -698,7 +698,7 @@ impl AlignmentAtom {
 
 
 
-}
+
 }
 
 impl Debug for AlignmentAtom {

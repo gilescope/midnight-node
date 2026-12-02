@@ -57,8 +57,8 @@ use alloc::{
     string::String,
 };
 
-/// Separator character used in password hashes (e.g. `$6$...`).
-const PASSWORD_HASH_SEPARATOR: char = '$';
+
+
 
 /// Password hash.
 ///

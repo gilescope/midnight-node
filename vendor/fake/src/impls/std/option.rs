@@ -1,4 +1,4 @@
-use crate::{faker::boolean::en::Boolean, Dummy, Fake, Faker};
+use crate::Dummy;
 use rand::Rng;
 
 impl<T, U> Dummy<U> for Option<T>

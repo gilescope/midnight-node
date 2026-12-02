@@ -5,8 +5,8 @@ use crate::common::{
 use crate::constants;
 use crate::endianity::Endianity;
 use crate::read::{
-    lists::ListsHeader, DebugAddr, EndianSlice, Error, Expression, Range, RawRange, Reader,
-    ReaderAddress, ReaderOffset, ReaderOffsetId, Result, Section,
+    lists::ListsHeader, DebugAddr, EndianSlice, Error, Expression, Range, Reader
+, ReaderOffset, ReaderOffsetId, Result, Section,
 };
 
 /// The raw contents of the `.debug_loc` section.
@@ -406,7 +406,6 @@ pub enum RawLocListEntry<R: Reader> {
     },
 }
 
-fn parse_data<R: Reader>(input: &mut R, encoding: Encoding) -> Result<Expression<R>> { unreachable!() 
 
 
 
@@ -415,7 +414,8 @@ fn parse_data<R: Reader>(input: &mut R, encoding: Encoding) -> Result<Expression
 
 
 
-}
+
+
 
 impl<R: Reader> RawLocListEntry<R> {
     /// Parse a location list entry from `.debug_loclists`

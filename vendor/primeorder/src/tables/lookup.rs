@@ -3,7 +3,7 @@
 
 use elliptic_curve::{
     group::Group,
-    subtle::{Choice, ConditionallySelectable, ConstantTimeEq},
+    subtle::ConditionallySelectable,
 };
 
 /// Internal constant for the number of entries in a [`LookupTable`].

@@ -30,10 +30,10 @@ pub enum DecoderState {
     GrabChain(u8),
 }
 
-fn add(to: &mut [u8], idx: usize, data: u8) -> Result<(), DecodeError> { unreachable!() 
 
 
-}
+
+
 
 /// [`DecodeResult`] represents the possible non-error outcomes of
 /// pushing an encoded data byte into the [`DecoderState`] state machine

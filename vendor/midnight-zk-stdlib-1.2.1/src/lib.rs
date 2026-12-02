@@ -81,7 +81,7 @@ use midnight_curves::{
 };
 use midnight_proofs::{
     circuit::{Layouter, SimpleFloorPlanner, Value},
-    dev::cost_model::{circuit_model, CircuitModel},
+    dev::cost_model::CircuitModel,
     plonk::{Circuit, ConstraintSystem, Error, ProvingKey, VerifyingKey},
     poly::{
         commitment::{Guard, Params},

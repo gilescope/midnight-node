@@ -15,11 +15,11 @@ use crate::reflection;
 use crate::utils;
 use crate::Predicate;
 
-fn read_file(path: &path::Path) -> io::Result<Vec<u8>> { unreachable!() 
 
 
 
-}
+
+
 
 /// Predicate that compares file matches
 #[derive(Debug, Clone, PartialEq, Eq)]

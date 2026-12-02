@@ -9,7 +9,7 @@ use crate::components::AuthorityComponents;
 #[cfg(feature = "alloc")]
 use crate::mask_password::password_range_to_hide;
 use crate::mask_password::PasswordMasked;
-use crate::normalize::{Error, NormalizationInput, Normalized, NormalizednessCheckMode};
+use crate::normalize::{Error, Normalized};
 use crate::parser::trusted as trusted_parser;
 #[cfg(feature = "alloc")]
 use crate::raw;
@@ -969,18 +969,7 @@ impl<S: Spec> RiString<S> {
 
 }
 
-    /// Replaces the host in-place and returns the new host, if authority is not empty.
-    ///
-    /// If the IRI has no authority, returns `None` without doing nothing. Note
-    /// that an empty host is distinguished from the absence of an authority.
-    ///
-    /// If the new host is invalid (i.e., [`validate::validate_host`][`crate::validate::host`]
-    /// returns `Err(_)`), also returns `None` without doing anything.
-    fn try_replace_host_impl(
-        &mut self,
-        new_host: &'_ str,
-        replace_only_reg_name: bool,
-    ) -> Result<Option<&str>, TryReserveError> { unreachable!() 
+    
 
 
 
@@ -996,7 +985,18 @@ impl<S: Spec> RiString<S> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Replaces the host in-place and returns the new host, if authority is not empty.
     ///

@@ -1,8 +1,8 @@
 //! ECDSA signing: producing signatures using a [`SigningKey`].
 
 use crate::{
-    DigestAlgorithm, EcdsaCurve, Error, Result, Signature, SignatureWithOid, ecdsa_oid_for_digest,
-    hazmat::sign_prehashed_rfc6979,
+    DigestAlgorithm, EcdsaCurve, Error, Result, Signature, SignatureWithOid
+,
 };
 use core::fmt::{self, Debug};
 use digest::{Digest, FixedOutput, const_oid::AssociatedOid};
@@ -38,7 +38,7 @@ use elliptic_curve::array::ArraySize;
 #[cfg(all(feature = "alloc", feature = "pkcs8"))]
 use elliptic_curve::pkcs8::{EncodePrivateKey, SecretDocument};
 #[cfg(feature = "algorithm")]
-use {crate::VerifyingKey, elliptic_curve::PublicKey, signature::KeypairRef};
+use {crate::VerifyingKey, signature::KeypairRef};
 #[cfg(feature = "der")]
 use {crate::der, core::ops::Add};
 #[cfg(feature = "pem")]

@@ -18,7 +18,7 @@ pub use self::{
     same_origin::SameOrigin,
 };
 
-use http::{uri::Scheme, Request, StatusCode, Uri};
+use http::{Request, StatusCode, Uri};
 
 /// Trait for the policy on handling redirection responses.
 ///

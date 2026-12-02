@@ -13,13 +13,13 @@
 
 use std::{
     collections::HashSet,
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use crate::{
     arena::ArenaHash,
     backend::OnDiskObject,
-    db::{DB, Update},
+    db::DB,
 };
 
 // A through-origin linear regression, we just keep the sum of x and y values.
@@ -30,15 +30,15 @@ struct IncrementalLinRegress {
 }
 
 impl IncrementalLinRegress {
-    fn measure(&mut self, x: f64, y: f64) { unreachable!() 
-
-
-}
-    fn predict(&self, x: f64) -> Option<f64> { unreachable!() 
+    
 
 
 
-}
+    
+
+
+
+
 }
 
 #[derive(Debug, Default)]
@@ -47,12 +47,12 @@ struct RunningBenchmark {
     scan_model: IncrementalLinRegress,
 }
 
-const DEFAULT_BATCH_SIZE: usize = 128;
-const BATCH_LIMIT: usize = 4096;
+
+
 
 impl RunningBenchmark {
     // During mark phase, how many children to scan *on disk* in one batch
-    fn read_batch_size(&self, budget: Duration) -> Option<usize> { unreachable!() 
+    
 
 
 
@@ -62,16 +62,16 @@ impl RunningBenchmark {
 
 
 
-}
-
-    fn read_batch_measurement(&mut self, batch_size: usize, took: Duration) { unreachable!() 
 
 
-}
+    
+
+
+
 
     // During sweep phase, how many children to scan *on disk* in one batch, *including* deletions
     // for this batch
-    fn scan_batch_size(&self, budget: Duration) -> Option<usize> { unreachable!() 
+    
 
 
 
@@ -81,12 +81,12 @@ impl RunningBenchmark {
 
 
 
-}
-
-    fn scan_batch_measurement(&mut self, batch_size: usize, took: Duration) { unreachable!() 
 
 
-}
+    
+
+
+
 }
 
 #[derive(Debug)]

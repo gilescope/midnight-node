@@ -531,12 +531,12 @@ pub struct LineInstructions<R: Reader> {
 }
 
 impl<R: Reader> LineInstructions<R> {
-    fn remove_trailing(&self, other: &LineInstructions<R>) -> Result<LineInstructions<R>> { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<R: Reader> LineInstructions<R> {

@@ -170,10 +170,10 @@ impl<C> ScalarValue<C>
 where
     C: CurveArithmetic,
 {
-    /// Convert [`ScalarValue`] into a given curve's scalar type.
-    pub(super) fn to_scalar(self) -> Scalar<C> { unreachable!() 
+    
 
-}
+
+
 }
 
 // TODO(tarcieri): better encapsulate this?

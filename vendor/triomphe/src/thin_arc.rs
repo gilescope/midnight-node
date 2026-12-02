@@ -53,14 +53,14 @@ impl<H: RefUnwindSafe, T: RefUnwindSafe> UnwindSafe for ThinArc<H, T> {}
 // Synthesize a fat pointer from a thin pointer.
 //
 // See the comment around the analogous operation in from_header_and_iter.
-#[inline]
-fn thin_to_thick<H, T>(arc: &ThinArc<H, T>) -> *mut ArcInner<HeaderSliceWithLengthProtected<H, T>> { unreachable!() 
 
 
 
 
 
-}
+
+
+
 
 impl<H, T> ThinArc<H, T> {
     /// Temporarily converts |self| into a bonafide Arc and exposes it to the
@@ -80,20 +80,20 @@ impl<H, T> ThinArc<H, T> {
 
 }
 
-    /// Temporarily converts |self| into a bonafide Arc and exposes it to the
-    /// provided callback. The refcount is not modified.
-    #[inline]
-    fn with_protected_arc<F, U>(&self, f: F) -> U
-    where
-        F: FnOnce(&Arc<HeaderSliceWithLengthProtected<H, T>>) -> U,
-    { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Temporarily converts |self| into a bonafide Arc and exposes it to the
     /// provided callback. The refcount is not modified.
@@ -257,19 +257,19 @@ impl<H, T> Drop for ThinArc<H, T> {
 }
 
 impl<H, T> Arc<HeaderSliceWithLengthUnchecked<H, T>> {
-    /// Converts an `Arc` into a `ThinArc`. This consumes the `Arc`, so the refcount
-    /// is not modified.
-    ///
-    /// # Safety
-    /// Assumes that the header length matches the slice length.
-    #[inline]
-    unsafe fn into_thin_unchecked(a: Self) -> ThinArc<H, T> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Converts an `Arc` into a `ThinArc`. This consumes the `Arc`, so the refcount
     /// is not modified.
@@ -291,15 +291,15 @@ impl<H, T> Arc<HeaderSliceWithLengthUnchecked<H, T>> {
 
 }
 
-    /// Converts an `Arc` into a `ThinArc`. This consumes the `Arc`, so the refcount
-    /// is not modified.
-    #[inline]
-    fn from_protected(a: Arc<HeaderSliceWithLengthProtected<H, T>>) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
 }
 
 impl<H, T> Arc<HeaderSliceWithLengthProtected<H, T>> {

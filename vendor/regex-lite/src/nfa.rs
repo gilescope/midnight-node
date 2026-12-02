@@ -189,17 +189,17 @@ impl State {
         }
     }
 
-    /// Returns an iterator over the given split targets. The order of the
-    /// iterator yields elements in reverse when `reverse` is true.
-    pub(crate) fn iter_splits<'a>(
-        splits: &'a [StateID],
-        reverse: bool,
-    ) -> impl Iterator<Item = StateID> + 'a {
-        let mut it = splits.iter();
-        core::iter::from_fn(move || {
-            if reverse { it.next_back() } else { it.next() }.copied()
-        })
-    }
+    
+
+
+
+
+
+
+
+
+
+
 }
 
 impl core::fmt::Debug for State {

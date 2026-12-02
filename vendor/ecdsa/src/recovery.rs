@@ -5,16 +5,16 @@ use crate::{Error, Result};
 #[cfg(feature = "algorithm")]
 use {
     crate::{
-        DigestAlgorithm, EcdsaCurve, Signature, SigningKey, VerifyingKey,
-        hazmat::{bytes2scalar, sign_prehashed_rfc6979, verify_prehashed},
+        DigestAlgorithm, EcdsaCurve, Signature, SigningKey, VerifyingKey
+,
     },
     digest::{Digest, Update},
     elliptic_curve::{
-        AffinePoint, CurveArithmetic, CurveGroup, FieldBytes, FieldBytesSize, PrimeField,
-        ProjectivePoint, Scalar,
+        AffinePoint, CurveArithmetic, FieldBytesSize
+, Scalar,
         bigint::CheckedAdd,
         field,
-        ops::{Invert, MulByGeneratorVartime},
+        ops::Invert,
         point::DecompressPoint,
         sec1::{self, FromSec1Point, ToSec1Point},
         subtle::CtOption,

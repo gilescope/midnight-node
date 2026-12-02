@@ -22,7 +22,7 @@ use crate::curve::{EmbeddedFr, EmbeddedGroupAffine};
 use crate::curve::{FR_BYTES, FR_BYTES_STORED, Fr};
 use crate::hash::transient_commit;
 use crate::merkle_tree::{MerklePath, MerkleTreeDigest};
-use crate::repr::{FieldRepr, bytes_from_field_repr};
+use crate::repr::FieldRepr;
 use base_crypto::fab::{
     Aligned, AlignedValue, Alignment, AlignmentAtom, AlignmentSegment, DynAligned,
     FIELD_BYTE_LIMIT, InvalidBuiltinDecode, Value, ValueAtom, ValueSlice,
@@ -306,12 +306,6 @@ pub trait AlignmentExt {
     fn bin_len(&self) -> usize;
 }
 
-/// Parses a given field representation to construct a vector `ValueAtom`s for use in `parse_field_repr`.
-fn parse_field_repr_inner(
-    segments: &[AlignmentSegment],
-    repr: &mut &[Fr],
-    val: &mut Vec<ValueAtom>,
-) -> Option<()> { unreachable!() 
 
 
 
@@ -331,7 +325,13 @@ fn parse_field_repr_inner(
 
 
 
-}
+
+
+
+
+
+
+
 
 impl AlignmentExt for Alignment {
     fn parse_field_repr(&self, mut repr: &[Fr]) -> Option<AlignedValue> { unreachable!() 

@@ -204,10 +204,7 @@ impl<'i> Input<'i> {
         }
     }
 
-    pub fn new_trim_tab_and_newlines(
-        original_input: &'i str,
-        vfn: Option<&dyn Fn(SyntaxViolation)>,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -220,7 +217,10 @@ impl<'i> Input<'i> {
 
 
 
-}
+
+
+
+
 
     pub fn new_trim_c0_control_and_space(
         original_input: &'i str,

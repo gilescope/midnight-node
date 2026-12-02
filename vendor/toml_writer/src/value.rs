@@ -205,16 +205,6 @@ impl<K: WriteTomlKey, V: WriteTomlValue> WriteTomlValue for std::collections::Ha
 }
 }
 
-fn write_toml_inline_table<
-    'i,
-    I: Iterator<Item = (&'i K, &'i V)>,
-    K: WriteTomlKey + 'i,
-    V: WriteTomlValue + 'i,
-    W: TomlWrite + ?Sized,
->(
-    mut iter: I,
-    writer: &mut W,
-) -> core::fmt::Result { unreachable!() 
 
 
 
@@ -240,7 +230,17 @@ fn write_toml_inline_table<
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 impl<V: WriteTomlValue + ?Sized> WriteTomlValue for &V {
     fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {

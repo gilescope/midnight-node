@@ -167,18 +167,18 @@ use syn::parse::{ParseStream, Parser};
 use syn::spanned::Spanned;
 use syn::visit::{self, Visit};
 use syn::{
-    braced, punctuated, token, Attribute, Data, DeriveInput, Error, Expr, Field, Fields,
-    FieldsNamed, FieldsUnnamed, GenericParam, Generics, Ident, PredicateType, Result, Token,
-    TraitBound, Type, TypeMacro, TypeParamBound, TypePath, WhereClause, WherePredicate,
+    token, Attribute, Data, DeriveInput, Error, Expr, Field, Fields,
+    FieldsNamed, FieldsUnnamed, GenericParam, Generics, Ident, Result,
+    TraitBound, Type, TypeMacro, WhereClause, WherePredicate,
 };
 
-use quote::{format_ident, quote_spanned, ToTokens};
+use quote::{format_ident, ToTokens};
 // re-export the quote! macro so we can depend on it being around in our macro's
 // implementations.
 #[doc(hidden)]
 pub use quote::quote;
 
-use proc_macro2::{Span, TokenStream, TokenTree};
+use proc_macro2::{Span, TokenStream};
 
 // NOTE: This module has documentation hidden, as it only exports macros (which
 // always appear in the root of the crate) and helper methods / re-exports used
@@ -227,7 +227,6 @@ impl ToTokens for BindStyle {
 }
 
 // Internal method for merging seen_generics arrays together.
-fn generics_fuse(res: &mut Vec<bool>, new: &[bool]) { unreachable!() 
 
 
 
@@ -236,10 +235,10 @@ fn generics_fuse(res: &mut Vec<bool>, new: &[bool]) { unreachable!()
 
 
 
-}
+
+
 
 // Internal method for extracting the set of generics which have been matched.
-fn fetch_generics<'a>(set: &[bool], generics: &'a Generics) -> Vec<&'a Ident> { unreachable!() 
 
 
 
@@ -249,10 +248,10 @@ fn fetch_generics<'a>(set: &[bool], generics: &'a Generics) -> Vec<&'a Ident> { 
 
 
 
-}
+
+
 
 // Internal method to merge two Generics objects together intelligently.
-fn merge_generics(into: &mut Generics, from: &Generics) -> Result<()> { unreachable!() 
 
 
 
@@ -298,15 +297,6 @@ fn merge_generics(into: &mut Generics, from: &Generics) -> Result<()> { unreacha
 
 
 
-}
-
-/// Helper method which does the same thing as rustc 1.20's
-/// `Option::get_or_insert_with`. This method is used to keep backwards
-/// compatibility with rustc 1.15.
-fn get_or_insert_with<T, F>(opt: &mut Option<T>, f: F) -> &mut T
-where
-    F: FnOnce() -> T,
-{ unreachable!() 
 
 
 
@@ -315,7 +305,17 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 /// Information about a specific binding. This contains both an `Ident`
 /// reference to the given field, and the syn `&'a Field` descriptor for that
@@ -2048,13 +2048,7 @@ impl<'a> Structure<'a> {
 
 }
 
-    fn impl_internal(
-        &self,
-        path: TokenStream,
-        body: TokenStream,
-        safety: TokenStream,
-        mode: Option<AddBounds>,
-    ) -> TokenStream { unreachable!() 
+    
 
 
 
@@ -2090,7 +2084,13 @@ impl<'a> Structure<'a> {
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Generate an impl block for the given struct. This impl block will
     /// automatically use hygiene tricks to avoid polluting the caller's
@@ -2300,7 +2300,7 @@ impl<'a> Structure<'a> {
 
 }
 
-    fn gen_impl_parse(&self, input: ParseStream<'_>, wrap: bool) -> Result<TokenStream> { unreachable!() 
+    
 
 
 
@@ -2382,7 +2382,7 @@ impl<'a> Structure<'a> {
 
 
 
-}
+
 }
 
 /// Dumps an unpretty version of a tokenstream. Takes any type which implements
@@ -2453,13 +2453,13 @@ pub fn unpretty_print<T: std::fmt::Display>(ts: T) -> String { unreachable!()
 
 }
 
-/// `trim_left_matches` has been deprecated in favor of `trim_start_matches`.
-/// This helper silences the warning, as we need to continue using
-/// `trim_left_matches` for rust 1.15 support.
-#[allow(deprecated)]
-fn trim_start_matches(s: &str, c: char) -> &str { unreachable!() 
 
-}
+
+
+
+
+
+
 
 /// Helper trait describing values which may be returned by macro implementation
 /// methods used by this crate's macros.

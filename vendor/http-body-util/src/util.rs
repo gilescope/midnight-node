@@ -15,10 +15,10 @@ impl<T: Buf> BufList<T> {
         self.bufs.push_back(buf);
     }
 
-    #[inline]
-    pub(crate) fn pop(&mut self) -> Option<T> { unreachable!() 
+    
 
-}
+
+
 }
 
 impl<T: Buf> Buf for BufList<T> {

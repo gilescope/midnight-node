@@ -100,7 +100,7 @@ use midnight_curves::{
 };
 use midnight_proofs::{
     circuit::{Layouter, SimpleFloorPlanner, Value},
-    dev::cost_model::{circuit_model, CircuitModel},
+    dev::cost_model::CircuitModel,
     plonk::{
         self, Circuit, ConstraintSystem, Error, ProvingKey, VerifyingKey,
     },
@@ -147,11 +147,11 @@ type Curve25519Chip = ForeignEdwardsEccChip<F, Curve25519, MEP, Curve25519Scalar
 
 
 
-/// Byte size of a serialized BLS12-381 G1 commitment (compressed).
-const COMMITMENT_BYTE_SIZE: usize = 48;
 
-/// Byte size of a serialized BLS12-381 scalar.
-const SCALAR_BYTE_SIZE: usize = 32;
+
+
+
+
 
 /// Architecture of the standard library. Specifies what chips need to be
 /// configured.

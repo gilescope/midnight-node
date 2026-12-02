@@ -546,7 +546,7 @@ pub struct LocationRangeIter<'ctx, R: gimli::Reader> {
 }
 
 impl<'ctx, R: gimli::Reader> LocationRangeIter<'ctx, R> {
-    fn next_loc(&mut self) -> Result<Option<(u64, u64, Location<'ctx>)>, Error> { unreachable!() 
+    
 
 
 
@@ -568,7 +568,7 @@ impl<'ctx, R: gimli::Reader> LocationRangeIter<'ctx, R> {
 
 
 
-}
+
 }
 
 impl<'ctx, R> Iterator for LocationRangeIter<'ctx, R>

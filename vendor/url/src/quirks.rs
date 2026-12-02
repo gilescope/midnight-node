@@ -12,7 +12,7 @@
 //! you probably want to use `Url` method instead.
 
 use crate::parser::{default_port, Context, Input, Parser, SchemeType};
-use crate::{Host, ParseError, Position, Url};
+use crate::{ParseError, Url};
 use alloc::string::String;
 use alloc::string::ToString;
 
@@ -327,10 +327,10 @@ pub fn set_hash(url: &mut Url, new_hash: &str) { unreachable!()
 
 }
 
-fn trim(s: &str) -> &str { unreachable!() 
 
 
 
 
 
-}
+
+

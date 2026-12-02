@@ -265,18 +265,7 @@ where
 
 }
 
-    /// Scan through each key-value pair in the map and keep those where the
-    /// closure `keep` returns `true`.
-    ///
-    /// The elements are visited in order, and remaining elements keep their
-    /// order.
-    ///
-    /// Computes in **O(n)** time (average).
-    #[allow(unused_mut)]
-    pub(crate) fn mut_entries<F>(&mut self, mut op: F)
-    where
-        F: FnMut(&mut K, &mut V),
-    { unreachable!() 
+    
 
 
 
@@ -294,7 +283,18 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<K, V> Map<K, V>

@@ -303,10 +303,10 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
         cache
     }
 
-    /// Whether this LRU cache is unbounded.
-    fn is_unbounded(&self) -> bool { unreachable!() 
+    
 
-}
+
+
 
     /// Puts a key-value pair into cache. If the key already exists in the cache, then it updates
     /// the key's value and returns the old value. Otherwise, `None` is returned.
@@ -1701,7 +1701,7 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
 
 }
 
-    fn remove_first(&mut self) -> Option<Box<LruEntry<K, V>>> { unreachable!() 
+    
 
 
 
@@ -1715,7 +1715,7 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
 
 
 
-}
+
 
     fn remove_last(&mut self) -> Option<Box<LruEntry<K, V>>> {
         let prev;
@@ -1751,14 +1751,14 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     }
 
     // Attaches `node` before the sigil `self.tail` node.
-    fn attach_last(&mut self, node: *mut LruEntry<K, V>) { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl<K, V, S> Drop for LruCache<K, V, S> {

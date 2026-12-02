@@ -2,7 +2,7 @@
 
 use crate::constants;
 #[cfg(feature = "read")]
-use crate::read::{AttributeValue, DebuggingInformationEntry};
+use crate::read::DebuggingInformationEntry;
 use crate::read::{Error, Reader, Result};
 
 /// Convert a u64 to an i64, with sign extension if required.

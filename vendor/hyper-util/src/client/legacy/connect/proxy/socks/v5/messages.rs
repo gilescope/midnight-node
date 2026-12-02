@@ -1,6 +1,6 @@
 use super::super::{ParsingError, SerializeError};
 
-use bytes::{Buf, BufMut, BytesMut};
+use bytes::BytesMut;
 use std::net::SocketAddr;
 
 ///  +----+----------+----------+
@@ -79,7 +79,7 @@ pub enum Status {
 }
 
 impl NegotiationReq<'_> {
-    pub fn write_to_buf(&self, buf: &mut BytesMut) -> Result<usize, SerializeError> { unreachable!() 
+    
 
 
 
@@ -89,7 +89,7 @@ impl NegotiationReq<'_> {
 
 
 
-}
+
 }
 
 impl TryFrom<&mut BytesMut> for NegotiationRes {
@@ -110,7 +110,7 @@ impl TryFrom<&mut BytesMut> for NegotiationRes {
 }
 
 impl AuthenticationReq<'_> {
-    pub fn write_to_buf(&self, buf: &mut BytesMut) -> Result<usize, SerializeError> { unreachable!() 
+    
 
 
 
@@ -124,7 +124,7 @@ impl AuthenticationReq<'_> {
 
 
 
-}
+
 }
 
 impl TryFrom<&mut BytesMut> for AuthenticationRes {
@@ -148,7 +148,7 @@ impl TryFrom<&mut BytesMut> for AuthenticationRes {
 }
 
 impl ProxyReq<'_> {
-    pub fn write_to_buf(&self, buf: &mut BytesMut) -> Result<usize, SerializeError> { unreachable!() 
+    
 
 
 
@@ -165,7 +165,7 @@ impl ProxyReq<'_> {
 
 
 
-}
+
 }
 
 impl TryFrom<&mut BytesMut> for ProxyRes {
@@ -197,7 +197,7 @@ impl TryFrom<&mut BytesMut> for ProxyRes {
 }
 
 impl Address {
-    pub fn write_to_buf(&self, buf: &mut BytesMut) -> Result<usize, SerializeError> { unreachable!() 
+    
 
 
 
@@ -236,7 +236,7 @@ impl Address {
 
 
 
-}
+
 }
 
 impl TryFrom<&mut BytesMut> for Address {

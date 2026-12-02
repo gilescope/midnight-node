@@ -43,9 +43,7 @@ where
 
 }
 
-    /// Return current cursor position.
-    #[inline]
-    fn get_pos(&self) -> usize { unreachable!() 
+    
 
 
 
@@ -56,7 +54,9 @@ where
 
 
 
-}
+
+
+
 
     /// Return size of the internal buffer in bytes.
     #[inline]
@@ -64,11 +64,11 @@ where
 
 }
 
-    #[inline]
-    fn set_pos_unchecked(&mut self, pos: usize) { unreachable!() 
+    
 
 
-}
+
+
 
     /// Return number of remaining bytes in the internal buffer.
     #[inline]
@@ -76,7 +76,7 @@ where
 
 }
 
-    fn check_remaining(&self, dlen: usize) -> Result<(), StreamCipherError> { unreachable!() 
+    
 
 
 
@@ -103,7 +103,7 @@ where
 
 
 
-}
+
 }
 
 impl<T: StreamCipherCore> StreamCipher for StreamCipherCoreWrapper<T>

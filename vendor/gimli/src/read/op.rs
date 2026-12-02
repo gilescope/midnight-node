@@ -1234,7 +1234,7 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
 
 }
 
-    fn evaluate_one_operation(&mut self) -> Result<OperationEvaluationResult<R>> { unreachable!() 
+    
 
 
 
@@ -1603,7 +1603,7 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
 
 
 
-}
+
 
     /// Get the result if this is an evaluation for a value.
     ///
@@ -1915,7 +1915,7 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
 
 }
 
-    fn end_of_expression(&mut self) -> bool { unreachable!() 
+    
 
 
 
@@ -1926,10 +1926,9 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
 
 
 
-}
 
-    fn evaluate_internal(&mut self) -> Result<EvaluationResult<R>> { unreachable!() 
 
+    
 
 
 
@@ -2011,7 +2010,8 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
 
 
 
-}
+
+
 }
 
 #[cfg(test)]

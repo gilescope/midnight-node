@@ -3,8 +3,8 @@
 use core::fmt;
 use core::ops::{ControlFlow, Range};
 
-use crate::parser::str::{find_split_hole, rfind};
-use crate::spec::{Spec, UriSpec};
+use crate::parser::str::rfind;
+use crate::spec::Spec;
 
 use super::pct_case::PctCaseNormalized;
 use super::{Error, NormalizationMode, NormalizationOp};
@@ -504,23 +504,14 @@ pub(crate) enum PathCharacteristic {
 }
 
 impl PathCharacteristic {
-    /// Returns true if the path is absolute.
-    #[inline]
-    #[must_use]
-    pub(crate) fn is_absolute(self) -> bool { unreachable!() 
+    
 
-}
 
-    /// Returns the characteristic of the path.
-    pub(crate) fn from_path_to_display<S: Spec>(
-        path: &PathToNormalize<'_>,
-        op: NormalizationOp,
-        authority_is_present: bool,
-    ) -> Self { unreachable!() 
 
 
 
 
+    
 
 
 
@@ -588,7 +579,16 @@ impl PathCharacteristic {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Path segment kind.

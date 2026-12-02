@@ -173,7 +173,7 @@ use crate::net::IpAddr;
     target_os = "hermit"
 ))]
 use crate::net::{SocketAddr, ToSocketAddrs};
-use crate::parser::{to_u32, Context, Parser, SchemeType, USERINFO};
+use crate::parser::{to_u32, Context, Parser, USERINFO};
 use alloc::borrow::Cow;
 use alloc::borrow::ToOwned;
 use alloc::str;
@@ -1596,23 +1596,23 @@ impl Url {
         }
     }
 
-    fn take_fragment(&mut self) -> Option<String> { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    fn restore_already_parsed_fragment(&mut self, fragment: Option<String>) { unreachable!() 
 
 
+    
 
 
 
 
-}
+
+
+
 
     /// Change this URL’s query string. If `query` is `None`, this URL's
     /// query string will be cleared.
@@ -1718,7 +1718,7 @@ impl Url {
 
 }
 
-    fn take_after_path(&mut self) -> String { unreachable!() 
+    
 
 
 
@@ -1727,7 +1727,7 @@ impl Url {
 
 
 
-}
+
 
     /// Change this URL’s path.
     ///
@@ -1801,7 +1801,7 @@ impl Url {
 
 }
 
-    fn restore_after_path(&mut self, old_after_path_position: u32, after_path: &str) { unreachable!() 
+    
 
 
 
@@ -1814,7 +1814,7 @@ impl Url {
 
 
 
-}
+
 
     /// Change this URL’s port number.
     ///
@@ -1897,7 +1897,7 @@ impl Url {
 
 }
 
-    fn set_port_internal(&mut self, port: Option<u16>) { unreachable!() 
+    
 
 
 
@@ -1934,7 +1934,7 @@ impl Url {
 
 
 
-}
+
 
     /// Change this URL’s host.
     ///
@@ -2082,8 +2082,7 @@ impl Url {
 
 }
 
-    /// opt_new_port: None means leave unchanged, Some(None) means remove any port number.
-    fn set_host_internal(&mut self, host: Host<Cow<'_, str>>, opt_new_port: Option<Option<u16>>) { unreachable!() 
+    
 
 
 
@@ -2123,7 +2122,8 @@ impl Url {
 
 
 
-}
+
+
 
     /// Change this URL’s host to the given IP address.
     ///

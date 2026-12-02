@@ -1,4 +1,4 @@
-use super::{eq_origin, Action, Attempt, Policy};
+use super::{Action, Attempt, Policy};
 use http::{
     header::{self, HeaderName},
     Request,
@@ -14,11 +14,11 @@ pub struct FilterCredentials {
     blocked: bool,
 }
 
-const BLOCKLIST: &[HeaderName] = &[
-    header::AUTHORIZATION,
-    header::COOKIE,
-    header::PROXY_AUTHORIZATION,
-];
+
+
+
+
+
 
 impl FilterCredentials {
     /// Create a new [`FilterCredentials`] that removes blocklisted request headers in cross-origin

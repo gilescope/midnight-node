@@ -314,15 +314,6 @@ where
 }
 }
 
-const TAG_CONT: u8 = 0b1000_0000;
-const TAG_TWO_B: u8 = 0b1100_0000;
-const TAG_THREE_B: u8 = 0b1110_0000;
-const TAG_FOUR_B: u8 = 0b1111_0000;
-const MAX_ONE_B: u32 = 0x80;
-const MAX_TWO_B: u32 = 0x800;
-const MAX_THREE_B: u32 = 0x10000;
-
-fn encode_utf8(writer: &mut impl Writer, c: char) -> Result<(), EncodeError> { unreachable!() 
 
 
 
@@ -346,7 +337,16 @@ fn encode_utf8(writer: &mut impl Writer, c: char) -> Result<(), EncodeError> { u
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 impl Encode for str {
     fn encode<E: Encoder>(&self, encoder: &mut E) -> Result<(), EncodeError> { unreachable!() 

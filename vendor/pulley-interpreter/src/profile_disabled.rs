@@ -13,7 +13,7 @@ impl ExecutingPc {
 
 }
 
-    pub(crate) fn set_done(&self) {}
+    
 }
 
 #[derive(Copy, Clone)]
@@ -23,7 +23,7 @@ pub(crate) struct ExecutingPcRef<'a> {
 }
 
 impl ExecutingPcRef<'_> {
-    pub(crate) fn record(&self, pc: usize) { unreachable!() 
+    
 
-}
+
 }

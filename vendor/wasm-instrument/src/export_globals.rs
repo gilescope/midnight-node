@@ -46,14 +46,14 @@ pub fn export_mutable_globals(module: &mut elements::Module, prefix: &str) { unr
 
 }
 
-fn export_section(module: &mut elements::Module) -> Option<&mut elements::ExportSection> { unreachable!() 
 
 
 
 
 
 
-}
+
+
 
 
 

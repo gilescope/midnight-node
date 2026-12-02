@@ -68,7 +68,7 @@ impl Client {
 
 }
 
-    unsafe fn mk() -> io::Result<Client> { unreachable!() 
+    
 
 
 
@@ -85,7 +85,7 @@ impl Client {
 
 
 
-}
+
 
     pub(crate) unsafe fn open(s: &str, check_pipe: bool) -> Result<Client, FromEnvErrorInner> {
         if let Some(client) = Self::from_fifo(s)? {
@@ -206,14 +206,14 @@ impl Client {
         }))
     }
 
-    unsafe fn from_fds(read: c_int, write: c_int) -> Client { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 
     pub fn acquire(&self) -> io::Result<Acquired> { unreachable!() 
 

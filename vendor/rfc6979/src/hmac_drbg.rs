@@ -1,7 +1,7 @@
 use core::fmt::{self, Debug};
 use hmac::{
-    KeyInit, SimpleHmac,
-    digest::{Digest, Mac, OutputSizeUser, array::Array, block_api::BlockSizeUser},
+    SimpleHmac,
+    digest::{Digest, OutputSizeUser, array::Array, block_api::BlockSizeUser},
 };
 
 /// Implementation of [NIST SP800-90A]'s `HMAC_DRBG` HMAC-based deterministic random bit generator.
@@ -45,8 +45,7 @@ where
 
 }
 
-    /// Update `K` and `V` using the provided seed material.
-    fn update(&mut self, inputs: &[&[u8]]) { unreachable!() 
+    
 
 
 
@@ -64,19 +63,20 @@ where
 
 
 
-}
-
-    /// Update `V = HMAC(K, V)`.
-    fn update_v(&mut self) { unreachable!() 
 
 
 
-}
+    
 
-    /// Initialize HMAC using the current value of `K`.
-    fn hmac_k(&self) -> SimpleHmac<D> { unreachable!() 
 
-}
+
+
+
+
+    
+
+
+
 }
 
 impl<D> Debug for HmacDrbg<D>

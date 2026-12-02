@@ -16,7 +16,7 @@
 use crate::curve::Fr;
 use crate::hash::{degrade_to_transient, transient_hash};
 use crate::repr::FieldRepr;
-use base_crypto::hash::{HashOutput, persistent_hash};
+use base_crypto::hash::HashOutput;
 use base_crypto::repr::{BinaryHashRepr, MemWrite};
 use derive_where::derive_where;
 use fake::Dummy;
@@ -325,7 +325,7 @@ impl Debug for MerkleTreeCollapsedUpdate {
 }
 
 impl MerkleTreeCollapsedUpdate {
-    fn step_sizes(mut a: u64, b: u64) -> Vec<u8> { unreachable!() 
+    
 
 
 
@@ -358,7 +358,7 @@ impl MerkleTreeCollapsedUpdate {
 
 
 
-}
+
 
     
 
@@ -715,11 +715,7 @@ impl<A: Storable<D>, D: DB> MerkleTreeNode<A, D> {
         matches!(self, Collapsed { .. })
     }
 
-    fn update_from_evidence_internal(
-        &self,
-        leaf: (HashOutput, A),
-        path: &[TreeInsertionPathEntry],
-    ) -> Result<Self, InvalidUpdate> { unreachable!() 
+    
 
 
 
@@ -773,7 +769,11 @@ impl<A: Storable<D>, D: DB> MerkleTreeNode<A, D> {
 
 
 
-}
+
+
+
+
+
 
     /// Retrieves the leaf hash value at a given index, if available.
     /// `index` *must* be within range of the tree height. Returns `None` if the
@@ -801,12 +801,7 @@ impl<A: Storable<D>, D: DB> MerkleTreeNode<A, D> {
 }
 
 impl<A: Storable<D>, D: DB> MerkleTreeNode<A, D> {
-    fn partial_insert(
-        &self,
-        idx: u128,
-        height: u8,
-        digest: MerkleTreeDigest,
-    ) -> Result<Sp<Self, D>, InvalidUpdate> { unreachable!() 
+    
 
 
 
@@ -847,7 +842,12 @@ impl<A: Storable<D>, D: DB> MerkleTreeNode<A, D> {
 
 
 
-}
+
+
+
+
+
+
 
     /// Force rehash this node and its children
     pub fn rehash(&self) -> Self {
@@ -1093,14 +1093,14 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
         MerkleTree(self.0.collapse(start, end))
     }
 
-    fn partial_insert(
-        self,
-        idx: u128,
-        height: u8,
-        digest: MerkleTreeDigest,
-    ) -> Result<Self, InvalidUpdate> { unreachable!() 
+    
 
-}
+
+
+
+
+
+
 
     /// Apply a collapsed update to the current tree. This update should *not*
     /// touch any collapsed part of the current tree, and should be well-formed.
@@ -1211,12 +1211,7 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
 
 }
 
-    fn find_path_for_leaf_inner<T>(
-        &self,
-        leaf_hash: HashOutput,
-        leaf: T,
-        range: impl RangeBounds<u64>,
-    ) -> Option<MerklePath<T>> { unreachable!() 
+    
 
 
 
@@ -1231,7 +1226,12 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
 
 
 
-}
+
+
+
+
+
+
 
     /// Attempts to replay a piece of insertion evidence against this tree.
     /// Note that this requires the insertion to be from a trusted source, as

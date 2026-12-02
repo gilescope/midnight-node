@@ -269,7 +269,7 @@ where
 
 }
 
-	fn resolve_type_ref(&mut self, signature: code::Signature) -> u32 { unreachable!() 
+	
 
 
 
@@ -284,7 +284,7 @@ where
 
 
 
-}
+
 
 	/// Push one function signature, returning it's calling index.
 	/// Can create corresponding type in type section.

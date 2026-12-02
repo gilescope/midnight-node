@@ -1827,10 +1827,10 @@ impl<K, V, S> CursorMut<'_, K, V, S> {
 }
 
     // Updates the pointer to the current element to the one returned by the at closure function.
-    #[inline]
-    fn muv(&mut self, at: NonNull<Node<K, V>>) { unreachable!() 
+    
 
-}
+
+
 
     /// Inserts the provided key and value before the current element. It checks if an entry
     /// with the given key exists and, if so, replaces its value with the provided `key`
@@ -2324,13 +2324,13 @@ struct DropFilteredValues<'a, K, V> {
 }
 
 impl<K, V> DropFilteredValues<'_, K, V> {
-    #[inline]
-    fn drop_later(&mut self, node: NonNull<Node<K, V>>) { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 impl<K, V> Drop for DropFilteredValues<'_, K, V> {

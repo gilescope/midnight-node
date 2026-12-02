@@ -1,4 +1,4 @@
-use crate::{Tunables, WasmResult, wasm_unsupported};
+use crate::{Tunables, WasmResult};
 use alloc::borrow::Cow;
 use alloc::boxed::Box;
 use core::{fmt, ops::Range};

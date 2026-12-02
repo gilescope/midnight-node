@@ -316,14 +316,14 @@ where
 }
 }
 
-#[inline(never)]
-#[cold]
-fn from_iter_length_fail(length: usize, expected: usize) -> ! { unreachable!() 
 
 
 
 
-}
+
+
+
+
 
 unsafe impl<T, N> GenericSequence<T> for GenericArray<T, N>
 where

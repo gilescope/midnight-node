@@ -67,10 +67,10 @@ impl<'i> ValueDeserializer<'i> {
         }
     }
 
-    pub(crate) fn with_struct_key_validation(mut self) -> Self { unreachable!() 
+    
 
 
-}
+
 }
 
 impl<'i> From<Spanned<DeValue<'i>>> for ValueDeserializer<'i> {

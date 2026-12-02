@@ -11,7 +11,7 @@ use crate::{FieldBytes, NistP256};
 use core::{
     fmt::{self, Debug},
     iter::{Product, Sum},
-    ops::{AddAssign, Mul, MulAssign, Neg, SubAssign},
+    ops::{AddAssign, MulAssign, Neg, SubAssign},
 };
 use elliptic_curve::{
     bigint::U256,

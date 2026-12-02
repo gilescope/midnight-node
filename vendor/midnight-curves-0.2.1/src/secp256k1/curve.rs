@@ -101,9 +101,6 @@ fn hash_to_curve<'a>(
 
 }
 
-/// 3-Isogeny Map for Secp256k1
-/// Reference: <https://www.rfc-editor.org/rfc/rfc9380.html#name-3-isogeny-map-for-secp256k1>
-fn iso_map(x: Fp, y: Fp, z: Fp) -> Secp256k1 { unreachable!() 
 
 
 
@@ -214,7 +211,10 @@ fn iso_map(x: Fp, y: Fp, z: Fp) -> Secp256k1 { unreachable!()
 
 
 
-}
+
+
+
+
 
 #[cfg(test)]
 mod tests {

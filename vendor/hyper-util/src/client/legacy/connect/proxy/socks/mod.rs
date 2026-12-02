@@ -41,11 +41,6 @@ pub enum SerializeError {
     WouldOverflow,
 }
 
-async fn read_message<T, M, C>(mut conn: &mut T, buf: &mut BytesMut) -> Result<M, SocksError<C>>
-where
-    T: Read + Unpin,
-    M: for<'a> TryFrom<&'a mut BytesMut, Error = ParsingError>,
-{ unreachable!() 
 
 
 
@@ -70,7 +65,12 @@ where
 
 
 
-}
+
+
+
+
+
+
 
 impl<C> std::fmt::Display for SocksError<C> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 

@@ -9,7 +9,7 @@ name_section::NameSection
 		CodeSection, CustomSection, DataSection, ElementSection, ExportSection, FunctionSection,
 		GlobalSection, ImportSection, MemorySection, Section, TableSection, TypeSection,
 	}
-, Deserialize, Error, External, Serialize, Uint32,
+, Deserialize, Error, Serialize, Uint32,
 };
 
 use core::cmp;

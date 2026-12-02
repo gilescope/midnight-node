@@ -14,10 +14,10 @@
 #[cfg(feature = "smallvec")]
 use smallvec::{smallvec, SmallVec};
 
-use super::char_data::{
-    is_rtl,
-    BidiClass::{self, *},
-};
+use super::char_data::
+
+BidiClass::{self}
+;
 use super::level::Level;
 use super::prepare::removed_by_x9;
 use super::LevelRunVec;

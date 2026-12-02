@@ -15,7 +15,7 @@ use core::cmp::Ordering;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct WidthInfo(u16);
 
-const LIGATURE_TRANSPARENT_MASK: u16 = 0b0010_0000_0000_0000;
+
 
 impl WidthInfo {
     /// No special handling necessary
@@ -461,8 +461,6 @@ fn width_in_str(c: char, mut next_info: WidthInfo) -> (i8, WidthInfo) { unreacha
 
 }
 
-#[inline]
-pub fn str_width(s: &str) -> usize { unreachable!() 
 
 
 
@@ -472,7 +470,9 @@ pub fn str_width(s: &str) -> usize { unreachable!()
 
 
 
-}
+
+
+
 
 /// Returns the [UAX #11](https://www.unicode.org/reports/tr11/) based width of `c` by
 /// consulting a multi-level lookup table.

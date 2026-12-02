@@ -8,17 +8,17 @@ use core::{
     ops::{Mul, Neg},
 };
 use elliptic_curve::{
-    ff::{Field, PrimeField},
+    ff::Field,
     generic_array::ArrayLength,
     group::{prime::PrimeCurveAffine, GroupEncoding},
     point::{AffineCoordinates, DecompactPoint, DecompressPoint, Double},
     sec1::{
-        self, CompressedPoint, EncodedPoint, FromEncodedPoint, ModulusSize, ToCompactEncodedPoint,
+        CompressedPoint, EncodedPoint, FromEncodedPoint, ModulusSize, ToCompactEncodedPoint,
         ToEncodedPoint, UncompressedPointSize,
     },
-    subtle::{Choice, ConditionallySelectable, ConstantTimeEq, ConstantTimeGreater, CtOption},
+    subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption},
     zeroize::DefaultIsZeroes,
-    Error, FieldBytes, FieldBytesEncoding, FieldBytesSize, PublicKey, Result, Scalar,
+    Error, FieldBytes, FieldBytesSize, PublicKey, Result, Scalar,
 };
 
 #[cfg(feature = "serde")]

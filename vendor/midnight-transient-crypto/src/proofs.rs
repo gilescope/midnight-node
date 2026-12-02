@@ -16,7 +16,7 @@
 //! focus of [Compact](https://github.com/input-output-hk/compactc).
 
 use crate::curve::{Fr, outer};
-use base_crypto::hash::{HashOutput, persistent_hash};
+use base_crypto::hash::HashOutput;
 use derive_where::derive_where;
 use lazy_static::lazy_static;
 use lru::LruCache;
@@ -34,7 +34,7 @@ use rand::distributions::{Distribution, Standard};
 use rand::{CryptoRng, Rng};
 use serde::{Deserialize, Deserializer, Serialize, Serializer, ser::Error as SerError};
 use serialize::{
-    Deserializable, Serializable, Tagged, VecExt, tag_enforcement_test, tagged_deserialize,
+    Deserializable, Serializable, Tagged, VecExt, tag_enforcement_test,
 };
 #[cfg(feature = "proptest")]
 use serialize::{NoStrategy, simple_arbitrary};
@@ -252,7 +252,7 @@ lazy_static! {
 }
 
 impl<T: Zkir> InnerProverKey<T> {
-    fn try_cache(&mut self) { unreachable!() 
+    
 
 
 
@@ -265,7 +265,7 @@ impl<T: Zkir> InnerProverKey<T> {
 
 
 
-}
+
 }
 
 impl<T: Zkir> ProverKey<T> {

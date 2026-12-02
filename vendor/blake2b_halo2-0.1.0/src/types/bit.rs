@@ -9,15 +9,15 @@ use midnight_proofs::utils::rational::Rational;
 struct Bit(bool);
 
 impl Bit {
-    /// Creates a new [Bit] element. When the byte is created, it is constrained to be in the
-    /// range [0, 1] and its internal member is a boolean.
-    fn new_from_field<F: PrimeField>(field: F) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
 }
 
 /// Allows us to call the .assign_advice() method of the region with a Bit as its value

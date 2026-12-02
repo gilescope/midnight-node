@@ -1318,14 +1318,7 @@ impl<R: Reader> CommonInformationEntry<R> {
 
 }
 
-    fn parse_rest<Section: UnwindSection<R>>(
-        offset: R::Offset,
-        length: R::Offset,
-        format: Format,
-        bases: &BaseAddresses,
-        section: &Section,
-        mut rest: R,
-    ) -> Result<CommonInformationEntry<R>> { unreachable!() 
+    
 
 
 
@@ -1384,7 +1377,14 @@ impl<R: Reader> CommonInformationEntry<R> {
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 /// # Signal Safe Methods
@@ -1536,17 +1536,17 @@ where
     R: Reader,
     Section: UnwindSection<R>,
 {
-    fn parse_partial(
-        section: &Section,
-        bases: &'bases BaseAddresses,
-        input: &mut R,
-    ) -> Result<PartialFrameDescriptionEntry<'bases, Section, R>> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
 
     /// Fully parse this FDE.
     ///
@@ -1631,20 +1631,7 @@ where
 }
 
 impl<R: Reader> FrameDescriptionEntry<R> {
-    fn parse_rest<Section, F>(
-        offset: R::Offset,
-        length: R::Offset,
-        format: Format,
-        cie_pointer: Section::Offset,
-        mut rest: R,
-        section: &Section,
-        bases: &BaseAddresses,
-        mut get_cie: F,
-    ) -> Result<FrameDescriptionEntry<R>>
-    where
-        Section: UnwindSection<R>,
-        F: FnMut(&Section, &BaseAddresses, Section::Offset) -> Result<CommonInformationEntry<R>>,
-    { unreachable!() 
+    
 
 
 
@@ -1679,13 +1666,6 @@ impl<R: Reader> FrameDescriptionEntry<R> {
 
 
 
-}
-
-    fn parse_addresses(
-        input: &mut R,
-        cie: &CommonInformationEntry<R>,
-        parameters: &PointerEncodingParameters<'_, R>,
-    ) -> Result<(u64, u64)> { unreachable!() 
 
 
 
@@ -1697,7 +1677,27 @@ impl<R: Reader> FrameDescriptionEntry<R> {
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Return the table of unwind information for this FDE.
     #[inline]
@@ -2580,9 +2580,9 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn is_default(&self) -> bool { unreachable!() 
+    
 
-}
+
 
     fn get(&self, register: Register) -> RegisterRule<T> { unreachable!() 
 
@@ -2761,12 +2761,12 @@ where
     T: ReaderOffset,
     S: UnwindContextStorage<T>,
 {
-    fn is_default(&self) -> bool { unreachable!() 
+    
 
 
 
 
-}
+
 
     /// Get the starting PC address that this row applies to.
     pub fn start_address(&self) -> u64 { unreachable!() 
@@ -2895,14 +2895,14 @@ impl<T: ReaderOffset> Default for CfaRule<T> {
 }
 
 impl<T: ReaderOffset> CfaRule<T> {
-    fn is_default(&self) -> bool { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 /// An entry in the abstract CFI table that describes how to find the value of a
@@ -2951,9 +2951,9 @@ pub enum RegisterRule<T: ReaderOffset> {
 }
 
 impl<T: ReaderOffset> RegisterRule<T> {
-    fn is_defined(&self) -> bool { unreachable!() 
+    
 
-}
+
 }
 
 /// A parsed call frame instruction.
@@ -3254,8 +3254,8 @@ pub enum CallFrameInstruction<T: ReaderOffset> {
     Nop,
 }
 
-const CFI_INSTRUCTION_HIGH_BITS_MASK: u8 = 0b1100_0000;
-const CFI_INSTRUCTION_LOW_BITS_MASK: u8 = !CFI_INSTRUCTION_HIGH_BITS_MASK;
+
+
 
 impl<T: ReaderOffset> CallFrameInstruction<T> {
     fn parse<R: Reader<Offset = T>>(
@@ -3687,11 +3687,6 @@ fn parse_encoded_pointer<R: Reader>(
 
 }
 
-fn parse_encoded_value<R: Reader>(
-    encoding: constants::DwEhPe,
-    parameters: &PointerEncodingParameters<'_, R>,
-    input: &mut R,
-) -> Result<u64> { unreachable!() 
 
 
 
@@ -3712,7 +3707,12 @@ fn parse_encoded_value<R: Reader>(
 
 
 
-}
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

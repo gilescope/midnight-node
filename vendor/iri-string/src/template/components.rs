@@ -69,16 +69,16 @@ impl<'a> ExprBody<'a> {
 pub struct VarName<'a>(&'a str);
 
 impl<'a> VarName<'a> {
-    /// Creates a `VarName` from the trusted string.
-    ///
-    /// # Precondition
-    ///
-    /// The given string should be a valid variable name.
-    #[inline]
-    #[must_use]
-    pub(super) fn from_trusted(s: &'a str) -> Self { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
 
     /// Creates a `VarName` from the string.
     ///
@@ -135,13 +135,7 @@ impl<'a> VarSpec<'a> {
 
 }
 
-    /// Parses the trusted varspec string.
-    ///
-    /// # Panics
-    ///
-    /// May panic if the input is invalid.
-    #[must_use]
-    pub(super) fn parse_trusted(s: &'a str) -> Self { unreachable!() 
+    
 
 
 
@@ -165,7 +159,13 @@ impl<'a> VarSpec<'a> {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 /// Variable list.
@@ -247,8 +247,7 @@ pub(super) enum MaybeOperator {
 }
 
 impl MaybeOperator {
-    /// Returns the operator for the given character.
-    pub(super) fn from_byte(b: u8) -> Option<Self> { unreachable!() 
+    
 
 
 
@@ -264,7 +263,8 @@ impl MaybeOperator {
 
 
 
-}
+
+
 }
 
 /// Working operator.
@@ -289,9 +289,7 @@ pub(super) enum Operator {
 }
 
 impl Operator {
-    /// Returns the operator for the given character.
-    #[must_use]
-    pub(super) fn from_byte(b: u8) -> Option<Self> { unreachable!() 
+    
 
 
 
@@ -302,7 +300,9 @@ impl Operator {
 
 
 
-}
+
+
+
 
     /// Returns the string length of the operator.
     #[inline]

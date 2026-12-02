@@ -28,7 +28,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
-use crate::{HttpBody, HttpRequest};
+use crate::HttpRequest;
 
 use futures_util::future::{self, Either};
 use hyper_util::rt::{TokioExecutor, TokioIo};

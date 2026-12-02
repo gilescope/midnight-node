@@ -22,18 +22,18 @@ use midnight_circuits::{
     field::decomposition::chip::P2RDecompositionConfig, testing_utils::FromScratch,
 };
 use midnight_circuits::{
-    instructions::AssertionInstructions,
-    types::{AssignedByte, InnerValue},
+    
+types::AssignedByte,
     CircuitField, ComposableChip,
 };
 #[cfg(test)]
 use midnight_proofs::plonk::Instance;
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Value},
+    circuit::{Chip, Layouter},
     plonk::{Advice, Column, ConstraintSystem, Error, Fixed},
 };
 
-use crate::external::{convert_to_bytes, unsafe_convert_to_bytes, NG};
+use crate::external::NG;
 
 /// The chip for the external implementation of keccak and sha3.
 ///

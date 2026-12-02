@@ -7,14 +7,14 @@ use core::hash::{Hash, Hasher};
 //
 // In general, supported deserializers should catch this and not literally emit
 // these strings but rather emit `Spanned` as they're intended.
-#[cfg(feature = "serde")]
-pub(crate) const NAME: &str = "$__serde_spanned_private_Spanned";
-#[cfg(feature = "serde")]
-pub(crate) const START_FIELD: &str = "$__serde_spanned_private_start";
-#[cfg(feature = "serde")]
-pub(crate) const END_FIELD: &str = "$__serde_spanned_private_end";
-#[cfg(feature = "serde")]
-pub(crate) const VALUE_FIELD: &str = "$__serde_spanned_private_value";
+
+
+
+
+
+
+
+
 #[cfg(feature = "serde")]
 pub(crate) fn is_spanned(name: &'static str) -> bool { unreachable!() 
 
@@ -110,9 +110,9 @@ impl<T> Spanned<T> {
 
 #[cfg(feature = "serde")]
 impl<T> Spanned<T> {
-    pub(crate) const START_FIELD: &str = START_FIELD;
-    pub(crate) const END_FIELD: &str = END_FIELD;
-    pub(crate) const VALUE_FIELD: &str = VALUE_FIELD;
+    
+    
+    
 }
 
 impl<T: core::fmt::Display> core::fmt::Display for Spanned<T> {

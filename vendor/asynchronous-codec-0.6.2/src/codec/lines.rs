@@ -1,7 +1,7 @@
 use crate::{Decoder, Encoder};
-use bytes::{BufMut, BytesMut};
+use bytes::BytesMut;
 use memchr::memchr;
-use std::io::{Error, ErrorKind};
+use std::io::Error;
 
 /// A simple `Codec` implementation that splits up data into lines.
 ///

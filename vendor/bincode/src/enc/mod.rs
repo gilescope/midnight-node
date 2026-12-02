@@ -84,20 +84,20 @@ where
 }
 }
 
-/// Encode the variant of the given option. Will not encode the option itself.
-#[inline]
-pub(crate) fn encode_option_variant<E: Encoder, T>(
-    encoder: &mut E,
-    value: &Option<T>,
-) -> Result<(), EncodeError> { unreachable!() 
 
 
 
 
-}
 
-/// Encodes the length of any slice, container, etc into the given encoder
-#[inline]
-pub(crate) fn encode_slice_len<E: Encoder>(encoder: &mut E, len: usize) -> Result<(), EncodeError> { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+

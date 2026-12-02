@@ -259,11 +259,7 @@ pub struct BYInverter<const L: usize> {
 type Matrix = [[i64; 2]; 2];
 
 impl<const L: usize> BYInverter<L> {
-    /// Returns the Bernstein-Yang transition matrix multiplied by 2^62 and the
-    /// new value of the delta variable for the 62 basic steps of the
-    /// Bernstein-Yang method, which are to be performed sequentially for
-    /// specified initial values of f, g and delta
-    fn jump(f: &CInt<62, L>, g: &CInt<62, L>, mut delta: i64) -> (i64, Matrix) { unreachable!() 
+    
 
 
 
@@ -291,18 +287,22 @@ impl<const L: usize> BYInverter<L> {
 
 
 
-}
-
-    /// Returns the updated values of the variables f and g for specified
-    /// initial ones and Bernstein-Yang transition matrix multiplied by
-    /// 2^62. The returned vector is "matrix * (f, g)' / 2^62", where "'" is the
-    /// transpose operator
-    fn fg(f: CInt<62, L>, g: CInt<62, L>, t: Matrix) -> (CInt<62, L>, CInt<62, L>) { unreachable!() 
 
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+
+
+
 
     /// Returns the updated values of the variables d and e for specified
     /// initial ones and Bernstein-Yang transition matrix multiplied by

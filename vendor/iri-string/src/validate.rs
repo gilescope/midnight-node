@@ -75,9 +75,7 @@ pub(crate) enum ErrorKind {
 }
 
 impl ErrorKind {
-    /// Returns the human-friendly description for the error kind.
-    #[must_use]
-    fn description(self) -> &'static str { unreachable!() 
+    
 
 
 
@@ -92,7 +90,9 @@ impl ErrorKind {
 
 
 
-}
+
+
+
 }
 
 /// Validates [IRI][uri].

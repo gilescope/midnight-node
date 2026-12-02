@@ -4,7 +4,7 @@ use rand::seq::SliceRandom;
 use rand::Rng;
 use std::ops;
 
-const DEFAULT_STR_LEN_RANGE: ops::Range<usize> = 5..20;
+
 
 impl Dummy<usize> for String {
     fn dummy_with_rng<R: Rng + ?Sized>(len: &usize, rng: &mut R) -> Self { unreachable!() 

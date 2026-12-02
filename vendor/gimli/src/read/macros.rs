@@ -2,7 +2,7 @@ use crate::common::{DebugMacinfoOffset, SectionId};
 use crate::endianity::Endianity;
 use crate::read::{EndianSlice, Reader, ReaderOffset, Section, UnitRef};
 use crate::{
-    constants, DebugLineOffset, DebugMacroOffset, DebugStrOffset, DebugStrOffsetsIndex, DwMacinfo,
+    DebugLineOffset, DebugMacroOffset, DebugStrOffset, DebugStrOffsetsIndex, DwMacinfo,
     DwMacro, Error, Format, Result,
 };
 
@@ -202,9 +202,9 @@ struct MacroUnitHeader<R: Reader> {
 }
 
 impl<R: Reader> MacroUnitHeader<R> {
-    const OFFSET_SIZE_FLAG: u8 = 0b0000_0001;
-    const DEBUG_LINE_OFFSET_FLAG: u8 = 0b0000_0010;
-    const OPCODE_OPERANDS_TABLE_FLAG: u8 = 0b0000_0100;
+    
+    
+    
 
     fn parse(input: &mut R) -> Result<Self> { unreachable!() 
 

@@ -2,8 +2,8 @@ use bytes::Buf;
 use http_body::{Body, Frame};
 use pin_project_lite::pin_project;
 use std::{
-    any::type_name,
-    fmt,
+    
+fmt,
     pin::Pin,
     task::{Context, Poll},
 };

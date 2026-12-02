@@ -14,7 +14,7 @@ use core::marker::PhantomData;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use crate::common::{self, LengthCheck, SliceVisitor, StrIntoBufVisitor};
+use crate::common::LengthCheck;
 
 #[cfg(feature = "zeroize")]
 use zeroize::Zeroize;

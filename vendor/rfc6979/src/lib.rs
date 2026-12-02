@@ -47,7 +47,7 @@ pub use hmac;
 pub use hmac::digest::array::typenum::consts;
 
 use crate::hmac_drbg::HmacDrbg;
-use bigint::{Encoding, Limb, Unsigned};
+use bigint::{Encoding, Unsigned};
 use core::fmt;
 use hmac::digest::{Digest, OutputSizeUser, block_api::BlockSizeUser};
 

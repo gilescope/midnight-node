@@ -307,12 +307,6 @@ where
 }
 }
 
-/// Decodes only the option variant from the decoder. Will not read any more data than that.
-#[inline]
-pub(crate) fn decode_option_variant<D: Decoder>(
-    decoder: &mut D,
-    type_name: &'static str,
-) -> Result<Option<()>, DecodeError> { unreachable!() 
 
 
 
@@ -323,12 +317,18 @@ pub(crate) fn decode_option_variant<D: Decoder>(
 
 
 
-}
-
-/// Decodes the length of any slice, container, etc from the decoder
-#[inline]
-pub(crate) fn decode_slice_len<D: Decoder>(decoder: &mut D) -> Result<usize, DecodeError> { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+

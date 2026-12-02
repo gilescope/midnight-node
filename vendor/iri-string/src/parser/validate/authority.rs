@@ -248,8 +248,6 @@ pub(crate) fn validate_host<S: Spec>(i: &str) -> Result<(), Error> {
     }
 }
 
-/// Returns `Ok(_)` if the string matches `reg-name` or `ireg-name`.
-pub(crate) fn validate_reg_name<S: Spec>(i: &str) -> Result<(), Error> { unreachable!() 
 
 
 
@@ -260,7 +258,9 @@ pub(crate) fn validate_reg_name<S: Spec>(i: &str) -> Result<(), Error> { unreach
 
 
 
-}
+
+
+
 
 #[cfg(test)]
 #[cfg(feature = "alloc")]
