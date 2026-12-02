@@ -7,7 +7,7 @@ license-file.workspace = true
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-jsonrpsee  = { workspace = true, features = [ "client", "server", "macros" ] }
+jsonrpsee  = { workspace = true, features = [ "server", "macros" ] }
 schemars.workspace = true
 serde.workspace = true
 hex.workspace = true

@@ -19,7 +19,6 @@ io
 ;
 
 use ff::{Field, FromUniformBytes, PrimeField};
-use goldenfile::Mint;
 use midnight_curves::Fq;
 use midnight_proofs::{
     circuit::Layouter,

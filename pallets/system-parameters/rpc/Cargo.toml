@@ -10,7 +10,7 @@ repository.workspace = true
 description = "RPC endpoints for system-parameters pallet"
 
 [dependencies]
-jsonrpsee = { workspace = true, features = ["client", "server", "macros"] }
+jsonrpsee = { workspace = true, features = [ "server", "macros"] }
 schemars.workspace = true
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
