@@ -18,13 +18,13 @@ impl Palette {
 
 }
 
-    pub(crate) fn plain() -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 
     pub(crate) fn description<D: std::fmt::Display>(self, display: D) -> Styled<D> { unreachable!() 
 

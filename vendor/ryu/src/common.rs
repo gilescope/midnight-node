@@ -20,8 +20,6 @@
 
 // Returns the number of decimal digits in v, which must not contain more than 9
 // digits.
-#[cfg_attr(feature = "no-panic", inline)]
-pub fn decimal_length9(v: u32) -> u32 { unreachable!() 
 
 
 
@@ -45,7 +43,9 @@ pub fn decimal_length9(v: u32) -> u32 { unreachable!()
 
 
 
-}
+
+
+
 
 // Returns e == 0 ? 1 : [log_2(5^e)]; requires 0 <= e <= 3528.
 #[cfg_attr(feature = "no-panic", inline)]

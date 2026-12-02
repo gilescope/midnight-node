@@ -13,7 +13,7 @@
 // except according to those terms.
 
 use core::str;
-use libc::{self, c_int, size_t, strerror_r, strlen};
+use libc::{self, c_int};
 
 use crate::Errno;
 

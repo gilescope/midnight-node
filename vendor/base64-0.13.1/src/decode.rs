@@ -9,19 +9,19 @@ use core::fmt;
 use std::error;
 
 // decode logic operates on chunks of 8 input bytes without padding
-const INPUT_CHUNK_LEN: usize = 8;
+
 const DECODED_CHUNK_LEN: usize = 6;
 // we read a u64 and write a u64, but a u64 of input only yields 6 bytes of output, so the last
 // 2 bytes of any output u64 should not be counted as written to (but must be available in a
 // slice).
-const DECODED_CHUNK_SUFFIX: usize = 2;
+
 
 // how many u64's of input to handle at a time
-const CHUNKS_PER_FAST_LOOP_BLOCK: usize = 4;
-const INPUT_BLOCK_LEN: usize = CHUNKS_PER_FAST_LOOP_BLOCK * INPUT_CHUNK_LEN;
+
+
 // includes the trailing 2 bytes for the final u64 write
-const DECODED_BLOCK_LEN: usize =
-    CHUNKS_PER_FAST_LOOP_BLOCK * DECODED_CHUNK_LEN + DECODED_CHUNK_SUFFIX;
+
+
 
 /// Errors that can occur while decoding.
 #[derive(Clone, Debug, PartialEq, Eq)]

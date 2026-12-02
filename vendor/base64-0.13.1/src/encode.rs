@@ -155,10 +155,10 @@ fn encode_with_padding(input: &[u8], config: Config, encoded_size: usize, output
 
 }
 
-#[inline]
-fn read_u64(s: &[u8]) -> u64 { unreachable!() 
 
-}
+
+
+
 
 /// Encode input bytes to utf8 base64 bytes. Does not pad.
 /// `output` must be long enough to hold the encoded `input` without padding.

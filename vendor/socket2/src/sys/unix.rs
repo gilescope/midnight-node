@@ -216,7 +216,7 @@ pub(crate) use libc::SO_PASSCRED;
 ))]
 pub(crate) use libc::SO_PRIORITY;
 pub(crate) use libc::{
-    ip_mreq as IpMreq, linger, IPPROTO_IP, IPPROTO_IPV6, IPV6_MULTICAST_LOOP,
+    ip_mreq as IpMreq, IPPROTO_IP, IPPROTO_IPV6, IPV6_MULTICAST_LOOP,
     IPV6_V6ONLY, IP_ADD_MEMBERSHIP, IP_DROP_MEMBERSHIP, IP_MULTICAST_LOOP, IP_MULTICAST_TTL,
     IP_TTL, SOL_SOCKET, SO_KEEPALIVE, SO_RCVBUF,
     SO_REUSEADDR, SO_SNDBUF, TCP_NODELAY,
@@ -1181,31 +1181,31 @@ pub(crate) fn sendmsg(fd: RawSocket, msg: &MsgHdr<'_, '_, '_>, flags: c_int) -> 
     syscall!(sendmsg(fd, &msg.inner, flags)).map(|n| n as usize)
 }
 
-/// Wrapper around `getsockopt` to deal with platform specific timeouts.
-pub(crate) fn timeout_opt(fd: RawSocket, opt: c_int, val: c_int) -> io::Result<Option<Duration>> { unreachable!() 
-
-}
-
-const fn from_timeval(duration: libc::timeval) -> Option<Duration> {
-    if duration.tv_sec == 0 && duration.tv_usec == 0 {
-        None
-    } else {
-        let sec = duration.tv_sec as u64;
-        let nsec = (duration.tv_usec as u32) * 1000;
-        Some(Duration::new(sec, nsec))
-    }
-}
-
-/// Wrapper around `setsockopt` to deal with platform specific timeouts.
-pub(crate) fn set_timeout_opt(
-    fd: RawSocket,
-    opt: c_int,
-    val: c_int,
-    duration: Option<Duration>,
-) -> io::Result<()> { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 fn into_timeval(duration: Option<Duration>) -> libc::timeval { unreachable!() 
 

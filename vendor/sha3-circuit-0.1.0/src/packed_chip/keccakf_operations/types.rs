@@ -75,10 +75,7 @@ impl<F: PrimeField> AssignedKeccakState<F> {
 }
 
 impl<F: PrimeField> AssignedKeccakState<F> {
-    /// This operation is simply a permutation of the lanes. No in-circuit
-    /// operations are needed. The permutation is given by the formula:
-    /// new_state[j][2i + 3j] = state[i][j]
-    pub(super) fn compute_pi(&self) -> AssignedKeccakState<F> { unreachable!() 
+    
 
 
 
@@ -90,7 +87,10 @@ impl<F: PrimeField> AssignedKeccakState<F> {
 
 
 
-}
+
+
+
+
 }
 
 /// Struct representing the c values. The values are computed as
@@ -119,14 +119,7 @@ impl<F: PrimeField> AssignedCs<F> {
 }
 
 impl KeccakState {
-    /// Adds the values a[i][0] + ... + a[i][4] to compute the spread
-    /// form of c[i] *with error*.
-    ///
-    /// # NOTES
-    ///
-    /// This *does not* add the term from the IV of the previous round which is
-    /// handled independently.
-    pub(super) fn compute_cs_with_error(&self) -> [Value<SpreadBits>; KECCAK_WIDTH] { unreachable!() 
+    
 
 
 
@@ -141,15 +134,7 @@ impl KeccakState {
 
 
 
-}
 
-    /// Computes the new values a[i][j] = a[i][j] + c[x-1] + rotc[x+1].
-    ///
-    /// # NOTES
-    ///
-    /// This *does not* add the term from the IV of the previous round which is
-    /// handled independently
-    pub(super) fn compute_theta_with_error(&self, cs: Cs) -> KeccakState { unreachable!() 
 
 
 
@@ -158,6 +143,7 @@ impl KeccakState {
 
 
 
+    
 
 
 
@@ -168,14 +154,7 @@ impl KeccakState {
 
 
 
-}
 
-    /// computing the value for the chi step which computes
-    /// a[i][j] = a[i][j] xor (not a[i+1][j] and a[i+2][j])
-    ///
-    /// Computes the new values:
-    /// a[i][j] = 2*a[i][j] + (ones - a[i+1][j] + a[i+2][j]).
-    pub(super) fn compute_chi_with_error(&self) -> KeccakState { unreachable!() 
 
 
 
@@ -191,6 +170,7 @@ impl KeccakState {
 
 
 
+    
 
 
 
@@ -199,20 +179,7 @@ impl KeccakState {
 
 
 
-}
 
-    /// Absorbs new message blocks to the state.
-    ///
-    /// Concretely, given a [`KECCAK_ABSORB_LANES`]-length message, it modifies
-    /// the state as: if i+5j < 17 then a[i][j] = a[i][j] + M[i + 5j]
-    ///
-    /// We "shift" the absorbed message via mul2 because this happens during the
-    /// chi step. In this steps the result is in the middle bits so we shift
-    /// to xor-with-error with the middle bits.
-    pub(super) fn absorb_with_error(
-        &self,
-        ms: &[Value<SpreadBits>; KECCAK_ABSORB_LANES],
-    ) -> KeccakState { unreachable!() 
 
 
 
@@ -226,5 +193,38 @@ impl KeccakState {
 
 
 
-}
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

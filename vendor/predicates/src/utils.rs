@@ -46,19 +46,19 @@ where
 }
 }
 
-pub(crate) fn default_find_case<'a, P, Item>(
-    pred: &'a P,
-    expected: bool,
-    variable: &Item,
-) -> Option<reflection::Case<'a>>
-where
-    P: Predicate<Item>,
-    Item: ?Sized,
-{ unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+

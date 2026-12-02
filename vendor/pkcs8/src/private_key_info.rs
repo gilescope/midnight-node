@@ -3,9 +3,9 @@
 use crate::{Error, Result, Version};
 use core::fmt;
 use der::{
-    Decode, DecodeValue, Encode, EncodeValue, FixedTag, Header, Length, Reader, Sequence,
-    TagNumber, Writer,
-    asn1::{AnyRef, BitStringRef, ContextSpecific, OctetStringRef},
+    Decode, DecodeValue, Encode, EncodeValue, FixedTag, Header, Length, Reader, Sequence
+, Writer,
+    asn1::{AnyRef, BitStringRef, OctetStringRef},
 };
 use spki::AlgorithmIdentifier;
 

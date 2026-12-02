@@ -1,8 +1,8 @@
 use core::fmt::{self, Debug};
-use hmac::{
-    SimpleHmac,
-    digest::{Digest, OutputSizeUser, array::Array, block_api::BlockSizeUser},
-};
+use hmac::
+
+digest::{Digest, OutputSizeUser, array::Array, block_api::BlockSizeUser}
+;
 
 /// Implementation of [NIST SP800-90A]'s `HMAC_DRBG` HMAC-based deterministic random bit generator.
 ///

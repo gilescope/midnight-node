@@ -9,7 +9,7 @@ use crate::{
 use core::{borrow::Borrow, iter::Sum};
 use elliptic_curve::{
     BatchNormalize, CurveGroup, Error, Generate, PublicKey, Result, Scalar,
-    array::{sizes::U5, typenum::Unsigned},
+    array::typenum::Unsigned,
     ctutils,
     group::{
         Group, GroupEncoding,

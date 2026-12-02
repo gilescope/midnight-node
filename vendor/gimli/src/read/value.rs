@@ -5,21 +5,21 @@ use crate::constants;
 use crate::read::DebuggingInformationEntry;
 use crate::read::{Error, Reader, Result};
 
-/// Convert a u64 to an i64, with sign extension if required.
-///
-/// This is primarily used when needing to treat `Value::Generic`
-/// as a signed value.
-#[inline]
-fn sign_extend(value: u64, mask: u64) -> i64 { unreachable!() 
 
 
 
-}
 
-#[inline]
-fn mask_bit_size(addr_mask: u64) -> u32 { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 /// The type of an entry on the DWARF stack.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -227,12 +227,7 @@ impl Value {
 
 }
 
-    /// Create a `Value` with the given `value_type` from a `f32` value.
-    ///
-    /// The `value_type` may be integral or floating point.
-    /// The result is not defined if the `f32` value does
-    /// not fit the bounds of the `value_type`.
-    fn from_f32(value_type: ValueType, value: f32) -> Result<Value> { unreachable!() 
+    
 
 
 
@@ -247,16 +242,14 @@ impl Value {
 
 
 
-}
-
-    /// Create a `Value` with the given `value_type` from a `f64` value.
-    ///
-    /// The `value_type` may be integral or floating point.
-    /// The result is not defined if the `f64` value does
-    /// not fit the bounds of the `value_type`.
-    fn from_f64(value_type: ValueType, value: f64) -> Result<Value> { unreachable!() 
 
 
+
+
+
+
+
+    
 
 
 
@@ -269,7 +262,14 @@ impl Value {
 
 
 
-}
+
+
+
+
+
+
+
+
 
     /// Convert a `Value` to the given `value_type`.
     ///
@@ -595,10 +595,7 @@ impl Value {
 
 }
 
-    /// Convert value to bit length suitable for a shift operation.
-    ///
-    /// If the value is negative then an error is returned.
-    fn shift_length(self) -> Result<u64> { unreachable!() 
+    
 
 
 
@@ -612,7 +609,10 @@ impl Value {
 
 
 
-}
+
+
+
+
 
     /// Perform a shift left operation.
     ///

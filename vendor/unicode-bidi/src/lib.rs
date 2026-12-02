@@ -1258,18 +1258,18 @@ fn para_direction(levels: &[Level]) -> Direction { unreachable!()
 
 }
 
-/// Assign levels to characters removed by rule X9.
-///
-/// The levels assigned to these characters are not specified by the algorithm.  This function
-/// assigns each one the level of the previous character, to avoid breaking level runs.
-#[cfg_attr(feature = "flame_it", flamer::flame)]
-fn assign_levels_to_removed_chars(para_level: Level, classes: &[BidiClass], levels: &mut [Level]) { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 /// Get the base direction of the text provided according to the Unicode Bidirectional Algorithm.
 ///

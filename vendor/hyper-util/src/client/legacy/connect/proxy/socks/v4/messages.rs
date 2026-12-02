@@ -1,6 +1,6 @@
-use super::super::{ParsingError, SerializeError};
+use super::super::ParsingError;
 
-use bytes::{BufMut, BytesMut};
+use bytes::BytesMut;
 use std::net::SocketAddrV4;
 
 /// +-----+-----+----+----+----+----+----+----+-------------+------+------------+------+

@@ -16,14 +16,14 @@
 //! `midnight-proofs`, but not `midnight-circuits`. For their return type to
 //! match that of `midnight-circuits`, unsafe type conversions are performed.
 
-use midnight_circuits::{
-    field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget}
+use midnight_circuits::
+field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget}
 
 
 
-,
-    types::AssignedByte,
-};
+
+
+;
 use midnight_proofs::{
     circuit::{AssignedCell, Layouter},
     plonk::Error,

@@ -3,7 +3,7 @@ use alloc::collections::BTreeMap as Map;
 use alloc::vec::Vec;
 use parity_wasm::
 
-elements::{self, FunctionType}
+elements::FunctionType
 ;
 #[cfg(features = "std")]
 use std::collections::HashMap as Map;

@@ -44,13 +44,7 @@ where
     F: PrimeField,
     KeccakF: Keccackf1600Instructions<F>,
 {
-    /// Helper function that takes as input the assigned padding bytes
-    /// and constraints the padding bytes to have the right (constant) value.
-    fn constrain_padding(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        assigned_padding_bytes: &[KeccakF::AssignedByte],
-    ) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -94,7 +88,13 @@ where
 
 
 
-}
+
+
+
+
+
+
+
 
     fn new(chip: KeccakF, mode: HashMode) -> Self { unreachable!() 
 

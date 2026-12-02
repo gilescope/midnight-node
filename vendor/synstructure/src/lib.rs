@@ -163,7 +163,7 @@ extern crate proc_macro;
 
 use std::collections::HashSet;
 
-use syn::parse::{ParseStream, Parser};
+use syn::parse::Parser;
 use syn::spanned::Spanned;
 use syn::visit::{self, Visit};
 use syn::{

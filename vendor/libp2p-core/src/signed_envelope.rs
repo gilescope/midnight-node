@@ -1,4 +1,4 @@
-use crate::{proto, DecodeError};
+use crate::DecodeError;
 use libp2p_identity::SigningError;
 use libp2p_identity::{Keypair, PublicKey};
 use quick_protobuf::{BytesReader, Writer};

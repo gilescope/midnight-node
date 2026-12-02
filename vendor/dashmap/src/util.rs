@@ -3,11 +3,6 @@
 use core::cell::UnsafeCell;
 use core::mem;
 
-pub const fn ptr_size_bits() -> usize {
-    mem::size_of::<usize>() * 8
-}
-
-pub fn map_in_place_2<T, U, F: FnOnce(U, T) -> T>((k, v): (U, &mut T), f: F) { unreachable!() 
 
 
 
@@ -16,23 +11,28 @@ pub fn map_in_place_2<T, U, F: FnOnce(U, T) -> T>((k, v): (U, &mut T), f: F) { u
 
 
 
-}
 
-/// # Safety
-///
-/// Requires that you ensure the reference does not become invalid.
-/// The object has to outlive the reference.
-pub unsafe fn change_lifetime_const<'a, 'b, T>(x: &'a T) -> &'b T { unreachable!() 
 
-}
 
-/// # Safety
-///
-/// Requires that you ensure the reference does not become invalid.
-/// The object has to outlive the reference.
-pub unsafe fn change_lifetime_mut<'a, 'b, T>(x: &'a mut T) -> &'b mut T { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// A simple wrapper around `T`
 ///
@@ -85,10 +85,10 @@ impl<T> SharedValue<T> {
 
 }
 
-    /// Get a mutable raw pointer to the underlying value
-    pub(crate) fn as_ptr(&self) -> *mut T { unreachable!() 
+    
 
-}
+
+
 }
 
 struct AbortOnPanic;

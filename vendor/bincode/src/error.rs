@@ -198,12 +198,7 @@ impl core::fmt::Display for DecodeError {
 }
 
 impl DecodeError {
-    /// If the current error is `InvalidIntegerType`, change the `expected` and
-    /// `found` values from `Ux` to `Ix`. This is needed to have correct error
-    /// reporting in src/varint/decode_signed.rs since this calls
-    /// src/varint/decode_unsigned.rs and needs to correct the `expected` and
-    /// `found` types.
-    pub(crate) fn change_integer_type_to_signed(self) -> DecodeError { unreachable!() 
+    
 
 
 
@@ -211,7 +206,12 @@ impl DecodeError {
 
 
 
-}
+
+
+
+
+
+
 }
 
 /// Indicates which enum variants are allowed
@@ -248,18 +248,18 @@ pub enum IntegerType {
 }
 
 impl IntegerType {
-    /// Change the `Ux` value to the associated `Ix` value.
-    /// Returns the old value if `self` is already `Ix`.
-    pub(crate) const fn into_signed(self) -> Self {
-        match self {
-            Self::U8 => Self::I8,
-            Self::U16 => Self::I16,
-            Self::U32 => Self::I32,
-            Self::U64 => Self::I64,
-            Self::U128 => Self::I128,
-            Self::Usize => Self::Isize,
+    
 
-            other => other,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }

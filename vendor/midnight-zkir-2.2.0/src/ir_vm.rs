@@ -13,9 +13,9 @@
 
 use crate::ir::{IrMinorVersion, OldIrSource};
 
-use super::ir::{Instruction as I, IrSource};
+use super::ir::IrSource;
 use anyhow::{anyhow, bail};
-use base_crypto::fab::{Alignment, AlignmentAtom, AlignmentSegment};
+use base_crypto::fab::{Alignment, AlignmentAtom};
 use base_crypto::hash::persistent_hash;
 use base_crypto::repr::BinaryHashRepr;
 use group::{Group, ff::Field};
@@ -25,7 +25,7 @@ use midnight_circuits::instructions::{
     EqualityInstructions, PublicInputInstructions, RangeCheckInstructions, ZeroInstructions,
 };
 use midnight_circuits::types::{
-    AssignedBit, AssignedByte, AssignedNative, AssignedNativePoint, InnerValue,
+    AssignedByte, AssignedNative, AssignedNativePoint, InnerValue,
 };
 use midnight_proofs::{
     circuit::{Layouter, Value},
@@ -33,13 +33,13 @@ use midnight_proofs::{
 };
 use midnight_zk_stdlib::{Relation, ZkStdLib, ZkStdLibArch};
 use num_bigint::BigUint;
-use serialize::{Deserializable, Serializable, VecExt, tagged_deserialize, tagged_serialize};
+use serialize::{Deserializable, Serializable, VecExt};
 use std::cmp::Ordering;
 use std::io::Read;
 use transient_crypto::curve::EmbeddedGroupAffine;
 use transient_crypto::curve::{FR_BITS, FR_BYTES_STORED, Fr};
 use transient_crypto::curve::{embedded, outer};
-use transient_crypto::fab::{AlignmentExt, ValueReprAlignedValue};
+use transient_crypto::fab::AlignmentExt;
 use transient_crypto::hash::{hash_to_curve, transient_commit, transient_hash};
 use transient_crypto::proofs::{ProofPreimage, ProvingError};
 use transient_crypto::repr::FieldRepr;
@@ -57,21 +57,9 @@ pub struct Preprocessed {
     pub comm_comm: Option<(outer::Scalar, outer::Scalar)>,
 }
 
-fn lnot(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<outer::Scalar>,
-    a: &AssignedNative<outer::Scalar>,
-) -> Result<AssignedNative<outer::Scalar>, Error> { unreachable!() 
 
 
-}
 
-fn fab_decode_to_bytes(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<outer::Scalar>,
-    align: &Alignment,
-    mut inputs: &[AssignedNative<outer::Scalar>],
-) -> Result<Vec<AssignedByte<outer::Scalar>>, Error> { unreachable!() 
 
 
 
@@ -85,15 +73,7 @@ fn fab_decode_to_bytes(
 
 
 
-}
 
-fn fab_decode_to_bytes_inner(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<outer::Scalar>,
-    align: &Alignment,
-    inputs: &mut &[AssignedNative<outer::Scalar>],
-    res: &mut Vec<AssignedByte<outer::Scalar>>,
-) -> Result<AssignedNative<outer::Scalar>, Error> { unreachable!() 
 
 
 
@@ -110,15 +90,7 @@ fn fab_decode_to_bytes_inner(
 
 
 
-}
 
-fn fab_decode_to_bytes_atom(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<outer::Scalar>,
-    align: &AlignmentAtom,
-    inputs: &mut &[AssignedNative<outer::Scalar>],
-    res: &mut Vec<AssignedByte<outer::Scalar>>,
-) -> Result<(), Error> { unreachable!() 
 
 
 
@@ -167,13 +139,7 @@ fn fab_decode_to_bytes_atom(
 
 
 
-}
 
-fn assemble_bytes(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<outer::Scalar>,
-    bytes: &[AssignedByte<outer::Scalar>],
-) -> Result<AssignedNative<outer::Scalar>, Error> { unreachable!() 
 
 
 
@@ -189,17 +155,44 @@ fn assemble_bytes(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // `x`/`y` replace the deprecated coordinate getters, but may not keep the
 // verifier keys of deployed circuits.
-#[allow(deprecated)]
-fn ecc_from_parts(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<outer::Scalar>,
-    x: &AssignedNative<outer::Scalar>,
-    y: &AssignedNative<outer::Scalar>,
-) -> Result<AssignedNativePoint<embedded::AffineExtended>, Error> { unreachable!() 
 
 
 
@@ -212,15 +205,17 @@ fn ecc_from_parts(
 
 
 
-}
+
+
+
+
+
+
+
+
 
 impl IrSource {
-    /// Performs a non-ZK run of a circuit, to ensure that constraints hold, and
-    /// to produce a public input vector, and public input skip information.
-    pub(crate) fn preprocess(
-        &self,
-        preimage: &ProofPreimage,
-    ) -> Result<Preprocessed, ProvingError> { unreachable!() 
+    
 
 
 
@@ -513,7 +508,12 @@ impl IrSource {
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl Relation for IrSource {

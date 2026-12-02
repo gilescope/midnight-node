@@ -1,4 +1,4 @@
-use super::{write::Writer, Encode, Encoder};
+use super::{Encode, Encoder};
 use crate::
 
 error::EncodeError

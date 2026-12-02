@@ -1,6 +1,6 @@
 use super::*;
 use ff::PrimeField;
-use midnight_proofs::circuit::{AssignedCell, Cell, Region, Value};
+use midnight_proofs::circuit::{AssignedCell, Cell, Value};
 use midnight_proofs::plonk::{Advice, Column, Error};
 use midnight_proofs::utils::rational::Rational;
 use std::ops::{BitXor, Sub};

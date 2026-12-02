@@ -25,17 +25,17 @@ use serde::{Deserialize, Serialize};
 #[cfg(feature = "proptest")]
 use serialize::randomised_serialization_test;
 use serialize::{
-    Deserializable, Serializable, Tagged, peek_tag, tag_enforcement_test,
+    Deserializable, Serializable, Tagged, tag_enforcement_test,
 };
 use std::io::{self, Read, Seek, Write};
 use std::sync::Arc;
 use transient_crypto::curve::Fr;
 use transient_crypto::proofs::{
-    ParamsProverProvider, Proof, ProofPreimage, ProverKey, ProvingError, TranscriptHash,
+    ParamsProverProvider, Proof, ProofPreimage, ProverKey, ProvingError,
     VerifierKey, Zkir,
 };
 
-const PK_COMPRESSION_LEVEL: u32 = 6;
+
 
 /// A low-level IR allowing the prover to populate circuit witnesses.
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]

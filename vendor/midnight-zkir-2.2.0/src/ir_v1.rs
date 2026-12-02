@@ -23,40 +23,40 @@
 //! This module also provides adapter types and helper functions for bridging
 //! the current (v2) proving/verification types to the v1 pipeline.
 
-use base_crypto::fab::{Alignment, AlignmentAtom, AlignmentSegment};
+use base_crypto::fab::{Alignment, AlignmentAtom};
 use group::Group;
 use midnight_circuits_v1::instructions::{
     ArithInstructions, AssertionInstructions, AssignmentInstructions, BinaryInstructions,
     ControlFlowInstructions, ConversionInstructions, DecompositionInstructions, EccInstructions,
     EqualityInstructions, PublicInputInstructions, ZeroInstructions,
 };
-use midnight_circuits_v1::types::{AssignedBit, AssignedByte, AssignedNative, AssignedNativePoint};
+use midnight_circuits_v1::types::{AssignedByte, AssignedNative, AssignedNativePoint};
 use midnight_proofs_v1::{
     circuit::{Layouter, Value},
     plonk::Error,
 };
 use midnight_zk_stdlib_v1::{Relation, ZkStdLib, ZkStdLibArch};
-use serialize::{Deserializable, Serializable, Tagged, VecExt, peek_tag};
+use serialize::{Deserializable, Serializable, Tagged, VecExt};
 use std::io::{self, Read, Seek};
 use transient_crypto::curve::{FR_BITS, FR_BYTES_STORED};
 use transient_crypto::fab::AlignmentExt;
 
-use super::ir::{Instruction as I, IrSource};
+use super::ir::IrSource;
 
 /// The old outer scalar type, from midnight-curves v0.2 (via transient-crypto-old).
 type OldScalar = transient_crypto_old::curve::outer::Scalar;
 
-/// The old embedded affine type.
-type OldEmbeddedAffineExt = transient_crypto_old::curve::embedded::AffineExtended;
 
-/// The old embedded affine (non-extended).
-type OldEmbeddedAffine = transient_crypto_old::curve::embedded::Affine;
 
-/// Converts a current outer scalar to the old (v1) outer scalar.
-/// Both are BLS12-381 Fq with identical byte representations.
-fn cvt(s: transient_crypto::curve::outer::Scalar) -> OldScalar { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
 
 /// The v1 preprocessed witness data, using old scalar types.
 #[derive(Clone, Debug)]
@@ -83,33 +83,13 @@ impl V1Preprocessed {
 
 // --- v1 circuit helpers (using old types) ---
 
-fn v1_lnot(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<OldScalar>,
-    a: &AssignedNative<OldScalar>,
-) -> Result<AssignedNative<OldScalar>, Error> { unreachable!() 
 
 
-}
 
-fn v1_fab_decode_to_bytes(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<OldScalar>,
-    align: &Alignment,
-    mut inputs: &[AssignedNative<OldScalar>],
-) -> Result<Vec<AssignedByte<OldScalar>>, Error> { unreachable!() 
 
 
 
-}
 
-fn v1_fab_decode_to_bytes_inner(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<OldScalar>,
-    align: &Alignment,
-    inputs: &mut &[AssignedNative<OldScalar>],
-    res: &mut Vec<AssignedByte<OldScalar>>,
-) -> Result<AssignedNative<OldScalar>, Error> { unreachable!() 
 
 
 
@@ -125,15 +105,7 @@ fn v1_fab_decode_to_bytes_inner(
 
 
 
-}
 
-fn v1_fab_decode_to_bytes_atom(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<OldScalar>,
-    align: &AlignmentAtom,
-    inputs: &mut &[AssignedNative<OldScalar>],
-    res: &mut Vec<AssignedByte<OldScalar>>,
-) -> Result<(), Error> { unreachable!() 
 
 
 
@@ -177,13 +149,7 @@ fn v1_fab_decode_to_bytes_atom(
 
 
 
-}
 
-fn v1_assemble_bytes(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<OldScalar>,
-    bytes: &[AssignedByte<OldScalar>],
-) -> Result<AssignedNative<OldScalar>, Error> { unreachable!() 
 
 
 
@@ -201,14 +167,7 @@ fn v1_assemble_bytes(
 
 
 
-}
 
-fn v1_ecc_from_parts(
-    std: &ZkStdLib,
-    layouter: &mut impl Layouter<OldScalar>,
-    x: &AssignedNative<OldScalar>,
-    y: &AssignedNative<OldScalar>,
-) -> Result<AssignedNativePoint<OldEmbeddedAffineExt>, Error> { unreachable!() 
 
 
 
@@ -223,7 +182,48 @@ fn v1_ecc_from_parts(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // --- v1 Relation impl ---
 
@@ -557,10 +557,6 @@ impl Relation for IrSource {
 
 type OldProvingError = transient_crypto_old::proofs::ProvingError;
 
-/// Converts an old `ProofPreimage` to the current type for use with `IrSource::preprocess`.
-fn preimage_from_v1(
-    p: &transient_crypto_old::proofs::ProofPreimage,
-) -> transient_crypto::proofs::ProofPreimage { unreachable!() 
 
 
 
@@ -587,7 +583,11 @@ fn preimage_from_v1(
 
 
 
-}
+
+
+
+
+
 
 // --- Old Zkir impl (v1 pipeline) ---
 

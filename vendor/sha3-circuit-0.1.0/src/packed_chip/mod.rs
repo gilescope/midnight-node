@@ -15,7 +15,7 @@ use midnight_proofs::{
     circuit::{Chip, Layouter, Value},
     plonk::{Advice, Column, ConstraintSystem, Error, Fixed, Selector, TableColumn},
 };
-use utils::{Bits, DenseBits};
+use utils::DenseBits;
 
 use self::{
     keccakf_operations::types::AssignedKeccakState,

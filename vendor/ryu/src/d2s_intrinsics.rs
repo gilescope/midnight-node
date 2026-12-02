@@ -35,8 +35,6 @@ pub fn div100(x: u64) -> u64 { unreachable!()
 
 }
 
-#[cfg_attr(feature = "no-panic", inline)]
-pub(crate) fn pow5_factor(mut value: u64) -> u32 { unreachable!() 
 
 
 
@@ -49,7 +47,9 @@ pub(crate) fn pow5_factor(mut value: u64) -> u32 { unreachable!()
 
 
 
-}
+
+
+
 
 // Returns true if value is divisible by 5^p.
 #[cfg_attr(feature = "no-panic", inline)]
@@ -67,12 +67,12 @@ pub fn multiple_of_power_of_2(value: u64, p: u32) -> bool { unreachable!()
 
 }
 
-#[cfg_attr(feature = "no-panic", inline)]
-pub fn mul_shift_64(m: u64, mul: &(u64, u64), j: u32) -> u64 { unreachable!() 
 
 
 
-}
+
+
+
 
 #[cfg_attr(feature = "no-panic", inline)]
 pub unsafe fn mul_shift_all_64(

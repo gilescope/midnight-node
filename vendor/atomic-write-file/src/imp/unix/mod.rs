@@ -50,12 +50,12 @@ pub(crate) enum Preserve {
 }
 
 impl Preserve {
-    fn is_yes(&self) -> bool { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 #[derive(Clone, Debug)]
@@ -121,7 +121,7 @@ struct RandomName {
 }
 
 impl RandomName {
-    const SUFFIX_SIZE: usize = 6;
+    
 
     fn new(base_name: &OsStr) -> Self { unreachable!() 
 
@@ -134,7 +134,7 @@ impl RandomName {
 
 }
 
-    fn next(&mut self) -> &OsStr { unreachable!() 
+    
 
 
 
@@ -142,12 +142,12 @@ impl RandomName {
 
 
 
-}
 
-    #[inline]
-    fn into_os_string(self) -> OsString { unreachable!() 
 
-}
+    
+
+
+
 }
 
 fn create_temporary_file(

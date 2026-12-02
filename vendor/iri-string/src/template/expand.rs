@@ -14,7 +14,7 @@ use crate::percent_encode::PercentEncoded;
 use crate::spec::Spec;
 use crate::template::components::{ExprBody, Operator, VarName, VarSpec};
 use crate::template::context::{
-    private::Sealed as VisitorSealed, AssocVisitor, Context, DynamicContext, ListVisitor,
+    private::Sealed as VisitorSealed, AssocVisitor, Context, ListVisitor,
     VisitPurpose, Visitor,
 };
 use crate::template::error::Error;

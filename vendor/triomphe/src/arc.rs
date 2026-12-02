@@ -21,7 +21,7 @@ use serde::{Deserialize, Serialize};
 #[cfg(feature = "stable_deref_trait")]
 use stable_deref_trait::{CloneStableDeref, StableDeref};
 
-use crate::{abort, ArcBorrow, HeaderSlice, OffsetArc, UniqueArc};
+use crate::{ArcBorrow, HeaderSlice, OffsetArc, UniqueArc};
 
 
 
