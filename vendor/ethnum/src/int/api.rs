@@ -72,9 +72,9 @@ impl I256 {
     /// # use ethnum::I256;
     /// assert_eq!(I256::from_str_radix("A", 16), Ok(I256::new(10)));
     /// ```
-    pub fn from_str_radix(src: &str, radix: u32) -> Result<Self, ParseIntError> { unreachable!() 
-
-}
+    pub fn from_str_radix(src: &str, radix: u32) -> Result<Self, ParseIntError> {
+        crate::parse::from_str_radix(src, radix, None)
+    }
 
     /// Returns the number of ones in the binary representation of `self`.
     ///
@@ -163,9 +163,9 @@ impl I256 {
     /// assert_eq!(n.leading_ones(), 256);
     /// ```
     #[inline]
-    pub fn leading_ones(self) -> u32 { unreachable!() 
-
-}
+    pub fn leading_ones(self) -> u32 {
+        (!self).leading_zeros()
+    }
 
     /// Returns the number of trailing ones in the binary representation of
     /// `self`.
@@ -181,9 +181,9 @@ impl I256 {
     /// assert_eq!(n.trailing_ones(), 2);
     /// ```
     #[inline]
-    pub fn trailing_ones(self) -> u32 { unreachable!() 
-
-}
+    pub fn trailing_ones(self) -> u32 {
+        (!self).trailing_zeros()
+    }
 
     /// Shifts the bits to the left by a specified amount, `n`,
     /// wrapping the truncated bits to the end of the resulting integer.
@@ -435,14 +435,14 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_add(self, rhs: Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn checked_add(self, rhs: Self) -> Option<Self> {
+        let (a, b) = self.overflowing_add(rhs);
+        if b {
+            None
+        } else {
+            Some(a)
+        }
+    }
 
     /// Checked addition with an unsigned integer. Computes `self + rhs`,
     /// returning `None` if overflow occurred.
@@ -459,14 +459,14 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                     without modifying the original"]
     #[inline]
-    pub fn checked_add_unsigned(self, rhs: U256) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn checked_add_unsigned(self, rhs: U256) -> Option<Self> {
+        let (a, b) = self.overflowing_add_unsigned(rhs);
+        if b {
+            None
+        } else {
+            Some(a)
+        }
+    }
 
     /// Checked integer subtraction. Computes `self - rhs`, returning `None` if
     /// overflow occurred.
@@ -483,14 +483,14 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_sub(self, rhs: Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn checked_sub(self, rhs: Self) -> Option<Self> {
+        let (a, b) = self.overflowing_sub(rhs);
+        if b {
+            None
+        } else {
+            Some(a)
+        }
+    }
 
     /// Checked subtraction with an unsigned integer. Computes `self - rhs`,
     /// returning `None` if overflow occurred.
@@ -507,14 +507,14 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                     without modifying the original"]
     #[inline]
-    pub fn checked_sub_unsigned(self, rhs: U256) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn checked_sub_unsigned(self, rhs: U256) -> Option<Self> {
+        let (a, b) = self.overflowing_sub_unsigned(rhs);
+        if b {
+            None
+        } else {
+            Some(a)
+        }
+    }
 
     /// Checked integer multiplication. Computes `self * rhs`, returning `None`
     /// if overflow occurred.
@@ -531,14 +531,14 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_mul(self, rhs: Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn checked_mul(self, rhs: Self) -> Option<Self> {
+        let (a, b) = self.overflowing_mul(rhs);
+        if b {
+            None
+        } else {
+            Some(a)
+        }
+    }
 
     /// Checked integer division. Computes `self / rhs`, returning `None` if
     /// `rhs == 0` or the division results in overflow.
@@ -556,15 +556,15 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_div(self, rhs: Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
+    pub fn checked_div(self, rhs: Self) -> Option<Self> {
+        if rhs == 0 || (self == Self::MIN && rhs == -1) {
+            None
+        } else {
+            let mut result = MaybeUninit::uninit();
+            intrinsics::signed::idiv3(&mut result, &self, &rhs);
+            Some(unsafe { result.assume_init() })
+        }
+    }
 
     /// Checked Euclidean division. Computes `self.div_euclid(rhs)`,
     /// returning `None` if `rhs == 0` or the division results in overflow.
@@ -582,13 +582,13 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_div_euclid(self, rhs: Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-}
+    pub fn checked_div_euclid(self, rhs: Self) -> Option<Self> {
+        if rhs == 0 || (self == Self::MIN && rhs == -1) {
+            None
+        } else {
+            Some(self.div_euclid(rhs))
+        }
+    }
 
     /// Checked integer remainder. Computes `self % rhs`, returning `None` if
     /// `rhs == 0` or the division results in overflow.
@@ -606,15 +606,15 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_rem(self, rhs: Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
+    pub fn checked_rem(self, rhs: Self) -> Option<Self> {
+        if rhs == 0 || (self == Self::MIN && rhs == -1) {
+            None
+        } else {
+            let mut result = MaybeUninit::uninit();
+            intrinsics::signed::irem3(&mut result, &self, &rhs);
+            Some(unsafe { result.assume_init() })
+        }
+    }
 
     /// Checked Euclidean remainder. Computes `self.rem_euclid(rhs)`, returning
     /// `None` if `rhs == 0` or the division results in overflow.
@@ -632,13 +632,13 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_rem_euclid(self, rhs: Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-}
+    pub fn checked_rem_euclid(self, rhs: Self) -> Option<Self> {
+        if rhs == 0 || (self == Self::MIN && rhs == -1) {
+            None
+        } else {
+            Some(self.rem_euclid(rhs))
+        }
+    }
 
     /// Checked negation. Computes `-self`, returning `None` if `self == MIN`.
     ///
@@ -652,14 +652,14 @@ impl I256 {
     /// assert_eq!(I256::MIN.checked_neg(), None);
     /// ```
     #[inline]
-    pub fn checked_neg(self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn checked_neg(self) -> Option<Self> {
+        let (a, b) = self.overflowing_neg();
+        if b {
+            None
+        } else {
+            Some(a)
+        }
+    }
 
     /// Checked shift left. Computes `self << rhs`, returning `None` if `rhs`
     /// is larger than or equal to the number of bits in `self`.
@@ -676,14 +676,14 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_shl(self, rhs: u32) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn checked_shl(self, rhs: u32) -> Option<Self> {
+        let (a, b) = self.overflowing_shl(rhs);
+        if b {
+            None
+        } else {
+            Some(a)
+        }
+    }
 
     /// Checked shift right. Computes `self >> rhs`, returning `None` if `rhs`
     /// is larger than or equal to the number of bits in `self`.
@@ -700,14 +700,14 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_shr(self, rhs: u32) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn checked_shr(self, rhs: u32) -> Option<Self> {
+        let (a, b) = self.overflowing_shr(rhs);
+        if b {
+            None
+        } else {
+            Some(a)
+        }
+    }
 
     /// Checked absolute value. Computes `self.abs()`, returning `None` if
     /// `self == MIN`.
@@ -722,13 +722,13 @@ impl I256 {
     /// assert_eq!(I256::MIN.checked_abs(), None);
     /// ```
     #[inline]
-    pub fn checked_abs(self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-}
+    pub fn checked_abs(self) -> Option<Self> {
+        if self.is_negative() {
+            self.checked_neg()
+        } else {
+            Some(self)
+        }
+    }
 
     /// Checked exponentiation. Computes `self.pow(exp)`, returning `None` if
     /// overflow occurred.
@@ -745,26 +745,26 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn checked_pow(self, mut exp: u32) -> Option<Self> { unreachable!() 
+    pub fn checked_pow(self, mut exp: u32) -> Option<Self> {
+        if exp == 0 {
+            return Some(Self::ONE);
+        }
+        let mut base = self;
+        let mut acc = Self::ONE;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        while exp > 1 {
+            if (exp & 1) == 1 {
+                acc = acc.checked_mul(base)?;
+            }
+            exp /= 2;
+            base = base.checked_mul(base)?;
+        }
+        // since exp!=0, finally the exp must be 1.
+        // Deal with the final bit of the exponent separately, since
+        // squaring the base afterwards is not necessary and may cause a
+        // needless overflow.
+        acc.checked_mul(base)
+    }
 
     /// Saturating integer addition. Computes `self + rhs`, saturating at the
     /// numeric bounds instead of overflowing.
@@ -782,18 +782,18 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn saturating_add(self, rhs: Self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn saturating_add(self, rhs: Self) -> Self {
+        match self.checked_add(rhs) {
+            Some(x) => x,
+            None => {
+                if rhs > 0 {
+                    Self::MAX
+                } else {
+                    Self::MIN
+                }
+            }
+        }
+    }
 
     /// Saturating addition with an unsigned integer. Computes `self + rhs`,
     /// saturating at the numeric bounds instead of overflowing.
@@ -810,13 +810,13 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                     without modifying the original"]
     #[inline]
-    pub fn saturating_add_unsigned(self, rhs: U256) -> Self { unreachable!() 
-
-
-
-
-
-}
+    pub fn saturating_add_unsigned(self, rhs: U256) -> Self {
+        // Overflow can only happen at the upper bound
+        match self.checked_add_unsigned(rhs) {
+            Some(x) => x,
+            None => Self::MAX,
+        }
+    }
 
     /// Saturating integer subtraction. Computes `self - rhs`, saturating at the
     /// numeric bounds instead of overflowing.
@@ -834,18 +834,18 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn saturating_sub(self, rhs: Self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn saturating_sub(self, rhs: Self) -> Self {
+        match self.checked_sub(rhs) {
+            Some(x) => x,
+            None => {
+                if rhs > 0 {
+                    Self::MIN
+                } else {
+                    Self::MAX
+                }
+            }
+        }
+    }
 
     /// Saturating subtraction with an unsigned integer. Computes `self - rhs`,
     /// saturating at the numeric bounds instead of overflowing.
@@ -862,13 +862,13 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                     without modifying the original"]
     #[inline]
-    pub fn saturating_sub_unsigned(self, rhs: U256) -> Self { unreachable!() 
-
-
-
-
-
-}
+    pub fn saturating_sub_unsigned(self, rhs: U256) -> Self {
+        // Overflow can only happen at the lower bound
+        match self.checked_sub_unsigned(rhs) {
+            Some(x) => x,
+            None => Self::MIN,
+        }
+    }
 
     /// Saturating integer negation. Computes `-self`, returning `MAX` if
     /// `self == MIN` instead of overflowing.
@@ -904,13 +904,13 @@ impl I256 {
     /// assert_eq!((I256::MIN + 1).saturating_abs(), I256::MAX);
     /// ```
     #[inline]
-    pub fn saturating_abs(self) -> Self { unreachable!() 
-
-
-
-
-
-}
+    pub fn saturating_abs(self) -> Self {
+        if self.is_negative() {
+            self.saturating_neg()
+        } else {
+            self
+        }
+    }
 
     /// Saturating integer multiplication. Computes `self * rhs`, saturating at
     /// the numeric bounds instead of overflowing.
@@ -928,18 +928,18 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn saturating_mul(self, rhs: Self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn saturating_mul(self, rhs: Self) -> Self {
+        match self.checked_mul(rhs) {
+            Some(x) => x,
+            None => {
+                if (self < 0) == (rhs < 0) {
+                    Self::MAX
+                } else {
+                    Self::MIN
+                }
+            }
+        }
+    }
 
     /// Saturating integer division. Computes `self / rhs`, saturating at the
     /// numeric bounds instead of overflowing.
@@ -962,12 +962,12 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn saturating_div(self, rhs: Self) -> Self { unreachable!() 
-
-
-
-
-}
+    pub fn saturating_div(self, rhs: Self) -> Self {
+        match self.overflowing_div(rhs) {
+            (result, false) => result,
+            (_result, true) => Self::MAX, // MIN / -1 is the only possible saturating overflow
+        }
+    }
 
     /// Saturating integer exponentiation. Computes `self.pow(exp)`,
     /// saturating at the numeric bounds instead of overflowing.
@@ -985,13 +985,13 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn saturating_pow(self, exp: u32) -> Self { unreachable!() 
-
-
-
-
-
-}
+    pub fn saturating_pow(self, exp: u32) -> Self {
+        match self.checked_pow(exp) {
+            Some(x) => x,
+            None if self < 0 && exp % 2 == 1 => Self::MIN,
+            None => Self::MAX,
+        }
+    }
 
     /// Wrapping (modular) addition. Computes `self + rhs`, wrapping around at
     /// the boundary of the type.
@@ -1119,9 +1119,9 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn wrapping_div(self, rhs: Self) -> Self { unreachable!() 
-
-}
+    pub fn wrapping_div(self, rhs: Self) -> Self {
+        self.overflowing_div(rhs).0
+    }
 
     /// Wrapping Euclidean division. Computes `self.div_euclid(rhs)`,
     /// wrapping around at the boundary of the type.
@@ -1147,9 +1147,9 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn wrapping_div_euclid(self, rhs: Self) -> Self { unreachable!() 
-
-}
+    pub fn wrapping_div_euclid(self, rhs: Self) -> Self {
+        self.overflowing_div_euclid(rhs).0
+    }
 
     /// Wrapping (modular) remainder. Computes `self % rhs`, wrapping around at
     /// the boundary of the type.
@@ -1175,9 +1175,9 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn wrapping_rem(self, rhs: Self) -> Self { unreachable!() 
-
-}
+    pub fn wrapping_rem(self, rhs: Self) -> Self {
+        self.overflowing_rem(rhs).0
+    }
 
     /// Wrapping Euclidean remainder. Computes `self.rem_euclid(rhs)`, wrapping
     /// around at the boundary of the type.
@@ -1202,9 +1202,9 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn wrapping_rem_euclid(self, rhs: Self) -> Self { unreachable!() 
-
-}
+    pub fn wrapping_rem_euclid(self, rhs: Self) -> Self {
+        self.overflowing_rem_euclid(rhs).0
+    }
 
     /// Wrapping (modular) negation. Computes `-self`, wrapping around at the
     /// boundary of the type.
@@ -1313,13 +1313,13 @@ impl I256 {
     /// ```
     #[allow(unused_attributes)]
     #[inline]
-    pub fn wrapping_abs(self) -> Self { unreachable!() 
-
-
-
-
-
-}
+    pub fn wrapping_abs(self) -> Self {
+        if self.is_negative() {
+            self.wrapping_neg()
+        } else {
+            self
+        }
+    }
 
     /// Computes the absolute value of `self` without any wrapping
     /// or panicking.
@@ -1362,27 +1362,27 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn wrapping_pow(self, mut exp: u32) -> Self { unreachable!() 
+    pub fn wrapping_pow(self, mut exp: u32) -> Self {
+        if exp == 0 {
+            return Self::ONE;
+        }
+        let mut base = self;
+        let mut acc = Self::ONE;
 
+        while exp > 1 {
+            if (exp & 1) == 1 {
+                acc = acc.wrapping_mul(base);
+            }
+            exp /= 2;
+            base = base.wrapping_mul(base);
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        // since exp!=0, finally the exp must be 1.
+        // Deal with the final bit of the exponent separately, since
+        // squaring the base afterwards is not necessary and may cause a
+        // needless overflow.
+        acc.wrapping_mul(base)
+    }
 
     /// Calculates `self` + `rhs`
     ///
@@ -1427,11 +1427,11 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                     without modifying the original"]
     #[inline]
-    pub fn overflowing_add_unsigned(self, rhs: U256) -> (Self, bool) { unreachable!() 
-
-
-
-}
+    pub fn overflowing_add_unsigned(self, rhs: U256) -> (Self, bool) {
+        let rhs = rhs.as_i256();
+        let (res, overflowed) = self.overflowing_add(rhs);
+        (res, overflowed ^ (rhs < 0))
+    }
 
     /// Calculates `self` - `rhs`
     ///
@@ -1476,11 +1476,11 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                     without modifying the original"]
     #[inline]
-    pub fn overflowing_sub_unsigned(self, rhs: U256) -> (Self, bool) { unreachable!() 
-
-
-
-}
+    pub fn overflowing_sub_unsigned(self, rhs: U256) -> (Self, bool) {
+        let rhs = rhs.as_i256();
+        let (res, overflowed) = self.overflowing_sub(rhs);
+        (res, overflowed ^ (rhs < 0))
+    }
 
     /// Computes the absolute difference between `self` and `other`.
     ///
@@ -1503,26 +1503,26 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn abs_diff(self, other: Self) -> U256 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn abs_diff(self, other: Self) -> U256 {
+        if self < other {
+            // Converting a non-negative x from signed to unsigned by using
+            // `x as U` is left unchanged, but a negative x is converted
+            // to value x + 2^N. Thus if `s` and `o` are binary variables
+            // respectively indicating whether `self` and `other` are
+            // negative, we are computing the mathematical value:
+            //
+            //    (other + o*2^N) - (self + s*2^N)    mod  2^N
+            //    other - self + (o-s)*2^N            mod  2^N
+            //    other - self                        mod  2^N
+            //
+            // Finally, taking the mod 2^N of the mathematical value of
+            // `other - self` does not change it as it already is
+            // in the range [0, 2^N).
+            other.as_u256().wrapping_sub(self.as_u256())
+        } else {
+            self.as_u256().wrapping_sub(other.as_u256())
+        }
+    }
 
     /// Calculates the multiplication of `self` and `rhs`.
     ///
@@ -1570,13 +1570,13 @@ impl I256 {
     #[inline]
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
-    pub fn overflowing_div(self, rhs: Self) -> (Self, bool) { unreachable!() 
-
-
-
-
-
-}
+    pub fn overflowing_div(self, rhs: Self) -> (Self, bool) {
+        if self == Self::MIN && rhs == -1 {
+            (self, true)
+        } else {
+            (self / rhs, false)
+        }
+    }
 
     /// Calculates the quotient of Euclidean division `self.div_euclid(rhs)`.
     ///
@@ -1600,13 +1600,13 @@ impl I256 {
     #[inline]
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
-    pub fn overflowing_div_euclid(self, rhs: Self) -> (Self, bool) { unreachable!() 
-
-
-
-
-
-}
+    pub fn overflowing_div_euclid(self, rhs: Self) -> (Self, bool) {
+        if self == Self::MIN && rhs == -1 {
+            (self, true)
+        } else {
+            (self.div_euclid(rhs), false)
+        }
+    }
 
     /// Calculates the remainder when `self` is divided by `rhs`.
     ///
@@ -1630,13 +1630,13 @@ impl I256 {
     #[inline]
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
-    pub fn overflowing_rem(self, rhs: Self) -> (Self, bool) { unreachable!() 
-
-
-
-
-
-}
+    pub fn overflowing_rem(self, rhs: Self) -> (Self, bool) {
+        if self == Self::MIN && rhs == -1 {
+            (Self::ZERO, true)
+        } else {
+            (self % rhs, false)
+        }
+    }
 
     /// Overflowing Euclidean remainder. Calculates `self.rem_euclid(rhs)`.
     ///
@@ -1660,13 +1660,13 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn overflowing_rem_euclid(self, rhs: Self) -> (Self, bool) { unreachable!() 
-
-
-
-
-
-}
+    pub fn overflowing_rem_euclid(self, rhs: Self) -> (Self, bool) {
+        if self == Self::MIN && rhs == -1 {
+            (Self::ZERO, true)
+        } else {
+            (self.rem_euclid(rhs), false)
+        }
+    }
 
     /// Negates self, overflowing if this is equal to the minimum value.
     ///
@@ -1685,13 +1685,13 @@ impl I256 {
     /// assert_eq!(I256::MIN.overflowing_neg(), (I256::MIN, true));
     /// ```
     #[inline]
-    pub fn overflowing_neg(self) -> (Self, bool) { unreachable!() 
-
-
-
-
-
-}
+    pub fn overflowing_neg(self) -> (Self, bool) {
+        if self == Self::MIN {
+            (Self::MIN, true)
+        } else {
+            (-self, false)
+        }
+    }
 
     /// Shifts self left by `rhs` bits.
     ///
@@ -1713,9 +1713,9 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn overflowing_shl(self, rhs: u32) -> (Self, bool) { unreachable!() 
-
-}
+    pub fn overflowing_shl(self, rhs: u32) -> (Self, bool) {
+        (self.wrapping_shl(rhs), (rhs > 255))
+    }
 
     /// Shifts self right by `rhs` bits.
     ///
@@ -1737,9 +1737,9 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn overflowing_shr(self, rhs: u32) -> (Self, bool) { unreachable!() 
-
-}
+    pub fn overflowing_shr(self, rhs: u32) -> (Self, bool) {
+        (self.wrapping_shr(rhs), (rhs > 255))
+    }
 
     /// Computes the absolute value of `self`.
     ///
@@ -1759,9 +1759,9 @@ impl I256 {
     /// assert_eq!(I256::MIN.overflowing_abs(), (I256::MIN, true));
     /// ```
     #[inline]
-    pub fn overflowing_abs(self) -> (Self, bool) { unreachable!() 
-
-}
+    pub fn overflowing_abs(self) -> (Self, bool) {
+        (self.wrapping_abs(), self == Self::MIN)
+    }
 
     /// Raises self to the power of `exp`, using exponentiation by squaring.
     ///
@@ -1789,36 +1789,36 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn overflowing_pow(self, mut exp: u32) -> (Self, bool) { unreachable!() 
+    pub fn overflowing_pow(self, mut exp: u32) -> (Self, bool) {
+        if exp == 0 {
+            return (Self::ONE, false);
+        }
+        let mut base = self;
+        let mut acc = Self::ONE;
+        let mut overflown = false;
+        // Scratch space for storing results of overflowing_mul.
+        let mut r;
 
+        while exp > 1 {
+            if (exp & 1) == 1 {
+                r = acc.overflowing_mul(base);
+                acc = r.0;
+                overflown |= r.1;
+            }
+            exp /= 2;
+            r = base.overflowing_mul(base);
+            base = r.0;
+            overflown |= r.1;
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        // since exp!=0, finally the exp must be 1.
+        // Deal with the final bit of the exponent separately, since
+        // squaring the base afterwards is not necessary and may cause a
+        // needless overflow.
+        r = acc.overflowing_mul(base);
+        r.1 |= overflown;
+        r
+    }
 
     /// Raises self to the power of `exp`, using exponentiation by squaring.
     ///
@@ -1834,27 +1834,27 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn pow(self, mut exp: u32) -> Self { unreachable!() 
+    pub fn pow(self, mut exp: u32) -> Self {
+        if exp == 0 {
+            return Self::ONE;
+        }
+        let mut base = self;
+        let mut acc = Self::ONE;
 
+        while exp > 1 {
+            if (exp & 1) == 1 {
+                acc *= base;
+            }
+            exp /= 2;
+            base = base * base;
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        // since exp!=0, finally the exp must be 1.
+        // Deal with the final bit of the exponent separately, since
+        // squaring the base afterwards is not necessary and may cause a
+        // needless overflow.
+        acc * base
+    }
 
     /// Calculates the quotient of Euclidean division of `self` by `rhs`.
     ///
@@ -1888,13 +1888,13 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn div_euclid(self, rhs: Self) -> Self { unreachable!() 
-
-
-
-
-
-}
+    pub fn div_euclid(self, rhs: Self) -> Self {
+        let q = self / rhs;
+        if self % rhs < 0 {
+            return if rhs > 0 { q - 1 } else { q + 1 };
+        }
+        q
+    }
 
     /// Calculates the least nonnegative remainder of `self (mod rhs)`.
     ///
@@ -1924,18 +1924,18 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[inline]
-    pub fn rem_euclid(self, rhs: Self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn rem_euclid(self, rhs: Self) -> Self {
+        let r = self % rhs;
+        if r < 0 {
+            if rhs < 0 {
+                r - rhs
+            } else {
+                r + rhs
+            }
+        } else {
+            r
+        }
+    }
 
     /// Computes the absolute value of `self`.
     ///
@@ -1962,13 +1962,13 @@ impl I256 {
     /// ```
     #[allow(unused_attributes)]
     #[inline]
-    pub fn abs(self) -> Self { unreachable!() 
-
-
-
-
-
-}
+    pub fn abs(self) -> Self {
+        if self.is_negative() {
+            -self
+        } else {
+            self
+        }
+    }
 
     /// Returns a number representing sign of `self`.
     ///

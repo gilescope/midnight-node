@@ -32,12 +32,12 @@ pub fn umulddi3(a: &u128, b: &u128) -> U256 {
 }
 
 #[inline]
-pub fn mul2(r: &mut U256, a: &U256) { unreachable!() 
-
-
-
-
-
+pub fn mul2(r: &mut U256, a: &U256) {
+    let (a, b) = (*r, a);
+    // SAFETY: `multi3` does not write `MaybeUninit::uninit()` to `res` and
+    // `U256` does not implement `Drop`.
+    let res = unsafe { &mut *(r as *mut U256).cast() };
+    mul3(res, &a, b);
 }
 
 #[inline]
@@ -52,19 +52,19 @@ pub fn mul3(res: &mut MaybeUninit<U256>, a: &U256, b: &U256) {
 }
 
 #[inline]
-pub fn umulc(r: &mut MaybeUninit<U256>, a: &U256, b: &U256) -> bool { unreachable!() 
+pub fn umulc(r: &mut MaybeUninit<U256>, a: &U256, b: &U256) -> bool {
+    let mut res = umulddi3(a.low(), b.low());
 
+    let (hi_lo, overflow_hi_lo) = a.high().overflowing_mul(*b.low());
+    let (lo_hi, overflow_lo_hi) = a.low().overflowing_mul(*b.high());
+    let (hi, overflow_hi) = hi_lo.overflowing_add(lo_hi);
+    let (high, overflow_high) = res.high().overflowing_add(hi);
+    *res.high_mut() = high;
 
+    let overflow_hi_hi = (*a.high() != 0) & (*b.high() != 0);
 
-
-
-
-
-
-
-
-
-
+    r.write(res);
+    overflow_hi_lo | overflow_lo_hi | overflow_hi | overflow_high | overflow_hi_hi
 }
 
 #[inline]

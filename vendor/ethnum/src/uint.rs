@@ -126,9 +126,9 @@ impl U256 {
     /// # use ethnum::U256;
     /// assert_eq!(U256::from_str_hex("0x2A"), Ok(U256::new(42)));
     /// ```
-    pub fn from_str_hex(src: &str) -> Result<Self, ParseIntError> { unreachable!() 
-
-}
+    pub fn from_str_hex(src: &str) -> Result<Self, ParseIntError> {
+        crate::parse::from_str_radix(src, 16, Some("0x"))
+    }
 
     /// Converts a prefixed string slice in a base determined by the prefix to
     /// an integer.
@@ -154,9 +154,9 @@ impl U256 {
     /// assert_eq!(U256::from_str_prefixed("0xa"), Ok(U256::new(0xa)));
     /// assert_eq!(U256::from_str_prefixed("42"), Ok(U256::new(42)));
     /// ```
-    pub fn from_str_prefixed(src: &str) -> Result<Self, ParseIntError> { unreachable!() 
-
-}
+    pub fn from_str_prefixed(src: &str) -> Result<Self, ParseIntError> {
+        crate::parse::from_str_prefixed(src)
+    }
 
     /// Same as [`U256::from_str_prefixed`] but as a `const fn`. This method is
     /// not intended to be used directly but rather through the [`crate::uint`]
@@ -259,22 +259,22 @@ impl U256 {
 
     /// Cast to a primitive `f32`.
     #[inline]
-    pub fn as_f32(self) -> f32 { unreachable!() 
-
-
-
-
-}
+    pub fn as_f32(self) -> f32 {
+        match self.into_words() {
+            (0, lo) => lo as _,
+            _ => f32::INFINITY,
+        }
+    }
 
     /// Cast to a primitive `f64`.
     #[inline]
-    pub fn as_f64(self) -> f64 { unreachable!() 
-
-
-
-
-
-}
+    pub fn as_f64(self) -> f64 {
+        // NOTE: Binary representation of 2**128. This is used because `powi` is
+        // neither `const` nor `no_std`.
+        const HI: u64 = 0x47f0000000000000;
+        let (hi, lo) = self.into_words();
+        (hi as f64) * f64::from_bits(HI) + (lo as f64)
+    }
 
     /// Performs integer and division and returns the quotient and the remainder as a tuple. This is faster than computing the quotient and remainder separately.
     ///
@@ -294,39 +294,39 @@ impl U256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[track_caller]
-    pub fn div_rem(self, rhs: Self) -> (Self, Self) { unreachable!() 
+    pub fn div_rem(self, rhs: Self) -> (Self, Self) {
+        if rhs == 0 {
+            if rhs > 0 {
+                // The optimizer understands inequalities better
+                unsafe { core::hint::unreachable_unchecked() }
+            }
+            panic!("attempt to divide by zero");
+        }
+        if rhs <= 0 {
+            // The optimizer understands inequalities better
+            unsafe { core::hint::unreachable_unchecked() }
+        }
 
+        let mut res: MaybeUninit<Self> = MaybeUninit::uninit();
+        let mut rem: MaybeUninit<Self> = MaybeUninit::uninit();
+        crate::intrinsics::udivmod4(&mut res, &self, &rhs, Some(&mut rem));
+        let ret = unsafe { ((res.assume_init()), (rem.assume_init())) };
 
+        // This helps the optimizer figure out when it can use smaller
+        // operands for later functions.
+        // SAFETY: Relies on the fact that rhs is at least 1.
+        if ret.1 >= rhs {
+            unsafe { core::hint::unreachable_unchecked() }
+        }
+        if ret.1 > self {
+            unsafe { core::hint::unreachable_unchecked() }
+        }
+        if ret.0 > self {
+            unsafe { core::hint::unreachable_unchecked() }
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        ret
+    }
 
     /// Performs Euclidean division.
     ///
@@ -368,23 +368,23 @@ impl U256 {
     #[inline]
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
-    pub fn checked_div_rem(self, rhs: Self) -> Option<(Self, Self)> { unreachable!() 
+    pub fn checked_div_rem(self, rhs: Self) -> Option<(Self, Self)> {
+        if rhs == Self::ZERO {
+            if rhs > 0 {
+                // The optimizer understands inequalities better
+                unsafe { core::hint::unreachable_unchecked() }
+            }
 
+            None
+        } else {
+            if rhs <= 0 {
+                // The optimizer understands inequalities better
+                unsafe { core::hint::unreachable_unchecked() }
+            }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+            Some(self.div_rem(rhs))
+        }
+    }
 
     /// Checked Euclidean division. Computes `self.div_rem_euclid(rhs)`, returning `None` if
     /// `rhs == 0`.

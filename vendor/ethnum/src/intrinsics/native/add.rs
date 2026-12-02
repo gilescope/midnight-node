@@ -19,13 +19,13 @@ pub fn add3(r: &mut MaybeUninit<U256>, a: &U256, b: &U256) {
 }
 
 #[inline]
-pub fn uaddc(r: &mut MaybeUninit<U256>, a: &U256, b: &U256) -> bool { unreachable!() 
+pub fn uaddc(r: &mut MaybeUninit<U256>, a: &U256, b: &U256) -> bool {
+    let (lo, carry_lo) = a.low().overflowing_add(*b.low());
+    let (hi, carry_c) = a.high().overflowing_add(carry_lo as _);
+    let (hi, carry_hi) = hi.overflowing_add(*b.high());
 
-
-
-
-
-
+    r.write(U256::from_words(hi, lo));
+    carry_c || carry_hi
 }
 
 #[inline]
