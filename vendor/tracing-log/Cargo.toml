@@ -44,14 +44,14 @@ rustdoc-args = [
 ]
 
 [dependencies.ahash]
-version = "0.7.6"
+version = "0.8"
 optional = true
 
 [dependencies.log]
 version = "0.4.17"
 
 [dependencies.lru]
-version = "0.7.7"
+version = "0.18"
 optional = true
 
 [dependencies.once_cell]

@@ -5431,7 +5431,7 @@ dependencies = [
  "libp2p-core",
  "libp2p-identity",
  "libp2p-swarm",
- "lru 0.18.2",
+ "lru",
  "quick-protobuf",
  "quick-protobuf-codec",
  "smallvec",
@@ -5627,7 +5627,7 @@ dependencies = [
  "libp2p-core",
  "libp2p-identity",
  "libp2p-swarm-derive",
- "lru 0.18.2",
+ "lru",
  "multistream-select",
  "once_cell",
  "rand 0.8.5",
@@ -5866,15 +5866,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
 dependencies = [
  "value-bag",
-]
-
-[[package]]
-name = "lru"
-version = "0.7.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e999beba7b6e8345721bd280141ed958096a2e4abdf74f67ff4ce49b4b54e47a"
-dependencies = [
- "hashbrown 0.12.3",
 ]
 
 [[package]]
@@ -6595,7 +6586,7 @@ dependencies = [
  "hex",
  "lazy_static",
  "log",
- "lru 0.18.2",
+ "lru",
  "midnight-base-crypto",
  "midnight-coin-structure 2.0.2",
  "midnight-coin-structure 3.0.1",
@@ -7073,7 +7064,7 @@ dependencies = [
  "hex-literal 1.1.0",
  "itertools 0.14.0",
  "log",
- "lru 0.18.2",
+ "lru",
  "midnight-primitives-cnight-observation",
  "midnight-primitives-federated-authority-observation",
  "parity-scale-codec",
@@ -7236,7 +7227,7 @@ dependencies = [
  "hex",
  "itertools 0.14.0",
  "konst",
- "lru 0.18.2",
+ "lru",
  "midnight-base-crypto",
  "midnight-serialize",
  "midnight-storage-macros",
@@ -7276,7 +7267,7 @@ dependencies = [
  "futures",
  "group 0.13.0",
  "lazy_static",
- "lru 0.18.2",
+ "lru",
  "midnight-base-crypto",
  "midnight-base-crypto-derive",
  "midnight-circuits 6.2.1",
@@ -7311,7 +7302,7 @@ dependencies = [
  "futures",
  "group 0.13.0",
  "lazy_static",
- "lru 0.18.2",
+ "lru",
  "midnight-base-crypto",
  "midnight-base-crypto-derive",
  "midnight-circuits 7.3.0",
@@ -9137,7 +9128,7 @@ dependencies = [
  "hex-literal 1.1.0",
  "itertools 0.14.0",
  "log",
- "lru 0.18.2",
+ "lru",
  "pallet-sidechain-rpc",
  "partner-chains-plutus-data",
  "pretty_assertions",
@@ -15525,9 +15516,9 @@ version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ee855f1f400bd0e5c02d150ae5de3840039a3f54b025156404e34c23c03f47c3"
 dependencies = [
- "ahash 0.7.8",
+ "ahash 0.8.12",
  "log",
- "lru 0.7.8",
+ "lru",
  "once_cell",
  "tracing-core",
 ]
