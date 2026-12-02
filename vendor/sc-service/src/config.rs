@@ -247,8 +247,8 @@ impl Configuration {
 /// [`TempBasePathGuard`] drops.
 static BASE_PATH_TEMP: Mutex<Option<TempDir>> = Mutex::new(None);
 
-/// Deletes the temporary base directory on drop. Hold it until the node has fully shut down,
-/// database included: `static_init` used to do this at process exit.
+/// Deletes the temporary base directory on drop. Hold it in `main`, so it outlives every
+/// database: `static_init` used to do this at process exit.
 pub struct TempBasePathGuard;
 
 impl Drop for TempBasePathGuard {

@@ -28,5 +28,8 @@ fn main() -> sc_cli::Result<()> {
 	// `wss://` connection). Pinning is idempotent, so a pre-installed provider is fine.
 	let _ = rustls::crypto::ring::default_provider().install_default();
 
+	// Removes the `--tmp` base dir only once `run` has returned, i.e. after it closed the chain
+	// DB and the ledger storage; removing it earlier makes their parity-db shutdown fail.
+	let _tmp = sc_service::TempBasePathGuard;
 	command::run()
 }
