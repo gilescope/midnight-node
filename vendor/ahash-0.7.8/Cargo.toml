@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "ahash"
 version = "0.7.8"
 authors = ["Tom Kaitchuck <Tom.Kaitchuck@gmail.com>"]
-build = "./build.rs"
 exclude = [
     "/smhasher",
     "/benchmark_tools",
@@ -72,7 +71,6 @@ lto = "fat"
 
 [lib]
 name = "ahash"
-path = "src/lib.rs"
 test = true
 doctest = true
 bench = true

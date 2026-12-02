@@ -65,6 +65,8 @@ package = "parity-scale-codec"
 
 [dependencies.console]
 version = "0.16"
+default-features = false
+features = ["std"]
 
 [dependencies.filetime]
 version = "0.2.16"

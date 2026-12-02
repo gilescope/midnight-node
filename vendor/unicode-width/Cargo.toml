@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.66"
 name = "unicode-width"
@@ -22,7 +22,6 @@ authors = [
     "kwantam <kwantam@gmail.com>",
     "Manish Goregaokar <manishsmail@gmail.com>",
 ]
-build = false
 exclude = ["/.github/*"]
 autolib = false
 description = """
@@ -56,7 +55,6 @@ rustc-dep-of-std = [
 
 [lib]
 name = "unicode_width"
-path = "src/lib.rs"
 
 [dependencies.core]
 version = "1.0"

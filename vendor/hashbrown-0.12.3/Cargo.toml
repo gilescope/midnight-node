@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.56.0"
 name = "hashbrown"
@@ -115,3 +115,6 @@ rustc-dep-of-std = [
     "rustc-internal-api",
 ]
 rustc-internal-api = []
+
+[lib]
+path = "src/lib.rs"
