@@ -75,9 +75,13 @@ default-features = true
 
 [dependencies.wasmtime]
 version = "36.0.7"
-# No gc/threads: Semantics turns reference types and threads off, so no GC or shared-memory
-# code runs. The vendored wasmtime keeps their setters so the engine can still say so.
-features = ["pooling-allocator"]
+# No threads: Semantics turns the proposal off. gc stays: the external compiler's engine has it,
+# and wasmtime refuses artifacts whose GC setting differs from the host's.
+features = [
+    "gc",
+    "gc-null",
+    "pooling-allocator",
+]
 default-features = false
 
 [dev-dependencies.cargo_metadata]
