@@ -75,7 +75,8 @@ default-features = true
 
 [dependencies.wasmtime]
 version = "36.0.7"
-# No gc/threads: Semantics turns reference types and threads off, so the engine never uses them.
+# No gc/threads: Semantics turns reference types and threads off, so no GC or shared-memory
+# code runs. The vendored wasmtime keeps their setters so the engine can still say so.
 features = ["pooling-allocator"]
 default-features = false
 
