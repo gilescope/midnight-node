@@ -54,7 +54,6 @@ features = [
     "derive",
     "visit",
     "visit-mut",
-    "extra-traits",
 ]
 
 [features]

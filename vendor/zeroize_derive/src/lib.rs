@@ -5,7 +5,7 @@
 #![warn(rust_2018_idioms, trivial_casts, unused_qualifications)]
 
 use proc_macro2::{Ident, TokenStream};
-use quote::{format_ident, quote};
+use quote::{format_ident, quote, ToTokens};
 use syn::{
     Attribute, Data, DeriveInput, Expr, ExprLit, Field, Fields, Lit, Meta, Result, Variant,
     WherePredicate,
@@ -201,7 +201,7 @@ impl ZeroizeAttrs {
                     }
                 }
             }
-            Data::Union(union_) => panic!("Unsupported untagged union {:?}", union_),
+            Data::Union(union_) => panic!("Unsupported untagged union {}", union_.fields.to_token_stream()),
         }
 
         result.auto_params = bound_accumulator.params;
@@ -223,7 +223,7 @@ impl ZeroizeAttrs {
 
         for meta in attr
             .parse_args_with(Punctuated::<Meta, Comma>::parse_terminated)
-            .unwrap_or_else(|e| panic!("error parsing attribute: {:?} ({})", attr, e))
+            .unwrap_or_else(|e| panic!("error parsing attribute: {} ({})", attr.to_token_stream(), e))
         {
             self.parse_meta(&meta, variant, binding);
         }
@@ -289,7 +289,7 @@ impl ZeroizeAttrs {
                                 self.bound = Some(Bounds(Punctuated::new()));
                             } else {
                                 self.bound = Some(lit.parse().unwrap_or_else(|e| {
-                                    panic!("error parsing bounds: {:?} ({})", lit, e)
+                                    panic!("error parsing bounds: {} ({})", lit.to_token_stream(), e)
                                 }));
                             }
 
@@ -311,7 +311,7 @@ impl ZeroizeAttrs {
                 ))
             }
         } else {
-            panic!("unknown #[zeroize] attribute type: {:?}", meta.path());
+            panic!("unknown #[zeroize] attribute type: {}", meta.path().to_token_stream());
         }
     }
 }
@@ -343,7 +343,7 @@ fn generate_fields(input: &DeriveInput, method: TokenStream) -> TokenStream {
             })
             .collect(),
         Data::Struct(ref struct_) => vec![(quote! { #input_id }, &struct_.fields)],
-        Data::Union(ref union_) => panic!("Cannot generate fields for untagged union {:?}", union_),
+        Data::Union(ref union_) => panic!("Cannot generate fields for untagged union {}", union_.fields.to_token_stream()),
     };
 
     let arms = fields.into_iter().map(|(name, fields)| {
@@ -396,7 +396,7 @@ fn attr_skip(attrs: &[Attribute]) -> bool {
             if list.path.is_ident(ZEROIZE_ATTR) {
                 for meta in list
                     .parse_args_with(Punctuated::<Meta, Comma>::parse_terminated)
-                    .unwrap_or_else(|e| panic!("error parsing attribute: {:?} ({})", list, e))
+                    .unwrap_or_else(|e| panic!("error parsing attribute: {} ({})", list.to_token_stream(), e))
                 {
                     if let Meta::Path(path) = meta {
                         if path.is_ident("skip") {

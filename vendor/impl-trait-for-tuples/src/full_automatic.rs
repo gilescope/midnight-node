@@ -18,7 +18,7 @@ use syn::{
     TraitItemFn, Type,
 };
 
-use quote::quote;
+use quote::{quote, ToTokens};
 
 /// Generate the full-automatic tuple implementations for a given trait definition and the given tuples.
 pub fn full_automatic_impl(
@@ -130,7 +130,10 @@ fn generate_generics(definition: &ItemTrait, tuple_elements: &[Ident]) -> Generi
         .items
         .iter()
         .for_each(|item| visit::visit_trait_item(&mut visitor, item));
-    visitor.result.dedup();
+    // Token text stands in for syn's `extra-traits` equality, which ignores spans the same way.
+    visitor
+        .result
+        .dedup_by(|a, b| a.to_token_stream().to_string() == b.to_token_stream().to_string());
     {
         let where_clause = generics.make_where_clause();
         visitor

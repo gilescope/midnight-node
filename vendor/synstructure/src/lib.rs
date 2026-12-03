@@ -323,7 +323,7 @@ impl ToTokens for BindStyle {
 ///
 /// This type supports `quote::ToTokens`, so can be directly used within the
 /// `quote!` macro. It expands to a reference to the matched field.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Clone)]
 pub struct BindingInfo<'a> {
     /// The name which this `BindingInfo` will bind to.
     pub binding: Ident,
@@ -413,7 +413,7 @@ impl<'a> BindingInfo<'a> {
 /// are references rather than owned. When this is used as the AST for a real
 /// variant, this struct simply borrows the fields of the `syn::Variant`,
 /// however this type may also be used as the sole variant for a struct.
-#[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
+#[derive(Copy, Clone)]
 pub struct VariantAst<'a> {
     pub attrs: &'a [Attribute],
     pub ident: &'a Ident,
@@ -423,7 +423,7 @@ pub struct VariantAst<'a> {
 
 /// A wrapper around a `syn::DeriveInput`'s variant which provides utilities
 /// for destructuring `Variant`s with `match` expressions.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Clone)]
 pub struct VariantInfo<'a> {
     pub prefix: Option<&'a Ident>,
     bindings: Vec<BindingInfo<'a>>,
@@ -992,7 +992,7 @@ impl<'a> VariantInfo<'a> {
 
 /// A wrapper around a `syn::DeriveInput` which provides utilities for creating
 /// custom derive trait implementations.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Clone)]
 pub struct Structure<'a> {
     variants: Vec<VariantInfo<'a>>,
     omitted_variants: bool,

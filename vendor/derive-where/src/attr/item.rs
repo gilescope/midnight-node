@@ -11,7 +11,7 @@ use syn::{
 	TypePath, WhereClause, WherePredicate,
 };
 
-use crate::{trait_::DeriveTrait, Error, Incomparable, Item, Skip, SkipGroup, Trait, DERIVE_WHERE};
+use crate::{trait_::DeriveTrait, util, Error, Incomparable, Item, Skip, SkipGroup, Trait, DERIVE_WHERE};
 
 /// Attributes on item.
 #[derive(Default)]
@@ -310,12 +310,17 @@ impl DeriveWhere {
 
 /// Holds the first part of a [`PredicateType`] prior to the `:`. Optionally
 /// contains lifetime `for` bindings.
-#[derive(Eq, PartialEq)]
 pub struct GenericNoBound {
 	/// Any `for<'a, 'b, 'etc>` bindings for the type.
 	lifetimes: Option<BoundLifetimes>,
 	/// The type bound to the [`DeriveTrait`].
 	ty: Type,
+}
+
+impl PartialEq for GenericNoBound {
+	fn eq(&self, other: &Self) -> bool {
+		util::tokens_eq(&self.lifetimes, &other.lifetimes) && util::tokens_eq(&self.ty, &other.ty)
+	}
 }
 
 impl Parse for GenericNoBound {
@@ -329,13 +334,22 @@ impl Parse for GenericNoBound {
 
 /// Holds a single generic [type](GenericNoBound) with optional lifetime bounds
 /// or [type with bound](PredicateType).
-#[derive(Eq, PartialEq)]
 pub enum Generic {
 	/// Generic type with custom [specified bounds](PredicateType).
 	CustomBound(PredicateType),
 	/// Generic [type](GenericNoBound) which will be bound to the
 	/// [`DeriveTrait`].
 	NoBound(GenericNoBound),
+}
+
+impl PartialEq for Generic {
+	fn eq(&self, other: &Self) -> bool {
+		match (self, other) {
+			(Self::CustomBound(a), Self::CustomBound(b)) => util::tokens_eq(a, b),
+			(Self::NoBound(a), Self::NoBound(b)) => a == b,
+			_ => false,
+		}
+	}
 }
 
 impl Parse for Generic {

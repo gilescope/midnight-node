@@ -533,8 +533,6 @@ pub use crate::stmt::{Block, Local, LocalInit, Stmt, StmtMacro};
 
 mod thread;
 
-#[cfg(all(any(feature = "full", feature = "derive"), feature = "extra-traits"))]
-mod tt;
 
 #[cfg(any(feature = "full", feature = "derive"))]
 mod ty;
@@ -855,19 +853,14 @@ mod gen {
     #[cfg(feature = "clone-impls")]
     #[rustfmt::skip]
     mod clone;
-
-    #[cfg(feature = "extra-traits")]
-    #[rustfmt::skip]
-    mod debug;
-
-    #[cfg(feature = "extra-traits")]
-    #[rustfmt::skip]
-    mod eq;
-
-    #[cfg(feature = "extra-traits")]
-    #[rustfmt::skip]
-    mod hash;
 }
+
+// The vendored syn ships without the generated Debug/Eq/Hash impls (src/gen/{debug,eq,hash}.rs).
+// Compare syntax by token text instead: `a.to_token_stream().to_string()`.
+#[cfg(feature = "extra-traits")]
+compile_error!(
+    "vendored syn has no `extra-traits`: drop the feature and compare syntax by token text"
+);
 
 #[cfg(feature = "fold")]
 #[cfg_attr(docsrs, doc(cfg(feature = "fold")))]

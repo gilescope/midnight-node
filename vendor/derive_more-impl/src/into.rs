@@ -250,7 +250,7 @@ impl From<Untyped> for FieldAttribute {
 /// #[into(owned(<types>), ref(<types>), ref_mut(<types>))]
 /// #[into(skip)] #[into(ignore)]
 /// ```
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 struct FieldAttribute {
     skip: Option<attr::Skip>,
     convs: Option<ConversionsAttribute>,
@@ -297,7 +297,7 @@ impl attr::ParseMultiple for FieldAttribute {
 }
 
 /// [`Into`] conversions specified by a [`ConversionsAttribute`].
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Default)]
 struct Conversions {
     /// Indicator whether these [`Conversions`] should contain a conversion into fields type.
     consider_fields_ty: bool,
@@ -312,7 +312,7 @@ struct Conversions {
 /// #[into(<types>)]
 /// #[into(owned(<types>), ref(<types>), ref_mut(<types>))]
 /// ```
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 struct ConversionsAttribute {
     /// [`syn::Type`]s wrapped into `owned(...)` or simply `#[into(...)]`.
     owned: Conversions,

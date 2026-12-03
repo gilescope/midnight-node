@@ -16,7 +16,7 @@ use syn::{Meta, MetaNameValue};
 //  with/schema_with are accepted (but ignored) on containers, and
 //  repr/crate_name are accepted (but ignored) on variants and fields etc.
 
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct Attrs {
     pub with: Option<WithAttr>,
     pub title: Option<String>,
@@ -28,7 +28,7 @@ pub struct Attrs {
     pub is_renamed: bool,
 }
 
-#[derive(Debug)]
+
 pub enum WithAttr {
     Type(syn::Type),
     Function(syn::Path),

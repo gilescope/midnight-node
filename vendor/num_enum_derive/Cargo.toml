@@ -60,7 +60,6 @@ version = "1"
 version = "2"
 features = [
     "derive",
-    "extra-traits",
     "parsing",
 ]
 

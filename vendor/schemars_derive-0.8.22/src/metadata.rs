@@ -1,6 +1,6 @@
 use proc_macro2::TokenStream;
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct SchemaMetadata<'a> {
     pub title: Option<&'a str>,
     pub description: Option<&'a str>,

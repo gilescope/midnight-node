@@ -82,7 +82,7 @@ impl Field {
                             None => bail!("invalid map attribute: must have key and value types"),
                         };
                         if items.next().is_some() {
-                            bail!("invalid map attribute: {:?}", attr);
+                            bail!("invalid map attribute: {}", quote!(#attr));
                         }
                         (k, v)
                     }

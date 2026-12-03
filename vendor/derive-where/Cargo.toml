@@ -84,7 +84,6 @@ version = "2"
 features = [
     "clone-impls",
     "derive",
-    "extra-traits",
     "full",
     "parsing",
     "printing",

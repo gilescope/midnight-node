@@ -159,7 +159,16 @@ impl syn::parse::Parse for DisableFrameSystemSupertraitCheck {
 }
 
 /// Parsing for the `typ` portion of `PalletAttr`
-#[derive(derive_syn_parse::Parse, PartialEq, Eq)]
+impl PartialEq for PalletAttrType {
+	/// Variants hold only keywords, so the variant alone decides (as syn's `extra-traits` did).
+	fn eq(&self, other: &Self) -> bool {
+		core::mem::discriminant(self) == core::mem::discriminant(other)
+	}
+}
+
+impl Eq for PalletAttrType {}
+
+#[derive(derive_syn_parse::Parse)]
 pub enum PalletAttrType {
 	#[peek(keyword::no_default, name = "no_default")]
 	NoDefault(keyword::no_default),
@@ -435,7 +444,7 @@ impl ConfigDef {
 					let allow_dep: syn::Attribute = parse_quote!(#[allow(deprecated)]);
 
 					// Check if the `#[allow(deprecated)]` attribute is present
-					if !type_event.attrs.iter().any(|attr| attr == &allow_dep) {
+					if !type_event.attrs.iter().any(|attr| crate::tokens_eq(attr, &allow_dep)) {
 						let warning = Warning::new_deprecated("RuntimeEvent")
 						.old("have `RuntimeEvent` associated type in the pallet config")
 						.new("remove it as it is redundant since associated bound gets appended automatically: \n

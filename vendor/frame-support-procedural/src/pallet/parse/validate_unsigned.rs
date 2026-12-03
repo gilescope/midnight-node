@@ -57,7 +57,7 @@ impl ValidateUnsignedDef {
 
 		// Check if the `#[allow(deprecated)]` attribute is present
 		let allow_dep: syn::Attribute = syn::parse_quote!(#[allow(deprecated)]);
-		let warning = if item.attrs.iter().any(|attr| attr == &allow_dep) {
+		let warning = if item.attrs.iter().any(|attr| crate::tokens_eq(attr, &allow_dep)) {
 			None
 		} else {
 			const DEPRECATION_MSG: &str = "#[pallet::validate_unsigned] will be removed after \

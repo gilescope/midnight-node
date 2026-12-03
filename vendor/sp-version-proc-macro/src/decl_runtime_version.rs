@@ -228,7 +228,7 @@ impl ParseRuntimeVersion {
 			},
 			_ => Err(Error::new(
 				expr.span(),
-				format!("a function call is expected here, instead of: {expr:?}"),
+				format!("a function call is expected here, instead of: {}", quote!(#expr)),
 			)),
 		}
 	}

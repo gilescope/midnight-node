@@ -43,7 +43,6 @@ package = "midnight-serialize-macros"
 version = "^2.0"
 features = [
     "full",
-    "extra-traits",
 ]
 
 [dev-dependencies.derive-where]

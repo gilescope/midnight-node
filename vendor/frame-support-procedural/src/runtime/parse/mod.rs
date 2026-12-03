@@ -100,21 +100,21 @@ impl syn::parse::Parse for RuntimeAttr {
 	}
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub enum AllPalletsDeclaration {
 	Implicit(ImplicitAllPalletsDeclaration),
 	Explicit(ExplicitAllPalletsDeclaration),
 }
 
 /// Declaration of a runtime with some pallet with implicit declaration of parts.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct ImplicitAllPalletsDeclaration {
 	pub pallet_decls: Vec<PalletDeclaration>,
 	pub pallet_count: usize,
 }
 
 /// Declaration of a runtime with all pallet having explicit declaration of parts.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct ExplicitAllPalletsDeclaration {
 	pub name: Ident,
 	pub pallets: Vec<Pallet>,

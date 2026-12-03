@@ -15,7 +15,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::utils::{
+use crate::utils::{tokens_eq, 
 	extract_block_type_from_trait_path, extract_impl_trait,
 	extract_parameter_names_types_and_borrows, generate_crate_access, return_type_extract_type,
 	AllowSelfRefInParameters, RequireQualifiedTraitPath,
@@ -386,7 +386,7 @@ fn generate_runtime_api_impls(impls: &[ItemImpl]) -> Result<GeneratedRuntimeApiI
 
 		self_ty = match self_ty.take() {
 			Some(self_ty) => {
-				if self_ty == impl_.self_ty {
+				if tokens_eq(&self_ty, &impl_.self_ty) {
 					Some(self_ty)
 				} else {
 					let mut error = Error::new(
@@ -404,7 +404,7 @@ fn generate_runtime_api_impls(impls: &[ItemImpl]) -> Result<GeneratedRuntimeApiI
 
 		global_block_type = match global_block_type.take() {
 			Some(global_block_type) => {
-				if global_block_type == *block_type {
+				if tokens_eq(&global_block_type, block_type) {
 					Some(global_block_type)
 				} else {
 					let mut error = Error::new(

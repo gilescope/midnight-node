@@ -1478,3 +1478,9 @@ pub fn authorize(_: TokenStream, _: TokenStream) -> TokenStream {
 pub fn weight_of_authorize(_: TokenStream, _: TokenStream) -> TokenStream {
 	pallet_macro_stub()
 }
+
+/// Structural equality by token text; syn's own `PartialEq` needs its `extra-traits` feature.
+/// Both ignore spans.
+pub(crate) fn tokens_eq(a: &impl quote::ToTokens, b: &impl quote::ToTokens) -> bool {
+	a.to_token_stream().to_string() == b.to_token_stream().to_string()
+}

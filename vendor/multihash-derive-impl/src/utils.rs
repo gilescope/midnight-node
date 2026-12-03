@@ -12,7 +12,7 @@ pub fn use_crate(name: &str) -> Result<syn::Ident, Error> {
     }
 }
 
-#[derive(Debug)]
+
 pub(crate) struct Attrs<A> {
     // The information is part of the parsed AST, we preserve it even if it isn't used yet.
     #[allow(dead_code)]
@@ -38,7 +38,7 @@ impl<A: Parse> Parse for Attrs<A> {
     }
 }
 
-#[derive(Debug)]
+
 pub(crate) struct Attr<K, V> {
     // The information is part of the parsed AST, we preserve it even if it isn't used yet.
     #[allow(dead_code)]

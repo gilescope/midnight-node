@@ -82,7 +82,6 @@ default-features = false
 version = "2.0.77"
 features = [
     "full",
-    "extra-traits",
 ]
 
 [dependencies.thiserror]

@@ -46,7 +46,6 @@ version = "1.0.7"
 version = "1.0.72"
 features = [
     "derive",
-    "extra-traits",
     "visit",
 ]
 

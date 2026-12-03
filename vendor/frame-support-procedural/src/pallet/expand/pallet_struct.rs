@@ -57,7 +57,7 @@ pub fn expand_pallet_struct(def: &mut Def) -> proc_macro2::TokenStream {
 
 	// If the first field type is `_` then we replace with `PhantomData`
 	if let Some(field) = pallet_item.fields.iter_mut().next() {
-		if field.ty == syn::parse_quote!(_) {
+		if matches!(field.ty, syn::Type::Infer(_)) {
 			field.ty = syn::parse_quote!(
 				core::marker::PhantomData<(#type_use_gen)>
 			);

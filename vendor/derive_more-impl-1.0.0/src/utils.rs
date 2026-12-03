@@ -1219,8 +1219,6 @@ pub struct MetaInfo {
     pub ref_mut: Option<bool>,
     pub source: Option<bool>,
     pub backtrace: Option<bool>,
-    #[cfg(any(feature = "from", feature = "into"))]
-    pub types: HashMap<RefType, HashSet<syn::Type>>,
 }
 
 impl MetaInfo {

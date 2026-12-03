@@ -50,4 +50,4 @@ version = "1"
 
 [dependencies.syn]
 version = "2"
-features = ["extra-traits"]
+features = []

@@ -358,7 +358,7 @@ reqwest = { version = "0.12.22", default-features = false, features = [ "rustls-
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
 stacker = "0.1.24"
 strum = { version = "0.28.0", features = ["derive"] }
-syn = { version = "2", features = ["full", "extra-traits"] }
+syn = { version = "2", features = ["full"] }
 
 # Partner-chains transitive workspace dependencies
 anyhow = "1.0.102"

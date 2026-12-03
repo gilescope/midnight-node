@@ -36,7 +36,7 @@ version = "1.0"
 
 [dependencies.syn]
 version = "1.0.3"
-features = ["visit", "extra-traits"]
+features = ["visit",]
 [dev-dependencies.trybuild]
 version = "1.0.18, <1.0.23"
 

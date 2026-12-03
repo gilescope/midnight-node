@@ -71,7 +71,6 @@ features = [
     "printing",
     "visit-mut",
     "clone-impls",
-    "extra-traits",
     "proc-macro",
 ]
 default-features = false

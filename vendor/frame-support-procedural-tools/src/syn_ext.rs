@@ -31,7 +31,7 @@ use syn::{
 
 /// stop parsing here getting remaining token as content
 /// Warn duplicate stream (part of)
-#[derive(Parse, ToTokens, Debug)]
+#[derive(Parse, ToTokens)]
 pub struct StopParse {
 	pub inner: TokenStream,
 }
@@ -39,7 +39,6 @@ pub struct StopParse {
 // inner macro really dependant on syn naming convention, do not export
 macro_rules! groups_impl {
 	($name:ident, $tok:ident, $deli:ident, $parse:ident) => {
-		#[derive(Debug)]
 		pub struct $name<P> {
 			pub token: syn::token::$tok,
 			pub content: P,
@@ -76,16 +75,15 @@ groups_impl!(Braces, Brace, Brace, braced);
 groups_impl!(Brackets, Bracket, Bracket, bracketed);
 groups_impl!(Parens, Paren, Parenthesis, parenthesized);
 
-#[derive(Debug)]
 pub struct PunctuatedInner<P, T, V> {
 	pub inner: syn::punctuated::Punctuated<P, T>,
 	pub variant: V,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct NoTrailing;
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct Trailing;
 
 pub type Punctuated<P, T> = PunctuatedInner<P, T, NoTrailing>;
@@ -123,7 +121,7 @@ impl<P: Clone, T: Clone, V: Clone> Clone for PunctuatedInner<P, T, V> {
 }
 
 /// Note that syn Meta is almost fine for use case (lacks only `ToToken`)
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct Meta {
 	pub inner: syn::Meta,
 }
@@ -144,7 +142,6 @@ impl ToTokens for Meta {
 }
 }
 
-#[derive(Debug)]
 pub struct OuterAttributes {
 	pub inner: Vec<syn::Attribute>,
 }

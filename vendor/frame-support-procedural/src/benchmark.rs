@@ -73,7 +73,7 @@ struct RangeArgs {
 	_gt_token: Gt,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 struct BenchmarkAttrs {
 	skip_meta: bool,
 	extra: bool,
@@ -132,7 +132,7 @@ impl syn::parse::Parse for BenchmarkAttr {
 }
 
 /// A `#[pov_mode = .. { .. }]` attribute.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 struct PovModeAttr {
 	/// The root mode for this benchmarks.
 	root: PovEstimationMode,
@@ -141,7 +141,7 @@ struct PovModeAttr {
 }
 
 /// A single key-value pair inside the `{}` of a `#[pov_mode = .. { .. }]` attribute.
-#[derive(Debug, Clone, derive_syn_parse::Parse)]
+#[derive(Clone, derive_syn_parse::Parse)]
 struct PovModeKeyAttr {
 	/// A specific storage key for which to set the PoV mode.
 	key: Path,

@@ -40,7 +40,7 @@ use syn::{punctuated::Punctuated, Attribute, Token};
 /// Represents a single argument in a RPC call.
 ///
 /// stores modifications based on attributes
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct RpcFnArg {
 	pub(crate) arg_pat: syn::PatIdent,
 	rename_to: Option<String>,
@@ -81,7 +81,7 @@ impl RpcFnArg {
 	}
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct RpcMethod {
 	pub name: String,
 	pub blocking: bool,
@@ -132,7 +132,7 @@ impl RpcMethod {
 					))),
 					_ => Some(Err(syn::Error::new(
 						arg.span(),
-						format!("Unexpected method signature input; got {:?} ", *arg.pat),
+						format!("Unexpected method signature input; got {} ", quote!(#arg)),
 					))),
 				},
 			})
@@ -161,7 +161,7 @@ impl RpcMethod {
 	}
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct RpcSubscription {
 	pub name: String,
 	/// When subscribing to an RPC, users can override the content of the `method` field
@@ -246,7 +246,7 @@ impl RpcSubscription {
 	}
 }
 
-#[derive(Debug)]
+
 pub struct RpcDescription {
 	/// Path to the `jsonrpsee` client types part.
 	pub(crate) jsonrpsee_client_path: Option<TokenStream2>,

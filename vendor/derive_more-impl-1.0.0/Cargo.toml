@@ -73,23 +73,20 @@ optional = true
 add = []
 add_assign = []
 as_ref = [
-    "syn/extra-traits",
     "syn/visit",
 ]
 constructor = []
 debug = [
-    "syn/extra-traits",
     "dep:unicode-xid",
 ]
 default = []
 deref = []
 deref_mut = []
 display = [
-    "syn/extra-traits",
     "dep:unicode-xid",
 ]
-error = ["syn/extra-traits"]
-from = ["syn/extra-traits"]
+error = []
+from = []
 from_str = []
 full = [
     "add",
@@ -119,16 +116,16 @@ full = [
 ]
 index = []
 index_mut = []
-into = ["syn/extra-traits"]
+into = []
 into_iterator = []
 is_variant = ["dep:convert_case"]
-mul = ["syn/extra-traits"]
-mul_assign = ["syn/extra-traits"]
-not = ["syn/extra-traits"]
+mul = []
+mul_assign = []
+not = []
 sum = []
 testing-helpers = ["dep:rustc_version"]
 try_from = []
-try_into = ["syn/extra-traits"]
+try_into = []
 try_unwrap = ["dep:convert_case"]
 unwrap = ["dep:convert_case"]
 

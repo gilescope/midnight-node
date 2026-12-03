@@ -17,6 +17,12 @@ pub enum Either<L, R> {
 }
 
 /// Create [`PathSegment`] from [`str`].
+/// Structural equality by token text; syn's own `PartialEq` needs its `extra-traits` feature.
+/// Both ignore spans.
+pub fn tokens_eq(a: &impl quote::ToTokens, b: &impl quote::ToTokens) -> bool {
+	a.to_token_stream().to_string() == b.to_token_stream().to_string()
+}
+
 pub fn path_segment(ident: &str) -> PathSegment {
 	PathSegment {
 		ident: Ident::new(ident, Span::call_site()),

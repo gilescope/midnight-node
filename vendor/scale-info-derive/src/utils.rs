@@ -42,7 +42,7 @@ pub fn maybe_index(variant: &Variant) -> Option<u8> {
     let outer_attrs = variant
         .attrs
         .iter()
-        .filter(|attr| attr.style == AttrStyle::Outer);
+        .filter(|attr| matches!(attr.style, AttrStyle::Outer));
 
     codec_meta_item(outer_attrs, |meta| {
         if let Meta::NameValue(ref nv) = meta {
@@ -69,7 +69,7 @@ pub fn is_compact(field: &syn::Field) -> bool {
     let outer_attrs = field
         .attrs
         .iter()
-        .filter(|attr| attr.style == AttrStyle::Outer);
+        .filter(|attr| matches!(attr.style, AttrStyle::Outer));
     codec_meta_item(outer_attrs, |meta| {
         if let Meta::Path(ref path) = meta {
             if path.is_ident("compact") {

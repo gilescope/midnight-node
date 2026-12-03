@@ -241,12 +241,9 @@ fn prost_attrs(attrs: Vec<Attribute>) -> Result<Vec<Meta>, Error> {
     Ok(result)
 }
 
-pub fn set_option<T>(option: &mut Option<T>, value: T, message: &str) -> Result<(), Error>
-where
-    T: fmt::Debug,
-{
-    if let Some(ref existing) = *option {
-        bail!("{}: {:?} and {:?}", message, existing, value);
+pub fn set_option<T>(option: &mut Option<T>, value: T, message: &str) -> Result<(), Error> {
+    if option.is_some() {
+        bail!("{}", message);
     }
     *option = Some(value);
     Ok(())
@@ -319,9 +316,9 @@ pub(super) fn tag_attr(attr: &Meta) -> Result<Option<u32>, Error> {
                 .map_err(Error::from)
                 .map(Option::Some),
             Lit::Int(ref lit) => Ok(Some(lit.base10_parse()?)),
-            _ => bail!("invalid tag attribute: {:?}", attr),
+            _ => bail!("invalid tag attribute: {}", quote!(#attr)),
         },
-        _ => bail!("invalid tag attribute: {:?}", attr),
+        _ => bail!("invalid tag attribute: {}", quote!(#attr)),
     }
 }
 
@@ -350,6 +347,6 @@ fn tags_attr(attr: &Meta) -> Result<Option<Vec<u32>>, Error> {
             .map(|s| s.trim().parse::<u32>().map_err(Error::from))
             .collect::<Result<Vec<u32>, _>>()
             .map(Some),
-        _ => bail!("invalid tag attribute: {:?}", attr),
+        _ => bail!("invalid tag attribute: {}", quote!(#attr)),
     }
 }

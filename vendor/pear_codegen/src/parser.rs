@@ -46,7 +46,7 @@ impl<'a> ParseStreamExt for SynParseStream<'a> {
     }
 }
 
-#[derive(Debug)]
+
 pub struct CallPattern {
     pub name: Option<syn::Ident>,
     pub at: Option<Token![@]>,
@@ -77,19 +77,19 @@ impl quote::ToTokens for Guard {
 
 type CallPatterns = Punctuated<CallPattern, Token![|]>;
 
-#[derive(Debug)]
+
 pub enum Pattern {
     Wild(Token![_]),
     Calls(CallPatterns),
 }
 
-#[derive(Debug)]
+
 pub struct Guard {
     pub _if: Token![if],
     pub expr: syn::Expr,
 }
 
-#[derive(Debug)]
+
 pub struct Case {
     pub pattern: Pattern,
     pub expr: syn::Expr,
@@ -97,7 +97,7 @@ pub struct Case {
     pub span: Span,
 }
 
-#[derive(Debug)]
+
 pub struct Switch {
     pub context: Context,
     pub cases: Punctuated<Case, Token![,]>
@@ -201,7 +201,7 @@ impl Parse for Case {
     }
 }
 
-#[derive(Debug)]
+
 pub struct Context {
     pub info: syn::Ident,
     pub input: syn::Expr,
@@ -250,7 +250,7 @@ impl Parse for Switch {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct AttrArgs {
     pub raw: Option<Span>,
     pub rewind: Option<Span>,

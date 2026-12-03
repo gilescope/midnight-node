@@ -533,7 +533,7 @@ fn derive_where_internal(mut item: DeriveInput) -> Result<TokenStream> {
 
 	// Check if we already parsed this item before.
 	for attr in &item.attrs {
-		if attr.path() == &derive_where_visited {
+		if util::tokens_eq(attr.path(), &derive_where_visited) {
 			return Err(Error::visited(attr.span()));
 		}
 	}

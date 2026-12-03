@@ -723,7 +723,7 @@ impl<'block> AsyncInfo<'block> {
             .stmts
             .iter()
             .enumerate()
-            .find(|(_iter, stmt)| *stmt == self.source_stmt)
+            .find(|(_iter, stmt)| std::ptr::eq(*stmt, self.source_stmt))
         {
             // instrument the future by rewriting the corresponding statement
             out_stmts[iter] = match self.kind {

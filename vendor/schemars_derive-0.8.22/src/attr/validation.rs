@@ -35,7 +35,7 @@ impl Format {
     }
 }
 
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct ValidationAttrs {
     length_min: Option<Expr>,
     length_max: Option<Expr>,
@@ -526,8 +526,8 @@ fn str_or_num_to_expr(cx: &Ctxt, meta_item_name: &str, expr: Expr) -> Option<Exp
             cx.error_spanned_by(
                 &expr,
                 format!(
-                    "expected `{}` to be a string or number literal, not {:?}",
-                    meta_item_name, &expr
+                    "expected `{}` to be a string or number literal, not {}",
+                    meta_item_name, quote::quote!(#expr)
                 ),
             );
             None

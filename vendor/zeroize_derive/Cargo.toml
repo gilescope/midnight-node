@@ -58,6 +58,5 @@ version = "1"
 version = "2"
 features = [
     "full",
-    "extra-traits",
     "visit",
 ]

@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::convert::TryFrom;
 
 use crate::utils;
@@ -18,7 +17,7 @@ mod kw {
 }
 
 /// Attributes for the enum items.
-#[derive(Debug)]
+
 #[allow(clippy::large_enum_variant)]
 enum MhAttr {
     Code(utils::Attr<kw::code, syn::Expr>),
@@ -38,7 +37,7 @@ impl Parse for MhAttr {
 }
 
 /// Attributes of the top-level derive.
-#[derive(Debug)]
+
 enum DeriveAttr {
     AllocSize(utils::Attr<kw::alloc_size, syn::LitInt>),
 }
@@ -57,7 +56,7 @@ struct Params {
     code_enum: syn::Ident,
 }
 
-#[derive(Debug)]
+
 struct Hash {
     ident: syn::Ident,
     code: syn::Expr,
@@ -165,16 +164,19 @@ fn parse_code_enum_attrs(ast: &syn::DeriveInput) -> syn::Result<syn::LitInt> {
 /// copy and pasting.
 fn check_error_code_duplicates(hashes: &[Hash]) -> Result<(), syn::Error> {
     // Use a temporary store to determine whether a certain value is unique or not
-    let mut uniq = HashSet::new();
+    // Keyed by token text: syn's own `Hash`/`Eq` need its `extra-traits` feature.
+    let mut uniq = std::collections::HashMap::new();
 
     let mut errors = hashes.iter().filter_map(|hash| -> Option<syn::Error> {
         let code = &hash.code;
         // It's a duplicate
-        if uniq.insert(code) {
-            return None;
-        }
-
-        let already_defined = uniq.get(code).unwrap();
+        let already_defined = match uniq.entry(code.to_token_stream().to_string()) {
+            std::collections::hash_map::Entry::Vacant(slot) => {
+                slot.insert(code);
+                return None;
+            }
+            std::collections::hash_map::Entry::Occupied(slot) => *slot.get(),
+        };
         let line = already_defined.to_token_stream().span().start().line;
 
         let msg = format!(

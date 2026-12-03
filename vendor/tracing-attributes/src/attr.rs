@@ -9,13 +9,13 @@ use syn::token::Brace;
 
 /// Arguments to `#[instrument(err(...))]` and `#[instrument(ret(...))]` which describe how the
 /// return value event should be emitted.
-#[derive(Clone, Default, Debug)]
+#[derive(Clone, Default)]
 pub(crate) struct EventArgs {
     level: Option<Level>,
     pub(crate) mode: FormatMode,
 }
 
-#[derive(Clone, Default, Debug)]
+#[derive(Clone, Default)]
 pub(crate) struct InstrumentArgs {
     level: Option<Level>,
     pub(crate) name: Option<LitStrOrIdent>,
@@ -214,7 +214,7 @@ impl Parse for EventArgs {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub(super) enum LitStrOrIdent {
     LitStr(LitStr),
     Ident(Ident),
@@ -303,10 +303,10 @@ pub(crate) enum FormatMode {
     Debug,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub(crate) struct Fields(pub(crate) Punctuated<Field, Token![,]>);
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub(crate) struct Field {
     pub(crate) name: FieldName,
     pub(crate) value: Option<Expr>,
@@ -320,7 +320,7 @@ pub(crate) enum FieldKind {
     Value,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub(crate) enum FieldName {
     Expr(Expr),
     Punctuated(Punctuated<Ident, Token![.]>),
@@ -425,7 +425,7 @@ impl ToTokens for FieldKind {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub(crate) enum Level {
     Trace,
     Debug,

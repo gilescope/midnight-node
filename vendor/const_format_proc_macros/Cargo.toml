@@ -75,7 +75,7 @@ version = "1.3.4"
 
 [features]
 all = ["derive"]
-debug = ["syn/extra-traits"]
+debug = []
 default = []
 derive = [
     "syn",

@@ -223,7 +223,7 @@ fn is_derive_where_needed(generics: &Generics, field_types: &[&syn::Type]) -> bo
 		let ident = &generics.ident;
 		let path = syn::Path::from(ident.clone());
 		let type_ = syn::Type::Path(syn::TypePath { qself: None, path });
-		if field_types.iter().all(|t| *t != &type_) {
+		if field_types.iter().all(|t| !crate::tokens_eq(*t, &type_)) {
 			return true;
 		}
 	}

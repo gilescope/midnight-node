@@ -33,7 +33,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro-support"
 
 [features]
-extra-traits = ["syn/extra-traits"]
+extra-traits = []
 strict-macro = []
 
 [lib]
@@ -55,7 +55,6 @@ features = [
     "visit",
     "visit-mut",
     "full",
-    "extra-traits",
 ]
 
 [dependencies.wasm-bindgen-shared]

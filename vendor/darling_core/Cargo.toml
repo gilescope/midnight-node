@@ -56,7 +56,6 @@ optional = true
 version = "2.0.15"
 features = [
     "full",
-    "extra-traits",
 ]
 
 [dev-dependencies.serde_json]

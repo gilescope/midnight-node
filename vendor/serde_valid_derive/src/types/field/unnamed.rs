@@ -5,7 +5,7 @@ use std::borrow::Cow;
 use std::convert::AsRef;
 use syn::spanned::Spanned;
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct UnnamedField<'a> {
     name: String,
     index: usize,

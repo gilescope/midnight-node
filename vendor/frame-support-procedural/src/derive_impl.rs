@@ -31,7 +31,16 @@ mod keyword {
 	syn::custom_keyword!(no_aggregated_types);
 }
 
-#[derive(derive_syn_parse::Parse, PartialEq, Eq)]
+impl PartialEq for PalletAttrType {
+	/// Variants hold only keywords, so the variant alone decides (as syn's `extra-traits` did).
+	fn eq(&self, other: &Self) -> bool {
+		core::mem::discriminant(self) == core::mem::discriminant(other)
+	}
+}
+
+impl Eq for PalletAttrType {}
+
+#[derive(derive_syn_parse::Parse)]
 pub enum PalletAttrType {
 	#[peek(keyword::inject_runtime_type, name = "inject_runtime_type")]
 	RuntimeType(keyword::inject_runtime_type),
@@ -164,7 +173,7 @@ fn combine_impls(
 	inject_runtime_types: bool,
 	generics: Option<AngleBracketedGenericArguments>,
 ) -> ItemImpl {
-	let (existing_local_keys, existing_unsupported_items): (HashSet<ImplItem>, HashSet<ImplItem>) =
+	let (existing_local_keys, existing_unsupported_items): (Vec<ImplItem>, Vec<ImplItem>) =
 		local_impl
 			.items
 			.iter()
@@ -174,6 +183,9 @@ fn combine_impls(
 		.into_iter()
 		.filter_map(|item| impl_item_ident(&item).cloned())
 		.collect();
+	// Token text stands in for syn's `extra-traits` equality, which ignores spans the same way.
+	let existing_unsupported_items: HashSet<String> =
+		existing_unsupported_items.iter().map(|item| item.to_token_stream().to_string()).collect();
 	let mut final_impl = local_impl;
 	let extended_items = foreign_impl.items.into_iter().filter_map(|item| {
 		if let Some(ident) = impl_item_ident(&item) {
@@ -209,7 +221,7 @@ fn combine_impls(
 			Some(item)
 		} else {
 			// do not copy colliding items that lack an ident
-			(!existing_unsupported_items.contains(&item))
+			(!existing_unsupported_items.contains(&item.to_token_stream().to_string()))
 				// copy uncolliding items without an ident verbatim
 				.then_some(item)
 		}

@@ -20,7 +20,7 @@ pub fn parse_crate(meta: Meta) -> Result<(Path, Span)> {
 			_ => return Err(Error::option_syntax(name_value.value.span())),
 		};
 
-		if path == util::path_from_strs(&[DERIVE_WHERE]) {
+		if util::tokens_eq(&path, &util::path_from_strs(&[DERIVE_WHERE])) {
 			Err(Error::path_unnecessary(
 				path.span(),
 				&format!("::{}", DERIVE_WHERE),

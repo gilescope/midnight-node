@@ -60,7 +60,7 @@ fn parse_doc_value(attr: &Attribute) -> syn::Result<Option<DocMetaValue>> {
 }
 
 /// Supported documentation tokens.
-#[derive(Debug)]
+
 enum DocMetaValue {
 	/// Documentation with string literals.
 	///

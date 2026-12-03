@@ -35,7 +35,14 @@ mod keyword {
 	custom_keyword!(RuntimeViewFunction);
 }
 
-#[derive(Debug, Clone, PartialEq)]
+impl PartialEq for RuntimeType {
+	/// Variants hold only keywords, so the variant alone decides (as syn's `extra-traits` did).
+	fn eq(&self, other: &Self) -> bool {
+		core::mem::discriminant(self) == core::mem::discriminant(other)
+	}
+}
+
+#[derive(Clone)]
 pub enum RuntimeType {
 	RuntimeCall(keyword::RuntimeCall),
 	RuntimeEvent(keyword::RuntimeEvent),

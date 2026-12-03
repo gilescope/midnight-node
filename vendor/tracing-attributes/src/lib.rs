@@ -634,7 +634,7 @@ fn instrument_precise(
 
 /// This is a more flexible/imprecise `ItemFn` type,
 /// which's block is just a `TokenStream` (it may contain invalid code).
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 struct MaybeItemFn {
     outer_attrs: Vec<Attribute>,
     inner_attrs: Vec<Attribute>,
@@ -690,7 +690,7 @@ impl From<ItemFn> for MaybeItemFn {
     ) -> Self {
         let (outer_attrs, inner_attrs) = attrs
             .into_iter()
-            .partition(|attr| attr.style == syn::AttrStyle::Outer);
+            .partition(|attr| matches!(attr.style, syn::AttrStyle::Outer));
         let mut block_tokens = TokenStream::new();
         block_tokens.append_all(block.stmts);
         Self {
@@ -706,7 +706,7 @@ impl From<ItemFn> for MaybeItemFn {
 
 /// A generic reference type for `MaybeItemFn`,
 /// that takes a generic block type `B` that implements `ToTokens` (eg. `TokenStream`, `Block`).
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 struct MaybeItemFnRef<'a, B: ToTokens> {
     outer_attrs: &'a Vec<Attribute>,
     inner_attrs: &'a Vec<Attribute>,

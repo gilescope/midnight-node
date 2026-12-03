@@ -150,7 +150,8 @@ pub(crate) fn generate_where_clause(
 				for predicate in where_clause.predicates.iter() {
 					if let syn::WherePredicate::Type(where_ty) = predicate {
 						if let syn::Type::Path(ref predicate) = where_ty.bounded_ty {
-							if *predicate == ty_path {
+							// Token text: syn's own `PartialEq` needs its `extra-traits` feature.
+							if quote!(#predicate).to_string() == quote!(#ty_path).to_string() {
 								bounds.extend(where_ty.bounds.clone().into_iter());
 							}
 						}

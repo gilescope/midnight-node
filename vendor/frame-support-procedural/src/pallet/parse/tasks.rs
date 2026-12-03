@@ -52,7 +52,7 @@ pub mod keywords {
 
 /// Represents the `#[pallet::tasks_experimental]` attribute and its attached item. Also includes
 /// metadata about the linked [`TaskEnumDef`] if applicable.
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct TasksDef {
 	pub tasks_attr: Option<PalletTasksAttr>,
 	pub tasks: Vec<TaskDef>,
@@ -86,10 +86,11 @@ impl syn::parse::Parse for TasksDef {
 		} else {
 			Vec::new()
 		};
-		let mut task_indices = HashSet::<LitInt>::new();
+		// Keyed by literal text, as syn's `extra-traits` `LitInt` equality is.
+		let mut task_indices = HashSet::<String>::new();
 		for task in tasks.iter() {
 			let task_index = &task.index_attr.meta.index;
-			if !task_indices.insert(task_index.clone()) {
+			if !task_indices.insert(task_index.to_string()) {
 				return Err(Error::new(
 					task_index.span(),
 					format!("duplicate task index `{}`", task_index),
@@ -164,7 +165,7 @@ impl syn::parse::Parse for TaskEnumDef {
 }
 
 /// Represents an individual tasks within a [`TasksDef`].
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct TaskDef {
 	pub index_attr: TaskIndexAttr,
 	pub condition_attr: TaskConditionAttr,
@@ -287,7 +288,7 @@ impl syn::parse::Parse for TaskDef {
 }
 
 /// The contents of a [`TasksDef`]-related attribute.
-#[derive(Parse, Debug, Clone)]
+#[derive(Parse, Clone)]
 pub enum TaskAttrMeta {
 	#[peek(keywords::task_list, name = "#[pallet::task_list(..)]")]
 	TaskList(TaskListAttrMeta),
@@ -300,7 +301,7 @@ pub enum TaskAttrMeta {
 }
 
 /// The contents of a `#[pallet::task_list]` attribute.
-#[derive(Parse, Debug, Clone)]
+#[derive(Parse, Clone)]
 pub struct TaskListAttrMeta {
 	pub task_list: keywords::task_list,
 	#[paren]
@@ -310,7 +311,7 @@ pub struct TaskListAttrMeta {
 }
 
 /// The contents of a `#[pallet::task_index]` attribute.
-#[derive(Parse, Debug, Clone)]
+#[derive(Parse, Clone)]
 pub struct TaskIndexAttrMeta {
 	pub task_index: keywords::task_index,
 	#[paren]
@@ -320,7 +321,7 @@ pub struct TaskIndexAttrMeta {
 }
 
 /// The contents of a `#[pallet::task_condition]` attribute.
-#[derive(Parse, Debug, Clone)]
+#[derive(Parse, Clone)]
 pub struct TaskConditionAttrMeta {
 	pub task_condition: keywords::task_condition,
 	#[paren]
@@ -330,7 +331,7 @@ pub struct TaskConditionAttrMeta {
 }
 
 /// The contents of a `#[pallet::task_weight]` attribute.
-#[derive(Parse, Debug, Clone)]
+#[derive(Parse, Clone)]
 pub struct TaskWeightAttrMeta {
 	pub task_weight: keywords::task_weight,
 	#[paren]
@@ -340,8 +341,8 @@ pub struct TaskWeightAttrMeta {
 }
 
 /// The contents of a `#[pallet::task]` attribute.
-#[derive(Parse, Debug, Clone)]
-pub struct PalletTaskAttr<T: syn::parse::Parse + core::fmt::Debug + ToTokens> {
+#[derive(Parse, Clone)]
+pub struct PalletTaskAttr<T: syn::parse::Parse + ToTokens> {
 	pub pound: Pound,
 	#[bracket]
 	_bracket: Bracket,
@@ -396,7 +397,7 @@ impl ToTokens for TaskAttrMeta {
 	}
 }
 
-impl<T: syn::parse::Parse + core::fmt::Debug + ToTokens> ToTokens for PalletTaskAttr<T> {
+impl<T: syn::parse::Parse + ToTokens> ToTokens for PalletTaskAttr<T> {
 	fn to_tokens(&self, tokens: &mut TokenStream2) {
 		let pound = self.pound;
 		let pallet = self.pallet;
@@ -418,7 +419,7 @@ impl TryFrom<PalletTaskAttr<TaskAttrMeta>> for TaskIndexAttr {
 			_ => {
 				return Err(Error::new(
 					value.span(),
-					format!("`{:?}` cannot be converted to a `TaskIndexAttr`", value.meta),
+					format!("`{}` cannot be converted to a `TaskIndexAttr`", value.meta.to_token_stream()),
 				))
 			},
 		}
@@ -437,7 +438,7 @@ impl TryFrom<PalletTaskAttr<TaskAttrMeta>> for TaskConditionAttr {
 			_ => {
 				return Err(Error::new(
 					value.span(),
-					format!("`{:?}` cannot be converted to a `TaskConditionAttr`", value.meta),
+					format!("`{}` cannot be converted to a `TaskConditionAttr`", value.meta.to_token_stream()),
 				))
 			},
 		}
@@ -456,7 +457,7 @@ impl TryFrom<PalletTaskAttr<TaskAttrMeta>> for TaskWeightAttr {
 			_ => {
 				return Err(Error::new(
 					value.span(),
-					format!("`{:?}` cannot be converted to a `TaskWeightAttr`", value.meta),
+					format!("`{}` cannot be converted to a `TaskWeightAttr`", value.meta.to_token_stream()),
 				))
 			},
 		}
@@ -475,7 +476,7 @@ impl TryFrom<PalletTaskAttr<TaskAttrMeta>> for TaskListAttr {
 			_ => {
 				return Err(Error::new(
 					value.span(),
-					format!("`{:?}` cannot be converted to a `TaskListAttr`", value.meta),
+					format!("`{}` cannot be converted to a `TaskListAttr`", value.meta.to_token_stream()),
 				))
 			},
 		}

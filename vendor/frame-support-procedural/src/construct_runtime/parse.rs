@@ -56,7 +56,7 @@ mod keyword {
 /// Pallet declare their part either explicitly or implicitly (using no part declaration)
 /// If all pallet have explicit parts then the runtime declaration is explicit, otherwise it is
 /// implicit.
-#[derive(Debug)]
+
 pub enum RuntimeDeclaration {
 	Implicit(ImplicitRuntimeDeclaration),
 	Explicit(ExplicitRuntimeDeclaration),
@@ -64,13 +64,13 @@ pub enum RuntimeDeclaration {
 }
 
 /// Declaration of a runtime with some pallet with implicit declaration of parts.
-#[derive(Debug)]
+
 pub struct ImplicitRuntimeDeclaration {
 	pub pallets: Vec<PalletDeclaration>,
 }
 
 /// Declaration of a runtime with all pallet having explicit declaration of parts.
-#[derive(Debug)]
+
 pub struct ExplicitRuntimeDeclaration {
 	pub name: Ident,
 	pub where_section: Option<WhereSection>,
@@ -119,7 +119,7 @@ impl Parse for RuntimeDeclaration {
 	}
 }
 
-#[derive(Debug)]
+
 pub struct WhereSection {
 	pub span: Span,
 }
@@ -161,7 +161,7 @@ pub enum WhereKind {
 	UncheckedExtrinsic,
 }
 
-#[derive(Debug)]
+
 pub struct WhereDefinition {
 	pub kind_span: Span,
 	pub kind: WhereKind,
@@ -188,7 +188,7 @@ impl Parse for WhereDefinition {
 }
 
 /// The declaration of a pallet.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct PalletDeclaration {
 	/// Is this pallet fully expanded?
 	pub is_expanded: bool,
@@ -211,7 +211,7 @@ pub struct PalletDeclaration {
 }
 
 /// The possible declaration of pallet parts to use.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub enum SpecifiedParts {
 	/// Use all the pallet parts except those specified.
 	Exclude(Vec<PalletPartNoGeneric>),
@@ -312,7 +312,7 @@ impl Parse for PalletDeclaration {
 /// Rust path with a few restrictions:
 /// - No leading colons allowed
 /// - Path segments can only consist of identifiers separated by colons
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct PalletPath {
 	pub inner: Path,
 }
@@ -381,7 +381,7 @@ fn parse_pallet_parts(input: ParseStream) -> Result<Vec<PalletPart>> {
 	Ok(pallet_parts.content.inner.into_iter().collect())
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub enum PalletPartKeyword {
 	Pallet(keyword::Pallet),
 	Call(keyword::Call),
@@ -490,7 +490,7 @@ impl ToTokens for PalletPartKeyword {
 	}
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct PalletPart {
 	pub keyword: PalletPartKeyword,
 	pub generics: syn::Generics,
@@ -545,7 +545,7 @@ fn remove_kind(
 }
 
 /// The declaration of a part without its generics
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct PalletPartNoGeneric {
 	keyword: PalletPartKeyword,
 }
@@ -578,7 +578,7 @@ fn parse_pallet_parts_no_generic(input: ParseStream) -> Result<Vec<PalletPartNoG
 }
 
 /// The final definition of a pallet with the resulting fixed index and explicit parts.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct Pallet {
 	/// Is this pallet fully expanded?
 	pub is_expanded: bool,

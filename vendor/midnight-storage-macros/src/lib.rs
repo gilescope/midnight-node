@@ -359,10 +359,12 @@ enum FieldTypes {
 }
 
 fn child_field(field: &Field) -> FieldTypes {
-    let expt_child = parse_quote! { #[storable(child)] };
+    let expt_child: syn::Attribute = parse_quote! { #[storable(child)] };
+    // Token text: syn's own `PartialEq` needs its `extra-traits` feature.
+    let expt_child = expt_child.to_token_stream().to_string();
 
     for attr in field.attrs.iter() {
-        if attr == &expt_child {
+        if attr.to_token_stream().to_string() == expt_child {
             return FieldTypes::Child;
         }
     }

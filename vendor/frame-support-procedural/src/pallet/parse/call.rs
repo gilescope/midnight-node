@@ -487,7 +487,7 @@ impl CallDef {
 							return Err(syn::Error::new(feeless_arg.span(), msg));
 						};
 
-						if feeless_arg_type != arg.2 {
+						if !crate::tokens_eq(&feeless_arg_type, &arg.2) {
 							let msg =
 								"Invalid pallet::call, feeless_if closure argument must have \
 								a reference to the same type as the dispatchable function argument";

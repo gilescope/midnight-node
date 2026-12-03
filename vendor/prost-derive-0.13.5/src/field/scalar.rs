@@ -382,7 +382,20 @@ impl Field {
 }
 
 /// A scalar protobuf field type.
-#[derive(Clone, PartialEq, Eq)]
+impl PartialEq for Ty {
+    fn eq(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Ty::Bytes(a), Ty::Bytes(b)) => a == b,
+            // Token text: syn's own `PartialEq` needs its `extra-traits` feature.
+            (Ty::Enumeration(a), Ty::Enumeration(b)) => quote!(#a).to_string() == quote!(#b).to_string(),
+            _ => core::mem::discriminant(self) == core::mem::discriminant(other),
+        }
+    }
+}
+
+impl Eq for Ty {}
+
+#[derive(Clone)]
 pub enum Ty {
     Double,
     Float,
@@ -600,7 +613,7 @@ pub enum Kind {
 }
 
 /// Scalar Protobuf field default value.
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub enum DefaultValue {
     F64(f64),
     F32(f32),
@@ -626,7 +639,7 @@ impl DefaultValue {
         {
             Ok(Some(lit.clone()))
         } else {
-            bail!("invalid default value attribute: {:?}", attr)
+            bail!("invalid default value attribute: {}", quote!(#attr))
         }
     }
 

@@ -18,7 +18,7 @@
 use syn::{Ident, PathArguments};
 
 /// The declaration of a pallet.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct PalletDeclaration {
 	/// The name of the pallet, e.g.`System` in `pub type System = frame_system`.
 	pub name: Ident,

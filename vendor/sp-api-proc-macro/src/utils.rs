@@ -505,3 +505,9 @@ mod tests {
 		);
 	}
 }
+
+/// Structural equality by token text; syn's own `PartialEq` needs its `extra-traits` feature.
+/// Both ignore spans.
+pub fn tokens_eq(a: &impl quote::ToTokens, b: &impl quote::ToTokens) -> bool {
+	a.to_token_stream().to_string() == b.to_token_stream().to_string()
+}

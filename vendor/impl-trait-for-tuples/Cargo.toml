@@ -52,7 +52,6 @@ features = [
     "full",
     "visit",
     "fold",
-    "extra-traits",
 ]
 
 [dev-dependencies.trybuild]

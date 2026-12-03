@@ -4,7 +4,7 @@ use quote::quote;
 use std::borrow::Cow;
 use syn::spanned::Spanned;
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct NamedField<'a> {
     name: String,
     field: Cow<'a, syn::Field>,
