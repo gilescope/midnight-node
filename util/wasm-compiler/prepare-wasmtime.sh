@@ -28,7 +28,14 @@ read -r version checksum < <(awk '
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 crate=$work/wasmtime-$version.crate
-curl -fsSL "https://static.crates.io/crates/wasmtime/wasmtime-$version.crate" -o "$crate"
+# Cargo's download cache first; the checksum below vouches for either source.
+cached=$(ls "${CARGO_HOME:-$HOME/.cargo}"/registry/cache/*/"wasmtime-$version.crate" 2>/dev/null | head -1)
+if [ -n "$cached" ]; then
+	cp "$cached" "$crate"
+else
+	curl -fsSL --retry 3 -A "midnight-wasm-compiler-prepare" \
+		"https://static.crates.io/crates/wasmtime/wasmtime-$version.crate" -o "$crate"
+fi
 got=$(sha256sum "$crate" | cut -d' ' -f1)
 if [ "$got" != "$checksum" ]; then
 	echo "prepare-wasmtime: wasmtime-$version.crate sha256 is $got, $lock pins $checksum" >&2
