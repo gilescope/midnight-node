@@ -12,9 +12,24 @@ publish = false
 [workspace]
 
 [dependencies]
-# Same tag as the node: both sides must derive the same wasmtime engine configuration.
+# Same tag as the node, for the blob preparation it shares with the executor.
 sc-executor-common = { git = "https://github.com/shieldedtech/polkadot-sdk.git", tag = "midnight-polkadot-stable2609" }
-sc-executor-wasmtime = { git = "https://github.com/shieldedtech/polkadot-sdk.git", tag = "midnight-polkadot-stable2609" }
+# sc-executor-wasmtime's features minus gc, gc-null and threads, which the node's wasmtime lacks:
+# wasmtime refuses an artifact whose GC setting differs from the host's.
+wasmtime = { version = "36.0.19", default-features = false, features = [
+	"addr2line",
+	"cache",
+	"cranelift",
+	"demangle",
+	"parallel-compilation",
+	"pooling-allocator",
+	"profiling",
+] }
+
+# Stock wasmtime has the setters that turn reference types and threads off only when those
+# features are compiled in. `prepare-wasmtime.sh` unpacks the node's wasmtime with them ungated.
+[patch.crates-io]
+wasmtime = { path = "patched/wasmtime" }
 
 [profile.release]
 panic = "abort"

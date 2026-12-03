@@ -879,7 +879,8 @@ impl Config {
     /// and thus may cause `Engine::new` fail if the `bulk_memory` feature is disabled.
     ///
     /// [proposal]: https://github.com/webassembly/reference-types
-    #[cfg(feature = "gc")]
+    // Ungated in the vendored copy: reference types are on by default even without `gc`, and
+    // the executor must be able to turn them off to match the external compiler's settings.
     pub fn wasm_reference_types(&mut self, enable: bool) -> &mut Self {
         self.wasm_feature(WasmFeatures::REFERENCE_TYPES, enable);
         self

@@ -1,0 +1,18 @@
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -842,7 +842,6 @@
+     ///
+     /// [threads]: https://github.com/webassembly/threads
+     /// [wasi-threads]: https://github.com/webassembly/wasi-threads
+-    #[cfg(feature = "threads")]
+     pub fn wasm_threads(&mut self, enable: bool) -> &mut Self {
+         self.wasm_feature(WasmFeatures::THREADS, enable);
+         self
+@@ -879,7 +878,6 @@
+     /// and thus may cause `Engine::new` fail if the `bulk_memory` feature is disabled.
+     ///
+     /// [proposal]: https://github.com/webassembly/reference-types
+-    #[cfg(feature = "gc")]
+     pub fn wasm_reference_types(&mut self, enable: bool) -> &mut Self {
+         self.wasm_feature(WasmFeatures::REFERENCE_TYPES, enable);
+         self
