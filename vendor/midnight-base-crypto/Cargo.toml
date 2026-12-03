@@ -42,9 +42,6 @@ path = "src/lib.rs"
 [dependencies.anyhow]
 version = "^1.0.102"
 
-[dependencies.atomic-write-file]
-version = "^0.3.0"
-
 [dependencies.const-hex]
 version = "^1.14.1"
 

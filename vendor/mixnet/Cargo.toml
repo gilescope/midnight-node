@@ -66,9 +66,6 @@ version = "0.8.5"
 [dependencies.rand_chacha]
 version = "0.3.1"
 
-[dependencies.rand_distr]
-version = "0.4.3"
-
 [dependencies.subtle]
 version = "2.4.1"
 

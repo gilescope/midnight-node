@@ -49,7 +49,6 @@ default = ["with-alloc"]
 rustc-dep-of-std = [
     "core",
     "alloc",
-    "adler2/rustc-dep-of-std",
 ]
 simd = ["simd-adler32"]
 std = []
@@ -58,10 +57,6 @@ with-alloc = []
 [lib]
 name = "miniz_oxide"
 path = "src/lib.rs"
-
-[dependencies.adler2]
-version = "2.0"
-default-features = false
 
 [dependencies.alloc]
 version = "1.0.0"

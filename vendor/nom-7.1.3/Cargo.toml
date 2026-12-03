@@ -61,10 +61,6 @@ debug = true
 version = "2.3"
 default-features = false
 
-[dependencies.minimal-lexical]
-version = "0.2.0"
-default-features = false
-
 [dev-dependencies.doc-comment]
 version = "0.3"
 
@@ -78,7 +74,6 @@ docsrs = []
 std = [
     "alloc",
     "memchr/std",
-    "minimal-lexical/std",
 ]
 
 [badges.coveralls]
