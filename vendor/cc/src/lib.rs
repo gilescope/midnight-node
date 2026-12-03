@@ -937,10 +937,10 @@ impl Build {
     ///     .std("c++17")
     ///     .compile("modern");
     /// ```
-    pub fn std(&mut self, std: &str) -> &mut Build {
-        self.std = Some(std.into());
-        self
-    }
+    pub fn std(&mut self, std: &str) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Set warnings into errors flag.
     ///
@@ -1039,10 +1039,10 @@ impl Build {
     pub fn cpp_link_stdlib<'a, V: Into<Option<&'a str>>>(
         &mut self,
         cpp_link_stdlib: V,
-    ) -> &mut Build {
-        self.cpp_link_stdlib = Some(cpp_link_stdlib.into().map(Arc::from));
-        self
-    }
+    ) -> &mut Build { unreachable!() 
+
+
+}
 
     /// Force linker to statically link C++ stdlib. By default cc-rs will emit
     /// rustc-link flag to link against system C++ stdlib (e.g. libstdc++.so, libc++.so)
@@ -1431,13 +1431,13 @@ impl Build {
     /// Note: Once computed, the result of this call is stored in the
     /// `known_flag_support` field. If `is_flag_supported(flag)`
     /// is called again, the result will be read from the hash table.
-    pub fn is_flag_supported(&self, flag: impl AsRef<OsStr>) -> Result<bool, Error> {
-        self.is_flag_supported_inner(
-            flag.as_ref(),
-            &self.get_base_compiler()?,
-            &self.get_target()?,
-        )
-    }
+    pub fn is_flag_supported(&self, flag: impl AsRef<OsStr>) -> Result<bool, Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn ensure_check_file(&self) -> Result<PathBuf, Error> {
         let out_dir = self.get_out_dir()?;

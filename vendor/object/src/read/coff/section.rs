@@ -40,9 +40,9 @@ impl<'data> SectionTable<'data> {
     ///
     /// Warning: section indices start at 1.
     #[inline]
-    pub fn iter(&self) -> slice::Iter<'data, pe::ImageSectionHeader> {
-        self.sections.iter()
-    }
+    pub fn iter(&self) -> slice::Iter<'data, pe::ImageSectionHeader> { unreachable!() 
+
+}
 
     /// Iterate over the section headers and their indices.
     pub fn enumerate(&self) -> impl Iterator<Item = (SectionIndex, &'data pe::ImageSectionHeader)> {
@@ -67,11 +67,11 @@ impl<'data> SectionTable<'data> {
     /// Return the section header at the given index.
     ///
     /// The index is 1-based.
-    pub fn section(&self, index: SectionIndex) -> read::Result<&'data pe::ImageSectionHeader> {
-        self.sections
-            .get(index.0.wrapping_sub(1))
-            .read_error("Invalid COFF/PE section index")
-    }
+    pub fn section(&self, index: SectionIndex) -> read::Result<&'data pe::ImageSectionHeader> { unreachable!() 
+
+
+
+}
 
     /// Return the section header with the given name.
     ///
@@ -265,13 +265,13 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> Iterator
 {
     type Item = CoffSection<'data, 'file, R, Coff>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|(index, section)| CoffSection {
-            file: self.file,
-            index: SectionIndex(index + 1),
-            section,
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A section in a [`CoffBigFile`](super::CoffBigFile).
@@ -355,9 +355,9 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSection<'data>
 
 }
 
-    fn data(&self) -> Result<&'data [u8]> {
-        self.bytes()
-    }
+    fn data(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
 
     fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
 
@@ -379,17 +379,17 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSection<'data>
 }
 
     #[inline]
-    fn name_bytes(&self) -> Result<&'data [u8]> {
-        self.section.name(self.file.common.symbols.strings())
-    }
+    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
 
     #[inline]
-    fn name(&self) -> Result<&'data str> {
-        let name = self.name_bytes()?;
-        str::from_utf8(name)
-            .ok()
-            .read_error("Non UTF-8 COFF section name")
-    }
+    fn name(&self) -> Result<&'data str> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn segment_name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
@@ -402,9 +402,9 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSection<'data>
 }
 
     #[inline]
-    fn kind(&self) -> SectionKind {
-        self.section.kind()
-    }
+    fn kind(&self) -> SectionKind { unreachable!() 
+
+}
 
     fn relocations(&self) -> CoffRelocationIterator<'data, 'file, R, Coff> { unreachable!() 
 
@@ -426,26 +426,26 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSection<'data>
 }
 
 impl pe::ImageSectionHeader {
-    pub(crate) fn kind(&self) -> SectionKind {
-        let characteristics = self.characteristics.get(LE);
-        if characteristics & (pe::IMAGE_SCN_CNT_CODE | pe::IMAGE_SCN_MEM_EXECUTE) != 0 {
-            SectionKind::Text
-        } else if characteristics & pe::IMAGE_SCN_CNT_INITIALIZED_DATA != 0 {
-            if characteristics & pe::IMAGE_SCN_MEM_DISCARDABLE != 0 {
-                SectionKind::Other
-            } else if characteristics & pe::IMAGE_SCN_MEM_WRITE != 0 {
-                SectionKind::Data
-            } else {
-                SectionKind::ReadOnlyData
-            }
-        } else if characteristics & pe::IMAGE_SCN_CNT_UNINITIALIZED_DATA != 0 {
-            SectionKind::UninitializedData
-        } else if characteristics & pe::IMAGE_SCN_LNK_INFO != 0 {
-            SectionKind::Linker
-        } else {
-            SectionKind::Unknown
-        }
-    }
+    pub(crate) fn kind(&self) -> SectionKind { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl pe::ImageSectionHeader {
@@ -533,13 +533,13 @@ impl pe::ImageSectionHeader {
     ///
     /// Returns `Ok(&[])` if the section has no data.
     /// Returns `Err` for invalid values.
-    pub fn coff_data<'data, R: ReadRef<'data>>(&self, data: R) -> result::Result<&'data [u8], ()> {
-        if let Some((offset, size)) = self.coff_file_range() {
-            data.read_bytes_at(offset.into(), size.into())
-        } else {
-            Ok(&[])
-        }
-    }
+    pub fn coff_data<'data, R: ReadRef<'data>>(&self, data: R) -> result::Result<&'data [u8], ()> { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the section alignment in bytes.
     ///

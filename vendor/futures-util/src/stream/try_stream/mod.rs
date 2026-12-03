@@ -738,9 +738,9 @@ pub trait TryStreamExt: TryStream {
         Fut: Future<Output = bool>,
         F: FnMut(&Self::Ok) -> Fut,
         Self: Sized,
-    {
-        assert_stream::<Result<Self::Ok, Self::Error>, _>(TryFilter::new(self, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Attempt to filter the values produced by this stream while
     /// simultaneously mapping them to a different type according to the

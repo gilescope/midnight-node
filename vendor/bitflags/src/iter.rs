@@ -99,9 +99,9 @@ impl<B: 'static> IterNames<B> {
     /// Once the iterator has finished, this method can be used to
     /// check whether or not there are any bits that didn't correspond
     /// to a contained, defined, named flag remaining.
-    pub fn remaining(&self) -> &B {
-        &self.remaining
-    }
+    pub fn remaining(&self) -> &B { unreachable!() 
+
+}
 }
 
 impl<B: Flags> Iterator for IterNames<B> {

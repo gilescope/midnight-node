@@ -417,22 +417,22 @@ impl IoStandardStream {
         }
     }
 
-    fn lock(&self) -> IoStandardStreamLock<'_> {
-        match *self {
-            IoStandardStream::Stdout(ref s) => {
-                IoStandardStreamLock::StdoutLock(s.lock())
-            }
-            IoStandardStream::Stderr(ref s) => {
-                IoStandardStreamLock::StderrLock(s.lock())
-            }
-            IoStandardStream::StdoutBuffered(_)
-            | IoStandardStream::StderrBuffered(_) => {
-                // We don't permit this case to ever occur in the public API,
-                // so it's OK to panic.
-                panic!("cannot lock a buffered standard stream")
-            }
-        }
-    }
+    fn lock(&self) -> IoStandardStreamLock<'_> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl io::Write for IoStandardStream {
@@ -562,10 +562,10 @@ impl StandardStream {
     ///
     /// The specific color/style settings can be configured when writing via
     /// the `WriteColor` trait.
-    pub fn stderr(choice: ColorChoice) -> StandardStream {
-        let wtr = WriterInner::create(StandardStreamType::Stderr, choice);
-        StandardStream { wtr: LossyStandardStream::new(wtr) }
-    }
+    pub fn stderr(choice: ColorChoice) -> StandardStream { unreachable!() 
+
+
+}
 
     /// Lock the underlying writer.
     ///
@@ -574,9 +574,9 @@ impl StandardStream {
     ///
     /// This method is **not reentrant**. It may panic if `lock` is called
     /// while a `StandardStreamLock` is still alive.
-    pub fn lock(&self) -> StandardStreamLock<'_> {
-        StandardStreamLock::from_stream(self)
-    }
+    pub fn lock(&self) -> StandardStreamLock<'_> { unreachable!() 
+
+}
 }
 
 impl<'a> StandardStreamLock<'a> {
@@ -742,14 +742,14 @@ impl WriteColor for StandardStream {
 
 impl<'a> io::Write for StandardStreamLock<'a> {
     #[inline]
-    fn write(&mut self, b: &[u8]) -> io::Result<usize> {
-        self.wtr.write(b)
-    }
+    fn write(&mut self, b: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        self.wtr.flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a> WriteColor for StandardStreamLock<'a> {
@@ -764,9 +764,9 @@ impl<'a> WriteColor for StandardStreamLock<'a> {
 }
 
     #[inline]
-    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
-        self.wtr.set_color(spec)
-    }
+    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
     fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
@@ -774,9 +774,9 @@ impl<'a> WriteColor for StandardStreamLock<'a> {
 }
 
     #[inline]
-    fn reset(&mut self) -> io::Result<()> {
-        self.wtr.reset()
-    }
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
     fn is_synchronous(&self) -> bool { unreachable!() 
@@ -921,25 +921,25 @@ impl<W: io::Write> WriteColor for WriterInner<W> {
 }
 
 impl<'a, W: io::Write> io::Write for WriterInnerLock<'a, W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        match *self {
-            WriterInnerLock::Unreachable(_) => unreachable!(),
-            WriterInnerLock::NoColor(ref mut wtr) => wtr.write(buf),
-            WriterInnerLock::Ansi(ref mut wtr) => wtr.write(buf),
-            #[cfg(windows)]
-            WriterInnerLock::Windows { ref mut wtr, .. } => wtr.write(buf),
-        }
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        match *self {
-            WriterInnerLock::Unreachable(_) => unreachable!(),
-            WriterInnerLock::NoColor(ref mut wtr) => wtr.flush(),
-            WriterInnerLock::Ansi(ref mut wtr) => wtr.flush(),
-            #[cfg(windows)]
-            WriterInnerLock::Windows { ref mut wtr, .. } => wtr.flush(),
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, W: io::Write> WriteColor for WriterInnerLock<'a, W> {
@@ -963,18 +963,18 @@ impl<'a, W: io::Write> WriteColor for WriterInnerLock<'a, W> {
 
 }
 
-    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> {
-        match *self {
-            WriterInnerLock::Unreachable(_) => unreachable!(),
-            WriterInnerLock::NoColor(ref mut wtr) => wtr.set_color(spec),
-            WriterInnerLock::Ansi(ref mut wtr) => wtr.set_color(spec),
-            #[cfg(windows)]
-            WriterInnerLock::Windows { ref mut wtr, ref mut console } => {
-                wtr.flush()?;
-                spec.write_console(console)
-            }
-        }
-    }
+    fn set_color(&mut self, spec: &ColorSpec) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
 
@@ -986,19 +986,19 @@ impl<'a, W: io::Write> WriteColor for WriterInnerLock<'a, W> {
 
 }
 
-    fn reset(&mut self) -> io::Result<()> {
-        match *self {
-            WriterInnerLock::Unreachable(_) => unreachable!(),
-            WriterInnerLock::NoColor(ref mut wtr) => wtr.reset(),
-            WriterInnerLock::Ansi(ref mut wtr) => wtr.reset(),
-            #[cfg(windows)]
-            WriterInnerLock::Windows { ref mut wtr, ref mut console } => {
-                wtr.flush()?;
-                console.reset()?;
-                Ok(())
-            }
-        }
-    }
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn is_synchronous(&self) -> bool { unreachable!() 
 
@@ -1416,9 +1416,9 @@ impl<W: io::Write> io::Write for NoColor<W> {
     }
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        self.0.flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<W: io::Write> WriteColor for NoColor<W> {
@@ -1443,9 +1443,9 @@ impl<W: io::Write> WriteColor for NoColor<W> {
 }
 
     #[inline]
-    fn reset(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
     fn is_synchronous(&self) -> bool { unreachable!() 
@@ -1498,9 +1498,9 @@ impl<W: io::Write> io::Write for Ansi<W> {
     }
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        self.0.flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<W: io::Write> WriteColor for Ansi<W> {
@@ -2001,10 +2001,10 @@ impl ColorSpec {
     ///
     /// On Windows systems, this will output the ANSI escape sequence
     /// that will print a brighter version of the color specified.
-    pub fn set_intense(&mut self, yes: bool) -> &mut ColorSpec {
-        self.intense = yes;
-        self
-    }
+    pub fn set_intense(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
+
+
+}
 
     /// Returns true if this color specification has no colors or styles.
     pub fn is_none(&self) -> bool { unreachable!() 
@@ -2317,9 +2317,9 @@ impl<W: io::Write> LossyStandardStream<W> {
         LossyStandardStream { wtr, is_console: self.is_console }
     }
 
-    fn get_ref(&self) -> &W {
-        &self.wtr
-    }
+    fn get_ref(&self) -> &W { unreachable!() 
+
+}
 }
 
 impl<W: WriteColor> WriteColor for LossyStandardStream<W> {
@@ -2335,9 +2335,9 @@ impl<W: WriteColor> WriteColor for LossyStandardStream<W> {
     fn set_hyperlink(&mut self, link: &HyperlinkSpec) -> io::Result<()> { unreachable!() 
 
 }
-    fn reset(&mut self) -> io::Result<()> {
-        self.wtr.reset()
-    }
+    fn reset(&mut self) -> io::Result<()> { unreachable!() 
+
+}
     fn is_synchronous(&self) -> bool { unreachable!() 
 
 }
@@ -2358,9 +2358,9 @@ impl<W: io::Write> io::Write for LossyStandardStream<W> {
         }
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.wtr.flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(windows)]

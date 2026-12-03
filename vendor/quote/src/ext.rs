@@ -87,25 +87,25 @@ impl TokenStreamExt for TokenStream {
         I: IntoIterator,
         I::Item: ToTokens,
         U: ToTokens,
-    {
-        do_append_separated(self, iter.into_iter(), op);
+    { unreachable!() 
 
-        fn do_append_separated<I, U>(stream: &mut TokenStream, iter: I, op: U)
-        where
-            I: Iterator,
-            I::Item: ToTokens,
-            U: ToTokens,
-        {
-            let mut first = true;
-            for token in iter {
-                if !first {
-                    op.to_tokens(stream);
-                }
-                first = false;
-                token.to_tokens(stream);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn append_terminated<I, U>(&mut self, iter: I, term: U)
     where

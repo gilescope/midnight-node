@@ -675,9 +675,9 @@ pub trait Section<R>: From<R> {
     fn load<F, E>(f: F) -> core::result::Result<Self, E>
     where
         F: FnOnce(SectionId) -> core::result::Result<R, E>,
-    {
-        f(Self::id()).map(From::from)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the `Reader` for this section.
     fn reader(&self) -> &R

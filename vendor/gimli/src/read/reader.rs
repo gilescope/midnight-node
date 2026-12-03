@@ -147,9 +147,9 @@ impl ReaderOffset for usize {
     }
 
     #[inline]
-    fn from_u16(offset: u16) -> Self {
-        offset as usize
-    }
+    fn from_u16(offset: u16) -> Self { unreachable!() 
+
+}
 
     #[inline]
     fn from_i16(offset: i16) -> Self { unreachable!() 
@@ -172,19 +172,19 @@ impl ReaderOffset for usize {
     }
 
     #[inline]
-    fn into_u64(self) -> u64 {
-        self as u64
-    }
+    fn into_u64(self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn wrapping_add(self, other: Self) -> Self {
-        self.wrapping_add(other)
-    }
+    fn wrapping_add(self, other: Self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn checked_sub(self, other: Self) -> Option<Self> {
-        self.checked_sub(other)
-    }
+    fn checked_sub(self, other: Self) -> Option<Self> { unreachable!() 
+
+}
 }
 
 /// A trait for addresses within a DWARF section.
@@ -224,9 +224,9 @@ pub(crate) trait ReaderAddress: Sized {
     /// Additionally, gold may leave the relocation addend in place. These values are not
     /// handled by this function, so callers will need to handle them separately if they
     /// want to.
-    fn min_tombstone(size: u8) -> Self {
-        Self::zeros().wrapping_add_sized(-2i64 as u64, size)
-    }
+    fn min_tombstone(size: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl ReaderAddress for u64 {
@@ -247,9 +247,9 @@ impl ReaderAddress for u64 {
     }
 
     #[inline]
-    fn zeros() -> Self {
-        0
-    }
+    fn zeros() -> Self { unreachable!() 
+
+}
 
     #[inline]
     fn ones_sized(size: u8) -> Self {
@@ -388,24 +388,24 @@ pub trait Reader: Debug + Clone {
 
     /// Read a u8.
     #[inline]
-    fn read_u8(&mut self) -> Result<u8> {
-        let a: [u8; 1] = self.read_u8_array()?;
-        Ok(a[0])
-    }
+    fn read_u8(&mut self) -> Result<u8> { unreachable!() 
+
+
+}
 
     /// Read an i8.
     #[inline]
-    fn read_i8(&mut self) -> Result<i8> {
-        let a: [u8; 1] = self.read_u8_array()?;
-        Ok(a[0] as i8)
-    }
+    fn read_i8(&mut self) -> Result<i8> { unreachable!() 
+
+
+}
 
     /// Read a u16.
     #[inline]
-    fn read_u16(&mut self) -> Result<u16> {
-        let a: [u8; 2] = self.read_u8_array()?;
-        Ok(self.endian().read_u16(&a))
-    }
+    fn read_u16(&mut self) -> Result<u16> { unreachable!() 
+
+
+}
 
     /// Read an i16.
     #[inline]
@@ -416,10 +416,10 @@ pub trait Reader: Debug + Clone {
 
     /// Read a u32.
     #[inline]
-    fn read_u32(&mut self) -> Result<u32> {
-        let a: [u8; 4] = self.read_u8_array()?;
-        Ok(self.endian().read_u32(&a))
-    }
+    fn read_u32(&mut self) -> Result<u32> { unreachable!() 
+
+
+}
 
     /// Read an i32.
     #[inline]
@@ -462,11 +462,11 @@ pub trait Reader: Debug + Clone {
     ///
     /// Panics when nbytes < 1 or nbytes > 8
     #[inline]
-    fn read_uint(&mut self, n: usize) -> Result<u64> {
-        let mut buf = [0; 8];
-        self.read_slice(&mut buf[..n])?;
-        Ok(self.endian().read_uint(&buf[..n]))
-    }
+    fn read_uint(&mut self, n: usize) -> Result<u64> { unreachable!() 
+
+
+
+}
 
     /// Read a null-terminated slice, and return it (excluding the null).
     fn read_null_terminated_slice(&mut self) -> Result<Self> {
@@ -477,14 +477,14 @@ pub trait Reader: Debug + Clone {
     }
 
     /// Skip a LEB128 encoded integer.
-    fn skip_leb128(&mut self) -> Result<()> {
-        leb128::read::skip(self)
-    }
+    fn skip_leb128(&mut self) -> Result<()> { unreachable!() 
+
+}
 
     /// Read an unsigned LEB128 encoded integer.
-    fn read_uleb128(&mut self) -> Result<u64> {
-        leb128::read::unsigned(self)
-    }
+    fn read_uleb128(&mut self) -> Result<u64> { unreachable!() 
+
+}
 
     /// Read an unsigned LEB128 encoded u32.
     fn read_uleb128_u32(&mut self) -> Result<u32> { unreachable!() 
@@ -499,9 +499,9 @@ pub trait Reader: Debug + Clone {
     }
 
     /// Read a signed LEB128 encoded integer.
-    fn read_sleb128(&mut self) -> Result<i64> {
-        leb128::read::signed(self)
-    }
+    fn read_sleb128(&mut self) -> Result<i64> { unreachable!() 
+
+}
 
     /// Read an initial length field.
     ///
@@ -555,9 +555,9 @@ pub trait Reader: Debug + Clone {
 
     /// Parse a word-sized section length according to the DWARF format.
     #[inline]
-    fn read_length(&mut self, format: Format) -> Result<Self::Offset> {
-        self.read_word(format)
-    }
+    fn read_length(&mut self, format: Format) -> Result<Self::Offset> { unreachable!() 
+
+}
 
     /// Parse a word-sized section offset according to the DWARF format.
     #[inline]

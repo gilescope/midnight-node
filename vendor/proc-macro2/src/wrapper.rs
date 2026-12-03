@@ -453,21 +453,21 @@ impl Span {
     }
 
     #[cfg(span_locations)]
-    pub(crate) fn end(&self) -> LineColumn {
-        match self {
-            #[cfg(proc_macro_span_location)]
-            Span::Compiler(s) => {
-                let end = proc_macro_span_location::end(s);
-                LineColumn {
-                    line: proc_macro_span_location::line(&end),
-                    column: proc_macro_span_location::column(&end).saturating_sub(1),
-                }
-            }
-            #[cfg(not(proc_macro_span_location))]
-            Span::Compiler(_) => LineColumn { line: 0, column: 0 },
-            Span::Fallback(s) => s.end(),
-        }
-    }
+    pub(crate) fn end(&self) -> LineColumn { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(span_locations)]
     pub(crate) fn file(&self) -> String { unreachable!() 

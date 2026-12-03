@@ -71,9 +71,9 @@ impl<T> DebugAranges<T> {
 }
 
 impl<R> Section<R> for DebugAranges<R> {
-    fn id() -> SectionId {
-        SectionId::DebugAranges
-    }
+    fn id() -> SectionId { unreachable!() 
+
+}
 
     fn reader(&self) -> &R { unreachable!() 
 
@@ -81,9 +81,9 @@ impl<R> Section<R> for DebugAranges<R> {
 }
 
 impl<R> From<R> for DebugAranges<R> {
-    fn from(section: R) -> Self {
-        DebugAranges { section }
-    }
+    fn from(section: R) -> Self { unreachable!() 
+
+}
 }
 
 /// An iterator over the headers of a `.debug_aranges` section.
@@ -199,9 +199,9 @@ where
 
     /// Return the offset of this header within the `.debug_aranges` section.
     #[inline]
-    pub fn offset(&self) -> DebugArangesOffset<Offset> {
-        self.offset
-    }
+    pub fn offset(&self) -> DebugArangesOffset<Offset> { unreachable!() 
+
+}
 
     /// Return the length of this set of entries, including the header.
     #[inline]
@@ -217,9 +217,9 @@ where
 
     /// Return the offset into the .debug_info section for this set of arange entries.
     #[inline]
-    pub fn debug_info_offset(&self) -> DebugInfoOffset<Offset> {
-        self.debug_info_offset
-    }
+    pub fn debug_info_offset(&self) -> DebugInfoOffset<Offset> { unreachable!() 
+
+}
 
     /// Return the arange entries in this set.
     #[inline]
@@ -352,15 +352,15 @@ impl ArangeEntry {
 
     /// Return the length of this arange.
     #[inline]
-    pub fn length(&self) -> u64 {
-        self.length
-    }
+    pub fn length(&self) -> u64 { unreachable!() 
+
+}
 
     /// Return the range.
     #[inline]
-    pub fn range(&self) -> Range {
-        self.range
-    }
+    pub fn range(&self) -> Range { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

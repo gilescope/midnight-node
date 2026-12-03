@@ -71,9 +71,9 @@ impl<T> DebugStr<T> {
 }
 
 impl<R> Section<R> for DebugStr<R> {
-    fn id() -> SectionId {
-        SectionId::DebugStr
-    }
+    fn id() -> SectionId { unreachable!() 
+
+}
 
     fn reader(&self) -> &R { unreachable!() 
 
@@ -81,9 +81,9 @@ impl<R> Section<R> for DebugStr<R> {
 }
 
 impl<R> From<R> for DebugStr<R> {
-    fn from(debug_str_section: R) -> Self {
-        DebugStr { debug_str_section }
-    }
+    fn from(debug_str_section: R) -> Self { unreachable!() 
+
+}
 }
 
 /// The raw contents of the `.debug_str_offsets` section.
@@ -139,19 +139,19 @@ impl<T> DebugStrOffsets<T> {
 }
 
 impl<R> Section<R> for DebugStrOffsets<R> {
-    fn id() -> SectionId {
-        SectionId::DebugStrOffsets
-    }
+    fn id() -> SectionId { unreachable!() 
 
-    fn reader(&self) -> &R {
-        &self.section
-    }
+}
+
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugStrOffsets<R> {
-    fn from(section: R) -> Self {
-        DebugStrOffsets { section }
-    }
+    fn from(section: R) -> Self { unreachable!() 
+
+}
 }
 
 impl<Offset> DebugStrOffsetsBase<Offset>
@@ -232,9 +232,9 @@ impl<T> DebugLineStr<T> {
 }
 
 impl<R> Section<R> for DebugLineStr<R> {
-    fn id() -> SectionId {
-        SectionId::DebugLineStr
-    }
+    fn id() -> SectionId { unreachable!() 
+
+}
 
     fn reader(&self) -> &R { unreachable!() 
 
@@ -242,9 +242,9 @@ impl<R> Section<R> for DebugLineStr<R> {
 }
 
 impl<R> From<R> for DebugLineStr<R> {
-    fn from(section: R) -> Self {
-        DebugLineStr { section }
-    }
+    fn from(section: R) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

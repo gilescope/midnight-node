@@ -263,12 +263,12 @@ where
 
 }
 
-    fn sections(&self) -> PeSectionIterator<'data, '_, Pe, R> {
-        PeSectionIterator {
-            file: self,
-            iter: self.common.sections.iter().enumerate(),
-        }
-    }
+    fn sections(&self) -> PeSectionIterator<'data, '_, Pe, R> { unreachable!() 
+
+
+
+
+}
 
     fn comdats(&self) -> PeComdatIterator<'data, '_, Pe, R> { unreachable!() 
 
@@ -283,9 +283,9 @@ where
 
 }
 
-    fn symbols(&self) -> CoffSymbolIterator<'data, '_, R> {
-        CoffSymbolIterator::new(&self.common)
-    }
+    fn symbols(&self) -> CoffSymbolIterator<'data, '_, R> { unreachable!() 
+
+}
 
     fn symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R>> { unreachable!() 
 
@@ -657,17 +657,17 @@ pub trait ImageNtHeaders: Debug + Pod {
         &self,
         data: R,
         offset: u64,
-    ) -> read::Result<SectionTable<'data>> {
-        SectionTable::parse(self.file_header(), data, offset)
-    }
+    ) -> read::Result<SectionTable<'data>> { unreachable!() 
+
+}
 
     /// Read the COFF symbol table and string table.
     ///
     /// `data` must be the entire file data.
     #[inline]
-    fn symbols<'data, R: ReadRef<'data>>(&self, data: R) -> read::Result<SymbolTable<'data, R>> {
-        SymbolTable::parse(self.file_header(), data)
-    }
+    fn symbols<'data, R: ReadRef<'data>>(&self, data: R) -> read::Result<SymbolTable<'data, R>> { unreachable!() 
+
+}
 }
 
 /// A trait for generic access to [`pe::ImageOptionalHeader32`] and [`pe::ImageOptionalHeader64`].
@@ -723,19 +723,19 @@ impl ImageNtHeaders for pe::ImageNtHeaders32 {
     }
 
     #[inline]
-    fn signature(&self) -> u32 {
-        self.signature.get(LE)
-    }
+    fn signature(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn file_header(&self) -> &pe::ImageFileHeader {
-        &self.file_header
-    }
+    fn file_header(&self) -> &pe::ImageFileHeader { unreachable!() 
+
+}
 
     #[inline]
-    fn optional_header(&self) -> &Self::ImageOptionalHeader {
-        &self.optional_header
-    }
+    fn optional_header(&self) -> &Self::ImageOptionalHeader { unreachable!() 
+
+}
 }
 
 impl ImageOptionalHeader for pe::ImageOptionalHeader32 {
@@ -785,9 +785,9 @@ impl ImageOptionalHeader for pe::ImageOptionalHeader32 {
 }
 
     #[inline]
-    fn image_base(&self) -> u64 {
-        self.image_base.get(LE).into()
-    }
+    fn image_base(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
     fn section_alignment(&self) -> u32 { unreachable!() 
@@ -885,9 +885,9 @@ impl ImageOptionalHeader for pe::ImageOptionalHeader32 {
 }
 
     #[inline]
-    fn number_of_rva_and_sizes(&self) -> u32 {
-        self.number_of_rva_and_sizes.get(LE)
-    }
+    fn number_of_rva_and_sizes(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl ImageNtHeaders for pe::ImageNtHeaders64 {
@@ -905,19 +905,19 @@ impl ImageNtHeaders for pe::ImageNtHeaders64 {
     }
 
     #[inline]
-    fn signature(&self) -> u32 {
-        self.signature.get(LE)
-    }
+    fn signature(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn file_header(&self) -> &pe::ImageFileHeader {
-        &self.file_header
-    }
+    fn file_header(&self) -> &pe::ImageFileHeader { unreachable!() 
+
+}
 
     #[inline]
-    fn optional_header(&self) -> &Self::ImageOptionalHeader {
-        &self.optional_header
-    }
+    fn optional_header(&self) -> &Self::ImageOptionalHeader { unreachable!() 
+
+}
 }
 
 impl ImageOptionalHeader for pe::ImageOptionalHeader64 {
@@ -967,9 +967,9 @@ impl ImageOptionalHeader for pe::ImageOptionalHeader64 {
 }
 
     #[inline]
-    fn image_base(&self) -> u64 {
-        self.image_base.get(LE)
-    }
+    fn image_base(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
     fn section_alignment(&self) -> u32 { unreachable!() 
@@ -1067,7 +1067,7 @@ impl ImageOptionalHeader for pe::ImageOptionalHeader64 {
 }
 
     #[inline]
-    fn number_of_rva_and_sizes(&self) -> u32 {
-        self.number_of_rva_and_sizes.get(LE)
-    }
+    fn number_of_rva_and_sizes(&self) -> u32 { unreachable!() 
+
+}
 }
