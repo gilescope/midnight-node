@@ -229,13 +229,17 @@ fn common_config(semantics: &Semantics) -> std::result::Result<wasmtime::Config,
 
 	// Be clear and specific about the extensions we support. If an update brings new features
 	// they should be introduced here as well.
-	config.wasm_reference_types(semantics.wasm_reference_types);
+	// Built without wasmtime's `gc` feature, which reference types need.
+	if semantics.wasm_reference_types {
+		return Err(WasmError::Other(
+			"wasm reference types requested, but this node's wasmtime is built without `gc`".into(),
+		));
+	}
 	config.wasm_simd(semantics.wasm_simd);
 	config.wasm_relaxed_simd(semantics.wasm_simd);
 	config.wasm_bulk_memory(semantics.wasm_bulk_memory);
 	config.wasm_multi_value(semantics.wasm_multi_value);
 	config.wasm_multi_memory(false);
-	config.wasm_threads(false);
 	config.wasm_memory64(false);
 	config.wasm_tail_call(false);
 	config.wasm_extended_const(false);
