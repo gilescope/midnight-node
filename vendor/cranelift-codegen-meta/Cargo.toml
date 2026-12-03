@@ -30,7 +30,7 @@ resolver = "2"
 rustdoc-args = ["--document-private-items"]
 
 [features]
-pulley = ["dep:pulley-interpreter"]
+pulley = []
 
 [lib]
 name = "cranelift_codegen_meta"
@@ -46,8 +46,4 @@ version = "0.123.19"
 
 [dependencies.heck]
 version = "0.5.0"
-
-[dependencies.pulley-interpreter]
-version = "=36.0.19"
-optional = true
 

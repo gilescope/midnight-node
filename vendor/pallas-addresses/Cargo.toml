@@ -35,9 +35,6 @@ version = "0.2.0"
 [dependencies.bech32]
 version = "0.9.1"
 
-[dependencies.crc]
-version = "3.0.1"
-
 [dependencies.cryptoxide]
 version = "0.4"
 

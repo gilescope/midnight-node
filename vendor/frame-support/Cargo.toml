@@ -57,7 +57,6 @@ std = [
     "sp-api/std",
     "sp-arithmetic/std",
     "sp-core/std",
-    "sp-debug-derive/std",
     "sp-genesis-builder/std",
     "sp-inherents/std",
     "sp-io/std",
@@ -176,10 +175,6 @@ default-features = false
 [dependencies.sp-crypto-hashing-proc-macro]
 path = "../sp-crypto-hashing-proc-macro"
 default-features = true
-
-[dependencies.sp-debug-derive]
-path = "../sp-debug-derive"
-default-features = false
 
 [dependencies.sp-genesis-builder]
 path = "../sp-genesis-builder"

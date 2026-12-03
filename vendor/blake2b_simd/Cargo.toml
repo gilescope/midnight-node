@@ -33,7 +33,7 @@ repository = "https://github.com/oconnor663/blake2_simd"
 
 [features]
 default = ["std"]
-std = ["constant_time_eq/std"]
+std = []
 uninline_portable = []
 
 [lib]
@@ -47,6 +47,3 @@ version = "0.3.5"
 version = "0.7.0"
 default-features = false
 
-[dependencies.constant_time_eq]
-version = "0.4.2"
-default-features = false

@@ -75,9 +75,6 @@ incremental-cache = [
 ]
 isle-errors = ["cranelift-isle/fancy-errors"]
 pulley = [
-    "dep:pulley-interpreter",
-    "pulley-interpreter/encode",
-    "pulley-interpreter/disas",
     "cranelift-codegen-meta/pulley",
 ]
 riscv64 = []
@@ -149,10 +146,6 @@ version = "1.0.8"
 features = ["alloc"]
 optional = true
 default-features = false
-
-[dependencies.pulley-interpreter]
-version = "=36.0.19"
-optional = true
 
 [dependencies.regalloc2]
 version = "0.12.2"

@@ -66,10 +66,6 @@ features = ["clock"]
 optional = true
 default-features = false
 
-[dependencies.crc]
-version = "3"
-optional = true
-
 [dependencies.crossbeam-queue]
 version = "0.3.2"
 
@@ -278,7 +274,6 @@ json = [
 ]
 migrate = [
     "sha2",
-    "crc",
 ]
 offline = [
     "serde",

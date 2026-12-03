@@ -46,7 +46,6 @@ std = [
     "scale-info/std",
     "serde/std",
     "sp-arithmetic/std",
-    "sp-debug-derive/std",
 ]
 
 [lib]
@@ -88,9 +87,5 @@ default-features = true
 
 [dependencies.sp-arithmetic]
 path = "../sp-arithmetic"
-default-features = false
-
-[dependencies.sp-debug-derive]
-path = "../sp-debug-derive"
 default-features = false
 

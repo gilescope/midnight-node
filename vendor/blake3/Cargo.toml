@@ -52,7 +52,7 @@ no_sse41 = []
 prefer_intrinsics = []
 pure = []
 rayon = ["dep:rayon-core"]
-std = ["constant_time_eq/std"]
+std = []
 traits-preview = ["dep:digest"]
 wasm32_simd = []
 zeroize = [
@@ -72,10 +72,6 @@ default-features = false
 
 [dependencies.cfg-if]
 version = "1.0.0"
-
-[dependencies.constant_time_eq]
-version = "0.4.2"
-default-features = false
 
 [dependencies.digest]
 version = "0.11.2"

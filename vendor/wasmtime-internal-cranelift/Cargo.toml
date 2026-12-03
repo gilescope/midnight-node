@@ -48,7 +48,6 @@ host-arch = ["cranelift-codegen/host-arch"]
 incremental-cache = ["cranelift-codegen/incremental-cache"]
 pulley = [
     "cranelift-codegen/pulley",
-    "dep:pulley-interpreter",
 ]
 stack-switching = []
 threads = ["wasmtime-environ/threads"]
@@ -111,10 +110,6 @@ features = [
     "std",
 ]
 default-features = false
-
-[dependencies.pulley-interpreter]
-version = "=36.0.19"
-optional = true
 
 [dependencies.smallvec]
 version = "1.6.1"

@@ -63,12 +63,6 @@ version = "^1.6.1"
 [dependencies.futures]
 version = "^0.3.31"
 
-[dependencies.introspection]
-version = "0.1"
-
-[dependencies.introspection-derive]
-version = "0.1"
-
 [dependencies.is_sorted]
 version = "^0.1.1"
 

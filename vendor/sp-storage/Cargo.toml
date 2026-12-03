@@ -40,7 +40,6 @@ std = [
     "codec/std",
     "impl-serde/std",
     "serde/std",
-    "sp-debug-derive/std",
 ]
 
 [lib]
@@ -68,9 +67,5 @@ features = [
     "derive",
 ]
 optional = true
-default-features = false
-
-[dependencies.sp-debug-derive]
-path = "../sp-debug-derive"
 default-features = false
 

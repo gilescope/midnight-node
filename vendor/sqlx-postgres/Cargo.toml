@@ -62,9 +62,6 @@ features = [
 optional = true
 default-features = false
 
-[dependencies.crc]
-version = "3.0.0"
-
 [dependencies.dotenvy]
 version = "0.15.7"
 default-features = false

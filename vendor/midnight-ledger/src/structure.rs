@@ -37,7 +37,6 @@ use coin_structure::coin::UserAddress;
 use coin_structure::coin::{Commitment, Nonce, ShieldedTokenType, TokenType, UnshieldedTokenType};
 use coin_structure::contract::ContractAddress;
 use derive_where::derive_where;
-use introspection_derive::Introspection;
 use onchain_runtime::context::{BlockContext, CallContext, ClaimedContractCallsValue};
 use onchain_runtime::state::ChargedState;
 use onchain_runtime::state::ContractOperation;
@@ -281,7 +280,7 @@ impl ProofPreimageVersioned {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Storable, Introspection)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Storable)]
 #[storable(base)]
 #[tag = "proof-versioned"]
 #[non_exhaustive]

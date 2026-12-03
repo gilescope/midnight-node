@@ -46,7 +46,6 @@ std = [
     "serde/std",
     "sp-api/std",
     "sp-core/std",
-    "sp-debug-derive/std",
     "sp-runtime/std",
 ]
 
@@ -88,10 +87,6 @@ default-features = false
 
 [dependencies.sp-core]
 path = "../sp-core"
-default-features = false
-
-[dependencies.sp-debug-derive]
-path = "../sp-debug-derive"
 default-features = false
 
 [dependencies.sp-runtime]

@@ -51,12 +51,6 @@ package = "midnight-coin-structure"
 [dependencies.derive-where]
 version = "^1.6.1"
 
-[dependencies.enum_index]
-version = "^0.2.0"
-
-[dependencies.enum_index_derive]
-version = "^0.2.0"
-
 [dependencies.hex]
 version = "^0.4.3"
 

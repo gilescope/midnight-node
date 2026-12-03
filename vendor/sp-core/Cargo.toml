@@ -82,7 +82,6 @@ std = [
     "serde/std",
     "sha2?/std",
     "sp-crypto-hashing/std",
-    "sp-debug-derive/std",
     "sp-externalities/std",
     "sp-std/std",
     "sp-storage/std",
@@ -255,10 +254,6 @@ default-features = false
 
 [dependencies.sp-crypto-hashing]
 path = "../sp-crypto-hashing"
-default-features = false
-
-[dependencies.sp-debug-derive]
-path = "../sp-debug-derive"
 default-features = false
 
 [dependencies.sp-externalities]

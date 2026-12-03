@@ -145,7 +145,6 @@ pooling-allocator = [
 profile-pulley = [
     "pulley",
     "profiling",
-    "pulley-interpreter/profile",
 ]
 profiling = [
     "dep:fxprof-processed-profile",
@@ -167,7 +166,6 @@ runtime = [
     "dep:wasmtime-slab",
     "dep:wasmtime-versioned-export-macros",
     "dep:windows-sys",
-    "pulley-interpreter/interp",
     "dep:wasmtime-unwinder",
 ]
 stack-switching = [
@@ -183,7 +181,6 @@ std = [
     "object/std",
     "once_cell",
     "wasmtime-fiber?/std",
-    "pulley-interpreter/std",
     "wasmtime-math/std",
     "addr2line?/std",
     "dep:rustix",
@@ -297,9 +294,6 @@ optional = true
 version = "1.0.8"
 features = ["alloc"]
 default-features = false
-
-[dependencies.pulley-interpreter]
-version = "=36.0.19"
 
 [dependencies.rayon]
 version = "1.0"
