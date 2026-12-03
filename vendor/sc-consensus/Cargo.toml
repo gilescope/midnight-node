@@ -44,9 +44,6 @@ features = ["thread-pool"]
 version = "0.4.22"
 default-features = true
 
-[dependencies.mockall]
-version = "0.13.1"
-
 [dependencies.parking_lot]
 version = "0.12.1"
 default-features = true
@@ -99,3 +96,5 @@ version = "1.0.64"
 [dev-dependencies.sp-test-primitives]
 path = "../../../primitives/test-primitives"
 
+[dev-dependencies.mockall]
+version = "0.13.1"

@@ -103,9 +103,6 @@ version = "0.1.4"
 version = "0.4.22"
 default-features = true
 
-[dependencies.mockall]
-version = "0.13.1"
-
 [dependencies.parking_lot]
 version = "0.12.1"
 default-features = true
@@ -258,3 +255,5 @@ default-features = true
 version = "0.7.8"
 features = ["compat"]
 
+[dev-dependencies.mockall]
+version = "0.13.1"

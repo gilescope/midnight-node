@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.74.0"
 name = "jsonrpsee-ws-client"
@@ -22,7 +22,6 @@ authors = [
     "Parity Technologies <admin@parity.io>",
     "Pierre Krieger <pierre.krieger1708@gmail.com>",
 ]
-build = false
 publish = true
 autolib = false
 description = "JSON-RPC websocket client"
@@ -59,7 +58,6 @@ tls-rustls-platform-verifier = [
 
 [lib]
 name = "jsonrpsee_ws_client"
-path = "src/lib.rs"
 
 [dependencies.http]
 version = "1"

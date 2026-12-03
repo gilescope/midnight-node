@@ -80,14 +80,6 @@ default-features = true
 version = "1.0.214"
 default-features = false
 
-[dependencies.serde_with]
-version = "3.12.0"
-features = [
-    "hex",
-    "macros",
-]
-default-features = false
-
 [dependencies.thiserror]
 version = "1.0.64"
 

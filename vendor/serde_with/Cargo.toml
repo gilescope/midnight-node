@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.88"
 name = "serde_with"
@@ -22,7 +22,6 @@ authors = [
     "Jonas Bushart",
     "Marcin Kaźmierczak",
 ]
-build = false
 include = [
     "src/**/*",
     "tests/**/*",
@@ -186,7 +185,6 @@ time_0_3 = ["dep:time_0_3"]
 
 [lib]
 name = "serde_with"
-path = "src/lib.rs"
 
 [dependencies.base64]
 version = "0.22.1"

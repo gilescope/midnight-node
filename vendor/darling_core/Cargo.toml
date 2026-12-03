@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.88.0"
 name = "darling_core"
 version = "0.23.0"
 authors = ["Ted Driggs <ted.driggs@outlook.com>"]
-build = false
 autolib = false
 description = """
 Helper crate for proc-macro library for reading attributes into structs when
@@ -35,7 +34,6 @@ suggestions = ["strsim"]
 
 [lib]
 name = "darling_core"
-path = "src/lib.rs"
 
 [dependencies.ident_case]
 version = "1.0.1"

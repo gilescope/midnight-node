@@ -58,6 +58,7 @@ pub type DefaultImportQueue<Block> = BasicQueue<Block>;
 
 mod basic_queue;
 pub mod buffered_link;
+#[cfg(test)]
 pub mod mock;
 
 /// Shared block import struct used by the queue.

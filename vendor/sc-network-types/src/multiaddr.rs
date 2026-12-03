@@ -20,7 +20,6 @@ use multiaddr::{
 	Error as LiteP2pError, Iter as LiteP2pIter, Multiaddr as LiteP2pMultiaddr,
 	Protocol as LiteP2pProtocol,
 };
-use serde_with::{DeserializeFromStr, SerializeDisplay};
 use std::{
 	fmt::{self, Debug, Display},
 	net::{IpAddr, Ipv4Addr, Ipv6Addr},
@@ -36,10 +35,12 @@ pub use crate::build_multiaddr as multiaddr;
 /// [`Multiaddr`] type used in Substrate. Converted to libp2p's `Multiaddr`
 /// when passed to the network backend.
 
-#[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Hash, SerializeDisplay, DeserializeFromStr)]
+#[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Hash)]
 pub struct Multiaddr {
 	multiaddr: LiteP2pMultiaddr,
 }
+
+serde_via_str!(Multiaddr, "a multiaddr string");
 
 impl Multiaddr {
 	/// Create a new, empty multiaddress.

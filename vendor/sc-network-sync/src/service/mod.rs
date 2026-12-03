@@ -18,6 +18,7 @@
 
 //! `SyncingEngine`-related service code
 
+#[cfg(test)]
 pub mod mock;
 pub mod network;
 pub mod syncing_service;

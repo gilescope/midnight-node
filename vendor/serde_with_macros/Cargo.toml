@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.88"
 name = "serde_with_macros"
 version = "3.21.0"
 authors = ["Jonas Bushart"]
-build = false
 include = [
     "src/**/*",
     "tests/**/*",
@@ -86,7 +85,6 @@ schemars_1 = []
 
 [lib]
 name = "serde_with_macros"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.darling]

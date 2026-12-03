@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.88.0"
 name = "darling"
 version = "0.23.0"
 authors = ["Ted Driggs <ted.driggs@outlook.com>"]
-build = false
 exclude = [
     "/.travis.yml",
     "/publish.sh",
@@ -46,7 +45,6 @@ suggestions = ["darling_core/suggestions"]
 
 [lib]
 name = "darling"
-path = "src/lib.rs"
 
 [dependencies.darling_core]
 version = "=0.23.0"
