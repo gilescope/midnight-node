@@ -20,7 +20,6 @@
 
 use crate::macros::{fr_display, wrap_display, wrap_field_arith, wrap_group_arith};
 use base_crypto::fab::{Aligned, Alignment, AlignmentAtom, AlignmentSegment};
-use fake::{Dummy, Faker};
 use ff::{Field, FromUniformBytes, PrimeField};
 use group::Group;
 use group::GroupEncoding;
@@ -195,11 +194,6 @@ pub const FR_BYTES: usize = FR_BITS.div_ceil(8);
 /// The number of bytes which can fit in an [Fr].
 pub const FR_BYTES_STORED: usize = FR_BYTES - 1;
 
-impl Dummy<Faker> for Fr {
-    fn dummy_with_rng<R: Rng + ?Sized>(_: &Faker, rng: &mut R) -> Self { unreachable!() 
-
-}
-}
 
 /// An element of our embedded prime field.
 #[derive(Default, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Storable)]
@@ -231,11 +225,6 @@ impl Distribution<EmbeddedFr> for Standard {
 }
 }
 
-impl Dummy<Faker> for EmbeddedFr {
-    fn dummy_with_rng<R: Rng + ?Sized>(_: &Faker, rng: &mut R) -> Self { unreachable!() 
-
-}
-}
 
 macro_rules! derive_via {
     ($base:ty, $via:ty, $($ty:ty),*) => {
@@ -442,11 +431,6 @@ impl From<embedded::Affine> for EmbeddedGroupAffine {
 }
 }
 
-impl Dummy<Faker> for EmbeddedGroupAffine {
-    fn dummy_with_rng<R: Rng + ?Sized>(f: &Faker, rng: &mut R) -> Self { unreachable!() 
-
-}
-}
 
 impl serde::Serialize for EmbeddedGroupAffine {
     fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 

@@ -23,6 +23,7 @@
 
 use prometheus_endpoint::{Registry, prometheus::proto::MetricType};
 use prost::Message;
+use std::net::{IpAddr, Ipv4Addr, UdpSocket};
 use std::time::Duration;
 
 /// Configuration for the metrics remote write task.
@@ -73,6 +74,15 @@ pub struct Sample {
 	pub timestamp: i64,
 }
 
+/// Source address the kernel picks for traffic on the default route. Connecting a UDP socket
+/// only selects the route; nothing is sent.
+fn local_ip() -> std::io::Result<IpAddr> {
+	let socket = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0))?;
+	// TEST-NET-1 (RFC 5737): never local, so only the default route reaches it.
+	socket.connect((Ipv4Addr::new(192, 0, 2, 1), 9))?;
+	Ok(socket.local_addr()?.ip())
+}
+
 /// Runs a background task that periodically pushes metrics via Prometheus Remote Write.
 ///
 /// This task will run indefinitely, pushing metrics at the configured interval.
@@ -84,9 +94,7 @@ pub async fn run_metrics_push_task(registry: Registry, config: MetricsPushConfig
 		.unwrap_or_else(|_| "unknown".to_string());
 
 	// Get local IP address
-	let ip = local_ip_address::local_ip()
-		.map(|ip| ip.to_string())
-		.unwrap_or_else(|_| "unknown".to_string());
+	let ip = local_ip().map(|ip| ip.to_string()).unwrap_or_else(|_| "unknown".to_string());
 
 	log::info!(
 		"Starting Prometheus remote write to {} every {:?} (job='{}', peer_id='{}', node_name='{}', hostname='{}', ip='{}')",

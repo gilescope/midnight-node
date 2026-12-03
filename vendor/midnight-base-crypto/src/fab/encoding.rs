@@ -14,7 +14,6 @@
 use crate::fab::serialize::write_flagged_int;
 use crate::repr::{BinaryHashRepr, MemWrite};
 use const_hex::ToHexExt;
-use fake::Dummy;
 #[cfg(feature = "proptest")]
 use proptest::arbitrary::Arbitrary;
 use rand::Rng;
@@ -37,7 +36,7 @@ use std::sync::Arc;
 use super::serialize::flagged_int_size;
 
 /// A value in the field-aligned binary encoding. A sequence of byte strings.
-#[derive(Clone, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, Dummy)]
+#[derive(Clone, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct Value(pub Vec<ValueAtom>);
 
@@ -179,7 +178,7 @@ impl ValueSlice {
 
 /// Encodes an alignment in the field-aligned binary encoding, as a sequence of
 /// [`AlignmentSegment`]s.
-#[derive(Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, Dummy)]
+#[derive(Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct Alignment(pub Vec<AlignmentSegment>);
 
@@ -262,7 +261,7 @@ impl AsRef<Alignment> for Alignment {
 
 /// An alignment segment in the field-aligned binary encoding. Consists of
 /// either an alignment atom, or a disjoint union of alignment options.
-#[derive(Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, Dummy)]
+#[derive(Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(tag = "tag", content = "value", rename_all = "camelCase")]
 pub enum AlignmentSegment {
     /// A single atom in the alignment, corresponding to a single byte string in
@@ -620,7 +619,7 @@ impl Deref for AlignedValueSlice<'_> {
 
 /// A single part of a field-aligned binary value, corresponding to a single
 /// [`AlignmentAtom`].
-#[derive(Clone, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, Dummy)]
+#[derive(Clone, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct ValueAtom(#[serde(with = "serde_bytes")] pub Vec<u8>);
 
@@ -652,7 +651,7 @@ impl Debug for ValueAtom {
 
 /// A single alignment entry, typically matching with a field holding a
 /// primitive data type.
-#[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, Dummy)]
+#[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(tag = "tag", rename_all = "camelCase")]
 pub enum AlignmentAtom {
     /// This atom should be represented by its hash in a field representation.

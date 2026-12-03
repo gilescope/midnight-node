@@ -63,10 +63,6 @@ package = "midnight-base-crypto-derive"
 [dependencies.derive-where]
 version = "^1.6.1"
 
-[dependencies.fake]
-version = "^2.10.0"
-features = ["derive"]
-
 [dependencies.ff]
 version = "^0.13.1"
 

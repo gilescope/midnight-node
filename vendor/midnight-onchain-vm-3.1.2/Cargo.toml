@@ -48,10 +48,6 @@ package = "midnight-coin-structure"
 [dependencies.derive-where]
 version = "^1.6.1"
 
-[dependencies.fake]
-version = "^2.10.0"
-features = ["derive"]
-
 [dependencies.hex]
 version = "^0.4.3"
 

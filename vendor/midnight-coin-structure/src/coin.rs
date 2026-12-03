@@ -18,7 +18,6 @@ use base_crypto::fab::{Aligned, Alignment, InvalidBuiltinDecode, Value, ValueAto
 use base_crypto::hash::persistent_hash;
 use base_crypto::hash::{BLANK_HASH, PERSISTENT_HASH_BYTES};
 use base_crypto::repr::{BinaryHashRepr, MemWrite};
-use fake::Dummy;
 #[cfg(feature = "proptest")]
 use proptest_derive::Arbitrary;
 use rand::{CryptoRng, Rng};
@@ -52,7 +51,6 @@ use std::iter::once;
     BinaryHashRepr,
     Serializable,
     Storable,
-    Dummy,
 )]
 #[storable(base)]
 #[tag = "zswap-nullifier[v2]"]
@@ -85,7 +83,6 @@ randomised_serialization_test!(Nullifier);
     BinaryHashRepr,
     Serializable,
     Storable,
-    Dummy,
 )]
 #[storable(base)]
 #[tag = "zswap-coin-commitment[v2]"]
@@ -118,7 +115,6 @@ randomised_serialization_test!(Commitment);
     BinaryHashRepr,
     Serializable,
     Storable,
-    Dummy,
 )]
 #[storable(base)]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -143,7 +139,6 @@ impl rand::distributions::Distribution<Nonce> for rand::distributions::Standard 
     FromFieldRepr,
     BinaryHashRepr,
     Serializable,
-    Dummy,
     Zeroize,
     ZeroizeOnDrop,
 )]
@@ -195,7 +190,6 @@ impl TryFrom<&ValueAtom> for SecretKey {
     FromFieldRepr,
     BinaryHashRepr,
     Serializable,
-    Dummy,
 )]
 #[tag = "zswap-coin-public-key[v2]"]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -222,7 +216,6 @@ impl rand::distributions::Distribution<PublicKey> for rand::distributions::Stand
     FromFieldRepr,
     BinaryHashRepr,
     Serializable,
-    Dummy,
     Storable,
 )]
 #[storable(base)]
@@ -257,7 +250,6 @@ impl rand::distributions::Distribution<ShieldedTokenType> for rand::distribution
     FromFieldRepr,
     BinaryHashRepr,
     Serializable,
-    Dummy,
     Storable,
 )]
 #[storable(base)]
@@ -278,9 +270,7 @@ impl rand::distributions::Distribution<UnshieldedTokenType> for rand::distributi
     }
 }
 
-#[derive(
-    Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord, Dummy, Serializable, Storable,
-)]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord, Serializable, Storable)]
 #[tag = "token-type[v1]"]
 #[storable(base)]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -605,7 +595,6 @@ pub const NIGHT: UnshieldedTokenType = UnshieldedTokenType(HashOutput([0u8; 32])
     Storable,
     Serialize,
     Deserialize,
-    Dummy,
 )]
 #[storable(base)]
 #[tag = "shielded-coin-info[v2]"]
@@ -706,7 +695,6 @@ impl Info {
     Deserialize,
     Serializable,
     Storable,
-    Dummy,
 )]
 #[storable(base)]
 #[tag = "shielded-qualified-coin-info[v2]"]
@@ -744,9 +732,7 @@ impl From<&QualifiedInfo> for Info {
     }
 }
 
-#[derive(
-    Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord, Serializable, Storable, Dummy,
-)]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord, Serializable, Storable)]
 #[storable(base)]
 #[tag = "public-address[v1]"]
 pub enum PublicAddress {
@@ -907,7 +893,6 @@ impl PublicAddress {
     FromFieldRepr,
     BinaryHashRepr,
     Serializable,
-    Dummy,
     Storable,
 )]
 #[storable(base)]

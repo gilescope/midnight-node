@@ -37,7 +37,6 @@ use coin_structure::coin::UserAddress;
 use coin_structure::coin::{Commitment, Nonce, ShieldedTokenType, TokenType, UnshieldedTokenType};
 use coin_structure::contract::ContractAddress;
 use derive_where::derive_where;
-use fake::Dummy;
 use introspection_derive::Introspection;
 use onchain_runtime::context::{BlockContext, CallContext, ClaimedContractCallsValue};
 use onchain_runtime::state::ChargedState;
@@ -816,7 +815,6 @@ impl<S: SignatureKind<D>, D: DB> UnshieldedOffer<S, D> {
     BinaryHashRepr,
     Serializable,
     Storable,
-    Dummy,
 )]
 #[storable(base)]
 #[tag = "intent-hash"]
@@ -2336,7 +2334,6 @@ impl SystemTransaction {
     FieldRepr,
     FromFieldRepr,
     Serializable,
-    Dummy,
     Storable,
 )]
 #[storable(base)]

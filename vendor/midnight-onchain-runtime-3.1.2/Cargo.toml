@@ -57,10 +57,6 @@ version = "^0.2.0"
 [dependencies.enum_index_derive]
 version = "^0.2.0"
 
-[dependencies.fake]
-version = "^2.10.0"
-features = ["derive"]
-
 [dependencies.hex]
 version = "^0.4.3"
 

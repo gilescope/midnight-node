@@ -15,7 +15,6 @@
 
 use crate::repr::{BinaryHashRepr, MemWrite};
 use const_hex::ToHexExt;
-use fake::Dummy;
 #[cfg(feature = "proptest")]
 use proptest_derive::Arbitrary;
 use serde::{Deserialize, Serialize};
@@ -40,7 +39,6 @@ pub const PERSISTENT_HASH_BYTES: usize = 32;
     Serializable,
     Serialize,
     Deserialize,
-    Dummy,
     Zeroize,
 )]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]

@@ -15,7 +15,6 @@ use crate::coin::{PublicKey, SecretKey};
 use crate::contract::ContractAddress;
 use base_crypto::hash::{BLANK_HASH, HashOutput};
 use base_crypto::repr::MemWrite;
-use fake::Dummy;
 #[cfg(feature = "proptest")]
 use proptest_derive::Arbitrary;
 #[cfg(feature = "proptest")]
@@ -24,7 +23,7 @@ use serialize::{self, Deserializable, Serializable, Tagged, tag_enforcement_test
 use transient_crypto::curve::Fr;
 use transient_crypto::repr::{FieldRepr, FromFieldRepr};
 
-#[derive(Debug, Clone, Hash, PartialEq, Eq, PartialOrd, Ord, Dummy, Serializable)]
+#[derive(Debug, Clone, Hash, PartialEq, Eq, PartialOrd, Ord, Serializable)]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[tag = "recipient[v2]"]
 pub enum Recipient {

@@ -42,10 +42,6 @@ path = "src/lib.rs"
 version = "1.0.1"
 package = "midnight-base-crypto"
 
-[dependencies.fake]
-version = "^2.10.0"
-features = ["derive"]
-
 [dependencies.lazy_static]
 version = "^1.5.0"
 

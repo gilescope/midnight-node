@@ -19,7 +19,6 @@ use base_crypto::hash::{HashOutput, persistent_commit};
 use base_crypto::repr::MemWrite;
 use coin_structure::coin::TokenType;
 use derive_where::derive_where;
-use fake::Dummy;
 use hex::ToHex;
 #[cfg(feature = "proptest")]
 use proptest::arbitrary::Arbitrary;
@@ -824,9 +823,7 @@ macro_rules! idty {
     ($refty:ident, $bufty:ident) => {
         pub type $refty<'a> = &'a [u8];
 
-        #[derive(
-            FieldRepr, Clone, Hash, PartialEq, Eq, PartialOrd, Ord, Serializable, Dummy, Storable,
-        )]
+        #[derive(FieldRepr, Clone, Hash, PartialEq, Eq, PartialOrd, Ord, Serializable, Storable)]
         #[storable(base)]
         #[cfg_attr(feature = "proptest", derive(Arbitrary))]
         pub struct $bufty(pub Vec<u8>);
@@ -1233,15 +1230,6 @@ impl Debug for ContractOperation {
     }
 }
 
-impl<F> Dummy<F> for ContractOperation {
-    fn dummy_with_rng<R: rand::Rng + ?Sized>(_config: &F, _rng: &mut R) -> Self {
-        ContractOperation {
-            v2: None,
-            ir: None,
-            v3: None,
-        }
-    }
-}
 
 idty!(Ir, IrBuf);
 impl Tagged for IrBuf {

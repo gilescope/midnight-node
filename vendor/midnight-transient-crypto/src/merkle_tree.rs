@@ -19,7 +19,6 @@ use crate::repr::FieldRepr;
 use base_crypto::hash::HashOutput;
 use base_crypto::repr::{BinaryHashRepr, MemWrite};
 use derive_where::derive_where;
-use fake::Dummy;
 #[cfg(feature = "proptest")]
 use proptest::arbitrary::Arbitrary;
 #[cfg(feature = "proptest")]
@@ -273,7 +272,6 @@ tag_enforcement_test!(TreeInsertionPathEntry);
     FieldRepr,
     Serializable,
     Serialize,
-    Dummy,
     Storable,
 )]
 #[storable(base)]
@@ -513,25 +511,6 @@ pub enum MerkleTreeNode<A: Storable<D>, D: DB> {
 }
 tag_enforcement_test!(MerkleTreeNode<(), InMemoryDB>);
 
-impl<Faker, D: DB> fake::Dummy<Faker> for MerkleTree<(), D> {
-    fn dummy(_config: &Faker) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn dummy_with_rng<R: rand::Rng + ?Sized>(config: &Faker, _rng: &mut R) -> Self { unreachable!() 
-
-}
-}
 
 struct DebugCollapsed;
 

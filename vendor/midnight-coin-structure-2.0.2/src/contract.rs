@@ -15,7 +15,6 @@ use crate::coin::{ShieldedTokenType, UnshieldedTokenType};
 use crate::hash_serde;
 use base_crypto::hash::{HashOutput, persistent_commit};
 use base_crypto::repr::{BinaryHashRepr, MemWrite};
-use fake::Dummy;
 #[cfg(feature = "proptest")]
 use proptest_derive::Arbitrary;
 use serialize::{self, Deserializable, Serializable, Tagged, tag_enforcement_test};
@@ -41,7 +40,6 @@ use transient_crypto::repr::{FieldRepr, FromFieldRepr};
     BinaryHashRepr,
     Serializable,
     Storable,
-    Dummy,
 )]
 #[storable(base)]
 #[tag = "contract-address[v2]"]

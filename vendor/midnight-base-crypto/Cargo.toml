@@ -52,10 +52,6 @@ package = "midnight-base-crypto-derive"
 [dependencies.ethnum]
 version = "^1.5.2"
 
-[dependencies.fake]
-version = "^2.10.0"
-features = ["derive"]
-
 [dependencies.ff]
 version = "^0.13.1"
 
