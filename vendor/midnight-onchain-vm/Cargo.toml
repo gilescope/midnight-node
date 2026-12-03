@@ -55,8 +55,6 @@ features = ["derive"]
 [dependencies.hex]
 version = "^0.4.3"
 
-[dependencies.konst]
-version = "0.4.3"
 
 [dependencies.proptest]
 version = "~1.6.0"

@@ -92,8 +92,6 @@ version = "^0.4.3"
 [dependencies.itertools]
 version = "^0.14.0"
 
-[dependencies.konst]
-version = "0.4.3"
 
 [dependencies.lru]
 version = "0.18.0"

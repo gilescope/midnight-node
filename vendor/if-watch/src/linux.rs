@@ -1,106 +1,65 @@
+//! Polls `getifaddrs` instead of subscribing to rtnetlink: one libc call every ten seconds
+//! replaces the netlink protocol stack. Interfaces present at creation are reported at once;
+//! later changes surface on the next poll.
 use crate::{IfEvent, IpNet, Ipv4Net, Ipv6Net};
 use fnv::FnvHashSet;
-use futures::ready;
-use futures::stream::{FusedStream, Stream, TryStreamExt};
-use futures::StreamExt;
-use netlink_packet_core::NetlinkPayload;
-use netlink_packet_route::address::{AddressAttribute, AddressMessage};
-use netlink_packet_route::RouteNetlinkMessage;
-use netlink_proto::Connection;
-use netlink_sys::{AsyncSocket, SocketAddr};
-use rtnetlink::constants::{RTMGRP_IPV4_IFADDR, RTMGRP_IPV6_IFADDR};
+use futures::stream::{FusedStream, Stream};
+use if_addrs::IfAddr;
 use std::collections::VecDeque;
-use std::future::Future;
-use std::io::{ErrorKind, Result};
+use std::io::Result;
 use std::pin::Pin;
 use std::task::{Context, Poll};
+use std::time::Duration;
+
+const POLL_INTERVAL: Duration = Duration::from_secs(10);
 
 #[cfg(feature = "tokio")]
 pub mod tokio {
-    //! An interface watcher that uses `netlink`'s [`TokioSocket`](netlink_sys::TokioSocket)
-    use netlink_sys::TokioSocket;
+    //! An interface watcher driven by a tokio timer.
 
     /// Watches for interface changes.
-    pub type IfWatcher = super::IfWatcher<TokioSocket>;
+    pub type IfWatcher = super::IfWatcher;
 }
 
-#[cfg(feature = "smol")]
-pub mod smol {
-    //! An interface watcher that uses `netlink`'s [`SmolSocket`](netlink_sys::SmolSocket)
-    use netlink_sys::SmolSocket;
-
-    /// Watches for interface changes.
-    pub type IfWatcher = super::IfWatcher<SmolSocket>;
-}
-
-pub struct IfWatcher<T> {
-    conn: Connection<RouteNetlinkMessage, T>,
-    messages: Pin<Box<dyn Stream<Item = Result<RouteNetlinkMessage>> + Send>>,
+/// Watches for interface changes.
+#[derive(Debug)]
+pub struct IfWatcher {
     addrs: FnvHashSet<IpNet>,
     queue: VecDeque<IfEvent>,
+    // Created on first poll: `new` may run outside a tokio runtime, `poll_if_event` never does.
+    ticker: Option<::tokio::time::Interval>,
 }
 
-impl<T> std::fmt::Debug for IfWatcher<T> {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        f.debug_struct("IfWatcher")
-            .field("addrs", &self.addrs)
-            .finish_non_exhaustive()
-    }
-}
-
-impl<T> IfWatcher<T>
-where
-    T: AsyncSocket + Unpin,
-{
+impl IfWatcher {
     /// Create a watcher.
     pub fn new() -> Result<Self> {
-        let (mut conn, handle, messages) = rtnetlink::new_connection_with_socket::<T>()?;
-        let groups = RTMGRP_IPV4_IFADDR | RTMGRP_IPV6_IFADDR;
-        let addr = SocketAddr::new(0, groups);
-        conn.socket_mut().socket_mut().bind(&addr)?;
-        let get_addrs_stream = handle
-            .address()
-            .get()
-            .execute()
-            .map_ok(RouteNetlinkMessage::NewAddress)
-            .map_err(std::io::Error::other);
-        let msg_stream = messages.filter_map(|(msg, _)| async {
-            match msg.payload {
-                NetlinkPayload::Error(err) => Some(Err(err.to_io())),
-                NetlinkPayload::InnerMessage(msg) => Some(Ok(msg)),
-                _ => None,
-            }
-        });
-        let messages = get_addrs_stream.chain(msg_stream).boxed();
-        let addrs = FnvHashSet::default();
-        let queue = VecDeque::default();
-        Ok(Self {
-            conn,
-            messages,
-            addrs,
-            queue,
-        })
+        let mut watcher = Self {
+            addrs: Default::default(),
+            queue: Default::default(),
+            ticker: None,
+        };
+        watcher.resync()?;
+        Ok(watcher)
+    }
+
+    fn resync(&mut self) -> Result<()> {
+        let now: FnvHashSet<IpNet> = if_addrs::get_if_addrs()?
+            .into_iter()
+            .map(|i| ifaddr_to_ipnet(i.addr))
+            .collect();
+        for gone in self.addrs.difference(&now) {
+            self.queue.push_back(IfEvent::Down(*gone));
+        }
+        for new in now.difference(&self.addrs) {
+            self.queue.push_back(IfEvent::Up(*new));
+        }
+        self.addrs = now;
+        Ok(())
     }
 
     /// Iterate over current networks.
     pub fn iter(&self) -> impl Iterator<Item = &IpNet> {
         self.addrs.iter()
-    }
-
-    fn add_address(&mut self, msg: AddressMessage) {
-        for net in iter_nets(msg) {
-            if self.addrs.insert(net) {
-                self.queue.push_back(IfEvent::Up(net));
-            }
-        }
-    }
-
-    fn rem_address(&mut self, msg: AddressMessage) {
-        for net in iter_nets(msg) {
-            if self.addrs.remove(&net) {
-                self.queue.push_back(IfEvent::Down(net));
-            }
-        }
     }
 
     /// Poll for an address change event.
@@ -109,65 +68,39 @@ where
             if let Some(event) = self.queue.pop_front() {
                 return Poll::Ready(Ok(event));
             }
-            if Pin::new(&mut self.conn).poll(cx).is_ready() {
-                return Poll::Ready(Err(socket_err(
-                    "rtnetlink socket closed. Connection has been terminated.",
-                )));
+            let ticker = self.ticker.get_or_insert_with(|| {
+                let start = ::tokio::time::Instant::now() + POLL_INTERVAL;
+                ::tokio::time::interval_at(start, POLL_INTERVAL)
+            });
+            if ticker.poll_tick(cx).is_pending() {
+                return Poll::Pending;
             }
-            let message = match ready!(self.messages.poll_next_unpin(cx)) {
-                Some(Ok(message)) => message,
-                Some(Err(error)) => {
-                    return Poll::Ready(Err(socket_err(&format!(
-                        "rtnetlink socket closed. {error}"
-                    ))));
-                }
-                None => {
-                    return Poll::Ready(Err(socket_err(
-                        "rtnetlink socket closed. Empty message has been returned.",
-                    )));
-                }
-            };
-            match message {
-                RouteNetlinkMessage::NewAddress(msg) => self.add_address(msg),
-                RouteNetlinkMessage::DelAddress(msg) => self.rem_address(msg),
-                _ => {}
-            }
+            self.resync()?;
         }
     }
 }
 
-fn socket_err(error: &str) -> std::io::Error {
-    std::io::Error::new(ErrorKind::BrokenPipe, error)
-}
-
-fn iter_nets(msg: AddressMessage) -> impl Iterator<Item = IpNet> {
-    let prefix = msg.header.prefix_len;
-    msg.attributes.into_iter().filter_map(move |attr| {
-        if let AddressAttribute::Address(addr) = attr {
-            match addr {
-                std::net::IpAddr::V4(ipv4) => Some(IpNet::V4(Ipv4Net::new(ipv4, prefix).unwrap())),
-                std::net::IpAddr::V6(ipv6) => Some(IpNet::V6(Ipv6Net::new(ipv6, prefix).unwrap())),
-            }
-        } else {
-            None
+fn ifaddr_to_ipnet(addr: IfAddr) -> IpNet {
+    match addr {
+        IfAddr::V4(ip) => {
+            let prefix_len = (!u32::from_be_bytes(ip.netmask.octets())).leading_zeros();
+            IpNet::V4(Ipv4Net::new(ip.ip, prefix_len as u8).expect("netmask has at most 32 bits"))
         }
-    })
+        IfAddr::V6(ip) => {
+            let prefix_len = (!u128::from_be_bytes(ip.netmask.octets())).leading_zeros();
+            IpNet::V6(Ipv6Net::new(ip.ip, prefix_len as u8).expect("netmask has at most 128 bits"))
+        }
+    }
 }
 
-impl<T> Stream for IfWatcher<T>
-where
-    T: AsyncSocket + Unpin,
-{
+impl Stream for IfWatcher {
     type Item = Result<IfEvent>;
     fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
         Pin::into_inner(self).poll_if_event(cx).map(Some)
     }
 }
 
-impl<T> FusedStream for IfWatcher<T>
-where
-    T: AsyncSocket + AsyncSocket + Unpin,
-{
+impl FusedStream for IfWatcher {
     fn is_terminated(&self) -> bool {
         false
     }

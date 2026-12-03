@@ -24,7 +24,7 @@
 //! By default, the panic handler aborts the process by calling [`std::process::exit`]. This can
 //! temporarily be disabled by using an [`AbortGuard`].
 
-use backtrace::Backtrace;
+use std::backtrace::Backtrace;
 use regex::Regex;
 use std::{
 	cell::Cell,
@@ -167,7 +167,8 @@ fn panic_hook(info: &PanicHookInfo, report_url: &str, version: &str) {
 	let thread = thread::current();
 	let name = thread.name().unwrap_or("<unnamed>");
 
-	let backtrace = Backtrace::new();
+	// Captured whatever RUST_BACKTRACE says, as the `backtrace` crate this replaced did.
+	let backtrace = Backtrace::force_capture();
 
 	let mut stderr = io::stderr();
 
@@ -176,7 +177,7 @@ fn panic_hook(info: &PanicHookInfo, report_url: &str, version: &str) {
 	let _ = writeln!(stderr);
 	let _ = writeln!(stderr, "Version: {}", version);
 	let _ = writeln!(stderr);
-	let _ = writeln!(stderr, "{:?}", backtrace);
+	let _ = writeln!(stderr, "{backtrace}");
 	let _ = writeln!(stderr);
 	let _ = writeln!(stderr, "Thread '{}' panicked at '{}', {}:{}", name, msg, file, line);
 

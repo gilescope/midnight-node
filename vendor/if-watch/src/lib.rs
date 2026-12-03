@@ -58,9 +58,6 @@ pub use win::smol;
 #[cfg(feature = "tokio")]
 pub use linux::tokio;
 
-#[cfg(target_os = "linux")]
-#[cfg(feature = "smol")]
-pub use linux::smol;
 
 /// An address change event.
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]

@@ -34,9 +34,6 @@ targets = ["x86_64-unknown-linux-gnu"]
 name = "sp_panic_handler"
 path = "src/lib.rs"
 
-[dependencies.backtrace]
-version = "0.3.71"
-
 [dependencies.regex]
 version = "0.1.9"
 package = "regex-lite"

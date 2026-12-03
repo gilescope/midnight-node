@@ -35,11 +35,9 @@ repository = "https://github.com/libp2p/if-watch"
 [features]
 smol = [
     "dep:smol",
-    "rtnetlink/smol_socket",
 ]
 tokio = [
     "dep:tokio",
-    "rtnetlink/tokio_socket",
 ]
 
 [lib]
@@ -99,25 +97,13 @@ version = "2.0.0"
 [target.'cfg(not(any(target_os = "ios", target_os = "linux", target_os = "macos", target_os = "windows")))'.dependencies.if-addrs]
 version = "0.15.0"
 
-[target.'cfg(target_os = "linux")'.dependencies.netlink-packet-core]
-version = "0.8.1"
-default-features = false
+[target.'cfg(target_os = "linux")'.dependencies.if-addrs]
+version = "0.15.0"
 
-[target.'cfg(target_os = "linux")'.dependencies.netlink-packet-route]
-version = "0.28.0"
-default-features = false
-
-[target.'cfg(target_os = "linux")'.dependencies.netlink-proto]
-version = "0.12.0"
-default-features = false
-
-[target.'cfg(target_os = "linux")'.dependencies.netlink-sys]
-version = "0.8.8"
-default-features = false
-
-[target.'cfg(target_os = "linux")'.dependencies.rtnetlink]
-version = "0.20.0"
-default-features = false
+[target.'cfg(target_os = "linux")'.dependencies.tokio]
+version = "1.21.2"
+features = ["time"]
+optional = true
 
 [target.'cfg(target_os = "windows")'.dependencies.if-addrs]
 version = "0.15.0"
