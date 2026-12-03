@@ -42,14 +42,14 @@ impl<T: ReaderOffset> DebugInfoOffset<T> {
     pub fn to_unit_offset<R>(&self, unit: &UnitHeader<R>) -> Option<UnitOffset<T>>
     where
         R: Reader<Offset = T>,
-    { unreachable!() 
-
-
-
-
-
-
-}
+    {
+        let unit_offset = unit.offset().as_debug_info_offset()?;
+        let offset = UnitOffset(self.0.checked_sub(unit_offset.0)?);
+        if !unit.is_valid_offset(offset) {
+            return None;
+        }
+        Some(offset)
+    }
 }
 
 impl<T: ReaderOffset> UnitOffset<T> {
@@ -156,19 +156,19 @@ impl<T> DebugInfo<T> {
 }
 
 impl<R> Section<R> for DebugInfo<R> {
-    fn id() -> SectionId { unreachable!() 
+    fn id() -> SectionId {
+        SectionId::DebugInfo
+    }
 
-}
-
-    fn reader(&self) -> &R { unreachable!() 
-
-}
+    fn reader(&self) -> &R {
+        &self.debug_info_section
+    }
 }
 
 impl<R> From<R> for DebugInfo<R> {
-    fn from(debug_info_section: R) -> Self { unreachable!() 
-
-}
+    fn from(debug_info_section: R) -> Self {
+        DebugInfo { debug_info_section }
+    }
 }
 
 /// An iterator over the units of a .debug_info section.
@@ -213,17 +213,17 @@ impl<R: Reader> fallible_iterator::FallibleIterator for DebugInfoUnitHeadersIter
 }
 
 /// Parse the unit type from the unit header.
-fn parse_unit_type<R: Reader>(input: &mut R) -> Result<constants::DwUt> { unreachable!() 
-
-
+fn parse_unit_type<R: Reader>(input: &mut R) -> Result<constants::DwUt> {
+    let val = input.read_u8()?;
+    Ok(constants::DwUt(val))
 }
 
 /// Parse the `debug_abbrev_offset` in the compilation unit header.
 fn parse_debug_abbrev_offset<R: Reader>(
     input: &mut R,
     format: Format,
-) -> Result<DebugAbbrevOffset<R::Offset>> { unreachable!() 
-
+) -> Result<DebugAbbrevOffset<R::Offset>> {
+    input.read_offset(format).map(DebugAbbrevOffset)
 }
 
 /// Parse the `debug_info_offset` in the arange header.
@@ -327,16 +327,16 @@ where
         debug_abbrev_offset: DebugAbbrevOffset<Offset>,
         unit_offset: UnitSectionOffset<Offset>,
         entries_buf: R,
-    ) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
+    ) -> Self {
+        UnitHeader {
+            encoding,
+            unit_length,
+            unit_type,
+            debug_abbrev_offset,
+            unit_offset,
+            entries_buf,
+        }
+    }
 }
 
 /// Instance methods.
@@ -346,9 +346,9 @@ where
     Offset: ReaderOffset,
 {
     /// Get the offset of this unit within its section.
-    pub fn offset(&self) -> UnitSectionOffset<Offset> { unreachable!() 
-
-}
+    pub fn offset(&self) -> UnitSectionOffset<Offset> {
+        self.unit_offset
+    }
 
     /// Return the serialized size of the common unit header for the given
     /// DWARF format.
@@ -384,9 +384,9 @@ where
 
     /// Get the length of the debugging info for this compilation unit,
     /// including the byte length of the encoded length itself.
-    pub fn length_including_self(&self) -> Offset { unreachable!() 
-
-}
+    pub fn length_including_self(&self) -> Offset {
+        Offset::from_u8(self.format().initial_length_size()) + self.unit_length
+    }
 
     /// Return the encoding parameters for this unit.
     pub fn encoding(&self) -> Encoding {
@@ -394,30 +394,30 @@ where
     }
 
     /// Get the DWARF version of the debugging info for this compilation unit.
-    pub fn version(&self) -> u16 { unreachable!() 
-
-}
+    pub fn version(&self) -> u16 {
+        self.encoding.version
+    }
 
     /// Get the UnitType of this unit.
-    pub fn type_(&self) -> UnitType<Offset> { unreachable!() 
-
-}
+    pub fn type_(&self) -> UnitType<Offset> {
+        self.unit_type
+    }
 
     /// The offset into the `.debug_abbrev` section for this compilation unit's
     /// debugging information entries' abbreviations.
-    pub fn debug_abbrev_offset(&self) -> DebugAbbrevOffset<Offset> { unreachable!() 
-
-}
+    pub fn debug_abbrev_offset(&self) -> DebugAbbrevOffset<Offset> {
+        self.debug_abbrev_offset
+    }
 
     /// The size of addresses (in bytes) in this compilation unit.
-    pub fn address_size(&self) -> u8 { unreachable!() 
-
-}
+    pub fn address_size(&self) -> u8 {
+        self.encoding.address_size
+    }
 
     /// Whether this compilation unit is encoded in 64- or 32-bit DWARF.
-    pub fn format(&self) -> Format { unreachable!() 
-
-}
+    pub fn format(&self) -> Format {
+        self.encoding.format
+    }
 
     /// The serialized size of the header for this compilation unit.
     pub fn header_size(&self) -> Offset {
@@ -636,8 +636,8 @@ where
 }
 
 /// Parse a dwo_id from a header
-fn parse_dwo_id<R: Reader>(input: &mut R) -> Result<DwoId> { unreachable!() 
-
+fn parse_dwo_id<R: Reader>(input: &mut R) -> Result<DwoId> {
+    Ok(DwoId(input.read_u64()?))
 }
 
 /// A Debugging Information Entry (DIE).
@@ -755,9 +755,9 @@ where
 }
 
     /// Return true if this entry's type can have children, false otherwise.
-    pub fn has_children(&self) -> bool { unreachable!() 
-
-}
+    pub fn has_children(&self) -> bool {
+        self.abbrev.has_children()
+    }
 
     /// Iterate over this entry's set of attributes.
     ///
@@ -1735,9 +1735,9 @@ impl<R: Reader> Attribute<R> {
 
     /// Try to convert this attribute's value to an unsigned integer.
     #[inline]
-    pub fn udata_value(&self) -> Option<u64> { unreachable!() 
-
-}
+    pub fn udata_value(&self) -> Option<u64> {
+        self.value.udata_value()
+    }
 
     /// Try to convert this attribute's value to a signed integer.
     #[inline]
@@ -1747,9 +1747,9 @@ impl<R: Reader> Attribute<R> {
 
     /// Try to convert this attribute's value to an offset.
     #[inline]
-    pub fn offset_value(&self) -> Option<R::Offset> { unreachable!() 
-
-}
+    pub fn offset_value(&self) -> Option<R::Offset> {
+        self.value.offset_value()
+    }
 
     /// Try to convert this attribute's value to an expression or location buffer.
     ///
@@ -1757,9 +1757,9 @@ impl<R: Reader> Attribute<R> {
     /// The standard doesn't mention `DW_FORM_block*` as a possible form, but
     /// it is encountered in practice.
     #[inline]
-    pub fn exprloc_value(&self) -> Option<Expression<R>> { unreachable!() 
-
-}
+    pub fn exprloc_value(&self) -> Option<Expression<R>> {
+        self.value.exprloc_value()
+    }
 
     /// Try to return this attribute's value as a string slice.
     ///
@@ -1925,19 +1925,19 @@ where
 }
 }
 
-fn length_u8_value<R: Reader>(input: &mut R) -> Result<R> { unreachable!() 
-
-
+fn length_u8_value<R: Reader>(input: &mut R) -> Result<R> {
+    let len = input.read_u8().map(R::Offset::from_u8)?;
+    input.split(len)
 }
 
-fn length_u16_value<R: Reader>(input: &mut R) -> Result<R> { unreachable!() 
-
-
+fn length_u16_value<R: Reader>(input: &mut R) -> Result<R> {
+    let len = input.read_u16().map(R::Offset::from_u16)?;
+    input.split(len)
 }
 
-fn length_u32_value<R: Reader>(input: &mut R) -> Result<R> { unreachable!() 
-
-
+fn length_u32_value<R: Reader>(input: &mut R) -> Result<R> {
+    let len = input.read_u32().map(R::Offset::from_u32)?;
+    input.split(len)
 }
 
 fn length_uleb128_value<R: Reader>(input: &mut R) -> Result<R> {
@@ -2477,9 +2477,9 @@ impl<'abbrev, 'unit, R: Reader> EntriesCursor<'abbrev, 'unit, R> {
     /// If the cursor is not pointing at an entry, or if the current entry is a
     /// null entry, then `None` is returned.
     #[inline]
-    pub fn current(&self) -> Option<&DebuggingInformationEntry<'abbrev, 'unit, R>> { unreachable!() 
-
-}
+    pub fn current(&self) -> Option<&DebuggingInformationEntry<'abbrev, 'unit, R>> {
+        self.cached_current.as_ref()
+    }
 
     /// Move the cursor to the next DIE in the tree.
     ///
@@ -3046,13 +3046,13 @@ impl<'abbrev, 'unit, 'tree, R: Reader> EntriesTreeIter<'abbrev, 'unit, 'tree, R>
 
 /// Parse a type unit header's unique type signature. Callers should handle
 /// unique-ness checking.
-fn parse_type_signature<R: Reader>(input: &mut R) -> Result<DebugTypeSignature> { unreachable!() 
-
+fn parse_type_signature<R: Reader>(input: &mut R) -> Result<DebugTypeSignature> {
+    input.read_u64().map(DebugTypeSignature)
 }
 
 /// Parse a type unit header's type offset.
-fn parse_type_offset<R: Reader>(input: &mut R, format: Format) -> Result<UnitOffset<R::Offset>> { unreachable!() 
-
+fn parse_type_offset<R: Reader>(input: &mut R, format: Format) -> Result<UnitOffset<R::Offset>> {
+    input.read_offset(format).map(UnitOffset)
 }
 
 /// The `DebugTypes` struct represents the DWARF type information
@@ -3100,21 +3100,21 @@ impl<T> DebugTypes<T> {
 }
 
 impl<R> Section<R> for DebugTypes<R> {
-    fn id() -> SectionId { unreachable!() 
+    fn id() -> SectionId {
+        SectionId::DebugTypes
+    }
 
-}
-
-    fn reader(&self) -> &R { unreachable!() 
-
-}
+    fn reader(&self) -> &R {
+        &self.debug_types_section
+    }
 }
 
 impl<R> From<R> for DebugTypes<R> {
-    fn from(debug_types_section: R) -> Self { unreachable!() 
-
-
-
-}
+    fn from(debug_types_section: R) -> Self {
+        DebugTypes {
+            debug_types_section,
+        }
+    }
 }
 
 impl<R: Reader> DebugTypes<R> {

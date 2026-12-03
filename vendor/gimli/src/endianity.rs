@@ -20,14 +20,14 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 2`.
     #[inline]
-    fn read_u16(self, buf: &[u8]) -> u16 { unreachable!() 
-
-
-
-
-
-
-}
+    fn read_u16(self, buf: &[u8]) -> u16 {
+        let bytes: &[u8; 2] = buf[..2].try_into().unwrap();
+        if self.is_big_endian() {
+            u16::from_be_bytes(*bytes)
+        } else {
+            u16::from_le_bytes(*bytes)
+        }
+    }
 
     /// Reads an unsigned 32 bit integer from `buf`.
     ///
@@ -35,14 +35,14 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 4`.
     #[inline]
-    fn read_u32(self, buf: &[u8]) -> u32 { unreachable!() 
-
-
-
-
-
-
-}
+    fn read_u32(self, buf: &[u8]) -> u32 {
+        let bytes: &[u8; 4] = buf[..4].try_into().unwrap();
+        if self.is_big_endian() {
+            u32::from_be_bytes(*bytes)
+        } else {
+            u32::from_le_bytes(*bytes)
+        }
+    }
 
     /// Reads an unsigned 64 bit integer from `buf`.
     ///
@@ -50,14 +50,14 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 8`.
     #[inline]
-    fn read_u64(self, buf: &[u8]) -> u64 { unreachable!() 
-
-
-
-
-
-
-}
+    fn read_u64(self, buf: &[u8]) -> u64 {
+        let bytes: &[u8; 8] = buf[..8].try_into().unwrap();
+        if self.is_big_endian() {
+            u64::from_be_bytes(*bytes)
+        } else {
+            u64::from_le_bytes(*bytes)
+        }
+    }
 
     /// Read an unsigned n-bytes integer u64.
     ///
@@ -65,15 +65,15 @@ pub trait Endianity: Debug + Default + Clone + Copy + PartialEq + Eq {
     ///
     /// Panics when `buf.len() < 1` or `buf.len() > 8`.
     #[inline]
-    fn read_uint(&mut self, buf: &[u8]) -> u64 { unreachable!() 
-
-
-
-
-
-
-
-}
+    fn read_uint(&mut self, buf: &[u8]) -> u64 {
+        let mut tmp = [0; 8];
+        if self.is_big_endian() {
+            tmp[8 - buf.len()..].copy_from_slice(buf);
+        } else {
+            tmp[..buf.len()].copy_from_slice(buf);
+        }
+        self.read_u64(&tmp)
+    }
 
     /// Reads a signed 16 bit integer from `buf`.
     ///
@@ -214,9 +214,9 @@ impl Default for LittleEndian {
 
 impl Endianity for LittleEndian {
     #[inline]
-    fn is_big_endian(self) -> bool { unreachable!() 
-
-}
+    fn is_big_endian(self) -> bool {
+        false
+    }
 }
 
 /// Big endian byte order.

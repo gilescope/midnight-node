@@ -30,9 +30,9 @@ impl<'data> Bytes<'data> {
 
     /// Return true if the byte slice is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool { unreachable!() 
-
-}
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
 
     /// Skip over the given number of bytes at the start of the byte slice.
     ///
@@ -40,18 +40,18 @@ impl<'data> Bytes<'data> {
     ///
     /// Returns an error if there are too few bytes.
     #[inline]
-    pub fn skip(&mut self, offset: usize) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn skip(&mut self, offset: usize) -> Result<(), ()> {
+        match self.0.get(offset..) {
+            Some(tail) => {
+                self.0 = tail;
+                Ok(())
+            }
+            None => {
+                self.0 = &[];
+                Err(())
+            }
+        }
+    }
 
     /// Return a reference to the given number of bytes at the start of the byte slice.
     ///
@@ -59,27 +59,27 @@ impl<'data> Bytes<'data> {
     ///
     /// Returns an error if there are too few bytes.
     #[inline]
-    pub fn read_bytes(&mut self, count: usize) -> Result<Bytes<'data>, ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
+    pub fn read_bytes(&mut self, count: usize) -> Result<Bytes<'data>, ()> {
+        match (self.0.get(..count), self.0.get(count..)) {
+            (Some(head), Some(tail)) => {
+                self.0 = tail;
+                Ok(Bytes(head))
+            }
+            _ => {
+                self.0 = &[];
+                Err(())
+            }
+        }
+    }
 
     /// Return a reference to the given number of bytes at the given offset of the byte slice.
     ///
     /// Returns an error if the offset is invalid or there are too few bytes.
     #[inline]
-    pub fn read_bytes_at(mut self, offset: usize, count: usize) -> Result<Bytes<'data>, ()> { unreachable!() 
-
-
-}
+    pub fn read_bytes_at(mut self, offset: usize, count: usize) -> Result<Bytes<'data>, ()> {
+        self.skip(offset)?;
+        self.read_bytes(count)
+    }
 
     /// Return a reference to a `Pod` struct at the start of the byte slice.
     ///
@@ -104,10 +104,10 @@ impl<'data> Bytes<'data> {
     ///
     /// Returns an error if there are too few bytes or the offset is incorrectly aligned.
     #[inline]
-    pub fn read_at<T: Pod>(mut self, offset: usize) -> Result<&'data T, ()> { unreachable!() 
-
-
-}
+    pub fn read_at<T: Pod>(mut self, offset: usize) -> Result<&'data T, ()> {
+        self.skip(offset)?;
+        self.read()
+    }
 
     /// Return a reference to a slice of `Pod` structs at the start of the byte slice.
     ///

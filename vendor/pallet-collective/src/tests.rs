@@ -189,62 +189,62 @@ pub struct ExtBuilder {
 }
 
 impl Default for ExtBuilder {
-	fn default() -> Self { unreachable!() 
-
-}
+	fn default() -> Self {
+		Self { collective_members: vec![1, 2, 3] }
+	}
 }
 
 impl ExtBuilder {
-	fn set_collective_members(mut self, collective_members: Vec<AccountId>) -> Self { unreachable!() 
+	fn set_collective_members(mut self, collective_members: Vec<AccountId>) -> Self {
+		self.collective_members = collective_members;
+		self
+	}
 
+	pub fn build(self) -> sp_io::TestExternalities {
+		let mut ext: sp_io::TestExternalities = RuntimeGenesisConfig {
+			system: frame_system::GenesisConfig::default(),
+			// balances: pallet_balances::GenesisConfig::default(),
+			balances: pallet_balances::GenesisConfig {
+				balances: vec![(1, 100), (2, 200)],
+				..Default::default()
+			},
+			collective: pallet_collective::GenesisConfig {
+				members: self.collective_members,
+				phantom: Default::default(),
+			},
+			collective_majority: pallet_collective::GenesisConfig {
+				members: vec![1, 2, 3, 4, 5],
+				phantom: Default::default(),
+			},
+			default_collective: Default::default(),
+		}
+		.build_storage()
+		.unwrap()
+		.into();
+		ext.execute_with(|| System::set_block_number(1));
+		ext
+	}
 
+	pub fn build_and_execute(self, test: impl FnOnce() -> ()) {
+		self.build().execute_with(|| {
+			test();
+			Collective::do_try_state().unwrap();
+		})
+	}
 }
 
-	pub fn build(self) -> sp_io::TestExternalities { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+fn make_proposal(value: u64) -> RuntimeCall {
+	RuntimeCall::System(frame_system::Call::remark_with_event {
+		remark: value.to_be_bytes().to_vec(),
+	})
 }
 
-	pub fn build_and_execute(self, test: impl FnOnce() -> ()) { unreachable!() 
-
-
-
-
-}
+fn record(event: RuntimeEvent) -> EventRecord<RuntimeEvent, H256> {
+	EventRecord { phase: Phase::Initialization, event, topics: vec![] }
 }
 
-fn make_proposal(value: u64) -> RuntimeCall { unreachable!() 
-
-
-
-}
-
-fn record(event: RuntimeEvent) -> EventRecord<RuntimeEvent, H256> { unreachable!() 
-
-}
-
-fn default_max_proposal_weight() -> Weight { unreachable!() 
-
+fn default_max_proposal_weight() -> Weight {
+	sp_runtime::Perbill::from_percent(80) * BlockWeights::get().max_block
 }
 
 #[test]

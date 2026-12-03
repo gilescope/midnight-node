@@ -153,13 +153,13 @@ where
     pub(super) fn section_internal(
         &self,
         index: SectionIndex,
-    ) -> Result<&MachOSectionInternal<'data, Mach, R>> { unreachable!() 
-
-
-
-
-
-}
+    ) -> Result<&MachOSectionInternal<'data, Mach, R>> {
+        index
+            .0
+            .checked_sub(1)
+            .and_then(|index| self.sections.get(index))
+            .read_error("Invalid Mach-O section index")
+    }
 
     /// Returns the endianness.
     pub fn endian(&self) -> Mach::Endian { unreachable!() 
@@ -363,12 +363,12 @@ where
 
 }
 
-    fn sections(&self) -> MachOSectionIterator<'data, '_, Mach, R> { unreachable!() 
-
-
-
-
-}
+    fn sections(&self) -> MachOSectionIterator<'data, '_, Mach, R> {
+        MachOSectionIterator {
+            file: self,
+            iter: self.sections.iter(),
+        }
+    }
 
     fn comdats(&self) -> MachOComdatIterator<'data, '_, Mach, R> { unreachable!() 
 
@@ -379,9 +379,9 @@ where
 
 }
 
-    fn symbols(&self) -> MachOSymbolIterator<'data, '_, Mach, R> { unreachable!() 
-
-}
+    fn symbols(&self) -> MachOSymbolIterator<'data, '_, Mach, R> {
+        MachOSymbolIterator::new(self)
+    }
 
     #[inline]
     fn symbol_table(&self) -> Option<MachOSymbolTable<'data, '_, Mach, R>> { unreachable!() 
@@ -682,13 +682,13 @@ pub trait MachHeader: Debug + Pod {
         Ok(header)
     }
 
-    fn is_supported(&self) -> bool { unreachable!() 
+    fn is_supported(&self) -> bool {
+        self.is_little_endian() || self.is_big_endian()
+    }
 
-}
-
-    fn endian(&self) -> Result<Self::Endian> { unreachable!() 
-
-}
+    fn endian(&self) -> Result<Self::Endian> {
+        Self::Endian::from_big_endian(self.is_big_endian()).read_error("Unsupported Mach-O endian")
+    }
 
     fn load_commands<'data, R: ReadRef<'data>>(
         &self,
@@ -737,13 +737,13 @@ impl<Endian: endian::Endian> MachHeader for macho::MachHeader32<Endian> {
         self.magic() == macho::MH_MAGIC
     }
 
-    fn is_little_endian(&self) -> bool { unreachable!() 
+    fn is_little_endian(&self) -> bool {
+        self.magic() == macho::MH_CIGAM
+    }
 
-}
-
-    fn magic(&self) -> u32 { unreachable!() 
-
-}
+    fn magic(&self) -> u32 {
+        self.magic.get(BigEndian)
+    }
 
     fn cputype(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
@@ -757,13 +757,13 @@ impl<Endian: endian::Endian> MachHeader for macho::MachHeader32<Endian> {
 
 }
 
-    fn ncmds(&self, endian: Self::Endian) -> u32 { unreachable!() 
+    fn ncmds(&self, endian: Self::Endian) -> u32 {
+        self.ncmds.get(endian)
+    }
 
-}
-
-    fn sizeofcmds(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn sizeofcmds(&self, endian: Self::Endian) -> u32 {
+        self.sizeofcmds.get(endian)
+    }
 
     fn flags(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
@@ -785,13 +785,13 @@ impl<Endian: endian::Endian> MachHeader for macho::MachHeader64<Endian> {
         self.magic() == macho::MH_MAGIC_64
     }
 
-    fn is_little_endian(&self) -> bool { unreachable!() 
+    fn is_little_endian(&self) -> bool {
+        self.magic() == macho::MH_CIGAM_64
+    }
 
-}
-
-    fn magic(&self) -> u32 { unreachable!() 
-
-}
+    fn magic(&self) -> u32 {
+        self.magic.get(BigEndian)
+    }
 
     fn cputype(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
@@ -805,13 +805,13 @@ impl<Endian: endian::Endian> MachHeader for macho::MachHeader64<Endian> {
 
 }
 
-    fn ncmds(&self, endian: Self::Endian) -> u32 { unreachable!() 
+    fn ncmds(&self, endian: Self::Endian) -> u32 {
+        self.ncmds.get(endian)
+    }
 
-}
-
-    fn sizeofcmds(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn sizeofcmds(&self, endian: Self::Endian) -> u32 {
+        self.sizeofcmds.get(endian)
+    }
 
     fn flags(&self, endian: Self::Endian) -> u32 { unreachable!() 
 

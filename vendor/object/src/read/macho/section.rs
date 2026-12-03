@@ -46,12 +46,12 @@ where
 {
     type Item = MachOSection<'data, 'file, Mach, R>;
 
-    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
-
-
-
-
-}
+    fn next(&mut self) -> Option<Self::Item> {
+        self.iter.next().map(|&internal| MachOSection {
+            file: self.file,
+            internal,
+        })
+    }
 }
 
 /// A section in a [`MachOFile32`](super::MachOFile32).
@@ -164,9 +164,9 @@ where
 }
 
     #[inline]
-    fn data(&self) -> Result<&'data [u8]> { unreachable!() 
-
-}
+    fn data(&self) -> Result<&'data [u8]> {
+        self.bytes()
+    }
 
     fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
 
@@ -195,11 +195,11 @@ where
 }
 
     #[inline]
-    fn name(&self) -> Result<&'data str> { unreachable!() 
-
-
-
-}
+    fn name(&self) -> Result<&'data str> {
+        str::from_utf8(self.internal.section.name())
+            .ok()
+            .read_error("Non UTF-8 Mach-O section name")
+    }
 
     #[inline]
     fn segment_name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
@@ -215,9 +215,9 @@ where
 
 }
 
-    fn kind(&self) -> SectionKind { unreachable!() 
-
-}
+    fn kind(&self) -> SectionKind {
+        self.internal.kind
+    }
 
     fn relocations(&self) -> MachORelocationIterator<'data, 'file, Mach, R> { unreachable!() 
 
@@ -297,22 +297,22 @@ pub trait Section: Debug + Pod {
     fn flags(&self, endian: Self::Endian) -> u32;
 
     /// Return the `sectname` bytes up until the null terminator.
-    fn name(&self) -> &[u8] { unreachable!() 
-
-
-
-
-
-}
+    fn name(&self) -> &[u8] {
+        let sectname = &self.sectname()[..];
+        match memchr::memchr(b'\0', sectname) {
+            Some(end) => &sectname[..end],
+            None => sectname,
+        }
+    }
 
     /// Return the `segname` bytes up until the null terminator.
-    fn segment_name(&self) -> &[u8] { unreachable!() 
-
-
-
-
-
-}
+    fn segment_name(&self) -> &[u8] {
+        let segname = &self.segname()[..];
+        match memchr::memchr(b'\0', segname) {
+            Some(end) => &segname[..end],
+            None => segname,
+        }
+    }
 
     /// Return the offset and size of the section in the file.
     ///
@@ -332,13 +332,13 @@ pub trait Section: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> result::Result<&'data [u8], ()> { unreachable!() 
-
-
-
-
-
-}
+    ) -> result::Result<&'data [u8], ()> {
+        if let Some((offset, size)) = self.file_range(endian) {
+            data.read_bytes_at(offset, size)
+        } else {
+            Ok(&[])
+        }
+    }
 
     /// Return the relocation array.
     ///
@@ -357,21 +357,21 @@ impl<Endian: endian::Endian> Section for macho::Section32<Endian> {
     type Word = u32;
     type Endian = Endian;
 
-    fn sectname(&self) -> &[u8; 16] { unreachable!() 
-
-}
+    fn sectname(&self) -> &[u8; 16] {
+        &self.sectname
+    }
     fn segname(&self) -> &[u8; 16] {
         &self.segname
     }
     fn addr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
 
 }
-    fn size(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
-
-}
-    fn offset(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn size(&self, endian: Self::Endian) -> Self::Word {
+        self.size.get(endian)
+    }
+    fn offset(&self, endian: Self::Endian) -> u32 {
+        self.offset.get(endian)
+    }
     fn align(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
 }
@@ -381,30 +381,30 @@ impl<Endian: endian::Endian> Section for macho::Section32<Endian> {
     fn nreloc(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
 }
-    fn flags(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn flags(&self, endian: Self::Endian) -> u32 {
+        self.flags.get(endian)
+    }
 }
 
 impl<Endian: endian::Endian> Section for macho::Section64<Endian> {
     type Word = u64;
     type Endian = Endian;
 
-    fn sectname(&self) -> &[u8; 16] { unreachable!() 
-
-}
+    fn sectname(&self) -> &[u8; 16] {
+        &self.sectname
+    }
     fn segname(&self) -> &[u8; 16] {
         &self.segname
     }
     fn addr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
 
 }
-    fn size(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
-
-}
-    fn offset(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn size(&self, endian: Self::Endian) -> Self::Word {
+        self.size.get(endian)
+    }
+    fn offset(&self, endian: Self::Endian) -> u32 {
+        self.offset.get(endian)
+    }
     fn align(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
 }
@@ -414,7 +414,7 @@ impl<Endian: endian::Endian> Section for macho::Section64<Endian> {
     fn nreloc(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
 }
-    fn flags(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn flags(&self, endian: Self::Endian) -> u32 {
+        self.flags.get(endian)
+    }
 }

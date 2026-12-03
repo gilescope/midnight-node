@@ -29,19 +29,19 @@ where
 }
 
 impl<'data, Mach: MachHeader, R: ReadRef<'data>> Default for SymbolTable<'data, Mach, R> {
-    fn default() -> Self { unreachable!() 
-
-
-
-
-}
+    fn default() -> Self {
+        SymbolTable {
+            symbols: &[],
+            strings: Default::default(),
+        }
+    }
 }
 
 impl<'data, Mach: MachHeader, R: ReadRef<'data>> SymbolTable<'data, Mach, R> {
     #[inline]
-    pub(super) fn new(symbols: &'data [Mach::Nlist], strings: StringTable<'data, R>) -> Self { unreachable!() 
-
-}
+    pub(super) fn new(symbols: &'data [Mach::Nlist], strings: StringTable<'data, R>) -> Self {
+        SymbolTable { symbols, strings }
+    }
 
     /// Return the string table used for the symbol names.
     #[inline]
@@ -236,12 +236,12 @@ where
     Mach: MachHeader,
     R: ReadRef<'data>,
 {
-    pub(super) fn new(file: &'file MachOFile<'data, Mach, R>) -> Self { unreachable!() 
-
-
-
-
-}
+    pub(super) fn new(file: &'file MachOFile<'data, Mach, R>) -> Self {
+        MachOSymbolIterator {
+            file,
+            index: SymbolIndex(0),
+        }
+    }
 
     pub(super) fn empty(file: &'file MachOFile<'data, Mach, R>) -> Self { unreachable!() 
 
@@ -345,16 +345,16 @@ where
 
 }
 
-    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+    fn name_bytes(&self) -> Result<&'data [u8]> {
+        self.nlist.name(self.file.endian, self.file.symbols.strings)
+    }
 
-}
-
-    fn name(&self) -> Result<&'data str> { unreachable!() 
-
-
-
-
-}
+    fn name(&self) -> Result<&'data str> {
+        let name = self.name_bytes()?;
+        str::from_utf8(name)
+            .ok()
+            .read_error("Non UTF-8 Mach-O symbol name")
+    }
 
     #[inline]
     fn address(&self) -> u64 {
@@ -362,44 +362,44 @@ where
     }
 
     #[inline]
-    fn size(&self) -> u64 { unreachable!() 
+    fn size(&self) -> u64 {
+        0
+    }
 
-}
+    fn kind(&self) -> SymbolKind {
+        self.section()
+            .index()
+            .and_then(|index| self.file.section_internal(index).ok())
+            .map(|section| match section.kind {
+                SectionKind::Text => SymbolKind::Text,
+                SectionKind::Data
+                | SectionKind::ReadOnlyData
+                | SectionKind::ReadOnlyString
+                | SectionKind::UninitializedData
+                | SectionKind::Common => SymbolKind::Data,
+                SectionKind::Tls | SectionKind::UninitializedTls | SectionKind::TlsVariables => {
+                    SymbolKind::Tls
+                }
+                _ => SymbolKind::Unknown,
+            })
+            .unwrap_or(SymbolKind::Unknown)
+    }
 
-    fn kind(&self) -> SymbolKind { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn section(&self) -> SymbolSection { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+    fn section(&self) -> SymbolSection {
+        match self.nlist.n_type() & macho::N_TYPE {
+            macho::N_UNDF => SymbolSection::Undefined,
+            macho::N_ABS => SymbolSection::Absolute,
+            macho::N_SECT => {
+                let n_sect = self.nlist.n_sect();
+                if n_sect != 0 {
+                    SymbolSection::Section(SectionIndex(n_sect as usize))
+                } else {
+                    SymbolSection::Unknown
+                }
+            }
+            _ => SymbolSection::Unknown,
+        }
+    }
 
     #[inline]
     fn is_undefined(&self) -> bool { unreachable!() 
@@ -407,9 +407,9 @@ where
 }
 
     #[inline]
-    fn is_definition(&self) -> bool { unreachable!() 
-
-}
+    fn is_definition(&self) -> bool {
+        self.nlist.is_definition()
+    }
 
     #[inline]
     fn is_common(&self) -> bool { unreachable!() 
@@ -468,11 +468,11 @@ pub trait Nlist: Debug + Pod {
         &self,
         endian: Self::Endian,
         strings: StringTable<'data, R>,
-    ) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-}
+    ) -> Result<&'data [u8]> {
+        strings
+            .get(self.n_strx(endian))
+            .read_error("Invalid Mach-O symbol name offset")
+    }
 
     /// Return true if this is a STAB symbol.
     ///
@@ -488,10 +488,10 @@ pub trait Nlist: Debug + Pod {
 }
 
     /// Return true if the symbol is a definition of a function or data object.
-    fn is_definition(&self) -> bool { unreachable!() 
-
-
-}
+    fn is_definition(&self) -> bool {
+        let n_type = self.n_type();
+        n_type & macho::N_STAB == 0 && n_type & macho::N_TYPE == macho::N_SECT
+    }
 
     /// Return the library ordinal.
     ///
@@ -507,15 +507,15 @@ impl<Endian: endian::Endian> Nlist for macho::Nlist32<Endian> {
     type Word = u32;
     type Endian = Endian;
 
-    fn n_strx(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
-    fn n_type(&self) -> u8 { unreachable!() 
-
-}
-    fn n_sect(&self) -> u8 { unreachable!() 
-
-}
+    fn n_strx(&self, endian: Self::Endian) -> u32 {
+        self.n_strx.get(endian)
+    }
+    fn n_type(&self) -> u8 {
+        self.n_type
+    }
+    fn n_sect(&self) -> u8 {
+        self.n_sect
+    }
     fn n_desc(&self, endian: Self::Endian) -> u16 { unreachable!() 
 
 }
@@ -528,15 +528,15 @@ impl<Endian: endian::Endian> Nlist for macho::Nlist64<Endian> {
     type Word = u64;
     type Endian = Endian;
 
-    fn n_strx(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
-    fn n_type(&self) -> u8 { unreachable!() 
-
-}
-    fn n_sect(&self) -> u8 { unreachable!() 
-
-}
+    fn n_strx(&self, endian: Self::Endian) -> u32 {
+        self.n_strx.get(endian)
+    }
+    fn n_type(&self) -> u8 {
+        self.n_type
+    }
+    fn n_sect(&self) -> u8 {
+        self.n_sect
+    }
     fn n_desc(&self, endian: Self::Endian) -> u16 { unreachable!() 
 
 }

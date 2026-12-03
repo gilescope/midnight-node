@@ -82,9 +82,9 @@ impl<T> DebugMacinfo<T> {
 }
 
 impl<R> Section<R> for DebugMacinfo<R> {
-    fn id() -> SectionId { unreachable!() 
-
-}
+    fn id() -> SectionId {
+        SectionId::DebugMacinfo
+    }
 
     fn reader(&self) -> &R { unreachable!() 
 
@@ -92,11 +92,11 @@ impl<R> Section<R> for DebugMacinfo<R> {
 }
 
 impl<R> From<R> for DebugMacinfo<R> {
-    fn from(macinfo_section: R) -> Self { unreachable!() 
-
-
-
-}
+    fn from(macinfo_section: R) -> Self {
+        DebugMacinfo {
+            section: macinfo_section,
+        }
+    }
 }
 
 /// The raw contents of the `.debug_macro` section.
@@ -176,9 +176,9 @@ impl<T> DebugMacro<T> {
 }
 
 impl<R> Section<R> for DebugMacro<R> {
-    fn id() -> SectionId { unreachable!() 
-
-}
+    fn id() -> SectionId {
+        SectionId::DebugMacro
+    }
 
     fn reader(&self) -> &R { unreachable!() 
 
@@ -186,11 +186,11 @@ impl<R> Section<R> for DebugMacro<R> {
 }
 
 impl<R> From<R> for DebugMacro<R> {
-    fn from(macro_section: R) -> Self { unreachable!() 
-
-
-
-}
+    fn from(macro_section: R) -> Self {
+        DebugMacro {
+            section: macro_section,
+        }
+    }
 }
 
 #[derive(Debug, Clone)]

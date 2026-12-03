@@ -76,16 +76,16 @@ impl I256 {
 
     /// Get the low 128-bit word for this signed integer as a mutable reference.
     #[inline]
-    pub fn low_mut(&mut self) -> &mut i128 { unreachable!() 
-
-
-
-
-
-
-
-
-}
+    pub fn low_mut(&mut self) -> &mut i128 {
+        #[cfg(target_endian = "little")]
+        {
+            &mut self.0[0]
+        }
+        #[cfg(target_endian = "big")]
+        {
+            &mut self.0[1]
+        }
+    }
 
     /// Get the high 128-bit word for this signed integer.
     #[inline]
@@ -103,16 +103,16 @@ impl I256 {
     /// Get the high 128-bit word for this signed integer as a mutable
     /// reference.
     #[inline]
-    pub fn high_mut(&mut self) -> &mut i128 { unreachable!() 
-
-
-
-
-
-
-
-
-}
+    pub fn high_mut(&mut self) -> &mut i128 {
+        #[cfg(target_endian = "little")]
+        {
+            &mut self.0[1]
+        }
+        #[cfg(target_endian = "big")]
+        {
+            &mut self.0[0]
+        }
+    }
 
     /// Converts a prefixed string slice in base 16 to an integer.
     ///
@@ -129,9 +129,9 @@ impl I256 {
     /// assert_eq!(I256::from_str_hex("0x2A"), Ok(I256::new(42)));
     /// assert_eq!(I256::from_str_hex("-0xa"), Ok(I256::new(-10)));
     /// ```
-    pub fn from_str_hex(src: &str) -> Result<Self, ParseIntError> { unreachable!() 
-
-}
+    pub fn from_str_hex(src: &str) -> Result<Self, ParseIntError> {
+        crate::parse::from_str_radix(src, 16, Some("0x"))
+    }
 
     /// Converts a prefixed string slice in a base determined by the prefix to
     /// an integer.
@@ -157,9 +157,9 @@ impl I256 {
     /// assert_eq!(I256::from_str_prefixed("-0xa"), Ok(I256::new(-0xa)));
     /// assert_eq!(I256::from_str_prefixed("42"), Ok(I256::new(42)));
     /// ```
-    pub fn from_str_prefixed(src: &str) -> Result<Self, ParseIntError> { unreachable!() 
-
-}
+    pub fn from_str_prefixed(src: &str) -> Result<Self, ParseIntError> {
+        crate::parse::from_str_prefixed(src)
+    }
 
     /// Same as [`I256::from_str_prefixed`] but as a `const fn`. This method is
     /// not intended to be used directly but rather through the [`crate::int`]
@@ -262,16 +262,16 @@ impl I256 {
 
     /// Cast to a primitive `f32`.
     #[inline]
-    pub fn as_f32(self) -> f32 { unreachable!() 
-
-}
+    pub fn as_f32(self) -> f32 {
+        self.as_f64() as _
+    }
 
     /// Cast to a primitive `f64`.
     #[inline]
-    pub fn as_f64(self) -> f64 { unreachable!() 
-
-
-}
+    pub fn as_f64(self) -> f64 {
+        let sign = self.signum128() as f64;
+        self.unsigned_abs().as_f64() * sign
+    }
 
     /// Performs integer and division and returns the quotient and the remainder as a tuple. This is equivelent to `(self / rhs, self % rhs)`, but more effecient.
     ///
@@ -329,12 +329,12 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[track_caller]
-    pub fn div_rem_euclid(self, rhs: Self) -> (Self, Self) { unreachable!() 
-
-
-
-
-}
+    pub fn div_rem_euclid(self, rhs: Self) -> (Self, Self) {
+        if self == Self::MIN && rhs == -1 {
+            panic!("attempt to divide with overflow")
+        }
+        self.wrapping_div_rem_euclid(rhs)
+    }
 
     /// Checked division. Computes `self.div_rem(rhs)`,
     /// returning `None` if `rhs == 0` or the division results in overflow.
@@ -353,21 +353,21 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[track_caller]
-    pub fn checked_div_rem(self, rhs: Self) -> Option<(Self, Self)> { unreachable!() 
+    pub fn checked_div_rem(self, rhs: Self) -> Option<(Self, Self)> {
+        if rhs == 0 || (self == Self::MIN && rhs == -1) {
+            None
+        } else {
+            if rhs.cmp(&I256::ZERO) == core::cmp::Ordering::Equal {
+                // The optimizer understands inequalities better
+                unsafe { core::hint::unreachable_unchecked() }
+            }
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
+            let mut res: MaybeUninit<Self> = MaybeUninit::uninit();
+            let mut rem: MaybeUninit<Self> = MaybeUninit::uninit();
+            crate::intrinsics::idivmod4(&mut res, &self, &rhs, Some(&mut rem));
+            unsafe { Some(((res.assume_init()), (rem.assume_init()))) }
+        }
+    }
 
     /// Checked Euclidean division. Computes `self.div_rem_euclid(rhs)`,
     /// returning `None` if `rhs == 0` or the division results in overflow.
@@ -386,18 +386,18 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[track_caller]
-    pub fn checked_div_rem_euclid(self, rhs: Self) -> Option<(Self, Self)> { unreachable!() 
+    pub fn checked_div_rem_euclid(self, rhs: Self) -> Option<(Self, Self)> {
+        if rhs == 0 || (self == Self::MIN && rhs == -1) {
+            None
+        } else {
+            if rhs.cmp(&I256::ZERO) == core::cmp::Ordering::Equal {
+                // The optimizer understands inequalities better
+                unsafe { core::hint::unreachable_unchecked() }
+            }
 
-
-
-
-
-
-
-
-
-
-}
+            Some(self.wrapping_div_rem_euclid(rhs))
+        }
+    }
 
     /// Saturating integer division. Computes `self.div_rem(rhs)`, saturating at the
     /// numeric bounds instead of overflowing.
@@ -420,12 +420,12 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[track_caller]
-    pub fn saturating_div_rem(self, rhs: Self) -> (Self, Self) { unreachable!() 
-
-
-
-
-}
+    pub fn saturating_div_rem(self, rhs: Self) -> (Self, Self) {
+        match self.overflowing_div_rem(rhs) {
+            (q, r, false) => (q, r),
+            (_q, r, true) => (Self::MAX, r), // MIN / -1 is the only possible saturating overflow
+        }
+    }
 
     /// Saturating integer division. Computes `self.div_rem_euclid(rhs)`, saturating at the
     /// numeric bounds instead of overflowing.
@@ -448,12 +448,12 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[track_caller]
-    pub fn saturating_div_rem_euclid(self, rhs: Self) -> (Self, Self) { unreachable!() 
-
-
-
-
-}
+    pub fn saturating_div_rem_euclid(self, rhs: Self) -> (Self, Self) {
+        match self.overflowing_div_rem_euclid(rhs) {
+            (q, r, false) => (q, r),
+            (_q, r, true) => (Self::MAX, r),
+        }
+    }
 
     /// Performs integer and division and returns the quotient and the remainder as a tuple. This is equivelent to `(self.wrapping_div(rhs), self.wrapping_rem(rhs))`, but more effecient.
     ///
@@ -526,40 +526,40 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[track_caller]
-    pub fn wrapping_div_rem_euclid(self, rhs: Self) -> (Self, Self) { unreachable!() 
+    pub fn wrapping_div_rem_euclid(self, rhs: Self) -> (Self, Self) {
+        let dividend_sign = self.is_negative();
+        let quotient_sign = dividend_sign ^ rhs.is_negative();
+        let abs_dividend = self.unsigned_abs();
+        let abs_divisor = rhs.unsigned_abs();
 
+        let (q, r) = abs_dividend.div_rem(abs_divisor);
+        let mut quotient = q.as_i256();
+        let mut remainder = r.as_i256();
 
+        let adjust_remainder = dividend_sign && remainder != 0;
+        if adjust_remainder {
+            remainder = abs_divisor.as_i256() - remainder;
+            // cannot overflow
+        }
+        if remainder.is_negative() || remainder.as_u256() >= abs_divisor {
+            debug_assert!(false);
+            unsafe { core::hint::unreachable_unchecked() }
+        }
 
+        if adjust_remainder {
+            if quotient_sign {
+                quotient = !quotient;
+                // quotient = -quotient - 1
+            } else {
+                quotient += 1;
+                // cannot overflow
+            }
+        } else if quotient_sign {
+            quotient = quotient.wrapping_neg();
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        (quotient, remainder)
+    }
 
     /// Calculates the quotient and the remainder when `self` is divided by `rhs`.
     ///
@@ -584,14 +584,14 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[track_caller]
-    pub fn overflowing_div_rem(self, rhs: Self) -> (Self, Self, bool) { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn overflowing_div_rem(self, rhs: Self) -> (Self, Self, bool) {
+        if self == Self::MIN && rhs == -1 {
+            (self, Self::ZERO, true)
+        } else {
+            let (q, r) = self.wrapping_div_rem(rhs);
+            (q, r, false)
+        }
+    }
 
     /// Calculates the quotient and remainder of Euclidean division `self.div_rem_euclid(rhs)`.
     ///
@@ -616,14 +616,14 @@ impl I256 {
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
     #[track_caller]
-    pub fn overflowing_div_rem_euclid(self, rhs: Self) -> (Self, Self, bool) { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn overflowing_div_rem_euclid(self, rhs: Self) -> (Self, Self, bool) {
+        if self == Self::MIN && rhs == -1 {
+            (self, Self::ZERO, true)
+        } else {
+            let (q, r) = self.wrapping_div_rem_euclid(rhs);
+            (q, r, false)
+        }
+    }
 }
 
 #[cfg(test)]

@@ -662,16 +662,16 @@ fn set_code_checks_works() {
 	}
 }
 
-fn assert_runtime_updated_digest(num: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
+fn assert_runtime_updated_digest(num: usize) {
+	assert_eq!(
+		System::digest()
+			.logs
+			.into_iter()
+			.filter(|item| *item == generic::DigestItem::RuntimeEnvironmentUpdated)
+			.count(),
+		num,
+		"Incorrect number of Runtime Updated digest items",
+	);
 }
 
 #[test]
@@ -852,15 +852,15 @@ fn ensure_signed_stuff_works() {
 	}
 }
 
-pub fn from_actual_ref_time(ref_time: Option<u64>) -> PostDispatchInfo { unreachable!() 
-
-
-
-
+pub fn from_actual_ref_time(ref_time: Option<u64>) -> PostDispatchInfo {
+	PostDispatchInfo {
+		actual_weight: ref_time.map(|t| Weight::from_all(t)),
+		pays_fee: Default::default(),
+	}
 }
 
-pub fn from_post_weight_info(ref_time: Option<u64>, pays_fee: Pays) -> PostDispatchInfo { unreachable!() 
-
+pub fn from_post_weight_info(ref_time: Option<u64>, pays_fee: Pays) -> PostDispatchInfo {
+	PostDispatchInfo { actual_weight: ref_time.map(|t| Weight::from_all(t)), pays_fee }
 }
 
 #[docify::export]

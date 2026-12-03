@@ -67,18 +67,18 @@ pub enum IfOperStatus {
 }
 
 impl From<i32> for IfOperStatus {
-    fn from(value: i32) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
+    fn from(value: i32) -> Self {
+        match value {
+            1 => Self::Up,
+            2 => Self::Down,
+            3 => Self::Testing,
+            4 => Self::Unknown,
+            5 => Self::Dormant,
+            6 => Self::NotPresent,
+            7 => Self::LowerLayerDown,
+            _ => Self::Unknown,
+        }
+    }
 }
 
 /// Details about an interface on this host.
@@ -128,15 +128,15 @@ impl Interface {
 
     /// Check whether this interface is operationally up.
     #[must_use]
-    pub fn is_oper_up(&self) -> bool { unreachable!() 
-
-}
+    pub fn is_oper_up(&self) -> bool {
+        self.oper_status == IfOperStatus::Up
+    }
 
     /// Check whether this interface is point-to-point.
     #[must_use]
-    pub fn is_p2p(&self) -> bool { unreachable!() 
-
-}
+    pub fn is_p2p(&self) -> bool {
+        self.is_p2p
+    }
 }
 
 /// Details about the address of an interface on this host.

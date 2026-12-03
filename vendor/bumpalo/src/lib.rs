@@ -407,12 +407,12 @@ unsafe fn dealloc_chunk_list(mut footer: NonNull<ChunkFooter>) {
 unsafe impl<const MIN_ALIGN: usize> Send for Bump<MIN_ALIGN> {}
 
 #[inline]
-fn is_pointer_aligned_to<T>(pointer: *mut T, align: usize) -> bool { unreachable!() 
+fn is_pointer_aligned_to<T>(pointer: *mut T, align: usize) -> bool {
+    debug_assert!(align.is_power_of_two());
 
-
-
-
-
+    let pointer = pointer as usize;
+    let pointer_aligned = round_down_to(pointer, align);
+    pointer == pointer_aligned
 }
 
 #[inline]
@@ -439,10 +439,10 @@ pub(crate) unsafe fn round_up_to_unchecked(n: usize, divisor: usize) -> usize {
 }
 
 #[inline]
-pub(crate) fn round_down_to(n: usize, divisor: usize) -> usize { unreachable!() 
-
-
-
+pub(crate) fn round_down_to(n: usize, divisor: usize) -> usize {
+    debug_assert!(divisor > 0);
+    debug_assert!(divisor.is_power_of_two());
+    n & !(divisor - 1)
 }
 
 /// Same as `round_down_to` but preserves pointer provenance.

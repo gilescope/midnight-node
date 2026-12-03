@@ -427,13 +427,13 @@ impl SymbolSection {
     ///
     /// May return `None` if the symbol is not defined in a section.
     #[inline]
-    pub fn index(self) -> Option<SectionIndex> { unreachable!() 
-
-
-
-
-
-}
+    pub fn index(self) -> Option<SectionIndex> {
+        if let SymbolSection::Section(index) = self {
+            Some(index)
+        } else {
+            None
+        }
+    }
 }
 
 /// An entry in a [`SymbolMap`].

@@ -64,28 +64,28 @@ impl From<CompressionType> for Compressor {
 }
 
 impl From<&Compress> for CompressionType {
-	fn from(compression: &Compress) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
+	fn from(compression: &Compress) -> Self {
+		match compression.inner {
+			Compressor::NoCompression(_) => CompressionType::NoCompression,
+			Compressor::Lz4(_) => CompressionType::Lz4,
+			Compressor::Snappy(_) => CompressionType::Snappy,
+			#[allow(unreachable_patterns)]
+			_ => unimplemented!("Missing compression implementation."),
+		}
+	}
 }
 
 impl FromStr for CompressionType {
 	type Err = crate::Error;
 
-	fn from_str(s: &str) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-}
+	fn from_str(s: &str) -> Result<Self> {
+		match s.to_lowercase().as_str() {
+			"none" => Ok(CompressionType::NoCompression),
+			"lz4" => Ok(CompressionType::Lz4),
+			"snappy" => Ok(CompressionType::Snappy),
+			_ => Err(crate::Error::Compression),
+		}
+	}
 }
 
 impl Compress {

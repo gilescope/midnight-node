@@ -193,9 +193,9 @@ impl Options {
 	}
 
 	// TODO on next major version remove in favor of write_metadata_with_version
-	pub fn write_metadata_file(&self, path: &Path, salt: &Salt) -> Result<()> { unreachable!() 
-
-}
+	pub fn write_metadata_file(&self, path: &Path, salt: &Salt) -> Result<()> {
+		self.write_metadata_file_with_version(path, salt, None)
+	}
 
 	pub fn write_metadata_with_version(
 		&self,
@@ -315,7 +315,7 @@ impl Options {
 }
 
 impl Metadata {
-	pub fn columns_to_migrate(&self) -> std::collections::BTreeSet<u8> { unreachable!() 
-
-}
+	pub fn columns_to_migrate(&self) -> std::collections::BTreeSet<u8> {
+		std::collections::BTreeSet::new()
+	}
 }

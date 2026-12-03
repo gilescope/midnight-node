@@ -122,9 +122,9 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SymbolTable<'data, Elf, R> {
     ///
     /// This includes the null symbol at index 0, which you will usually need to skip.
     #[inline]
-    pub fn iter(&self) -> slice::Iter<'data, Elf::Sym> { unreachable!() 
-
-}
+    pub fn iter(&self) -> slice::Iter<'data, Elf::Sym> {
+        self.symbols.iter()
+    }
 
     /// Iterate over the symbols and their indices.
     ///
@@ -139,9 +139,9 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SymbolTable<'data, Elf, R> {
 
     /// Return true if the symbol table is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool { unreachable!() 
-
-}
+    pub fn is_empty(&self) -> bool {
+        self.symbols.is_empty()
+    }
 
     /// The number of symbols.
     #[inline]

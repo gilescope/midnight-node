@@ -24,12 +24,12 @@ impl_from! {
 impl TryFrom<U256> for I256 {
     type Error = TryFromIntError;
 
-    fn try_from(value: U256) -> Result<Self, Self::Error> { unreachable!() 
-
-
-
-
-}
+    fn try_from(value: U256) -> Result<Self, Self::Error> {
+        if value > I256::MAX.as_u256() {
+            return Err(tfie());
+        }
+        Ok(value.as_i256())
+    }
 }
 
 /// This trait defines `as` conversions (casting) from primitive types to
@@ -74,16 +74,16 @@ pub trait AsI256 {
 
 impl AsI256 for I256 {
     #[inline]
-    fn as_i256(self) -> I256 { unreachable!() 
-
-}
+    fn as_i256(self) -> I256 {
+        self
+    }
 }
 
 impl AsI256 for U256 {
     #[inline]
-    fn as_i256(self) -> I256 { unreachable!() 
-
-}
+    fn as_i256(self) -> I256 {
+        U256::as_i256(self)
+    }
 }
 
 macro_rules! impl_as_i256 {
@@ -107,9 +107,9 @@ impl_as_i256! {
 
 impl AsI256 for bool {
     #[inline]
-    fn as_i256(self) -> I256 { unreachable!() 
-
-}
+    fn as_i256(self) -> I256 {
+        I256::new(self as _)
+    }
 }
 
 macro_rules! impl_as_i256_float {

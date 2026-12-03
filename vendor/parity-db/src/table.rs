@@ -109,9 +109,9 @@ impl TableId {
 		format!("table_{:02}_{}", self.col(), hex(&[self.size_tier()]))
 	}
 
-	pub fn is_file_name(col: ColId, name: &str) -> bool { unreachable!() 
-
-}
+	pub fn is_file_name(col: ColId, name: &str) -> bool {
+		name.starts_with(&format!("table_{col:02}_"))
+	}
 
 	pub fn as_u16(&self) -> u16 {
 		self.0
@@ -196,9 +196,9 @@ impl<const C: usize> Entry<[u8; C]> {
 
 #[cfg(feature = "loom")]
 impl Entry<Vec<u8>> {
-	pub fn new_uninit_full_entry() -> Self { unreachable!() 
-
-}
+	pub fn new_uninit_full_entry() -> Self {
+		Entry(0, vec![0; MAX_ENTRY_BUF_SIZE])
+	}
 }
 
 #[cfg(not(feature = "loom"))]
@@ -706,12 +706,12 @@ impl ValueTable {
 		}
 	}
 
-	pub fn dump_entry(&self, index: u64) -> Result<Vec<u8>> { unreachable!() 
-
-
-
-
-}
+	pub fn dump_entry(&self, index: u64) -> Result<Vec<u8>> {
+		let entry_size = self.entry_size as usize;
+		let mut buf = FullEntry::new_uninit_full_entry();
+		self.file.read_at(&mut buf[0..entry_size], index * self.entry_size as u64)?;
+		Ok(buf[0..entry_size].to_vec())
+	}
 
 	pub fn query(
 		&self,
@@ -731,15 +731,15 @@ impl ValueTable {
 		&self,
 		index: u64,
 		log: &impl LogQuery,
-	) -> Result<Option<(Value, u32, [u8; PARTIAL_SIZE], bool)>> { unreachable!() 
-
-
-
-
-
-
-
-}
+	) -> Result<Option<(Value, u32, [u8; PARTIAL_SIZE], bool)>> {
+		let mut query_key = Default::default();
+		if let Some((value, compressed, rc)) =
+			self.query(&mut TableKeyQuery::Fetch(Some(&mut query_key)), index, log)?
+		{
+			return Ok(Some((value, rc, query_key, compressed)))
+		}
+		Ok(None)
+	}
 
 	pub fn size(
 		&self,
@@ -1255,21 +1255,21 @@ impl ValueTable {
 		&self,
 		log: &impl LogQuery,
 		mut f: impl FnMut(u64, u32, Vec<u8>, bool) -> bool,
-	) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+	) -> Result<()> {
+		let written = self.written.load(Ordering::Relaxed);
+		for index in 1..written {
+			let mut _fetch_key = Default::default();
+			match self.read(&mut TableKeyQuery::Fetch(Some(&mut _fetch_key)), index, log) {
+				Ok((rc, compressed, value)) =>
+					if rc > 0 && !f(index, rc, value, compressed) {
+						break
+					},
+				Err(crate::error::Error::InvalidValueData) => (), // ignore, can be external index.
+				Err(e) => return Err(e),
+			}
+		}
+		Ok(())
+	}
 
 	pub fn is_init(&self) -> bool {
 		self.file.map.read().is_some()
@@ -1301,49 +1301,49 @@ impl ValueTable {
 	}
 
 	/// Validate free records sequence.
-	pub fn check_free_refs(&self) -> Result<u64> { unreachable!() 
+	pub fn check_free_refs(&self) -> Result<u64> {
+		let _free_entries_guard = if let Some(free_entries) = &self.free_entries {
+			Some(free_entries.read())
+		} else {
+			None
+		};
+		let written = self.written.load(Ordering::Relaxed);
+		let mut next = self.last_removed.load(Ordering::Relaxed);
+		let mut len = 0;
+		while next != 0 {
+			if next >= written {
+				return Err(crate::error::Error::Corruption(format!(
+					"Bad removed ref {} out of {}",
+					next, written
+				)))
+			}
+			let mut buf = PartialEntry::new_uninit();
+			self.file.read_at(buf.as_mut(), next * self.entry_size as u64)?;
+			buf.skip_size();
+			next = buf.read_next();
+			len += 1;
+		}
+		Ok(len)
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	pub fn get_num_entries(&self) -> Result<u64> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+	pub fn get_num_entries(&self) -> Result<u64> {
+		if let Some(free_entries) = &self.free_entries {
+			let free_entries = free_entries.read();
+			let filled = self.filled.load(Ordering::Relaxed);
+			let num_free = free_entries.stack.len();
+			let num = (filled - 1) - num_free as u64;
+			if num > 0 && self.multipart {
+				// TODO: Need to implement this.
+				return Err(crate::error::Error::InvalidConfiguration(format!(
+					"Unable to determine number of multipart entries"
+				)))
+			}
+			return Ok(num)
+		}
+		Err(crate::error::Error::InvalidConfiguration(format!(
+			"Unable to determine number of entries"
+		)))
+	}
 }
 
 pub mod key {

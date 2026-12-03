@@ -601,14 +601,14 @@ impl Error {
     /// [`anyhow::Error::from_boxed`]: Self::from_boxed
     #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
     #[must_use]
-    pub fn into_boxed_dyn_error(self) -> Box<dyn StdError + Send + Sync + 'static> { unreachable!() 
-
-
-
-
-
-
-}
+    pub fn into_boxed_dyn_error(self) -> Box<dyn StdError + Send + Sync + 'static> {
+        let outer = ManuallyDrop::new(self);
+        unsafe {
+            // Use vtable to attach ErrorImpl<E>'s native StdError vtable for
+            // the right original type E.
+            (vtable(outer.inner.ptr).object_boxed)(outer.inner)
+        }
+    }
 
     /// Convert to a standard library error trait object.
     ///
@@ -1021,9 +1021,9 @@ where
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl From<Error> for Box<dyn StdError + Send + Sync + 'static> {
     #[cold]
-    fn from(error: Error) -> Self { unreachable!() 
-
-}
+    fn from(error: Error) -> Self {
+        error.into_boxed_dyn_error()
+    }
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]

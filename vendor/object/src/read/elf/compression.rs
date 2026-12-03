@@ -40,9 +40,9 @@ impl<Endian: endian::Endian> CompressionHeader for elf::CompressionHeader64<Endi
     type Endian = Endian;
 
     #[inline]
-    fn ch_type(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn ch_type(&self, endian: Self::Endian) -> u32 {
+        self.ch_type.get(endian)
+    }
 
     #[inline]
     fn ch_size(&self, endian: Self::Endian) -> Self::Word {

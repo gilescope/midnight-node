@@ -47,22 +47,22 @@ pub struct CoffFile<'data, R: ReadRef<'data> = &'data [u8], Coff: CoffHeader = p
 
 impl<'data, R: ReadRef<'data>, Coff: CoffHeader> CoffFile<'data, R, Coff> {
     /// Parse the raw COFF file data.
-    pub fn parse(data: R) -> Result<Self> { unreachable!() 
+    pub fn parse(data: R) -> Result<Self> {
+        let mut offset = 0;
+        let header = Coff::parse(data, &mut offset)?;
+        let sections = header.sections(data, offset)?;
+        let symbols = header.symbols(data)?;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
+        Ok(CoffFile {
+            header,
+            common: CoffCommon {
+                sections,
+                symbols,
+                image_base: 0,
+            },
+            data,
+        })
+    }
 
     /// Get the raw COFF file header.
     pub fn coff_header(&self) -> &'data Coff { unreachable!() 
@@ -203,12 +203,12 @@ where
 
 }
 
-    fn sections(&self) -> CoffSectionIterator<'data, '_, R, Coff> { unreachable!() 
-
-
-
-
-}
+    fn sections(&self) -> CoffSectionIterator<'data, '_, R, Coff> {
+        CoffSectionIterator {
+            file: self,
+            iter: self.common.sections.iter().enumerate(),
+        }
+    }
 
     fn comdats(&self) -> CoffComdatIterator<'data, '_, R, Coff> { unreachable!() 
 
@@ -223,9 +223,9 @@ where
 
 }
 
-    fn symbols(&self) -> CoffSymbolIterator<'data, '_, R, Coff> { unreachable!() 
-
-}
+    fn symbols(&self) -> CoffSymbolIterator<'data, '_, R, Coff> {
+        CoffSymbolIterator::new(&self.common)
+    }
 
     #[inline]
     fn symbol_table(&self) -> Option<CoffSymbolTable<'data, '_, R, Coff>> { unreachable!() 
@@ -281,11 +281,11 @@ where
 /// Read the `class_id` field from a [`pe::AnonObjectHeader`].
 ///
 /// This can be used to determine the format of the header.
-pub fn anon_object_class_id<'data, R: ReadRef<'data>>(data: R) -> Result<pe::ClsId> { unreachable!() 
-
-
-
-
+pub fn anon_object_class_id<'data, R: ReadRef<'data>>(data: R) -> Result<pe::ClsId> {
+    let header = data
+        .read_at::<pe::AnonObjectHeader>(0)
+        .read_error("Invalid anon object header size or alignment")?;
+    Ok(header.class_id)
 }
 
 /// A trait for generic access to [`pe::ImageFileHeader`] and [`pe::AnonObjectHeaderBigobj`].
@@ -321,9 +321,9 @@ pub trait CoffHeader: Debug + Pod {
         &self,
         data: R,
         offset: u64,
-    ) -> read::Result<SectionTable<'data>> { unreachable!() 
-
-}
+    ) -> read::Result<SectionTable<'data>> {
+        SectionTable::parse(self, data, offset)
+    }
 
     /// Read the symbol table and string table.
     ///
@@ -332,9 +332,9 @@ pub trait CoffHeader: Debug + Pod {
     fn symbols<'data, R: ReadRef<'data>>(
         &self,
         data: R,
-    ) -> read::Result<SymbolTable<'data, R, Self>> { unreachable!() 
-
-}
+    ) -> read::Result<SymbolTable<'data, R, Self>> {
+        SymbolTable::parse(self, data)
+    }
 }
 
 impl CoffHeader for pe::ImageFileHeader {
@@ -349,17 +349,17 @@ impl CoffHeader for pe::ImageFileHeader {
 
 }
 
-    fn number_of_sections(&self) -> u32 { unreachable!() 
+    fn number_of_sections(&self) -> u32 {
+        self.number_of_sections.get(LE).into()
+    }
 
-}
+    fn pointer_to_symbol_table(&self) -> u32 {
+        self.pointer_to_symbol_table.get(LE)
+    }
 
-    fn pointer_to_symbol_table(&self) -> u32 { unreachable!() 
-
-}
-
-    fn number_of_symbols(&self) -> u32 { unreachable!() 
-
-}
+    fn number_of_symbols(&self) -> u32 {
+        self.number_of_symbols.get(LE)
+    }
 
     fn characteristics(&self) -> u16 { unreachable!() 
 
@@ -392,17 +392,17 @@ impl CoffHeader for pe::AnonObjectHeaderBigobj {
 
 }
 
-    fn number_of_sections(&self) -> u32 { unreachable!() 
+    fn number_of_sections(&self) -> u32 {
+        self.number_of_sections.get(LE)
+    }
 
-}
+    fn pointer_to_symbol_table(&self) -> u32 {
+        self.pointer_to_symbol_table.get(LE)
+    }
 
-    fn pointer_to_symbol_table(&self) -> u32 { unreachable!() 
-
-}
-
-    fn number_of_symbols(&self) -> u32 { unreachable!() 
-
-}
+    fn number_of_symbols(&self) -> u32 {
+        self.number_of_symbols.get(LE)
+    }
 
     fn characteristics(&self) -> u16 { unreachable!() 
 

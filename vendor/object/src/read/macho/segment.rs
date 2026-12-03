@@ -233,9 +233,9 @@ impl<Endian: endian::Endian> Segment for macho::SegmentCommand32<Endian> {
     type Endian = Endian;
     type Section = macho::Section32<Self::Endian>;
 
-    fn from_command(command: LoadCommandData<'_, Self::Endian>) -> Result<Option<(&Self, &[u8])>> { unreachable!() 
-
-}
+    fn from_command(command: LoadCommandData<'_, Self::Endian>) -> Result<Option<(&Self, &[u8])>> {
+        command.segment_32()
+    }
 
     fn cmd(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
@@ -264,9 +264,9 @@ impl<Endian: endian::Endian> Segment for macho::SegmentCommand32<Endian> {
     fn initprot(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
 }
-    fn nsects(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn nsects(&self, endian: Self::Endian) -> u32 {
+        self.nsects.get(endian)
+    }
     fn flags(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
 }
@@ -277,9 +277,9 @@ impl<Endian: endian::Endian> Segment for macho::SegmentCommand64<Endian> {
     type Endian = Endian;
     type Section = macho::Section64<Self::Endian>;
 
-    fn from_command(command: LoadCommandData<'_, Self::Endian>) -> Result<Option<(&Self, &[u8])>> { unreachable!() 
-
-}
+    fn from_command(command: LoadCommandData<'_, Self::Endian>) -> Result<Option<(&Self, &[u8])>> {
+        command.segment_64()
+    }
 
     fn cmd(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
@@ -308,9 +308,9 @@ impl<Endian: endian::Endian> Segment for macho::SegmentCommand64<Endian> {
     fn initprot(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
 }
-    fn nsects(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn nsects(&self, endian: Self::Endian) -> u32 {
+        self.nsects.get(endian)
+    }
     fn flags(&self, endian: Self::Endian) -> u32 { unreachable!() 
 
 }

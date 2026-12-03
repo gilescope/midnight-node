@@ -16,13 +16,13 @@ pub struct LoadCommandIterator<'data, E: Endian> {
 }
 
 impl<'data, E: Endian> LoadCommandIterator<'data, E> {
-    pub(super) fn new(endian: E, data: &'data [u8], ncmds: u32) -> Self { unreachable!() 
-
-
-
-
-
-}
+    pub(super) fn new(endian: E, data: &'data [u8], ncmds: u32) -> Self {
+        LoadCommandIterator {
+            endian,
+            data: Bytes(data),
+            ncmds,
+        }
+    }
 
     /// Return the next load command.
     pub fn next(&mut self) -> Result<Option<LoadCommandData<'data, E>>> {
@@ -93,11 +93,11 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
 
     /// Parse the data as the given type.
     #[inline]
-    pub fn data<T: Pod>(&self) -> Result<&'data T> { unreachable!() 
-
-
-
-}
+    pub fn data<T: Pod>(&self) -> Result<&'data T> {
+        self.data
+            .read_at(0)
+            .read_error("Invalid Mach-O command size")
+    }
 
     /// Raw bytes of this [`macho::LoadCommand`] structure.
     pub fn raw_data(&self) -> &'data [u8] { unreachable!() 
@@ -195,13 +195,13 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
     }
 
     /// Try to parse this command as a [`macho::SymtabCommand`].
-    pub fn symtab(self) -> Result<Option<&'data macho::SymtabCommand<E>>> { unreachable!() 
-
-
-
-
-
-}
+    pub fn symtab(self) -> Result<Option<&'data macho::SymtabCommand<E>>> {
+        if self.cmd == macho::LC_SYMTAB {
+            Some(self.data()).transpose()
+        } else {
+            Ok(None)
+        }
+    }
 
     /// Try to parse this command as a [`macho::DysymtabCommand`].
     pub fn dysymtab(self) -> Result<Option<&'data macho::DysymtabCommand<E>>> { unreachable!() 

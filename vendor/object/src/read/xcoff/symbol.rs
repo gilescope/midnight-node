@@ -90,12 +90,12 @@ where
     ///
     /// This does not return null symbols.
     #[inline]
-    pub fn iter<'table>(&'table self) -> SymbolIterator<'data, 'table, Xcoff, R> { unreachable!() 
-
-
-
-
-}
+    pub fn iter<'table>(&'table self) -> SymbolIterator<'data, 'table, Xcoff, R> {
+        SymbolIterator {
+            symbols: self,
+            index: 0,
+        }
+    }
 
     /// Empty symbol iterator.
     #[inline]
@@ -107,15 +107,15 @@ where
 }
 
     /// Return the symbol entry at the given index and offset.
-    pub fn get<T: Pod>(&self, index: SymbolIndex, offset: usize) -> Result<&'data T> { unreachable!() 
-
-
-
-
-
-
-
-}
+    pub fn get<T: Pod>(&self, index: SymbolIndex, offset: usize) -> Result<&'data T> {
+        let entry = index
+            .0
+            .checked_add(offset)
+            .and_then(|x| self.symbols.get(x))
+            .read_error("Invalid XCOFF symbol index")?;
+        let bytes = bytes_of(entry);
+        Bytes(bytes).read().read_error("Invalid XCOFF symbol data")
+    }
 
     /// Get the symbol at the given index.
     ///
@@ -128,13 +128,13 @@ where
     ///
     /// Returns an error for null symbols and out of bounds indices.
     /// Note that this is unable to check whether the index is an auxiliary symbol.
-    pub fn symbol(&self, index: SymbolIndex) -> Result<&'data Xcoff::Symbol> { unreachable!() 
-
-
-
-
-
-}
+    pub fn symbol(&self, index: SymbolIndex) -> Result<&'data Xcoff::Symbol> {
+        let symbol = self.symbol_unchecked(index)?;
+        if symbol.is_null() {
+            return Err(Error("Invalid XCOFF symbol index"));
+        }
+        Ok(symbol)
+    }
 
     /// Return a file auxiliary symbol.
     pub fn aux_file(&self, index: SymbolIndex, offset: usize) -> Result<&'data Xcoff::FileAux> {
@@ -282,15 +282,15 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> Iterator
 {
     type Item = XcoffSymbol<'data, 'file, Xcoff, R>;
 
-    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
-
-
-
-
-
-
-
-}
+    fn next(&mut self) -> Option<Self::Item> {
+        let (index, symbol) = self.symbols.next()?;
+        Some(XcoffSymbol {
+            file: self.file,
+            symbols: self.symbols.symbols,
+            index,
+            symbol,
+        })
+    }
 }
 
 /// A symbol in an [`XcoffFile32`](super::XcoffFile32).
@@ -595,25 +595,25 @@ pub trait Symbol: Debug + Pod {
 impl Symbol for xcoff::Symbol64 {
     type Word = u64;
 
-    fn n_value(&self) -> Self::Word { unreachable!() 
+    fn n_value(&self) -> Self::Word {
+        self.n_value.get(BE)
+    }
 
-}
-
-    fn n_scnum(&self) -> i16 { unreachable!() 
-
-}
+    fn n_scnum(&self) -> i16 {
+        self.n_scnum.get(BE)
+    }
 
     fn n_type(&self) -> u16 { unreachable!() 
 
 }
 
-    fn n_sclass(&self) -> u8 { unreachable!() 
+    fn n_sclass(&self) -> u8 {
+        self.n_sclass
+    }
 
-}
-
-    fn n_numaux(&self) -> u8 { unreachable!() 
-
-}
+    fn n_numaux(&self) -> u8 {
+        self.n_numaux
+    }
 
     fn name_offset(&self) -> Option<u32> { unreachable!() 
 
@@ -633,25 +633,25 @@ impl Symbol for xcoff::Symbol64 {
 impl Symbol for xcoff::Symbol32 {
     type Word = u32;
 
-    fn n_value(&self) -> Self::Word { unreachable!() 
+    fn n_value(&self) -> Self::Word {
+        self.n_value.get(BE)
+    }
 
-}
-
-    fn n_scnum(&self) -> i16 { unreachable!() 
-
-}
+    fn n_scnum(&self) -> i16 {
+        self.n_scnum.get(BE)
+    }
 
     fn n_type(&self) -> u16 { unreachable!() 
 
 }
 
-    fn n_sclass(&self) -> u8 { unreachable!() 
+    fn n_sclass(&self) -> u8 {
+        self.n_sclass
+    }
 
-}
-
-    fn n_numaux(&self) -> u8 { unreachable!() 
-
-}
+    fn n_numaux(&self) -> u8 {
+        self.n_numaux
+    }
 
     fn name_offset(&self) -> Option<u32> {
         if self.n_name[0] == 0 {
@@ -720,31 +720,31 @@ pub trait FileAux: Debug + Pod {
 }
 
 impl FileAux for xcoff::FileAux64 {
-    fn x_fname(&self) -> &[u8; 8] { unreachable!() 
-
-}
+    fn x_fname(&self) -> &[u8; 8] {
+        &self.x_fname
+    }
 
     fn x_ftype(&self) -> u8 { unreachable!() 
 
 }
 
-    fn x_auxtype(&self) -> Option<u8> { unreachable!() 
-
-}
+    fn x_auxtype(&self) -> Option<u8> {
+        Some(self.x_auxtype)
+    }
 }
 
 impl FileAux for xcoff::FileAux32 {
-    fn x_fname(&self) -> &[u8; 8] { unreachable!() 
-
-}
+    fn x_fname(&self) -> &[u8; 8] {
+        &self.x_fname
+    }
 
     fn x_ftype(&self) -> u8 { unreachable!() 
 
 }
 
-    fn x_auxtype(&self) -> Option<u8> { unreachable!() 
-
-}
+    fn x_auxtype(&self) -> Option<u8> {
+        None
+    }
 }
 
 /// A trait for generic access to [`xcoff::CsectAux32`] and [`xcoff::CsectAux64`].
@@ -780,13 +780,13 @@ impl CsectAux for xcoff::CsectAux64 {
 
 }
 
-    fn x_smtyp(&self) -> u8 { unreachable!() 
+    fn x_smtyp(&self) -> u8 {
+        self.x_smtyp
+    }
 
-}
-
-    fn x_smclas(&self) -> u8 { unreachable!() 
-
-}
+    fn x_smclas(&self) -> u8 {
+        self.x_smclas
+    }
 
     fn x_stab(&self) -> Option<u32> { unreachable!() 
 
@@ -796,15 +796,15 @@ impl CsectAux for xcoff::CsectAux64 {
 
 }
 
-    fn x_auxtype(&self) -> Option<u8> { unreachable!() 
-
-}
+    fn x_auxtype(&self) -> Option<u8> {
+        Some(self.x_auxtype)
+    }
 }
 
 impl CsectAux for xcoff::CsectAux32 {
-    fn x_scnlen(&self) -> u64 { unreachable!() 
-
-}
+    fn x_scnlen(&self) -> u64 {
+        self.x_scnlen.get(BE) as u64
+    }
 
     fn x_parmhash(&self) -> u32 { unreachable!() 
 
@@ -814,13 +814,13 @@ impl CsectAux for xcoff::CsectAux32 {
 
 }
 
-    fn x_smtyp(&self) -> u8 { unreachable!() 
+    fn x_smtyp(&self) -> u8 {
+        self.x_smtyp
+    }
 
-}
-
-    fn x_smclas(&self) -> u8 { unreachable!() 
-
-}
+    fn x_smclas(&self) -> u8 {
+        self.x_smclas
+    }
 
     fn x_stab(&self) -> Option<u32> { unreachable!() 
 
@@ -830,7 +830,7 @@ impl CsectAux for xcoff::CsectAux32 {
 
 }
 
-    fn x_auxtype(&self) -> Option<u8> { unreachable!() 
-
-}
+    fn x_auxtype(&self) -> Option<u8> {
+        None
+    }
 }

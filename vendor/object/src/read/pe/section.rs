@@ -175,13 +175,13 @@ where
 {
     type Item = PeSection<'data, 'file, Pe, R>;
 
-    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
-
-
-
-
-
-}
+    fn next(&mut self) -> Option<Self::Item> {
+        self.iter.next().map(|(index, section)| PeSection {
+            file: self.file,
+            index: SectionIndex(index + 1),
+            section,
+        })
+    }
 }
 
 /// A section in a [`PeFile32`](super::PeFile32).
@@ -265,9 +265,9 @@ where
 
 }
 
-    fn data(&self) -> Result<&'data [u8]> { unreachable!() 
-
-}
+    fn data(&self) -> Result<&'data [u8]> {
+        self.section.pe_data(self.file.data)
+    }
 
     fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
 
@@ -289,17 +289,17 @@ where
 }
 
     #[inline]
-    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
-
-}
+    fn name_bytes(&self) -> Result<&'data [u8]> {
+        self.section.name(self.file.common.symbols.strings())
+    }
 
     #[inline]
-    fn name(&self) -> Result<&'data str> { unreachable!() 
-
-
-
-
-}
+    fn name(&self) -> Result<&'data str> {
+        let name = self.name_bytes()?;
+        str::from_utf8(name)
+            .ok()
+            .read_error("Non UTF-8 PE section name")
+    }
 
     #[inline]
     fn segment_name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
@@ -312,9 +312,9 @@ where
 }
 
     #[inline]
-    fn kind(&self) -> SectionKind { unreachable!() 
-
-}
+    fn kind(&self) -> SectionKind {
+        self.section.kind()
+    }
 
     fn relocations(&self) -> PeRelocationIterator<'data, 'file, R> { unreachable!() 
 
@@ -374,12 +374,12 @@ impl pe::ImageSectionHeader {
     /// Return the offset and size of the section in a PE file.
     ///
     /// The size of the range will be the minimum of the file size and virtual size.
-    pub fn pe_file_range(&self) -> (u32, u32) { unreachable!() 
-
-
-
-
-}
+    pub fn pe_file_range(&self) -> (u32, u32) {
+        // Pointer and size will be zero for uninitialized data; we don't need to validate this.
+        let offset = self.pointer_to_raw_data.get(LE);
+        let size = cmp::min(self.virtual_size.get(LE), self.size_of_raw_data.get(LE));
+        (offset, size)
+    }
 
     /// Return the file offset of the given virtual address, and the remaining size up
     /// to the end of the section.
@@ -405,11 +405,11 @@ impl pe::ImageSectionHeader {
     /// Return the section data in a PE file.
     ///
     /// The length of the data will be the minimum of the file size and virtual size.
-    pub fn pe_data<'data, R: ReadRef<'data>>(&self, data: R) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-}
+    pub fn pe_data<'data, R: ReadRef<'data>>(&self, data: R) -> Result<&'data [u8]> {
+        let (offset, size) = self.pe_file_range();
+        data.read_bytes_at(offset.into(), size.into())
+            .read_error("Invalid PE section offset or size")
+    }
 
     /// Return the data starting at the given virtual address, up to the end of the
     /// section.

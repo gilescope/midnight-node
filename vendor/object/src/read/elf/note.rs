@@ -119,9 +119,9 @@ impl<'data, Elf: FileHeader> Note<'data, Elf> {
     /// Return the `n_type` field of the `NoteHeader`.
     ///
     /// The meaning of this field is determined by `name`.
-    pub fn n_type(&self, endian: Elf::Endian) -> u32 { unreachable!() 
-
-}
+    pub fn n_type(&self, endian: Elf::Endian) -> u32 {
+        self.header.n_type(endian)
+    }
 
     /// Return the `n_namesz` field of the `NoteHeader`.
     pub fn n_namesz(&self, endian: Elf::Endian) -> u32 { unreachable!() 
@@ -157,9 +157,9 @@ impl<'data, Elf: FileHeader> Note<'data, Elf> {
     ///
     /// The length of this field is given by `n_descsz`. The meaning
     /// of this field is determined by `name` and `n_type`.
-    pub fn desc(&self) -> &'data [u8] { unreachable!() 
-
-}
+    pub fn desc(&self) -> &'data [u8] {
+        self.desc
+    }
 
     /// Return an iterator for properties if this note's type is [`elf::NT_GNU_PROPERTY_TYPE_0`].
     pub fn gnu_properties(
@@ -194,19 +194,19 @@ impl<Endian: endian::Endian> NoteHeader for elf::NoteHeader32<Endian> {
     type Endian = Endian;
 
     #[inline]
-    fn n_namesz(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
-
-    #[inline]
-    fn n_descsz(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
+    fn n_namesz(&self, endian: Self::Endian) -> u32 {
+        self.n_namesz.get(endian)
+    }
 
     #[inline]
-    fn n_type(&self, endian: Self::Endian) -> u32 { unreachable!() 
+    fn n_descsz(&self, endian: Self::Endian) -> u32 {
+        self.n_descsz.get(endian)
+    }
 
-}
+    #[inline]
+    fn n_type(&self, endian: Self::Endian) -> u32 {
+        self.n_type.get(endian)
+    }
 }
 
 impl<Endian: endian::Endian> NoteHeader for elf::NoteHeader64<Endian> {

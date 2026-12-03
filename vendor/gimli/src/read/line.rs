@@ -96,19 +96,19 @@ impl<T> DebugLine<T> {
 }
 
 impl<R> Section<R> for DebugLine<R> {
-    fn id() -> SectionId { unreachable!() 
+    fn id() -> SectionId {
+        SectionId::DebugLine
+    }
 
-}
-
-    fn reader(&self) -> &R { unreachable!() 
-
-}
+    fn reader(&self) -> &R {
+        &self.debug_line_section
+    }
 }
 
 impl<R> From<R> for DebugLine<R> {
-    fn from(debug_line_section: R) -> Self { unreachable!() 
-
-}
+    fn from(debug_line_section: R) -> Self {
+        DebugLine { debug_line_section }
+    }
 }
 
 /// Deprecated. `LineNumberProgram` has been renamed to `LineProgram`.
@@ -134,12 +134,12 @@ where
     R: Reader<Offset = Offset>,
     Offset: ReaderOffset,
 {
-    fn header(&self) -> &LineProgramHeader<R, Offset> { unreachable!() 
-
-}
-    fn add_file(&mut self, file: FileEntry<R, Offset>) { unreachable!() 
-
-}
+    fn header(&self) -> &LineProgramHeader<R, Offset> {
+        &self.header
+    }
+    fn add_file(&mut self, file: FileEntry<R, Offset>) {
+        self.header.file_names.push(file);
+    }
 }
 
 impl<'program, R, Offset> LineProgram<R, Offset> for &'program CompleteLineProgram<R, Offset>
@@ -216,9 +216,9 @@ where
     /// Get a reference to the header for this state machine's line number
     /// program.
     #[inline]
-    pub fn header(&self) -> &LineProgramHeader<R, Offset> { unreachable!() 
-
-}
+    pub fn header(&self) -> &LineProgramHeader<R, Offset> {
+        self.program.header()
+    }
 
     /// Parse and execute the next instructions in the line number program until
     /// another row in the line number matrix is computed.
@@ -695,9 +695,9 @@ impl LineRow {
     /// terminates a sequence of lines; therefore other information in the same
     /// row is not meaningful."
     #[inline]
-    pub fn end_sequence(&self) -> bool { unreachable!() 
-
-}
+    pub fn end_sequence(&self) -> bool {
+        self.end_sequence
+    }
 
     /// "A boolean indicating that the current address is one (of possibly many)
     /// where execution should be suspended for an entry breakpoint of a
@@ -1068,9 +1068,9 @@ where
 }
 
     /// Get the version of this header's line program.
-    pub fn version(&self) -> u16 { unreachable!() 
-
-}
+    pub fn version(&self) -> u16 {
+        self.encoding.version
+    }
 
     /// Get the length of the encoded line number program header, not including
     /// the length of the encoded length itself.
@@ -1079,9 +1079,9 @@ where
 }
 
     /// Get the size in bytes of a target machine address.
-    pub fn address_size(&self) -> u8 { unreachable!() 
-
-}
+    pub fn address_size(&self) -> u8 {
+        self.encoding.address_size
+    }
 
     /// Whether this line program is encoded in 64- or 32-bit DWARF.
     pub fn format(&self) -> Format { unreachable!() 
@@ -1128,9 +1128,9 @@ where
 
     /// An array of `u8` that specifies the number of LEB128 operands for
     /// each of the standard opcodes.
-    pub fn standard_opcode_lengths(&self) -> &R { unreachable!() 
-
-}
+    pub fn standard_opcode_lengths(&self) -> &R {
+        &self.standard_opcode_lengths
+    }
 
     /// Get the format of a directory entry.
     pub fn directory_entry_format(&self) -> &[FileEntryFormat] { unreachable!() 
@@ -1422,15 +1422,15 @@ where
     Offset: ReaderOffset,
 {
     /// Retrieve the `LineProgramHeader` for this program.
-    pub fn header(&self) -> &LineProgramHeader<R, Offset> { unreachable!() 
-
-}
+    pub fn header(&self) -> &LineProgramHeader<R, Offset> {
+        &self.header
+    }
 
     /// Construct a new `LineRows` for executing this program to iterate
     /// over rows in the line information matrix.
-    pub fn rows(self) -> OneShotLineRows<R, Offset> { unreachable!() 
-
-}
+    pub fn rows(self) -> OneShotLineRows<R, Offset> {
+        OneShotLineRows::new(self)
+    }
 
     /// Execute the line number program, completing the `IncompleteLineProgram`
     /// into a `CompleteLineProgram` and producing an array of sequences within
@@ -1591,9 +1591,9 @@ where
     /// > name, the file is located relative to either the compilation directory
     /// > (as specified by the DW_AT_comp_dir attribute given in the compilation
     /// > unit) or one of the directories in the include_directories section.
-    pub fn path_name(&self) -> AttributeValue<R, Offset> { unreachable!() 
-
-}
+    pub fn path_name(&self) -> AttributeValue<R, Offset> {
+        self.path_name.clone()
+    }
 
     /// > An unsigned LEB128 number representing the directory index of the
     /// > directory in which the file was found.

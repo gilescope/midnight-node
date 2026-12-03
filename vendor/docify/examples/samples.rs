@@ -189,9 +189,9 @@ const MY_CONST: &str = "hello world";
 #[docify::export]
 pub mod outer_mod {
 
-    pub fn hello() { unreachable!() 
-
-}
+    pub fn hello() {
+        println!("hello");
+    }
 
     #[docify::export]
     pub fn outer_foo() {

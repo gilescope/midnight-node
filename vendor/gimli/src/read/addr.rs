@@ -62,9 +62,9 @@ impl<T> DebugAddr<T> {
 }
 
 impl<R> Section<R> for DebugAddr<R> {
-    fn id() -> SectionId { unreachable!() 
-
-}
+    fn id() -> SectionId {
+        SectionId::DebugAddr
+    }
 
     fn reader(&self) -> &R { unreachable!() 
 
@@ -72,9 +72,9 @@ impl<R> Section<R> for DebugAddr<R> {
 }
 
 impl<R> From<R> for DebugAddr<R> {
-    fn from(section: R) -> Self { unreachable!() 
-
-}
+    fn from(section: R) -> Self {
+        DebugAddr { section }
+    }
 }
 
 /// An iterator over the headers of a `.debug_addr` section.

@@ -53,19 +53,19 @@ impl<T> DebugLoc<T> {
 }
 
 impl<R> Section<R> for DebugLoc<R> {
-    fn id() -> SectionId { unreachable!() 
+    fn id() -> SectionId {
+        SectionId::DebugLoc
+    }
 
-}
-
-    fn reader(&self) -> &R { unreachable!() 
-
-}
+    fn reader(&self) -> &R {
+        &self.section
+    }
 }
 
 impl<R> From<R> for DebugLoc<R> {
-    fn from(section: R) -> Self { unreachable!() 
-
-}
+    fn from(section: R) -> Self {
+        DebugLoc { section }
+    }
 }
 
 /// The `DebugLocLists` struct represents the DWARF data
@@ -113,19 +113,19 @@ impl<T> DebugLocLists<T> {
 }
 
 impl<R> Section<R> for DebugLocLists<R> {
-    fn id() -> SectionId { unreachable!() 
+    fn id() -> SectionId {
+        SectionId::DebugLocLists
+    }
 
-}
-
-    fn reader(&self) -> &R { unreachable!() 
-
-}
+    fn reader(&self) -> &R {
+        &self.section
+    }
 }
 
 impl<R> From<R> for DebugLocLists<R> {
-    fn from(section: R) -> Self { unreachable!() 
-
-}
+    fn from(section: R) -> Self {
+        DebugLocLists { section }
+    }
 }
 
 pub(crate) type LocListsHeader = ListsHeader;
@@ -161,12 +161,12 @@ pub struct LocationLists<R> {
 impl<R> LocationLists<R> {
     /// Construct a new `LocationLists` instance from the data in the `.debug_loc` and
     /// `.debug_loclists` sections.
-    pub fn new(debug_loc: DebugLoc<R>, debug_loclists: DebugLocLists<R>) -> LocationLists<R> { unreachable!() 
-
-
-
-
-}
+    pub fn new(debug_loc: DebugLoc<R>, debug_loclists: DebugLocLists<R>) -> LocationLists<R> {
+        LocationLists {
+            debug_loc,
+            debug_loclists,
+        }
+    }
 }
 
 impl<T> LocationLists<T> {

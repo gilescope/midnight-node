@@ -12,8 +12,8 @@ pub fn start(this: &Span) -> Span { unreachable!()
 
 }
 
-pub fn end(this: &Span) -> Span { unreachable!() 
-
+pub fn end(this: &Span) -> Span {
+    this.end()
 }
 
 pub fn line(this: &Span) -> usize {

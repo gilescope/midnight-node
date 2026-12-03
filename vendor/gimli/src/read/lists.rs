@@ -32,10 +32,10 @@ impl ListsHeader {
 
     /// Return the serialized size of the table header.
     #[inline]
-    pub(crate) fn size_for_encoding(encoding: Encoding) -> u8 { unreachable!() 
-
-
-}
+    pub(crate) fn size_for_encoding(encoding: Encoding) -> u8 {
+        // initial_length + version + address_size + segment_selector_size + offset_entry_count
+        encoding.format.initial_length_size() + 2 + 1 + 1 + 4
+    }
 }
 
 // TODO: add an iterator over headers in the appropriate sections section

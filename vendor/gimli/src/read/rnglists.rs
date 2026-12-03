@@ -53,9 +53,9 @@ impl<T> DebugRanges<T> {
 }
 
 impl<R> Section<R> for DebugRanges<R> {
-    fn id() -> SectionId { unreachable!() 
-
-}
+    fn id() -> SectionId {
+        SectionId::DebugRanges
+    }
 
     fn reader(&self) -> &R { unreachable!() 
 
@@ -63,9 +63,9 @@ impl<R> Section<R> for DebugRanges<R> {
 }
 
 impl<R> From<R> for DebugRanges<R> {
-    fn from(section: R) -> Self { unreachable!() 
-
-}
+    fn from(section: R) -> Self {
+        DebugRanges { section }
+    }
 }
 
 /// The `DebugRngLists` struct represents the contents of the
@@ -114,19 +114,19 @@ impl<T> DebugRngLists<T> {
 }
 
 impl<R> Section<R> for DebugRngLists<R> {
-    fn id() -> SectionId { unreachable!() 
+    fn id() -> SectionId {
+        SectionId::DebugRngLists
+    }
 
-}
-
-    fn reader(&self) -> &R { unreachable!() 
-
-}
+    fn reader(&self) -> &R {
+        &self.section
+    }
 }
 
 impl<R> From<R> for DebugRngLists<R> {
-    fn from(section: R) -> Self { unreachable!() 
-
-}
+    fn from(section: R) -> Self {
+        DebugRngLists { section }
+    }
 }
 
 #[allow(unused)]
@@ -141,16 +141,16 @@ where
     pub fn default_for_encoding_and_file(
         encoding: Encoding,
         file_type: DwarfFileType,
-    ) -> DebugRngListsBase<Offset> { unreachable!() 
-
-
-
-
-
-
-
-
-}
+    ) -> DebugRngListsBase<Offset> {
+        if encoding.version >= 5 && file_type == DwarfFileType::Dwo {
+            // In .dwo files, the compiler omits the DW_AT_rnglists_base attribute (because there is
+            // only a single unit in the file) but we must skip past the header, which the attribute
+            // would normally do for us.
+            DebugRngListsBase(Offset::from_u8(RngListsHeader::size_for_encoding(encoding)))
+        } else {
+            DebugRngListsBase(Offset::from_u8(0))
+        }
+    }
 }
 
 /// The DWARF data found in `.debug_ranges` and `.debug_rnglists` sections.
@@ -163,17 +163,17 @@ pub struct RangeLists<R> {
 impl<R> RangeLists<R> {
     /// Construct a new `RangeLists` instance from the data in the `.debug_ranges` and
     /// `.debug_rnglists` sections.
-    pub fn new(debug_ranges: DebugRanges<R>, debug_rnglists: DebugRngLists<R>) -> RangeLists<R> { unreachable!() 
-
-
-
-
-}
+    pub fn new(debug_ranges: DebugRanges<R>, debug_rnglists: DebugRngLists<R>) -> RangeLists<R> {
+        RangeLists {
+            debug_ranges,
+            debug_rnglists,
+        }
+    }
 
     /// Return the `.debug_ranges` section.
-    pub fn debug_ranges(&self) -> &DebugRanges<R> { unreachable!() 
-
-}
+    pub fn debug_ranges(&self) -> &DebugRanges<R> {
+        &self.debug_ranges
+    }
 
     /// Replace the `.debug_ranges` section.
     ///
@@ -223,14 +223,14 @@ impl<R: Reader> RangeLists<R> {
         base_address: u64,
         debug_addr: &DebugAddr<R>,
         debug_addr_base: DebugAddrBase<R::Offset>,
-    ) -> Result<RngListIter<R>> { unreachable!() 
-
-
-
-
-
-
-}
+    ) -> Result<RngListIter<R>> {
+        Ok(RngListIter::new(
+            self.raw_ranges(offset, unit_encoding)?,
+            base_address,
+            debug_addr.clone(),
+            debug_addr_base,
+        ))
+    }
 
     /// Iterate over the `RawRngListEntry`ies starting at the given offset.
     ///
@@ -425,13 +425,13 @@ impl<T: ReaderOffset> RawRngListEntry<T> {
 
 impl<R: Reader> RawRngListIter<R> {
     /// Construct a `RawRngListIter`.
-    fn new(input: R, encoding: Encoding, format: RangeListsFormat) -> RawRngListIter<R> { unreachable!() 
-
-
-
-
-
-}
+    fn new(input: R, encoding: Encoding, format: RangeListsFormat) -> RawRngListIter<R> {
+        RawRngListIter {
+            input,
+            encoding,
+            format,
+        }
+    }
 
     /// Advance the iterator to the next range.
     pub fn next(&mut self) -> Result<Option<RawRngListEntry<R::Offset>>> {
@@ -484,14 +484,14 @@ impl<R: Reader> RngListIter<R> {
         base_address: u64,
         debug_addr: DebugAddr<R>,
         debug_addr_base: DebugAddrBase<R::Offset>,
-    ) -> RngListIter<R> { unreachable!() 
-
-
-
-
-
-
-}
+    ) -> RngListIter<R> {
+        RngListIter {
+            raw,
+            base_address,
+            debug_addr,
+            debug_addr_base,
+        }
+    }
 
     #[inline]
     fn get_address(&self, index: DebugAddrIndex<R::Offset>) -> Result<u64> {
@@ -642,10 +642,10 @@ pub struct Range {
 impl Range {
     /// Add a base address to this range.
     #[inline]
-    pub(crate) fn add_base_address(&mut self, base_address: u64, address_size: u8) { unreachable!() 
-
-
-}
+    pub(crate) fn add_base_address(&mut self, base_address: u64, address_size: u8) {
+        self.begin = base_address.wrapping_add_sized(self.begin, address_size);
+        self.end = base_address.wrapping_add_sized(self.end, address_size);
+    }
 }
 
 #[cfg(test)]
