@@ -124,23 +124,23 @@ pub trait Endian: Debug + Default + Clone + Copy + PartialEq + Eq + 'static {
 
     /// Converts an unaligned signed 16 bit integer to native endian.
     #[inline]
-    fn read_i16_bytes(self, n: [u8; 2]) -> i16 {
-        if self.is_big_endian() {
-            i16::from_be_bytes(n)
-        } else {
-            i16::from_le_bytes(n)
-        }
-    }
+    fn read_i16_bytes(self, n: [u8; 2]) -> i16 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unaligned signed 32 bit integer to native endian.
     #[inline]
-    fn read_i32_bytes(self, n: [u8; 4]) -> i32 {
-        if self.is_big_endian() {
-            i32::from_be_bytes(n)
-        } else {
-            i32::from_le_bytes(n)
-        }
-    }
+    fn read_i32_bytes(self, n: [u8; 4]) -> i32 { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts an unaligned signed 64 bit integer to native endian.
     #[inline]
@@ -325,13 +325,13 @@ impl Default for LittleEndian {
 
 impl Endian for LittleEndian {
     #[inline]
-    fn from_big_endian(big_endian: bool) -> Option<Self> {
-        if big_endian {
-            None
-        } else {
-            Some(LittleEndian)
-        }
-    }
+    fn from_big_endian(big_endian: bool) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn is_big_endian(self) -> bool {
@@ -361,9 +361,9 @@ impl Endian for BigEndian {
 }
 
     #[inline]
-    fn is_big_endian(self) -> bool {
-        true
-    }
+    fn is_big_endian(self) -> bool { unreachable!() 
+
+}
 }
 
 /// The native endianness for the target platform.
@@ -712,9 +712,9 @@ impl<E: Endian> I16Bytes<E> {
 }
 
     /// Return the value as a native endian value.
-    pub fn get(self, e: E) -> i16 {
-        e.read_i16_bytes(self.0)
-    }
+    pub fn get(self, e: E) -> i16 { unreachable!() 
+
+}
 
     /// Set the value given a native endian value.
     pub fn set(&mut self, e: E, n: i16) { unreachable!() 
@@ -739,9 +739,9 @@ impl<E: Endian> I32Bytes<E> {
 }
 
     /// Return the value as a native endian value.
-    pub fn get(self, e: E) -> i32 {
-        e.read_i32_bytes(self.0)
-    }
+    pub fn get(self, e: E) -> i32 { unreachable!() 
+
+}
 
     /// Set the value given a native endian value.
     pub fn set(&mut self, e: E, n: i32) { unreachable!() 

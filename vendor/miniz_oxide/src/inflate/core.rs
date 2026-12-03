@@ -280,9 +280,9 @@ pub struct DecompressorOxide {
 
 impl DecompressorOxide {
     /// Create a new tinfl_decompressor with all fields set to 0.
-    pub fn new() -> DecompressorOxide {
-        DecompressorOxide::default()
-    }
+    pub fn new() -> DecompressorOxide { unreachable!() 
+
+}
 
     /// Set the current state to `Start`.
     #[inline]
@@ -468,9 +468,9 @@ impl State {
     }
 
     #[inline]
-    fn begin(&mut self, new_state: State) {
-        *self = new_state;
-    }
+    fn begin(&mut self, new_state: State) { unreachable!() 
+
+}
 }
 
 use self::State::*;
@@ -524,13 +524,13 @@ const BASE_EXTRA_MASK: usize = 32 - 1;
 /// # Panics
 /// Panics if there are less than two bytes left.
 #[inline]
-fn read_u16_le(iter: &mut InputWrapper) -> u16 {
-    let ret = {
-        let two_bytes = iter.as_slice()[..2].try_into().unwrap_or_default();
-        u16::from_le_bytes(two_bytes)
-    };
-    iter.advance(2);
-    ret
+fn read_u16_le(iter: &mut InputWrapper) -> u16 { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Ensure that there is data in the bit buffer.
@@ -715,11 +715,11 @@ where
 fn read_byte<F>(in_iter: &mut InputWrapper, flags: u32, f: F) -> Action
 where
     F: FnOnce(u8) -> Action,
-{
-    match in_iter.read_byte() {
-        None => end_of_input(flags),
-        Some(byte) => f(byte),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 // TODO: `l: &mut LocalVars` may be slow similar to decompress_fast (even with inline(always))

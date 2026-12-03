@@ -54,11 +54,11 @@ impl<R: Reader> DebugAbbrev<R> {
     pub fn abbreviations(
         &self,
         debug_abbrev_offset: DebugAbbrevOffset<R::Offset>,
-    ) -> Result<Abbreviations> {
-        let input = &mut self.debug_abbrev_section.clone();
-        input.skip(debug_abbrev_offset.0)?;
-        Abbreviations::parse(input)
-    }
+    ) -> Result<Abbreviations> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> DebugAbbrev<T> {
@@ -76,21 +76,21 @@ impl<T> DebugAbbrev<T> {
 }
 
 impl<R> Section<R> for DebugAbbrev<R> {
-    fn id() -> SectionId {
-        SectionId::DebugAbbrev
-    }
+    fn id() -> SectionId { unreachable!() 
 
-    fn reader(&self) -> &R {
-        &self.debug_abbrev_section
-    }
+}
+
+    fn reader(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> From<R> for DebugAbbrev<R> {
-    fn from(debug_abbrev_section: R) -> Self {
-        DebugAbbrev {
-            debug_abbrev_section,
-        }
-    }
+    fn from(debug_abbrev_section: R) -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// The strategy to use for caching abbreviations.
@@ -115,9 +115,9 @@ pub struct AbbreviationsCache {
 
 impl AbbreviationsCache {
     /// Create an empty abbreviations cache.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Parse abbreviations and store them in the cache.
     ///
@@ -321,9 +321,9 @@ impl Abbreviation {
 
     /// Return true if this abbreviation's type has children, false otherwise.
     #[inline]
-    pub fn has_children(&self) -> bool {
-        self.has_children == constants::DW_CHILDREN_yes
-    }
+    pub fn has_children(&self) -> bool { unreachable!() 
+
+}
 
     /// Get this abbreviation's attributes.
     #[inline]
@@ -490,17 +490,17 @@ impl AttributeSpecification {
         name: constants::DwAt,
         form: constants::DwForm,
         implicit_const_value: Option<i64>,
-    ) -> AttributeSpecification {
-        debug_assert!(
-            (form == constants::DW_FORM_implicit_const && implicit_const_value.is_some())
-                || (form != constants::DW_FORM_implicit_const && implicit_const_value.is_none())
-        );
-        AttributeSpecification {
-            name,
-            form,
-            implicit_const_value: implicit_const_value.unwrap_or(0),
-        }
-    }
+    ) -> AttributeSpecification { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the attribute's name.
     #[inline]

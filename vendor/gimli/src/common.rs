@@ -221,9 +221,9 @@ pub enum UnitSectionOffset<T = usize> {
 }
 
 impl<T> From<DebugInfoOffset<T>> for UnitSectionOffset<T> {
-    fn from(offset: DebugInfoOffset<T>) -> Self {
-        UnitSectionOffset::DebugInfoOffset(offset)
-    }
+    fn from(offset: DebugInfoOffset<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<DebugTypesOffset<T>> for UnitSectionOffset<T> {
@@ -303,54 +303,54 @@ pub enum SectionId {
 
 impl SectionId {
     /// Returns the ELF section name for this kind.
-    pub fn name(self) -> &'static str {
-        match self {
-            SectionId::DebugAbbrev => ".debug_abbrev",
-            SectionId::DebugAddr => ".debug_addr",
-            SectionId::DebugAranges => ".debug_aranges",
-            SectionId::DebugCuIndex => ".debug_cu_index",
-            SectionId::DebugFrame => ".debug_frame",
-            SectionId::EhFrame => ".eh_frame",
-            SectionId::EhFrameHdr => ".eh_frame_hdr",
-            SectionId::DebugInfo => ".debug_info",
-            SectionId::DebugLine => ".debug_line",
-            SectionId::DebugLineStr => ".debug_line_str",
-            SectionId::DebugLoc => ".debug_loc",
-            SectionId::DebugLocLists => ".debug_loclists",
-            SectionId::DebugMacinfo => ".debug_macinfo",
-            SectionId::DebugMacro => ".debug_macro",
-            SectionId::DebugPubNames => ".debug_pubnames",
-            SectionId::DebugPubTypes => ".debug_pubtypes",
-            SectionId::DebugRanges => ".debug_ranges",
-            SectionId::DebugRngLists => ".debug_rnglists",
-            SectionId::DebugStr => ".debug_str",
-            SectionId::DebugStrOffsets => ".debug_str_offsets",
-            SectionId::DebugTuIndex => ".debug_tu_index",
-            SectionId::DebugTypes => ".debug_types",
-        }
-    }
+    pub fn name(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the ELF section name for this kind, when found in a .dwo or .dwp file.
-    pub fn dwo_name(self) -> Option<&'static str> {
-        Some(match self {
-            SectionId::DebugAbbrev => ".debug_abbrev.dwo",
-            SectionId::DebugCuIndex => ".debug_cu_index",
-            SectionId::DebugInfo => ".debug_info.dwo",
-            SectionId::DebugLine => ".debug_line.dwo",
-            // The debug_loc section can be present in the dwo when using the
-            // GNU split-dwarf extension to DWARF4.
-            SectionId::DebugLoc => ".debug_loc.dwo",
-            SectionId::DebugLocLists => ".debug_loclists.dwo",
-            SectionId::DebugMacinfo => ".debug_macinfo.dwo",
-            SectionId::DebugMacro => ".debug_macro.dwo",
-            SectionId::DebugRngLists => ".debug_rnglists.dwo",
-            SectionId::DebugStr => ".debug_str.dwo",
-            SectionId::DebugStrOffsets => ".debug_str_offsets.dwo",
-            SectionId::DebugTuIndex => ".debug_tu_index",
-            SectionId::DebugTypes => ".debug_types.dwo",
-            _ => return None,
-        })
-    }
+    pub fn dwo_name(self) -> Option<&'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the XCOFF section name for this kind.
     pub fn xcoff_name(self) -> Option<&'static str> { unreachable!() 

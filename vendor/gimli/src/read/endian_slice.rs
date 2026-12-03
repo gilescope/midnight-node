@@ -29,9 +29,9 @@ where
 {
     /// Construct a new `EndianSlice` with the given slice and endianity.
     #[inline]
-    pub fn new(slice: &'input [u8], endian: Endian) -> EndianSlice<'input, Endian> {
-        EndianSlice { slice, endian }
-    }
+    pub fn new(slice: &'input [u8], endian: Endian) -> EndianSlice<'input, Endian> { unreachable!() 
+
+}
 
     /// Return a reference to the raw slice.
     #[inline]
@@ -43,9 +43,9 @@ where
 
     /// Return a reference to the raw slice.
     #[inline]
-    pub fn slice(&self) -> &'input [u8] {
-        self.slice
-    }
+    pub fn slice(&self) -> &'input [u8] { unreachable!() 
+
+}
 
     /// Split the slice in two at the given index, resulting in the tuple where
     /// the first item has range [0, idx), and the second has range [idx,
@@ -224,19 +224,19 @@ where
     type Offset = usize;
 
     #[inline]
-    fn endian(&self) -> Endian {
-        self.endian
-    }
+    fn endian(&self) -> Endian { unreachable!() 
+
+}
 
     #[inline]
-    fn len(&self) -> usize {
-        self.slice.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn is_empty(&self) -> bool {
-        self.slice.is_empty()
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn empty(&mut self) {
@@ -254,9 +254,9 @@ where
     }
 
     #[inline]
-    fn offset_from(&self, base: &Self) -> usize {
-        self.offset_from(*base)
-    }
+    fn offset_from(&self, base: &Self) -> usize { unreachable!() 
+
+}
 
     #[inline]
     fn offset_id(&self) -> ReaderOffsetId {
@@ -276,10 +276,10 @@ where
 }
 
     #[inline]
-    fn find(&self, byte: u8) -> Result<usize> {
-        self.find(byte)
-            .ok_or_else(|| Error::UnexpectedEof(self.offset_id()))
-    }
+    fn find(&self, byte: u8) -> Result<usize> { unreachable!() 
+
+
+}
 
     #[inline]
     fn skip(&mut self, len: usize) -> Result<()> {
@@ -292,10 +292,10 @@ where
     }
 
     #[inline]
-    fn split(&mut self, len: usize) -> Result<Self> {
-        let slice = self.read_slice(len)?;
-        Ok(EndianSlice::new(slice, self.endian))
-    }
+    fn split(&mut self, len: usize) -> Result<Self> { unreachable!() 
+
+
+}
 
     #[cfg(not(feature = "read"))]
     fn cannot_implement() -> super::reader::seal_if_no_alloc::Sealed { unreachable!() 
@@ -324,11 +324,11 @@ where
     }
 
     #[inline]
-    fn read_slice(&mut self, buf: &mut [u8]) -> Result<()> {
-        let slice = self.read_slice(buf.len())?;
-        buf.copy_from_slice(slice);
-        Ok(())
-    }
+    fn read_slice(&mut self, buf: &mut [u8]) -> Result<()> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

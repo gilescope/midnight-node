@@ -507,9 +507,9 @@ impl<T> UnboundedSenderInner<T> {
 }
 
     /// Returns whether this channel is closed without needing a context.
-    fn is_closed(&self) -> bool {
-        !decode_state(self.inner.state.load(SeqCst)).is_open
-    }
+    fn is_closed(&self) -> bool { unreachable!() 
+
+}
 
     /// Closes this channel from the sender side, preventing any new messages.
     fn close_channel(&self) {
@@ -807,9 +807,9 @@ impl<T> UnboundedSender<T> {
     }
 
     /// Returns whether this channel is closed without needing a context.
-    pub fn is_closed(&self) -> bool {
-        self.0.as_ref().map(UnboundedSenderInner::is_closed).unwrap_or(true)
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+}
 
     /// Closes this channel from the sender side, preventing any new messages.
     pub fn close_channel(&self) { unreachable!() 

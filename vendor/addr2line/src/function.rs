@@ -8,9 +8,9 @@ use crate::{Context, DebugFile, Error, LazyResult, RangeAttributes};
 pub(crate) struct LazyFunctions<R: gimli::Reader>(LazyResult<Functions<R>>);
 
 impl<R: gimli::Reader> LazyFunctions<R> {
-    pub(crate) fn new() -> Self {
-        LazyFunctions(LazyResult::new())
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+}
 
     pub(crate) fn borrow(&self, unit: gimli::UnitRef<R>) -> Result<&Functions<R>, Error> {
         self.0

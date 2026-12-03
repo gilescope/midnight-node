@@ -12,9 +12,9 @@ impl<'a, T, S> IntoIterator for &'a IndexSet<T, S> {
     type Item = &'a T;
     type IntoIter = Iter<'a, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T, S> IntoIterator for IndexSet<T, S> {
@@ -35,11 +35,11 @@ pub struct Iter<'a, T> {
 }
 
 impl<'a, T> Iter<'a, T> {
-    pub(super) fn new(entries: &'a [Bucket<T>]) -> Self {
-        Self {
-            iter: entries.iter(),
-        }
-    }
+    pub(super) fn new(entries: &'a [Bucket<T>]) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns a slice of the remaining entries in the iterator.
     pub fn as_slice(&self) -> &'a Slice<T> { unreachable!() 

@@ -51,12 +51,12 @@ impl<'a, K, V> Entry<'a, K, V> {
     pub fn or_insert_with<F>(self, call: F) -> &'a mut V
     where
         F: FnOnce() -> V,
-    {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => entry.insert(call()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Inserts the result of the `call` function with a reference to the entry's key if it is
     /// vacant, and returns a mutable reference to the new value. Otherwise a mutable reference to

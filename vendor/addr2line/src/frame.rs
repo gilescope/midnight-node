@@ -55,13 +55,13 @@ impl<'ctx, R> FrameIter<'ctx, R>
 where
     R: gimli::Reader + 'ctx,
 {
-    pub(crate) fn new_empty() -> Self {
-        FrameIter(FrameIterState::Empty)
-    }
+    pub(crate) fn new_empty() -> Self { unreachable!() 
 
-    pub(crate) fn new_location(location: Location<'ctx>) -> Self {
-        FrameIter(FrameIterState::Location(Some(location)))
-    }
+}
+
+    pub(crate) fn new_location(location: Location<'ctx>) -> Self { unreachable!() 
+
+}
 
     pub(crate) fn new_frames(
         unit: &'ctx ResUnit<R>,
@@ -69,15 +69,15 @@ where
         function: &'ctx Function<R>,
         inlined_functions: maybe_small::Vec<&'ctx InlinedFunction<R>>,
         location: Option<Location<'ctx>>,
-    ) -> Self {
-        FrameIter(FrameIterState::Frames(FrameIterFrames {
-            unit,
-            sections,
-            function,
-            inlined_functions: inlined_functions.into_iter().rev(),
-            next: location,
-        }))
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Advances the iterator and returns the next frame.
     #[allow(clippy::should_implement_trait)]

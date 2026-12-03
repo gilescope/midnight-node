@@ -14,12 +14,12 @@ pub const fn _MM_SHUFFLE(z: u32, y: u32, x: u32, w: u32) -> i32 {
   ((z << 6) | (y << 4) | (x << 2) | w) as i32
 }
 
-pub fn get_imp() -> Adler32Imp {
-  avx512::get_imp()
-    .or_else(neon::get_imp)
-    .or_else(avx2::get_imp)
-    .or_else(ssse3::get_imp)
-    .or_else(sse2::get_imp)
-    .or_else(wasm::get_imp)
-    .unwrap_or(scalar::update)
+pub fn get_imp() -> Adler32Imp { unreachable!() 
+
+
+
+
+
+
+
 }

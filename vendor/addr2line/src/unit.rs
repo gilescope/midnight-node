@@ -27,9 +27,9 @@ pub(crate) struct ResUnit<R: gimli::Reader> {
 type UnitRef<'unit, R> = (DebugFile, gimli::UnitRef<'unit, R>);
 
 impl<R: gimli::Reader> ResUnit<R> {
-    pub(crate) fn unit_ref<'a>(&'a self, sections: &'a gimli::Dwarf<R>) -> gimli::UnitRef<'a, R> {
-        gimli::UnitRef::new(sections, &self.dw_unit)
-    }
+    pub(crate) fn unit_ref<'a>(&'a self, sections: &'a gimli::Dwarf<R>) -> gimli::UnitRef<'a, R> { unreachable!() 
+
+}
 
     /// Returns the DWARF sections and the unit.
     ///
@@ -478,9 +478,9 @@ struct DwoUnit<R: gimli::Reader> {
 }
 
 impl<R: gimli::Reader> DwoUnit<R> {
-    fn unit_ref(&self) -> gimli::UnitRef<'_, R> {
-        gimli::UnitRef::new(&self.sections, &self.dw_unit)
-    }
+    fn unit_ref(&self) -> gimli::UnitRef<'_, R> { unreachable!() 
+
+}
 }
 
 pub(crate) struct SupUnit<R: gimli::Reader> {
@@ -493,11 +493,11 @@ pub(crate) struct SupUnits<R: gimli::Reader> {
 }
 
 impl<R: gimli::Reader> Default for SupUnits<R> {
-    fn default() -> Self {
-        SupUnits {
-            units: Box::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<R: gimli::Reader> SupUnits<R> {

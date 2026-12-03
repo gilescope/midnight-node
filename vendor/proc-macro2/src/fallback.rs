@@ -584,17 +584,17 @@ impl Span {
     }
 
     #[cfg(span_locations)]
-    pub(crate) fn end(&self) -> LineColumn {
-        #[cfg(fuzzing)]
-        return LineColumn { line: 0, column: 0 };
+    pub(crate) fn end(&self) -> LineColumn { unreachable!() 
 
-        #[cfg(not(fuzzing))]
-        SOURCE_MAP.with(|sm| {
-            let sm = sm.borrow();
-            let fi = sm.fileinfo(*self);
-            fi.offset_line_column(self.hi as usize)
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     #[cfg(span_locations)]
     pub(crate) fn file(&self) -> String { unreachable!() 

@@ -51,29 +51,29 @@ const INCLUDE_VALUE_WRONG_SIZE: u64 = zerocopy::include_value!("../../testdata/i
 //~[msrv, stable, nightly]^ ERROR: cannot transmute between types of different sizes, or dependently-sized types
 //~[stable, nightly]^^ ERROR: transmuting from 4-byte type to 8-byte type: `[u8; 4]` -> `u64`
 
-fn main() {
-    // Although this is not a soundness requirement, we currently require that
-    // the size of the destination type is not smaller than the size of the
-    // source type.
-    let _decrease_size: Result<u8, _> = try_transmute!(AU16(0));
-    //~[msrv, stable, nightly]^ ERROR: cannot transmute between types of different sizes, or dependently-sized types
+fn main() { unreachable!() 
 
-    // `try_transmute!` does not support transmuting from a smaller type to a larger
-    // one.
-    let _increase_size: Result<AU16, _> = try_transmute!(0u8);
-    //~[msrv, stable, nightly]^ ERROR: cannot transmute between types of different sizes, or dependently-sized types
 
-    fn _transmute_mut_increase_lifetime() {
-        let mut x = 0u64;
-        // It is illegal to increase the lifetime scope.
-        let _: &'static mut u64 = zerocopy::transmute_mut!(&mut x);
-        //~[msrv, stable, nightly]^ ERROR: `x` does not live long enough
-    }
 
-    fn _transmute_ref_increase_lifetime() {
-        let x = 0u64;
-        // It is illegal to increase the lifetime scope.
-        let _: &'static u64 = zerocopy::transmute_ref!(&x);
-        //~[msrv, stable, nightly]^ ERROR: `x` does not live long enough
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

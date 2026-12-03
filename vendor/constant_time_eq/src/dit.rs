@@ -106,12 +106,12 @@ mod detect {
 ///
 /// Either parameter must not be set to true if the corresponding feature
 /// is not implemented.
-pub unsafe fn set_aarch64_dit_sb_features(_dit: bool, _sb: bool) {
-    // SAFETY: the safety requirements are the same as this function
-    #[cfg(not(all(target_feature = "dit", target_feature = "sb")))]
-    unsafe {
-        detect::set_aarch64_dit_sb_features(_dit, _sb);
-    }
+pub unsafe fn set_aarch64_dit_sb_features(_dit: bool, _sb: bool) { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(not(all(target_feature = "dit", target_feature = "sb")))]
@@ -191,13 +191,13 @@ unsafe fn speculation_barrier() {
 /// This heavier alternative is recommended by Apple when SB is not available, see:
 /// <https://developer.apple.com/documentation/xcode/writing-arm64-code-for-apple-platforms>
 #[inline]
-fn synchronization_barrier() {
-    // SAFETY: these instructions are always available, and have no effects
-    // other than being a data barrier and flushing the pipeline
-    unsafe {
-        // The compiler must not cache values or flags across this instruction.
-        asm!("dsb nsh", "isb sy", options(nostack));
-    }
+fn synchronization_barrier() { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Wraps code with DIT when `FEAT_DIT` and `FEAT_SB` were detected.
@@ -278,21 +278,21 @@ where
 pub(crate) fn with_dit<T, F>(f: F) -> T
 where
     F: FnOnce() -> T,
-{
-    // The use of #[target_feature] disables inlining in some cases.
-    // Repeating the code three times with different #[target_feature]
-    // generates better code.
-    match get_aarch64_dit_sb_features() {
-        Features::DitSb => {
-            // SAFETY: both `FEAT_DIT` and `FEAT_SB` were detected
-            unsafe { with_feat_dit_sb(f) }
-        }
-        Features::DitOnly => {
-            // SAFETY: `FEAT_DIT` was detected
-            unsafe { with_feat_dit(f) }
-        }
-        Features::Neither => f(),
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

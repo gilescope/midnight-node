@@ -141,9 +141,9 @@ impl<R: gimli::Reader> Context<R> {
 
     /// Construct a new `Context` from an existing [`gimli::Dwarf`] object.
     #[inline]
-    pub fn from_dwarf(sections: gimli::Dwarf<R>) -> Result<Context<R>, Error> {
-        Self::from_arc_dwarf(Arc::new(sections))
-    }
+    pub fn from_dwarf(sections: gimli::Dwarf<R>) -> Result<Context<R>, Error> { unreachable!() 
+
+}
 
     /// Construct a new `Context` from an existing [`gimli::Dwarf`] object.
     #[inline]

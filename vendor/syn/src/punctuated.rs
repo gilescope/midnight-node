@@ -1029,12 +1029,12 @@ impl<T, P> Pair<T, P> {
 
     /// Produces this punctuated pair as a tuple of syntax tree node and
     /// optional following punctuation.
-    pub fn into_tuple(self) -> (T, Option<P>) {
-        match self {
-            Pair::Punctuated(t, p) => (t, Some(p)),
-            Pair::End(t) => (t, None),
-        }
-    }
+    pub fn into_tuple(self) -> (T, Option<P>) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "clone-impls")]

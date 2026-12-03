@@ -31,12 +31,12 @@ where
 }
 
 impl<'data, R: ReadRef<'data>, Coff: CoffHeader> Default for SymbolTable<'data, R, Coff> {
-    fn default() -> Self {
-        Self {
-            symbols: &[],
-            strings: StringTable::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
@@ -69,9 +69,9 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
 
     /// Return the string table used for the symbol names.
     #[inline]
-    pub fn strings(&self) -> StringTable<'data, R> {
-        self.strings
-    }
+    pub fn strings(&self) -> StringTable<'data, R> { unreachable!() 
+
+}
 
     /// Return true if the symbol table is empty.
     #[inline]
@@ -129,32 +129,32 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
     /// Return the auxiliary file name for the symbol table entry at the given index.
     ///
     /// Note that the index is of the symbol, not the first auxiliary record.
-    pub fn aux_file_name(&self, index: SymbolIndex, aux_count: u8) -> Result<&'data [u8]> {
-        let entries = index
-            .0
-            .checked_add(1)
-            .and_then(|x| Some(x..x.checked_add(aux_count.into())?))
-            .and_then(|x| self.symbols.get(x))
-            .read_error("Invalid COFF symbol index")?;
-        let bytes = bytes_of_slice(entries);
-        // The name is padded with nulls.
-        Ok(match memchr::memchr(b'\0', bytes) {
-            Some(end) => &bytes[..end],
-            None => bytes,
-        })
-    }
+    pub fn aux_file_name(&self, index: SymbolIndex, aux_count: u8) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the symbol table entry or auxiliary record at the given index and offset.
-    pub fn get<T: Pod>(&self, index: SymbolIndex, offset: usize) -> Result<&'data T> {
-        let bytes = index
-            .0
-            .checked_add(offset)
-            .and_then(|x| self.symbols.get(x))
-            .read_error("Invalid COFF symbol index")?;
-        Bytes(bytes_of(bytes))
-            .read()
-            .read_error("Invalid COFF symbol data")
-    }
+    pub fn get<T: Pod>(&self, index: SymbolIndex, offset: usize) -> Result<&'data T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Construct a map from addresses to a user-defined map entry.
     pub fn map<Entry: SymbolMapEntry, F: Fn(&'data Coff::ImageSymbol) -> Option<Entry>>(
@@ -260,12 +260,12 @@ where
     R: ReadRef<'data>,
     Coff: CoffHeader,
 {
-    pub(crate) fn new(file: &'file CoffCommon<'data, R, Coff>) -> Self {
-        Self {
-            file,
-            index: SymbolIndex(0),
-        }
-    }
+    pub(crate) fn new(file: &'file CoffCommon<'data, R, Coff>) -> Self { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn empty(file: &'file CoffCommon<'data, R, Coff>) -> Self { unreachable!() 
 
@@ -641,12 +641,12 @@ pub trait ImageSymbol: Debug + Pod {
 }
 
 impl ImageSymbol for pe::ImageSymbol {
-    fn raw_name(&self) -> &[u8; 8] {
-        &self.name
-    }
-    fn value(&self) -> u32 {
-        self.value.get(LE)
-    }
+    fn raw_name(&self) -> &[u8; 8] { unreachable!() 
+
+}
+    fn value(&self) -> u32 { unreachable!() 
+
+}
     fn section_number(&self) -> i32 {
         let section_number = self.section_number.get(LE);
         if section_number >= pe::IMAGE_SYM_SECTION_MAX {
@@ -655,36 +655,36 @@ impl ImageSymbol for pe::ImageSymbol {
             section_number as i32
         }
     }
-    fn typ(&self) -> u16 {
-        self.typ.get(LE)
-    }
-    fn storage_class(&self) -> u8 {
-        self.storage_class
-    }
-    fn number_of_aux_symbols(&self) -> u8 {
-        self.number_of_aux_symbols
-    }
+    fn typ(&self) -> u16 { unreachable!() 
+
+}
+    fn storage_class(&self) -> u8 { unreachable!() 
+
+}
+    fn number_of_aux_symbols(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl ImageSymbol for pe::ImageSymbolEx {
-    fn raw_name(&self) -> &[u8; 8] {
-        &self.name
-    }
-    fn value(&self) -> u32 {
-        self.value.get(LE)
-    }
-    fn section_number(&self) -> i32 {
-        self.section_number.get(LE)
-    }
-    fn typ(&self) -> u16 {
-        self.typ.get(LE)
-    }
-    fn storage_class(&self) -> u8 {
-        self.storage_class
-    }
-    fn number_of_aux_symbols(&self) -> u8 {
-        self.number_of_aux_symbols
-    }
+    fn raw_name(&self) -> &[u8; 8] { unreachable!() 
+
+}
+    fn value(&self) -> u32 { unreachable!() 
+
+}
+    fn section_number(&self) -> i32 { unreachable!() 
+
+}
+    fn typ(&self) -> u16 { unreachable!() 
+
+}
+    fn storage_class(&self) -> u8 { unreachable!() 
+
+}
+    fn number_of_aux_symbols(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl pe::ImageAuxSymbolWeak {

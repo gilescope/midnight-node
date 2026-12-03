@@ -36,13 +36,13 @@ where
 {
     type Item = XcoffSection<'data, 'file, Xcoff, R>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|(index, section)| XcoffSection {
-            index: SectionIndex(index + 1),
-            file: self.file,
-            section,
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A section in an [`XcoffFile32`](super::XcoffFile32).
@@ -132,9 +132,9 @@ where
 
 }
 
-    fn data(&self) -> Result<&'data [u8]> {
-        self.bytes()
-    }
+    fn data(&self) -> Result<&'data [u8]> { unreachable!() 
+
+}
 
     fn data_range(&self, address: u64, size: u64) -> Result<Option<&'data [u8]>> { unreachable!() 
 
@@ -153,16 +153,16 @@ where
 
 }
 
-    fn name_bytes(&self) -> read::Result<&'data [u8]> {
-        Ok(self.section.name())
-    }
+    fn name_bytes(&self) -> read::Result<&'data [u8]> { unreachable!() 
 
-    fn name(&self) -> read::Result<&'data str> {
-        let name = self.name_bytes()?;
-        str::from_utf8(name)
-            .ok()
-            .read_error("Non UTF-8 XCOFF section name")
-    }
+}
+
+    fn name(&self) -> read::Result<&'data str> { unreachable!() 
+
+
+
+
+}
 
     fn segment_name_bytes(&self) -> Result<Option<&[u8]>> { unreachable!() 
 
@@ -233,9 +233,9 @@ impl<'data, Xcoff> Default for SectionTable<'data, Xcoff>
 where
     Xcoff: FileHeader,
 {
-    fn default() -> Self {
-        Self { sections: &[] }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'data, Xcoff> SectionTable<'data, Xcoff>
@@ -305,18 +305,18 @@ pub trait SectionHeader: Debug + Pod {
     fn s_flags(&self) -> u32;
 
     /// Return the section name.
-    fn name(&self) -> &[u8] {
-        let sectname = &self.s_name()[..];
-        match memchr::memchr(b'\0', sectname) {
-            Some(end) => &sectname[..end],
-            None => sectname,
-        }
-    }
+    fn name(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the offset and size of the section in the file.
-    fn file_range(&self) -> Option<(u64, u64)> {
-        Some((self.s_scnptr().into(), self.s_size().into()))
-    }
+    fn file_range(&self) -> Option<(u64, u64)> { unreachable!() 
+
+}
 
     /// Return the section data.
     ///
@@ -340,9 +340,9 @@ impl SectionHeader for xcoff::SectionHeader32 {
     type Xcoff = xcoff::FileHeader32;
     type Rel = xcoff::Rel32;
 
-    fn s_name(&self) -> &[u8; 8] {
-        &self.s_name
-    }
+    fn s_name(&self) -> &[u8; 8] { unreachable!() 
+
+}
 
     fn s_paddr(&self) -> Self::Word { unreachable!() 
 
@@ -352,13 +352,13 @@ impl SectionHeader for xcoff::SectionHeader32 {
 
 }
 
-    fn s_size(&self) -> Self::Word {
-        self.s_size.get(BE)
-    }
+    fn s_size(&self) -> Self::Word { unreachable!() 
 
-    fn s_scnptr(&self) -> Self::Word {
-        self.s_scnptr.get(BE)
-    }
+}
+
+    fn s_scnptr(&self) -> Self::Word { unreachable!() 
+
+}
 
     fn s_relptr(&self) -> Self::Word { unreachable!() 
 
@@ -376,9 +376,9 @@ impl SectionHeader for xcoff::SectionHeader32 {
 
 }
 
-    fn s_flags(&self) -> u32 {
-        self.s_flags.get(BE)
-    }
+    fn s_flags(&self) -> u32 { unreachable!() 
+
+}
 
     /// Read the relocations in a XCOFF32 file.
     ///
@@ -402,9 +402,9 @@ impl SectionHeader for xcoff::SectionHeader64 {
     type Xcoff = xcoff::FileHeader64;
     type Rel = xcoff::Rel64;
 
-    fn s_name(&self) -> &[u8; 8] {
-        &self.s_name
-    }
+    fn s_name(&self) -> &[u8; 8] { unreachable!() 
+
+}
 
     fn s_paddr(&self) -> Self::Word { unreachable!() 
 
@@ -414,13 +414,13 @@ impl SectionHeader for xcoff::SectionHeader64 {
 
 }
 
-    fn s_size(&self) -> Self::Word {
-        self.s_size.get(BE)
-    }
+    fn s_size(&self) -> Self::Word { unreachable!() 
 
-    fn s_scnptr(&self) -> Self::Word {
-        self.s_scnptr.get(BE)
-    }
+}
+
+    fn s_scnptr(&self) -> Self::Word { unreachable!() 
+
+}
 
     fn s_relptr(&self) -> Self::Word { unreachable!() 
 
@@ -438,9 +438,9 @@ impl SectionHeader for xcoff::SectionHeader64 {
 
 }
 
-    fn s_flags(&self) -> u32 {
-        self.s_flags.get(BE)
-    }
+    fn s_flags(&self) -> u32 { unreachable!() 
+
+}
 
     /// Read the relocations in a XCOFF64 file.
     ///

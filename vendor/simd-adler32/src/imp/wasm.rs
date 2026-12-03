@@ -1,8 +1,8 @@
 use super::Adler32Imp;
 
 /// Resolves update implementation if CPU supports simd128 instructions.
-pub fn get_imp() -> Option<Adler32Imp> {
-  get_imp_inner()
+pub fn get_imp() -> Option<Adler32Imp> { unreachable!() 
+
 }
 
 #[inline]

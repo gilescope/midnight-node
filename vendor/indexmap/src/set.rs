@@ -94,11 +94,11 @@ where
     T: Clone,
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        IndexSet {
-            map: self.map.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 
     fn clone_from(&mut self, other: &Self) { unreachable!() 
 
@@ -125,21 +125,21 @@ where
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
 impl<T> IndexSet<T> {
     /// Create a new set. (Does not allocate.)
-    pub fn new() -> Self {
-        IndexSet {
-            map: IndexMap::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a new set with capacity for `n` elements.
     /// (Does not allocate if `n` is zero.)
     ///
     /// Computes in **O(n)** time.
-    pub fn with_capacity(n: usize) -> Self {
-        IndexSet {
-            map: IndexMap::with_capacity(n),
-        }
-    }
+    pub fn with_capacity(n: usize) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S> IndexSet<T, S> {
@@ -169,9 +169,9 @@ impl<T, S> IndexSet<T, S> {
 }
 
     #[inline]
-    pub(crate) fn as_entries(&self) -> &[Bucket<T>] {
-        self.map.as_entries()
-    }
+    pub(crate) fn as_entries(&self) -> &[Bucket<T>] { unreachable!() 
+
+}
 
     pub(crate) fn with_entries<F>(&mut self, f: F)
     where
@@ -198,9 +198,9 @@ impl<T, S> IndexSet<T, S> {
     /// Return the number of elements in the set.
     ///
     /// Computes in **O(1)** time.
-    pub fn len(&self) -> usize {
-        self.map.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the set contains no elements.
     ///
@@ -210,9 +210,9 @@ impl<T, S> IndexSet<T, S> {
 }
 
     /// Return an iterator over the values of the set, in their order
-    pub fn iter(&self) -> Iter<'_, T> {
-        Iter::new(self.as_entries())
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+}
 
     /// Remove all elements in the set, while preserving its capacity.
     ///
@@ -378,9 +378,9 @@ where
     /// item and returns `true`.
     ///
     /// Computes in **O(1)** time (amortized average).
-    pub fn insert(&mut self, value: T) -> bool {
-        self.map.insert(value, ()).is_none()
-    }
+    pub fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 
     /// Insert the value into the set, and get its index.
     ///
@@ -1334,10 +1334,10 @@ where
     T: Hash + Eq,
     S: BuildHasher,
 {
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iterable: I) {
-        let iter = iterable.into_iter().map(|x| (x, ()));
-        self.map.extend(iter);
-    }
+    fn extend<I: IntoIterator<Item = T>>(&mut self, iterable: I) { unreachable!() 
+
+
+}
 }
 
 impl<'a, T, S> Extend<&'a T> for IndexSet<T, S>

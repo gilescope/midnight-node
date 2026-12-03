@@ -39,9 +39,9 @@ impl<T> DebugCuIndex<T> {
 }
 
 impl<R> Section<R> for DebugCuIndex<R> {
-    fn id() -> SectionId {
-        SectionId::DebugCuIndex
-    }
+    fn id() -> SectionId { unreachable!() 
+
+}
 
     fn reader(&self) -> &R { unreachable!() 
 
@@ -49,9 +49,9 @@ impl<R> Section<R> for DebugCuIndex<R> {
 }
 
 impl<R> From<R> for DebugCuIndex<R> {
-    fn from(section: R) -> Self {
-        DebugCuIndex { section }
-    }
+    fn from(section: R) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugCuIndex<R> {
@@ -95,9 +95,9 @@ impl<T> DebugTuIndex<T> {
 }
 
 impl<R> Section<R> for DebugTuIndex<R> {
-    fn id() -> SectionId {
-        SectionId::DebugTuIndex
-    }
+    fn id() -> SectionId { unreachable!() 
+
+}
 
     fn reader(&self) -> &R { unreachable!() 
 
@@ -105,9 +105,9 @@ impl<R> Section<R> for DebugTuIndex<R> {
 }
 
 impl<R> From<R> for DebugTuIndex<R> {
-    fn from(section: R) -> Self {
-        DebugTuIndex { section }
-    }
+    fn from(section: R) -> Self { unreachable!() 
+
+}
 }
 
 impl<R: Reader> DebugTuIndex<R> {
@@ -313,17 +313,17 @@ pub struct UnitIndexSectionIterator<'index, R: Reader> {
 impl<'index, R: Reader> Iterator for UnitIndexSectionIterator<'index, R> {
     type Item = UnitIndexSection;
 
-    fn next(&mut self) -> Option<UnitIndexSection> {
-        let section = *self.sections.next()?;
-        // The length of these arrays was validated in `UnitIndex::parse`.
-        let offset = self.offsets.read_u32().ok()?;
-        let size = self.sizes.read_u32().ok()?;
-        Some(UnitIndexSection {
-            section,
-            offset,
-            size,
-        })
-    }
+    fn next(&mut self) -> Option<UnitIndexSection> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Information about a unit's contribution to a section in a `.dwp` file.

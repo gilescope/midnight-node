@@ -391,33 +391,33 @@ unsafe fn div_mod_knuth(u: &U256, v: &U256) -> (U256, U256) {
 }
 
 #[inline]
-pub fn udiv2(r: &mut U256, a: &U256) {
-    let (a, b) = (*r, a);
-    // SAFETY: `udivmod4` does not write `MaybeUninit::uninit()` to `res` and
-    // `U256` does not implement `Drop`.
-    let res = unsafe { &mut *(r as *mut U256).cast() };
-    udivmod4(res, &a, b, None);
+pub fn udiv2(r: &mut U256, a: &U256) { unreachable!() 
+
+
+
+
+
 }
 
 #[inline]
-pub fn udiv3(r: &mut MaybeUninit<U256>, a: &U256, b: &U256) {
-    udivmod4(r, a, b, None);
+pub fn udiv3(r: &mut MaybeUninit<U256>, a: &U256, b: &U256) { unreachable!() 
+
 }
 
 #[inline]
-pub fn urem2(r: &mut U256, a: &U256) {
-    let mut res = MaybeUninit::uninit();
-    let (a, b) = (*r, a);
-    // SAFETY: `udivmod4` does not write `MaybeUninit::uninit()` to `rem` and
-    // `U256` does not implement `Drop`.
-    let r = unsafe { &mut *(r as *mut U256).cast() };
-    udivmod4(&mut res, &a, b, Some(r));
+pub fn urem2(r: &mut U256, a: &U256) { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
-pub fn urem3(r: &mut MaybeUninit<U256>, a: &U256, b: &U256) {
-    let mut res = MaybeUninit::uninit();
-    udivmod4(&mut res, a, b, Some(r));
+pub fn urem3(r: &mut MaybeUninit<U256>, a: &U256, b: &U256) { unreachable!() 
+
+
 }
 
 pub fn idivmod4(
@@ -449,12 +449,12 @@ pub fn idivmod4(
 }
 
 #[inline]
-pub fn idiv2(r: &mut I256, a: &I256) {
-    let (a, b) = (*r, a);
-    // SAFETY: `udivmod4` does not write `MaybeUninit::uninit()` to `res` and
-    // `U256` does not implement `Drop`.
-    let res = unsafe { &mut *(r as *mut I256).cast() };
-    idivmod4(res, &a, b, None);
+pub fn idiv2(r: &mut I256, a: &I256) { unreachable!() 
+
+
+
+
+
 }
 
 #[inline]
@@ -463,19 +463,19 @@ pub fn idiv3(r: &mut MaybeUninit<I256>, a: &I256, b: &I256) {
 }
 
 #[inline]
-pub fn irem2(r: &mut I256, a: &I256) {
-    let mut res = MaybeUninit::uninit();
-    let (a, b) = (*r, a);
-    // SAFETY: `udivmod4` does not write `MaybeUninit::uninit()` to `rem` and
-    // `U256` does not implement `Drop`.
-    let r = unsafe { &mut *(r as *mut I256).cast() };
-    idivmod4(&mut res, &a, b, Some(r));
+pub fn irem2(r: &mut I256, a: &I256) { unreachable!() 
+
+
+
+
+
+
 }
 
 #[inline]
-pub fn irem3(r: &mut MaybeUninit<I256>, a: &I256, b: &I256) {
-    let mut res = MaybeUninit::uninit();
-    idivmod4(&mut res, a, b, Some(r));
+pub fn irem3(r: &mut MaybeUninit<I256>, a: &I256, b: &I256) { unreachable!() 
+
+
 }
 
 #[cfg(test)]

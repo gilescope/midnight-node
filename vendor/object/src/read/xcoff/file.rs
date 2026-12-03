@@ -211,12 +211,12 @@ where
 
 }
 
-    fn sections(&self) -> XcoffSectionIterator<'data, '_, Xcoff, R> {
-        XcoffSectionIterator {
-            file: self,
-            iter: self.sections.iter().enumerate(),
-        }
-    }
+    fn sections(&self) -> XcoffSectionIterator<'data, '_, Xcoff, R> { unreachable!() 
+
+
+
+
+}
 
     fn comdats(&self) -> XcoffComdatIterator<'data, '_, Xcoff, R> { unreachable!() 
 
@@ -242,12 +242,12 @@ where
 
 }
 
-    fn symbols(&self) -> XcoffSymbolIterator<'data, '_, Xcoff, R> {
-        XcoffSymbolIterator {
-            file: self,
-            symbols: self.symbols.iter(),
-        }
-    }
+    fn symbols(&self) -> XcoffSymbolIterator<'data, '_, Xcoff, R> { unreachable!() 
+
+
+
+
+}
 
     fn dynamic_symbol_table<'file>(
         &'file self,
@@ -375,9 +375,9 @@ pub trait FileHeader: Debug + Pod {
         &self,
         data: R,
         offset: &mut u64,
-    ) -> Result<SectionTable<'data, Self>> {
-        SectionTable::parse(self, data, offset)
-    }
+    ) -> Result<SectionTable<'data, Self>> { unreachable!() 
+
+}
 
     /// Return the symbol table.
     #[inline]
@@ -395,37 +395,37 @@ impl FileHeader for xcoff::FileHeader32 {
     type CsectAux = xcoff::CsectAux32;
     type Rel = xcoff::Rel32;
 
-    fn is_type_64(&self) -> bool {
-        false
-    }
+    fn is_type_64(&self) -> bool { unreachable!() 
 
-    fn f_magic(&self) -> u16 {
-        self.f_magic.get(BE)
-    }
+}
 
-    fn f_nscns(&self) -> u16 {
-        self.f_nscns.get(BE)
-    }
+    fn f_magic(&self) -> u16 { unreachable!() 
+
+}
+
+    fn f_nscns(&self) -> u16 { unreachable!() 
+
+}
 
     fn f_timdat(&self) -> u32 { unreachable!() 
 
 }
 
-    fn f_symptr(&self) -> Self::Word {
-        self.f_symptr.get(BE)
-    }
+    fn f_symptr(&self) -> Self::Word { unreachable!() 
 
-    fn f_nsyms(&self) -> u32 {
-        self.f_nsyms.get(BE)
-    }
+}
 
-    fn f_opthdr(&self) -> u16 {
-        self.f_opthdr.get(BE)
-    }
+    fn f_nsyms(&self) -> u32 { unreachable!() 
 
-    fn f_flags(&self) -> u16 {
-        self.f_flags.get(BE)
-    }
+}
+
+    fn f_opthdr(&self) -> u16 { unreachable!() 
+
+}
+
+    fn f_flags(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl FileHeader for xcoff::FileHeader64 {
@@ -437,37 +437,37 @@ impl FileHeader for xcoff::FileHeader64 {
     type CsectAux = xcoff::CsectAux64;
     type Rel = xcoff::Rel64;
 
-    fn is_type_64(&self) -> bool {
-        true
-    }
+    fn is_type_64(&self) -> bool { unreachable!() 
 
-    fn f_magic(&self) -> u16 {
-        self.f_magic.get(BE)
-    }
+}
 
-    fn f_nscns(&self) -> u16 {
-        self.f_nscns.get(BE)
-    }
+    fn f_magic(&self) -> u16 { unreachable!() 
+
+}
+
+    fn f_nscns(&self) -> u16 { unreachable!() 
+
+}
 
     fn f_timdat(&self) -> u32 { unreachable!() 
 
 }
 
-    fn f_symptr(&self) -> Self::Word {
-        self.f_symptr.get(BE)
-    }
+    fn f_symptr(&self) -> Self::Word { unreachable!() 
 
-    fn f_nsyms(&self) -> u32 {
-        self.f_nsyms.get(BE)
-    }
+}
 
-    fn f_opthdr(&self) -> u16 {
-        self.f_opthdr.get(BE)
-    }
+    fn f_nsyms(&self) -> u32 { unreachable!() 
 
-    fn f_flags(&self) -> u16 {
-        self.f_flags.get(BE)
-    }
+}
+
+    fn f_opthdr(&self) -> u16 { unreachable!() 
+
+}
+
+    fn f_flags(&self) -> u16 { unreachable!() 
+
+}
 }
 
 /// A trait for generic access to [`xcoff::AuxHeader32`] and [`xcoff::AuxHeader64`].

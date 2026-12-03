@@ -180,11 +180,11 @@ fn constant_time_eq_neon(mut a: &[u8], mut b: &[u8]) -> bool {
 }
 
 #[must_use]
-pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
-    with_dit(|| constant_time_eq_neon(a, b))
+pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool { unreachable!() 
+
 }
 
 #[must_use]
-pub fn constant_time_eq_n<const N: usize>(a: &[u8; N], b: &[u8; N]) -> bool {
-    with_dit(|| constant_time_eq_neon(&a[..], &b[..]))
+pub fn constant_time_eq_n<const N: usize>(a: &[u8; N], b: &[u8; N]) -> bool { unreachable!() 
+
 }

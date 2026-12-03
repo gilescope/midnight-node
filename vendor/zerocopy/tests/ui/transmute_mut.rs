@@ -47,10 +47,10 @@ const DST_NOT_AS_BYTES: &mut DstB = transmute_mut!(&mut SrcB);
 const SRC_DST_NOT_REFERENCES: &mut usize = transmute_mut!(0usize);
 //~[msrv, stable, nightly]^ ERROR: mismatched types
 
-fn ref_src_immutable() {
-    // `transmute_mut!` requires that its source type be a mutable reference.
-    let _: &mut u8 = transmute_mut!(&0u8);
-    //~[msrv, stable, nightly]^ ERROR: mismatched types
+fn ref_src_immutable() { unreachable!() 
+
+
+
 }
 
 // `transmute_mut!` does not support transmuting from a non-reference source

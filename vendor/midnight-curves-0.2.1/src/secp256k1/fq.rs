@@ -253,75 +253,75 @@ impl Fq {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub struct Fq(#[doc(hidden)] pub [u64; 4usize]);
 impl core::fmt::Debug for Fq {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        use ff::PrimeField;
-        let tmp = self.to_repr();
-        write!(f, "0x")?;
-        for &b in tmp.as_ref().iter().rev() {
-            write!(f, "{:02x}", b)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 impl ConstantTimeEq for Fq {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        Choice::from(
-            self.0
-                .iter()
-                .zip(other.0)
-                .all(|(a, b)| bool::from(a.ct_eq(&b))) as u8,
-        )
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+
+
+
+
+
+}
 }
 impl ConditionallySelectable for Fq {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        let limbs = (0..4usize)
-            .map(|i| u64::conditional_select(&a.0[i], &b.0[i], choice))
-            .collect::<Vec<_>>()
-            .try_into()
-            .unwrap();
-        Fq(limbs)
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 impl core::cmp::PartialOrd for Fq {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 impl core::cmp::Ord for Fq {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        use ff::PrimeField;
-        let left = self.to_repr();
-        let right = other.to_repr();
-        left.as_ref()
-            .iter()
-            .zip(right.as_ref().iter())
-            .rev()
-            .find_map(|(left_byte, right_byte)| match left_byte.cmp(right_byte) {
-                core::cmp::Ordering::Equal => None,
-                res => Some(res),
-            })
-            .unwrap_or(core::cmp::Ordering::Equal)
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl<T: ::core::borrow::Borrow<Fq>> ::core::iter::Sum<T> for Fq {
-    fn sum<I: Iterator<Item = T>>(iter: I) -> Self {
-        iter.fold(Self::zero(), |acc, item| acc + item.borrow())
-    }
+    fn sum<I: Iterator<Item = T>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 impl<T: ::core::borrow::Borrow<Fq>> ::core::iter::Product<T> for Fq {
-    fn product<I: Iterator<Item = T>>(iter: I) -> Self {
-        iter.fold(Self::one(), |acc, item| acc * item.borrow())
-    }
+    fn product<I: Iterator<Item = T>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 impl crate::serde::endian::EndianRepr for Fq {
     const ENDIAN: crate::serde::endian::Endian = crate::serde::endian::Endian::LE;
-    fn to_bytes(&self) -> Vec<u8> {
-        self.to_bytes().to_vec()
-    }
-    fn from_bytes(bytes: &[u8]) -> subtle::CtOption<Self> {
-        Fq::from_bytes(bytes[..Fq::SIZE].try_into().unwrap())
-    }
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
+
+}
+    fn from_bytes(bytes: &[u8]) -> subtle::CtOption<Self> { unreachable!() 
+
+}
 }
 impl Fq {
     pub const SIZE: usize = 4usize * 8;
@@ -372,24 +372,24 @@ impl Fq {
     }
     #[doc = r" Attempts to convert a <#endian>-endian byte representation of"]
     #[doc = r" a scalar into a `$field`, failing if the input is not canonical."]
-    pub fn from_bytes(bytes: &[u8; Self::SIZE]) -> subtle::CtOption<Self> {
-        use crate::serde::endian::EndianRepr;
-        let mut el = Fq::default();
-        Fq::ENDIAN.from_bytes(bytes, &mut el.0);
-        subtle::CtOption::new(
-            el * Self::R2,
-            subtle::Choice::from(Self::is_less_than_modulus(&el.0) as u8),
-        )
-    }
+    pub fn from_bytes(bytes: &[u8; Self::SIZE]) -> subtle::CtOption<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
     #[doc = r" Converts an element of `$field` into a byte representation in"]
     #[doc = r" <#endian>-endian byte order."]
-    pub fn to_bytes(&self) -> [u8; Self::SIZE] {
-        use crate::serde::endian::EndianRepr;
-        let el = self.from_mont();
-        let mut res = [0; Self::SIZE];
-        Fq::ENDIAN.to_bytes(&mut res, &el);
-        res.into()
-    }
+    pub fn to_bytes(&self) -> [u8; Self::SIZE] { unreachable!() 
+
+
+
+
+
+}
     #[inline(always)]
     fn jacobi(&self) -> i64 {
         crate::ff_ext::jacobi::jacobi::<5usize>(
@@ -411,28 +411,28 @@ impl Fq {
     }
     #[doc = r" Returns whether or not this element is strictly lexicographically"]
     #[doc = r" larger than its negation."]
-    pub fn lexicographically_largest(&self) -> Choice {
-        const HALF_MODULUS: [u64; 4usize] = [
-            16134479119472337056u64,
-            6725966010171805725u64,
-            18446744073709551615u64,
-            9223372036854775807u64,
-        ];
-        let tmp = self.from_mont();
-        let borrow = IntoIterator::into_iter(tmp)
-            .zip(IntoIterator::into_iter(HALF_MODULUS))
-            .fold(0, |borrow, (t, m)| crate::arithmetic::sbb(t, m, borrow).1);
-        !Choice::from((borrow as u8) & 1)
-    }
+    pub fn lexicographically_largest(&self) -> Choice { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl ff::Field for Fq {
     const ZERO: Self = Self::zero();
     const ONE: Self = Self::one();
-    fn random(mut rng: impl RngCore) -> Self {
-        let mut wide = [0u8; Self::SIZE * 2];
-        rng.fill_bytes(&mut wide);
-        <Fq as ff::FromUniformBytes<{ Fq::SIZE * 2 }>>::from_uniform_bytes(&wide)
-    }
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
+
+
+
+}
     #[inline(always)]
     #[must_use]
     fn double(&self) -> Self {
@@ -466,32 +466,32 @@ impl ff::Field for Fq {
             subtle::CtOption::new(Self::zero(), subtle::Choice::from(0))
         }
     }
-    fn sqrt(&self) -> subtle::CtOption<Self> {
-        ff::helpers::sqrt_tonelli_shanks(
-            self,
-            [
-                8610782144641395842u64,
-                18263606916466774336u64,
-                18446744073709551615u64,
-                144115188075855871u64,
-            ],
-        )
-    }
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        ff::helpers::sqrt_ratio_generic(num, div)
-    }
+    fn sqrt(&self) -> subtle::CtOption<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+}
 }
 impl From<Fq> for crate::serde::Repr<{ Fq::SIZE }> {
-    fn from(value: Fq) -> crate::serde::Repr<{ Fq::SIZE }> {
-        use ff::PrimeField;
-        value.to_repr()
-    }
+    fn from(value: Fq) -> crate::serde::Repr<{ Fq::SIZE }> { unreachable!() 
+
+
+}
 }
 impl<'a> From<&'a Fq> for crate::serde::Repr<{ Fq::SIZE }> {
-    fn from(value: &'a Fq) -> crate::serde::Repr<{ Fq::SIZE }> {
-        use ff::PrimeField;
-        value.to_repr()
-    }
+    fn from(value: &'a Fq) -> crate::serde::Repr<{ Fq::SIZE }> { unreachable!() 
+
+
+}
 }
 impl ff::PrimeField for Fq {
     const NUM_BITS: u32 = 256u32;
@@ -521,133 +521,133 @@ impl ff::PrimeField for Fq {
     const MODULUS: &'static str =
         "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141";
     type Repr = crate::serde::Repr<{ Fq::SIZE }>;
-    fn from_u128(v: u128) -> Self {
-        Self::R2
-            * Self(
-                IntoIterator::into_iter([v as u64, (v >> 64) as u64])
-                    .chain(core::iter::repeat(0))
-                    .take(Self::NUM_LIMBS)
-                    .collect::<Vec<_>>()
-                    .try_into()
-                    .unwrap(),
-            )
-    }
-    fn from_repr(repr: Self::Repr) -> subtle::CtOption<Self> {
-        let mut el = Fq::default();
-        crate::serde::endian::Endian::LE.from_bytes(repr.as_ref(), &mut el.0);
-        subtle::CtOption::new(
-            el * Self::R2,
-            subtle::Choice::from(Self::is_less_than_modulus(&el.0) as u8),
-        )
-    }
-    fn to_repr(&self) -> Self::Repr {
-        use crate::serde::endian::Endian;
-        let el = self.from_mont();
-        let mut res = [0; 32usize];
-        crate::serde::endian::Endian::LE.to_bytes(&mut res, &el);
-        res.into()
-    }
-    fn is_odd(&self) -> Choice {
-        Choice::from(self.to_repr()[0] & 1)
-    }
+    fn from_u128(v: u128) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+    fn from_repr(repr: Self::Repr) -> subtle::CtOption<Self> { unreachable!() 
+
+
+
+
+
+
+}
+    fn to_repr(&self) -> Self::Repr { unreachable!() 
+
+
+
+
+
+}
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 impl crate::serde::SerdeObject for Fq {
-    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self {
-        debug_assert_eq!(bytes.len(), 32usize);
-        let inner = (0..4usize)
-            .map(|off| { u64::from_le_bytes(bytes[off * 8..(off + 1) * 8].try_into().unwrap()) })
-            .collect::<Vec<_>>();
-        Self(inner.try_into().unwrap())
-    }
-    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> {
-        if bytes.len() != 32usize {
-            return None;
-        }
-        let elt = Self::from_raw_bytes_unchecked(bytes);
-        Self::is_less_than_modulus(&elt.0).then(|| elt)
-    }
+    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+}
+    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     #[cfg(feature = "std")]
-    fn to_raw_bytes(&self) -> Vec<u8> {
-        let mut res = Vec::with_capacity(4usize * 4);
-        for limb in self.0.iter() {
-            res.extend_from_slice(&limb.to_le_bytes());
-        }
-        res
-    }
+    fn to_raw_bytes(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+}
     #[cfg(feature = "std")]
-    fn read_raw_unchecked<R: std::io::Read>(reader: &mut R) -> Self {
-        let inner = [(); 4usize].map(|_| {
-            let mut buf = [0; 8];
-            reader.read_exact(&mut buf).unwrap();
-            u64::from_le_bytes(buf)
-        });
-        Self(inner)
-    }
+    fn read_raw_unchecked<R: std::io::Read>(reader: &mut R) -> Self { unreachable!() 
+
+
+
+
+
+
+}
     #[cfg(feature = "std")]
-    fn read_raw<R: std::io::Read>(reader: &mut R) -> std::io::Result<Self> {
-        let mut inner = [0u64; 4usize];
-        for limb in inner.iter_mut() {
-            let mut buf = [0; 8];
-            reader.read_exact(&mut buf)?;
-            *limb = u64::from_le_bytes(buf);
-        }
-        let elt = Self(inner);
-        Self::is_less_than_modulus(&elt.0)
-            .then(|| elt)
-            .ok_or_else(|| {
-                std::io::Error::new(
-                    std::io::ErrorKind::InvalidData,
-                    "input number is not less than field modulus",
-                )
-            })
-    }
+    fn read_raw<R: std::io::Read>(reader: &mut R) -> std::io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     #[cfg(feature = "std")]
-    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
-        for limb in self.0.iter() {
-            writer.write_all(&limb.to_le_bytes())?;
-        }
-        Ok(())
-    }
+    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 impl ff::FromUniformBytes<48usize> for Fq {
-    fn from_uniform_bytes(bytes: &[u8; 48usize]) -> Self {
-        let mut wide = [0u8; Self::SIZE * 2];
-        wide[..48usize].copy_from_slice(bytes);
-        let (a0, a1) = wide.split_at(Self::SIZE);
-        let a0: [u64; Self::NUM_LIMBS] = (0..Self::NUM_LIMBS)
-            .map(|off| u64::from_le_bytes(a0[off * 8..(off + 1) * 8].try_into().unwrap()))
-            .collect::<Vec<_>>()
-            .try_into()
-            .unwrap();
-        let a0 = Fq(a0);
-        let a1: [u64; Self::NUM_LIMBS] = (0..Self::NUM_LIMBS)
-            .map(|off| u64::from_le_bytes(a1[off * 8..(off + 1) * 8].try_into().unwrap()))
-            .collect::<Vec<_>>()
-            .try_into()
-            .unwrap();
-        let a1 = Fq(a1);
-        a0.mul_const(&Self::R2) + a1.mul_const(&Self::R3)
-    }
+    fn from_uniform_bytes(bytes: &[u8; 48usize]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl ff::FromUniformBytes<64usize> for Fq {
-    fn from_uniform_bytes(bytes: &[u8; 64usize]) -> Self {
-        let mut wide = [0u8; Self::SIZE * 2];
-        wide[..64usize].copy_from_slice(bytes);
-        let (a0, a1) = wide.split_at(Self::SIZE);
-        let a0: [u64; Self::NUM_LIMBS] = (0..Self::NUM_LIMBS)
-            .map(|off| u64::from_le_bytes(a0[off * 8..(off + 1) * 8].try_into().unwrap()))
-            .collect::<Vec<_>>()
-            .try_into()
-            .unwrap();
-        let a0 = Fq(a0);
-        let a1: [u64; Self::NUM_LIMBS] = (0..Self::NUM_LIMBS)
-            .map(|off| u64::from_le_bytes(a1[off * 8..(off + 1) * 8].try_into().unwrap()))
-            .collect::<Vec<_>>()
-            .try_into()
-            .unwrap();
-        let a1 = Fq(a1);
-        a0.mul_const(&Self::R2) + a1.mul_const(&Self::R3)
-    }
+    fn from_uniform_bytes(bytes: &[u8; 64usize]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl ff::WithSmallOrderMulGroup<3> for Fq {
     const ZETA: Self = Self([

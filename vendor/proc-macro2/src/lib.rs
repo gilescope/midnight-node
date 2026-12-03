@@ -507,9 +507,9 @@ impl Span {
     /// line/column are always meaningful regardless of toolchain.
     #[cfg(span_locations)]
     #[cfg_attr(docsrs, doc(cfg(feature = "span-locations")))]
-    pub fn end(&self) -> LineColumn {
-        self.inner.end()
-    }
+    pub fn end(&self) -> LineColumn { unreachable!() 
+
+}
 
     /// The path to the source file in which this span occurs, for display
     /// purposes.
