@@ -19,7 +19,7 @@
 //! RPC rate limit.
 
 use governor::{
-	clock::{DefaultClock, QuantaClock},
+	clock::DefaultClock,
 	middleware::NoOpMiddleware,
 	state::{InMemoryState, NotKeyed},
 	Quota,
@@ -32,13 +32,13 @@ type RateLimitInner = governor::RateLimiter<NotKeyed, InMemoryState, DefaultCloc
 #[derive(Debug, Clone)]
 pub struct RateLimit {
 	pub(crate) inner: Arc<RateLimitInner>,
-	pub(crate) clock: QuantaClock,
+	pub(crate) clock: DefaultClock,
 }
 
 impl RateLimit {
 	/// Create a new `RateLimit` per minute.
 	pub fn per_minute(n: NonZeroU32) -> Self {
-		let clock = QuantaClock::default();
+		let clock = DefaultClock::default();
 		Self {
 			inner: Arc::new(RateLimitInner::direct_with_clock(Quota::per_minute(n), &clock)),
 			clock,

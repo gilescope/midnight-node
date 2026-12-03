@@ -44,6 +44,9 @@ version = "0.3.31"
 
 [dependencies.governor]
 version = "0.6.0"
+# No quanta: the default clock is then std's monotonic Instant.
+default-features = false
+features = ["std", "dashmap", "jitter"]
 
 [dependencies.http]
 version = "1.1"
