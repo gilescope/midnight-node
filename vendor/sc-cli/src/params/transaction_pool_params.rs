@@ -20,11 +20,11 @@ use clap::{Args, ValueEnum};
 use sc_transaction_pool::TransactionPoolOptions;
 
 /// Type of transaction pool to be used
+///
+/// `single-state` is gone from the vendored node: passing it is a clap "invalid value" error.
 #[derive(Debug, Clone, Copy, ValueEnum)]
 #[value(rename_all = "kebab-case")]
 pub enum TransactionPoolType {
-	/// Uses a legacy, single-state transaction pool.
-	SingleState,
 	/// Uses a fork-aware transaction pool.
 	ForkAware,
 }
@@ -32,9 +32,6 @@ pub enum TransactionPoolType {
 impl Into<sc_transaction_pool::TransactionPoolType> for TransactionPoolType {
 	fn into(self) -> sc_transaction_pool::TransactionPoolType {
 		match self {
-			TransactionPoolType::SingleState => {
-				sc_transaction_pool::TransactionPoolType::SingleState
-			},
 			TransactionPoolType::ForkAware => sc_transaction_pool::TransactionPoolType::ForkAware,
 		}
 	}
@@ -65,7 +62,7 @@ pub struct TransactionPoolParams {
 	///
 	/// Escape hatch restoring the legacy best-blocks-only behavior (the pool is maintained on
 	/// every imported block by default). Expected to degrade performance under forking; only use
-	/// it as a fallback if you know what you are doing. No effect on the single-state pool.
+	/// it as a fallback if you know what you are doing.
 	#[arg(long, default_value_t = false)]
 	pub pool_best_blocks_only: bool,
 }

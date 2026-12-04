@@ -42,7 +42,7 @@ use crate::{
 	graph::{
 		self,
 		base_pool::{TimedTransactionSource, Transaction},
-		BlockHash, ExtrinsicFor, ExtrinsicHash, IsValidator, Options, RawExtrinsicFor,
+		BlockHash, EventHandler, ExtrinsicFor, ExtrinsicHash, IsValidator, Options, RawExtrinsicFor,
 	},
 	insert_and_log_throttled, ReadyIteratorFor, ValidateTransactionPriority, LOG_TARGET,
 	LOG_TARGET_STAT,
@@ -65,7 +65,7 @@ use sp_blockchain::{HashAndNumber, TreeRoute};
 use sp_core::traits::SpawnEssentialNamed;
 use sp_runtime::{
 	generic::BlockId,
-	traits::{Block as BlockT, NumberFor},
+	traits::{Block as BlockT, Header as HeaderT, NumberFor},
 	transaction_validity::{TransactionTag as Tag, TransactionValidityError, ValidTransaction},
 	Saturating,
 };
@@ -1735,7 +1735,7 @@ where
 			async move {
 				(
 					hn,
-					crate::prune_known_txs_for_block(
+					prune_known_txs_for_block(
 						hn,
 						&*api,
 						&view.pool,
@@ -2137,6 +2137,52 @@ where
 
 		pool
 	}
+}
+
+/// Prune the known txs from the given pool for the given block.
+///
+/// Returns the hashes of all transactions included in given block.
+pub(crate) async fn prune_known_txs_for_block<
+	Block: BlockT,
+	Api: graph::ChainApi<Block = Block>,
+	L: EventHandler<Api>,
+>(
+	at: &HashAndNumber<Block>,
+	api: &Api,
+	pool: &graph::Pool<Api, L>,
+	extrinsics: Option<Vec<RawExtrinsicFor<Api>>>,
+	known_provides_tags: Option<Arc<HashMap<ExtrinsicHash<Api>, Vec<Tag>>>>,
+) -> Vec<ExtrinsicHash<Api>> {
+	let extrinsics = match extrinsics {
+		Some(xts) => xts,
+		None => api
+			.block_body(at.hash)
+			.await
+			.unwrap_or_else(|error| {
+				warn!(target: LOG_TARGET, ?error, "Prune known transactions: error request.");
+				None
+			})
+			.unwrap_or_default(),
+	};
+
+	let hashes = extrinsics.iter().map(|tx| pool.hash_of(tx)).collect::<Vec<_>>();
+
+	let header = match api.block_header(at.hash) {
+		Ok(Some(h)) => h,
+		Ok(None) => {
+			trace!(target: LOG_TARGET, hash = ?at.hash, "Could not find header.");
+			return hashes;
+		},
+		Err(error) => {
+			trace!(target: LOG_TARGET, hash = ?at.hash,  ?error, "Error retrieving header.");
+			return hashes;
+		},
+	};
+
+	log_xt_trace!(target: LOG_TARGET, &hashes, "Pruning transaction.");
+
+	pool.prune(at, *header.parent_hash(), &extrinsics, known_provides_tags).await;
+	hashes
 }
 
 #[cfg(test)]

@@ -35,7 +35,7 @@ use std::{collections::HashMap, pin::Pin, sync::Arc};
 
 /// The wrapper for actual object providing implementation of TransactionPool.
 ///
-/// This wraps actual implementation of the TransactionPool, e.g. fork-aware or single-state.
+/// This wraps actual implementation of the TransactionPool, the fork-aware pool.
 pub struct TransactionPoolWrapper<Block, Client>(
 	pub Box<dyn FullClientTransactionPool<Block, Client>>,
 )

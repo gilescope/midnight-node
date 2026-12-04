@@ -22,7 +22,6 @@ use crate::{
 	common::api::FullChainApi,
 	fork_aware_txpool::ForkAwareTxPool as ForkAwareFullPool,
 	graph::{base_pool::Transaction, ChainApi, ExtrinsicFor, ExtrinsicHash, IsValidator, Options},
-	single_state_txpool::BasicPool as SingleStateFullPool,
 	TransactionPoolWrapper, LOG_TARGET,
 };
 use prometheus_endpoint::Registry as PrometheusRegistry;
@@ -32,10 +31,10 @@ use sp_runtime::traits::Block as BlockT;
 use std::{marker::PhantomData, sync::Arc, time::Duration};
 
 /// The type of transaction pool.
+///
+/// The vendored copy keeps only the fork-aware pool; the legacy single-state one is gone.
 #[derive(Debug, Clone)]
 pub enum TransactionPoolType {
-	/// Single-state transaction pool
-	SingleState,
 	/// Fork-aware transaction pool
 	ForkAware,
 }
@@ -54,7 +53,7 @@ pub struct TransactionPoolOptions {
 impl Default for TransactionPoolOptions {
 	fn default() -> Self {
 		Self {
-			txpool_type: TransactionPoolType::SingleState,
+			txpool_type: TransactionPoolType::ForkAware,
 			options: Default::default(),
 			best_blocks_only: false,
 		}
@@ -115,7 +114,7 @@ impl TransactionPoolOptions {
 
 	/// Returns whether the transaction pool should be notified about *every* imported block.
 	pub fn use_all_block_notifications(&self) -> bool {
-		matches!(self.txpool_type, TransactionPoolType::ForkAware) && !self.best_blocks_only
+		!self.best_blocks_only
 	}
 }
 
@@ -247,13 +246,6 @@ where
 			"Creating transaction pool"
 		);
 		TransactionPoolWrapper::<Block, Client>(match self.options.txpool_type {
-			TransactionPoolType::SingleState => Box::new(SingleStateFullPool::new_full(
-				self.options.options,
-				self.is_validator,
-				self.prometheus,
-				self.spawner,
-				self.client,
-			)),
 			TransactionPoolType::ForkAware => Box::new(ForkAwareFullPool::new_full(
 				self.options.options,
 				self.is_validator,
