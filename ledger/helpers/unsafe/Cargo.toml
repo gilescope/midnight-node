@@ -9,7 +9,7 @@ license-file.workspace = true
 hex.workspace = true
 sha2.workspace = true
 
-midnight-node-ledger-helpers = { workspace = true, features = ["keypair"] }
+midnight-node-ledger-helpers = { workspace = true, features = ["keypair", "proving"] }
 
 base-crypto = { workspace = true }
 midnight-serialize = { workspace = true }

@@ -12,13 +12,13 @@ midnight-storage-core = { workspace = true, optional = true }
 parity-db = { workspace = true, optional = true }
 transient-crypto = { workspace = true, optional = true }
 
-mn-ledger-8 = { workspace = true, features = ["proving"], optional = true }
+mn-ledger-8 = { workspace = true, optional = true }
 onchain-runtime-ledger-8 = { workspace = true, optional = true }
 onchain-state-ledger-8 = { workspace = true, optional = true }
 ledger-storage-ledger-8 = { workspace = true, optional = true }
 zswap-ledger-8 = { workspace = true, optional = true }
 
-mn-ledger-9 = { workspace = true, features = ["proving"], optional = true }
+mn-ledger-9 = { workspace = true, optional = true }
 onchain-runtime-ledger-9 = { workspace = true, optional = true }
 onchain-state-ledger-9 = { workspace = true, optional = true }
 ledger-storage-ledger-9 = { workspace = true, optional = true }

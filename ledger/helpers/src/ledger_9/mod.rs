@@ -70,7 +70,6 @@ pub use crate::ledger_9::{
 		storage::{Array, HashMap as HashMapStorage, HashSet, default_storage},
 	},
 	midnight_serialize::{self as mn_ledger_serialize, Deserializable, Serializable, Tagged},
-	mn_ledger::test_utilities::{PUBLIC_PARAMS, Pk, ProofServerProvider, test_resolver},
 	mn_ledger::{
 		construct::{ContractCallPrototype, PreTranscript, partition_transcripts},
 		dust::{
@@ -134,6 +133,9 @@ pub use crate::ledger_9::{
 		prove::ZswapResolver,
 	},
 };
+
+#[cfg(feature = "proving")]
+pub use crate::ledger_9::mn_ledger::test_utilities::{PUBLIC_PARAMS, Pk, ProofServerProvider, test_resolver};
 
 pub use rand::{
 	Rng, SeedableRng,

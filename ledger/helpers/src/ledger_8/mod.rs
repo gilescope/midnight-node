@@ -32,6 +32,7 @@ pub use {
 };
 
 // Vendored test-utilities shim for v8.
+#[cfg(feature = "proving")]
 pub mod test_utilities_local;
 
 pub use base_crypto::signatures::{
@@ -113,7 +114,6 @@ pub use crate::ledger_8::{
 		},
 		transcript::Transcript,
 	},
-	test_utilities_local::{PUBLIC_PARAMS, Pk, ProofServerProvider, test_resolver},
 	transient_crypto::{
 		commitment::{Pedersen, PedersenRandomness, PureGeneratorPedersen},
 		curve::Fr,
@@ -135,6 +135,9 @@ pub use crate::ledger_8::{
 		prove::ZswapResolver,
 	},
 };
+
+#[cfg(feature = "proving")]
+pub use crate::ledger_8::test_utilities_local::{PUBLIC_PARAMS, Pk, ProofServerProvider, test_resolver};
 
 pub use rand::{
 	Rng, SeedableRng,
