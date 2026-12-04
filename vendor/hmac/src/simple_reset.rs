@@ -59,14 +59,6 @@ impl<D: Digest + BlockSizeUser> OutputSizeUser for SimpleHmacReset<D> {
     type OutputSize = D::OutputSize;
 }
 
-impl<D: Digest + BlockSizeUser> FixedOutput for SimpleHmacReset<D> {
-    fn finalize_into(self, out: &mut Output<Self>) { unreachable!() 
-
-
-
-
-}
-}
 
 impl<D: Digest + BlockSizeUser + fmt::Debug> fmt::Debug for SimpleHmacReset<D> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
@@ -81,12 +73,3 @@ impl<D: Digest + BlockSizeUser + Reset> Reset for SimpleHmacReset<D> {
 }
 }
 
-impl<D: Digest + BlockSizeUser + FixedOutputReset> FixedOutputReset for SimpleHmacReset<D> {
-    fn finalize_into_reset(&mut self, out: &mut Output<Self>) { unreachable!() 
-
-
-
-
-
-}
-}

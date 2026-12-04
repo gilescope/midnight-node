@@ -24,15 +24,6 @@ impl Type<Postgres> for str {
     }
 }
 
-impl Type<Postgres> for Cow<'_, str> {
-    fn type_info() -> PgTypeInfo { unreachable!() 
-
-}
-
-    fn compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
-
-}
-}
 
 impl Type<Postgres> for Box<str> {
     fn type_info() -> PgTypeInfo { unreachable!() 
@@ -64,15 +55,6 @@ impl PgHasArrayType for &'_ str {
     }
 }
 
-impl PgHasArrayType for Cow<'_, str> {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-
-    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
-
-}
-}
 
 impl PgHasArrayType for Box<str> {
     fn array_type_info() -> PgTypeInfo { unreachable!() 
@@ -102,14 +84,6 @@ impl Encode<'_, Postgres> for &'_ str {
     }
 }
 
-impl Encode<'_, Postgres> for Cow<'_, str> {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-
-}
-}
 
 impl Encode<'_, Postgres> for Box<str> {
     fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 

@@ -80,11 +80,6 @@ impl<'a> AnyRef<'a> {
 
 }
 
-impl<'a> Choice<'a> for AnyRef<'a> {
-    fn can_decode(_: Tag) -> bool { unreachable!() 
-
-}
-}
 
 impl<'a> Decode<'a> for AnyRef<'a> {
     type Error = Error;
@@ -122,11 +117,6 @@ impl Tagged for AnyRef<'_> {
 }
 }
 
-impl ValueOrd for AnyRef<'_> {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
-
-}
-}
 
 impl<'a> From<AnyRef<'a>> for &'a BytesRef {
     fn from(any: AnyRef<'a>) -> &'a BytesRef { unreachable!() 

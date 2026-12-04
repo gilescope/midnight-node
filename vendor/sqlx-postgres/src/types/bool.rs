@@ -16,13 +16,6 @@ impl PgHasArrayType for bool {
     }
 }
 
-impl Encode<'_, Postgres> for bool {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-}
-}
 
 impl Decode<'_, Postgres> for bool {
     fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> {

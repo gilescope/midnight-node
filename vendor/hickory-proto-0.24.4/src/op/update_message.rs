@@ -69,65 +69,6 @@ pub trait UpdateMessage: Debug {
     fn sig0(&self) -> &[Record];
 }
 
-/// to reduce errors in using the Message struct as an Update, this will do the call throughs
-///   to properly do that.
-impl UpdateMessage for Message {
-    fn id(&self) -> u16 { unreachable!() 
-
-}
-
-    fn add_zone(&mut self, query: Query) { unreachable!() 
-
-}
-
-    fn add_pre_requisite(&mut self, record: Record) { unreachable!() 
-
-}
-
-    fn add_pre_requisites<R, I>(&mut self, records: R)
-    where
-        R: IntoIterator<Item = Record, IntoIter = I>,
-        I: Iterator<Item = Record>,
-    { unreachable!() 
-
-}
-
-    fn add_update(&mut self, record: Record) { unreachable!() 
-
-}
-
-    fn add_updates<R, I>(&mut self, records: R)
-    where
-        R: IntoIterator<Item = Record, IntoIter = I>,
-        I: Iterator<Item = Record>,
-    { unreachable!() 
-
-}
-
-    fn add_additional(&mut self, record: Record) { unreachable!() 
-
-}
-
-    fn zones(&self) -> &[Query] { unreachable!() 
-
-}
-
-    fn prerequisites(&self) -> &[Record] { unreachable!() 
-
-}
-
-    fn updates(&self) -> &[Record] { unreachable!() 
-
-}
-
-    fn additionals(&self) -> &[Record] { unreachable!() 
-
-}
-
-    fn sig0(&self) -> &[Record] { unreachable!() 
-
-}
-}
 
 
 

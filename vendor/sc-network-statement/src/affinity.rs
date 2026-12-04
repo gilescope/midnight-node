@@ -56,13 +56,6 @@ impl PortableBuildHasher {
 
 }
 
-impl BuildHasher for PortableBuildHasher {
-	type Hasher = PortableHasher;
-
-	fn build_hasher(&self) -> Self::Hasher { unreachable!() 
-
-}
-}
 
 /// Hasher state returned by [`PortableBuildHasher`].  Delegates everything to
 /// the inner SipHash-based hasher but overrides `write_usize` and `write_isize`

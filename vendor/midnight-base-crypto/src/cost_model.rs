@@ -140,13 +140,6 @@ impl Mul<FixedPoint> for CostDuration {
     }
 }
 
-impl Mul<CostDuration> for FixedPoint {
-    type Output = CostDuration;
-    fn mul(self, rhs: CostDuration) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 impl Div for CostDuration {
     type Output = FixedPoint;
@@ -198,18 +191,6 @@ pub struct SyntheticCost {
     pub bytes_churned: u64,
 }
 
-impl Mul<f64> for SyntheticCost {
-    type Output = SyntheticCost;
-    fn mul(self, rhs: f64) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 impl Add for SyntheticCost {
     type Output = SyntheticCost;

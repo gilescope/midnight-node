@@ -75,31 +75,7 @@ impl<W> Cursor<W> {
 }
 }
 
-impl Write for Cursor<&mut [u8]> {
-    type Error = EndOfSlice;
 
-    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> { unreachable!() 
-
-
-
-
-
-
-}
-}
-
-impl<const N: usize> Write for Cursor<[u8; N]> {
-    type Error = EndOfArray;
-
-    fn write_all(&mut self, buf: &[u8]) -> Result<(), Self::Error> { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 #[cfg(feature = "alloc")]
 impl Write for Cursor<alloc::boxed::Box<[u8]>> {

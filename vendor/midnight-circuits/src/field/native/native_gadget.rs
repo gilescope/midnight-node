@@ -493,25 +493,6 @@ where
 }
 }
 
-impl<F, CD, NA, Assigned> CommittedInstanceInstructions<F, Assigned> for NativeGadget<F, CD, NA>
-where
-    F: CircuitField,
-    CD: CoreDecompositionInstructions<F>,
-
-    NA: CommittedInstanceInstructions<F, AssignedNative<F>>
-        + ArithInstructions<F, AssignedNative<F>>,
-    Assigned: Instantiable<F> + Into<AssignedNative<F>>,
-{
-    fn constrain_as_committed_public_input(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        assigned: &Assigned,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-}
-}
 
 /// The set of circuit instructions for assignment of bytes.
 impl<F, CoreDecomposition, NativeArith> AssignmentInstructions<F, AssignedByte<F>>

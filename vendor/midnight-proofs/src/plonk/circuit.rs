@@ -88,11 +88,6 @@ pub(crate) mod sealed {
         }
     }
 
-    impl SealedPhase for Phase {
-        fn to_sealed(self) -> Phase { unreachable!() 
-
-}
-    }
 
     /// Sealed trait to help keep `Phase` private.
     pub trait SealedPhase {
@@ -119,21 +114,11 @@ impl SealedPhase for super::FirstPhase {
 #[derive(Debug)]
 pub struct SecondPhase;
 
-impl SealedPhase for super::SecondPhase {
-    fn to_sealed(self) -> sealed::Phase { unreachable!() 
-
-}
-}
 
 /// Third phase
 #[derive(Debug)]
 pub struct ThirdPhase;
 
-impl SealedPhase for super::ThirdPhase {
-    fn to_sealed(self) -> sealed::Phase { unreachable!() 
-
-}
-}
 
 /// An advice column
 #[derive(Clone, Copy, Eq, PartialEq, Hash)]
@@ -1167,12 +1152,6 @@ impl<F: Field> Mul<F> for Expression<F> {
     }
 }
 
-impl<F: Field> Mul<F> for &Expression<F> {
-    type Output = Expression<F>;
-    fn mul(self, rhs: F) -> Expression<F> { unreachable!() 
-
-}
-}
 
 impl<F: Field> Sum<Self> for Expression<F> {
     fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
@@ -1180,11 +1159,6 @@ impl<F: Field> Sum<Self> for Expression<F> {
 }
 }
 
-impl<F: Field> Product<Self> for Expression<F> {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
-
-}
-}
 
 /// A "virtual cell" is a PLONK cell that has been queried at a particular
 /// relative offset within a custom gate.

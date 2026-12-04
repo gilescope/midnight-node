@@ -143,41 +143,6 @@ impl<'a, const LIMBS: usize> MontyMultiplier<'a> for FixedMontyMultiplier<'a, LI
 }
 }
 
-impl<'a, const LIMBS: usize> AmmMultiplier<'a> for FixedMontyMultiplier<'a, LIMBS> {
-    /// Perform an "Almost Montgomery Multiplication", assigning the product to `a`.
-    ///
-    /// NOTE: the resulting output will be reduced to the *bit length* of the modulus, but not fully reduced and may
-    /// exceed the modulus. A final reduction is required to ensure AMM results are fully reduced, and should not be
-    /// exposed outside the internals of this crate.
-    fn mul_amm_assign(&mut self, a: &mut Uint<LIMBS>, b: &Uint<LIMBS>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform a squaring using "Almost Montgomery Multiplication", assigning the result to `a`.
-    ///
-    /// NOTE: the resulting output will be reduced to the *bit length* of the modulus, but not fully reduced and may
-    /// exceed the modulus. A final reduction is required to ensure AMM results are fully reduced, and should not be
-    /// exposed outside the internals of this crate.
-    fn square_amm_assign(&mut self, a: &mut Uint<LIMBS>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

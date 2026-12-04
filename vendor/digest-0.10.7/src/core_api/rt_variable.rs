@@ -99,19 +99,6 @@ where
 }
 }
 
-impl<T> VariableOutputReset for RtVariableCoreWrapper<T>
-where
-    T: VariableOutputCore + UpdateCore + Reset,
-    T::BlockSize: IsLess<U256>,
-    Le<T::BlockSize, U256>: NonZero,
-{
-    fn finalize_variable_reset(&mut self, out: &mut [u8]) -> Result<(), InvalidBufferSize> { unreachable!() 
-
-
-
-
-}
-}
 
 impl<T> fmt::Debug for RtVariableCoreWrapper<T>
 where

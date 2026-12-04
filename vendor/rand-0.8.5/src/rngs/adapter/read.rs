@@ -87,11 +87,6 @@ impl fmt::Display for ReadError {
 }
 }
 
-impl std::error::Error for ReadError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
-
-}
-}
 
 
 #[cfg(test)]

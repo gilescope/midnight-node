@@ -349,25 +349,6 @@ where
     }
 }
 
-impl<I> FromRadix10 for I
-where
-    I: Zero + One + AddAssign + MulAssign,
-{
-    fn from_radix_10(text: &[u8]) -> (Self, usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<I> FromRadix10Signed for I
 where
@@ -501,11 +482,6 @@ where
     }
 }
 
-impl<I> FromRadix10Checked for I
-where
-    I: Zero + One + FromRadix10 + CheckedMul + CheckedAdd + MaxNumDigits,
-{
-    fn from_radix_10_checked(text: &[u8]) -> (Option<I>, usize) { unreachable!() 
 
 
 
@@ -520,8 +496,6 @@ where
 
 
 
-}
-}
 
 
 
@@ -536,60 +510,6 @@ where
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-impl<I> FromRadix16 for I
-where
-    I: Zero + One + AddAssign + MulAssign,
-{
-    fn from_radix_16(text: &[u8]) -> (Self, usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<I> FromRadix16Checked for I
-where
-    I: Zero + One + FromRadix16 + CheckedMul + CheckedAdd + MaxNumDigits,
-{
-    fn from_radix_16_checked(text: &[u8]) -> (Option<I>, usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Representation of a numerical sign
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

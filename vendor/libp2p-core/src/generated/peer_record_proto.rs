@@ -21,37 +21,7 @@ pub struct PeerRecord {
     pub addresses: Vec<peer_record_proto::mod_PeerRecord::AddressInfo>,
 }
 
-impl<'a> MessageRead<'a> for PeerRecord {
-    fn from_reader(r: &mut BytesReader, bytes: &'a [u8]) -> Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl MessageWrite for PeerRecord {
-    fn get_size(&self) -> usize { unreachable!() 
-
-
-
-
-}
-
-    fn write_message<W: WriterBackend>(&self, w: &mut Writer<W>) -> Result<()> { unreachable!() 
-
-
-
-
-}
-}
 
 pub mod mod_PeerRecord {
 
@@ -63,31 +33,7 @@ pub struct AddressInfo {
     pub multiaddr: Vec<u8>,
 }
 
-impl<'a> MessageRead<'a> for AddressInfo {
-    fn from_reader(r: &mut BytesReader, bytes: &'a [u8]) -> Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-}
-
-impl MessageWrite for AddressInfo {
-    fn get_size(&self) -> usize { unreachable!() 
-
-
-}
-
-    fn write_message<W: WriterBackend>(&self, w: &mut Writer<W>) -> Result<()> { unreachable!() 
-
-
-}
-}
 
 }
 

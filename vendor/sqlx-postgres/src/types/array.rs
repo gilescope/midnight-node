@@ -55,18 +55,6 @@ pub trait PgHasArrayType {
     }
 }
 
-impl<T> PgHasArrayType for &T
-where
-    T: PgHasArrayType,
-{
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-
-    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
-
-}
-}
 
 impl<T> PgHasArrayType for Option<T>
 where
@@ -81,15 +69,6 @@ where
 }
 }
 
-impl<T> PgHasArrayType for Text<T> {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-
-    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
-
-}
-}
 
 impl<T> Type<Postgres> for [T]
 where

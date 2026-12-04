@@ -26,17 +26,6 @@ pub trait DecodeAll: Sized {
 	fn decode_all(input: &mut &[u8]) -> Result<Self, Error>;
 }
 
-impl<T: Decode> DecodeAll for T {
-	fn decode_all(input: &mut &[u8]) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

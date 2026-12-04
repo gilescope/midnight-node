@@ -81,23 +81,9 @@ where
 
 struct Val(String, String);
 
-impl<'de> IntoDeserializer<'de, Error> for Val {
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
 
 struct VarName(String);
 
-impl<'de> IntoDeserializer<'de, Error> for VarName {
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
 
 impl<Iter: Iterator<Item = (String, String)>> Iterator for Vars<Iter> {
     type Item = (VarName, Val);

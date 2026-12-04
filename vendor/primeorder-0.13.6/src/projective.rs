@@ -224,17 +224,6 @@ where
 }
 }
 
-impl<C> FromEncodedPoint<C> for ProjectivePoint<C>
-where
-    C: PrimeCurveParams,
-    FieldBytes<C>: Copy,
-    FieldBytesSize<C>: ModulusSize,
-    CompressedPoint<C>: Copy,
-{
-    fn from_encoded_point(p: &EncodedPoint<C>) -> CtOption<Self> { unreachable!() 
-
-}
-}
 
 impl<C> Group for ProjectivePoint<C>
 where
@@ -396,17 +385,6 @@ where
 }
 }
 
-impl<C> ToEncodedPoint<C> for ProjectivePoint<C>
-where
-    C: PrimeCurveParams,
-    FieldBytesSize<C>: ModulusSize,
-    CompressedPoint<C>: Copy,
-    <UncompressedPointSize<C> as ArrayLength<u8>>::ArrayType: Copy,
-{
-    fn to_encoded_point(&self, compress: bool) -> EncodedPoint<C> { unreachable!() 
-
-}
-}
 
 impl<C> TryFrom<ProjectivePoint<C>> for PublicKey<C>
 where

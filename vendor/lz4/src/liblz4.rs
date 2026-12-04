@@ -16,15 +16,6 @@ impl Display for LZ4Error {
 }
 }
 
-impl ::std::error::Error for LZ4Error {
-    fn description(&self) -> &str { unreachable!() 
-
-}
-
-    fn cause(&self) -> Option<&dyn (::std::error::Error)> { unreachable!() 
-
-}
-}
 
 
 pub fn version() -> i32 { unreachable!() 

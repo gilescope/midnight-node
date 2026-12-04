@@ -34,16 +34,6 @@ impl Limb {
     }
 }
 
-impl CheckedMul for Limb {
-    type Output = Self;
-
-    #[inline]
-    fn checked_mul(&self, rhs: Self) -> CtOption<Self> { unreachable!() 
-
-
-
-}
-}
 
 impl Mul for Wrapping<Limb> {
     type Output = Self;
@@ -89,49 +79,9 @@ impl MulAssign<&Wrapping<Limb>> for Wrapping<Limb> {
 }
 }
 
-impl Mul for Checked<Limb> {
-    type Output = Self;
-
-    fn mul(self, rhs: Self) -> Checked<Limb> { unreachable!() 
 
 
 
-
-}
-}
-
-impl Mul<&Checked<Limb>> for Checked<Limb> {
-    type Output = Checked<Limb>;
-
-    fn mul(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
-
-
-
-
-}
-}
-
-impl Mul<Checked<Limb>> for &Checked<Limb> {
-    type Output = Checked<Limb>;
-
-    fn mul(self, rhs: Checked<Limb>) -> Checked<Limb> { unreachable!() 
-
-
-
-
-}
-}
-
-impl Mul<&Checked<Limb>> for &Checked<Limb> {
-    type Output = Checked<Limb>;
-
-    fn mul(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
-
-
-
-
-}
-}
 
 impl MulAssign for Checked<Limb> {
     fn mul_assign(&mut self, other: Self) { unreachable!() 

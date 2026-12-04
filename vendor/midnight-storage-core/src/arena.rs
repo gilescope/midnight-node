@@ -140,33 +140,6 @@ impl<H: Digest> Tagged for ArenaHash<H> {
 }
 }
 
-impl<D: DB> Storable<D> for ArenaHash<D::Hasher> {
-    fn children(&self) -> std::vec::Vec<ArenaKey<<D as DB>::Hasher>> { unreachable!() 
-
-}
-
-    fn to_binary_repr<W: std::io::Write>(&self, writer: &mut W) -> Result<(), std::io::Error>
-    where
-        Self: Sized,
-    { unreachable!() 
-
-
-}
-
-    fn from_binary_repr<R: std::io::Read>(
-        reader: &mut R,
-        _child_hashes: &mut impl Iterator<Item = ArenaKey<<D as DB>::Hasher>>,
-        _loader: &impl Loader<D>,
-    ) -> Result<Self, std::io::Error>
-    where
-        Self: Sized,
-    { unreachable!() 
-
-
-
-
-}
-}
 
 // impl<H: Digest + 'static> WellBehaved for ArenaHash<H> {}
 

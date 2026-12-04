@@ -110,11 +110,6 @@ impl Display for InvalidInput {
 }
 }
 
-impl Error for InvalidInput {
-    fn description(&self) -> &str { unreachable!() 
-
-}
-}
 
 /**
 Represents an atomic type supported by a target.

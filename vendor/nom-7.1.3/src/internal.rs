@@ -297,14 +297,6 @@ pub struct Map<F, G, O1> {
   phantom: core::marker::PhantomData<O1>,
 }
 
-impl<'a, I, O1, O2, E, F: Parser<I, O1, E>, G: Fn(O1) -> O2> Parser<I, O2, E> for Map<F, G, O1> {
-  fn parse(&mut self, i: I) -> IResult<I, O2, E> { unreachable!() 
-
-
-
-
-}
-}
 
 /// Implementation of `Parser::flat_map`
 #[cfg_attr(nightly, warn(rustdoc::missing_doc_code_examples))]
@@ -314,14 +306,6 @@ pub struct FlatMap<F, G, O1> {
   phantom: core::marker::PhantomData<O1>,
 }
 
-impl<'a, I, O1, O2, E, F: Parser<I, O1, E>, G: Fn(O1) -> H, H: Parser<I, O2, E>> Parser<I, O2, E>
-  for FlatMap<F, G, O1>
-{
-  fn parse(&mut self, i: I) -> IResult<I, O2, E> { unreachable!() 
-
-
-}
-}
 
 /// Implementation of `Parser::and_then`
 #[cfg_attr(nightly, warn(rustdoc::missing_doc_code_examples))]
@@ -331,15 +315,6 @@ pub struct AndThen<F, G, O1> {
   phantom: core::marker::PhantomData<O1>,
 }
 
-impl<'a, I, O1, O2, E, F: Parser<I, O1, E>, G: Parser<O1, O2, E>> Parser<I, O2, E>
-  for AndThen<F, G, O1>
-{
-  fn parse(&mut self, i: I) -> IResult<I, O2, E> { unreachable!() 
-
-
-
-}
-}
 
 /// Implementation of `Parser::and`
 #[cfg_attr(nightly, warn(rustdoc::missing_doc_code_examples))]
@@ -348,15 +323,6 @@ pub struct And<F, G> {
   g: G,
 }
 
-impl<'a, I, O1, O2, E, F: Parser<I, O1, E>, G: Parser<I, O2, E>> Parser<I, (O1, O2), E>
-  for And<F, G>
-{
-  fn parse(&mut self, i: I) -> IResult<I, (O1, O2), E> { unreachable!() 
-
-
-
-}
-}
 
 /// Implementation of `Parser::or`
 #[cfg_attr(nightly, warn(rustdoc::missing_doc_code_examples))]
@@ -365,19 +331,6 @@ pub struct Or<F, G> {
   g: G,
 }
 
-impl<'a, I: Clone, O, E: crate::error::ParseError<I>, F: Parser<I, O, E>, G: Parser<I, O, E>>
-  Parser<I, O, E> for Or<F, G>
-{
-  fn parse(&mut self, i: I) -> IResult<I, O, E> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 /// Implementation of `Parser::into`
 #[cfg_attr(nightly, warn(rustdoc::missing_doc_code_examples))]

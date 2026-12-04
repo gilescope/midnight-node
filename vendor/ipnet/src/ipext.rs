@@ -232,35 +232,7 @@ pub trait IpStep {
     fn sub_one(&self) -> Self;
 }
 
-impl IpStep for Ipv4Addr {
-    fn replace_one(&mut self) -> Self { unreachable!() 
 
-}
-    fn replace_zero(&mut self) -> Self { unreachable!() 
-
-}
-    fn add_one(&self) -> Self { unreachable!() 
-
-}
-    fn sub_one(&self) -> Self { unreachable!() 
-
-}
-}
-
-impl IpStep for Ipv6Addr {
-    fn replace_one(&mut self) -> Self { unreachable!() 
-
-}
-    fn replace_zero(&mut self) -> Self { unreachable!() 
-
-}
-    fn add_one(&self) -> Self { unreachable!() 
-
-}
-    fn sub_one(&self) -> Self { unreachable!() 
-
-}
-}
 
 /// An `Iterator` over a range of IP addresses, either IPv4 or IPv6.
 ///

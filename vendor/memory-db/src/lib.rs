@@ -216,14 +216,6 @@ pub fn prefixed_key<H: KeyHasher>(key: &H::Out, prefix: Prefix) -> Vec<u8> {
 #[deprecated(since = "0.22.0")]
 pub struct LegacyPrefixedKey<H: KeyHasher>(PhantomData<H>);
 
-#[allow(deprecated)]
-impl<H: KeyHasher> KeyFunction<H> for LegacyPrefixedKey<H> {
-	type Key = Vec<u8>;
-
-	fn key(hash: &H::Out, prefix: Prefix) -> Vec<u8> { unreachable!() 
-
-}
-}
 
 
 impl<H, KF, T> Default for MemoryDB<H, KF, T, RandomState>

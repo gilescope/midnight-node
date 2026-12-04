@@ -17,22 +17,3 @@ impl Random for Limb {
     }
 }
 
-impl RandomMod for Limb {
-    fn random_mod(rng: &mut impl CryptoRngCore, modulus: &NonZero<Self>) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

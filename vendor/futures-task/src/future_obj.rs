@@ -52,14 +52,6 @@ impl<'a, T> From<FutureObj<'a, T>> for LocalFutureObj<'a, T> {
 }
 }
 
-impl<T> Future for LocalFutureObj<'_, T> {
-    type Output = T;
-
-    #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> { unreachable!() 
-
-}
-}
 
 impl<T> Drop for LocalFutureObj<'_, T> {
     fn drop(&mut self) { unreachable!() 
@@ -95,14 +87,6 @@ impl<T> fmt::Debug for FutureObj<'_, T> {
 }
 }
 
-impl<T> Future for FutureObj<'_, T> {
-    type Output = T;
-
-    #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> { unreachable!() 
-
-}
-}
 
 /// A custom implementation of a future trait object for `FutureObj`, providing
 /// a vtable with drop support.

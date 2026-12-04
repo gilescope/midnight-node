@@ -1530,19 +1530,6 @@ fn print_error_chain(f: &mut fmt::Formatter<'_>, e: &dyn error::Error) -> fmt::R
     Ok(())
 }
 
-impl error::Error for DialError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Possible errors when upgrading an inbound connection.
 #[derive(Debug)]
@@ -1604,17 +1591,6 @@ impl fmt::Display for ListenError {
     }
 }
 
-impl error::Error for ListenError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 /// A connection was denied.
 ///
@@ -1652,11 +1628,6 @@ impl fmt::Display for ConnectionDenied {
     }
 }
 
-impl error::Error for ConnectionDenied {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
-
-}
-}
 
 /// Information about the connections obtained by [`Swarm::network_info()`].
 #[derive(Clone, Debug)]

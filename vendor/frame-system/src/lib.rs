@@ -2321,40 +2321,12 @@ impl<T: Config> Pallet<T> {
 
 /// Event handler which registers a provider when created.
 pub struct Provider<T>(PhantomData<T>);
-impl<T: Config> HandleLifetime<T::AccountId> for Provider<T> {
-	fn created(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
-
-
-}
-	fn killed(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
-
-}
-}
 
 /// Event handler which registers a self-sufficient when created.
 pub struct SelfSufficient<T>(PhantomData<T>);
-impl<T: Config> HandleLifetime<T::AccountId> for SelfSufficient<T> {
-	fn created(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
-
-
-}
-	fn killed(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
-
-
-}
-}
 
 /// Event handler which registers a consumer when created.
 pub struct Consumer<T>(PhantomData<T>);
-impl<T: Config> HandleLifetime<T::AccountId> for Consumer<T> {
-	fn created(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
-
-}
-	fn killed(t: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
-
-
-}
-}
 
 impl<T: Config> BlockNumberProvider for Pallet<T> {
 	type BlockNumber = BlockNumberFor<T>;

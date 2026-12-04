@@ -89,12 +89,6 @@ impl ThreadPool {
 
 }
 
-impl Spawn for ThreadPool {
-    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
-
-
-}
-}
 
 impl PoolState {
     fn send(&self, msg: Message) { unreachable!() 
@@ -193,13 +187,6 @@ impl fmt::Debug for Task {
 }
 }
 
-impl ArcWake for WakeHandle {
-    fn wake_by_ref(arc_self: &Arc<Self>) { unreachable!() 
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

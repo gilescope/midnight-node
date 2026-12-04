@@ -47,11 +47,6 @@ pub mod host_function {
 }
 	}
 
-	impl Backend for Injector {
-		fn gas_meter<R: Rules>(self, _module: &Module, _rules: &R) -> GasMeter { unreachable!() 
-
-}
-	}
 }
 
 /// Gas metering with a mutable global.
@@ -89,50 +84,4 @@ pub mod mutable_global {
 }
 	}
 
-	impl Backend for Injector {
-		fn gas_meter<R: Rules>(self, module: &Module, rules: &R) -> GasMeter { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-	}
 }

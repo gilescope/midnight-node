@@ -112,31 +112,7 @@ impl<T> Folder<T> for ListVecFolder<T> {
     }
 }
 
-/// Extends a binary heap with items from a parallel iterator.
-impl<T> ParallelExtend<T> for BinaryHeap<T>
-where
-    T: Ord + Send,
-{
-    fn par_extend<I>(&mut self, par_iter: I)
-    where
-        I: IntoParallelIterator<Item = T>,
-    { unreachable!() 
 
-}
-}
-
-/// Extends a binary heap with copied items from a parallel iterator.
-impl<'a, T> ParallelExtend<&'a T> for BinaryHeap<T>
-where
-    T: 'a + Copy + Ord + Send + Sync,
-{
-    fn par_extend<I>(&mut self, par_iter: I)
-    where
-        I: IntoParallelIterator<Item = &'a T>,
-    { unreachable!() 
-
-}
-}
 
 /// Extends a B-tree map with items from a parallel iterator.
 impl<K, V> ParallelExtend<(K, V)> for BTreeMap<K, V>
@@ -166,31 +142,7 @@ where
 }
 }
 
-/// Extends a B-tree set with items from a parallel iterator.
-impl<T> ParallelExtend<T> for BTreeSet<T>
-where
-    T: Ord + Send,
-{
-    fn par_extend<I>(&mut self, par_iter: I)
-    where
-        I: IntoParallelIterator<Item = T>,
-    { unreachable!() 
 
-}
-}
-
-/// Extends a B-tree set with copied items from a parallel iterator.
-impl<'a, T> ParallelExtend<&'a T> for BTreeSet<T>
-where
-    T: 'a + Copy + Ord + Send + Sync,
-{
-    fn par_extend<I>(&mut self, par_iter: I)
-    where
-        I: IntoParallelIterator<Item = &'a T>,
-    { unreachable!() 
-
-}
-}
 
 /// Extends a hash map with items from a parallel iterator.
 impl<K, V, S> ParallelExtend<(K, V)> for HashMap<K, V, S>
@@ -286,60 +238,8 @@ struct ListFolder<T> {
 
 struct ListReducer;
 
-impl<T: Send> Consumer<T> for ListConsumer {
-    type Folder = ListFolder<T>;
-    type Reducer = ListReducer;
-    type Result = LinkedList<T>;
-
-    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
 
 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<T: Send> UnindexedConsumer<T> for ListConsumer {
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
-
-impl<T> Folder<T> for ListFolder<T> {
-    type Result = LinkedList<T>;
-
-    fn consume(mut self, item: T) -> Self { unreachable!() 
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-}
-
-    fn complete(self) -> Self::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
 
 impl<T> Reducer<LinkedList<T>> for ListReducer {
     fn reduce(self, mut left: LinkedList<T>, mut right: LinkedList<T>) -> LinkedList<T> {
@@ -348,35 +248,8 @@ impl<T> Reducer<LinkedList<T>> for ListReducer {
     }
 }
 
-/// Extends an OS-string with string slices from a parallel iterator.
-impl<'a> ParallelExtend<&'a OsStr> for OsString {
-    fn par_extend<I>(&mut self, par_iter: I)
-    where
-        I: IntoParallelIterator<Item = &'a OsStr>,
-    { unreachable!() 
 
-}
-}
 
-/// Extends an OS-string with strings from a parallel iterator.
-impl ParallelExtend<OsString> for OsString {
-    fn par_extend<I>(&mut self, par_iter: I)
-    where
-        I: IntoParallelIterator<Item = OsString>,
-    { unreachable!() 
-
-}
-}
-
-/// Extends an OS-string with string slices from a parallel iterator.
-impl<'a> ParallelExtend<Cow<'a, OsStr>> for OsString {
-    fn par_extend<I>(&mut self, par_iter: I)
-    where
-        I: IntoParallelIterator<Item = Cow<'a, OsStr>>,
-    { unreachable!() 
-
-}
-}
 
 /// Extends a string with characters from a parallel iterator.
 impl ParallelExtend<char> for String {
@@ -408,64 +281,8 @@ struct ListStringFolder {
     string: String,
 }
 
-impl Consumer<char> for ListStringConsumer {
-    type Folder = ListStringFolder;
-    type Reducer = ListReducer;
-    type Result = LinkedList<String>;
-
-    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
 
 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl UnindexedConsumer<char> for ListStringConsumer {
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
-
-impl Folder<char> for ListStringFolder {
-    type Result = LinkedList<String>;
-
-    fn consume(mut self, item: char) -> Self { unreachable!() 
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = char>,
-    { unreachable!() 
-
-
-}
-
-    fn complete(self) -> Self::Result { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
 
 /// Extends a string with string slices from a parallel iterator.
 impl<'a> ParallelExtend<&'a str> for String {
@@ -507,31 +324,7 @@ impl<'a> ParallelExtend<Cow<'a, str>> for String {
 }
 }
 
-/// Extends a deque with items from a parallel iterator.
-impl<T> ParallelExtend<T> for VecDeque<T>
-where
-    T: Send,
-{
-    fn par_extend<I>(&mut self, par_iter: I)
-    where
-        I: IntoParallelIterator<Item = T>,
-    { unreachable!() 
 
-}
-}
-
-/// Extends a deque with copied items from a parallel iterator.
-impl<'a, T> ParallelExtend<&'a T> for VecDeque<T>
-where
-    T: 'a + Copy + Send + Sync,
-{
-    fn par_extend<I>(&mut self, par_iter: I)
-    where
-        I: IntoParallelIterator<Item = &'a T>,
-    { unreachable!() 
-
-}
-}
 
 /// Extends a vector with items from a parallel iterator.
 impl<T> ParallelExtend<T> for Vec<T>

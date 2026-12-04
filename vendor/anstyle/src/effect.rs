@@ -231,20 +231,6 @@ impl core::ops::BitOrAssign for Effects {
 }
 }
 
-/// # Examples
-///
-/// ```rust
-/// let effects = (anstyle::Effects::BOLD | anstyle::Effects::UNDERLINE) - anstyle::Effects::BOLD;
-/// assert_eq!(format!("{:?}", effects), "Effects(UNDERLINE)");
-/// ```
-impl core::ops::Sub for Effects {
-    type Output = Self;
-
-    #[inline]
-    fn sub(self, other: Self) -> Self { unreachable!() 
-
-}
-}
 
 /// # Examples
 ///

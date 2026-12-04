@@ -38,11 +38,6 @@ impl<'s> MigrationSource<'s> for &'s Path {
 }
 }
 
-impl MigrationSource<'static> for PathBuf {
-    fn resolve(self) -> BoxFuture<'static, Result<Vec<Migration>, BoxDynError>> { unreachable!() 
-
-}
-}
 
 #[derive(thiserror::Error, Debug)]
 #[error("{message}")]

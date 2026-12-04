@@ -225,22 +225,7 @@ pub trait HeuristicFrequencyRank {
 /// The default byte frequency heuristic that is good for most haystacks.
 pub(crate) struct DefaultFrequencyRank;
 
-impl HeuristicFrequencyRank for DefaultFrequencyRank {
-    fn rank(&self, byte: u8) -> u8 { unreachable!() 
 
-}
-}
-
-/// This permits passing any implementation of `HeuristicFrequencyRank` as a
-/// borrowed version of itself.
-impl<'a, R> HeuristicFrequencyRank for &'a R
-where
-    R: HeuristicFrequencyRank,
-{
-    fn rank(&self, byte: u8) -> u8 { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

@@ -54,32 +54,6 @@ where
 }
 }
 
-impl<T, U> Future for Collect<T, U, U::InternalCollection>
-where
-    T: Stream,
-    U: FromStream<T::Item>,
-{
-    type Output = U;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<U> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 // ===== FromStream implementations
 

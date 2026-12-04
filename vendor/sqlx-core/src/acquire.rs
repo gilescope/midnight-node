@@ -80,23 +80,6 @@ pub trait Acquire<'c> {
     fn begin(self) -> BoxFuture<'c, Result<Transaction<'c, Self::Database>, Error>>;
 }
 
-impl<'a, DB: Database> Acquire<'a> for &'_ Pool<DB> {
-    type Database = DB;
-
-    type Connection = PoolConnection<DB>;
-
-    fn acquire(self) -> BoxFuture<'static, Result<Self::Connection, Error>> { unreachable!() 
-
-}
-
-    fn begin(self) -> BoxFuture<'static, Result<Transaction<'a, DB>, Error>> { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[macro_export]
 macro_rules! impl_acquire {

@@ -55,13 +55,6 @@ impl Sub for VoteWeight {
 	}
 }
 
-impl Sub<VoterWeight> for VoteWeight {
-	type Output = Self;
-
-	fn sub(self, rhs: VoterWeight) -> Self { unreachable!() 
-
-}
-}
 
 impl PartialEq<VoterWeight> for VoteWeight {
 	fn eq(&self, other: &VoterWeight) -> bool { unreachable!() 

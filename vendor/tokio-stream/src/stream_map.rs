@@ -594,14 +594,6 @@ where
     }
 }
 
-impl<K, V> Extend<(K, V)> for StreamMap<K, V> {
-    fn extend<T>(&mut self, iter: T)
-    where
-        T: IntoIterator<Item = (K, V)>,
-    { unreachable!() 
-
-}
-}
 
 mod rand {
     use std::cell::Cell;

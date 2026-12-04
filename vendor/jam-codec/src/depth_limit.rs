@@ -70,22 +70,6 @@ impl<I: Input> Input for DepthTrackingInput<'_, I> {
 }
 }
 
-impl<T: Decode> DecodeLimit for T {
-	fn decode_all_with_depth_limit(limit: u32, input: &mut &[u8]) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-	fn decode_with_depth_limit<I: Input>(limit: u32, input: &mut I) -> Result<Self, Error> { unreachable!() 
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

@@ -48,20 +48,6 @@ pub(crate) trait Observable: Copy {
     type Bytes: Sized + AsRef<[u8]>;
     fn to_le_bytes(self) -> Self::Bytes;
 }
-impl Observable for u32 {
-    type Bytes = [u8; 4];
-
-    fn to_le_bytes(self) -> Self::Bytes { unreachable!() 
-
-}
-}
-impl Observable for u64 {
-    type Bytes = [u8; 8];
-
-    fn to_le_bytes(self) -> Self::Bytes { unreachable!() 
-
-}
-}
 
 /// Fill dest from src
 ///

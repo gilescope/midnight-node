@@ -135,12 +135,6 @@ impl fmt::Write for InlineString {
 }
 }
 
-impl hash::Hash for InlineString {
-    #[inline]
-    fn hash<H: hash::Hasher>(&self, hasher: &mut H) { unreachable!() 
-
-}
-}
 
 impl ops::Index<ops::Range<usize>> for InlineString {
     type Output = str;

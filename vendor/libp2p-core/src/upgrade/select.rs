@@ -87,53 +87,5 @@ where
     }
 }
 
-impl<C, A, B, TA, TB, EA, EB> InboundConnectionUpgrade<C> for SelectUpgrade<A, B>
-where
-    A: InboundConnectionUpgrade<C, Output = TA, Error = EA>,
-    B: InboundConnectionUpgrade<C, Output = TB, Error = EB>,
-{
-    type Output = future::Either<TA, TB>;
-    type Error = Either<EA, EB>;
-    type Future = EitherFuture<A::Future, B::Future>;
-
-    fn upgrade_inbound(self, sock: C, info: Self::Info) -> Self::Future { unreachable!() 
 
 
-
-
-}
-}
-
-impl<C, A, B, TA, TB, EA, EB> OutboundUpgrade<C> for SelectUpgrade<A, B>
-where
-    A: OutboundUpgrade<C, Output = TA, Error = EA>,
-    B: OutboundUpgrade<C, Output = TB, Error = EB>,
-{
-    type Output = future::Either<TA, TB>;
-    type Error = Either<EA, EB>;
-    type Future = EitherFuture<A::Future, B::Future>;
-
-    fn upgrade_outbound(self, sock: C, info: Self::Info) -> Self::Future { unreachable!() 
-
-
-
-
-}
-}
-
-impl<C, A, B, TA, TB, EA, EB> OutboundConnectionUpgrade<C> for SelectUpgrade<A, B>
-where
-    A: OutboundConnectionUpgrade<C, Output = TA, Error = EA>,
-    B: OutboundConnectionUpgrade<C, Output = TB, Error = EB>,
-{
-    type Output = future::Either<TA, TB>;
-    type Error = Either<EA, EB>;
-    type Future = EitherFuture<A::Future, B::Future>;
-
-    fn upgrade_outbound(self, sock: C, info: Self::Info) -> Self::Future { unreachable!() 
-
-
-
-
-}
-}

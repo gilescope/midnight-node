@@ -236,13 +236,3 @@ impl<Fut: Future> FusedStream for FuturesOrdered<Fut> {
 }
 }
 
-impl<Fut: Future> Extend<Fut> for FuturesOrdered<Fut> {
-    fn extend<I>(&mut self, iter: I)
-    where
-        I: IntoIterator<Item = Fut>,
-    { unreachable!() 
-
-
-
-}
-}

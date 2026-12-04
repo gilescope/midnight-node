@@ -80,59 +80,9 @@ macro_rules! delegate_call {
     }
 }
 
-impl<L, R, O> Future for Either<L, R>
-where
-    L: Future<Output = O>,
-    R: Future<Output = O>,
-{
-    type Output = O;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-}
-}
 
-impl<L, R> AsyncRead for Either<L, R>
-where
-    L: AsyncRead,
-    R: AsyncRead,
-{
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut ReadBuf<'_>,
-    ) -> Poll<Result<()>> { unreachable!() 
-
-}
-}
-
-impl<L, R> AsyncBufRead for Either<L, R>
-where
-    L: AsyncBufRead,
-    R: AsyncBufRead,
-{
-    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<&[u8]>> { unreachable!() 
-
-}
-
-    fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
-
-}
-}
-
-impl<L, R> AsyncSeek for Either<L, R>
-where
-    L: AsyncSeek,
-    R: AsyncSeek,
-{
-    fn start_seek(self: Pin<&mut Self>, position: SeekFrom) -> Result<()> { unreachable!() 
-
-}
-
-    fn poll_complete(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<u64>> { unreachable!() 
-
-}
-}
 
 impl<L, R> AsyncWrite for Either<L, R>
 where

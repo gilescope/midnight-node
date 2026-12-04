@@ -304,30 +304,9 @@ impl Extend<TokenStream> for TokenStream {
     }
 }
 
-impl Extend<Group> for TokenStream {
-    fn extend<I: IntoIterator<Item = Group>>(&mut self, tokens: I) { unreachable!() 
-
-}
-}
-
-impl Extend<Ident> for TokenStream {
-    fn extend<I: IntoIterator<Item = Ident>>(&mut self, tokens: I) { unreachable!() 
-
-}
-}
-
-impl Extend<Punct> for TokenStream {
-    fn extend<I: IntoIterator<Item = Punct>>(&mut self, tokens: I) { unreachable!() 
-
-}
-}
-
-impl Extend<Literal> for TokenStream {
-    fn extend<I: IntoIterator<Item = Literal>>(&mut self, tokens: I) { unreachable!() 
 
 
-}
-}
+
 
 /// Collects a number of token trees into a single stream.
 impl FromIterator<TokenTree> for TokenStream {

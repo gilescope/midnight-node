@@ -492,19 +492,7 @@ mod builder {
         }
     }
 
-    impl IntoValue for &String {
-        #[doc(hidden)]
-        fn into_value(self) -> String { unreachable!() 
 
-}
-    }
-
-    impl IntoValue for &str {
-        #[doc(hidden)]
-        fn into_value(self) -> String { unreachable!() 
-
-}
-    }
 }
 
 #[cfg(feature = "client-proxy-system")]

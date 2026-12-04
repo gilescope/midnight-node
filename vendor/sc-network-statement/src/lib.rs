@@ -704,15 +704,6 @@ trait TokenBucket: fmt::Debug + Send + Sync {
 	fn would_exceed(&self, n: NonZeroU32) -> bool;
 }
 
-impl<C> TokenBucket for RateLimiter<NotKeyed, InMemoryState, C, NoOpMiddleware<C::Instant>>
-where
-	C: Clock + fmt::Debug + Send + Sync,
-	C::Instant: fmt::Debug + Send + Sync,
-{
-	fn would_exceed(&self, n: NonZeroU32) -> bool { unreachable!() 
-
-}
-}
 
 /// Per-peer rate limiter using a token bucket algorithm.
 ///

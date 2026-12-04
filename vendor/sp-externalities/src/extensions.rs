@@ -336,12 +336,6 @@ impl Extensions {
 	}
 }
 
-impl Extend<Extensions> for Extensions {
-	fn extend<T: IntoIterator<Item = Extensions>>(&mut self, iter: T) { unreachable!() 
-
-
-}
-}
 
 impl<A: Extension> From<A> for Extensions {
 	fn from(ext: A) -> Self { unreachable!() 

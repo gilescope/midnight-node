@@ -50,12 +50,6 @@ impl<'a, P: Parent> Impl<'a, P> {
 impl<'a> Impl<'a, Generator> {
 }
 
-impl<'a, P: Parent> FnParent for Impl<'a, P> {
-    fn append(&mut self, fn_definition: StreamBuilder, fn_body: StreamBuilder) -> Result { unreachable!() 
-
-
-}
-}
 
 impl<'a, P: Parent> Drop for Impl<'a, P> {
     fn drop(&mut self) { unreachable!() 

@@ -238,14 +238,6 @@ where
 }
 }
 
-impl<C> FromSec1Point<C> for ProjectivePoint<C>
-where
-    C: PrimeCurveParams,
-{
-    fn from_sec1_point(p: &Sec1Point<C>) -> ctutils::CtOption<Self> { unreachable!() 
-
-}
-}
 
 impl<C> Generate for ProjectivePoint<C>
 where
@@ -358,14 +350,6 @@ where
 impl<C> PrimeCurve for ProjectivePoint<C> where C: PrimeCurveParams {}
 impl<C> PrimeGroup for ProjectivePoint<C> where C: PrimeCurveParams {}
 
-impl<C> WnafGroup for ProjectivePoint<C>
-where
-    C: PrimeCurveParams,
-{
-    fn recommended_wnaf_for_num_scalars(_num_scalars: usize) -> usize { unreachable!() 
-
-}
-}
 
 //
 // Batch trait impls
@@ -512,14 +496,6 @@ where
 }
 }
 
-impl<C> ToSec1Point<C> for ProjectivePoint<C>
-where
-    C: PrimeCurveParams,
-{
-    fn to_sec1_point(&self, compress: bool) -> Sec1Point<C> { unreachable!() 
-
-}
-}
 
 /// The constant-time alternative is available at [`NonIdentity::new()`].
 impl<C> TryFrom<ProjectivePoint<C>> for NonIdentity<ProjectivePoint<C>>

@@ -432,44 +432,6 @@ impl<Alg: AeadMutInPlace> AeadMut for Alg {
 }
 }
 
-impl<Alg: AeadInPlace> AeadMutInPlace for Alg {
-    fn encrypt_in_place(
-        &mut self,
-        nonce: &Nonce<Self>,
-        associated_data: &[u8],
-        buffer: &mut impl Buffer,
-    ) -> Result<()> { unreachable!() 
-
-}
-
-    fn encrypt_in_place_detached(
-        &mut self,
-        nonce: &Nonce<Self>,
-        associated_data: &[u8],
-        buffer: &mut [u8],
-    ) -> Result<Tag<Self>> { unreachable!() 
-
-}
-
-    fn decrypt_in_place(
-        &mut self,
-        nonce: &Nonce<Self>,
-        associated_data: &[u8],
-        buffer: &mut impl Buffer,
-    ) -> Result<()> { unreachable!() 
-
-}
-
-    fn decrypt_in_place_detached(
-        &mut self,
-        nonce: &Nonce<Self>,
-        associated_data: &[u8],
-        buffer: &mut [u8],
-        tag: &Tag<Self>,
-    ) -> Result<()> { unreachable!() 
-
-}
-}
 
 /// AEAD payloads (message + AAD).
 ///

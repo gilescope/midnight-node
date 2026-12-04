@@ -198,25 +198,7 @@ impl<'a, T> IntoIterator for &'a Set<T> {
 }
 }
 
-impl<'a, T> Extend<&'a T> for Set<T>
-where
-    T: Hash + Eq + Ord + Copy + 'a,
-{
-    #[inline]
-    fn extend<Iter: IntoIterator<Item = &'a T>>(&mut self, iter: Iter) { unreachable!() 
 
-}
-}
-
-impl<T> Extend<T> for Set<T>
-where
-    T: Hash + Eq + Ord,
-{
-    #[inline]
-    fn extend<Iter: IntoIterator<Item = T>>(&mut self, iter: Iter) { unreachable!() 
-
-}
-}
 
 impl<'a, T> BitAnd<Self> for &'a Set<T>
 where
@@ -260,19 +242,6 @@ where
 }
 }
 
-impl<'a, T> Sub<Self> for &'a Set<T>
-where
-    T: Eq + Hash + Ord + Clone + 'a,
-{
-    type Output = Set<T>;
-
-    #[inline]
-    fn sub(self, rhs: Self) -> Set<T> { unreachable!() 
-
-
-
-}
-}
 
 /// An iterator over the items of a [`Set`].
 #[derive(Debug, Clone)]

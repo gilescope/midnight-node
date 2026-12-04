@@ -157,14 +157,6 @@ impl FixedServerNameResolver {
 }
 }
 
-impl ResolveServerName for FixedServerNameResolver {
-    fn resolve(
-        &self,
-        _: &Uri,
-    ) -> Result<ServerName<'static>, Box<dyn std::error::Error + Sync + Send>> { unreachable!() 
-
-}
-}
 
 impl<F, E> ResolveServerName for F
 where

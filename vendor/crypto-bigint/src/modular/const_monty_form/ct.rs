@@ -34,14 +34,6 @@ impl<MOD, const LIMBS: usize> CtEqSlice for ConstMontyForm<MOD, LIMBS> where
 {
 }
 
-impl<MOD, const LIMBS: usize> CtGt for ConstMontyForm<MOD, LIMBS>
-where
-    MOD: ConstMontyParams<LIMBS>,
-{
-    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
-
-}
-}
 
 impl<MOD, const LIMBS: usize> CtLt for ConstMontyForm<MOD, LIMBS>
 where

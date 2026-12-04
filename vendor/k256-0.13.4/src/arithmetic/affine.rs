@@ -181,34 +181,7 @@ impl Neg for AffinePoint {
 }
 }
 
-impl DecompressPoint<Secp256k1> for AffinePoint {
-    fn decompress(x_bytes: &FieldBytes, y_is_odd: Choice) -> CtOption<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-/// Decompaction using Taproot conventions as described in [BIP 340].
-///
-/// [BIP 340]: https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki
-impl DecompactPoint<Secp256k1> for AffinePoint {
-    fn decompact(x_bytes: &FieldBytes) -> CtOption<Self> { unreachable!() 
-
-}
-}
 
 impl GroupEncoding for AffinePoint {
     type Repr = CompressedPoint;

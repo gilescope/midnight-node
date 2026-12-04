@@ -218,13 +218,6 @@ pub trait TryCustomizedInit: Sized {
     fn try_new_customized(customization: &[u8]) -> Result<Self, Self::Error>;
 }
 
-impl<T: CustomizedInit> TryCustomizedInit for T {
-    type Error = core::convert::Infallible;
-
-    fn try_new_customized(customization: &[u8]) -> Result<Self, Self::Error> { unreachable!() 
-
-}
-}
 
 /// Types with a certain collision resistance.
 pub trait CollisionResistance {

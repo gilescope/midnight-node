@@ -162,29 +162,6 @@ impl<'r> RecordDataDecodable<'r> for CSYNC {
     }
 }
 
-impl RecordData for CSYNC {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
-
-
-
-
-}
-
-    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
-
-
-
-
-}
-
-    fn record_type(&self) -> RecordType { unreachable!() 
-
-}
-
-    fn into_rdata(self) -> RData { unreachable!() 
-
-}
-}
 
 impl fmt::Display for CSYNC {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {

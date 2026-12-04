@@ -105,32 +105,6 @@ pub trait ThresholdOrd<T> {
 	fn tcmp(&self, other: &T, threshold: T) -> Ordering;
 }
 
-impl<T> ThresholdOrd<T> for T
-where
-	T: Ord + PartialOrd + Copy + Clone + traits::Zero + traits::Saturating,
-{
-	fn tcmp(&self, other: &T, threshold: T) -> Ordering { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// A collection-like object that is made of values of type `T` and can normalize its individual
 /// values around a centric point.

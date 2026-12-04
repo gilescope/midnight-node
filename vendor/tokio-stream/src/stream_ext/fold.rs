@@ -32,26 +32,3 @@ impl<St, B, F> FoldFuture<St, B, F> {
 }
 }
 
-impl<St, B, F> Future for FoldFuture<St, B, F>
-where
-    St: Stream,
-    F: FnMut(B, St::Item) -> B,
-{
-    type Output = B;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

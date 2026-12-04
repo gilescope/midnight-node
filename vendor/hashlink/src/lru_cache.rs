@@ -173,14 +173,6 @@ impl<K: Hash + Eq + Clone, V: Clone, S: BuildHasher + Clone> Clone for LruCache<
 }
 }
 
-impl<K: Eq + Hash, V, S: BuildHasher> Extend<(K, V)> for LruCache<K, V, S> {
-    #[inline]
-    fn extend<I: IntoIterator<Item = (K, V)>>(&mut self, iter: I) { unreachable!() 
-
-
-
-}
-}
 
 impl<K, V, S> IntoIterator for LruCache<K, V, S> {
     type Item = (K, V);

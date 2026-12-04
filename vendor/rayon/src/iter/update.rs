@@ -170,49 +170,7 @@ impl<'f, C, F> UpdateConsumer<'f, C, F> {
 }
 }
 
-impl<'f, T, C, F> Consumer<T> for UpdateConsumer<'f, C, F>
-where
-    C: Consumer<T>,
-    F: Fn(&mut T) + Send + Sync,
-{
-    type Folder = UpdateFolder<'f, C::Folder, F>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'f, T, C, F> UnindexedConsumer<T> for UpdateConsumer<'f, C, F>
-where
-    C: UnindexedConsumer<T>,
-    F: Fn(&mut T) + Send + Sync,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct UpdateFolder<'f, C, F> {
     base: C,
@@ -226,41 +184,6 @@ fn apply<T>(update_op: impl Fn(&mut T)) -> impl Fn(T) -> T {
     }
 }
 
-impl<'f, T, C, F> Folder<T> for UpdateFolder<'f, C, F>
-where
-    C: Folder<T>,
-    F: Fn(&mut T),
-{
-    type Result = C::Result;
-
-    fn consume(self, mut item: T) -> Self { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    fn complete(self) -> C::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
 
 /// Standard Update adaptor, based on `itertools::adaptors::Update`
 #[must_use = "iterator adaptors are lazy and do nothing unless consumed"]

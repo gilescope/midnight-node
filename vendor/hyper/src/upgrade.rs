@@ -298,29 +298,8 @@ mod sealed {
         }
     }
 
-    impl<B> CanUpgrade for &'_ mut http::Request<B> {
-        fn on_upgrade(self) -> OnUpgrade { unreachable!() 
 
 
-
-}
-    }
-
-    impl<B> CanUpgrade for http::Response<B> {
-        fn on_upgrade(mut self) -> OnUpgrade { unreachable!() 
-
-
-
-}
-    }
-
-    impl<B> CanUpgrade for &'_ mut http::Response<B> {
-        fn on_upgrade(self) -> OnUpgrade { unreachable!() 
-
-
-
-}
-    }
 }
 
 #[cfg(all(

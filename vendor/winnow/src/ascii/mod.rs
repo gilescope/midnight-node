@@ -1065,41 +1065,11 @@ pub trait Uint: Sized {
     fn try_from_dec_uint(slice: &str) -> Option<Self>;
 }
 
-impl Uint for u8 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
 
-}
-}
 
-impl Uint for u16 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
 
-}
-}
 
-impl Uint for u32 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
 
-}
-}
-
-impl Uint for u64 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
-
-}
-}
-
-impl Uint for u128 {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
-
-}
-}
-
-impl Uint for usize {
-    fn try_from_dec_uint(slice: &str) -> Option<Self> { unreachable!() 
-
-}
-}
 
 
 /// Metadata for parsing signed integers, see [`dec_int`]
@@ -1108,41 +1078,11 @@ pub trait Int: Sized {
     fn try_from_dec_int(slice: &str) -> Option<Self>;
 }
 
-impl Int for i8 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
 
-}
-}
 
-impl Int for i16 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
 
-}
-}
 
-impl Int for i32 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
 
-}
-}
-
-impl Int for i64 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
-
-}
-}
-
-impl Int for i128 {
-    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
-
-}
-}
-
-impl Int for isize {
-    fn try_from_dec_int(slice: &str) -> Option<Self> { unreachable!() 
-
-}
-}
 
 
 /// Metadata for parsing hex numbers, see [`hex_uint`]

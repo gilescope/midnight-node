@@ -334,67 +334,6 @@ impl NextRandomUdpSocket {
 
 }
 
-impl Future for NextRandomUdpSocket {
-    // TODO: clean this up, the RandomUdpSocket shouldn't care about the query type
-    type Output = io::Result<Option<std::net::UdpSocket>>;
-
-    /// polls until there is an available next random UDP port.
-    ///
-    /// if there is no port available after 10 attempts, returns NotReady
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 pub(crate) mod tests {

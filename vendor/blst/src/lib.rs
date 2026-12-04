@@ -128,17 +128,6 @@ impl PartialEq for blst_fp12 {
 }
 }
 
-impl core::ops::Mul for blst_fp12 {
-    type Output = Self;
-
-    fn mul(self, other: Self) -> Self { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl core::ops::MulAssign for blst_fp12 {
     fn mul_assign(&mut self, other: Self) { unreachable!() 

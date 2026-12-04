@@ -309,35 +309,6 @@ impl<'a, T: TrieLayout, DB> TrieBuilder<'a, T, DB> {
 }
 }
 
-impl<'a, T, DB> ProcessEncodedNode<TrieHash<T>> for TrieBuilder<'a, T, DB>
-where
-	T: TrieLayout,
-	DB: HashDB<T::Hash, DBValue>,
-{
-	fn process(
-		&mut self,
-		prefix: Prefix,
-		encoded_node: Vec<u8>,
-		is_root: bool,
-	) -> ChildReference<TrieHash<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn process_inner_hashed_value(&mut self, prefix: Prefix, value: &[u8]) -> TrieHash<T> { unreachable!() 
-
-}
-}
 
 /// Calculate the trie root of the trie.
 pub struct TrieRoot<T: TrieLayout> {
@@ -351,31 +322,6 @@ impl<T: TrieLayout> Default for TrieRoot<T> {
 }
 }
 
-impl<T: TrieLayout> ProcessEncodedNode<TrieHash<T>> for TrieRoot<T> {
-	fn process(
-		&mut self,
-		_: Prefix,
-		encoded_node: Vec<u8>,
-		is_root: bool,
-	) -> ChildReference<TrieHash<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn process_inner_hashed_value(&mut self, _prefix: Prefix, value: &[u8]) -> TrieHash<T> { unreachable!() 
-
-}
-}
 
 /// Get the trie root node encoding.
 pub struct TrieRootUnhashed<T: TrieLayout> {
@@ -438,29 +384,3 @@ impl<T: TrieLayout> ProcessEncodedNode<TrieHash<T>> for TrieRootPrint<T> {
 }
 }
 
-impl<T: TrieLayout> ProcessEncodedNode<TrieHash<T>> for TrieRootUnhashed<T> {
-	fn process(
-		&mut self,
-		_: Prefix,
-		encoded_node: Vec<u8>,
-		is_root: bool,
-	) -> ChildReference<<T::Hash as Hasher>::Out> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn process_inner_hashed_value(&mut self, _prefix: Prefix, value: &[u8]) -> TrieHash<T> { unreachable!() 
-
-}
-}

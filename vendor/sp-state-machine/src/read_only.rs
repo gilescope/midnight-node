@@ -44,14 +44,6 @@ pub trait InspectState<H: Hasher, B: Backend<H>> {
 	fn inspect_state<F: FnOnce() -> R, R>(&self, f: F) -> R;
 }
 
-impl<H: Hasher, B: Backend<H>> InspectState<H, B> for B
-where
-	H::Out: Encode,
-{
-	fn inspect_state<F: FnOnce() -> R, R>(&self, f: F) -> R { unreachable!() 
-
-}
-}
 
 /// Simple read-only externalities for any backend.
 ///

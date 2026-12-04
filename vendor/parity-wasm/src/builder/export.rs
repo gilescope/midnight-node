@@ -43,12 +43,6 @@ where
 }
 }
 
-impl<F> Invoke<elements::Internal> for ExportBuilder<F> {
-	type Result = Self;
-	fn invoke(self, val: elements::Internal) -> Self { unreachable!() 
-
-}
-}
 
 /// Internal mapping builder for export entry
 pub struct ExportInternalBuilder<F = Identity> {

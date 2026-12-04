@@ -215,27 +215,6 @@ impl<T> Compat<T> {
 }
 }
 
-impl<T> tokio::io::AsyncRead for Compat<T>
-where
-    T: futures_io::AsyncRead,
-{
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut tokio::io::ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<T> futures_io::AsyncRead for Compat<T>
 where
@@ -256,37 +235,7 @@ where
     }
 }
 
-impl<T> tokio::io::AsyncBufRead for Compat<T>
-where
-    T: futures_io::AsyncBufRead,
-{
-    fn poll_fill_buf<'a>(
-        self: Pin<&'a mut Self>,
-        cx: &mut Context<'_>,
-    ) -> Poll<io::Result<&'a [u8]>> { unreachable!() 
 
-}
-
-    fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
-
-}
-}
-
-impl<T> futures_io::AsyncBufRead for Compat<T>
-where
-    T: tokio::io::AsyncBufRead,
-{
-    fn poll_fill_buf<'a>(
-        self: Pin<&'a mut Self>,
-        cx: &mut Context<'_>,
-    ) -> Poll<io::Result<&'a [u8]>> { unreachable!() 
-
-}
-
-    fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
-
-}
-}
 
 impl<T> tokio::io::AsyncWrite for Compat<T>
 where
@@ -330,46 +279,7 @@ where
     }
 }
 
-impl<T: tokio::io::AsyncSeek> futures_io::AsyncSeek for Compat<T> {
-    fn poll_seek(
-        mut self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        pos: io::SeekFrom,
-    ) -> Poll<io::Result<u64>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-}
-
-impl<T: futures_io::AsyncSeek> tokio::io::AsyncSeek for Compat<T> {
-    fn start_seek(mut self: Pin<&mut Self>, pos: io::SeekFrom) -> io::Result<()> { unreachable!() 
-
-
-}
-
-    fn poll_complete(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<u64>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(unix)]
 impl<T: std::os::unix::io::AsRawFd> std::os::unix::io::AsRawFd for Compat<T> {

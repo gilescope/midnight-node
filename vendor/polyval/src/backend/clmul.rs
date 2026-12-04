@@ -43,13 +43,6 @@ impl ParBlocksSizeUser for Polyval {
     type ParBlocksSize = U1;
 }
 
-impl UhfBackend for Polyval {
-    fn proc_block(&mut self, x: &Block) { unreachable!() 
-
-
-
-}
-}
 
 impl Polyval {
 }

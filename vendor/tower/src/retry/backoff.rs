@@ -114,42 +114,11 @@ where
 }
 }
 
-impl<R> MakeBackoff for ExponentialBackoffMaker<R>
-where
-    R: Rng + Clone,
-{
-    type Backoff = ExponentialBackoff<R>;
-
-    fn make_backoff(&mut self) -> Self::Backoff { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 impl<R: Rng> ExponentialBackoff<R> {
 
 }
 
-impl<R> Backoff for ExponentialBackoff<R>
-where
-    R: Rng,
-{
-    type Future = tokio::time::Sleep;
-
-    fn next_backoff(&mut self) -> Self::Future { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 impl Default for ExponentialBackoffMaker {
     fn default() -> Self { unreachable!() 

@@ -13,71 +13,11 @@ pub struct HkdfExpanderUsingHmac(Box<dyn hmac::Key>);
 impl HkdfExpanderUsingHmac {
 }
 
-impl HkdfExpander for HkdfExpanderUsingHmac {
-    fn expand_slice(&self, info: &[&[u8]], output: &mut [u8]) -> Result<(), OutputLengthError> { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn expand_block(&self, info: &[&[u8]]) -> OkmBlock { unreachable!() 
-
-
-
-
-}
-
-    fn hash_len(&self) -> usize { unreachable!() 
-
-}
-}
 
 /// Implementation of `Hkdf` (and thence `HkdfExpander`) via `hmac::Hmac`.
 pub struct HkdfUsingHmac<'a>(pub &'a dyn hmac::Hmac);
 
-impl Hkdf for HkdfUsingHmac<'_> {
-    fn extract_from_zero_ikm(&self, salt: Option<&[u8]>) -> Box<dyn HkdfExpander> { unreachable!() 
 
-
-
-
-}
-
-    fn extract_from_secret(&self, salt: Option<&[u8]>, secret: &[u8]) -> Box<dyn HkdfExpander> { unreachable!() 
-
-
-
-
-}
-
-    fn expander_for_okm(&self, okm: &OkmBlock) -> Box<dyn HkdfExpander> { unreachable!() 
-
-}
-
-    fn hmac_sign(&self, key: &OkmBlock, message: &[u8]) -> hmac::Tag { unreachable!() 
-
-
-
-}
-}
-
-impl HkdfPrkExtract for HkdfUsingHmac<'_> {
-    fn extract_prk_from_secret(&self, salt: Option<&[u8]>, secret: &[u8]) -> Vec<u8> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Implementation of `HKDF-Expand` with an implicitly stored and immutable `PRK`.
 pub trait HkdfExpander: Send + Sync {

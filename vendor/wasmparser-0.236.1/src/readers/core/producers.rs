@@ -43,28 +43,6 @@ pub struct ProducersField<'a> {
     pub values: SectionLimited<'a, ProducersFieldValue<'a>>,
 }
 
-impl<'a> FromReader<'a> for ProducersField<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Represents a field value in the producers custom section.
 #[derive(Debug, Copy, Clone)]
@@ -75,10 +53,3 @@ pub struct ProducersFieldValue<'a> {
     pub version: &'a str,
 }
 
-impl<'a> FromReader<'a> for ProducersFieldValue<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-}
-}

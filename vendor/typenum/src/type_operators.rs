@@ -403,18 +403,6 @@ pub trait IsEqual<Rhs = Self> {
 }
 
 use crate::private::IsEqualPrivate;
-impl<A, B> IsEqual<B> for A
-where
-    A: Cmp<B> + IsEqualPrivate<B, Compare<A, B>>,
-{
-    type Output = <A as IsEqualPrivate<B, Compare<A, B>>>::Output;
-
-    #[inline]
-    fn is_equal(self, rhs: B) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 /// A **type operator** that returns `True` if `Self > Rhs`, otherwise returns `False`.
 pub trait IsGreater<Rhs = Self> {
@@ -426,18 +414,6 @@ pub trait IsGreater<Rhs = Self> {
 }
 
 use crate::private::IsGreaterPrivate;
-impl<A, B> IsGreater<B> for A
-where
-    A: Cmp<B> + IsGreaterPrivate<B, Compare<A, B>>,
-{
-    type Output = <A as IsGreaterPrivate<B, Compare<A, B>>>::Output;
-
-    #[inline]
-    fn is_greater(self, rhs: B) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 /// A **type operator** that returns `True` if `Self <= Rhs`, otherwise returns `False`.
 pub trait IsLessOrEqual<Rhs = Self> {
@@ -472,18 +448,6 @@ pub trait IsNotEqual<Rhs = Self> {
 }
 
 use crate::private::IsNotEqualPrivate;
-impl<A, B> IsNotEqual<B> for A
-where
-    A: Cmp<B> + IsNotEqualPrivate<B, Compare<A, B>>,
-{
-    type Output = <A as IsNotEqualPrivate<B, Compare<A, B>>>::Output;
-
-    #[inline]
-    fn is_not_equal(self, rhs: B) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 /// A **type operator** that returns `True` if `Self >= Rhs`, otherwise returns `False`.
 pub trait IsGreaterOrEqual<Rhs = Self> {
@@ -495,18 +459,6 @@ pub trait IsGreaterOrEqual<Rhs = Self> {
 }
 
 use crate::private::IsGreaterOrEqualPrivate;
-impl<A, B> IsGreaterOrEqual<B> for A
-where
-    A: Cmp<B> + IsGreaterOrEqualPrivate<B, Compare<A, B>>,
-{
-    type Output = <A as IsGreaterOrEqualPrivate<B, Compare<A, B>>>::Output;
-
-    #[inline]
-    fn is_greater_or_equal(self, rhs: B) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 /**
 A convenience macro for comparing type numbers. Use `op!` instead.

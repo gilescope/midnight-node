@@ -137,23 +137,6 @@ impl_for_non_zero!(
     NonZeroU128: u128
 );
 
-impl TypeInfo for Duration {
-    type Identity = Self;
-
-    fn type_info() -> Type { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<T> TypeInfo for Vec<T>
 where
@@ -166,16 +149,6 @@ where
     }
 }
 
-impl<T> TypeInfo for VecDeque<T>
-where
-    T: TypeInfo + 'static,
-{
-    type Identity = [T];
-
-    fn type_info() -> Type { unreachable!() 
-
-}
-}
 
 impl<T> TypeInfo for Option<T>
 where
@@ -263,19 +236,6 @@ where
     }
 }
 
-impl<T> TypeInfo for BinaryHeap<T>
-where
-    T: TypeInfo + 'static,
-{
-    type Identity = Self;
-
-    fn type_info() -> Type { unreachable!() 
-
-
-
-
-}
-}
 
 impl<T> TypeInfo for Box<T>
 where
@@ -288,27 +248,7 @@ where
     }
 }
 
-impl<T> TypeInfo for Rc<T>
-where
-    T: TypeInfo + ?Sized + 'static,
-{
-    type Identity = T;
 
-    fn type_info() -> Type { unreachable!() 
-
-}
-}
-
-impl<T> TypeInfo for Arc<T>
-where
-    T: TypeInfo + ?Sized + 'static,
-{
-    type Identity = T;
-
-    fn type_info() -> Type { unreachable!() 
-
-}
-}
 
 impl<T> TypeInfo for &T
 where
@@ -383,39 +323,7 @@ where
     }
 }
 
-impl<Idx> TypeInfo for Range<Idx>
-where
-    Idx: TypeInfo + 'static + PartialOrd + fmt::Debug,
-{
-    type Identity = Self;
-    fn type_info() -> Type { unreachable!() 
 
-
-
-
-
-
-
-
-}
-}
-
-impl<Idx> TypeInfo for RangeInclusive<Idx>
-where
-    Idx: TypeInfo + 'static + PartialOrd + fmt::Debug,
-{
-    type Identity = Self;
-    fn type_info() -> Type { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(feature = "bit-vec")]
 mod bit_vec {

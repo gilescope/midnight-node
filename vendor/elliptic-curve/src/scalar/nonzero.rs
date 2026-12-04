@@ -165,21 +165,6 @@ where
 }
 }
 
-impl<C> Generate for NonZeroScalar<C>
-where
-    C: CurveArithmetic,
-{
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl<C> Invert for NonZeroScalar<C>
 where
@@ -225,80 +210,11 @@ where
 }
 }
 
-impl<C> Mul<NonZeroScalar<C>> for NonZeroScalar<C>
-where
-    C: PrimeCurve + CurveArithmetic,
-{
-    type Output = Self;
-
-    #[inline]
-    fn mul(self, other: Self) -> Self { unreachable!() 
-
-}
-}
-
-impl<C> Mul<&NonZeroScalar<C>> for NonZeroScalar<C>
-where
-    C: PrimeCurve + CurveArithmetic,
-{
-    type Output = Self;
-
-    fn mul(self, other: &Self) -> Self { unreachable!() 
 
 
 
 
 
-}
-}
-
-impl<C, P> Mul<NonIdentity<P>> for NonZeroScalar<C>
-where
-    C: CurveArithmetic,
-    NonIdentity<P>: Mul<NonZeroScalar<C>, Output = NonIdentity<P>>,
-{
-    type Output = NonIdentity<P>;
-
-    fn mul(self, rhs: NonIdentity<P>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<C, P> Mul<&NonIdentity<P>> for NonZeroScalar<C>
-where
-    C: CurveArithmetic,
-    for<'a> &'a NonIdentity<P>: Mul<NonZeroScalar<C>, Output = NonIdentity<P>>,
-{
-    type Output = NonIdentity<P>;
-
-    fn mul(self, rhs: &NonIdentity<P>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<C, P> Mul<NonIdentity<P>> for &NonZeroScalar<C>
-where
-    C: CurveArithmetic,
-    for<'a> NonIdentity<P>: Mul<&'a NonZeroScalar<C>, Output = NonIdentity<P>>,
-{
-    type Output = NonIdentity<P>;
-
-    fn mul(self, rhs: NonIdentity<P>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<C, P> Mul<&NonIdentity<P>> for &NonZeroScalar<C>
-where
-    C: CurveArithmetic,
-    for<'a> &'a NonIdentity<P>: Mul<&'a NonZeroScalar<C>, Output = NonIdentity<P>>,
-{
-    type Output = NonIdentity<P>;
-
-    fn mul(self, rhs: &NonIdentity<P>) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<C> MulAssign for NonZeroScalar<C>
 where
@@ -318,27 +234,7 @@ where
 }
 }
 
-impl<C, T> Reduce<T> for NonZeroScalar<C>
-where
-    C: CurveArithmetic,
-    Scalar<C>: ReduceNonZero<T>,
-{
-    fn reduce(n: &T) -> Self { unreachable!() 
 
-}
-}
-
-impl<C, T> ReduceNonZero<T> for NonZeroScalar<C>
-where
-    C: CurveArithmetic,
-    Scalar<C>: ReduceNonZero<T>,
-{
-    fn reduce_nonzero(n: &T) -> Self { unreachable!() 
-
-
-
-}
-}
 
 impl<C> TryFrom<&[u8]> for NonZeroScalar<C>
 where

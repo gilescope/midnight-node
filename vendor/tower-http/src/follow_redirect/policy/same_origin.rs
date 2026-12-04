@@ -20,15 +20,6 @@ impl fmt::Debug for SameOrigin {
 }
 }
 
-impl<B, E> Policy<B, E> for SameOrigin {
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

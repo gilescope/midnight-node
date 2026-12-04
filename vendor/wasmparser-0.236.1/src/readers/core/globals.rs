@@ -27,25 +27,4 @@ pub struct Global<'a> {
 /// A reader for the global section of a WebAssembly module.
 pub type GlobalSectionReader<'a> = SectionLimited<'a, Global<'a>>;
 
-impl<'a> FromReader<'a> for Global<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-
-
-}
-}
-
-impl<'a> FromReader<'a> for GlobalType {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}

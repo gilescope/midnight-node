@@ -109,23 +109,7 @@ pub trait AsArrayMut<T>: AsArrayRef<T> {
     fn as_array_mut(&mut self) -> &mut Array<T, Self::Size>;
 }
 
-impl<T, U> AsArrayRef<T> for Array<T, U>
-where
-    U: ArraySize,
-{
-    fn as_array_ref(&self) -> &Self { unreachable!() 
 
-}
-}
-
-impl<T, U> AsArrayMut<T> for Array<T, U>
-where
-    U: ArraySize,
-{
-    fn as_array_mut(&mut self) -> &mut Self { unreachable!() 
-
-}
-}
 
 impl<T, U, const N: usize> AsArrayRef<T> for [T; N]
 where

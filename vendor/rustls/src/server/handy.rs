@@ -164,20 +164,6 @@ pub use cache::ServerSessionMemoryCache;
 #[derive(Debug)]
 pub(super) struct NeverProducesTickets {}
 
-impl server::ProducesTickets for NeverProducesTickets {
-    fn enabled(&self) -> bool { unreachable!() 
-
-}
-    fn lifetime(&self) -> u32 { unreachable!() 
-
-}
-    fn encrypt(&self, _bytes: &[u8]) -> Option<Vec<u8>> { unreachable!() 
-
-}
-    fn decrypt(&self, _bytes: &[u8]) -> Option<Vec<u8>> { unreachable!() 
-
-}
-}
 
 /// An exemplar `ResolvesServerCert` implementation that always resolves to a single
 /// [RFC 7250] raw public key.
@@ -193,15 +179,6 @@ impl AlwaysResolvesServerRawPublicKeys {
 }
 }
 
-impl server::ResolvesServerCert for AlwaysResolvesServerRawPublicKeys {
-    fn resolve(&self, _client_hello: ClientHello<'_>) -> Option<Arc<sign::CertifiedKey>> { unreachable!() 
-
-}
-
-    fn only_raw_public_keys(&self) -> bool { unreachable!() 
-
-}
-}
 
 #[cfg(any(feature = "std", feature = "hashbrown"))]
 mod sni_resolver {

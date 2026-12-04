@@ -56,27 +56,7 @@ pub trait Service<Request> {
     fn call(&self, req: Request) -> Self::Future;
 }
 
-impl<Request, S: Service<Request> + ?Sized> Service<Request> for &'_ S {
-    type Response = S::Response;
-    type Error = S::Error;
-    type Future = S::Future;
 
-    #[inline]
-    fn call(&self, req: Request) -> Self::Future { unreachable!() 
-
-}
-}
-
-impl<Request, S: Service<Request> + ?Sized> Service<Request> for &'_ mut S {
-    type Response = S::Response;
-    type Error = S::Error;
-    type Future = S::Future;
-
-    #[inline]
-    fn call(&self, req: Request) -> Self::Future { unreachable!() 
-
-}
-}
 
 impl<Request, S: Service<Request> + ?Sized> Service<Request> for Box<S> {
     type Response = S::Response;
@@ -89,24 +69,4 @@ impl<Request, S: Service<Request> + ?Sized> Service<Request> for Box<S> {
 }
 }
 
-impl<Request, S: Service<Request> + ?Sized> Service<Request> for std::rc::Rc<S> {
-    type Response = S::Response;
-    type Error = S::Error;
-    type Future = S::Future;
 
-    #[inline]
-    fn call(&self, req: Request) -> Self::Future { unreachable!() 
-
-}
-}
-
-impl<Request, S: Service<Request> + ?Sized> Service<Request> for std::sync::Arc<S> {
-    type Response = S::Response;
-    type Error = S::Error;
-    type Future = S::Future;
-
-    #[inline]
-    fn call(&self, req: Request) -> Self::Future { unreachable!() 
-
-}
-}

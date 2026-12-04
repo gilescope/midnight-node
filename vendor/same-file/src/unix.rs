@@ -41,13 +41,6 @@ impl AsRawFd for crate::Handle {
 }
 }
 
-impl IntoRawFd for crate::Handle {
-    fn into_raw_fd(mut self) -> RawFd { unreachable!() 
-
-
-
-}
-}
 
 impl Hash for Handle {
     fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 

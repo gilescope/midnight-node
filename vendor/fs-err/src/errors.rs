@@ -190,12 +190,3 @@ impl fmt::Display for SourceDestError {
 }
 }
 
-impl StdError for SourceDestError {
-    fn cause(&self) -> Option<&dyn StdError> { unreachable!() 
-
-}
-
-    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
-
-}
-}

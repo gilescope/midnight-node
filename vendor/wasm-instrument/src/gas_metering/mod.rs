@@ -99,19 +99,6 @@ impl Default for ConstantCostRules {
 }
 }
 
-impl Rules for ConstantCostRules {
-	fn instruction_cost(&self, _: &Instruction) -> Option<u32> { unreachable!() 
-
-}
-
-	fn memory_grow_cost(&self) -> MemoryGrowCost { unreachable!() 
-
-}
-
-	fn call_per_local_cost(&self) -> u32 { unreachable!() 
-
-}
-}
 
 /// Transforms a given module into one that tracks the gas charged during its execution.
 ///

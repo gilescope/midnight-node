@@ -55,20 +55,6 @@ impl PullingGauge {
 
 }
 
-impl Collector for PullingGauge {
-    fn desc(&self) -> Vec<&crate::core::Desc> { unreachable!() 
-
-}
-
-    fn collect(&self) -> Vec<crate::proto::MetricFamily> { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

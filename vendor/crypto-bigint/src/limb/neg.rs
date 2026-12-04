@@ -11,19 +11,4 @@ impl Limb {
     }
 }
 
-impl WrappingNeg for Limb {
-    #[inline]
-    fn wrapping_neg(&self) -> Self { unreachable!() 
 
-}
-}
-
-impl NegMod for Limb {
-    type Output = Self;
-
-    fn neg_mod(&self, p: &NonZero<Self>) -> Self::Output { unreachable!() 
-
-
-
-}
-}

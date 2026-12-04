@@ -338,22 +338,12 @@ struct FrameStackAdapter<'a, T> {
     visitor: &'a mut T,
 }
 
-impl<T> FrameStack for FrameStackAdapter<'_, T> {
-    fn current_frame(&self) -> Option<FrameKind> { unreachable!() 
-
-}
-}
 
 struct SingleFrameAdapter<'a, T> {
     current_frame: FrameKind,
     visitor: &'a mut T,
 }
 
-impl<T> FrameStack for SingleFrameAdapter<'_, T> {
-    fn current_frame(&self) -> Option<FrameKind> { unreachable!() 
-
-}
-}
 
 /// A reader for a core WebAssembly function's operators. The [`OperatorsReader`] internally
 /// maintains a stack of the kinds of frames within an expression or function body.
@@ -427,11 +417,6 @@ impl<'a> OperatorsReader<'a> {
 }
 }
 
-impl<'a> FrameStack for OperatorsReader<'a> {
-    fn current_frame(&self) -> Option<FrameKind> { unreachable!() 
-
-}
-}
 
 impl<'a> IntoIterator for OperatorsReader<'a> {
     type Item = Result<Operator<'a>>;
@@ -701,38 +686,7 @@ pub enum Catch {
     AllRef { label: u32 },
 }
 
-impl<'a> FromReader<'a> for TryTable {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-
-
-
-
-}
-}
-
-impl<'a> FromReader<'a> for Catch {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// A representation of dispatch tables on `resume` and `resume_throw`
 /// instructions.
@@ -760,30 +714,7 @@ impl ResumeTable {
 }
 }
 
-impl<'a> FromReader<'a> for ResumeTable {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-
-
-
-
-}
-}
-
-impl<'a> FromReader<'a> for Handle {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// A factory to construct [`Operator`] instances via the [`VisitOperator`] trait.
 struct OperatorFactory;

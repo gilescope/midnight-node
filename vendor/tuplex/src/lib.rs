@@ -286,13 +286,6 @@ pub trait IntoTuple<Tup> {
     fn into_tuple( self ) -> Tup;
 }
 
-impl<Src,Dest> IntoTuple<Dest> for Src
-    where Dest: FromTuple<Src>
-{
-    fn into_tuple( self ) -> Dest { unreachable!() 
-
-}
-}
 
 /// Converts a heterogeneous tuple to a homogeneous one.
 pub trait IntoHomoTuple<T> {

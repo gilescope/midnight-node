@@ -96,22 +96,6 @@ impl KeyLogFile {
 }
 }
 
-impl KeyLog for KeyLogFile {
-    fn log(&self, label: &str, client_random: &[u8], secret: &[u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl Debug for KeyLogFile {
     fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 

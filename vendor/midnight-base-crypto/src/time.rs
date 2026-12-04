@@ -174,10 +174,3 @@ impl Add<Duration> for Duration {
 }
 }
 
-impl Sub<Self> for Duration {
-    type Output = Self;
-
-    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
-
-}
-}

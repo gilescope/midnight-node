@@ -46,20 +46,4 @@ pub struct Export<'a> {
     pub index: u32,
 }
 
-impl<'a> FromReader<'a> for Export<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-
-
-
-
-}
-}
-
-impl<'a> FromReader<'a> for ExternalKind {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-}
-}

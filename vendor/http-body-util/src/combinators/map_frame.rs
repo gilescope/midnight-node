@@ -43,32 +43,6 @@ impl<B, F> MapFrame<B, F> {
 }
 }
 
-impl<B, F, B2> Body for MapFrame<B, F>
-where
-    B: Body,
-    F: FnMut(Frame<B::Data>) -> Frame<B2>,
-    B2: Buf,
-{
-    type Data = B2;
-    type Error = B::Error;
-
-    fn poll_frame(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn is_end_stream(&self) -> bool { unreachable!() 
-
-}
-}
 
 impl<B, F> fmt::Debug for MapFrame<B, F>
 where

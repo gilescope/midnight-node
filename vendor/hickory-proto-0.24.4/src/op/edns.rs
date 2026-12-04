@@ -172,32 +172,6 @@ impl<'a> From<&'a Edns> for Record {
     }
 }
 
-impl BinEncodable for Edns {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl fmt::Display for Edns {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {

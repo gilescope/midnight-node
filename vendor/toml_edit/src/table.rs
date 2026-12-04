@@ -418,15 +418,6 @@ impl std::fmt::Display for Table {
 }
 }
 
-impl<K: Into<Key>, V: Into<Item>> Extend<(K, V)> for Table {
-    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<K: Into<Key>, V: Into<Item>> FromIterator<(K, V)> for Table {
     fn from_iter<I>(iter: I) -> Self

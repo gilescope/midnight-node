@@ -113,11 +113,6 @@ impl fmt::Display for PathPersistError {
 }
 }
 
-impl error::Error for PathPersistError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
-
-}
-}
 
 /// A path to a named temporary file without an open file handle.
 ///
@@ -301,11 +296,6 @@ impl<F> fmt::Display for PersistError<F> {
 }
 }
 
-impl<F> error::Error for PersistError<F> {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
-
-}
-}
 
 impl NamedTempFile<File> {
     /// Create a new named temporary file.
@@ -459,69 +449,9 @@ impl Read for &NamedTempFile<File> {
 }
 }
 
-impl<F: Write> Write for NamedTempFile<F> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-}
-    #[inline]
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-
-    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
 
 
 
-}
-
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
-
-
-
-}
-
-    fn write_fmt(&mut self, fmt: fmt::Arguments<'_>) -> io::Result<()> { unreachable!() 
-
-
-
-}
-}
-
-impl Write for &NamedTempFile<File> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-}
-    #[inline]
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-
-    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
-
-
-
-}
-
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
-
-}
-
-    fn write_fmt(&mut self, fmt: fmt::Arguments<'_>) -> io::Result<()> { unreachable!() 
-
-}
-}
-
-impl<F: Seek> Seek for NamedTempFile<F> {
-    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
-
-}
-}
-
-impl Seek for &NamedTempFile<File> {
-    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
-
-}
-}
 
 #[cfg(any(unix, target_os = "wasi"))]
 impl<F: AsFd> AsFd for NamedTempFile<F> {

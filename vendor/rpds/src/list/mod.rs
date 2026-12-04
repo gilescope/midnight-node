@@ -266,20 +266,6 @@ where
 }
 }
 
-impl<T: Hash, P> Hash for List<T, P>
-where
-    P: SharedPointerKind,
-{
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 impl<T, P> Clone for List<T, P>
 where

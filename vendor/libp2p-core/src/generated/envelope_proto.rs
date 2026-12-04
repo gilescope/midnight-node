@@ -22,38 +22,5 @@ pub struct Envelope {
     pub signature: Vec<u8>,
 }
 
-impl<'a> MessageRead<'a> for Envelope {
-    fn from_reader(r: &mut BytesReader, bytes: &'a [u8]) -> Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl MessageWrite for Envelope {
-    fn get_size(&self) -> usize { unreachable!() 
-
-
-
-
-
-}
-
-    fn write_message<W: WriterBackend>(&self, w: &mut Writer<W>) -> Result<()> { unreachable!() 
-
-
-
-
-
-}
-}
 

@@ -24,15 +24,6 @@ impl<T> Type<Postgres> for Json<T> {
     }
 }
 
-impl<T> PgHasArrayType for Json<T> {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-
-    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
-
-}
-}
 
 impl PgHasArrayType for JsonValue {
     fn array_type_info() -> PgTypeInfo {
@@ -44,38 +35,7 @@ impl PgHasArrayType for JsonValue {
     }
 }
 
-impl PgHasArrayType for JsonRawValue {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
 
-}
-
-    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
-
-}
-}
-
-impl<'q, T> Encode<'q, Postgres> for Json<T>
-where
-    T: Serialize,
-{
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<'r, T: 'r> Decode<'r, Postgres> for Json<T>
 where

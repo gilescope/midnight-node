@@ -243,13 +243,6 @@ impl std::fmt::Display for Array {
 }
 }
 
-impl<V: Into<Value>> Extend<V> for Array {
-    fn extend<T: IntoIterator<Item = V>>(&mut self, iter: T) { unreachable!() 
-
-
-
-}
-}
 
 impl<V: Into<Value>> FromIterator<V> for Array {
     fn from_iter<I>(iter: I) -> Self

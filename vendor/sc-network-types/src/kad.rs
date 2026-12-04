@@ -152,8 +152,3 @@ impl fmt::Display for SigningError {
 }
 }
 
-impl Error for SigningError {
-	fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
-
-}
-}

@@ -79,34 +79,3 @@ impl Request {
 
 }
 
-impl mixnet::request_manager::Request for Request {
-	type Context = SubstrateConfig;
-
-	fn with_data<T>(&self, f: impl FnOnce(Scattered<u8>) -> T, _context: &Self::Context) -> T { unreachable!() 
-
-
-
-
-
-}
-
-	fn num_surbs(&self, context: &Self::Context) -> usize { unreachable!() 
-
-
-
-}
-
-	fn handling_delay(&self, message_id: &MessageId, context: &Self::Context) -> Duration { unreachable!() 
-
-
-
-}
-
-	fn handle_post_err(self, err: PostErr, _context: &Self::Context) { unreachable!() 
-
-}
-
-	fn handle_retry_limit_reached(self, _context: &Self::Context) { unreachable!() 
-
-}
-}

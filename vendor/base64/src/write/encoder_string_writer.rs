@@ -73,15 +73,6 @@ impl<'e, E: Engine> EncoderStringWriter<'e, E, String> {
 }
 }
 
-impl<'e, E: Engine, S: StrConsumer> io::Write for EncoderStringWriter<'e, E, S> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-}
-
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}
 
 /// An abstraction around consuming `str`s produced by base64 encoding.
 pub trait StrConsumer {

@@ -47,24 +47,6 @@ impl<'de> Deserialize<'de> for Field {
 }
 }
 
-impl<'de> Visitor<'de> for FieldVisitor {
-	type Value = Field;
-
-	fn expecting(&self, fmt: &mut Formatter) -> fmt::Result { unreachable!() 
-
-}
-
-	fn visit_str<E>(self, value: &str) -> core::result::Result<Self::Value, E>
-	where E: serde::de::Error { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

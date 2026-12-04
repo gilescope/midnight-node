@@ -94,21 +94,6 @@ pub struct TracingFloorPlanner<P: FloorPlanner> {
     _phantom: PhantomData<P>,
 }
 
-impl<P: FloorPlanner> FloorPlanner for TracingFloorPlanner<P> {
-    fn synthesize<F: Field, CS: Assignment<F> + SyncDeps, C: Circuit<F>>(
-        cs: &mut CS,
-        circuit: &C,
-        config: C::Config,
-        constants: Vec<Column<Fixed>>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 /// A helper type that augments a [`Circuit`] with [`tracing`] spans and events.
 enum TracingCircuit<'c, F: Field, C: Circuit<F>> {
@@ -160,65 +145,6 @@ impl<F: Field, L: Layouter<F>> TracingLayouter<F, L> {
 }
 }
 
-impl<F: Field, L: Layouter<F>> Layouter<F> for TracingLayouter<F, L> {
-    type Root = Self;
-
-    fn assign_region<A, AR, N, NR>(&mut self, name: N, mut assignment: A) -> Result<AR, Error>
-    where
-        A: FnMut(Region<'_, F>) -> Result<AR, Error>,
-        N: Fn() -> NR,
-        NR: Into<String>,
-    { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn assign_table<A, N, NR>(&mut self, name: N, assignment: A) -> Result<(), Error>
-    where
-        A: FnMut(Table<'_, F>) -> Result<(), Error>,
-        N: Fn() -> NR,
-        NR: Into<String>,
-    { unreachable!() 
-
-
-}
-
-    fn constrain_instance(
-        &mut self,
-        cell: Cell,
-        column: Column<Instance>,
-        row: usize,
-    ) -> Result<(), Error> { unreachable!() 
-
-}
-
-    fn get_challenge(&self, _: Challenge) -> Value<F> { unreachable!() 
-
-}
-
-    fn get_root(&mut self) -> &mut Self::Root { unreachable!() 
-
-}
-
-    fn push_namespace<NR, N>(&mut self, name_fn: N)
-    where
-        NR: Into<String>,
-        N: FnOnce() -> NR,
-    { unreachable!() 
-
-
-
-}
-
-    fn pop_namespace(&mut self, gadget_name: Option<String>) { unreachable!() 
-
-
-}
-}
 
 
 /// A helper type that augments a [`Region`] with [`tracing`] spans and events.

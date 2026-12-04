@@ -696,11 +696,6 @@ where
 }
 }
 
-impl<T: Config> IsMember<T::BeefyId> for Pallet<T> {
-	fn is_member(authority_id: &T::BeefyId) -> bool { unreachable!() 
-
-}
-}
 
 pub trait WeightInfo {
 	fn report_voting_equivocation(

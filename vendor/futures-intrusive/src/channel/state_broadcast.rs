@@ -369,24 +369,6 @@ where
 
 }
 
-impl<MutexType: RawMutex, T: Clone> ChannelReceiveAccess<T>
-    for GenericStateBroadcastChannel<MutexType, T>
-{
-    unsafe fn receive_or_register(
-        &self,
-        wait_node: &mut ListNode<RecvWaitQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<(StateId, T)>> { unreachable!() 
-
-}
-
-    fn remove_receive_waiter(
-        &self,
-        wait_node: &mut ListNode<RecvWaitQueueEntry>,
-    ) { unreachable!() 
-
-}
-}
 
 // Export a non thread-safe version using NoopLock
 

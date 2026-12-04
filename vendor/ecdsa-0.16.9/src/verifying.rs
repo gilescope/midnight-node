@@ -118,29 +118,7 @@ where
 // `*Verifier` trait impls
 //
 
-impl<C, D> DigestVerifier<D, Signature<C>> for VerifyingKey<C>
-where
-    C: PrimeCurve + CurveArithmetic,
-    D: Digest + FixedOutput<OutputSize = FieldBytesSize<C>>,
-    AffinePoint<C>: VerifyPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn verify_digest(&self, msg_digest: D, signature: &Signature<C>) -> Result<()> { unreachable!() 
 
-}
-}
-
-impl<C> PrehashVerifier<Signature<C>> for VerifyingKey<C>
-where
-    C: PrimeCurve + CurveArithmetic,
-    AffinePoint<C>: VerifyPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn verify_prehash(&self, prehash: &[u8], signature: &Signature<C>) -> Result<()> { unreachable!() 
-
-
-}
-}
 
 impl<C> Verifier<Signature<C>> for VerifyingKey<C>
 where

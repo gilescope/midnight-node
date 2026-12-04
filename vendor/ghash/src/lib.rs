@@ -82,42 +82,10 @@ impl<'b, B: UhfBackend> ParBlocksSizeUser for GHashBackend<'b, B> {
     type ParBlocksSize = B::ParBlocksSize;
 }
 
-impl<'b, B: UhfBackend> UhfBackend for GHashBackend<'b, B> {
-    fn proc_block(&mut self, x: &universal_hash::Block<B>) { unreachable!() 
-
-
-
-}
-}
 
 impl BlockSizeUser for GHash {
     type BlockSize = U16;
 }
 
-impl UniversalHash for GHash {
-    fn update_with_backend(&mut self, f: impl UhfClosure<BlockSize = Self::BlockSize>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Get GHASH output
-    #[inline]
-    fn finalize(self) -> Tag { unreachable!() 
-
-
-
-}
-}
 
 opaque_debug::implement!(GHash);

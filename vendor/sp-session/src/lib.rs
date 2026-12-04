@@ -89,17 +89,7 @@ impl GetValidatorCount for sp_core::Void {
 	}
 }
 
-impl GetSessionNumber for MembershipProof {
-	fn session(&self) -> SessionIndex { unreachable!() 
 
-}
-}
-
-impl GetValidatorCount for MembershipProof {
-	fn validator_count(&self) -> ValidatorCount { unreachable!() 
-
-}
-}
 
 /// Generate the initial session keys with the given seeds, at the given block and store them in
 /// the client's keystore.

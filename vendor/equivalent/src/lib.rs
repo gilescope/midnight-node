@@ -101,13 +101,3 @@ pub trait Comparable<K: ?Sized>: Equivalent<K> {
     fn compare(&self, key: &K) -> Ordering;
 }
 
-impl<Q: ?Sized, K: ?Sized> Comparable<K> for Q
-where
-    Q: Ord,
-    K: Borrow<Q>,
-{
-    #[inline]
-    fn compare(&self, key: &K) -> Ordering { unreachable!() 
-
-}
-}

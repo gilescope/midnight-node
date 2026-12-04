@@ -806,25 +806,7 @@ impl<K: Eq + Hash + fmt::Debug, V: fmt::Debug, S: BuildHasher + Clone> fmt::Debu
 }
 }
 
-impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> Shl<(K, V)> for &'a DashMap<K, V, S> {
-    type Output = Option<V>;
 
-    fn shl(self, pair: (K, V)) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone, Q> Shr<&Q> for &'a DashMap<K, V, S>
-where
-    K: Borrow<Q>,
-    Q: Hash + Eq + ?Sized,
-{
-    type Output = Ref<'a, K, V, S>;
-
-    fn shr(self, key: &Q) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone, Q> BitOr<&Q> for &'a DashMap<K, V, S>
 where
@@ -838,17 +820,6 @@ where
 }
 }
 
-impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone, Q> Sub<&Q> for &'a DashMap<K, V, S>
-where
-    K: Borrow<Q>,
-    Q: Hash + Eq + ?Sized,
-{
-    type Output = Option<(K, V)>;
-
-    fn sub(self, key: &Q) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone, Q> BitAnd<&Q> for &'a DashMap<K, V, S>
 where
@@ -882,13 +853,6 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher + Clone> IntoIterator for &'a DashMap<K
 }
 }
 
-impl<K: Eq + Hash, V, S: BuildHasher + Clone> Extend<(K, V)> for DashMap<K, V, S> {
-    fn extend<I: IntoIterator<Item = (K, V)>>(&mut self, intoiter: I) { unreachable!() 
-
-
-
-}
-}
 
 impl<K: Eq + Hash, V, S: BuildHasher + Clone + Default> FromIterator<(K, V)> for DashMap<K, V, S> {
     fn from_iter<I: IntoIterator<Item = (K, V)>>(intoiter: I) -> Self { unreachable!() 

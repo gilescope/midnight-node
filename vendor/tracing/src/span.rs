@@ -1106,11 +1106,6 @@ impl cmp::PartialEq for Span {
 }
 }
 
-impl Hash for Span {
-    fn hash<H: Hasher>(&self, hasher: &mut H) { unreachable!() 
-
-}
-}
 
 impl fmt::Debug for Span {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 

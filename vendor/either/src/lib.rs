@@ -363,21 +363,6 @@ impl<L, R> From<Either<L, R>> for Result<R, L> {
 }
 }
 
-/// `Either<L, R>` is a future if both `L` and `R` are futures.
-impl<L, R> Future for Either<L, R>
-where
-    L: Future,
-    R: Future<Output = L::Output>,
-{
-    type Output = L::Output;
-
-    fn poll(
-        self: Pin<&mut Self>,
-        cx: &mut core::task::Context<'_>,
-    ) -> core::task::Poll<Self::Output> { unreachable!() 
-
-}
-}
 
 #[cfg(any(test, feature = "std"))]
 /// `Either<L, R>` implements `Read` if both `L` and `R` do.

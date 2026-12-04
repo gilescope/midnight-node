@@ -45,26 +45,3 @@ impl<R: AsyncRead> AsyncRead for Take<R> {
     }
 }
 
-impl<R: AsyncBufRead> AsyncBufRead for Take<R> {
-    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
-
-
-
-
-
-
-}
-}

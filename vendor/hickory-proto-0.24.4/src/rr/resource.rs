@@ -351,12 +351,6 @@ impl<R: RecordData> From<Record<R>> for RecordParts<R> {
 }
 }
 
-#[allow(deprecated)]
-impl IntoRecordSet for Record {
-    fn into_record_set(self) -> RecordSet { unreachable!() 
-
-}
-}
 
 impl<R: RecordData> BinEncodable for Record<R> {
     fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> {

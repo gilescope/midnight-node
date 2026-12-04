@@ -84,19 +84,6 @@ where
 }
 }
 
-impl<'de, K, V, S, E> IntoDeserializer<'de, E> for IndexMap<K, V, S>
-where
-    K: IntoDeserializer<'de, E> + Eq + Hash,
-    V: IntoDeserializer<'de, E>,
-    S: BuildHasher,
-    E: Error,
-{
-    type Deserializer = MapDeserializer<'de, <Self as IntoIterator>::IntoIter, E>;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
 
 impl<T, S> Serialize for IndexSet<T, S>
 where
@@ -112,31 +99,6 @@ where
 
 struct IndexSetVisitor<T, S>(PhantomData<(T, S)>);
 
-impl<'de, T, S> Visitor<'de> for IndexSetVisitor<T, S>
-where
-    T: Deserialize<'de> + Eq + Hash,
-    S: Default + BuildHasher,
-{
-    type Value = IndexSet<T, S>;
-
-    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
-
-}
-
-    fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-    where
-        A: SeqAccess<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl<'de, T, S> Deserialize<'de> for IndexSet<T, S>
 where
@@ -151,15 +113,3 @@ where
 }
 }
 
-impl<'de, T, S, E> IntoDeserializer<'de, E> for IndexSet<T, S>
-where
-    T: IntoDeserializer<'de, E> + Eq + Hash,
-    S: BuildHasher,
-    E: Error,
-{
-    type Deserializer = SeqDeserializer<<Self as IntoIterator>::IntoIter, E>;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}

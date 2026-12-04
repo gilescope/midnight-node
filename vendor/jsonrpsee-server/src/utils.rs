@@ -48,19 +48,6 @@ impl<S> TowerToHyperService<S> {
 }
 }
 
-impl<S> hyper::service::Service<HttpRequest<hyper::body::Incoming>> for TowerToHyperService<S>
-where
-	S: tower::Service<HttpRequest> + Clone,
-{
-	type Response = S::Response;
-	type Error = S::Error;
-	type Future = TowerToHyperServiceFuture<S, HttpRequest>;
-
-	fn call(&self, req: HttpRequest<hyper::body::Incoming>) -> Self::Future { unreachable!() 
-
-
-}
-}
 
 #[pin_project]
 pub(crate) struct TowerToHyperServiceFuture<S, R>
@@ -71,17 +58,6 @@ where
 	future: Oneshot<S, R>,
 }
 
-impl<S, R> std::future::Future for TowerToHyperServiceFuture<S, R>
-where
-	S: tower::Service<R>,
-{
-	type Output = Result<S::Response, S::Error>;
-
-	#[inline]
-	fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-}
-}
 
 /// Serve a service over a TCP connection without graceful shutdown.
 /// This means that pending requests will be dropped when the server is stopped.

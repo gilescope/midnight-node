@@ -97,68 +97,6 @@ impl RecordingProofSizeProvider {
 
 }
 
-impl ProofSizeProvider for RecordingProofSizeProvider {
-	fn estimate_encoded_size(&self) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn start_transaction(&mut self, is_host: bool) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn rollback_transaction(&mut self, is_host: bool) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-	fn commit_transaction(&mut self, is_host: bool) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// An implementation of [`ProofSizeProvider`] that replays estimations recorded by
 /// [`RecordingProofSizeProvider`].
@@ -176,11 +114,6 @@ impl From<RecordedProofSizeEstimations> for ReplayProofSizeProvider {
 }
 }
 
-impl ProofSizeProvider for ReplayProofSizeProvider {
-	fn estimate_encoded_size(&self) -> usize { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

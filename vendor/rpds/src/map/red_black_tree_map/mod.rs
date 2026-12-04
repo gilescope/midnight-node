@@ -523,21 +523,6 @@ where
 }
 }
 
-impl<K: Hash, V: Hash, P: SharedPointerKind> Hash for RedBlackTreeMap<K, V, P>
-where
-    K: Ord,
-{
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl<K, V, P> Display for RedBlackTreeMap<K, V, P>
 where

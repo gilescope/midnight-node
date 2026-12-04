@@ -495,69 +495,6 @@ pub trait InputTakeAtPosition: Sized {
     P: Fn(Self::Item) -> bool;
 }
 
-impl<T: InputLength + InputIter + InputTake + Clone + UnspecializedInput> InputTakeAtPosition
-  for T
-{
-  type Item = <T as InputIter>::Item;
-
-  fn split_at_position<P, E: ParseError<Self>>(&self, predicate: P) -> IResult<Self, Self, E>
-  where
-    P: Fn(Self::Item) -> bool,
-  { unreachable!() 
-
-
-
-
-}
-
-  fn split_at_position1<P, E: ParseError<Self>>(
-    &self,
-    predicate: P,
-    e: ErrorKind,
-  ) -> IResult<Self, Self, E>
-  where
-    P: Fn(Self::Item) -> bool,
-  { unreachable!() 
-
-
-
-
-
-}
-
-  fn split_at_position_complete<P, E: ParseError<Self>>(
-    &self,
-    predicate: P,
-  ) -> IResult<Self, Self, E>
-  where
-    P: Fn(Self::Item) -> bool,
-  { unreachable!() 
-
-
-
-
-}
-
-  fn split_at_position1_complete<P, E: ParseError<Self>>(
-    &self,
-    predicate: P,
-    e: ErrorKind,
-  ) -> IResult<Self, Self, E>
-  where
-    P: Fn(Self::Item) -> bool,
-  { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<'a> InputTakeAtPosition for &'a [u8] {
   type Item = u8;
@@ -884,11 +821,6 @@ impl<'a> FindToken<u8> for &'a [u8] {
 }
 }
 
-impl<'a> FindToken<u8> for &'a str {
-  fn find_token(&self, token: u8) -> bool { unreachable!() 
-
-}
-}
 
 impl<'a, 'b> FindToken<&'a u8> for &'b [u8] {
   fn find_token(&self, token: &u8) -> bool { unreachable!() 
@@ -896,11 +828,6 @@ impl<'a, 'b> FindToken<&'a u8> for &'b [u8] {
 }
 }
 
-impl<'a, 'b> FindToken<&'a u8> for &'b str {
-  fn find_token(&self, token: &u8) -> bool { unreachable!() 
-
-}
-}
 
 impl<'a> FindToken<char> for &'a [u8] {
   fn find_token(&self, token: char) -> bool { unreachable!() 
@@ -972,12 +899,6 @@ impl<'a, 'b> FindSubstring<&'b str> for &'a [u8] {
 }
 }
 
-impl<'a, 'b> FindSubstring<&'b str> for &'a str {
-  //returns byte index
-  fn find_substring(&self, substr: &'b str) -> Option<usize> { unreachable!() 
-
-}
-}
 
 /// Used to integrate `str`'s `parse()` method
 pub trait ParseTo<R> {
@@ -992,11 +913,6 @@ impl<'a, R: FromStr> ParseTo<R> for &'a [u8] {
 }
 }
 
-impl<'a, R: FromStr> ParseTo<R> for &'a str {
-  fn parse_to(&self) -> Option<R> { unreachable!() 
-
-}
-}
 
 /// Slicing operations using ranges.
 ///
@@ -1236,19 +1152,7 @@ pub trait ToUsize {
   fn to_usize(&self) -> usize;
 }
 
-impl ToUsize for u8 {
-  #[inline]
-  fn to_usize(&self) -> usize { unreachable!() 
 
-}
-}
-
-impl ToUsize for u16 {
-  #[inline]
-  fn to_usize(&self) -> usize { unreachable!() 
-
-}
-}
 
 impl ToUsize for usize {
   #[inline]

@@ -477,22 +477,6 @@ pub mod __export {
         fn FIRST_ARG_MUST_EITHER_BE_Span_OR_IMPLEMENT_ToTokens_OR_BE_SpanRange(&self) -> SpanRange;
     }
 
-    impl<T: ToTokens> ToTokensAsSpanRange for &T {
-        fn FIRST_ARG_MUST_EITHER_BE_Span_OR_IMPLEMENT_ToTokens_OR_BE_SpanRange(&self) -> SpanRange { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-    }
 
     impl Span2AsSpanRange for Span {
         fn FIRST_ARG_MUST_EITHER_BE_Span_OR_IMPLEMENT_ToTokens_OR_BE_SpanRange(&self) -> SpanRange {
@@ -503,18 +487,5 @@ pub mod __export {
         }
     }
 
-    impl SpanAsSpanRange for proc_macro::Span {
-        fn FIRST_ARG_MUST_EITHER_BE_Span_OR_IMPLEMENT_ToTokens_OR_BE_SpanRange(&self) -> SpanRange { unreachable!() 
 
-
-
-
-}
-    }
-
-    impl SpanRangeAsSpanRange for SpanRange {
-        fn FIRST_ARG_MUST_EITHER_BE_Span_OR_IMPLEMENT_ToTokens_OR_BE_SpanRange(&self) -> SpanRange { unreachable!() 
-
-}
-    }
 }

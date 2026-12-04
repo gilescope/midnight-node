@@ -120,26 +120,6 @@ where K: Borrow<PublicKey>;
 
 
 
-impl<'a,K> AggregatePublicKey for AggregatePublicKeySlice<'a,K>
-where K: Borrow<PublicKey>+PartialEq<K>
-{
-    fn weighting(&self, choice: &PublicKey) -> Option<Scalar> { unreachable!() 
-
-
-
-
-
-}
-
-    fn public_key(&self) -> PublicKey { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 
 // === Multi-signature protocol === //

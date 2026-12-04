@@ -48,25 +48,6 @@ impl<Fut> SelectAll<Fut> {
 }
 }
 
-impl<Fut: Future + Unpin> Future for SelectAll<Fut> {
-    type Output = (Fut::Output, usize, Vec<Fut>);
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<Fut: Future + Unpin> FromIterator<Fut> for SelectAll<Fut> {
     fn from_iter<T: IntoIterator<Item = Fut>>(iter: T) -> Self { unreachable!() 

@@ -68,11 +68,6 @@ pub trait UncheckedInto<T> {
 	fn unchecked_into(self) -> T;
 }
 
-impl<S, T: UncheckedFrom<S>> UncheckedInto<T> for S {
-	fn unchecked_into(self) -> T { unreachable!() 
-
-}
-}
 
 /// An error with the interpretation of a secret.
 #[cfg_attr(feature = "std", derive(thiserror::Error))]
@@ -497,11 +492,6 @@ impl AccountId32 {
 	}
 }
 
-impl UncheckedFrom<crate::hash::H256> for AccountId32 {
-	fn unchecked_from(h: crate::hash::H256) -> Self { unreachable!() 
-
-}
-}
 
 impl ByteArray for AccountId32 {
 	const LEN: usize = 32;
@@ -628,12 +618,6 @@ impl std::str::FromStr for AccountId32 {
 }
 }
 
-/// Creates an [`AccountId32`] from the input, which should contain at least 32 bytes.
-impl FromEntropy for AccountId32 {
-	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "std")]
 pub use self::dummy::*;
@@ -994,16 +978,6 @@ where
 }
 }
 
-impl<Inner, Outer, T> UncheckedFrom<T> for Outer
-where
-	Outer: Wraps<Inner = Inner>,
-	Inner: IsWrappedBy<Outer> + UncheckedFrom<T>,
-{
-	fn unchecked_from(t: T) -> Self { unreachable!() 
-
-
-}
-}
 
 /// Type which has a particular kind of crypto associated with it.
 pub trait CryptoType {
@@ -1136,11 +1110,6 @@ pub trait FromEntropy: Sized {
 	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error>;
 }
 
-impl FromEntropy for bool {
-	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> { unreachable!() 
-
-}
-}
 
 /// Create the unit type for any given input.
 impl FromEntropy for () {

@@ -151,18 +151,6 @@ where
 }
 }
 
-impl<T, S> Hash for LinkedHashSet<T, S>
-where
-    T: Eq + Hash,
-    S: BuildHasher,
-{
-    #[inline]
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-}
-}
 
 impl<T, S> Eq for LinkedHashSet<T, S>
 where
@@ -194,27 +182,7 @@ where
 }
 }
 
-impl<T, S> Extend<T> for LinkedHashSet<T, S>
-where
-    T: Eq + Hash,
-    S: BuildHasher,
-{
-    #[inline]
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
 
-}
-}
-
-impl<'a, T, S> Extend<&'a T> for LinkedHashSet<T, S>
-where
-    T: 'a + Eq + Hash + Copy,
-    S: BuildHasher,
-{
-    #[inline]
-    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iter: I) { unreachable!() 
-
-}
-}
 
 impl<T, S> Default for LinkedHashSet<T, S>
 where
@@ -267,18 +235,6 @@ where
 }
 }
 
-impl<T, S> Sub<&LinkedHashSet<T, S>> for &LinkedHashSet<T, S>
-where
-    T: Eq + Hash + Clone,
-    S: BuildHasher + Default,
-{
-    type Output = LinkedHashSet<T, S>;
-
-    #[inline]
-    fn sub(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> { unreachable!() 
-
-}
-}
 
 pub struct Iter<'a, K> {
     iter: linked_hash_map::Keys<'a, K, ()>,

@@ -78,14 +78,6 @@ impl<'a, T> ReusableBoxFuture<'a, T> {
     }
 }
 
-impl<T> Future for ReusableBoxFuture<'_, T> {
-    type Output = T;
-
-    /// Poll the future stored inside this box.
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> { unreachable!() 
-
-}
-}
 
 // The only method called on self.boxed is poll, which takes &mut self, so this
 // struct being Sync does not permit any invalid access to the Future, even if

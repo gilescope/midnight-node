@@ -51,18 +51,6 @@ pub trait ValidateMaxProperties {
     fn validate_max_properties(&self, max_properties: usize) -> Result<(), MaxPropertiesError>;
 }
 
-impl<T> ValidateMaxProperties for T
-where
-    T: Size,
-{
-    fn validate_max_properties(&self, max_properties: usize) -> Result<(), MaxPropertiesError> { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

@@ -36,22 +36,4 @@ mod v5;
 /// `MaxSetIdSessionEntries` constant to the pallet (although it could also be
 /// done later on).
 pub struct CleanupSetIdSessionMap<T>(core::marker::PhantomData<T>);
-impl<T: Config> OnRuntimeUpgrade for CleanupSetIdSessionMap<T> {
-	fn on_runtime_upgrade() -> Weight { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 

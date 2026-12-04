@@ -50,11 +50,6 @@ impl From<(f32, f32, f32)> for Rgb {
 
 use crate::ANSIColorCode;
 use crate::TargetGround;
-impl ANSIColorCode for Rgb {
-    fn ansi_color_code(&self, target: TargetGround) -> String { unreachable!() 
-
-}
-}
 
 overload::overload!(
     (lhs: ?Rgb) + (rhs: ?Rgb) -> Rgb {

@@ -52,14 +52,6 @@ impl<T> ContextSpecific<T> {
 }
 }
 
-impl<'a, T> Choice<'a> for ContextSpecific<T>
-where
-    T: Decode<'a> + Tagged,
-{
-    fn can_decode(tag: Tag) -> bool { unreachable!() 
-
-}
-}
 
 impl<'a, T> Decode<'a> for ContextSpecific<T>
 where
@@ -139,17 +131,6 @@ where
 }
 }
 
-impl<T> ValueOrd for ContextSpecific<T>
-where
-    T: EncodeValue + ValueOrd + Tagged,
-{
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
-
-
-
-
-}
-}
 
 /// Context-specific field reference.
 ///

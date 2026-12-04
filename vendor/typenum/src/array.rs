@@ -111,12 +111,6 @@ where
 const _: () = {
     /// A type which contributes nothing when multiplying (i.e. a one)
     pub struct Null;
-    impl<T> Mul<T> for Null {
-        type Output = T;
-        fn mul(self, rhs: T) -> Self::Output { unreachable!() 
-
-}
-    }
 
     impl FoldMul for ATerm {
         type Output = Null;
@@ -162,211 +156,34 @@ where
 // Subtract arrays
 // Note that two arrays are only subtractable if they are the same length.
 
-impl Sub<ATerm> for ATerm {
-    type Output = ATerm;
-    #[inline]
-    fn sub(self, _: ATerm) -> Self::Output { unreachable!() 
 
-}
-}
-
-impl<Vl, Al, Vr, Ar> Sub<TArr<Vr, Ar>> for TArr<Vl, Al>
-where
-    Vl: Sub<Vr>,
-    Al: Sub<Ar>,
-{
-    type Output = TArr<Diff<Vl, Vr>, Diff<Al, Ar>>;
-    #[inline]
-    fn sub(self, rhs: TArr<Vr, Ar>) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 // ---------------------------------------------------------------------------------------
 // Multiply an array by a scalar
 
-impl<Rhs> Mul<Rhs> for ATerm {
-    type Output = ATerm;
-    #[inline]
-    fn mul(self, _: Rhs) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<V, A, Rhs> Mul<Rhs> for TArr<V, A>
-where
-    V: Mul<Rhs>,
-    A: Mul<Rhs>,
-    Rhs: Copy,
-{
-    type Output = TArr<Prod<V, Rhs>, Prod<A, Rhs>>;
-    #[inline]
-    fn mul(self, rhs: Rhs) -> Self::Output { unreachable!() 
 
 
 
 
-}
-}
-
-impl Mul<ATerm> for Z0 {
-    type Output = ATerm;
-    #[inline]
-    fn mul(self, _: ATerm) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<U> Mul<ATerm> for PInt<U>
-where
-    U: Unsigned + NonZero,
-{
-    type Output = ATerm;
-    #[inline]
-    fn mul(self, _: ATerm) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<U> Mul<ATerm> for NInt<U>
-where
-    U: Unsigned + NonZero,
-{
-    type Output = ATerm;
-    #[inline]
-    fn mul(self, _: ATerm) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<V, A> Mul<TArr<V, A>> for Z0
-where
-    Z0: Mul<A>,
-{
-    type Output = TArr<Z0, Prod<Z0, A>>;
-    #[inline]
-    fn mul(self, rhs: TArr<V, A>) -> Self::Output { unreachable!() 
 
 
 
-
-}
-}
-
-impl<V, A, U> Mul<TArr<V, A>> for PInt<U>
-where
-    U: Unsigned + NonZero,
-    PInt<U>: Mul<A> + Mul<V>,
-{
-    type Output = TArr<Prod<PInt<U>, V>, Prod<PInt<U>, A>>;
-    #[inline]
-    fn mul(self, rhs: TArr<V, A>) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
-
-impl<V, A, U> Mul<TArr<V, A>> for NInt<U>
-where
-    U: Unsigned + NonZero,
-    NInt<U>: Mul<A> + Mul<V>,
-{
-    type Output = TArr<Prod<NInt<U>, V>, Prod<NInt<U>, A>>;
-    #[inline]
-    fn mul(self, rhs: TArr<V, A>) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 // ---------------------------------------------------------------------------------------
 // Divide an array by a scalar
 
-impl<Rhs> Div<Rhs> for ATerm {
-    type Output = ATerm;
-    #[inline]
-    fn div(self, _: Rhs) -> Self::Output { unreachable!() 
 
-}
-}
-
-impl<V, A, Rhs> Div<Rhs> for TArr<V, A>
-where
-    V: Div<Rhs>,
-    A: Div<Rhs>,
-    Rhs: Copy,
-{
-    type Output = TArr<Quot<V, Rhs>, Quot<A, Rhs>>;
-    #[inline]
-    fn div(self, rhs: Rhs) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 // ---------------------------------------------------------------------------------------
 // Partial Divide an array by a scalar
 
-impl<Rhs> PartialDiv<Rhs> for ATerm {
-    type Output = ATerm;
-    #[inline]
-    fn partial_div(self, _: Rhs) -> Self::Output { unreachable!() 
 
-}
-}
-
-impl<V, A, Rhs> PartialDiv<Rhs> for TArr<V, A>
-where
-    V: PartialDiv<Rhs>,
-    A: PartialDiv<Rhs>,
-    Rhs: Copy,
-{
-    type Output = TArr<PartialQuot<V, Rhs>, PartialQuot<A, Rhs>>;
-    #[inline]
-    fn partial_div(self, rhs: Rhs) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 // ---------------------------------------------------------------------------------------
 // Modulo an array by a scalar
 use core::ops::Rem;
 
-impl<Rhs> Rem<Rhs> for ATerm {
-    type Output = ATerm;
-    #[inline]
-    fn rem(self, _: Rhs) -> Self::Output { unreachable!() 
 
-}
-}
-
-impl<V, A, Rhs> Rem<Rhs> for TArr<V, A>
-where
-    V: Rem<Rhs>,
-    A: Rem<Rhs>,
-    Rhs: Copy,
-{
-    type Output = TArr<Mod<V, Rhs>, Mod<A, Rhs>>;
-    #[inline]
-    fn rem(self, rhs: Rhs) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 // ---------------------------------------------------------------------------------------
 // Negate an array

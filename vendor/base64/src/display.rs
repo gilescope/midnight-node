@@ -41,16 +41,6 @@ struct FormatterSink<'a, 'b: 'a> {
     f: &'a mut Formatter<'b>,
 }
 
-impl<'a, 'b: 'a> super::chunked_encoder::Sink for FormatterSink<'a, 'b> {
-    type Error = fmt::Error;
-
-    fn write_encoded_bytes(&mut self, encoded: &[u8]) -> Result<(), Self::Error> { unreachable!() 
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

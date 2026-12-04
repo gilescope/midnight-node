@@ -36,16 +36,6 @@ pub trait TryIntoBehaviour<B>: private::Sealed<Self::Error> {
     fn try_into_behaviour(self) -> Result<B, Self::Error>;
 }
 
-impl<B> TryIntoBehaviour<B> for B
-where
-    B: NetworkBehaviour,
-{
-    type Error = Infallible;
-
-    fn try_into_behaviour(self) -> Result<B, Self::Error> { unreachable!() 
-
-}
-}
 
 impl<B> TryIntoBehaviour<B> for Result<B, Box<dyn std::error::Error + Send + Sync>>
 where

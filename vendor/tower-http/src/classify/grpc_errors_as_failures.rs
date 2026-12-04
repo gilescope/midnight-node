@@ -110,36 +110,6 @@ impl GrpcErrorsAsFailures {
 
 }
 
-impl ClassifyResponse for GrpcErrorsAsFailures {
-    type FailureClass = GrpcFailureClass;
-    type ClassifyEos = GrpcEosErrorsAsFailures;
-
-    fn classify_response<B>(
-        self,
-        res: &Response<B>,
-    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn classify_error<E>(self, error: &E) -> Self::FailureClass
-    where
-        E: fmt::Display + 'static,
-    { unreachable!() 
-
-}
-}
 
 /// The [`ClassifyEos`] for [`GrpcErrorsAsFailures`].
 #[derive(Debug, Clone)]
@@ -147,30 +117,6 @@ pub struct GrpcEosErrorsAsFailures {
     success_codes: GrpcCodeBitmask,
 }
 
-impl ClassifyEos for GrpcEosErrorsAsFailures {
-    type FailureClass = GrpcFailureClass;
-
-    fn classify_eos(self, trailers: Option<&HeaderMap>) -> Result<(), Self::FailureClass> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn classify_error<E>(self, error: &E) -> Self::FailureClass
-    where
-        E: fmt::Display + 'static,
-    { unreachable!() 
-
-}
-}
 
 /// The failure class for [`GrpcErrorsAsFailures`].
 #[derive(Debug)]

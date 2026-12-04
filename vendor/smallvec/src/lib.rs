@@ -1782,15 +1782,6 @@ impl<A: Array, I: SliceIndex<[A::Item]>> ops::IndexMut<I> for SmallVec<A> {
     }
 }
 
-#[allow(deprecated)]
-impl<A: Array> ExtendFromSlice<A::Item> for SmallVec<A>
-where
-    A::Item: Copy,
-{
-    fn extend_from_slice(&mut self, other: &[A::Item]) { unreachable!() 
-
-}
-}
 
 impl<A: Array> FromIterator<A::Item> for SmallVec<A> {
     #[inline]

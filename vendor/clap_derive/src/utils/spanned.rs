@@ -75,15 +75,3 @@ impl<T: AsRef<str>> AsRef<str> for Sp<T> {
 }
 }
 
-impl<T: ToTokens> ToTokens for Sp<T> {
-    fn to_tokens(&self, stream: &mut TokenStream) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}

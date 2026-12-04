@@ -388,15 +388,6 @@ where
 }
 }
 
-impl<'a, T> ValueOrd for SetOfRef<'a, T>
-where
-    T: Decode<'a> + DerOrd + 'a,
-    T: Clone,
-{
-    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
-
-}
-}
 
 /// Iterator over the elements of an [`SetOf`].
 #[derive(Clone, Debug)]

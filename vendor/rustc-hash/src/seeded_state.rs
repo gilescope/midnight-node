@@ -30,13 +30,6 @@ impl FxSeededState {
     }
 }
 
-impl core::hash::BuildHasher for FxSeededState {
-    type Hasher = FxHasher;
-
-    fn build_hasher(&self) -> Self::Hasher { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

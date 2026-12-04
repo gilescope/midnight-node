@@ -115,83 +115,6 @@ where
 // `*Signer` trait impls
 //
 
-/// Sign message digest using a deterministic ephemeral scalar (`k`)
-/// computed using the algorithm described in [RFC6979 § 3.2].
-///
-/// [RFC6979 § 3.2]: https://tools.ietf.org/html/rfc6979#section-3
-impl<C, D> DigestSigner<D, Signature<C>> for SigningKey<C>
-where
-    C: PrimeCurve + CurveArithmetic + DigestPrimitive,
-    D: Digest + FixedOutput<OutputSize = FieldBytesSize<C>>,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn try_sign_digest(&self, msg_digest: D) -> Result<Signature<C>> { unreachable!() 
-
-}
-}
-
-/// Sign message prehash using a deterministic ephemeral scalar (`k`)
-/// computed using the algorithm described in [RFC6979 § 3.2].
-///
-/// [RFC6979 § 3.2]: https://tools.ietf.org/html/rfc6979#section-3
-impl<C> PrehashSigner<Signature<C>> for SigningKey<C>
-where
-    C: PrimeCurve + CurveArithmetic + DigestPrimitive,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn sign_prehash(&self, prehash: &[u8]) -> Result<Signature<C>> { unreachable!() 
-
-
-
-
-
-}
-}
-
-/// Sign message using a deterministic ephemeral scalar (`k`)
-/// computed using the algorithm described in [RFC6979 § 3.2].
-///
-/// [RFC6979 § 3.2]: https://tools.ietf.org/html/rfc6979#section-3
-impl<C> Signer<Signature<C>> for SigningKey<C>
-where
-    C: PrimeCurve + CurveArithmetic + DigestPrimitive,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn try_sign(&self, msg: &[u8]) -> Result<Signature<C>> { unreachable!() 
-
-}
-}
-
-impl<C, D> RandomizedDigestSigner<D, Signature<C>> for SigningKey<C>
-where
-    C: PrimeCurve + CurveArithmetic + DigestPrimitive,
-    D: Digest + FixedOutput<OutputSize = FieldBytesSize<C>>,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn try_sign_digest_with_rng(
-        &self,
-        rng: &mut impl CryptoRngCore,
-        msg_digest: D,
-    ) -> Result<Signature<C>> { unreachable!() 
-
-}
-}
-
-impl<C> RandomizedPrehashSigner<Signature<C>> for SigningKey<C>
-where
-    C: PrimeCurve + CurveArithmetic + DigestPrimitive,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn sign_prehash_with_rng(
-        &self,
-        rng: &mut impl CryptoRngCore,
-        prehash: &[u8],
-    ) -> Result<Signature<C>> { unreachable!() 
 
 
 
@@ -199,46 +122,6 @@ where
 
 
 
-}
-}
-
-impl<C> RandomizedSigner<Signature<C>> for SigningKey<C>
-where
-    Self: RandomizedDigestSigner<C::Digest, Signature<C>>,
-    C: PrimeCurve + CurveArithmetic + DigestPrimitive,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn try_sign_with_rng(&self, rng: &mut impl CryptoRngCore, msg: &[u8]) -> Result<Signature<C>> { unreachable!() 
-
-}
-}
-
-impl<C, D> DigestSigner<D, SignatureWithOid<C>> for SigningKey<C>
-where
-    C: PrimeCurve + CurveArithmetic + DigestPrimitive,
-    D: AssociatedOid + Digest + FixedOutput<OutputSize = FieldBytesSize<C>>,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn try_sign_digest(&self, msg_digest: D) -> Result<SignatureWithOid<C>> { unreachable!() 
-
-
-
-}
-}
-
-impl<C> Signer<SignatureWithOid<C>> for SigningKey<C>
-where
-    C: PrimeCurve + CurveArithmetic + DigestPrimitive,
-    C::Digest: AssociatedOid,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
-    SignatureSize<C>: ArrayLength<u8>,
-{
-    fn try_sign(&self, msg: &[u8]) -> Result<SignatureWithOid<C>> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "der")]
 impl<C> PrehashSigner<der::Signature<C>> for SigningKey<C>

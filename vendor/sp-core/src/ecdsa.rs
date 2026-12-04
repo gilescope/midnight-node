@@ -185,17 +185,6 @@ impl Recover for Signature {
 	}
 }
 
-impl Recover for KeccakSignature {
-	type Public = KeccakPublic;
-
-	fn recover_prehashed(&self, message: &[u8; 32]) -> Option<Self::Public> { unreachable!() 
-
-}
-
-	fn recover<M: AsRef<[u8]>>(&self, message: M) -> Option<Self::Public> { unreachable!() 
-
-}
-}
 
 #[cfg(not(feature = "std"))]
 impl<PUBLIC> From<(k256::ecdsa::Signature, k256::ecdsa::RecoveryId)> for GenericSignature<PUBLIC> {

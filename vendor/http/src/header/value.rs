@@ -568,11 +568,6 @@ impl Error for ToStrError {}
 
 // ===== PartialEq / PartialOrd =====
 
-impl Hash for HeaderValue {
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl PartialEq for HeaderValue {
     #[inline]

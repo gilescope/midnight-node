@@ -185,14 +185,6 @@ pub trait SyncOracle {
 #[derive(Clone, Copy, Debug)]
 pub struct NoNetwork;
 
-impl SyncOracle for NoNetwork {
-	fn is_major_syncing(&self) -> bool { unreachable!() 
-
-}
-	fn is_offline(&self) -> bool { unreachable!() 
-
-}
-}
 
 impl<T> SyncOracle for Arc<T>
 where

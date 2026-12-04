@@ -566,31 +566,11 @@ pub trait BlockDecryptMut: BlockSizeUser + Sized {
 }
 }
 
-impl<Alg: BlockEncrypt> BlockEncryptMut for Alg {
-    fn encrypt_with_backend_mut(&mut self, f: impl BlockClosure<BlockSize = Self::BlockSize>) { unreachable!() 
 
-}
-}
-
-impl<Alg: BlockDecrypt> BlockDecryptMut for Alg {
-    fn decrypt_with_backend_mut(&mut self, f: impl BlockClosure<BlockSize = Self::BlockSize>) { unreachable!() 
-
-}
-}
 
 impl<Alg: BlockCipher> BlockCipher for &Alg {}
 
-impl<Alg: BlockEncrypt> BlockEncrypt for &Alg {
-    fn encrypt_with_backend(&self, f: impl BlockClosure<BlockSize = Self::BlockSize>) { unreachable!() 
 
-}
-}
-
-impl<Alg: BlockDecrypt> BlockDecrypt for &Alg {
-    fn decrypt_with_backend(&self, f: impl BlockClosure<BlockSize = Self::BlockSize>) { unreachable!() 
-
-}
-}
 
 /// Closure used in methods which operate over separate blocks.
 struct BlockCtx<'inp, 'out, BS: ArrayLength<u8>> {

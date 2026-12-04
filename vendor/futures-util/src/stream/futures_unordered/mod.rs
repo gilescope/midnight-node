@@ -65,19 +65,7 @@ unsafe impl<Fut: Send> Send for FuturesUnordered<Fut> {}
 unsafe impl<Fut: Send + Sync> Sync for FuturesUnordered<Fut> {}
 impl<Fut> Unpin for FuturesUnordered<Fut> {}
 
-impl Spawn for FuturesUnordered<FutureObj<'_, ()>> {
-    fn spawn_obj(&self, future_obj: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-
-}
-}
-
-impl LocalSpawn for FuturesUnordered<LocalFutureObj<'_, ()>> {
-    fn spawn_local_obj(&self, future_obj: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
-
-
-}
-}
 
 // FuturesUnordered is implemented using two linked lists. One which links all
 // futures managed by a `FuturesUnordered` and one that tracks futures that have
@@ -662,13 +650,3 @@ impl<Fut: Future> FusedStream for FuturesUnordered<Fut> {
     }
 }
 
-impl<Fut> Extend<Fut> for FuturesUnordered<Fut> {
-    fn extend<I>(&mut self, iter: I)
-    where
-        I: IntoIterator<Item = Fut>,
-    { unreachable!() 
-
-
-
-}
-}

@@ -422,15 +422,6 @@ impl Sub for Weight {
 	}
 }
 
-impl<T> Mul<T> for Weight
-where
-	T: Mul<u64, Output = u64> + Copy,
-{
-	type Output = Self;
-	fn mul(self, b: T) -> Self { unreachable!() 
-
-}
-}
 
 #[cfg(any(test, feature = "std"))]
 impl From<u64> for Weight {
@@ -486,16 +477,6 @@ macro_rules! weight_mul_primitive_impl {
 }
 weight_mul_primitive_impl!(u8, u16, u32, u64);
 
-impl<T> Div<T> for Weight
-where
-	u64: Div<T, Output = u64>,
-	T: Copy,
-{
-	type Output = Self;
-	fn div(self, b: T) -> Self { unreachable!() 
-
-}
-}
 
 impl CheckedAdd for Weight {
 	fn checked_add(&self, rhs: &Self) -> Option<Self> { unreachable!() 

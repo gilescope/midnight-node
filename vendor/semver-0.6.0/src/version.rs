@@ -98,13 +98,6 @@ impl fmt::Display for SemVerError {
 }
 }
 
-impl Error for SemVerError {
-    fn description(&self) -> &str { unreachable!() 
-
-
-
-}
-}
 
 /// A Result type for errors
 pub type Result<T> = result::Result<T, SemVerError>;
@@ -212,14 +205,6 @@ impl cmp::Ord for Version {
 }
 }
 
-impl hash::Hash for Version {
-    fn hash<H: hash::Hasher>(&self, into: &mut H) { unreachable!() 
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

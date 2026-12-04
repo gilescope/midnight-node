@@ -201,27 +201,6 @@ where
 }
 }
 
-impl<T> ExtendableOutputReset for CoreWrapper<T>
-where
-    T: ExtendableOutputCore + Reset,
-    T::BlockSize: IsLess<U256>,
-    Le<T::BlockSize, U256>: NonZero,
-    <T::ReaderCore as BlockSizeUser>::BlockSize: IsLess<U256>,
-    Le<<T::ReaderCore as BlockSizeUser>::BlockSize, U256>: NonZero,
-{
-    #[inline]
-    fn finalize_xof_reset(&mut self) -> Self::Reader { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(feature = "oid")]
 #[cfg_attr(docsrs, doc(cfg(feature = "oid")))]

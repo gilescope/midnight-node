@@ -94,23 +94,6 @@ impl<T> From<RangeToInclusive<T>> for PgRange<T> {
 }
 }
 
-impl<T> RangeBounds<T> for PgRange<T> {
-    fn start_bound(&self) -> Bound<&T> { unreachable!() 
-
-
-
-
-
-}
-
-    fn end_bound(&self) -> Bound<&T> { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl Type<Postgres> for PgRange<i32> {
     fn type_info() -> PgTypeInfo {
@@ -288,41 +271,6 @@ impl PgHasArrayType for PgRange<time::OffsetDateTime> {
 }
 }
 
-impl<'q, T> Encode<'q, Postgres> for PgRange<T>
-where
-    T: Encode<'q, Postgres>,
-{
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<'r, T> Decode<'r, Postgres> for PgRange<T>
 where

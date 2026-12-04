@@ -113,23 +113,7 @@ impl CheckedAdd for Limb {
 }
 }
 
-impl WrappingAdd for Limb {
-    #[inline]
-    fn wrapping_add(&self, v: &Self) -> Self { unreachable!() 
 
-}
-}
-
-impl AddMod for Limb {
-    type Output = Self;
-
-    fn add_mod(&self, rhs: &Self, p: &crate::NonZero<Self>) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

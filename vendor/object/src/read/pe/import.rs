@@ -168,41 +168,7 @@ pub trait ImageThunkData: Debug + Pod {
     fn address(self) -> u32;
 }
 
-impl ImageThunkData for pe::ImageThunkData64 {
-    fn raw(self) -> u64 { unreachable!() 
 
-}
-
-    fn is_ordinal(self) -> bool { unreachable!() 
-
-}
-
-    fn ordinal(self) -> u16 { unreachable!() 
-
-}
-
-    fn address(self) -> u32 { unreachable!() 
-
-}
-}
-
-impl ImageThunkData for pe::ImageThunkData32 {
-    fn raw(self) -> u64 { unreachable!() 
-
-}
-
-    fn is_ordinal(self) -> bool { unreachable!() 
-
-}
-
-    fn ordinal(self) -> u16 { unreachable!() 
-
-}
-
-    fn address(self) -> u32 { unreachable!() 
-
-}
-}
 
 /// Information for parsing a PE delay-load import table.
 ///

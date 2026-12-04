@@ -20,12 +20,6 @@
 use frame_support::{pallet_prelude::*, traits::Get, weights::Weight};
 
 struct __LastTimestamp<T>(core::marker::PhantomData<T>);
-impl<T: RemoveLastTimestamp> frame_support::traits::StorageInstance for __LastTimestamp<T> {
-	fn pallet_prefix() -> &'static str { unreachable!() 
-
-}
-	const STORAGE_PREFIX: &'static str = "LastTimestamp";
-}
 
 type LastTimestamp<T> = StorageValue<__LastTimestamp<T>, (), ValueQuery>;
 

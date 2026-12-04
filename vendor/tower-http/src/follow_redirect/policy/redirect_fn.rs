@@ -17,14 +17,6 @@ impl<F> fmt::Debug for RedirectFn<F> {
 }
 }
 
-impl<B, E, F> Policy<B, E> for RedirectFn<F>
-where
-    F: FnMut(&Attempt<'_>) -> Result<Action, E>,
-{
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
-
-}
-}
 
 /// Create a new redirection [`Policy`] from a closure
 /// `F: FnMut(&Attempt<'_>) -> Result<Action, E>`.

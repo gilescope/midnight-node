@@ -60,82 +60,10 @@ impl<'p, C, P: 'p> FilterMapConsumer<'p, C, P> {
 }
 }
 
-impl<'p, T, U, C, P> Consumer<T> for FilterMapConsumer<'p, C, P>
-where
-    C: Consumer<U>,
-    P: Fn(T) -> Option<U> + Sync + 'p,
-{
-    type Folder = FilterMapFolder<'p, C::Folder, P>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'p, T, U, C, P> UnindexedConsumer<T> for FilterMapConsumer<'p, C, P>
-where
-    C: UnindexedConsumer<U>,
-    P: Fn(T) -> Option<U> + Sync + 'p,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct FilterMapFolder<'p, C, P> {
     base: C,
     filter_op: &'p P,
 }
 
-impl<'p, T, U, C, P> Folder<T> for FilterMapFolder<'p, C, P>
-where
-    C: Folder<U>,
-    P: Fn(T) -> Option<U> + Sync + 'p,
-{
-    type Result = C::Result;
-
-    fn consume(self, item: T) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    // This cannot easily specialize `consume_iter` to be better than
-    // the default, because that requires checking `self.base.full()`
-    // during a call to `self.base.consume_iter()`. (#632)
-
-    fn complete(self) -> C::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

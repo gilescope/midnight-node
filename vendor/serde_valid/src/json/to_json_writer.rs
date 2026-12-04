@@ -42,24 +42,6 @@ pub trait ToJsonWriter {
         W: std::io::Write;
 }
 
-impl<T> ToJsonWriter for T
-where
-    T: serde::Serialize + crate::Validate,
-{
-    fn to_json_writer<W>(&self, writer: W) -> Result<(), serde_json::Error>
-    where
-        W: std::io::Write,
-    { unreachable!() 
-
-}
-
-    fn to_json_writer_pretty<W>(&self, writer: W) -> Result<(), serde_json::Error>
-    where
-        W: std::io::Write,
-    { unreachable!() 
-
-}
-}
 
 impl ToJsonWriter for serde_json::Value {
     fn to_json_writer<W>(&self, writer: W) -> Result<(), serde_json::Error>

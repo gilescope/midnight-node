@@ -439,11 +439,6 @@ impl<T: Config, Inner: FindAuthor<u32>> FindAuthor<T::AuthorityId>
 /// Find the authority ID of the Aura authority who authored the current block.
 pub type AuraAuthorId<T> = FindAccountFromAuthorIndex<T, Pallet<T>>;
 
-impl<T: Config> IsMember<T::AuthorityId> for Pallet<T> {
-	fn is_member(authority_id: &T::AuthorityId) -> bool { unreachable!() 
-
-}
-}
 
 impl<T: Config> OnTimestampSet<T::Moment> for Pallet<T> {
 	fn on_timestamp_set(moment: T::Moment) {

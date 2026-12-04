@@ -143,14 +143,6 @@ impl<'a, T> IntoIterator for &'a IndexSet<T> {
 }
 }
 
-impl<T> Extend<T> for IndexSet<T>
-where
-    T: Hash + Eq + Ord + Clone,
-{
-    fn extend<Iter: IntoIterator<Item = T>>(&mut self, iter: Iter) { unreachable!() 
-
-}
-}
 
 /// An iterator over the items of a [`IndexSet`].
 #[derive(Debug, Clone)]

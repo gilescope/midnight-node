@@ -42,11 +42,6 @@ impl Type<Postgres> for PgLSeg {
     }
 }
 
-impl PgHasArrayType for PgLSeg {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-}
 
 impl<'r> Decode<'r, Postgres> for PgLSeg {
     fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
@@ -57,16 +52,6 @@ impl<'r> Decode<'r, Postgres> for PgLSeg {
 }
 }
 
-impl<'q> Encode<'q, Postgres> for PgLSeg {
-    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
-
-}
-
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-}
-}
 
 impl FromStr for PgLSeg {
     type Err = BoxDynError;

@@ -18,15 +18,3 @@ use crate::{BinaryReader, FromReader, Result, SectionLimited, TagKind, TagType};
 /// A reader for the tags section of a WebAssembly module.
 pub type TagSectionReader<'a> = SectionLimited<'a, TagType>;
 
-impl<'a> FromReader<'a> for TagType {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}

@@ -930,12 +930,6 @@ impl LocalHistogram {
 
 }
 
-impl LocalMetric for LocalHistogram {
-    /// Flush the local metrics to the [`Histogram`] metric.
-    fn flush(&self) { unreachable!() 
-
-}
-}
 
 impl Drop for LocalHistogram {
     fn drop(&mut self) { unreachable!() 
@@ -960,12 +954,6 @@ impl LocalHistogramVec {
 
 }
 
-impl LocalMetric for LocalHistogramVec {
-    /// Flush the local metrics to the [`HistogramVec`] metric.
-    fn flush(&self) { unreachable!() 
-
-}
-}
 
 impl Clone for LocalHistogramVec {
     fn clone(&self) -> LocalHistogramVec { unreachable!() 

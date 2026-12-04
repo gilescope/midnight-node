@@ -18,13 +18,6 @@ impl PgHasArrayType for f32 {
     }
 }
 
-impl Encode<'_, Postgres> for f32 {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-}
-}
 
 impl Decode<'_, Postgres> for f32 {
     fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> { unreachable!() 
@@ -47,13 +40,6 @@ impl PgHasArrayType for f64 {
     }
 }
 
-impl Encode<'_, Postgres> for f64 {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-}
-}
 
 impl Decode<'_, Postgres> for f64 {
     fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> { unreachable!() 

@@ -36,24 +36,6 @@ pub trait ErrorFormatter: Sized {
 #[non_exhaustive]
 pub struct KindFormatter;
 
-impl ErrorFormatter for KindFormatter {
-    fn format_error(error: &crate::error::Error<Self>) -> StyledStr { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Richly formatted error context
 ///

@@ -292,12 +292,6 @@ impl<W: Write> WriteUtf8 for W {
 /// wrapper as a work-around.
 struct StringBuf<'a>(&'a mut String);
 
-impl WriteUtf8 for StringBuf<'_> {
-    fn write_all(&mut self, text: &str) -> io::Result<()> { unreachable!() 
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

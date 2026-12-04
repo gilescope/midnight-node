@@ -143,11 +143,6 @@ where
 }
 }
 
-impl<const N: usize> Hash for ByteArray<N> {
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl<const N: usize> IntoIterator for ByteArray<N> {
     type Item = u8;
@@ -187,46 +182,6 @@ impl<const N: usize> Serialize for ByteArray<N> {
 
 struct ByteArrayVisitor<const N: usize>;
 
-impl<'de, const N: usize> Visitor<'de> for ByteArrayVisitor<N> {
-    type Value = ByteArray<N>;
-
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
-
-}
-
-    fn visit_seq<V>(self, mut seq: V) -> Result<ByteArray<N>, V::Error>
-    where
-        V: SeqAccess<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    fn visit_bytes<E>(self, v: &[u8]) -> Result<ByteArray<N>, E>
-    where
-        E: Error,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    fn visit_str<E>(self, v: &str) -> Result<ByteArray<N>, E>
-    where
-        E: Error,
-    { unreachable!() 
-
-}
-}
 
 impl<'de, const N: usize> Deserialize<'de> for ByteArray<N> {
     fn deserialize<D>(deserializer: D) -> Result<ByteArray<N>, D::Error>
@@ -239,30 +194,6 @@ impl<'de, const N: usize> Deserialize<'de> for ByteArray<N> {
 
 struct BorrowedByteArrayVisitor<const N: usize>;
 
-impl<'de, const N: usize> Visitor<'de> for BorrowedByteArrayVisitor<N> {
-    type Value = &'de ByteArray<N>;
-
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
-
-}
-
-    fn visit_borrowed_bytes<E>(self, v: &'de [u8]) -> Result<Self::Value, E>
-    where
-        E: Error,
-    { unreachable!() 
-
-
-
-
-}
-
-    fn visit_borrowed_str<E>(self, v: &'de str) -> Result<Self::Value, E>
-    where
-        E: Error,
-    { unreachable!() 
-
-}
-}
 
 impl<'a, 'de: 'a, const N: usize> Deserialize<'de> for &'a ByteArray<N> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>

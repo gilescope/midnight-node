@@ -118,23 +118,6 @@ pub fn raw_sql(sql: &str) -> RawSql<'_> { unreachable!()
 
 }
 
-impl<'q, DB: Database> Execute<'q, DB> for RawSql<'q> {
-    fn sql(&self) -> &'q str { unreachable!() 
-
-}
-
-    fn statement(&self) -> Option<&<DB as Database>::Statement<'q>> { unreachable!() 
-
-}
-
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
-
-}
-
-    fn persistent(&self) -> bool { unreachable!() 
-
-}
-}
 
 impl<'q> RawSql<'q> {
 

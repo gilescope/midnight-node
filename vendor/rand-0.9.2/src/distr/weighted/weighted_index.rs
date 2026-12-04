@@ -192,17 +192,6 @@ impl<X: SampleUniform + PartialOrd + Clone> WeightedIndex<X> {
 
 }
 
-impl<X> Distribution<usize> for WeightedIndex<X>
-where
-    X: SampleUniform + PartialOrd,
-{
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> usize { unreachable!() 
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod test {

@@ -1079,25 +1079,3 @@ impl fmt::Display for InvalidUriParts {
 
 impl Error for InvalidUriParts {}
 
-impl Hash for Uri {
-    fn hash<H>(&self, state: &mut H)
-    where
-        H: Hasher,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

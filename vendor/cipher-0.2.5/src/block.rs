@@ -147,41 +147,4 @@ pub trait BlockCipherMut {
     fn decrypt_block(&mut self, block: &mut GenericArray<u8, Self::BlockSize>);
 }
 
-impl<Alg: BlockCipher> BlockCipherMut for Alg {
-    type BlockSize = Alg::BlockSize;
 
-    #[inline]
-    fn encrypt_block(&mut self, block: &mut GenericArray<u8, Self::BlockSize>) { unreachable!() 
-
-}
-
-    #[inline]
-    fn decrypt_block(&mut self, block: &mut GenericArray<u8, Self::BlockSize>) { unreachable!() 
-
-}
-}
-
-impl<Alg: BlockCipher> BlockCipher for &Alg {
-    type BlockSize = Alg::BlockSize;
-    type ParBlocks = Alg::ParBlocks;
-
-    #[inline]
-    fn encrypt_block(&self, block: &mut Block<Self>) { unreachable!() 
-
-}
-
-    #[inline]
-    fn decrypt_block(&self, block: &mut Block<Self>) { unreachable!() 
-
-}
-
-    #[inline]
-    fn encrypt_blocks(&self, blocks: &mut ParBlocks<Self>) { unreachable!() 
-
-}
-
-    #[inline]
-    fn decrypt_blocks(&self, blocks: &mut ParBlocks<Self>) { unreachable!() 
-
-}
-}

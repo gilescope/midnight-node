@@ -1457,23 +1457,6 @@ where
 }
 }
 
-impl<B, E, Block, RA> ProvideUncles<Block> for Client<B, E, Block, RA>
-where
-	B: backend::Backend<Block>,
-	E: CallExecutor<Block>,
-	Block: BlockT,
-{
-	fn uncles(
-		&self,
-		target_hash: Block::Hash,
-		max_generation: NumberFor<Block>,
-	) -> sp_blockchain::Result<Vec<Block::Header>> { unreachable!() 
-
-
-
-
-}
-}
 
 impl<B, E, Block, RA> ChainHeaderBackend<Block> for Client<B, E, Block, RA>
 where
@@ -1790,31 +1773,6 @@ where
 }
 }
 
-impl<B, E, Block, RA> Finalizer<Block, B> for &Client<B, E, Block, RA>
-where
-	B: backend::Backend<Block>,
-	E: CallExecutor<Block>,
-	Block: BlockT,
-{
-	fn apply_finality(
-		&self,
-		operation: &mut ClientImportOperation<Block, B>,
-		hash: Block::Hash,
-		justification: Option<Justification>,
-		notify: bool,
-	) -> sp_blockchain::Result<()> { unreachable!() 
-
-}
-
-	fn finalize_block(
-		&self,
-		hash: Block::Hash,
-		justification: Option<Justification>,
-		notify: bool,
-	) -> sp_blockchain::Result<()> { unreachable!() 
-
-}
-}
 
 impl<B, E, Block, RA> PreCommitActions<Block> for Client<B, E, Block, RA>
 where
@@ -1950,32 +1908,6 @@ where
 	}
 }
 
-impl<B, E, Block, RA> backend::AuxStore for &Client<B, E, Block, RA>
-where
-	B: backend::Backend<Block>,
-	E: CallExecutor<Block>,
-	Block: BlockT,
-	Client<B, E, Block, RA>: ProvideRuntimeApi<Block>,
-	<Client<B, E, Block, RA> as ProvideRuntimeApi<Block>>::Api: CoreApi<Block>,
-{
-	fn insert_aux<
-		'a,
-		'b: 'a,
-		'c: 'a,
-		I: IntoIterator<Item = &'a (&'c [u8], &'c [u8])>,
-		D: IntoIterator<Item = &'a &'b [u8]>,
-	>(
-		&self,
-		insert: I,
-		delete: D,
-	) -> sp_blockchain::Result<()> { unreachable!() 
-
-}
-
-	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> { unreachable!() 
-
-}
-}
 
 impl<BE, E, B, RA> sp_consensus::block_validation::Chain<B> for Client<BE, E, B, RA>
 where
@@ -1991,39 +1923,3 @@ where
 }
 }
 
-impl<BE, E, B, RA> sp_transaction_storage_proof::IndexedBody<B> for Client<BE, E, B, RA>
-where
-	BE: backend::Backend<B>,
-	E: CallExecutor<B>,
-	B: BlockT,
-{
-	fn block_indexed_body(
-		&self,
-		number: NumberFor<B>,
-	) -> Result<Option<Vec<Vec<u8>>>, sp_transaction_storage_proof::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn number(
-		&self,
-		hash: B::Hash,
-	) -> Result<Option<NumberFor<B>>, sp_transaction_storage_proof::Error> { unreachable!() 
-
-
-
-
-}
-}

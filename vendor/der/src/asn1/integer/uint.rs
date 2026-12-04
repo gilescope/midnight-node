@@ -169,11 +169,6 @@ impl FixedTag for UintRef<'_> {
 
 impl OrdIsValueOrd for UintRef<'_> {}
 
-impl AsUintRef for UintRef<'_> {
-    fn as_uint_ref<'a>(&'a self) -> UintRef<'a> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "alloc")]
 mod allocating {

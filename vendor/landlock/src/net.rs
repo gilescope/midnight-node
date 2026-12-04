@@ -66,35 +66,6 @@ impl Access for AccessNet {
 
 impl HandledAccess for AccessNet {}
 
-impl PrivateHandledAccess for AccessNet {
-    fn ruleset_handle_access(
-        ruleset: &mut Ruleset,
-        access: BitFlags<Self>,
-    ) -> Result<(), HandleAccessesError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn into_add_rules_error(error: AddRuleError<Self>) -> AddRulesError { unreachable!() 
-
-}
-
-    fn into_handle_accesses_error(error: HandleAccessError<Self>) -> HandleAccessesError { unreachable!() 
-
-}
-}
 
 /// Landlock rule for a network port.
 ///

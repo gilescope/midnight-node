@@ -1587,18 +1587,3 @@ impl State<ServerConnectionData> for ExpectQuicTraffic {
     }
 }
 
-impl KernelState for ExpectQuicTraffic {
-    fn update_secrets(&mut self, _: Direction) -> Result<ConnectionTrafficSecrets, Error> { unreachable!() 
-
-
-
-}
-
-    fn handle_new_session_ticket(
-        &mut self,
-        _cx: &mut KernelContext<'_>,
-        _message: &NewSessionTicketPayloadTls13,
-    ) -> Result<(), Error> { unreachable!() 
-
-}
-}

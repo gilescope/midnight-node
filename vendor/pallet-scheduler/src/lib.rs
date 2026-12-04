@@ -1219,77 +1219,7 @@ impl<T: Config> Pallet<T> {
 	}
 }
 
-impl<T: Config> schedule::v3::Anon<BlockNumberFor<T>, <T as Config>::RuntimeCall, T::PalletsOrigin>
-	for Pallet<T>
-{
-	type Address = TaskAddress<BlockNumberFor<T>>;
-	type Hasher = T::Hashing;
-
-	fn schedule(
-		when: DispatchTime<BlockNumberFor<T>>,
-		maybe_periodic: Option<schedule::Period<BlockNumberFor<T>>>,
-		priority: schedule::Priority,
-		origin: T::PalletsOrigin,
-		call: BoundedCallOf<T>,
-	) -> Result<Self::Address, DispatchError> { unreachable!() 
-
-}
-
-	fn cancel((when, index): Self::Address) -> Result<(), DispatchError> { unreachable!() 
-
-}
-
-	fn reschedule(
-		address: Self::Address,
-		when: DispatchTime<BlockNumberFor<T>>,
-	) -> Result<Self::Address, DispatchError> { unreachable!() 
-
-}
-
-	fn next_dispatch_time(
-		(when, index): Self::Address,
-	) -> Result<BlockNumberFor<T>, DispatchError> { unreachable!() 
-
-
-
-
-}
-}
 
 use schedule::v3::TaskName;
 
-impl<T: Config> schedule::v3::Named<BlockNumberFor<T>, <T as Config>::RuntimeCall, T::PalletsOrigin>
-	for Pallet<T>
-{
-	type Address = TaskAddress<BlockNumberFor<T>>;
-	type Hasher = T::Hashing;
-
-	fn schedule_named(
-		id: TaskName,
-		when: DispatchTime<BlockNumberFor<T>>,
-		maybe_periodic: Option<schedule::Period<BlockNumberFor<T>>>,
-		priority: schedule::Priority,
-		origin: T::PalletsOrigin,
-		call: BoundedCallOf<T>,
-	) -> Result<Self::Address, DispatchError> { unreachable!() 
-
-}
-
-	fn cancel_named(id: TaskName) -> Result<(), DispatchError> { unreachable!() 
-
-}
-
-	fn reschedule_named(
-		id: TaskName,
-		when: DispatchTime<BlockNumberFor<T>>,
-	) -> Result<Self::Address, DispatchError> { unreachable!() 
-
-}
-
-	fn next_dispatch_time(id: TaskName) -> Result<BlockNumberFor<T>, DispatchError> { unreachable!() 
-
-
-
-}
-}
 

@@ -49,35 +49,6 @@ pub trait SubsecRound {
     fn trunc_subsecs(self, digits: u16) -> Self;
 }
 
-impl<T> SubsecRound for T
-where
-    T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
-{
-    fn round_subsecs(self, digits: u16) -> T { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn trunc_subsecs(self, digits: u16) -> T { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 // Return the maximum span in nanoseconds for the target number of digits.
 const fn span_for_digits(digits: u16) -> u32 {
@@ -185,37 +156,7 @@ pub trait DurationRound: Sized {
     fn duration_round_up(self, duration: TimeDelta) -> Result<Self, Self::Err>;
 }
 
-impl<Tz: TimeZone> DurationRound for DateTime<Tz> {
-    type Err = RoundingError;
 
-    fn duration_round(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
-
-}
-
-    fn duration_trunc(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
-
-}
-
-    fn duration_round_up(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
-
-}
-}
-
-impl DurationRound for NaiveDateTime {
-    type Err = RoundingError;
-
-    fn duration_round(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
-
-}
-
-    fn duration_trunc(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
-
-}
-
-    fn duration_round_up(self, duration: TimeDelta) -> Result<Self, Self::Err> { unreachable!() 
-
-}
-}
 
 
 

@@ -139,43 +139,7 @@ where
     }
 }
 
-impl<T> AsyncRead for TlsStream<T>
-where
-    T: AsyncRead + AsyncWrite + Unpin,
-{
-    #[inline]
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> { unreachable!() 
 
-
-
-
-}
-}
-
-impl<T> AsyncBufRead for TlsStream<T>
-where
-    T: AsyncRead + AsyncWrite + Unpin,
-{
-    #[inline]
-    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
-
-
-
-
-}
-
-    #[inline]
-    fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
-
-
-
-
-}
-}
 
 impl<T> AsyncWrite for TlsStream<T>
 where

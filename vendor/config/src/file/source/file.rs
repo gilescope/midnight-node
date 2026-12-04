@@ -97,33 +97,6 @@ impl FileSourceFile {
 
 }
 
-impl<F> FileSource<F> for FileSourceFile
-where
-    F: Format + FileStoredFormat + 'static,
-{
-    fn resolve(
-        &self,
-        format_hint: Option<F>,
-    ) -> Result<FileSourceResult, Box<dyn Error + Send + Sync>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 
 

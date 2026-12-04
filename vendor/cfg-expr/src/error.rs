@@ -109,30 +109,6 @@ impl fmt::Display for Reason {
     }
 }
 
-impl Error for ParseError {
-    fn description(&self) -> &str { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Error parsing a `target_has_atomic` predicate.
 #[derive(Clone, Debug, Eq, PartialEq)]

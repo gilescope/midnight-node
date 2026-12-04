@@ -959,17 +959,6 @@ mod ensure {
 }
 		}
 
-		impl core::ops::Mul for Signum {
-			type Output = Self;
-
-			fn mul(self, rhs: Self) -> Self { unreachable!() 
-
-
-
-
-
-}
-		}
 
 
 

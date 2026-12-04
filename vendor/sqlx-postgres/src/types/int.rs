@@ -44,13 +44,6 @@ impl PgHasArrayType for i8 {
     }
 }
 
-impl Encode<'_, Postgres> for i8 {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-}
-}
 
 impl Decode<'_, Postgres> for i8 {
     fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> {
@@ -157,20 +150,5 @@ impl Decode<'_, Postgres> for i64 {
     }
 }
 
-impl PgHasArrayType for NonZeroI16 {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
 
-}
-}
 
-impl PgHasArrayType for NonZeroI32 {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-}
-
-impl PgHasArrayType for NonZeroI64 {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-}

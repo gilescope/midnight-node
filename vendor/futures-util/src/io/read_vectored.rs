@@ -20,11 +20,3 @@ impl<'a, R: AsyncRead + ?Sized + Unpin> ReadVectored<'a, R> {
 }
 }
 
-impl<R: AsyncRead + ?Sized + Unpin> Future for ReadVectored<'_, R> {
-    type Output = io::Result<usize>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-}
-}

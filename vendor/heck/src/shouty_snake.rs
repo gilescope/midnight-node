@@ -30,11 +30,6 @@ pub trait ToShoutySnekCase: ToOwned {
     fn TO_SHOUTY_SNEK_CASE(&self) -> Self::Owned;
 }
 
-impl<T: ?Sized + ToShoutySnakeCase> ToShoutySnekCase for T {
-    fn TO_SHOUTY_SNEK_CASE(&self) -> Self::Owned { unreachable!() 
-
-}
-}
 
 impl ToShoutySnakeCase for str {
     fn to_shouty_snake_case(&self) -> Self::Owned {

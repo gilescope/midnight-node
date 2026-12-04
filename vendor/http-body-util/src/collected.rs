@@ -55,25 +55,6 @@ impl<B: Buf> Collected<B> {
     }
 }
 
-impl<B: Buf> Body for Collected<B> {
-    type Data = B;
-    type Error = Infallible;
-
-    fn poll_frame(
-        mut self: Pin<&mut Self>,
-        _: &mut Context<'_>,
-    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<B> Default for Collected<B> {
     fn default() -> Self {

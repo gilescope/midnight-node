@@ -490,16 +490,6 @@ where
     }
 }
 
-impl<'a, T, S> Extend<&'a T> for IndexSet<T, S>
-where
-    T: Hash + Eq + Copy + 'a,
-    S: BuildHasher,
-{
-    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iterable: I) { unreachable!() 
-
-
-}
-}
 
 impl<T, S> Default for IndexSet<T, S>
 where
@@ -590,18 +580,3 @@ where
 }
 }
 
-impl<T, S1, S2> Sub<&IndexSet<T, S2>> for &IndexSet<T, S1>
-where
-    T: Eq + Hash + Clone,
-    S1: BuildHasher + Default,
-    S2: BuildHasher,
-{
-    type Output = IndexSet<T, S1>;
-
-    /// Returns the set difference, cloned into a new set.
-    ///
-    /// Values are collected in the same order that they appear in `self`.
-    fn sub(self, other: &IndexSet<T, S2>) -> Self::Output { unreachable!() 
-
-}
-}

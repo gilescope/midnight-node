@@ -60,26 +60,6 @@ impl<T> AllowStdIo<T> {
 }
 }
 
-impl<T> io::Write for AllowStdIo<T>
-where
-    T: io::Write,
-{
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-}
-    fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
-
-}
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
-
-}
-    fn write_fmt(&mut self, fmt: fmt::Arguments<'_>) -> io::Result<()> { unreachable!() 
-
-}
-}
 
 impl<T> AsyncWrite for AllowStdIo<T>
 where
@@ -132,71 +112,7 @@ where
 }
 }
 
-impl<T> AsyncRead for AllowStdIo<T>
-where
-    T: io::Read,
-{
-    fn poll_read(
-        mut self: Pin<&mut Self>,
-        _: &mut Context<'_>,
-        buf: &mut [u8],
-    ) -> Poll<io::Result<usize>> { unreachable!() 
-
-}
-
-    fn poll_read_vectored(
-        mut self: Pin<&mut Self>,
-        _: &mut Context<'_>,
-        bufs: &mut [IoSliceMut<'_>],
-    ) -> Poll<io::Result<usize>> { unreachable!() 
-
-}
-}
-
-impl<T> io::Seek for AllowStdIo<T>
-where
-    T: io::Seek,
-{
-    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
-
-}
-}
-
-impl<T> AsyncSeek for AllowStdIo<T>
-where
-    T: io::Seek,
-{
-    fn poll_seek(
-        mut self: Pin<&mut Self>,
-        _: &mut Context<'_>,
-        pos: SeekFrom,
-    ) -> Poll<io::Result<u64>> { unreachable!() 
-
-}
-}
-
-impl<T> io::BufRead for AllowStdIo<T>
-where
-    T: io::BufRead,
-{
-    fn fill_buf(&mut self) -> io::Result<&[u8]> { unreachable!() 
-
-}
-    fn consume(&mut self, amt: usize) { unreachable!() 
-
-}
-}
-
-impl<T> AsyncBufRead for AllowStdIo<T>
-where
-    T: io::BufRead,
-{
-    fn poll_fill_buf(mut self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
 
 
-}
 
-    fn consume(mut self: Pin<&mut Self>, amt: usize) { unreachable!() 
 
-}
-}

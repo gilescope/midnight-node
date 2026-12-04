@@ -234,54 +234,7 @@ impl<'f, C, U, F> MapWithConsumer<'f, C, U, F> {
 }
 }
 
-impl<'f, T, U, R, C, F> Consumer<T> for MapWithConsumer<'f, C, U, F>
-where
-    C: Consumer<R>,
-    U: Send + Clone,
-    F: Fn(&mut U, T) -> R + Sync,
-    R: Send,
-{
-    type Folder = MapWithFolder<'f, C::Folder, U, F>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'f, T, U, R, C, F> UnindexedConsumer<T> for MapWithConsumer<'f, C, U, F>
-where
-    C: UnindexedConsumer<R>,
-    U: Send + Clone,
-    F: Fn(&mut U, T) -> R + Sync,
-    R: Send,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct MapWithFolder<'f, C, U, F> {
     base: C,
@@ -289,45 +242,6 @@ struct MapWithFolder<'f, C, U, F> {
     map_op: &'f F,
 }
 
-impl<'f, T, U, R, C, F> Folder<T> for MapWithFolder<'f, C, U, F>
-where
-    C: Folder<R>,
-    F: Fn(&mut U, T) -> R,
-{
-    type Result = C::Result;
-
-    fn consume(mut self, item: T) -> Self { unreachable!() 
-
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn complete(self) -> C::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
 
 // ------------------------------------------------------------------------------------------------
 
@@ -515,51 +429,4 @@ impl<'f, C, INIT, F> MapInitConsumer<'f, C, INIT, F> {
 }
 }
 
-impl<'f, T, INIT, U, R, C, F> Consumer<T> for MapInitConsumer<'f, C, INIT, F>
-where
-    C: Consumer<R>,
-    INIT: Fn() -> U + Sync,
-    F: Fn(&mut U, T) -> R + Sync,
-    R: Send,
-{
-    type Folder = MapWithFolder<'f, C::Folder, U, F>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'f, T, INIT, U, R, C, F> UnindexedConsumer<T> for MapInitConsumer<'f, C, INIT, F>
-where
-    C: UnindexedConsumer<R>,
-    INIT: Fn() -> U + Sync,
-    F: Fn(&mut U, T) -> R + Sync,
-    R: Send,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}

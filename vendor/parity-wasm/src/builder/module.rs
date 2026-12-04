@@ -294,110 +294,14 @@ where
 }
 }
 
-impl<F> Invoke<elements::FunctionSection> for ModuleBuilder<F>
-where
-	F: Invoke<elements::Module>,
-{
-	type Result = Self;
-
-	fn invoke(self, section: elements::FunctionSection) -> Self { unreachable!() 
-
-}
-}
-
-impl<F> Invoke<code::SignatureBindings> for ModuleBuilder<F>
-where
-	F: Invoke<elements::Module>,
-{
-	type Result = Self;
-
-	fn invoke(self, bindings: code::SignatureBindings) -> Self { unreachable!() 
-
-}
-}
-
-impl<F> Invoke<code::FunctionDefinition> for ModuleBuilder<F>
-where
-	F: Invoke<elements::Module>,
-{
-	type Result = Self;
-
-	fn invoke(self, def: code::FunctionDefinition) -> Self { unreachable!() 
 
 
 
-}
-}
-
-impl<F> Invoke<memory::MemoryDefinition> for ModuleBuilder<F>
-where
-	F: Invoke<elements::Module>,
-{
-	type Result = Self;
-
-	fn invoke(self, def: memory::MemoryDefinition) -> Self { unreachable!() 
 
 
 
-}
-}
-
-impl<F> Invoke<table::TableDefinition> for ModuleBuilder<F>
-where
-	F: Invoke<elements::Module>,
-{
-	type Result = Self;
-
-	fn invoke(self, def: table::TableDefinition) -> Self { unreachable!() 
 
 
-
-}
-}
-
-impl<F> Invoke<elements::ImportEntry> for ModuleBuilder<F>
-where
-	F: Invoke<elements::Module>,
-{
-	type Result = Self;
-
-	fn invoke(self, entry: elements::ImportEntry) -> Self::Result { unreachable!() 
-
-}
-}
-
-impl<F> Invoke<elements::ExportEntry> for ModuleBuilder<F>
-where
-	F: Invoke<elements::Module>,
-{
-	type Result = Self;
-
-	fn invoke(self, entry: elements::ExportEntry) -> Self::Result { unreachable!() 
-
-}
-}
-
-impl<F> Invoke<elements::GlobalEntry> for ModuleBuilder<F>
-where
-	F: Invoke<elements::Module>,
-{
-	type Result = Self;
-
-	fn invoke(self, entry: elements::GlobalEntry) -> Self::Result { unreachable!() 
-
-}
-}
-
-impl<F> Invoke<elements::DataSegment> for ModuleBuilder<F>
-where
-	F: Invoke<elements::Module>,
-{
-	type Result = Self;
-
-	fn invoke(self, segment: elements::DataSegment) -> Self { unreachable!() 
-
-}
-}
 
 /// Start new module builder
 /// # Examples

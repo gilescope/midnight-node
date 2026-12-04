@@ -19,29 +19,5 @@ pub struct Message {
     pub data: Vec<u8>,
 }
 
-impl<'a> MessageRead<'a> for Message {
-    fn from_reader(r: &mut BytesReader, bytes: &'a [u8]) -> Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-}
-
-impl MessageWrite for Message {
-    fn get_size(&self) -> usize { unreachable!() 
-
-
-}
-
-    fn write_message<W: WriterBackend>(&self, w: &mut Writer<W>) -> Result<()> { unreachable!() 
-
-
-}
-}
 

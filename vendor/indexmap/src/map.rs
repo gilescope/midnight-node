@@ -927,19 +927,6 @@ where
     }
 }
 
-impl<'a, K, V, S> Extend<(&'a K, &'a V)> for IndexMap<K, V, S>
-where
-    K: Hash + Eq + Copy,
-    V: Copy,
-    S: BuildHasher,
-{
-    /// Extend the map with all key-value pairs in the iterable.
-    ///
-    /// See the first extend method for more details.
-    fn extend<I: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iterable: I) { unreachable!() 
-
-}
-}
 
 impl<K, V, S> Default for IndexMap<K, V, S>
 where

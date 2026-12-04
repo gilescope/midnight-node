@@ -49,11 +49,6 @@ impl Type<Postgres> for PgPath {
     }
 }
 
-impl PgHasArrayType for PgPath {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-}
 
 impl<'r> Decode<'r, Postgres> for PgPath {
     fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
@@ -64,16 +59,6 @@ impl<'r> Decode<'r, Postgres> for PgPath {
 }
 }
 
-impl<'q> Encode<'q, Postgres> for PgPath {
-    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
-
-}
-
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-}
-}
 
 impl FromStr for PgPath {
     type Err = Error;

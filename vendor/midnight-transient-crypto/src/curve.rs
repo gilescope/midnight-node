@@ -283,11 +283,6 @@ impl Aligned for Fr {
     }
 }
 
-impl Aligned for EmbeddedFr {
-    fn alignment() -> Alignment { unreachable!() 
-
-}
-}
 
 impl Aligned for EmbeddedGroupAffine {
     fn alignment() -> Alignment {
@@ -388,20 +383,6 @@ impl Distribution<EmbeddedGroupAffine> for Standard {
 }
 }
 
-impl Mul<Fr> for EmbeddedGroupAffine {
-    type Output = EmbeddedGroupAffine;
-
-    fn mul(self, mut rhs: Fr) -> EmbeddedGroupAffine { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl From<embedded::Affine> for EmbeddedGroupAffine {
     fn from(g: embedded::Affine) -> Self { unreachable!() 

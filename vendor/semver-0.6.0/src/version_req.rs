@@ -124,24 +124,6 @@ impl fmt::Display for ReqParseError {
 }
 }
 
-impl Error for ReqParseError {
-    fn description(&self) -> &str { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl From<String> for ReqParseError {
     fn from(other: String) -> ReqParseError { unreachable!() 

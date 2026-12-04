@@ -30,32 +30,7 @@ use crate::{
     CircuitField,
 };
 
-impl<F: CircuitField> HashCPU<u8, [u8; 20]> for RipeMD160Chip<F> {
-    fn hash(inputs: &[u8]) -> [u8; 20] { unreachable!() 
 
-
-}
-}
-
-impl<F: CircuitField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 20]>
-    for RipeMD160Chip<F>
-{
-    fn hash(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        inputs: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 20], Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

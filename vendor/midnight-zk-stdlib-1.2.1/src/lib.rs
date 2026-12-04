@@ -609,20 +609,6 @@ where
 }
 }
 
-impl<T> CommittedInstanceInstructions<F, T> for ZkStdLib
-where
-    F: PrimeField,
-    T: Instantiable<F>,
-    NG: CommittedInstanceInstructions<F, T>,
-{
-    fn constrain_as_committed_public_input(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        assigned: &T,
-    ) -> Result<(), Error> { unreachable!() 
-
-}
-}
 
 impl<T> AssertionInstructions<F, T> for ZkStdLib
 where
@@ -911,54 +897,6 @@ impl BinaryInstructions<F> for ZkStdLib {
 
 impl BitwiseInstructions<F, AssignedNative<F>> for ZkStdLib {}
 
-impl<const M: usize, const A: usize, T> VectorInstructions<F, T, M, A> for ZkStdLib
-where
-    T: Vectorizable,
-    T::Element: Copy,
-    NG: AssignmentInstructions<F, T> + ControlFlowInstructions<F, T>,
-{
-    fn trim_beginning(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedVector<F, T, M, A>,
-        n_elems: usize,
-    ) -> Result<AssignedVector<F, T, M, A>, Error> { unreachable!() 
-
-}
-
-    fn padding_flag(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedVector<F, T, M, A>,
-    ) -> Result<[AssignedBit<F>; M], Error> { unreachable!() 
-
-}
-
-    fn get_limits(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedVector<F, T, M, A>,
-    ) -> Result<(AssignedNative<F>, AssignedNative<F>), Error> { unreachable!() 
-
-}
-
-    fn resize<const L: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: AssignedVector<F, T, M, A>,
-    ) -> Result<AssignedVector<F, T, L, A>, Error> { unreachable!() 
-
-}
-
-    fn assign_with_filler(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        value: Value<Vec<<T>::Element>>,
-        filler: Option<<T>::Element>,
-    ) -> Result<AssignedVector<F, T, M, A>, Error> { unreachable!() 
-
-}
-}
 
 /// Circuit structure which is used to create any circuit that can be compiled
 /// into keys using the ZK standard library.

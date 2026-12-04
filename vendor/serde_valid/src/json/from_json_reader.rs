@@ -25,16 +25,3 @@ where
         R: std::io::Read;
 }
 
-impl<T> FromJsonReader for T
-where
-    T: serde::de::DeserializeOwned + crate::Validate,
-{
-    fn from_json_reader<R>(reader: R) -> Result<Self, crate::Error<serde_json::Error>>
-    where
-        R: std::io::Read,
-    { unreachable!() 
-
-
-
-}
-}

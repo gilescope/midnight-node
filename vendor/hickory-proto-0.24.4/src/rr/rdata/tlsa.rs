@@ -372,29 +372,6 @@ impl RecordDataDecodable<'_> for TLSA {
     }
 }
 
-impl RecordData for TLSA {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
-
-
-
-
-}
-
-    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
-
-
-
-
-}
-
-    fn record_type(&self) -> RecordType { unreachable!() 
-
-}
-
-    fn into_rdata(self) -> RData { unreachable!() 
-
-}
-}
 
 /// [RFC 6698, DNS-Based Authentication for TLS](https://tools.ietf.org/html/rfc6698#section-2.2)
 ///

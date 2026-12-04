@@ -554,23 +554,6 @@ where
 
 // ===== impl ReadySendRequest =====
 
-impl<B> Future for ReadySendRequest<B>
-where
-    B: Buf,
-{
-    type Output = Result<SendRequest<B>, crate::Error>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 // ===== impl Builder =====
 
@@ -1343,13 +1326,6 @@ impl PushPromise {
 
 // ===== impl PushedResponseFuture =====
 
-impl Future for PushedResponseFuture {
-    type Output = Result<Response<RecvStream>, crate::Error>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-}
-}
 
 impl PushedResponseFuture {
 }

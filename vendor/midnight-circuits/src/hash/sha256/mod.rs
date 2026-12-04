@@ -35,62 +35,9 @@ use crate::{
     CircuitField,
 };
 
-impl<F: CircuitField> HashCPU<u8, [u8; 32]> for Sha256Chip<F> {
-    fn hash(inputs: &[u8]) -> [u8; 32] { unreachable!() 
-
-
-}
-}
-
-impl<F: CircuitField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 32]>
-    for Sha256Chip<F>
-{
-    fn hash(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        inputs: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
 
 
 
-
-
-
-
-
-
-}
-}
-
-impl<F: CircuitField> HashCPU<u8, [u8; 32]> for VarLenSha256Gadget<F> {
-    fn hash(inputs: &[u8]) -> [u8; 32] { unreachable!() 
-
-
-}
-}
-
-impl<F: CircuitField, const MAX_LEN: usize>
-    VarHashInstructions<F, MAX_LEN, AssignedByte<F>, [AssignedByte<F>; 32], 64>
-    for VarLenSha256Gadget<F>
-{
-    fn varhash(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        inputs: &AssignedVector<F, AssignedByte<F>, MAX_LEN, 64>,
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

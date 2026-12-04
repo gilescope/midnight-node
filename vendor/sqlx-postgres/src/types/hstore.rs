@@ -173,51 +173,6 @@ impl<'r> Decode<'r, Postgres> for PgHstore {
 }
 }
 
-impl Encode<'_, Postgres> for PgHstore {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 
 

@@ -23,21 +23,6 @@ use zeroize::Zeroize;
 
 struct UpperBound;
 
-impl LengthCheck for UpperBound {
-    fn length_check(buffer_length: usize, data_length: usize) -> bool { unreachable!() 
-
-}
-    fn expecting(
-        formatter: &mut fmt::Formatter<'_>,
-        data_type: &str,
-        data_length: usize,
-    ) -> fmt::Result { unreachable!() 
-
-
-
-
-}
-}
 
 
 /// Deserialize from hex when using human-readable formats or binary if the

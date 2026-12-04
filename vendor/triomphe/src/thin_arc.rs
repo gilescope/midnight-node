@@ -196,11 +196,6 @@ impl<H: Ord, T: Ord> Ord for ThinArc<H, T> {
 }
 }
 
-impl<H: Hash, T: Hash> Hash for ThinArc<H, T> {
-    fn hash<HSR: Hasher>(&self, state: &mut HSR) { unreachable!() 
-
-}
-}
 
 impl<H: fmt::Debug, T: fmt::Debug> fmt::Debug for ThinArc<H, T> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 

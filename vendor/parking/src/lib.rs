@@ -380,14 +380,3 @@ impl Inner {
     }
 }
 
-impl Wake for Inner {
-    #[inline]
-    fn wake(self: Arc<Self>) { unreachable!() 
-
-}
-
-    #[inline]
-    fn wake_by_ref(self: &Arc<Self>) { unreachable!() 
-
-}
-}

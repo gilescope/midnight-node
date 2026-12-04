@@ -66,36 +66,6 @@ impl<'p, C, P> PositionsConsumer<'p, C, P> {
 }
 }
 
-impl<'p, T, C, P> Consumer<T> for PositionsConsumer<'p, C, P>
-where
-    C: Consumer<usize>,
-    P: Fn(T) -> bool + Sync,
-{
-    type Folder = PositionsFolder<'p, C::Folder, P>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
-
-    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
 
 struct PositionsFolder<'p, F, P> {
     base: F,
@@ -103,31 +73,3 @@ struct PositionsFolder<'p, F, P> {
     offset: usize,
 }
 
-impl<F, P, T> Folder<T> for PositionsFolder<'_, F, P>
-where
-    F: Folder<usize>,
-    P: Fn(T) -> bool,
-{
-    type Result = F::Result;
-
-    fn consume(mut self, item: T) -> Self { unreachable!() 
-
-
-
-
-
-
-}
-
-    // This cannot easily specialize `consume_iter` to be better than
-    // the default, because that requires checking `self.base.full()`
-    // during a call to `self.base.consume_iter()`. (#632)
-
-    fn complete(self) -> Self::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

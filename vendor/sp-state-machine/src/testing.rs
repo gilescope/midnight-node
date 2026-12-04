@@ -183,52 +183,7 @@ where
 }
 }
 
-impl<H> sp_externalities::ExtensionStore for TestExternalities<H>
-where
-	H: Hasher,
-	H::Out: Ord + codec::Codec,
-{
-	fn extension_by_type_id(&mut self, type_id: TypeId) -> Option<&mut dyn Any> { unreachable!() 
 
-}
-
-	fn register_extension_with_type_id(
-		&mut self,
-		type_id: TypeId,
-		extension: Box<dyn Extension>,
-	) -> Result<(), sp_externalities::Error> { unreachable!() 
-
-}
-
-	fn deregister_extension_by_type_id(
-		&mut self,
-		type_id: TypeId,
-	) -> Result<(), sp_externalities::Error> { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<H> sp_externalities::ExternalitiesExt for TestExternalities<H>
-where
-	H: Hasher,
-	H::Out: Ord + codec::Codec,
-{
-	fn extension<T: Any + Extension>(&mut self) -> Option<&mut T> { unreachable!() 
-
-}
-
-	fn register_extension<T: Extension>(&mut self, ext: T) -> Result<(), sp_externalities::Error> { unreachable!() 
-
-}
-
-	fn deregister_extension<T: Extension>(&mut self) -> Result<(), sp_externalities::Error> { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

@@ -161,180 +161,18 @@ impl Module {
 
 }
 
-impl InternRecGroup for Module {
-    fn features(&self) -> &WasmFeatures { unreachable!() 
-
-}
-
-    fn add_type_id(&mut self, id: CoreTypeId) { unreachable!() 
-
-}
-
-    fn type_id_at(&self, idx: u32, offset: usize) -> Result<CoreTypeId> { unreachable!() 
-
-
-
-
-}
-
-    fn types_len(&self) -> u32 { unreachable!() 
-
-}
-}
 
 struct OperatorValidatorResources<'a> {
     module: &'a mut MaybeOwned<Module>,
     types: &'a TypeList,
 }
 
-impl WasmModuleResources for OperatorValidatorResources<'_> {
-    fn table_at(&self, at: u32) -> Option<TableType> { unreachable!() 
-
-}
-
-    fn memory_at(&self, at: u32) -> Option<MemoryType> { unreachable!() 
-
-}
-
-    fn tag_at(&self, at: u32) -> Option<&FuncType> { unreachable!() 
-
-
-}
-
-    fn global_at(&self, at: u32) -> Option<GlobalType> { unreachable!() 
-
-}
-
-    fn sub_type_at(&self, at: u32) -> Option<&SubType> { unreachable!() 
-
-
-}
-
-    fn sub_type_at_id(&self, at: CoreTypeId) -> &SubType { unreachable!() 
-
-}
-
-    fn type_id_of_function(&self, at: u32) -> Option<CoreTypeId> { unreachable!() 
-
-
-}
-
-    fn type_index_of_function(&self, at: u32) -> Option<u32> { unreachable!() 
-
-}
-
-    fn check_heap_type(&self, t: &mut HeapType, offset: usize) -> Result<()> { unreachable!() 
-
-}
-
-    fn top_type(&self, heap_type: &HeapType) -> HeapType { unreachable!() 
-
-}
-
-    fn element_type_at(&self, at: u32) -> Option<RefType> { unreachable!() 
-
-}
-
-    fn is_subtype(&self, a: ValType, b: ValType) -> bool { unreachable!() 
-
-}
-
-    fn is_shared(&self, ty: RefType) -> bool { unreachable!() 
-
-}
-
-    fn element_count(&self) -> u32 { unreachable!() 
-
-}
-
-    fn data_count(&self) -> Option<u32> { unreachable!() 
-
-}
-
-    fn is_function_referenced(&self, idx: u32) -> bool { unreachable!() 
-
-}
-}
 
 /// The implementation of [`WasmModuleResources`] used by
 /// [`Validator`](crate::Validator).
 #[derive(Debug)]
 pub struct ValidatorResources(pub(crate) Arc<Module>);
 
-impl WasmModuleResources for ValidatorResources {
-    fn table_at(&self, at: u32) -> Option<TableType> { unreachable!() 
-
-}
-
-    fn memory_at(&self, at: u32) -> Option<MemoryType> { unreachable!() 
-
-}
-
-    fn tag_at(&self, at: u32) -> Option<&FuncType> { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn global_at(&self, at: u32) -> Option<GlobalType> { unreachable!() 
-
-}
-
-    fn sub_type_at(&self, at: u32) -> Option<&SubType> { unreachable!() 
-
-
-
-}
-
-    fn sub_type_at_id(&self, at: CoreTypeId) -> &SubType { unreachable!() 
-
-
-}
-
-    fn type_id_of_function(&self, at: u32) -> Option<CoreTypeId> { unreachable!() 
-
-
-}
-
-    fn type_index_of_function(&self, at: u32) -> Option<u32> { unreachable!() 
-
-}
-
-    fn check_heap_type(&self, t: &mut HeapType, offset: usize) -> Result<()> { unreachable!() 
-
-}
-
-    fn top_type(&self, heap_type: &HeapType) -> HeapType { unreachable!() 
-
-}
-
-    fn element_type_at(&self, at: u32) -> Option<RefType> { unreachable!() 
-
-}
-
-    fn is_subtype(&self, a: ValType, b: ValType) -> bool { unreachable!() 
-
-}
-
-    fn is_shared(&self, ty: RefType) -> bool { unreachable!() 
-
-}
-
-    fn element_count(&self) -> u32 { unreachable!() 
-
-}
-
-    fn data_count(&self) -> Option<u32> { unreachable!() 
-
-}
-
-    fn is_function_referenced(&self, idx: u32) -> bool { unreachable!() 
-
-}
-}
 
 const _: () = {
     const fn assert_send<T: Send>() {}

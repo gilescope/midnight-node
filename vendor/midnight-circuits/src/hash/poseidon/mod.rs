@@ -151,30 +151,8 @@ impl<F: PoseidonField> HashInstructions<F, AssignedNative<F>, AssignedNative<F>>
 }
 
 // Inherit HashCPU trait from PoseidonChip.
-impl<F: PoseidonField> HashCPU<F, F> for VarLenPoseidonGadget<F> {
-    fn hash(inputs: &[F]) -> F { unreachable!() 
-
-}
-}
 
 use super::poseidon::constants::RATE;
-impl<F: PoseidonField, const MAX_LEN: usize>
-    VarHashInstructions<F, MAX_LEN, AssignedNative<F>, AssignedNative<F>, RATE>
-    for VarLenPoseidonGadget<F>
-{
-    /// Hashes the variable-length vector inputs.
-    ///
-    /// # Panics
-    ///
-    /// If `MAX_LEN` is not a multiple of `RATE`.
-    fn varhash(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedVector<F, AssignedNative<F>, MAX_LEN, RATE>,
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

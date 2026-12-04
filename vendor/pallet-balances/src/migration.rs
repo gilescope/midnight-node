@@ -25,50 +25,9 @@ use frame_support::{
 // NOTE: This must be used alongside the account whose balance is expected to be inactive.
 // Generally this will be used for the XCM teleport checking account.
 pub struct MigrateToTrackInactive<T, A, I = ()>(PhantomData<(T, A, I)>);
-impl<T: Config<I>, A: Get<T::AccountId>, I: 'static> OnRuntimeUpgrade
-	for MigrateToTrackInactive<T, A, I>
-{
-	fn on_runtime_upgrade() -> Weight { unreachable!() 
-
-}
-}
 
 // NOTE: This must be used alongside the accounts whose balance is expected to be inactive.
 // Generally this will be used for the XCM teleport checking accounts.
 pub struct MigrateManyToTrackInactive<T, A, I = ()>(PhantomData<(T, A, I)>);
-impl<T: Config<I>, A: Get<Vec<T::AccountId>>, I: 'static> OnRuntimeUpgrade
-	for MigrateManyToTrackInactive<T, A, I>
-{
-	fn on_runtime_upgrade() -> Weight { unreachable!() 
-
-}
-}
 
 pub struct ResetInactive<T, I = ()>(PhantomData<(T, I)>);
-impl<T: Config<I>, I: 'static> OnRuntimeUpgrade for ResetInactive<T, I> {
-	fn on_runtime_upgrade() -> Weight { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

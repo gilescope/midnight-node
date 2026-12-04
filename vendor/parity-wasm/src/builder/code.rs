@@ -57,28 +57,7 @@ where
 
 }
 
-impl<F, I> Invoke<I> for SignatureBuilder<F>
-where
-	F: Invoke<elements::FunctionType>,
-	I: IntoIterator<Item = elements::ValueType>,
-{
-	type Result = Self;
 
-	fn invoke(self, args: I) -> Self { unreachable!() 
-
-}
-}
-
-impl<F> Invoke<elements::ValueType> for SignatureBuilder<F>
-where
-	F: Invoke<elements::FunctionType>,
-{
-	type Result = Self;
-
-	fn invoke(self, arg: elements::ValueType) -> Self { unreachable!() 
-
-}
-}
 
 /// Type (signature) reference builder (for function/import/indirect call)
 pub struct TypeRefBuilder<F = Identity> {
@@ -132,21 +111,7 @@ where
 }
 }
 
-impl<F> Invoke<elements::FunctionType> for SignaturesBuilder<F> {
-	type Result = Self;
 
-	fn invoke(self, signature: elements::FunctionType) -> Self { unreachable!() 
-
-}
-}
-
-impl<F> Invoke<u32> for SignaturesBuilder<F> {
-	type Result = Self;
-
-	fn invoke(self, type_ref: u32) -> Self { unreachable!() 
-
-}
-}
 
 impl<F> SignaturesBuilder<F>
 where
@@ -264,38 +229,8 @@ where
 }
 }
 
-impl<F> Invoke<elements::FunctionType> for FunctionBuilder<F>
-where
-	F: Invoke<FunctionDefinition>,
-{
-	type Result = Self;
 
-	fn invoke(self, signature: elements::FunctionType) -> Self { unreachable!() 
 
-}
-}
-
-impl<F> Invoke<u32> for FunctionBuilder<F>
-where
-	F: Invoke<FunctionDefinition>,
-{
-	type Result = Self;
-
-	fn invoke(self, type_ref: u32) -> Self { unreachable!() 
-
-}
-}
-
-impl<F> Invoke<elements::FuncBody> for FunctionBuilder<F>
-where
-	F: Invoke<FunctionDefinition>,
-{
-	type Result = Self;
-
-	fn invoke(self, body: elements::FuncBody) -> Self::Result { unreachable!() 
-
-}
-}
 
 /// New builder of signature list
 pub fn signatures() -> SignaturesBuilder { unreachable!() 

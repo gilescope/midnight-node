@@ -121,29 +121,6 @@ impl Default for Time {
 }
 }
 
-impl Lockable for Time {
-	type Deadline = Timestamp;
-
-	fn deadline(&self) -> Self::Deadline { unreachable!() 
-
-}
-
-	fn has_expired(deadline: &Self::Deadline) -> bool { unreachable!() 
-
-}
-
-	fn snooze(deadline: &Self::Deadline) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// A deadline based on block number and time.
 #[derive(Encode, Decode, Eq, PartialEq)]
@@ -218,33 +195,6 @@ impl<B: BlockNumberProvider> Clone for BlockAndTime<B> {
 }
 }
 
-impl<B: BlockNumberProvider> Lockable for BlockAndTime<B> {
-	type Deadline = BlockAndTimeDeadline<B>;
-
-	fn deadline(&self) -> Self::Deadline { unreachable!() 
-
-
-
-
-
-
-}
-
-	fn has_expired(deadline: &Self::Deadline) -> bool { unreachable!() 
-
-
-}
-
-	fn snooze(deadline: &Self::Deadline) { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 /// Storage based lock.
 ///

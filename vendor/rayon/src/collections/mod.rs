@@ -69,16 +69,4 @@ mod drain_guard {
 }
     }
 
-    impl<'a, T, C> ParallelDrainRange<usize> for &'a mut DrainGuard<'_, T, C>
-    where
-        T: Send,
-        C: From<Vec<T>>,
-    {
-        type Iter = crate::vec::Drain<'a, T>;
-        type Item = T;
-
-        fn par_drain<R: RangeBounds<usize>>(self, range: R) -> Self::Iter { unreachable!() 
-
-}
-    }
 }

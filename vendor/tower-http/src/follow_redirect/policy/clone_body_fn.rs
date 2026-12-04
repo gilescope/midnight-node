@@ -17,18 +17,6 @@ impl<F> fmt::Debug for CloneBodyFn<F> {
 }
 }
 
-impl<F, B, E> Policy<B, E> for CloneBodyFn<F>
-where
-    F: Fn(&B) -> Option<B>,
-{
-    fn redirect(&mut self, _: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
-
-}
-
-    fn clone_body(&self, body: &B) -> Option<B> { unreachable!() 
-
-}
-}
 
 /// Create a new redirection [`Policy`] from a closure `F: Fn(&B) -> Option<B>`.
 ///

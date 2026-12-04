@@ -3,17 +3,6 @@
 use super::Limb;
 use crate::{Gcd, NonZero, Odd, Uint};
 
-impl Gcd for Limb {
-    type Output = Limb;
-
-    fn gcd(&self, rhs: &Self) -> Self::Output { unreachable!() 
-
-}
-
-    fn gcd_vartime(&self, rhs: &Self) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl Gcd<Limb> for NonZero<Limb> {
     type Output = Limb;
@@ -29,19 +18,6 @@ impl Gcd<Limb> for NonZero<Limb> {
 }
 }
 
-impl Gcd<Limb> for Odd<Limb> {
-    type Output = Limb;
-
-    fn gcd(&self, rhs: &Limb) -> Self::Output { unreachable!() 
-
-}
-
-    fn gcd_vartime(&self, rhs: &Limb) -> Self::Output { unreachable!() 
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

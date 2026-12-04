@@ -251,19 +251,5 @@ impl<'de> serde_core::Deserializer<'de> for ValueDeserializer<'de> {
     }
 }
 
-impl<'de> serde_core::de::IntoDeserializer<'de, Error> for ValueDeserializer<'de> {
-    type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
-
-impl<'de> serde_core::de::IntoDeserializer<'de, Error> for Spanned<DeValue<'de>> {
-    type Deserializer = ValueDeserializer<'de>;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
 

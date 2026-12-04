@@ -255,29 +255,6 @@ impl<'r> RecordDataDecodable<'r> for SSHFP {
     }
 }
 
-impl RecordData for SSHFP {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
-
-
-
-
-}
-
-    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
-
-
-
-
-}
-
-    fn record_type(&self) -> RecordType { unreachable!() 
-
-}
-
-    fn into_rdata(self) -> RData { unreachable!() 
-
-}
-}
 
 /// [RFC 4255](https://tools.ietf.org/html/rfc4255#section-3.2)
 ///

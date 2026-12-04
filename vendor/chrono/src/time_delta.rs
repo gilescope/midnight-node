@@ -531,14 +531,6 @@ impl Add for TimeDelta {
 }
 }
 
-impl Sub for TimeDelta {
-    type Output = TimeDelta;
-
-    #[track_caller]
-    fn sub(self, rhs: TimeDelta) -> TimeDelta { unreachable!() 
-
-}
-}
 
 impl AddAssign for TimeDelta {
     #[track_caller]
@@ -556,23 +548,7 @@ impl SubAssign for TimeDelta {
 }
 }
 
-impl Mul<i32> for TimeDelta {
-    type Output = TimeDelta;
 
-    #[track_caller]
-    fn mul(self, rhs: i32) -> TimeDelta { unreachable!() 
-
-}
-}
-
-impl Div<i32> for TimeDelta {
-    type Output = TimeDelta;
-
-    #[track_caller]
-    fn div(self, rhs: i32) -> TimeDelta { unreachable!() 
-
-}
-}
 
 impl<'a> core::iter::Sum<&'a TimeDelta> for TimeDelta {
     fn sum<I: Iterator<Item = &'a TimeDelta>>(iter: I) -> TimeDelta { unreachable!() 

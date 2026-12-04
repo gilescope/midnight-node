@@ -49,18 +49,6 @@ pub trait ValidateMinProperties {
     fn validate_min_properties(&self, min_properties: usize) -> Result<(), MinPropertiesError>;
 }
 
-impl<T> ValidateMinProperties for T
-where
-    T: Size,
-{
-    fn validate_min_properties(&self, min_properties: usize) -> Result<(), MinPropertiesError> { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

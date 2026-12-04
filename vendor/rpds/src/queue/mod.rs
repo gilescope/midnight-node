@@ -186,21 +186,6 @@ where
 }
 }
 
-impl<T: Hash, P> Hash for Queue<T, P>
-where
-    P: SharedPointerKind,
-{
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl<T, P> Clone for Queue<T, P>
 where

@@ -363,24 +363,7 @@ pub enum MultiSigner {
 	Eth(ecdsa::KeccakPublic),
 }
 
-impl FromEntropy for MultiSigner {
-	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> { unreachable!() 
 
-
-
-
-
-
-}
-}
-
-/// NOTE: This implementations is required by `SimpleAddressDeterminer`,
-/// we convert the hash into some AccountId, it's fine to use any scheme.
-impl<T: Into<H256>> crypto::UncheckedFrom<T> for MultiSigner {
-	fn unchecked_from(x: T) -> Self { unreachable!() 
-
-}
-}
 
 impl AsRef<[u8]> for MultiSigner {
 	fn as_ref(&self) -> &[u8] { unreachable!() 
@@ -810,58 +793,7 @@ where
 }
 }
 
-impl traits::Printable for DispatchError {
-	fn print(&self) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<T> traits::Printable for DispatchErrorWithPostInfo<T>
-where
-	T: Eq + PartialEq + Clone + Copy + Encode + Decode + traits::Printable,
-{
-	fn print(&self) { unreachable!() 
-
-
-
-}
-}
 
 /// This type specifies the outcome of dispatching a call to a module.
 ///

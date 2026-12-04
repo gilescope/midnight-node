@@ -381,14 +381,6 @@ impl<T: CtEq> CtEq for CtOption<T> {
 
 impl<T: CtEq> CtEqSlice for CtOption<T> {}
 
-impl<T: CtSelect> CtSelect for CtOption<T> {
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
-
-
-
-
-}
-}
 
 impl<T: Default> Default for CtOption<T> {
     fn default() -> Self { unreachable!() 

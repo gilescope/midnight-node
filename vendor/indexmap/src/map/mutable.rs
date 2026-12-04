@@ -113,18 +113,6 @@ pub trait MutableEntryKey: Sealed {
     fn key_mut(&mut self) -> &mut Self::Key;
 }
 
-/// Opt-in mutable access to [`Entry`] keys.
-///
-/// See [`MutableEntryKey`] for more information.
-impl<K, V> MutableEntryKey for Entry<'_, K, V> {
-    type Key = K;
-    fn key_mut(&mut self) -> &mut Self::Key { unreachable!() 
-
-
-
-
-}
-}
 
 /// Opt-in mutable access to [`OccupiedEntry`] keys.
 ///
@@ -136,25 +124,7 @@ impl<K, V> MutableEntryKey for OccupiedEntry<'_, K, V> {
     }
 }
 
-/// Opt-in mutable access to [`VacantEntry`] keys.
-///
-/// See [`MutableEntryKey`] for more information.
-impl<K, V> MutableEntryKey for VacantEntry<'_, K, V> {
-    type Key = K;
-    fn key_mut(&mut self) -> &mut Self::Key { unreachable!() 
 
-}
-}
-
-/// Opt-in mutable access to [`IndexedEntry`] keys.
-///
-/// See [`MutableEntryKey`] for more information.
-impl<K, V> MutableEntryKey for IndexedEntry<'_, K, V> {
-    type Key = K;
-    fn key_mut(&mut self) -> &mut Self::Key { unreachable!() 
-
-}
-}
 
 trait Sealed {}
 

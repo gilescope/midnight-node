@@ -9,66 +9,6 @@ struct WalkTreePrefixProducer<'b, S, B> {
     children_of: &'b B, // function generating children
 }
 
-impl<S, B, I> UnindexedProducer for WalkTreePrefixProducer<'_, S, B>
-where
-    S: Send,
-    B: Fn(&S) -> I + Send + Sync,
-    I: IntoIterator<Item = S, IntoIter: DoubleEndedIterator>,
-{
-    type Item = S;
-
-    fn split(mut self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(mut self, mut folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// ParallelIterator for arbitrary tree-shaped patterns.
 /// Returned by the [`walk_tree_prefix()`] function.
@@ -222,63 +162,6 @@ struct WalkTreePostfixProducer<'b, S, B> {
     children_of: &'b B, // function generating children
 }
 
-impl<S, B, I> UnindexedProducer for WalkTreePostfixProducer<'_, S, B>
-where
-    S: Send,
-    B: Fn(&S) -> I + Send + Sync,
-    I: IntoIterator<Item = S>,
-{
-    type Item = S;
-
-    fn split(mut self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, mut folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 
 /// ParallelIterator for arbitrary tree-shaped patterns.

@@ -45,12 +45,6 @@ impl<'a> FunctionBody<'a> {
 }
 }
 
-impl<'a> FromReader<'a> for FunctionBody<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-}
-}
 
 /// A reader for a function body's locals.
 pub struct LocalsReader<'a> {

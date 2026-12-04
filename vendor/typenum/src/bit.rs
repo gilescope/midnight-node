@@ -231,101 +231,13 @@ mod bit_op_tests {
     }
 }
 
-impl Cmp<B0> for B0 {
-    type Output = Equal;
 
-    #[inline]
-    fn compare<P: InternalMarker>(&self, _: &B0) -> Self::Output { unreachable!() 
 
-}
-}
 
-impl Cmp<B1> for B0 {
-    type Output = Less;
-
-    #[inline]
-    fn compare<P: InternalMarker>(&self, _: &B1) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl Cmp<B0> for B1 {
-    type Output = Greater;
-
-    #[inline]
-    fn compare<P: InternalMarker>(&self, _: &B0) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl Cmp<B1> for B1 {
-    type Output = Equal;
-
-    #[inline]
-    fn compare<P: InternalMarker>(&self, _: &B1) -> Self::Output { unreachable!() 
-
-}
-}
 
 use crate::Min;
-impl Min<B0> for B0 {
-    type Output = B0;
-    #[inline]
-    fn min(self, _: B0) -> B0 { unreachable!() 
-
-}
-}
-impl Min<B1> for B0 {
-    type Output = B0;
-    #[inline]
-    fn min(self, _: B1) -> B0 { unreachable!() 
-
-}
-}
-impl Min<B0> for B1 {
-    type Output = B0;
-    #[inline]
-    fn min(self, rhs: B0) -> B0 { unreachable!() 
-
-}
-}
-impl Min<B1> for B1 {
-    type Output = B1;
-    #[inline]
-    fn min(self, _: B1) -> B1 { unreachable!() 
-
-}
-}
 
 use crate::Max;
-impl Max<B0> for B0 {
-    type Output = B0;
-    #[inline]
-    fn max(self, _: B0) -> B0 { unreachable!() 
-
-}
-}
-impl Max<B1> for B0 {
-    type Output = B1;
-    #[inline]
-    fn max(self, rhs: B1) -> B1 { unreachable!() 
-
-}
-}
-impl Max<B0> for B1 {
-    type Output = B1;
-    #[inline]
-    fn max(self, _: B0) -> B1 { unreachable!() 
-
-}
-}
-impl Max<B1> for B1 {
-    type Output = B1;
-    #[inline]
-    fn max(self, _: B1) -> B1 { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod bit_creation_tests {

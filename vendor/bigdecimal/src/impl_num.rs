@@ -280,11 +280,6 @@ impl FromPrimitive for BigDecimal {
 }
 }
 
-impl ToBigInt for BigDecimal {
-    fn to_bigint(&self) -> Option<BigInt> { unreachable!() 
-
-}
-}
 
 
 #[cfg(test)]

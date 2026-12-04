@@ -142,37 +142,9 @@ impl<const LIMBS: usize> Int<LIMBS> {
 
 }
 
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>> for &Int<LIMBS> {
-    type Output = Int<LIMBS>;
 
-    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
 
-}
-}
 
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>> for Int<LIMBS> {
-    type Output = Int<LIMBS>;
-
-    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>> for &Int<LIMBS> {
-    type Output = Int<LIMBS>;
-
-    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>> for Int<LIMBS> {
-    type Output = Int<LIMBS>;
-
-    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<const LIMBS: usize> DivAssign<&NonZero<Uint<LIMBS>>> for Int<LIMBS> {
     fn div_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) { unreachable!() 
@@ -186,57 +158,11 @@ impl<const LIMBS: usize> DivAssign<NonZero<Uint<LIMBS>>> for Int<LIMBS> {
 }
 }
 
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>>
-    for Wrapping<Int<LIMBS>>
-{
-    type Output = Wrapping<Int<LIMBS>>;
 
-    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
 
-}
-}
 
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<NonZero<Uint<RHS_LIMBS>>>
-    for &Wrapping<Int<LIMBS>>
-{
-    type Output = Wrapping<Int<LIMBS>>;
 
-    fn div(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
 
-}
-}
-
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>>
-    for &Wrapping<Int<LIMBS>>
-{
-    type Output = Wrapping<Int<LIMBS>>;
-
-    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>>
-    for Wrapping<Int<LIMBS>>
-{
-    type Output = Wrapping<Int<LIMBS>>;
-
-    fn div(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize> DivAssign<&NonZero<Uint<LIMBS>>> for Wrapping<Int<LIMBS>> {
-    fn div_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize> DivAssign<NonZero<Uint<LIMBS>>> for Wrapping<Int<LIMBS>> {
-    fn div_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) { unreachable!() 
-
-}
-}
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<&NonZero<Uint<RHS_LIMBS>>> for &Int<LIMBS> {
     type Output = Int<RHS_LIMBS>;
@@ -282,57 +208,11 @@ impl<const LIMBS: usize> RemAssign<NonZero<Uint<LIMBS>>> for Int<LIMBS> {
 }
 }
 
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<NonZero<Uint<RHS_LIMBS>>>
-    for Wrapping<Int<LIMBS>>
-{
-    type Output = Wrapping<Int<RHS_LIMBS>>;
 
-    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
 
-}
-}
 
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<NonZero<Uint<RHS_LIMBS>>>
-    for &Wrapping<Int<LIMBS>>
-{
-    type Output = Wrapping<Int<RHS_LIMBS>>;
 
-    fn rem(self, rhs: NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
 
-}
-}
-
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<&NonZero<Uint<RHS_LIMBS>>>
-    for &Wrapping<Int<LIMBS>>
-{
-    type Output = Wrapping<Int<RHS_LIMBS>>;
-
-    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize, const RHS_LIMBS: usize> Rem<&NonZero<Uint<RHS_LIMBS>>>
-    for Wrapping<Int<LIMBS>>
-{
-    type Output = Wrapping<Int<RHS_LIMBS>>;
-
-    fn rem(self, rhs: &NonZero<Uint<RHS_LIMBS>>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize> RemAssign<NonZero<Uint<LIMBS>>> for Wrapping<Int<LIMBS>> {
-    fn rem_assign(&mut self, rhs: NonZero<Uint<LIMBS>>) { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize> RemAssign<&NonZero<Uint<LIMBS>>> for Wrapping<Int<LIMBS>> {
-    fn rem_assign(&mut self, rhs: &NonZero<Uint<LIMBS>>) { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

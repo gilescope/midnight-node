@@ -174,15 +174,6 @@ pub trait StreamCipherSeek {
 }
 }
 
-impl<C: StreamCipher> StreamCipher for &mut C {
-    #[inline]
-    fn try_apply_keystream_inout(
-        &mut self,
-        buf: InOutBuf<'_, '_, u8>,
-    ) -> Result<(), StreamCipherError> { unreachable!() 
-
-}
-}
 
 /// Trait implemented for numeric types which can be used with the
 /// [`StreamCipherSeek`] trait.

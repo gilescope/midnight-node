@@ -25,38 +25,3 @@ where
 }
 }
 
-impl<'input, 'key, 'target, Target> Sink
-    for ValueSink<'input, 'key, 'target, Target>
-where
-    Target: 'target + UrlEncodedTarget,
-{
-    type Ok = ();
-
-    fn serialize_str(self, value: &str) -> Result<(), Error> { unreachable!() 
-
-
-}
-
-    fn serialize_static_str(self, value: &'static str) -> Result<(), Error> { unreachable!() 
-
-}
-
-    fn serialize_string(self, value: String) -> Result<(), Error> { unreachable!() 
-
-}
-
-    fn serialize_none(self) -> Result<Self::Ok, Error> { unreachable!() 
-
-}
-
-    fn serialize_some<T: ?Sized + Serialize>(
-        self,
-        value: &T,
-    ) -> Result<Self::Ok, Error> { unreachable!() 
-
-}
-
-    fn unsupported(self) -> Error { unreachable!() 
-
-}
-}

@@ -130,19 +130,6 @@ where
     }
 }
 
-impl<T, OutSize> CustomizedInit for CtOutWrapper<T, OutSize>
-where
-    T: VariableOutputCoreCustomized,
-    OutSize: ArraySize + IsLessOrEqual<T::OutputSize, Output = True>,
-{
-    #[inline]
-    fn new_customized(customization: &[u8]) -> Self { unreachable!() 
-
-
-
-
-}
-}
 
 impl<T, OutSize> Reset for CtOutWrapper<T, OutSize>
 where

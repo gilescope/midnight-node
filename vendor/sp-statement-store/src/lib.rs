@@ -341,19 +341,6 @@ pub struct Statement {
 	data: Option<Vec<u8>>,
 }
 
-/// Note: The `TypeInfo` implementation reflects the actual encoding format (`Vec<Field>`)
-/// rather than the struct fields, since `Statement` has custom `Encode`/`Decode` implementations.
-impl TypeInfo for Statement {
-	type Identity = Self;
-
-	fn type_info() -> Type { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl Decode for Statement {
 	fn decode<I: codec::Input>(input: &mut I) -> core::result::Result<Self, codec::Error> { unreachable!() 

@@ -29,11 +29,6 @@ pub trait SplittableRng: Rng {
     fn split(&mut self) -> Self;
 }
 
-impl SplittableRng for OsRng {
-    fn split(&mut self) -> Self { unreachable!() 
-
-}
-}
 
 trait SplittableMarker {}
 

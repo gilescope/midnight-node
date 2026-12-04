@@ -14,23 +14,6 @@ pub struct BranchHintFunction<'a> {
     pub hints: SectionLimited<'a, BranchHint>,
 }
 
-impl<'a> FromReader<'a> for BranchHintFunction<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// A hint for a single branch.
 #[derive(Debug, Copy, Clone)]
@@ -42,18 +25,3 @@ pub struct BranchHint {
     pub taken: bool,
 }
 
-impl<'a> FromReader<'a> for BranchHint {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}

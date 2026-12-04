@@ -29,30 +29,7 @@ use crate::{
     types::AssignedByte,
 };
 
-impl<F: PrimeField> HashCPU<u8, [u8; 64]> for Sha512Chip<F> {
-    fn hash(inputs: &[u8]) -> [u8; 64] { unreachable!() 
 
-
-}
-}
-
-impl<F: PrimeField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 64]> for Sha512Chip<F> {
-    fn hash(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        inputs: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 64], Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

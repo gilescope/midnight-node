@@ -65,19 +65,6 @@ pub struct U128CurrencyToVote;
 impl U128CurrencyToVote {
 }
 
-impl CurrencyToVote<u128> for U128CurrencyToVote {
-	fn to_vote(value: u128, issuance: u128) -> u64 { unreachable!() 
-
-}
-
-	fn to_currency(value: u128, issuance: u128) -> u128 { unreachable!() 
-
-}
-
-	fn will_downscale(issuance: u128) -> Option<bool> { unreachable!() 
-
-}
-}
 
 /// A naive implementation of `CurrencyConvert` that simply saturates all conversions.
 ///
@@ -86,21 +73,6 @@ impl CurrencyToVote<u128> for U128CurrencyToVote {
 /// This is designed to be used mostly for testing. Use with care, and think about the consequences.
 pub struct SaturatingCurrencyToVote;
 
-impl<B: UniqueSaturatedInto<u64> + UniqueSaturatedFrom<u128>> CurrencyToVote<B>
-	for SaturatingCurrencyToVote
-{
-	fn to_vote(value: B, _: B) -> u64 { unreachable!() 
-
-}
-
-	fn to_currency(value: u128, _: B) -> B { unreachable!() 
-
-}
-
-	fn will_downscale(_issuance: B) -> Option<bool> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "std")]
 impl<B: UniqueSaturatedInto<u64> + UniqueSaturatedFrom<u128>> CurrencyToVote<B> for () {

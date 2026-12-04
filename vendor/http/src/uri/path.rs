@@ -371,11 +371,6 @@ impl fmt::Display for PathAndQuery {
     }
 }
 
-impl hash::Hash for PathAndQuery {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 // ===== PartialEq / PartialOrd =====
 

@@ -22,13 +22,3 @@ where
     fn from_json_str(str: &'de str) -> Result<Self, crate::Error<serde_json::Error>>;
 }
 
-impl<'de, T> FromJsonStr<'de> for T
-where
-    T: serde::de::Deserialize<'de> + crate::Validate,
-{
-    fn from_json_str(str: &'de str) -> Result<Self, crate::Error<serde_json::Error>> { unreachable!() 
-
-
-
-}
-}

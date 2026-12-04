@@ -170,29 +170,6 @@ impl<F: Format> Data<F> {
 
 }
 
-impl<F: Format> Provider for Data<F> {
-    fn metadata(&self) -> Metadata { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn data(&self) -> Result<Map<Profile, Dict>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Trait implementable by text-based [`Data`] format providers.
 ///

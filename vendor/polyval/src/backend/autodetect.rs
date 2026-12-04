@@ -50,31 +50,6 @@ impl BlockSizeUser for Polyval {
     type BlockSize = U16;
 }
 
-impl UniversalHash for Polyval {
-    fn update_with_backend(
-        &mut self,
-        f: impl universal_hash::UhfClosure<BlockSize = Self::BlockSize>,
-    ) { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Get POLYVAL result (i.e. computed `S` field element)
-    fn finalize(self) -> Tag { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 impl Clone for Polyval {
     fn clone(&self) -> Self { unreachable!() 

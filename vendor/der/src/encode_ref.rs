@@ -63,11 +63,3 @@ where
 }
 }
 
-impl<T> ValueOrd for EncodeValueRef<'_, T>
-where
-    T: ValueOrd,
-{
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
-
-}
-}

@@ -158,15 +158,6 @@ pub trait RawEntryApiV1<K, V, S>: Sealed {
     fn raw_entry_mut_v1(&mut self) -> RawEntryBuilderMut<'_, K, V, S>;
 }
 
-impl<K, V, S> RawEntryApiV1<K, V, S> for IndexMap<K, V, S> {
-    fn raw_entry_v1(&self) -> RawEntryBuilder<'_, K, V, S> { unreachable!() 
-
-}
-
-    fn raw_entry_mut_v1(&mut self) -> RawEntryBuilderMut<'_, K, V, S> { unreachable!() 
-
-}
-}
 
 /// A builder for computing where in an [`IndexMap`] a key-value pair would be stored.
 ///

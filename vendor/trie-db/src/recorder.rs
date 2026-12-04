@@ -55,33 +55,3 @@ impl<L: TrieLayout> Recorder<L> {
 }
 }
 
-impl<L: TrieLayout> TrieRecorder<TrieHash<L>> for Recorder<L> {
-	fn record<'a>(&mut self, access: TrieAccess<'a, TrieHash<L>>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn trie_nodes_recorded_for_key(&self, key: &[u8]) -> RecordedForKey { unreachable!() 
-
-}
-}

@@ -45,11 +45,6 @@ impl ToHex for [u8] {
 }
 }
 
-impl<'a, T: ?Sized + ToHex> ToHex for &'a T {
-    fn to_hex<U: FromIterator<char>>(&self) -> U { unreachable!() 
-
-}
-}
 
 /// An iterator converting byte slice to a set of hex characters.
 pub struct ToHexIter<T> {

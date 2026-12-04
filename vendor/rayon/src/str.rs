@@ -316,12 +316,6 @@ pub trait ParallelString {
 }
 }
 
-impl ParallelString for str {
-    #[inline]
-    fn as_parallel_string(&self) -> &str { unreachable!() 
-
-}
-}
 
 // /////////////////////////////////////////////////////////////////////////
 
@@ -458,26 +452,6 @@ impl<'ch> ParallelIterator for Chars<'ch> {
 }
 }
 
-impl<'ch> UnindexedProducer for CharsProducer<'ch> {
-    type Item = char;
-
-    fn split(self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-}
-}
 
 // /////////////////////////////////////////////////////////////////////////
 
@@ -507,33 +481,6 @@ impl<'ch> ParallelIterator for CharIndices<'ch> {
 }
 }
 
-impl<'ch> UnindexedProducer for CharIndicesProducer<'ch> {
-    type Item = (usize, char);
-
-    fn split(self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-
-}
-}
 
 // /////////////////////////////////////////////////////////////////////////
 
@@ -558,26 +505,6 @@ impl<'ch> ParallelIterator for Bytes<'ch> {
 }
 }
 
-impl<'ch> UnindexedProducer for BytesProducer<'ch> {
-    type Item = u8;
-
-    fn split(self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-}
-}
 
 // /////////////////////////////////////////////////////////////////////////
 
@@ -602,26 +529,6 @@ impl<'ch> ParallelIterator for EncodeUtf16<'ch> {
 }
 }
 
-impl<'ch> UnindexedProducer for EncodeUtf16Producer<'ch> {
-    type Item = u16;
-
-    fn split(self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-}
-}
 
 // /////////////////////////////////////////////////////////////////////////
 
@@ -763,30 +670,6 @@ impl<'ch, P: Pattern> ParallelIterator for SplitTerminator<'ch, P> {
 }
 }
 
-impl<'ch, 'sep, P: Pattern + 'sep> UnindexedProducer for SplitTerminatorProducer<'ch, 'sep, P> {
-    type Item = &'ch str;
-
-    fn split(mut self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-}
-}
 
 // /////////////////////////////////////////////////////////////////////////
 
@@ -880,32 +763,6 @@ impl<'ch, P: Pattern> ParallelIterator for Matches<'ch, P> {
 }
 }
 
-impl<'ch, 'pat, P: Pattern> UnindexedProducer for MatchesProducer<'ch, 'pat, P> {
-    type Item = &'ch str;
-
-    fn split(self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-}
-}
 
 // /////////////////////////////////////////////////////////////////////////
 
@@ -938,31 +795,3 @@ impl<'ch, P: Pattern> ParallelIterator for MatchIndices<'ch, P> {
 }
 }
 
-impl<'ch, 'pat, P: Pattern> UnindexedProducer for MatchIndicesProducer<'ch, 'pat, P> {
-    type Item = (usize, &'ch str);
-
-    fn split(self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-
-}
-}

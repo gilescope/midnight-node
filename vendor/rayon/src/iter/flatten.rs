@@ -46,89 +46,10 @@ impl<C> FlattenConsumer<C> {
 }
 }
 
-impl<T, C> Consumer<T> for FlattenConsumer<C>
-where
-    C: UnindexedConsumer<T::Item>,
-    T: IntoParallelIterator,
-{
-    type Folder = FlattenFolder<C, C::Result>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<T, C> UnindexedConsumer<T> for FlattenConsumer<C>
-where
-    C: UnindexedConsumer<T::Item>,
-    T: IntoParallelIterator,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct FlattenFolder<C, R> {
     base: C,
     previous: Option<R>,
 }
 
-impl<T, C> Folder<T> for FlattenFolder<C, C::Result>
-where
-    C: UnindexedConsumer<T::Item>,
-    T: IntoParallelIterator,
-{
-    type Result = C::Result;
-
-    fn consume(self, item: T) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn complete(self) -> Self::Result { unreachable!() 
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

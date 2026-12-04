@@ -588,11 +588,6 @@ impl ExtendedKeyUsageValidator for KeyUsage {
     }
 }
 
-impl<V: ExtendedKeyUsageValidator> ExtendedKeyUsageValidator for &V {
-    fn validate(&self, iter: KeyPurposeIdIter<'_, '_>) -> Result<(), Error> { unreachable!() 
-
-}
-}
 
 /// A trait for validating the Extended Key Usage (EKU) extensions of a certificate.
 pub trait ExtendedKeyUsageValidator {

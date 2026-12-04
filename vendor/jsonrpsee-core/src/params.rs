@@ -129,15 +129,6 @@ impl Default for ObjectParams {
 }
 }
 
-impl ToRpcParams for ObjectParams {
-	fn to_rpc_params(self) -> Result<Option<Box<RawValue>>, serde_json::Error> { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// Parameter builder that serializes plain value parameters to a JSON compatible string.
 /// This is the equivalent of a JSON Array object `[ value0, value1, .., valueN ]`.

@@ -138,61 +138,9 @@ impl From<File> for fs::File {
 }
 }
 
-impl Seek for File {
-    fn seek(&mut self, pos: std::io::SeekFrom) -> std::io::Result<u64> { unreachable!() 
 
 
 
-}
-}
-
-impl<'a> Seek for &'a File {
-    fn seek(&mut self, pos: std::io::SeekFrom) -> std::io::Result<u64> { unreachable!() 
-
-
-
-}
-}
-
-impl Write for File {
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
-
-
-
-}
-
-    fn write_vectored(&mut self, bufs: &[std::io::IoSlice<'_>]) -> std::io::Result<usize> { unreachable!() 
-
-
-
-}
-
-    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
-
-
-
-}
-}
-
-impl<'a> Write for &'a File {
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
-
-
-
-}
-
-    fn write_vectored(&mut self, bufs: &[std::io::IoSlice<'_>]) -> std::io::Result<usize> { unreachable!() 
-
-
-
-}
-
-    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
-
-
-
-}
-}
 
 #[cfg(unix)]
 mod unix {

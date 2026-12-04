@@ -151,29 +151,8 @@ impl Resolve for DnsResolverWithOverrides {
     }
 }
 
-impl IntoResolve for Arc<dyn Resolve> {
-    fn into_resolve(self) -> Arc<dyn Resolve> { unreachable!() 
 
-}
-}
 
-impl<R> IntoResolve for Arc<R>
-where
-    R: Resolve + 'static,
-{
-    fn into_resolve(self) -> Arc<dyn Resolve> { unreachable!() 
-
-}
-}
-
-impl<R> IntoResolve for R
-where
-    R: Resolve + 'static,
-{
-    fn into_resolve(self) -> Arc<dyn Resolve> { unreachable!() 
-
-}
-}
 
 mod sealed {
     use std::fmt;

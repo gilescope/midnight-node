@@ -70,17 +70,7 @@ impl Encode<'_, Postgres> for PgInterval {
 // We then implement Encode + Type for std Duration, chrono Duration, and time Duration
 // This is to enable ease-of-use for encoding when its simple
 
-impl Type<Postgres> for std::time::Duration {
-    fn type_info() -> PgTypeInfo { unreachable!() 
 
-}
-}
-
-impl PgHasArrayType for std::time::Duration {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-}
 
 impl Encode<'_, Postgres> for std::time::Duration {
     fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 

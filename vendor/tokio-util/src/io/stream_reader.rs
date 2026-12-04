@@ -213,69 +213,7 @@ impl<S, B> StreamReader<S, B> {
 }
 }
 
-impl<S, B, E> AsyncRead for StreamReader<S, B>
-where
-    S: Stream<Item = Result<B, E>>,
-    B: Buf,
-    E: Into<std::io::Error>,
-{
-    fn poll_read(
-        mut self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<S, B, E> AsyncBufRead for StreamReader<S, B>
-where
-    S: Stream<Item = Result<B, E>>,
-    B: Buf,
-    E: Into<std::io::Error>,
-{
-    fn poll_fill_buf(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-    fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 // The code below is a manual expansion of the code that pin-project-lite would
 // generate. This is done because pin-project-lite fails by hitting the recursion

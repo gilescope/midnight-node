@@ -188,69 +188,7 @@ where
 
 }
 
-impl<MutexType: RawMutex, T, A> ChannelSendAccess<T>
-    for GenericChannel<MutexType, T, A>
-where
-    A: RingBuf<Item = T>,
-{
-    unsafe fn send_or_register(
-        &self,
-        wait_node: &mut ListNode<SendWaitQueueEntry<T>>,
-        cx: &mut Context<'_>,
-    ) -> (Poll<()>, Option<T>) { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    fn remove_send_waiter(
-        &self,
-        wait_node: &mut ListNode<SendWaitQueueEntry<T>>,
-    ) { unreachable!() 
-
-}
-}
-
-impl<MutexType: RawMutex, T, A> ChannelReceiveAccess<T>
-    for GenericChannel<MutexType, T, A>
-where
-    A: RingBuf<Item = T>,
-{
-    unsafe fn receive_or_register(
-        &self,
-        wait_node: &mut ListNode<RecvWaitQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn remove_receive_waiter(
-        &self,
-        wait_node: &mut ListNode<RecvWaitQueueEntry>,
-    ) { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// A stream that receives from a `GenericChannel`.
 ///

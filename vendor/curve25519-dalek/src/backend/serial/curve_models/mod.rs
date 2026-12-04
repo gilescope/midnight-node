@@ -273,20 +273,6 @@ impl Default for AffineNielsPoint {
 // Validity checks (for debugging, not CT)
 // ------------------------------------------------------------------------
 
-impl ValidityCheck for ProjectivePoint {
-    fn is_valid(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 // ------------------------------------------------------------------------
 // Constant-time assignment

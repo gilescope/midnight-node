@@ -35,41 +35,6 @@ pub struct FuncValidator<T> {
     index: u32,
 }
 
-impl<T: WasmModuleResources> ModuleArity for FuncValidator<T> {
-    fn sub_type_at(&self, type_idx: u32) -> Option<&crate::SubType> { unreachable!() 
-
-}
-
-    fn tag_type_arity(&self, at: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-
-
-
-}
-
-    fn type_index_of_function(&self, func_idx: u32) -> Option<u32> { unreachable!() 
-
-}
-
-    fn func_type_of_cont_type(&self, cont_ty: &crate::ContType) -> Option<&crate::FuncType> { unreachable!() 
-
-
-}
-
-    fn sub_type_of_ref_type(&self, rt: &crate::RefType) -> Option<&crate::SubType> { unreachable!() 
-
-
-}
-
-    fn control_stack_height(&self) -> u32 { unreachable!() 
-
-}
-
-    fn label_block(&self, depth: u32) -> Option<(crate::BlockType, crate::FrameKind)> { unreachable!() 
-
-}
-}
 
 /// External handle to the internal allocations used during function validation.
 ///

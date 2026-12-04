@@ -131,33 +131,6 @@ pub struct ReplaceBoolSchemas {
     pub skip_additional_properties: bool,
 }
 
-impl Visitor for ReplaceBoolSchemas {
-    fn visit_schema(&mut self, schema: &mut Schema) { unreachable!() 
-
-
-
-
-
-}
-
-    fn visit_schema_object(&mut self, schema: &mut SchemaObject) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// This visitor will restructure JSON Schema objects so that the `$ref` property will never appear alongside any other properties.
 ///
@@ -193,20 +166,3 @@ pub struct SetSingleExample {
     pub retain_examples: bool,
 }
 
-impl Visitor for SetSingleExample {
-    fn visit_schema_object(&mut self, schema: &mut SchemaObject) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

@@ -67,8 +67,3 @@ impl IdProvider for RandomStringIdProvider {
 #[derive(Debug, Copy, Clone)]
 pub struct NoopIdProvider;
 
-impl IdProvider for NoopIdProvider {
-	fn next_id(&self) -> SubscriptionId<'static> { unreachable!() 
-
-}
-}

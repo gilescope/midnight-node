@@ -134,35 +134,7 @@ impl SampleString for StandardUniform {
 }
 }
 
-impl Distribution<u8> for Alphanumeric {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u8 { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl Distribution<u8> for Alphabetic {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> u8 { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 #[cfg(feature = "alloc")]
 impl SampleString for Alphanumeric {

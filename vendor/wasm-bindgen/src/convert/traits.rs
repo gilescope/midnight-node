@@ -245,14 +245,6 @@ pub trait ReturnWasmAbi: WasmDescribe {
     fn return_abi(self) -> Self::Abi;
 }
 
-impl<T: IntoWasmAbi> ReturnWasmAbi for T {
-    type Abi = T::Abi;
-
-    #[inline]
-    fn return_abi(self) -> Self::Abi { unreachable!() 
-
-}
-}
 
 use alloc::boxed::Box;
 use core::marker::Sized;
@@ -361,13 +353,6 @@ pub trait TryFromJsValue: Sized {
     fn try_from_js_value_ref(value: &JsValue) -> Option<Self>;
 }
 
-impl<T: FromWasmAbi> FromWasmAbi for AssertUnwindSafe<T> {
-    type Abi = T::Abi;
-
-    unsafe fn from_abi(js: Self::Abi) -> Self { unreachable!() 
-
-}
-}
 
 /// A trait for defining upcast relationships from a source type.
 ///

@@ -71,17 +71,6 @@ impl Update for Sha256 {
 }
 }
 
-impl FixedOutputDirty for Sha256 {
-    type OutputSize = U32;
-
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl Reset for Sha256 {
     fn reset(&mut self) { unreachable!() 
@@ -114,17 +103,6 @@ impl Update for Sha224 {
 }
 }
 
-impl FixedOutputDirty for Sha224 {
-    type OutputSize = U28;
-
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl Reset for Sha224 {
     fn reset(&mut self) { unreachable!() 

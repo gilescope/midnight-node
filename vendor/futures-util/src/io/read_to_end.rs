@@ -77,14 +77,3 @@ pub(super) fn read_to_end_internal<R: AsyncRead + ?Sized>(
 
 }
 
-impl<A> Future for ReadToEnd<'_, A>
-where
-    A: AsyncRead + ?Sized + Unpin,
-{
-    type Output = io::Result<usize>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-}
-}

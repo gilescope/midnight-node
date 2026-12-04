@@ -59,62 +59,6 @@ where
 
 }
 
-impl<IO> Future for LazyConfigAcceptor<IO>
-where
-    IO: AsyncRead + AsyncWrite + Unpin,
-{
-    type Output = Result<StartHandshake<IO>, io::Error>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// An incoming connection received through [`LazyConfigAcceptor`].
 ///
@@ -170,26 +114,10 @@ impl<IO> Accept<IO> {
 }
 }
 
-impl<IO: AsyncRead + AsyncWrite + Unpin> Future for Accept<IO> {
-    type Output = io::Result<TlsStream<IO>>;
-
-    #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-}
-}
 
 /// Like [Accept], but returns `IO` on failure.
 pub struct FallibleAccept<IO>(MidHandshake<TlsStream<IO>>);
 
-impl<IO: AsyncRead + AsyncWrite + Unpin> Future for FallibleAccept<IO> {
-    type Output = Result<TlsStream<IO>, (io::Error, IO)>;
-
-    #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-}
-}
 
 /// A wrapper around an underlying raw stream which implements the TLS or SSL
 /// protocol.
@@ -243,59 +171,7 @@ impl<IO> IoSession for TlsStream<IO> {
 }
 }
 
-impl<IO> AsyncRead for TlsStream<IO>
-where
-    IO: AsyncRead + AsyncWrite + Unpin,
-{
-    fn poll_read(
-        mut self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> { unreachable!() 
 
-
-
-
-
-}
-}
-
-impl<IO> AsyncBufRead for TlsStream<IO>
-where
-    IO: AsyncRead + AsyncWrite + Unpin,
-{
-    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn consume(mut self: Pin<&mut Self>, amt: usize) { unreachable!() 
-
-}
-}
 
 impl<IO> AsyncWrite for TlsStream<IO>
 where

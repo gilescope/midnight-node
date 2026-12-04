@@ -17,21 +17,7 @@ impl<T> MemStore<T> {
 }
 }
 
-impl<T: Clone> MMRStoreReadOps<T> for &MemStore<T> {
-    fn get_elem(&self, pos: u64) -> Result<Option<T>> { unreachable!() 
 
-}
-}
-
-impl<T> MMRStoreWriteOps<T> for &MemStore<T> {
-    fn append(&mut self, pos: u64, elems: Vec<T>) -> Result<()> { unreachable!() 
-
-
-
-
-
-}
-}
 
 pub type MemMMR<'a, T, M> = MMR<T, M, &'a MemStore<T>>;
 

@@ -62,39 +62,8 @@ impl<const B: usize, const L: usize> Add for CInt<B, L> {
 }
 }
 
-impl<const B: usize, const L: usize> Sub for &CInt<B, L> {
-    type Output = CInt<B, L>;
-    fn sub(self, other: Self) -> Self::Output { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<const B: usize, const L: usize> Sub<&CInt<B, L>> for CInt<B, L> {
-    type Output = CInt<B, L>;
-    fn sub(self, other: &Self) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const B: usize, const L: usize> Sub for CInt<B, L> {
-    type Output = CInt<B, L>;
-    fn sub(self, other: Self) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<const B: usize, const L: usize> Neg for &CInt<B, L> {
     type Output = CInt<B, L>;
@@ -118,74 +87,10 @@ impl<const B: usize, const L: usize> Neg for CInt<B, L> {
 }
 }
 
-impl<const B: usize, const L: usize> Mul for &CInt<B, L> {
-    type Output = CInt<B, L>;
-    fn mul(self, other: Self) -> Self::Output { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-}
-}
-
-impl<const B: usize, const L: usize> Mul<&CInt<B, L>> for CInt<B, L> {
-    type Output = CInt<B, L>;
-    fn mul(self, other: &Self) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const B: usize, const L: usize> Mul for CInt<B, L> {
-    type Output = CInt<B, L>;
-    fn mul(self, other: Self) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const B: usize, const L: usize> Mul<i64> for &CInt<B, L> {
-    type Output = CInt<B, L>;
-    fn mul(self, other: i64) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<const B: usize, const L: usize> Mul<i64> for CInt<B, L> {
-    type Output = CInt<B, L>;
-    fn mul(self, other: i64) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<const B: usize, const L: usize> Mul<&CInt<B, L>> for i64 {
     type Output = CInt<B, L>;

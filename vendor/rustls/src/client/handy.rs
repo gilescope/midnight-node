@@ -240,27 +240,6 @@ impl AlwaysResolvesClientRawPublicKeys {
 }
 }
 
-impl client::ResolvesClientCert for AlwaysResolvesClientRawPublicKeys {
-    fn resolve(
-        &self,
-        _root_hint_subjects: &[&[u8]],
-        _sigschemes: &[SignatureScheme],
-    ) -> Option<Arc<sign::CertifiedKey>> { unreachable!() 
-
-}
-
-    fn only_raw_public_keys(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns true if the resolver is ready to present an identity.
-    ///
-    /// Even though the function is called `has_certs`, it returns true
-    /// although only an RPK (Raw Public Key) is available, not an actual certificate.
-    fn has_certs(&self) -> bool { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 #[macro_rules_attribute::apply(test_for_each_provider)]

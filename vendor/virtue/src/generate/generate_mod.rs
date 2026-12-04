@@ -53,20 +53,3 @@ impl<'a, P: Parent> Drop for GenerateMod<'a, P> {
 }
 }
 
-impl<P: Parent> Parent for GenerateMod<'_, P> {
-    fn append(&mut self, builder: StreamBuilder) { unreachable!() 
-
-}
-
-    fn name(&self) -> &crate::prelude::Ident { unreachable!() 
-
-}
-
-    fn generics(&self) -> Option<&crate::parse::Generics> { unreachable!() 
-
-}
-
-    fn generic_constraints(&self) -> Option<&crate::parse::GenericConstraints> { unreachable!() 
-
-}
-}

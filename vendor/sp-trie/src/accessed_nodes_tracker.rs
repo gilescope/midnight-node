@@ -47,22 +47,6 @@ impl<H: Hash> AccessedNodesTracker<H> {
 
 }
 
-impl<H: Hash + Ord> TrieRecorder<H> for AccessedNodesTracker<H> {
-	fn record(&mut self, access: TrieAccess<H>) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-	fn trie_nodes_recorded_for_key(&self, _key: &[u8]) -> RecordedForKey { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 pub mod tests {

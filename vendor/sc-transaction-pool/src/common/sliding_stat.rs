@@ -44,14 +44,6 @@ pub trait StatFormatter {
 	fn format_stat(value: f64) -> String;
 }
 
-impl<T> StatFormatter for T
-where
-	T: Display + sealed::HasDefaultStatFormatter,
-{
-	fn format_stat(value: f64) -> String { unreachable!() 
-
-}
-}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct StatDuration(pub std::time::Duration);

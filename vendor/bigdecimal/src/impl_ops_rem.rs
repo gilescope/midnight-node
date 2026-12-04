@@ -79,12 +79,6 @@ impl Rem<&BigDecimal> for &BigDecimal {
 }
 }
 
-impl RemAssign<&BigDecimal> for BigDecimal {
-    fn rem_assign(&mut self, other: &BigDecimal) { unreachable!() 
-
-
-}
-}
 
 
 #[cfg(test)]

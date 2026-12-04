@@ -17,8 +17,3 @@ impl<K, V> Size for BTreeMap<K, V> {
 }
 }
 
-impl Size for serde_json::Map<String, serde_json::Value> {
-    fn size(&self) -> usize { unreachable!() 
-
-}
-}

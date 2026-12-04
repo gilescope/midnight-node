@@ -53,11 +53,6 @@ macro_rules! impl_into_arguments_for_arguments {
 /// used by the query macros to prevent supernumerary `.bind()` calls
 pub struct ImmutableArguments<'q, DB: Database>(pub <DB as Database>::Arguments<'q>);
 
-impl<'q, DB: Database> IntoArguments<'q, DB> for ImmutableArguments<'q, DB> {
-    fn into_arguments(self) -> <DB as Database>::Arguments<'q> { unreachable!() 
-
-}
-}
 
 // TODO: Impl `IntoArguments` for &[&dyn Encode]
 // TODO: Impl `IntoArguments` for (impl Encode, ...) x16

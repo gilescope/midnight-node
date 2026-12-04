@@ -158,15 +158,6 @@ where
 }
 }
 
-impl<K, V> Extend<(K, V)> for IndexMap<K, V>
-where
-    K: Eq + Hash + Ord + Clone,
-{
-    #[inline]
-    fn extend<Iter: IntoIterator<Item = (K, V)>>(&mut self, iter: Iter) { unreachable!() 
-
-}
-}
 
 /// A view into a single entry in a [`IndexMap`], which may either be vacant or occupied.
 ///

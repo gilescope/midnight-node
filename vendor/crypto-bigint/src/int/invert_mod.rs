@@ -21,16 +21,6 @@ impl<const LIMBS: usize> Int<LIMBS> {
     }
 }
 
-impl<const LIMBS: usize> InvertMod<NonZero<Uint<LIMBS>>> for Int<LIMBS>
-where
-    Uint<LIMBS>: InvertMod<Output = Uint<LIMBS>>,
-{
-    type Output = Uint<LIMBS>;
-
-    fn invert_mod(&self, modulus: &NonZero<Uint<LIMBS>>) -> CtOption<Self::Output> { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

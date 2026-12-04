@@ -58,52 +58,7 @@ impl<'f, C, F> FlatMapConsumer<'f, C, F> {
 }
 }
 
-impl<'f, T, U, C, F> Consumer<T> for FlatMapConsumer<'f, C, F>
-where
-    C: UnindexedConsumer<U::Item>,
-    F: Fn(T) -> U + Sync,
-    U: IntoParallelIterator,
-{
-    type Folder = FlatMapFolder<'f, C, F, C::Result>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'f, T, U, C, F> UnindexedConsumer<T> for FlatMapConsumer<'f, C, F>
-where
-    C: UnindexedConsumer<U::Item>,
-    F: Fn(T) -> U + Sync,
-    U: IntoParallelIterator,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct FlatMapFolder<'f, C, F, R> {
     base: C,
@@ -111,43 +66,3 @@ struct FlatMapFolder<'f, C, F, R> {
     previous: Option<R>,
 }
 
-impl<'f, T, U, C, F> Folder<T> for FlatMapFolder<'f, C, F, C::Result>
-where
-    C: UnindexedConsumer<U::Item>,
-    F: Fn(T) -> U + Sync,
-    U: IntoParallelIterator,
-{
-    type Result = C::Result;
-
-    fn consume(self, item: T) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn complete(self) -> Self::Result { unreachable!() 
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

@@ -28,23 +28,6 @@ use arbitrary::Arbitrary;
 
 struct ArrayVecWrapper<const N: usize>(ArrayVec<u8, N>);
 
-impl<const N: usize> Output for ArrayVecWrapper<N> {
-	fn write(&mut self, bytes: &[u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-	fn push_byte(&mut self, byte: u8) { unreachable!() 
-
-}
-}
 
 /// Prefix another input with a byte.
 struct PrefixInput<'a, T> {
@@ -289,14 +272,6 @@ impl Encode for CompactRef<'_, u8> {
 }
 }
 
-impl CompactLen<u8> for Compact<u8> {
-	fn compact_len(val: &u8) -> usize { unreachable!() 
-
-
-
-
-}
-}
 
 impl Encode for CompactRef<'_, u16> {
 	fn size_hint(&self) -> usize { unreachable!() 
@@ -318,15 +293,6 @@ impl Encode for CompactRef<'_, u16> {
 }
 }
 
-impl CompactLen<u16> for Compact<u16> {
-	fn compact_len(val: &u16) -> usize { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl Encode for CompactRef<'_, u32> {
 	fn size_hint(&self) -> usize {
@@ -445,16 +411,6 @@ impl Encode for CompactRef<'_, u128> {
 }
 }
 
-impl CompactLen<u128> for Compact<u128> {
-	fn compact_len(val: &u128) -> usize { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 impl Decode for Compact<()> {
 	fn decode<I: Input>(_input: &mut I) -> Result<Self, Error> {

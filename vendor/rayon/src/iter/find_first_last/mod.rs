@@ -53,83 +53,7 @@ impl<'p, P> FindConsumer<'p, P> {
 
 }
 
-impl<'p, T, P> Consumer<T> for FindConsumer<'p, P>
-where
-    T: Send,
-    P: Fn(&T) -> bool + Sync,
-{
-    type Folder = FindFolder<'p, T, P>;
-    type Reducer = FindReducer;
-    type Result = Option<T>;
 
-    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
-}
-
-impl<'p, T, P> UnindexedConsumer<T> for FindConsumer<'p, P>
-where
-    T: Send,
-    P: Fn(&T) -> bool + Sync,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-
-
-}
-}
 
 struct FindFolder<'p, T, P> {
     find_op: &'p P,
@@ -139,60 +63,8 @@ struct FindFolder<'p, T, P> {
     item: Option<T>,
 }
 
-impl<'p, P: 'p + Fn(&T) -> bool, T> Folder<T> for FindFolder<'p, T, P> {
-    type Result = Option<T>;
-
-    fn consume(mut self, item: T) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn complete(self) -> Self::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 struct FindReducer {
     match_position: MatchPosition,
 }
 
-impl<T> Reducer<Option<T>> for FindReducer {
-    fn reduce(self, left: Option<T>, right: Option<T>) -> Option<T> { unreachable!() 
-
-
-
-
-}
-}

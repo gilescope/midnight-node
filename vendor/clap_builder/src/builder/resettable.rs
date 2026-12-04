@@ -139,11 +139,6 @@ impl IntoResettable<Str> for Option<&'static str> {
 }
 }
 
-impl<T> IntoResettable<T> for Resettable<T> {
-    fn into_resettable(self) -> Resettable<T> { unreachable!() 
-
-}
-}
 
 impl IntoResettable<char> for char {
     fn into_resettable(self) -> Resettable<char> {
@@ -151,11 +146,6 @@ impl IntoResettable<char> for char {
     }
 }
 
-impl IntoResettable<usize> for usize {
-    fn into_resettable(self) -> Resettable<usize> { unreachable!() 
-
-}
-}
 
 impl IntoResettable<ArgAction> for ArgAction {
     fn into_resettable(self) -> Resettable<ArgAction> {
@@ -163,11 +153,6 @@ impl IntoResettable<ArgAction> for ArgAction {
     }
 }
 
-impl IntoResettable<ValueHint> for ValueHint {
-    fn into_resettable(self) -> Resettable<ValueHint> { unreachable!() 
-
-}
-}
 
 impl<I: Into<ValueRange>> IntoResettable<ValueRange> for I {
     fn into_resettable(self) -> Resettable<ValueRange> {
@@ -181,11 +166,6 @@ impl<I: Into<ValueParser>> IntoResettable<ValueParser> for I {
     }
 }
 
-impl<I: Into<String>> IntoResettable<String> for I {
-    fn into_resettable(self) -> Resettable<String> { unreachable!() 
-
-}
-}
 
 impl<I: Into<StyledStr>> IntoResettable<StyledStr> for I {
     fn into_resettable(self) -> Resettable<StyledStr> {

@@ -114,26 +114,6 @@ struct Partition<P> {
     predicate: P,
 }
 
-impl<P, T> UnzipOp<T> for Partition<P>
-where
-    P: Fn(&T) -> bool + Sync + Send,
-    T: Send,
-{
-    type Left = T;
-    type Right = T;
-
-    fn consume<FA, FB>(&self, item: T, left: FA, right: FB) -> (FA, FB)
-    where
-        FA: Folder<T>,
-        FB: Folder<T>,
-    { unreachable!() 
-
-
-
-
-
-}
-}
 
 
 /// An `UnzipOp` that routes items depending on how they are mapped `Either`.
@@ -141,26 +121,6 @@ struct PartitionMap<P> {
     predicate: P,
 }
 
-impl<P, L, R, T> UnzipOp<T> for PartitionMap<P>
-where
-    P: Fn(T) -> Either<L, R> + Sync + Send,
-    L: Send,
-    R: Send,
-{
-    type Left = L;
-    type Right = R;
-
-    fn consume<FA, FB>(&self, item: T, left: FA, right: FB) -> (FA, FB)
-    where
-        FA: Folder<L>,
-        FB: Folder<R>,
-    { unreachable!() 
-
-
-
-
-}
-}
 
 /// A fake iterator to intercept the `Consumer` for type `A`.
 struct UnzipA<'b, I, OP, FromB> {
@@ -414,25 +374,6 @@ where
 /// An `UnzipOp` that routes items depending on their `Either` variant.
 struct UnEither;
 
-impl<L, R> UnzipOp<Either<L, R>> for UnEither
-where
-    L: Send,
-    R: Send,
-{
-    type Left = L;
-    type Right = R;
-
-    fn consume<FL, FR>(&self, item: Either<L, R>, left: FL, right: FR) -> (FL, FR)
-    where
-        FL: Folder<L>,
-        FR: Folder<R>,
-    { unreachable!() 
-
-
-
-
-}
-}
 
 impl<A, B, FromA, FromB> FromParallelIterator<(A, B)> for (FromA, FromB)
 where
@@ -481,16 +422,3 @@ impl<FromT> Default for Collector<FromT> {
 }
 }
 
-impl<T, FromT> ParallelExtend<T> for Collector<FromT>
-where
-    T: Send,
-    FromT: Send + FromParallelIterator<T>,
-{
-    fn par_extend<I>(&mut self, pi: I)
-    where
-        I: IntoParallelIterator<Item = T>,
-    { unreachable!() 
-
-
-}
-}

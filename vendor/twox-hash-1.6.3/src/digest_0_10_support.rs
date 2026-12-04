@@ -19,12 +19,6 @@ impl OutputSizeUser for XxHash32 {
     type OutputSize = U4;
 }
 
-impl FixedOutput for XxHash32 {
-    fn finalize_into(self, out: &mut Output<Self>) { unreachable!() 
-
-
-}
-}
 
 impl HashMarker for XxHash32 {}
 
@@ -82,11 +76,5 @@ impl OutputSizeUser for xxh3::Hash128 {
     type OutputSize = U16;
 }
 
-impl FixedOutput for xxh3::Hash128 {
-    fn finalize_into(self, out: &mut Output<Self>) { unreachable!() 
-
-
-}
-}
 
 impl HashMarker for xxh3::Hash128 {}

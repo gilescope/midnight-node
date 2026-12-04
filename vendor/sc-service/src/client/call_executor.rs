@@ -256,17 +256,3 @@ where
 	}
 }
 
-impl<Block, B, E> sp_version::GetRuntimeVersionAt<Block> for LocalCallExecutor<Block, B, E>
-where
-	B: backend::Backend<Block>,
-	E: CodeExecutor + RuntimeVersionOf + Clone + 'static,
-	Block: BlockT,
-{
-	fn runtime_version(
-		&self,
-		at: Block::Hash,
-		call_context: CallContext,
-	) -> Result<sp_version::RuntimeVersion, String> { unreachable!() 
-
-}
-}

@@ -176,16 +176,6 @@ where
 }
 }
 
-impl<'de, E> IntoDeserializer<'de, E> for UnitDeserializer<E>
-where
-    E: de::Error,
-{
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
 
 impl<E> Debug for UnitDeserializer<E> {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
@@ -404,31 +394,7 @@ where
 }
 }
 
-impl<'de, E> IntoDeserializer<'de, E> for U32Deserializer<E>
-where
-    E: de::Error,
-{
-    type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
-
-impl<'de, E> de::EnumAccess<'de> for U32Deserializer<E>
-where
-    E: de::Error,
-{
-    type Error = E;
-    type Variant = private::UnitOnly<E>;
-
-    fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
-    where
-        T: de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-}
-}
 
 impl<E> Debug for U32Deserializer<E> {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
@@ -504,31 +470,7 @@ where
     }
 }
 
-impl<'de, 'a, E> IntoDeserializer<'de, E> for StrDeserializer<'a, E>
-where
-    E: de::Error,
-{
-    type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
-
-impl<'de, 'a, E> de::EnumAccess<'de> for StrDeserializer<'a, E>
-where
-    E: de::Error,
-{
-    type Error = E;
-    type Variant = private::UnitOnly<E>;
-
-    fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
-    where
-        T: de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-}
-}
 
 impl<'a, E> Debug for StrDeserializer<'a, E> {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
@@ -594,31 +536,7 @@ where
     }
 }
 
-impl<'de, E> IntoDeserializer<'de, E> for BorrowedStrDeserializer<'de, E>
-where
-    E: de::Error,
-{
-    type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
-
-impl<'de, E> de::EnumAccess<'de> for BorrowedStrDeserializer<'de, E>
-where
-    E: de::Error,
-{
-    type Error = E;
-    type Variant = private::UnitOnly<E>;
-
-    fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
-    where
-        T: de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-}
-}
 
 impl<'de, E> Debug for BorrowedStrDeserializer<'de, E> {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
@@ -917,16 +835,6 @@ where
     }
 }
 
-impl<'de, 'a, E> IntoDeserializer<'de, E> for BytesDeserializer<'a, E>
-where
-    E: de::Error,
-{
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
 
 impl<'a, E> Debug for BytesDeserializer<'a, E> {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
@@ -976,16 +884,6 @@ where
     }
 }
 
-impl<'de, E> IntoDeserializer<'de, E> for BorrowedBytesDeserializer<'de, E>
-where
-    E: de::Error,
-{
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
 
 impl<'de, E> Debug for BorrowedBytesDeserializer<'de, E> {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
@@ -1051,18 +949,6 @@ where
     }
 }
 
-impl<'de, I, T, E> IntoDeserializer<'de, E> for SeqDeserializer<I, E>
-where
-    I: Iterator<Item = T>,
-    T: IntoDeserializer<'de, E>,
-    E: de::Error,
-{
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
 
 impl<'de, I, T, E> de::SeqAccess<'de> for SeqDeserializer<I, E>
 where
@@ -1195,16 +1081,6 @@ where
     }
 }
 
-impl<'de, A> IntoDeserializer<'de, A::Error> for SeqAccessDeserializer<A>
-where
-    A: de::SeqAccess<'de>,
-{
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -1296,20 +1172,6 @@ where
     }
 }
 
-impl<'de, I, E> IntoDeserializer<'de, E> for MapDeserializer<'de, I, E>
-where
-    I: Iterator,
-    I::Item: private::Pair,
-    First<I::Item>: IntoDeserializer<'de, E>,
-    Second<I::Item>: IntoDeserializer<'de, E>,
-    E: de::Error,
-{
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
 
 impl<'de, I, E> de::MapAccess<'de> for MapDeserializer<'de, I, E>
 where
@@ -1612,34 +1474,7 @@ where
     }
 }
 
-impl<'de, A> IntoDeserializer<'de, A::Error> for MapAccessDeserializer<A>
-where
-    A: de::MapAccess<'de>,
-{
-    type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
-
-impl<'de, A> de::EnumAccess<'de> for MapAccessDeserializer<A>
-where
-    A: de::MapAccess<'de>,
-{
-    type Error = A::Error;
-    type Variant = private::MapAsEnum<A>;
-
-    fn variant_seed<T>(mut self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
-    where
-        T: de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-
-
-
-}
-}
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -1676,16 +1511,6 @@ where
     }
 }
 
-impl<'de, A> IntoDeserializer<'de, A::Error> for EnumAccessDeserializer<A>
-where
-    A: de::EnumAccess<'de>,
-{
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self { unreachable!() 
-
-}
-}
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -1751,41 +1576,6 @@ mod private {
     }
 
 
-    impl<'de, A> VariantAccess<'de> for MapAsEnum<A>
-    where
-        A: MapAccess<'de>,
-    {
-        type Error = A::Error;
-
-        fn unit_variant(mut self) -> Result<(), Self::Error> { unreachable!() 
-
-}
-
-        fn newtype_variant_seed<T>(mut self, seed: T) -> Result<T::Value, Self::Error>
-        where
-            T: DeserializeSeed<'de>,
-        { unreachable!() 
-
-}
-
-        fn tuple_variant<V>(mut self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
-        where
-            V: Visitor<'de>,
-        { unreachable!() 
-
-}
-
-        fn struct_variant<V>(
-            mut self,
-            _fields: &'static [&'static str],
-            visitor: V,
-        ) -> Result<V::Value, Self::Error>
-        where
-            V: Visitor<'de>,
-        { unreachable!() 
-
-}
-    }
 
     struct SeedTupleVariant<V> {
         len: usize,

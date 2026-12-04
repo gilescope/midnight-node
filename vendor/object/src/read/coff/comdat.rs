@@ -116,52 +116,6 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
 {
 }
 
-impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectComdat<'data>
-    for CoffComdat<'data, 'file, R, Coff>
-{
-    type SectionIterator = CoffComdatSectionIterator<'data, 'file, R, Coff>;
-
-    #[inline]
-    fn kind(&self) -> ComdatKind { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    fn symbol(&self) -> SymbolIndex { unreachable!() 
-
-}
-
-    #[inline]
-    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
-
-
-}
-
-    #[inline]
-    fn name(&self) -> Result<&'data str> { unreachable!() 
-
-
-
-
-}
-
-    #[inline]
-    fn sections(&self) -> Self::SectionIterator { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// An iterator for the sections in a COMDAT section group in a [`CoffBigFile`](super::CoffBigFile).
 pub type CoffBigComdatSectionIterator<'data, 'file, R = &'data [u8]> =

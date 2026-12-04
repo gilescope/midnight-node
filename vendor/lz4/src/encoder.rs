@@ -122,47 +122,6 @@ impl<W: Write> Encoder<W> {
 }
 }
 
-impl<W: Write> Write for Encoder<W> {
-    fn write(&mut self, buffer: &[u8]) -> Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn flush(&mut self) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl EncoderContext {
     

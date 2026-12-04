@@ -112,13 +112,6 @@ impl From<&SecretKey> for SigningKey {
 }
 }
 
-impl Generate for SigningKey {
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(
-        rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> { unreachable!() 
-
-}
-}
 
 impl TryFrom<&[u8]> for SigningKey {
     type Error = Error;
@@ -140,19 +133,6 @@ impl fmt::Debug for SigningKey {
 // `*Signer` trait impls
 //
 
-impl<D> DigestSigner<D, Signature> for SigningKey
-where
-    D: Digest<OutputSize = U32> + Update,
-{
-    fn try_sign_digest<F: Fn(&mut D) -> Result<()>>(&self, f: F) -> Result<Signature> { unreachable!() 
-
-
-
-}
-}
-
-impl PrehashSigner<Signature> for SigningKey {
-    fn sign_prehash(&self, prehash: &[u8]) -> Result<Signature> { unreachable!() 
 
 
 
@@ -160,84 +140,6 @@ impl PrehashSigner<Signature> for SigningKey {
 
 
 
-
-
-
-
-
-}
-}
-
-impl<D> RandomizedDigestSigner<D, Signature> for SigningKey
-where
-    D: Digest<OutputSize = U32> + Update,
-{
-    fn try_sign_digest_with_rng<R: TryCryptoRng + ?Sized, F: Fn(&mut D) -> Result<()>>(
-        &self,
-        rng: &mut R,
-        f: F,
-    ) -> Result<Signature> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
-
-impl RandomizedSigner<Signature> for SigningKey {
-    fn try_sign_with_rng<R: TryCryptoRng + ?Sized>(
-        &self,
-        rng: &mut R,
-        msg: &[u8],
-    ) -> Result<Signature> { unreachable!() 
-
-}
-}
-
-impl RandomizedMultipartSigner<Signature> for SigningKey {
-    fn try_multipart_sign_with_rng<R: TryCryptoRng + ?Sized>(
-        &self,
-        rng: &mut R,
-        msg: &[&[u8]],
-    ) -> Result<Signature> { unreachable!() 
-
-
-
-
-}
-}
-
-impl RandomizedPrehashSigner<Signature> for SigningKey {
-    fn sign_prehash_with_rng<R: TryCryptoRng + ?Sized>(
-        &self,
-        rng: &mut R,
-        prehash: &[u8],
-    ) -> Result<Signature> { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl Signer<Signature> for SigningKey {
-    fn try_sign(&self, msg: &[u8]) -> Result<Signature> { unreachable!() 
-
-}
-}
-
-impl MultipartSigner<Signature> for SigningKey {
-    fn try_multipart_sign(&self, msg: &[&[u8]]) -> Result<Signature> { unreachable!() 
-
-
-
-
-}
-}
 
 //
 // Other trait impls

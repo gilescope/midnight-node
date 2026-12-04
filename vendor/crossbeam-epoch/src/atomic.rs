@@ -75,18 +75,6 @@ pub trait CompareAndSetOrdering {
     fn failure(&self) -> Ordering;
 }
 
-#[allow(deprecated)]
-impl CompareAndSetOrdering for Ordering {
-    #[inline]
-    fn success(&self) -> Ordering { unreachable!() 
-
-}
-
-    #[inline]
-    fn failure(&self) -> Ordering { unreachable!() 
-
-}
-}
 
 #[allow(deprecated)]
 impl CompareAndSetOrdering for (Ordering, Ordering) {

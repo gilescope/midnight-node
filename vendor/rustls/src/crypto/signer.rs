@@ -121,11 +121,6 @@ impl ResolvesClientCert for SingleCertAndKey {
     }
 }
 
-impl ResolvesServerCert for SingleCertAndKey {
-    fn resolve(&self, _client_hello: ClientHello<'_>) -> Option<Arc<CertifiedKey>> { unreachable!() 
-
-}
-}
 
 /// A packaged-together certificate chain, matching `SigningKey` and
 /// optional stapled OCSP response.

@@ -404,19 +404,6 @@ impl<T: ?Sized + Read + Unpin> Read for &mut T {
     deref_async_read!();
 }
 
-impl<P> Read for Pin<P>
-where
-    P: DerefMut,
-    P::Target: Read,
-{
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: ReadBufCursor<'_>,
-    ) -> Poll<std::io::Result<()>> { unreachable!() 
-
-}
-}
 
 macro_rules! deref_async_write {
     () => {

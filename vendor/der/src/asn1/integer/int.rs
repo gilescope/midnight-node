@@ -180,11 +180,6 @@ impl FixedTag for IntRef<'_> {
 
 impl OrdIsValueOrd for IntRef<'_> {}
 
-impl AsIntRef for IntRef<'_> {
-    fn as_int_ref<'a>(&'a self) -> IntRef<'a> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "alloc")]
 mod allocating {

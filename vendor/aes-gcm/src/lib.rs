@@ -258,58 +258,6 @@ where
     type CiphertextOverhead = U0;
 }
 
-impl<Aes, NonceSize, TagSize> AeadInPlace for AesGcm<Aes, NonceSize, TagSize>
-where
-    Aes: BlockCipher + BlockSizeUser<BlockSize = U16> + BlockEncrypt,
-    NonceSize: ArrayLength<u8>,
-    TagSize: self::TagSize,
-{
-    fn encrypt_in_place_detached(
-        &self,
-        nonce: &Nonce<NonceSize>,
-        associated_data: &[u8],
-        buffer: &mut [u8],
-    ) -> Result<Tag<TagSize>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn decrypt_in_place_detached(
-        &self,
-        nonce: &Nonce<NonceSize>,
-        associated_data: &[u8],
-        buffer: &mut [u8],
-        tag: &Tag<TagSize>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<Aes, NonceSize, TagSize> AesGcm<Aes, NonceSize, TagSize>
 where

@@ -91,17 +91,7 @@ impl<T: ExtendableOutput, S: ArraySize> OutputSizeUser for XofFixedWrapper<T, S>
     type OutputSize = S;
 }
 
-impl<T: ExtendableOutput + Update, S: ArraySize> FixedOutput for XofFixedWrapper<T, S> {
-    fn finalize_into(self, out: &mut common::Output<Self>) { unreachable!() 
 
-}
-}
-
-impl<T: ExtendableOutputReset, S: ArraySize> FixedOutputReset for XofFixedWrapper<T, S> {
-    fn finalize_into_reset(&mut self, out: &mut common::Output<Self>) { unreachable!() 
-
-}
-}
 
 impl<T: ExtendableOutput, S: ArraySize> ExtendableOutput for XofFixedWrapper<T, S> {
     type Reader = T::Reader;
@@ -111,11 +101,6 @@ impl<T: ExtendableOutput, S: ArraySize> ExtendableOutput for XofFixedWrapper<T, 
 }
 }
 
-impl<T: ExtendableOutputReset, S: ArraySize> ExtendableOutputReset for XofFixedWrapper<T, S> {
-    fn finalize_xof_reset(&mut self) -> Self::Reader { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "zeroize")]
 impl<T: ExtendableOutput + zeroize::ZeroizeOnDrop, S: ArraySize> zeroize::ZeroizeOnDrop
@@ -123,14 +108,6 @@ impl<T: ExtendableOutput + zeroize::ZeroizeOnDrop, S: ArraySize> zeroize::Zeroiz
 {
 }
 
-impl<T: ExtendableOutput + CustomizedInit, S: ArraySize> CustomizedInit for XofFixedWrapper<T, S> {
-    fn new_customized(customization: &[u8]) -> Self { unreachable!() 
-
-
-
-
-}
-}
 
 impl<T: ExtendableOutput + SerializableState, S: ArraySize> SerializableState
     for XofFixedWrapper<T, S>

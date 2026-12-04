@@ -158,12 +158,6 @@ impl AsField for &Field {
 }
 }
 
-impl AsField for str {
-    #[inline]
-    fn as_field(&self, metadata: &Metadata<'_>) -> Option<Field> { unreachable!() 
-
-}
-}
 
 impl crate::sealed::Sealed for Field {}
 impl crate::sealed::Sealed for &Field {}

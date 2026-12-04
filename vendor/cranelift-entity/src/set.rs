@@ -41,13 +41,6 @@ impl<K: EntityRef> Default for EntitySet<K> {
 }
 }
 
-impl<K: EntityRef> Extend<K> for EntitySet<K> {
-    fn extend<T: IntoIterator<Item = K>>(&mut self, iter: T) { unreachable!() 
-
-
-
-}
-}
 
 /// Shared `EntitySet` implementation for all value types.
 impl<K> EntitySet<K>

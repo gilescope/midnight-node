@@ -968,25 +968,7 @@ trait Strategy {
 /// Non-blocking strategy for use in asynchronous code.
 struct NonBlocking<'a>(&'a mut ());
 
-impl<'a> Strategy for NonBlocking<'a> {
-    type Context = Context<'a>;
-
-    fn poll(mut evl: EventListener, cx: &mut Context<'a>) -> Result<(), EventListener> { unreachable!() 
-
-
-
-
-}
-}
 
 /// Blocking strategy for use in synchronous code.
 struct Blocking;
 
-impl Strategy for Blocking {
-    type Context = ();
-
-    fn poll(evl: EventListener, _cx: &mut ()) -> Result<(), EventListener> { unreachable!() 
-
-
-}
-}

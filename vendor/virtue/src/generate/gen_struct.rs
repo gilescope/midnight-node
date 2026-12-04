@@ -51,33 +51,7 @@ impl<'a, P: Parent> GenStruct<'a, P> {
 
 }
 
-impl<P: Parent> AttributeContainer for GenStruct<'_, P> {
-    fn derives(&mut self) -> &mut Vec<Path> { unreachable!() 
 
-}
-
-    fn attributes(&mut self) -> &mut Vec<StreamBuilder> { unreachable!() 
-
-}
-}
-
-impl<'a, P: Parent> Parent for GenStruct<'a, P> {
-    fn append(&mut self, builder: StreamBuilder) { unreachable!() 
-
-}
-
-    fn name(&self) -> &Ident { unreachable!() 
-
-}
-
-    fn generics(&self) -> Option<&Generics> { unreachable!() 
-
-}
-
-    fn generic_constraints(&self) -> Option<&crate::parse::GenericConstraints> { unreachable!() 
-
-}
-}
 
 impl<'a, P: Parent> Drop for GenStruct<'a, P> {
     fn drop(&mut self) { unreachable!() 

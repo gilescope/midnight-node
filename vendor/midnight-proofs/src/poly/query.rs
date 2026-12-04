@@ -78,23 +78,6 @@ impl<F: PrimeField> PartialEq for PolynomialPointer<'_, F> {
 }
 }
 
-impl<'com, F: PrimeField> Query<F> for ProverQuery<'com, F> {
-    type Commitment = PolynomialPointer<'com, F>;
-    type Eval = F;
-
-    fn get_point(&self) -> F { unreachable!() 
-
-}
-    fn get_eval(&self) -> Self::Eval { unreachable!() 
-
-}
-    fn get_commitment(&self) -> Self::Commitment { unreachable!() 
-
-}
-    fn get_commitment_label(&self) -> CommitmentLabel { unreachable!() 
-
-}
-}
 
 #[derive(Clone, Debug)]
 /// A reference to a polynomial commitment.

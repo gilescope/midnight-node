@@ -1794,27 +1794,6 @@ impl Sub<TimeDelta> for NaiveDateTime {
     }
 }
 
-/// Subtract `std::time::Duration` from `NaiveDateTime`.
-///
-/// As a part of Chrono's [leap second handling] the subtraction assumes that **there is no leap
-/// second ever**, except when the `NaiveDateTime` itself represents a leap second in which case
-/// the assumption becomes that **there is exactly a single leap second ever**.
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-/// Consider using [`NaiveDateTime::checked_sub_signed`] to get an `Option` instead.
-impl Sub<Duration> for NaiveDateTime {
-    type Output = NaiveDateTime;
-
-    #[inline]
-    #[track_caller]
-    fn sub(self, rhs: Duration) -> NaiveDateTime { unreachable!() 
-
-
-
-}
-}
 
 /// Subtract-assign `TimeDelta` from `NaiveDateTime`.
 ///
@@ -1854,61 +1833,7 @@ impl SubAssign<Duration> for NaiveDateTime {
 }
 }
 
-/// Subtract `FixedOffset` from `NaiveDateTime`.
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-/// Consider using `checked_sub_offset` to get an `Option` instead.
-impl Sub<FixedOffset> for NaiveDateTime {
-    type Output = NaiveDateTime;
 
-    #[inline]
-    #[track_caller]
-    fn sub(self, rhs: FixedOffset) -> NaiveDateTime { unreachable!() 
-
-}
-}
-
-/// Subtract `Months` from `NaiveDateTime`.
-///
-/// The result will be clamped to valid days in the resulting month, see
-/// [`NaiveDateTime::checked_sub_months`] for details.
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-/// Consider using [`NaiveDateTime::checked_sub_months`] to get an `Option` instead.
-///
-/// # Example
-///
-/// ```
-/// use chrono::{Months, NaiveDate};
-///
-/// assert_eq!(
-///     NaiveDate::from_ymd_opt(2014, 01, 01).unwrap().and_hms_opt(01, 00, 00).unwrap()
-///         - Months::new(11),
-///     NaiveDate::from_ymd_opt(2013, 02, 01).unwrap().and_hms_opt(01, 00, 00).unwrap()
-/// );
-/// assert_eq!(
-///     NaiveDate::from_ymd_opt(2014, 01, 01).unwrap().and_hms_opt(00, 02, 00).unwrap()
-///         - Months::new(12),
-///     NaiveDate::from_ymd_opt(2013, 01, 01).unwrap().and_hms_opt(00, 02, 00).unwrap()
-/// );
-/// assert_eq!(
-///     NaiveDate::from_ymd_opt(2014, 01, 01).unwrap().and_hms_opt(00, 00, 03).unwrap()
-///         - Months::new(13),
-///     NaiveDate::from_ymd_opt(2012, 12, 01).unwrap().and_hms_opt(00, 00, 03).unwrap()
-/// );
-/// ```
-impl Sub<Months> for NaiveDateTime {
-    type Output = NaiveDateTime;
-
-    #[track_caller]
-    fn sub(self, rhs: Months) -> Self::Output { unreachable!() 
-
-}
-}
 
 /// Subtracts another `NaiveDateTime` from the current date and time.
 /// This does not overflow or underflow at all.
@@ -1983,20 +1908,6 @@ impl Add<Days> for NaiveDateTime {
 }
 }
 
-/// Subtract `Days` from `NaiveDateTime`.
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-/// Consider using `checked_sub_days` to get an `Option` instead.
-impl Sub<Days> for NaiveDateTime {
-    type Output = NaiveDateTime;
-
-    #[track_caller]
-    fn sub(self, days: Days) -> Self::Output { unreachable!() 
-
-}
-}
 
 /// The `Debug` output of the naive date and time `dt` is the same as
 /// [`dt.format("%Y-%m-%dT%H:%M:%S%.f")`](crate::format::strftime).

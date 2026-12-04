@@ -20,11 +20,3 @@ impl<'a, W: AsyncWrite + ?Sized + Unpin> WriteVectored<'a, W> {
 }
 }
 
-impl<W: AsyncWrite + ?Sized + Unpin> Future for WriteVectored<'_, W> {
-    type Output = io::Result<usize>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-}
-}

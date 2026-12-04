@@ -67,15 +67,6 @@ where
 /// See [`.map_ok()`](crate::Itertools::map_ok) for more information.
 pub type MapOk<I, F> = MapSpecialCase<I, MapSpecialCaseFnOk<F>>;
 
-impl<F, T, U, E> MapSpecialCaseFn<Result<T, E>> for MapSpecialCaseFnOk<F>
-where
-    F: FnMut(T) -> U,
-{
-    type Out = Result<U, E>;
-    fn call(&mut self, t: Result<T, E>) -> Self::Out { unreachable!() 
-
-}
-}
 
 #[derive(Clone)]
 pub struct MapSpecialCaseFnOk<F>(F);
@@ -101,12 +92,6 @@ where
 /// See [`.map_into()`](crate::Itertools::map_into) for more information.
 pub type MapInto<I, R> = MapSpecialCase<I, MapSpecialCaseFnInto<R>>;
 
-impl<T: Into<U>, U> MapSpecialCaseFn<T> for MapSpecialCaseFnInto<U> {
-    type Out = U;
-    fn call(&mut self, t: T) -> Self::Out { unreachable!() 
-
-}
-}
 
 pub struct MapSpecialCaseFnInto<U>(PhantomData<U>);
 

@@ -22,54 +22,8 @@ pub trait PeekingNext: Iterator {
         F: FnOnce(&Self::Item) -> bool;
 }
 
-impl<I> PeekingNext for &mut I
-where
-    I: PeekingNext,
-{
-    fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
-    where
-        F: FnOnce(&Self::Item) -> bool,
-    { unreachable!() 
-
-}
-}
-
-impl<I> PeekingNext for Peekable<I>
-where
-    I: Iterator,
-{
-    fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
-    where
-        F: FnOnce(&Self::Item) -> bool,
-    { unreachable!() 
 
 
-
-
-
-
-}
-}
-
-impl<I> PeekingNext for PutBack<I>
-where
-    I: Iterator,
-{
-    fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
-    where
-        F: FnOnce(&Self::Item) -> bool,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(feature = "use_alloc")]
 impl<I> PeekingNext for PutBackN<I>
@@ -92,18 +46,6 @@ where
 }
 }
 
-impl<T: Clone> PeekingNext for RepeatN<T> {
-    fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
-    where
-        F: FnOnce(&Self::Item) -> bool,
-    { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// An iterator adaptor that takes items while a closure returns `true`.
 ///
@@ -141,19 +83,6 @@ where
 }
 }
 
-impl<I, F> PeekingNext for PeekingTakeWhile<'_, I, F>
-where
-    I: PeekingNext,
-    F: FnMut(&I::Item) -> bool,
-{
-    fn peeking_next<G>(&mut self, g: G) -> Option<Self::Item>
-    where
-        G: FnOnce(&Self::Item) -> bool,
-    { unreachable!() 
-
-
-}
-}
 
 // Some iterators are so lightweight we can simply clone them to save their
 // state and use that for peeking.

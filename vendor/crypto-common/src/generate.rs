@@ -45,19 +45,7 @@ pub trait Generate: Sized {
 }
 }
 
-impl Generate for u32 {
-    #[inline]
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
 
-}
-}
-
-impl Generate for u64 {
-    #[inline]
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
-
-}
-}
 
 impl<const N: usize> Generate for [u8; N] {
     #[inline]
@@ -68,25 +56,5 @@ impl<const N: usize> Generate for [u8; N] {
 }
 }
 
-impl<U: ArraySize> Generate for Array<u8, U> {
-    #[inline]
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
 
 
-
-}
-}
-
-impl<U: ArraySize> Generate for Array<u32, U> {
-    #[inline]
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
-
-}
-}
-
-impl<U: ArraySize> Generate for Array<u64, U> {
-    #[inline]
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
-
-}
-}

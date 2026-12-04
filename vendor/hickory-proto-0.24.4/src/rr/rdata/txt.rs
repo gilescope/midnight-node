@@ -118,29 +118,6 @@ impl RecordDataDecodable<'_> for TXT {
     }
 }
 
-impl RecordData for TXT {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
-
-
-
-
-}
-
-    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
-
-
-
-
-}
-
-    fn record_type(&self) -> RecordType { unreachable!() 
-
-}
-
-    fn into_rdata(self) -> RData { unreachable!() 
-
-}
-}
 
 impl fmt::Display for TXT {
     /// Format a [TXT] with lossy conversion of invalid utf8.

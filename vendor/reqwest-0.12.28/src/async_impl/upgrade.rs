@@ -10,15 +10,6 @@ pub struct Upgraded {
     inner: TokioIo<hyper::upgrade::Upgraded>,
 }
 
-impl AsyncRead for Upgraded {
-    fn poll_read(
-        mut self: Pin<&mut Self>,
-        cx: &mut task::Context<'_>,
-        buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> { unreachable!() 
-
-}
-}
 
 impl AsyncWrite for Upgraded {
     fn poll_write(

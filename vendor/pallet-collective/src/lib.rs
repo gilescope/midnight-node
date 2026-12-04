@@ -109,32 +109,11 @@ pub trait DefaultVote {
 /// Set the prime member's vote as the default vote.
 pub struct PrimeDefaultVote;
 
-impl DefaultVote for PrimeDefaultVote {
-	fn default_vote(
-		prime_vote: Option<bool>,
-		_yes_votes: MemberCount,
-		_no_votes: MemberCount,
-		_len: MemberCount,
-	) -> bool { unreachable!() 
-
-}
-}
 
 /// First see if yes vote are over majority of the whole collective. If so, set the default vote
 /// as yes. Otherwise, use the prime member's vote as the default vote.
 pub struct MoreThanMajorityThenPrimeDefaultVote;
 
-impl DefaultVote for MoreThanMajorityThenPrimeDefaultVote {
-	fn default_vote(
-		prime_vote: Option<bool>,
-		yes_votes: MemberCount,
-		_no_votes: MemberCount,
-		len: MemberCount,
-	) -> bool { unreachable!() 
-
-
-}
-}
 
 /// Origin for the collective module.
 #[derive(
@@ -151,14 +130,6 @@ pub enum RawOrigin<AccountId, I> {
 	_Phantom(PhantomData<I>),
 }
 
-impl<AccountId, I> GetBacking for RawOrigin<AccountId, I> {
-	fn get_backing(&self) -> Option<Backing> { unreachable!() 
-
-
-
-
-}
-}
 
 /// Info for keeping track of a motion being voted on.
 #[derive(PartialEq, Eq, Clone, Encode, Decode, Debug, TypeInfo)]
@@ -197,117 +168,28 @@ pub mod deposit {
 	/// Constant deposit amount regardless of current proposal count.
 	/// Returns `None` if configured with zero deposit.
 	pub struct Constant<Deposit>(PhantomData<Deposit>);
-	impl<Deposit, Balance> Convert<u32, Balance> for Constant<Deposit>
-	where
-		Deposit: Get<Balance>,
-		Balance: frame_support::traits::tokens::Balance,
-	{
-		fn convert(_: u32) -> Balance { unreachable!() 
-
-}
-	}
 
 	/// Linear increasing with some offset.
 	/// f(x) = ax + b, a = `Slope`, x = `proposal_count`, b = `Offset`.
 	pub struct Linear<Slope, Offset>(PhantomData<(Slope, Offset)>);
-	impl<Slope, Offset, Balance> Convert<u32, Balance> for Linear<Slope, Offset>
-	where
-		Slope: Get<u32>,
-		Offset: Get<Balance>,
-		Balance: frame_support::traits::tokens::Balance,
-	{
-		fn convert(proposal_count: u32) -> Balance { unreachable!() 
-
-
-}
-	}
 
 	/// Geometrically increasing.
 	/// f(x) = a * r^x, a = `Base`, x = `proposal_count`, r = `Ratio`.
 	pub struct Geometric<Ratio, Base>(PhantomData<(Ratio, Base)>);
-	impl<Ratio, Base, Balance> Convert<u32, Balance> for Geometric<Ratio, Base>
-	where
-		Ratio: Get<FixedU128>,
-		Base: Get<Balance>,
-		Balance: frame_support::traits::tokens::Balance,
-	{
-		fn convert(proposal_count: u32) -> Balance { unreachable!() 
-
-
-
-}
-	}
 
 	/// Rounds a `Deposit` result with `Precision`.
 	/// Particularly useful for types like [`Geometric`] that might produce deposits with high
 	/// precision.
 	pub struct Round<Precision, Deposit>(PhantomData<(Precision, Deposit)>);
-	impl<Precision, Deposit, Balance> Convert<u32, Balance> for Round<Precision, Deposit>
-	where
-		Precision: Get<u32>,
-		Deposit: Convert<u32, Balance>,
-		Balance: frame_support::traits::tokens::Balance,
-	{
-		fn convert(proposal_count: u32) -> Balance { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-	}
 
 	/// Defines `Period` for supplied `Step` implementing [`Convert`] trait.
 	pub struct Stepped<Period, Step>(PhantomData<(Period, Step)>);
-	impl<Period, Step, Balance> Convert<u32, Balance> for Stepped<Period, Step>
-	where
-		Period: Get<u32>,
-		Step: Convert<u32, Balance>,
-		Balance: frame_support::traits::tokens::Balance,
-	{
-		fn convert(proposal_count: u32) -> Balance { unreachable!() 
-
-
-}
-	}
 
 	/// Defines `Delay` for supplied `Step` implementing [`Convert`] trait.
 	pub struct Delayed<Delay, Deposit>(PhantomData<(Delay, Deposit)>);
-	impl<Delay, Deposit, Balance> Convert<u32, Balance> for Delayed<Delay, Deposit>
-	where
-		Delay: Get<u32>,
-		Deposit: Convert<u32, Balance>,
-		Balance: frame_support::traits::tokens::Balance,
-	{
-		fn convert(proposal_count: u32) -> Balance { unreachable!() 
-
-
-
-
-
-
-}
-	}
 
 	/// Defines `Ceil` for supplied `Step` implementing [`Convert`] trait.
 	pub struct WithCeil<Ceil, Deposit>(PhantomData<(Ceil, Deposit)>);
-	impl<Ceil, Deposit, Balance> Convert<u32, Balance> for WithCeil<Ceil, Deposit>
-	where
-		Ceil: Get<Balance>,
-		Deposit: Convert<u32, Balance>,
-		Balance: frame_support::traits::tokens::Balance,
-	{
-		fn convert(proposal_count: u32) -> Balance { unreachable!() 
-
-}
-	}
 }
 
 #[frame_support::pallet]

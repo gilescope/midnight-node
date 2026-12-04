@@ -163,79 +163,6 @@ where
 }
 }
 
-impl<Tz: TimeZone> Datelike for Date<Tz> {
-    #[inline]
-    fn year(&self) -> i32 { unreachable!() 
-
-}
-    #[inline]
-    fn month(&self) -> u32 { unreachable!() 
-
-}
-    #[inline]
-    fn month0(&self) -> u32 { unreachable!() 
-
-}
-    #[inline]
-    fn day(&self) -> u32 { unreachable!() 
-
-}
-    #[inline]
-    fn day0(&self) -> u32 { unreachable!() 
-
-}
-    #[inline]
-    fn ordinal(&self) -> u32 { unreachable!() 
-
-}
-    #[inline]
-    fn ordinal0(&self) -> u32 { unreachable!() 
-
-}
-    #[inline]
-    fn weekday(&self) -> Weekday { unreachable!() 
-
-}
-    #[inline]
-    fn iso_week(&self) -> IsoWeek { unreachable!() 
-
-}
-
-    #[inline]
-    fn with_year(&self, year: i32) -> Option<Date<Tz>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn with_month(&self, month: u32) -> Option<Date<Tz>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn with_month0(&self, month0: u32) -> Option<Date<Tz>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn with_day(&self, day: u32) -> Option<Date<Tz>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn with_day0(&self, day0: u32) -> Option<Date<Tz>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn with_ordinal(&self, ordinal: u32) -> Option<Date<Tz>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn with_ordinal0(&self, ordinal0: u32) -> Option<Date<Tz>> { unreachable!() 
-
-}
-}
 
 // we need them as automatic impls cannot handle associated types
 impl<Tz: TimeZone> Copy for Date<Tz> where <Tz as TimeZone>::Offset: Copy {}
@@ -261,11 +188,6 @@ impl<Tz: TimeZone> Ord for Date<Tz> {
 }
 }
 
-impl<Tz: TimeZone> hash::Hash for Date<Tz> {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl<Tz: TimeZone> Add<TimeDelta> for Date<Tz> {
     type Output = Date<Tz>;
@@ -285,15 +207,6 @@ impl<Tz: TimeZone> AddAssign<TimeDelta> for Date<Tz> {
 }
 }
 
-impl<Tz: TimeZone> Sub<TimeDelta> for Date<Tz> {
-    type Output = Date<Tz>;
-
-    #[inline]
-    #[track_caller]
-    fn sub(self, rhs: TimeDelta) -> Date<Tz> { unreachable!() 
-
-}
-}
 
 impl<Tz: TimeZone> SubAssign<TimeDelta> for Date<Tz> {
     #[inline]
@@ -303,14 +216,6 @@ impl<Tz: TimeZone> SubAssign<TimeDelta> for Date<Tz> {
 }
 }
 
-impl<Tz: TimeZone> Sub<Date<Tz>> for Date<Tz> {
-    type Output = TimeDelta;
-
-    #[inline]
-    fn sub(self, rhs: Date<Tz>) -> TimeDelta { unreachable!() 
-
-}
-}
 
 impl<Tz: TimeZone> fmt::Debug for Date<Tz> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 

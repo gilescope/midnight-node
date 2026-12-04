@@ -58,42 +58,6 @@ pub trait TargetMatcher {
     fn matches(&self, tp: &TargetPredicate) -> bool;
 }
 
-impl TargetMatcher for targ::TargetInfo {
-    fn matches(&self, tp: &TargetPredicate) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(feature = "targets")]
 impl TargetMatcher for target_lexicon::Triple {

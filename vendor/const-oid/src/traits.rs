@@ -18,8 +18,3 @@ pub trait DynAssociatedOid {
     fn oid(&self) -> ObjectIdentifier;
 }
 
-impl<T: AssociatedOid> DynAssociatedOid for T {
-    fn oid(&self) -> ObjectIdentifier { unreachable!() 
-
-}
-}

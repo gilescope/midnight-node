@@ -277,58 +277,8 @@ impl<MutexType: RawMutex> GenericTimerService<MutexType> {
 
 }
 
-impl<MutexType: RawMutex> LocalTimer for GenericTimerService<MutexType> {
-    /// Returns a future that gets fulfilled after the given [`Duration`]
-    fn delay(&self, delay: Duration) -> LocalTimerFuture { unreachable!() 
 
 
-}
-
-    /// Returns a future that gets fulfilled when the utilized [`Clock`] reaches
-    /// the given timestamp.
-    fn deadline(&self, timestamp: u64) -> LocalTimerFuture { unreachable!() 
-
-
-
-
-}
-}
-
-impl<MutexType: RawMutex> Timer for GenericTimerService<MutexType>
-where
-    MutexType: Sync,
-{
-    /// Returns a future that gets fulfilled after the given [`Duration`]
-    fn delay(&self, delay: Duration) -> TimerFuture { unreachable!() 
-
-
-}
-
-    /// Returns a future that gets fulfilled when the utilized [`Clock`] reaches
-    /// the given timestamp.
-    fn deadline(&self, timestamp: u64) -> TimerFuture { unreachable!() 
-
-
-
-
-
-
-}
-}
-
-impl<MutexType: RawMutex> TimerAccess for GenericTimerService<MutexType> {
-    unsafe fn try_wait(
-        &self,
-        wait_node: &mut HeapNode<TimerQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<()> { unreachable!() 
-
-}
-
-    fn remove_waiter(&self, wait_node: &mut HeapNode<TimerQueueEntry>) { unreachable!() 
-
-}
-}
 
 /// A Future that is resolved once the requested time has elapsed.
 #[must_use = "futures do nothing unless polled"]

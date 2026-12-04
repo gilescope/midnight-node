@@ -68,38 +68,6 @@ where
 {
 }
 
-impl<'data, 'file, Xcoff, R> ObjectComdat<'data> for XcoffComdat<'data, 'file, Xcoff, R>
-where
-    Xcoff: FileHeader,
-    R: ReadRef<'data>,
-{
-    type SectionIterator = XcoffComdatSectionIterator<'data, 'file, Xcoff, R>;
-
-    #[inline]
-    fn kind(&self) -> ComdatKind { unreachable!() 
-
-}
-
-    #[inline]
-    fn symbol(&self) -> SymbolIndex { unreachable!() 
-
-}
-
-    #[inline]
-    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
-
-}
-
-    #[inline]
-    fn name(&self) -> Result<&'data str> { unreachable!() 
-
-}
-
-    #[inline]
-    fn sections(&self) -> Self::SectionIterator { unreachable!() 
-
-}
-}
 
 /// An iterator for the sections in a COMDAT section group in a [`XcoffFile32`](super::XcoffFile32).
 pub type XcoffComdatSectionIterator32<'data, 'file, R = &'data [u8]> =

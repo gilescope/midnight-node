@@ -59,60 +59,7 @@ struct FoldConsumer<'c, C, ID, F> {
     identity: &'c ID,
 }
 
-impl<'r, U, T, C, ID, F> Consumer<T> for FoldConsumer<'r, C, ID, F>
-where
-    C: Consumer<U>,
-    F: Fn(U, T) -> U + Sync,
-    ID: Fn() -> U + Sync,
-    U: Send,
-{
-    type Folder = FoldFolder<'r, C::Folder, U, F>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'r, U, T, C, ID, F> UnindexedConsumer<T> for FoldConsumer<'r, C, ID, F>
-where
-    C: UnindexedConsumer<U>,
-    F: Fn(U, T) -> U + Sync,
-    ID: Fn() -> U + Sync,
-    U: Send,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-
-
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct FoldFolder<'r, C, ID, F> {
     base: C,
@@ -120,55 +67,6 @@ struct FoldFolder<'r, C, ID, F> {
     item: ID,
 }
 
-impl<'r, C, ID, F, T> Folder<T> for FoldFolder<'r, C, ID, F>
-where
-    C: Folder<ID>,
-    F: Fn(ID, T) -> ID + Sync,
-{
-    type Result = C::Result;
-
-    fn consume(self, item: T) -> Self { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn consume_iter<I>(self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn complete(self) -> C::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
 
 // ///////////////////////////////////////////////////////////////////////////
 
@@ -230,60 +128,4 @@ struct FoldWithConsumer<'c, C, U, F> {
     fold_op: &'c F,
 }
 
-impl<'r, U, T, C, F> Consumer<T> for FoldWithConsumer<'r, C, U, F>
-where
-    C: Consumer<U>,
-    F: Fn(U, T) -> U + Sync,
-    U: Send + Clone,
-{
-    type Folder = FoldFolder<'r, C::Folder, U, F>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'r, U, T, C, F> UnindexedConsumer<T> for FoldWithConsumer<'r, C, U, F>
-where
-    C: UnindexedConsumer<U>,
-    F: Fn(U, T) -> U + Sync,
-    U: Send + Clone,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}

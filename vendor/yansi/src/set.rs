@@ -86,8 +86,3 @@ impl<T> Ord for Set<T> {
 }
 }
 
-impl<T> core::hash::Hash for Set<T> {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}

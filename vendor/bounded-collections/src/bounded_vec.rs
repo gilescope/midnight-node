@@ -208,11 +208,6 @@ impl<'a, T, S> From<BoundedSlice<'a, T, S>> for &'a [T] {
 }
 }
 
-impl<'a, T, S: Get<u32>> TruncateFrom<&'a [T]> for BoundedSlice<'a, T, S> {
-	fn truncate_from(unbound: &'a [T]) -> Self { unreachable!() 
-
-}
-}
 
 impl<'a, T, S> Clone for BoundedSlice<'a, T, S> {
 	fn clone(&self) -> Self { unreachable!() 
@@ -480,11 +475,6 @@ impl<T, S: Get<u32>> TryFrom<Vec<T>> for BoundedVec<T, S> {
 	}
 }
 
-impl<T, S: Get<u32>> TruncateFrom<Vec<T>> for BoundedVec<T, S> {
-	fn truncate_from(unbound: Vec<T>) -> Self { unreachable!() 
-
-}
-}
 
 // Custom implementation of `Hash` since deriving it would require all generic bounds to also
 // implement it.
@@ -656,21 +646,6 @@ impl<T: Ord, Bound: Get<u32>> Ord for BoundedVec<T, Bound> {
 }
 }
 
-impl<I, T, Bound> TryCollect<BoundedVec<T, Bound>> for I
-where
-	I: ExactSizeIterator + Iterator<Item = T>,
-	Bound: Get<u32>,
-{
-	type Error = &'static str;
-
-	fn try_collect(self) -> Result<BoundedVec<T, Bound>, Self::Error> { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[cfg(any(feature = "scale-codec", feature = "jam-codec"))]
 macro_rules! codec_impl {

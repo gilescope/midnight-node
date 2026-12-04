@@ -80,33 +80,7 @@ impl<'a, P: Parent> GenEnum<'a, P> {
 
 }
 
-impl<P: Parent> AttributeContainer for GenEnum<'_, P> {
-    fn derives(&mut self) -> &mut Vec<Path> { unreachable!() 
 
-}
-
-    fn attributes(&mut self) -> &mut Vec<StreamBuilder> { unreachable!() 
-
-}
-}
-
-impl<'a, P: Parent> Parent for GenEnum<'a, P> {
-    fn append(&mut self, builder: StreamBuilder) { unreachable!() 
-
-}
-
-    fn name(&self) -> &Ident { unreachable!() 
-
-}
-
-    fn generics(&self) -> Option<&Generics> { unreachable!() 
-
-}
-
-    fn generic_constraints(&self) -> Option<&crate::parse::GenericConstraints> { unreachable!() 
-
-}
-}
 
 impl<'a, P: Parent> Drop for GenEnum<'a, P> {
     fn drop(&mut self) { unreachable!() 
@@ -200,15 +174,6 @@ impl EnumValue {
 
 }
 
-impl AttributeContainer for EnumValue {
-    fn derives(&mut self) -> &mut Vec<Path> { unreachable!() 
-
-}
-
-    fn attributes(&mut self) -> &mut Vec<StreamBuilder> { unreachable!() 
-
-}
-}
 
 enum ValueType {
     Named,

@@ -136,18 +136,6 @@ impl<P> Deref for NonIdentity<P> {
 }
 }
 
-impl<P> Generate for NonIdentity<P>
-where
-    P: ConditionallySelectable + ConstantTimeEq + Default + Generate,
-{
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<P> GroupEncoding for NonIdentity<P>
 where
@@ -169,55 +157,9 @@ where
 }
 }
 
-impl<C, P> Mul<NonZeroScalar<C>> for NonIdentity<P>
-where
-    C: CurveArithmetic,
-    P: Copy + Mul<Scalar<C>, Output = P>,
-{
-    type Output = NonIdentity<P>;
-
-    fn mul(self, rhs: NonZeroScalar<C>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<C, P> Mul<&NonZeroScalar<C>> for NonIdentity<P>
-where
-    C: CurveArithmetic,
-    P: Copy + Mul<Scalar<C>, Output = P>,
-{
-    type Output = NonIdentity<P>;
-
-    fn mul(self, rhs: &NonZeroScalar<C>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<C, P> Mul<NonZeroScalar<C>> for &NonIdentity<P>
-where
-    C: CurveArithmetic,
-    P: Copy + Mul<Scalar<C>, Output = P>,
-{
-    type Output = NonIdentity<P>;
-
-    fn mul(self, rhs: NonZeroScalar<C>) -> Self::Output { unreachable!() 
 
 
 
-}
-}
-
-impl<C, P> Mul<&NonZeroScalar<C>> for &NonIdentity<P>
-where
-    C: CurveArithmetic,
-    P: Copy + Mul<Scalar<C>, Output = P>,
-{
-    type Output = NonIdentity<P>;
-
-    fn mul(self, rhs: &NonZeroScalar<C>) -> Self::Output { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "serde")]
 impl<P> Serialize for NonIdentity<P>

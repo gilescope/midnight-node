@@ -55,14 +55,6 @@ pub trait ParallelBridge: Sized {
     fn par_bridge(self) -> IterBridge<Self>;
 }
 
-impl<T> ParallelBridge for T
-where
-    T: Iterator<Item: Send> + Send,
-{
-    fn par_bridge(self) -> IterBridge<Self> { unreachable!() 
-
-}
-}
 
 /// `IterBridge` is a parallel iterator that wraps a sequential iterator.
 ///
@@ -103,55 +95,3 @@ struct IterParallelProducer<'a, Iter> {
     threads_started: &'a [AtomicBool],
 }
 
-impl<Iter: Iterator + Send> UnindexedProducer for &IterParallelProducer<'_, Iter> {
-    type Item = Iter::Item;
-
-    fn split(self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, mut folder: F) -> F
-    where
-        F: Folder<Self::Item>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

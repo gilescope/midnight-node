@@ -81,15 +81,6 @@ pub enum GetTimezoneError {
     OsError,
 }
 
-impl std::error::Error for GetTimezoneError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl std::fmt::Display for GetTimezoneError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> { unreachable!() 

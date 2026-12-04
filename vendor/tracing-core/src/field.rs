@@ -422,11 +422,6 @@ impl Visit for fmt::DebugStruct<'_, '_> {
     }
 }
 
-impl Visit for fmt::DebugMap<'_, '_> {
-    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) { unreachable!() 
-
-}
-}
 
 impl<F> Visit for F
 where
@@ -560,11 +555,6 @@ impl_values! {
 }
 
 impl<T: crate::sealed::Sealed> crate::sealed::Sealed for Wrapping<T> {}
-impl<T: crate::field::Value> crate::field::Value for Wrapping<T> {
-    fn record(&self, key: &crate::field::Field, visitor: &mut dyn crate::field::Visit) { unreachable!() 
-
-}
-}
 
 impl crate::sealed::Sealed for str {}
 
@@ -639,16 +629,6 @@ where
 
 impl<'a, T: ?Sized> crate::sealed::Sealed for &'a mut T where T: Value + crate::sealed::Sealed + 'a {}
 
-impl<'a, T: ?Sized> Value for &'a mut T
-where
-    T: Value + 'a,
-{
-    fn record(&self, key: &Field, visitor: &mut dyn Visit) { unreachable!() 
-
-
-
-}
-}
 
 impl crate::sealed::Sealed for fmt::Arguments<'_> {}
 

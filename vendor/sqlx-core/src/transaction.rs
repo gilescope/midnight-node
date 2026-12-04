@@ -234,21 +234,6 @@ impl<'c, DB: Database> AsMut<DB::Connection> for Transaction<'c, DB> {
 }
 }
 
-impl<'c, 't, DB: Database> crate::acquire::Acquire<'t> for &'t mut Transaction<'c, DB> {
-    type Database = DB;
-
-    type Connection = &'t mut <DB as Database>::Connection;
-
-    #[inline]
-    fn acquire(self) -> BoxFuture<'t, Result<Self::Connection, Error>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn begin(self) -> BoxFuture<'t, Result<Transaction<'t, DB>, Error>> { unreachable!() 
-
-}
-}
 
 impl<'c, DB> Drop for Transaction<'c, DB>
 where

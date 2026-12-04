@@ -46,26 +46,6 @@ impl Default for FilterCredentials {
 }
 }
 
-impl<B, E> Policy<B, E> for FilterCredentials {
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
-
-
-
-}
-
-    fn on_request(&mut self, request: &mut Request<B>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

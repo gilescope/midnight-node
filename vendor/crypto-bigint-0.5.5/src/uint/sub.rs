@@ -56,37 +56,9 @@ impl<const LIMBS: usize> CheckedSub<&Uint<LIMBS>> for Uint<LIMBS> {
 }
 }
 
-impl<const LIMBS: usize> Sub for Wrapping<Uint<LIMBS>> {
-    type Output = Self;
 
-    fn sub(self, rhs: Self) -> Wrapping<Uint<LIMBS>> { unreachable!() 
 
-}
-}
 
-impl<const LIMBS: usize> Sub<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIMBS>> {
-    type Output = Wrapping<Uint<LIMBS>>;
-
-    fn sub(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize> Sub<Wrapping<Uint<LIMBS>>> for &Wrapping<Uint<LIMBS>> {
-    type Output = Wrapping<Uint<LIMBS>>;
-
-    fn sub(self, rhs: Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
-
-}
-}
-
-impl<const LIMBS: usize> Sub<&Wrapping<Uint<LIMBS>>> for &Wrapping<Uint<LIMBS>> {
-    type Output = Wrapping<Uint<LIMBS>>;
-
-    fn sub(self, rhs: &Wrapping<Uint<LIMBS>>) -> Wrapping<Uint<LIMBS>> { unreachable!() 
-
-}
-}
 
 impl<const LIMBS: usize> SubAssign for Wrapping<Uint<LIMBS>> {
     fn sub_assign(&mut self, other: Self) { unreachable!() 
@@ -100,49 +72,9 @@ impl<const LIMBS: usize> SubAssign<&Wrapping<Uint<LIMBS>>> for Wrapping<Uint<LIM
 }
 }
 
-impl<const LIMBS: usize> Sub for Checked<Uint<LIMBS>> {
-    type Output = Self;
-
-    fn sub(self, rhs: Self) -> Checked<Uint<LIMBS>> { unreachable!() 
 
 
 
-
-}
-}
-
-impl<const LIMBS: usize> Sub<&Checked<Uint<LIMBS>>> for Checked<Uint<LIMBS>> {
-    type Output = Checked<Uint<LIMBS>>;
-
-    fn sub(self, rhs: &Checked<Uint<LIMBS>>) -> Checked<Uint<LIMBS>> { unreachable!() 
-
-
-
-
-}
-}
-
-impl<const LIMBS: usize> Sub<Checked<Uint<LIMBS>>> for &Checked<Uint<LIMBS>> {
-    type Output = Checked<Uint<LIMBS>>;
-
-    fn sub(self, rhs: Checked<Uint<LIMBS>>) -> Checked<Uint<LIMBS>> { unreachable!() 
-
-
-
-
-}
-}
-
-impl<const LIMBS: usize> Sub<&Checked<Uint<LIMBS>>> for &Checked<Uint<LIMBS>> {
-    type Output = Checked<Uint<LIMBS>>;
-
-    fn sub(self, rhs: &Checked<Uint<LIMBS>>) -> Checked<Uint<LIMBS>> { unreachable!() 
-
-
-
-
-}
-}
 
 impl<const LIMBS: usize> SubAssign for Checked<Uint<LIMBS>> {
     fn sub_assign(&mut self, other: Self) { unreachable!() 

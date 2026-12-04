@@ -128,19 +128,3 @@ impl<T> Serialized<T> {
 }
 }
 
-impl<T: Serialize> Provider for Serialized<T> {
-    fn metadata(&self) -> Metadata { unreachable!() 
-
-}
-
-    fn data(&self) -> Result<Map<Profile, Dict>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}

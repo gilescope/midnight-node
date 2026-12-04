@@ -246,21 +246,7 @@ impl WasmDescribeVector for String {
 }
 }
 
-impl VectorIntoWasmAbi for String {
-    type Abi = <Box<[JsValue]> as IntoWasmAbi>::Abi;
 
-    fn vector_into_abi(vector: Box<[Self]>) -> Self::Abi { unreachable!() 
-
-}
-}
-
-impl VectorFromWasmAbi for String {
-    type Abi = <Box<[JsValue]> as FromWasmAbi>::Abi;
-
-    unsafe fn vector_from_abi(js: Self::Abi) -> Box<[Self]> { unreachable!() 
-
-}
-}
 
 cfg_if! {
     if #[cfg(feature = "enable-interning")] {
@@ -322,32 +308,8 @@ where
 }
 }
 
-impl IntoWasmAbi for String {
-    type Abi = <Vec<u8> as IntoWasmAbi>::Abi;
-
-    #[inline]
-    fn into_abi(self) -> Self::Abi { unreachable!() 
 
 
-
-}
-}
-
-impl OptionIntoWasmAbi for String {
-    #[inline]
-    fn none() -> Self::Abi { unreachable!() 
-
-}
-}
-
-impl FromWasmAbi for String {
-    type Abi = <Vec<u8> as FromWasmAbi>::Abi;
-
-    #[inline]
-    unsafe fn from_abi(js: Self::Abi) -> Self { unreachable!() 
-
-}
-}
 
 impl OptionFromWasmAbi for String {
     #[inline]
@@ -356,43 +318,9 @@ impl OptionFromWasmAbi for String {
 }
 }
 
-impl<'a> IntoWasmAbi for &'a str {
-    type Abi = <&'a [u8] as IntoWasmAbi>::Abi;
-
-    #[inline]
-    fn into_abi(self) -> Self::Abi { unreachable!() 
 
 
 
-}
-}
-
-impl OptionIntoWasmAbi for &str {
-    #[inline]
-    fn none() -> Self::Abi { unreachable!() 
-
-}
-}
-
-impl RefFromWasmAbi for str {
-    type Abi = <[u8] as RefFromWasmAbi>::Abi;
-    type Anchor = Box<str>;
-
-    #[inline]
-    unsafe fn ref_from_abi(js: Self::Abi) -> Self::Anchor { unreachable!() 
-
-}
-}
-
-impl LongRefFromWasmAbi for str {
-    type Abi = <[u8] as RefFromWasmAbi>::Abi;
-    type Anchor = Box<str>;
-
-    #[inline]
-    unsafe fn long_ref_from_abi(js: Self::Abi) -> Self::Anchor { unreachable!() 
-
-}
-}
 
 unsafe impl ErasableGeneric for &str {
     type Repr = &'static str;
@@ -446,31 +374,7 @@ where
 }
 }
 
-impl<T: ErasableGeneric<Repr = JsValue> + WasmDescribe> VectorFromWasmAbi for T {
-    type Abi = WasmSlice;
 
-    #[inline]
-    unsafe fn vector_from_abi(js: WasmSlice) -> Box<[Self]> { unreachable!() 
-
-
-
-}
-}
-
-impl<T: ErasableGeneric<Repr = JsValue> + WasmDescribe> VectorIntoWasmAbi for T {
-    type Abi = WasmSlice;
-
-    #[inline]
-    fn vector_into_abi(vector: Box<[T]>) -> WasmSlice { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 // JsValue-like slice support (Rust-to-JS only)
 // JsValue-like are repr(transparent) over u32, so &[JsValue] is a contiguous array of heap indices

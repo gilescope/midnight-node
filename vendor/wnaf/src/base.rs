@@ -71,40 +71,5 @@ impl<G: Group, W: WindowSize> Default for WnafBase<G, W> {
     }
 }
 
-impl<G, W> Mul<&WnafScalar<G::Scalar, W>> for &WnafBase<G, W>
-where
-    G: Group<Scalar: WnafSize>,
-    W: WindowSize,
-{
-    type Output = G;
 
-    fn mul(self, rhs: &WnafScalar<G::Scalar, W>) -> Self::Output { unreachable!() 
 
-}
-}
-
-impl<G, W> Mul<&WnafScalar<G::Scalar, W>> for WnafBase<G, W>
-where
-    G: Group<Scalar: WnafSize>,
-    W: WindowSize,
-{
-    type Output = G;
-
-    #[inline]
-    fn mul(self, rhs: &WnafScalar<G::Scalar, W>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<G, W> Mul<WnafScalar<G::Scalar, W>> for WnafBase<G, W>
-where
-    G: Group<Scalar: WnafSize>,
-    W: WindowSize,
-{
-    type Output = G;
-
-    #[inline]
-    fn mul(self, rhs: WnafScalar<G::Scalar, W>) -> Self::Output { unreachable!() 
-
-}
-}

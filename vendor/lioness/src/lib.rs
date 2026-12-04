@@ -35,11 +35,6 @@ pub trait DigestLioness : Input+VariableOutput {
     fn new_digest_lioness(k: &[u8]) -> Self;
 }
 
-impl DigestLioness for VarBlake2b {
-    fn new_digest_lioness(k: &[u8]) -> Self { unreachable!() 
-
-}
-}
 
 
 /// Adapt a given `crypto::symmetriccipher::KeyStream`
@@ -48,13 +43,6 @@ pub trait StreamCipherLioness : KeyStream {
     fn new_streamcipher_lioness(k: &[u8; STREAM_CIPHER_KEY_SIZE]) -> Self;
 }
 
-impl StreamCipherLioness for ChaCha {
-    fn new_streamcipher_lioness(k: &[u8; STREAM_CIPHER_KEY_SIZE]) -> ChaCha { unreachable!() 
-
-
-
-}
-}
 
 
 /// Lioness implemented generically over a Digest and StreamCipher

@@ -189,11 +189,6 @@ where
     }
 }
 
-impl DynClone for str {
-    fn __clone_box(&self, _: Private) -> *mut () { unreachable!() 
-
-}
-}
 
 impl<T> DynClone for [T]
 where

@@ -37,30 +37,8 @@ pub trait FromReader<'a>: Sized {
     fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self>;
 }
 
-impl<'a> FromReader<'a> for bool {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
 
-
-
-
-
-
-
-}
-}
-
-impl<'a> FromReader<'a> for u32 {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-}
-}
-
-impl<'a> FromReader<'a> for &'a str {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-}
-}
 
 impl<'a, T, U> FromReader<'a> for (T, U)
 where

@@ -174,16 +174,6 @@ impl Keypair {
     }
 }
 
-impl Derivation for Keypair {
-    fn derived_key<T>(&self, t: T, cc: ChainCode) -> (Keypair, ChainCode)
-    where
-        T: SigningTranscript,
-    { unreachable!() 
-
-
-
-}
-}
 
 impl Derivation for SecretKey {
     fn derived_key<T>(&self, t: T, cc: ChainCode) -> (SecretKey, ChainCode)

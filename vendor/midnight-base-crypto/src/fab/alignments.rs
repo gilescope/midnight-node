@@ -107,14 +107,4 @@ impl<T: Aligned> Aligned for Option<T> {
 impl Alignment {
 }
 
-impl DynAligned for AlignedValue {
-    fn dyn_alignment(&self) -> Alignment { unreachable!() 
 
-}
-}
-
-impl DynAligned for AlignedValueSlice<'_> {
-    fn dyn_alignment(&self) -> Alignment { unreachable!() 
-
-}
-}

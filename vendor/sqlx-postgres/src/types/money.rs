@@ -164,13 +164,6 @@ where
 }
 }
 
-impl Encode<'_, Postgres> for PgMoney {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-}
-}
 
 impl Decode<'_, Postgres> for PgMoney {
     fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> { unreachable!() 
@@ -220,20 +213,6 @@ impl AddAssign<PgMoney> for PgMoney {
 }
 }
 
-impl Sub<PgMoney> for PgMoney {
-    type Output = PgMoney;
-
-    /// Subtracts two monetary values.
-    ///
-    /// # Panics
-    /// Panics if underflowing the `i64::MIN`.
-    fn sub(self, rhs: PgMoney) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 impl SubAssign<PgMoney> for PgMoney {
     /// An assigning subtract for two monetary values.

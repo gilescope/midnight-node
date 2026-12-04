@@ -28,14 +28,3 @@ impl<'a, R: AsyncRead + ?Sized + Unpin> ReadToString<'a, R> {
 }
 
 
-impl<A> Future for ReadToString<'_, A>
-where
-    A: AsyncRead + ?Sized + Unpin,
-{
-    type Output = io::Result<usize>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-}
-}

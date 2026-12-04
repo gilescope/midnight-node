@@ -142,119 +142,11 @@ impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> Signer<T, C, ForAll
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> Signer<T, C, ForAny> {
 }
 
-impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> SignMessage<T>
-	for Signer<T, C, ForAll>
-{
-	type SignatureData = Vec<(Account<T>, T::Signature)>;
-
-	fn sign_message(&self, message: &[u8]) -> Self::SignatureData { unreachable!() 
-
-}
-
-	fn sign<TPayload, F>(&self, f: F) -> Self::SignatureData
-	where
-		F: Fn(&Account<T>) -> TPayload,
-		TPayload: SignedPayload<T>,
-	{ unreachable!() 
-
-}
-}
-
-impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> SignMessage<T>
-	for Signer<T, C, ForAny>
-{
-	type SignatureData = Option<(Account<T>, T::Signature)>;
-
-	fn sign_message(&self, message: &[u8]) -> Self::SignatureData { unreachable!() 
-
-}
-
-	fn sign<TPayload, F>(&self, f: F) -> Self::SignatureData
-	where
-		F: Fn(&Account<T>) -> TPayload,
-		TPayload: SignedPayload<T>,
-	{ unreachable!() 
-
-}
-}
-
-impl<
-		T: CreateSignedTransaction<LocalCall> + SigningTypes,
-		C: AppCrypto<T::Public, T::Signature>,
-		LocalCall,
-	> SendSignedTransaction<T, C, LocalCall> for Signer<T, C, ForAny>
-{
-	type Result = Option<(Account<T>, Result<(), ()>)>;
-
-	fn send_signed_transaction(&self, f: impl Fn(&Account<T>) -> LocalCall) -> Self::Result { unreachable!() 
-
-
-
-
-}
-}
-
-impl<
-		T: SigningTypes + CreateSignedTransaction<LocalCall>,
-		C: AppCrypto<T::Public, T::Signature>,
-		LocalCall,
-	> SendSignedTransaction<T, C, LocalCall> for Signer<T, C, ForAll>
-{
-	type Result = Vec<(Account<T>, Result<(), ()>)>;
-
-	fn send_signed_transaction(&self, f: impl Fn(&Account<T>) -> LocalCall) -> Self::Result { unreachable!() 
-
-
-
-
-}
-}
-
-impl<T: SigningTypes + CreateBare<LocalCall>, C: AppCrypto<T::Public, T::Signature>, LocalCall>
-	SendUnsignedTransaction<T, LocalCall> for Signer<T, C, ForAny>
-{
-	type Result = Option<(Account<T>, Result<(), ()>)>;
-
-	fn send_unsigned_transaction<TPayload, F>(
-		&self,
-		f: F,
-		f2: impl Fn(TPayload, T::Signature) -> LocalCall,
-	) -> Self::Result
-	where
-		F: Fn(&Account<T>) -> TPayload,
-		TPayload: SignedPayload<T>,
-	{ unreachable!() 
 
 
 
 
 
-
-}
-}
-
-impl<T: SigningTypes + CreateBare<LocalCall>, C: AppCrypto<T::Public, T::Signature>, LocalCall>
-	SendUnsignedTransaction<T, LocalCall> for Signer<T, C, ForAll>
-{
-	type Result = Vec<(Account<T>, Result<(), ()>)>;
-
-	fn send_unsigned_transaction<TPayload, F>(
-		&self,
-		f: F,
-		f2: impl Fn(TPayload, T::Signature) -> LocalCall,
-	) -> Self::Result
-	where
-		F: Fn(&Account<T>) -> TPayload,
-		TPayload: SignedPayload<T>,
-	{ unreachable!() 
-
-
-
-
-
-
-}
-}
 
 /// Details of an account for which a private key is contained in the keystore.
 #[derive(Debug, PartialEq)]

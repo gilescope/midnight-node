@@ -26,18 +26,6 @@ impl<L, R> IterEither<L, R> {
 }
 }
 
-impl<L, R, A> Extend<A> for Either<L, R>
-where
-    L: Extend<A>,
-    R: Extend<A>,
-{
-    fn extend<T>(&mut self, iter: T)
-    where
-        T: IntoIterator<Item = A>,
-    { unreachable!() 
-
-}
-}
 
 /// `Either<L, R>` is an iterator if both `L` and `R` are iterators.
 impl<L, R> Iterator for Either<L, R>

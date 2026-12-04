@@ -69,17 +69,6 @@ impl std::fmt::Display for FromEnvError {
 
 }
 }
-impl std::error::Error for FromEnvError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 #[allow(dead_code)]
 #[derive(Debug)]

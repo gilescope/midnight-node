@@ -120,29 +120,7 @@ where
 }
 }
 
-impl<C> FromUintUnchecked for ScalarValue<C>
-where
-    C: Curve,
-{
-    type Uint = C::Uint;
 
-    fn from_uint_unchecked(uint: C::Uint) -> Self { unreachable!() 
-
-}
-}
-
-impl<C> Generate for ScalarValue<C>
-where
-    C: Curve,
-{
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(
-        rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> { unreachable!() 
-
-
-
-}
-}
 
 #[cfg(feature = "arithmetic")]
 impl<C> ScalarValue<C>
@@ -203,16 +181,6 @@ where
 }
 }
 
-impl<C> CtSelect for ScalarValue<C>
-where
-    C: Curve,
-{
-    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self { unreachable!() 
-
-
-
-}
-}
 
 impl<C> CtEq for ScalarValue<C>
 where
@@ -223,14 +191,6 @@ where
 }
 }
 
-impl<C> CtGt for ScalarValue<C>
-where
-    C: Curve,
-{
-    fn ct_gt(&self, other: &Self) -> ctutils::Choice { unreachable!() 
-
-}
-}
 
 impl<C> CtLt for ScalarValue<C>
 where
@@ -314,29 +274,7 @@ where
 }
 }
 
-impl<C> Sub<ScalarValue<C>> for ScalarValue<C>
-where
-    C: Curve,
-{
-    type Output = Self;
 
-    fn sub(self, other: Self) -> Self { unreachable!() 
-
-}
-}
-
-impl<C> Sub<&ScalarValue<C>> for ScalarValue<C>
-where
-    C: Curve,
-{
-    type Output = Self;
-
-    fn sub(self, other: &Self) -> Self { unreachable!() 
-
-
-
-}
-}
 
 impl<C> SubAssign<ScalarValue<C>> for ScalarValue<C>
 where
@@ -380,24 +318,7 @@ where
 }
 }
 
-impl<C> ShrAssign<usize> for ScalarValue<C>
-where
-    C: Curve,
-{
-    fn shr_assign(&mut self, rhs: usize) { unreachable!() 
 
-}
-}
-
-impl<C> IsHigh for ScalarValue<C>
-where
-    C: Curve,
-{
-    fn is_high(&self) -> Choice { unreachable!() 
-
-
-}
-}
 
 impl<C> fmt::Display for ScalarValue<C>
 where

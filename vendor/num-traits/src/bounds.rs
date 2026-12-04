@@ -19,11 +19,6 @@ pub trait LowerBounded {
 }
 
 // FIXME: With a major version bump, this should be a supertrait instead
-impl<T: Bounded> LowerBounded for T {
-    fn min_value() -> T { unreachable!() 
-
-}
-}
 
 /// Numbers which have upper bounds
 pub trait UpperBounded {
@@ -32,11 +27,6 @@ pub trait UpperBounded {
 }
 
 // FIXME: With a major version bump, this should be a supertrait instead
-impl<T: Bounded> UpperBounded for T {
-    fn max_value() -> T { unreachable!() 
-
-}
-}
 
 macro_rules! bounded_impl {
     ($t:ty, $min:expr, $max:expr) => {
@@ -68,14 +58,6 @@ bounded_impl!(i32, i32::MIN, i32::MAX);
 bounded_impl!(i64, i64::MIN, i64::MAX);
 bounded_impl!(i128, i128::MIN, i128::MAX);
 
-impl<T: Bounded> Bounded for Wrapping<T> {
-    fn min_value() -> Self { unreachable!() 
-
-}
-    fn max_value() -> Self { unreachable!() 
-
-}
-}
 
 bounded_impl!(f32, f32::MIN, f32::MAX);
 

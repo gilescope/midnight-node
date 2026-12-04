@@ -88,32 +88,6 @@ where
     }
 }
 
-impl<F, C, I, H, E> HashToCurveInstructions<F, C, I, E> for HashToCurveGadget<F, C, I, H, E>
-where
-    F: PrimeField,
-    C: CircuitCurve + MapToCurveCPU<C>,
-    I: InnerValue,
-    H: SpongeInstructions<F, I, E::Coordinate>,
-    E: EccInstructions<F, C> + MapToCurveInstructions<F, C>,
-{
-    fn hash_to_curve(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        inputs: &[I],
-    ) -> Result<E::Point, Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn ecc_chip(&self) -> &E { unreachable!() 
-
-}
-}
 
 #[cfg(any(test, feature = "testing"))]
 impl<F, C, I, H, E> FromScratch<F> for HashToCurveGadget<F, C, I, H, E>

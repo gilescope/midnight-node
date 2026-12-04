@@ -286,11 +286,6 @@ pub trait LabelCmp {
 /// For case sensitive comparisons
 pub(super) struct CaseSensitive;
 
-impl LabelCmp for CaseSensitive {
-    fn cmp_u8(l: u8, r: u8) -> Ordering { unreachable!() 
-
-}
-}
 
 /// For case insensitive comparisons
 pub(super) struct CaseInsensitive;
@@ -307,11 +302,6 @@ pub trait IntoLabel: Sized {
     fn into_label(self) -> ProtoResult<Label>;
 }
 
-impl IntoLabel for &Label {
-    fn into_label(self) -> ProtoResult<Label> { unreachable!() 
-
-}
-}
 
 impl IntoLabel for Label {
     fn into_label(self) -> ProtoResult<Label> {
@@ -319,17 +309,7 @@ impl IntoLabel for Label {
     }
 }
 
-impl IntoLabel for &str {
-    fn into_label(self) -> ProtoResult<Label> { unreachable!() 
 
-}
-}
-
-impl IntoLabel for String {
-    fn into_label(self) -> ProtoResult<Label> { unreachable!() 
-
-}
-}
 
 impl IntoLabel for &[u8] {
     fn into_label(self) -> ProtoResult<Label> {

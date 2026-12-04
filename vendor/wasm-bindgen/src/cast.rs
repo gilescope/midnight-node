@@ -159,14 +159,3 @@ where
     fn unchecked_from_js_ref(val: &JsValue) -> &Self;
 }
 
-impl<T: JsCast> TryFromJsValue for T {
-    #[inline]
-    fn try_from_js_value(val: JsValue) -> Result<Self, JsValue> { unreachable!() 
-
-}
-
-    #[inline]
-    fn try_from_js_value_ref(val: &JsValue) -> Option<Self> { unreachable!() 
-
-}
-}

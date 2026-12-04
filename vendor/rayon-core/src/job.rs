@@ -183,15 +183,6 @@ where
 
 }
 
-impl<BODY> Job for ArcJob<BODY>
-where
-    BODY: Fn() + Send + Sync,
-{
-    unsafe fn execute(this: *const ()) { unreachable!() 
-
-
-}
-}
 
 impl<T> JobResult<T> {
     fn call(func: impl FnOnce(bool) -> T) -> Self {
@@ -235,16 +226,3 @@ impl JobFifo {
 }
 }
 
-impl Job for JobFifo {
-    unsafe fn execute(this: *const ()) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}

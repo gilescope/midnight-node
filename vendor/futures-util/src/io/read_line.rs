@@ -53,16 +53,6 @@ pub(super) fn read_line_internal<R: AsyncBufRead + ?Sized>(
 
 }
 
-impl<R: AsyncBufRead + ?Sized + Unpin> Future for ReadLine<'_, R> {
-    type Output = io::Result<usize>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-}
-}
 
 impl<R: ?Sized> Drop for ReadLine<'_, R> {
     fn drop(&mut self) { unreachable!() 

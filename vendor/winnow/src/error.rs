@@ -180,15 +180,6 @@ impl<I: Stream, E: ParserError<I>> ParserError<I> for ErrMode<E> {
     }
 }
 
-impl<E> ModalError for ErrMode<E> {
-    fn cut(self) -> Self { unreachable!() 
-
-}
-
-    fn backtrack(self) -> Self { unreachable!() 
-
-}
-}
 
 impl<E1, E2> ErrorConvert<ErrMode<E2>> for ErrMode<E1>
 where
@@ -458,15 +449,6 @@ impl<I: Clone + Stream> FromRecoverableError<I, Self> for InputError<I> {
 }
 }
 
-impl<I: Clone, E> FromExternalError<I, E> for InputError<I> {
-    /// Create a new error from an input position and an external error
-    #[inline]
-    fn from_external_error(input: &I, _e: E) -> Self { unreachable!() 
-
-
-
-}
-}
 
 /// The Display implementation allows the `std::error::Error` implementation
 impl<I: Clone + fmt::Display> fmt::Display for InputError<I> {
@@ -657,18 +639,6 @@ impl<I: Stream, C> ParserError<I> for ContextError<C> {
     }
 }
 
-impl<C, I: Stream> AddContext<I, C> for ContextError<C> {
-    #[inline]
-    fn add_context(
-        mut self,
-        _input: &I,
-        _token_start: &<I as Stream>::Checkpoint,
-        context: C,
-    ) -> Self { unreachable!() 
-
-
-}
-}
 
 #[cfg(feature = "unstable-recover")]
 #[cfg(feature = "std")]
@@ -783,12 +753,6 @@ impl core::fmt::Display for ContextError<StrContext> {
 }
 }
 
-impl<C> ErrorConvert<ContextError<C>> for ContextError<C> {
-    #[inline]
-    fn convert(self) -> ContextError<C> { unreachable!() 
-
-}
-}
 
 /// Additional parse context for [`ContextError`] added via [`Parser::context`]
 #[derive(Clone, Debug, PartialEq, Eq)]

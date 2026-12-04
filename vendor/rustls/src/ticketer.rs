@@ -92,52 +92,6 @@ impl TicketSwitcher {
 
 }
 
-impl ProducesTickets for TicketSwitcher {
-    fn lifetime(&self) -> u32 { unreachable!() 
-
-}
-
-    fn enabled(&self) -> bool { unreachable!() 
-
-}
-
-    fn encrypt(&self, message: &[u8]) -> Option<Vec<u8>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn decrypt(&self, ciphertext: &[u8]) -> Option<Vec<u8>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(not(feature = "std"))]
 impl core::fmt::Debug for TicketSwitcher {

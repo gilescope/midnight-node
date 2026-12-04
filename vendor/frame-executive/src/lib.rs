@@ -238,51 +238,6 @@ pub struct Executive<
 	)>,
 );
 
-/// TODO: The `OnRuntimeUpgrade` generic parameter in `Executive` is deprecated and will be
-/// removed in a future version. Once removed, this `#[allow(deprecated)]` attribute
-/// can be safely deleted.
-#[allow(deprecated)]
-impl<
-		System: frame_system::Config + IsInherent<Block::Extrinsic>,
-		Block: traits::Block<
-			Header = frame_system::pallet_prelude::HeaderFor<System>,
-			Hash = System::Hash,
-		>,
-		Context: Default,
-		UnsignedValidator,
-		AllPalletsWithSystem: OnRuntimeUpgrade
-			+ BeforeAllRuntimeMigrations
-			+ OnInitializeWithWeightRegistration<System>
-			+ OnIdle<BlockNumberFor<System>>
-			+ OnFinalize<BlockNumberFor<System>>
-			+ OffchainWorker<BlockNumberFor<System>>
-			+ OnPoll<BlockNumberFor<System>>,
-		COnRuntimeUpgrade: OnRuntimeUpgrade,
-	> ExecuteBlock<Block>
-	for Executive<System, Block, Context, UnsignedValidator, AllPalletsWithSystem, COnRuntimeUpgrade>
-where
-	Block::Extrinsic: Checkable<Context> + Codec,
-	CheckedOf<Block::Extrinsic, Context>: Applyable + GetDispatchInfo,
-	CallOf<Block::Extrinsic, Context>:
-		Dispatchable<Info = DispatchInfo, PostInfo = PostDispatchInfo>,
-	OriginOf<Block::Extrinsic, Context>: From<Option<System::AccountId>>,
-	UnsignedValidator: ValidateUnsigned<Call = CallOf<Block::Extrinsic, Context>>,
-{
-	fn verify_and_remove_seal(_: &mut <Block as traits::Block>::LazyBlock) { unreachable!() 
-
-}
-
-	fn execute_verified_block(block: Block::LazyBlock) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// TODO: The `OnRuntimeUpgrade` generic parameter in `Executive` is deprecated and will be
 /// removed in a future version. Once removed, this `#[allow(deprecated)]` attribute

@@ -74,14 +74,6 @@ pub trait AsyncVerifier<S> {
     async fn verify_async(&self, msg: &[u8], signature: &S) -> Result<(), Error>;
 }
 
-impl<S, T> AsyncVerifier<S> for T
-where
-    T: Verifier<S>,
-{
-    async fn verify_async(&self, msg: &[u8], signature: &S) -> Result<(), Error> { unreachable!() 
-
-}
-}
 
 /// Asynchronous equivalent of [`MultipartVerifier`] where the message is
 /// provided in non-contiguous byte slices.
@@ -93,14 +85,6 @@ pub trait AsyncMultipartVerifier<S> {
     async fn multipart_verify_async(&self, msg: &[&[u8]], signature: &S) -> Result<(), Error>;
 }
 
-impl<S, T> AsyncMultipartVerifier<S> for T
-where
-    T: MultipartVerifier<S>,
-{
-    async fn multipart_verify_async(&self, msg: &[&[u8]], signature: &S) -> Result<(), Error> { unreachable!() 
-
-}
-}
 
 /// Asynchronously verify the provided signature for the given prehashed
 /// message `Digest` is authentic.

@@ -758,17 +758,6 @@ pub trait InvMod<Rhs = Self>: Sized {
     fn inv_mod(&self, p: &Rhs) -> CtOption<Self::Output>;
 }
 
-#[allow(deprecated)]
-impl<T, Rhs> InvMod<Rhs> for T
-where
-    T: InvertMod<Rhs>,
-{
-    type Output = <T as InvertMod<Rhs>>::Output;
-
-    fn inv_mod(&self, p: &Rhs) -> CtOption<Self::Output> { unreachable!() 
-
-}
-}
 
 /// Compute `1 / self mod p`.
 pub trait InvertMod<Mod = NonZero<Self>>: Sized {
@@ -964,16 +953,6 @@ where
     fn multi_exponentiate(bases_and_exponents: &BasesAndExponents) -> Self;
 }
 
-impl<T, Exponent, BasesAndExponents> MultiExponentiate<Exponent, BasesAndExponents> for T
-where
-    T: MultiExponentiateBoundedExp<Exponent, BasesAndExponents>,
-    Exponent: Bounded,
-    BasesAndExponents: AsRef<[(Self, Exponent)]> + ?Sized,
-{
-    fn multi_exponentiate(bases_and_exponents: &BasesAndExponents) -> Self { unreachable!() 
-
-}
-}
 
 /// Performs modular multi-exponentiation using Montgomery's ladder.
 /// `exponent_bits` represents the number of bits to take into account for the exponent.
@@ -1038,17 +1017,6 @@ pub trait WideningMul<Rhs = Self>: Sized {
     fn widening_mul(&self, rhs: Rhs) -> Self::Output;
 }
 
-#[allow(deprecated)]
-impl<T, Rhs> WideningMul<Rhs> for T
-where
-    T: ConcatenatingMul<Rhs>,
-{
-    type Output = <T as ConcatenatingMul<Rhs>>::Output;
-
-    fn widening_mul(&self, rhs: Rhs) -> Self::Output { unreachable!() 
-
-}
-}
 
 /// Left shifts, variable time in `shift`.
 pub trait ShlVartime: Sized {

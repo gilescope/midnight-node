@@ -46,18 +46,6 @@ pub trait ValidateMinLength {
     fn validate_min_length(&self, min_length: usize) -> Result<(), MinLengthError>;
 }
 
-impl<T> ValidateMinLength for T
-where
-    T: Length + ?Sized,
-{
-    fn validate_min_length(&self, min_length: usize) -> Result<(), MinLengthError> { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

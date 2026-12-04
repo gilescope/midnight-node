@@ -24,11 +24,6 @@ impl IntoSpans<[Span; 2]> for Span {
     }
 }
 
-impl IntoSpans<[Span; 3]> for Span {
-    fn into_spans(self) -> [Span; 3] { unreachable!() 
-
-}
-}
 
 impl IntoSpans<[Span; 1]> for [Span; 1] {
     fn into_spans(self) -> [Span; 1] { unreachable!() 

@@ -129,15 +129,6 @@ pub trait RetryableError {
     fn attempted(&self) -> bool;
 }
 
-impl RetryableError for ProtoError {
-    fn should_retry(&self) -> bool { unreachable!() 
-
-}
-
-    fn attempted(&self) -> bool { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod test {

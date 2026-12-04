@@ -298,14 +298,6 @@ impl fmt::Display for HandlerQueryErr {
 }
 }
 
-impl error::Error for HandlerQueryErr {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
-
-
-
-
-}
-}
 
 /// Event to send to the handler.
 #[derive(Debug)]

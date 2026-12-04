@@ -18,41 +18,6 @@ pin_project! {
 
 // ==== impl WithTokioIo =====
 
-/// [`WithTokioIo<I>`] is [`AsyncRead`] if `I` is [`Read`].
-///
-/// [`AsyncRead`]: tokio::io::AsyncRead
-/// [`Read`]: hyper::rt::Read
-impl<I> tokio::io::AsyncRead for WithTokioIo<I>
-where
-    I: hyper::rt::Read,
-{
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        tbuf: &mut tokio::io::ReadBuf<'_>,
-    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// [`WithTokioIo<I>`] is [`AsyncWrite`] if `I` is [`Write`].
 ///
@@ -156,19 +121,3 @@ impl<I> WithTokioIo<I> {
 }
 }
 
-/// [`WithTokioIo<I>`] exposes its inner `I`'s [`Read`] implementation.
-///
-/// [`Read`]: hyper::rt::Read
-impl<I> hyper::rt::Read for WithTokioIo<I>
-where
-    I: hyper::rt::Read,
-{
-    #[inline]
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: hyper::rt::ReadBufCursor<'_>,
-    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
-
-}
-}

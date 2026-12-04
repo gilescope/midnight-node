@@ -147,13 +147,6 @@ impl<St: Stream + Unpin> FromIterator<St> for SelectAll<St> {
 }
 }
 
-impl<St: Stream + Unpin> Extend<St> for SelectAll<St> {
-    fn extend<T: IntoIterator<Item = St>>(&mut self, iter: T) { unreachable!() 
-
-
-
-}
-}
 
 impl<St: Stream + Unpin> IntoIterator for SelectAll<St> {
     type Item = St;

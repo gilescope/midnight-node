@@ -20,17 +20,7 @@ impl Limb {
     }
 }
 
-impl CtAssign for Limb {
-    fn ct_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
 
-}
-}
-
-impl CtAssignSlice for Limb {
-    fn ct_assign_slice(dst: &mut [Self], src: &[Self], choice: Choice) { unreachable!() 
-
-}
-}
 
 impl CtEq for Limb {
     #[inline]
@@ -50,12 +40,6 @@ impl CtEqSlice for Limb {
     }
 }
 
-impl CtGt for Limb {
-    #[inline]
-    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
-
-}
-}
 
 impl CtLt for Limb {
     #[inline]
@@ -64,12 +48,6 @@ impl CtLt for Limb {
 }
 }
 
-impl CtSelect for Limb {
-    #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "subtle")]
 impl subtle::ConditionallySelectable for Limb {

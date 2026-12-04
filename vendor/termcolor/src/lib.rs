@@ -1930,16 +1930,6 @@ enum ParseColorErrorKind {
 impl ParseColorError {
 }
 
-impl error::Error for ParseColorError {
-    fn description(&self) -> &str { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 impl fmt::Display for ParseColorError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 

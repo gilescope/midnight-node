@@ -58,11 +58,6 @@ impl AsName for [u8] {
 }
 }
 
-impl AsName for str {
-    fn name(&self) -> &Name { unreachable!() 
-
-}
-}
 
 impl Name {
     /// Returns the [`Mib`] of `self`.

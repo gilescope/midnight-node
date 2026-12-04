@@ -97,13 +97,6 @@ impl<'de> serde_core::Deserializer<'de> for TableDeserializer<'de> {
     }
 }
 
-impl<'de> IntoDeserializer<'de, Error> for TableDeserializer<'de> {
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
 
 pub(crate) struct TableMapAccess<'i> {
     iter: IntoIter<Spanned<DeString<'i>>, Spanned<DeValue<'i>>>,
@@ -176,41 +169,3 @@ impl<'de> serde_core::de::MapAccess<'de> for TableMapAccess<'de> {
     }
 }
 
-impl<'de> serde_core::de::EnumAccess<'de> for TableMapAccess<'de> {
-    type Error = Error;
-    type Variant = super::TableEnumDeserializer<'de>;
-
-    fn variant_seed<V>(mut self, seed: V) -> Result<(V::Value, Self::Variant), Self::Error>
-    where
-        V: serde_core::de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

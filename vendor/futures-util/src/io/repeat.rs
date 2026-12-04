@@ -32,32 +32,6 @@ pub fn repeat(byte: u8) -> Repeat { unreachable!()
 
 }
 
-impl AsyncRead for Repeat {
-    #[inline]
-    fn poll_read(
-        self: Pin<&mut Self>,
-        _: &mut Context<'_>,
-        buf: &mut [u8],
-    ) -> Poll<io::Result<usize>> { unreachable!() 
-
-
-
-
-}
-
-    #[inline]
-    fn poll_read_vectored(
-        mut self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        bufs: &mut [IoSliceMut<'_>],
-    ) -> Poll<io::Result<usize>> { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl fmt::Debug for Repeat {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 

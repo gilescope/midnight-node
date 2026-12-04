@@ -79,23 +79,6 @@ impl<'a, T> Choose<'a, T> {
 
 }
 
-impl<'a, T> Distribution<&'a T> for Choose<'a, T> {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> &'a T { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Error: empty slice
 ///

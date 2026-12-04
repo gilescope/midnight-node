@@ -244,17 +244,6 @@ where
 {
 }
 
-impl<F, C, B> Hash for AssignedForeignEdwardsPoint<F, C, B>
-where
-    F: CircuitField,
-    C: EdwardsCurve,
-    B: FieldEmulationParams<F, C::Base>,
-{
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-}
-}
 
 impl<F, C, B> Instantiable<F> for AssignedForeignEdwardsPoint<F, C, B>
 where
@@ -358,113 +347,8 @@ where
 
 }
 
-impl<F, C, B, S, N> AssignmentInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
-    for ForeignEdwardsEccChip<F, C, B, S, N>
-where
-    F: CircuitField,
-    C: EdwardsCurve,
-    B: FieldEmulationParams<F, C::Base>,
-    S: ScalarFieldInstructions<F>,
-    S::Scalar: InnerValue<Element = C::ScalarField>,
-    N: NativeInstructions<F>,
-{
-    fn assign(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        p_value: Value<C::CryptographicGroup>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-
-    fn assign_fixed(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        constant: C::CryptographicGroup,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<F, C, B, S, N> PublicInputInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
-    for ForeignEdwardsEccChip<F, C, B, S, N>
-where
-    F: CircuitField,
-    C: EdwardsCurve,
-    B: FieldEmulationParams<F, C::Base>,
-    S: ScalarFieldInstructions<F>,
-    S::Scalar: InnerValue<Element = C::ScalarField>,
-    N: NativeInstructions<F> + PublicInputInstructions<F, AssignedBit<F>>,
-{
-    fn as_public_input(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        p: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
-
-
-
-
-
-}
-
-    fn constrain_as_public_input(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        assigned: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-}
-}
-
-/// Inherit assignment instructions for [AssignedField], from the
-/// `scalar_field_chip`.
-impl<F, C, B, S, SP, N> AssignmentInstructions<F, AssignedField<F, C::ScalarField, SP>>
-    for ForeignEdwardsEccChip<F, C, B, S, N>
-where
-    F: CircuitField,
-    C: EdwardsCurve,
-    B: FieldEmulationParams<F, C::Base>,
-    S: ScalarFieldInstructions<F, Scalar = AssignedField<F, C::ScalarField, SP>>,
-    SP: FieldEmulationParams<F, C::ScalarField>,
-    N: NativeInstructions<F>,
-{
-    fn assign(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        value: Value<<S::Scalar as InnerValue>::Element>,
-    ) -> Result<S::Scalar, Error> { unreachable!() 
-
-}
-
-    fn assign_fixed(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        constant: <S::Scalar as InnerValue>::Element,
-    ) -> Result<S::Scalar, Error> { unreachable!() 
-
-}
-}
 
 impl<F, C, B, S, N> AssertionInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
     for ForeignEdwardsEccChip<F, C, B, S, N>
@@ -591,31 +475,6 @@ where
 }
 }
 
-impl<F, C, B, S, N> ControlFlowInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
-    for ForeignEdwardsEccChip<F, C, B, S, N>
-where
-    F: CircuitField,
-    C: EdwardsCurve,
-    B: FieldEmulationParams<F, C::Base>,
-    S: ScalarFieldInstructions<F>,
-    S::Scalar: InnerValue<Element = C::ScalarField>,
-    N: NativeInstructions<F>,
-{
-    /// Returns `p` if `cond = 1` and `q` otherwise. In essence, this enforces
-    /// `cond * p + (1 - cond) * q = 0` over the emulated twisted Edwards curve.
-    fn select(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        cond: &AssignedBit<F>,
-        p: &AssignedForeignEdwardsPoint<F, C, B>,
-        q: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
-
-
-
-
-}
-}
 
 impl<F, C, B, S, N> EccInstructions<F, C> for ForeignEdwardsEccChip<F, C, B, S, N>
 where

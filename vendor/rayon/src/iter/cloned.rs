@@ -141,79 +141,9 @@ impl<C> ClonedConsumer<C> {
 }
 }
 
-impl<'a, T, C> Consumer<&'a T> for ClonedConsumer<C>
-where
-    C: Consumer<T>,
-    T: 'a + Clone,
-{
-    type Folder = ClonedFolder<C::Folder>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'a, T, C> UnindexedConsumer<&'a T> for ClonedConsumer<C>
-where
-    C: UnindexedConsumer<T>,
-    T: 'a + Clone,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct ClonedFolder<F> {
     base: F,
 }
 
-impl<'a, T, F> Folder<&'a T> for ClonedFolder<F>
-where
-    F: Folder<T>,
-    T: 'a + Clone,
-{
-    type Result = F::Result;
-
-    fn consume(self, item: &'a T) -> Self { unreachable!() 
-
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = &'a T>,
-    { unreachable!() 
-
-
-}
-
-    fn complete(self) -> F::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

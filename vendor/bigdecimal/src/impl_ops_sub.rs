@@ -44,14 +44,6 @@ impl Sub<BigDecimal> for &'_ BigDecimal {
 }
 }
 
-impl Sub<BigDecimal> for BigDecimalRef<'_> {
-    type Output = BigDecimal;
-
-    #[inline]
-    fn sub(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
-
-}
-}
 
 impl<'a, T: Into<BigDecimalRef<'a>>> Sub<T> for BigDecimal {
     type Output = BigDecimal;
@@ -82,19 +74,6 @@ impl<'a, T: Into<BigDecimalRef<'a>>> Sub<T> for &'_ BigDecimal {
 }
 }
 
-impl<'a, T: Into<BigDecimalRef<'a>>> Sub<T> for BigDecimalRef<'_> {
-    type Output = BigDecimal;
-
-    fn sub(self, rhs: T) -> BigDecimal { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 impl Sub<BigInt> for BigDecimal {
     type Output = BigDecimal;
@@ -115,14 +94,6 @@ impl Sub<BigInt> for &'_ BigDecimal {
 }
 }
 
-impl Sub<BigInt> for BigDecimalRef<'_> {
-    type Output = BigDecimal;
-
-    #[inline]
-    fn sub(self, rhs: BigInt) -> BigDecimal { unreachable!() 
-
-}
-}
 
 impl Sub<BigDecimal> for BigInt {
     type Output = BigDecimal;

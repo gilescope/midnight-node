@@ -331,11 +331,6 @@ pub trait Fill: Sized {
     fn fill_slice<R: Rng + ?Sized>(this: &mut [Self], rng: &mut R);
 }
 
-impl Fill for u8 {
-    fn fill_slice<R: Rng + ?Sized>(this: &mut [Self], rng: &mut R) { unreachable!() 
-
-}
-}
 
 /// Call target for unsafe macros
 const unsafe fn __unsafe() {}

@@ -213,18 +213,6 @@ where
 {
 }
 
-impl<F, C, B> Hash for AssignedForeignPoint<F, C, B>
-where
-    F: CircuitField,
-    C: WeierstrassCurve,
-    B: FieldEmulationParams<F, C::Base>,
-{
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-}
-}
 
 impl<F, C, B> Instantiable<F> for AssignedForeignPoint<F, C, B>
 where
@@ -660,31 +648,6 @@ where
 }
 }
 
-impl<F, C, B, S, N> ControlFlowInstructions<F, AssignedForeignPoint<F, C, B>>
-    for ForeignWeierstrassEccChip<F, C, B, S, N>
-where
-    F: CircuitField,
-    C: WeierstrassCurve,
-    B: FieldEmulationParams<F, C::Base>,
-    S: ScalarFieldInstructions<F>,
-    S::Scalar: InnerValue<Element = C::ScalarField>,
-    N: NativeInstructions<F>,
-{
-    /// Returns `p` if `cond = 1` and `q` otherwise.
-    fn select(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        cond: &AssignedBit<F>,
-        p: &AssignedForeignPoint<F, C, B>,
-        q: &AssignedForeignPoint<F, C, B>,
-    ) -> Result<AssignedForeignPoint<F, C, B>, Error> { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<F, C, B, S, N> EccInstructions<F, C> for ForeignWeierstrassEccChip<F, C, B, S, N>
 where

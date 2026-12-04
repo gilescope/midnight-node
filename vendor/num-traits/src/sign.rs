@@ -74,35 +74,6 @@ macro_rules! signed_impl {
 
 signed_impl!(isize i8 i16 i32 i64 i128);
 
-impl<T: Signed> Signed for Wrapping<T>
-where
-    Wrapping<T>: Num + Neg<Output = Wrapping<T>>,
-{
-    #[inline]
-    fn abs(&self) -> Self { unreachable!() 
-
-}
-
-    #[inline]
-    fn abs_sub(&self, other: &Self) -> Self { unreachable!() 
-
-}
-
-    #[inline]
-    fn signum(&self) -> Self { unreachable!() 
-
-}
-
-    #[inline]
-    fn is_positive(&self) -> bool { unreachable!() 
-
-}
-
-    #[inline]
-    fn is_negative(&self) -> bool { unreachable!() 
-
-}
-}
 
 macro_rules! signed_float_impl {
     ($t:ty) => {

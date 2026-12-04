@@ -17,21 +17,6 @@ pub trait Flatten<T, M: ArraySize> {
     fn flatten(self) -> Array<T, Self::OutputSize>;
 }
 
-impl<T, N, M> Flatten<T, Prod<M, N>> for Array<Array<T, M>, N>
-where
-    N: ArraySize,
-    M: ArraySize + Mul<N>,
-    Prod<M, N>: ArraySize,
-{
-    type OutputSize = Prod<M, N>;
-
-    // SAFETY: this is the reverse transmute between [T; K*N] and [[T; K], M], which is guaranteed
-    // to be safe by the Rust memory layout of these types.
-    fn flatten(self) -> Array<T, Self::OutputSize> { unreachable!() 
-
-
-}
-}
 
 /// Defines a sequence that can be split into a sequence of smaller sequences of uniform size.
 pub trait Unflatten<M>
@@ -45,48 +30,7 @@ where
     fn unflatten(self) -> Array<Self::Part, M>;
 }
 
-impl<T, N, M> Unflatten<M> for Array<T, N>
-where
-    N: ArraySize + Div<M> + Rem<M, Output = U0>,
-    M: ArraySize,
-    Quot<N, M>: ArraySize,
-{
-    type Part = Array<T, Quot<N, M>>;
 
-    // SAFETY: this is doing the same thing as what is done in `Array::split`.
-    // Basically, this is doing transmute between [T; K*N] and [[T; K], M], which is guaranteed to
-    // be safe by the Rust memory layout of these types.
-    fn unflatten(self) -> Array<Self::Part, M> { unreachable!() 
-
-
-
-
-
-
-}
-}
-
-impl<'a, T, N, M> Unflatten<M> for &'a Array<T, N>
-where
-    N: ArraySize + Div<M> + Rem<M, Output = U0>,
-    M: ArraySize,
-    Quot<N, M>: ArraySize,
-{
-    type Part = &'a Array<T, Quot<N, M>>;
-
-    // SAFETY: this is doing the same thing as what is done in `Array::split`.
-    // Basically, this is doing transmute between [T; K*N] and [[T; K], M], which is guaranteed to
-    // be safe by the Rust memory layout of these types.
-    fn unflatten(self) -> Array<Self::Part, M> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod test {

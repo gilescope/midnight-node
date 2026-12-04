@@ -111,14 +111,6 @@ impl EncodeValue for BitStringRef<'_> {
 }
 }
 
-impl ValueOrd for BitStringRef<'_> {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
-
-
-
-
-}
-}
 
 impl<'a> From<&BitStringRef<'a>> for BitStringRef<'a> {
     fn from(value: &BitStringRef<'a>) -> BitStringRef<'a> { unreachable!() 

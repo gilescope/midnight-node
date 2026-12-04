@@ -129,28 +129,6 @@ impl<'a, R: Read + ?Sized> Read for Take<'a, R> {
 }
 
 // Impl copied from Rust stdlib.
-impl<'a, R: BufRead + ?Sized> BufRead for Take<'a, R> {
-    #[inline]
-    fn fill_buf(&mut self) -> Result<&[u8]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    fn consume(&mut self, amount: usize) { unreachable!() 
-
-
-
-}
-}
 
 impl Read for &[u8] {
     #[inline]
@@ -213,19 +191,6 @@ impl<T: AsRef<[u8]>> Read for Cursor<T> {
 }
 }
 
-impl<T: AsRef<[u8]>> BufRead for Cursor<T> {
-    #[inline]
-    fn fill_buf(&mut self) -> Result<&[u8]> { unreachable!() 
-
-
-}
-
-    #[inline]
-    fn consume(&mut self, amount: usize) { unreachable!() 
-
-
-}
-}
 
 /// A generic trait describing an output stream. See [`std::io::Write`] for more info.
 pub trait Write {

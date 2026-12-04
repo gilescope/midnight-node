@@ -374,14 +374,6 @@ impl<K: Hash + Eq + Ord, V: Ord, S: BuildHasher> Ord for LinkedHashMap<K, V, S> 
 }
 }
 
-impl<K: Hash + Eq, V: Hash, S: BuildHasher> Hash for LinkedHashMap<K, V, S> {
-    #[inline]
-    fn hash<H: Hasher>(&self, h: &mut H) { unreachable!() 
-
-
-
-}
-}
 
 impl<K, V, S> Drop for LinkedHashMap<K, V, S> {
     #[inline]
@@ -434,28 +426,7 @@ impl<K: Hash + Eq + Clone, V: Clone, S: BuildHasher + Clone> Clone for LinkedHas
 }
 }
 
-impl<K: Hash + Eq, V, S: BuildHasher> Extend<(K, V)> for LinkedHashMap<K, V, S> {
-    #[inline]
-    fn extend<I: IntoIterator<Item = (K, V)>>(&mut self, iter: I) { unreachable!() 
 
-
-
-}
-}
-
-impl<'a, K, V, S> Extend<(&'a K, &'a V)> for LinkedHashMap<K, V, S>
-where
-    K: 'a + Hash + Eq + Copy,
-    V: 'a + Copy,
-    S: BuildHasher,
-{
-    #[inline]
-    fn extend<I: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: I) { unreachable!() 
-
-
-
-}
-}
 
 pub enum Entry<'a, K, V, S> {
     Occupied(OccupiedEntry<'a, K, V, S>),

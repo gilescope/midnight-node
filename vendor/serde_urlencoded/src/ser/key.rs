@@ -42,36 +42,3 @@ where
 }
 }
 
-impl<End, Ok> Sink for KeySink<End>
-where
-    End: for<'key> FnOnce(Key<'key>) -> Result<Ok, Error>,
-{
-    type Ok = Ok;
-
-    fn serialize_static_str(self, value: &'static str) -> Result<Ok, Error> { unreachable!() 
-
-}
-
-    fn serialize_str(self, value: &str) -> Result<Ok, Error> { unreachable!() 
-
-}
-
-    fn serialize_string(self, value: String) -> Result<Ok, Error> { unreachable!() 
-
-}
-
-    fn serialize_none(self) -> Result<Ok, Error> { unreachable!() 
-
-}
-
-    fn serialize_some<T: ?Sized + Serialize>(
-        self,
-        _value: &T,
-    ) -> Result<Ok, Error> { unreachable!() 
-
-}
-
-    fn unsupported(self) -> Error { unreachable!() 
-
-}
-}

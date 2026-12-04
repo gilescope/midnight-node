@@ -112,18 +112,6 @@ impl<C> SharedClassifier<C> {
 }
 }
 
-impl<C> MakeClassifier for SharedClassifier<C>
-where
-    C: ClassifyResponse + Clone,
-{
-    type FailureClass = C::FailureClass;
-    type ClassifyEos = C::ClassifyEos;
-    type Classifier = C;
-
-    fn make_classifier<B>(&self, _req: &Request<B>) -> Self::Classifier { unreachable!() 
-
-}
-}
 
 /// Trait for classifying responses as either success or failure. Designed to support both unary
 /// requests (single request for a single response) as well as streaming responses.
@@ -283,22 +271,6 @@ pub struct NeverClassifyEos<T> {
     _never: Infallible,
 }
 
-impl<T> ClassifyEos for NeverClassifyEos<T> {
-    type FailureClass = T;
-
-    fn classify_eos(self, _trailers: Option<&HeaderMap>) -> Result<(), Self::FailureClass> { unreachable!() 
-
-
-}
-
-    fn classify_error<E>(self, _error: &E) -> Self::FailureClass
-    where
-        E: fmt::Display + 'static,
-    { unreachable!() 
-
-
-}
-}
 
 impl<T> fmt::Debug for NeverClassifyEos<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
@@ -323,28 +295,6 @@ impl ServerErrorsAsFailures {
 
 }
 
-impl ClassifyResponse for ServerErrorsAsFailures {
-    type FailureClass = ServerErrorsFailureClass;
-    type ClassifyEos = NeverClassifyEos<ServerErrorsFailureClass>;
-
-    fn classify_response<B>(
-        self,
-        res: &Response<B>,
-    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> { unreachable!() 
-
-
-
-
-
-}
-
-    fn classify_error<E>(self, error: &E) -> Self::FailureClass
-    where
-        E: fmt::Display + 'static,
-    { unreachable!() 
-
-}
-}
 
 /// The failure class for [`ServerErrorsAsFailures`].
 #[derive(Debug)]

@@ -93,197 +93,17 @@ where
 }
 }
 
-impl<T> Sub<Self> for Checked<T>
-where
-    T: CheckedSub + CtSelect + Default,
-{
-    type Output = Checked<T>;
 
-    #[inline]
-    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
 
 
 
 
 
-}
-}
 
-impl<T> Sub<&Self> for Checked<T>
-where
-    T: CheckedSub + CtSelect + Default,
-{
-    type Output = Checked<T>;
 
-    #[inline]
-    fn sub(self, rhs: &Self) -> Self::Output { unreachable!() 
 
 
 
-
-
-}
-}
-
-impl<T> Sub<Checked<T>> for &Checked<T>
-where
-    T: CheckedSub + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn sub(self, rhs: Checked<T>) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T> Sub<&Checked<T>> for &Checked<T>
-where
-    T: CheckedSub + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn sub(self, rhs: &Checked<T>) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T> Mul<Self> for Checked<T>
-where
-    T: CheckedMul + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn mul(self, rhs: Self) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T> Mul<&Self> for Checked<T>
-where
-    T: CheckedMul + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn mul(self, rhs: &Self) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T> Mul<Checked<T>> for &Checked<T>
-where
-    T: CheckedMul + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn mul(self, rhs: Checked<T>) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T> Mul<&Checked<T>> for &Checked<T>
-where
-    T: CheckedMul + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn mul(self, rhs: &Checked<T>) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T> Div<Self> for Checked<T>
-where
-    T: CheckedDiv + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn div(self, rhs: Self) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T> Div<&Self> for Checked<T>
-where
-    T: CheckedDiv + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn div(self, rhs: &Self) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T> Div<Checked<T>> for &Checked<T>
-where
-    T: CheckedDiv + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn div(self, rhs: Checked<T>) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T> Div<&Checked<T>> for &Checked<T>
-where
-    T: CheckedDiv + CtSelect + Default,
-{
-    type Output = Checked<T>;
-
-    #[inline]
-    fn div(self, rhs: &Checked<T>) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<T> CtEq for Checked<T>
 where
@@ -295,15 +115,6 @@ where
 }
 }
 
-impl<T> CtSelect for Checked<T>
-where
-    T: CtSelect,
-{
-    #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
-
-}
-}
 
 impl<T> Default for Checked<T>
 where

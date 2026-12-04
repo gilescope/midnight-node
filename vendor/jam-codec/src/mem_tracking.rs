@@ -82,12 +82,3 @@ pub trait DecodeWithMemLimit: DecodeWithMemTracking {
 	fn decode_with_mem_limit<I: Input>(input: &mut I, mem_limit: usize) -> Result<Self, Error>;
 }
 
-impl<T> DecodeWithMemLimit for T
-where
-	T: DecodeWithMemTracking,
-{
-	fn decode_with_mem_limit<I: Input>(input: &mut I, mem_limit: usize) -> Result<Self, Error> { unreachable!() 
-
-
-}
-}

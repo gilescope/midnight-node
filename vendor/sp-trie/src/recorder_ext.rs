@@ -40,8 +40,3 @@ where
 }
 }
 
-impl<L: TrieLayout> RecorderExt<L> for Recorder<L> {
-	fn into_set(mut self) -> BTreeSet<Vec<u8>> { unreachable!() 
-
-}
-}

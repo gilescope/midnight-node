@@ -38,13 +38,6 @@ pub(crate) use self::spanning::Spanning;
 #[derive(Clone, Copy, Default)]
 pub struct DeterministicState;
 
-impl std::hash::BuildHasher for DeterministicState {
-    type Hasher = std::collections::hash_map::DefaultHasher;
-
-    fn build_hasher(&self) -> Self::Hasher { unreachable!() 
-
-}
-}
 
 pub type HashMap<K, V> = std::collections::HashMap<K, V, DeterministicState>;
 pub type HashSet<K> = std::collections::HashSet<K, DeterministicState>;
@@ -254,17 +247,6 @@ pub(crate) mod polyfill {
         pub(crate) tokens: TokenStream,
     }
 
-    impl Parse for MetaList {
-        fn parse(input: ParseStream<'_>) -> syn::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
-    }
 
     impl ToTokens for MetaList {
         fn to_tokens(&self, tokens: &mut TokenStream) {
@@ -330,14 +312,6 @@ pub(crate) mod polyfill {
         }
     }
 
-    impl ToTokens for NestedMeta {
-        fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-
-
-
-}
-    }
 }
 
 #[derive(Clone, Debug, Default)]

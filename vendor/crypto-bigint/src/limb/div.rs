@@ -68,12 +68,6 @@ impl Limb {
     }
 }
 
-impl CheckedDiv for Limb {
-    #[inline]
-    fn checked_div(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
-
-}
-}
 
 impl DivRemLimb for Limb {
     #[inline]
@@ -87,216 +81,30 @@ impl DivRemLimb for Limb {
 }
 }
 
-impl Div<Limb> for Limb {
-    type Output = Limb;
 
-    #[inline]
-    fn div(self, rhs: Limb) -> Self { unreachable!() 
 
-}
-}
 
-impl Div<&Limb> for Limb {
-    type Output = Limb;
 
-    #[inline]
-    fn div(self, rhs: &Limb) -> Self { unreachable!() 
 
-}
-}
 
-impl Div<Limb> for &Limb {
-    type Output = Limb;
 
-    #[inline]
-    fn div(self, rhs: Limb) -> Limb { unreachable!() 
 
-}
-}
 
-impl Div<&Limb> for &Limb {
-    type Output = Limb;
 
-    #[inline]
-    fn div(self, rhs: &Limb) -> Limb { unreachable!() 
 
-}
-}
 
-impl Div<NonZero<Limb>> for Limb {
-    type Output = Limb;
 
-    #[inline]
-    fn div(self, rhs: NonZero<Limb>) -> Self { unreachable!() 
 
-}
-}
 
-impl Div<&NonZero<Limb>> for Limb {
-    type Output = Limb;
 
-    #[inline]
-    fn div(self, rhs: &NonZero<Limb>) -> Self { unreachable!() 
 
-}
-}
 
-impl Div<NonZero<Limb>> for &Limb {
-    type Output = Limb;
 
-    #[inline]
-    fn div(self, rhs: NonZero<Limb>) -> Limb { unreachable!() 
 
-}
-}
 
-impl Div<&NonZero<Limb>> for &Limb {
-    type Output = Limb;
 
-    #[inline]
-    fn div(self, rhs: &NonZero<Limb>) -> Limb { unreachable!() 
 
-}
-}
 
-impl RemLimb for Limb {
-    #[inline]
-    fn rem_limb(&self, rhs: NonZero<Limb>) -> Limb { unreachable!() 
-
-}
-
-    fn rem_limb_with_reciprocal(&self, rhs: &Reciprocal) -> Limb { unreachable!() 
-
-}
-}
-
-impl Rem<Limb> for Limb {
-    type Output = Limb;
-
-    #[inline]
-    fn rem(self, rhs: Limb) -> Self { unreachable!() 
-
-}
-}
-
-impl Rem<&Limb> for Limb {
-    type Output = Limb;
-
-    #[inline]
-    fn rem(self, rhs: &Limb) -> Self { unreachable!() 
-
-}
-}
-
-impl Rem<Limb> for &Limb {
-    type Output = Limb;
-
-    #[inline]
-    fn rem(self, rhs: Limb) -> Limb { unreachable!() 
-
-}
-}
-
-impl Rem<&Limb> for &Limb {
-    type Output = Limb;
-
-    #[inline]
-    fn rem(self, rhs: &Limb) -> Limb { unreachable!() 
-
-}
-}
-
-impl Rem<NonZero<Limb>> for Limb {
-    type Output = Limb;
-
-    #[inline]
-    fn rem(self, rhs: NonZero<Limb>) -> Self { unreachable!() 
-
-}
-}
-
-impl Rem<&NonZero<Limb>> for Limb {
-    type Output = Limb;
-
-    #[inline]
-    fn rem(self, rhs: &NonZero<Limb>) -> Self { unreachable!() 
-
-}
-}
-
-impl Rem<NonZero<Limb>> for &Limb {
-    type Output = Limb;
-
-    #[inline]
-    fn rem(self, rhs: NonZero<Limb>) -> Limb { unreachable!() 
-
-}
-}
-
-impl Rem<&NonZero<Limb>> for &Limb {
-    type Output = Limb;
-
-    #[inline]
-    fn rem(self, rhs: &NonZero<Limb>) -> Limb { unreachable!() 
-
-}
-}
-
-impl DivAssign<Limb> for Limb {
-    #[inline]
-    fn div_assign(&mut self, rhs: Limb) { unreachable!() 
-
-}
-}
-
-impl DivAssign<&Limb> for Limb {
-    #[inline]
-    fn div_assign(&mut self, rhs: &Limb) { unreachable!() 
-
-}
-}
-
-impl DivAssign<NonZero<Limb>> for Limb {
-    #[inline]
-    fn div_assign(&mut self, rhs: NonZero<Limb>) { unreachable!() 
-
-}
-}
-
-impl DivAssign<&NonZero<Limb>> for Limb {
-    #[inline]
-    fn div_assign(&mut self, rhs: &NonZero<Limb>) { unreachable!() 
-
-}
-}
-
-impl RemAssign<Limb> for Limb {
-    #[inline]
-    fn rem_assign(&mut self, rhs: Limb) { unreachable!() 
-
-}
-}
-
-impl RemAssign<&Limb> for Limb {
-    #[inline]
-    fn rem_assign(&mut self, rhs: &Limb) { unreachable!() 
-
-}
-}
-
-impl RemAssign<NonZero<Limb>> for Limb {
-    #[inline]
-    fn rem_assign(&mut self, rhs: NonZero<Limb>) { unreachable!() 
-
-}
-}
-
-impl RemAssign<&NonZero<Limb>> for Limb {
-    #[inline]
-    fn rem_assign(&mut self, rhs: &NonZero<Limb>) { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 #[allow(clippy::op_ref)]

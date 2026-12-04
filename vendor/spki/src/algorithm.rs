@@ -76,17 +76,6 @@ where
 }
 }
 
-impl<Params> ValueOrd for AlgorithmIdentifier<Params>
-where
-    Params: DerOrd,
-{
-    fn value_cmp(&self, other: &Self) -> der::Result<Ordering> { unreachable!() 
-
-
-
-
-}
-}
 
 /// `AlgorithmIdentifier` reference which has `AnyRef` parameters.
 pub type AlgorithmIdentifierRef<'a> = AlgorithmIdentifier<AnyRef<'a>>;
@@ -114,11 +103,6 @@ pub trait AsAlgorithmIdentifierRef {
     fn as_algo_ref<'a>(&'a self) -> AlgorithmIdentifierRef<'a>;
 }
 
-impl<'a> AsAlgorithmIdentifierRef for AlgorithmIdentifierRef<'a> {
-    fn as_algo_ref(&self) -> AlgorithmIdentifierRef<'a> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "alloc")]
 mod allocating {

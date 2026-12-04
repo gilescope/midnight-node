@@ -179,14 +179,6 @@ impl<T: FieldRepr> FieldRepr for Vec<T> {
 }
 
 // An odd one out, the assumption is this is a dynamically-sized string.
-impl FieldRepr for str {
-    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) { unreachable!() 
-
-}
-    fn field_size(&self) -> usize { unreachable!() 
-
-}
-}
 
 macro_rules! via_from_field {
     ($($ty:ty),*) => {

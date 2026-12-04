@@ -1184,11 +1184,6 @@ impl<Tz: TimeZone> Ord for DateTime<Tz> {
 }
 }
 
-impl<Tz: TimeZone> hash::Hash for DateTime<Tz> {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 /// Add `TimeDelta` to `DateTime`.
 ///
@@ -1312,49 +1307,7 @@ impl<Tz: TimeZone> Add<Months> for DateTime<Tz> {
 }
 }
 
-/// Subtract `TimeDelta` from `DateTime`.
-///
-/// This is the same as the addition with a negated `TimeDelta`.
-///
-/// As a part of Chrono's [leap second handling] the subtraction assumes that **there is no leap
-/// second ever**, except when the `DateTime` itself represents a leap second in which case
-/// the assumption becomes that **there is exactly a single leap second ever**.
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-/// Consider using [`DateTime<Tz>::checked_sub_signed`] to get an `Option` instead.
-impl<Tz: TimeZone> Sub<TimeDelta> for DateTime<Tz> {
-    type Output = DateTime<Tz>;
 
-    #[inline]
-    #[track_caller]
-    fn sub(self, rhs: TimeDelta) -> DateTime<Tz> { unreachable!() 
-
-}
-}
-
-/// Subtract `std::time::Duration` from `DateTime`.
-///
-/// As a part of Chrono's [leap second handling] the subtraction assumes that **there is no leap
-/// second ever**, except when the `DateTime` itself represents a leap second in which case
-/// the assumption becomes that **there is exactly a single leap second ever**.
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-/// Consider using [`DateTime<Tz>::checked_sub_signed`] to get an `Option` instead.
-impl<Tz: TimeZone> Sub<Duration> for DateTime<Tz> {
-    type Output = DateTime<Tz>;
-
-    #[inline]
-    #[track_caller]
-    fn sub(self, rhs: Duration) -> DateTime<Tz> { unreachable!() 
-
-
-
-}
-}
 
 /// Subtract-assign `TimeDelta` from `DateTime`.
 ///
@@ -1399,62 +1352,9 @@ impl<Tz: TimeZone> SubAssign<Duration> for DateTime<Tz> {
 }
 }
 
-/// Subtract `FixedOffset` from the datetime value of `DateTime` (offset remains unchanged).
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-impl<Tz: TimeZone> Sub<FixedOffset> for DateTime<Tz> {
-    type Output = DateTime<Tz>;
-
-    #[inline]
-    #[track_caller]
-    fn sub(mut self, rhs: FixedOffset) -> DateTime<Tz> { unreachable!() 
 
 
 
-}
-}
-
-/// Subtract `Months` from `DateTime`.
-///
-/// The result will be clamped to valid days in the resulting month, see
-/// [`DateTime<Tz>::checked_sub_months`] for details.
-///
-/// # Panics
-///
-/// Panics if:
-/// - The resulting date would be out of range.
-/// - The local time at the resulting date does not exist or is ambiguous, for example during a
-///   daylight saving time transition.
-///
-/// Strongly consider using [`DateTime<Tz>::checked_sub_months`] to get an `Option` instead.
-impl<Tz: TimeZone> Sub<Months> for DateTime<Tz> {
-    type Output = DateTime<Tz>;
-
-    #[track_caller]
-    fn sub(self, rhs: Months) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<Tz: TimeZone> Sub<DateTime<Tz>> for DateTime<Tz> {
-    type Output = TimeDelta;
-
-    #[inline]
-    fn sub(self, rhs: DateTime<Tz>) -> TimeDelta { unreachable!() 
-
-}
-}
-
-impl<Tz: TimeZone> Sub<&DateTime<Tz>> for DateTime<Tz> {
-    type Output = TimeDelta;
-
-    #[inline]
-    fn sub(self, rhs: &DateTime<Tz>) -> TimeDelta { unreachable!() 
-
-}
-}
 
 /// Add `Days` to `NaiveDateTime`.
 ///
@@ -1475,24 +1375,6 @@ impl<Tz: TimeZone> Add<Days> for DateTime<Tz> {
 }
 }
 
-/// Subtract `Days` from `DateTime`.
-///
-/// # Panics
-///
-/// Panics if:
-/// - The resulting date would be out of range.
-/// - The local time at the resulting date does not exist or is ambiguous, for example during a
-///   daylight saving time transition.
-///
-/// Strongly consider using `DateTime<Tz>::checked_sub_days` to get an `Option` instead.
-impl<Tz: TimeZone> Sub<Days> for DateTime<Tz> {
-    type Output = DateTime<Tz>;
-
-    #[track_caller]
-    fn sub(self, days: Days) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<Tz: TimeZone> fmt::Debug for DateTime<Tz> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 

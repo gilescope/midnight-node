@@ -54,13 +54,6 @@ impl<T, D: Get<T>> TypeWithDefault<T, D> {
 // Hides implementation details from the outside (for metadata type information).
 //
 // The type info showed in metadata is the one of the inner value's type.
-impl<T: StaticTypeInfo, D: Get<T> + 'static> TypeInfo for TypeWithDefault<T, D> {
-	type Identity = Self;
-
-	fn type_info() -> scale_info::Type { unreachable!() 
-
-}
-}
 
 impl<T: Clone, D: Get<T>> Clone for TypeWithDefault<T, D> {
 	fn clone(&self) -> Self { unreachable!() 
@@ -103,29 +96,9 @@ impl<T, D: Get<T>> Default for TypeWithDefault<T, D> {
 }
 }
 
-impl<T: CheckedNeg, D: Get<T>> CheckedNeg for TypeWithDefault<T, D> {
-	fn checked_neg(&self) -> Option<Self> { unreachable!() 
 
-}
-}
 
-impl<T: CheckedRem, D: Get<T>> CheckedRem for TypeWithDefault<T, D> {
-	fn checked_rem(&self, rhs: &Self) -> Option<Self> { unreachable!() 
 
-}
-}
-
-impl<T: CheckedShr, D: Get<T>> CheckedShr for TypeWithDefault<T, D> {
-	fn checked_shr(&self, n: u32) -> Option<Self> { unreachable!() 
-
-}
-}
-
-impl<T: CheckedShl, D: Get<T>> CheckedShl for TypeWithDefault<T, D> {
-	fn checked_shl(&self, n: u32) -> Option<Self> { unreachable!() 
-
-}
-}
 
 impl<T: Rem<Output = T>, D: Get<T>> Rem for TypeWithDefault<T, D> {
 	type Output = Self;
@@ -169,17 +142,7 @@ impl<T: Shl<usize, Output = T>, D: Get<T>> Shl<usize> for TypeWithDefault<T, D> 
 }
 }
 
-impl<T: RemAssign, D: Get<T>> RemAssign for TypeWithDefault<T, D> {
-	fn rem_assign(&mut self, rhs: Self) { unreachable!() 
 
-}
-}
-
-impl<T: DivAssign, D: Get<T>> DivAssign for TypeWithDefault<T, D> {
-	fn div_assign(&mut self, rhs: Self) { unreachable!() 
-
-}
-}
 
 impl<T: MulAssign, D: Get<T>> MulAssign for TypeWithDefault<T, D> {
 	fn mul_assign(&mut self, rhs: Self) { unreachable!() 
@@ -508,17 +471,6 @@ impl<T, D: Get<T>> From<Compact<TypeWithDefault<T, D>>> for TypeWithDefault<T, D
 }
 }
 
-impl<T: HasCompact, D: Get<T>> CompactAs for TypeWithDefault<T, D> {
-	type As = T;
-
-	fn encode_as(&self) -> &Self::As { unreachable!() 
-
-}
-
-	fn decode_from(val: Self::As) -> Result<Self, codec::Error> { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

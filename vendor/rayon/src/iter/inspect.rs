@@ -169,85 +169,10 @@ impl<'f, C, F> InspectConsumer<'f, C, F> {
 }
 }
 
-impl<'f, T, C, F> Consumer<T> for InspectConsumer<'f, C, F>
-where
-    C: Consumer<T>,
-    F: Fn(&T) + Sync,
-{
-    type Folder = InspectFolder<'f, C::Folder, F>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'f, T, C, F> UnindexedConsumer<T> for InspectConsumer<'f, C, F>
-where
-    C: UnindexedConsumer<T>,
-    F: Fn(&T) + Sync,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct InspectFolder<'f, C, F> {
     base: C,
     inspect_op: &'f F,
 }
 
-impl<'f, T, C, F> Folder<T> for InspectFolder<'f, C, F>
-where
-    C: Folder<T>,
-    F: Fn(&T),
-{
-    type Result = C::Result;
-
-    fn consume(self, item: T) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-
-}
-
-    fn complete(self) -> C::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

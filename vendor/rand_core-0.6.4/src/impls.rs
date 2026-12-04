@@ -63,17 +63,6 @@ impl Observable for u32 {
         unsafe { core::slice::from_raw_parts(ptr, len) }
     }
 }
-impl Observable for u64 {
-    type Bytes = [u8; 8];
-    fn to_le_bytes(self) -> Self::Bytes { unreachable!() 
-
-}
-    fn as_byte_slice(x: &[Self]) -> &[u8] { unreachable!() 
-
-
-
-}
-}
 
 fn fill_via_chunks<T: Observable>(src: &[T], dest: &mut [u8]) -> (usize, usize) {
     let size = core::mem::size_of::<T>();

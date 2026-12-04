@@ -362,15 +362,6 @@ impl std::fmt::Display for InlineTable {
 }
 }
 
-impl<K: Into<Key>, V: Into<Value>> Extend<(K, V)> for InlineTable {
-    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<K: Into<Key>, V: Into<Value>> FromIterator<(K, V)> for InlineTable {
     fn from_iter<I>(iter: I) -> Self

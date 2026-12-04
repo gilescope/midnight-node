@@ -12,11 +12,6 @@ pub trait ResponseBuilderExt {
     fn url(self, url: Url) -> Self;
 }
 
-impl ResponseBuilderExt for http::response::Builder {
-    fn url(self, url: Url) -> Self { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

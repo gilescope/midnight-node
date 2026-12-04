@@ -39,18 +39,6 @@ impl<'a> ConstExpr<'a> {
 
 }
 
-impl<'a> FromReader<'a> for ConstExpr<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl fmt::Debug for ConstExpr<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 

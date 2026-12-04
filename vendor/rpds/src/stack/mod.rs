@@ -187,14 +187,6 @@ where
 }
 }
 
-impl<T: Hash, P> Hash for Stack<T, P>
-where
-    P: SharedPointerKind,
-{
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl<T, P> Clone for Stack<T, P>
 where

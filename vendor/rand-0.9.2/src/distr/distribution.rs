@@ -166,15 +166,6 @@ pub struct Map<D, F, T, S> {
     phantom: core::marker::PhantomData<fn(T) -> S>,
 }
 
-impl<D, F, T, S> Distribution<S> for Map<D, F, T, S>
-where
-    D: Distribution<T>,
-    F: Fn(T) -> S,
-{
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> S { unreachable!() 
-
-}
-}
 
 /// Sample or extend a [`String`]
 ///

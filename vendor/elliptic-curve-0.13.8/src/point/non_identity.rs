@@ -112,31 +112,7 @@ where
 }
 }
 
-impl<C, P> Mul<NonZeroScalar<C>> for NonIdentity<P>
-where
-    C: CurveArithmetic,
-    P: Copy + Mul<Scalar<C>, Output = P>,
-{
-    type Output = NonIdentity<P>;
 
-    fn mul(self, rhs: NonZeroScalar<C>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<C, P> Mul<&NonZeroScalar<C>> for &NonIdentity<P>
-where
-    C: CurveArithmetic,
-    P: Copy + Mul<Scalar<C>, Output = P>,
-{
-    type Output = NonIdentity<P>;
-
-    fn mul(self, rhs: &NonZeroScalar<C>) -> Self::Output { unreachable!() 
-
-
-
-}
-}
 
 #[cfg(feature = "serde")]
 impl<P> Serialize for NonIdentity<P>

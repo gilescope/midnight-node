@@ -96,16 +96,6 @@ impl EpochChangeTrigger for ExternalTrigger {
 /// with an internal trigger, recycling the same authorities forever.
 pub struct SameAuthoritiesForever;
 
-impl EpochChangeTrigger for SameAuthoritiesForever {
-	fn trigger<T: Config>(now: BlockNumberFor<T>) { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 const UNDER_CONSTRUCTION_SEGMENT_LENGTH: u32 = 256;
 
@@ -506,22 +496,7 @@ impl<T: Config> FindAuthor<u32> for Pallet<T> {
 }
 }
 
-impl<T: Config> IsMember<AuthorityId> for Pallet<T> {
-	fn is_member(authority_id: &AuthorityId) -> bool { unreachable!() 
 
-}
-}
-
-impl<T: Config> pallet_session::ShouldEndSession<BlockNumberFor<T>> for Pallet<T> {
-	fn should_end_session(now: BlockNumberFor<T>) -> bool { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 impl<T: Config> Pallet<T> {
 	/// Public function to access authorities storage.
@@ -901,39 +876,7 @@ impl<T: Config> OnTimestampSet<T::Moment> for Pallet<T> {
 	}
 }
 
-impl<T: Config> frame_support::traits::EstimateNextSessionRotation<BlockNumberFor<T>>
-	for Pallet<T>
-{
-	fn average_session_length() -> BlockNumberFor<T> { unreachable!() 
 
-}
-
-	fn estimate_current_session_progress(_now: BlockNumberFor<T>) -> (Option<Permill>, Weight) { unreachable!() 
-
-
-
-
-
-
-
-}
-
-	fn estimate_next_session_rotation(
-		now: BlockNumberFor<T>,
-	) -> (Option<BlockNumberFor<T>>, Weight) { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T: Config> frame_support::traits::Lateness<BlockNumberFor<T>> for Pallet<T> {
-	fn lateness(&self) -> BlockNumberFor<T> { unreachable!() 
-
-}
-}
 
 impl<T: Config> sp_runtime::BoundToRuntimeAppPublic for Pallet<T> {
 	type Public = AuthorityId;
@@ -1016,12 +959,6 @@ pub mod migrations {
 	}
 
 	struct __OldNextEpochConfig<T>(core::marker::PhantomData<T>);
-	impl<T: BabePalletPrefix> frame_support::traits::StorageInstance for __OldNextEpochConfig<T> {
-		fn pallet_prefix() -> &'static str { unreachable!() 
-
-}
-		const STORAGE_PREFIX: &'static str = "NextEpochConfig";
-	}
 
 	type OldNextEpochConfig<T> =
 		StorageValue<__OldNextEpochConfig<T>, Option<NextConfigDescriptor>, ValueQuery>;

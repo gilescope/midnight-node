@@ -3,15 +3,6 @@
 use super::UintRef;
 use crate::{Choice, CtAssign, CtEq, CtLt};
 
-impl CtAssign for UintRef {
-    #[inline]
-    fn ct_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
-
-
-
-
-}
-}
 
 impl<Rhs: AsRef<UintRef> + ?Sized> CtEq<Rhs> for UintRef {
     #[inline]

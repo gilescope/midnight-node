@@ -215,24 +215,7 @@ impl<const LIMBS: usize> Uint<LIMBS> {
     }
 }
 
-impl<const LIMBS: usize, const RHS_LIMBS: usize> PowBoundedExp<Uint<RHS_LIMBS>>
-    for Checked<Uint<LIMBS>>
-{
-    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: u32) -> Self { unreachable!() 
 
-
-
-
-}
-}
-
-impl<const LIMBS: usize, const RHS_LIMBS: usize> PowBoundedExp<Uint<RHS_LIMBS>>
-    for Wrapping<Uint<LIMBS>>
-{
-    fn pow_bounded_exp(&self, exponent: &Uint<RHS_LIMBS>, exponent_bits: u32) -> Self { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

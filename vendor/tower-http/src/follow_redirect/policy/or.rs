@@ -20,27 +20,6 @@ impl<A, B> Or<A, B> {
 }
 }
 
-impl<Bd, E, A, B> Policy<Bd, E> for Or<A, B>
-where
-    A: Policy<Bd, E>,
-    B: Policy<Bd, E>,
-{
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
-
-
-
-
-}
-
-    fn on_request(&mut self, request: &mut Request<Bd>) { unreachable!() 
-
-
-}
-
-    fn clone_body(&self, body: &Bd) -> Option<Bd> { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

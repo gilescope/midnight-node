@@ -143,27 +143,6 @@ impl FixedTag for UtcTime {
     const TAG: Tag = Tag::UtcTime;
 }
 
-/// Compares the `YYMMDDHHMMSSZ` encodings (X.690 11.6 orders `SET OF` components by their
-/// encodings), which differs from [`Ord`] (chronological) across 2000: `000101000000Z`
-/// (2000) sorts before `991231235959Z` (1999).
-impl ValueOrd for UtcTime {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl From<&UtcTime> for UtcTime {
     fn from(value: &UtcTime) -> UtcTime { unreachable!() 

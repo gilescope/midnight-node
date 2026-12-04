@@ -175,75 +175,7 @@ pub trait ShouldEndSession<BlockNumber> {
 /// This may prove nonsensical if `Offset` >= `Period`.
 pub struct PeriodicSessions<Period, Offset>(PhantomData<(Period, Offset)>);
 
-impl<
-		BlockNumber: Rem<Output = BlockNumber> + Sub<Output = BlockNumber> + Zero + PartialOrd,
-		Period: Get<BlockNumber>,
-		Offset: Get<BlockNumber>,
-	> ShouldEndSession<BlockNumber> for PeriodicSessions<Period, Offset>
-{
-	fn should_end_session(now: BlockNumber) -> bool { unreachable!() 
 
-
-}
-}
-
-impl<
-		BlockNumber: AtLeast32BitUnsigned + Clone,
-		Period: Get<BlockNumber>,
-		Offset: Get<BlockNumber>,
-	> EstimateNextSessionRotation<BlockNumber> for PeriodicSessions<Period, Offset>
-{
-	fn average_session_length() -> BlockNumber { unreachable!() 
-
-}
-
-	fn estimate_current_session_progress(now: BlockNumber) -> (Option<Permill>, Weight) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn estimate_next_session_rotation(now: BlockNumber) -> (Option<BlockNumber>, Weight) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// A trait for managing creation of new validator set.
 pub trait SessionManager<ValidatorId> {
@@ -1041,11 +973,6 @@ impl<T: Config> Pallet<T> {
 	}
 }
 
-impl<T: Config> ValidatorRegistration<T::ValidatorId> for Pallet<T> {
-	fn is_registered(id: &T::ValidatorId) -> bool { unreachable!() 
-
-}
-}
 
 impl<T: Config> ValidatorSet<T::AccountId> for Pallet<T> {
 	type ValidatorId = T::ValidatorId;
@@ -1060,27 +987,7 @@ impl<T: Config> ValidatorSet<T::AccountId> for Pallet<T> {
 }
 }
 
-impl<T: Config> EstimateNextNewSession<BlockNumberFor<T>> for Pallet<T> {
-	fn average_session_length() -> BlockNumberFor<T> { unreachable!() 
 
-}
-
-	/// This session pallet always calls new_session and next_session at the same time, hence we
-	/// do a simple proxy and pass the function to next rotation.
-	fn estimate_next_new_session(now: BlockNumberFor<T>) -> (Option<BlockNumberFor<T>>, Weight) { unreachable!() 
-
-}
-}
-
-impl<T: Config> frame_support::traits::DisabledValidators for Pallet<T> {
-	fn is_disabled(index: u32) -> bool { unreachable!() 
-
-}
-
-	fn disabled_validators() -> Vec<u32> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "historical")]
 impl<T: Config + historical::Config> SessionInterface for Pallet<T> {

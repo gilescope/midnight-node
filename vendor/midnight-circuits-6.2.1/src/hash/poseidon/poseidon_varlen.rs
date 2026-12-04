@@ -67,11 +67,6 @@ impl<F: PoseidonField> SpongeCPU<F, F> for VarLenPoseidonGadget<F> {
 }
 
 // Inherit HashCPU trait from PoseidonChip.
-impl<F: PoseidonField> HashCPU<F, F> for VarLenPoseidonGadget<F> {
-    fn hash(inputs: &[F]) -> F { unreachable!() 
-
-}
-}
 
 // Implement auxiliary functions for variable length hashing.
 impl<F: PoseidonField> VarLenPoseidonGadget<F> {
@@ -140,81 +135,6 @@ impl<F: PoseidonField> VarLenPoseidonGadget<F> {
 
 }
 
-impl<F: PoseidonField, const MAX_LEN: usize>
-    VarHashInstructions<F, MAX_LEN, AssignedNative<F>, AssignedNative<F>, RATE>
-    for VarLenPoseidonGadget<F>
-{
-    /// Hashes the variable-length vector inputs.
-    ///
-    /// # Panics
-    ///
-    /// If `MAX_LEN` is not a multiple of `RATE`.
-    fn varhash(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedVector<F, AssignedNative<F>, MAX_LEN, RATE>,
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

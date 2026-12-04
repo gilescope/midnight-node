@@ -76,11 +76,6 @@ impl<'a> FetchRuntimeCode for WrappedRuntimeCode<'a> {
 /// Type that implements [`FetchRuntimeCode`] and always returns `None`.
 pub struct NoneFetchRuntimeCode;
 
-impl FetchRuntimeCode for NoneFetchRuntimeCode {
-	fn fetch_runtime_code(&self) -> Option<Cow<'_, [u8]>> { unreachable!() 
-
-}
-}
 
 /// The Wasm code of a Substrate runtime.
 #[derive(Clone)]

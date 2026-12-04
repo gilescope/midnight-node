@@ -73,17 +73,6 @@ where
 }
 }
 
-impl<Params> ValueOrd for AlgorithmIdentifier<Params>
-where
-    Params: DerOrd,
-{
-    fn value_cmp(&self, other: &Self) -> der::Result<Ordering> { unreachable!() 
-
-
-
-
-}
-}
 
 /// `AlgorithmIdentifier` reference which has `AnyRef` parameters.
 pub type AlgorithmIdentifierRef<'a> = AlgorithmIdentifier<AnyRef<'a>>;

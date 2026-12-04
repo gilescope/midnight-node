@@ -107,16 +107,6 @@ where
 }
 }
 
-impl<T> IntoResponse for jsonrpsee_types::ResponsePayload<'static, T>
-where
-	T: serde::Serialize + Clone,
-{
-	type Output = T;
-
-	fn into_response(self) -> ResponsePayload<'static, Self::Output> { unreachable!() 
-
-}
-}
 
 impl<T> IntoResponse for ResponsePayload<'static, T>
 where
@@ -129,13 +119,6 @@ where
 	}
 }
 
-impl IntoResponse for ErrorObjectOwned {
-	type Output = ();
-
-	fn into_response(self) -> ResponsePayload<'static, Self::Output> { unreachable!() 
-
-}
-}
 
 macro_rules! impl_into_response {
 	($($n:ty),*) => {

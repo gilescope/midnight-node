@@ -330,18 +330,6 @@ impl fmt::Display for LlvmVersionParseError {
 }
 }
 
-impl error::Error for LlvmVersionParseError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// The error type for this crate.
 #[derive(Debug)]

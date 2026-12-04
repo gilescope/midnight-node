@@ -40,15 +40,6 @@ impl<T> MaybeDangling<T> {
 }
 }
 
-impl<F: Future> Future for MaybeDangling<F> {
-    type Output = F::Output;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-}
-}
 
 #[test]
 fn maybedangling_runs_drop() {

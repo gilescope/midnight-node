@@ -133,25 +133,7 @@ trait Enforce: 'static {
     fn enforce(&self, peer: &PeerId) -> Result<(), ConnectionDenied>;
 }
 
-impl Enforce for AllowedPeers {
-    fn enforce(&self, peer: &PeerId) -> Result<(), ConnectionDenied> { unreachable!() 
 
-
-
-
-
-}
-}
-
-impl Enforce for BlockedPeers {
-    fn enforce(&self, peer: &PeerId) -> Result<(), ConnectionDenied> { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<S> NetworkBehaviour for Behaviour<S>
 where

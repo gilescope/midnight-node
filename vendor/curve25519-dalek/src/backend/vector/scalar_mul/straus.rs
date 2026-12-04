@@ -46,43 +46,6 @@ pub mod spec {
     /// point representation on the fly.
     pub struct Straus {}
 
-    impl MultiscalarMul for Straus {
-        type Point = EdwardsPoint;
-
-        fn multiscalar_mul<I, J>(scalars: I, points: J) -> EdwardsPoint
-        where
-            I: IntoIterator,
-            I::Item: Borrow<Scalar>,
-            J: IntoIterator,
-            J::Item: Borrow<EdwardsPoint>,
-        { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-    }
 
     impl VartimeMultiscalarMul for Straus {
         type Point = EdwardsPoint;

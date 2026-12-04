@@ -488,17 +488,6 @@ where
 }
 }
 
-impl<T, S> Hash for LinkedHashSet<T, S>
-where
-    T: Eq + Hash,
-    S: BuildHasher,
-{
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-}
-}
 
 impl<T, S> Eq for LinkedHashSet<T, S>
 where
@@ -539,15 +528,6 @@ where
     }
 }
 
-impl<'a, T, S> Extend<&'a T> for LinkedHashSet<T, S>
-where
-    T: 'a + Eq + Hash + Copy,
-    S: BuildHasher,
-{
-    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iter: I) { unreachable!() 
-
-}
-}
 
 impl<T, S> Default for LinkedHashSet<T, S>
 where
@@ -658,37 +638,6 @@ where
 }
 }
 
-impl<T, S> Sub<&LinkedHashSet<T, S>> for &LinkedHashSet<T, S>
-where
-    T: Eq + Hash + Clone,
-    S: BuildHasher + Default,
-{
-    type Output = LinkedHashSet<T, S>;
-
-    /// Returns the difference of `self` and `rhs` as a new `LinkedHashSet<T, S>`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    ///
-    /// let a: LinkedHashSet<_> = vec![1, 2, 3].into_iter().collect();
-    /// let b: LinkedHashSet<_> = vec![3, 4, 5].into_iter().collect();
-    ///
-    /// let set = &a - &b;
-    ///
-    /// let mut i = 0;
-    /// let expected = [1, 2];
-    /// for x in &set {
-    ///     assert!(expected.contains(x));
-    ///     i += 1;
-    /// }
-    /// assert_eq!(i, expected.len());
-    /// ```
-    fn sub(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> { unreachable!() 
-
-}
-}
 
 /// An iterator over the items of a `LinkedHashSet`.
 ///

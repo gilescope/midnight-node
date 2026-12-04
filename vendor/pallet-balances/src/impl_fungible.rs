@@ -210,48 +210,6 @@ impl<T: Config<I>, I: 'static> fungible::Mutate<T::AccountId> for Pallet<T, I> {
 }
 }
 
-impl<T: Config<I>, I: 'static> fungible::MutateHold<T::AccountId> for Pallet<T, I> {
-	fn done_hold(reason: &Self::Reason, who: &T::AccountId, amount: Self::Balance) { unreachable!() 
-
-}
-	fn done_release(reason: &Self::Reason, who: &T::AccountId, amount: Self::Balance) { unreachable!() 
-
-}
-	fn done_burn_held(reason: &Self::Reason, who: &T::AccountId, amount: Self::Balance) { unreachable!() 
-
-
-
-
-
-}
-	fn done_transfer_on_hold(
-		reason: &Self::Reason,
-		source: &T::AccountId,
-		dest: &T::AccountId,
-		amount: Self::Balance,
-	) { unreachable!() 
-
-
-
-
-
-
-
-}
-	fn done_transfer_and_hold(
-		reason: &Self::Reason,
-		source: &T::AccountId,
-		dest: &T::AccountId,
-		transferred: Self::Balance,
-	) { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 impl<T: Config<I>, I: 'static> fungible::InspectHold<T::AccountId> for Pallet<T, I> {
 	type Reason = T::RuntimeHoldReason;
@@ -333,57 +291,7 @@ impl<T: Config<I>, I: 'static> fungible::UnbalancedHold<T::AccountId> for Pallet
 }
 }
 
-impl<T: Config<I>, I: 'static> fungible::InspectFreeze<T::AccountId> for Pallet<T, I> {
-	type Id = T::FreezeIdentifier;
 
-	fn balance_frozen(id: &Self::Id, who: &T::AccountId) -> Self::Balance { unreachable!() 
-
-
-}
-
-	fn can_freeze(id: &Self::Id, who: &T::AccountId) -> bool { unreachable!() 
-
-
-}
-}
-
-impl<T: Config<I>, I: 'static> fungible::MutateFreeze<T::AccountId> for Pallet<T, I> {
-	fn set_freeze(id: &Self::Id, who: &T::AccountId, amount: Self::Balance) -> DispatchResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn extend_freeze(id: &Self::Id, who: &T::AccountId, amount: Self::Balance) -> DispatchResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn thaw(id: &Self::Id, who: &T::AccountId) -> DispatchResult { unreachable!() 
-
-
-
-}
-}
 
 impl<T: Config<I>, I: 'static> fungible::Balanced<T::AccountId> for Pallet<T, I> {
 	type OnDropCredit = NegativeImbalance<T, I>;
@@ -415,15 +323,3 @@ impl<T: Config<I>, I: 'static>
 }
 }
 
-impl<T: Config<I>, I: 'static> AccountTouch<(), T::AccountId> for Pallet<T, I> {
-	type Balance = T::Balance;
-	fn deposit_required(_: ()) -> Self::Balance { unreachable!() 
-
-}
-	fn should_touch(_: (), _: &T::AccountId) -> bool { unreachable!() 
-
-}
-	fn touch(_: (), _: &T::AccountId, _: &T::AccountId) -> DispatchResult { unreachable!() 
-
-}
-}

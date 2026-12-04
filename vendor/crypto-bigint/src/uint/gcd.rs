@@ -403,31 +403,7 @@ impl<const LIMBS: usize> Xgcd for Uint<LIMBS> {
 }
 }
 
-impl<const LIMBS: usize> Xgcd for NonZeroUint<LIMBS> {
-    type Output = NonZeroUintXgcdOutput<LIMBS>;
 
-    fn xgcd(&self, rhs: &NonZeroUint<LIMBS>) -> Self::Output { unreachable!() 
-
-}
-
-    fn xgcd_vartime(&self, rhs: &NonZeroUint<LIMBS>) -> Self::Output { unreachable!() 
-
-
-}
-}
-
-impl<const LIMBS: usize> Xgcd for OddUint<LIMBS> {
-    type Output = OddUintXgcdOutput<LIMBS>;
-
-    fn xgcd(&self, rhs: &OddUint<LIMBS>) -> Self::Output { unreachable!() 
-
-}
-
-    fn xgcd_vartime(&self, rhs: &OddUint<LIMBS>) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 #[cfg(all(test, not(miri)))]
 mod tests {

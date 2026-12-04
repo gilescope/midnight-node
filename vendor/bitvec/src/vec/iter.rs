@@ -42,41 +42,6 @@ use crate::{
 	view::BitView,
 };
 
-#[doc = include_str!("../../doc/vec/iter/Extend_bool.md")]
-impl<T, O> Extend<bool> for BitVec<T, O>
-where
-	T: BitStore,
-	O: BitOrder,
-{
-	#[inline]
-	fn extend<I>(&mut self, iter: I)
-	where I: IntoIterator<Item = bool> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(not(tarpaulin_include))]
 impl<'a, T, O> Extend<&'a bool> for BitVec<T, O>
@@ -108,22 +73,6 @@ where
 }
 }
 
-impl<T, O> Extend<T> for BitVec<T, O>
-where
-	T: BitStore,
-	O: BitOrder,
-{
-	#[inline]
-	fn extend<I>(&mut self, iter: I)
-	where I: IntoIterator<Item = T> { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 #[cfg(not(tarpaulin_include))]
 impl<'a, T, O> Extend<&'a T> for BitVec<T, O>

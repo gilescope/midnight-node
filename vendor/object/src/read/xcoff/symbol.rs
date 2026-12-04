@@ -204,29 +204,6 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> read::private::Sealed
 {
 }
 
-impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbolTable<'data>
-    for XcoffSymbolTable<'data, 'file, Xcoff, R>
-{
-    type Symbol = XcoffSymbol<'data, 'file, Xcoff, R>;
-    type SymbolIterator = XcoffSymbolIterator<'data, 'file, Xcoff, R>;
-
-    fn symbols(&self) -> Self::SymbolIterator { unreachable!() 
-
-
-
-
-}
-
-    fn symbol_by_index(&self, index: SymbolIndex) -> read::Result<Self::Symbol> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 /// An iterator for the symbols in an [`XcoffFile32`](super::XcoffFile32).
 pub type XcoffSymbolIterator32<'data, 'file, R = &'data [u8]> =
@@ -687,33 +664,7 @@ pub trait FileAux: Debug + Pod {
     }
 }
 
-impl FileAux for xcoff::FileAux64 {
-    fn x_fname(&self) -> &[u8; 8] { unreachable!() 
 
-}
-
-    fn x_ftype(&self) -> u8 { unreachable!() 
-
-}
-
-    fn x_auxtype(&self) -> Option<u8> { unreachable!() 
-
-}
-}
-
-impl FileAux for xcoff::FileAux32 {
-    fn x_fname(&self) -> &[u8; 8] { unreachable!() 
-
-}
-
-    fn x_ftype(&self) -> u8 { unreachable!() 
-
-}
-
-    fn x_auxtype(&self) -> Option<u8> { unreachable!() 
-
-}
-}
 
 /// A trait for generic access to [`xcoff::CsectAux32`] and [`xcoff::CsectAux64`].
 #[allow(missing_docs)]
@@ -769,36 +720,3 @@ impl CsectAux for xcoff::CsectAux64 {
 }
 }
 
-impl CsectAux for xcoff::CsectAux32 {
-    fn x_scnlen(&self) -> u64 { unreachable!() 
-
-}
-
-    fn x_parmhash(&self) -> u32 { unreachable!() 
-
-}
-
-    fn x_snhash(&self) -> u16 { unreachable!() 
-
-}
-
-    fn x_smtyp(&self) -> u8 { unreachable!() 
-
-}
-
-    fn x_smclas(&self) -> u8 { unreachable!() 
-
-}
-
-    fn x_stab(&self) -> Option<u32> { unreachable!() 
-
-}
-
-    fn x_snstab(&self) -> Option<u16> { unreachable!() 
-
-}
-
-    fn x_auxtype(&self) -> Option<u8> { unreachable!() 
-
-}
-}

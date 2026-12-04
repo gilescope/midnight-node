@@ -138,16 +138,6 @@ mod private {
     impl<F> fmt::Debug for ByFn<F> {
         debug_fmt_fields!(ByFn,);
     }
-    impl<K, V, F> KeyMethod<K, V> for ByFn<F>
-    where
-        F: FnMut(&V) -> K,
-    {
-        type Container = KeyValue<K, V>;
-
-        fn make(&mut self, v: V) -> Self::Container { unreachable!() 
-
-}
-    }
 
     // Implementors of this trait can hold onto a key and a value but only give access to one of them
     // at a time. This allows the key and the value to be the same value internally

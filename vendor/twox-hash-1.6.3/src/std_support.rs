@@ -19,13 +19,6 @@ pub mod sixty_four {
 }
     }
 
-    impl BuildHasher for RandomXxHashBuilder64 {
-        type Hasher = XxHash64;
-
-        fn build_hasher(&self) -> XxHash64 { unreachable!() 
-
-}
-    }
 }
 
 pub mod thirty_two {
@@ -49,13 +42,6 @@ pub mod thirty_two {
 }
     }
 
-    impl BuildHasher for RandomXxHashBuilder32 {
-        type Hasher = XxHash32;
-
-        fn build_hasher(&self) -> XxHash32 { unreachable!() 
-
-}
-    }
 }
 
 pub mod xxh3 {
@@ -79,13 +65,6 @@ pub mod xxh3 {
 }
     }
 
-    impl BuildHasher for RandomHashBuilder64 {
-        type Hasher = Hash64;
-
-        fn build_hasher(&self) -> Hash64 { unreachable!() 
-
-}
-    }
 
     #[derive(Clone)]
     /// Constructs a randomized seed and reuses it for multiple hasher instances.
@@ -103,11 +82,4 @@ pub mod xxh3 {
 }
     }
 
-    impl BuildHasher for RandomHashBuilder128 {
-        type Hasher = Hash128;
-
-        fn build_hasher(&self) -> Hash128 { unreachable!() 
-
-}
-    }
 }

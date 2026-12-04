@@ -34,11 +34,3 @@ impl<'a, St: ?Sized> Next<'a, St> {
 }
 }
 
-impl<St: ?Sized + Stream + Unpin> Future for Next<'_, St> {
-    type Output = Option<St::Item>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-}
-}

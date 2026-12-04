@@ -64,18 +64,6 @@ impl<T: Encode> EncodeAppend for Vec<T> {
 }
 }
 
-impl<T: Encode> EncodeAppend for crate::alloc::collections::VecDeque<T> {
-	type Item = T;
-
-	fn append_or_new<EncodeLikeItem, I>(self_encoded: Vec<u8>, iter: I) -> Result<Vec<u8>, Error>
-	where
-		I: IntoIterator<Item = EncodeLikeItem>,
-		EncodeLikeItem: EncodeLike<Self::Item>,
-		I::IntoIter: ExactSizeIterator,
-	{ unreachable!() 
-
-}
-}
 
 
 #[cfg(test)]

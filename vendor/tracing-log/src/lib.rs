@@ -208,15 +208,6 @@ pub trait AsTrace: crate::sealed::Sealed {
 
 impl<'a> crate::sealed::Sealed for Metadata<'a> {}
 
-impl<'a> AsLog for Metadata<'a> {
-    type Log = log::Metadata<'a>;
-    fn as_log(&self) -> Self::Log { unreachable!() 
-
-
-
-
-}
-}
 impl<'a> crate::sealed::Sealed for log::Metadata<'a> {}
 
 impl<'a> AsTrace for log::Metadata<'a> {
@@ -368,18 +359,6 @@ impl<'a> AsTrace for log::Record<'a> {
 
 impl crate::sealed::Sealed for tracing_core::Level {}
 
-impl AsLog for tracing_core::Level {
-    type Log = log::Level;
-    fn as_log(&self) -> log::Level { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 impl crate::sealed::Sealed for log::Level {}
 
@@ -399,20 +378,6 @@ impl AsTrace for log::Level {
 
 impl crate::sealed::Sealed for log::LevelFilter {}
 
-impl AsTrace for log::LevelFilter {
-    type Trace = tracing_core::LevelFilter;
-    #[inline]
-    fn as_trace(&self) -> tracing_core::LevelFilter { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl crate::sealed::Sealed for tracing_core::LevelFilter {}
 

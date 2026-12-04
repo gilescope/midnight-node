@@ -189,15 +189,6 @@ impl ToString for PovEstimationMode {
 	}
 }
 
-impl quote::ToTokens for PovEstimationMode {
-	fn to_tokens(&self, tokens: &mut TokenStream2) { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl syn::parse::Parse for BenchmarkAttrs {
 	fn parse(input: ParseStream) -> syn::Result<Self> {

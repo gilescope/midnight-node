@@ -545,14 +545,6 @@ pub trait IntoNotification: __private::Sealed {
 }
 }
 
-impl<N: Notification> IntoNotification for N {
-    type Tag = N::Tag;
-    type Notify = N;
-
-    fn into_notification(self) -> Self::Notify { unreachable!() 
-
-}
-}
 
 macro_rules! impl_for_numeric_types {
     ($($ty:ty)*) => {$(

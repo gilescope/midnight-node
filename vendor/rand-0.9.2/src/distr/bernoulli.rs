@@ -120,17 +120,6 @@ impl Bernoulli {
 
 }
 
-impl Distribution<bool> for Bernoulli {
-    #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> bool { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod test {

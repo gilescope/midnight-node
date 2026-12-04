@@ -132,18 +132,6 @@ where
 }
 }
 
-impl<'a, Params, Key> ValueOrd for SubjectPublicKeyInfo<Params, Key>
-where
-    Params: Choice<'a> + DerOrd + Encode,
-    Key: ValueOrd,
-{
-    fn value_cmp(&self, other: &Self) -> der::Result<Ordering> { unreachable!() 
-
-
-
-
-}
-}
 
 #[cfg(feature = "alloc")]
 impl<'a: 'k, 'k, Params, Key: 'k> TryFrom<SubjectPublicKeyInfo<Params, Key>> for Document

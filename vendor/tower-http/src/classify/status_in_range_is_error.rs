@@ -65,29 +65,6 @@ impl StatusInRangeAsFailures {
 
 }
 
-impl ClassifyResponse for StatusInRangeAsFailures {
-    type FailureClass = StatusInRangeFailureClass;
-    type ClassifyEos = NeverClassifyEos<Self::FailureClass>;
-
-    fn classify_response<B>(
-        self,
-        res: &http::Response<B>,
-    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn classify_error<E>(self, error: &E) -> Self::FailureClass
-    where
-        E: std::fmt::Display + 'static,
-    { unreachable!() 
-
-}
-}
 
 /// The failure class for [`StatusInRangeAsFailures`].
 #[derive(Debug)]

@@ -298,33 +298,7 @@ impl AsRawHandle for Term {
     }
 }
 
-impl Write for Term {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-
-
-
-
-}
-
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}
-
-impl Write for &Term {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-}
-
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}
 
 impl Read for Term {
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 

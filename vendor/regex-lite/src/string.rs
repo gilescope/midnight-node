@@ -1873,45 +1873,9 @@ impl<'a> Replacer for &'a str {
     }
 }
 
-impl<'a> Replacer for &'a String {
-    fn replace_append(&mut self, caps: &Captures<'_>, dst: &mut String) { unreachable!() 
 
-}
 
-    fn no_expansion(&mut self) -> Option<Cow<'_, str>> { unreachable!() 
 
-}
-}
-
-impl Replacer for String {
-    fn replace_append(&mut self, caps: &Captures<'_>, dst: &mut String) { unreachable!() 
-
-}
-
-    fn no_expansion(&mut self) -> Option<Cow<'_, str>> { unreachable!() 
-
-}
-}
-
-impl<'a> Replacer for Cow<'a, str> {
-    fn replace_append(&mut self, caps: &Captures<'_>, dst: &mut String) { unreachable!() 
-
-}
-
-    fn no_expansion(&mut self) -> Option<Cow<'_, str>> { unreachable!() 
-
-}
-}
-
-impl<'a> Replacer for &'a Cow<'a, str> {
-    fn replace_append(&mut self, caps: &Captures<'_>, dst: &mut String) { unreachable!() 
-
-}
-
-    fn no_expansion(&mut self) -> Option<Cow<'_, str>> { unreachable!() 
-
-}
-}
 
 impl<F, T> Replacer for F
 where
@@ -1932,15 +1896,6 @@ where
 #[derive(Debug)]
 pub struct ReplacerRef<'a, R: ?Sized>(&'a mut R);
 
-impl<'a, R: Replacer + ?Sized + 'a> Replacer for ReplacerRef<'a, R> {
-    fn replace_append(&mut self, caps: &Captures<'_>, dst: &mut String) { unreachable!() 
-
-}
-
-    fn no_expansion(&mut self) -> Option<Cow<'_, str>> { unreachable!() 
-
-}
-}
 
 /// A helper type for forcing literal string replacement.
 ///
@@ -1964,15 +1919,6 @@ impl<'a, R: Replacer + ?Sized + 'a> Replacer for ReplacerRef<'a, R> {
 #[derive(Clone, Debug)]
 pub struct NoExpand<'t>(pub &'t str);
 
-impl<'t> Replacer for NoExpand<'t> {
-    fn replace_append(&mut self, _: &Captures<'_>, dst: &mut String) { unreachable!() 
-
-}
-
-    fn no_expansion(&mut self) -> Option<Cow<'_, str>> { unreachable!() 
-
-}
-}
 
 /// Quickly checks the given replacement string for whether interpolation
 /// should be done on it. It returns `None` if a `$` was found anywhere in the

@@ -168,47 +168,11 @@ impl<F: Field> AddAssign<&Rational<F>> for Rational<F> {
 }
 }
 
-impl<F: Field> Sub for Rational<F> {
-    type Output = Rational<F>;
-    fn sub(self, rhs: Rational<F>) -> Rational<F> { unreachable!() 
 
-}
-}
 
-impl<F: Field> Sub<F> for Rational<F> {
-    type Output = Rational<F>;
-    fn sub(self, rhs: F) -> Rational<F> { unreachable!() 
 
-}
-}
 
-impl<F: Field> Sub<F> for &Rational<F> {
-    type Output = Rational<F>;
-    fn sub(self, rhs: F) -> Rational<F> { unreachable!() 
 
-}
-}
-
-impl<F: Field> Sub<&Rational<F>> for Rational<F> {
-    type Output = Rational<F>;
-    fn sub(self, rhs: &Self) -> Rational<F> { unreachable!() 
-
-}
-}
-
-impl<F: Field> Sub<Rational<F>> for &Rational<F> {
-    type Output = Rational<F>;
-    fn sub(self, rhs: Rational<F>) -> Rational<F> { unreachable!() 
-
-}
-}
-
-impl<F: Field> Sub<&Rational<F>> for &Rational<F> {
-    type Output = Rational<F>;
-    fn sub(self, rhs: &Rational<F>) -> Rational<F> { unreachable!() 
-
-}
-}
 
 impl<F: Field> SubAssign for Rational<F> {
     fn sub_assign(&mut self, rhs: Self) { unreachable!() 
@@ -222,47 +186,9 @@ impl<F: Field> SubAssign<&Rational<F>> for Rational<F> {
 }
 }
 
-impl<F: Field> Mul for Rational<F> {
-    type Output = Rational<F>;
-    fn mul(self, rhs: Rational<F>) -> Rational<F> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<F: Field> Mul<F> for Rational<F> {
-    type Output = Rational<F>;
-    fn mul(self, rhs: F) -> Rational<F> { unreachable!() 
-
-}
-}
-
-impl<F: Field> Mul<F> for &Rational<F> {
-    type Output = Rational<F>;
-    fn mul(self, rhs: F) -> Rational<F> { unreachable!() 
-
-}
-}
-
-impl<F: Field> Mul<&Rational<F>> for Rational<F> {
-    type Output = Rational<F>;
-    fn mul(self, rhs: &Rational<F>) -> Rational<F> { unreachable!() 
-
-}
-}
 
 impl<F: Field> MulAssign for Rational<F> {
     fn mul_assign(&mut self, rhs: Self) { unreachable!() 

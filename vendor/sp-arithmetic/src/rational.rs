@@ -116,15 +116,6 @@ impl Rational128 {
 
 }
 
-impl Bounded for Rational128 {
-	fn min_value() -> Self { unreachable!() 
-
-}
-
-	fn max_value() -> Self { unreachable!() 
-
-}
-}
 
 impl<T: Into<u128>> From<T> for Rational128 {
 	fn from(t: T) -> Self { unreachable!() 

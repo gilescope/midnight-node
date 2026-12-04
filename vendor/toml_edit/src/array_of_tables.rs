@@ -126,13 +126,6 @@ pub type ArrayOfTablesIterMut<'a> = Box<dyn Iterator<Item = &'a mut Table> + 'a>
 /// An iterator type over [`ArrayOfTables`]'s [`Table`]s
 pub type ArrayOfTablesIntoIter = Box<dyn Iterator<Item = Table>>;
 
-impl Extend<Table> for ArrayOfTables {
-    fn extend<T: IntoIterator<Item = Table>>(&mut self, iter: T) { unreachable!() 
-
-
-
-}
-}
 
 impl FromIterator<Table> for ArrayOfTables {
     fn from_iter<I>(iter: I) -> Self

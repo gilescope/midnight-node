@@ -117,12 +117,6 @@ impl Borrow<ValueSlice> for Value {
     }
 }
 
-impl ToOwned for ValueSlice {
-    type Owned = Value;
-    fn to_owned(&self) -> Value { unreachable!() 
-
-}
-}
 
 impl Value {
     /// Concatenates an iterator of values.

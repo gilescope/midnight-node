@@ -72,11 +72,6 @@ impl Parse for IdentUnraw {
     }
 }
 
-impl ToTokens for IdentUnraw {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-}
-}
 
 #[derive(Clone)]
 pub enum MemberUnraw {

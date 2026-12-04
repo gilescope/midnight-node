@@ -39,15 +39,6 @@ impl<T, W: MemWrite<T>> MemWrite<T> for &mut W {
 /// TODO: describe
 pub struct IoWrite<W: MemWrite<u8>>(pub W);
 
-impl<W: MemWrite<u8>> io::Write for IoWrite<W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-
-}
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}
 
 /// An object that can be represented as a sequence of hash-able chunks.
 pub trait BinaryHashRepr {

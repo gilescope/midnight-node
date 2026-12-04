@@ -46,55 +46,7 @@ struct TakeAnyConsumer<'f, C> {
     count: &'f AtomicUsize,
 }
 
-impl<'f, T, C> Consumer<T> for TakeAnyConsumer<'f, C>
-where
-    C: Consumer<T>,
-    T: Send,
-{
-    type Folder = TakeAnyFolder<'f, C::Folder>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'f, T, C> UnindexedConsumer<T> for TakeAnyConsumer<'f, C>
-where
-    C: UnindexedConsumer<T>,
-    T: Send,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-
-
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct TakeAnyFolder<'f, C> {
     base: C,
@@ -102,35 +54,3 @@ struct TakeAnyFolder<'f, C> {
 }
 
 
-impl<'f, T, C> Folder<T> for TakeAnyFolder<'f, C>
-where
-    C: Folder<T>,
-{
-    type Result = C::Result;
-
-    fn consume(mut self, item: T) -> Self { unreachable!() 
-
-
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    fn complete(self) -> C::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

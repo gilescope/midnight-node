@@ -270,16 +270,4 @@ impl RandomBits {
 }
 }
 
-impl Distribution<BigUint> for RandomBits {
-    #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> BigUint { unreachable!() 
 
-}
-}
-
-impl Distribution<BigInt> for RandomBits {
-    #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> BigInt { unreachable!() 
-
-}
-}

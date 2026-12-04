@@ -536,33 +536,6 @@ impl_deserialize_num! {
 
 struct CharVisitor;
 
-impl<'de> Visitor<'de> for CharVisitor {
-    type Value = char;
-
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
-
-}
-
-    #[inline]
-    fn visit_char<E>(self, v: char) -> Result<Self::Value, E>
-    where
-        E: Error,
-    { unreachable!() 
-
-}
-
-    #[inline]
-    fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
-    where
-        E: Error,
-    { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<'de> Deserialize<'de> for char {
     #[inline]
@@ -1238,21 +1211,6 @@ impl<A> ArrayVisitor<A> {
     }
 }
 
-impl<'de, T> Visitor<'de> for ArrayVisitor<[T; 0]> {
-    type Value = [T; 0];
-
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
-
-}
-
-    #[inline]
-    fn visit_seq<A>(self, _: A) -> Result<Self::Value, A::Error>
-    where
-        A: SeqAccess<'de>,
-    { unreachable!() 
-
-}
-}
 
 // Does not require T: Deserialize<'de>.
 impl<'de, T> Deserialize<'de> for [T; 0] {

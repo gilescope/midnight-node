@@ -1192,74 +1192,6 @@ impl Add<FixedOffset> for NaiveTime {
     }
 }
 
-/// Subtract `TimeDelta` from `NaiveTime`.
-///
-/// This wraps around and never overflows or underflows.
-/// In particular the subtraction ignores integral number of days.
-/// This is the same as addition with a negated `TimeDelta`.
-///
-/// As a part of Chrono's [leap second handling], the subtraction assumes that **there is no leap
-/// second ever**, except when the `NaiveTime` itself represents a leap second in which case the
-/// assumption becomes that **there is exactly a single leap second ever**.
-///
-/// # Example
-///
-/// ```
-/// use chrono::{NaiveTime, TimeDelta};
-///
-/// let from_hmsm = |h, m, s, milli| NaiveTime::from_hms_milli_opt(h, m, s, milli).unwrap();
-///
-/// assert_eq!(from_hmsm(3, 5, 7, 0) - TimeDelta::zero(), from_hmsm(3, 5, 7, 0));
-/// assert_eq!(from_hmsm(3, 5, 7, 0) - TimeDelta::try_seconds(1).unwrap(), from_hmsm(3, 5, 6, 0));
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 0) - TimeDelta::try_seconds(60 + 5).unwrap(),
-///     from_hmsm(3, 4, 2, 0)
-/// );
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 0) - TimeDelta::try_seconds(2 * 60 * 60 + 6 * 60).unwrap(),
-///     from_hmsm(0, 59, 7, 0)
-/// );
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 0) - TimeDelta::try_milliseconds(80).unwrap(),
-///     from_hmsm(3, 5, 6, 920)
-/// );
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 950) - TimeDelta::try_milliseconds(280).unwrap(),
-///     from_hmsm(3, 5, 7, 670)
-/// );
-/// ```
-///
-/// The subtraction wraps around.
-///
-/// ```
-/// # use chrono::{TimeDelta, NaiveTime};
-/// # let from_hmsm = |h, m, s, milli| { NaiveTime::from_hms_milli_opt(h, m, s, milli).unwrap() };
-/// assert_eq!(from_hmsm(3, 5, 7, 0) - TimeDelta::try_seconds(8*60*60).unwrap(), from_hmsm(19, 5, 7, 0));
-/// assert_eq!(from_hmsm(3, 5, 7, 0) - TimeDelta::try_days(800).unwrap(), from_hmsm(3, 5, 7, 0));
-/// ```
-///
-/// Leap seconds are handled, but the subtraction assumes that it is the only leap second happened.
-///
-/// ```
-/// # use chrono::{TimeDelta, NaiveTime};
-/// # let from_hmsm = |h, m, s, milli| { NaiveTime::from_hms_milli_opt(h, m, s, milli).unwrap() };
-/// let leap = from_hmsm(3, 5, 59, 1_300);
-/// assert_eq!(leap - TimeDelta::zero(), from_hmsm(3, 5, 59, 1_300));
-/// assert_eq!(leap - TimeDelta::try_milliseconds(200).unwrap(), from_hmsm(3, 5, 59, 1_100));
-/// assert_eq!(leap - TimeDelta::try_milliseconds(500).unwrap(), from_hmsm(3, 5, 59, 800));
-/// assert_eq!(leap - TimeDelta::try_seconds(60).unwrap(), from_hmsm(3, 5, 0, 300));
-/// assert_eq!(leap - TimeDelta::try_days(1).unwrap(), from_hmsm(3, 6, 0, 300));
-/// ```
-///
-/// [leap second handling]: crate::NaiveTime#leap-second-handling
-impl Sub<TimeDelta> for NaiveTime {
-    type Output = NaiveTime;
-
-    #[inline]
-    fn sub(self, rhs: TimeDelta) -> NaiveTime { unreachable!() 
-
-}
-}
 
 /// Subtract-assign `TimeDelta` from `NaiveTime`.
 ///
@@ -1272,23 +1204,6 @@ impl SubAssign<TimeDelta> for NaiveTime {
 }
 }
 
-/// Subtract `std::time::Duration` from `NaiveTime`.
-///
-/// This wraps around and never overflows or underflows.
-/// In particular the subtraction ignores integral number of days.
-impl Sub<Duration> for NaiveTime {
-    type Output = NaiveTime;
-
-    #[inline]
-    fn sub(self, rhs: Duration) -> NaiveTime { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 /// Subtract-assign `std::time::Duration` from `NaiveTime`.
 ///
@@ -1301,92 +1216,7 @@ impl SubAssign<Duration> for NaiveTime {
 }
 }
 
-/// Subtract `FixedOffset` from `NaiveTime`.
-///
-/// This wraps around and never overflows or underflows.
-/// In particular the subtraction ignores integral number of days.
-impl Sub<FixedOffset> for NaiveTime {
-    type Output = NaiveTime;
 
-    #[inline]
-    fn sub(self, rhs: FixedOffset) -> NaiveTime { unreachable!() 
-
-}
-}
-
-/// Subtracts another `NaiveTime` from the current time.
-/// Returns a `TimeDelta` within +/- 1 day.
-/// This does not overflow or underflow at all.
-///
-/// As a part of Chrono's [leap second handling](#leap-second-handling),
-/// the subtraction assumes that **there is no leap second ever**,
-/// except when any of the `NaiveTime`s themselves represents a leap second
-/// in which case the assumption becomes that
-/// **there are exactly one (or two) leap second(s) ever**.
-///
-/// The implementation is a wrapper around
-/// [`NaiveTime::signed_duration_since`](#method.signed_duration_since).
-///
-/// # Example
-///
-/// ```
-/// use chrono::{NaiveTime, TimeDelta};
-///
-/// let from_hmsm = |h, m, s, milli| NaiveTime::from_hms_milli_opt(h, m, s, milli).unwrap();
-///
-/// assert_eq!(from_hmsm(3, 5, 7, 900) - from_hmsm(3, 5, 7, 900), TimeDelta::zero());
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 900) - from_hmsm(3, 5, 7, 875),
-///     TimeDelta::try_milliseconds(25).unwrap()
-/// );
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 900) - from_hmsm(3, 5, 6, 925),
-///     TimeDelta::try_milliseconds(975).unwrap()
-/// );
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 900) - from_hmsm(3, 5, 0, 900),
-///     TimeDelta::try_seconds(7).unwrap()
-/// );
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 900) - from_hmsm(3, 0, 7, 900),
-///     TimeDelta::try_seconds(5 * 60).unwrap()
-/// );
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 900) - from_hmsm(0, 5, 7, 900),
-///     TimeDelta::try_seconds(3 * 3600).unwrap()
-/// );
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 900) - from_hmsm(4, 5, 7, 900),
-///     TimeDelta::try_seconds(-3600).unwrap()
-/// );
-/// assert_eq!(
-///     from_hmsm(3, 5, 7, 900) - from_hmsm(2, 4, 6, 800),
-///     TimeDelta::try_seconds(3600 + 60 + 1).unwrap() + TimeDelta::try_milliseconds(100).unwrap()
-/// );
-/// ```
-///
-/// Leap seconds are handled, but the subtraction assumes that
-/// there were no other leap seconds happened.
-///
-/// ```
-/// # use chrono::{TimeDelta, NaiveTime};
-/// # let from_hmsm = |h, m, s, milli| { NaiveTime::from_hms_milli_opt(h, m, s, milli).unwrap() };
-/// assert_eq!(from_hmsm(3, 0, 59, 1_000) - from_hmsm(3, 0, 59, 0), TimeDelta::try_seconds(1).unwrap());
-/// assert_eq!(from_hmsm(3, 0, 59, 1_500) - from_hmsm(3, 0, 59, 0),
-///            TimeDelta::try_milliseconds(1500).unwrap());
-/// assert_eq!(from_hmsm(3, 0, 59, 1_000) - from_hmsm(3, 0, 0, 0), TimeDelta::try_seconds(60).unwrap());
-/// assert_eq!(from_hmsm(3, 0, 0, 0) - from_hmsm(2, 59, 59, 1_000), TimeDelta::try_seconds(1).unwrap());
-/// assert_eq!(from_hmsm(3, 0, 59, 1_000) - from_hmsm(2, 59, 59, 1_000),
-///            TimeDelta::try_seconds(61).unwrap());
-/// ```
-impl Sub<NaiveTime> for NaiveTime {
-    type Output = TimeDelta;
-
-    #[inline]
-    fn sub(self, rhs: NaiveTime) -> TimeDelta { unreachable!() 
-
-}
-}
 
 /// The `Debug` output of the naive time `t` is the same as
 /// [`t.format("%H:%M:%S%.f")`](crate::format::strftime).

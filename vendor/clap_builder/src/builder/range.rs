@@ -114,15 +114,6 @@ impl ValueRange {
     }
 }
 
-impl std::ops::RangeBounds<usize> for ValueRange {
-    fn start_bound(&self) -> std::ops::Bound<&usize> { unreachable!() 
-
-}
-
-    fn end_bound(&self) -> std::ops::Bound<&usize> { unreachable!() 
-
-}
-}
 
 impl Default for ValueRange {
     fn default() -> Self {

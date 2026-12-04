@@ -228,15 +228,6 @@ where
 }
 }
 
-/// Any `EntityRef` can be used as a sparse map value representing itself.
-impl<T> SparseMapValue<T> for T
-where
-    T: EntityRef,
-{
-    fn key(&self) -> Self { unreachable!() 
-
-}
-}
 
 /// A sparse set of entity references.
 ///

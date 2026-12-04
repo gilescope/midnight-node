@@ -149,13 +149,6 @@ impl<'a> ParseBufferExt<'a> for ParseStream<'a> {
     }
 }
 
-impl<'a> ParseBufferExt<'a> for ParseBuffer<'a> {
-    fn parenthesized(self) -> Result<ParseBuffer<'a>> { unreachable!() 
-
-
-
-}
-}
 
 // -----------------------------------------------------------------------------
 // visitors

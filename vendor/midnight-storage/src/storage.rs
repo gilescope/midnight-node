@@ -886,22 +886,6 @@ impl<V: Storable<D> + serde::Serialize, D: DB> serde::Serialize for Array<V, D> 
 
 struct ArrayVisitor<V, D>(PhantomData<(V, D)>);
 
-impl<'de, V: Storable<D> + serde::Deserialize<'de>, D: DB> serde::de::Visitor<'de>
-    for ArrayVisitor<V, D>
-{
-    type Value = Array<V, D>;
-
-    fn expecting(&self, formatter: &mut Formatter) -> std::fmt::Result { unreachable!() 
-
-}
-
-    fn visit_seq<A: serde::de::SeqAccess<'de>>(self, mut seq: A) -> Result<Array<V, D>, A::Error> { unreachable!() 
-
-
-
-
-}
-}
 
 impl<'de, V: Storable<D1> + serde::Deserialize<'de>, D1: DB> serde::Deserialize<'de>
     for Array<V, D1>

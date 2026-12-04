@@ -87,40 +87,6 @@ where
 	maybe_slash_fraction: Option<Perbill>,
 }
 
-impl<Offender: Clone, N> Offence<Offender> for EquivocationOffence<Offender, N>
-where
-	N: Copy + Clone + PartialOrd + Ord + Eq + PartialEq + Encode + Decode,
-{
-	const ID: Kind = *b"beefy:equivocati";
-	type Slot = Slot<N>;
-
-	fn offenders(&self) -> Vec<Offender> { unreachable!() 
-
-}
-
-	fn session_index(&self) -> SessionIndex { unreachable!() 
-
-}
-
-	fn validator_set_count(&self) -> u32 { unreachable!() 
-
-}
-
-	fn slot(&self) -> Self::Slot { unreachable!() 
-
-}
-
-	fn slash_fraction(&self, offenders_count: u32) -> Perbill { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// BEEFY equivocation offence report system.
 ///
@@ -205,93 +171,6 @@ impl<T: Config> EquivocationEvidenceFor<T> {
 
 }
 
-impl<T, R, P, L> OffenceReportSystem<Option<T::AccountId>, EquivocationEvidenceFor<T>>
-	for EquivocationReportSystem<T, R, P, L>
-where
-	T: Config + pallet_authorship::Config + frame_system::offchain::CreateBare<Call<T>>,
-	R: ReportOffence<
-		T::AccountId,
-		P::IdentificationTuple,
-		EquivocationOffence<P::IdentificationTuple, BlockNumberFor<T>>,
-	>,
-	P: KeyOwnerProofSystem<(KeyTypeId, T::BeefyId), Proof = T::KeyOwnerProof>,
-	P::IdentificationTuple: Clone,
-	L: Get<u64>,
-{
-	type Longevity = L;
-
-	fn publish_evidence(evidence: EquivocationEvidenceFor<T>) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn check_evidence(
-		evidence: EquivocationEvidenceFor<T>,
-	) -> Result<(), TransactionValidityError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn process_evidence(
-		reporter: Option<T::AccountId>,
-		evidence: EquivocationEvidenceFor<T>,
-	) -> Result<(), DispatchError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Methods for the `ValidateUnsigned` implementation:
 /// It restricts calls to `report_equivocation_unsigned` to local calls (i.e. extrinsics generated

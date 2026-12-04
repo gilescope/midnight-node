@@ -325,32 +325,7 @@ impl<K, V> IndexMut<usize> for IndexMap<K, V> {
 }
 }
 
-impl<'a, K, V> Extend<(&'a K, &'a V)> for IndexMap<K, V>
-where
-    K: Ord + Copy,
-    V: Copy,
-{
-    fn extend<T>(&mut self, iter: T)
-    where
-        T: IntoIterator<Item = (&'a K, &'a V)>,
-    { unreachable!() 
 
-}
-}
-
-impl<K, V> Extend<(K, V)> for IndexMap<K, V>
-where
-    K: Ord + Clone,
-{
-    fn extend<T>(&mut self, iter: T)
-    where
-        T: IntoIterator<Item = (K, V)>,
-    { unreachable!() 
-
-
-
-}
-}
 
 impl<K, V> FromIterator<(K, V)> for IndexMap<K, V>
 where

@@ -141,79 +141,9 @@ impl<C> CopiedConsumer<C> {
 }
 }
 
-impl<'a, T, C> Consumer<&'a T> for CopiedConsumer<C>
-where
-    C: Consumer<T>,
-    T: 'a + Copy,
-{
-    type Folder = CopiedFolder<C::Folder>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'a, T, C> UnindexedConsumer<&'a T> for CopiedConsumer<C>
-where
-    C: UnindexedConsumer<T>,
-    T: 'a + Copy,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct CopiedFolder<F> {
     base: F,
 }
 
-impl<'a, T, F> Folder<&'a T> for CopiedFolder<F>
-where
-    F: Folder<T>,
-    T: 'a + Copy,
-{
-    type Result = F::Result;
-
-    fn consume(self, &item: &'a T) -> Self { unreachable!() 
-
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = &'a T>,
-    { unreachable!() 
-
-
-}
-
-    fn complete(self) -> F::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

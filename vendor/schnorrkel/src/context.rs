@@ -295,47 +295,6 @@ where
     }
 }
 
-impl<H> SigningTranscript for XoFTranscript<H>
-where
-    H: Update + ExtendableOutput + Clone,
-{
-    fn commit_bytes(&mut self, label: &'static [u8], bytes: &[u8]) { unreachable!() 
-
-
-
-}
-
-    fn challenge_bytes(&mut self, label: &'static [u8], dest: &mut [u8]) { unreachable!() 
-
-
-
-
-
-}
-
-    fn witness_bytes_rng<R>(
-        &self,
-        label: &'static [u8],
-        dest: &mut [u8],
-        nonce_seeds: &[&[u8]],
-        mut rng: R,
-    ) where
-        R: RngCore + CryptoRng,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Schnorr signing transcript with the default `ThreadRng` replaced
 /// by an arbitrary `CryptoRng`.

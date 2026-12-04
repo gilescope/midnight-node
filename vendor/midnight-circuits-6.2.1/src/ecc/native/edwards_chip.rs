@@ -637,75 +637,7 @@ impl<C: EdwardsCurve> AssertionInstructions<C::Base, AssignedNativePoint<C>> for
 }
 }
 
-impl<C: EdwardsCurve> PublicInputInstructions<C::Base, AssignedNativePoint<C>> for EccChip<C> {
-    fn as_public_input(
-        &self,
-        _layouter: &mut impl Layouter<C::Base>,
-        p: &AssignedNativePoint<C>,
-    ) -> Result<Vec<AssignedNative<C::Base>>, Error> { unreachable!() 
 
-}
-
-    fn constrain_as_public_input(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        p: &AssignedNativePoint<C>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-}
-
-    fn assign_as_public_input(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        p: Value<C::CryptographicGroup>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<C: EdwardsCurve> PublicInputInstructions<C::Base, AssignedScalarOfNativeCurve<C>>
-    for EccChip<C>
-{
-    fn as_public_input(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        assigned: &AssignedScalarOfNativeCurve<C>,
-    ) -> Result<Vec<AssignedNative<C::Base>>, Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn constrain_as_public_input(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        assigned: &AssignedScalarOfNativeCurve<C>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-}
-
-    fn assign_as_public_input(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        value: Value<C::Scalar>,
-    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> { unreachable!() 
-
-
-
-}
-}
 
 impl<C: EdwardsCurve> EqualityInstructions<C::Base, AssignedNativePoint<C>> for EccChip<C> {
     fn is_equal(
@@ -757,19 +689,6 @@ impl<C: EdwardsCurve> EqualityInstructions<C::Base, AssignedNativePoint<C>> for 
 
 impl<C: EdwardsCurve> ZeroInstructions<C::Base, AssignedNativePoint<C>> for EccChip<C> {}
 
-impl<C: EdwardsCurve> ControlFlowInstructions<C::Base, AssignedNativePoint<C>> for EccChip<C> {
-    fn select(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        cond: &AssignedBit<C::Base>,
-        a: &AssignedNativePoint<C>,
-        b: &AssignedNativePoint<C>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
-
-
-
-}
-}
 
 #[cfg(any(test, feature = "testing"))]
 impl<C: EdwardsCurve> FromScratch<C::Base> for EccChip<C> {
@@ -816,27 +735,6 @@ impl<C: EdwardsCurve> EccChip<C> {
 
 }
 
-/// This conversion should not exist for Base -> Scalar. It is a tech debt. We
-/// should fix this as soon as compact supports types (other than assigned
-/// native) <https://github.com/midnightntwrk/midnight-circuits/issues/433>
-impl<C: EdwardsCurve>
-    ConversionInstructions<C::Base, AssignedNative<C::Base>, AssignedScalarOfNativeCurve<C>>
-    for EccChip<C>
-{
-    fn convert_value(&self, _x: &C::Base) -> Option<C::Scalar> { unreachable!() 
-
-}
-
-    fn convert(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        x: &AssignedNative<C::Base>,
-    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> { unreachable!() 
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

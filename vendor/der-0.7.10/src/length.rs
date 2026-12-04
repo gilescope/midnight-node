@@ -101,16 +101,6 @@ impl Add<Length> for Result<Length> {
 }
 }
 
-impl Sub for Length {
-    type Output = Result<Self>;
-
-    fn sub(self, other: Length) -> Result<Self> { unreachable!() 
-
-
-
-
-}
-}
 
 impl Sub<Length> for Result<Length> {
     type Output = Self;

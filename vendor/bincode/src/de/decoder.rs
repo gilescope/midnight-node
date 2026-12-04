@@ -42,15 +42,6 @@ impl<R: Reader, C: Config, Context> DecoderImpl<R, C, Context> {
 
 impl<R, C: Config, Context> Sealed for DecoderImpl<R, C, Context> {}
 
-impl<'de, R: BorrowReader<'de>, C: Config, Context> BorrowDecoder<'de>
-    for DecoderImpl<R, C, Context>
-{
-    type BR = R;
-
-    fn borrow_reader(&mut self) -> &mut Self::BR { unreachable!() 
-
-}
-}
 
 impl<R: Reader, C: Config, Context> Decoder for DecoderImpl<R, C, Context> {
     type R = R;
@@ -134,9 +125,3 @@ impl<Context, D: Decoder + ?Sized> Decoder for WithContext<'_, D, Context> {
 }
 }
 
-impl<'de, C, D: BorrowDecoder<'de>> BorrowDecoder<'de> for WithContext<'_, D, C> {
-    type BR = D::BR;
-    fn borrow_reader(&mut self) -> &mut Self::BR { unreachable!() 
-
-}
-}

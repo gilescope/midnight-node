@@ -225,14 +225,6 @@ impl AddAssign for Timespec {
 }
 }
 
-impl Sub for Timespec {
-    type Output = Self;
-
-    fn sub(self, rhs: Self) -> Self { unreachable!() 
-
-
-}
-}
 
 impl SubAssign for Timespec {
     fn sub_assign(&mut self, rhs: Self) { unreachable!() 

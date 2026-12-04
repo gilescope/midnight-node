@@ -361,25 +361,6 @@ where
 }
 }
 
-impl<F> CommittedInstanceInstructions<F, AssignedNative<F>> for NativeChip<F>
-where
-    F: CircuitField,
-{
-    fn constrain_as_committed_public_input(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        assigned: &AssignedNative<F>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl<F> AssignmentInstructions<F, AssignedBit<F>> for NativeChip<F>
 where
@@ -760,11 +741,6 @@ impl<F: CircuitField> Instantiable<F> for AssignedBit<F> {
 #[must_use]
 pub struct AssignedBit<F: CircuitField>(pub(crate) AssignedNative<F>);
 
-impl<F: CircuitField> Hash for AssignedBit<F> {
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl<F: CircuitField> InnerValue for AssignedBit<F> {
     type Element = bool;

@@ -101,15 +101,6 @@ impl Aligned for MerkleTreeDigest {
     }
 }
 
-impl<T: DynAligned> DynAligned for MerklePath<T> {
-    fn dyn_alignment(&self) -> Alignment { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl From<EmbeddedGroupAffine> for Value {
     fn from(value: EmbeddedGroupAffine) -> Value {
@@ -435,11 +426,6 @@ impl BinaryHashRepr for ValueReprAlignedValue {
 }
 }
 
-impl DynAligned for ValueReprAlignedValue {
-    fn dyn_alignment(&self) -> Alignment { unreachable!() 
-
-}
-}
 
 /// An extension for the `ValueAtom`.
 pub(crate) trait ValueAtomExt {

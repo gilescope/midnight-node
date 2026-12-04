@@ -58,14 +58,6 @@ impl Ord for MetaType {
 }
 }
 
-impl Hash for MetaType {
-    fn hash<H>(&self, state: &mut H)
-    where
-        H: Hasher,
-    { unreachable!() 
-
-}
-}
 
 impl Debug for MetaType {
     fn fmt(&self, f: &mut Formatter) -> Result<(), FmtError> { unreachable!() 

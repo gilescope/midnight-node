@@ -190,17 +190,6 @@ where
 
 }
 }
-impl<'de, T, Context> BorrowDecode<'de, Context> for Mutex<T>
-where
-    T: BorrowDecode<'de, Context>,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-}
-}
 
 impl<T> Encode for RwLock<T>
 where
@@ -219,17 +208,6 @@ where
     T: Decode<Context>,
 {
     fn decode<D: Decoder<Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> { unreachable!() 
-
-
-}
-}
-impl<'de, T, Context> BorrowDecode<'de, Context> for RwLock<T>
-where
-    T: BorrowDecode<'de, Context>,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
 
 
 }
@@ -412,16 +390,6 @@ impl<Context> Decode<Context> for SocketAddrV6 {
 }
 impl_borrow_decode!(SocketAddrV6);
 
-impl std::error::Error for EncodeError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
-
-
-
-
-
-
-}
-}
 impl std::error::Error for DecodeError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {

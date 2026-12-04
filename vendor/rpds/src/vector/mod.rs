@@ -492,20 +492,6 @@ where
 }
 }
 
-impl<T: Hash, P> Hash for Vector<T, P>
-where
-    P: SharedPointerKind,
-{
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 impl<T, P> Clone for Vector<T, P>
 where
@@ -560,16 +546,6 @@ where
 }
 }
 
-impl<T, P> Extend<T> for Vector<T, P>
-where
-    P: SharedPointerKind,
-{
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
-
-
-
-}
-}
 
 pub struct IterPtr<'a, T, P>
 where

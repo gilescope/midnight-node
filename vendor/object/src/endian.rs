@@ -350,21 +350,6 @@ impl Default for BigEndian {
 }
 }
 
-impl Endian for BigEndian {
-    #[inline]
-    fn from_big_endian(big_endian: bool) -> Option<Self> { unreachable!() 
-
-
-
-
-
-}
-
-    #[inline]
-    fn is_big_endian(self) -> bool { unreachable!() 
-
-}
-}
 
 /// The native endianness for the target platform.
 #[cfg(target_endian = "little")]

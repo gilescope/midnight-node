@@ -171,14 +171,6 @@ where
 }
 }
 
-impl<C> IsHigh for NonZeroScalar<C>
-where
-    C: CurveArithmetic,
-{
-    fn is_high(&self) -> Choice { unreachable!() 
-
-}
-}
 
 impl<C> Neg for NonZeroScalar<C>
 where
@@ -193,71 +185,9 @@ where
 }
 }
 
-impl<C> Mul<NonZeroScalar<C>> for NonZeroScalar<C>
-where
-    C: PrimeCurve + CurveArithmetic,
-{
-    type Output = Self;
-
-    #[inline]
-    fn mul(self, other: Self) -> Self { unreachable!() 
-
-}
-}
-
-impl<C> Mul<&NonZeroScalar<C>> for NonZeroScalar<C>
-where
-    C: PrimeCurve + CurveArithmetic,
-{
-    type Output = Self;
-
-    fn mul(self, other: &Self) -> Self { unreachable!() 
 
 
 
-
-
-}
-}
-
-/// Note: this is a non-zero reduction, as it's impl'd for [`NonZeroScalar`].
-impl<C, I> Reduce<I> for NonZeroScalar<C>
-where
-    C: CurveArithmetic,
-    I: Integer + ArrayEncoding,
-    Scalar<C>: Reduce<I> + ReduceNonZero<I>,
-{
-    type Bytes = <Scalar<C> as Reduce<I>>::Bytes;
-
-    fn reduce(n: I) -> Self { unreachable!() 
-
-
-
-}
-
-    fn reduce_bytes(bytes: &Self::Bytes) -> Self { unreachable!() 
-
-
-
-}
-}
-
-/// Note: forwards to the [`Reduce`] impl.
-impl<C, I> ReduceNonZero<I> for NonZeroScalar<C>
-where
-    Self: Reduce<I>,
-    C: CurveArithmetic,
-    I: Integer + ArrayEncoding,
-    Scalar<C>: Reduce<I, Bytes = Self::Bytes> + ReduceNonZero<I>,
-{
-    fn reduce_nonzero(n: I) -> Self { unreachable!() 
-
-}
-
-    fn reduce_nonzero_bytes(bytes: &Self::Bytes) -> Self { unreachable!() 
-
-}
-}
 
 impl<C> TryFrom<&[u8]> for NonZeroScalar<C>
 where

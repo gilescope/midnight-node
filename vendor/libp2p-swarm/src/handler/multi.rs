@@ -390,27 +390,6 @@ where
     }
 }
 
-impl<K, H> OutboundUpgradeSend for Upgrade<K, H>
-where
-    H: OutboundUpgradeSend,
-    K: Send + 'static,
-{
-    type Output = (K, <H as OutboundUpgradeSend>::Output);
-    type Error = (K, <H as OutboundUpgradeSend>::Error);
-    type Future = BoxFuture<'static, Result<Self::Output, Self::Error>>;
-
-    fn upgrade_outbound(mut self, resource: Stream, info: Self::Info) -> Self::Future { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Check that no two protocol names are equal.
 fn uniq_proto_names<I, T>(iter: I) -> Result<(), DuplicateProtonameError>

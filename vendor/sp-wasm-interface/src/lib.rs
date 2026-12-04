@@ -187,21 +187,7 @@ impl<T: PointerType> From<Pointer<T>> for usize {
 	}
 }
 
-impl<T: PointerType> IntoValue for Pointer<T> {
-	const VALUE_TYPE: ValueType = ValueType::I32;
-	fn into_value(self) -> Value { unreachable!() 
 
-}
-}
-
-impl<T: PointerType> TryFromValue for Pointer<T> {
-	fn try_from_value(val: Value) -> Option<Self> { unreachable!() 
-
-
-
-
-}
-}
 
 /// The word size used in wasm. Normally known as `usize` in Rust.
 pub type WordSize = u32;

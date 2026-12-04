@@ -59,13 +59,6 @@ impl Limb {
     }
 }
 
-impl CheckedMul for Limb {
-    #[inline]
-    fn checked_mul(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
-
-
-}
-}
 
 impl Mul<Limb> for Limb {
     type Output = Limb;
@@ -146,30 +139,8 @@ impl MulAssign<&Checked<Limb>> for Checked<Limb> {
 }
 }
 
-impl WrappingMul for Limb {
-    #[inline]
-    fn wrapping_mul(&self, v: &Self) -> Self { unreachable!() 
-
-}
-}
-
-impl MulMod for Limb {
-    type Output = Self;
-
-    fn mul_mod(&self, rhs: &Self, p: &NonZero<Self>) -> Self::Output { unreachable!() 
 
 
-}
-}
-
-impl SquareMod for Limb {
-    type Output = Self;
-
-    fn square_mod(&self, p: &NonZero<Self>) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

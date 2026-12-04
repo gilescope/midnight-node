@@ -170,37 +170,6 @@ impl<'a> UnicodeNormalization<Chars<'a>> for &'a str {
 }
 
 
-impl UnicodeNormalization<option::IntoIter<char>> for char {
-    #[inline]
-    fn nfd(self) -> Decompositions<option::IntoIter<char>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn nfkd(self) -> Decompositions<option::IntoIter<char>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn nfc(self) -> Recompositions<option::IntoIter<char>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn nfkc(self) -> Recompositions<option::IntoIter<char>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn cjk_compat_variants(self) -> Replacements<option::IntoIter<char>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn stream_safe(self) -> StreamSafe<option::IntoIter<char>> { unreachable!() 
-
-}
-}
 
 impl<I: Iterator<Item = char>> UnicodeNormalization<I> for I {
     #[inline]

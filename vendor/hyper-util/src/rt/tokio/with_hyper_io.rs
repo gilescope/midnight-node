@@ -36,33 +36,6 @@ impl<I> WithHyperIo<I> {
 }
 }
 
-/// [`WithHyperIo<I>`] is [`Read`] if `I` is [`AsyncRead`].
-///
-/// [`AsyncRead`]: tokio::io::AsyncRead
-/// [`Read`]: hyper::rt::Read
-impl<I> hyper::rt::Read for WithHyperIo<I>
-where
-    I: tokio::io::AsyncRead,
-{
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        mut buf: hyper::rt::ReadBufCursor<'_>,
-    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// [`WithHyperIo<I>`] is [`Write`] if `I` is [`AsyncWrite`].
 ///
@@ -104,22 +77,6 @@ where
 }
 }
 
-/// [`WithHyperIo<I>`] exposes its inner `I`'s [`AsyncRead`] implementation.
-///
-/// [`AsyncRead`]: tokio::io::AsyncRead
-impl<I> tokio::io::AsyncRead for WithHyperIo<I>
-where
-    I: tokio::io::AsyncRead,
-{
-    #[inline]
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut tokio::io::ReadBuf<'_>,
-    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
-
-}
-}
 
 /// [`WithHyperIo<I>`] exposes its inner `I`'s [`AsyncWrite`] implementation.
 ///

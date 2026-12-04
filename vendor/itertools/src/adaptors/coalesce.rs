@@ -167,27 +167,10 @@ pub trait DedupPredicate<T> {
     fn dedup_pair(&mut self, a: &T, b: &T) -> bool;
 }
 
-impl<DP, T> CoalescePredicate<T, T> for DedupPred2CoalescePred<DP>
-where
-    DP: DedupPredicate<T>,
-{
-    fn coalesce_pair(&mut self, t: T, item: T) -> Result<T, (T, T)> { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[derive(Clone, Debug)]
 pub struct DedupEq;
 
-impl<T: PartialEq> DedupPredicate<T> for DedupEq {
-    fn dedup_pair(&mut self, a: &T, b: &T) -> bool { unreachable!() 
-
-}
-}
 
 impl<T, F: FnMut(&T, &T) -> bool> DedupPredicate<T> for F {
     fn dedup_pair(&mut self, a: &T, b: &T) -> bool { unreachable!() 
@@ -224,22 +207,6 @@ pub type DedupByWithCount<I, Pred> =
 #[derive(Clone, Debug)]
 pub struct DedupPredWithCount2CoalescePred<DP>(DP);
 
-impl<DP, T> CoalescePredicate<T, (usize, T)> for DedupPredWithCount2CoalescePred<DP>
-where
-    DP: DedupPredicate<T>,
-{
-    fn coalesce_pair(
-        &mut self,
-        (c, t): (usize, T),
-        item: T,
-    ) -> Result<(usize, T), ((usize, T), (usize, T))> { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// An iterator adaptor that removes repeated duplicates, while keeping a count of how many
 /// repeated elements were present.

@@ -160,18 +160,4 @@ impl<'de> serde_core::Deserializer<'de> for Deserializer<'de> {
     }
 }
 
-impl<'de> serde_core::de::IntoDeserializer<'de, Error> for Deserializer<'de> {
-    type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
-
-impl<'de> serde_core::de::IntoDeserializer<'de, Error> for Spanned<DeTable<'de>> {
-    type Deserializer = Deserializer<'de>;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}

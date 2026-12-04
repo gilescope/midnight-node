@@ -184,12 +184,6 @@ impl EncodePublicKey for SigningKey {
 }
 }
 
-impl Signer<Signature> for SigningKey {
-    /// Generate a [`Signature`] using a given [`SigningKey`].
-    fn try_sign(&self, message: &[u8]) -> Result<Signature, ed25519::signature::Error> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "pkcs8")]
 impl TryFrom<KeypairBytes> for SigningKey {

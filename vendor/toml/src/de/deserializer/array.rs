@@ -49,13 +49,6 @@ impl<'de> serde_core::Deserializer<'de> for ArrayDeserializer<'de> {
     }
 }
 
-impl<'de> serde_core::de::IntoDeserializer<'de, Error> for ArrayDeserializer<'de> {
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
 
 pub(crate) struct ArraySeqAccess<'i> {
     iter: alloc::vec::IntoIter<Spanned<DeValue<'i>>>,

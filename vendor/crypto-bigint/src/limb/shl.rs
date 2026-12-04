@@ -103,29 +103,7 @@ macro_rules! impl_shl {
 
 impl_shl!(i32, u32, usize);
 
-impl ShlVartime for Limb {
-    #[inline]
-    fn overflowing_shl_vartime(&self, shift: u32) -> Option<Self> { unreachable!() 
 
-}
-
-    #[inline]
-    fn unbounded_shl_vartime(&self, shift: u32) -> Self { unreachable!() 
-
-}
-
-    #[inline]
-    fn wrapping_shl_vartime(&self, shift: u32) -> Self { unreachable!() 
-
-}
-}
-
-impl WrappingShl for Limb {
-    #[inline]
-    fn wrapping_shl(&self, shift: u32) -> Limb { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

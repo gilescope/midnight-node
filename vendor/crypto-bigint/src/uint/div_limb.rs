@@ -259,19 +259,6 @@ impl Reciprocal {
     }
 }
 
-impl CtSelect for Reciprocal {
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 // `CtOption.map()` needs this; for some reason it doesn't use the value it already has
 // for the `None` branch.

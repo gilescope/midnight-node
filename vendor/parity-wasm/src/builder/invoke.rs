@@ -10,10 +10,3 @@ pub trait Invoke<A> {
 /// Identity chain element
 pub struct Identity;
 
-impl<A> Invoke<A> for Identity {
-	type Result = A;
-
-	fn invoke(self, arg: A) -> A { unreachable!() 
-
-}
-}

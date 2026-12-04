@@ -97,11 +97,6 @@ pub enum InherentError {
 	TrieError,
 }
 
-impl IsFatalError for InherentError {
-	fn is_fatal_error(&self) -> bool { unreachable!() 
-
-}
-}
 
 /// Holds a chunk of data retrieved from storage along with
 /// a proof that the data was stored at that location in the trie.
@@ -119,11 +114,6 @@ pub trait TransactionStorageProofInherentData {
 	fn storage_proof(&self) -> Result<Option<TransactionStorageProof>, Error>;
 }
 
-impl TransactionStorageProofInherentData for InherentData {
-	fn storage_proof(&self) -> Result<Option<TransactionStorageProof>, Error> { unreachable!() 
-
-}
-}
 
 /// Provider for inherent data.
 #[cfg(feature = "std")]

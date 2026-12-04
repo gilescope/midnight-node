@@ -372,12 +372,6 @@ pub trait AsSliceOf {
     fn as_slice_of<T: FromByteSlice>(&self) -> Result<&[T], Error>;
 }
 
-impl<U: AsRef<[u8]> + ?Sized> AsSliceOf for U {
-    #[inline]
-    fn as_slice_of<T: FromByteSlice>(&self) -> Result<&[T], Error> { unreachable!() 
-
-}
-}
 
 /// Trait for converting from a mutable byte slice to a mutable slice of a fundamental, built-in
 /// numeric type.
@@ -402,12 +396,6 @@ pub trait AsMutSliceOf {
     fn as_mut_slice_of<T: FromByteSlice>(&mut self) -> Result<&mut [T], Error>;
 }
 
-impl<U: AsMut<[u8]> + ?Sized> AsMutSliceOf for U {
-    #[inline]
-    fn as_mut_slice_of<T: FromByteSlice>(&mut self) -> Result<&mut [T], Error> { unreachable!() 
-
-}
-}
 
 /// Trait for converting from an immutable slice of a fundamental, built-in numeric type to an
 /// immutable byte slice.

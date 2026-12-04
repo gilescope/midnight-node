@@ -26,19 +26,6 @@ pub struct DefaultInterpreter;
 impl Interpreter for DefaultInterpreter { }
 
 pub struct LossyInterpreter;
-impl Interpreter for LossyInterpreter {
-    fn interpret_as_bool(v: &Value) -> Cow<'_, Value> { unreachable!() 
-
-
-
-}
-
-    fn interpret_as_num(v: &Value) -> Cow<'_, Value> { unreachable!() 
-
-
-
-}
-}
 
 pub struct ConfiguredValueDe<'c, I = DefaultInterpreter> {
     pub config: &'c Figment,

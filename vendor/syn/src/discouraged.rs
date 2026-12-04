@@ -208,18 +208,3 @@ pub trait AnyDelimiter {
     fn parse_any_delimiter(&self) -> Result<(Delimiter, DelimSpan, ParseBuffer)>;
 }
 
-impl<'a> AnyDelimiter for ParseBuffer<'a> {
-    fn parse_any_delimiter(&self) -> Result<(Delimiter, DelimSpan, ParseBuffer)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}

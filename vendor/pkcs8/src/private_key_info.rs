@@ -395,11 +395,6 @@ pub trait BitStringLike {
     fn as_bit_string(&self) -> BitStringRef<'_>;
 }
 
-impl BitStringLike for BitStringRef<'_> {
-    fn as_bit_string(&self) -> BitStringRef<'_> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "alloc")]
 pub(crate) mod allocating {

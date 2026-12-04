@@ -87,23 +87,3 @@ pub enum ValidationResult<H> {
 /// A gossip message validator that discards all messages.
 pub struct DiscardAll;
 
-impl<B: BlockT> Validator<B> for DiscardAll {
-	fn validate(
-		&self,
-		_context: &mut dyn ValidatorContext<B>,
-		_sender: &PeerId,
-		_data: &[u8],
-	) -> ValidationResult<B::Hash> { unreachable!() 
-
-}
-
-	fn message_expired<'a>(&'a self) -> Box<dyn FnMut(B::Hash, &[u8]) -> bool + 'a> { unreachable!() 
-
-}
-
-	fn message_allowed<'a>(
-		&'a self,
-	) -> Box<dyn FnMut(&PeerId, MessageIntent, &B::Hash, &[u8]) -> bool + 'a> { unreachable!() 
-
-}
-}

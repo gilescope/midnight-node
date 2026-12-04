@@ -143,59 +143,6 @@ impl<R: fmt::Debug> fmt::Debug for BufReader<R> {
 }
 }
 
-impl<R: AsyncRead + AsyncSeek> AsyncSeek for BufReader<R> {
-    /// Seek to an offset, in bytes, in the underlying reader.
-    ///
-    /// The position used for seeking with `SeekFrom::Current(_)` is the
-    /// position the underlying reader would be at if the `BufReader` had no
-    /// internal buffer.
-    ///
-    /// Seeking always discards the internal buffer, even if the seek position
-    /// would otherwise fall within it. This guarantees that calling
-    /// `.into_inner()` immediately after a seek yields the underlying reader
-    /// at the same position.
-    ///
-    /// To seek without discarding the internal buffer, use
-    /// [`BufReader::seek_relative`](BufReader::seek_relative) or
-    /// [`BufReader::poll_seek_relative`](BufReader::poll_seek_relative).
-    ///
-    /// See [`AsyncSeek`](futures_io::AsyncSeek) for more details.
-    ///
-    /// Note: In the edge case where you're seeking with `SeekFrom::Current(n)`
-    /// where `n` minus the internal buffer length overflows an `i64`, two
-    /// seeks will be performed instead of one. If the second seek returns
-    /// `Err`, the underlying reader will be left at the same position it would
-    /// have if you called `seek` with `SeekFrom::Current(0)`.
-    fn poll_seek(
-        mut self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        pos: SeekFrom,
-    ) -> Poll<io::Result<u64>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Future for the [`BufReader::seek_relative`](self::BufReader::seek_relative) method.
 #[derive(Debug)]
@@ -206,23 +153,3 @@ pub struct SeeKRelative<'a, R> {
     first: bool,
 }
 
-impl<R> Future for SeeKRelative<'_, R>
-where
-    R: AsyncRead + AsyncSeek,
-{
-    type Output = io::Result<()>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}

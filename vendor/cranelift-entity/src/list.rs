@@ -98,12 +98,6 @@ impl<T: EntityRef + ReservedValue> PartialEq for ListPool<T> {
 }
 }
 
-impl<T: core::hash::Hash + EntityRef + ReservedValue> core::hash::Hash for ListPool<T> {
-    fn hash<H: __core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-}
-}
 
 impl<T: EntityRef + ReservedValue> Default for ListPool<T> {
     fn default() -> Self { unreachable!() 

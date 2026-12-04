@@ -133,20 +133,7 @@ impl Type<Postgres> for PgLQuery {
     }
 }
 
-impl PgHasArrayType for PgLQuery {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
 
-}
-}
-
-impl Encode<'_, Postgres> for PgLQuery {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-
-
-}
-}
 
 impl<'r> Decode<'r, Postgres> for PgLQuery {
     fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 

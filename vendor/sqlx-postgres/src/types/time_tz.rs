@@ -33,11 +33,6 @@ pub struct PgTimeTz<Time = DefaultTime, Offset = DefaultOffset> {
     pub offset: Offset,
 }
 
-impl<Time, Offset> PgHasArrayType for PgTimeTz<Time, Offset> {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "chrono")]
 mod chrono {

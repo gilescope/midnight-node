@@ -51,15 +51,6 @@ impl Message for bool {
 }
 }
 
-/// `google.protobuf.BoolValue`
-impl Name for bool {
-    const NAME: &'static str = "BoolValue";
-    const PACKAGE: &'static str = "google.protobuf";
-
-    fn type_url() -> String { unreachable!() 
-
-}
-}
 
 /// `google.protobuf.UInt32Value`
 impl Message for u32 {
@@ -93,15 +84,6 @@ impl Message for u32 {
 }
 }
 
-/// `google.protobuf.UInt32Value`
-impl Name for u32 {
-    const NAME: &'static str = "UInt32Value";
-    const PACKAGE: &'static str = "google.protobuf";
-
-    fn type_url() -> String { unreachable!() 
-
-}
-}
 
 /// `google.protobuf.UInt64Value`
 impl Message for u64 {
@@ -135,15 +117,6 @@ impl Message for u64 {
 }
 }
 
-/// `google.protobuf.UInt64Value`
-impl Name for u64 {
-    const NAME: &'static str = "UInt64Value";
-    const PACKAGE: &'static str = "google.protobuf";
-
-    fn type_url() -> String { unreachable!() 
-
-}
-}
 
 /// `google.protobuf.Int32Value`
 impl Message for i32 {
@@ -177,15 +150,6 @@ impl Message for i32 {
 }
 }
 
-/// `google.protobuf.Int32Value`
-impl Name for i32 {
-    const NAME: &'static str = "Int32Value";
-    const PACKAGE: &'static str = "google.protobuf";
-
-    fn type_url() -> String { unreachable!() 
-
-}
-}
 
 /// `google.protobuf.Int64Value`
 impl Message for i64 {
@@ -219,15 +183,6 @@ impl Message for i64 {
 }
 }
 
-/// `google.protobuf.Int64Value`
-impl Name for i64 {
-    const NAME: &'static str = "Int64Value";
-    const PACKAGE: &'static str = "google.protobuf";
-
-    fn type_url() -> String { unreachable!() 
-
-}
-}
 
 /// `google.protobuf.FloatValue`
 impl Message for f32 {
@@ -261,15 +216,6 @@ impl Message for f32 {
 }
 }
 
-/// `google.protobuf.FloatValue`
-impl Name for f32 {
-    const NAME: &'static str = "FloatValue";
-    const PACKAGE: &'static str = "google.protobuf";
-
-    fn type_url() -> String { unreachable!() 
-
-}
-}
 
 /// `google.protobuf.DoubleValue`
 impl Message for f64 {
@@ -303,15 +249,6 @@ impl Message for f64 {
 }
 }
 
-/// `google.protobuf.DoubleValue`
-impl Name for f64 {
-    const NAME: &'static str = "DoubleValue";
-    const PACKAGE: &'static str = "google.protobuf";
-
-    fn type_url() -> String { unreachable!() 
-
-}
-}
 
 /// `google.protobuf.StringValue`
 impl Message for String {
@@ -345,15 +282,6 @@ impl Message for String {
 }
 }
 
-/// `google.protobuf.StringValue`
-impl Name for String {
-    const NAME: &'static str = "StringValue";
-    const PACKAGE: &'static str = "google.protobuf";
-
-    fn type_url() -> String { unreachable!() 
-
-}
-}
 
 /// `google.protobuf.BytesValue`
 impl Message for Vec<u8> {

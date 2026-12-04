@@ -21,31 +21,6 @@ pub struct QueryAs<'q, DB: Database, O, A> {
     pub(crate) output: PhantomData<O>,
 }
 
-impl<'q, DB, O: Send, A: Send> Execute<'q, DB> for QueryAs<'q, DB, O, A>
-where
-    DB: Database,
-    A: 'q + IntoArguments<'q, DB>,
-{
-    #[inline]
-    fn sql(&self) -> &'q str { unreachable!() 
-
-}
-
-    #[inline]
-    fn statement(&self) -> Option<&DB::Statement<'q>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
-
-}
-
-    #[inline]
-    fn persistent(&self) -> bool { unreachable!() 
-
-}
-}
 
 impl<'q, DB: Database, O> QueryAs<'q, DB, O, <DB as Database>::Arguments<'q>> {
     /// Bind a value for use with this SQL query.

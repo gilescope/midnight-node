@@ -229,14 +229,6 @@ impl<T: Ord> Ord for Slice<T> {
 }
 }
 
-impl<T: Hash> Hash for Slice<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-}
-}
 
 impl<T> Index<usize> for Slice<T> {
     type Output = T;

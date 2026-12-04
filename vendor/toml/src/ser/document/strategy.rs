@@ -301,29 +301,6 @@ impl serde_core::ser::SerializeTupleStruct for ArrayWalkValue {
 
 pub(crate) struct StructWalkValue;
 
-impl serde_core::ser::SerializeMap for StructWalkValue {
-    type Ok = core::convert::Infallible;
-    type Error = SerializationStrategy;
-
-    fn serialize_key<T>(&mut self, _input: &T) -> Result<(), Self::Error>
-    where
-        T: serde_core::ser::Serialize + ?Sized,
-    { unreachable!() 
-
-}
-
-    fn serialize_value<T>(&mut self, _value: &T) -> Result<(), Self::Error>
-    where
-        T: serde_core::ser::Serialize + ?Sized,
-    { unreachable!() 
-
-}
-
-    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
-
-
-}
-}
 
 impl serde_core::ser::SerializeStruct for StructWalkValue {
     type Ok = core::convert::Infallible;

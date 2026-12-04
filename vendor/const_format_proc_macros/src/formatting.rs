@@ -22,16 +22,6 @@ impl NumberFormatting {
     }
 }
 
-impl ToTokens for NumberFormatting {
-    fn to_tokens(&self, ts: &mut TokenStream2) { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 ////////////////////////////////////////////////////////////////////////////////
 

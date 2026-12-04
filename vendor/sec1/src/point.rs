@@ -244,14 +244,6 @@ where
 }
 }
 
-impl<Size> Hash for EncodedPoint<Size>
-where
-    Size: ModulusSize,
-{
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl<Size: ModulusSize> PartialOrd for EncodedPoint<Size>
 where

@@ -90,14 +90,6 @@ pub type Punctuated<P, T> = PunctuatedInner<P, T, NoTrailing>;
 
 pub type PunctuatedTrailing<P, T> = PunctuatedInner<P, T, Trailing>;
 
-impl<P: Parse, T: Parse + syn::token::Token> Parse for PunctuatedInner<P, T, Trailing> {
-	fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
-
-
-
-
-}
-}
 
 impl<P: Parse, T: Parse> Parse for PunctuatedInner<P, T, NoTrailing> {
 	fn parse(input: ParseStream) -> Result<Self> {
@@ -108,11 +100,6 @@ impl<P: Parse, T: Parse> Parse for PunctuatedInner<P, T, NoTrailing> {
 	}
 }
 
-impl<P: ToTokens, T: ToTokens, V> ToTokens for PunctuatedInner<P, T, V> {
-	fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-}
-}
 
 impl<P: Clone, T: Clone, V: Clone> Clone for PunctuatedInner<P, T, V> {
 	fn clone(&self) -> Self { unreachable!() 
@@ -126,40 +113,13 @@ pub struct Meta {
 	pub inner: syn::Meta,
 }
 
-impl Parse for Meta {
-	fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
 
-}
-}
-
-impl ToTokens for Meta {
-	fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-
-
-
-
-}
-}
 
 pub struct OuterAttributes {
 	pub inner: Vec<syn::Attribute>,
 }
 
-impl Parse for OuterAttributes {
-	fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
 
-
-}
-}
-
-impl ToTokens for OuterAttributes {
-	fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-
-
-}
-}
 
 
 /// Auxiliary structure to check if a given `Ident` is contained in an ast.
@@ -172,15 +132,5 @@ impl<'ast> ContainsIdent<'ast> {
 
 }
 
-impl<'ast> Visit<'ast> for ContainsIdent<'ast> {
-	fn visit_ident(&mut self, input: &'ast Ident) { unreachable!() 
-
-}
-
-	fn visit_macro(&mut self, input: &'ast syn::Macro) { unreachable!() 
-
-
-}
-}
 
 

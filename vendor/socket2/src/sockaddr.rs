@@ -435,11 +435,6 @@ impl PartialEq for SockAddr {
 
 impl Eq for SockAddr {}
 
-impl Hash for SockAddr {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

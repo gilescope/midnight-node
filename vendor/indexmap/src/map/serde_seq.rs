@@ -86,32 +86,6 @@ where
 /// Visitor to deserialize a *sequenced* `IndexMap`
 struct SeqVisitor<K, V, S>(PhantomData<(K, V, S)>);
 
-impl<'de, K, V, S> Visitor<'de> for SeqVisitor<K, V, S>
-where
-    K: Deserialize<'de> + Eq + Hash,
-    V: Deserialize<'de>,
-    S: Default + BuildHasher,
-{
-    type Value = IndexMap<K, V, S>;
-
-    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
-
-}
-
-    fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-    where
-        A: SeqAccess<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// Deserializes an [`IndexMap`] from an ordered sequence.
 ///

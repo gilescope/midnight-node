@@ -156,21 +156,6 @@ pub trait BitViewSized: BitView + Sized {
 	fn as_raw_mut_slice(&mut self) -> &mut [Self::Store];
 }
 
-impl<T> BitViewSized for T
-where T: BitStore
-{
-	const ZERO: Self = <T as BitStore>::ZERO;
-
-	#[inline]
-	fn as_raw_slice(&self) -> &[Self::Store] { unreachable!() 
-
-}
-
-	#[inline]
-	fn as_raw_mut_slice(&mut self) -> &mut [Self::Store] { unreachable!() 
-
-}
-}
 
 impl<T, const N: usize> BitViewSized for [T; N]
 where T: BitStore

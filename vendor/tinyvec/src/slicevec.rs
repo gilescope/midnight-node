@@ -631,14 +631,6 @@ impl<'s, T> BorrowMut<[T]> for SliceVec<'s, T> {
   }
 }
 
-impl<'s, T> Extend<T> for SliceVec<'s, T> {
-  #[inline]
-  fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
-
-
-
-}
-}
 
 impl<'s, T> IntoIterator for SliceVec<'s, T> {
   type Item = &'s mut T;
@@ -689,15 +681,6 @@ where
 }
 }
 
-impl<'s, T> Hash for SliceVec<'s, T>
-where
-  T: Hash,
-{
-  #[inline]
-  fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "experimental_write_impl")]
 impl<'s> core::fmt::Write for SliceVec<'s, u8> {

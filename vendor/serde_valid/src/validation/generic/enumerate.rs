@@ -146,18 +146,6 @@ macro_rules! impl_validate_generic_enumerate_path {
 impl_validate_generic_enumerate_path!(&std::path::Path);
 impl_validate_generic_enumerate_path!(std::path::PathBuf);
 
-impl<T> ValidateCompositedEnumerate<&[&'static str]> for T
-where
-    T: ValidateEnumerate<&'static str>,
-{
-    fn validate_composited_enumerate(
-        &self,
-        limit: &[&'static str],
-    ) -> Result<(), crate::validation::Composited<EnumerateError>> { unreachable!() 
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

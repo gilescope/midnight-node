@@ -388,18 +388,6 @@ pub trait ConditionallyNegatable {
     fn conditional_negate(&mut self, choice: Choice);
 }
 
-impl<T> ConditionallyNegatable for T
-where
-    T: ConditionallyAssignable,
-    for<'a> &'a T: Neg<Output = T>,
-{
-    #[inline]
-    fn conditional_negate(&mut self, choice: Choice) { unreachable!() 
-
-
-
-}
-}
 
 /// A type which can be conditionally assigned in constant time.
 pub trait ConditionallyAssignable {
@@ -428,15 +416,6 @@ pub trait ConditionallyAssignable {
     fn conditional_assign(&mut self, other: &Self, choice: Choice);
 }
 
-impl<T> ConditionallyAssignable for T
-where
-    T: ConditionallySelectable,
-{
-    #[inline]
-    fn conditional_assign(&mut self, other: &Self, choice: Choice) { unreachable!() 
-
-}
-}
 
 /// A type which is conditionally swappable in constant time.
 pub trait ConditionallySwappable {
@@ -451,14 +430,3 @@ pub trait ConditionallySwappable {
     fn conditional_swap(&mut self, other: &mut Self, choice: Choice);
 }
 
-impl<T> ConditionallySwappable for T
-where
-    T: ConditionallyAssignable + Copy,
-{
-    #[inline]
-    fn conditional_swap(&mut self, other: &mut T, choice: Choice) { unreachable!() 
-
-
-
-}
-}

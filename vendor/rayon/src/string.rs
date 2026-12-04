@@ -7,17 +7,6 @@ use crate::math::simplify_range;
 use crate::prelude::*;
 use std::ops::{Range, RangeBounds};
 
-impl<'a> ParallelDrainRange<usize> for &'a mut String {
-    type Iter = Drain<'a>;
-    type Item = char;
-
-    fn par_drain<R: RangeBounds<usize>>(self, range: R) -> Self::Iter { unreachable!() 
-
-
-
-
-}
-}
 
 /// Draining parallel iterator that moves a range of characters out of a string,
 /// but keeps the total capacity.

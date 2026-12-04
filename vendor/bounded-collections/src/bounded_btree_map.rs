@@ -351,22 +351,6 @@ where
 }
 }
 
-impl<I, K, V, Bound> TryCollect<BoundedBTreeMap<K, V, Bound>> for I
-where
-	K: Ord,
-	I: ExactSizeIterator + Iterator<Item = (K, V)>,
-	Bound: Get<u32>,
-{
-	type Error = &'static str;
-
-	fn try_collect(self) -> Result<BoundedBTreeMap<K, V, Bound>, Self::Error> { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[cfg(any(feature = "scale-codec", feature = "jam-codec"))]
 macro_rules! codec_impl {

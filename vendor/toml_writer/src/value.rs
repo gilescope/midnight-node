@@ -35,47 +35,12 @@ impl WriteTomlValue for bool {
     }
 }
 
-impl WriteTomlValue for u8 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
 
-}
-}
 
-impl WriteTomlValue for i8 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
 
-}
-}
 
-impl WriteTomlValue for u16 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
 
-}
-}
 
-impl WriteTomlValue for i16 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-}
-}
-
-impl WriteTomlValue for u32 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-}
-}
-
-impl WriteTomlValue for i32 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-}
-}
-
-impl WriteTomlValue for u64 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-}
-}
 
 impl WriteTomlValue for i64 {
     fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
@@ -83,35 +48,8 @@ impl WriteTomlValue for i64 {
     }
 }
 
-impl WriteTomlValue for u128 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-}
-}
-
-impl WriteTomlValue for i128 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-}
-}
-
-impl WriteTomlValue for f32 {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl WriteTomlValue for f64 {
     fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
@@ -131,13 +69,6 @@ impl WriteTomlValue for f64 {
     }
 }
 
-impl WriteTomlValue for char {
-    fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
-
-
-
-}
-}
 
 impl WriteTomlValue for str {
     fn write_toml_value<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {

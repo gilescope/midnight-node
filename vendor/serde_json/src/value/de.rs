@@ -1025,91 +1025,11 @@ struct EnumRefDeserializer<'de> {
     value: Option<&'de Value>,
 }
 
-impl<'de> EnumAccess<'de> for EnumRefDeserializer<'de> {
-    type Error = Error;
-    type Variant = VariantRefDeserializer<'de>;
-
-    fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant), Error>
-    where
-        V: DeserializeSeed<'de>,
-    { unreachable!() 
-
-
-
-}
-}
 
 struct VariantRefDeserializer<'de> {
     value: Option<&'de Value>,
 }
 
-impl<'de> VariantAccess<'de> for VariantRefDeserializer<'de> {
-    type Error = Error;
-
-    fn unit_variant(self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-}
-
-    fn newtype_variant_seed<T>(self, seed: T) -> Result<T::Value, Error>
-    where
-        T: DeserializeSeed<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn tuple_variant<V>(self, _len: usize, visitor: V) -> Result<V::Value, Error>
-    where
-        V: Visitor<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn struct_variant<V>(
-        self,
-        _fields: &'static [&'static str],
-        visitor: V,
-    ) -> Result<V::Value, Error>
-    where
-        V: Visitor<'de>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 struct SeqRefDeserializer<'de> {
     iter: slice::Iter<'de, Value>,
@@ -1432,18 +1352,6 @@ impl<'de> de::Deserializer<'de> for BorrowedCowStrDeserializer<'de> {
     }
 }
 
-impl<'de> de::EnumAccess<'de> for BorrowedCowStrDeserializer<'de> {
-    type Error = Error;
-    type Variant = UnitOnly;
-
-    fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Error>
-    where
-        T: de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-
-}
-}
 
 struct UnitOnly;
 

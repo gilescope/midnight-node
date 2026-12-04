@@ -60,19 +60,6 @@ pub struct RuntimeApiMetadataIR<T: Form = MetaForm> {
 	pub version: Compact<u32>,
 }
 
-impl IntoPortable for RuntimeApiMetadataIR {
-	type Output = RuntimeApiMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 /// Metadata of a runtime method.
 #[derive(Encode)]
@@ -90,19 +77,6 @@ pub struct RuntimeApiMethodMetadataIR<T: Form = MetaForm> {
 	pub deprecation_info: ItemDeprecationInfoIR<T>,
 }
 
-impl IntoPortable for RuntimeApiMethodMetadataIR {
-	type Output = RuntimeApiMethodMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 /// Metadata of a runtime method parameter.
 #[derive(Encode)]
@@ -114,16 +88,6 @@ pub struct RuntimeApiMethodParamMetadataIR<T: Form = MetaForm> {
 	pub ty: T::Type,
 }
 
-impl IntoPortable for RuntimeApiMethodParamMetadataIR {
-	type Output = RuntimeApiMethodParamMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 /// Metadata of a pallet view function method.
 #[derive(Encode, Decode)]
@@ -143,20 +107,6 @@ pub struct PalletViewFunctionMetadataIR<T: Form = MetaForm> {
 	pub deprecation_info: ItemDeprecationInfoIR<T>,
 }
 
-impl IntoPortable for PalletViewFunctionMetadataIR {
-	type Output = PalletViewFunctionMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// Metadata of a pallet view function method argument.
 #[derive(Encode, Decode)]
@@ -168,16 +118,6 @@ pub struct PalletViewFunctionParamMetadataIR<T: Form = MetaForm> {
 	pub ty: T::Type,
 }
 
-impl IntoPortable for PalletViewFunctionParamMetadataIR {
-	type Output = PalletViewFunctionParamMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 /// The intermediate representation for a pallet metadata.
 #[derive(Encode)]
@@ -208,29 +148,6 @@ pub struct PalletMetadataIR<T: Form = MetaForm> {
 	pub deprecation_info: ItemDeprecationInfoIR<T>,
 }
 
-impl IntoPortable for PalletMetadataIR {
-	type Output = PalletMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Metadata of the extrinsic used by the runtime.
 #[derive(Encode)]
@@ -271,22 +188,6 @@ impl<T: Form> ExtrinsicMetadataIR<T> {
 	}
 }
 
-impl IntoPortable for ExtrinsicMetadataIR {
-	type Output = ExtrinsicMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Metadata of a pallet's associated type.
 #[derive(Encode)]
@@ -300,17 +201,6 @@ pub struct PalletAssociatedTypeMetadataIR<T: Form = MetaForm> {
 	pub docs: Vec<T::String>,
 }
 
-impl IntoPortable for PalletAssociatedTypeMetadataIR {
-	type Output = PalletAssociatedTypeMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// Metadata of an extrinsic's signed extension.
 #[derive(Encode)]
@@ -324,17 +214,6 @@ pub struct TransactionExtensionMetadataIR<T: Form = MetaForm> {
 	pub implicit: T::Type,
 }
 
-impl IntoPortable for TransactionExtensionMetadataIR {
-	type Output = TransactionExtensionMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// All metadata of the pallet's storage.
 ///
@@ -348,16 +227,6 @@ pub struct PalletStorageMetadataIR<T: Form = MetaForm> {
 	pub entries: Vec<StorageEntryMetadataIR<T>>,
 }
 
-impl IntoPortable for PalletStorageMetadataIR {
-	type Output = PalletStorageMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 /// Metadata about one storage entry.
 #[derive(Encode)]
@@ -377,20 +246,6 @@ pub struct StorageEntryMetadataIR<T: Form = MetaForm> {
 	pub deprecation_info: ItemDeprecationInfoIR<T>,
 }
 
-impl IntoPortable for StorageEntryMetadataIR {
-	type Output = StorageEntryMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// A storage entry modifier indicates how a storage entry is returned when fetched and what the
 /// value will be if the key is not present. Specifically this refers to the "return type" when
@@ -443,20 +298,6 @@ pub enum StorageEntryTypeIR<T: Form = MetaForm> {
 	},
 }
 
-impl IntoPortable for StorageEntryTypeIR {
-	type Output = StorageEntryTypeIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// Metadata for all calls in a pallet
 #[derive(Encode)]
@@ -468,16 +309,6 @@ pub struct PalletCallMetadataIR<T: Form = MetaForm> {
 	pub deprecation_info: EnumDeprecationInfoIR<T>,
 }
 
-impl IntoPortable for PalletCallMetadataIR {
-	type Output = PalletCallMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 /// Metadata about the pallet Event type.
 #[derive(Encode)]
@@ -489,16 +320,6 @@ pub struct PalletEventMetadataIR<T: Form = MetaForm> {
 	pub deprecation_info: EnumDeprecationInfoIR<T>,
 }
 
-impl IntoPortable for PalletEventMetadataIR {
-	type Output = PalletEventMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 /// Metadata about one pallet constant.
 #[derive(Encode)]
@@ -516,19 +337,6 @@ pub struct PalletConstantMetadataIR<T: Form = MetaForm> {
 	pub deprecation_info: ItemDeprecationInfoIR<T>,
 }
 
-impl IntoPortable for PalletConstantMetadataIR {
-	type Output = PalletConstantMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 /// Metadata about a pallet error.
 #[derive(Encode)]
@@ -540,16 +348,6 @@ pub struct PalletErrorMetadataIR<T: Form = MetaForm> {
 	pub deprecation_info: EnumDeprecationInfoIR<T>,
 }
 
-impl IntoPortable for PalletErrorMetadataIR {
-	type Output = PalletErrorMetadataIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-}
-}
 
 /// The type of the outer enums.
 #[derive(Encode)]
@@ -577,17 +375,6 @@ pub struct OuterEnumsIR<T: Form = MetaForm> {
 	pub error_enum_ty: T::Type,
 }
 
-impl IntoPortable for OuterEnumsIR {
-	type Output = OuterEnumsIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// Deprecation information for generic items.
 #[derive(Encode)]
@@ -606,21 +393,6 @@ pub enum ItemDeprecationInfoIR<T: Form = MetaForm> {
 	},
 }
 
-impl IntoPortable for ItemDeprecationInfoIR {
-	type Output = ItemDeprecationInfoIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Deprecation information for enums in which specific variants can be deprecated.
 /// If the map is empty, then nothing is deprecated.
@@ -637,14 +409,6 @@ impl<T: Form> EnumDeprecationInfoIR<T> {
 
 }
 
-impl IntoPortable for EnumDeprecationInfoIR {
-	type Output = EnumDeprecationInfoIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 /// Deprecation information for an item or variant in the metadata.
 #[derive(Encode)]
@@ -670,17 +434,3 @@ impl<T: Form> Into<ItemDeprecationInfoIR<T>> for VariantDeprecationInfoIR<T> {
 }
 }
 
-impl IntoPortable for VariantDeprecationInfoIR {
-	type Output = VariantDeprecationInfoIR<PortableForm>;
-
-	fn into_portable(self, registry: &mut Registry) -> Self::Output { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}

@@ -312,22 +312,6 @@ where
 }
 }
 
-impl<I, T, Bound> TryCollect<BoundedBTreeSet<T, Bound>> for I
-where
-	T: Ord,
-	I: ExactSizeIterator + Iterator<Item = T>,
-	Bound: Get<u32>,
-{
-	type Error = &'static str;
-
-	fn try_collect(self) -> Result<BoundedBTreeSet<T, Bound>, Self::Error> { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[cfg(any(feature = "scale-codec", feature = "jam-codec"))]
 macro_rules! codec_impl {

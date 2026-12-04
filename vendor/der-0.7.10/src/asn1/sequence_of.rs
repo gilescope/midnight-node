@@ -101,14 +101,6 @@ impl<T, const N: usize> FixedTag for SequenceOf<T, N> {
     const TAG: Tag = Tag::Sequence;
 }
 
-impl<T, const N: usize> ValueOrd for SequenceOf<T, N>
-where
-    T: DerOrd,
-{
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
-
-}
-}
 
 /// Iterator over the elements of an [`SequenceOf`].
 #[derive(Clone, Debug)]

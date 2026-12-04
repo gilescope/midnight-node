@@ -142,17 +142,6 @@ pub trait AsLockedWrite: private::Sealed {
     fn as_locked_write(&mut self) -> Self::Write<'_>;
 }
 
-impl<T: AsLockedWrite + ?Sized> AsLockedWrite for &mut T {
-    type Write<'w>
-        = T::Write<'w>
-    where
-        Self: 'w;
-
-    #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
-
-}
-}
 
 impl<T: AsLockedWrite + ?Sized> AsLockedWrite for Box<T> {
     type Write<'w>
@@ -166,14 +155,6 @@ impl<T: AsLockedWrite + ?Sized> AsLockedWrite for Box<T> {
 }
 }
 
-impl AsLockedWrite for std::io::Stdout {
-    type Write<'w> = std::io::StdoutLock<'w>;
-
-    #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
-
-}
-}
 
 impl AsLockedWrite for std::io::StdoutLock<'static> {
     type Write<'w> = &'w mut Self;
@@ -184,14 +165,6 @@ impl AsLockedWrite for std::io::StdoutLock<'static> {
     }
 }
 
-impl AsLockedWrite for std::io::Stderr {
-    type Write<'w> = std::io::StderrLock<'w>;
-
-    #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
-
-}
-}
 
 impl AsLockedWrite for std::io::StderrLock<'static> {
     type Write<'w> = &'w mut Self;
@@ -238,24 +211,7 @@ impl AsLockedWrite for Vec<u8> {
 }
 }
 
-impl AsLockedWrite for std::fs::File {
-    type Write<'w> = &'w mut Self;
 
-    #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
-
-}
-}
-
-#[allow(deprecated)]
-impl AsLockedWrite for crate::Buffer {
-    type Write<'w> = &'w mut Self;
-
-    #[inline]
-    fn as_locked_write(&mut self) -> Self::Write<'_> { unreachable!() 
-
-}
-}
 
 mod private {
     #[allow(unnameable_types)]

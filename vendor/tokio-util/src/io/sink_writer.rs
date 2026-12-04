@@ -123,12 +123,3 @@ impl<S: Stream> Stream for SinkWriter<S> {
 }
 }
 
-impl<S: AsyncRead> AsyncRead for SinkWriter<S> {
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut tokio::io::ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> { unreachable!() 
-
-}
-}

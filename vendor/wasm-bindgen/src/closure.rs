@@ -388,30 +388,7 @@ where
 }
 }
 
-impl<T, const UNWIND_SAFE: bool> IntoWasmAbi for OwnedClosure<T, UNWIND_SAFE>
-where
-    T: WasmClosure + ?Sized,
-{
-    type Abi = WasmSlice;
 
-    fn into_abi(self) -> WasmSlice { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<T, const UNWIND_SAFE: bool> IntoWasmAbi for BorrowedClosure<T, UNWIND_SAFE>
-where
-    T: WasmClosure + ?Sized,
-{
-    type Abi = WasmSlice;
-    fn into_abi(self) -> WasmSlice { unreachable!() 
-
-}
-}
 
 impl<T> WasmDescribe for ScopedClosure<'_, T>
 where
@@ -424,65 +401,9 @@ where
 }
 
 // `ScopedClosure` can be passed by reference to imports (for any lifetime).
-impl<T> IntoWasmAbi for &ScopedClosure<'_, T>
-where
-    T: WasmClosure + ?Sized,
-{
-    type Abi = u32;
-
-    fn into_abi(self) -> u32 { unreachable!() 
-
-}
-}
-
-impl<T> OptionIntoWasmAbi for &ScopedClosure<'_, T>
-where
-    T: WasmClosure + ?Sized,
-{
-    fn none() -> Self::Abi { unreachable!() 
-
-}
-}
-
-/// `'static` closures can be passed by value to JS, transferring ownership.
-///
-/// This is useful for one-shot callbacks where you want JS to own the closure.
-/// The closure will be cleaned up by JS GC (if weak references are supported)
-/// or will leak (if weak references are not supported).
-///
-/// # Example
-///
-/// ```ignore
-/// #[wasm_bindgen]
-/// extern "C" {
-///     fn set_one_shot_callback(cb: Closure<dyn FnMut()>);
-/// }
-///
-/// let cb = Closure::new(|| { /* ... */ });
-/// set_one_shot_callback(cb);  // Ownership transferred to JS
-/// // No need to store or forget the closure
-/// ```
-impl<T> IntoWasmAbi for ScopedClosure<'static, T>
-where
-    T: WasmClosure + ?Sized,
-{
-    type Abi = u32;
-
-    fn into_abi(self) -> u32 { unreachable!() 
 
 
 
-}
-}
-
-impl<T> OptionIntoWasmAbi for ScopedClosure<'static, T>
-where
-    T: WasmClosure + ?Sized,
-{
-    fn none() -> Self::Abi { unreachable!() 
-
-}
-}
 
 
 impl<T> fmt::Debug for ScopedClosure<'_, T>
@@ -532,11 +453,6 @@ pub trait IntoWasmClosure<T: ?Sized> {
     fn unsize(self: Box<Self>) -> Box<T>;
 }
 
-impl<T: ?Sized + WasmClosure> IntoWasmClosure<T> for T {
-    fn unsize(self: Box<Self>) -> Box<T> { unreachable!() 
-
-}
-}
 
 /// Trait for converting a reference to a closure into a trait object reference.
 ///
@@ -557,23 +473,7 @@ pub trait IntoWasmClosureRefMut<T: ?Sized> {
 }
 
 // Blanket impl for AssertUnwindSafe - delegates to inner type
-impl<T: ?Sized, F> IntoWasmClosureRef<T> for AssertUnwindSafe<F>
-where
-    F: IntoWasmClosureRef<T>,
-{
-    fn unsize_closure_ref(&self) -> &T { unreachable!() 
 
-}
-}
-
-impl<T: ?Sized, F> IntoWasmClosureRefMut<T> for AssertUnwindSafe<F>
-where
-    F: IntoWasmClosureRefMut<T>,
-{
-    fn unsize_closure_ref(&mut self) -> &mut T { unreachable!() 
-
-}
-}
 
 // In ScopedClosure, the Rust closure type is the phantom type that erases.
 unsafe impl<T: ?Sized + WasmClosure> ErasableGeneric for ScopedClosure<'_, T> {

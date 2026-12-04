@@ -20,29 +20,6 @@ pub struct QueryScalar<'q, DB: Database, O, A> {
     pub(crate) inner: QueryAs<'q, DB, (O,), A>,
 }
 
-impl<'q, DB: Database, O: Send, A: Send> Execute<'q, DB> for QueryScalar<'q, DB, O, A>
-where
-    A: 'q + IntoArguments<'q, DB>,
-{
-    #[inline]
-    fn sql(&self) -> &'q str { unreachable!() 
-
-}
-
-    fn statement(&self) -> Option<&DB::Statement<'q>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
-
-}
-
-    #[inline]
-    fn persistent(&self) -> bool { unreachable!() 
-
-}
-}
 
 impl<'q, DB: Database, O> QueryScalar<'q, DB, O, <DB as Database>::Arguments<'q>> {
     /// Bind a value for use with this SQL query.

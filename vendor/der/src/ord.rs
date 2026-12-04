@@ -58,14 +58,6 @@ where
 /// encodings.
 pub trait OrdIsValueOrd: Ord {}
 
-impl<T> ValueOrd for T
-where
-    T: OrdIsValueOrd,
-{
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
-
-}
-}
 
 /// Compare the order of two iterators using [`DerCmp`] on the values.
 pub(crate) fn iter_cmp<'a, I, T>(a: I, b: I) -> Result<Ordering>

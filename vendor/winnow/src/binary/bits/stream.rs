@@ -231,20 +231,4 @@ where
     }
 }
 
-impl<I: Clone> crate::error::ErrorConvert<crate::error::InputError<Bits<I>>>
-    for crate::error::InputError<I>
-{
-    #[inline]
-    fn convert(self) -> crate::error::InputError<Bits<I>> { unreachable!() 
 
-}
-}
-
-impl<I: Clone> crate::error::ErrorConvert<crate::error::InputError<I>>
-    for crate::error::InputError<Bits<I>>
-{
-    #[inline]
-    fn convert(self) -> crate::error::InputError<I> { unreachable!() 
-
-}
-}

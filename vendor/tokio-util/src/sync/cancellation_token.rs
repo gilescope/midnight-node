@@ -160,28 +160,6 @@ impl<'a> core::fmt::Debug for WaitForCancellationFuture<'a> {
 }
 }
 
-impl<'a> Future for WaitForCancellationFuture<'a> {
-    type Output = ();
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 // ===== impl WaitForCancellationFutureOwned =====
 
@@ -208,34 +186,6 @@ impl WaitForCancellationFutureOwned {
 
 }
 
-impl Future for WaitForCancellationFutureOwned {
-    type Output = ();
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 pin_project! {
     /// A Future that is resolved once the corresponding [`CancellationToken`]
@@ -259,20 +209,6 @@ impl<'a, F: Future> RunUntilCancelledFuture<'a, F> {
 }
 }
 
-impl<'a, F: Future> Future for RunUntilCancelledFuture<'a, F> {
-    type Output = Option<F::Output>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 pin_project! {
     /// A Future that is resolved once the corresponding [`CancellationToken`]
@@ -287,20 +223,6 @@ pin_project! {
     }
 }
 
-impl<F: Future> Future for RunUntilCancelledFutureOwned<F> {
-    type Output = Option<F::Output>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl<F: Future> RunUntilCancelledFutureOwned<F> {
     pub(crate) fn new(cancellation_token: CancellationToken, future: F) -> Self { unreachable!() 

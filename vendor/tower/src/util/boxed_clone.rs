@@ -106,17 +106,6 @@ trait CloneService<R>: Service<R> {
     >;
 }
 
-impl<R, T> CloneService<R> for T
-where
-    T: Service<R> + Send + Clone + 'static,
-{
-    fn clone_box(
-        &self,
-    ) -> Box<dyn CloneService<R, Response = T::Response, Error = T::Error, Future = T::Future> + Send>
-    { unreachable!() 
-
-}
-}
 
 impl<T, U, E> fmt::Debug for BoxCloneService<T, U, E> {
     fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 

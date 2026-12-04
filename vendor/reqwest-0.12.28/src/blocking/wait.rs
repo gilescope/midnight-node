@@ -15,13 +15,4 @@ pub(crate) enum Waited<E> {
 
 struct ThreadWaker(Thread);
 
-impl Wake for ThreadWaker {
-    fn wake(self: Arc<Self>) { unreachable!() 
-
-}
-
-    fn wake_by_ref(self: &Arc<Self>) { unreachable!() 
-
-}
-}
 

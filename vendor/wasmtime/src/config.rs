@@ -89,15 +89,6 @@ impl Default for ModuleVersionStrategy {
     }
 }
 
-impl core::hash::Hash for ModuleVersionStrategy {
-    fn hash<H: core::hash::Hasher>(&self, hasher: &mut H) { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// Global configuration options used to create an [`Engine`](crate::Engine)
 /// and customize its behavior.

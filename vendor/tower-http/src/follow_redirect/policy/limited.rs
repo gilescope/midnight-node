@@ -23,16 +23,6 @@ impl Default for Limited {
 }
 }
 
-impl<B, E> Policy<B, E> for Limited {
-    fn redirect(&mut self, _: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

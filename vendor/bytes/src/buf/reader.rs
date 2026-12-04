@@ -71,11 +71,3 @@ impl<B: Buf + Sized> io::Read for Reader<B> {
     }
 }
 
-impl<B: Buf + Sized> io::BufRead for Reader<B> {
-    fn fill_buf(&mut self) -> io::Result<&[u8]> { unreachable!() 
-
-}
-    fn consume(&mut self, amt: usize) { unreachable!() 
-
-}
-}

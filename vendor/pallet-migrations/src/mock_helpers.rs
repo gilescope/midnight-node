@@ -166,12 +166,3 @@ impl MockedMigrations {
 }
 }
 
-impl crate::MockedMigrations for MockedMigrations {
-	fn set_fail_after(steps: u32) { unreachable!() 
-
-}
-
-	fn set_success_after(steps: u32) { unreachable!() 
-
-}
-}

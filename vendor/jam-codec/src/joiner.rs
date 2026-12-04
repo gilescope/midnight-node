@@ -25,12 +25,3 @@ pub trait Joiner {
 	fn and<V: Codec + Sized>(self, value: &V) -> Self;
 }
 
-impl<T> Joiner for T
-where
-	T: for<'a> Extend<&'a u8>,
-{
-	fn and<V: Codec + Sized>(mut self, value: &V) -> Self { unreachable!() 
-
-
-}
-}

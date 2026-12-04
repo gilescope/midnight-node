@@ -129,15 +129,6 @@ where
 }
 }
 
-impl<W: Write, F: FnMut(io::Result<()>)> Write for AutoFlushDecoder<'_, W, F> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-}
-
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}
 
 impl<'a, W: Write, F: FnMut(io::Result<W>)> AutoFinishEncoder<'a, W, F> {
     fn new(encoder: Encoder<'a, W>, on_finish: F) -> Self { unreachable!() 
@@ -354,13 +345,4 @@ impl<'a, W: Write> Decoder<'a, W> {
     crate::decoder_common!(writer);
 }
 
-impl<W: Write> Write for Decoder<'_, W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-}
-
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}
 

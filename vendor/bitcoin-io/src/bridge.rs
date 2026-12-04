@@ -45,34 +45,7 @@ impl<T: std::io::Read> super::Read for FromStd<T> {
 }
 }
 
-impl<T: std::io::BufRead> super::BufRead for FromStd<T> {
-    #[inline]
-    fn fill_buf(&mut self) -> super::Result<&[u8]> { unreachable!() 
 
-}
-
-    #[inline]
-    fn consume(&mut self, amount: usize) { unreachable!() 
-
-}
-}
-
-impl<T: std::io::Write> super::Write for FromStd<T> {
-    #[inline]
-    fn write(&mut self, buf: &[u8]) -> super::Result<usize> { unreachable!() 
-
-}
-
-    #[inline]
-    fn flush(&mut self) -> super::Result<()> { unreachable!() 
-
-}
-
-    #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> super::Result<()> { unreachable!() 
-
-}
-}
 
 // We also impl std traits so that mixing the calls is not annoying.
 
@@ -88,34 +61,7 @@ impl<T: std::io::Read> std::io::Read for FromStd<T> {
 }
 }
 
-impl<T: std::io::BufRead> std::io::BufRead for FromStd<T> {
-    #[inline]
-    fn fill_buf(&mut self) -> std::io::Result<&[u8]> { unreachable!() 
 
-}
-
-    #[inline]
-    fn consume(&mut self, amount: usize) { unreachable!() 
-
-}
-}
-
-impl<T: std::io::Write> std::io::Write for FromStd<T> {
-    #[inline]
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
-
-}
-
-    #[inline]
-    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
-
-}
-
-    #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> std::io::Result<()> { unreachable!() 
-
-}
-}
 
 /// A bridging wrapper providing the std traits for types that already implement our traits.
 #[repr(transparent)]
@@ -161,34 +107,7 @@ impl<T: super::Read> std::io::Read for ToStd<T> {
 }
 }
 
-impl<T: super::BufRead> std::io::BufRead for ToStd<T> {
-    #[inline]
-    fn fill_buf(&mut self) -> std::io::Result<&[u8]> { unreachable!() 
 
-}
-
-    #[inline]
-    fn consume(&mut self, amount: usize) { unreachable!() 
-
-}
-}
-
-impl<T: super::Write> std::io::Write for ToStd<T> {
-    #[inline]
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
-
-}
-
-    #[inline]
-    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
-
-}
-
-    #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> std::io::Result<()> { unreachable!() 
-
-}
-}
 
 // We also impl our traits so that mixing the calls is not annoying.
 
@@ -204,34 +123,7 @@ impl<T: super::Read> super::Read for ToStd<T> {
 }
 }
 
-impl<T: super::BufRead> super::BufRead for ToStd<T> {
-    #[inline]
-    fn fill_buf(&mut self) -> super::Result<&[u8]> { unreachable!() 
 
-}
-
-    #[inline]
-    fn consume(&mut self, amount: usize) { unreachable!() 
-
-}
-}
-
-impl<T: super::Write> super::Write for ToStd<T> {
-    #[inline]
-    fn write(&mut self, buf: &[u8]) -> super::Result<usize> { unreachable!() 
-
-}
-
-    #[inline]
-    fn flush(&mut self) -> super::Result<()> { unreachable!() 
-
-}
-
-    #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> super::Result<()> { unreachable!() 
-
-}
-}
 
 macro_rules! impl_our {
     (impl$(<$($gen:ident $(: $gent:path)?),*>)? Read for $std_type:ty $(where $($where:tt)*)?) => {

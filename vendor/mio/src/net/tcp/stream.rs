@@ -296,19 +296,6 @@ impl Read for &'_ TcpStream {
 }
 }
 
-impl Write for TcpStream {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-}
-
-    fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
-
-}
-
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}
 
 impl Write for &'_ TcpStream {
     fn write(&mut self, buf: &[u8]) -> io::Result<usize> {

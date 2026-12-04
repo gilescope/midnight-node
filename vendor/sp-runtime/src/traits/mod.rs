@@ -275,13 +275,6 @@ impl<T: Codec + Clone + PartialEq + Debug + TypeInfo> StaticLookup for IdentityL
 }
 }
 
-impl<T> Lookup for IdentityLookup<T> {
-	type Source = T;
-	type Target = T;
-	fn lookup(&self, x: T) -> Result<T, LookupError> { unreachable!() 
-
-}
-}
 
 /// A lookup implementation returning the `AccountId` from a `MultiAddress`.
 pub struct AccountIdLookup<AccountId, AccountIndex>(PhantomData<(AccountId, AccountIndex)>);
@@ -331,13 +324,6 @@ pub trait Morph<A> {
 	fn morph(a: A) -> Self::Outcome;
 }
 
-/// A structure that performs identity conversion.
-impl<T> Morph<T> for Identity {
-	type Outcome = T;
-	fn morph(a: T) -> T { unreachable!() 
-
-}
-}
 
 /// Extensible conversion trait. Generic over only source type, with destination type being
 /// associated.
@@ -349,58 +335,15 @@ pub trait TryMorph<A> {
 	fn try_morph(a: A) -> Result<Self::Outcome, ()>;
 }
 
-/// A structure that performs identity conversion.
-impl<T> TryMorph<T> for Identity {
-	type Outcome = T;
-	fn try_morph(a: T) -> Result<T, ()> { unreachable!() 
-
-}
-}
 
 /// Implementation of `Morph` which converts between types using `Into`.
 pub struct MorphInto<T>(core::marker::PhantomData<T>);
-impl<T, A: Into<T>> Morph<A> for MorphInto<T> {
-	type Outcome = T;
-	fn morph(a: A) -> T { unreachable!() 
-
-}
-}
 
 /// Implementation of `TryMorph` which attempts to convert between types using `TryInto`.
 pub struct TryMorphInto<T>(core::marker::PhantomData<T>);
-impl<T, A: TryInto<T>> TryMorph<A> for TryMorphInto<T> {
-	type Outcome = T;
-	fn try_morph(a: A) -> Result<T, ()> { unreachable!() 
-
-}
-}
 
 /// Implementation of `Morph` to retrieve just the first element of a tuple.
 pub struct TakeFirst;
-impl<T1> Morph<(T1,)> for TakeFirst {
-	type Outcome = T1;
-	fn morph(a: (T1,)) -> T1 { unreachable!() 
-
-}
-}
-impl<T1, T2> Morph<(T1, T2)> for TakeFirst {
-	type Outcome = T1;
-	fn morph(a: (T1, T2)) -> T1 { unreachable!() 
-
-}
-}
-impl<T1, T2, T3> Morph<(T1, T2, T3)> for TakeFirst {
-	type Outcome = T1;
-	fn morph(a: (T1, T2, T3)) -> T1 { unreachable!() 
-
-}
-}
-impl<T1, T2, T3, T4> Morph<(T1, T2, T3, T4)> for TakeFirst {
-	type Outcome = T1;
-	fn morph(a: (T1, T2, T3, T4)) -> T1 { unreachable!() 
-
-}
-}
 
 /// Create a `Morph` and/or `TryMorph` impls with a simple closure-like expression.
 ///
@@ -729,80 +672,9 @@ impl<A, B> MaybeEquivalence<A, B> for Tuple {
 /// Adapter which turns a [Get] implementation into a [Convert] implementation which always returns
 /// in the same value no matter the input.
 pub struct ConvertToValue<T>(core::marker::PhantomData<T>);
-impl<X, Y, T: Get<Y>> Convert<X, Y> for ConvertToValue<T> {
-	fn convert(_: X) -> Y { unreachable!() 
-
-}
-}
-impl<X, Y, T: Get<Y>> MaybeConvert<X, Y> for ConvertToValue<T> {
-	fn maybe_convert(_: X) -> Option<Y> { unreachable!() 
-
-}
-}
-impl<X, Y, T: Get<Y>> MaybeConvertBack<X, Y> for ConvertToValue<T> {
-	fn maybe_convert_back(_: Y) -> Option<X> { unreachable!() 
-
-}
-}
-impl<X, Y, T: Get<Y>> TryConvert<X, Y> for ConvertToValue<T> {
-	fn try_convert(_: X) -> Result<Y, X> { unreachable!() 
-
-}
-}
-impl<X, Y, T: Get<Y>> TryConvertBack<X, Y> for ConvertToValue<T> {
-	fn try_convert_back(y: Y) -> Result<X, Y> { unreachable!() 
-
-}
-}
-impl<X, Y, T: Get<Y>> MaybeEquivalence<X, Y> for ConvertToValue<T> {
-	fn convert(_: &X) -> Option<Y> { unreachable!() 
-
-}
-	fn convert_back(_: &Y) -> Option<X> { unreachable!() 
-
-}
-}
 
 /// A structure that performs identity conversion.
 pub struct Identity;
-impl<T> Convert<T, T> for Identity {
-	fn convert(a: T) -> T { unreachable!() 
-
-}
-}
-impl<T> ConvertBack<T, T> for Identity {
-	fn convert_back(a: T) -> T { unreachable!() 
-
-}
-}
-impl<T> MaybeConvert<T, T> for Identity {
-	fn maybe_convert(a: T) -> Option<T> { unreachable!() 
-
-}
-}
-impl<T> MaybeConvertBack<T, T> for Identity {
-	fn maybe_convert_back(a: T) -> Option<T> { unreachable!() 
-
-}
-}
-impl<T> TryConvert<T, T> for Identity {
-	fn try_convert(a: T) -> Result<T, T> { unreachable!() 
-
-}
-}
-impl<T> TryConvertBack<T, T> for Identity {
-	fn try_convert_back(a: T) -> Result<T, T> { unreachable!() 
-
-}
-}
-impl<T: Clone> MaybeEquivalence<T, T> for Identity {
-	fn convert(a: &T) -> Option<T> { unreachable!() 
-
-}
-	fn convert_back(a: &T) -> Option<T> { unreachable!() 
-
-}
-}
 
 /// A structure that performs standard conversion using the standard Rust conversion traits.
 pub struct ConvertInto;
@@ -811,65 +683,9 @@ impl<A: Into<B>, B> Convert<A, B> for ConvertInto {
 		a.into()
 	}
 }
-impl<A: Into<B>, B> MaybeConvert<A, B> for ConvertInto {
-	fn maybe_convert(a: A) -> Option<B> { unreachable!() 
-
-}
-}
-impl<A: Into<B>, B: Into<A>> MaybeConvertBack<A, B> for ConvertInto {
-	fn maybe_convert_back(b: B) -> Option<A> { unreachable!() 
-
-}
-}
-impl<A: Into<B>, B> TryConvert<A, B> for ConvertInto {
-	fn try_convert(a: A) -> Result<B, A> { unreachable!() 
-
-}
-}
-impl<A: Into<B>, B: Into<A>> TryConvertBack<A, B> for ConvertInto {
-	fn try_convert_back(b: B) -> Result<A, B> { unreachable!() 
-
-}
-}
-impl<A: Clone + Into<B>, B: Clone + Into<A>> MaybeEquivalence<A, B> for ConvertInto {
-	fn convert(a: &A) -> Option<B> { unreachable!() 
-
-}
-	fn convert_back(b: &B) -> Option<A> { unreachable!() 
-
-}
-}
 
 /// A structure that performs standard conversion using the standard Rust conversion traits.
 pub struct TryConvertInto;
-impl<A: Clone + TryInto<B>, B> MaybeConvert<A, B> for TryConvertInto {
-	fn maybe_convert(a: A) -> Option<B> { unreachable!() 
-
-}
-}
-impl<A: Clone + TryInto<B>, B: Clone + TryInto<A>> MaybeConvertBack<A, B> for TryConvertInto {
-	fn maybe_convert_back(b: B) -> Option<A> { unreachable!() 
-
-}
-}
-impl<A: Clone + TryInto<B>, B> TryConvert<A, B> for TryConvertInto {
-	fn try_convert(a: A) -> Result<B, A> { unreachable!() 
-
-}
-}
-impl<A: Clone + TryInto<B>, B: Clone + TryInto<A>> TryConvertBack<A, B> for TryConvertInto {
-	fn try_convert_back(b: B) -> Result<A, B> { unreachable!() 
-
-}
-}
-impl<A: Clone + TryInto<B>, B: Clone + TryInto<A>> MaybeEquivalence<A, B> for TryConvertInto {
-	fn convert(a: &A) -> Option<B> { unreachable!() 
-
-}
-	fn convert_back(b: &B) -> Option<A> { unreachable!() 
-
-}
-}
 
 /// Convenience type to work around the highly unergonomic syntax needed
 /// to invoke the functions of overloaded generic traits, in this case
@@ -1656,18 +1472,6 @@ impl<Inner> AsRef<Inner> for FakeDispatchable<Inner> {
 }
 }
 
-impl<Inner> Dispatchable for FakeDispatchable<Inner> {
-	type RuntimeOrigin = ();
-	type Config = ();
-	type Info = ();
-	type PostInfo = ();
-	fn dispatch(
-		self,
-		_origin: Self::RuntimeOrigin,
-	) -> crate::DispatchResultWithInfo<Self::PostInfo> { unreachable!() 
-
-}
-}
 
 /// Runtime Origin which includes a System Origin variant whose `AccountId` is the parameter.
 pub trait AsSystemOriginSigner<AccountId> {
@@ -2085,47 +1889,6 @@ pub trait AccountIdConversion<AccountId>: Sized {
 	fn try_from_sub_account<S: Decode>(x: &AccountId) -> Option<(Self, S)>;
 }
 
-/// Format is TYPE_ID ++ encode(sub-seed) ++ 00.... where 00... is indefinite trailing zeroes to
-/// fill AccountId.
-impl<T: Encode + Decode, Id: Encode + Decode + TypeId> AccountIdConversion<T> for Id {
-	// Take the `sub` seed, and put as much of it as possible into the generated account, but
-	// allowing truncation of the seed if it would not fit into the account id in full. This can
-	// lead to two different `sub` seeds with the same account generated.
-	fn into_sub_account_truncating<S: Encode>(&self, sub: S) -> T { unreachable!() 
-
-
-
-}
-
-	// Same as `into_sub_account_truncating`, but returns `None` if any bytes would be truncated.
-	fn try_into_sub_account<S: Encode>(&self, sub: S) -> Option<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn try_from_sub_account<S: Decode>(x: &T) -> Option<(Self, S)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Calls a given macro a number of times with a set of fixed params and an incrementing numeral.
 /// e.g.
@@ -2462,29 +2225,9 @@ impl<T: Printable> Printable for &T {
 }
 }
 
-impl Printable for u8 {
-	fn print(&self) { unreachable!() 
 
-}
-}
 
-impl Printable for u32 {
-	fn print(&self) { unreachable!() 
 
-}
-}
-
-impl Printable for usize {
-	fn print(&self) { unreachable!() 
-
-}
-}
-
-impl Printable for u64 {
-	fn print(&self) { unreachable!() 
-
-}
-}
 
 impl Printable for &[u8] {
 	fn print(&self) {
@@ -2504,21 +2247,7 @@ impl Printable for &str {
 	}
 }
 
-impl Printable for bool {
-	fn print(&self) { unreachable!() 
 
-
-
-
-
-}
-}
-
-impl Printable for sp_weights::Weight {
-	fn print(&self) { unreachable!() 
-
-}
-}
 
 impl Printable for () {
 	fn print(&self) { unreachable!() 

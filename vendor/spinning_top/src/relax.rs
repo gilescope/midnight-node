@@ -36,15 +36,3 @@ impl Backoff {
     
 }
 
-impl Relax for Backoff {
-    #[inline]
-    fn relax(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-}
-}

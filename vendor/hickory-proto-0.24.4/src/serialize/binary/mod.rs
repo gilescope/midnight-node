@@ -65,11 +65,6 @@ impl BinDecodable<'_> for u16 {
 }
 }
 
-impl BinEncodable for i32 {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
-
-}
-}
 
 impl<'r> BinDecodable<'r> for i32 {
     fn read(decoder: &mut BinDecoder<'r>) -> ProtoResult<Self> { unreachable!() 
@@ -80,11 +75,6 @@ impl<'r> BinDecodable<'r> for i32 {
 }
 }
 
-impl BinEncodable for u32 {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
-
-}
-}
 
 impl BinDecodable<'_> for u32 {
     fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<Self> { unreachable!() 

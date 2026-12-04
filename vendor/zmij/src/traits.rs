@@ -50,21 +50,6 @@ pub trait UInt:
     fn to_signed(self) -> Self::Signed;
 }
 
-impl UInt for u32 {
-    type Signed = i32;
-    fn wrapping_sub(self, other: Self) -> Self { unreachable!() 
-
-}
-    fn truncate(big: u64) -> Self { unreachable!() 
-
-}
-    fn enlarge(small: u32) -> Self { unreachable!() 
-
-}
-    fn to_signed(self) -> Self::Signed { unreachable!() 
-
-}
-}
 
 impl UInt for u64 {
     type Signed = i64;

@@ -39,37 +39,9 @@ impl CheckedSub for Limb {
 }
 }
 
-impl Sub for Wrapping<Limb> {
-    type Output = Self;
 
-    fn sub(self, rhs: Self) -> Wrapping<Limb> { unreachable!() 
 
-}
-}
 
-impl Sub<&Wrapping<Limb>> for Wrapping<Limb> {
-    type Output = Wrapping<Limb>;
-
-    fn sub(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
-
-}
-}
-
-impl Sub<Wrapping<Limb>> for &Wrapping<Limb> {
-    type Output = Wrapping<Limb>;
-
-    fn sub(self, rhs: Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
-
-}
-}
-
-impl Sub<&Wrapping<Limb>> for &Wrapping<Limb> {
-    type Output = Wrapping<Limb>;
-
-    fn sub(self, rhs: &Wrapping<Limb>) -> Wrapping<Limb> { unreachable!() 
-
-}
-}
 
 impl SubAssign for Wrapping<Limb> {
     fn sub_assign(&mut self, other: Self) { unreachable!() 
@@ -83,49 +55,9 @@ impl SubAssign<&Wrapping<Limb>> for Wrapping<Limb> {
 }
 }
 
-impl Sub for Checked<Limb> {
-    type Output = Self;
-
-    fn sub(self, rhs: Self) -> Checked<Limb> { unreachable!() 
 
 
 
-
-}
-}
-
-impl Sub<&Checked<Limb>> for Checked<Limb> {
-    type Output = Checked<Limb>;
-
-    fn sub(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
-
-
-
-
-}
-}
-
-impl Sub<Checked<Limb>> for &Checked<Limb> {
-    type Output = Checked<Limb>;
-
-    fn sub(self, rhs: Checked<Limb>) -> Checked<Limb> { unreachable!() 
-
-
-
-
-}
-}
-
-impl Sub<&Checked<Limb>> for &Checked<Limb> {
-    type Output = Checked<Limb>;
-
-    fn sub(self, rhs: &Checked<Limb>) -> Checked<Limb> { unreachable!() 
-
-
-
-
-}
-}
 
 impl SubAssign for Checked<Limb> {
     fn sub_assign(&mut self, other: Self) { unreachable!() 

@@ -105,15 +105,6 @@ impl fmt::Display for Failure {
 }
 }
 
-impl Error for Failure {
-    fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// Protocol handler that handles pinging the remote at a regular period
 /// and answering ping queries.

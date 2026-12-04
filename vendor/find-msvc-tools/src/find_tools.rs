@@ -99,12 +99,6 @@ pub trait EnvGetter {
 
 struct StdEnvGetter;
 
-impl EnvGetter for StdEnvGetter {
-    #[allow(clippy::disallowed_methods)]
-    fn get_env(&self, name: &'static str) -> Option<Env> { unreachable!() 
-
-}
-}
 
 /// Attempts to find a tool within an MSVC installation using the Windows
 /// registry as a point to search from.

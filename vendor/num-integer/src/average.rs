@@ -42,27 +42,6 @@ pub trait Average: Integer {
     fn average_floor(&self, other: &Self) -> Self;
 }
 
-impl<I> Average for I
-where
-    I: Integer + Shr<usize, Output = I>,
-    for<'a, 'b> &'a I:
-        BitAnd<&'b I, Output = I> + BitOr<&'b I, Output = I> + BitXor<&'b I, Output = I>,
-{
-    // The Henry Gordon Dietz implementation as shown in the Hacker's Delight,
-    // see http://aggregate.org/MAGIC/#Average%20of%20Integers
-
-    /// Returns the floor value of the average of `self` and `other`.
-    #[inline]
-    fn average_floor(&self, other: &I) -> I { unreachable!() 
-
-}
-
-    /// Returns the ceil value of the average of `self` and `other`.
-    #[inline]
-    fn average_ceil(&self, other: &I) -> I { unreachable!() 
-
-}
-}
 
 /// Returns the floor value of the average of `x` and `y` --
 /// see [Average::average_floor](trait.Average.html#tymethod.average_floor).

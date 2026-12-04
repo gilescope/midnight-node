@@ -46,12 +46,6 @@ where
 }
 }
 
-impl<F> Invoke<elements::ValueType> for GlobalBuilder<F> {
-	type Result = Self;
-	fn invoke(self, the_type: elements::ValueType) -> Self { unreachable!() 
-
-}
-}
 
 /// New builder for export entry
 pub fn global() -> GlobalBuilder { unreachable!() 

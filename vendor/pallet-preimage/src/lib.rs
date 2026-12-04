@@ -499,45 +499,7 @@ impl<T: Config> Pallet<T> {
 	}
 }
 
-impl<T: Config> PreimageProvider<T::Hash> for Pallet<T> {
-	fn have_preimage(hash: &T::Hash) -> bool { unreachable!() 
 
-}
-
-	fn preimage_requested(hash: &T::Hash) -> bool { unreachable!() 
-
-
-}
-
-	fn get_preimage(hash: &T::Hash) -> Option<Vec<u8>> { unreachable!() 
-
-}
-
-	fn request_preimage(hash: &T::Hash) { unreachable!() 
-
-}
-
-	fn unrequest_preimage(hash: &T::Hash) { unreachable!() 
-
-
-}
-}
-
-impl<T: Config> PreimageRecipient<T::Hash> for Pallet<T> {
-	type MaxSize = ConstU32<MAX_SIZE>; // 2**22
-
-	fn note_preimage(bytes: BoundedVec<u8, Self::MaxSize>) { unreachable!() 
-
-
-
-}
-
-	fn unnote_preimage(hash: &T::Hash) { unreachable!() 
-
-
-
-}
-}
 
 impl<T: Config> QueryPreimage for Pallet<T> {
 	type H = T::Hashing;

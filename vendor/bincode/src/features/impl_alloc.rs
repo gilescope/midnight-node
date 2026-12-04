@@ -67,16 +67,6 @@ where
 
 }
 }
-impl<'de, T, Context> BorrowDecode<'de, Context> for BinaryHeap<T>
-where
-    T: BorrowDecode<'de, Context> + Ord,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-}
-}
 
 impl<T> Encode for BinaryHeap<T>
 where
@@ -171,27 +161,6 @@ where
 
 }
 }
-impl<'de, T, Context> BorrowDecode<'de, Context> for BTreeSet<T>
-where
-    T: BorrowDecode<'de, Context> + Ord,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<T> Encode for BTreeSet<T>
 where
@@ -211,16 +180,6 @@ where
     T: Decode<Context>,
 {
     fn decode<D: Decoder<Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> { unreachable!() 
-
-}
-}
-impl<'de, T, Context> BorrowDecode<'de, Context> for VecDeque<T>
-where
-    T: BorrowDecode<'de, Context>,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
 
 }
 }
@@ -417,18 +376,6 @@ where
 
 }
 }
-impl<'cow, T, Context> BorrowDecode<'cow, Context> for Cow<'cow, T>
-where
-    T: ToOwned + ?Sized,
-    &'cow T: BorrowDecode<'cow, Context>,
-{
-    fn borrow_decode<D: BorrowDecoder<'cow, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-}
-}
 
 impl<T> Encode for Cow<'_, T>
 where
@@ -470,26 +417,7 @@ impl<Context> Decode<Context> for Rc<str> {
 }
 }
 
-impl<'de, T, Context> BorrowDecode<'de, Context> for Rc<T>
-where
-    T: BorrowDecode<'de, Context>,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
 
-
-}
-}
-
-impl<'de, Context> BorrowDecode<'de, Context> for Rc<str> {
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-}
-}
 
 impl<T> Encode for Rc<T>
 where
@@ -510,17 +438,6 @@ where
 }
 }
 
-impl<'de, T, Context> BorrowDecode<'de, Context> for Rc<[T]>
-where
-    T: BorrowDecode<'de, Context> + 'de,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-}
-}
 
 #[cfg(target_has_atomic = "ptr")]
 impl<Context, T> Decode<Context> for Arc<T>

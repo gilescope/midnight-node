@@ -46,39 +46,6 @@ pub trait MutableValues: Sealed {
         F: FnMut(&mut Self::Value) -> bool;
 }
 
-/// Opt-in mutable access to [`IndexSet`] values.
-///
-/// See [`MutableValues`] for more information.
-impl<T, S> MutableValues for IndexSet<T, S>
-where
-    S: BuildHasher,
-{
-    type Value = T;
-
-    fn get_full_mut2<Q>(&mut self, value: &Q) -> Option<(usize, &mut T)>
-    where
-        Q: ?Sized + Hash + Equivalent<T>,
-    { unreachable!() 
-
-
-
-
-}
-
-    fn get_index_mut2(&mut self, index: usize) -> Option<&mut T> { unreachable!() 
-
-
-
-
-}
-
-    fn retain2<F>(&mut self, mut keep: F)
-    where
-        F: FnMut(&mut T) -> bool,
-    { unreachable!() 
-
-}
-}
 
 trait Sealed {}
 

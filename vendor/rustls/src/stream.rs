@@ -53,84 +53,7 @@ where
 }
 }
 
-impl<'a, C, T, S> BufRead for Stream<'a, C, T>
-where
-    C: 'a + DerefMut + Deref<Target = ConnectionCommon<S>>,
-    T: 'a + Read + Write,
-    S: 'a + SideData,
-{
-    fn fill_buf(&mut self) -> Result<&[u8]> { unreachable!() 
 
-
-
-
-
-
-}
-
-    fn consume(&mut self, amt: usize) { unreachable!() 
-
-}
-}
-
-impl<'a, C, T, S> Write for Stream<'a, C, T>
-where
-    C: 'a + DerefMut + Deref<Target = ConnectionCommon<S>>,
-    T: 'a + Read + Write,
-    S: SideData,
-{
-    fn write(&mut self, buf: &[u8]) -> Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn flush(&mut self) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// This type implements `io::Read` and `io::Write`, encapsulating
 /// and owning a Connection `C` and an underlying transport `T`, such as a socket.
@@ -202,35 +125,7 @@ where
 }
 }
 
-impl<C, T, S> BufRead for StreamOwned<C, T>
-where
-    C: DerefMut + Deref<Target = ConnectionCommon<S>>,
-    T: Read + Write,
-    S: 'static + SideData,
-{
-    fn fill_buf(&mut self) -> Result<&[u8]> { unreachable!() 
 
-}
-
-    fn consume(&mut self, amt: usize) { unreachable!() 
-
-}
-}
-
-impl<C, T, S> Write for StreamOwned<C, T>
-where
-    C: DerefMut + Deref<Target = ConnectionCommon<S>>,
-    T: Read + Write,
-    S: SideData,
-{
-    fn write(&mut self, buf: &[u8]) -> Result<usize> { unreachable!() 
-
-}
-
-    fn flush(&mut self) -> Result<()> { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

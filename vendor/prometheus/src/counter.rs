@@ -204,13 +204,6 @@ impl<P: Atomic> GenericLocalCounter<P> {
 
 }
 
-impl<P: Atomic> LocalMetric for GenericLocalCounter<P> {
-    /// Flush the local metrics to the [`Counter`].
-    #[inline]
-    fn flush(&self) { unreachable!() 
-
-}
-}
 
 impl<P: Atomic> Clone for GenericLocalCounter<P> {
     fn clone(&self) -> Self { unreachable!() 
@@ -253,12 +246,6 @@ impl<P: Atomic> GenericLocalCounterVec<P> {
 
 }
 
-impl<P: Atomic> LocalMetric for GenericLocalCounterVec<P> {
-    /// Flush the local metrics to the [`CounterVec`] metric.
-    fn flush(&self) { unreachable!() 
-
-}
-}
 
 impl<P: Atomic> Clone for GenericLocalCounterVec<P> {
     fn clone(&self) -> Self { unreachable!() 

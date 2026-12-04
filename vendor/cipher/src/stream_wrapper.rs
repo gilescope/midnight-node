@@ -97,67 +97,7 @@ where
 
 }
 
-impl<T: StreamCipherCore> StreamCipher for StreamCipherCoreWrapper<T>
-where
-    T::BlockSize: IsLess<U256>,
-    Le<T::BlockSize, U256>: NonZero,
-{
-    #[inline]
-    fn try_apply_keystream_inout(
-        &mut self,
-        mut data: InOutBuf<'_, '_, u8>,
-    ) -> Result<(), StreamCipherError> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<T: StreamCipherSeekCore> StreamCipherSeek for StreamCipherCoreWrapper<T>
-where
-    T::BlockSize: IsLess<U256>,
-    Le<T::BlockSize, U256>: NonZero,
-{
-    fn try_current_pos<SN: SeekNum>(&self) -> Result<SN, OverflowError> { unreachable!() 
-
-
-}
-
-    fn try_seek<SN: SeekNum>(&mut self, new_pos: SN) -> Result<(), StreamCipherError> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 // Note: ideally we would only implement the InitInner trait and everything
 // else would be handled by blanket impls, but unfortunately it will

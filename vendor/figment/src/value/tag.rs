@@ -121,11 +121,6 @@ impl Ord for Tag {
     }
 }
 
-impl std::hash::Hash for Tag {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl From<Tag> for crate::value::Value {
     fn from(tag: Tag) -> Self {

@@ -106,23 +106,6 @@ where
 {
 }
 
-impl<'data, 'file, Mach, R> ObjectSymbolTable<'data> for MachOSymbolTable<'data, 'file, Mach, R>
-where
-    Mach: MachHeader,
-    R: ReadRef<'data>,
-{
-    type Symbol = MachOSymbol<'data, 'file, Mach, R>;
-    type SymbolIterator = MachOSymbolIterator<'data, 'file, Mach, R>;
-
-    fn symbols(&self) -> Self::SymbolIterator { unreachable!() 
-
-}
-
-    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Self::Symbol> { unreachable!() 
-
-
-}
-}
 
 /// An iterator for the symbols in a [`MachOFile32`](super::MachOFile32).
 pub type MachOSymbolIterator32<'data, 'file, Endian = Endianness, R = &'data [u8]> =

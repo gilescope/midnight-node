@@ -162,27 +162,7 @@ impl traits::IdentifyAccount for UintAuthorityId {
 }
 }
 
-impl StaticLookup for UintAuthorityId {
-	type Source = Self;
-	type Target = u64;
 
-	fn lookup(s: Self::Source) -> Result<Self::Target, traits::LookupError> { unreachable!() 
-
-}
-
-	fn unlookup(t: Self::Target) -> Self::Source { unreachable!() 
-
-}
-}
-
-impl Lookup for UintAuthorityId {
-	type Source = Self;
-	type Target = u64;
-
-	fn lookup(&self, s: Self::Source) -> Result<Self::Target, traits::LookupError> { unreachable!() 
-
-}
-}
 
 impl traits::Verify for UintAuthorityId {
 	type Signer = Self;
@@ -320,15 +300,6 @@ pub type TestXt<Call, Extra> = UncheckedExtrinsic<u64, Call, (), Extra>;
 #[derive(PartialEq, Eq, Debug, Clone, Encode, Decode, DecodeWithMemTracking, TypeInfo)]
 pub struct MockCallU64(pub u64);
 
-impl Dispatchable for MockCallU64 {
-	type RuntimeOrigin = u64;
-	type Config = ();
-	type Info = ();
-	type PostInfo = ();
-	fn dispatch(self, _origin: Self::RuntimeOrigin) -> DispatchResultWithInfo<Self::PostInfo> { unreachable!() 
-
-}
-}
 
 impl From<u64> for MockCallU64 {
 	fn from(value: u64) -> Self { unreachable!() 

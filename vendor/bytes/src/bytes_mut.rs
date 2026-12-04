@@ -1264,15 +1264,6 @@ impl Default for BytesMut {
     }
 }
 
-impl hash::Hash for BytesMut {
-    fn hash<H>(&self, state: &mut H)
-    where
-        H: hash::Hasher,
-    { unreachable!() 
-
-
-}
-}
 
 impl Borrow<[u8]> for BytesMut {
     fn borrow(&self) -> &[u8] { unreachable!() 
@@ -1327,43 +1318,8 @@ impl<'a> IntoIterator for &'a BytesMut {
 }
 }
 
-impl Extend<u8> for BytesMut {
-    fn extend<T>(&mut self, iter: T)
-    where
-        T: IntoIterator<Item = u8>,
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-}
-
-impl<'a> Extend<&'a u8> for BytesMut {
-    fn extend<T>(&mut self, iter: T)
-    where
-        T: IntoIterator<Item = &'a u8>,
-    { unreachable!() 
-
-}
-}
-
-impl Extend<Bytes> for BytesMut {
-    fn extend<T>(&mut self, iter: T)
-    where
-        T: IntoIterator<Item = Bytes>,
-    { unreachable!() 
-
-
-
-}
-}
 
 impl FromIterator<u8> for BytesMut {
     fn from_iter<T: IntoIterator<Item = u8>>(into_iter: T) -> Self { unreachable!() 

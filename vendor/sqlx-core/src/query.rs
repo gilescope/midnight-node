@@ -200,31 +200,6 @@ where
 
 }
 
-impl<'q, DB, F: Send, A: Send> Execute<'q, DB> for Map<'q, DB, F, A>
-where
-    DB: Database,
-    A: IntoArguments<'q, DB>,
-{
-    #[inline]
-    fn sql(&self) -> &'q str { unreachable!() 
-
-}
-
-    #[inline]
-    fn statement(&self) -> Option<&DB::Statement<'q>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
-
-}
-
-    #[inline]
-    fn persistent(&self) -> bool { unreachable!() 
-
-}
-}
 
 impl<'q, DB, F, O, A> Map<'q, DB, F, A>
 where

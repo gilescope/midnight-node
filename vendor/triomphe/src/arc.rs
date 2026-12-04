@@ -500,11 +500,6 @@ impl<T: Default> Default for Arc<T> {
 }
 }
 
-impl<T: ?Sized + Hash> Hash for Arc<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl<T> From<T> for Arc<T> {
     #[inline]

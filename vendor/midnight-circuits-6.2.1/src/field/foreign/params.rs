@@ -178,15 +178,6 @@ impl FieldEmulationParams<bn256::Fr, secp256k1::Fp> for MultiEmulationParams {
     const RC_LIMB_SIZE: u32 = 16;
 }
 
-/// Secp256k1's Base field over BLS12-381's Scalar field.
-impl FieldEmulationParams<bls12_381::Fp, secp256k1::Fp> for MultiEmulationParams {
-    const LOG2_BASE: u32 = 52;
-    const NB_LIMBS: u32 = 5;
-    fn moduli() -> Vec<BigInt> { unreachable!() 
-
-}
-    const RC_LIMB_SIZE: u32 = 16;
-}
 
 /// Secp256k1's Base field over BLS12-381's Scalar field.
 impl FieldEmulationParams<midnight_curves::Fq, secp256k1::Fp> for MultiEmulationParams {
@@ -219,15 +210,6 @@ impl FieldEmulationParams<bn256::Fr, secp256k1::Fq> for MultiEmulationParams {
     const RC_LIMB_SIZE: u32 = 14;
 }
 
-/// Secp256k1's Scalar field over BLS12-381's Scalar field.
-impl FieldEmulationParams<bls12_381::Fp, secp256k1::Fq> for MultiEmulationParams {
-    const LOG2_BASE: u32 = 52;
-    const NB_LIMBS: u32 = 5;
-    fn moduli() -> Vec<BigInt> { unreachable!() 
-
-}
-    const RC_LIMB_SIZE: u32 = 14;
-}
 
 /// Secp256k1's Scalar field over BLS12-381's Scalar field.
 impl FieldEmulationParams<midnight_curves::Fq, secp256k1::Fq> for MultiEmulationParams {
@@ -251,18 +233,6 @@ Native fields supported:
 ====================================================
 */
 
-/// BLS12-381's Base field over BLS12-381's Scalar field.
-impl FieldEmulationParams<bls12_381::Fp, bls12_381::Fp> for MultiEmulationParams {
-    const LOG2_BASE: u32 = 56;
-    const NB_LIMBS: u32 = 7;
-    fn moduli() -> Vec<BigInt> { unreachable!() 
-
-
-
-
-}
-    const RC_LIMB_SIZE: u32 = 17;
-}
 
 /// BLS12-381's Base field over BLS12-381's Scalar field.
 impl FieldEmulationParams<midnight_curves::Fq, midnight_curves::Fp> for MultiEmulationParams {

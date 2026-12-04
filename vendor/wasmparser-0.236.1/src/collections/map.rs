@@ -209,26 +209,7 @@ where
 }
 }
 
-impl<'a, K, V> Extend<(&'a K, &'a V)> for Map<K, V>
-where
-    K: Eq + Hash + Ord + Copy,
-    V: Copy,
-{
-    #[inline]
-    fn extend<Iter: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: Iter) { unreachable!() 
 
-}
-}
-
-impl<K, V> Extend<(K, V)> for Map<K, V>
-where
-    K: Eq + Hash + Ord,
-{
-    #[inline]
-    fn extend<Iter: IntoIterator<Item = (K, V)>>(&mut self, iter: Iter) { unreachable!() 
-
-}
-}
 
 /// A view into a single entry in a [`Map`], which may either be vacant or occupied.
 ///

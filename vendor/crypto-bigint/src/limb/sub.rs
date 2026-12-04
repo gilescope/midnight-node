@@ -48,24 +48,7 @@ impl CheckedSub for Limb {
 }
 }
 
-impl Sub for Limb {
-    type Output = Self;
 
-    #[inline]
-    fn sub(self, rhs: Self) -> Self { unreachable!() 
-
-
-}
-}
-
-impl Sub<&Self> for Limb {
-    type Output = Self;
-
-    #[inline]
-    fn sub(self, rhs: &Self) -> Self { unreachable!() 
-
-}
-}
 
 impl SubAssign for Limb {
     #[inline]
@@ -109,21 +92,7 @@ impl SubAssign<&Checked<Limb>> for Checked<Limb> {
 }
 }
 
-impl WrappingSub for Limb {
-    #[inline]
-    fn wrapping_sub(&self, v: &Self) -> Self { unreachable!() 
 
-}
-}
-
-impl SubMod for Limb {
-    type Output = Self;
-
-    fn sub_mod(&self, rhs: &Self, p: &crate::NonZero<Self>) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

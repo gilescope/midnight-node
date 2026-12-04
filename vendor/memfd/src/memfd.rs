@@ -189,11 +189,6 @@ impl AsRawFd for Memfd {
 }
 }
 
-impl IntoRawFd for Memfd {
-    fn into_raw_fd(self) -> RawFd { unreachable!() 
-
-}
-}
 
 
 

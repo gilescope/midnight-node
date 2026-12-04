@@ -635,31 +635,7 @@ where
 }
 }
 
-impl<MOD, const LIMBS: usize> Reduce<Uint<LIMBS>> for MontyFieldElement<MOD, LIMBS>
-where
-    MOD: MontyFieldParams<LIMBS>,
-{
-    #[inline]
-    fn reduce(w: &Uint<LIMBS>) -> Self { unreachable!() 
 
-}
-}
-
-impl<MOD, const LIMBS: usize> Reduce<MontyFieldBytes<MOD, LIMBS>> for MontyFieldElement<MOD, LIMBS>
-where
-    MOD: MontyFieldParams<LIMBS>,
-    Uint<LIMBS>: ArrayEncoding<ByteSize = MOD::ByteSize>,
-{
-    #[inline]
-    fn reduce(bytes: &MontyFieldBytes<MOD, LIMBS>) -> Self { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 //
 // `subtle` trait impls
@@ -718,24 +694,7 @@ where
 }
 }
 
-impl<MOD, const LIMBS: usize> ctutils::CtSelect for MontyFieldElement<MOD, LIMBS>
-where
-    MOD: MontyFieldParams<LIMBS>,
-{
-    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self { unreachable!() 
 
-}
-}
-
-impl<MOD, const LIMBS: usize> ctutils::CtGt for MontyFieldElement<MOD, LIMBS>
-where
-    MOD: MontyFieldParams<LIMBS>,
-{
-    fn ct_gt(&self, other: &Self) -> ctutils::Choice { unreachable!() 
-
-
-}
-}
 
 impl<MOD, const LIMBS: usize> ctutils::CtLt for MontyFieldElement<MOD, LIMBS>
 where
@@ -897,16 +856,6 @@ where
 }
 }
 
-impl<MOD, const LIMBS: usize> Generate for MontyFieldElement<MOD, LIMBS>
-where
-    MOD: MontyFieldParams<LIMBS>,
-    MontyFieldBytes<MOD, LIMBS>: Copy,
-    Uint<LIMBS>: ArrayEncoding,
-{
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
-
-}
-}
 
 impl<MOD, const LIMBS: usize> Ord for MontyFieldElement<MOD, LIMBS>
 where

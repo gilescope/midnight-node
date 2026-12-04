@@ -22,11 +22,6 @@ pub trait ToShoutyKebabCase: ToOwned {
     fn to_shouty_kebab_case(&self) -> Self::Owned;
 }
 
-impl ToShoutyKebabCase for str {
-    fn to_shouty_kebab_case(&self) -> Self::Owned { unreachable!() 
-
-}
-}
 
 /// This wrapper performs a kebab case conversion in [`fmt::Display`].
 ///

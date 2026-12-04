@@ -183,12 +183,3 @@ impl PacketDispatcher {
 
 }
 
-impl NetworkStatus for PacketDispatcher {
-	fn local_peer_id(&self) -> CorePeerId { unreachable!() 
-
-}
-
-	fn is_connected(&self, peer_id: &CorePeerId) -> bool { unreachable!() 
-
-}
-}

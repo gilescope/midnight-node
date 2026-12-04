@@ -81,11 +81,6 @@ impl Ord for AnyValueId {
 }
 }
 
-impl std::hash::Hash for AnyValueId {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl std::fmt::Debug for AnyValueId {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

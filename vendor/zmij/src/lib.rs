@@ -170,16 +170,6 @@ trait FloatTraits: traits::Float {
     }
 }
 
-impl FloatTraits for f32 {
-    const NUM_BITS: i32 = 32;
-    const IMPLICIT_BIT: u32 = 1 << Self::NUM_SIG_BITS;
-
-    type SigType = u32;
-
-    fn to_bits(self) -> Self::SigType { unreachable!() 
-
-}
-}
 
 impl FloatTraits for f64 {
     const NUM_BITS: i32 = 64;

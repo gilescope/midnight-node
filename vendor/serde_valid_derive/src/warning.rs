@@ -59,16 +59,6 @@ pub enum Warning {
     },
 }
 
-impl Hash for Warning {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 impl std::cmp::PartialEq for Warning {
     fn eq(&self, other: &Self) -> bool { unreachable!() 

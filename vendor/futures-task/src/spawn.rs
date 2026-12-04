@@ -79,45 +79,9 @@ impl SpawnError {
 
 }
 
-impl<Sp: ?Sized + Spawn> Spawn for &Sp {
-    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-}
 
-    fn status(&self) -> Result<(), SpawnError> { unreachable!() 
 
-}
-}
-
-impl<Sp: ?Sized + Spawn> Spawn for &mut Sp {
-    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
-
-}
-
-    fn status(&self) -> Result<(), SpawnError> { unreachable!() 
-
-}
-}
-
-impl<Sp: ?Sized + LocalSpawn> LocalSpawn for &Sp {
-    fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
-
-}
-
-    fn status_local(&self) -> Result<(), SpawnError> { unreachable!() 
-
-}
-}
-
-impl<Sp: ?Sized + LocalSpawn> LocalSpawn for &mut Sp {
-    fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
-
-}
-
-    fn status_local(&self) -> Result<(), SpawnError> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "alloc")]
 mod if_alloc {

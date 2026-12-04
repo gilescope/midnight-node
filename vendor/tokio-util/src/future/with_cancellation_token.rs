@@ -31,17 +31,6 @@ impl<'a, F: Future> WithCancellationTokenFuture<'a, F> {
 }
 }
 
-impl<'a, F: Future> Future for WithCancellationTokenFuture<'a, F> {
-    type Output = Option<F::Output>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-}
-}
 
 pin_project! {
     /// A [`Future`] that is resolved once the corresponding [`CancellationToken`]
@@ -66,14 +55,3 @@ impl<F: Future> WithCancellationTokenFutureOwned<F> {
 }
 }
 
-impl<F: Future> Future for WithCancellationTokenFutureOwned<F> {
-    type Output = Option<F::Output>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-}
-}

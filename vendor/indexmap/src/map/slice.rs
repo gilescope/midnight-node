@@ -277,15 +277,6 @@ impl<K: Ord, V: Ord> Ord for Slice<K, V> {
 }
 }
 
-impl<K: Hash, V: Hash> Hash for Slice<K, V> {
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<K, V> Index<usize> for Slice<K, V> {
     type Output = V;

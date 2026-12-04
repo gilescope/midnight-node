@@ -28,23 +28,6 @@ use arbitrary::Arbitrary;
 
 struct ArrayVecWrapper<const N: usize>(ArrayVec<u8, N>);
 
-impl<const N: usize> Output for ArrayVecWrapper<N> {
-	fn write(&mut self, bytes: &[u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-	fn push_byte(&mut self, byte: u8) { unreachable!() 
-
-}
-}
 
 /// Something that can return the compact encoded length for a given value.
 pub trait CompactLen<T> {
@@ -242,21 +225,6 @@ impl Encode for CompactRef<'_, ()> {
 
 struct WrappedPrimitive<T>(T);
 
-impl<T> CompactLen<T> for WrappedPrimitive<T>
-where
-	T: Copy + Into<u64>,
-{
-	fn compact_len(val: &T) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl<T> Encode for WrappedPrimitive<T>
 where
@@ -323,11 +291,6 @@ impl Encode for CompactRef<'_, u8> {
 }
 }
 
-impl CompactLen<u8> for Compact<u8> {
-	fn compact_len(val: &u8) -> usize { unreachable!() 
-
-}
-}
 
 impl Encode for CompactRef<'_, u16> {
 	fn size_hint(&self) -> usize { unreachable!() 
@@ -343,11 +306,6 @@ impl Encode for CompactRef<'_, u16> {
 }
 }
 
-impl CompactLen<u16> for Compact<u16> {
-	fn compact_len(val: &u16) -> usize { unreachable!() 
-
-}
-}
 
 impl Encode for CompactRef<'_, u32> {
 	fn size_hint(&self) -> usize { unreachable!() 
@@ -363,11 +321,6 @@ impl Encode for CompactRef<'_, u32> {
 }
 }
 
-impl CompactLen<u32> for Compact<u32> {
-	fn compact_len(val: &u32) -> usize { unreachable!() 
-
-}
-}
 
 impl Encode for CompactRef<'_, u64> {
 	fn size_hint(&self) -> usize { unreachable!() 
@@ -383,11 +336,6 @@ impl Encode for CompactRef<'_, u64> {
 }
 }
 
-impl CompactLen<u64> for Compact<u64> {
-	fn compact_len(val: &u64) -> usize { unreachable!() 
-
-}
-}
 
 impl Encode for CompactRef<'_, u128> {
 	fn size_hint(&self) -> usize { unreachable!() 
@@ -402,13 +350,6 @@ impl Encode for CompactRef<'_, u128> {
 }
 }
 
-impl CompactLen<u128> for Compact<u128> {
-	fn compact_len(val: &u128) -> usize { unreachable!() 
-
-
-
-}
-}
 
 impl Decode for Compact<()> {
 	fn decode<I: Input>(_input: &mut I) -> Result<Self, Error> { unreachable!() 

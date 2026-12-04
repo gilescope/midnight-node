@@ -51,34 +51,6 @@ pub trait Index: private::Sealed {
     fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value;
 }
 
-impl Index for usize {
-    fn index_into<'v>(&self, v: &'v Value) -> Option<&'v Value> { unreachable!() 
-
-
-
-
-}
-    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> { unreachable!() 
-
-
-
-
-}
-    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl Index for str {
     fn index_into<'v>(&self, v: &'v Value) -> Option<&'v Value> {
@@ -104,17 +76,6 @@ impl Index for str {
 }
 }
 
-impl Index for String {
-    fn index_into<'v>(&self, v: &'v Value) -> Option<&'v Value> { unreachable!() 
-
-}
-    fn index_into_mut<'v>(&self, v: &'v mut Value) -> Option<&'v mut Value> { unreachable!() 
-
-}
-    fn index_or_insert<'v>(&self, v: &'v mut Value) -> &'v mut Value { unreachable!() 
-
-}
-}
 
 impl<T> Index for &T
 where

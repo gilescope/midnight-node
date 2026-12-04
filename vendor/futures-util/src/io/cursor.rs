@@ -125,49 +125,8 @@ impl<T> Cursor<T> {
 
 }
 
-impl<T> AsyncSeek for Cursor<T>
-where
-    T: AsRef<[u8]> + Unpin,
-{
-    fn poll_seek(
-        mut self: Pin<&mut Self>,
-        _: &mut Context<'_>,
-        pos: SeekFrom,
-    ) -> Poll<io::Result<u64>> { unreachable!() 
 
-}
-}
 
-impl<T: AsRef<[u8]> + Unpin> AsyncRead for Cursor<T> {
-    fn poll_read(
-        mut self: Pin<&mut Self>,
-        _cx: &mut Context<'_>,
-        buf: &mut [u8],
-    ) -> Poll<io::Result<usize>> { unreachable!() 
-
-}
-
-    fn poll_read_vectored(
-        mut self: Pin<&mut Self>,
-        _: &mut Context<'_>,
-        bufs: &mut [IoSliceMut<'_>],
-    ) -> Poll<io::Result<usize>> { unreachable!() 
-
-}
-}
-
-impl<T> AsyncBufRead for Cursor<T>
-where
-    T: AsRef<[u8]> + Unpin,
-{
-    fn poll_fill_buf(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
-
-}
-
-    fn consume(mut self: Pin<&mut Self>, amt: usize) { unreachable!() 
-
-}
-}
 
 macro_rules! delegate_async_write_to_stdio {
     () => {

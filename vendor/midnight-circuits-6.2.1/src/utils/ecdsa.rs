@@ -57,43 +57,7 @@ pub trait FromBase64: Sized {
     fn from_base64(base64_bytes: &[u8]) -> Result<Self, DecodeError>;
 }
 
-impl FromBase64 for ECDSASig {
-    /// Create ECDSASig from a JWT Base64 encoded blob of bytes.
-    fn from_base64(base64_bytes: &[u8]) -> Result<Self, DecodeError> { unreachable!() 
 
-
-}
-}
-
-impl FromBase64 for PublicKey {
-    /// Input must be base64 encoding of the compressed point in BE.
-    fn from_base64(base64_bytes: &[u8]) -> Result<Self, DecodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 
 

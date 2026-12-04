@@ -168,11 +168,6 @@ pub trait TimestampInherentData {
 	fn timestamp_inherent_data(&self) -> Result<Option<InherentType>, sp_inherents::Error>;
 }
 
-impl TimestampInherentData for InherentData {
-	fn timestamp_inherent_data(&self) -> Result<Option<InherentType>, sp_inherents::Error> { unreachable!() 
-
-}
-}
 
 /// Provide duration since unix epoch in millisecond for timestamp inherent.
 #[cfg(feature = "std")]

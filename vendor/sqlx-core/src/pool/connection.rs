@@ -142,24 +142,6 @@ impl<DB: Database> PoolConnection<DB> {
     }
 }
 
-impl<'c, DB: Database> crate::acquire::Acquire<'c> for &'c mut PoolConnection<DB> {
-    type Database = DB;
-
-    type Connection = &'c mut <DB as Database>::Connection;
-
-    #[inline]
-    fn acquire(self) -> futures_core::future::BoxFuture<'c, Result<Self::Connection, Error>> { unreachable!() 
-
-}
-
-    #[inline]
-    fn begin(
-        self,
-    ) -> futures_core::future::BoxFuture<'c, Result<crate::transaction::Transaction<'c, DB>, Error>>
-    { unreachable!() 
-
-}
-}
 
 /// Returns the connection to the [`Pool`][crate::pool::Pool] it was checked-out from.
 impl<DB: Database> Drop for PoolConnection<DB> {

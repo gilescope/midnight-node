@@ -134,79 +134,7 @@ impl Drop for PgListener {
 }
 }
 
-impl<'c> Acquire<'c> for &'c mut PgListener {
-    type Database = Postgres;
-    type Connection = &'c mut PgConnection;
 
-    fn acquire(self) -> BoxFuture<'c, Result<Self::Connection, Error>> { unreachable!() 
-
-}
-
-    fn begin(self) -> BoxFuture<'c, Result<Transaction<'c, Self::Database>, Error>> { unreachable!() 
-
-}
-}
-
-impl<'c> Executor<'c> for &'c mut PgListener {
-    type Database = Postgres;
-
-    fn fetch_many<'e, 'q, E>(
-        self,
-        query: E,
-    ) -> BoxStream<'e, Result<Either<PgQueryResult, PgRow>, Error>>
-    where
-        'c: 'e,
-        E: Execute<'q, Self::Database>,
-        'q: 'e,
-        E: 'q,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn fetch_optional<'e, 'q, E>(self, query: E) -> BoxFuture<'e, Result<Option<PgRow>, Error>>
-    where
-        'c: 'e,
-        E: Execute<'q, Self::Database>,
-        'q: 'e,
-        E: 'q,
-    { unreachable!() 
-
-}
-
-    fn prepare_with<'e, 'q: 'e>(
-        self,
-        query: &'q str,
-        parameters: &'e [PgTypeInfo],
-    ) -> BoxFuture<'e, Result<PgStatement<'q>, Error>>
-    where
-        'c: 'e,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    #[doc(hidden)]
-    fn describe<'e, 'q: 'e>(
-        self,
-        query: &'q str,
-    ) -> BoxFuture<'e, Result<Describe<Self::Database>, Error>>
-    where
-        'c: 'e,
-    { unreachable!() 
-
-}
-}
 
 impl PgNotification {
 

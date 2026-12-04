@@ -51,17 +51,7 @@ bitflags::bitflags! {
     }
 }
 
-impl<'a> FromReader<'a> for SymbolFlags {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-}
-}
-
-impl<'a> FromReader<'a> for SegmentFlags {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-}
-}
 
 /// A reader for the `linking` custom section of a WebAssembly module.
 ///
@@ -91,18 +81,6 @@ pub struct Segment<'a> {
     pub flags: SegmentFlags,
 }
 
-impl<'a> FromReader<'a> for Segment<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// Represents a reader for init functions from the linking custom section.
 pub type InitFuncMap<'a> = SectionLimited<'a, InitFunc>;
@@ -116,16 +94,6 @@ pub struct InitFunc {
     pub symbol_index: u32,
 }
 
-impl<'a> FromReader<'a> for InitFunc {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 /// Represents a reader for COMDAT data from the linking custom section.
 pub type ComdatMap<'a> = SectionLimited<'a, Comdat<'a>>;
@@ -141,25 +109,6 @@ pub struct Comdat<'a> {
     pub symbols: SectionLimited<'a, ComdatSymbol>,
 }
 
-impl<'a> FromReader<'a> for Comdat<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Represents a symbol that is part of a comdat.
 #[derive(Debug, Copy, Clone)]
@@ -170,13 +119,6 @@ pub struct ComdatSymbol {
     pub index: u32,
 }
 
-impl<'a> FromReader<'a> for ComdatSymbol {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-}
-}
 
 /// Represents a symbol kind.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
@@ -195,24 +137,6 @@ pub enum ComdatSymbolKind {
     Section,
 }
 
-impl<'a> FromReader<'a> for ComdatSymbolKind {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Represents a reader for symbol info from the linking custom section.
 pub type SymbolInfoMap<'a> = SectionLimited<'a, SymbolInfo<'a>>;
@@ -278,62 +202,6 @@ pub enum SymbolInfo<'a> {
     },
 }
 
-impl<'a> FromReader<'a> for SymbolInfo<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Represents the metadata about a data symbol defined in the wasm file.
 #[derive(Debug, Copy, Clone)]
@@ -346,18 +214,6 @@ pub struct DefinedDataSymbol {
     pub size: u32,
 }
 
-impl<'a> FromReader<'a> for DefinedDataSymbol {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// Represents a subsection read from the linking custom section.
 #[derive(Debug, Clone)]

@@ -379,18 +379,6 @@ where
 }
 }
 
-impl<C> Generate for SecretKey<C>
-where
-    C: Curve,
-{
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(
-        rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> { unreachable!() 
-
-
-
-}
-}
 
 impl<C> KeySizeUser for SecretKey<C>
 where

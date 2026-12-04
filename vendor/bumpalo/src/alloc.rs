@@ -30,57 +30,6 @@ pub trait UnstableLayoutMethods {
     fn array<T>(n: usize) -> Result<Layout, LayoutErr>;
 }
 
-impl UnstableLayoutMethods for Layout {
-    fn padding_needed_for(&self, align: usize) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn repeat(&self, n: usize) -> Result<(Layout, usize), LayoutErr> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn array<T>(n: usize) -> Result<Layout, LayoutErr> { unreachable!() 
-
-
-
-
-}
-}
 
 /// Represents the combination of a starting address and
 /// a total capacity of the returned block.

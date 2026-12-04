@@ -21,11 +21,6 @@ impl<F: Fn(Pin<Box<dyn Future<Output = ()> + Send>>)> Executor for F {
 }
 }
 
-impl Executor for ThreadPool {
-    fn exec(&self, future: Pin<Box<dyn Future<Output = ()> + Send>>) { unreachable!() 
-
-}
-}
 
 #[cfg(all(
     feature = "tokio",

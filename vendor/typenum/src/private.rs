@@ -430,30 +430,6 @@ pub trait IsEqualPrivate<Rhs, Cmp> {
     fn is_equal_private(self, _: Rhs, _: Cmp) -> Self::Output;
 }
 
-impl<A, B> IsEqualPrivate<B, Less> for A {
-    type Output = False;
-
-    #[inline]
-    fn is_equal_private(self, _: B, _: Less) -> Self::Output { unreachable!() 
-
-}
-}
-impl<A, B> IsEqualPrivate<B, Equal> for A {
-    type Output = True;
-
-    #[inline]
-    fn is_equal_private(self, _: B, _: Equal) -> Self::Output { unreachable!() 
-
-}
-}
-impl<A, B> IsEqualPrivate<B, Greater> for A {
-    type Output = False;
-
-    #[inline]
-    fn is_equal_private(self, _: B, _: Greater) -> Self::Output { unreachable!() 
-
-}
-}
 
 pub trait IsGreaterPrivate<Rhs, Cmp> {
     type Output: Bit;
@@ -462,30 +438,6 @@ pub trait IsGreaterPrivate<Rhs, Cmp> {
     fn is_greater_private(self, _: Rhs, _: Cmp) -> Self::Output;
 }
 
-impl<A, B> IsGreaterPrivate<B, Less> for A {
-    type Output = False;
-
-    #[inline]
-    fn is_greater_private(self, _: B, _: Less) -> Self::Output { unreachable!() 
-
-}
-}
-impl<A, B> IsGreaterPrivate<B, Equal> for A {
-    type Output = False;
-
-    #[inline]
-    fn is_greater_private(self, _: B, _: Equal) -> Self::Output { unreachable!() 
-
-}
-}
-impl<A, B> IsGreaterPrivate<B, Greater> for A {
-    type Output = True;
-
-    #[inline]
-    fn is_greater_private(self, _: B, _: Greater) -> Self::Output { unreachable!() 
-
-}
-}
 
 pub trait IsLessOrEqualPrivate<Rhs, Cmp> {
     type Output: Bit;
@@ -526,30 +478,6 @@ pub trait IsNotEqualPrivate<Rhs, Cmp> {
     fn is_not_equal_private(self, _: Rhs, _: Cmp) -> Self::Output;
 }
 
-impl<A, B> IsNotEqualPrivate<B, Less> for A {
-    type Output = True;
-
-    #[inline]
-    fn is_not_equal_private(self, _: B, _: Less) -> Self::Output { unreachable!() 
-
-}
-}
-impl<A, B> IsNotEqualPrivate<B, Equal> for A {
-    type Output = False;
-
-    #[inline]
-    fn is_not_equal_private(self, _: B, _: Equal) -> Self::Output { unreachable!() 
-
-}
-}
-impl<A, B> IsNotEqualPrivate<B, Greater> for A {
-    type Output = True;
-
-    #[inline]
-    fn is_not_equal_private(self, _: B, _: Greater) -> Self::Output { unreachable!() 
-
-}
-}
 
 pub trait IsGreaterOrEqualPrivate<Rhs, Cmp> {
     type Output: Bit;
@@ -558,30 +486,6 @@ pub trait IsGreaterOrEqualPrivate<Rhs, Cmp> {
     fn is_greater_or_equal_private(self, _: Rhs, _: Cmp) -> Self::Output;
 }
 
-impl<A, B> IsGreaterOrEqualPrivate<B, Less> for A {
-    type Output = False;
-
-    #[inline]
-    fn is_greater_or_equal_private(self, _: B, _: Less) -> Self::Output { unreachable!() 
-
-}
-}
-impl<A, B> IsGreaterOrEqualPrivate<B, Equal> for A {
-    type Output = True;
-
-    #[inline]
-    fn is_greater_or_equal_private(self, _: B, _: Equal) -> Self::Output { unreachable!() 
-
-}
-}
-impl<A, B> IsGreaterOrEqualPrivate<B, Greater> for A {
-    type Output = True;
-
-    #[inline]
-    fn is_greater_or_equal_private(self, _: B, _: Greater) -> Self::Output { unreachable!() 
-
-}
-}
 
 pub trait PrivateSquareRoot {
     type Output;

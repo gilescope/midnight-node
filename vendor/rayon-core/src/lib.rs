@@ -425,23 +425,6 @@ const GLOBAL_POOL_ALREADY_INITIALIZED: &str =
 const CURRENT_THREAD_ALREADY_IN_POOL: &str =
     "The current thread is already part of another thread pool.";
 
-impl Error for ThreadPoolBuildError {
-    #[allow(deprecated)]
-    fn description(&self) -> &str { unreachable!() 
-
-
-
-
-
-}
-
-    fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
-
-
-
-
-}
-}
 
 impl fmt::Display for ThreadPoolBuildError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 

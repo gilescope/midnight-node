@@ -162,24 +162,6 @@ impl<Endian: endian::Endian> NoteHeader for elf::NoteHeader32<Endian> {
 }
 }
 
-impl<Endian: endian::Endian> NoteHeader for elf::NoteHeader64<Endian> {
-    type Endian = Endian;
-
-    #[inline]
-    fn n_namesz(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
-
-    #[inline]
-    fn n_descsz(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
-
-    #[inline]
-    fn n_type(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
-}
 
 /// An iterator for the properties in a [`elf::NT_GNU_PROPERTY_TYPE_0`] note.
 ///

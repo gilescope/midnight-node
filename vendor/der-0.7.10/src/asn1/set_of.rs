@@ -155,14 +155,6 @@ where
 }
 }
 
-impl<T, const N: usize> ValueOrd for SetOf<T, N>
-where
-    T: DerOrd,
-{
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
-
-}
-}
 
 /// Iterator over the elements of an [`SetOf`].
 #[derive(Clone, Debug)]

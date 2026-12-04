@@ -414,16 +414,6 @@ impl<T: Config<I>, I: 'static> Contains<T::AccountId> for Pallet<T, I> {
 }
 }
 
-impl<T: Config> ContainsLengthBound for Pallet<T> {
-	fn min_len() -> usize { unreachable!() 
-
-}
-
-	/// Implementation uses a parameter type so calling is cost-free.
-	fn max_len() -> usize { unreachable!() 
-
-}
-}
 
 impl<T: Config<I>, I: 'static> SortedMembers<T::AccountId> for Pallet<T, I> {
 	fn sorted_members() -> Vec<T::AccountId> { unreachable!() 

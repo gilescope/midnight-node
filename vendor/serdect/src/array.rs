@@ -23,18 +23,6 @@ use zeroize::Zeroize;
 
 struct ExactLength;
 
-impl LengthCheck for ExactLength {
-    fn length_check(buffer_length: usize, data_length: usize) -> bool { unreachable!() 
-
-}
-    fn expecting(
-        formatter: &mut fmt::Formatter<'_>,
-        data_type: &str,
-        data_length: usize,
-    ) -> fmt::Result { unreachable!() 
-
-}
-}
 
 
 /// [`HexOrBin`] serializer which uses lower case.

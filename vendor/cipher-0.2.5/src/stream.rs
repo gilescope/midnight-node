@@ -140,17 +140,6 @@ impl<C: SyncStreamCipher> StreamCipher for C {
     }
 }
 
-impl<C: SyncStreamCipher> SyncStreamCipher for &mut C {
-    #[inline]
-    fn apply_keystream(&mut self, data: &mut [u8]) { unreachable!() 
-
-}
-
-    #[inline]
-    fn try_apply_keystream(&mut self, data: &mut [u8]) -> Result<(), LoopError> { unreachable!() 
-
-}
-}
 
 /// Trait for initializing a stream cipher from a block cipher
 pub trait FromBlockCipher {
@@ -180,20 +169,6 @@ pub trait FromBlockCipherMut {
     ) -> Self;
 }
 
-impl<C> FromBlockCipherMut for C
-where
-    C: FromBlockCipher,
-{
-    type BlockCipher = <Self as FromBlockCipher>::BlockCipher;
-    type NonceSize = <Self as FromBlockCipher>::NonceSize;
-
-    fn from_block_cipher_mut(
-        cipher: Self::BlockCipher,
-        nonce: &GenericArray<u8, Self::NonceSize>,
-    ) -> C { unreachable!() 
-
-}
-}
 
 impl<C> NewStreamCipher for C
 where

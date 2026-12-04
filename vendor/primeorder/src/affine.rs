@@ -155,60 +155,10 @@ where
 
 impl<C> DefaultIsZeroes for AffinePoint<C> where C: PrimeCurveParams {}
 
-impl<C> DecompressPoint<C> for AffinePoint<C>
-where
-    C: PrimeCurveParams,
-{
-    fn decompress(x_bytes: &FieldBytes<C>, y_is_odd: Choice) -> CtOption<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<C> DecompactPoint<C> for AffinePoint<C>
-where
-    C: PrimeCurveParams,
-{
-    fn decompact(x_bytes: &FieldBytes<C>) -> CtOption<Self> { unreachable!() 
-
-}
-}
 
 impl<C> Eq for AffinePoint<C> where C: PrimeCurveParams {}
 
-impl<C> FromSec1Point<C> for AffinePoint<C>
-where
-    C: PrimeCurveParams,
-{
-    /// Attempts to parse the given [`Sec1Point`] as an SEC1-encoded
-    /// [`AffinePoint`].
-    ///
-    /// # Returns
-    ///
-    /// `None` value if `encoded_point` is not on the secp384r1 curve.
-    fn from_sec1_point(encoded_point: &Sec1Point<C>) -> ctutils::CtOption<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 impl<C> From<NonIdentity<AffinePoint<C>>> for AffinePoint<C>
 where
@@ -344,41 +294,7 @@ where
 }
 }
 
-impl<C> ToCompactSec1Point<C> for AffinePoint<C>
-where
-    C: PrimeCurveParams,
-{
-    /// Serialize this value as a  SEC1 compact [`Sec1Point`]
-    fn to_compact_encoded_point(&self) -> ctutils::CtOption<Sec1Point<C>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<C> ToSec1Point<C> for AffinePoint<C>
-where
-    C: PrimeCurveParams,
-{
-    fn to_sec1_point(&self, compress: bool) -> Sec1Point<C> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// The constant-time alternative is available at [`NonIdentity::new()`].
 impl<C> TryFrom<AffinePoint<C>> for NonIdentity<AffinePoint<C>>

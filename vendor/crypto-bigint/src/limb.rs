@@ -245,49 +245,9 @@ impl num_traits::One for Limb {
 }
 }
 
-impl Integer for Limb {
-    #[inline]
-    fn as_limbs(&self) -> &[Limb] { unreachable!() 
-
-}
-
-    #[inline]
-    fn as_mut_limbs(&mut self) -> &mut [Limb] { unreachable!() 
-
-}
-
-    #[inline]
-    fn nlimbs(&self) -> usize { unreachable!() 
-
-}
-
-    fn is_even(&self) -> Choice { unreachable!() 
-
-}
-
-    fn is_odd(&self) -> Choice { unreachable!() 
-
-}
-}
 
 impl Sealed for Limb {}
 
-impl Unsigned for Limb {
-    #[inline]
-    fn as_uint_ref(&self) -> &UintRef { unreachable!() 
-
-}
-
-    #[inline]
-    fn as_mut_uint_ref(&mut self) -> &mut UintRef { unreachable!() 
-
-}
-
-    #[inline]
-    fn from_limb_like(limb: Limb, _other: &Self) -> Self { unreachable!() 
-
-}
-}
 
 impl fmt::Debug for Limb {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 

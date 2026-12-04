@@ -197,40 +197,4 @@ impl<S: Stream + Unpin> Iterator for BlockingStream<S> {
 }
 }
 
-impl Spawn for LocalSpawner {
-    fn spawn_obj(&self, future: FutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
 
-
-
-
-
-
-}
-
-    fn status(&self) -> Result<(), SpawnError> { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl LocalSpawn for LocalSpawner {
-    fn spawn_local_obj(&self, future: LocalFutureObj<'static, ()>) -> Result<(), SpawnError> { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn status_local(&self) -> Result<(), SpawnError> { unreachable!() 
-
-
-
-
-
-}
-}

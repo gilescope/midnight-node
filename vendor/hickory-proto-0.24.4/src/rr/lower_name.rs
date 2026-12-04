@@ -70,12 +70,6 @@ impl PartialEq<Self> for LowerName {
 }
 }
 
-impl BinEncodable for LowerName {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
-
-
-}
-}
 
 impl fmt::Display for LowerName {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 

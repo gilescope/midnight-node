@@ -40,21 +40,6 @@ impl<D: Digest + Clone, W: io::Write + Clone> Clone for HashWriter<D, W> {
 }
 }
 
-impl<D: Digest, W: io::Write> io::Write for HashWriter<D, W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}
 
 impl<D: Digest + FixedOutputReset, W: io::Write> HashWriter<D, W> {
 

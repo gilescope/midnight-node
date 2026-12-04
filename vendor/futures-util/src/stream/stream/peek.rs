@@ -296,14 +296,3 @@ struct NextIfEqFn<'a, T: ?Sized, Item> {
     _next: PhantomData<Item>,
 }
 
-impl<T, Item> FnOnce1<&Item> for NextIfEqFn<'_, T, Item>
-where
-    T: ?Sized,
-    Item: PartialEq<T>,
-{
-    type Output = bool;
-
-    fn call_once(self, next: &Item) -> Self::Output { unreachable!() 
-
-}
-}

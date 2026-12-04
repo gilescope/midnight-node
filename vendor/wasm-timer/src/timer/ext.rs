@@ -96,27 +96,6 @@ where
     unsafe_pinned!(timeout: Delay);
 }
 
-impl<F> Future for Timeout<F>
-where
-    F: TryFuture,
-    F::Error: From<io::Error>,
-{
-    type Output = Result<F::Ok, F::Error>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// An extension trait for streams which provides convenient accessors for
 /// timing out execution and such.

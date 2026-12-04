@@ -60,27 +60,6 @@ struct RepeatProducer<T: Clone + Send> {
     element: T,
 }
 
-impl<T: Clone + Send> UnindexedProducer for RepeatProducer<T> {
-    type Item = T;
-
-    fn split(self) -> (Self, Option<Self>) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    fn fold_with<F>(self, folder: F) -> F
-    where
-        F: Folder<T>,
-    { unreachable!() 
-
-}
-}
 
 /// Iterator adaptor for [the `repeat_n()` function].
 ///

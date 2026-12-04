@@ -277,12 +277,6 @@ pub mod rand {
         pub byte: u8,
     }
 
-    impl rand::sealed::SecureRandom for FixedByteRandom {
-        fn fill_impl(&self, dest: &mut [u8]) -> Result<(), error::Unspecified> { unreachable!() 
-
-
-}
-    }
 
     /// An implementation of `SecureRandom` that always fills the output slice
     /// with the slice in `bytes`. The length of the slice given to `slice`
@@ -292,12 +286,6 @@ pub mod rand {
         pub bytes: &'a [u8],
     }
 
-    impl rand::sealed::SecureRandom for FixedSliceRandom<'_> {
-        fn fill_impl(&self, dest: &mut [u8]) -> Result<(), error::Unspecified> { unreachable!() 
-
-
-}
-    }
 
     /// An implementation of `SecureRandom` where each slice in `bytes` is a
     /// test vector for one call to `fill()`. *Not thread-safe.*
@@ -315,17 +303,6 @@ pub mod rand {
         pub current: core::cell::UnsafeCell<usize>,
     }
 
-    impl rand::sealed::SecureRandom for FixedSliceSequenceRandom<'_> {
-        fn fill_impl(&self, dest: &mut [u8]) -> Result<(), error::Unspecified> { unreachable!() 
-
-
-
-
-
-
-
-}
-    }
 
     impl Drop for FixedSliceSequenceRandom<'_> {
         fn drop(&mut self) { unreachable!() 

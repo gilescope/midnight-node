@@ -341,30 +341,8 @@ impl UpcastFrom<u16> for JsOption<u64> {}
 impl UpcastFrom<u16> for u128 {}
 impl UpcastFrom<u16> for JsOption<u128> {}
 
-impl IntoWasmAbi for bool {
-    type Abi = u32;
 
-    #[inline]
-    fn into_abi(self) -> u32 { unreachable!() 
 
-}
-}
-
-impl FromWasmAbi for bool {
-    type Abi = u32;
-
-    #[inline]
-    unsafe fn from_abi(js: u32) -> bool { unreachable!() 
-
-}
-}
-
-impl OptionIntoWasmAbi for bool {
-    #[inline]
-    fn none() -> u32 { unreachable!() 
-
-}
-}
 
 impl OptionFromWasmAbi for bool {
     #[inline]
@@ -385,31 +363,8 @@ impl UpcastFrom<bool> for JsValue {}
 impl UpcastFrom<bool> for JsOption<JsValue> {}
 impl UpcastFrom<bool> for bool {}
 
-impl IntoWasmAbi for char {
-    type Abi = u32;
-
-    #[inline]
-    fn into_abi(self) -> u32 { unreachable!() 
-
-}
-}
-
-impl FromWasmAbi for char {
-    type Abi = u32;
-
-    #[inline]
-    unsafe fn from_abi(js: u32) -> char { unreachable!() 
 
 
-}
-}
-
-impl OptionIntoWasmAbi for char {
-    #[inline]
-    fn none() -> u32 { unreachable!() 
-
-}
-}
 
 impl OptionFromWasmAbi for char {
     #[inline]
@@ -526,31 +481,8 @@ impl<T> FromWasmAbi for Option<*mut T> {
 }
 }
 
-impl<T> IntoWasmAbi for NonNull<T> {
-    type Abi = u32;
-
-    #[inline]
-    fn into_abi(self) -> u32 { unreachable!() 
-
-}
-}
-
-impl<T> OptionIntoWasmAbi for NonNull<T> {
-    #[inline]
-    fn none() -> u32 { unreachable!() 
-
-}
-}
-
-impl<T> FromWasmAbi for NonNull<T> {
-    type Abi = u32;
-
-    #[inline]
-    unsafe fn from_abi(js: Self::Abi) -> Self { unreachable!() 
 
 
-}
-}
 
 impl<T> OptionFromWasmAbi for NonNull<T> {
     #[inline]
@@ -559,68 +491,12 @@ impl<T> OptionFromWasmAbi for NonNull<T> {
 }
 }
 
-impl IntoWasmAbi for JsValue {
-    type Abi = u32;
-
-    #[inline]
-    fn into_abi(self) -> u32 { unreachable!() 
 
 
 
-}
-}
 
-impl FromWasmAbi for JsValue {
-    type Abi = u32;
 
-    #[inline]
-    unsafe fn from_abi(js: u32) -> JsValue { unreachable!() 
 
-}
-}
-
-impl IntoWasmAbi for &JsValue {
-    type Abi = u32;
-
-    #[inline]
-    fn into_abi(self) -> u32 { unreachable!() 
-
-}
-}
-
-impl RefFromWasmAbi for JsValue {
-    type Abi = u32;
-    type Anchor = ManuallyDrop<JsValue>;
-
-    #[inline]
-    unsafe fn ref_from_abi(js: u32) -> Self::Anchor { unreachable!() 
-
-}
-}
-
-impl LongRefFromWasmAbi for JsValue {
-    type Abi = u32;
-    type Anchor = JsValue;
-
-    #[inline]
-    unsafe fn long_ref_from_abi(js: u32) -> Self::Anchor { unreachable!() 
-
-}
-}
-
-impl OptionIntoWasmAbi for JsValue {
-    #[inline]
-    fn none() -> u32 { unreachable!() 
-
-}
-}
-
-impl OptionIntoWasmAbi for &JsValue {
-    #[inline]
-    fn none() -> u32 { unreachable!() 
-
-}
-}
 
 impl OptionFromWasmAbi for JsValue {
     #[inline]
@@ -658,23 +534,7 @@ impl<T: OptionIntoWasmAbi + ErasableGeneric<Repr = JsValue> + Promising> Promisi
     type Resolution = Option<<T as Promising>::Resolution>;
 }
 
-impl<T: IntoWasmAbi> IntoWasmAbi for Clamped<T> {
-    type Abi = T::Abi;
 
-    #[inline]
-    fn into_abi(self) -> Self::Abi { unreachable!() 
-
-}
-}
-
-impl<T: FromWasmAbi> FromWasmAbi for Clamped<T> {
-    type Abi = T::Abi;
-
-    #[inline]
-    unsafe fn from_abi(js: T::Abi) -> Self { unreachable!() 
-
-}
-}
 
 impl IntoWasmAbi for () {
     type Abi = ();
@@ -780,13 +640,6 @@ unsafe impl ErasableGeneric for JsError {
     type Repr = JsValue;
 }
 
-impl IntoWasmAbi for JsError {
-    type Abi = <JsValue as IntoWasmAbi>::Abi;
-
-    fn into_abi(self) -> Self::Abi { unreachable!() 
-
-}
-}
 
 impl Promising for JsError {
     type Resolution = JsError;

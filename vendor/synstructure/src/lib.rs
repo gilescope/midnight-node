@@ -215,16 +215,6 @@ pub enum BindStyle {
     RefMut,
 }
 
-impl ToTokens for BindStyle {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 // Internal method for merging seen_generics arrays together.
 
@@ -341,11 +331,6 @@ pub struct BindingInfo<'a> {
     index: usize,
 }
 
-impl ToTokens for BindingInfo<'_> {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-}
-}
 
 impl<'a> BindingInfo<'a> {
 

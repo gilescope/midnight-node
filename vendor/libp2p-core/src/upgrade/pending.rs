@@ -37,40 +37,5 @@ impl<P> PendingUpgrade<P> {
 }
 }
 
-impl<P> UpgradeInfo for PendingUpgrade<P>
-where
-    P: AsRef<str> + Clone,
-{
-    type Info = P;
-    type InfoIter = iter::Once<P>;
 
-    fn protocol_info(&self) -> Self::InfoIter { unreachable!() 
 
-}
-}
-
-impl<C, P> InboundUpgrade<C> for PendingUpgrade<P>
-where
-    P: AsRef<str> + Clone,
-{
-    type Output = Void;
-    type Error = Void;
-    type Future = future::Pending<Result<Self::Output, Self::Error>>;
-
-    fn upgrade_inbound(self, _: C, _: Self::Info) -> Self::Future { unreachable!() 
-
-}
-}
-
-impl<C, P> OutboundUpgrade<C> for PendingUpgrade<P>
-where
-    P: AsRef<str> + Clone,
-{
-    type Output = Void;
-    type Error = Void;
-    type Future = future::Pending<Result<Self::Output, Self::Error>>;
-
-    fn upgrade_outbound(self, _: C, _: Self::Info) -> Self::Future { unreachable!() 
-
-}
-}

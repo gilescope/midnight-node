@@ -1985,35 +1985,6 @@ impl Add<Months> for NaiveDate {
 }
 }
 
-/// Subtract `Months` from `NaiveDate`.
-///
-/// The result will be clamped to valid days in the resulting month, see `checked_sub_months` for
-/// details.
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-/// Consider using `NaiveDate::checked_sub_months` to get an `Option` instead.
-///
-/// # Example
-///
-/// ```
-/// use chrono::{Months, NaiveDate};
-///
-/// let from_ymd = |y, m, d| NaiveDate::from_ymd_opt(y, m, d).unwrap();
-///
-/// assert_eq!(from_ymd(2014, 1, 1) - Months::new(11), from_ymd(2013, 2, 1));
-/// assert_eq!(from_ymd(2014, 1, 1) - Months::new(12), from_ymd(2013, 1, 1));
-/// assert_eq!(from_ymd(2014, 1, 1) - Months::new(13), from_ymd(2012, 12, 1));
-/// ```
-impl Sub<Months> for NaiveDate {
-    type Output = NaiveDate;
-
-    #[track_caller]
-    fn sub(self, months: Months) -> Self::Output { unreachable!() 
-
-}
-}
 
 /// Add `Days` to `NaiveDate`.
 ///
@@ -2030,68 +2001,7 @@ impl Add<Days> for NaiveDate {
 }
 }
 
-/// Subtract `Days` from `NaiveDate`.
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-/// Consider using `NaiveDate::checked_sub_days` to get an `Option` instead.
-impl Sub<Days> for NaiveDate {
-    type Output = NaiveDate;
 
-    #[track_caller]
-    fn sub(self, days: Days) -> Self::Output { unreachable!() 
-
-}
-}
-
-/// Subtract `TimeDelta` from `NaiveDate`.
-///
-/// This discards the fractional days in `TimeDelta`, rounding to the closest integral number of
-/// days towards `TimeDelta::zero()`.
-/// It is the same as the addition with a negated `TimeDelta`.
-///
-/// # Panics
-///
-/// Panics if the resulting date would be out of range.
-/// Consider using [`NaiveDate::checked_sub_signed`] to get an `Option` instead.
-///
-/// # Example
-///
-/// ```
-/// use chrono::{NaiveDate, TimeDelta};
-///
-/// let from_ymd = |y, m, d| NaiveDate::from_ymd_opt(y, m, d).unwrap();
-///
-/// assert_eq!(from_ymd(2014, 1, 1) - TimeDelta::zero(), from_ymd(2014, 1, 1));
-/// assert_eq!(from_ymd(2014, 1, 1) - TimeDelta::try_seconds(86399).unwrap(), from_ymd(2014, 1, 1));
-/// assert_eq!(
-///     from_ymd(2014, 1, 1) - TimeDelta::try_seconds(-86399).unwrap(),
-///     from_ymd(2014, 1, 1)
-/// );
-/// assert_eq!(from_ymd(2014, 1, 1) - TimeDelta::try_days(1).unwrap(), from_ymd(2013, 12, 31));
-/// assert_eq!(from_ymd(2014, 1, 1) - TimeDelta::try_days(-1).unwrap(), from_ymd(2014, 1, 2));
-/// assert_eq!(from_ymd(2014, 1, 1) - TimeDelta::try_days(364).unwrap(), from_ymd(2013, 1, 2));
-/// assert_eq!(
-///     from_ymd(2014, 1, 1) - TimeDelta::try_days(365 * 4 + 1).unwrap(),
-///     from_ymd(2010, 1, 1)
-/// );
-/// assert_eq!(
-///     from_ymd(2014, 1, 1) - TimeDelta::try_days(365 * 400 + 97).unwrap(),
-///     from_ymd(1614, 1, 1)
-/// );
-/// ```
-///
-/// [`NaiveDate::checked_sub_signed`]: crate::NaiveDate::checked_sub_signed
-impl Sub<TimeDelta> for NaiveDate {
-    type Output = NaiveDate;
-
-    #[inline]
-    #[track_caller]
-    fn sub(self, rhs: TimeDelta) -> NaiveDate { unreachable!() 
-
-}
-}
 
 /// Subtract-assign `TimeDelta` from `NaiveDate`.
 ///
@@ -2111,44 +2021,6 @@ impl SubAssign<TimeDelta> for NaiveDate {
 }
 }
 
-/// Subtracts another `NaiveDate` from the current date.
-/// Returns a `TimeDelta` of integral numbers.
-///
-/// This does not overflow or underflow at all,
-/// as all possible output fits in the range of `TimeDelta`.
-///
-/// The implementation is a wrapper around
-/// [`NaiveDate::signed_duration_since`](#method.signed_duration_since).
-///
-/// # Example
-///
-/// ```
-/// use chrono::{NaiveDate, TimeDelta};
-///
-/// let from_ymd = |y, m, d| NaiveDate::from_ymd_opt(y, m, d).unwrap();
-///
-/// assert_eq!(from_ymd(2014, 1, 1) - from_ymd(2014, 1, 1), TimeDelta::zero());
-/// assert_eq!(from_ymd(2014, 1, 1) - from_ymd(2013, 12, 31), TimeDelta::try_days(1).unwrap());
-/// assert_eq!(from_ymd(2014, 1, 1) - from_ymd(2014, 1, 2), TimeDelta::try_days(-1).unwrap());
-/// assert_eq!(from_ymd(2014, 1, 1) - from_ymd(2013, 9, 23), TimeDelta::try_days(100).unwrap());
-/// assert_eq!(from_ymd(2014, 1, 1) - from_ymd(2013, 1, 1), TimeDelta::try_days(365).unwrap());
-/// assert_eq!(
-///     from_ymd(2014, 1, 1) - from_ymd(2010, 1, 1),
-///     TimeDelta::try_days(365 * 4 + 1).unwrap()
-/// );
-/// assert_eq!(
-///     from_ymd(2014, 1, 1) - from_ymd(1614, 1, 1),
-///     TimeDelta::try_days(365 * 400 + 97).unwrap()
-/// );
-/// ```
-impl Sub<NaiveDate> for NaiveDate {
-    type Output = TimeDelta;
-
-    #[inline]
-    fn sub(self, rhs: NaiveDate) -> TimeDelta { unreachable!() 
-
-}
-}
 
 impl From<NaiveDateTime> for NaiveDate {
     fn from(naive_datetime: NaiveDateTime) -> Self { unreachable!() 

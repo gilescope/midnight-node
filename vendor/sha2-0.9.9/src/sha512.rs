@@ -69,17 +69,6 @@ impl Update for Sha512 {
 }
 }
 
-impl FixedOutputDirty for Sha512 {
-    type OutputSize = U64;
-
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl Reset for Sha512 {
     fn reset(&mut self) { unreachable!() 
@@ -112,17 +101,6 @@ impl Update for Sha384 {
 }
 }
 
-impl FixedOutputDirty for Sha384 {
-    type OutputSize = U48;
-
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl Reset for Sha384 {
     fn reset(&mut self) { unreachable!() 
@@ -155,17 +133,6 @@ impl Update for Sha512Trunc256 {
 }
 }
 
-impl FixedOutputDirty for Sha512Trunc256 {
-    type OutputSize = U32;
-
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl Reset for Sha512Trunc256 {
     fn reset(&mut self) { unreachable!() 
@@ -198,18 +165,6 @@ impl Update for Sha512Trunc224 {
 }
 }
 
-impl FixedOutputDirty for Sha512Trunc224 {
-    type OutputSize = U28;
-
-    fn finalize_into_dirty(&mut self, out: &mut digest::Output<Self>) { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 impl Reset for Sha512Trunc224 {
     fn reset(&mut self) { unreachable!() 

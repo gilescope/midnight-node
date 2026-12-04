@@ -279,46 +279,6 @@ pub trait ClientCertVerifier: Debug + Send + Sync {
 #[derive(Debug)]
 pub struct NoClientAuth;
 
-impl ClientCertVerifier for NoClientAuth {
-    fn offer_client_auth(&self) -> bool { unreachable!() 
-
-}
-
-    fn root_hint_subjects(&self) -> &[DistinguishedName] { unreachable!() 
-
-}
-
-    fn verify_client_cert(
-        &self,
-        _end_entity: &CertificateDer<'_>,
-        _intermediates: &[CertificateDer<'_>],
-        _now: UnixTime,
-    ) -> Result<ClientCertVerified, Error> { unreachable!() 
-
-}
-
-    fn verify_tls12_signature(
-        &self,
-        _message: &[u8],
-        _cert: &CertificateDer<'_>,
-        _dss: &DigitallySignedStruct,
-    ) -> Result<HandshakeSignatureValid, Error> { unreachable!() 
-
-}
-
-    fn verify_tls13_signature(
-        &self,
-        _message: &[u8],
-        _cert: &CertificateDer<'_>,
-        _dss: &DigitallySignedStruct,
-    ) -> Result<HandshakeSignatureValid, Error> { unreachable!() 
-
-}
-
-    fn supported_verify_schemes(&self) -> Vec<SignatureScheme> { unreachable!() 
-
-}
-}
 
 /// This type combines a [`SignatureScheme`] and a signature payload produced with that scheme.
 #[derive(Debug, Clone)]

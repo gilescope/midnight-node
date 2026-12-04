@@ -286,62 +286,7 @@ where
 }
 }
 
-impl<C, T> Consumer<T> for IntersperseConsumer<C, T>
-where
-    C: Consumer<T>,
-    T: Clone + Send,
-{
-    type Folder = IntersperseFolder<C::Folder, T>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(mut self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<C, T> UnindexedConsumer<T> for IntersperseConsumer<C, T>
-where
-    C: UnindexedConsumer<T>,
-    T: Clone + Send,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct IntersperseFolder<C, T> {
     base: C,
@@ -349,53 +294,3 @@ struct IntersperseFolder<C, T> {
     clone_first: bool,
 }
 
-impl<C, T> Folder<T> for IntersperseFolder<C, T>
-where
-    C: Folder<T>,
-    T: Clone,
-{
-    type Result = C::Result;
-
-    fn consume(mut self, item: T) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn consume_iter<I>(self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn complete(self) -> C::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

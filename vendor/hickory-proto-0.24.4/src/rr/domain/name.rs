@@ -1146,12 +1146,6 @@ pub trait IntoName: Sized {
     fn into_name(self) -> ProtoResult<Name>;
 }
 
-impl IntoName for &str {
-    /// Performs a utf8, IDNA or punycode, translation of the `str` into `Name`
-    fn into_name(self) -> ProtoResult<Name> { unreachable!() 
-
-}
-}
 
 impl IntoName for String {
     /// Performs a utf8, IDNA or punycode, translation of the `String` into `Name`
@@ -1160,21 +1154,7 @@ impl IntoName for String {
     }
 }
 
-impl IntoName for &String {
-    /// Performs a utf8, IDNA or punycode, translation of the `&String` into `Name`
-    fn into_name(self) -> ProtoResult<Name> { unreachable!() 
 
-}
-}
-
-impl<T> IntoName for T
-where
-    T: Into<Name>,
-{
-    fn into_name(self) -> ProtoResult<Name> { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "serde-config")]
 impl Serialize for Name {

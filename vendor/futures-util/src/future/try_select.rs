@@ -60,26 +60,3 @@ where
 
 }
 
-impl<A: Unpin, B: Unpin> Future for TrySelect<A, B>
-where
-    A: TryFuture,
-    B: TryFuture,
-{
-    type Output = Result<EitherOk<A, B>, EitherErr<A, B>>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

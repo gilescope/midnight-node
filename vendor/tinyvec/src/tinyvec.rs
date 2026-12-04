@@ -1328,15 +1328,6 @@ where
 }
 }
 
-impl<A: Array> Hash for TinyVec<A>
-where
-  A::Item: Hash,
-{
-  #[inline]
-  fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 // // // // // // // //
 // Formatting impls

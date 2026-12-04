@@ -191,25 +191,6 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
 {
 }
 
-impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbolTable<'data>
-    for CoffSymbolTable<'data, 'file, R, Coff>
-{
-    type Symbol = CoffSymbol<'data, 'file, R, Coff>;
-    type SymbolIterator = CoffSymbolIterator<'data, 'file, R, Coff>;
-
-    fn symbols(&self) -> Self::SymbolIterator { unreachable!() 
-
-}
-
-    fn symbol_by_index(&self, index: SymbolIndex) -> Result<Self::Symbol> { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 /// An iterator for the symbols in a [`CoffBigFile`](super::CoffBigFile).
 pub type CoffBigSymbolIterator<'data, 'file, R = &'data [u8]> =

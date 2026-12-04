@@ -364,20 +364,6 @@ impl core::ops::BitOrAssign<crate::Effects> for Style {
 }
 }
 
-/// # Examples
-///
-/// ```rust
-/// let style = anstyle::Style::new().bold().underline() - anstyle::Effects::BOLD.into();
-/// ```
-impl core::ops::Sub<crate::Effects> for Style {
-    type Output = Self;
-
-    #[inline]
-    fn sub(mut self, other: crate::Effects) -> Self { unreachable!() 
-
-
-}
-}
 
 /// # Examples
 ///

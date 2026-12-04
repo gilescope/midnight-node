@@ -173,13 +173,6 @@ impl <F: Future> SyncFuture<F> {
 
 }
 }
-impl <F: Future> Future for SyncFuture<F> {
-    type Output = F::Output;
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-}
-}
 impl<T> Debug for SyncFuture<T> {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
 

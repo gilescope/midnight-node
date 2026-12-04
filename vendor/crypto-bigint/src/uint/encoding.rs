@@ -622,23 +622,6 @@ impl<'de> SliceDecodeByLimb<'de> {
 }
 }
 
-impl DecodeByLimb for SliceDecodeByLimb<'_> {
-    #[inline]
-    fn push_limb(&mut self, limb: Limb) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    fn limbs_mut(&mut self) -> &mut [Limb] { unreachable!() 
-
-}
-}
 
 
 #[inline(always)]

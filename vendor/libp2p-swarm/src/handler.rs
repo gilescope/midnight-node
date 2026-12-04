@@ -669,14 +669,6 @@ where
     }
 }
 
-impl<TUpgrErr> error::Error for StreamUpgradeError<TUpgrErr>
-where
-    TUpgrErr: error::Error + 'static,
-{
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod test {

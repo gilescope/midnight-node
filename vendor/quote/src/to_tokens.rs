@@ -99,17 +99,7 @@ impl<T: ?Sized + ToTokens> ToTokens for Box<T> {
     }
 }
 
-impl<T: ?Sized + ToTokens> ToTokens for Rc<T> {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
 
-}
-}
-
-impl<T: ?Sized + ToTokens> ToTokens for Arc<T> {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-}
-}
 
 impl<T: ToTokens> ToTokens for Option<T> {
     fn to_tokens(&self, tokens: &mut TokenStream) {
@@ -131,17 +121,7 @@ impl ToTokens for String {
     }
 }
 
-impl ToTokens for i8 {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
 
-}
-}
-
-impl ToTokens for i16 {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-}
-}
 
 impl ToTokens for i32 {
     fn to_tokens(&self, tokens: &mut TokenStream) {
@@ -155,17 +135,7 @@ impl ToTokens for i64 {
     }
 }
 
-impl ToTokens for i128 {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
 
-}
-}
-
-impl ToTokens for isize {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-}
-}
 
 impl ToTokens for u8 {
     fn to_tokens(&self, tokens: &mut TokenStream) {
@@ -191,11 +161,6 @@ impl ToTokens for u64 {
     }
 }
 
-impl ToTokens for u128 {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-}
-}
 
 impl ToTokens for usize {
     fn to_tokens(&self, tokens: &mut TokenStream) {
@@ -228,17 +193,7 @@ impl ToTokens for bool {
     }
 }
 
-impl ToTokens for CStr {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
 
-}
-}
-
-impl ToTokens for CString {
-    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-}
-}
 
 impl ToTokens for Group {
     fn to_tokens(&self, tokens: &mut TokenStream) {

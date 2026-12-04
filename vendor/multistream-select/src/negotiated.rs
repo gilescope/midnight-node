@@ -57,32 +57,6 @@ pub struct NegotiatedComplete<TInner> {
     inner: Option<Negotiated<TInner>>,
 }
 
-impl<TInner> Future for NegotiatedComplete<TInner>
-where
-    // `Unpin` is required not because of implementation details but because we produce the
-    // `Negotiated` as the output of the future.
-    TInner: AsyncRead + AsyncWrite + Unpin,
-{
-    type Output = Result<Negotiated<TInner>, NegotiationError>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<TInner> Negotiated<TInner> {
     /// Creates a `Negotiated` in state [`State::Completed`].

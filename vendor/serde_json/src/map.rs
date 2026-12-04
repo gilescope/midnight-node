@@ -461,14 +461,6 @@ impl FromIterator<(String, Value)> for Map<String, Value> {
 }
 }
 
-impl Extend<(String, Value)> for Map<String, Value> {
-    fn extend<T>(&mut self, iter: T)
-    where
-        T: IntoIterator<Item = (String, Value)>,
-    { unreachable!() 
-
-}
-}
 
 macro_rules! delegate_iterator {
     (($name:ident $($generics:tt)*) => $item:ty) => {
@@ -502,21 +494,7 @@ macro_rules! delegate_iterator {
     }
 }
 
-impl<'de> de::IntoDeserializer<'de, Error> for Map<String, Value> {
-    type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
-
-impl<'de> de::IntoDeserializer<'de, Error> for &'de Map<String, Value> {
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
 
 //////////////////////////////////////////////////////////////////////////////
 

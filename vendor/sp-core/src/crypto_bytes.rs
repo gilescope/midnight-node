@@ -146,11 +146,6 @@ impl<const N: usize, T> TryFrom<&[u8]> for CryptoBytes<N, T> {
 	}
 }
 
-impl<const N: usize, T> UncheckedFrom<[u8; N]> for CryptoBytes<N, T> {
-	fn unchecked_from(data: [u8; N]) -> Self { unreachable!() 
-
-}
-}
 
 impl<const N: usize, T> core::ops::Deref for CryptoBytes<N, T> {
 	type Target = [u8];
@@ -177,13 +172,6 @@ impl<const N: usize, T> crate::ByteArray for CryptoBytes<N, T> {
 	const LEN: usize = N;
 }
 
-impl<const N: usize, T> FromEntropy for CryptoBytes<N, T> {
-	fn from_entropy(input: &mut impl codec::Input) -> Result<Self, codec::Error> { unreachable!() 
-
-
-
-}
-}
 
 impl<T> From<CryptoBytes<32, T>> for H256 {
 	fn from(x: CryptoBytes<32, T>) -> H256 { unreachable!() 
@@ -197,11 +185,6 @@ impl<T> From<CryptoBytes<64, T>> for H512 {
 }
 }
 
-impl<T> UncheckedFrom<H256> for CryptoBytes<32, T> {
-	fn unchecked_from(x: H256) -> Self { unreachable!() 
-
-}
-}
 
 impl<T> CryptoBytes<32, T> {
 }

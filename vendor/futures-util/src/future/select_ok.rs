@@ -42,41 +42,6 @@ where
 
 }
 
-impl<Fut: TryFuture + Unpin> Future for SelectOk<Fut> {
-    type Output = Result<(Fut::Ok, Vec<Fut>), Fut::Error>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<Fut: TryFuture + Unpin> FromIterator<Fut> for SelectOk<Fut> {
     fn from_iter<T: IntoIterator<Item = Fut>>(iter: T) -> Self { unreachable!() 

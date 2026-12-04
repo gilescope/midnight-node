@@ -278,23 +278,6 @@ where
     }
 }
 
-impl<T, O> Compare<O> for TokenSlice<'_, T>
-where
-    T: PartialEq<O> + Eq,
-{
-    #[inline]
-    fn compare(&self, t: O) -> CompareResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<T> UpdateSlice for TokenSlice<'_, T>
 where

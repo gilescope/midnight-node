@@ -173,17 +173,7 @@ impl From<&ProjectivePoint> for AffinePoint {
 }
 }
 
-impl FromEncodedPoint<Secp256k1> for ProjectivePoint {
-    fn from_encoded_point(p: &EncodedPoint) -> CtOption<Self> { unreachable!() 
 
-}
-}
-
-impl ToEncodedPoint<Secp256k1> for ProjectivePoint {
-    fn to_encoded_point(&self, compress: bool) -> EncodedPoint { unreachable!() 
-
-}
-}
 
 impl ConditionallySelectable for ProjectivePoint {
     fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 

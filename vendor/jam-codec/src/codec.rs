@@ -275,15 +275,6 @@ struct SizeTracker {
 	written: usize,
 }
 
-impl Output for SizeTracker {
-	fn write(&mut self, bytes: &[u8]) { unreachable!() 
-
-}
-
-	fn push_byte(&mut self, _byte: u8) { unreachable!() 
-
-}
-}
 
 /// Trait that allows the length of a collection to be read, without having
 /// to read and decode the entire elements.

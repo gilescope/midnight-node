@@ -317,17 +317,7 @@ impl From<&ProjectivePoint> for AffinePoint {
 }
 }
 
-impl FromSec1Point<Secp256k1> for ProjectivePoint {
-    fn from_sec1_point(p: &Sec1Point) -> ctutils::CtOption<Self> { unreachable!() 
 
-}
-}
-
-impl ToSec1Point<Secp256k1> for ProjectivePoint {
-    fn to_sec1_point(&self, compress: bool) -> Sec1Point { unreachable!() 
-
-}
-}
 
 impl ConditionallySelectable for ProjectivePoint {
     fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {

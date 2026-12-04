@@ -97,18 +97,6 @@ pub struct Drain<'a, T> {
     orig_len: usize,
 }
 
-impl<'a, T: Send> ParallelDrainRange<usize> for &'a mut VecDeque<T> {
-    type Iter = Drain<'a, T>;
-    type Item = T;
-
-    fn par_drain<R: RangeBounds<usize>>(self, range: R) -> Self::Iter { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<T: Send> ParallelIterator for Drain<'_, T> {
     type Item = T;

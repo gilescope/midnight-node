@@ -51,11 +51,6 @@ impl From<Query> for LowerQuery {
 }
 }
 
-impl BinEncodable for LowerQuery {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
-
-}
-}
 
 impl<'r> BinDecodable<'r> for LowerQuery {
     fn read(decoder: &mut BinDecoder<'r>) -> ProtoResult<Self> { unreachable!() 

@@ -71,26 +71,8 @@ where
 }
 }
 
-impl Clear for String {
-    #[inline]
-    fn clear(&mut self) { unreachable!() 
 
-}
-}
 
-impl<T: Clear> Clear for sync::Mutex<T> {
-    #[inline]
-    fn clear(&mut self) { unreachable!() 
-
-}
-}
-
-impl<T: Clear> Clear for sync::RwLock<T> {
-    #[inline]
-    fn clear(&mut self) { unreachable!() 
-
-}
-}
 
 #[cfg(all(loom, test))]
 impl<T: Clear> Clear for crate::sync::alloc::Track<T> {

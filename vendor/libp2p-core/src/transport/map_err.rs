@@ -39,62 +39,6 @@ impl<T, F> MapErr<T, F> {
 }
 }
 
-impl<T, F, TErr> Transport for MapErr<T, F>
-where
-    T: Transport,
-    F: FnOnce(T::Error) -> TErr + Clone,
-    TErr: error::Error,
-{
-    type Output = T::Output;
-    type Error = TErr;
-    type ListenerUpgrade = MapErrListenerUpgrade<T, F>;
-    type Dial = MapErrDial<T, F>;
-
-    fn listen_on(
-        &mut self,
-        id: ListenerId,
-        addr: Multiaddr,
-    ) -> Result<(), TransportError<Self::Error>> { unreachable!() 
-
-
-
-
-}
-
-    fn remove_listener(&mut self, id: ListenerId) -> bool { unreachable!() 
-
-}
-
-    fn dial(
-        &mut self,
-        addr: Multiaddr,
-        opts: DialOpts,
-    ) -> Result<Self::Dial, TransportError<Self::Error>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    fn poll(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Listening upgrade future for `MapErr`.
 #[pin_project::pin_project]
@@ -104,25 +48,6 @@ pub struct MapErrListenerUpgrade<T: Transport, F> {
     map: Option<F>,
 }
 
-impl<T, F, TErr> Future for MapErrListenerUpgrade<T, F>
-where
-    T: Transport,
-    F: FnOnce(T::Error) -> TErr,
-{
-    type Output = Result<T::Output, TErr>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Dialing future for `MapErr`.
 #[pin_project::pin_project]
@@ -132,22 +57,3 @@ pub struct MapErrDial<T: Transport, F> {
     map: Option<F>,
 }
 
-impl<T, F, TErr> Future for MapErrDial<T, F>
-where
-    T: Transport,
-    F: FnOnce(T::Error) -> TErr,
-{
-    type Output = Result<T::Output, TErr>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}

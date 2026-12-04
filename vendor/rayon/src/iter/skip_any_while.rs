@@ -59,56 +59,7 @@ struct SkipAnyWhileConsumer<'p, C, P> {
     skipping: &'p AtomicBool,
 }
 
-impl<'p, T, C, P> Consumer<T> for SkipAnyWhileConsumer<'p, C, P>
-where
-    C: Consumer<T>,
-    P: Fn(&T) -> bool + Sync,
-{
-    type Folder = SkipAnyWhileFolder<'p, C::Folder, P>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'p, T, C, P> UnindexedConsumer<T> for SkipAnyWhileConsumer<'p, C, P>
-where
-    C: UnindexedConsumer<T>,
-    P: Fn(&T) -> bool + Sync,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-
-
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct SkipAnyWhileFolder<'p, C, P> {
     base: C,
@@ -127,36 +78,3 @@ fn skip<T>(item: &T, skipping: &AtomicBool, predicate: &impl Fn(&T) -> bool) -> 
 
 }
 
-impl<'p, T, C, P> Folder<T> for SkipAnyWhileFolder<'p, C, P>
-where
-    C: Folder<T>,
-    P: Fn(&T) -> bool + 'p,
-{
-    type Result = C::Result;
-
-    fn consume(mut self, item: T) -> Self { unreachable!() 
-
-
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    fn complete(self) -> C::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

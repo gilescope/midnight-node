@@ -93,39 +93,3 @@ pub trait FileGuardExt {
     fn try_upgrade(&mut self) -> io::Result<()>;
 }
 
-impl<T> FileGuardExt for FileGuard<T>
-where
-    T: Deref<Target = File>,
-{
-    fn upgrade(&mut self) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn try_upgrade(&mut self) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

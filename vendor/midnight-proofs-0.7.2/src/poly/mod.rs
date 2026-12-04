@@ -313,31 +313,10 @@ impl<F: Field, B: PolynomialRepresentation> Add<Polynomial<F, B>> for Polynomial
 }
 }
 
-impl<'a, F: Field, B: PolynomialRepresentation> Sub<&'a Polynomial<F, B>> for Polynomial<F, B> {
-    type Output = Polynomial<F, B>;
-
-    fn sub(mut self, rhs: &'a Polynomial<F, B>) -> Polynomial<F, B> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 impl<F: Field> Polynomial<F, LagrangeCoeff> {
 }
 
-impl<F: Field, B: PolynomialRepresentation> Mul<F> for Polynomial<F, B> {
-    type Output = Polynomial<F, B>;
-
-    fn mul(mut self, rhs: F) -> Polynomial<F, B> { unreachable!() 
-
-
-}
-}
 
 impl<F: Field, B: PolynomialRepresentation> MulAssign<F> for Polynomial<F, B> {
     fn mul_assign(&mut self, rhs: F) { unreachable!() 
@@ -357,15 +336,6 @@ impl<F: Field, B: PolynomialRepresentation> MulAssign<F> for Polynomial<F, B> {
 }
 }
 
-impl<F: Field, B: PolynomialRepresentation> Sub<F> for &Polynomial<F, B> {
-    type Output = Polynomial<F, B>;
-
-    fn sub(self, rhs: F) -> Polynomial<F, B> { unreachable!() 
-
-
-
-}
-}
 
 /// Describes the relative rotation of a vector. Negative numbers represent
 /// reverse (leftmost) rotations and positive numbers represent forward

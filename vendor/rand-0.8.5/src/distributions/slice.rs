@@ -81,23 +81,6 @@ impl<'a, T> Slice<'a, T> {
 }
 }
 
-impl<'a, T> Distribution<&'a T> for Slice<'a, T> {
-    fn sample<R: crate::Rng + ?Sized>(&self, rng: &mut R) -> &'a T { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Error type indicating that a [`Slice`] distribution was improperly
 /// constructed with an empty slice.

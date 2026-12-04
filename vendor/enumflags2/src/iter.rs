@@ -99,16 +99,3 @@ where
 }
 }
 
-impl<T, B> Extend<B> for BitFlags<T>
-where
-    T: BitFlag,
-    B: Into<BitFlags<T>>,
-{
-    #[inline]
-    fn extend<I>(&mut self, it: I)
-    where
-        I: IntoIterator<Item = B>,
-    { unreachable!() 
-
-}
-}

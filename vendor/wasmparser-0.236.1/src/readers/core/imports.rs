@@ -53,24 +53,4 @@ pub struct Import<'a> {
 /// A reader for the import section of a WebAssembly module.
 pub type ImportSectionReader<'a> = SectionLimited<'a, Import<'a>>;
 
-impl<'a> FromReader<'a> for Import<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
 
-
-
-
-
-}
-}
-
-impl<'a> FromReader<'a> for TypeRef {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
-}

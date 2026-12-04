@@ -179,15 +179,6 @@ pub struct DistMap<D, F, T, S> {
     phantom: ::core::marker::PhantomData<fn(T) -> S>,
 }
 
-impl<D, F, T, S> Distribution<S> for DistMap<D, F, T, S>
-where
-    D: Distribution<T>,
-    F: Fn(T) -> S,
-{
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> S { unreachable!() 
-
-}
-}
 
 /// `String` sampler
 ///

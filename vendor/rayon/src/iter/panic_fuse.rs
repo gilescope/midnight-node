@@ -221,114 +221,16 @@ struct PanicFuseConsumer<'a, C> {
     fuse: Fuse<'a>,
 }
 
-impl<'a, T, C> Consumer<T> for PanicFuseConsumer<'a, C>
-where
-    C: Consumer<T>,
-{
-    type Folder = PanicFuseFolder<'a, C::Folder>;
-    type Reducer = PanicFuseReducer<'a, C::Reducer>;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'a, T, C> UnindexedConsumer<T> for PanicFuseConsumer<'a, C>
-where
-    C: UnindexedConsumer<T>,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-
-
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-
-
-
-}
-}
 
 struct PanicFuseFolder<'a, C> {
     base: C,
     fuse: Fuse<'a>,
 }
 
-impl<'a, T, C> Folder<T> for PanicFuseFolder<'a, C>
-where
-    C: Folder<T>,
-{
-    type Result = C::Result;
-
-    fn consume(mut self, item: T) -> Self { unreachable!() 
-
-
-}
-
-    fn consume_iter<I>(mut self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn complete(self) -> C::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
 
 struct PanicFuseReducer<'a, C> {
     base: C,
     _fuse: Fuse<'a>,
 }
 
-impl<'a, T, C> Reducer<T> for PanicFuseReducer<'a, C>
-where
-    C: Reducer<T>,
-{
-    fn reduce(self, left: T, right: T) -> T { unreachable!() 
-
-}
-}

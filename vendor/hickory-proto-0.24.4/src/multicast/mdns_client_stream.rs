@@ -64,13 +64,6 @@ impl Display for MdnsClientStream {
 }
 }
 
-impl DnsClientStream for MdnsClientStream {
-    type Time = TokioTime;
-
-    fn name_server_addr(&self) -> SocketAddr { unreachable!() 
-
-}
-}
 
 impl Stream for MdnsClientStream {
     type Item = Result<SerialMessage, ProtoError>;
@@ -94,10 +87,3 @@ pub struct MdnsClientConnect(
     Box<dyn Future<Output = Result<MdnsClientStream, ProtoError>> + Send + Unpin>,
 );
 
-impl Future for MdnsClientConnect {
-    type Output = Result<MdnsClientStream, ProtoError>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-}
-}

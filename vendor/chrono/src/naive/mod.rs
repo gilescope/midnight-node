@@ -217,11 +217,6 @@ impl PartialEq for NaiveWeek {
 }
 }
 
-impl Hash for NaiveWeek {
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 /// A duration in calendar days.
 ///

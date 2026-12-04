@@ -1202,58 +1202,6 @@ impl PossibleValuesParser {
 }
 }
 
-impl TypedValueParser for PossibleValuesParser {
-    type Value = String;
-
-    fn parse_ref(
-        &self,
-        cmd: &crate::Command,
-        arg: Option<&crate::Arg>,
-        value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> { unreachable!() 
-
-}
-
-    fn parse(
-        &self,
-        cmd: &crate::Command,
-        arg: Option<&crate::Arg>,
-        value: std::ffi::OsString,
-    ) -> Result<String, crate::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn possible_values(
-        &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
-
-}
-}
 
 impl<I, T> From<I> for PossibleValuesParser
 where
@@ -1742,35 +1690,6 @@ impl FalseyValueParser {
     }
 }
 
-impl TypedValueParser for FalseyValueParser {
-    type Value = bool;
-
-    fn parse_ref(
-        &self,
-        cmd: &crate::Command,
-        _arg: Option<&crate::Arg>,
-        value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn possible_values(
-        &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
-
-}
-}
 
 impl Default for FalseyValueParser {
     fn default() -> Self { unreachable!() 
@@ -1841,37 +1760,6 @@ impl BoolishValueParser {
     }
 }
 
-impl TypedValueParser for BoolishValueParser {
-    type Value = bool;
-
-    fn parse_ref(
-        &self,
-        cmd: &crate::Command,
-        arg: Option<&crate::Arg>,
-        value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn possible_values(
-        &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
-
-}
-}
 
 impl Default for BoolishValueParser {
     fn default() -> Self { unreachable!() 
@@ -1924,32 +1812,6 @@ impl NonEmptyStringValueParser {
 }
 }
 
-impl TypedValueParser for NonEmptyStringValueParser {
-    type Value = String;
-
-    fn parse_ref(
-        &self,
-        cmd: &crate::Command,
-        arg: Option<&crate::Arg>,
-        value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl Default for NonEmptyStringValueParser {
     fn default() -> Self { unreachable!() 
@@ -1978,43 +1840,6 @@ where
 }
 }
 
-impl<P, F, T> TypedValueParser for MapValueParser<P, F>
-where
-    P: TypedValueParser,
-    P::Value: Send + Sync + Clone,
-    F: Fn(P::Value) -> T + Clone + Send + Sync + 'static,
-    T: Send + Sync + Clone,
-{
-    type Value = T;
-
-    fn parse_ref(
-        &self,
-        cmd: &crate::Command,
-        arg: Option<&crate::Arg>,
-        value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> { unreachable!() 
-
-
-
-}
-
-    fn parse(
-        &self,
-        cmd: &crate::Command,
-        arg: Option<&crate::Arg>,
-        value: std::ffi::OsString,
-    ) -> Result<Self::Value, crate::Error> { unreachable!() 
-
-
-
-}
-
-    fn possible_values(
-        &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
-
-}
-}
 
 /// Adapt a `TypedValueParser` from one value to another
 ///
@@ -2038,39 +1863,6 @@ where
 }
 }
 
-impl<P, F, T, E> TypedValueParser for TryMapValueParser<P, F>
-where
-    P: TypedValueParser,
-    P::Value: Send + Sync + Clone,
-    F: Fn(P::Value) -> Result<T, E> + Clone + Send + Sync + 'static,
-    T: Send + Sync + Clone,
-    E: Into<Box<dyn std::error::Error + Send + Sync + 'static>>,
-{
-    type Value = T;
-
-    fn parse_ref(
-        &self,
-        cmd: &crate::Command,
-        arg: Option<&crate::Arg>,
-        value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    fn possible_values(
-        &self,
-    ) -> Option<Box<dyn Iterator<Item = crate::builder::PossibleValue> + '_>> { unreachable!() 
-
-}
-}
 
 /// When encountered, report [`ErrorKind::UnknownArgument`][crate::error::ErrorKind::UnknownArgument]
 ///
@@ -2116,58 +1908,6 @@ impl UnknownArgumentValueParser {
 
 }
 
-impl TypedValueParser for UnknownArgumentValueParser {
-    type Value = String;
-
-    fn parse_ref(
-        &self,
-        cmd: &crate::Command,
-        arg: Option<&crate::Arg>,
-        value: &std::ffi::OsStr,
-    ) -> Result<Self::Value, crate::Error> { unreachable!() 
-
-}
-
-    fn parse_ref_(
-        &self,
-        cmd: &crate::Command,
-        arg: Option<&crate::Arg>,
-        _value: &std::ffi::OsStr,
-        source: ValueSource,
-    ) -> Result<Self::Value, crate::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Register a type with [`value_parser!`][crate::value_parser!]
 ///
@@ -2226,12 +1966,6 @@ impl ValueParserFactory for Box<str> {
 
 }
 }
-impl ValueParserFactory for std::ffi::OsString {
-    type Parser = ValueParser;
-    fn value_parser() -> Self::Parser { unreachable!() 
-
-}
-}
 impl ValueParserFactory for Box<std::ffi::OsStr> {
     type Parser =
         MapValueParser<OsStringValueParser, fn(std::ffi::OsString) -> Box<std::ffi::OsStr>>;
@@ -2266,14 +2000,6 @@ impl ValueParserFactory for u8 {
         RangedI64ValueParser::new().range(start..=end)
     }
 }
-impl ValueParserFactory for i8 {
-    type Parser = RangedI64ValueParser<i8>;
-    fn value_parser() -> Self::Parser { unreachable!() 
-
-
-
-}
-}
 impl ValueParserFactory for u16 {
     type Parser = RangedI64ValueParser<u16>;
     fn value_parser() -> Self::Parser {
@@ -2281,14 +2007,6 @@ impl ValueParserFactory for u16 {
         let end: i64 = u16::MAX.into();
         RangedI64ValueParser::new().range(start..=end)
     }
-}
-impl ValueParserFactory for i16 {
-    type Parser = RangedI64ValueParser<i16>;
-    fn value_parser() -> Self::Parser { unreachable!() 
-
-
-
-}
 }
 impl ValueParserFactory for u32 {
     type Parser = RangedI64ValueParser<u32>;
@@ -2298,48 +2016,11 @@ impl ValueParserFactory for u32 {
         RangedI64ValueParser::new().range(start..=end)
     }
 }
-impl ValueParserFactory for i32 {
-    type Parser = RangedI64ValueParser<i32>;
-    fn value_parser() -> Self::Parser { unreachable!() 
-
-
-
-}
-}
 impl ValueParserFactory for u64 {
     type Parser = RangedU64ValueParser<u64>;
     fn value_parser() -> Self::Parser {
         RangedU64ValueParser::new()
     }
-}
-impl ValueParserFactory for i64 {
-    type Parser = RangedI64ValueParser<i64>;
-    fn value_parser() -> Self::Parser { unreachable!() 
-
-}
-}
-impl<T> ValueParserFactory for std::num::Saturating<T>
-where
-    T: ValueParserFactory,
-    <T as ValueParserFactory>::Parser: TypedValueParser<Value = T>,
-    T: Send + Sync + Clone,
-{
-    type Parser =
-        MapValueParser<<T as ValueParserFactory>::Parser, fn(T) -> std::num::Saturating<T>>;
-    fn value_parser() -> Self::Parser { unreachable!() 
-
-}
-}
-impl<T> ValueParserFactory for std::num::Wrapping<T>
-where
-    T: ValueParserFactory,
-    <T as ValueParserFactory>::Parser: TypedValueParser<Value = T>,
-    T: Send + Sync + Clone,
-{
-    type Parser = MapValueParser<<T as ValueParserFactory>::Parser, fn(T) -> std::num::Wrapping<T>>;
-    fn value_parser() -> Self::Parser { unreachable!() 
-
-}
 }
 impl<T> ValueParserFactory for Box<T>
 where
@@ -2348,17 +2029,6 @@ where
     T: Send + Sync + Clone,
 {
     type Parser = MapValueParser<<T as ValueParserFactory>::Parser, fn(T) -> Box<T>>;
-    fn value_parser() -> Self::Parser { unreachable!() 
-
-}
-}
-impl<T> ValueParserFactory for std::sync::Arc<T>
-where
-    T: ValueParserFactory,
-    <T as ValueParserFactory>::Parser: TypedValueParser<Value = T>,
-    T: Send + Sync + Clone,
-{
-    type Parser = MapValueParser<<T as ValueParserFactory>::Parser, fn(T) -> std::sync::Arc<T>>;
     fn value_parser() -> Self::Parser { unreachable!() 
 
 }
@@ -2423,36 +2093,11 @@ pub mod impl_prelude {
     pub trait _impls_From_OsString: private::_impls_From_OsStringSealed {
         fn value_parser(&self) -> _AnonymousValueParser;
     }
-    impl<FromOsString> _impls_From_OsString for &&&&_infer_ValueParser_for<FromOsString>
-    where
-        FromOsString: From<std::ffi::OsString> + std::any::Any + Clone + Send + Sync + 'static,
-    {
-        fn value_parser(&self) -> _AnonymousValueParser { unreachable!() 
-
-
-
-
-
-}
-    }
 
     #[doc(hidden)]
     #[allow(non_camel_case_types)]
     pub trait _impls_From_OsStr: private::_impls_From_OsStrSealed {
         fn value_parser(&self) -> _AnonymousValueParser;
-    }
-    impl<FromOsStr> _impls_From_OsStr for &&&_infer_ValueParser_for<FromOsStr>
-    where
-        FromOsStr:
-            for<'s> From<&'s std::ffi::OsStr> + std::any::Any + Clone + Send + Sync + 'static,
-    {
-        fn value_parser(&self) -> _AnonymousValueParser { unreachable!() 
-
-
-
-
-
-}
     }
 
     #[doc(hidden)]
@@ -2460,27 +2105,11 @@ pub mod impl_prelude {
     pub trait _impls_From_String: private::_impls_From_StringSealed {
         fn value_parser(&self) -> _AnonymousValueParser;
     }
-    impl<FromString> _impls_From_String for &&_infer_ValueParser_for<FromString>
-    where
-        FromString: From<String> + std::any::Any + Clone + Send + Sync + 'static,
-    {
-        fn value_parser(&self) -> _AnonymousValueParser { unreachable!() 
-
-}
-    }
 
     #[doc(hidden)]
     #[allow(non_camel_case_types)]
     pub trait _impls_From_str: private::_impls_From_strSealed {
         fn value_parser(&self) -> _AnonymousValueParser;
-    }
-    impl<FromStr> _impls_From_str for &_infer_ValueParser_for<FromStr>
-    where
-        FromStr: for<'s> From<&'s str> + std::any::Any + Clone + Send + Sync + 'static,
-    {
-        fn value_parser(&self) -> _AnonymousValueParser { unreachable!() 
-
-}
     }
 
     #[doc(hidden)]

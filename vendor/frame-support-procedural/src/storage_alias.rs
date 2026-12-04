@@ -96,13 +96,6 @@ impl Parse for SimpleGenerics {
 	}
 }
 
-impl ToTokens for SimpleGenerics {
-	fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
-
-
-
-}
-}
 
 mod storage_types {
 	syn::custom_keyword!(StorageValue);

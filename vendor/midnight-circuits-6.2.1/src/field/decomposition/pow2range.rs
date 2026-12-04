@@ -93,45 +93,6 @@ impl<F: PrimeField> Chip<F> for Pow2RangeChip<F> {
 impl<F: PrimeField> Pow2RangeChip<F> {
 }
 
-impl<F: PrimeField> Pow2RangeInstructions<F> for Pow2RangeChip<F> {
-    fn assert_values_lower_than_2_pow_n(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        values: &[AssignedNative<F>],
-        n: usize,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<F: PrimeField> Pow2RangeChip<F> {
     /// Creates a new Pow2RangeChip given the corresponding configuration and a

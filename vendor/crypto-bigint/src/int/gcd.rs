@@ -269,44 +269,8 @@ impl_int_gcd_abs_lhs!(Int<LIMBS>, [NonZeroUint<LIMBS>, OddUint<LIMBS>]);
 impl_int_gcd_abs_rhs!(NonZeroInt<LIMBS>, [Int<LIMBS>, NonZeroInt<LIMBS>], NonZeroUint<LIMBS>);
 impl_int_gcd_abs_rhs!(OddInt<LIMBS>, [Int<LIMBS>, OddInt<LIMBS>], OddUint<LIMBS>);
 
-impl<const LIMBS: usize> Xgcd for Int<LIMBS> {
-    type Output = IntXgcdOutput<LIMBS>;
-
-    fn xgcd(&self, rhs: &Int<LIMBS>) -> Self::Output { unreachable!() 
-
-}
-
-    fn xgcd_vartime(&self, rhs: &Int<LIMBS>) -> Self::Output { unreachable!() 
 
 
-}
-}
-
-impl<const LIMBS: usize> Xgcd for NonZeroInt<LIMBS> {
-    type Output = NonZeroIntXgcdOutput<LIMBS>;
-
-    fn xgcd(&self, rhs: &NonZeroInt<LIMBS>) -> Self::Output { unreachable!() 
-
-}
-
-    fn xgcd_vartime(&self, rhs: &NonZeroInt<LIMBS>) -> Self::Output { unreachable!() 
-
-
-}
-}
-
-impl<const LIMBS: usize> Xgcd for OddInt<LIMBS> {
-    type Output = OddIntXgcdOutput<LIMBS>;
-
-    fn xgcd(&self, rhs: &OddInt<LIMBS>) -> Self::Output { unreachable!() 
-
-}
-
-    fn xgcd_vartime(&self, rhs: &OddInt<LIMBS>) -> Self::Output { unreachable!() 
-
-
-}
-}
 
 #[cfg(all(test, not(miri)))]
 mod tests {

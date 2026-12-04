@@ -24,12 +24,3 @@ pub trait KeyedVec {
 	fn to_keyed_vec(&self, prepend_key: &[u8]) -> Vec<u8>;
 }
 
-impl<T: Codec> KeyedVec for T {
-	fn to_keyed_vec(&self, prepend_key: &[u8]) -> Vec<u8> { unreachable!() 
-
-
-
-
-
-}
-}

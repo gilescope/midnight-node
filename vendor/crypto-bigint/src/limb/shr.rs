@@ -110,22 +110,6 @@ macro_rules! impl_shr {
 
 impl_shr!(i32, u32, usize);
 
-impl ShrVartime for Limb {
-    #[inline]
-    fn overflowing_shr_vartime(&self, shift: u32) -> Option<Self> { unreachable!() 
-
-}
-
-    #[inline]
-    fn unbounded_shr_vartime(&self, shift: u32) -> Self { unreachable!() 
-
-}
-
-    #[inline]
-    fn wrapping_shr_vartime(&self, shift: u32) -> Self { unreachable!() 
-
-}
-}
 
 impl WrappingShr for Limb {
     #[inline]

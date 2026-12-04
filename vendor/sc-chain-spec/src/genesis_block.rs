@@ -113,21 +113,3 @@ impl<Block: BlockT, B: Backend<Block>, E: RuntimeVersionOf> GenesisBlockBuilder<
 
 }
 
-impl<Block: BlockT, B: Backend<Block>, E: RuntimeVersionOf> BuildGenesisBlock<Block>
-	for GenesisBlockBuilder<Block, B, E>
-{
-	type BlockImportOperation = <B as Backend<Block>>::BlockImportOperation;
-
-	fn build_genesis_block(self) -> sp_blockchain::Result<(Block, Self::BlockImportOperation)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}

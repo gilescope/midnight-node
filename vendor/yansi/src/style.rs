@@ -292,14 +292,6 @@ impl PartialEq for Style {
 
 impl Eq for Style { }
 
-impl core::hash::Hash for Style {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-}
-}
 
 impl PartialOrd for Style {
     fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 

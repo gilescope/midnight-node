@@ -66,56 +66,10 @@ struct LinearMemoryProxy {
     mem: Box<dyn LinearMemory>,
 }
 
-impl RuntimeLinearMemory for LinearMemoryProxy {
-    fn byte_size(&self) -> usize { unreachable!() 
-
-}
-
-    fn byte_capacity(&self) -> usize { unreachable!() 
-
-}
-
-    fn grow_to(&mut self, new_size: usize) -> Result<()> { unreachable!() 
-
-}
-
-    fn base(&self) -> MemoryBase { unreachable!() 
-
-}
-
-    fn vmmemory(&self) -> crate::vm::VMMemoryDefinition { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[derive(Clone)]
 pub(crate) struct MemoryCreatorProxy(pub Arc<dyn MemoryCreator>);
 
-impl RuntimeMemoryCreator for MemoryCreatorProxy {
-    fn new_memory(
-        &self,
-        ty: &wasmtime_environ::Memory,
-        tunables: &Tunables,
-        minimum: usize,
-        maximum: Option<usize>,
-    ) -> Result<Box<dyn RuntimeLinearMemory>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 struct SingleMemoryInstance<'a> {
     preallocation: Option<&'a SharedMemory>,

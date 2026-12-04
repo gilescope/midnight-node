@@ -233,11 +233,6 @@ impl Action {
 
 }
 
-impl<B, E> Policy<B, E> for Action {
-    fn redirect(&mut self, _: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
-
-}
-}
 
 impl<B, E> Policy<B, E> for Result<Action, E>
 where

@@ -120,30 +120,6 @@ pub struct CoreDumpInstance {
     pub globals: Vec<u32>,
 }
 
-impl<'a> FromReader<'a> for CoreDumpInstance {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// The data portion of a custom section representing a core dump stack. The
 /// structure of this follows the coredump spec in the tool-conventions repo
@@ -214,33 +190,6 @@ pub struct CoreDumpStackFrame {
     pub stack: Vec<CoreDumpValue>,
 }
 
-impl<'a> FromReader<'a> for CoreDumpStackFrame {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Local and stack values are encoded using one byte for the type (similar to
 /// Wasm's Number Types) followed by bytes representing the actual value
@@ -259,16 +208,3 @@ pub enum CoreDumpValue {
     F64(Ieee64),
 }
 
-impl<'a> FromReader<'a> for CoreDumpValue {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}

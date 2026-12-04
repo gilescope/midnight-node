@@ -77,11 +77,6 @@ impl<'a> AnyRef<'a> {
 
 }
 
-impl<'a> Choice<'a> for AnyRef<'a> {
-    fn can_decode(_: Tag) -> bool { unreachable!() 
-
-}
-}
 
 impl<'a> Decode<'a> for AnyRef<'a> {
     fn decode<R: Reader<'a>>(reader: &mut R) -> Result<AnyRef<'a>> { unreachable!() 
@@ -115,11 +110,6 @@ impl Tagged for AnyRef<'_> {
 }
 }
 
-impl ValueOrd for AnyRef<'_> {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
-
-}
-}
 
 impl<'a> From<AnyRef<'a>> for BytesRef<'a> {
     fn from(any: AnyRef<'a>) -> BytesRef<'a> { unreachable!() 

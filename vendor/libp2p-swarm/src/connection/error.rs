@@ -45,14 +45,6 @@ impl fmt::Display for ConnectionError {
 }
 }
 
-impl std::error::Error for ConnectionError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
-
-
-
-
-}
-}
 
 impl From<io::Error> for ConnectionError {
     fn from(error: io::Error) -> Self {
@@ -132,16 +124,3 @@ where
 }
 }
 
-impl<TTransErr> std::error::Error for PendingConnectionError<TTransErr>
-where
-    TTransErr: std::error::Error + 'static,
-{
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
-
-
-
-
-
-
-}
-}

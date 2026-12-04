@@ -296,16 +296,6 @@ where
 }
 }
 
-impl<'de, T> BorrowDecoder<'de> for &mut T
-where
-    T: BorrowDecoder<'de>,
-{
-    type BR = T::BR;
-
-    fn borrow_reader(&mut self) -> &mut Self::BR { unreachable!() 
-
-}
-}
 
 
 

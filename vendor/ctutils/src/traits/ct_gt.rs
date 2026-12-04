@@ -50,17 +50,6 @@ impl_ct_gt_for_nonzero_integer!(
     NonZeroUsize
 );
 
-impl CtGt for cmp::Ordering {
-    #[inline]
-    #[allow(clippy::arithmetic_side_effects, clippy::cast_sign_loss)]
-    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

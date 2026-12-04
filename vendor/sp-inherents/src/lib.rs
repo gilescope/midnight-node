@@ -379,11 +379,6 @@ impl<E: codec::Encode> From<E> for MakeFatalError<E> {
 }
 }
 
-impl<E: codec::Encode> IsFatalError for MakeFatalError<E> {
-	fn is_fatal_error(&self) -> bool { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

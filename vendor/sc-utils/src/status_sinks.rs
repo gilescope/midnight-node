@@ -162,24 +162,6 @@ impl<'a, T> Drop for ReadySinkEvent<'a, T> {
 }
 }
 
-impl<T> futures::Future for YieldAfter<T> {
-	type Output = (TracingUnboundedSender<T>, Duration);
-
-	fn poll(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 mod tests {

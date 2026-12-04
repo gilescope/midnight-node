@@ -231,41 +231,6 @@ where
 {
 }
 
-impl<F, N> ControlFlowInstructions<F, AssignedBigUint<F>> for BigUintGadget<F, N>
-where
-    F: CircuitField,
-    N: NativeInstructions<F>,
-{
-    fn select(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        cond: &AssignedBit<F>,
-        x: &AssignedBigUint<F>,
-        y: &AssignedBigUint<F>,
-    ) -> Result<AssignedBigUint<F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<F, N> BigUintGadget<F, N>
 where

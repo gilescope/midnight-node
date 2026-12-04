@@ -47,58 +47,9 @@ where
 }
 }
 
-/// Collects items from a parallel iterator into a reference-counted slice.
-impl<T> FromParallelIterator<T> for Rc<[T]>
-where
-    T: Send,
-{
-    fn from_par_iter<I>(par_iter: I) -> Self
-    where
-        I: IntoParallelIterator<Item = T>,
-    { unreachable!() 
 
-}
-}
 
-/// Collects items from a parallel iterator into an atomically-reference-counted slice.
-impl<T> FromParallelIterator<T> for Arc<[T]>
-where
-    T: Send,
-{
-    fn from_par_iter<I>(par_iter: I) -> Self
-    where
-        I: IntoParallelIterator<Item = T>,
-    { unreachable!() 
 
-}
-}
-
-/// Collects items from a parallel iterator into a vecdeque.
-impl<T> FromParallelIterator<T> for VecDeque<T>
-where
-    T: Send,
-{
-    fn from_par_iter<I>(par_iter: I) -> Self
-    where
-        I: IntoParallelIterator<Item = T>,
-    { unreachable!() 
-
-}
-}
-
-/// Collects items from a parallel iterator into a binaryheap.
-/// The heap-ordering is calculated serially after all items are collected.
-impl<T> FromParallelIterator<T> for BinaryHeap<T>
-where
-    T: Ord + Send,
-{
-    fn from_par_iter<I>(par_iter: I) -> Self
-    where
-        I: IntoParallelIterator<Item = T>,
-    { unreachable!() 
-
-}
-}
 
 /// Collects items from a parallel iterator into a freshly allocated
 /// linked list.
@@ -163,18 +114,6 @@ where
 }
 }
 
-/// Collects values from a parallel iterator into a btreeset.
-impl<V> FromParallelIterator<V> for BTreeSet<V>
-where
-    V: Send + Ord,
-{
-    fn from_par_iter<I>(par_iter: I) -> Self
-    where
-        I: IntoParallelIterator<Item = V>,
-    { unreachable!() 
-
-}
-}
 
 macro_rules! collect_string {
     ($desc:literal, $item:ty $(, $a:lifetime)?) => {
@@ -207,53 +146,9 @@ collect_string!("string slices", Cow<'a, str>, 'a);
 collect_string!("boxed strings", Box<str>);
 collect_string!("strings", String);
 
-/// Collects OS-string slices from a parallel iterator into an OS-string.
-impl<'a> FromParallelIterator<&'a OsStr> for OsString {
-    fn from_par_iter<I>(par_iter: I) -> Self
-    where
-        I: IntoParallelIterator<Item = &'a OsStr>,
-    { unreachable!() 
 
-}
-}
 
-/// Collects OS-strings from a parallel iterator into one large OS-string.
-impl FromParallelIterator<OsString> for OsString {
-    fn from_par_iter<I>(par_iter: I) -> Self
-    where
-        I: IntoParallelIterator<Item = OsString>,
-    { unreachable!() 
 
-}
-}
-
-/// Collects OS-string slices from a parallel iterator into an OS-string.
-impl<'a> FromParallelIterator<Cow<'a, OsStr>> for OsString {
-    fn from_par_iter<I>(par_iter: I) -> Self
-    where
-        I: IntoParallelIterator<Item = Cow<'a, OsStr>>,
-    { unreachable!() 
-
-}
-}
-
-/// Collects an arbitrary `Cow` collection.
-///
-/// Note, the standard library only has `FromIterator` for `Cow<'a, str>` and
-/// `Cow<'a, [T]>`, because no one thought to add a blanket implementation
-/// before it was stabilized.
-impl<'a, C, T> FromParallelIterator<T> for Cow<'a, C>
-where
-    C: ToOwned<Owned: FromParallelIterator<T>> + ?Sized,
-    T: Send,
-{
-    fn from_par_iter<I>(par_iter: I) -> Self
-    where
-        I: IntoParallelIterator<Item = T>,
-    { unreachable!() 
-
-}
-}
 
 /// Collapses all unit items from a parallel iterator into one.
 ///

@@ -190,24 +190,6 @@ impl<MutexType: RawMutex, T> GenericOneshotChannel<MutexType, T> {
 
 }
 
-impl<MutexType: RawMutex, T> ChannelReceiveAccess<T>
-    for GenericOneshotChannel<MutexType, T>
-{
-    unsafe fn receive_or_register(
-        &self,
-        wait_node: &mut ListNode<RecvWaitQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<T>> { unreachable!() 
-
-}
-
-    fn remove_receive_waiter(
-        &self,
-        wait_node: &mut ListNode<RecvWaitQueueEntry>,
-    ) { unreachable!() 
-
-}
-}
 
 // Export a non thread-safe version using NoopLock
 

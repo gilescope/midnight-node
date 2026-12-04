@@ -60,86 +60,10 @@ impl<'f, C, F> FlatMapIterConsumer<'f, C, F> {
 }
 }
 
-impl<'f, T, U, C, F> Consumer<T> for FlatMapIterConsumer<'f, C, F>
-where
-    C: UnindexedConsumer<U::Item>,
-    F: Fn(T) -> U + Sync,
-    U: IntoIterator,
-{
-    type Folder = FlatMapIterFolder<'f, C::Folder, F>;
-    type Reducer = C::Reducer;
-    type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'f, T, U, C, F> UnindexedConsumer<T> for FlatMapIterConsumer<'f, C, F>
-where
-    C: UnindexedConsumer<U::Item>,
-    F: Fn(T) -> U + Sync,
-    U: IntoIterator,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
 
 struct FlatMapIterFolder<'f, C, F> {
     base: C,
     map_op: &'f F,
 }
 
-impl<'f, T, U, C, F> Folder<T> for FlatMapIterFolder<'f, C, F>
-where
-    C: Folder<U::Item>,
-    F: Fn(T) -> U,
-    U: IntoIterator,
-{
-    type Result = C::Result;
-
-    fn consume(self, item: T) -> Self { unreachable!() 
-
-
-
-}
-
-    fn consume_iter<I>(self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-
-}
-
-    fn complete(self) -> Self::Result { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

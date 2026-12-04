@@ -120,16 +120,6 @@ impl MemWrite<u8> for PersistentHashWriter {
     }
 }
 
-impl io::Write for PersistentHashWriter {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
-
-
-}
-
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}
 
 impl Default for PersistentHashWriter {
     fn default() -> Self {

@@ -328,15 +328,6 @@ Native fields supported:
 ====================================================
 */
 
-/// BLS12-381's Scalar field over BLS12-381's Scalar field.
-impl FieldEmulationParams<midnight_curves::Fq, midnight_curves::Fq> for MultiEmulationParams {
-    const LOG2_BASE: u32 = 52;
-    const NB_LIMBS: u32 = 5;
-    fn moduli() -> Vec<BigInt> { unreachable!() 
-
-}
-    const RC_LIMB_SIZE: u32 = 14;
-}
 
 /*
 ====================================================

@@ -14,13 +14,6 @@ impl<'i> KeyDeserializer<'i> {
     }
 }
 
-impl<'de> IntoDeserializer<'de, Error> for KeyDeserializer<'de> {
-    type Deserializer = Self;
-
-    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
-
-}
-}
 
 impl<'de> serde_core::de::Deserializer<'de> for KeyDeserializer<'de> {
     type Error = Error;
@@ -179,17 +172,6 @@ impl<'de> serde_core::de::Deserializer<'de> for KeyDeserializer<'de> {
     }
 }
 
-impl<'de> serde_core::de::EnumAccess<'de> for KeyDeserializer<'de> {
-    type Error = Error;
-    type Variant = UnitOnly<Self::Error>;
-
-    fn variant_seed<T>(self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
-    where
-        T: serde_core::de::DeserializeSeed<'de>,
-    { unreachable!() 
-
-}
-}
 
 pub(crate) struct UnitOnly<E> {
     marker: core::marker::PhantomData<E>,

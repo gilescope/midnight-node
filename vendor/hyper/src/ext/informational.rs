@@ -38,15 +38,6 @@ impl OnInformational {
 
 struct OnInformationalClosure<F>(F);
 
-impl<F> OnInformationalCallback for OnInformationalClosure<F>
-where
-    F: Fn(Response<'_>) + Send + Sync + 'static,
-{
-    fn on_informational(&self, res: http::Response<()>) { unreachable!() 
-
-
-}
-}
 
 // A facade over http::Response.
 //

@@ -37,19 +37,6 @@ impl<R, F> InspectReader<R, F> {
 }
 }
 
-impl<R: AsyncRead, F: FnMut(&[u8])> AsyncRead for InspectReader<R, F> {
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut ReadBuf<'_>,
-    ) -> Poll<Result<()>> { unreachable!() 
-
-
-
-
-
-}
-}
 
 impl<R: AsyncWrite, F> AsyncWrite for InspectReader<R, F> {
     fn poll_write(
@@ -168,12 +155,3 @@ impl<W: AsyncWrite, F: FnMut(&[u8])> AsyncWrite for InspectWriter<W, F> {
 }
 }
 
-impl<W: AsyncRead, F> AsyncRead for InspectWriter<W, F> {
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut ReadBuf<'_>,
-    ) -> Poll<std::io::Result<()>> { unreachable!() 
-
-}
-}

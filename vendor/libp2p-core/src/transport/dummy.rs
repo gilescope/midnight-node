@@ -96,15 +96,6 @@ impl fmt::Debug for DummyStream {
 }
 }
 
-impl AsyncRead for DummyStream {
-    fn poll_read(
-        self: Pin<&mut Self>,
-        _: &mut Context<'_>,
-        _: &mut [u8],
-    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
-
-}
-}
 
 impl AsyncWrite for DummyStream {
     fn poll_write(

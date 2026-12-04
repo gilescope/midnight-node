@@ -73,41 +73,9 @@ impl<T: WrappingAdd> Add<&Wrapping<T>> for &Wrapping<T> {
 }
 }
 
-impl<T: WrappingSub> Sub<Self> for Wrapping<T> {
-    type Output = Wrapping<T>;
 
-    #[inline]
-    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
 
-}
-}
 
-impl<T: WrappingSub> Sub<&Self> for Wrapping<T> {
-    type Output = Wrapping<T>;
-
-    #[inline]
-    fn sub(self, rhs: &Self) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<T: WrappingSub> Sub<Wrapping<T>> for &Wrapping<T> {
-    type Output = Wrapping<T>;
-
-    #[inline]
-    fn sub(self, rhs: Wrapping<T>) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<T: WrappingSub> Sub<&Wrapping<T>> for &Wrapping<T> {
-    type Output = Wrapping<T>;
-
-    #[inline]
-    fn sub(self, rhs: &Wrapping<T>) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<T: WrappingMul> Mul<Self> for Wrapping<T> {
     type Output = Wrapping<T>;
@@ -163,41 +131,9 @@ impl<T: WrappingNeg> Neg for &Wrapping<T> {
 }
 }
 
-impl<T: WrappingShl> Shl<u32> for Wrapping<T> {
-    type Output = Wrapping<T>;
 
-    #[inline]
-    fn shl(self, rhs: u32) -> Self::Output { unreachable!() 
 
-}
-}
 
-impl<T: WrappingShl> Shl<u32> for &Wrapping<T> {
-    type Output = Wrapping<T>;
-
-    #[inline]
-    fn shl(self, rhs: u32) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<T: WrappingShr> Shr<u32> for Wrapping<T> {
-    type Output = Wrapping<T>;
-
-    #[inline]
-    fn shr(self, rhs: u32) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<T: WrappingShr> Shr<u32> for &Wrapping<T> {
-    type Output = Wrapping<T>;
-
-    #[inline]
-    fn shr(self, rhs: u32) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<T: Integer> BitAnd for Wrapping<T> {
     type Output = Self;
@@ -357,15 +293,6 @@ where
 }
 }
 
-impl<T> CtSelect for Wrapping<T>
-where
-    T: CtSelect,
-{
-    #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
-
-}
-}
 
 impl<T: Zero> Zero for Wrapping<T> {
     #[inline]

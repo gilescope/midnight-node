@@ -129,13 +129,6 @@ impl SipHasher {
 
 }
 
-impl Hasher128 for SipHasher {
-    /// Return a 128-bit hash
-    #[inline]
-    fn finish128(&self) -> Hash128 { unreachable!() 
-
-}
-}
 
 impl SipHasher13 {
     /// Creates a new `SipHasher13` with the two initial keys set to 0.

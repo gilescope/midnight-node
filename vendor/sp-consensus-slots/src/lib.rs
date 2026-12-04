@@ -58,13 +58,6 @@ impl core::ops::Add for Slot {
 }
 }
 
-impl core::ops::Sub for Slot {
-	type Output = Self;
-
-	fn sub(self, other: Self) -> Self { unreachable!() 
-
-}
-}
 
 impl core::ops::AddAssign for Slot {
 	fn add_assign(&mut self, rhs: Self) { unreachable!() 

@@ -30,16 +30,6 @@ pub struct Naming<'a> {
     pub name: &'a str,
 }
 
-impl<'a> FromReader<'a> for Naming<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 /// Represents a reader for indirect names from the names custom section.
 pub type IndirectNameMap<'a> = SectionLimited<'a, IndirectNaming<'a>>;
@@ -53,28 +43,6 @@ pub struct IndirectNaming<'a> {
     pub names: NameMap<'a>,
 }
 
-impl<'a> FromReader<'a> for IndirectNaming<'a> {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Represents a name read from the names custom section.
 #[derive(Clone)]
@@ -123,40 +91,3 @@ pub enum Name<'a> {
 /// A reader for the name custom section of a WebAssembly module.
 pub type NameSectionReader<'a> = Subsections<'a, Name<'a>>;
 
-impl<'a> Subsection<'a> for Name<'a> {
-    fn from_reader(id: u8, mut reader: BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

@@ -33,12 +33,6 @@ impl BitXor for Blake2bWord {
 }
 }
 
-impl Sub for Blake2bWord {
-    type Output = Self;
-    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl From<u64> for Blake2bWord {
     /// An u64 has a trivial conversion into a [Blake2bWord]

@@ -245,15 +245,6 @@ where
 }
 impl<T> CtEqSlice for Odd<T> where T: CtEq {}
 
-impl<T> CtSelect for Odd<T>
-where
-    T: CtSelect,
-{
-    #[inline]
-    fn ct_select(&self, other: &Self, choice: Choice) -> Self { unreachable!() 
-
-}
-}
 
 impl<T> Default for Odd<T>
 where

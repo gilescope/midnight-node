@@ -39,28 +39,6 @@ pub(crate) trait LengthCheck {
 
 pub(crate) struct StrIntoBufVisitor<'b, T: LengthCheck>(pub &'b mut [u8], pub PhantomData<T>);
 
-impl<'b, T: LengthCheck> Visitor<'_> for StrIntoBufVisitor<'b, T> {
-    type Value = &'b [u8];
-
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
-
-}
-
-    fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
-    where
-        E: Error,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(feature = "alloc")]
 pub(crate) struct StrIntoVecVisitor;

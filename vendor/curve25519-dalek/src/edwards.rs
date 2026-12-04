@@ -451,14 +451,6 @@ impl Zeroize for EdwardsPoint {
 // Validity checks (for debugging, not CT)
 // ------------------------------------------------------------------------
 
-impl ValidityCheck for EdwardsPoint {
-    fn is_valid(&self) -> bool { unreachable!() 
-
-
-
-
-}
-}
 
 // ------------------------------------------------------------------------
 // Constant-time assignment

@@ -73,19 +73,6 @@ impl<Block: BlockT, Ext> ExtensionBeforeBlock<Block, Ext> {
 }
 }
 
-impl<Block: BlockT, Ext: Default + Extension> ExtensionsFactory<Block>
-	for ExtensionBeforeBlock<Block, Ext>
-{
-	fn extensions_for(&self, _: Block::Hash, block_number: NumberFor<Block>) -> Extensions { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 /// A producer of execution extensions for offchain calls.
 ///

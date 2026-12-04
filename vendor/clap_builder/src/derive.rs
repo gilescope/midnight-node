@@ -423,31 +423,4 @@ impl Subcommand for () {
 }
 }
 
-impl FromArgMatches for Infallible {
-    fn from_arg_matches(_matches: &ArgMatches) -> Result<Self, Error> { unreachable!() 
 
-
-
-
-}
-
-    fn update_from_arg_matches(&mut self, _matches: &ArgMatches) -> Result<(), Error> { unreachable!() 
-
-
-
-}
-}
-
-impl Subcommand for Infallible {
-    fn augment_subcommands(cmd: Command) -> Command { unreachable!() 
-
-}
-
-    fn augment_subcommands_for_update(cmd: Command) -> Command { unreachable!() 
-
-}
-
-    fn has_subcommand(_name: &str) -> bool { unreachable!() 
-
-}
-}

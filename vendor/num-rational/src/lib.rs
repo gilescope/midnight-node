@@ -369,21 +369,6 @@ impl<T: Clone + Integer> Eq for Ratio<T> {}
 
 // NB: We can't just `#[derive(Hash)]`, because it needs to agree
 // with `Eq` even for non-reduced ratios.
-impl<T: Clone + Integer + Hash> Hash for Ratio<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 mod iter_sum_product {
     use crate::Ratio;
@@ -409,23 +394,7 @@ mod iter_sum_product {
 }
     }
 
-    impl<T: Integer + Clone> Product for Ratio<T> {
-        fn product<I>(iter: I) -> Self
-        where
-            I: Iterator<Item = Ratio<T>>,
-        { unreachable!() 
 
-}
-    }
-
-    impl<'a, T: Integer + Clone> Product<&'a Ratio<T>> for Ratio<T> {
-        fn product<I>(iter: I) -> Self
-        where
-            I: Iterator<Item = &'a Ratio<T>>,
-        { unreachable!() 
-
-}
-    }
 }
 
 mod opassign {
@@ -751,68 +720,8 @@ arith_impl!(impl Sub, sub);
 arith_impl!(impl Rem, rem);
 
 // a/b * c/d = (a*c)/(b*d)
-impl<T> CheckedMul for Ratio<T>
-where
-    T: Clone + Integer + CheckedMul,
-{
-    #[inline]
-    fn checked_mul(&self, rhs: &Ratio<T>) -> Option<Ratio<T>> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 // (a/b) / (c/d) = (a*d)/(b*c)
-impl<T> CheckedDiv for Ratio<T>
-where
-    T: Clone + Integer + CheckedMul,
-{
-    #[inline]
-    fn checked_div(&self, rhs: &Ratio<T>) -> Option<Ratio<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 // As arith_impl! but for Checked{Add,Sub} traits
 macro_rules! checked_arith_impl {
@@ -860,29 +769,7 @@ where
 }
 }
 
-impl<T> Inv for Ratio<T>
-where
-    T: Clone + Integer,
-{
-    type Output = Ratio<T>;
 
-    #[inline]
-    fn inv(self) -> Ratio<T> { unreachable!() 
-
-}
-}
-
-impl<'a, T> Inv for &'a Ratio<T>
-where
-    T: Clone + Integer,
-{
-    type Output = Ratio<T>;
-
-    #[inline]
-    fn inv(self) -> Ratio<T> { unreachable!() 
-
-}
-}
 
 // Constants
 impl<T: ConstZero + ConstOne> Ratio<T> {
@@ -967,48 +854,6 @@ impl<T: Clone + Integer> Num for Ratio<T> {
 }
 }
 
-impl<T: Clone + Integer + Signed> Signed for Ratio<T> {
-    #[inline]
-    fn abs(&self) -> Ratio<T> { unreachable!() 
-
-
-
-
-
-}
-
-    #[inline]
-    fn abs_sub(&self, other: &Ratio<T>) -> Ratio<T> { unreachable!() 
-
-
-
-
-
-}
-
-    #[inline]
-    fn signum(&self) -> Ratio<T> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    fn is_positive(&self) -> bool { unreachable!() 
-
-
-}
-
-    #[inline]
-    fn is_negative(&self) -> bool { unreachable!() 
-
-
-}
-}
 
 // String conversions
 macro_rules! impl_formatting {
@@ -1498,11 +1343,6 @@ impl Bits for BigInt {
 }
 }
 
-impl Bits for i128 {
-    fn bits(&self) -> u64 { unreachable!() 
-
-}
-}
 
 
 

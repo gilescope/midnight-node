@@ -207,46 +207,6 @@ wrapping_shift_impl!(WrappingShr, wrapping_shr, isize);
 wrapping_shift_impl!(WrappingShr, wrapping_shr, i128);
 
 // Well this is a bit funny, but all the more appropriate.
-impl<T: WrappingAdd> WrappingAdd for Wrapping<T>
-where
-    Wrapping<T>: Add<Output = Wrapping<T>>,
-{
-    fn wrapping_add(&self, v: &Self) -> Self { unreachable!() 
-
-}
-}
-impl<T: WrappingSub> WrappingSub for Wrapping<T>
-where
-    Wrapping<T>: Sub<Output = Wrapping<T>>,
-{
-    fn wrapping_sub(&self, v: &Self) -> Self { unreachable!() 
-
-}
-}
-impl<T: WrappingMul> WrappingMul for Wrapping<T>
-where
-    Wrapping<T>: Mul<Output = Wrapping<T>>,
-{
-    fn wrapping_mul(&self, v: &Self) -> Self { unreachable!() 
-
-}
-}
-impl<T: WrappingNeg> WrappingNeg for Wrapping<T>
-where
-    Wrapping<T>: Neg<Output = Wrapping<T>>,
-{
-    fn wrapping_neg(&self) -> Self { unreachable!() 
-
-}
-}
-impl<T: WrappingShl> WrappingShl for Wrapping<T>
-where
-    Wrapping<T>: Shl<usize, Output = Wrapping<T>>,
-{
-    fn wrapping_shl(&self, rhs: u32) -> Self { unreachable!() 
-
-}
-}
 impl<T: WrappingShr> WrappingShr for Wrapping<T>
 where
     Wrapping<T>: Shr<usize, Output = Wrapping<T>>,

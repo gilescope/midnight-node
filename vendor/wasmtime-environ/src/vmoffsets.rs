@@ -437,12 +437,6 @@ impl PtrSize for HostPtr {
     }
 }
 
-impl PtrSize for u8 {
-    #[inline]
-    fn size(&self) -> u8 { unreachable!() 
-
-}
-}
 
 /// Used to construct a `VMOffsets`
 #[derive(Debug, Clone, Copy)]

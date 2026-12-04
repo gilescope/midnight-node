@@ -96,16 +96,6 @@ where
 
 }
 
-impl<C> FromUintUnchecked for ScalarPrimitive<C>
-where
-    C: Curve,
-{
-    type Uint = C::Uint;
-
-    fn from_uint_unchecked(uint: C::Uint) -> Self { unreachable!() 
-
-}
-}
 
 #[cfg(feature = "arithmetic")]
 impl<C> ScalarPrimitive<C>
@@ -250,29 +240,7 @@ where
 }
 }
 
-impl<C> Sub<ScalarPrimitive<C>> for ScalarPrimitive<C>
-where
-    C: Curve,
-{
-    type Output = Self;
 
-    fn sub(self, other: Self) -> Self { unreachable!() 
-
-}
-}
-
-impl<C> Sub<&ScalarPrimitive<C>> for ScalarPrimitive<C>
-where
-    C: Curve,
-{
-    type Output = Self;
-
-    fn sub(self, other: &Self) -> Self { unreachable!() 
-
-
-
-}
-}
 
 impl<C> SubAssign<ScalarPrimitive<C>> for ScalarPrimitive<C>
 where
@@ -316,24 +284,7 @@ where
 }
 }
 
-impl<C> ShrAssign<usize> for ScalarPrimitive<C>
-where
-    C: Curve,
-{
-    fn shr_assign(&mut self, rhs: usize) { unreachable!() 
 
-}
-}
-
-impl<C> IsHigh for ScalarPrimitive<C>
-where
-    C: Curve,
-{
-    fn is_high(&self) -> Choice { unreachable!() 
-
-
-}
-}
 
 impl<C> fmt::Display for ScalarPrimitive<C>
 where

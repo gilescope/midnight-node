@@ -109,46 +109,9 @@ impl<P1: Recognize, P2: Recognize> Recognize for Alt<P1, P2> {
 /// Choice from a homogenous slice of parsers.
 pub struct OneOf<'a, P: 'a>(pub &'a [P]);
 
-impl<'a, P: Recognize> Recognize for OneOf<'a, P> {
-    #[inline]
-    fn p(&self, s: &[u8]) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-}
-}
 
 pub struct OneOrMore<P>(pub P);
 
-impl<P: Recognize> Recognize for OneOrMore<P> {
-    #[inline]
-    fn p(&self, s: &[u8]) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 pub struct ZeroOrMore<P>(pub P);
 
-impl<P: Recognize> Recognize for ZeroOrMore<P> {
-    #[inline]
-    fn p(&self, s: &[u8]) -> Option<usize> { unreachable!() 
-
-
-
-
-
-}
-}

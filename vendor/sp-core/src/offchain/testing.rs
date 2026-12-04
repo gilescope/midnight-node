@@ -294,49 +294,6 @@ impl offchain::Externalities for TestOffchainExt {
 }
 }
 
-impl offchain::DbExternalities for TestOffchainExt {
-	fn local_storage_set(&mut self, kind: StorageKind, key: &[u8], value: &[u8]) { unreachable!() 
-
-
-
-
-
-}
-
-	fn local_storage_clear(&mut self, kind: StorageKind, key: &[u8]) { unreachable!() 
-
-
-
-
-
-}
-
-	fn local_storage_compare_and_set(
-		&mut self,
-		kind: StorageKind,
-		key: &[u8],
-		old_value: Option<&[u8]>,
-		new_value: &[u8],
-	) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-	fn local_storage_get(&mut self, kind: StorageKind, key: &[u8]) -> Option<Vec<u8>> { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// The internal state of the fake transaction pool.
 #[derive(Default)]
@@ -366,9 +323,3 @@ impl TestTransactionPoolExt {
 }
 }
 
-impl TransactionPool for TestTransactionPoolExt {
-	fn submit_transaction(&mut self, extrinsic: Vec<u8>) -> Result<(), ()> { unreachable!() 
-
-
-}
-}

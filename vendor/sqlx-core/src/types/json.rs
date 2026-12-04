@@ -147,18 +147,6 @@ where
     }
 }
 
-impl<'q, DB> Encode<'q, DB> for JsonValue
-where
-    for<'a> Json<&'a Self>: Encode<'q, DB>,
-    DB: Database,
-{
-    fn encode_by_ref(
-        &self,
-        buf: &mut <DB as Database>::ArgumentBuffer<'q>,
-    ) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-}
-}
 
 impl<'r, DB> Decode<'r, DB> for JsonValue
 where
@@ -170,19 +158,6 @@ where
     }
 }
 
-impl<DB> Type<DB> for JsonRawValue
-where
-    for<'a> Json<&'a Self>: Type<DB>,
-    DB: Database,
-{
-    fn type_info() -> DB::TypeInfo { unreachable!() 
-
-}
-
-    fn compatible(ty: &DB::TypeInfo) -> bool { unreachable!() 
-
-}
-}
 
 // We don't have to implement Encode for JsonRawValue because that's covered by the default
 // implementation for Encode

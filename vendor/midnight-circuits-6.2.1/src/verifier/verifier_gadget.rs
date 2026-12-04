@@ -85,71 +85,7 @@ impl<S: SelfEmulation> VerifierGadget<S> {
 }
 }
 
-impl<S: SelfEmulation> PublicInputInstructions<S::F, AssignedVk<S>> for VerifierGadget<S> {
-    fn as_public_input(
-        &self,
-        layouter: &mut impl Layouter<S::F>,
-        assigned_vk: &AssignedVk<S>,
-    ) -> Result<Vec<AssignedNative<S::F>>, Error> { unreachable!() 
 
-}
-
-    fn constrain_as_public_input(
-        &self,
-        _layouter: &mut impl Layouter<S::F>,
-        _assigned_vk: &AssignedVk<S>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-}
-
-    fn assign_as_public_input(
-        &self,
-        _layouter: &mut impl Layouter<S::F>,
-        _value: Value<VerifyingKey<S>>,
-    ) -> Result<AssignedVk<S>, Error> { unreachable!() 
-
-
-
-
-
-}
-}
-
-impl<S: SelfEmulation> PublicInputInstructions<S::F, AssignedAccumulator<S>> for VerifierGadget<S> {
-    fn as_public_input(
-        &self,
-        layouter: &mut impl Layouter<S::F>,
-        assigned: &AssignedAccumulator<S>,
-    ) -> Result<Vec<AssignedNative<S::F>>, Error> { unreachable!() 
-
-
-
-
-
-}
-
-    fn constrain_as_public_input(
-        &self,
-        layouter: &mut impl Layouter<S::F>,
-        assigned: &AssignedAccumulator<S>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-}
-
-    fn assign_as_public_input(
-        &self,
-        _layouter: &mut impl Layouter<S::F>,
-        _value: Value<Accumulator<S>>,
-    ) -> Result<AssignedAccumulator<S>, Error> { unreachable!() 
-
-
-
-}
-}
 
 impl<S: SelfEmulation> VerifierGadget<S> {
 }

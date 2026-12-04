@@ -48,19 +48,6 @@ pub struct RemoteHandle<T> {
 impl<T> RemoteHandle<T> {
 }
 
-impl<T: 'static> Future for RemoteHandle<T> {
-    type Output = T;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<T> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 type SendMsg<Fut> = Result<<Fut as Future>::Output, Box<dyn Any + Send + 'static>>;
 
@@ -83,25 +70,4 @@ impl<Fut: Future + fmt::Debug> fmt::Debug for Remote<Fut> {
 }
 }
 
-impl<Fut: Future> Future for Remote<Fut> {
-    type Output = ();
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 

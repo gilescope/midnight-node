@@ -41,11 +41,6 @@ impl Type<Postgres> for PgBox {
     }
 }
 
-impl PgHasArrayType for PgBox {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-}
 
 impl<'r> Decode<'r, Postgres> for PgBox {
     fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
@@ -56,16 +51,6 @@ impl<'r> Decode<'r, Postgres> for PgBox {
 }
 }
 
-impl<'q> Encode<'q, Postgres> for PgBox {
-    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
-
-}
-
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-}
-}
 
 impl FromStr for PgBox {
     type Err = BoxDynError;

@@ -627,11 +627,6 @@ impl IntoJsResult for () {
 }
 }
 
-impl<T: Into<JsValue>> IntoJsResult for T {
-    fn into_js_result(self) -> Result<JsValue, JsValue> { unreachable!() 
-
-}
-}
 
 impl<T: Into<JsValue>, E: Into<JsValue>> IntoJsResult for Result<T, E> {
     fn into_js_result(self) -> Result<JsValue, JsValue> { unreachable!() 
@@ -689,23 +684,7 @@ impl Main for &mut &mut MainWrapper<Infallible> {
     fn __wasm_bindgen_main(&mut self) {}
 }
 
-impl<E: Into<JsValue>> Main for &mut &mut MainWrapper<Result<(), E>> {
-    #[inline]
-    fn __wasm_bindgen_main(&mut self) { unreachable!() 
 
-
-
-}
-}
-
-impl<E: core::fmt::Debug> Main for &mut MainWrapper<Result<(), E>> {
-    #[inline]
-    fn __wasm_bindgen_main(&mut self) { unreachable!() 
-
-
-
-}
-}
 
 pub const fn flat_len<T, const SIZE: usize>(slices: [&[T]; SIZE]) -> usize {
     let mut len = 0;

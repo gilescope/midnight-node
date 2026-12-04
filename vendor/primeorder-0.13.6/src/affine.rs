@@ -110,38 +110,7 @@ where
 
 impl<C> DefaultIsZeroes for AffinePoint<C> where C: PrimeCurveParams {}
 
-impl<C> DecompressPoint<C> for AffinePoint<C>
-where
-    C: PrimeCurveParams,
-    FieldBytes<C>: Copy,
-{
-    fn decompress(x_bytes: &FieldBytes<C>, y_is_odd: Choice) -> CtOption<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<C> DecompactPoint<C> for AffinePoint<C>
-where
-    C: PrimeCurveParams,
-    FieldBytes<C>: Copy,
-{
-    fn decompact(x_bytes: &FieldBytes<C>) -> CtOption<Self> { unreachable!() 
-
-}
-}
 
 impl<C> Eq for AffinePoint<C> where C: PrimeCurveParams {}
 
@@ -300,26 +269,6 @@ where
 }
 }
 
-impl<C> ToCompactEncodedPoint<C> for AffinePoint<C>
-where
-    C: PrimeCurveParams,
-    FieldBytesSize<C>: ModulusSize,
-    CompressedPoint<C>: Copy,
-    <UncompressedPointSize<C> as ArrayLength<u8>>::ArrayType: Copy,
-{
-    /// Serialize this value as a  SEC1 compact [`EncodedPoint`]
-    fn to_compact_encoded_point(&self) -> CtOption<EncodedPoint<C>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<C> ToEncodedPoint<C> for AffinePoint<C>
 where

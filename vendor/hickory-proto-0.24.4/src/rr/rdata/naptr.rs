@@ -133,29 +133,6 @@ impl<'r> BinDecodable<'r> for NAPTR {
     }
 }
 
-impl RecordData for NAPTR {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
-
-
-
-
-}
-
-    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
-
-
-
-
-}
-
-    fn record_type(&self) -> RecordType { unreachable!() 
-
-}
-
-    fn into_rdata(self) -> RData { unreachable!() 
-
-}
-}
 
 /// [RFC 2915](https://tools.ietf.org/html/rfc2915), NAPTR DNS RR, September 2000
 ///

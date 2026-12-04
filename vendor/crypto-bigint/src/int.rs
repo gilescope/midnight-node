@@ -261,21 +261,6 @@ impl<const LIMBS: usize> Integer for Int<LIMBS> {
 
 impl<const LIMBS: usize> Sealed for Int<LIMBS> {}
 
-impl<const LIMBS: usize> Signed for Int<LIMBS> {
-    type Unsigned = Uint<LIMBS>;
-
-    fn abs_sign(&self) -> (Uint<LIMBS>, Choice) { unreachable!() 
-
-}
-
-    fn is_negative(&self) -> Choice { unreachable!() 
-
-}
-
-    fn is_positive(&self) -> Choice { unreachable!() 
-
-}
-}
 
 impl<const LIMBS: usize> ConstZero for Int<LIMBS> {
     const ZERO: Self = Self::ZERO;

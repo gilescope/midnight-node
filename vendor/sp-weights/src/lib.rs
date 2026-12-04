@@ -162,49 +162,14 @@ pub trait WeightToFeePolynomial {
 	fn polynomial() -> WeightToFeeCoefficients<Self::Balance>;
 }
 
-impl<T> WeightToFee for T
-where
-	T: WeightToFeePolynomial,
-{
-	type Balance = <Self as WeightToFeePolynomial>::Balance;
-
-	/// Calculates the fee from the passed `weight` according to the `polynomial`.
-	///
-	/// This should not be overridden in most circumstances. Calculation is done in the
-	/// `Balance` type and never overflows. All evaluation is saturating.
-	fn weight_to_fee(weight: &Weight) -> Self::Balance { unreachable!() 
-
-
-}
-}
 
 /// Implementor of `WeightToFee` that maps one unit of weight to one unit of fee.
 pub struct IdentityFee<T>(core::marker::PhantomData<T>);
 
-impl<T> WeightToFee for IdentityFee<T>
-where
-	T: BaseArithmetic + From<u32> + Copy + Unsigned,
-{
-	type Balance = T;
-
-	fn weight_to_fee(weight: &Weight) -> Self::Balance { unreachable!() 
-
-}
-}
 
 /// Implementor of [`WeightToFee`] such that it maps any unit of weight to a fixed fee.
 pub struct FixedFee<const F: u32, T>(core::marker::PhantomData<T>);
 
-impl<const F: u32, T> WeightToFee for FixedFee<F, T>
-where
-	T: BaseArithmetic + From<u32> + Copy + Unsigned,
-{
-	type Balance = T;
-
-	fn weight_to_fee(_: &Weight) -> Self::Balance { unreachable!() 
-
-}
-}
 
 /// An implementation of [`WeightToFee`] that collects no fee.
 pub type NoFee<T> = FixedFee<0, T>;
@@ -221,17 +186,6 @@ pub type NoFee<T> = FixedFee<0, T>;
 /// ```
 pub struct ConstantMultiplier<T, M>(core::marker::PhantomData<(T, M)>);
 
-impl<T, M> WeightToFee for ConstantMultiplier<T, M>
-where
-	T: BaseArithmetic + From<u32> + Copy + Unsigned,
-	M: Get<T>,
-{
-	type Balance = T;
-
-	fn weight_to_fee(weight: &Weight) -> Self::Balance { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 #[allow(dead_code)]

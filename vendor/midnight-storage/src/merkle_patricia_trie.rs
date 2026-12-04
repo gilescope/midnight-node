@@ -223,24 +223,6 @@ impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> MerklePatriciaTrie<V
     }
 }
 
-impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> Hash for MerklePatriciaTrie<V, D, A> {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-
-    fn hash_slice<H: std::hash::Hasher>(data: &[Self], state: &mut H)
-    where
-        Self: Sized,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-}
 
 impl<V: Storable<D> + Ord, D: DB, A: Storable<D> + Ord + Annotation<V>> Ord
     for MerklePatriciaTrie<V, D, A>

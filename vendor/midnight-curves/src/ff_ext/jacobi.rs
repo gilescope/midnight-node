@@ -121,37 +121,8 @@ impl<const L: usize> Add for LInt<L> {
     }
 }
 
-impl<const L: usize> Sub for &LInt<L> {
-    type Output = LInt<L>;
-    fn sub(self, other: Self) -> Self::Output { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-impl<const L: usize> Sub<&LInt<L>> for LInt<L> {
-    type Output = LInt<L>;
-    fn sub(self, other: &Self) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const L: usize> Sub for LInt<L> {
-    type Output = LInt<L>;
-    fn sub(self, other: Self) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<const L: usize> Neg for &LInt<L> {
     type Output = LInt<L>;
@@ -173,34 +144,8 @@ impl<const L: usize> Neg for LInt<L> {
     }
 }
 
-impl<const L: usize> Mul for &LInt<L> {
-    type Output = LInt<L>;
-    fn mul(self, other: Self) -> Self::Output { unreachable!() 
 
 
-
-
-
-
-
-
-
-}
-}
-
-impl<const L: usize> Mul<&LInt<L>> for LInt<L> {
-    type Output = LInt<L>;
-    fn mul(self, other: &Self) -> Self::Output { unreachable!() 
-
-}
-}
-
-impl<const L: usize> Mul for LInt<L> {
-    type Output = LInt<L>;
-    fn mul(self, other: Self) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<const L: usize> Mul<i64> for &LInt<L> {
     type Output = LInt<L>;
@@ -230,12 +175,6 @@ impl<const L: usize> Mul<i64> for &LInt<L> {
     }
 }
 
-impl<const L: usize> Mul<i64> for LInt<L> {
-    type Output = LInt<L>;
-    fn mul(self, other: i64) -> Self::Output { unreachable!() 
-
-}
-}
 
 impl<const L: usize> Mul<&LInt<L>> for i64 {
     type Output = LInt<L>;

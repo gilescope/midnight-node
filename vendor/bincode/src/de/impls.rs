@@ -400,13 +400,6 @@ impl<Context, T: Decode<Context>> Decode<Context> for Wrapping<T> {
 
 }
 }
-impl<'de, Context, T: BorrowDecode<'de, Context>> BorrowDecode<'de, Context> for Wrapping<T> {
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-}
-}
 
 impl<Context, T: Decode<Context>> Decode<Context> for Reverse<T> {
     fn decode<D: Decoder<Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> { unreachable!() 
@@ -414,13 +407,6 @@ impl<Context, T: Decode<Context>> Decode<Context> for Reverse<T> {
 }
 }
 
-impl<'de, Context, T: BorrowDecode<'de, Context>> BorrowDecode<'de, Context> for Reverse<T> {
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-}
-}
 
 impl<Context> Decode<Context> for char {
     fn decode<D: Decoder<Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> { unreachable!() 
@@ -462,14 +448,6 @@ impl<'a, 'de: 'a, Context> BorrowDecode<'de, Context> for &'a [u8] {
 }
 }
 
-impl<'a, 'de: 'a, Context> BorrowDecode<'de, Context> for &'a str {
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-}
-}
 
 impl<Context, T, const N: usize> Decode<Context> for [T; N]
 where
@@ -663,17 +641,6 @@ where
 }
 }
 
-impl<'de, T, Context> BorrowDecode<'de, Context> for RefCell<T>
-where
-    T: BorrowDecode<'de, Context>,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-}
-}
 
 impl<Context> Decode<Context> for Duration {
     fn decode<D: Decoder<Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> { unreachable!() 
@@ -698,18 +665,6 @@ where
 
 }
 }
-impl<'de, T, Context> BorrowDecode<'de, Context> for Range<T>
-where
-    T: BorrowDecode<'de, Context>,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-
-}
-}
 
 impl<Context, T> Decode<Context> for RangeInclusive<T>
 where
@@ -722,18 +677,6 @@ where
 }
 }
 
-impl<'de, T, Context> BorrowDecode<'de, Context> for RangeInclusive<T>
-where
-    T: BorrowDecode<'de, Context>,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-
-}
-}
 
 impl<T, Context> Decode<Context> for Bound<T>
 where
@@ -753,25 +696,6 @@ where
 }
 }
 
-impl<'de, T, Context> BorrowDecode<'de, Context> for Bound<T>
-where
-    T: BorrowDecode<'de, Context>,
-{
-    fn borrow_decode<D: BorrowDecoder<'de, Context = Context>>(
-        decoder: &mut D,
-    ) -> Result<Self, DecodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 const UTF8_CHAR_WIDTH: [u8; 256] = [
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,

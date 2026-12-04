@@ -23,85 +23,10 @@ impl<P: Send> ProductConsumer<P> {
 }
 }
 
-impl<P, T> Consumer<T> for ProductConsumer<P>
-where
-    P: Send + Product<T> + Product,
-{
-    type Folder = ProductFolder<P>;
-    type Reducer = Self;
-    type Result = P;
-
-    fn split_at(self, _index: usize) -> (Self, Self, Self) { unreachable!() 
 
 
-
-
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<P, T> UnindexedConsumer<T> for ProductConsumer<P>
-where
-    P: Send + Product<T> + Product,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
-
-impl<P> Reducer<P> for ProductConsumer<P>
-where
-    P: Send + Product,
-{
-    fn reduce(self, left: P, right: P) -> P { unreachable!() 
-
-}
-}
 
 struct ProductFolder<P> {
     product: P,
 }
 
-impl<P, T> Folder<T> for ProductFolder<P>
-where
-    P: Product<T> + Product,
-{
-    type Result = P;
-
-    fn consume(self, item: T) -> Self { unreachable!() 
-
-
-
-}
-
-    fn consume_iter<I>(self, iter: I) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-}
-
-    fn complete(self) -> P { unreachable!() 
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}

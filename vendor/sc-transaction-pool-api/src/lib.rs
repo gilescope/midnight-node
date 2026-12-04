@@ -578,17 +578,6 @@ impl<Block> Default for RejectAllTxPool<Block> {
 }
 }
 
-impl<Block: BlockT> LocalTransactionPool for RejectAllTxPool<Block> {
-	type Block = Block;
-
-	type Hash = Block::Hash;
-
-	type Error = error::Error;
-
-	fn submit_local(&self, _: Block::Hash, _: Block::Extrinsic) -> Result<Self::Hash, Self::Error> { unreachable!() 
-
-}
-}
 
 #[cfg(test)]
 mod tests {

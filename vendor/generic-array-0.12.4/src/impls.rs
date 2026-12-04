@@ -113,17 +113,6 @@ where
     }
 }
 
-impl<T: Hash, N> Hash for GenericArray<T, N>
-where
-    N: ArrayLength<T>,
-{
-    fn hash<H>(&self, state: &mut H)
-    where
-        H: Hasher,
-    { unreachable!() 
-
-}
-}
 
 macro_rules! impl_from {
     ($($n: expr => $ty: ty),*) => {

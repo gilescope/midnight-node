@@ -403,12 +403,6 @@ pub trait IntoRecordSet: Sized {
     fn into_record_set(self) -> RecordSet;
 }
 
-#[allow(deprecated)]
-impl IntoRecordSet for RecordSet {
-    fn into_record_set(self) -> Self { unreachable!() 
-
-}
-}
 
 impl IntoIterator for RecordSet {
     type Item = Record;

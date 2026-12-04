@@ -180,22 +180,6 @@ impl WrappedWaker {
     }
 }
 
-impl ArcWake for WrappedWaker {
-    fn wake_by_ref(self_arc: &Arc<Self>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 pin_project! {
     /// Future which polls optional inner stream.
@@ -220,23 +204,6 @@ impl<St> PollStreamFut<St> {
 }
 }
 
-impl<St: Stream + Unpin> Future for PollStreamFut<St> {
-    type Output = Option<(St::Item, Self)>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 pin_project! {
     /// Stream for the [`flatten_unordered`](super::StreamExt::flatten_unordered)

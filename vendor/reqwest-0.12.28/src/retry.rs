@@ -226,14 +226,6 @@ mod scope {
 
     pub struct ScopeFn<F>(pub(super) F);
 
-    impl<F> Scope for ScopeFn<F>
-    where
-        F: Fn(&super::Req) -> bool + Send + Sync + 'static,
-    {
-        fn applies_to(&self, req: &super::Req) -> bool { unreachable!() 
-
-}
-    }
 
     #[derive(Clone)]
     pub(super) enum Scoped {
@@ -276,14 +268,6 @@ mod classify {
     // annoying, but also more forwards-compatible. :shrug:
     pub struct ClassifyFn<F>(pub(super) F);
 
-    impl<F> Classify for ClassifyFn<F>
-    where
-        F: Fn(ReqRep<'_>) -> Action + Send + Sync + 'static,
-    {
-        fn classify(&self, req_rep: ReqRep<'_>) -> Action { unreachable!() 
-
-}
-    }
 
     #[derive(Debug)]
     pub struct ReqRep<'a>(&'a super::Req, Result<http::StatusCode, &'a crate::Error>);

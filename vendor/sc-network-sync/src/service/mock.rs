@@ -61,15 +61,6 @@ mockall::mock! {
 	}
 }
 
-impl<B: BlockT> sc_consensus::JustificationSyncLink<B> for MockChainSyncInterface<B> {
-	fn request_justification(&self, hash: &B::Hash, number: NumberFor<B>) { unreachable!() 
-
-}
-
-	fn clear_justification_requests(&self) { unreachable!() 
-
-}
-}
 
 mockall::mock! {
 	pub NetworkServiceHandle {}

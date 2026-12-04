@@ -73,14 +73,6 @@ pub struct Drain<'a, T> {
 
 // NB: The only reason we require `T: Ord` is for `DrainGuard` to reconstruct
 // the heap `From<Vec<T>>` afterward, even though that will actually be empty.
-impl<'a, T: Ord + Send> ParallelDrainFull for &'a mut BinaryHeap<T> {
-    type Iter = Drain<'a, T>;
-    type Item = T;
-
-    fn par_drain(self) -> Self::Iter { unreachable!() 
-
-}
-}
 
 impl<T: Ord + Send> ParallelIterator for Drain<'_, T> {
     type Item = T;

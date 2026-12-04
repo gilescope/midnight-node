@@ -48,29 +48,6 @@ impl AAAA {
     }
 }
 
-impl RecordData for AAAA {
-    fn try_from_rdata(data: RData) -> Result<Self, crate::rr::RData> { unreachable!() 
-
-
-
-
-}
-
-    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
-
-
-
-
-}
-
-    fn record_type(&self) -> RecordType { unreachable!() 
-
-}
-
-    fn into_rdata(self) -> RData { unreachable!() 
-
-}
-}
 
 impl BinEncodable for AAAA {
     fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> {

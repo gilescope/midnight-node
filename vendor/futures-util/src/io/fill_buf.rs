@@ -20,28 +20,3 @@ impl<'a, R: AsyncBufRead + ?Sized + Unpin> FillBuf<'a, R> {
 }
 }
 
-impl<'a, R> Future for FillBuf<'a, R>
-where
-    R: AsyncBufRead + ?Sized + Unpin,
-{
-    type Output = io::Result<&'a [u8]>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

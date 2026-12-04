@@ -26,26 +26,3 @@ where
 }
 }
 
-impl<St> Future for TryConcat<St>
-where
-    St: TryStream,
-    St::Ok: Extend<<St::Ok as IntoIterator>::Item> + IntoIterator + Default,
-{
-    type Output = Result<St::Ok, St::Error>;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

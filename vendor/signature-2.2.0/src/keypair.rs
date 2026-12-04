@@ -20,10 +20,3 @@ pub trait KeypairRef: AsRef<Self::VerifyingKey> {
     type VerifyingKey: Clone;
 }
 
-impl<K: KeypairRef> Keypair for K {
-    type VerifyingKey = <Self as KeypairRef>::VerifyingKey;
-
-    fn verifying_key(&self) -> Self::VerifyingKey { unreachable!() 
-
-}
-}

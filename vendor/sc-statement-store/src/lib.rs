@@ -548,26 +548,6 @@ pub struct Store {
 	metrics: PrometheusMetrics,
 }
 
-impl ReplaySnapshotProvider for Weak<Store> {
-	fn register_replay(&self, enqueue: &mut dyn FnMut(u64) -> bool) -> Result<Option<u64>> { unreachable!() 
-
-
-
-
-}
-
-	fn replay_batch(
-		&self,
-		filter: &OptimizedTopicFilter,
-		cursor: u64,
-		watermark: u64,
-	) -> Result<ReplayBatch> { unreachable!() 
-
-
-
-
-}
-}
 
 /// What admitting a new statement will claim and evict, as decided by
 /// [`SubmitIndex::plan_insert`].
@@ -1531,57 +1511,6 @@ impl Drop for ScanGuard<'_> {
 }
 }
 
-impl StatementStoreSubscriptionApi for Store {
-	fn subscribe_statement(
-		&self,
-		topic_filter: OptimizedTopicFilter,
-	) -> Result<(Vec<Vec<u8>>, async_channel::Sender<StatementEvent>, SubscriptionStatementsStream)>
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl Store {
 	
@@ -1699,22 +1628,6 @@ impl Store {
 
 }
 
-impl MultiFilterSubscriptionApi for Arc<Store> {
-	fn create_subscription(&self) -> (SubscriptionHandle, MultiFilterEventStream) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 impl Store {

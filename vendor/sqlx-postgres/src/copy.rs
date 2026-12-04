@@ -71,21 +71,6 @@ pub trait PgPoolCopyExt {
     ) -> BoxFuture<'a, Result<BoxStream<'static, Result<Bytes>>>>;
 }
 
-impl PgPoolCopyExt for Pool<Postgres> {
-    fn copy_in_raw<'a>(
-        &'a self,
-        statement: &'a str,
-    ) -> BoxFuture<'a, Result<PgCopyIn<PoolConnection<Postgres>>>> { unreachable!() 
-
-}
-
-    fn copy_out_raw<'a>(
-        &'a self,
-        statement: &'a str,
-    ) -> BoxFuture<'a, Result<BoxStream<'static, Result<Bytes>>>> { unreachable!() 
-
-}
-}
 
 // (1 GiB - 1) - 1 - length prefix (4 bytes)
 pub const PG_COPY_MAX_DATA_LEN: usize = 0x3fffffff - 1 - 4;

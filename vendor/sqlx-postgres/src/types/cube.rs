@@ -56,11 +56,6 @@ impl Type<Postgres> for PgCube {
     }
 }
 
-impl PgHasArrayType for PgCube {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-}
 
 impl<'r> Decode<'r, Postgres> for PgCube {
     fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 

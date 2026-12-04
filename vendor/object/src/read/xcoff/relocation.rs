@@ -117,22 +117,3 @@ impl Rel for xcoff::Rel32 {
 }
 }
 
-impl Rel for xcoff::Rel64 {
-    type Word = u64;
-
-    fn r_vaddr(&self) -> Self::Word { unreachable!() 
-
-}
-
-    fn r_symndx(&self) -> u32 { unreachable!() 
-
-}
-
-    fn r_rsize(&self) -> u8 { unreachable!() 
-
-}
-
-    fn r_rtype(&self) -> u8 { unreachable!() 
-
-}
-}

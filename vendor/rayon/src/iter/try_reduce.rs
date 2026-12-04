@@ -20,60 +20,8 @@ impl<'r, R, ID> Clone for TryReduceConsumer<'r, R, ID> {
 }
 }
 
-impl<'r, R, ID, T> Consumer<T> for TryReduceConsumer<'r, R, ID>
-where
-    R: Fn(T::Output, T::Output) -> T + Sync,
-    ID: Fn() -> T::Output + Sync,
-    T: Try + Send,
-{
-    type Folder = TryReduceFolder<'r, R, T>;
-    type Reducer = Self;
-    type Result = T;
-
-    fn split_at(self, _index: usize) -> (Self, Self, Self) { unreachable!() 
-
-}
-
-    fn into_folder(self) -> Self::Folder { unreachable!() 
 
 
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-}
-}
-
-impl<'r, R, ID, T> UnindexedConsumer<T> for TryReduceConsumer<'r, R, ID>
-where
-    R: Fn(T::Output, T::Output) -> T + Sync,
-    ID: Fn() -> T::Output + Sync,
-    T: Try + Send,
-{
-    fn split_off_left(&self) -> Self { unreachable!() 
-
-}
-
-    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
-
-}
-}
-
-impl<'r, R, ID, T> Reducer<T> for TryReduceConsumer<'r, R, ID>
-where
-    R: Fn(T::Output, T::Output) -> T + Sync,
-    T: Try,
-{
-    fn reduce(self, left: T, right: T) -> T { unreachable!() 
-
-
-
-
-}
-}
 
 struct TryReduceFolder<'r, R, T: Try> {
     reduce_op: &'r R,
@@ -81,36 +29,3 @@ struct TryReduceFolder<'r, R, T: Try> {
     full: &'r AtomicBool,
 }
 
-impl<'r, R, T> Folder<T> for TryReduceFolder<'r, R, T>
-where
-    R: Fn(T::Output, T::Output) -> T,
-    T: Try,
-{
-    type Result = T;
-
-    fn consume(mut self, item: T) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    fn complete(self) -> T { unreachable!() 
-
-
-
-
-}
-
-    fn full(&self) -> bool { unreachable!() 
-
-
-
-
-}
-}

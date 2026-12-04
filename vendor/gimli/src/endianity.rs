@@ -194,12 +194,6 @@ impl Default for RunTimeEndian {
 }
 }
 
-impl Endianity for RunTimeEndian {
-    #[inline]
-    fn is_big_endian(self) -> bool { unreachable!() 
-
-}
-}
 
 /// Little endian byte order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -212,12 +206,6 @@ impl Default for LittleEndian {
 }
 }
 
-impl Endianity for LittleEndian {
-    #[inline]
-    fn is_big_endian(self) -> bool { unreachable!() 
-
-}
-}
 
 /// Big endian byte order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -230,12 +218,6 @@ impl Default for BigEndian {
 }
 }
 
-impl Endianity for BigEndian {
-    #[inline]
-    fn is_big_endian(self) -> bool { unreachable!() 
-
-}
-}
 
 /// The native endianity for the target platform.
 #[cfg(target_endian = "little")]

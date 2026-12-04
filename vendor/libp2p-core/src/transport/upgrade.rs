@@ -350,65 +350,6 @@ impl<T, U> Upgrade<T, U> {
 }
 }
 
-impl<T, C, D, U, E> Transport for Upgrade<T, U>
-where
-    T: Transport<Output = (PeerId, C)>,
-    T::Error: 'static,
-    C: AsyncRead + AsyncWrite + Unpin,
-    U: InboundConnectionUpgrade<Negotiated<C>, Output = D, Error = E>,
-    U: OutboundConnectionUpgrade<Negotiated<C>, Output = D, Error = E> + Clone,
-    E: Error + 'static,
-{
-    type Output = (PeerId, D);
-    type Error = TransportUpgradeError<T::Error, E>;
-    type ListenerUpgrade = ListenerUpgradeFuture<T::ListenerUpgrade, U, C>;
-    type Dial = DialUpgradeFuture<T::Dial, U, C>;
-
-    fn dial(
-        &mut self,
-        addr: Multiaddr,
-        opts: DialOpts,
-    ) -> Result<Self::Dial, TransportError<Self::Error>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    fn remove_listener(&mut self, id: ListenerId) -> bool { unreachable!() 
-
-}
-
-    fn listen_on(
-        &mut self,
-        id: ListenerId,
-        addr: Multiaddr,
-    ) -> Result<(), TransportError<Self::Error>> { unreachable!() 
-
-
-
-}
-
-    fn poll(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Errors produced by a transport upgrade.
 #[derive(Debug)]
@@ -432,18 +373,6 @@ where
 }
 }
 
-impl<T, U> Error for TransportUpgradeError<T, U>
-where
-    T: Error + 'static,
-    U: Error + 'static,
-{
-    fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
-
-
-
-
-}
-}
 
 /// The [`Transport::Dial`] future of an [`Upgrade`]d transport.
 pub struct DialUpgradeFuture<F, U, C>
@@ -455,47 +384,6 @@ where
     upgrade: future::Either<Option<U>, (PeerId, OutboundUpgradeApply<C, U>)>,
 }
 
-impl<F, U, C, D> Future for DialUpgradeFuture<F, U, C>
-where
-    F: TryFuture<Ok = (PeerId, C)>,
-    C: AsyncRead + AsyncWrite + Unpin,
-    U: OutboundConnectionUpgrade<Negotiated<C>, Output = D>,
-    U::Error: Error,
-{
-    type Output = Result<(PeerId, D), TransportUpgradeError<F::Error, U::Error>>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<F, U, C> Unpin for DialUpgradeFuture<F, U, C>
 where
@@ -514,47 +402,6 @@ where
     upgrade: future::Either<Option<U>, (PeerId, InboundUpgradeApply<C, U>)>,
 }
 
-impl<F, U, C, D> Future for ListenerUpgradeFuture<F, U, C>
-where
-    F: TryFuture<Ok = (PeerId, C)>,
-    C: AsyncRead + AsyncWrite + Unpin,
-    U: InboundConnectionUpgrade<Negotiated<C>, Output = D>,
-    U::Error: Error,
-{
-    type Output = Result<(PeerId, D), TransportUpgradeError<F::Error, U::Error>>;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<F, U, C> Unpin for ListenerUpgradeFuture<F, U, C>
 where

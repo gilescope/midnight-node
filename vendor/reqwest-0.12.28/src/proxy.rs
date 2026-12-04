@@ -121,46 +121,6 @@ pub trait IntoProxy {
     fn into_proxy(self) -> crate::Result<Url>;
 }
 
-impl<S: IntoUrl> IntoProxy for S {
-    fn into_proxy(self) -> crate::Result<Url> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 // These bounds are accidentally leaked by the blanket impl of IntoProxy
 // for all types that implement IntoUrl. So, this function exists to detect

@@ -69,11 +69,6 @@ pub trait KMergePredicate<T> {
 #[derive(Clone, Debug)]
 pub struct KMergeByLt;
 
-impl<T: PartialOrd> KMergePredicate<T> for KMergeByLt {
-    fn kmerge_pred(&mut self, a: &T, b: &T) -> bool { unreachable!() 
-
-}
-}
 
 impl<T, F: FnMut(&T, &T) -> bool> KMergePredicate<T> for F {
     fn kmerge_pred(&mut self, a: &T, b: &T) -> bool { unreachable!() 

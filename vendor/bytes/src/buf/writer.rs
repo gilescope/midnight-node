@@ -74,15 +74,3 @@ impl<B: BufMut> Writer<B> {
 }
 }
 
-impl<B: BufMut + Sized> io::Write for Writer<B> {
-    fn write(&mut self, src: &[u8]) -> io::Result<usize> { unreachable!() 
-
-
-
-
-}
-
-    fn flush(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-}

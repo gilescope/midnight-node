@@ -38,16 +38,6 @@ use std::str::FromStr;
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PgCiText(pub String);
 
-impl Type<Postgres> for PgCiText {
-    fn type_info() -> PgTypeInfo { unreachable!() 
-
-
-}
-
-    fn compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
-
-}
-}
 
 impl Deref for PgCiText {
     type Target = str;
@@ -83,21 +73,7 @@ impl Display for PgCiText {
 }
 }
 
-impl PgHasArrayType for PgCiText {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
 
-}
-
-    fn array_compatible(ty: &PgTypeInfo) -> bool { unreachable!() 
-
-}
-}
-
-impl Encode<'_, Postgres> for PgCiText {
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-}
-}
 
 impl Decode<'_, Postgres> for PgCiText {
     fn decode(value: PgValueRef<'_>) -> Result<Self, BoxDynError> { unreachable!() 

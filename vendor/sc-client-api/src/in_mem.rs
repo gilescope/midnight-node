@@ -399,32 +399,6 @@ impl<Block: BlockT> blockchain::Backend<Block> for Blockchain<Block> {
 }
 }
 
-impl<Block: BlockT> backend::AuxStore for Blockchain<Block> {
-	fn insert_aux<
-		'a,
-		'b: 'a,
-		'c: 'a,
-		I: IntoIterator<Item = &'a (&'c [u8], &'c [u8])>,
-		D: IntoIterator<Item = &'a &'b [u8]>,
-	>(
-		&self,
-		insert: I,
-		delete: D,
-	) -> sp_blockchain::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> { unreachable!() 
-
-}
-}
 
 /// In-memory operation.
 pub struct BlockImportOperation<Block: BlockT> {

@@ -155,27 +155,6 @@ pub struct NoteHistoricalRoot<T, I>(core::marker::PhantomData<(T, I)>);
 impl<T: Config, I: SessionManager<T::ValidatorId, T::FullIdentification>> NoteHistoricalRoot<T, I> {
 }
 
-impl<T: Config, I> pallet_session::SessionManager<T::ValidatorId> for NoteHistoricalRoot<T, I>
-where
-	I: SessionManager<T::ValidatorId, T::FullIdentification>,
-{
-	fn new_session(new_index: SessionIndex) -> Option<Vec<T::ValidatorId>> { unreachable!() 
-
-}
-
-	fn new_session_genesis(new_index: SessionIndex) -> Option<Vec<T::ValidatorId>> { unreachable!() 
-
-}
-
-	fn start_session(start_index: SessionIndex) { unreachable!() 
-
-}
-
-	fn end_session(end_index: SessionIndex) { unreachable!() 
-
-
-}
-}
 
 /// A tuple of the validator's ID and their full identification.
 pub type IdentificationTuple<T> =
@@ -215,59 +194,6 @@ impl<T: Config> ProvingTrie<T> {
 }
 }
 
-impl<T: Config, D: AsRef<[u8]>> KeyOwnerProofSystem<(KeyTypeId, D)> for Pallet<T> {
-	type Proof = MembershipProof;
-	type IdentificationTuple = IdentificationTuple<T>;
-
-	fn prove(key: (KeyTypeId, D)) -> Option<Self::Proof> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn check_proof(key: (KeyTypeId, D), proof: Self::Proof) -> Option<IdentificationTuple<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 #[cfg(test)]
 pub(crate) mod tests {

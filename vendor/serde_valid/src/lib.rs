@@ -675,29 +675,6 @@ where
 }
 }
 
-impl<K, V> Validate for IndexMap<K, V>
-where
-    V: Validate,
-    for<'a> &'a K: Into<String>,
-{
-    fn validate(&self) -> std::result::Result<(), self::validation::Errors> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 impl<T> Validate for Option<T>
 where

@@ -112,182 +112,21 @@ where
 
 }
 
-impl<C> Generate for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic,
-{
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(
-        rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> { unreachable!() 
-
-}
-}
 
 //
 // `*Signer` trait impls
 //
 
-/// Sign message digest using a deterministic ephemeral scalar (`k`)
-/// computed using the algorithm described in [RFC6979 § 3.2].
-///
-/// [RFC6979 § 3.2]: https://tools.ietf.org/html/rfc6979#section-3
-impl<C, D> DigestSigner<D, Signature<C>> for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    D: Digest + FixedOutput,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn try_sign_digest<F: Fn(&mut D) -> Result<()>>(&self, f: F) -> Result<Signature<C>> { unreachable!() 
-
-
-
-}
-}
-
-/// Sign message prehash using a deterministic ephemeral scalar (`k`) computed using the algorithm
-/// described in [RFC6979 § 3.2].
-///
-/// [RFC6979 § 3.2]: https://tools.ietf.org/html/rfc6979#section-3
-impl<C> PrehashSigner<Signature<C>> for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn sign_prehash(&self, prehash: &[u8]) -> Result<Signature<C>> { unreachable!() 
-
-}
-}
-
-/// Sign message using a deterministic ephemeral scalar (`k`)
-/// computed using the algorithm described in [RFC6979 § 3.2].
-///
-/// [RFC6979 § 3.2]: https://tools.ietf.org/html/rfc6979#section-3
-impl<C> Signer<Signature<C>> for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn try_sign(&self, msg: &[u8]) -> Result<Signature<C>> { unreachable!() 
-
-}
-}
-
-impl<C> MultipartSigner<Signature<C>> for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn try_multipart_sign(&self, msg: &[&[u8]]) -> core::result::Result<Signature<C>, Error> { unreachable!() 
 
 
 
 
-}
-}
-
-impl<C, D> RandomizedDigestSigner<D, Signature<C>> for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    D: Digest + FixedOutput,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn try_sign_digest_with_rng<R: TryCryptoRng + ?Sized, F: Fn(&mut D) -> Result<()>>(
-        &self,
-        rng: &mut R,
-        f: F,
-    ) -> Result<Signature<C>> { unreachable!() 
-
-
-
-}
-}
-
-impl<C> RandomizedPrehashSigner<Signature<C>> for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn sign_prehash_with_rng<R: TryCryptoRng + ?Sized>(
-        &self,
-        rng: &mut R,
-        prehash: &[u8],
-    ) -> Result<Signature<C>> { unreachable!() 
-
-
-
-}
-}
-
-impl<C> RandomizedSigner<Signature<C>> for SigningKey<C>
-where
-    Self: RandomizedDigestSigner<C::Digest, Signature<C>>,
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn try_sign_with_rng<R: TryCryptoRng + ?Sized>(
-        &self,
-        rng: &mut R,
-        msg: &[u8],
-    ) -> Result<Signature<C>> { unreachable!() 
-
-}
-}
-
-impl<C> RandomizedMultipartSigner<Signature<C>> for SigningKey<C>
-where
-    Self: RandomizedDigestSigner<C::Digest, Signature<C>>,
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn try_multipart_sign_with_rng<R: TryCryptoRng + ?Sized>(
-        &self,
-        rng: &mut R,
-        msg: &[&[u8]],
-    ) -> Result<Signature<C>> { unreachable!() 
 
 
 
 
-}
-}
-
-impl<C, D> DigestSigner<D, SignatureWithOid<C>> for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    D: AssociatedOid + Digest + FixedOutput,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn try_sign_digest<F: Fn(&mut D) -> Result<()>>(&self, f: F) -> Result<SignatureWithOid<C>> { unreachable!() 
 
 
-
-}
-}
-
-impl<C> Signer<SignatureWithOid<C>> for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    C::Digest: AssociatedOid,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn try_sign(&self, msg: &[u8]) -> Result<SignatureWithOid<C>> { unreachable!() 
-
-}
-}
-
-impl<C> MultipartSigner<SignatureWithOid<C>> for SigningKey<C>
-where
-    C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-    C::Digest: AssociatedOid,
-    Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
-{
-    fn try_multipart_sign(&self, msg: &[&[u8]]) -> Result<SignatureWithOid<C>> { unreachable!() 
-
-
-
-
-}
-}
 
 #[cfg(feature = "der")]
 impl<C> PrehashSigner<der::Signature<C>> for SigningKey<C>

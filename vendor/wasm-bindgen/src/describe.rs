@@ -200,11 +200,3 @@ impl WasmDescribe for JsError {
 }
 }
 
-impl<T> WasmDescribe for AssertUnwindSafe<T>
-where
-    T: WasmDescribe,
-{
-    fn describe() { unreachable!() 
-
-}
-}

@@ -158,12 +158,6 @@ impl<NonceSize: Unsigned, Rounds, IsX> SyncStreamCipherSeek for ChaChaAny<NonceS
     }
 }
 
-impl<NonceSize, Rounds: Unsigned, IsX> SyncStreamCipher for ChaChaAny<NonceSize, Rounds, IsX> {
-    #[inline]
-    fn try_apply_keystream(&mut self, data: &mut [u8]) -> Result<(), LoopError> { unreachable!() 
-
-}
-}
 
 trait AsBool {
     const BOOL: bool;

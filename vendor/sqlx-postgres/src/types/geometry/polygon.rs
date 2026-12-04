@@ -48,11 +48,6 @@ impl Type<Postgres> for PgPolygon {
     }
 }
 
-impl PgHasArrayType for PgPolygon {
-    fn array_type_info() -> PgTypeInfo { unreachable!() 
-
-}
-}
 
 impl<'r> Decode<'r, Postgres> for PgPolygon {
     fn decode(value: PgValueRef<'r>) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> { unreachable!() 
@@ -63,16 +58,6 @@ impl<'r> Decode<'r, Postgres> for PgPolygon {
 }
 }
 
-impl<'q> Encode<'q, Postgres> for PgPolygon {
-    fn produces(&self) -> Option<PgTypeInfo> { unreachable!() 
-
-}
-
-    fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> { unreachable!() 
-
-
-}
-}
 
 impl FromStr for PgPolygon {
     type Err = Error;

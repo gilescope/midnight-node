@@ -59,38 +59,6 @@ pub struct UpToLimitDisablingStrategy<const DISABLING_LIMIT_FACTOR: usize = 3>;
 impl<const DISABLING_LIMIT_FACTOR: usize> UpToLimitDisablingStrategy<DISABLING_LIMIT_FACTOR> {
 }
 
-impl<T: Config, const DISABLING_LIMIT_FACTOR: usize> DisablingStrategy<T>
-	for UpToLimitDisablingStrategy<DISABLING_LIMIT_FACTOR>
-{
-	fn decision(
-		offender_stash: &T::ValidatorId,
-		_offender_slash_severity: OffenceSeverity,
-		currently_disabled: &Vec<(u32, OffenceSeverity)>,
-	) -> DisablingDecision { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Implementation of [`DisablingStrategy`] which disables validators from the active set up to a
 /// limit (factor_based_disable_limit) and if the limit is reached and the new offender is higher

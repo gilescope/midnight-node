@@ -21,18 +21,6 @@ impl fmt::Display for LionessError {
 }
 
 
-impl Error for LionessError {
-    fn description(&self) -> &str { unreachable!() 
-
-}
-
-    fn cause(&self) -> Option<&Error> { unreachable!() 
-
-
-
-
-}
-}
 
 
 

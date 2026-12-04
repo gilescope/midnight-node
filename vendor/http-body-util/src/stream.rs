@@ -71,20 +71,6 @@ impl<B> BodyStream<B> {
 }
 }
 
-impl<B> Body for BodyStream<B>
-where
-    B: Body,
-{
-    type Data = B::Data;
-    type Error = B::Error;
-
-    fn poll_frame(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> { unreachable!() 
-
-}
-}
 
 impl<B> Stream for BodyStream<B>
 where

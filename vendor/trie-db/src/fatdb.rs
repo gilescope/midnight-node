@@ -131,15 +131,6 @@ where
 }
 }
 
-impl<'db, 'cache, L> TrieIterator<L> for FatDBIterator<'db, 'cache, L>
-where
-	L: TrieLayout,
-{
-	fn seek(&mut self, key: &[u8]) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
-
-
-}
-}
 
 impl<'db, 'cache, L> Iterator for FatDBIterator<'db, 'cache, L>
 where
@@ -160,15 +151,6 @@ where
 }
 }
 
-impl<'db, 'cache, L> TrieIterator<L> for FatDBDoubleEndedIterator<'db, 'cache, L>
-where
-	L: TrieLayout,
-{
-	fn seek(&mut self, key: &[u8]) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
-
-
-}
-}
 
 impl<'db, 'cache, L> Iterator for FatDBDoubleEndedIterator<'db, 'cache, L>
 where
@@ -225,15 +207,6 @@ where
 }
 }
 
-impl<'db, 'cache, L> TrieIterator<L> for FatDBKeyIterator<'db, 'cache, L>
-where
-	L: TrieLayout,
-{
-	fn seek(&mut self, key: &[u8]) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
-
-
-}
-}
 
 impl<'db, 'cache, L> Iterator for FatDBKeyIterator<'db, 'cache, L>
 where

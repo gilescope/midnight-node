@@ -140,11 +140,6 @@ where
 }
 }
 
-impl Hash for ByteBuf {
-    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-}
-}
 
 impl IntoIterator for ByteBuf {
     type Item = u8;

@@ -190,18 +190,6 @@ back_to_enum! {
 
 }
 
-impl<'a> FromReader<'a> for RelocationType {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
 
 /// Indicates the kind of addend that applies to a relocation entry.
 #[derive(Debug, PartialEq, Eq, Hash, Clone, Copy)]
@@ -267,21 +255,3 @@ impl RelocationType {
     }
 }
 
-impl<'a> FromReader<'a> for RelocationEntry {
-    fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}

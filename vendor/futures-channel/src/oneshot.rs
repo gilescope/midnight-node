@@ -319,13 +319,6 @@ pub struct Cancellation<'a, T> {
     inner: &'a mut Sender<T>,
 }
 
-impl<T> Future for Cancellation<'_, T> {
-    type Output = ();
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
-
-}
-}
 
 /// Error returned from a [`Receiver`] when the corresponding [`Sender`] is
 /// dropped.

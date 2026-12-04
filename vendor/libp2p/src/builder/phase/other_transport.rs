@@ -226,13 +226,6 @@ pub trait TryIntoTransport<T>: private::Sealed<Self::Error> {
     fn try_into_transport(self) -> Result<T, Self::Error>;
 }
 
-impl<T: Transport> TryIntoTransport<T> for T {
-    type Error = Infallible;
-
-    fn try_into_transport(self) -> Result<T, Self::Error> { unreachable!() 
-
-}
-}
 
 impl<T: Transport> TryIntoTransport<T> for Result<T, Box<dyn std::error::Error + Send + Sync>> {
     type Error = TransportError;

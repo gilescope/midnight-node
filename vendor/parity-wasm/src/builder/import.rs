@@ -56,12 +56,6 @@ where
 }
 }
 
-impl<F> Invoke<elements::External> for ImportBuilder<F> {
-	type Result = Self;
-	fn invoke(self, val: elements::External) -> Self { unreachable!() 
-
-}
-}
 
 /// Import to external mapping builder
 pub struct ImportExternalBuilder<F = Identity> {
