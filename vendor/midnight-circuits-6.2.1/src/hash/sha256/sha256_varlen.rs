@@ -40,9 +40,6 @@ pub struct VarLenSha256Gadget<F: PrimeField> {
 }
 
 impl<F: PrimeField> VarLenSha256Gadget<F> {
-    fn ng(&self) -> &NativeGadget<F, P2RDecompositionChip<F>, NativeChip<F>> { unreachable!() 
-
-}
 }
 
 impl<F> VarLenSha256Gadget<F>
@@ -54,39 +51,6 @@ where
     // needed. Otherwise, the final block length is in (0, 64]. Due to the
     // allowing of value 64, the returned `AssignedBounded` has bound 2^7.
     // An extra block is needed if final_block_len >= (64 - 8).
-    fn final_block_len<const M: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        len: &AssignedNative<F>, // Total input length in bytes.
-    ) -> Result<(AssignedBounded<F>, AssignedBit<F>), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // TODO Maybe move this somewhere else (VectorGadget? )
     // Inserts `elem` in position `idx` of `array`.
@@ -244,73 +208,6 @@ impl<F: PrimeField> VarLenSha256Gadget<F> {
 
 
 
-    /// In-circuit variable input-length SHA256 computation, the protagonist of
-    /// this chip.
-    pub(super) fn sha256_varlen<const M: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        inputs: &AssignedVector<F, AssignedByte<F>, M, 64>,
-    ) -> Result<[AssignedPlain<F, 32>; 8], Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(any(test, feature = "testing"))]

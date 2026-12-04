@@ -406,57 +406,6 @@ where
 
 
 
-    /// Verifies that an input, taken under the form of a slice of
-    /// `AssignedNative`, matches the regular expression represented by the
-    /// automaton in `self.config.automaton`. Additionally asserts that all
-    /// assigned values of `input` are lower than `regex::ALPHABET_MAX_SIZE` to
-    /// enforce that the slice elements represent valid elements of type
-    /// `RegexLetter`.
-    pub fn parse(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        automaton_index: &LibIndex,
-        input: &[AssignedByte<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

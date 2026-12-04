@@ -26,16 +26,6 @@ pub(crate) fn get_even_and_odd_bits(value: u64) -> (u32, u32) { unreachable!()
 
 }
 
-/// Compacts the even bits of the u64 into the least-significant u32 half.
-fn compact_even(mut x: u64) -> u32 { unreachable!() 
-
-
-
-
-
-
-
-}
 
 /// Asserts x is in correct spreaded form, i.e. its little-endian binary
 /// representation has zeros in odd positions.

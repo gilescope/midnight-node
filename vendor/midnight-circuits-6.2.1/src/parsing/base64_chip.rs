@@ -295,19 +295,6 @@ impl<F: PrimeField> Base64Chip<F> {
 
 
 
-    /// Receives an incomplete chunk and returns it filled with circuit padding
-    /// until it reaches full chunk length: 4.
-    fn pad(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        b64_input: &[AssignedByte<F>],
-    ) -> Result<B64Chunk<F>, Error> { unreachable!() 
-
-
-
-
-
-}
 
     
 

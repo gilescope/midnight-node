@@ -36,119 +36,12 @@ impl<E: Engine> Params for ParamsKZG<E> {
 }
 
 impl<E: Engine + Debug> ParamsKZG<E> {
-    /// Downsize the current parameters to match a smaller `k`.
-    pub fn downsize(&mut self, new_k: u32) { unreachable!() 
 
 
 
 
 
 
-
-
-}
-
-    /// Initializes parameters for the curve, draws toxic secret from given rng.
-    /// MUST NOT be used in production.
-    pub fn unsafe_setup<R: RngCore>(k: u32, rng: R) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Initializes parameters for the curve through existing parameters
-    /// k, g, g_lagrange (optional), g2, s_g2
-    pub fn from_parts(
-        k: u32,
-        g: Vec<E::G1>,
-        g_lagrange: Option<Vec<E::G1>>,
-        g2: E::G2,
-        s_g2: E::G2,
-    ) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the committed lagrange polynomials of these KZG params.
-    pub fn g_lagrange(&self) -> &[E::G1] { unreachable!() 
-
-}
-
-    /// Returns generator on G2
-    pub fn g2(&self) -> E::G2 { unreachable!() 
-
-}
-
-    /// Returns \[τ\]₂, a commitment to τ in G2.
-    pub fn s_g2(&self) -> E::G2 { unreachable!() 
-
-}
-
-    /// Writes parameters to buffer
-    pub fn write_custom<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()>
-    where
-        E::G1: Curve + ProcessedSerdeObject,
-        E::G2: Curve + ProcessedSerdeObject,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Reads params from a buffer.
     pub fn read_custom<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self>
@@ -242,29 +135,8 @@ impl<E: MultiMillerLoop + Debug> ParamsVerifierKZG<E>
 where
     E::G2: Curve + ProcessedSerdeObject,
 {
-    /// Returns \[τ\]₂, a commitment to τ in G2.
-    pub fn s_g2(&self) -> E::G2 { unreachable!() 
-
-}
-
-    /// Writes parameters to buffer
-    pub fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()> { unreachable!() 
 
 
-}
-
-    /// Reads params from a buffer.
-    pub fn read<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<E: MultiMillerLoop + Debug> ParamsKZG<E> {

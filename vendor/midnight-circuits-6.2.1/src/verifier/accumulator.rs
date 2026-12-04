@@ -87,85 +87,16 @@ impl<S: SelfEmulation> From<DualMSM<S::Engine>> for Accumulator<S> {
 }
 
 impl<S: SelfEmulation> Accumulator<S> {
-    /// Checks whether the accumulator, when evaluated with the provided
-    /// fixed-bases, satisfies the invariant w.r.t. the given \[τ\]₂.
-    pub fn check(&self, tau_in_g2: &S::G2Affine, fixed_bases: &BTreeMap<String, S::C>) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// An accumulator a given lhs and rhs terms respectively.
     pub fn new(lhs: Msm<S>, rhs: Msm<S>) -> Self { unreachable!() 
 
 }
 
-    /// The left-hand side of this accumulator.
-    pub fn lhs(&self) -> Msm<S> { unreachable!() 
-
-}
-
-    /// The right-hand side of this accumulator.
-    pub fn rhs(&self) -> Msm<S> { unreachable!() 
-
-}
-
-    /// Evaluates the variable part of the Accumulator collapsing each
-    /// side to a single point (and a scalar of 1), leaving the fixed-base part
-    /// of both sides intact.
-    ///
-    /// This function mutates self.
-    pub fn collapse(&mut self) { unreachable!() 
-
-
-}
-
-    /// Accumulates several accumulators together. The resulting acc will
-    /// satisfy the invariant iff all the accumulators individually do.
-    pub fn accumulate(accs: &[Self]) -> Self { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given a set of fixed bases (a map indexed by the base name),
-    /// removes the given fixed bases from `self.rhs.bases` and their
-    /// corresponding scalar is moved to `self.rhs.fixed_base_scalars` with the
-    /// base name as key.
-    ///
-    /// The resulting Accumulator is equivalent to the original one.
-    /// Note that this function mutates self.
-    ///
-    /// Also, note that the lhs is not affected.
-    ///
-    /// # Warning
-    ///
-    /// If some of the fixed bases are repeated (different name but same point),
-    /// they are removed from `self.rhs.bases` in the order dictated by the map
-    /// `fixed_bases`.
-    ///
-    /// # Panics
-    ///    
-    /// If some base names exist as a key in `self.rhs.fixed_base_scalars`.
-    ///
-    /// If some of the provided fixed bases do not appear in `self.rhs.bases`
-    /// with the exact required multiplicity.
-    pub fn extract_fixed_bases(&mut self, fixed_bases: &BTreeMap<String, S::C>) { unreachable!() 
-
-}
 }
 
 impl<S: SelfEmulation> InnerValue for AssignedAccumulator<S> {
@@ -195,140 +126,15 @@ impl<S: SelfEmulation> Instantiable<S::F> for AssignedAccumulator<S> {
 }
 
 impl<S: SelfEmulation> AssignedAccumulator<S> {
-    /// Converts the off-circuit accumulator into two vectors of scalars. The
-    /// first will be used as a normal instance, whereas the second will be
-    /// plugged-in in as a committed instance.
-    ///
-    /// The committed instance part corresponds to the MSM (fixed and non-fixed)
-    /// scalars of the accumulator RHS.
-    pub fn as_public_input_with_committed_scalars(acc: &Accumulator<S>) -> (Vec<S::F>, Vec<S::F>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<S: SelfEmulation> AssignedAccumulator<S> {
-    /// Witnesses an accumulator of `lhs_len` bases/scalars and a `BTreeMap` of
-    /// fixed_base_scalars indexed by the given `lhs_fixed_base_names`.
-    ///
-    /// Similar arguments determine the size and shape of the accumulator
-    /// right-hand side.
-    #[allow(clippy::too_many_arguments)]
-    pub fn assign(
-        layouter: &mut impl Layouter<S::F>,
-        curve_chip: &S::CurveChip,
-        scalar_chip: &S::ScalarChip,
-        lhs_len: usize,
-        rhs_len: usize,
-        lhs_fixed_base_names: &[String],
-        rhs_fixed_base_names: &[String],
-        acc_val: Value<Accumulator<S>>,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// An `AssignedAccumulator` a given lhs and rhs terms respectively.
     pub fn new(lhs: AssignedMsm<S>, rhs: AssignedMsm<S>) -> Self { unreachable!() 
 
 }
 
-    /// Scales the given acc by the given assigned bit.
-    ///
-    /// This function mutates self.
-    pub fn scale_by_bit(
-        layouter: &mut impl Layouter<S::F>,
-        scalar_chip: &S::ScalarChip,
-        cond: &AssignedBit<S::F>,
-        acc: &mut Self,
-    ) -> Result<(), Error> { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Evaluates the variable part of the AssignedAccumulator collapsing each
-    /// side to a single point (and a scalar of 1), leaving the fixed-base part
-    /// of both sides intact.
-    ///
-    /// Calls to this function will probably be the bottleneck of any recursive
-    /// circuit, but it allows one to condense a carrying computation into a
-    /// single point, enabling powerful predicates such as
-    /// incrementally-verifiable computation (IVC).
-    ///
-    /// Alternatively, one may choose not to collapse an accumulator, fully
-    /// restrict it with public inputs and evaluate it off-circuit.
-    ///
-    /// This function mutates self.
-    pub fn collapse(
-        &mut self,
-        layouter: &mut impl Layouter<S::F>,
-        curve_chip: &S::CurveChip,
-        scalar_chip: &S::ScalarChip,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-}
-
-    /// Accumulates several accumulators together. The resulting acc will
-    /// satisfy the invariant iff all the accumulators individually do.
-    pub fn accumulate(
-        layouter: &mut impl Layouter<S::F>,
-        acc_pi_chip: &impl PublicInputInstructions<S::F, AssignedAccumulator<S>>,
-        scalar_chip: &S::ScalarChip,
-        sponge_chip: &S::SpongeChip,
-        accs: &[Self],
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

@@ -52,11 +52,6 @@ pub struct AssignedVector<F: CircuitField, T: Vectorizable, const M: usize, cons
     pub(crate) len: AssignedNative<F>,
 }
 
-/// Returns the range where the data should be placed in the buffer.
-pub fn get_lims<const M: usize, const A: usize>(len: usize) -> Range<usize> { unreachable!() 
-
-
-}
 
 impl<F: CircuitField, const M: usize, T: Vectorizable, const A: usize> InnerValue
     for AssignedVector<F, T, M, A>

@@ -298,48 +298,9 @@ where
     K: PrimeField,
     P: FieldEmulationParams<F, K>,
 {
-    /// The modulus defining the domain of this emulated field element.
-    pub fn modulus(&self) -> BI { unreachable!() 
-
-}
-
-    /// Tells whether the given emulated field element is well-formed, i.e., the
-    /// limb_bounds match expected range.
-    ///
-    /// AssignedField whose range is more restricted but included in the
-    /// expected one are also considered well-formed.
-    pub fn is_well_formed(&self) -> bool { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// The limb values associated to the given AssignedField.
-    /// Recall that the integer represented by limbs [x0, ..., x_{n-1}] is
-    /// x := 1 + sum_i base^i xi
-    pub fn limb_values(&self) -> Vec<AssignedNative<F>> { unreachable!() 
-
-}
-
-    /// The limb values (in BigInt form) associated to the given AssignedField.
-    pub fn bigint_limbs(&self) -> Value<Vec<BI>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 
@@ -1419,19 +1380,6 @@ where
     P: FieldEmulationParams<F, K>,
     N: NativeInstructions<F>,
 {
-    /// Normalizes the given assigned field element, but only if its bounds
-    /// exceed the limits of the well-formed bounds.
-    pub(crate) fn normalize(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
-
-
-
-
-
-}
 
     
 

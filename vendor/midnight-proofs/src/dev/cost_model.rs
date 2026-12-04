@@ -159,96 +159,6 @@ pub struct CircuitModel {
 }
 
 impl CostOptions {
-    /// Convert [CostOptions] to [CircuitModel]. The proof sizè is computed
-    /// depending on the base and scalar field size of the curve used.
-    fn into_circuit_model<const COMM: usize, const SCALAR: usize>(self) -> CircuitModel { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Given a Plonk circuit, this function returns a [CircuitModel]
@@ -458,9 +368,6 @@ impl<F: FromUniformBytes<64> + Ord> DevAssembly<F> {
 }
 
 impl<F: Field> DevAssembly<F> {
-    fn in_phase<P: Phase>(&self, phase: P) -> bool { unreachable!() 
-
-}
 }
 
 impl<F: Field> Assignment<F> for DevAssembly<F> {
@@ -629,16 +536,6 @@ impl<F: Field> Assignment<F> for DevAssembly<F> {
 }
 }
 
-/// This function makes a dummy pass on the synthesize function associated to
-/// the given circuit. This could be useful for checking that the circuit is
-/// well-formed.
-pub fn dummy_synthesize_run<F, C>(circuit: &C) -> Result<(), Error>
-where
-    F: Ord + Field + FromUniformBytes<64>,
-    C: Circuit<F>,
-{ unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

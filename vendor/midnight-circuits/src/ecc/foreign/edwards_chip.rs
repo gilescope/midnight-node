@@ -197,19 +197,7 @@ where
 
 }
 
-    /// Returns the constant value of `point` if it was created via
-    /// `assign_fixed`, or `None` otherwise.
-    pub fn as_known_constant(
-        &self,
-        point: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Option<C::CryptographicGroup> { unreachable!() 
 
-}
-
-    /// A chip with instructions for the scalar field of this ECC chip.
-    pub fn scalar_field_chip(&self) -> &S { unreachable!() 
-
-}
 }
 
 impl<F, B, S, N> ForeignEdwardsEccChip<F, Curve25519, B, S, N>
@@ -220,81 +208,7 @@ where
     S::Scalar: InnerValue<Element = <Curve25519 as CircuitCurve>::ScalarField>,
     N: NativeInstructions<F>,
 {
-    /// In-circuit compression of a given subgroup point into canonical
-    /// little-endian bytes.
-    ///
-    /// Let p = 2^255 -19 be the base field modulus.
-    ///
-    /// A curve point (x,y), with coordinates in the range 0 <= x,y < p, is
-    /// encoded as follows. First, encode the y-coordinate as a little-endian
-    /// array of 32 bytes. The most significant bit of the final byte (i.e., the
-    /// most significant byte) is always zero. To form the encoding of the
-    /// point, copy the least significant bit of the x-coordinate to the
-    /// most significant bit of the final byte of the y-coordinate.
-    ///
-    /// # Returns
-    /// An array [`AssignedByte<F>`; 32] constrained to represent a canonical
-    /// encoding.
-    pub fn to_canonical_compressed_bytes(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        point: &AssignedForeignEdwardsPoint<F, Curve25519, B>,
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// In-circuit decompression of little-endian canonical compressed bytes.
-    ///
-    /// Decoding a point, given as an array of 32 bytes, works as follows: The
-    /// caller of this function provides the claimed decoded point as a
-    /// witness. The function loads this point into the circuit,
-    /// calls [Self::to_canonical_compressed_bytes] and checks if the
-    /// resulting byte encoding matches the provided byte encoding.
-    ///
-    /// # Returns
-    /// An [AssignedForeignEdwardsPoint] constrained to lie in the subgroup.
-    ///
-    /// # Unsatisfiable Circuit
-    /// If the given array of [AssignedByte] is a non-canonical encoding of the
-    /// point provided by [`Value<Curve25519Subgroup>`].
-    pub fn from_canonical_compressed_bytes(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        compressed_bytes: &[AssignedByte<F>; 32],
-        value: Value<Curve25519Subgroup>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, Curve25519, B>, Error> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// Type for foreign Edwards EC points.
@@ -440,106 +354,8 @@ where
     S::Scalar: InnerValue<Element = C::ScalarField>,
     N: NativeInstructions<F>,
 {
-    /// Converts a subgroup point to [AssignedForeignEdwardsPoint].
-    /// The point is _not_ asserted (with constraints) to be on the curve.
-    fn assign_point_unchecked(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        value: Value<C::CryptographicGroup>,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-    /// Asserts the curve equation `a*x^2 + y^2 = 1 + d*x^2*y^2` of an emulated
-    /// twisted Edwards curve, given the x and y coordinates in form of
-    /// [AssignedField].
-    fn assert_on_curve(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedField<F, C::Base, B>,
-        y: &AssignedField<F, C::Base, B>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Adds an assigned point `p` to a constant point `q_val`. Cheaper than
-    /// general `add` because the constant coordinates turn emulated `mul`
-    /// calls into `mul_by_constant` calls.
-    fn add_constant(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        p: &AssignedForeignEdwardsPoint<F, C, B>,
-        q_val: C::CryptographicGroup,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F, C, B, S, N> AssignmentInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
@@ -1148,27 +964,6 @@ where
     S::Scalar: InnerValue<Element = C::ScalarField>,
     N: NativeInstructions<F>,
 {
-    /// Builds table `[0*base, 1*base, ..., (2^WS-1)*base]`.
-    /// Uses doubling for even indices (`table[2k] = double(table[k])`) and
-    /// addition for odd indices (`table[2k+1] = add(table[2k], base)`),
-    /// which is cheaper than a linear chain of additions.
-    fn precompute<const WS: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        base: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<PrecomputedTable<F, C, B, WS>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Delegates to [`fill_dynamic_lookup_row`] with this chip's columns.
     #[allow(clippy::type_complexity)]
@@ -1195,113 +990,8 @@ where
 
 }
 
-    /// Loads a precomputed point table into the dynamic lookup.  Entry `i` is
-    /// paired with index `i` and the given `table_tag`.
-    fn load_multi_select_table(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        point_table: &[AssignedForeignEdwardsPoint<F, C, B>],
-        table_tag: F,
-    ) -> Result<(), Error> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Returns `point_table[selector]` using the dynamic lookup.
-    ///
-    /// The table must have been loaded via [`Self::load_multi_select_table`]
-    /// with the same `table_tag`.
-    fn multi_select(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        selector: &AssignedNative<F>,
-        point_table: &[AssignedForeignEdwardsPoint<F, C, B>],
-        table_tag: F,
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Windowed interleaved MSM over pre-chunked scalars. Each scalar is a
-    /// sequence of WS-bit window values (native field elements). Shares the
-    /// doubling chain across all bases. Horner evaluation. Scalars may have
-    /// different numbers of windows; short scalars are skipped in high windows.
-    /// Point selection uses a dynamic-lookup table.
-    fn windowed_msm<const WS: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        scalars: &[Vec<AssignedNative<F>>],
-        bases: &[AssignedForeignEdwardsPoint<F, C, B>],
-    ) -> Result<AssignedForeignEdwardsPoint<F, C, B>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[derive(Clone, Debug)]

@@ -122,66 +122,7 @@ impl<S: SelfEmulation> Committed<S> {
 // "expressions" is implemented in `expressions/permutation.rs`
 
 impl<S: SelfEmulation> Evaluated<S> {
-    pub(crate) fn queries(
-        &self,
-        one: &AssignedBoundedScalar<S::F>, // 1
-        x: &AssignedNative<S::F>,          // evaluation point x
-        x_next: &AssignedNative<S::F>,     // x * \omega
-        x_last: &AssignedNative<S::F>,     // x * \omega^(-blinding_factors + 1)
-    ) -> Vec<VerifierQuery<S>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<S: SelfEmulation> CommonEvaluated<S> {
-    /// This function differs from the halo2 one because we deal with fixed
-    /// commitments off-circuit. Thus, we do not require the actual permutation
-    /// common commitments, but their names.
-    pub(crate) fn queries(
-        &self,
-        commitment_names: &[String],
-        one: &AssignedBoundedScalar<S::F>, // 1
-        x: &AssignedNative<S::F>,          // evaluation point x
-    ) -> Vec<VerifierQuery<S>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }

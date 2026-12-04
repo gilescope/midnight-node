@@ -24,30 +24,6 @@ use crate::{
     utils::{arithmetic::parallelize, rational::Rational},
 };
 
-pub(crate) fn create_domain<F, ConcreteCircuit>(
-    k: u32,
-    #[cfg(feature = "circuit-params")] params: ConcreteCircuit::Params,
-) -> (
-    EvaluationDomain<F>,
-    ConstraintSystem<F>,
-    ConcreteCircuit::Config,
-)
-where
-    F: WithSmallOrderMulGroup<3>,
-    ConcreteCircuit: Circuit<F>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Assembly to be used in circuit synthesis.
 #[derive(Debug)]
@@ -227,68 +203,6 @@ where
 
 }
 
-/// Generate a `VerifyingKey` from an instance of `Circuit`.
-pub fn keygen_vk_with_k<F, CS, ConcreteCircuit>(
-    params: &CS::Parameters,
-    circuit: &ConcreteCircuit,
-    k: u32,
-) -> Result<VerifyingKey<F, CS>, Error>
-where
-    F: WithSmallOrderMulGroup<3> + FromUniformBytes<64> + Ord,
-    CS: PolynomialCommitmentScheme<F>,
-    ConcreteCircuit: Circuit<F>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Generate a `ProvingKey` from a `VerifyingKey` and an instance of `Circuit`.
 pub fn keygen_pk<F, CS, ConcreteCircuit>(
@@ -356,47 +270,3 @@ where
 
 }
 
-pub(crate) fn compute_lagrange_polys<F, CS>(
-    vk: &VerifyingKey<F, CS>,
-    cs: &ConstraintSystem<F>,
-) -> [Polynomial<F, ExtendedLagrangeCoeff>; 3]
-where
-    F: WithSmallOrderMulGroup<3>,
-    CS: PolynomialCommitmentScheme<F>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

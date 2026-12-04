@@ -69,17 +69,4 @@ impl<S: SelfEmulation> Committed<S> {
 // "expressions" is implemented in `expressions/trash.rs`
 
 impl<S: SelfEmulation> Evaluated<S> {
-    pub(crate) fn queries(
-        &self,
-        one: &AssignedBoundedScalar<S::F>, // 1
-        x: &AssignedNative<S::F>,          // evaluation point x
-    ) -> Vec<VerifierQuery<S>> { unreachable!() 
-
-
-
-
-
-
-
-}
 }

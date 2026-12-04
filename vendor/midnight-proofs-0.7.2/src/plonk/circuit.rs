@@ -53,30 +53,10 @@ impl<C: ColumnType> Column<C> {
         &self.column_type
     }
 
-    /// Return expression from column at a relative position
-    pub fn query_cell<F: Field>(&self, at: Rotation) -> Expression<F> { unreachable!() 
 
-}
 
-    /// Return expression from column at the current row
-    pub fn cur<F: Field>(&self) -> Expression<F> { unreachable!() 
 
-}
 
-    /// Return expression from column at the next row
-    pub fn next<F: Field>(&self) -> Expression<F> { unreachable!() 
-
-}
-
-    /// Return expression from column at the previous row
-    pub fn prev<F: Field>(&self) -> Expression<F> { unreachable!() 
-
-}
-
-    /// Return expression from column at the specified rotation
-    pub fn rot<F: Field>(&self, rotation: i32) -> Expression<F> { unreachable!() 
-
-}
 }
 
 impl<C: ColumnType> Ord for Column<C> {
@@ -177,10 +157,6 @@ impl Advice {
 
 }
 
-    /// Phase of this column
-    pub fn phase(&self) -> u8 { unreachable!() 
-
-}
 }
 
 impl std::fmt::Debug for Advice {
@@ -214,15 +190,7 @@ pub enum Any {
 }
 
 impl Any {
-    /// Returns Advice variant in `FirstPhase`
-    pub fn advice() -> Any { unreachable!() 
 
-}
-
-    /// Returns Advice variant in given `Phase`
-    pub fn advice_in<P: Phase>(phase: P) -> Any { unreachable!() 
-
-}
 }
 
 impl std::fmt::Debug for Any {
@@ -464,10 +432,6 @@ impl TryFrom<Column<Any>> for Column<Instance> {
 pub struct Selector(pub(crate) usize, bool);
 
 impl Selector {
-    /// Enable this selector at the given offset within the given region.
-    pub fn enable<F: Field>(&self, region: &mut Region<F>, offset: usize) -> Result<(), Error> { unreachable!() 
-
-}
 
     /// Is this selector "simple"? Simple selectors can only be multiplied
     /// by expressions that contain no other simple selectors.
@@ -475,15 +439,7 @@ impl Selector {
         self.1
     }
 
-    /// Returns index of this selector
-    pub fn index(&self) -> usize { unreachable!() 
 
-}
-
-    /// Return expression from selector
-    pub fn expr<F: Field>(&self) -> Expression<F> { unreachable!() 
-
-}
 }
 
 /// Query of fixed column at a certain relative location
@@ -498,19 +454,7 @@ pub struct FixedQuery {
 }
 
 impl FixedQuery {
-    /// Return the query index
-    pub fn index(&self) -> Option<usize> { unreachable!() 
 
-}
-    /// Column index
-    pub fn column_index(&self) -> usize { unreachable!() 
-
-}
-
-    /// Rotation of this query
-    pub fn rotation(&self) -> Rotation { unreachable!() 
-
-}
 }
 
 /// Query of advice column at a certain relative location
@@ -527,20 +471,8 @@ pub struct AdviceQuery {
 }
 
 impl AdviceQuery {
-    /// Column index
-    pub fn column_index(&self) -> usize { unreachable!() 
 
-}
 
-    /// Rotation of this query
-    pub fn rotation(&self) -> Rotation { unreachable!() 
-
-}
-
-    /// Phase of this advice column
-    pub fn phase(&self) -> u8 { unreachable!() 
-
-}
 }
 
 /// Query of instance column at a certain relative location
@@ -555,15 +487,7 @@ pub struct InstanceQuery {
 }
 
 impl InstanceQuery {
-    /// Column index
-    pub fn column_index(&self) -> usize { unreachable!() 
 
-}
-
-    /// Rotation of this query
-    pub fn rotation(&self) -> Rotation { unreachable!() 
-
-}
 }
 
 /// A fixed column of a lookup table.
@@ -610,15 +534,7 @@ impl Challenge {
         self.index
     }
 
-    /// Phase of this challenge.
-    pub fn phase(&self) -> u8 { unreachable!() 
 
-}
-
-    /// Return Expression
-    pub fn expr<F: Field>(&self) -> Expression<F> { unreachable!() 
-
-}
 }
 
 /// This trait allows a [`Circuit`] to direct some backend to assign a witness
@@ -1011,196 +927,8 @@ impl<F: Field> Expression<F> {
         }
     }
 
-    /// Evaluate the polynomial lazily using the provided closures to perform
-    /// the operations.
-    #[allow(clippy::too_many_arguments)]
-    pub fn evaluate_lazy<T: PartialEq>(
-        &self,
-        constant: &impl Fn(F) -> T,
-        selector_column: &impl Fn(Selector) -> T,
-        fixed_column: &impl Fn(FixedQuery) -> T,
-        advice_column: &impl Fn(AdviceQuery) -> T,
-        instance_column: &impl Fn(InstanceQuery) -> T,
-        challenge: &impl Fn(Challenge) -> T,
-        negated: &impl Fn(T) -> T,
-        sum: &impl Fn(T, T) -> T,
-        product: &impl Fn(T, T) -> T,
-        scaled: &impl Fn(T, F) -> T,
-        zero: &T,
-    ) -> T { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn write_identifier<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Identifier for this expression. Expressions with identical identifiers
-    /// do the same calculation (but the expressions don't need to be exactly
-    /// equal in how they are composed e.g. `1 + 2` and `2 + 1` can have the
-    /// same identifier).
-    pub fn identifier(&self) -> String { unreachable!() 
-
-
-
-}
 
     /// Compute the degree of this polynomial
     pub fn degree(&self) -> usize {
@@ -1218,21 +946,6 @@ impl<F: Field> Expression<F> {
         }
     }
 
-    /// Approximate the computational complexity of this expression.
-    pub fn complexity(&self) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Square this expression.
     pub fn square(self) -> Self {
@@ -1627,28 +1340,14 @@ pub struct Gate<F: Field> {
 }
 
 impl<F: Field> Gate<F> {
-    /// Returns the gate name.
-    pub fn name(&self) -> &str { unreachable!() 
 
-}
-
-    /// Returns the name of the constraint at index `constraint_index`.
-    pub fn constraint_name(&self, constraint_index: usize) -> &str { unreachable!() 
-
-}
 
     /// Returns constraints of this gate
     pub fn polynomials(&self) -> &[Expression<F>] {
         &self.polys
     }
 
-    pub(crate) fn queried_selectors(&self) -> &[Selector] { unreachable!() 
 
-}
-
-    pub(crate) fn queried_cells(&self) -> &[VirtualCell] { unreachable!() 
-
-}
 }
 
 /// This is a description of the circuit environment, such as the gate, column
@@ -2015,12 +1714,6 @@ impl<F: Field> ConstraintSystem<F> {
         }
     }
 
-    /// Sets the minimum degree required by the circuit, which can be set to a
-    /// larger amount than actually needed. This can be used, for example, to
-    /// force the permutation argument to involve more columns in the same set.
-    pub fn set_minimum_degree(&mut self, degree: usize) { unreachable!() 
-
-}
 
     /// Creates a new gate.
     ///
@@ -2169,35 +1862,7 @@ impl<F: Field> ConstraintSystem<F> {
         }
     }
 
-    /// Annotate a Lookup column.
-    pub fn annotate_lookup_column<A, AR>(&mut self, column: TableColumn, annotation: A)
-    where
-        A: Fn() -> AR,
-        AR: Into<String>,
-    { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Annotate an Instance column.
-    pub fn annotate_lookup_any_column<A, AR, T>(&mut self, column: T, annotation: A)
-    where
-        A: Fn() -> AR,
-        AR: Into<String>,
-        T: Into<Column<Any>>,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Allocate a new fixed column
     pub fn fixed_column(&mut self) -> Column<Fixed> {
@@ -2209,40 +1874,12 @@ impl<F: Field> ConstraintSystem<F> {
         tmp
     }
 
-    /// Allocate a new unblinded advice column at `FirstPhase`
-    pub fn unblinded_advice_column(&mut self) -> Column<Advice> { unreachable!() 
-
-}
 
     /// Allocate a new advice column at `FirstPhase`
     pub fn advice_column(&mut self) -> Column<Advice> {
         self.advice_column_in(FirstPhase)
     }
 
-    /// Allocate a new unblinded advice column in given phase. This allows for
-    /// the generation of deterministic commitments to advice columns
-    /// which can be used to split large circuits into smaller ones, whose
-    /// proofs can then be "joined" together by their common witness
-    /// commitments.
-    pub fn unblinded_advice_column_in<P: Phase>(&mut self, phase: P) -> Column<Advice> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Allocate a new advice column in given phase
     ///
@@ -2278,26 +1915,6 @@ impl<F: Field> ConstraintSystem<F> {
         tmp
     }
 
-    /// Requests a challenge that is usable after the given phase.
-    ///
-    /// # Panics
-    ///
-    /// If the given phase does not have advice column allocated.
-    pub fn challenge_usable_after<P: Phase>(&mut self, phase: P) -> Challenge { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Helper funciotn to assert phase exists, to make sure phase-aware
     /// resources are allocated in order, and to avoid any phase to be
@@ -2376,9 +1993,6 @@ impl<F: Field> ConstraintSystem<F> {
         factors
     }
 
-    /// Returns the minimum necessary rows that need to exist in order to
-    /// account for e.g. blinding factors.
-    pub fn minimum_rows(&self) -> usize { unreachable!() 
 
 
 
@@ -2386,87 +2000,15 @@ impl<F: Field> ConstraintSystem<F> {
 
 
 
-}
 
-    /// Returns number of fixed columns
-    pub fn num_fixed_columns(&self) -> usize { unreachable!() 
 
-}
 
-    /// Returns number of advice columns
-    pub fn num_advice_columns(&self) -> usize { unreachable!() 
 
-}
 
-    /// Returns number of instance columns
-    pub fn num_instance_columns(&self) -> usize { unreachable!() 
 
-}
 
-    /// Returns number of selectors
-    pub fn num_selectors(&self) -> usize { unreachable!() 
 
-}
 
-    /// Returns number of challenges
-    pub fn num_challenges(&self) -> usize { unreachable!() 
-
-}
-
-    /// Returns phase of advice columns
-    pub fn advice_column_phase(&self) -> Vec<u8> { unreachable!() 
-
-}
-
-    /// Returns phase of challenges
-    pub fn challenge_phase(&self) -> Vec<u8> { unreachable!() 
-
-}
-
-    /// Returns gates
-    pub fn gates(&self) -> &Vec<Gate<F>> { unreachable!() 
-
-}
-
-    /// Returns general column annotations
-    pub fn general_column_annotations(&self) -> &HashMap<metadata::Column, String> { unreachable!() 
-
-}
-
-    /// Returns advice queries
-    pub fn advice_queries(&self) -> &Vec<(Column<Advice>, Rotation)> { unreachable!() 
-
-}
-
-    /// Returns instance queries
-    pub fn instance_queries(&self) -> &Vec<(Column<Instance>, Rotation)> { unreachable!() 
-
-}
-
-    /// Returns fixed queries
-    pub fn fixed_queries(&self) -> &Vec<(Column<Fixed>, Rotation)> { unreachable!() 
-
-}
-
-    /// Returns permutation argument
-    pub fn permutation(&self) -> &permutation::Argument { unreachable!() 
-
-}
-
-    /// Returns lookup arguments
-    pub fn lookups(&self) -> &Vec<lookup::Argument<F>> { unreachable!() 
-
-}
-
-    /// Returns trash arguments
-    pub fn trashcans(&self) -> &Vec<trash::Argument<F>> { unreachable!() 
-
-}
-
-    /// Returns constants
-    pub fn constants(&self) -> &Vec<Column<Fixed>> { unreachable!() 
-
-}
 }
 
 /// Exposes the "virtual cells" that can be queried while creating a custom gate
@@ -2514,30 +2056,8 @@ impl<'a, F: Field> VirtualCells<'a, F> {
         })
     }
 
-    /// Query an instance column at a relative position
-    pub fn query_instance(&mut self, column: Column<Instance>, at: Rotation) -> Expression<F> { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Query an Any column at a relative position
-    pub fn query_any<C: Into<Column<Any>>>(&mut self, column: C, at: Rotation) -> Expression<F> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Query a challenge
-    pub fn query_challenge(&mut self, challenge: Challenge) -> Expression<F> { unreachable!() 
-
-}
 
     fn apply_selector_to_constraints(&mut self, c: Constraints<F>) -> Vec<Constraint<F>> {
         match c.selector {

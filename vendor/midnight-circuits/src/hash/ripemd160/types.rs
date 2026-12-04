@@ -12,14 +12,6 @@ use crate::{
 pub(super) struct AssignedWord<F: CircuitField>(pub AssignedNative<F>);
 
 impl<F: CircuitField> AssignedWord<F> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        value: u32,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-}
 }
 /// An assigned value in spreaded form, it is guaranteed to be the spreaded form
 /// of a value in the range [0, 2^L).
@@ -60,18 +52,4 @@ impl<F: CircuitField> TryFrom<Vec<AssignedWord<F>>> for State<F> {
 }
 
 impl<F: CircuitField> State<F> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        constants: [u32; 5],
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }

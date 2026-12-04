@@ -33,20 +33,12 @@ impl<F: Field> Argument<F> {
         max(2, degrees.max().unwrap_or(0)) // 2 comes from (1 - q) * trash
     }
 
-    /// The name of this argument.
-    pub fn name(&self) -> &str { unreachable!() 
-
-}
 
     /// The selector of this trash argument.
     pub fn selector(&self) -> &Expression<F> {
         &self.selector
     }
 
-    /// The constraints of this trash argument.
-    pub fn constraint_expressions(&self) -> &Vec<Expression<F>> { unreachable!() 
-
-}
 }
 
 #[derive(Debug)]

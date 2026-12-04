@@ -217,19 +217,6 @@ where
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
 {
-    /// Create an assigned value with well-formed bounds given its limbs.
-    /// This function does not guarantee that the limbs actually meet the
-    /// claimed bounds, it is the responsibility of the caller to make sure
-    /// that was asserted elsewhere.
-    /// DO NOT use this function unless you know what you are doing.
-    pub(crate) fn from_limbs_unsafe(limb_values: Vec<AssignedNative<F>>) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 #[cfg(any(test, feature = "testing"))]
@@ -320,82 +307,13 @@ where
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
 {
-    /// The modulus defining the domain of this emulated field element.
-    pub fn modulus(&self) -> BI { unreachable!() 
-
-}
-
-    /// Tells whether the given emulated field element is well-formed, i.e., the
-    /// limb_bounds match expected range.
-    ///
-    /// AssignedField whose range is more restricted but included in the
-    /// expected one are also considered well-formed.
-    pub fn is_well_formed(&self) -> bool { unreachable!() 
-
-
-
 
 
 
 }
 
-    /// The limb values associated to the given AssignedField.
-    /// Recall that the integer represented by limbs [x0, ..., x_{n-1}] is
-    /// x := 1 + sum_i base^i xi
-    pub fn limb_values(&self) -> Vec<AssignedNative<F>> { unreachable!() 
-
-}
-
-    /// The limb values (in BigInt form) associated to the given AssignedField.
-    pub fn bigint_limbs(&self) -> Value<Vec<BI>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-/// A vector of `NB_LIMBS` bounds of the form [0, base), except for possibly the
-/// most significant limb, which may be of the form [0, 2^k) with 2^k <= base.
-/// This is so that there exist emulated field elements with a unique
-/// representation (even if some of them have two representations).
-fn well_formed_bounds<F, K, P>() -> Vec<(BI, BI)>
-where
-    F: CircuitField,
-    K: CircuitField,
-    P: FieldEmulationParams<F, K>,
-{ unreachable!() 
-
-
-
-
-}
 
 // The limbs of emulated zero.
-fn limbs_of_zero<F, K, P>() -> Vec<BI>
-where
-    F: CircuitField,
-    K: CircuitField,
-    P: FieldEmulationParams<F, K>,
-{ unreachable!() 
-
-
-
-
-
-}
 
 impl<F, K, P, N> Chip<F> for FieldChip<F, K, P, N>
 where
@@ -1420,69 +1338,6 @@ where
     // model the division (z = x / y).
     // WARNING: When used for division, we must independently assert that y != 0
     // (note that when y = 0, any value for z would satisfy the relation if x = 0).
-    fn assign_mul(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedField<F, K, P>,
-        y: &AssignedField<F, K, P>,
-        division: bool,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F, K, P, N> FieldChip<F, K, P, N>
@@ -1492,172 +1347,10 @@ where
     P: FieldEmulationParams<F, K>,
     N: NativeInstructions<F>,
 {
-    /// Computes `sum(positives) - sum(negatives) + constant` in the emulated
-    /// field. Each result limb is produced in a single native
-    /// `linear_combination` call, avoiding the per-term overhead of the
-    /// generic `linear_combination` path.
-    pub fn sum(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        positives: &[AssignedField<F, K, P>],
-        negatives: &[AssignedField<F, K, P>],
-        constant: K,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Normalizes the given assigned field element, but only if its bounds
-    /// exceed the limits of the well-formed bounds.
-    pub(crate) fn normalize(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Normalizes the given assigned field element, but only if its bounds
-    /// are approaching the limits of the well-formed bounds.
-    pub(crate) fn normalize_if_approaching_limit(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Converts the given assigned field element into an equivalent one
-    /// represented in canonical form, through the normalization procedure.
-    fn make_canonical(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// This function should only be called once the limb has been asserted to
-    /// be in the range [0, base).
-    fn assigned_field_from_limb(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        limb: &AssignedNative<F>,
-    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 // Inherit Bit Assignment Instructions from NativeGadget.

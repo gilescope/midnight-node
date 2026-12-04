@@ -277,74 +277,12 @@ impl<F: Field> MulAssign<&Rational<F>> for Rational<F> {
 }
 
 impl<F: Field> Rational<F> {
-    /// Returns the numerator.
-    pub fn numerator(&self) -> F { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns the denominator, if non-trivial.
-    pub fn denominator(&self) -> Option<F> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns true iff this element is zero.
-    pub fn is_zero_vartime(&self) -> bool { unreachable!() 
 
 
 
 
 
 
-
-
-}
-
-    /// Doubles this element.
-    #[must_use]
-    pub fn double(&self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Squares this element.
-    #[must_use]
-    pub fn square(&self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Cubes this element.
-    #[must_use]
-    pub fn cube(&self) -> Self { unreachable!() 
-
-}
-
-    /// Inverts this assigned value (taking the inverse of zero to be zero).
-    pub fn invert(&self) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Evaluates this assigned value directly, performing an unbatched
     /// inversion if necessary.

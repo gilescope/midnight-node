@@ -317,16 +317,6 @@ impl<F> ScannerChip<F>
 where
     F: CircuitField,
 {
-    /// Gets the regex associated to a `StdLibParser`, as stored in the static
-    /// library of `self`.
-    pub fn specs_regex(&self, parser: &StdLibParser) -> &Regex { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<F> Chip<F> for ScannerChip<F>

@@ -93,14 +93,6 @@ where
 
 }
 
-    /// Updates the (strict) upper-bound of the given assigned cell to the
-    /// minimum between its current bound and the given `bound`.
-    fn update_bound(&self, x: &AssignedNative<F>, bound: BigUint) { unreachable!() 
-
-
-
-
-}
 }
 
 impl<F: PrimeField> Instantiable<F> for AssignedByte<F> {
@@ -186,15 +178,7 @@ impl<F: PrimeField> BoundedElement<F> {
 
 }
 
-    /// gets the field value of a BoundedElement
-    pub fn field_value(&self) -> F { unreachable!() 
 
-}
-
-    /// gets the bound of a BoundedElement
-    pub fn bound(&self) -> u32 { unreachable!() 
-
-}
 }
 
 /// This type is designed to enforce type safety on assigned "small" values.
@@ -208,26 +192,7 @@ pub struct AssignedBounded<F: PrimeField> {
 }
 
 impl<F: PrimeField> AssignedBounded<F> {
-    /// CAUTION: use only if you know what you are doing!
-    ///
-    /// This function converts an `AssignedNative` to an `AssignedBounded`
-    /// *without* adding any constraint to guarantee the number respects the
-    /// bound.
-    ///
-    /// *It should be used only when the input x is already rangechecked
-    pub(crate) fn to_assigned_bounded_unsafe(x: &AssignedNative<F>, bound: u32) -> Self { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// gets the bound of an AssignedBounded
-    pub fn bound(&self) -> u32 { unreachable!() 
-
-}
 }
 
 impl<F: PrimeField> InnerValue for AssignedBounded<F> {

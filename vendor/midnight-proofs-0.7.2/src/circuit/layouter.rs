@@ -190,20 +190,8 @@ impl RegionShape {
 
 }
 
-    /// Get the `region_index` of a `RegionShape`.
-    pub fn region_index(&self) -> RegionIndex { unreachable!() 
 
-}
 
-    /// Get a reference to the set of `columns` used in a `RegionShape`.
-    pub fn columns(&self) -> &HashSet<RegionColumn> { unreachable!() 
-
-}
-
-    /// Get the `row_count` of a `RegionShape`.
-    pub fn row_count(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<F: Field> RegionLayouter<F> for RegionShape {

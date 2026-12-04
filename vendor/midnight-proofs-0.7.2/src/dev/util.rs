@@ -132,31 +132,3 @@ fn cell_value<'a, F: Field, Q: Into<AnyQuery> + Copy>(
     }
 }
 
-pub(super) fn cell_values<'a, F: Field>(
-    gate: &Gate<F>,
-    poly: &Expression<F>,
-    load_fixed: impl Fn(FixedQuery) -> Value<F> + 'a,
-    load_advice: impl Fn(AdviceQuery) -> Value<F> + 'a,
-    load_instance: impl Fn(InstanceQuery) -> Value<F> + 'a,
-) -> Vec<(metadata::VirtualCell, String)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

@@ -78,58 +78,7 @@ where
     pub fn n(&self) -> u64 {
         self.domain.n
     }
-    /// Writes a verifying key to a buffer.
-    ///
-    /// Writes a curve element according to `format`:
-    /// - `Processed`: Writes a compressed curve element with coordinates in
-    ///   standard form. Writes a field element in standard form, with
-    ///   endianness specified by the `PrimeField` implementation.
-    /// - Otherwise: Writes an uncompressed curve element with coordinates in
-    ///   Montgomery form Writes a field element into raw bytes in its internal
-    ///   Montgomery representation, WITHOUT performing the expensive Montgomery
-    ///   reduction.
-    pub fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Reads a verification key from a buffer for the associated [Circuit].
-    ///
-    /// Reads a curve element from the buffer and parses it according to the
-    /// `format`:
-    /// - `Processed`: Reads a compressed curve element and decompresses it.
-    ///   Reads a field element in standard form, with endianness specified by
-    ///   the `PrimeField` implementation, and checks that the element is less
-    ///   than the modulus.
-    /// - `RawBytes`: Reads an uncompressed curve element with coordinates in
-    ///   Montgomery form. Checks that field elements are less than modulus, and
-    ///   then checks that the point is on the curve.
-    /// - `RawBytesUnchecked`: Reads an uncompressed curve element with
-    ///   coordinates in Montgomery form; does not perform any checks.
-    pub fn read<R: io::Read, ConcreteCircuit: Circuit<F>>(
-        reader: &mut R,
-        format: SerdeFormat,
-        #[cfg(feature = "circuit-params")] params: ConcreteCircuit::Params,
-    ) -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Reads a verification key from a buffer, using the provided
     /// [ConstraintSystem].
@@ -188,34 +137,10 @@ where
         Ok(Self::from_parts(domain, fixed_commitments, permutation, cs))
     }
 
-    /// Writes a verifying key to a vector of bytes using [`Self::write`].
-    pub fn to_bytes(&self, format: SerdeFormat) -> Vec<u8> { unreachable!() 
 
-
-
-}
-
-    /// Reads a verification key from a slice of bytes using [`Self::read`].
-    pub fn from_bytes<ConcreteCircuit: Circuit<F>>(
-        mut bytes: &[u8],
-        format: SerdeFormat,
-        #[cfg(feature = "circuit-params")] params: ConcreteCircuit::Params,
-    ) -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>> VerifyingKey<F, CS> {
-    /// Return the bytes_length of a VerifyingKey
-    pub fn bytes_length(&self, format: SerdeFormat) -> usize { unreachable!() 
-
-
-}
 
     fn from_parts(
         domain: EvaluationDomain<F>,
@@ -286,36 +211,14 @@ impl<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>> VerifyingK
         Ok(())
     }
 
-    /// Obtains a pinned representation of this verification key that contains
-    /// the minimal information necessary to reconstruct the verification key.
-    pub fn pinned(&self) -> PinnedVerificationKey<'_, F, CS> { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Returns commitments of fixed polynomials
-    pub fn fixed_commitments(&self) -> &Vec<CS::Commitment> { unreachable!() 
-
-}
-
-    /// Returns `VerifyingKey` of permutation
-    pub fn permutation(&self) -> &permutation::VerifyingKey<F, CS> { unreachable!() 
-
-}
 
     /// Returns `ConstraintSystem`
     pub fn cs(&self) -> &ConstraintSystem<F> {
         &self.cs
     }
 
-    /// Returns representative of this `VerifyingKey` in transcripts
-    pub fn transcript_repr(&self) -> F { unreachable!() 
-
-}
 }
 
 /// Minimal representation of a verification key that can be used to identify
@@ -347,114 +250,16 @@ impl<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>> ProvingKey
 where
     F: FromUniformBytes<64>,
 {
-    /// Get the underlying [`VerifyingKey`].
-    pub fn get_vk(&self) -> &VerifyingKey<F, CS> { unreachable!() 
 
-}
-
-    /// Gets the total number of bytes in the serialization of `self`
-    pub fn bytes_length(&self, format: SerdeFormat) -> usize { unreachable!() 
-
-
-
-
-}
 }
 
 impl<F: WithSmallOrderMulGroup<3>, CS: PolynomialCommitmentScheme<F>> ProvingKey<F, CS>
 where
     F: PrimeField + FromUniformBytes<64> + SerdeObject,
 {
-    /// Writes a proving key to a buffer.
-    ///
-    /// Writes a curve element according to `format`:
-    /// - `Processed`: Writes a compressed curve element with coordinates in
-    ///   standard form. Writes a field element in standard form, with
-    ///   endianness specified by the `PrimeField` implementation.
-    /// - Otherwise: Writes an uncompressed curve element with coordinates in
-    ///   Montgomery form Writes a field element into raw bytes in its internal
-    ///   Montgomery representation, WITHOUT performing the expensive Montgomery
-    ///   reduction. Does so by first writing the verifying key and then
-    ///   serializing the rest of the data (in the form of field polynomials)
-    pub fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()> { unreachable!() 
 
 
 
-
-}
-
-    /// Reads a proving key from a buffer.
-    /// Does so by reading verification key first, and then deserializing the
-    /// rest of the file into the remaining proving key data.
-    ///
-    /// Reads a curve element from the buffer and parses it according to the
-    /// `format`:
-    /// - `Processed`: Reads a compressed curve element and decompresses it.
-    ///   Reads a field element in standard form, with endianness specified by
-    ///   the `PrimeField` implementation, and checks that the element is less
-    ///   than the modulus.
-    /// - `RawBytes`: Reads an uncompressed curve element with coordinates in
-    ///   Montgomery form. Checks that field elements are less than modulus, and
-    ///   then checks that the point is on the curve.
-    /// - `RawBytesUnchecked`: Reads an uncompressed curve element with
-    ///   coordinates in Montgomery form; does not perform any checks
-    pub fn read<R: io::Read, ConcreteCircuit: Circuit<F>>(
-        reader: &mut R,
-        format: SerdeFormat,
-        #[cfg(feature = "circuit-params")] params: ConcreteCircuit::Params,
-    ) -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Writes a proving key to a vector of bytes using [`Self::write`].
-    pub fn to_bytes(&self, format: SerdeFormat) -> Vec<u8> { unreachable!() 
-
-
-
-}
-
-    /// Reads a proving key from a slice of bytes using [`Self::read`].
-    pub fn from_bytes<ConcreteCircuit: Circuit<F>>(
-        mut bytes: &[u8],
-        format: SerdeFormat,
-        #[cfg(feature = "circuit-params")] params: ConcreteCircuit::Params,
-    ) -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<F: PrimeField, CS: PolynomialCommitmentScheme<F>> VerifyingKey<F, CS> {

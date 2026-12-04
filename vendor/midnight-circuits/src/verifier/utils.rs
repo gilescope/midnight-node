@@ -48,17 +48,6 @@ impl<F: CircuitField> AssignedBoundedScalar<F> {
 
 }
 
-    /// An `AssignedBoundedScalar` with a fixed value of 1.
-    pub(crate) fn one(
-        layouter: &mut impl Layouter<F>,
-        scalar_chip: &impl AssignmentInstructions<F, AssignedNative<F>>,
-    ) -> Result<AssignedBoundedScalar<F>, Error> { unreachable!() 
-
-
-
-
-
-}
 }
 
 
@@ -222,28 +211,7 @@ pub(crate) fn truncate<F: CircuitField>(
 
 
 
-/// Computes the addition of all the given scalars.
-pub(crate) fn sum<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
-    terms: &[AssignedNative<F>],
-) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-
-}
-
-/// Computes the product of all the given scalars.
-pub(crate) fn prod<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
-    terms: &[AssignedNative<F>],
-) -> Result<AssignedNative<F>, Error> { unreachable!() 
-
-
-
-
-
-}
 
 
 
@@ -287,34 +255,6 @@ pub(crate) fn powers<F: CircuitField>(
 
 }
 
-/// Computes n powers of the given scalar x, starting from the 0-th power: 1.
-/// The powers are then truncated by removing their most-significative half.
-pub(crate) fn truncated_powers<F: CircuitField>(
-    layouter: &mut impl Layouter<F>,
-    #[cfg(feature = "truncated-challenges")] scalar_chip: &impl NativeInstructions<F>,
-    #[cfg(not(feature = "truncated-challenges"))] scalar_chip: &impl FieldInstructions<
-        F,
-        AssignedNative<F>,
-    >,
-    x: &AssignedNative<F>,
-    n: usize,
-) -> Result<Vec<AssignedBoundedScalar<F>>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 
 

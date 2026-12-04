@@ -153,13 +153,7 @@ enum Pass<'p, 'a, F: Field, CS: Assignment<F> + 'a> {
 pub struct V1Pass<'p, 'a, F: Field, CS: Assignment<F> + 'a>(Pass<'p, 'a, F, CS>);
 
 impl<'p, 'a, F: Field, CS: Assignment<F> + 'a> V1Pass<'p, 'a, F, CS> {
-    fn measure(pass: &'p mut MeasurementPass) -> Self { unreachable!() 
 
-}
-
-    fn assign(pass: &'p mut AssignmentPass<'p, 'a, F, CS>) -> Self { unreachable!() 
-
-}
 }
 
 impl<F: Field, CS: Assignment<F> + SyncDeps> Layouter<F> for V1Pass<'_, '_, F, CS> {
@@ -240,22 +234,6 @@ impl MeasurementPass {
 
 }
 
-    fn assign_region<F: Field, A, AR>(&mut self, mut assignment: A) -> Result<AR, Error>
-    where
-        A: FnMut(Region<'_, F>) -> Result<AR, Error>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Assigns the circuit.
@@ -274,78 +252,8 @@ impl<'p, 'a, F: Field, CS: Assignment<F> + SyncDeps> AssignmentPass<'p, 'a, F, C
 
 }
 
-    fn assign_region<A, AR, N, NR>(&mut self, name: N, mut assignment: A) -> Result<AR, Error>
-    where
-        A: FnMut(Region<'_, F>) -> Result<AR, Error>,
-        N: Fn() -> NR,
-        NR: Into<String>,
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn assign_table<A, AR, N, NR>(&mut self, name: N, mut assignment: A) -> Result<AR, Error>
-    where
-        A: FnMut(Table<'_, F>) -> Result<AR, Error>,
-        N: Fn() -> NR,
-        NR: Into<String>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn constrain_instance(
-        &mut self,
-        cell: Cell,
-        instance: Column<Instance>,
-        row: usize,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 struct V1Region<'r, 'a, F: Field, CS: Assignment<F> + 'a> {

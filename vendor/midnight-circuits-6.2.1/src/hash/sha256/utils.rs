@@ -11,16 +11,6 @@ pub fn get_even_and_odd_bits(value: u64) -> (u32, u32) { unreachable!()
 
 }
 
-/// Compacts the even bits of the u64 into the least-significant u32 half.
-fn compact_even(mut x: u64) -> u32 { unreachable!() 
-
-
-
-
-
-
-
-}
 
 /// Asserts x is in correct spreaded form, i.e. its little-endian binary
 /// representation has zeros in odd positions.
@@ -175,10 +165,6 @@ pub fn spreaded_sigma_1(spreaded_limbs: [u64; 8]) -> u64 { unreachable!()
 
 }
 
-/// Returns sum_i 4^(exponents\[i\]) * terms\[i\].
-fn pow4_ip<const N: usize>(exponents: [u8; N], terms: [u64; N]) -> u64 { unreachable!() 
-
-}
 
 /// Returns sum_i 2^(exponents\[i\]) * terms\[i\].
 pub(crate) fn expr_pow2_ip<F: PrimeField, const N: usize>(

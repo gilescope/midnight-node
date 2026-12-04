@@ -90,28 +90,6 @@ impl<F: CircuitField> Chip<F> for Pow2RangeChip<F> {
 }
 
 impl<F: CircuitField> Pow2RangeChip<F> {
-    pub(crate) fn assert_row_lower_than_2_pow_n(
-        &self,
-        region: &mut Region<'_, F>,
-        n: usize,
-        offset: usize,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F: CircuitField> Pow2RangeInstructions<F> for Pow2RangeChip<F> {
@@ -166,10 +144,6 @@ impl<F: CircuitField> Pow2RangeChip<F> {
 
 }
 
-    /// Returns the max_bit_len of the chip
-    pub fn max_bit_len(&self) -> usize { unreachable!() 
-
-}
 
     /// Creates a Pow2RangeConfig given a constraint system and a set of
     /// available advice columns.
@@ -211,29 +185,6 @@ impl<F: CircuitField> Pow2RangeChip<F> {
         }
     }
 
-    /// Load the pow2range lookup table (to be used in synthesis).
-    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

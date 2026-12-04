@@ -84,10 +84,6 @@ impl Argument {
         }
     }
 
-    /// Returns columns that participate on the permutation argument.
-    pub fn get_columns(&self) -> Vec<Column<Any>> { unreachable!() 
-
-}
 }
 
 /// The verifying key for a single permutation argument.
@@ -102,15 +98,6 @@ impl<F: PrimeField, CS: PolynomialCommitmentScheme<F>> VerifyingKey<F, CS> {
         &self.commitments
     }
 
-    pub(crate) fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()>
-    where
-        CS::Commitment: ProcessedSerdeObject,
-    { unreachable!() 
-
-
-
-
-}
 
     pub(crate) fn read<R: io::Read>(
         reader: &mut R,
@@ -126,12 +113,6 @@ impl<F: PrimeField, CS: PolynomialCommitmentScheme<F>> VerifyingKey<F, CS> {
         Ok(VerifyingKey { commitments })
     }
 
-    pub(crate) fn bytes_length(&self, format: SerdeFormat) -> usize
-    where
-        CS::Commitment: ProcessedSerdeObject,
-    { unreachable!() 
-
-}
 }
 
 /// The proving key for a single permutation argument.
@@ -143,38 +124,10 @@ pub(crate) struct ProvingKey<F: PrimeField> {
 }
 
 impl<F: WithSmallOrderMulGroup<3> + SerdeObject> ProvingKey<F> {
-    /// Reads proving key for a single permutation argument from buffer using
-    /// `Polynomial::read`.
-    pub(super) fn read<R: io::Read>(
-        reader: &mut R,
-        format: SerdeFormat,
-        domain: &EvaluationDomain<F>,
-        p: &Argument,
-    ) -> io::Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Writes proving key for a single permutation argument to buffer using
-    /// `Polynomial::write`.
-    pub(super) fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> { unreachable!() 
-
-
-}
 }
 
 impl<F: PrimeField> ProvingKey<F> {
-    /// Gets the total number of bytes in the serialization of `self`
-    pub(super) fn bytes_length(&self) -> usize { unreachable!() 
-
-
-
-}
 }
 #[derive(Debug)]
 pub(crate) struct Evaluated<F: PrimeField> {

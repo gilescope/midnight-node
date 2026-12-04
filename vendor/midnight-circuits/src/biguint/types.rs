@@ -86,11 +86,6 @@ impl<F: CircuitField> InnerConstants for AssignedBigUint<F> {
 }
 
 impl<F: CircuitField> AssignedBigUint<F> {
-    /// This function is the off-circuit analog of
-    /// [crate::biguint::biguint_gadget::BigUintGadget::constrain_as_public_input].
-    pub fn as_public_input(element: &BigUint, nb_bits: u32) -> Vec<F> { unreachable!() 
-
-}
 }
 
 impl<F: CircuitField> PartialEq for AssignedBigUint<F> {
@@ -111,28 +106,7 @@ impl<F: CircuitField> Sampleable for AssignedBigUint<F> {
 }
 
 impl<F: CircuitField> AssignedBigUint<F> {
-    /// Returns an upper-bound on the number of bits necessary to represent the
-    /// given big unsigned integer. Such bound is computed based on the
-    /// `AssignedBigUint` limb size bounds.
-    ///
-    /// This function does not simply return `nb_limbs * LOG2_BASE` because it
-    /// can also deal with big unsigned integers that are not normalized i.e.
-    /// whose bounds are allowed to exceed LOG2_BASE.
-    pub fn nb_bits(&self) -> u32 { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Returns `true` iff all the limb bounds of this `AssignedBigUint` are
-    /// lower than or equal to LOG2_BASE.
-    pub fn is_normalized(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// Given bounds which limit the size of two integers, returns a bound on the

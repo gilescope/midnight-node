@@ -72,15 +72,7 @@ impl P2RDecompositionConfig {
 
 }
 
-    /// Returns the native config used for the decomposition config
-    pub fn native_config(&self) -> &NativeConfig { unreachable!() 
 
-}
-
-    /// Returns the pow2range config used for the decomposition config
-    pub fn pow2range_config(&self) -> &Pow2RangeConfig { unreachable!() 
-
-}
 }
 
 #[derive(Clone, Debug)]
@@ -156,147 +148,10 @@ impl<F: PrimeField> ComposableChip<F> for P2RDecompositionChip<F> {
 }
 }
 impl<F: PrimeField> P2RDecompositionChip<F> {
-    /// Gives direct access to the NativeChip
-    pub fn native_chip(&self) -> &NativeChip<F> { unreachable!() 
 
-}
-
-    /// Gives direct access to the Pow2RangeChip
-    pub fn pow2range_chip(&self) -> &Pow2RangeChip<F> { unreachable!() 
-
-}
 }
 
 impl<F: PrimeField> P2RDecompositionChip<F> {
-    /// Takes a `Value<F>` and decomposes it in limbs according to the given
-    /// `limb_sizes`. It then assigns those limbs and range-checks them.
-    /// It also adds the limbs, returning an `AssignedNative<F>` encoding the
-    /// initial value, but guaranteed to be range-checked in the range induced
-    /// by the limbs.
-    ///
-    /// The assigned limbs are returned as a second argument, for testing
-    /// purposes only.
-    ///
-    /// More concretely, it decomposes a field element in variable limbs sizes:
-    /// given x in F and a slice `limb_sizes` that represents bit lengths,
-    /// it returns [a_1, ..., a_m] such that:
-    ///      (1) x = sum c_i a_i
-    ///      (2) 0 <= a_i < 2^{limbs_size{i}}
-    ///      (3) c_i = 2^{sum_{j=1}^{i-1} limb_sizes\[i\]}
-    ///             if limb_sizes\[i\]>0 and 0 otherwise.
-    /// This allows us to not restrict the corresponding a_i to equal 0
-    ///
-    ///  It assumes that the following about the limbs:
-    ///  - all limbs are all smaller than or equal to self.max_bit_len
-    ///  - the total number of limbs is a multiple of
-    ///    `ZkStdLibArch::nr_pow2range_cols`
-    ///  - each `ZkStdLibArch::nr_pow2range_cols` - chunk consists of a single
-    ///    limb_bit_size and possibly zeros, the latter coming always at the end
-    ///
-    ///  # Panics
-    ///
-    ///  - if the field element cannot be represented with limb_sizes
-    ///  - if the limb sizes are not correct.
-    pub(crate) fn decompose_core(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: Value<F>,
-        limb_sizes: &[usize],
-    ) -> Result<(AssignedNative<F>, Vec<AssignedNative<F>>), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F: PrimeField> CoreDecompositionInstructions<F> for P2RDecompositionChip<F> {

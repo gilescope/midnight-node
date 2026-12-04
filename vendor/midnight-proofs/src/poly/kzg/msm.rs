@@ -43,67 +43,13 @@ impl<E: Engine> MSMKZG<E> {
         }
     }
 
-    /// Create an MSM from various MSMs
-    pub fn from_many(msms: Vec<Self>) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Create a new MSM from a given base (with scalar of 1).
-    pub fn from_base(base: &E::G1) -> Self { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<E: Engine + Debug> MSMKZG<E>
 where
     E::G1Affine: CurveAffine<ScalarExt = E::Fr, CurveExt = E::G1>,
 {
-    /// Evaluates the MSM to a single point and replaces all terms with that
-    /// single point (scalar = 1, label = `NoLabel`).
-    ///
-    /// This mirrors `AssignedMsm::collapse` in the circuits crate.
-    ///
-    /// # Panics (in debug mode)
-    ///
-    /// If any term carries a label other than `NoLabel` or `Advice`.
-    //
-    // We only allow `NoLabel` or `Advice` because these types of labels are
-    // not relevant for the `verifier_gadget` in `midnight-circuits` (at least for
-    // now). Other types of labels may carry information that we do not want to lose
-    // when "collapsing".
-    pub fn collapse(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<E: Engine + Debug> MSM<E::G1Affine> for MSMKZG<E>
@@ -237,47 +183,14 @@ impl<E: MultiMillerLoop + Debug> DualMSM<E>
 where
     E::G1Affine: CurveAffine<ScalarExt = E::Fr, CurveExt = E::G1>,
 {
-    /// Create an empty two channel MSM accumulator instance
-    pub fn init() -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Create a new two channel MSM accumulator instance
     pub fn new(left: MSMKZG<E>, right: MSMKZG<E>) -> Self { unreachable!() 
 
 }
 
-    /// Split the [DualMSM] into `left` and `right`
-    pub fn split(&self) -> SplitDualMSM<'_, E> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Scale all scalars in the MSM by some scaling factor
-    pub fn scale(&mut self, e: E::Fr) { unreachable!() 
-
-
-}
-
-    /// Add another multiexp into this one
-    pub fn add_msm(&mut self, other: Self) { unreachable!() 
-
-
-}
 
     /// Performs final pairing check with given verifier params and two channel
     /// linear combination

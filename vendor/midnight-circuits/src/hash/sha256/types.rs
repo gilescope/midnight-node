@@ -83,291 +83,40 @@ pub(super) struct CompressionState<F: CircuitField> {
 }
 
 impl<F: CircuitField, const N: usize> AssignedPlain<F, N> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        c: u32,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-}
 }
 
 impl<F: CircuitField, const N: usize> AssignedSpreaded<F, N> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        c: u32,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-}
 }
 
 impl<F: CircuitField, const N: usize> AssignedPlainSpreaded<F, N> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        c: u32,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<F: CircuitField> LimbsOfA<F> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        constant: u32,
-    ) -> Result<Self, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    pub(super) fn plain(&self) -> AssignedPlain<F, 32> { unreachable!() 
-
-}
 }
 
 impl<F: CircuitField> LimbsOfE<F> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        constant: u32,
-    ) -> Result<Self, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    pub(super) fn plain(&self) -> AssignedPlain<F, 32> { unreachable!() 
-
-}
 }
 
 impl<F: CircuitField> CompressionState<F> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        [a, b, c, d, e, f, g, h]: [u32; 8],
-    ) -> Result<Self, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    pub(super) fn plain(self) -> [AssignedPlain<F, 32>; 8] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F: CircuitField, const N: usize> AssignedPlain<F, N> {
-    pub(super) fn select(
-        layouter: &mut impl Layouter<F>,
-        cf_chip: &impl ControlFlowInstructions<F, AssignedNative<F>>,
-        bit: &AssignedBit<F>,
-        x: &Self,
-        y: &Self,
-    ) -> Result<Self, Error> { unreachable!() 
-
-}
 }
 
 impl<F: CircuitField, const N: usize> AssignedSpreaded<F, N> {
-    pub(super) fn select(
-        layouter: &mut impl Layouter<F>,
-        cf_chip: &impl ControlFlowInstructions<F, AssignedNative<F>>,
-        bit: &AssignedBit<F>,
-        x: &Self,
-        y: &Self,
-    ) -> Result<Self, Error> { unreachable!() 
-
-}
 }
 
 impl<F: CircuitField, const N: usize> AssignedPlainSpreaded<F, N> {
-    pub(super) fn select(
-        layouter: &mut impl Layouter<F>,
-        cf_chip: &impl ControlFlowInstructions<F, AssignedNative<F>>,
-        bit: &AssignedBit<F>,
-        x: &Self,
-        y: &Self,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-}
 }
 
 impl<F: CircuitField> LimbsOfA<F> {
-    pub(super) fn select(
-        layouter: &mut impl Layouter<F>,
-        cf_chip: &impl ControlFlowInstructions<F, AssignedNative<F>>,
-        bit: &AssignedBit<F>,
-        x: &Self,
-        y: &Self,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F: CircuitField> LimbsOfE<F> {
-    pub(super) fn select(
-        layouter: &mut impl Layouter<F>,
-        cf_chip: &impl ControlFlowInstructions<F, AssignedNative<F>>,
-        bit: &AssignedBit<F>,
-        x: &Self,
-        y: &Self,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F: CircuitField> CompressionState<F> {
-    pub(super) fn select(
-        layouter: &mut impl Layouter<F>,
-        cf_chip: &impl ControlFlowInstructions<F, AssignedNative<F>>,
-        bit: &AssignedBit<F>,
-        x: &Self,
-        y: &Self,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

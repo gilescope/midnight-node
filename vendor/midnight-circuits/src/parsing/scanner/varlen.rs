@@ -61,20 +61,8 @@ pub struct ScannerVec<F: CircuitField, const M: usize, const A: usize> {
 }
 
 impl<F: CircuitField, const M: usize, const A: usize> ScannerVec<F, M, A> {
-    /// Returns the (start, end) positions of the payload in the buffer.
-    pub fn get_limits(&self) -> &(AssignedNative<F>, AssignedNative<F>) { unreachable!() 
 
-}
 
-    /// Returns the per-element padding flags (1 = filler, 0 = payload).
-    pub fn padding_flags(&self) -> &[AssignedBit<F>; M] { unreachable!() 
-
-}
-
-    /// Returns the effective length of the payload.
-    pub fn len(&self) -> &AssignedNative<F> { unreachable!() 
-
-}
 }
 
 impl<F: CircuitField, const M: usize, const A: usize> From<ScannerVec<F, M, A>>
@@ -92,87 +80,6 @@ impl<F> ScannerChip<F>
 where
     F: CircuitField + Ord,
 {
-    /// Converts a `ScannerVec` into an `AssignedVector` of [`AssignedByte`]s.
-    ///
-    /// Filler positions (value 256) are replaced with 0 so that all buffer
-    /// elements are valid bytes. The resulting vector can be passed to
-    /// operations that expect `AssignedByte` inputs, such as variable-length
-    /// SHA-256.
-    ///
-    /// No range-check constraints are added: payload bytes were already
-    /// range-checked during `ScannerVec` construction, and fillers are
-    /// replaced by a known constant (0).
-    pub fn scanner_vec_to_byte_vector<const M: usize, const A: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        sv: &ScannerVec<F, M, A>,
-    ) -> Result<AssignedVector<F, AssignedByte<F>, M, A>, Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Assigns a variable-length byte vector as a `ScannerVec`.
-    ///
-    /// The input bytes are assigned as [`AssignedByte`]s (range-checked to
-    /// `[0, 255]`), promoted to [`AssignedNative`] elements, and filler
-    /// positions are constrained to `ALPHABET_MAX_SIZE` in-circuit.
-    pub fn assign_scanner_vec<const M: usize, const A: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        value: Value<Vec<u8>>,
-    ) -> Result<ScannerVec<F, M, A>, Error> { unreachable!() 
-
-
-
-}
-
-    /// Converts an existing [`AssignedVector`] of [`AssignedByte`]s into a
-    /// `ScannerVec`, constraining filler positions to `ALPHABET_MAX_SIZE`
-    /// and anchoring the length.
-    ///
-    /// The input elements are already range-checked (they are
-    /// [`AssignedByte`]s). This function computes padding flags and constrains
-    /// fillers via [`select`](`ControlFlowInstructions::select`).
-    pub fn scanner_vec_from_byte_vec<const M: usize, const A: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        vec: AssignedVector<F, AssignedByte<F>, M, A>,
-    ) -> Result<ScannerVec<F, M, A>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

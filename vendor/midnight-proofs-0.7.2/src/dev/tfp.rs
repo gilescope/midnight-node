@@ -117,20 +117,8 @@ enum TracingCircuit<'c, F: Field, C: Circuit<F>> {
 }
 
 impl<'c, F: Field, C: Circuit<F>> TracingCircuit<'c, F, C> {
-    fn borrowed(circuit: &'c C) -> Self { unreachable!() 
-
-}
-
-    fn owned(circuit: C) -> Self { unreachable!() 
-
-}
-
-    fn inner_ref(&self) -> &C { unreachable!() 
 
 
-
-
-}
 }
 
 impl<F: Field, C: Circuit<F>> Circuit<F> for TracingCircuit<'_, F, C> {
@@ -232,12 +220,6 @@ impl<F: Field, L: Layouter<F>> Layouter<F> for TracingLayouter<F, L> {
 }
 }
 
-fn debug_value_and_return_cell<F: Field, V: fmt::Debug>(value: AssignedCell<V, F>) -> Cell { unreachable!() 
-
-
-
-
-}
 
 /// A helper type that augments a [`Region`] with [`tracing`] spans and events.
 #[derive(Debug)]

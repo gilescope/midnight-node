@@ -108,15 +108,6 @@ pub struct AssignedCell<V, F: Field> {
 }
 
 impl<V: Eq, F: Field> AssignedCell<V, F> {
-    /// Update the value of an `AssignedCell`.
-    ///
-    /// Returns an error if the cell had a value which is different from the one
-    /// we are trying to set.
-    pub fn update_value(&mut self, v: V) -> Result<(), Error> { unreachable!() 
-
-
-
-}
 }
 
 impl<V, F: Field> PartialEq for AssignedCell<V, F> {
@@ -140,20 +131,12 @@ impl<V, F: Field> AssignedCell<V, F> {
 
 }
 
-    /// Returns the cell.
-    pub fn cell(&self) -> Cell { unreachable!() 
-
-}
 }
 
 impl<V, F: Field> AssignedCell<V, F>
 where
     for<'v> Rational<F>: From<&'v V>,
 {
-    /// Returns the field element value of the [`AssignedCell`].
-    pub fn value_field(&self) -> Value<Rational<F>> { unreachable!() 
-
-}
 }
 
 impl<F: Field> AssignedCell<Rational<F>, F> {
@@ -174,46 +157,12 @@ impl<V: Clone, F: Field> AssignedCell<V, F>
 where
     for<'v> Rational<F>: From<&'v V>,
 {
-    /// Converts any `AssignedCell<V,F>` to an `AssignedNative<F>`, using
-    /// back-and-forth conversion to rationals. All specific information
-    /// specific to the structure of `V` is lost. Can be useful when interacting
-    /// with external circuits that produce `AssignedCell` types that
-    /// `midnight-circuits` cannot interact with.
-    pub fn convert_to_native(&self) -> AssignedCell<F, F> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<V: Clone, F: Field> AssignedCell<V, F>
 where
     for<'v> Rational<F>: From<&'v V>,
 {
-    /// Copies the value to a given advice cell and constrains them to be equal.
-    ///
-    /// Returns an error if either this cell or the given cell are in columns
-    /// where equality has not been enabled.
-    pub fn copy_advice<A, AR>(
-        &self,
-        annotation: A,
-        region: &mut Region<'_, F>,
-        column: Column<Advice>,
-        offset: usize,
-    ) -> Result<Self, Error>
-    where
-        A: Fn() -> AR,
-        AR: Into<String>,
-    { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// A region of the circuit in which a [`Chip`] can assign cells.
@@ -240,197 +189,14 @@ impl<'r, F: Field> From<&'r mut dyn layouter::RegionLayouter<F>> for Region<'r, 
 }
 
 impl<F: Field> Region<'_, F> {
-    /// Enables a selector at the given offset.
-    pub(crate) fn enable_selector<A, AR>(
-        &mut self,
-        annotation: A,
-        selector: &Selector,
-        offset: usize,
-    ) -> Result<(), Error>
-    where
-        A: Fn() -> AR,
-        AR: Into<String>,
-    { unreachable!() 
 
-}
 
-    /// Allows the circuit implementor to name/annotate a Column within a Region
-    /// context.
-    ///
-    /// This is useful in order to improve the amount of information that
-    /// `prover.verify()` and `prover.assert_satisfied()` can provide.
-    pub fn name_column<A, AR, T>(&mut self, annotation: A, column: T)
-    where
-        A: Fn() -> AR,
-        AR: Into<String>,
-        T: Into<Column<Any>>,
-    { unreachable!() 
 
-}
 
-    /// Assign an advice column value (witness).
-    ///
-    /// Even though `to` has `FnMut` bounds, it is guaranteed to be called at
-    /// most once.
-    pub fn assign_advice<'v, V, VR, A, AR>(
-        &'v mut self,
-        annotation: A,
-        column: Column<Advice>,
-        offset: usize,
-        mut to: V,
-    ) -> Result<AssignedCell<VR, F>, Error>
-    where
-        V: FnMut() -> Value<VR> + 'v,
-        for<'vr> Rational<F>: From<&'vr VR>,
-        A: Fn() -> AR,
-        AR: Into<String>,
-    { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Assigns a constant value to the column `advice` at `offset` within this
-    /// region.
-    ///
-    /// The constant value will be assigned to a cell within one of the fixed
-    /// columns configured via `ConstraintSystem::enable_constant`.
-    ///
-    /// Returns the advice cell.
-    pub fn assign_advice_from_constant<VR, A, AR>(
-        &mut self,
-        annotation: A,
-        column: Column<Advice>,
-        offset: usize,
-        constant: VR,
-    ) -> Result<AssignedCell<VR, F>, Error>
-    where
-        for<'vr> Rational<F>: From<&'vr VR>,
-        A: Fn() -> AR,
-        AR: Into<String>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Assign the value of the instance column's cell at absolute location
-    /// `row` to the column `advice` at `offset` within this region.
-    ///
-    /// Returns the advice cell, and its value if known.
-    pub fn assign_advice_from_instance<A, AR>(
-        &mut self,
-        annotation: A,
-        instance: Column<Instance>,
-        row: usize,
-        advice: Column<Advice>,
-        offset: usize,
-    ) -> Result<AssignedCell<F, F>, Error>
-    where
-        A: Fn() -> AR,
-        AR: Into<String>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the value of the instance column's cell at absolute location
-    /// `row`.
-    ///
-    /// This method is only provided for convenience; it does not create any
-    /// constraints. Callers still need to use
-    /// [`Self::assign_advice_from_instance`] to constrain the
-    /// instance values in their circuit.
-    pub fn instance_value(
-        &mut self,
-        instance: Column<Instance>,
-        row: usize,
-    ) -> Result<Value<F>, Error> { unreachable!() 
-
-}
-
-    /// Assign a fixed value.
-    ///
-    /// Even though `to` has `FnMut` bounds, it is guaranteed to be called at
-    /// most once.
-    pub fn assign_fixed<'v, V, VR, A, AR>(
-        &'v mut self,
-        annotation: A,
-        column: Column<Fixed>,
-        offset: usize,
-        mut to: V,
-    ) -> Result<AssignedCell<VR, F>, Error>
-    where
-        V: FnMut() -> Value<VR> + 'v,
-        for<'vr> Rational<F>: From<&'vr VR>,
-        A: Fn() -> AR,
-        AR: Into<String>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Constrains a cell to have a constant value.
-    ///
-    /// Returns an error if the cell is in a column where equality has not been
-    /// enabled.
-    pub fn constrain_constant<VR>(&mut self, cell: Cell, constant: VR) -> Result<(), Error>
-    where
-        VR: Into<Rational<F>>,
-    { unreachable!() 
-
-}
-
-    /// Constrains two cells to have the same value.
-    ///
-    /// Returns an error if either of the cells are in columns where equality
-    /// has not been enabled.
-    pub fn constrain_equal(&mut self, left: Cell, right: Cell) -> Result<(), Error> { unreachable!() 
-
-}
 }
 
 /// A lookup table in the circuit.
@@ -446,29 +212,6 @@ impl<'r, F: Field> From<&'r mut dyn TableLayouter<F>> for Table<'r, F> {
 }
 
 impl<F: Field> Table<'_, F> {
-    /// Assigns a fixed value to a table cell.
-    ///
-    /// Returns an error if the table cell has already been assigned to.
-    ///
-    /// Even though `to` has `FnMut` bounds, it is guaranteed to be called at
-    /// most once.
-    pub fn assign_cell<'v, V, VR, A, AR>(
-        &'v mut self,
-        annotation: A,
-        column: TableColumn,
-        offset: usize,
-        mut to: V,
-    ) -> Result<(), Error>
-    where
-        V: FnMut() -> Value<VR> + 'v,
-        VR: Into<Rational<F>>,
-        A: Fn() -> AR,
-        AR: Into<String>,
-    { unreachable!() 
-
-
-
-}
 }
 
 /// A layout strategy within a circuit. The layouter is chip-agnostic and

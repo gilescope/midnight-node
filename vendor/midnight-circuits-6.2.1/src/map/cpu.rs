@@ -132,19 +132,6 @@ where
     F: PrimeField,
     H: HashCPU<F, F>,
 {
-    /// Returns the nodes in the path for the given key.
-    pub(crate) fn get_path(&self, key: &F) -> [F; TREE_HEIGHT as usize] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Verify that the pair (key, value) is part of the existing map.
     ///
@@ -178,24 +165,9 @@ where
 
 
 
-    /// Get the node index at the leaf level for a given element, represented by
-    /// the first 128 bits of the hash output.
-    fn compute_node_index(element: &F) -> u128 { unreachable!() 
-
-
-
-
-}
 }
 
 // Takes two inputs and conditionally swaps them before hashing.
-fn conditional_swap<F: PrimeField>(cond: bool, left_input: &F, right_input: &F) -> (F, F) { unreachable!() 
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

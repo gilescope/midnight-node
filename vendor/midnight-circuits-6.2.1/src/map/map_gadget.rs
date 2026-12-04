@@ -142,14 +142,6 @@ where
 
 }
 
-    /// Returns a reference to the state.
-    ///
-    /// # Panics
-    ///
-    /// If the [MapGadget] has not been initialised.
-    fn state(&self) -> &State<F, H> { unreachable!() 
-
-}
 
     
 
@@ -178,46 +170,7 @@ where
 
 
 
-    /// Returns the assigned path for the given `key` pair.
-    ///
-    /// # Warning
-    /// This function does not prove that the path is correct. To guarantee its
-    /// correctness, one should call [Self::verify_path].
-    fn get_path(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        key: &AssignedNative<F>,
-    ) -> Result<[AssignedNative<F>; TREE_HEIGHT as usize], Error> { unreachable!() 
 
-
-
-}
-
-    /// Verify a `proof` is correct w.r.t. the `(key, value)` pair.
-    fn verify_path(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        key: &AssignedNative<F>,
-        value: &AssignedNative<F>,
-        proof: &[AssignedNative<F>; TREE_HEIGHT as usize],
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(any(test, feature = "testing"))]

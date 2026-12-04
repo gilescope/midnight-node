@@ -77,13 +77,6 @@ impl<C: CircuitCurve> AssignedNativePoint<C> {
     // `assign_cond_add`, operate on points that may lie on the full curve (not
     // only the subgroup). To handle these cases safely, we use this auxiliary
     // closure to avoid unintentional assumptions about subgroup membership.
-    /// Return the value of the assigned point
-    fn curve_value(&self) -> Value<C> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<C: CircuitCurve> Instantiable<C::Base> for AssignedNativePoint<C> {
@@ -406,159 +399,9 @@ impl<C: EdwardsCurve> ComposableChip<C::Base> for EccChip<C> {
 }
 
 impl<C: EdwardsCurve> EccChip<C> {
-    /// Given `Q`, `S`, and bit `b`, supposedly already assigned in the
-    /// current row, this function assigns `R` in the same row and
-    /// enforces that `R = Q + b * S`.
-    //
-    // We use the following layout.
-    //
-    // ```text
-    //    0      1      2      3       4     5      6      7         8
-    // ----------------------------------------------------------------------
-    // |  xq  |  yq  |  xs  |  ys  |   b   | xr  |  yr  |     | xq_yq_xs_ys |
-    // ----------------------------------------------------------------------
-    // ```
-    fn assign_cond_add(
-        &self,
-        region: &mut Region<C::Base>,
-        offset: usize,
-        q: Value<C>,
-        s: Value<C>,
-        b: Value<bool>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given `P`, `Q`, and bit `b`, supposedly already assigned in the
-    /// current row, this function assigns `R` in the next row and
-    /// enforces that `R = 2 * (P + b * Q)`.
-    //
-    // We use the following layout.
-    //
-    // ```text
-    // ------------------------------------------------------------------------
-    // |  xp  |  yp  |  xq  |  yq  |  b   |  xs  |  ys  | xs_xs | xp_yp_xq_yq |
-    // |  xr  |  yr  |      |      |      |      |      |       |             |
-    // ------------------------------------------------------------------------
-    // ```
-    fn assign_add_then_double(
-        &self,
-        region: &mut Region<C::Base>,
-        offset: usize,
-        p_val: Value<C>,
-        q_val: Value<C>,
-        b_val: Value<bool>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given the scalar in little-endian, double and add for each bit.
-    pub fn mul(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        scalar: &AssignedScalarOfNativeCurve<C>,
-        base: &AssignedNativePoint<C>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given values of P, Q and b, computes the value of P + b * Q.
-    fn p_plus_b_q(p: Value<C>, q: Value<C>, b: Value<bool>) -> (Value<C::Base>, Value<C::Base>) { unreachable!() 
-
-
-
-
-
-}
 
     /// The native gadget carried by this chip.
     pub fn native_gadget(&self) -> &impl NativeInstructions<C::Base> {
@@ -970,47 +813,7 @@ impl<C: EdwardsCurve> Sampleable for AssignedNativePoint<C> {
 }
 
 impl<C: EdwardsCurve> EccChip<C> {
-    /// Creates an assigned Jubjub scalar from an integer represented as a
-    /// sequence of little-endian bytes.
-    pub fn scalar_from_le_bytes(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        bytes: &[AssignedByte<C::Base>],
-    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates an assigned Jubjub scalar from an integer represented as a
-    /// sequence of little-endian bytes.
-    ///
-    /// # Unsatisfiable
-    ///
-    /// The circuit becomes unsatisfiable if bytes represent an integer larger
-    /// than or equal to 2^C::NUM_BITS_SUBGROUP.
-    ///
-    /// NB: In the case of Jubjub, NUM_BITS_SUBGROUP equals 252.
-    pub fn scalar_from_reduced_le_bytes(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        bytes: &[AssignedByte<C::Base>],
-    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 /// This conversion should not exist for Base -> Scalar. It is a tech debt. We

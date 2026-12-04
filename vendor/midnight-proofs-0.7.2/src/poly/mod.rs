@@ -173,13 +173,6 @@ pub struct Polynomial<F, B> {
 }
 
 impl<F: PrimeField, B> Polynomial<F, B> {
-    /// Creates a zero polynomial of the given size.
-    pub fn init(num_coeffs: usize) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl<F, B> Index<usize> for Polynomial<F, B> {
@@ -251,37 +244,10 @@ impl<F, B> Polynomial<F, B> {
         self.values.iter_mut()
     }
 
-    /// Gets the size of this polynomial in terms of the number of
-    /// coefficients used to describe it.
-    pub fn num_coeffs(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<F: PrimeField + SerdeObject, B> Polynomial<F, B> {
-    /// Reads polynomial from buffer using `SerdePrimeField::read`.
-    pub(crate) fn read<R: io::Read>(reader: &mut R, format: SerdeFormat) -> io::Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Writes polynomial to buffer using `SerdePrimeField::write`.
-    pub(crate) fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-}
 }
 
 pub(crate) fn batch_invert_rational<F: Field>(
@@ -310,21 +276,6 @@ pub(crate) fn batch_invert_rational<F: Field>(
 }
 
 impl<F: Field> Polynomial<Rational<F>, LagrangeCoeff> {
-    pub(crate) fn invert(
-        &self,
-        inv_denoms: impl ExactSizeIterator<Item = F>,
-    ) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, F: Field, B: PolynomialRepresentation> Add<&'a Polynomial<F, B>> for Polynomial<F, B> {
@@ -377,19 +328,6 @@ impl<'a, F: Field, B: PolynomialRepresentation> Sub<&'a Polynomial<F, B>> for Po
 }
 
 impl<F: Field> Polynomial<F, LagrangeCoeff> {
-    /// Rotates the values in a `LagrangeCoeff` polynomial by `Rotation`
-    pub fn rotate(&self, rotation: Rotation) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F: Field, B: PolynomialRepresentation> Mul<F> for Polynomial<F, B> {

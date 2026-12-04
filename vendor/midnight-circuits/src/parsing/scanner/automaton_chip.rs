@@ -254,206 +254,20 @@ where
 
 
 
-    /// Checks that the current state is a final state, by looking up the dummy
-    /// transition `(state, 256, 0, 0)`. Fills remaining groups with zeros
-    /// (matching the dummy `(0,0,0,0)` table entry) and assigns the terminal
-    /// row (`adv[0] = 0`, target of the last group).
-    fn assert_final_state(
-        &self,
-        region: &mut Region<'_, F>,
-        invalid_letter: &AssignedNative<F>,
-        zero: &AssignedNative<F>,
-        batch: usize,
-        offset: &mut usize,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F> ScannerChip<F>
 where
     F: CircuitField + Ord,
 {
-    /// Loads the automaton data (both static library and dynamic regexes) into
-    /// a single fixed lookup table. Notably:
-    ///
-    ///  - The dummy transition `(0,0,0,0)` is added since the empty lookup rows
-    ///    will be filled by it.
-    ///  - Self-loop transitions `(s, 256, s, 0)` for initial and final states
-    ///    are part of every [`NativeAutomaton`] (added during conversion from
-    ///    [`Automaton`](super::automaton::Automaton)). These allow
-    ///    [`parse_varlen`](`ScannerChip::parse_varlen`) to skip [`ScannerVec`]
-    ///    filler elements.
-    ///  - Dummy transitions `(s, 256, 0, 0)` are added for all final states `s`
-    ///    to emulate final-state checking.
-    pub(crate) fn load_automata_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F> ScannerChip<F>
 where
     F: CircuitField + Ord,
 {
-    /// Resolves an [`AutomatonParser`] to a [`NativeAutomaton`], caching the
-    /// result. On first use the raw automaton (from the static library or from
-    /// a regex) is offset so that its states don't collide with any previously
-    /// resolved automaton.
-    fn resolve_automaton(&self, parser: &AutomatonParser) -> NativeAutomaton<F> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Parses `input` in-circuit w.r.t. a regular expression / transducer and
-    /// outputs the sequence of integers it produces. The parser may either be
-    /// part of a static library (faster to parse) or an arbitrary regex (more
-    /// costly but supports any regex). Both variants use the same fixed lookup
-    /// table mechanism.
-    pub fn parse(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        parser: AutomatonParser,
-        input: &[AssignedByte<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
-
-
-
-}
-
-    /// Parses the variable-length `input` in-circuit w.r.t. a regular
-    /// expression / transducer and returns the sequence of markers it produces.
-    ///
-    /// The returned vector has the same length as `input`'s buffer (`M`
-    /// elements). It inherits the same
-    /// `get_limits`, and
-    /// `padding_flags` as `input`. Filler
-    /// positions in the output are constrained to 0 (the self-loop transitions
-    /// on initial/final states output marker 0).
-    pub fn parse_varlen<const M: usize, const A: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        parser: AutomatonParser,
-        input: &ScannerVec<F, M, A>,
-    ) -> Result<AssignedVector<F, AssignedNative<F>, M, A>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

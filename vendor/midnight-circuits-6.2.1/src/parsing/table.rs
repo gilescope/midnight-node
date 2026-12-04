@@ -95,31 +95,6 @@ pub(super) const BASE64_TABLE: [(char, u8); 64] = [
     // ( =, pad)
 ];
 
-/// Based on the original table [`BASE64_TABLE`], this function
-/// returns a new table (as a vector of tuples) that instead of
-/// matching 1 base64 character to 1 value, matches 2 base64 combined
-/// characgters to their combinded value.
-///
-/// This function is meant to generate a table that allows the
-/// lookup of 2 base64 characters.
-///
-/// The combination of 2 characters is represented by a 16 bit value
-/// corresponding to the concatenation of their ascii values. This is computed
-/// by shifting the first character 8 bits to the left, then adding the second
-/// character. The value of the combination is computed in analogous fashion,
-/// but with a 6 bit shift, since the values are in the [0, 64) range.
-pub(super) fn two_entry_table() -> Vec<(u16, u16)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Returns the default element of the first column of the table.
 /// This must be the element corresponding to the 0 value in the second column.

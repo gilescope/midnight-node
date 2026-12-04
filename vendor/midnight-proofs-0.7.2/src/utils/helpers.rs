@@ -109,24 +109,7 @@ where
     }
 }
 
-/// Convert a slice of `bool` into a `u8`.
-///
-/// Panics if the slice has length greater than 8.
-pub fn pack(bits: &[bool]) -> u8 { unreachable!() 
 
-
-
-
-
-
-}
-
-/// Writes the first `bits.len()` bits of a `u8` into `bits`.
-pub fn unpack(byte: u8, bits: &mut [bool]) { unreachable!() 
-
-
-
-}
 
 /// Reads a vector of polynomials from buffer
 pub(crate) fn read_polynomial_vec<R: io::Read, F: PrimeField + SerdeObject, B>(

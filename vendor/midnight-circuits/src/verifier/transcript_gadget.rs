@@ -64,106 +64,11 @@ impl<S: SelfEmulation> TranscriptGadget<S> {
 
 }
 
-    /// Initialises the `TranscriptGadget`, by initialising the sponge buffer,
-    /// from a given witnessed proof in the form of `Value<Vec<u8>>`.
-    pub fn init_with_proof(
-        &mut self,
-        layouter: &mut impl Layouter<S::F>,
-        proof: Value<Vec<u8>>,
-    ) -> Result<(), Error> { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Absorbs a scalar into the transcript.
-    pub fn common_scalar(
-        &mut self,
-        layouter: &mut impl Layouter<S::F>,
-        scalar: &AssignedNative<S::F>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-}
-
-    /// Absorbs a point into the transcript.
-    pub fn common_point(
-        &mut self,
-        layouter: &mut impl Layouter<S::F>,
-        point: &S::AssignedPoint,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Derives a scalar challenge from the current transcript.
-    pub fn squeeze_challenge(
-        &mut self,
-        layouter: &mut impl Layouter<S::F>,
-    ) -> Result<AssignedNative<S::F>, Error> { unreachable!() 
-
-
-}
-
-    /// Reads a point from the reader buffer, and adds it to the transcript.
-    /// Think of the read point as a witness freely chosen by the prover.
-    ///
-    /// # Warning
-    ///
-    /// The received points are not enforced to be part of the relevant prime
-    /// order subgroup.
-    pub fn read_point(
-        &mut self,
-        layouter: &mut impl Layouter<S::F>,
-    ) -> Result<S::AssignedPoint, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Reads a scalar from the reader buffer, and adds it to the transcript.
-    /// Think of the read scalar as a witness freely chosen by the prover.
-    pub fn read_scalar(
-        &mut self,
-        layouter: &mut impl Layouter<S::F>,
-    ) -> Result<AssignedNative<S::F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(any(test, feature = "testing"))]

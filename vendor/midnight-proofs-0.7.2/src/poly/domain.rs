@@ -141,253 +141,28 @@ impl<F: WithSmallOrderMulGroup<3>> EvaluationDomain<F> {
         }
     }
 
-    /// Obtains a polynomial in Lagrange form when given a vector of Lagrange
-    /// coefficients of size `n`; panics if the provided vector is the wrong
-    /// length.
-    pub fn lagrange_from_vec(&self, values: Vec<F>) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
 
 
 
 
 
 
-}
 
-    /// Obtains a polynomial in coefficient form when given a vector of
-    /// coefficients of size `n`; panics if the provided vector is the wrong
-    /// length.
-    pub fn coeff_from_vec(&self, values: Vec<F>) -> Polynomial<F, Coeff> { unreachable!() 
 
 
 
 
 
 
-}
 
-    /// Returns an empty (zero) polynomial in the coefficient representation
-    pub fn empty_coeff(&self) -> Polynomial<F, Coeff> { unreachable!() 
 
-
-
-
-}
-
-    /// Returns an empty (zero) polynomial in the Lagrange coefficient
-    /// representation
-    pub fn empty_lagrange(&self) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns an empty (zero) polynomial in the Lagrange coefficient
-    /// representation, with deferred inversions.
-    pub fn empty_lagrange_rational(&self) -> Polynomial<Rational<F>, LagrangeCoeff> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns a constant polynomial in the Lagrange coefficient representation
-    pub fn constant_lagrange(&self, scalar: F) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns an empty (zero) polynomial in the extended Lagrange coefficient
-    /// representation
-    pub fn empty_extended(&self) -> Polynomial<F, ExtendedLagrangeCoeff> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns a constant polynomial in the extended Lagrange coefficient
-    /// representation
-    pub fn constant_extended(&self, scalar: F) -> Polynomial<F, ExtendedLagrangeCoeff> { unreachable!() 
-
-
-
-
-}
-
-    /// This takes us from an n-length vector into the coefficient form.
-    ///
-    /// This function will panic if the provided vector does not have the
-    /// correct length.
-    pub fn lagrange_to_coeff(&self, mut a: Polynomial<F, LagrangeCoeff>) -> Polynomial<F, Coeff> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// This takes us from an n-length coefficient vector into the
-    /// lagrange evaluation domain.
-    pub fn coeff_to_lagrange(&self, mut a: Polynomial<F, Coeff>) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// This takes us from an n-length coefficient vector into a coset of the
-    /// extended evaluation domain, rotating by `rotation` if desired.
-    pub fn coeff_to_extended(
-        &self,
-        mut a: Polynomial<F, Coeff>,
-    ) -> Polynomial<F, ExtendedLagrangeCoeff> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// This takes us from the extended evaluation domain and gets us the
-    /// quotient polynomial coefficients.
-    ///
-    /// This function will panic if the provided vector does not have the
-    /// correct length.
-    pub fn extended_to_coeff(&self, mut a: Polynomial<F, ExtendedLagrangeCoeff>) -> Vec<F> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// This takes us from the extended evaluation domain and gets us to the
-    /// small evaluation domain (of size `n`).
-    ///
-    /// This function will panic if the provided vector does not have the
-    /// correct length.
-    pub fn extended_to_lagrange(
-        &self,
-        mut a: Polynomial<F, ExtendedLagrangeCoeff>,
-    ) -> Polynomial<F, LagrangeCoeff> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// This divides the polynomial (in the extended domain) by the vanishing
-    /// polynomial of the $2^k$ size domain.
-    pub fn divide_by_vanishing_poly(
-        &self,
-        mut a: Polynomial<F, ExtendedLagrangeCoeff>,
-    ) -> Polynomial<F, ExtendedLagrangeCoeff> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given a slice of group elements `[a_0, a_1, a_2, ...]`, this returns
-    /// `[a_0, [zeta]a_1, [zeta^2]a_2, a_3, [zeta]a_4, [zeta^2]a_5, a_6, ...]`,
-    /// where zeta is a cube root of unity in the multiplicative subgroup with
-    /// order (p - 1), i.e. zeta^3 = 1.
-    ///
-    /// `into_coset` should be set to `true` when moving into the coset,
-    /// and `false` when moving out. This toggles the choice of `zeta`.
-    fn distribute_powers_zeta(&self, a: &mut [F], into_coset: bool) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn ifft(a: &mut [F], omega_inv: F, log_n: u32, divisor: F) { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Get the size of the domain
     pub fn k(&self) -> u32 {
         self.k
     }
 
-    /// Get the size of the extended domain
-    pub fn extended_k(&self) -> u32 { unreachable!() 
 
-}
-
-    /// Get the size of the extended domain
-    pub fn extended_len(&self) -> usize { unreachable!() 
-
-}
 
     /// Get $\omega$, the generator of the $2^k$ order multiplicative subgroup.
     pub fn get_omega(&self) -> F {
@@ -400,10 +175,6 @@ impl<F: WithSmallOrderMulGroup<3>> EvaluationDomain<F> {
         self.omega_inv
     }
 
-    /// Get the generator of the extended domain's multiplicative subgroup.
-    pub fn get_extended_omega(&self) -> F { unreachable!() 
-
-}
 
     /// Multiplies a value by some power of $\omega$, essentially rotating over
     /// the domain.

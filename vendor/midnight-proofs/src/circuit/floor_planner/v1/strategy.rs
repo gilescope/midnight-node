@@ -37,9 +37,6 @@ pub(crate) struct EmptySpace {
 }
 
 impl EmptySpace {
-    pub(crate) fn range(&self) -> Option<Range<usize>> { unreachable!() 
-
-}
 }
 
 /// Allocated rows within a column.
@@ -50,11 +47,6 @@ impl EmptySpace {
 pub struct Allocations(BTreeSet<AllocatedRegion>);
 
 impl Allocations {
-    /// Returns the row that forms the unbounded unallocated interval [row,
-    /// None).
-    pub(crate) fn unbounded_interval_start(&self) -> usize { unreachable!() 
-
-}
 
     /// Return all the *unallocated* nonempty intervals intersecting [start,
     /// end).
@@ -100,124 +92,8 @@ impl Allocations {
 /// Allocated rows within a circuit.
 pub type CircuitAllocations = HashMap<RegionColumn, Allocations>;
 
-/// - `start` is the current start row of the region (not of this column).
-/// - `slack` is the maximum number of rows the start could be moved down,
-///   taking into account prior columns.
-fn first_fit_region(
-    column_allocations: &mut CircuitAllocations,
-    region_columns: &[RegionColumn],
-    region_length: usize,
-    start: usize,
-    slack: Option<usize>,
-) -> Option<usize> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Positions the regions starting at the earliest row for which none of the
-/// columns are in use, taking into account gaps between earlier regions.
-fn slot_in(
-    region_shapes: Vec<RegionShape>,
-) -> (Vec<(RegionStart, RegionShape)>, CircuitAllocations) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Sorts the regions by advice area and then lays them out with the [`slot_in`]
-/// strategy.
-pub fn slot_in_biggest_advice_first(
-    region_shapes: Vec<RegionShape>,
-) -> (Vec<RegionStart>, CircuitAllocations) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[test]
 fn test_slot_in() {

@@ -80,45 +80,8 @@ impl<F: PrimeField> ComposableChip<F> for Blake2bWrapper<F> {
 }
 
 impl<F: PrimeField> Blake2bWrapper<F> {
-    /// A front-end to the external implementation of Blake2b, managing the
-    /// conversion between types.
-    fn hash(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-        key: &[AssignedByte<F>],
-        output_size: usize,
-    ) -> Result<[AssignedByte<F>; 64], Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Unnkeyed blake2b with 32-byte outputs.
-    pub fn blake2b_256_digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
-
-
-}
-
-    /// Unnkeyed blake2b with 64-byte outputs.
-    pub fn blake2b_512_digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 64], Error> { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

@@ -594,55 +594,6 @@ impl From<&u8> for Regex {
 }
 
 impl Regex {
-    /// Flattens out `Union` structures, and pre-computes disjoint unions of
-    /// single-byte ranges. This produces an equivalent Regex which will however
-    /// be translated as a smaller automaton. This makes determinisation
-    /// significant more efficient for Regex defined with many nested
-    /// unions.
-    fn flatten_union(l: &[Self], alphabet_size: usize) -> Vec<RawAutomaton> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -736,26 +687,7 @@ impl Regex {
 
 
 
-    /// Converts a regular expression into a state automaton. This function can
-    /// specify the alphabet size, so that smaller alphabets can be considered
-    /// for more readable testing purpose. Only the instanciation with
-    /// `alphabet_size == ALPPHABET_MAX_SIZE` is accessible outside of this
-    /// module.
-    pub(super) fn to_automaton_param(&self, alphabet_size: usize) -> Automaton { unreachable!() 
 
-
-
-
-
-}
-
-    /// Converts a regular expression into a state automaton. All states of the
-    /// automaton are reachable from the initial state, and can reach a final
-    /// state. Being unable to find a transition from a given state upon reading
-    /// a given letter means that the word is to be rejected.
-    pub fn to_automaton(&self) -> Automaton { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

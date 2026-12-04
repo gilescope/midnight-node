@@ -113,10 +113,6 @@ pub(super) fn spreaded_sigma_1(spreaded_limbs: [u64; 8]) -> u64 { unreachable!()
 
 }
 
-/// Returns sum_i 4^(exponents\[i\]) * terms\[i\].
-fn pow4_ip<const N: usize>(exponents: [u8; N], terms: [u64; N]) -> u64 { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

@@ -49,10 +49,6 @@ impl From<io::Error> for Error {
 }
 
 impl Error {
-    /// Constructs an `Error::NotEnoughRowsAvailable`.
-    pub(crate) fn not_enough_rows_available(current_k: u32) -> Self { unreachable!() 
-
-}
 }
 
 impl fmt::Display for Error {

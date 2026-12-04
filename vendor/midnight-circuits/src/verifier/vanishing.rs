@@ -101,62 +101,7 @@ impl<S: SelfEmulation> Constructed<S> {
 }
 
 impl<S: SelfEmulation> PartiallyEvaluated<S> {
-    pub(crate) fn verify(
-        &self,
-        layouter: &mut impl Layouter<S::F>,
-        scalar_chip: &S::ScalarChip,
-        expressions: &[AssignedNative<S::F>],
-        y: &AssignedNative<S::F>,
-        xn: &AssignedNative<S::F>,
-        splitting_factor: &AssignedNative<S::F>,
-    ) -> Result<Evaluated<S>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<S: SelfEmulation> Evaluated<S> {
-    pub(crate) fn queries(
-        &self,
-        one: &AssignedBoundedScalar<S::F>, // 1
-        x: &AssignedNative<S::F>,          // evaluation point x
-    ) -> Vec<VerifierQuery<S>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

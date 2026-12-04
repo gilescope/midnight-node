@@ -119,61 +119,6 @@ impl<F: PoseidonField> VarLenPoseidonGadget<F> {
 
 
 
-    /// Hashes the variable-length vector inputs.
-    ///
-    /// # Panics
-    ///
-    /// If `MAX_LEN` is not a multiple of `RATE`.
-    pub fn poseidon_varlen<const MAX_LEN: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedVector<F, AssignedNative<F>, MAX_LEN, RATE>,
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(any(test, feature = "testing"))]

@@ -40,64 +40,13 @@ pub struct ECDSASig {
 }
 
 impl ECDSASig {
-    /// Return `r` scalar as bytes.
-    pub fn get_r(&self) -> [u8; 32] { unreachable!() 
-
-}
-
-    /// Return `s` scalar.
-    pub fn get_s(&self) -> K256Scalar { unreachable!() 
-
-}
-
-    /// Create ECDSASig from a slice where:
-    ///  - First 32 bytes represent BE-encoded r.
-    ///  - Next 32 bytes represent BE-encoded s.
-    pub fn from_bytes_be(bytes: &[u8]) -> Self { unreachable!() 
 
 
-
-
-
-
-
-
-
-}
 }
 
 impl Ecdsa {
-    /// Generate keypair.
-    pub fn keygen<R: RngCore>(rng: &mut R) -> (PublicKey, SecretKey) { unreachable!() 
 
 
-
-}
-
-    /// Produce a signature for `msg_hash`.
-    pub fn sign<R: RngCore>(sk: &SecretKey, msg_hash: &K256Scalar, rng: &mut R) -> ECDSASig { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Verify a `signature` for `msg_hash` over key `pk`.
-    pub fn verify(pk: &PublicKey, msg_hash: &K256Scalar, signature: &ECDSASig) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 // Note: Does this trait makes sense? If so, should it be moved somewhere else?

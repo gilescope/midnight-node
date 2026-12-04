@@ -45,175 +45,29 @@ impl<V> Value<V> {
         Self { inner: Some(value) }
     }
 
-    /// Obtains the inner value for assigning into the circuit.
-    ///
-    /// Returns `Error::Synthesis` if this is [`Value::unknown()`].
-    pub(crate) fn assign(self) -> Result<V, Error> { unreachable!() 
-
-}
-
-    /// Converts from `&Value<V>` to `Value<&V>`.
-    pub fn as_ref(&self) -> Value<&V> { unreachable!() 
-
-
-
-}
-
-    /// Converts from `&mut Value<V>` to `Value<&mut V>`.
-    pub fn as_mut(&mut self) -> Value<&mut V> { unreachable!() 
-
-
-
-}
-
-    /// ONLY FOR INTERNAL CRATE USAGE; DO NOT EXPOSE!
-    pub(crate) fn into_option(self) -> Option<V> { unreachable!() 
-
-}
-
-    /// Enforces an assertion on the contained value, if known.
-    ///
-    /// The assertion is ignored if `self` is [`Value::unknown()`]. Do not try
-    /// to enforce circuit constraints with this method!
-    ///
-    /// # Panics
-    ///
-    /// Panics if `f` returns `false`.
-    pub fn assert_if_known<F: FnOnce(&V) -> bool>(&self, f: F) { unreachable!() 
-
-
-
-}
-
-    /// Checks the contained value for an error condition, if known.
-    ///
-    /// The error check is ignored if `self` is [`Value::unknown()`]. Do not try
-    /// to enforce circuit constraints with this method!
-    pub fn error_if_known_and<F: FnOnce(&V) -> bool>(&self, f: F) -> Result<(), Error> { unreachable!() 
 
 
 
 
-}
-
-    /// Maps a `Value<V>` to `Value<W>` by applying a function to the contained
-    /// value.
-    pub fn map<W, F: FnOnce(V) -> W>(self, f: F) -> Value<W> { unreachable!() 
-
-
-
-}
-
-    /// Maps a `Value<V>` to `Value<W>` by applying a function to the contained
-    /// value (that returns Result).
-    pub fn map_with_result<W, Error, F: FnOnce(V) -> Result<W, Error>>(
-        self,
-        f: F,
-    ) -> Result<Value<W>, Error> { unreachable!() 
 
 
 
 
-}
 
-    /// Returns [`Value::unknown()`] if the value is [`Value::unknown()`],
-    /// otherwise calls `f` with the wrapped value and returns the result.
-    pub fn and_then<W, F: FnOnce(V) -> Value<W>>(self, f: F) -> Value<W> { unreachable!() 
-
-
-
-
-}
-
-    /// Zips `self` with another `Value`.
-    ///
-    /// If `self` is `Value::known(s)` and `other` is `Value::known(o)`, this
-    /// method returns `Value::known((s, o))`. Otherwise,
-    /// [`Value::unknown()`] is returned.
-    pub fn zip<W>(self, other: Value<W>) -> Value<(V, W)> { unreachable!() 
-
-
-
-}
 }
 
 impl<V, W> Value<(V, W)> {
-    /// Unzips a value containing a tuple of two values.
-    ///
-    /// If `self` is `Value::known((a, b)), this method returns
-    /// `(Value::known(a), Value::known(b))`. Otherwise,
-    /// `(Value::unknown(), Value::unknown())` is returned.
-    pub fn unzip(self) -> (Value<V>, Value<W>) { unreachable!() 
-
-
-
-
-}
 }
 
 impl<V> Value<&V> {
-    /// Maps a `Value<&V>` to a `Value<V>` by copying the contents of the value.
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn copied(self) -> Value<V>
-    where
-        V: Copy,
-    { unreachable!() 
 
-
-
-}
-
-    /// Maps a `Value<&V>` to a `Value<V>` by cloning the contents of the value.
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn cloned(self) -> Value<V>
-    where
-        V: Clone,
-    { unreachable!() 
-
-
-
-}
 }
 
 impl<V> Value<&mut V> {
-    /// Maps a `Value<&mut V>` to a `Value<V>` by copying the contents of the
-    /// value.
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn copied(self) -> Value<V>
-    where
-        V: Copy,
-    { unreachable!() 
 
-
-
-}
-
-    /// Maps a `Value<&mut V>` to a `Value<V>` by cloning the contents of the
-    /// value.
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn cloned(self) -> Value<V>
-    where
-        V: Clone,
-    { unreachable!() 
-
-
-
-}
 }
 
 impl<V: Copy, const LEN: usize> Value<[V; LEN]> {
-    /// Transposes a `Value<[V; LEN]>` into a `[Value<V>; LEN]`.
-    ///
-    /// [`Value::unknown()`] will be mapped to `[Value::unknown(); LEN]`.
-    pub fn transpose_array(self) -> [Value<V>; LEN] { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<V, I> Value<I>
@@ -221,24 +75,6 @@ where
     I: IntoIterator<Item = V>,
     I::IntoIter: ExactSizeIterator,
 {
-    /// Transposes a `Value<impl IntoIterator<Item = V>>` into a
-    /// `Vec<Value<V>>`.
-    ///
-    /// [`Value::unknown()`] will be mapped to `vec![Value::unknown(); length]`.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `self` is `Value::known(values)` and `|values| != length`.
-    pub fn transpose_vec(self, length: usize) -> Vec<Value<V>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 //
@@ -626,78 +462,11 @@ impl<F: Field> Mul<F> for Value<&Rational<F>> {
 }
 
 impl<V> Value<V> {
-    /// Returns the field element corresponding to this value.
-    pub fn to_field<F: Field>(&self) -> Value<Rational<F>>
-    where
-        for<'v> Rational<F>: From<&'v V>,
-    { unreachable!() 
 
 
 
-}
-
-    /// Returns the field element corresponding to this value.
-    pub fn into_field<F: Field>(self) -> Value<Rational<F>>
-    where
-        V: Into<Rational<F>>,
-    { unreachable!() 
 
 
-
-}
-
-    /// Doubles this field element.
-    ///
-    /// # Examples
-    ///
-    /// If you have a `Value<F: Field>`, convert it to `Value<Rational<F>>`
-    /// first:
-    /// ```
-    /// # use midnight_curves::Fq as F;
-    /// use midnight_proofs::{circuit::Value, utils::rational::Rational};
-    ///
-    /// let v = Value::known(F::from(2));
-    /// let v: Value<Rational<F>> = v.into();
-    /// v.double();
-    /// ```
-    pub fn double<F: Field>(&self) -> Value<Rational<F>>
-    where
-        V: Borrow<Rational<F>>,
-    { unreachable!() 
-
-
-
-}
-
-    /// Squares this field element.
-    pub fn square<F: Field>(&self) -> Value<Rational<F>>
-    where
-        V: Borrow<Rational<F>>,
-    { unreachable!() 
-
-
-
-}
-
-    /// Cubes this field element.
-    pub fn cube<F: Field>(&self) -> Value<Rational<F>>
-    where
-        V: Borrow<Rational<F>>,
-    { unreachable!() 
-
-
-
-}
-
-    /// Inverts this assigned value (taking the inverse of zero to be zero).
-    pub fn invert<F: Field>(&self) -> Value<Rational<F>>
-    where
-        V: Borrow<Rational<F>>,
-    { unreachable!() 
-
-
-
-}
 }
 
 impl<F: Field> Value<Rational<F>> {

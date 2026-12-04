@@ -17,14 +17,6 @@ pub struct Column {
 }
 
 impl Column {
-    /// Return the column type.
-    pub fn column_type(&self) -> Any { unreachable!() 
-
-}
-    /// Return the column index.
-    pub fn index(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl fmt::Display for Column {
@@ -243,16 +235,6 @@ pub struct Region {
 }
 
 impl Region {
-    /// Fetch the annotation of a `Column` within a `Region` providing it's
-    /// associated metadata.
-    ///
-    /// This function will return `None` if:
-    /// - There's no annotation map generated for this `Region`.
-    /// - There's no entry on the annotation map corresponding to the metadata
-    ///   provided.
-    pub(crate) fn get_column_annotation(&self, metadata: ColumnMetadata) -> Option<String> { unreachable!() 
-
-}
 }
 
 impl PartialEq for Region {

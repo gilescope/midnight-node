@@ -38,28 +38,7 @@ impl<E: Engine> MSMKZG<E> {
         }
     }
 
-    /// Create an MSM from various MSMs
-    pub fn from_many(msms: Vec<Self>) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Create a new MSM from a given base (with scalar of 1).
-    pub fn from_base(base: &E::G1) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl<E: Engine + Debug> MSM<E::G1Affine> for MSMKZG<E>
@@ -163,37 +142,14 @@ impl<E: MultiMillerLoop + Debug> DualMSM<E>
 where
     E::G1Affine: CurveAffine<ScalarExt = E::Fr, CurveExt = E::G1>,
 {
-    /// Create an empty two channel MSM accumulator instance
-    pub fn init() -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Create a new two channel MSM accumulator instance
     pub fn new(left: MSMKZG<E>, right: MSMKZG<E>) -> Self { unreachable!() 
 
 }
 
-    /// Split the [DualMSM] into `left` and `right`
-    pub fn split(&self) -> SplitDualMSM<E> { unreachable!() 
 
 
-
-}
-
-    /// Scale all scalars in the MSM by some scaling factor
-    pub fn scale(&mut self, e: E::Fr) { unreachable!() 
-
-
-}
-
-    /// Add another multiexp into this one
-    pub fn add_msm(&mut self, other: Self) { unreachable!() 
-
-
-}
 
     /// Performs final pairing check with given verifier params and two channel
     /// linear combination

@@ -90,120 +90,22 @@ pub(super) struct CompressionState<F: PrimeField> {
 }
 
 impl<F: PrimeField, const N: usize> AssignedPlain<F, N> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        c: u64,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-}
 }
 
 impl<F: PrimeField, const N: usize> AssignedSpreaded<F, N> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        c: u64,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<F: PrimeField, const N: usize> AssignedPlainSpreaded<F, N> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        c: u64,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<F: PrimeField> LimbsOfA<F> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        constant: u64,
-    ) -> Result<Self, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(super) fn plain(&self) -> AssignedPlain<F, 64> { unreachable!() 
-
-}
 }
 
 impl<F: PrimeField> LimbsOfE<F> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        constant: u64,
-    ) -> Result<Self, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(super) fn plain(&self) -> AssignedPlain<F, 64> { unreachable!() 
-
-}
 }
 
 impl<F: PrimeField> CompressionState<F> {
-    pub(super) fn fixed(
-        layouter: &mut impl Layouter<F>,
-        field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
-        [a, b, c, d, e, f, g, h]: [u64; 8],
-    ) -> Result<Self, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    pub(super) fn plain(self) -> [AssignedPlain<F, 64>; 8] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }

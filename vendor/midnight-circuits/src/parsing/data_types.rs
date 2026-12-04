@@ -69,118 +69,7 @@ where
 
 
 
-    /// Given a string of ASCII digits as assigned bytes, returns the
-    /// represented integer as an assigned native.
-    /// Leading 0s are allowed.
-    ///
-    /// # Unsatisfiable Circuit
-    ///
-    /// If the input bytes are not valid ASCII digits, i.e. in the range
-    /// \[48, 57\].
-    ///
-    /// # Panics
-    ///
-    /// If |input| exceeds the maximum number of digits that can be reliably
-    /// stored in an `F` element.
-    pub fn ascii_to_int(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given an ASCII string of assigned bytes, representing a date in the
-    /// specified format, returns `DD + 100 * MM + 10_000 * YYYY` as an
-    /// assigned native value. This function does not check the validity of
-    /// the date (e.g. `"32011990"` in DDMMYYYY is accepted as 32 January
-    /// 1990).
-    ///
-    /// For two-digit year formats ([`DateFormat::YYMMDD`]), `century_base`
-    /// must be `Some(N)` where N is an assigned value in [0, 99]. The year
-    /// is then resolved as `1900 + YY + (if YY < N { 100 } else { 0 })`,
-    /// i.e. the 100-year window is [1900+N, 2000+N). The caller is
-    /// responsible for constraining N < 100.
-    ///
-    /// For four-digit year formats, `century_base` must be `None`.
-    pub fn date_to_int(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-        format: (DateFormat, Separator),
-        century_base: Option<&AssignedNative<F>>,
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -247,10 +136,6 @@ pub struct Date {
 }
 
 impl Date {
-    /// Encodes as YYYYMMDD integer: `year * 10_000 + month * 100 + day`.
-    pub fn as_yyyymmdd(&self) -> u64 { unreachable!() 
-
-}
 }
 
 impl From<Date> for BigUint {
@@ -264,19 +149,6 @@ where
     F: CircuitField,
     N: NativeInstructions<F>,
 {
-    /// Asserts that a date (as assigned bytes in the given format) is
-    /// strictly before `limit_date`. Convenience wrapper around
-    /// [`date_to_int`](Self::date_to_int) + a range check.
-    pub fn assert_date_before_fixed(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        date_bytes: &[AssignedByte<F>],
-        format: (DateFormat, Separator),
-        limit_date: Date,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-}
 }
 
 #[cfg(test)]

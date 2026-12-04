@@ -87,18 +87,6 @@ impl<F: Field> Argument<F> {
         )
     }
 
-    /// Returns input of this argument
-    pub fn input_expressions(&self) -> &Vec<Expression<F>> { unreachable!() 
 
-}
 
-    /// Returns table of this argument
-    pub fn table_expressions(&self) -> &Vec<Expression<F>> { unreachable!() 
-
-}
-
-    /// Returns name of this argument
-    pub fn name(&self) -> &str { unreachable!() 
-
-}
 }

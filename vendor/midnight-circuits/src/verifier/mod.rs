@@ -93,75 +93,10 @@ impl<S: SelfEmulation> Instantiable<S::F> for AssignedVk<S> {
 }
 }
 
-/// Canonical name for the i-th verifying-key fixed commitment.
-pub fn fixed_commitment_name(prefix: &str, i: usize) -> String { unreachable!() 
 
-}
-
-/// Canonical name for the i-th verifying-key permutation commitment.
-pub fn perm_commitment_name(prefix: &str, i: usize) -> String { unreachable!() 
-
-}
 
 impl<S: SelfEmulation> AssignedVk<S> {
-    /// Canonical name for the i-th fixed commitment of this AssignedVk.
-    fn fixed_commitment_name(&self, i: usize) -> String { unreachable!() 
 
 }
 
-    /// Canonical name for the i-th perm commitment of this AssignedVk.
-    fn perm_commitment_name(&self, i: usize) -> String { unreachable!() 
 
-}
-}
-
-/// Extracts the fixed bases from the verifying key, indexed by their
-/// canonical name.
-pub fn fixed_bases<S: SelfEmulation>(
-    vk_name: &str,
-    vk: &VerifyingKey<S>,
-) -> BTreeMap<String, S::C> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// The names of the fixed bases of a verifying key. This function is designed
-/// to be called before having an actual verifying key. Only the number of fixed
-/// and permutation commitments is necessary, not their actual values.
-pub fn fixed_base_names<S: SelfEmulation>(
-    vk_name: &str,
-    nb_fixed_commitments: usize,
-    nb_perm_commitments: usize,
-) -> Vec<String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

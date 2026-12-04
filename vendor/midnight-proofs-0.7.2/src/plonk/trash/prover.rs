@@ -20,50 +20,6 @@ pub(crate) struct Committed<F: PrimeField> {
 pub(crate) struct Evaluated<F: PrimeField>(Committed<F>);
 
 impl<F: WithSmallOrderMulGroup<3> + Ord> Argument<F> {
-    #[allow(clippy::too_many_arguments)]
-    pub(crate) fn commit<'a, 'params: 'a, CS, T>(
-        &self,
-        params: &'params CS::Parameters,
-        domain: &EvaluationDomain<F>,
-        trash_challenge: F,
-        advice_values: &'a [Polynomial<F, LagrangeCoeff>],
-        fixed_values: &'a [Polynomial<F, LagrangeCoeff>],
-        instance_values: &'a [Polynomial<F, LagrangeCoeff>],
-        challenges: &'a [F],
-        transcript: &mut T,
-    ) -> Result<Committed<F>, Error>
-    where
-        F: FromUniformBytes<64>,
-        CS: PolynomialCommitmentScheme<F>,
-        CS::Commitment: Hashable<T::Hash>,
-        T: Transcript,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<F: WithSmallOrderMulGroup<3>> Committed<F> {

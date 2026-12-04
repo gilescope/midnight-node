@@ -69,21 +69,7 @@ impl From<&u8> for Letter {
 }
 
 impl Letter {
-    /// Encodes a `Letter` bijectively as a usize, in order to use them more
-    /// easily as vector indexes. The size of the encoding is polynomial in the
-    /// number of different markers and the alphabet size.
-    pub fn encode(&self, alphabet_size: usize, markers: &[usize]) -> usize { unreachable!() 
 
-
-}
-
-    /// Inverse function of `Letter::encode`.
-    pub fn decode(letter_encoding: usize, alphabet_size: usize, markers: &[usize]) -> Self { unreachable!() 
-
-
-
-
-}
 
     
 
@@ -151,29 +137,7 @@ pub struct Automaton {
 
 // Basic automaton constructions.
 impl RawAutomaton {
-    /// Creates an empty automaton with a unique default state.
-    pub(super) fn empty() -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// Creates an automaton recognising only the empty word.
-    pub(super) fn epsilon() -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -204,23 +168,6 @@ impl RawAutomaton {
 
 
 
-    /// Creates an automaton accepting any unmarked word.
-    pub(super) fn universal(alphabet_size: usize) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -371,54 +318,6 @@ impl RawAutomaton {
 
 
 
-    /// Removes non reachable states, or states that are not backward-reachable
-    /// from the final states. Preserves determinism but *not* completeness,
-    /// since dead states are removed; therefore the field `complete` is set to
-    /// `false`.
-    ///
-    /// Also updates the `markers` field to account for some markers potentially
-    /// disappearing from the transition table.
-    fn remove_dead_states(self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -551,275 +450,11 @@ impl RawAutomaton {
 
 // Implementation of automaton combination operations.
 impl RawAutomaton {
-    /// Computes the union of a collection of automata.
-    ///
-    /// The automaton is obtained by alpha-renaming all states of the different
-    /// automata to avoid collisions (a state `s` of automata number `i` will be
-    /// represented by `s + offsets[i]`). Then the final automaton is simply
-    /// obtained by performing a powerstate construction whose initial state
-    /// is the set of all initial states of the original automaton.
-    pub(super) fn union(automata: &[Self], alphabet_size: usize) -> Self { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Computes an automaton for the concatenation of an arbitrary number of
-    /// languages.
-    ///
-    /// Renames states of the automata to ensure they are disjoint and, in
-    /// general, simply plugs the final states of each automata to the
-    /// initial state of the subsequent one. Removes some dead states when
-    /// these final states have no successors.
-    pub(super) fn concat(automata: &[Self]) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Computes an automaton for the intersection of two languages. The
-    /// intersection takes markers into account: two copies of letter `a`
-    /// with different (non-0) markers are considered as different letters.
-    /// However, `a` marked with 0 will be unified with `a` with a non-0
-    /// marker.
-    ///
-    /// Apart from that, the intersection is a classical carthesian-product
-    /// construction, i.e., it is simply an automaton whose states are pairs of
-    /// states of the initial automata. A pair `(s1,s2)` is encoded as `s1 * n +
-    /// s2`, where `n` is the number of states of `rhs`.
-    pub(super) fn inter(&self, rhs: &Self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl RawAutomaton {
-    /// Computes an automaton for the complement of a language.
-    /// Assumes that all states are numbered from 0 to `self.nb_states - 1`, and
-    /// that the automaton is deterministic and complete. Mutates the
-    /// argument.
-    pub(super) fn complement(self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -996,50 +631,6 @@ impl RawAutomaton {
 
 
 
-    /// Implementation of minimisation using the Nerode's congruence. It simply
-    /// numbers each equivalence class, and generates the transitions between
-    /// the different classes accordingly. Correctness assumes the automaton is
-    /// deterministic.
-    ///
-    /// Will only be called once, just before converting the `RawAutomaton` to
-    /// `Automaton`. Additionally calls are performed when serializing, since it
-    /// may compress the resulting `RawAutomaton` which will be serialized
-    /// anyway.
-    pub(super) fn minimise(self, alphabet_size: usize) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl RawAutomaton {

@@ -78,15 +78,6 @@ impl<C: CircuitCurve> InnerValue for AssignedNativePoint<C> {
 }
 
 impl<C: CircuitCurve> AssignedNativePoint<C> {
-    /// Return the value of the assigned point, possibly not in the subgroup.
-    /// If the point is known to be in the subgroup, consider using `value()`
-    /// instead.
-    fn curve_value(&self) -> Value<C> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<C: CircuitCurve> Instantiable<C::Base> for AssignedNativePoint<C> {
@@ -184,69 +175,10 @@ impl<C: EdwardsCurve> Sampleable for AssignedScalarOfNativeCurve<C> {
     }
 }
 
-/// Reduces the given [`AssignedBigUint`] modulo the scalar field order of `C`,
-/// in-circuit. If the input is known to have fewer bits than the scalar field
-/// modulus, it is already in reduced form and is returned as-is.
-fn reduce_biguint_mod_scalar_order<C: CircuitCurve>(
-    layouter: &mut impl Layouter<C::Base>,
-    biguint_gadget: &BigUintGadget<C::Base, NG<C::Base>>,
-    input: &AssignedBigUint<C::Base>,
-) -> Result<AssignedBigUint<C::Base>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 impl<C: CircuitCurve> AssignedScalarOfNativeCurve<C> {
-    /// Converts the scalar into an [`AssignedBigUint`].
-    /// The result is not guaranteed to be in canonical form (i.e. it may
-    /// represent a value greater than or equal to the scalar field order).
-    pub fn to_biguint(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        biguint_gadget: &BigUintGadget<C::Base, NG<C::Base>>,
-    ) -> Result<AssignedBigUint<C::Base>, Error> { unreachable!() 
-
-}
-
-    /// Converts the scalar into an [`AssignedBigUint`].
-    /// The result is guaranteed to be in canonical form.
-    pub fn to_canonical_biguint(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        biguint_gadget: &BigUintGadget<C::Base, NG<C::Base>>,
-    ) -> Result<AssignedBigUint<C::Base>, Error> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Constructs an [`AssignedScalarOfNativeCurve`] from an
-    /// [`AssignedBigUint`]. The result is not guaranteed to be canonical but is
-    /// guaranteed to have at most `C::ScalarField::NUM_BITS` bits.
-    pub fn from_biguint(
-        layouter: &mut impl Layouter<C::Base>,
-        biguint_gadget: &BigUintGadget<C::Base, NG<C::Base>>,
-        s: &AssignedBigUint<C::Base>,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// [`EccConfig`], which uses [`NB_EDWARDS_COLS`] advice columns.
@@ -491,160 +423,9 @@ impl<C: EdwardsCurve> ComposableChip<C::Base> for EccChip<C> {
 }
 
 impl<C: EdwardsCurve> EccChip<C> {
-    /// Given points Q, S and bit `b`, computes R = Q + b * S.
-    /// This function requires the inputs to be already assigned in the current
-    /// row. The result R will be asigned by this function in the same row,
-    /// following the layout:
-    ///
-    ///
-    /// ```text
-    ///    0      1      2      3       4     5      6      7         8
-    /// ----------------------------------------------------------------------
-    /// |  xq  |  yq  |  xs  |  ys  |   b   | xr  |  yr  |     | xq_yq_xs_ys |
-    /// ----------------------------------------------------------------------
-    /// ```
-    fn cond_add(
-        &self,
-        region: &mut Region<C::Base>,
-        offset: usize,
-        q: &AssignedNativePoint<C>,
-        s: &AssignedNativePoint<C>,
-        b: &AssignedBit<C::Base>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given points P, Q and bit `b`, computes R = 2 * (P + b * Q).
-    /// This function requires the inputs to be already assigned in the current
-    /// row. The result R will be asigned by this function in the next row,
-    /// following the layout:
-    ///
-    ///
-    /// ```text
-    /// ------------------------------------------------------------------------
-    /// |  xp  |  yp  |  xq  |  yq  |  b   |  xs  |  ys  | xs_xs | xp_yp_xq_yq |
-    /// |  xr  |  yr  |      |      |      |      |      |       |             |
-    /// ------------------------------------------------------------------------
-    /// ```
-    fn add_then_double(
-        &self,
-        region: &mut Region<C::Base>,
-        offset: usize,
-        p: &AssignedNativePoint<C>,
-        q: &AssignedNativePoint<C>,
-        b: &AssignedBit<C::Base>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given the scalar in little-endian, double and add for each bit.
-    pub fn mul(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        scalar: &AssignedScalarOfNativeCurve<C>,
-        base: &AssignedNativePoint<C>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given values of P, Q and b, computes the value of P + b * Q.
-    fn p_plus_b_q(p: Value<C>, q: Value<C>, b: Value<bool>) -> (Value<C::Base>, Value<C::Base>) { unreachable!() 
-
-
-
-
-
-}
 
     /// The native gadget carried by this chip.
     pub fn native_gadget(&self) -> &impl NativeInstructions<C::Base> {
@@ -653,51 +434,7 @@ impl<C: EdwardsCurve> EccChip<C> {
 }
 
 impl<C: EdwardsCurve> EccChip<C> {
-    /// Multiplies by the cofactor, ensuring the result lies in the prime order
-    /// subgroup.
-    pub(crate) fn clear_cofactor(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        point: &AssignedNativePoint<C>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Assigns a point given its affine coordinates, checking the curve
-    /// equation and *not* checking subgroup membership.
-    pub(crate) fn point_from_coordinates_unsafe(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        x: &AssignedNative<C::Base>,
-        y: &AssignedNative<C::Base>,
-    ) -> Result<AssignedNativePoint<C>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<C: EdwardsCurve> EccInstructions<C::Base, C> for EccChip<C> {
@@ -1356,28 +1093,6 @@ impl<C: EdwardsCurve> Sampleable for AssignedNativePoint<C> {
 }
 
 impl<C: EdwardsCurve> EccChip<C> {
-    /// Creates an assigned Jubjub scalar from an integer represented as a
-    /// sequence of little-endian bytes.
-    pub fn scalar_from_le_bytes(
-        &self,
-        layouter: &mut impl Layouter<C::Base>,
-        bytes: &[AssignedByte<C::Base>],
-    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// This conversion should not exist for Base -> Scalar. It is a tech debt. We
