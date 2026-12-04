@@ -59,10 +59,7 @@ sp-state-machine = { workspace = true }
 tempfile = { workspace = true }
 
 [features]
-default = [
-    "std",
-    "test-utils"
-]
+default = ["std"]
 std = [
     "sp-runtime-interface/std",
     "sp-runtime/std",
