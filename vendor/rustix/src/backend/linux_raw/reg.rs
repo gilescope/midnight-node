@@ -118,7 +118,27 @@ impl<Num: RetNumber> RetReg<Num> {
 }
 
 
+    #[inline]
+    pub(super) fn decode_c_int(self) -> c::c_int { unreachable!() 
 
+
+
+
+
+
+
+}
+
+    #[inline]
+    pub(super) fn decode_c_uint(self) -> c::c_uint { unreachable!() 
+
+
+
+
+
+
+
+}
 
 
     #[cfg(target_pointer_width = "64")]
